@@ -1,0 +1,138 @@
+.choice {
+  --choice-border: var(--color-border);
+  --choice-edge: var(--color-border);
+  --choice-bg: var(--color-surface);
+  --choice-fg: var(--color-text);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: 3px;
+  border: 2px solid var(--choice-border);
+  border-radius: var(--radius-choice);
+  background: var(--choice-bg);
+  color: var(--choice-fg);
+  box-shadow: 0 3px 0 var(--choice-edge);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  text-align: left;
+  touch-action: manipulation;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.choice:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--choice-edge);
+}
+
+@media (hover: hover) {
+  .idle:hover:not(:disabled) {
+    --choice-bg: var(--color-background);
+  }
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+.center {
+  justify-content: center;
+  min-height: 72px;
+  text-align: center;
+}
+
+/* Dipilih: garis tepi secondary tebal */
+.selected {
+  --choice-border: var(--color-secondary);
+  --choice-edge: var(--color-secondary);
+  --choice-bg: var(--color-secondary-soft);
+  --choice-fg: var(--color-secondary);
+
+  box-shadow:
+    inset 0 0 0 1px var(--color-secondary),
+    0 3px 0 var(--choice-edge);
+}
+
+.correct {
+  --choice-border: var(--color-success);
+  --choice-edge: var(--color-success);
+  --choice-bg: var(--color-success-soft);
+  --choice-fg: var(--color-success-strong);
+}
+
+.wrong {
+  --choice-border: var(--color-error);
+  --choice-edge: var(--color-error);
+  --choice-bg: var(--color-error-soft);
+  --choice-fg: var(--color-error-strong);
+
+  animation: shake var(--duration-slow) var(--ease-out);
+}
+
+.disabled {
+  --choice-fg: var(--color-text-muted);
+}
+
+.statusIcon {
+  flex-shrink: 0;
+}
+
+.center .statusIcon {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+}
+
+.shortcut {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--space-1);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.center .shortcut {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shortcut {
+    display: inline-flex;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}

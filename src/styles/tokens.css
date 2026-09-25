@@ -1,0 +1,88 @@
+/*
+ * Design token Manabi (PRD Fase 1, Bagian 5).
+ * Komponen hanya boleh memakai variabel di file ini, tidak menulis nilai warna langsung.
+ * Mode gelap nanti cukup menimpa token warna di bawah selektor [data-theme='dark'].
+ */
+:root {
+  /* Warna dari PRD Bagian 5.1 */
+  --color-primary: #e0533d;
+  --color-primary-dark: #b8402d;
+  --color-secondary: #2f4b7c;
+  --color-background: #fff9f2;
+  --color-surface: #ffffff;
+  --color-text: #1f2430;
+  --color-text-muted: #6b7280;
+  --color-success: #2e9d6a;
+  --color-error: #d64545;
+  --color-warning: #e8a33d;
+  --color-locked: #d9d4cc;
+  --color-border: #ede6dc;
+
+  /*
+   * Turunan untuk WCAG AA. Teks putih di atas primary, success, dan error
+   * kontrasnya di bawah 4,5:1, jadi isian yang memuat teks memakai varian strong.
+   */
+  --color-primary-strong: #cc4c38; /* putih 4,51:1 */
+  --color-success-strong: #1d7a50; /* putih 5,31:1, di atas success-soft 4,66:1 */
+  --color-error-strong: #b42f2f; /* putih 6,20:1, di atas error-soft 5,26:1 */
+  --color-warning-strong: #8a5a12; /* di atas warning-soft 5,21:1 */
+  --color-success-dark: #145a3a; /* bayangan tombol success */
+  --color-error-dark: #8c2424; /* bayangan tombol danger */
+  --color-locked-dark: #bfb8ad; /* bayangan tombol nonaktif */
+  --color-primary-soft: #fde9e4;
+  --color-secondary-soft: #e8eef7;
+  --color-success-soft: #e3f4eb;
+  --color-error-soft: #fce8e6;
+  --color-warning-soft: #fcefd9;
+  --color-on-color: #ffffff;
+  --color-backdrop: rgb(31 36 48 / 45%);
+
+  /* Tipografi (PRD Bagian 5.2) */
+  --font-sans:
+    'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-jp: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  --text-body: 16px;
+  --text-small: 13px;
+  --text-title: 22px;
+  --text-card-title: 18px;
+  --jp-kana: 64px;
+  --jp-word: 32px;
+  --jp-sentence: 24px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --line-height: 1.5;
+
+  /* Jarak dasar 4 px (PRD Bagian 5.3) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Bentuk */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-choice: 12px;
+  --radius-pill: 999px;
+  --button-depth: 4px;
+  --tap-min: 44px;
+
+  /* Gerak: 150 sampai 250 ms */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Tata letak */
+  --layout-max-width: 480px;
+  --layout-wide-breakpoint: 768px;
+
+  /* Lapisan */
+  --z-header: 10;
+  --z-nav: 20;
+  --z-toast: 50;
+}

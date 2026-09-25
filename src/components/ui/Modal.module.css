@@ -1,0 +1,80 @@
+.modal {
+  /* reset.css menghapus margin bawaan, padahal margin: auto yang menaruh dialog di tengah */
+  margin: auto;
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 400px;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 16px 40px rgb(31 36 48 / 18%);
+  text-align: center;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: modal-in var(--duration-base) var(--ease-out);
+}
+
+.modal[data-closing] {
+  animation: modal-out var(--duration-fast) ease-in forwards;
+}
+
+.modal::backdrop {
+  background: var(--color-backdrop, rgb(31 36 48 / 45%));
+  animation: fade-in var(--duration-base, 200ms) ease-out;
+}
+
+.modal[data-closing]::backdrop {
+  animation: fade-out var(--duration-fast, 150ms) ease-in forwards;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.25;
+}
+
+.body {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
