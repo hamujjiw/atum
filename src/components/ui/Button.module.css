@@ -1,5 +1,6 @@
 .button {
-  --btn-bg: var(--color-primary-strong);
+  --btn-top: var(--color-primary-light);
+  --btn-bg: var(--color-primary);
   --btn-fg: var(--color-on-color);
   --btn-edge: var(--color-primary-dark);
   --btn-border: transparent;
@@ -9,66 +10,71 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 48px;
+  min-height: 54px;
   min-width: var(--tap-min);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-5);
   margin-bottom: var(--button-depth);
   border: 2px solid var(--btn-border);
   border-radius: var(--radius-button);
-  background: var(--btn-bg);
+  background: linear-gradient(var(--btn-top), var(--btn-bg) 60%);
   color: var(--btn-fg);
-  box-shadow: 0 var(--button-depth) 0 var(--btn-edge);
+  box-shadow:
+    0 var(--button-depth) 0 var(--btn-edge),
+    0 10px 16px -10px color-mix(in srgb, var(--btn-edge) 70%, transparent);
   font-size: var(--text-body);
-  font-weight: var(--weight-bold);
   line-height: 1.25;
   text-align: center;
   user-select: none;
   touch-action: manipulation;
   transition:
     transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-/* Tombol fisik: turun 2 px saat ditekan (PRD Bagian 5.3) */
 .button:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 calc(var(--button-depth) - 2px) 0 var(--btn-edge);
+  transform: translateY(var(--button-depth));
+  box-shadow: 0 0 0 var(--btn-edge);
 }
 
 @media (hover: hover) {
   .button:hover:not(:disabled) {
-    filter: brightness(0.96);
+    filter: brightness(1.04);
   }
 }
 
-.primary {
-  /* memakai nilai bawaan di .button */
-}
-
 .secondary {
-  --btn-bg: var(--color-surface);
-  --btn-fg: var(--color-secondary);
-  --btn-edge: var(--color-border);
-  --btn-border: var(--color-border);
+  --btn-top: var(--color-surface);
+  --btn-bg: var(--color-background);
+  --btn-fg: var(--color-primary-ink);
+  --btn-edge: var(--color-border-strong);
+  --btn-border: var(--color-border-strong);
 }
 
 .success {
-  --btn-bg: var(--color-success-strong);
+  --btn-top: var(--color-success-top);
+  --btn-bg: var(--color-success-fill);
   --btn-edge: var(--color-success-dark);
 }
 
 .danger {
+  --btn-top: var(--color-error-light);
   --btn-bg: var(--color-error-strong);
   --btn-edge: var(--color-error-dark);
 }
 
+.stage {
+  --btn-top: color-mix(in srgb, var(--tahap), var(--color-on-color) 10%);
+  --btn-bg: var(--tahap);
+  --btn-edge: var(--tahap-edge);
+}
+
 .ghost {
+  --btn-top: transparent;
   --btn-bg: transparent;
-  --btn-fg: var(--color-secondary);
+  --btn-fg: var(--color-primary-ink);
   --btn-edge: transparent;
 
-  min-height: var(--tap-min);
+  min-height: 48px;
   padding: var(--space-2) var(--space-4);
   margin-bottom: 0;
   box-shadow: none;
@@ -77,26 +83,32 @@
 .ghost:active:not(:disabled) {
   transform: none;
   box-shadow: none;
-  background: var(--color-secondary-soft);
+  background: var(--color-primary-faint);
 }
 
 @media (hover: hover) {
   .ghost:hover:not(:disabled) {
     filter: none;
-    background: var(--color-secondary-soft);
+    background: var(--color-primary-faint);
   }
 }
 
 .button:disabled:not([aria-busy]) {
+  --btn-top: var(--color-locked);
   --btn-bg: var(--color-locked);
   --btn-fg: var(--color-text-muted);
   --btn-edge: var(--color-locked-dark);
   --btn-border: transparent;
+
+  box-shadow: 0 var(--button-depth) 0 var(--btn-edge);
 }
 
 .ghost:disabled:not([aria-busy]) {
+  --btn-top: transparent;
   --btn-bg: transparent;
   --btn-edge: transparent;
+
+  box-shadow: none;
 }
 
 .block {
@@ -105,7 +117,6 @@
 }
 
 .hiddenLabel {
-  /* opacity, bukan visibility, supaya nama tombol tetap terbaca pembaca layar */
   opacity: 0;
 }
 

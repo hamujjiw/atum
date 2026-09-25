@@ -1,24 +1,83 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
+import { demoEnabled } from '@/demo/applyPreset'
+import { CatLab } from '@/screens/dev/CatLab'
+import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
+import { Home } from '@/screens/home/Home'
+import { Intro } from '@/screens/intro/Intro'
+import { KanaSession } from '@/screens/kana/KanaSession'
+import { KanaTable } from '@/screens/kana/KanaTable'
+import { LessonRoute } from '@/screens/lesson/LessonRoute'
+import { Loading } from '@/screens/lesson/NotReady'
+import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
+import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
+import { Login } from '@/screens/login/Login'
+import { Onboarding } from '@/screens/onboarding/Onboarding'
+import { Placement } from '@/screens/placement/Placement'
+import { Profile } from '@/screens/profile/Profile'
+import { Review } from '@/screens/review/Review'
+import { ReviewSession } from '@/screens/review/ReviewSession'
+import { Settings } from '@/screens/settings/Settings'
+import { Welcome } from '@/screens/welcome/Welcome'
 import { AppShell } from './AppShell'
+import { RequireGuestOrUser, RequireSignedOut, RequireUser, RootRedirect } from './guards'
+import { TabLayout } from './TabLayout'
 
 const routes: RouteObject[] = [
   {
     element: <AppShell />,
+    hydrateFallbackElement: <Loading />,
     children: [
-      // Sementara: beranda diarahkan ke galeri sampai S01 dan S04 dibuat (langkah 8 dan 9).
-      { index: true, element: <Navigate to="/_komponen" replace /> },
+      { index: true, element: <RootRedirect /> },
+      { element: <RequireSignedOut />, children: [{ path: 'mulai', element: <Welcome /> }] },
+      { path: 'masuk', element: <Login /> },
+      { path: 'tentang', element: <About /> },
+      { path: 'tentang/sumber', element: <AboutSources /> },
+      { path: 'tentang/privasi', element: <AboutPrivacy /> },
       {
-        // Galeri komponen untuk pengembangan. Nanti hanya tampil di mode demo (langkah 11).
-        path: '_komponen',
-        lazy: async () => ({
-          Component: (await import('@/screens/dev/ComponentGallery')).ComponentGallery,
-        }),
+        element: <RequireGuestOrUser />,
+        children: [
+          { path: 'kenalan', element: <Intro /> },
+          { path: 'onboarding', element: <Onboarding /> },
+        ],
       },
+      {
+        element: <RequireUser />,
+        children: [
+          {
+            element: <TabLayout />,
+            children: [
+              { path: 'belajar', element: <Home /> },
+              { path: 'ulangan', element: <Review /> },
+              { path: 'kana', element: <KanaTable /> },
+              { path: 'profil', element: <Profile /> },
+              { path: 'pengaturan', element: <Settings /> },
+            ],
+          },
+          { path: 'tes', element: <Placement /> },
+          { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
+          { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
+          { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
+          { path: 'ulangan/sesi', element: <ReviewSession /> },
+          { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
+          { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
+        ],
+      },
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: '_komponen',
+              lazy: async () => ({
+                Component: (await import('@/screens/dev/ComponentGallery')).ComponentGallery,
+              }),
+            },
+          ]
+        : []),
+      ...(demoEnabled ? [{ path: 'gerak-kucing', element: <CatLab /> }] : []),
+      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
 ]
 
-// Pratinjau artifact (npm run build:artifact) berjalan di bingkai tanpa alamat URL sendiri.
 const createRouter =
   import.meta.env.VITE_MEMORY_ROUTER === '1' ? createMemoryRouter : createBrowserRouter
 

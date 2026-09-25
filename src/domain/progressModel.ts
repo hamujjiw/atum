@@ -1,0 +1,32 @@
+export interface LessonProgress {
+  completedAt: number | null
+  bestAccuracy: number
+  timesCompleted: number
+  sessionsDone: number
+}
+
+export interface UnitProgress {
+  status: 'inProgress' | 'completed'
+  testScore?: number
+}
+
+export interface ProgressDoc {
+  lessons: Record<string, LessonProgress>
+  units: Record<string, UnitProgress>
+  placement: { result: string; takenAt: number } | null
+  guestLessonUsed: boolean
+}
+
+export const BADGE_IDS = [
+  'langkah-pertama',
+  'unit-pertama',
+  'anak-kucing',
+  'streak-7',
+  'penakluk-kana',
+  'siap-ke-jepang',
+] as const
+export type BadgeId = (typeof BADGE_IDS)[number]
+
+export function emptyProgress(): ProgressDoc {
+  return { lessons: {}, units: {}, placement: null, guestLessonUsed: false }
+}

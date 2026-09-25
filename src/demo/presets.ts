@@ -1,0 +1,279 @@
+import { allUnits } from '@/domain/courseView'
+import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
+import { kanaOrder } from '@/domain/kanaSession'
+import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
+import type { SrsItem } from '@/domain/srs'
+import { course, kanaTable } from '@/services/local/contentService'
+import { newUser } from '@/services/local/defaults'
+import { initialState } from '@/services/local/store'
+import type { MascotId } from '@/domain/mascot'
+import type { AppState, Provider, UserDoc } from '@/services/types'
+
+export const PRESETS = [
+  'baru',
+  'tamu',
+  'aktif',
+  'ulanganKosong',
+  'hampirTumbuh',
+  'siapUjian',
+  'ujiStatus',
+] as const
+export type Preset = (typeof PRESETS)[number]
+
+const DAY = 24 * HOUR
+const HIRAGANA = kanaOrder(kanaTable, 'hira').map((cell) => cell.id)
+const KATAKANA = kanaOrder(kanaTable, 'kata').map((cell) => cell.id)
+
+const unitItems = (unitId: string) =>
+  allUnits(course).find((unit) => unit.id === unitId)?.items ?? []
+const U1_ITEMS = unitItems('u1')
+const U2_ITEMS = unitItems('u2')
+const U3_ITEMS = unitItems('u3')
+const U3_START = U3_ITEMS.slice(0, 6)
+const ALL_UNIT_ITEMS = ['u1', 'u2', 'u3', 'u4', 'u5'].flatMap(unitItems)
+
+function srsItem(level: number, due: number, now: number): SrsItem {
+  return { lvl: level, due, ok: level + 2, ng: 1, last: now - DAY }
+}
+
+function learnItems(
+  items: Record<string, SrsItem>,
+  ids: string[],
+  now: number,
+  level: (index: number) => number,
+) {
+  ids.forEach((id, index) => {
+    items[id] = srsItem(level(index), now + (2 + (index % 9)) * DAY, now)
+  })
+}
+
+function doneLessons(unitIds: string[], now: number): Record<string, LessonProgress> {
+  const lessons: Record<string, LessonProgress> = {}
+  for (const unit of allUnits(course)) {
+    if (!unitIds.includes(unit.id)) continue
+    for (const lesson of unit.lessons) {
+      lessons[lesson.id] = {
+        completedAt: now - 5 * DAY,
+        bestAccuracy: 0.9,
+        timesCompleted: 1,
+        sessionsDone: lesson.sessions,
+      }
+    }
+  }
+  return lessons
+}
+
+function linkedUser(now: number, name: string, provider: Provider, xp: number): UserDoc {
+  const today = localDate(now)
+  const user: UserDoc = {
+    ...newUser(now - 24 * DAY),
+    displayName: name,
+    provider,
+    email: provider === 'email' ? `${name.toLowerCase()}@contoh.com` : null,
+    onboarding: {
+      reason: 'kerja',
+      dailyGoal: 2,
+      kana: 'none',
+      startUnit: 'u1',
+      completedAt: now - 24 * DAY,
+    },
+  }
+  const xpByDay = [35, 20, 45, 30, 0, 40, 15]
+  user.history = Object.fromEntries(
+    lastDays(today, 7).map((day, index) => [
+      day,
+      { xp: xpByDay[index] ?? 0, lessons: index === 6 ? 1 : xpByDay[index] ? 2 : 0, reviews: 10 },
+    ]),
+  )
+  user.stats = {
+    ...user.stats,
+    xpTotal: xp,
+    lessonsCompleted: Math.round(xp / 55),
+    streakCurrent: 6,
+    streakLongest: 9,
+    lastGoalDate: addDays(today, -1),
+  }
+  return user
+}
+
+function activeLearner(
+  now: number,
+  dueNow: boolean,
+  name = 'Qiyala',
+  provider: Provider = 'google',
+): AppState {
+  const user = linkedUser(now, name, provider, 1240)
+  user.badges = {
+    'langkah-pertama': now - 24 * DAY,
+    'unit-pertama': now - 20 * DAY,
+    'anak-kucing': now - 6 * DAY,
+  }
+
+  const units: ProgressDoc['units'] = {
+    u1: { status: 'completed', testScore: 0.92 },
+    u2: { status: 'completed', testScore: 0.85 },
+    u3: { status: 'inProgress' },
+  }
+  const lessons = doneLessons(['u1', 'u2'], now)
+  lessons['u3-l1'] = {
+    completedAt: now - DAY,
+    bestAccuracy: 0.85,
+    timesCompleted: 1,
+    sessionsDone: 3,
+  }
+  lessons['u3-l2'] = { completedAt: null, bestAccuracy: 0.8, timesCompleted: 0, sessionsDone: 1 }
+
+  const items: Record<string, SrsItem> = {}
+  learnItems(items, HIRAGANA, now, (index) =>
+    index < 15 ? 6 : index < 46 ? 4 : index < 71 ? 3 : 2,
+  )
+  learnItems(items, KATAKANA.slice(0, 30), now, (index) => (index < 10 ? 3 : 2))
+  learnItems(items, U1_ITEMS, now, () => 4)
+  learnItems(items, U2_ITEMS, now, (index) => (index % 2 ? 3 : 2))
+  learnItems(items, U3_START, now, () => 1)
+
+  if (dueNow) {
+    const due = [
+      'vocab:hon',
+      'vocab:pen',
+      'vocab:kasa',
+      'vocab:mizu',
+      'vocab:ocha',
+      'vocab:gohan',
+      'vocab:oishii',
+      'vocab:atsui',
+      'pattern:wa-desu',
+      'kana:hira:nu',
+      'kana:hira:me',
+      'kana:kata:shi',
+    ]
+    due.forEach((id, index) => {
+      const item = items[id]
+      if (item) items[id] = { ...item, due: now - (index + 1) * HOUR }
+    })
+  }
+
+  return {
+    auth: { status: 'linked', provider },
+    user,
+    progress: { lessons, units, placement: null, guestLessonUsed: false },
+    srs: { items },
+    demo: { homeStatus: 'normal' },
+  }
+}
+
+function guestAfterFirstSession(now: number): AppState {
+  const today = localDate(now)
+  const user: UserDoc = {
+    ...newUser(now - HOUR),
+    onboarding: {
+      reason: 'budaya',
+      dailyGoal: 2,
+      kana: 'none',
+      startUnit: 'u1',
+      completedAt: now - HOUR,
+    },
+    history: { [today]: { xp: 15, lessons: 1, reviews: 0 } },
+    badges: { 'langkah-pertama': now - 10 * 60 * 1000 },
+  }
+  user.stats = { ...user.stats, xpTotal: 15, lessonsCompleted: 1 }
+  const items: Record<string, SrsItem> = {}
+  for (const id of U1_ITEMS.slice(0, 2)) {
+    items[id] = { lvl: 1, due: now + 3 * HOUR, ok: 0, ng: 0, last: now - HOUR }
+  }
+  return {
+    auth: { status: 'guest', provider: null },
+    user,
+    progress: {
+      lessons: {
+        'u1-l1': { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 },
+      },
+      units: { u1: { status: 'inProgress' } },
+      placement: null,
+      guestLessonUsed: true,
+    },
+    srs: { items },
+    demo: { homeStatus: 'normal' },
+  }
+}
+
+function almostGrowing(now: number): AppState {
+  const user = linkedUser(now, 'Qiyala', 'google', 992)
+  user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
+  user.badges = { 'langkah-pertama': now - 20 * DAY }
+  const lessons: Record<string, LessonProgress> = {}
+  for (const id of ['u1-l1', 'u1-l2', 'u1-l3']) {
+    lessons[id] = { completedAt: now - DAY, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
+  }
+  lessons['u1-l4'] = { completedAt: null, bestAccuracy: 0.9, timesCompleted: 0, sessionsDone: 2 }
+  const items: Record<string, SrsItem> = {}
+  learnItems(items, U1_ITEMS, now, () => 2)
+  learnItems(items, HIRAGANA.slice(0, 10), now, () => 2)
+  return {
+    auth: { status: 'linked', provider: 'google' },
+    user,
+    progress: {
+      lessons,
+      units: { u1: { status: 'inProgress' } },
+      placement: null,
+      guestLessonUsed: false,
+    },
+    srs: { items },
+    demo: { homeStatus: 'normal' },
+  }
+}
+
+function readyForExam(now: number): AppState {
+  const user = linkedUser(now, 'Qiyala', 'google', 2380)
+  user.badges = {
+    'langkah-pertama': now - 24 * DAY,
+    'unit-pertama': now - 20 * DAY,
+    'anak-kucing': now - 12 * DAY,
+    'penakluk-kana': now - 2 * DAY,
+  }
+  const unitIds = ['u1', 'u2', 'u3', 'u4', 'u5']
+  const units: ProgressDoc['units'] = Object.fromEntries(
+    unitIds.map((id) => [id, { status: 'completed' as const, testScore: 0.9 }]),
+  )
+  const items: Record<string, SrsItem> = {}
+  learnItems(items, [...HIRAGANA, ...KATAKANA], now, (index) => (index % 3) + 3)
+  learnItems(items, ALL_UNIT_ITEMS, now, (index) => (index % 3) + 2)
+  return {
+    auth: { status: 'linked', provider: 'google' },
+    user,
+    progress: {
+      lessons: doneLessons(unitIds, now),
+      units,
+      placement: null,
+      guestLessonUsed: false,
+    },
+    srs: { items },
+    demo: { homeStatus: 'normal' },
+  }
+}
+
+const withMascot = (state: AppState, mascot: MascotId): AppState =>
+  state.user ? { ...state, user: { ...state.user, mascot } } : state
+
+export function presetState(preset: Preset, now = Date.now()): AppState {
+  switch (preset) {
+    case 'baru':
+      return initialState()
+    case 'tamu':
+      return guestAfterFirstSession(now)
+    case 'aktif':
+      return activeLearner(now, true)
+    case 'ulanganKosong':
+      return activeLearner(now, false)
+    case 'hampirTumbuh':
+      return withMascot(almostGrowing(now), 'miko')
+    case 'siapUjian':
+      return withMascot(readyForExam(now), 'pungkuk')
+    case 'ujiStatus':
+      return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
+  }
+}
+
+export function existingAccount(provider: Provider, name: string): AppState {
+  return activeLearner(Date.now(), true, name, provider)
+}

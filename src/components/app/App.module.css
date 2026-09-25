@@ -1,0 +1,264 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 64px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.statGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.statIcon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.bolt {
+  fill: var(--color-done);
+  stroke: var(--color-done-edge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.statCat {
+  gap: 4px;
+  color: var(--color-text-2);
+}
+
+.statStreak {
+  color: var(--color-streak-text);
+}
+
+.statOff {
+  color: var(--color-locked-ink);
+}
+
+.statXp {
+  color: var(--color-primary-ink);
+}
+
+.tabbar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-nav);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 0 4px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+}
+
+.tabActive {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-faint);
+  color: var(--color-primary-ink);
+}
+
+.tabIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.toriiTop {
+  fill: var(--err);
+}
+
+.toriiLeg {
+  fill: var(--color-streak-text);
+}
+
+.cardBack {
+  fill: var(--color-primary-border);
+}
+
+.cardFront {
+  fill: var(--ai-500);
+}
+
+.cardCheck {
+  fill: none;
+  stroke: var(--color-on-color);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kanaIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 1px;
+  border-radius: 9px;
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.toastRegion {
+  position: fixed;
+  right: 0;
+  bottom: 96px;
+  left: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 440px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-on-color);
+  font-size: var(--text-small);
+  box-shadow: var(--shadow-float);
+  animation: toast-in var(--duration-base) var(--ease-out);
+}
+
+.seg {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-background-2);
+}
+
+.seg > button {
+  min-height: 42px;
+  border-radius: 11px;
+  color: var(--color-text-2);
+  font-size: 15px;
+}
+
+.seg > .segOn {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 2px 0 var(--color-border-strong);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 54px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-locked-dark);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.switch::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: left var(--duration-fast) var(--ease-out);
+  content: '';
+}
+
+.switch[aria-checked='true'] {
+  background: var(--color-primary);
+}
+
+.switch[aria-checked='true']::after {
+  left: 26px;
+}
+
+.switch:disabled {
+  opacity: 0.5;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tabbar,
+  .topbar {
+    display: none;
+  }
+}
+
+.iconWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-error-strong);
+  color: var(--color-on-color);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  line-height: 1;
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-error-strong);
+}

@@ -7,16 +7,13 @@ import styles from './BottomSheet.module.css'
 
 interface BottomSheetProps {
   open: boolean
-  /** Dipanggil saat pengguna menutup lembar (tombol X, Esc, atau ketuk latar). */
   onClose?: () => void
   title?: ReactNode
   children: ReactNode
-  /** Area tombol yang tetap terlihat di bagian bawah lembar. */
   footer?: ReactNode
   className?: string
 }
 
-/** Lembar yang naik dari bawah, misalnya untuk S05 Detail Unit (PRD Bagian 8). */
 export function BottomSheet({
   open,
   onClose,

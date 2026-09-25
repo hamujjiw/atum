@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useNavigate } from 'react-router'
+import { Cat, Icon, IconButton, Jp } from '@/components/ui'
+import type { CatMood, CatStage } from '@/domain/catGrowth'
+import { dayPart } from '@/domain/dates'
+import type { SrsItem } from '@/domain/srs'
+import { useMascot } from '@/hooks/useMascot'
+import { cx } from '@/lib/cx'
+import { audioService } from '@/services'
+import { itemsById } from '@/services/local/contentService'
+import { t, type BubbleLine } from '@/strings/id'
+import styles from './Profile.module.css'
+
+const FLOATERS = 6
+const DEFAULT_FLOATERS = ['ね', 'こ', 'に', 'ゃ', 'あ', 'ん']
+const LOVE_TAPS = 5
+const COMBO_MS = 1500
+const REACTION_MS = 1600
+const LOVE_MS = 2600
+const CYCLE_MS = 5000
+
+interface Heart {
+  id: number
+  x: number
+}
+
+/** Kata dan huruf yang sudah dipelajari, melayang pelan di latar. */
+function floatersOf(srs: Record<string, SrsItem>): string[] {
+  const learned = Object.keys(srs)
+    .map((id) => itemsById[id])
+    .filter((item) => item && (item.type === 'kana' || item.type === 'vocab'))
+    .map((item) => item?.jp ?? '')
+    .filter((jp) => jp.length > 0 && jp.length <= 3)
+  const picked = learned.slice(-FLOATERS)
+  return [...picked, ...DEFAULT_FLOATERS].slice(0, FLOATERS)
+}
+
+interface ProfileHeroProps {
+  stage: CatStage
+  catLabel: string
+  name: string | null
+  now: number
+  goalDone: boolean
+  srs: Record<string, SrsItem>
+}
+
+export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
+  const reactions = t.profile.reactions[useMascot()]
+  const navigate = useNavigate()
+  const [taps, setTaps] = useState(0)
+  const [reaction, setReaction] = useState<{ line: BubbleLine; mood: CatMood } | null>(null)
+  const [hearts, setHearts] = useState<Heart[]>([])
+  const [cycle, setCycle] = useState(0)
+  const combo = useRef({ count: 0, last: 0 })
+  const reset = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(reset.current), [])
+
+  useEffect(() => {
+    if (reaction) return
+    const timer = window.setInterval(() => setCycle((value) => value + 1), CYCLE_MS)
+    return () => window.clearInterval(timer)
+  }, [reaction])
+
+  const part = dayPart(now)
+  const asleep = part === 'night'
+  const greeting = t.profile.greetings[part]
+  const idleLine: BubbleLine =
+    goalDone && !asleep
+      ? t.profile.goalDone
+      : { ...greeting, id: t.profile.greetName(greeting.id, name) }
+  const line = reaction?.line ?? (cycle % 2 === 1 && !asleep ? t.profile.petHint : idleLine)
+  const mood: CatMood = reaction?.mood ?? (asleep ? 'sleep' : 'idle')
+  const floaters = floatersOf(srs)
+
+  const pet = () => {
+    const time = Date.now()
+    const count = time - combo.current.last < COMBO_MS ? combo.current.count + 1 : 1
+    const love = count >= LOVE_TAPS
+    combo.current = { count: love ? 0 : count, last: time }
+    audioService.cue(love ? 'celebrate' : 'tap')
+    setTaps(taps + 1)
+    setReaction(
+      love
+        ? { line: t.profile.love, mood: 'cheer' }
+        : {
+            line: reactions[taps % reactions.length] ?? t.profile.love,
+            mood: 'happy',
+          },
+    )
+    const burst = love ? [-64, -32, 0, 32, 64] : [Math.round(Math.random() * 48 - 24)]
+    setHearts((list) => [
+      ...list.slice(-6),
+      ...burst.map((x, index) => ({ id: taps * 10 + index, x })),
+    ])
+    window.clearTimeout(reset.current)
+    reset.current = window.setTimeout(
+      () => {
+        setReaction(null)
+        setHearts([])
+      },
+      love ? LOVE_MS : REACTION_MS,
+    )
+  }
+
+  return (
+    <div className={cx(styles.band, 'mizutama')}>
+      <span className={styles.floaters} aria-hidden="true">
+        {floaters.map((jp, index) => (
+          <span key={index} lang="ja" style={{ '--i': index } as CSSProperties}>
+            {jp}
+          </span>
+        ))}
+      </span>
+      <IconButton
+        icon="settings"
+        label={t.profile.settings}
+        className={styles.settings}
+        onClick={() => navigate('/pengaturan')}
+      />
+      <p className={styles.bubbleSlot}>
+        <span key={line.jp + line.id} className={styles.bubble}>
+          <span className={styles.bubbleTop}>
+            <Jp className={styles.bubbleJp}>{line.jp}</Jp>
+            <span className={styles.bubbleRomaji}>{line.romaji}</span>
+          </span>
+          <span className={styles.bubbleId}>{line.id}</span>
+        </span>
+      </p>
+      <span className="sr-only" aria-live="polite">
+        {reaction?.line.id}
+      </span>
+      <button
+        type="button"
+        className={styles.petCat}
+        aria-label={t.profile.pet(catLabel)}
+        onClick={pet}
+      >
+        <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
+          <Cat stage={stage} mood={mood} size={144} label="" />
+        </span>
+        {hearts.map((heart) => (
+          <span
+            key={heart.id}
+            className={styles.heart}
+            style={{ '--x': `${heart.x}px` } as CSSProperties}
+            aria-hidden="true"
+          >
+            <Icon name="heart" size={22} />
+          </span>
+        ))}
+      </button>
+    </div>
+  )
+}

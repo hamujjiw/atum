@@ -1,0 +1,64 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plot {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  align-items: end;
+  padding-top: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+}
+
+.value {
+  flex-shrink: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  line-height: 1;
+}
+
+.bar {
+  flex-shrink: 0;
+  width: min(24px, 100%);
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-primary-light);
+  transition: height var(--duration-base) var(--ease-out);
+}
+
+.zero {
+  height: 2px;
+  min-height: 0;
+  background: var(--color-locked);
+}
+
+.col:hover .bar:not(.zero) {
+  background: var(--color-primary);
+}
+
+.labels {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+  text-align: center;
+}
+
+.emphasis {
+  color: var(--color-primary-ink);
+}

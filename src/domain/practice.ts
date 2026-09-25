@@ -1,0 +1,119 @@
+import type { Item, MatchQuestion, Question } from './content'
+import { buildReviewQuestions, distractors } from './reviewQuestions'
+import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
+import { chunk, sample, shuffle } from './shuffle'
+
+export const PRACTICE_KINDS = ['due', 'weak', 'listen', 'bare', 'pairs'] as const
+export type PracticeKind = (typeof PRACTICE_KINDS)[number]
+
+const PRACTICE_SIZE = 10
+const PAIRS_PER_ROUND = 5
+const PAIR_ROUNDS = 3
+export const MIN_WORDS = 4
+
+export function isPracticeKind(value: string | null): value is PracticeKind {
+  return PRACTICE_KINDS.includes(value as PracticeKind)
+}
+
+function learnedWords(srs: Record<string, SrsItem>, dictionary: Record<string, Item>): Item[] {
+  return Object.keys(srs).flatMap((id) => {
+    const item = dictionary[id]
+    return item?.type === 'vocab' && item.meaning ? [item] : []
+  })
+}
+
+export function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
+  return Object.entries(srs)
+    .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - b.ok - (a.ng - a.ok) || a.last - b.last)
+    .slice(0, limit)
+    .map(([id]) => id)
+}
+
+/** Berapa item yang bisa dipakai tiap jenis latihan; 0 berarti latihan belum terbuka. */
+export function practiceSize(
+  kind: PracticeKind,
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  now: number,
+): number {
+  const words = learnedWords(srs, dictionary).length
+  switch (kind) {
+    case 'due':
+      return Math.min(dueItemIds(srs, now).length, REVIEW_SESSION_SIZE)
+    case 'weak':
+      return Math.min(Object.keys(srs).length, PRACTICE_SIZE)
+    case 'listen':
+    case 'bare':
+      return words >= MIN_WORDS ? Math.min(words, PRACTICE_SIZE) : 0
+    case 'pairs':
+      return words >= PAIRS_PER_ROUND ? PAIR_ROUNDS * PAIRS_PER_ROUND : 0
+  }
+}
+
+export function buildPractice(
+  kind: PracticeKind,
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  now: number,
+): Question[] {
+  const all = Object.values(dictionary)
+  const learned = new Set(Object.keys(srs))
+  const words = learnedWords(srs, dictionary)
+
+  if (kind === 'due') {
+    return buildReviewQuestions(dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE), srs, dictionary)
+  }
+  if (kind === 'weak') return buildReviewQuestions(weakestIds(srs), srs, dictionary)
+
+  if (kind === 'pairs') {
+    return chunk(sample(words, PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
+      .filter((round) => round.length >= 3)
+      .map((round, index): MatchQuestion => ({
+        id: `p-${index}`,
+        type: 'L05',
+        pairs: round.map((item) => [item.jp, item.meaning ?? '']),
+        items: round.map((item) => item.id),
+      }))
+  }
+
+  const picks = sample(words, PRACTICE_SIZE)
+  return picks.map((item, index): Question => {
+    const id = `${kind}-${item.id}`
+    const jpChoices = () =>
+      shuffle([item.jp, ...distractors(all, item, learned, (other) => other.jp)])
+    if (kind === 'listen') {
+      return {
+        id,
+        type: 'L02',
+        audioText: item.audioText,
+        choices: jpChoices(),
+        answer: item.jp,
+        items: [item.id],
+      }
+    }
+    if (index % 2 === 0) {
+      return {
+        id,
+        type: 'L04',
+        prompt: { id: item.meaning ?? '' },
+        choices: jpChoices(),
+        answer: item.jp,
+        items: [item.id],
+        bare: true,
+      }
+    }
+    const meaning = item.meaning ?? ''
+    return {
+      id,
+      type: 'L03',
+      prompt: { jp: item.jp },
+      choices: shuffle([
+        meaning,
+        ...distractors(all, item, learned, (other) => other.meaning ?? ''),
+      ]),
+      answer: meaning,
+      items: [item.id],
+      bare: true,
+    }
+  })
+}

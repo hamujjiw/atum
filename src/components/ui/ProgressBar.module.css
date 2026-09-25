@@ -4,7 +4,7 @@
   height: 16px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: var(--color-border);
+  background: var(--color-locked);
 }
 
 .fill {
@@ -15,26 +15,14 @@
   transition: width var(--duration-slow) var(--ease-out);
 }
 
-/* Kilap tipis di atas isian */
-.fill::after {
-  position: absolute;
-  top: 4px;
-  right: 8px;
-  left: 8px;
-  height: 3px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 35%);
-  content: '';
-}
-
 .empty {
   min-width: 0;
 }
 
 .success {
-  background: var(--color-success);
+  background: linear-gradient(var(--color-success-light), var(--color-success));
 }
 
 .primary {
-  background: var(--color-primary);
+  background: linear-gradient(var(--color-primary-light), var(--color-primary));
 }

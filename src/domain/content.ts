@@ -1,0 +1,216 @@
+import type { FocusMeta } from './focus'
+
+export type ItemType = 'kana' | 'vocab' | 'pattern'
+
+export interface Item {
+  id: string
+  type: ItemType
+  jp: string
+  kana?: string
+  romaji?: string
+  meaning?: string
+  audioText: string
+  mnemonic?: string
+  emoji?: string
+}
+
+export type RomajiMode = 'always' | 'tap' | 'never'
+
+interface QuestionBase {
+  id: string
+  items: string[]
+  explanation?: string
+  instruction?: string
+  bare?: boolean
+}
+
+export interface ChoiceQuestionL01 extends QuestionBase {
+  type: 'L01'
+  prompt: { jp: string }
+  choices: string[]
+  answer: string
+}
+
+export interface ChoiceQuestionL02 extends QuestionBase {
+  type: 'L02'
+  audioText: string
+  choices: string[]
+  answer: string
+}
+
+export interface ChoiceQuestionL03 extends QuestionBase {
+  type: 'L03'
+  prompt: { jp: string; audioText?: string }
+  choices: string[]
+  answer: string
+}
+
+export interface ChoiceQuestionL04 extends QuestionBase {
+  type: 'L04'
+  prompt: { id: string; jp?: string }
+  layout?: 'picture'
+  choices: string[]
+  answer: string
+}
+
+export interface MatchQuestion extends QuestionBase {
+  type: 'L05'
+  pairs: [string, string][]
+}
+
+export interface ChoiceQuestionL09 extends QuestionBase {
+  type: 'L09'
+  prompt: { before: string; after: string }
+  choices: string[]
+  answer: string
+}
+
+export interface OrderQuestion extends QuestionBase {
+  type: 'L06'
+  prompt: { id: string } | { jp: string; audioText?: string }
+  tokens: string[]
+  distractors?: string[]
+  alternatives?: string[][]
+  kana?: boolean
+}
+
+export interface TypeQuestion extends QuestionBase {
+  type: 'L07'
+  prompt: { id: string; hint?: string }
+  audioText?: string
+  accept: string[]
+  scriptInsensitive?: boolean
+  script?: 'hira' | 'kata'
+}
+
+export type ChoiceQuestion =
+  ChoiceQuestionL01 | ChoiceQuestionL02 | ChoiceQuestionL03 | ChoiceQuestionL04 | ChoiceQuestionL09
+
+export interface TraceQuestion extends QuestionBase {
+  type: 'L08'
+  kana: string
+  guided: boolean
+}
+
+export interface StrokeData {
+  viewBox: string
+  strokes: Record<string, string[]>
+}
+
+export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypeQuestion | TraceQuestion
+export type QuestionType = Question['type']
+
+export type Card =
+  | { kind: 'text'; title: string; body: string }
+  | { kind: 'kana'; itemId: string; example: { jp: string; meaning: string } }
+  | {
+      kind: 'pattern'
+      title: string
+      body: string
+      examples: { jp: string; meaning: string; audioText: string }[]
+    }
+
+export interface Session {
+  cards?: Card[]
+  questions: Question[]
+}
+
+export interface LessonContent {
+  id: string
+  sessions: Session[]
+}
+
+export interface UnitTestContent {
+  id: string
+  passScore: number
+  questions: Question[]
+}
+
+export interface UnitContent {
+  id: string
+  lessons: LessonContent[]
+  test?: UnitTestContent
+}
+
+export type LessonKind = 'huruf' | 'kata' | 'pola' | 'dengar' | 'cerita' | 'campur'
+
+export interface LessonMeta {
+  id: string
+  title: string
+  kind: LessonKind
+  glyph?: string
+  sessions: number
+  playableSessions: number
+}
+
+export interface UnitMeta {
+  id: string
+  stage: number
+  order: number
+  code: string
+  title: string
+  goal: string
+  romajiMode: RomajiMode
+  items: string[]
+  lessons: LessonMeta[]
+  test: { id: string; title: string; playable: boolean }
+}
+
+export interface StageMeta {
+  id: number
+  title: string
+  available: boolean
+  units: UnitMeta[]
+  summary?: string
+  unitCount?: number
+  exam?: { id: string; title: string; badge: string }
+}
+
+export interface Course {
+  contentVersion: number
+  stages: StageMeta[]
+  focus?: FocusMeta[]
+}
+
+export interface KanaCell {
+  id: string
+  kana: string
+  romaji: string
+}
+
+export type KanaSection = 'gojuon' | 'dakuten' | 'yoon'
+export type KanaScript = 'hira' | 'kata'
+export type KanaTable = Record<KanaScript, Record<KanaSection, (KanaCell | null)[][]>>
+
+export interface PlacementGroup {
+  unit: string
+  questions: Question[]
+}
+
+export interface PlacementContent {
+  readingWords: Record<KanaScript, string[]>
+  kosakata: PlacementGroup[]
+}
+
+export interface ExamContent {
+  id: string
+  passScore: number
+  questions: Question[]
+}
+
+export function isChoiceQuestion(question: Question): question is ChoiceQuestion {
+  return (
+    question.type === 'L01' ||
+    question.type === 'L02' ||
+    question.type === 'L03' ||
+    question.type === 'L04' ||
+    question.type === 'L09'
+  )
+}
+
+/** L06 dengan kalimat Jepang di atas dan bank kata bahasa Indonesia. */
+export function isTranslateOrder(
+  question: OrderQuestion,
+): question is OrderQuestion & { prompt: { jp: string; audioText?: string } } {
+  return 'jp' in question.prompt
+}

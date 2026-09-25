@@ -1,0 +1,312 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 48px 1fr 72px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-locked);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.dots .dotOn {
+  width: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.skip {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.skipSpace {
+  width: 72px;
+}
+
+.slide,
+.adopt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--space-5);
+}
+
+.slide {
+  justify-content: center;
+  gap: var(--space-6);
+  animation: slide-in var(--duration-slow) var(--ease-out);
+}
+
+.adopt {
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 260px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 340px;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  outline: none;
+}
+
+.body {
+  color: var(--color-text-2);
+  line-height: 1.5;
+}
+
+.trio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tiles {
+  display: flex;
+  gap: 8px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 58px;
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  font-size: 26px;
+}
+
+.word {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 20px;
+  border: 2px solid var(--color-primary-border);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-faint);
+}
+
+.drop {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.wordJp {
+  font-size: 30px;
+}
+
+.wordMeaning {
+  color: var(--color-primary-ink);
+}
+
+.trail {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+}
+
+.step {
+  color: var(--color-locked);
+  transform: translateX(var(--x));
+  animation: step-on 400ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+.goal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-done);
+  box-shadow: 0 4px 0 var(--color-done-edge);
+  color: var(--color-done-ink);
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-heavy);
+}
+
+.growth {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Kotak kucing kecil punya ruang kosong di sisinya, jadi dirapatkan. */
+.growth > * + * {
+  margin-left: -26px;
+}
+
+.note {
+  max-width: 420px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.cardOn {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-faint);
+  box-shadow: 0 4px 0 var(--color-primary-light);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-heavy);
+}
+
+.trait {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+}
+
+.cardBody {
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight);
+  line-height: 1.45;
+}
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.pop {
+  animation: pop 320ms var(--ease-spring) var(--delay, 0ms) both;
+}
+
+.flip {
+  animation: flip 360ms var(--ease-spring) var(--delay, 0ms) both;
+}
+
+.rise {
+  animation: rise 320ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(12px);
+  }
+}
+
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) translateY(10px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes step-on {
+  from {
+    opacity: 0;
+    transform: translateX(var(--x)) scale(0.4);
+  }
+
+  to {
+    color: var(--color-done);
+    transform: translateX(var(--x)) scale(1);
+  }
+}

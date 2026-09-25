@@ -1,0 +1,272 @@
+import { expect, test, type Page } from '@playwright/test'
+import kana from '../../content/kana.json' with { type: 'json' }
+import placement from '../../content/placement.json' with { type: 'json' }
+import { kanaToRomaji } from '../../src/domain/romaji.ts'
+import {
+  applyPreset,
+  DONT_KNOW,
+  expectNoHorizontalScroll,
+  freshStart,
+  playUntil,
+  type Answerer,
+} from './helpers.ts'
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' })
+
+/** Tab di bar bawah. Nama tab bisa diikuti keterangan lencana, misalnya jumlah ulangan. */
+const tab = (page: Page, name: string) =>
+  page.getByRole('navigation').getByRole('link', { name: new RegExp(`^${name}`) })
+
+async function onboard(page: Page, kana: RegExp) {
+  await freshStart(page)
+  await button(page, 'Mulai belajar').click()
+  await button(page, 'Lewati').click()
+  await page.getByRole('radio', { name: /Atum/ }).click()
+  await button(page, 'Adopsi Atum').click()
+  await page.getByRole('radio', { name: /Budaya/ }).click()
+  await button(page, 'Lanjut').click()
+  await page.getByRole('radio', { name: /Normal/ }).click()
+  await button(page, 'Lanjut').click()
+  await page.getByRole('radio', { name: kana }).click()
+  await button(page, 'Lanjut').click()
+}
+
+const romajiOfKana = new Map(
+  Object.values(kana)
+    .flatMap((sections) => Object.values(sections))
+    .flat(2)
+    .flatMap((cell) => (cell ? [[cell.kana, cell.romaji] as const] : [])),
+)
+
+const vocab = placement.kosakata.flatMap((group) =>
+  group.questions.map((question) => ({ ...question, unit: group.unit })),
+)
+
+/** Mencatat teks yang diucapkan supaya soal dengar bisa dijawab. */
+async function recordSpeech(page: Page) {
+  await page.addInitScript(() => {
+    const record = (text: string) => ((window as unknown as { spoken: string }).spoken = text)
+    const synth = window.speechSynthesis as SpeechSynthesis | undefined
+    if (synth) synth.speak = (utterance: SpeechSynthesisUtterance) => record(utterance.text)
+    // Tanpa Web Audio, klip rekaman tidak dipakai dan semua suara lewat speechSynthesis yang dicatat di atas.
+    delete (window as { AudioContext?: unknown }).AudioContext
+  })
+}
+
+/** Menjawab benar semua soal, kecuali soal kosakata dari unit di `failFrom` ke atas. */
+function placementAnswers(failFrom?: string): Answerer {
+  return async (page: Page) => {
+    const card = (await page.locator('[class*="kanaCard"]').allInnerTexts())[0]?.trim()
+    if (card) return romajiOfKana.get(card) ?? kanaToRomaji(card)
+    const text = await page.locator('main, [class*="screen"]').first().innerText()
+    const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)
+    const listening = await page.getByRole('button', { name: 'Putar suara' }).count()
+    const match = vocab.find((question) => {
+      const prompt = question.prompt as
+        { jp?: string; id?: string; before?: string; after?: string } | undefined
+      if (!prompt) return listening > 0 && 'audioText' in question && question.audioText === spoken
+      if (prompt.before !== undefined)
+        return text.includes(`${prompt.before}`) && text.includes(prompt.after ?? '')
+      return (prompt.jp && text.includes(prompt.jp)) || (prompt.id && text.includes(prompt.id))
+    })
+    if (match && failFrom && match.unit >= failFrom) return DONT_KNOW
+    if (match) return match.answer
+    return listening > 0 ? (spoken ?? null) : null
+  }
+}
+
+test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
+  await onboard(page, /Belum sama sekali/)
+  await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
+  await expect(page.getByText('Kata baru')).toBeVisible()
+  await playUntil(page, /Sekarang tanpa bantuan/)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Tanpa bantuan')).toBeVisible()
+  await expect(page.locator('rt')).toHaveCount(0)
+  await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
+  await button(page, 'Nanti saja').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('button', { name: /^Pelajaran 1, Minuman/ })).toBeVisible()
+})
+
+test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 5', async ({ page }) => {
+  await recordSpeech(page)
+  await onboard(page, /Sudah bisa hiragana Tes/)
+  await expect(page).toHaveURL(/\/tes/)
+  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
+  await expect(page.getByText(/Hiragana: lulus 4 dari 4 tingkat/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit 5/ })).toBeVisible()
+  await button(page, 'Mulai').click()
+  await expect(page).toHaveURL(/\/pelajaran\/u5-l1/)
+})
+
+test('tes penempatan: naik per unit dan berhenti di unit yang belum dikuasai', async ({ page }) => {
+  await recordSpeech(page)
+  await onboard(page, /Sudah bisa hiragana Tes/)
+  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers('u3'))
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers('u3'))
+  await expect(page.getByRole('heading', { name: /Unit 3/ })).toBeVisible()
+  await expect(page.getByText(/Unit 2 Enak!: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Unit 3 Benda di Sekitar: 0 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Unit 4/)).toHaveCount(0)
+})
+
+test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
+  await onboard(page, /Sudah bisa hiragana Tes/)
+  for (let i = 0; i < 4; i += 1) await button(page, 'Saya tidak tahu').click()
+  await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
+  await expect(page.getByText(/Hiragana: lulus 0 dari 4 tingkat/)).toBeVisible()
+})
+
+test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
+  await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await tab(page, 'Kana').click()
+  await expect(page.getByRole('heading', { name: 'Ayo belajar hiragana!' })).toBeVisible()
+  await button(page, /^Pelajari huruf/).click()
+  await expect(page.getByText('Huruf baru').first()).toBeVisible()
+  await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText(/2 dari 104 huruf dipelajari/)).toBeVisible()
+})
+
+test('ujian tahap 1 bisa dimainkan setelah semua unit lulus', async ({ page }) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await page.getByRole('button', { name: /Ujian Tahap 1/ }).click()
+  await expect(page).toHaveURL(/\/ujian-tahap\/1/)
+  await playUntil(page, /Tahap 1 selesai|Belum lulus/)
+})
+
+test('keluar akun dari profil', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  await button(page, 'Keluar').click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Keluar' }).click()
+  await expect(page).toHaveURL(/\/mulai/)
+})
+
+test('profil: kucing bisa dielus', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  const cat = page.getByRole('button', { name: /Ketuk untuk mengelus/ })
+  await cat.click()
+  await expect(page.getByText('Ayo semangat!').first()).toBeVisible()
+  for (let tap = 0; tap < 4; tap += 1) await cat.click()
+  await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
+})
+
+test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
+  await freshStart(page)
+  await button(page, 'Mulai belajar').click()
+  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
+  for (let slide = 0; slide < 4; slide += 1) await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Pilih teman belajarmu' })).toBeVisible()
+  await expect(button(page, 'Pilih teman belajarmu')).toBeDisabled()
+  await page.getByRole('radio', { name: /Pungkuk/ }).click()
+  await button(page, 'Adopsi Pungkuk').click()
+  await expect(page).toHaveURL(/\/onboarding/)
+  const saved = await page.evaluate(() => JSON.stringify(localStorage))
+  expect(saved).toContain('pungkuk')
+})
+
+test('tentang, sumber, dan privasi punya halaman sendiri', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.goto('/pengaturan')
+  const pages = [
+    ['Tentang atum', 'Cara belajarnya'],
+    ['Sumber materi dan lisensi', 'KanjiVG'],
+    ['Privasi dan data', 'Hak kamu'],
+  ]
+  for (const [title, marker] of pages) {
+    await button(page, new RegExp(`^${title}`)).click()
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    await expect(page.getByText(marker, { exact: true }).first()).toBeVisible()
+    await expectNoHorizontalScroll(page)
+    await page.getByRole('button', { name: 'Kembali' }).click()
+  }
+})
+
+test('tidak ada gulir ke samping di layar 360 px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await applyPreset(page, /^Pelajar aktif/)
+  for (const name of ['Belajar', 'Ulangan', 'Kana', 'Profil']) {
+    await tab(page, name).click()
+    await expectNoHorizontalScroll(page)
+  }
+})
+
+test('mode gelap mengikuti HP dan bisa diatur di pengaturan', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await applyPreset(page, /^Pelajar aktif/)
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  expect(await background()).toBe('rgb(18, 21, 28)')
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'Terang' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  expect(await background()).toBe('rgb(255, 249, 242)')
+  await page.getByRole('radio', { name: 'Ikuti HP' }).click()
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme')
+})
+
+test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Ulangan').click()
+  await expect(page.getByRole('heading', { name: 'Kosakata kamu' })).toBeVisible()
+  await page.getByRole('radio', { name: 'Lemah' }).click()
+  await button(page, /Pasangkan cepat/).click()
+  await playUntil(page, /Latihan selesai|Nilai sempurna/)
+})
+
+/** Menggores satu goresan: ikuti jalurnya, atau jalan terbalik kalau `reverse`. */
+async function drawStroke(page: Page, index: number, reverse = false) {
+  const points = await page.evaluate(
+    ([strokeIndex, backwards]) => {
+      const svg = document.querySelector<SVGSVGElement>('svg[aria-label^="Area menulis"]')
+      const path = svg?.querySelectorAll<SVGPathElement>('path')[Number(strokeIndex) + 1]
+      const matrix = svg?.getScreenCTM()
+      if (!path || !matrix) return []
+      const total = path.getTotalLength()
+      const list = Array.from({ length: 20 }, (_, i) => {
+        const point = path.getPointAtLength((total * i) / 19)
+        const screen = new DOMPoint(point.x, point.y).matrixTransform(matrix)
+        return { x: screen.x, y: screen.y }
+      })
+      return backwards ? list.reverse() : list
+    },
+    [index, reverse] as const,
+  )
+  const [first, ...rest] = points
+  if (!first) throw new Error('Area menulis tidak ada')
+  await page.mouse.move(first.x, first.y)
+  await page.mouse.down()
+  for (const point of rest) await page.mouse.move(point.x, point.y, { steps: 2 })
+  await page.mouse.up()
+}
+
+test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
+  await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await tab(page, 'Kana').click()
+  await button(page, /^Pelajari huruf/).click()
+  for (let step = 0; step < 40; step += 1) {
+    if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
+    if (await button(page, 'Oke, sudah kenal').isVisible())
+      await button(page, 'Oke, sudah kenal').click()
+    else if (await button(page, 'Lanjut').isVisible()) await button(page, 'Lanjut').click()
+    else if (await page.locator('[role="group"][aria-label="Jawabanmu"] button').count()) {
+      await page.locator('[role="group"][aria-label="Jawabanmu"] button').first().click()
+      await button(page, 'Periksa').click()
+    } else await page.waitForTimeout(200)
+  }
+  await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
+  await drawStroke(page, 0, true)
+  await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
+  for (const index of [0, 1, 2]) await drawStroke(page, index)
+  await expect(page.getByText('Rapi sekali!')).toBeVisible()
+  await expect(page.getByText('Urutan goresannya sudah benar.')).toBeVisible()
+})

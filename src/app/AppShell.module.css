@@ -14,3 +14,39 @@
     border-inline: 2px solid var(--color-border);
   }
 }
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.desk,
+.main {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  .shell[data-wide] {
+    max-width: none;
+    border-inline: 0;
+  }
+
+  .desk {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .main {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding: 0 40px;
+  }
+
+  .content {
+    flex: 0 1 560px;
+    min-width: 0;
+  }
+}

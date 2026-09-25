@@ -7,25 +7,22 @@ import styles from './Modal.module.css'
 
 interface ModalProps {
   open: boolean
-  /** Dipanggil saat pengguna menutup modal (Esc, ketuk latar, atau tombol X). */
   onClose?: () => void
-  /** Tampilkan tombol X di pojok. Bawaannya hanya tampil jika `onClose` diisi. */
   showClose?: boolean
   title: ReactNode
+  illustration?: ReactNode
   children?: ReactNode
-  /** Tombol aksi, disusun vertikal di bawah isi. */
   actions?: ReactNode
-  /** Pakai `alertdialog` untuk konfirmasi yang butuh jawaban, misalnya keluar dari pelajaran. */
   role?: 'dialog' | 'alertdialog'
   className?: string
 }
 
-/** Modal di tengah layar, misalnya S09 Ajakan Login atau konfirmasi keluar pelajaran. */
 export function Modal({
   open,
   onClose,
   showClose = Boolean(onClose),
   title,
+  illustration,
   children,
   actions,
   role = 'dialog',
@@ -51,6 +48,7 @@ export function Modal({
           className={styles.close}
         />
       )}
+      {illustration && <div className={styles.illustration}>{illustration}</div>}
       <h2 id={titleId} className={styles.title}>
         {title}
       </h2>

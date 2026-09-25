@@ -1,0 +1,402 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 12px 0 8px;
+  background: var(--color-background);
+}
+
+.bar {
+  flex: 1;
+}
+
+.topLabel {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.combo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-streak-text);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 18px 20px;
+}
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.feedback {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 44px;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  box-shadow: var(--shadow-sheet);
+  animation: sheet-up var(--duration-slow) var(--ease-spring);
+}
+
+.ok {
+  background: var(--color-success-soft);
+}
+
+.bad {
+  background: var(--color-error-soft);
+}
+
+.fbPeek {
+  position: absolute;
+  right: 26px;
+  bottom: calc(100% - 2px);
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fbPeek > * {
+  animation: peek var(--duration-slow) var(--ease-spring) var(--duration-fast) backwards;
+}
+
+.fbHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fbIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-on-color);
+  animation: pop var(--duration-slow) var(--ease-spring) var(--duration-fast) backwards;
+}
+
+.ok .fbIcon {
+  background: var(--color-success-fill);
+}
+
+.bad .fbIcon {
+  background: var(--color-error-strong);
+}
+
+.fbText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fbTitle {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.ok .fbTitle,
+.ok .fbDetail {
+  color: var(--color-success-strong);
+}
+
+.bad .fbTitle,
+.bad .fbDetail {
+  color: var(--color-error-text);
+}
+
+.fbDetail {
+  font-size: var(--text-small);
+}
+
+.fbAnswer {
+  font-size: 18px;
+}
+
+.fbReading {
+  font-size: var(--text-micro);
+  opacity: 0.85;
+}
+
+.marker {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 28px;
+  text-align: center;
+}
+
+.markerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-streak-soft);
+  color: var(--color-streak-strong);
+  font-size: var(--text-small);
+}
+
+.markerTitle {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 5px 0 var(--color-border);
+}
+
+.cardHero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 240px;
+  padding: var(--space-5);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-primary-faint);
+}
+
+.bigKana {
+  color: var(--color-primary-deep);
+  font-size: 120px;
+  line-height: 1.05;
+}
+
+.cardRomaji {
+  color: var(--color-primary-ink);
+  font-size: 24px;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--space-4);
+}
+
+.cardRowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.micro {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exampleWord {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: var(--color-primary-ink);
+}
+
+.textCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.cardTitle {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+.patternCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-5);
+}
+
+.patternTitle {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exampleJp {
+  font-size: 20px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.dots .dotOn {
+  width: 26px;
+  background: var(--color-primary);
+}
+
+.dots .dotPast {
+  background: var(--color-primary-border);
+}
+
+.modalCat {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes peek {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.newChip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-bottom: -10px;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Desktop: soal di kolom tengah, bar bawah selebar layar dengan tombol di kanan. */
+@media (min-width: 1024px) {
+  .top,
+  .body {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .foot,
+  .feedback {
+    padding-inline: max(20px, calc((100% - 640px) / 2));
+  }
+
+  .feedback {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: 28px;
+    border-radius: 0;
+  }
+
+  .foot {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    padding-block: 24px;
+  }
+
+  .foot > button,
+  .feedback > button {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .fbPeek {
+    right: max(26px, calc((100% - 640px) / 2 + 6px));
+  }
+}

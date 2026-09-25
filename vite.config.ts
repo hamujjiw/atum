@@ -1,9 +1,17 @@
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
+  version: string
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -12,8 +20,6 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: true,
   },
-  // Mode `artifact`: satu berkas JS dan CSS dengan font tertanam, untuk pratinjau di claude.ai.
-  // Digabung jadi satu halaman oleh scripts/build-artifact.mjs.
   build:
     mode === 'artifact'
       ? {

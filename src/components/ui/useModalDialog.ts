@@ -1,13 +1,6 @@
 import { useEffect, useRef, type MouseEvent, type SyntheticEvent } from 'react'
 import { exitDurationMs } from '@/lib/motion'
 
-/**
- * Mengendalikan elemen <dialog> modal dari prop `open`, lengkap dengan animasi keluar.
- * Fokus terkunci di dalam dialog dan tombol Esc ditangani oleh browser.
- *
- * `onDismiss` dipanggil saat pengguna menekan Esc atau mengetuk latar.
- * Tanpa `onDismiss`, dialog hanya bisa ditutup lewat tombol di dalamnya.
- */
 export function useModalDialog(open: boolean, onDismiss?: () => void) {
   const ref = useRef<HTMLDialogElement>(null)
 
@@ -36,8 +29,7 @@ export function useModalDialog(open: boolean, onDismiss?: () => void) {
       event.preventDefault()
       onDismiss?.()
     },
-    // Browser bisa menutup dialog tanpa bisa dicegah (misalnya Esc ditekan dua kali).
-    // Jika itu terjadi saat `open` masih true, samakan lagi keadaannya.
+    // Esc yang ditekan dua kali tetap menutup dialog, jadi samakan lagi dengan prop `open`.
     onClose: () => {
       if (!open) return
       if (onDismiss) onDismiss()

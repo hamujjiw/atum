@@ -1,0 +1,194 @@
+import { useId, useState, type FormEvent } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import { Segmented } from '@/components/app/Segmented'
+import { useToast } from '@/components/app/Toast'
+import { Button, Icon, IconButton } from '@/components/ui'
+import { authService } from '@/services'
+import { t } from '@/strings/id'
+import styles from './Login.module.css'
+
+type Mode = 'daftar' | 'masuk'
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function Field({
+  label,
+  error,
+  children,
+  id,
+  hint,
+}: {
+  label: string
+  error?: string
+  children: React.ReactNode
+  id: string
+  hint?: string
+}) {
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.label}>
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <span id={`${id}-error`} className={styles.error} role="alert">
+          <Icon name="alert" size={16} />
+          {error}
+        </span>
+      ) : (
+        hint && <span className={styles.hint}>{hint}</span>
+      )}
+    </div>
+  )
+}
+
+export function Login() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const [toast, showToast] = useToast()
+  const [mode, setMode] = useState<Mode>(params.get('mode') === 'masuk' ? 'masuk' : 'daftar')
+  const returnTo = params.get('dari') ?? '/belajar'
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [show, setShow] = useState(false)
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'email' | 'password', string>>>({})
+  const [busy, setBusy] = useState<'google' | 'form' | null>(null)
+  const ids = { name: useId(), email: useId(), password: useId() }
+
+  const done = () => navigate(returnTo, { replace: true })
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    const next: typeof errors = {}
+    if (mode === 'daftar' && !name.trim()) next.name = t.login.errors.name
+    if (!EMAIL.test(email.trim())) next.email = t.login.errors.email
+    if (password.length < 8) next.password = t.login.errors.password
+    setErrors(next)
+    if (Object.keys(next).length > 0) return
+    setBusy('form')
+    if (mode === 'daftar') await authService.signUpWithEmail(name.trim(), email.trim(), password)
+    else await authService.signInWithEmail(email.trim(), password)
+    setBusy(null)
+    done()
+  }
+
+  return (
+    <main className={styles.screen}>
+      <div className={styles.top}>
+        <IconButton icon="chevronLeft" label={t.login.back} onClick={() => navigate(-1)} />
+      </div>
+      <div className={styles.body}>
+        <div className={styles.head}>
+          <h1 className={styles.title}>{t.login.title}</h1>
+          <p className={styles.muted}>{t.login.subtitle}</p>
+        </div>
+        <Button
+          block
+          variant="secondary"
+          loading={busy === 'google'}
+          disabled={busy !== null && busy !== 'google'}
+          icon={
+            <span className={styles.googleMark} aria-hidden="true">
+              G
+            </span>
+          }
+          onClick={async () => {
+            setBusy('google')
+            await authService.signInWithGoogle()
+            setBusy(null)
+            done()
+          }}
+        >
+          {t.login.google}
+        </Button>
+        <div className={styles.divider}>
+          <span>{t.common.or}</span>
+        </div>
+        <Segmented
+          label={t.login.title}
+          value={mode}
+          options={[
+            { value: 'daftar', label: t.login.tabs.daftar },
+            { value: 'masuk', label: t.login.tabs.masuk },
+          ]}
+          onChange={(value) => {
+            setMode(value)
+            setErrors({})
+          }}
+        />
+        <form className={styles.form} onSubmit={submit} noValidate>
+          {mode === 'daftar' && (
+            <Field label={t.login.name} id={ids.name} error={errors.name}>
+              <input
+                id={ids.name}
+                className={styles.input}
+                value={name}
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? `${ids.name}-error` : undefined}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </Field>
+          )}
+          <Field label={t.login.email} id={ids.email} error={errors.email}>
+            <input
+              id={ids.email}
+              className={styles.input}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${ids.email}-error` : undefined}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </Field>
+          <Field
+            label={t.login.password}
+            id={ids.password}
+            error={errors.password}
+            hint={t.login.passwordHint}
+          >
+            <div className={styles.passwordRow}>
+              <input
+                id={ids.password}
+                className={styles.input}
+                type={show ? 'text' : 'password'}
+                autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
+                value={password}
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? `${ids.password}-error` : undefined}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+              <IconButton
+                icon={show ? 'eyeOff' : 'eye'}
+                label={show ? t.login.hidePassword : t.login.showPassword}
+                className={styles.eye}
+                onClick={() => setShow(!show)}
+              />
+            </div>
+          </Field>
+          {mode === 'masuk' && (
+            <button
+              type="button"
+              className={styles.link}
+              onClick={() => showToast(t.login.forgotSent)}
+            >
+              {t.login.forgot}
+            </button>
+          )}
+          <Button type="submit" block loading={busy === 'form'} disabled={busy === 'google'}>
+            {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
+          </Button>
+        </form>
+        <p className={styles.note}>
+          {t.login.privacyNote}{' '}
+          <Link to="/tentang/privasi" className={styles.noteLink}>
+            {t.login.privacyLink}
+          </Link>
+        </p>
+      </div>
+      {toast}
+    </main>
+  )
+}

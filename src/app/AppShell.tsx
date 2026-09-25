@@ -1,10 +1,18 @@
-import { Outlet } from 'react-router'
+import { useLayoutEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
+import { useTheme } from '@/hooks/useTheme'
+import { isWideRoute } from './desktopLayout'
 import styles from './AppShell.module.css'
 
-/** Kolom tengah maksimal 480 px di layar lebar (PRD Bagian 6). */
 export function AppShell() {
+  const { pathname } = useLocation()
+  useTheme()
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
-    <div className={styles.shell}>
+    <div className={styles.shell} data-wide={isWideRoute(pathname) || undefined}>
       <Outlet />
     </div>
   )

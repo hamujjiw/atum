@@ -1,6 +1,6 @@
 .choice {
   --choice-border: var(--color-border);
-  --choice-edge: var(--color-border);
+  --choice-edge: var(--color-border-strong);
   --choice-bg: var(--color-surface);
   --choice-fg: var(--color-text);
 
@@ -11,13 +11,12 @@
   width: 100%;
   min-height: 56px;
   padding: var(--space-3) var(--space-4);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   border: 2px solid var(--choice-border);
   border-radius: var(--radius-choice);
   background: var(--choice-bg);
   color: var(--choice-fg);
-  box-shadow: 0 3px 0 var(--choice-edge);
-  font-weight: var(--weight-semibold);
+  box-shadow: 0 4px 0 var(--choice-edge);
   line-height: 1.35;
   text-align: left;
   touch-action: manipulation;
@@ -29,7 +28,7 @@
 }
 
 .choice:active:not(:disabled) {
-  transform: translateY(2px);
+  transform: translateY(3px);
   box-shadow: 0 1px 0 var(--choice-edge);
 }
 
@@ -50,16 +49,11 @@
   text-align: center;
 }
 
-/* Dipilih: garis tepi secondary tebal */
 .selected {
-  --choice-border: var(--color-secondary);
-  --choice-edge: var(--color-secondary);
-  --choice-bg: var(--color-secondary-soft);
-  --choice-fg: var(--color-secondary);
-
-  box-shadow:
-    inset 0 0 0 1px var(--color-secondary),
-    0 3px 0 var(--choice-edge);
+  --choice-border: var(--color-primary-light);
+  --choice-edge: var(--color-primary-light);
+  --choice-bg: var(--color-primary-faint);
+  --choice-fg: var(--color-primary-ink);
 }
 
 .correct {
@@ -73,7 +67,7 @@
   --choice-border: var(--color-error);
   --choice-edge: var(--color-error);
   --choice-bg: var(--color-error-soft);
-  --choice-fg: var(--color-error-strong);
+  --choice-fg: var(--color-error-text);
 
   animation: shake var(--duration-slow) var(--ease-out);
 }
@@ -106,7 +100,6 @@
   border-radius: 6px;
   color: var(--color-text-muted);
   font-size: var(--text-small);
-  font-weight: var(--weight-bold);
   line-height: 1;
 }
 

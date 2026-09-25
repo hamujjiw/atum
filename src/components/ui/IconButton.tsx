@@ -5,7 +5,6 @@ import styles from './IconButton.module.css'
 
 interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: IconName
-  /** Label aksesibel dalam bahasa Indonesia, wajib karena tombol tidak punya teks. */
   label: string
   variant?: 'ghost' | 'soft'
   ref?: Ref<HTMLButtonElement>

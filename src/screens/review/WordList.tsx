@@ -1,0 +1,97 @@
+import { useMemo, useState } from 'react'
+import { Segmented } from '@/components/app/Segmented'
+import page from '@/components/app/Page.module.css'
+import { Icon, Jp, Paw } from '@/components/ui'
+import { allUnits } from '@/domain/courseView'
+import { useAppState } from '@/hooks/useAppState'
+import { audioService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
+import { t } from '@/strings/id'
+import styles from './Review.module.css'
+
+type Filter = 'all' | 'vocab' | 'pattern' | 'weak'
+const FILTERS: Filter[] = ['all', 'vocab', 'pattern', 'weak']
+const COLLAPSED = 8
+const WEAK_LEVEL = 2
+
+const courseOrder = new Map(
+  allUnits(course)
+    .flatMap((unit) => unit.items)
+    .map((id, index) => [id, index]),
+)
+
+export function WordList() {
+  const { srs } = useAppState()
+  const [filter, setFilter] = useState<Filter>('all')
+  const [expanded, setExpanded] = useState(false)
+
+  const words = useMemo(
+    () =>
+      Object.entries(srs.items)
+        .flatMap(([id, entry]) => {
+          const item = itemsById[id]
+          return item && item.type !== 'kana' ? [{ item, level: entry.lvl }] : []
+        })
+        .sort(
+          (a, b) =>
+            (courseOrder.get(a.item.id) ?? Infinity) - (courseOrder.get(b.item.id) ?? Infinity),
+        ),
+    [srs],
+  )
+  if (words.length === 0) return null
+
+  const shown = words.filter(({ item, level }) =>
+    filter === 'all' ? true : filter === 'weak' ? level <= WEAK_LEVEL : item.type === filter,
+  )
+  const visible = expanded ? shown : shown.slice(0, COLLAPSED)
+
+  return (
+    <section className={styles.words} aria-labelledby="words-title">
+      <div className={page.between}>
+        <h2 id="words-title" className={styles.sectionTitle}>
+          {t.review.wordsTitle}
+        </h2>
+        <span className={page.small}>{t.review.wordsCount(words.length)}</span>
+      </div>
+      <Segmented<Filter>
+        label={t.review.filterLabel}
+        value={filter}
+        options={FILTERS.map((value) => ({ value, label: t.review.filters[value] }))}
+        onChange={(value) => {
+          setFilter(value)
+          setExpanded(false)
+        }}
+      />
+      {visible.length === 0 ? (
+        <p className={page.small}>{t.review.wordsEmpty}</p>
+      ) : (
+        <ul className={page.list}>
+          {visible.map(({ item, level }) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className={styles.wordListen}
+                aria-label={t.review.listenTo(item.jp)}
+                onClick={() => audioService.play(item.audioText)}
+              >
+                <Icon name="volume" size={20} />
+              </button>
+              <span className={page.grow}>
+                <Jp className={styles.wordJp}>{item.jp}</Jp>
+                <span className={page.small}>
+                  {item.romaji ? `${item.romaji} · ${item.meaning ?? ''}` : item.meaning}
+                </span>
+              </span>
+              <Paw size={24} filled={level - 1} label={t.review.levelOf(level)} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {shown.length > COLLAPSED && (
+        <button type="button" className={styles.more} onClick={() => setExpanded(!expanded)}>
+          {expanded ? t.review.showLess : t.review.showAll(shown.length)}
+        </button>
+      )}
+    </section>
+  )
+}

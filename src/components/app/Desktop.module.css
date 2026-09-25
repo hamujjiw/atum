@@ -1,0 +1,147 @@
+.nav,
+.rail {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+.items {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--color-text-2);
+  font-size: var(--text-body);
+}
+
+.item:hover {
+  background: var(--color-primary-faint);
+}
+
+.itemActive,
+.itemActive:hover {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-faint);
+  color: var(--color-primary-ink);
+}
+
+.item > :first-child {
+  flex-shrink: 0;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  color: var(--color-text-2);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat svg {
+  width: 24px;
+  height: 24px;
+}
+
+.streak {
+  color: var(--color-streak-text);
+}
+
+.off {
+  color: var(--color-locked-ink);
+}
+
+.xp {
+  color: var(--color-primary-ink);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 16px 18px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.catCard {
+  align-items: center;
+  text-align: center;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardTitle {
+  font-size: var(--text-body);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    height: 100dvh;
+    padding: 28px 18px 24px;
+    border-right: 2px solid var(--color-border);
+    background: var(--color-background);
+  }
+
+  .items {
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .brand {
+    padding: 0 14px;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: 0 0 340px;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-self: flex-start;
+    padding: 20px 0 32px;
+  }
+}

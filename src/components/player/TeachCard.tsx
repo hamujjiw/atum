@@ -1,0 +1,182 @@
+import { useEffect, useRef } from 'react'
+import { Button, Icon, Jp } from '@/components/ui'
+import type { Item } from '@/domain/content'
+import { katakanaToHiragana } from '@/domain/romaji'
+import { audioService } from '@/services'
+import { romajiOf } from '@/services/local/contentService'
+import { t } from '@/strings/id'
+import styles from './Teach.module.css'
+
+interface TeachCardProps {
+  item: Item
+  autoAudio: boolean
+  onContinue: () => void
+}
+
+function Breakdown({ word }: { word: string }) {
+  const parts = [...word].map((char) => ({ char, romaji: romajiOf(char) }))
+  if (parts.length < 2 || parts.some((part) => !part.romaji)) return null
+  return (
+    <div className={styles.breakdown} aria-label={t.teach.breakdown}>
+      {parts.map((part, index) => (
+        <span key={index} className={styles.part}>
+          <Jp className={styles.partKana}>{part.char}</Jp>
+          <span className={styles.partRomaji}>{part.romaji}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+const SMALL_Y: Record<string, string> = {
+  ゃ: 'ya',
+  ゅ: 'yu',
+  ょ: 'yo',
+  ャ: 'ya',
+  ュ: 'yu',
+  ョ: 'yo',
+}
+
+function Tile({ kana, romaji }: { kana: string; romaji?: string }) {
+  return (
+    <span className={styles.part}>
+      <Jp className={styles.partKana}>{kana}</Jp>
+      {romaji && <span className={styles.partRomaji}>{romaji}</span>}
+    </span>
+  )
+}
+
+interface TileData {
+  kana: string
+  romaji?: string
+}
+
+function relationOf(item: Item): { tiles: TileData[]; note: string } | null {
+  const chars = [...item.jp]
+  const [first = '', second = ''] = chars
+  const [base = '', mark] = [...item.jp.normalize('NFD')]
+  if (chars.length === 2 && SMALL_Y[second]) {
+    return {
+      tiles: [
+        { kana: first, romaji: romajiOf(first) },
+        { kana: second, romaji: SMALL_Y[second] },
+      ],
+      note: t.teach.yoonNote,
+    }
+  }
+  if (chars.length === 1 && (mark === '\u3099' || mark === '\u309a')) {
+    const dakuten = mark === '\u3099'
+    return {
+      tiles: [{ kana: base, romaji: romajiOf(base) }, { kana: dakuten ? '゛' : '゜' }],
+      note: dakuten ? t.teach.dakutenNote : t.teach.handakutenNote,
+    }
+  }
+  const hira = katakanaToHiragana(item.jp)
+  if (item.id.startsWith('kana:kata:') && hira !== item.jp) {
+    return { tiles: [{ kana: hira, romaji: item.romaji }], note: t.teach.katakanaNote }
+  }
+  return null
+}
+
+/** Hubungan huruf baru dengan huruf yang sudah dikenal: dakuten, yōon, atau pasangan hiragana. */
+function Relation({ item }: { item: Item }) {
+  const relation = relationOf(item)
+  if (!relation) return null
+  return (
+    <div className={styles.relation}>
+      <div className={styles.breakdown}>
+        {relation.tiles.map((tile, index) => (
+          <span key={index} className={styles.relationStep}>
+            {index > 0 && <span aria-hidden="true">+</span>}
+            <Tile kana={tile.kana} romaji={tile.romaji} />
+          </span>
+        ))}
+        <span className={styles.relationStep}>
+          <span aria-hidden="true">=</span>
+          <Tile kana={item.jp} romaji={item.romaji} />
+        </span>
+      </div>
+      <span className={styles.relationNote}>{relation.note}</span>
+    </div>
+  )
+}
+
+export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
+  const button = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    button.current?.focus({ preventScroll: true })
+    if (autoAudio) audioService.play(item.audioText)
+    return () => audioService.stop()
+  }, [item, autoAudio])
+
+  const kind =
+    item.type === 'kana'
+      ? t.teach.newKana
+      : item.type === 'vocab'
+        ? t.teach.newWord
+        : t.teach.newPattern
+
+  return (
+    <>
+      <div className={styles.body}>
+        <span className={styles.chip}>
+          <Icon name="star" size={14} strokeWidth={2.6} />
+          {kind}
+        </span>
+        <section className={styles.card}>
+          {item.emoji && (
+            <span className={styles.emoji} aria-hidden="true">
+              {item.emoji}
+            </span>
+          )}
+          <Jp className={item.type === 'kana' ? styles.kana : styles.word}>{item.jp}</Jp>
+          {item.type === 'kana' ? (
+            <>
+              <span className={styles.reading}>
+                <span className={styles.readingLabel}>{t.teach.readAs}</span>
+                {item.romaji}
+              </span>
+              <Relation item={item} />
+            </>
+          ) : (
+            <>
+              <Breakdown word={item.jp} />
+              {item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
+              {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
+            </>
+          )}
+          <div className={styles.listen}>
+            <Button
+              variant="secondary"
+              icon={<Icon name="volume" size={20} />}
+              onClick={() => audioService.play(item.audioText)}
+            >
+              {t.common.listen}
+            </Button>
+            <Button
+              variant="secondary"
+              icon={<Icon name="turtle" size={20} />}
+              aria-label={t.common.listenSlow}
+              onClick={() => audioService.play(item.audioText, { slow: true })}
+            />
+          </div>
+        </section>
+        {item.mnemonic && (
+          <p className={styles.mnemonic}>
+            <Icon name="bulb" size={22} className={styles.bulb} />
+            <span>
+              <span className={styles.mnemonicLabel}>{t.teach.remember}</span>
+              {item.mnemonic}
+            </span>
+          </p>
+        )}
+      </div>
+      <div className={styles.foot}>
+        <Button ref={button} block onClick={onContinue}>
+          {t.teach.gotIt}
+        </Button>
+      </div>
+    </>
+  )
+}

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 
-/** Ikon garis sederhana 24 x 24 (PRD Bagian 5.3). */
 const paths = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7" />,
@@ -52,6 +51,91 @@ const paths = {
       <path d="M12 10v4M12 17h.01" />
     </>
   ),
+  turtle: (
+    <>
+      <path d="M4 16a8 7 0 0 1 16 0z" />
+      <path d="M20 13.5h1.5a1.5 1.5 0 0 0 0-3H20M7 16v3M17 16v3" />
+    </>
+  ),
+  keyboard: (
+    <>
+      <rect x="3" y="6" width="18" height="12" rx="2.5" />
+      <path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M3 5.5c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1V19c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z" />
+      <path d="M12 6.5V20" />
+    </>
+  ),
+  crown: <path d="M3 8l4.5 4 4.5-7 4.5 7L21 8l-2 11H5z" />,
+  headphones: (
+    <>
+      <path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3" />
+      <rect x="3" y="13" width="5" height="7" rx="2" />
+      <rect x="16" y="13" width="5" height="7" rx="2" />
+    </>
+  ),
+  cards: (
+    <>
+      <rect x="8" y="3" width="13" height="15" rx="3" />
+      <path d="M5 7.5A3 3 0 0 0 3 10.4V18a3 3 0 0 0 3 3h7.5a3 3 0 0 0 2.8-2" />
+    </>
+  ),
+  blocks: (
+    <>
+      <rect x="3" y="4" width="8" height="7" rx="2" />
+      <rect x="13" y="4" width="8" height="7" rx="2" />
+      <rect x="3" y="13" width="18" height="7" rx="2" />
+    </>
+  ),
+  chat: (
+    <path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-6.5L7 21v-4H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4z" />
+  ),
+  shuffle: <path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c4 0 6-10 10-10h4M18 4l3 3-3 3M18 14l3 3-3 3" />,
+  heart: (
+    <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z" />
+  ),
+  star: <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" />,
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="M4 7l8 6 8-6" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  eyeOff: (
+    <>
+      <path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.4 6.9A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.4 0 2.7-.3 3.8-.9" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </>
+  ),
+  music: (
+    <>
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="17" cy="16" r="3" />
+    </>
+  ),
+  vibrate: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2.5" />
+      <path d="M3 9v6M21 9v6" />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.3 1.4 1.4 2.2h4.4c.1-.8.6-1.6 1.4-2.2A6 6 0 0 0 12 3z" />
+    </>
+  ),
+  logOut: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof paths
@@ -61,7 +145,6 @@ interface IconProps {
   size?: number
   strokeWidth?: number
   className?: string
-  /** Isi hanya jika ikon berdiri sendiri tanpa teks pendamping. */
   label?: string
 }
 

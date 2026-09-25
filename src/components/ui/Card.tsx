@@ -4,7 +4,6 @@ import styles from './Card.module.css'
 
 interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   as?: 'div' | 'section' | 'article'
-  /** Judul kartu 18 px (PRD Bagian 5.2). */
   title?: ReactNode
   padding?: 'md' | 'lg'
 }

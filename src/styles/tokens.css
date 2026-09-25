@@ -1,88 +1,303 @@
-/*
- * Design token Manabi (PRD Fase 1, Bagian 5).
- * Komponen hanya boleh memakai variabel di file ini, tidak menulis nilai warna langsung.
- * Mode gelap nanti cukup menimpa token warna di bawah selektor [data-theme='dark'].
- */
 :root {
-  /* Warna dari PRD Bagian 5.1 */
-  --color-primary: #e0533d;
-  --color-primary-dark: #b8402d;
-  --color-secondary: #2f4b7c;
-  --color-background: #fff9f2;
-  --color-surface: #ffffff;
-  --color-text: #1f2430;
-  --color-text-muted: #6b7280;
-  --color-success: #2e9d6a;
-  --color-error: #d64545;
-  --color-warning: #e8a33d;
-  --color-locked: #d9d4cc;
-  --color-border: #ede6dc;
+  --ai-900: #1b2b57;
+  --ai-800: #25408f;
+  --ai-700: #2e4aa6;
+  --ai-600: #3a5bc7;
+  --ai-500: #4a6cd4;
+  --ai-300: #a9bcf5;
+  --ai-100: #e3eaff;
+  --ai-50: #f2f5ff;
 
-  /*
-   * Turunan untuk WCAG AA. Teks putih di atas primary, success, dan error
-   * kontrasnya di bawah 4,5:1, jadi isian yang memuat teks memakai varian strong.
-   */
-  --color-primary-strong: #cc4c38; /* putih 4,51:1 */
-  --color-success-strong: #1d7a50; /* putih 5,31:1, di atas success-soft 4,66:1 */
-  --color-error-strong: #b42f2f; /* putih 6,20:1, di atas error-soft 5,26:1 */
-  --color-warning-strong: #8a5a12; /* di atas warning-soft 5,21:1 */
-  --color-success-dark: #145a3a; /* bayangan tombol success */
-  --color-error-dark: #8c2424; /* bayangan tombol danger */
-  --color-locked-dark: #bfb8ad; /* bayangan tombol nonaktif */
-  --color-primary-soft: #fde9e4;
-  --color-secondary-soft: #e8eef7;
-  --color-success-soft: #e3f4eb;
-  --color-error-soft: #fce8e6;
-  --color-warning-soft: #fcefd9;
-  --color-on-color: #ffffff;
+  --washi: #fff9f2;
+  --washi-2: #f7f0e6;
+  --line: #eae3d8;
+  --line-2: #dcd3c5;
+
+  --sumi: #1f2430;
+  --sumi-2: #474d5c;
+  --sumi-3: #6b7280;
+
+  --beni: #f0643f;
+  --beni-600: #c9412a;
+  --beni-800: #9a2f1e;
+  --beni-100: #ffe8e1;
+
+  --matcha: #35b26a;
+  --matcha-400: #4cc47e;
+  --matcha-600: #21885a;
+  --matcha-700: #1b7a4b;
+  --matcha-800: #135c38;
+  --matcha-100: #ddf6e7;
+
+  --err: #e5484d;
+  --err-600: #ce4547;
+  --err-700: #c2383a;
+  --err-800: #922a2b;
+  --err-text: #b42f2f;
+  --err-100: #ffe4e1;
+
+  --yama: #f5b72e;
+  --yama-300: #f8c85a;
+  --yama-edge: #c98f12;
+  --yama-800: #8a5a12;
+  --yama-900: #3d2a00;
+  --yama-100: #fff1cc;
+
+  --asagi: #0f7f82;
+  --asagi-800: #0a5c5e;
+  --asagi-100: #d9f2f2;
+
+  --fuji: #7458c8;
+  --fuji-800: #553e9e;
+  --fuji-100: #ece6fb;
+
+  --lock: #e5dfd5;
+  --lock-edge: #cfc7ba;
+  --lock-ink: #9c958a;
+
+  --color-primary: var(--ai-600);
+  --color-primary-light: var(--ai-500);
+  --color-primary-dark: var(--ai-800);
+  --color-primary-ink: var(--ai-700);
+  --color-primary-soft: var(--ai-100);
+  --color-primary-faint: var(--ai-50);
+  --color-background: var(--washi);
+  --color-background-2: var(--washi-2);
+  --color-surface: #fff;
+  --color-text: var(--sumi);
+  --color-text-2: var(--sumi-2);
+  --color-text-muted: var(--sumi-3);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-2);
+  --color-success: var(--matcha);
+  --color-success-light: var(--matcha-400);
+  --color-success-strong: var(--matcha-700);
+  --color-success-top: var(--matcha-600);
+  --color-success-dark: var(--matcha-800);
+  --color-success-soft: var(--matcha-100);
+  --color-error: var(--err);
+  --color-error-light: var(--err-600);
+  --color-error-strong: var(--err-700);
+  --color-error-dark: var(--err-800);
+  --color-error-text: var(--err-text);
+  --color-error-soft: var(--err-100);
+  --color-done: var(--yama);
+  --color-done-light: var(--yama-300);
+  --color-done-edge: var(--yama-edge);
+  --color-done-ink: var(--yama-900);
+  --color-done-text: var(--yama-800);
+  --color-done-soft: var(--yama-100);
+  --color-streak: var(--beni);
+  --color-locked: var(--lock);
+  --color-locked-dark: var(--lock-edge);
+  --color-locked-ink: var(--lock-ink);
+  --color-on-color: #fff;
+  --color-on-primary-muted: var(--ai-100);
+  --color-primary-border: var(--ai-300);
+  --color-primary-deep: var(--ai-900);
+  --color-success-fill: var(--matcha-700);
+  --color-done-strong: var(--yama-900);
+  --color-done-border: var(--yama-300);
+  --color-streak-text: var(--beni-600);
+  --color-streak-strong: var(--beni-800);
+  --color-streak-soft: var(--beni-100);
+  --color-accent: var(--fuji);
+  --color-accent-text: var(--fuji);
+  --color-accent-strong: var(--fuji-800);
+  --color-accent-soft: var(--fuji-100);
+  --color-info-strong: var(--asagi-800);
+  --color-info-soft: var(--asagi-100);
   --color-backdrop: rgb(31 36 48 / 45%);
+  --color-shimmer: rgb(255 255 255 / 55%);
 
-  /* Tipografi (PRD Bagian 5.2) */
-  --font-sans:
-    'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+
+  --tahap: var(--ai-600);
+  --tahap-edge: var(--ai-800);
+  --tahap-soft: var(--ai-100);
+  --tahap-ink: var(--ai-700);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-jp: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
-  --text-body: 16px;
-  --text-small: 13px;
-  --text-title: 22px;
+  --font-weight: 600;
+  --font-weight-strong: 700;
+  --font-weight-heavy: 800;
+  --line-height: 1.5;
+  --text-display: 34px;
+  --text-title: 26px;
+  --text-heading: 20px;
   --text-card-title: 18px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-micro: 13px;
   --jp-kana: 64px;
   --jp-word: 32px;
   --jp-sentence: 24px;
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-  --weight-extrabold: 800;
-  --line-height: 1.5;
 
-  /* Jarak dasar 4 px (PRD Bagian 5.3) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Bentuk */
-  --radius-card: 16px;
-  --radius-button: 12px;
-  --radius-choice: 12px;
+  --radius-card: 18px;
+  --radius-button: 14px;
+  --radius-choice: 14px;
+  --radius-small: 12px;
   --radius-pill: 999px;
   --button-depth: 4px;
   --tap-min: 44px;
 
-  /* Gerak: 150 sampai 250 ms */
+  --shadow-float: 0 18px 36px -18px rgb(31 36 48 / 40%);
+  --shadow-sheet: 0 -8px 24px rgb(31 36 48 / 12%);
+
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
-  /* Tata letak */
   --layout-max-width: 480px;
-  --layout-wide-breakpoint: 768px;
 
-  /* Lapisan */
   --z-header: 10;
   --z-nav: 20;
   --z-toast: 50;
+}
+
+[data-tahap='0'] {
+  --tahap: var(--beni-600);
+  --tahap-edge: var(--beni-800);
+  --tahap-soft: var(--beni-100);
+  --tahap-ink: var(--beni-600);
+}
+
+[data-tahap='1'] {
+  --tahap: var(--ai-600);
+  --tahap-edge: var(--ai-800);
+  --tahap-soft: var(--ai-100);
+  --tahap-ink: var(--ai-700);
+}
+
+[data-tahap='2'] {
+  --tahap: var(--asagi);
+  --tahap-edge: var(--asagi-800);
+  --tahap-soft: var(--asagi-100);
+  --tahap-ink: var(--asagi);
+}
+
+[data-tahap='3'] {
+  --tahap: var(--fuji);
+  --tahap-edge: var(--fuji-800);
+  --tahap-soft: var(--fuji-100);
+  --tahap-ink: var(--fuji);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --night: #12151c;
+    --night-2: #191d26;
+    --night-3: #1e232e;
+    --night-line: #2c3240;
+    --night-line-2: #3a4151;
+
+    --color-primary-ink: var(--ai-300);
+    --color-primary-soft: #223262;
+    --color-primary-faint: #1b2444;
+    --color-primary-border: #3d5294;
+    --color-primary-deep: #dfe6ff;
+    --color-background: var(--night);
+    --color-background-2: var(--night-2);
+    --color-surface: var(--night-3);
+    --color-text: #eceef3;
+    --color-text-2: #c1c6d1;
+    --color-text-muted: #9ba2b1;
+    --color-border: var(--night-line);
+    --color-border-strong: var(--night-line-2);
+    --color-success-strong: #7fdca5;
+    --color-success-soft: #173826;
+    --color-error-text: #ff9b94;
+    --color-error-soft: #3d1c1e;
+    --color-done-text: var(--yama-300);
+    --color-done-strong: #ffdf94;
+    --color-done-soft: #3a2f14;
+    --color-done-border: #6b5220;
+    --color-streak-text: #ff8a66;
+    --color-streak-strong: #ffb8a3;
+    --color-streak-soft: #3d231c;
+    --color-accent-text: #b8a6f2;
+    --color-accent-strong: #d6cbfa;
+    --color-accent-soft: #2c2548;
+    --color-info-strong: #8fdcdc;
+    --color-info-soft: #16393a;
+    --color-locked: #2b313d;
+    --color-locked-dark: #3b4250;
+    --color-locked-ink: #8d94a3;
+    --color-backdrop: rgb(0 0 0 / 60%);
+    --color-shimmer: rgb(255 255 255 / 8%);
+    --shadow-float: 0 18px 36px -18px rgb(0 0 0 / 70%);
+    --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 45%);
+
+    color-scheme: dark;
+  }
+
+  :root:not([data-theme='light']),
+  :root:not([data-theme='light']) [data-tahap] {
+    --tahap-soft: color-mix(in srgb, var(--tahap) 24%, var(--color-surface));
+    --tahap-ink: color-mix(in srgb, var(--tahap) 45%, #fff);
+  }
+}
+
+:root[data-theme='dark'] {
+  --night: #12151c;
+  --night-2: #191d26;
+  --night-3: #1e232e;
+  --night-line: #2c3240;
+  --night-line-2: #3a4151;
+
+  --color-primary-ink: var(--ai-300);
+  --color-primary-soft: #223262;
+  --color-primary-faint: #1b2444;
+  --color-primary-border: #3d5294;
+  --color-primary-deep: #dfe6ff;
+  --color-background: var(--night);
+  --color-background-2: var(--night-2);
+  --color-surface: var(--night-3);
+  --color-text: #eceef3;
+  --color-text-2: #c1c6d1;
+  --color-text-muted: #9ba2b1;
+  --color-border: var(--night-line);
+  --color-border-strong: var(--night-line-2);
+  --color-success-strong: #7fdca5;
+  --color-success-soft: #173826;
+  --color-error-text: #ff9b94;
+  --color-error-soft: #3d1c1e;
+  --color-done-text: var(--yama-300);
+  --color-done-strong: #ffdf94;
+  --color-done-soft: #3a2f14;
+  --color-done-border: #6b5220;
+  --color-streak-text: #ff8a66;
+  --color-streak-strong: #ffb8a3;
+  --color-streak-soft: #3d231c;
+  --color-accent-text: #b8a6f2;
+  --color-accent-strong: #d6cbfa;
+  --color-accent-soft: #2c2548;
+  --color-info-strong: #8fdcdc;
+  --color-info-soft: #16393a;
+  --color-locked: #2b313d;
+  --color-locked-dark: #3b4250;
+  --color-locked-ink: #8d94a3;
+  --color-backdrop: rgb(0 0 0 / 60%);
+  --color-shimmer: rgb(255 255 255 / 8%);
+  --shadow-float: 0 18px 36px -18px rgb(0 0 0 / 70%);
+  --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 45%);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] [data-tahap] {
+  --tahap-soft: color-mix(in srgb, var(--tahap) 24%, var(--color-surface));
+  --tahap-ink: color-mix(in srgb, var(--tahap) 45%, #fff);
 }

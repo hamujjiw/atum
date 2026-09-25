@@ -1,0 +1,258 @@
+import { useEffect, useMemo, type ReactNode } from 'react'
+import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
+import type { CatStage } from '@/domain/catGrowth'
+import type { ChoiceQuestion } from '@/domain/content'
+import { shuffle } from '@/domain/shuffle'
+import { useAid } from '@/hooks/useReadingAid'
+import { cx } from '@/lib/cx'
+import { audioService } from '@/services'
+import { kanaTexts, pictureOf, readingOf } from '@/services/local/contentService'
+import { t } from '@/strings/id'
+import { HintText } from './HintText'
+import { ListenButton } from './ListenButton'
+import { Speech } from './Speech'
+import styles from './Exercises.module.css'
+
+interface ChoiceExerciseProps {
+  question: ChoiceQuestion
+  checked: boolean
+  selected: string | null
+  onSelect: (choice: string) => void
+  stage: CatStage
+  autoAudio: boolean
+  hintIds?: string[]
+  newIds?: string[]
+  openIds?: string[]
+  intro?: ReactNode
+}
+
+const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
+
+function questionTitle(question: ChoiceQuestion): string {
+  if (question.instruction) return question.instruction
+  if (question.type === 'L04' && question.layout === 'picture') {
+    return t.questions.L04Picture(question.prompt.id)
+  }
+  if (question.type === 'L01' && !kanaTexts.has(question.prompt.jp)) return t.questions.L01Word
+  if (question.type === 'L02') {
+    if (question.choices.every((choice) => kanaTexts.has(choice))) return t.questions.L02
+    return question.choices.some((choice) => /[。、？]/.test(choice))
+      ? t.questions.L02Sentence
+      : t.questions.L02Word
+  }
+  return t.questions[question.type]
+}
+
+export function ChoiceExercise({
+  question,
+  checked,
+  selected,
+  onSelect,
+  stage,
+  autoAudio,
+  hintIds = [],
+  newIds = [],
+  openIds = [],
+  intro,
+}: ChoiceExerciseProps) {
+  const { audio } = useAid()
+  const sound = autoAudio && audio
+  const choices = useMemo(() => shuffle(question.choices), [question])
+  const picture = question.type === 'L04' && question.layout === 'picture'
+  const grid =
+    (question.type === 'L01' || question.type === 'L02') &&
+    choices.every((choice) => kanaTexts.has(choice) || (!isJapanese(choice) && choice.length <= 4))
+  const introducing = hintIds.length > 0
+  const speaksChoices = question.type === 'L04' || question.type === 'L09'
+
+  useEffect(() => {
+    if (question.type === 'L01' && sound && introducing) audioService.play(question.prompt.jp)
+    if (question.type === 'L02' && sound) audioService.play(question.audioText)
+    if (question.type === 'L03' && sound)
+      audioService.play(question.prompt.audioText ?? question.prompt.jp)
+    return () => audioService.stop()
+  }, [question, sound, introducing])
+
+  const choose = (choice: string) => {
+    if (checked) return
+    if (speaksChoices && sound && isJapanese(choice)) audioService.play(choice)
+    onSelect(choice)
+  }
+
+  useEffect(() => {
+    if (checked) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement) return
+      const index = Number(event.key) - 1
+      const choice = choices[index]
+      if (choice !== undefined) onSelect(choice)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [checked, choices, onSelect])
+
+  const stateOf = (choice: string): ChoiceState => {
+    if (!checked) return choice === selected ? 'selected' : 'idle'
+    if (choice === question.answer) return 'correct'
+    if (choice === selected) return 'wrong'
+    return 'disabled'
+  }
+
+  const label = (choice: string) => {
+    const jp = isJapanese(choice)
+    if (!jp) return choice
+    const kanaDrill = (question.type === 'L01' || question.type === 'L02') && kanaTexts.has(choice)
+    return kanaDrill ? choice : <HintText text={choice} hints={false} />
+  }
+
+  return (
+    <>
+      <h1 className={styles.title}>{questionTitle(question)}</h1>
+
+      {question.type === 'L01' && (
+        <Jp
+          as="div"
+          className={cx(
+            styles.kanaCard,
+            introducing && styles.kanaCardSmall,
+            !kanaTexts.has(question.prompt.jp) && styles.kanaCardWord,
+          )}
+        >
+          {question.prompt.jp}
+        </Jp>
+      )}
+
+      {question.type === 'L02' && (
+        <div className={styles.audioRow}>
+          <button
+            type="button"
+            className={styles.speaker}
+            aria-label={t.questions.playAudio}
+            onClick={() => audioService.play(question.audioText)}
+          >
+            <Icon name="volume" size={56} strokeWidth={2.2} />
+          </button>
+          <button
+            type="button"
+            className={styles.speakerSlow}
+            aria-label={t.common.listenSlow}
+            onClick={() => audioService.play(question.audioText, { slow: true })}
+          >
+            <Icon name="turtle" size={36} />
+          </button>
+        </div>
+      )}
+
+      {question.type === 'L03' && (
+        <Speech stage={stage}>
+          <ListenButton text={question.prompt.audioText ?? question.prompt.jp} />
+          <span className={styles.bubbleStack}>
+            <HintText
+              text={question.prompt.jp}
+              newIds={newIds}
+              openIds={openIds}
+              className={styles.bubbleJp}
+            />
+          </span>
+        </Speech>
+      )}
+
+      {question.type === 'L04' && !picture && (
+        <Speech stage={stage}>
+          {question.prompt.jp && <ListenButton text={question.prompt.jp} />}
+          <span className={styles.bubbleStack}>
+            <span className={question.prompt.jp ? styles.bubbleContext : styles.bubbleText}>
+              {question.prompt.id}
+            </span>
+            {question.prompt.jp && (
+              <HintText text={question.prompt.jp} newIds={newIds} className={styles.bubbleJp} />
+            )}
+          </span>
+        </Speech>
+      )}
+
+      {question.type === 'L09' && (
+        <p className={styles.fillSentence}>
+          <HintText text={question.prompt.before} newIds={newIds} />
+          <span
+            className={cx(
+              styles.blank,
+              selected && styles.blankFilled,
+              checked && (selected === question.answer ? styles.blankRight : styles.blankWrong),
+            )}
+            aria-label={selected ?? t.questions.blank}
+          >
+            {selected && <HintText text={selected} hints={false} />}
+          </span>
+          <HintText text={question.prompt.after} newIds={newIds} />
+        </p>
+      )}
+
+      {intro}
+
+      {picture ? (
+        <div className={styles.pictureGrid} role="group" aria-label={t.questions.yourAnswer}>
+          {choices.map((choice, index) => (
+            <ChoiceButton
+              key={choice}
+              align="center"
+              shortcut={index + 1}
+              state={stateOf(choice)}
+              className={styles.pictureCard}
+              onClick={() => choose(choice)}
+            >
+              <span className={styles.pictureInner}>
+                <span className={styles.pictureEmoji} aria-hidden="true">
+                  {pictureOf(choice)}
+                </span>
+                <span lang="ja" className={styles.pictureWord}>
+                  <HintText text={choice} hints={false} />
+                </span>
+              </span>
+            </ChoiceButton>
+          ))}
+        </div>
+      ) : (
+        <div
+          className={grid ? styles.grid : styles.list}
+          role="group"
+          aria-label={t.questions.yourAnswer}
+        >
+          {choices.map((choice, index) => {
+            const jp = isJapanese(choice)
+            return (
+              <ChoiceButton
+                key={choice}
+                align="center"
+                shortcut={index + 1}
+                state={stateOf(choice)}
+                lang={jp ? 'ja' : undefined}
+                className={grid ? undefined : styles.rowChoice}
+                onClick={() => choose(choice)}
+              >
+                <span
+                  className={
+                    grid
+                      ? jp
+                        ? styles.kanaChoice
+                        : styles.romaji
+                      : jp
+                        ? styles.jpChoice
+                        : undefined
+                  }
+                >
+                  {label(choice)}
+                </span>
+                {jp && introducing && question.type === 'L02' && kanaTexts.has(choice) && (
+                  <span className={styles.choiceHint} lang="id">
+                    {readingOf(choice)}
+                  </span>
+                )}
+              </ChoiceButton>
+            )
+          })}
+        </div>
+      )}
+    </>
+  )
+}

@@ -1,9 +1,3 @@
-/**
- * Menggabungkan hasil `vite build --mode artifact` menjadi satu berkas HTML
- * untuk dipublikasikan sebagai artifact di claude.ai (pratinjau mockup).
- * Artifact membungkus berkas dengan <html>, <head>, dan <body> sendiri,
- * jadi hasilnya hanya berisi judul, gaya, elemen root, dan skrip.
- */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -20,13 +14,14 @@ const read = (name) => readFileSync(join(outDir, 'assets', name), 'utf8')
 const js = read(jsFiles[0]).replaceAll('</script', '<\\/script')
 const css = read(cssFiles[0]).replaceAll('</style', '<\\/style')
 
-const html = `<title>Mockup Manabi</title>
-<meta name="theme-color" content="#E0533D">
+const html = `<meta charset="utf-8">
+<title>Mockup atum</title>
+<meta name="theme-color" content="#3A5BC7">
 <style>${css}</style>
 <div id="root"></div>
 <script type="module">${js}</script>
 `
 
-const target = join(outDir, 'manabi.html')
+const target = join(outDir, 'atum.html')
 writeFileSync(target, html)
 console.log(`${target} (${(html.length / 1024).toFixed(0)} KB)`)

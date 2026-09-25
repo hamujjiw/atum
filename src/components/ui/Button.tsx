@@ -2,13 +2,11 @@ import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './Button.module.css'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'stage'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
-  /** Selebar wadahnya. */
   block?: boolean
-  /** Menampilkan titik memuat dan menonaktifkan tombol, misalnya saat simulasi login. */
   loading?: boolean
   icon?: ReactNode
   ref?: Ref<HTMLButtonElement>

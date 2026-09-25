@@ -1,0 +1,199 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+
+const read = (path) =>
+  JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
+const itemList = read('items.json')
+const items = new Set(itemList.map((item) => item.id))
+const byId = new Map(itemList.map((item) => [item.id, item]))
+const problems = []
+const JAPANESE = /[぀-ヿ一-龯]/
+const LESSON_BARE = 2
+
+function checkQuestion(question, where) {
+  const at = `${where} ${question.id}`
+  for (const id of question.items ?? [])
+    if (!items.has(id)) problems.push(`${at}: item ${id} tidak ada`)
+  if (['L01', 'L02', 'L03', 'L04', 'L09'].includes(question.type)) {
+    if (!Array.isArray(question.choices)) problems.push(`${at}: choices harus array`)
+    else if (!question.choices.includes(question.answer))
+      problems.push(`${at}: answer tidak ada di choices`)
+  }
+  if (question.type === 'L05' && !Array.isArray(question.pairs))
+    problems.push(`${at}: pairs harus array`)
+  if (
+    question.type === 'L09' &&
+    (typeof question.prompt?.before !== 'string' || typeof question.prompt?.after !== 'string')
+  )
+    problems.push(`${at}: prompt.before dan prompt.after wajib ada`)
+  if (question.type === 'L06') {
+    if (!Array.isArray(question.tokens)) problems.push(`${at}: tokens harus array`)
+    else if (question.prompt?.jp && question.tokens.some((token) => JAPANESE.test(token)))
+      problems.push(`${at}: bank kata terjemahan harus berbahasa Indonesia`)
+  }
+  if (question.type === 'L07' && !Array.isArray(question.accept))
+    problems.push(`${at}: accept harus array`)
+  if (question.bare && (question.type === 'L02' || question.audioText))
+    problems.push(`${at}: soal tanpa bantuan tidak boleh bergantung pada suara`)
+}
+
+function checkBareAtEnd(questions, where) {
+  const first = questions.findIndex((question) => question.bare)
+  if (first >= 0 && questions.slice(first).some((question) => !question.bare))
+    problems.push(`${where}: soal tanpa bantuan harus dikumpulkan di akhir`)
+}
+
+for (const file of readdirSync(new URL('../content/units/', import.meta.url))) {
+  const unit = read(`units/${file}`)
+  for (const lesson of unit.lessons) {
+    lesson.sessions.forEach((session, index) => {
+      const ids = session.questions.map((question) => question.id)
+      if (new Set(ids).size !== ids.length)
+        problems.push(`${lesson.id}#${index + 1}: id soal ganda`)
+      session.questions.forEach((question) => checkQuestion(question, `${lesson.id}#${index + 1}`))
+      checkBareAtEnd(session.questions, `${lesson.id}#${index + 1}`)
+      if (session.questions.filter((question) => question.bare).length < LESSON_BARE)
+        problems.push(
+          `${lesson.id}#${index + 1}: sesi harus diakhiri ${LESSON_BARE} soal tanpa bantuan`,
+        )
+    })
+  }
+  unit.test?.questions.forEach((question) => checkQuestion(question, `${unit.id} ujian`))
+  if (unit.test) checkBareAtEnd(unit.test.questions, `${unit.id} ujian`)
+}
+
+const pictures = new Set(itemList.filter((item) => item.emoji).map((item) => item.jp))
+const isPicture = (question) =>
+  question.layout === 'picture' && question.choices.every((choice) => pictures.has(choice))
+
+const INTRO_TYPES = { kana: ['L01', 'L02'], vocab: ['L03', 'L04'], pattern: ['L03', 'L04'] }
+const seen = new Set()
+const unitFiles = new Set(readdirSync(new URL('../content/units/', import.meta.url)))
+
+function teachOrder(question, where, teaching) {
+  for (const id of question.items ?? []) {
+    const item = byId.get(id)
+    if (!item || seen.has(id)) continue
+    const allowed = INTRO_TYPES[item.type] ?? []
+    if (!teaching) problems.push(`${where} ${question.id}: ${id} diuji sebelum pernah dikenalkan`)
+    else if (!allowed.includes(question.type)) {
+      problems.push(
+        `${where} ${question.id}: ${id} pertama muncul di ${question.type}, kenalkan dulu lewat ${allowed.join('/')}`,
+      )
+    } else if (question.type === 'L04' && item.type !== 'kana' && !isPicture(question)) {
+      problems.push(
+        `${where} ${question.id}: ${id} pertama muncul di L04 tanpa gambar, kenalkan lewat L03 atau soal gambar`,
+      )
+    }
+  }
+  for (const id of question.items ?? []) seen.add(id)
+}
+
+for (const stage of read('stages.json').stages) {
+  for (const unitMeta of stage.units) {
+    if (!unitFiles.has(`${unitMeta.id}.json`)) continue
+    const unit = read(`units/${unitMeta.id}.json`)
+    for (const lessonMeta of unitMeta.lessons) {
+      const lesson = unit.lessons.find((entry) => entry.id === lessonMeta.id)
+      lesson?.sessions.forEach((session, index) => {
+        session.questions.forEach((question) =>
+          teachOrder(question, `${lesson.id}#${index + 1}`, true),
+        )
+      })
+    }
+    unit.test?.questions.forEach((question) => teachOrder(question, `${unit.id} ujian`, false))
+  }
+}
+
+for (const file of readdirSync(new URL('../content/exams/', import.meta.url))) {
+  const exam = read(`exams/${file}`)
+  checkBareAtEnd(exam.questions, exam.id)
+  exam.questions.forEach((question) => {
+    checkQuestion(question, exam.id)
+    teachOrder(question, exam.id, false)
+  })
+}
+
+const stagesJson = read('stages.json')
+const mainUnits = stagesJson.stages.flatMap((stage) => stage.units)
+for (const focus of stagesJson.focus ?? []) {
+  const upTo = mainUnits.slice(0, mainUnits.findIndex((unit) => unit.id === focus.requires) + 1)
+  const known = new Set(upTo.flatMap((unit) => unit.items ?? []))
+  const unit = read(`units/${focus.id}.json`)
+  for (const lesson of unit.lessons) {
+    lesson.sessions.forEach((session, index) => {
+      for (const question of session.questions) {
+        const at = `${lesson.id}#${index + 1} ${question.id}`
+        for (const id of question.items ?? []) {
+          const item = byId.get(id)
+          if (!item || known.has(id)) continue
+          if (!focus.items.includes(id))
+            problems.push(`${at}: ${id} belum diajarkan sebelum ${focus.requires}`)
+          else if (
+            !INTRO_TYPES[item.type]?.includes(question.type) ||
+            (question.type === 'L04' && !isPicture(question))
+          )
+            problems.push(
+              `${at}: ${id} pertama muncul di ${question.type}, kenalkan lewat L03 atau soal gambar`,
+            )
+        }
+        for (const id of question.items ?? []) known.add(id)
+      }
+    })
+  }
+}
+
+const placement = read('placement.json')
+for (const [script, words] of Object.entries(placement.readingWords ?? {})) {
+  const pattern = script === 'hira' ? /^[ぁ-ゖー]+$/ : /^[ァ-ヺー]+$/
+  for (const word of words)
+    if (!pattern.test(word)) problems.push(`penempatan: kata baca ${word} bukan ${script}`)
+}
+
+for (const group of placement.kosakata) {
+  const upTo = mainUnits.slice(0, mainUnits.findIndex((unit) => unit.id === group.unit) + 1)
+  const allowed = new Set(upTo.flatMap((unit) => unit.items ?? []))
+  if (upTo.length === 0) problems.push(`penempatan: unit ${group.unit} tidak ada`)
+  for (const question of group.questions) {
+    checkQuestion(question, `penempatan ${group.unit}`)
+    for (const id of question.items ?? [])
+      if (!allowed.has(id))
+        problems.push(`penempatan ${group.unit} ${question.id}: ${id} belum diajarkan di unit ini`)
+  }
+}
+
+if (problems.length) {
+  console.error(problems.join('\n'))
+  process.exit(1)
+}
+console.log('Konten valid.')
+
+// Klip suara: hanya peringatan, karena membuat klip butuh VOICEVOX Engine (npm run voice).
+// Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
+const voiceIndex = 'src/assets/voice/index.json'
+if (existsSync(voiceIndex)) {
+  const clips = JSON.parse(readFileSync(voiceIndex, 'utf8')).clips
+  const missing = new Set()
+  const walk = (value) => {
+    if (typeof value === 'string') {
+      const text = value.trim()
+      if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) || /[A-Za-z〜~]/.test(text)) return
+      if (/^[っッー]+$/.test(text)) return
+      const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
+      if (!clips[key]) missing.add(text)
+    } else if (Array.isArray(value)) value.forEach(walk)
+    else if (value && typeof value === 'object') Object.values(value).forEach(walk)
+  }
+  const files = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? files(`${dir}/${entry.name}`)
+        : entry.name.endsWith('.json') && entry.name !== 'strokes.json'
+          ? [`${dir}/${entry.name}`]
+          : [],
+    )
+  for (const file of files('content')) walk(JSON.parse(readFileSync(file, 'utf8')))
+  if (missing.size)
+    console.warn(
+      `Peringatan: ${missing.size} teks belum punya klip suara (${[...missing].slice(0, 5).join(', ')}). Jalankan npm run voice.`,
+    )
+}

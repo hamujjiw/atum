@@ -1,0 +1,266 @@
+const BASE: Record<string, string> = {
+  a: 'あ',
+  i: 'い',
+  u: 'う',
+  e: 'え',
+  o: 'お',
+  ka: 'か',
+  ki: 'き',
+  ku: 'く',
+  ke: 'け',
+  ko: 'こ',
+  ga: 'が',
+  gi: 'ぎ',
+  gu: 'ぐ',
+  ge: 'げ',
+  go: 'ご',
+  sa: 'さ',
+  si: 'し',
+  shi: 'し',
+  su: 'す',
+  se: 'せ',
+  so: 'そ',
+  za: 'ざ',
+  zi: 'じ',
+  ji: 'じ',
+  zu: 'ず',
+  ze: 'ぜ',
+  zo: 'ぞ',
+  ta: 'た',
+  ti: 'ち',
+  chi: 'ち',
+  tu: 'つ',
+  tsu: 'つ',
+  te: 'て',
+  to: 'と',
+  da: 'だ',
+  di: 'ぢ',
+  du: 'づ',
+  de: 'で',
+  do: 'ど',
+  na: 'な',
+  ni: 'に',
+  nu: 'ぬ',
+  ne: 'ね',
+  no: 'の',
+  ha: 'は',
+  hi: 'ひ',
+  hu: 'ふ',
+  fu: 'ふ',
+  he: 'へ',
+  ho: 'ほ',
+  ba: 'ば',
+  bi: 'び',
+  bu: 'ぶ',
+  be: 'べ',
+  bo: 'ぼ',
+  pa: 'ぱ',
+  pi: 'ぴ',
+  pu: 'ぷ',
+  pe: 'ぺ',
+  po: 'ぽ',
+  ma: 'ま',
+  mi: 'み',
+  mu: 'む',
+  me: 'め',
+  mo: 'も',
+  ya: 'や',
+  yu: 'ゆ',
+  yo: 'よ',
+  ra: 'ら',
+  ri: 'り',
+  ru: 'る',
+  re: 'れ',
+  ro: 'ろ',
+  la: 'ら',
+  li: 'り',
+  lu: 'る',
+  le: 'れ',
+  lo: 'ろ',
+  wa: 'わ',
+  wi: 'うぃ',
+  we: 'うぇ',
+  wo: 'を',
+  fa: 'ふぁ',
+  fi: 'ふぃ',
+  fe: 'ふぇ',
+  fo: 'ふぉ',
+  va: 'ゔぁ',
+  vi: 'ゔぃ',
+  vu: 'ゔ',
+  ve: 'ゔぇ',
+  vo: 'ゔぉ',
+  xa: 'ぁ',
+  xi: 'ぃ',
+  xu: 'ぅ',
+  xe: 'ぇ',
+  xo: 'ぉ',
+  xya: 'ゃ',
+  xyu: 'ゅ',
+  xyo: 'ょ',
+  xtu: 'っ',
+  xtsu: 'っ',
+  xwa: 'ゎ',
+  nn: 'ん',
+  "n'": 'ん',
+  '-': 'ー',
+  '.': '。',
+  ',': '、',
+  '?': '？',
+  '!': '！',
+}
+
+const YOON_ROWS: Record<string, string> = {
+  ky: 'き',
+  gy: 'ぎ',
+  sy: 'し',
+  sh: 'し',
+  zy: 'じ',
+  jy: 'じ',
+  ty: 'ち',
+  cy: 'ち',
+  ch: 'ち',
+  dy: 'ぢ',
+  ny: 'に',
+  hy: 'ひ',
+  by: 'び',
+  py: 'ぴ',
+  my: 'み',
+  ry: 'り',
+}
+const SMALL: Record<string, string> = { a: 'ゃ', u: 'ゅ', o: 'ょ', e: 'ぇ' }
+
+const TABLE: Record<string, string> = { ...BASE }
+for (const [head, kana] of Object.entries(YOON_ROWS)) {
+  for (const [vowel, small] of Object.entries(SMALL)) {
+    if (vowel === 'e' && !['sh', 'ch', 'j'].includes(head)) continue
+    TABLE[head + vowel] = kana + small
+  }
+}
+for (const vowel of ['a', 'u', 'o'] as const) TABLE['j' + vowel] = 'じ' + SMALL[vowel]
+TABLE.je = 'じぇ'
+
+const MAX_KEY = Math.max(...Object.keys(TABLE).map((key) => key.length))
+const CONSONANTS = new Set('bcdfghjklmpqrstvwxyz'.split(''))
+
+export function hiraganaToKatakana(text: string): string {
+  return text.replace(/[ぁ-ゖ]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 0x60))
+}
+
+export function katakanaToHiragana(text: string): string {
+  return text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
+}
+
+export function toKana(
+  input: string,
+  options: { final?: boolean; katakana?: boolean } = {},
+): string {
+  const text = input.toLowerCase()
+  let out = ''
+  let i = 0
+  while (i < text.length) {
+    const char = text[i] ?? ''
+    const next = text[i + 1]
+
+    if (
+      char === 'n' &&
+      next !== undefined &&
+      next !== 'n' &&
+      next !== "'" &&
+      next !== 'y' &&
+      !'aiueo'.includes(next)
+    ) {
+      out += 'ん'
+      i += 1
+      continue
+    }
+    if (char === 'n' && next === 'n' && 'aiueoy'.includes(text[i + 2] ?? '-')) {
+      out += 'ん'
+      i += 1
+      continue
+    }
+    if (char === 'n' && next === undefined) {
+      out += options.final ? 'ん' : 'n'
+      i += 1
+      continue
+    }
+    if (CONSONANTS.has(char) && char === next && char !== 'n') {
+      out += 'っ'
+      i += 1
+      continue
+    }
+
+    let matched = false
+    for (let size = Math.min(MAX_KEY, text.length - i); size > 0; size -= 1) {
+      const kana = TABLE[text.slice(i, i + size)]
+      if (kana) {
+        out += kana
+        i += size
+        matched = true
+        break
+      }
+    }
+    if (!matched) {
+      out += char
+      i += 1
+    }
+  }
+  return options.katakana ? hiraganaToKatakana(out) : out
+}
+
+const CANONICAL = [
+  'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no',
+  'ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo',
+  'ga gi gu ge go za ji zu ze zo da de do ba bi bu be bo pa pi pu pe po',
+  'kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo',
+  'gya gyu gyo ja ju jo bya byu byo pya pyu pyo fa fi fe fo she che je',
+]
+  .join(' ')
+  .split(' ')
+
+const READING: Record<string, string> = {
+  ぢ: 'ji',
+  づ: 'zu',
+  ん: 'n',
+  てぃ: 'ti',
+  でぃ: 'di',
+  とぅ: 'tu',
+  うぃ: 'wi',
+  うぇ: 'we',
+  うぉ: 'wo',
+  ゔ: 'vu',
+  '。': '.',
+  '、': ',',
+  '？': '?',
+  '！': '!',
+}
+for (const syllable of CANONICAL) READING[toKana(syllable)] ??= syllable
+
+export function kanaToRomaji(text: string): string {
+  const kana = katakanaToHiragana(text)
+  let out = ''
+  let double = false
+  let i = 0
+  while (i < kana.length) {
+    const char = kana[i] ?? ''
+    if (char === 'っ') {
+      double = true
+      i += 1
+      continue
+    }
+    if (char === 'ー') {
+      out += out.match(/[aiueo](?=[^aiueo]*$)/)?.[0] ?? ''
+      i += 1
+      continue
+    }
+    const pair = READING[kana.slice(i, i + 2)]
+    const syllable = pair ?? READING[char] ?? char
+    out +=
+      double && /^[a-z]/.test(syllable)
+        ? (syllable.startsWith('ch') ? 't' : syllable[0]) + syllable
+        : syllable
+    double = false
+    i += pair ? 2 : 1
+  }
+  return out
+}

@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { findLesson } from '@/domain/courseView'
+import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
+import { useStats } from '@/hooks/useStats'
+import { contentService, progressService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
+import type { LessonOutcome } from '@/services/types'
+import { t } from '@/strings/id'
+import { LoginPrompt } from '../login/LoginPrompt'
+import { CatGrew } from './CatGrew'
+import { Loading, NotReady } from './NotReady'
+import { newItemsText, resultStats } from './format'
+import { Summary, SummaryButton } from './Summary'
+
+type Phase = 'play' | 'summary' | 'grew' | 'login'
+
+export function LessonRoute() {
+  const { lessonId = '' } = useParams()
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const { cat } = useStats()
+  const found = findLesson(course, lessonId)
+  const unitId = found?.unit.id ?? ''
+  const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
+  const [sessionIndex] = useState(() => {
+    const done = progress.lessons[lessonId]?.sessionsDone ?? 0
+    const total = found?.lesson.sessions ?? 1
+    return done >= total ? 0 : done
+  })
+  const [phase, setPhase] = useState<Phase>('play')
+  const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
+  const [result, setResult] = useState<PlayerResult | null>(null)
+
+  if (!found) return <NotReady />
+  if (unit.status === 'loading') return <Loading />
+  const lessonContent = unit.data?.lessons.find((lesson) => lesson.id === lessonId)
+  const session = lessonContent?.sessions[sessionIndex]
+  if (!session) return <NotReady />
+
+  const finish = async (result: PlayerResult) => {
+    const cardItems = (session.cards ?? []).flatMap((card) =>
+      card.kind === 'kana' ? [card.itemId] : [],
+    )
+    const itemIds = Array.from(
+      new Set([...cardItems, ...session.questions.flatMap((question) => question.items)]),
+    )
+    const next = await progressService.completeLesson({
+      unitId,
+      lessonId,
+      sessionsTotal: found.lesson.sessions,
+      accuracy: result.accuracy,
+      perfect: result.perfect,
+      itemIds,
+      durationMs: result.durationMs,
+    })
+    setOutcome(next)
+    setResult(result)
+    setPhase('summary')
+  }
+
+  const afterSummary = () => {
+    if (!outcome) return
+    if (outcome.cat.before !== outcome.cat.after) setPhase('grew')
+    else if (outcome.askToSignIn) setPhase('login')
+    else navigate('/belajar')
+  }
+
+  if (phase === 'play') {
+    return (
+      <LessonPlayer
+        questions={session.questions}
+        cards={session.cards}
+        items={itemsById}
+        romajiMode={found.unit.romajiMode}
+        onExit={() => navigate('/belajar')}
+        onFinish={finish}
+      />
+    )
+  }
+
+  if (!outcome || !result) return <Loading />
+
+  if (phase === 'grew') {
+    return (
+      <CatGrew
+        from={outcome.cat.before}
+        xp={outcome.xpTotal}
+        onContinue={() => (outcome.askToSignIn ? setPhase('login') : navigate('/belajar'))}
+      />
+    )
+  }
+
+  return (
+    <>
+      <Summary
+        title={result.perfect ? t.summary.perfectTitle : t.summary.title}
+        subtitle={
+          result.perfect
+            ? t.summary.perfectBody
+            : `${found.unit.code} · ${found.lesson.title}${
+                found.lesson.sessions > 1
+                  ? ` · ${t.summary.sessionProgress(outcome.sessionsDone, outcome.sessionsTotal)}`
+                  : ''
+              }`
+        }
+        outcome={outcome}
+        stage={cat.stage}
+        perfect={result.perfect}
+        stats={resultStats({
+          xp: outcome.xpGained,
+          accuracy: result.accuracy,
+          durationMs: result.durationMs,
+          questions: session.questions.length,
+        })}
+        items={<span>{newItemsText(outcome.newItems)}</span>}
+        actions={<SummaryButton onClick={afterSummary} />}
+      />
+      <LoginPrompt
+        open={phase === 'login'}
+        onLater={() => navigate('/belajar')}
+        onLinked={() => navigate('/belajar')}
+      />
+    </>
+  )
+}

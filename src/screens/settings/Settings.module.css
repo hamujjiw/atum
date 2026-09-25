@@ -1,0 +1,138 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  padding: 0 var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.title {
+  font-size: var(--text-heading);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.blue {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.gold {
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.purple {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.locked {
+  background: var(--color-background-2);
+  color: var(--color-locked-ink);
+  font-size: 13px;
+}
+
+.lockedText {
+  color: var(--color-text-2);
+}
+
+.lockIcon {
+  flex-shrink: 0;
+  color: var(--color-locked-ink);
+}
+
+.active {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.guestRow {
+  flex-wrap: wrap;
+}
+
+.smallButton {
+  min-height: 40px;
+  margin-bottom: var(--button-depth);
+  padding: 0 14px;
+  font-size: var(--text-small);
+}
+
+.danger {
+  color: var(--color-error-text);
+}
+
+.dangerText {
+  --btn-fg: var(--color-error-text);
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 14px;
+  border: 2px dashed var(--color-primary-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.demoLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details p {
+  padding: 0 16px 14px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.details[open] .chevron {
+  transform: rotate(90deg);
+}

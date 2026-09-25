@@ -4,19 +4,12 @@ import { t } from '@/strings/id'
 import { Icon } from './Icon'
 import styles from './ChoiceButton.module.css'
 
-/**
- * Status pilihan jawaban (PRD Bagian 9): normal, dipilih, lalu setelah diperiksa
- * jawaban benar hijau, pilihan salah merah, dan sisanya nonaktif.
- */
 export type ChoiceState = 'idle' | 'selected' | 'correct' | 'wrong' | 'disabled'
 
 interface ChoiceButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   state?: ChoiceState
-  /** Angka pintasan keyboard 1 sampai 4, tampil hanya di perangkat dengan mouse. */
   shortcut?: number
-  /** `center` untuk petak grid 2x2, `start` untuk daftar vertikal. */
   align?: 'start' | 'center'
-  /** Beri `ja` jika isi pilihan berupa teks Jepang. */
   lang?: string
   children: ReactNode
   ref?: Ref<HTMLButtonElement>

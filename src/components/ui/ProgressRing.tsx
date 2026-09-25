@@ -3,12 +3,10 @@ import { cx } from '@/lib/cx'
 import styles from './ProgressRing.module.css'
 
 interface ProgressRingProps {
-  /** Nilai 0 sampai 1. */
   value: number
   size?: number
   strokeWidth?: number
-  tone?: 'primary' | 'success' | 'warning'
-  /** Isi jika cincin tidak didampingi teks yang menjelaskan progresnya. */
+  tone?: 'primary' | 'success' | 'streak' | 'done'
   label?: string
   children?: ReactNode
   className?: string

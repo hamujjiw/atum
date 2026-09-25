@@ -1,0 +1,163 @@
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 4px 18px 20px;
+  animation: teach-in var(--duration-slow) var(--ease-out);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  font-size: var(--text-small);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 24px 16px 20px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 5px 0 var(--color-border);
+  text-align: center;
+}
+
+.emoji {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.kana {
+  font-size: 120px;
+  line-height: 1.05;
+}
+
+.word {
+  font-size: 44px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-primary-ink);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.readingLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  padding: 6px 8px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-faint);
+}
+
+.partKana {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.partRomaji {
+  color: var(--color-primary-ink);
+  font-size: var(--text-micro);
+}
+
+.romaji {
+  color: var(--color-primary-ink);
+  font-size: var(--text-heading);
+}
+
+.meaning {
+  font-size: var(--text-card-title);
+}
+
+.listen {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 6px;
+}
+
+.mnemonic {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  color: var(--color-done-strong);
+  font-size: var(--text-small);
+}
+
+.bulb {
+  flex-shrink: 0;
+  color: var(--color-done-text);
+}
+
+.mnemonicLabel {
+  display: block;
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+}
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+@keyframes teach-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.relation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.relationStep {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+}
+
+.relationNote {
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+  text-align: center;
+}

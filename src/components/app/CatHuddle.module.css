@@ -1,0 +1,34 @@
+.huddle {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(250px * var(--scale));
+  height: calc(212px * var(--scale));
+}
+
+.cat {
+  position: absolute;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 60%;
+  animation: lean 3.8s ease-in-out var(--phase) infinite alternate;
+}
+
+/* Ekor kucing belakang kiri akan mencuat di antara kepala, jadi disembunyikan. */
+.cat:first-child :global(.tail) {
+  visibility: hidden;
+}
+
+@keyframes lean {
+  from {
+    transform: rotate(var(--tilt));
+  }
+
+  to {
+    transform: rotate(calc(var(--tilt) * 0.4)) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat {
+    animation: none;
+  }
+}

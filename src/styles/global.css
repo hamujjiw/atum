@@ -6,6 +6,8 @@ body {
   min-height: 100dvh;
   font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-weight: var(--font-weight);
+  font-synthesis: none;
   line-height: var(--line-height);
   color: var(--color-text);
   background: var(--color-background);
@@ -14,18 +16,30 @@ body {
   overflow-x: hidden;
 }
 
-/* Teks Jepang selalu memakai font sistem Jepang (PRD Bagian 5.2) */
 :lang(ja) {
   font-family: var(--font-jp);
 }
 
-/* Kunci gulir halaman saat modal atau lembar bawah terbuka */
+h1,
+h2 {
+  font-weight: var(--font-weight-heavy);
+}
+
+h3,
+button,
+summary,
+b,
+strong,
+th {
+  font-weight: var(--font-weight-strong);
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-secondary);
+  outline: 3px solid var(--color-primary-ink);
   outline-offset: 2px;
 }
 
@@ -41,7 +55,6 @@ html:has(dialog[open]) {
   border: 0;
 }
 
-/* PRD Bagian 13: animasi dan konfeti dimatikan */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -51,4 +64,29 @@ html:has(dialog[open]) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Mizutama: bintik air bergaya Jepang, besar dan kecil berselang, di atas biru ai yang sedikit bergradasi. */
+.mizutama {
+  background-color: var(--ai-600);
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ai-300) 24%, transparent) 0 7px,
+      transparent 7.5px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ai-300) 16%, transparent) 0 3.5px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, var(--ai-500), var(--ai-600) 75%);
+  background-position:
+    0 0,
+    30px 30px,
+    0 0;
+  background-size:
+    60px 60px,
+    60px 60px,
+    100% 100%;
 }

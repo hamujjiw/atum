@@ -1,0 +1,221 @@
+import type { ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router'
+import page from '@/components/app/Page.module.css'
+import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
+import { audioService } from '@/services'
+import { t } from '@/strings/id'
+import styles from './About.module.css'
+
+const LINKS = {
+  kanjivg: 'https://kanjivg.tagaini.net',
+  ccBySa: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  ofl: 'https://openfontlicense.org',
+  voicevox: 'https://voicevox.hiroshiba.jp',
+}
+
+type LinkKey = keyof typeof LINKS
+
+const HOW_ICONS: IconName[] = ['book', 'review', 'cards', 'heart']
+
+const PAGES = {
+  about: { to: '/tentang', title: t.about.title, icon: 'info' },
+  sources: { to: '/tentang/sumber', title: t.about.sourcesTitle, icon: 'book' },
+  privacy: { to: '/tentang/privasi', title: t.about.privacyTitle, icon: 'lock' },
+} satisfies Record<string, { to: string; title: string; icon: IconName }>
+
+type PageKey = keyof typeof PAGES
+
+function AboutLayout({ title, children }: { title: string; children: ReactNode }) {
+  const navigate = useNavigate()
+  return (
+    <div className={styles.screen}>
+      <header className={styles.top}>
+        <IconButton icon="chevronLeft" label={t.about.back} onClick={() => navigate(-1)} />
+        <h1 className={styles.title}>{title}</h1>
+      </header>
+      <main className={styles.body}>{children}</main>
+    </div>
+  )
+}
+
+function SeeAlso({ pages }: { pages: PageKey[] }) {
+  return (
+    <section className={styles.section} aria-labelledby="lihat-juga">
+      <h2 id="lihat-juga" className={styles.heading}>
+        {t.about.seeAlso}
+      </h2>
+      <nav className={styles.rows} aria-labelledby="lihat-juga">
+        {pages.map((key) => (
+          <Link key={key} to={PAGES[key].to} className={styles.row}>
+            <span className={styles.rowIcon} aria-hidden="true">
+              <Icon name={PAGES[key].icon} size={20} />
+            </span>
+            <span className={styles.rowText}>{PAGES[key].title}</span>
+            <Icon name="chevronRight" size={20} />
+          </Link>
+        ))}
+      </nav>
+    </section>
+  )
+}
+
+/** Tentang atum: apa itu, cara belajarnya, gratis, dan isi versi ini. */
+export function About() {
+  return (
+    <AboutLayout title={t.about.title}>
+      <div className={styles.brand}>
+        <Logo size="lg" />
+        <span className={page.small}>
+          {t.about.version(__APP_VERSION__)} · {t.about.updated}
+        </span>
+      </div>
+
+      <section className={styles.section} aria-labelledby="apa-itu">
+        <h2 id="apa-itu" className={styles.heading}>
+          {t.about.whatTitle}
+        </h2>
+        {t.about.whatBody.map((paragraph) => (
+          <p key={paragraph} className={styles.text}>
+            {paragraph}
+          </p>
+        ))}
+      </section>
+
+      <section className={styles.section} aria-labelledby="cara">
+        <h2 id="cara" className={styles.heading}>
+          {t.about.howTitle}
+        </h2>
+        <ul className={styles.how}>
+          {t.about.how.map((item, index) => (
+            <li key={item.title} className={styles.howItem}>
+              <span className={styles.howIcon} aria-hidden="true">
+                <Icon name={HOW_ICONS[index] ?? 'star'} size={22} />
+              </span>
+              <span className={styles.howText}>
+                <span className={styles.howTitle}>{item.title}</span>
+                <span className={styles.howBody}>{item.body}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.freeCard} aria-labelledby="gratis">
+        <h2 id="gratis" className={styles.heading}>
+          {t.about.freeTitle}
+        </h2>
+        <p className={styles.text}>{t.about.freeBody}</p>
+      </section>
+
+      <section className={styles.section} aria-labelledby="versi">
+        <h2 id="versi" className={styles.heading}>
+          {t.about.releaseTitle}
+        </h2>
+        <ul className={styles.checks}>
+          {t.about.release.map((line) => (
+            <li key={line}>
+              <Icon name="check" size={18} strokeWidth={3} />
+              {line}
+            </li>
+          ))}
+        </ul>
+        <p className={page.small}>{t.about.releaseNext}</p>
+      </section>
+
+      <SeeAlso pages={['sources', 'privacy']} />
+      <p className={styles.footer}>{t.about.copyright}</p>
+    </AboutLayout>
+  )
+}
+
+/** Semua karya yang dipakai beserta pembuat, lisensi, dan perubahannya. */
+export function AboutSources() {
+  const fields = t.about.fields
+  const credit = audioService.voiceCredit
+  const sources = [...t.about.sources, credit ? t.about.voicePack(credit) : t.about.voiceDevice]
+  return (
+    <AboutLayout title={t.about.sourcesTitle}>
+      <p className={styles.lead}>{t.about.sourcesIntro}</p>
+
+      <ul className={styles.sources}>
+        {sources.map((source) => (
+          <li key={source.title} className={styles.source}>
+            <h2 className={styles.sourceTitle}>{source.title}</h2>
+            <dl className={styles.facts}>
+              <div>
+                <dt>{fields.use}</dt>
+                <dd>{source.use}</dd>
+              </div>
+              <div>
+                <dt>{fields.by}</dt>
+                <dd>{source.by}</dd>
+              </div>
+              <div>
+                <dt>{fields.license}</dt>
+                <dd>{source.license}</dd>
+              </div>
+              {'changes' in source && (
+                <div>
+                  <dt>{fields.changes}</dt>
+                  <dd>{source.changes}</dd>
+                </div>
+              )}
+            </dl>
+            {'links' in source && (
+              <div className={styles.links}>
+                {(source.links as readonly LinkKey[]).map((key) => (
+                  <a key={key} href={LINKS[key]} target="_blank" rel="noopener noreferrer">
+                    {t.about.links[key]}
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <section className={styles.note} aria-labelledby="merek">
+        <h2 id="merek" className={styles.noteTitle}>
+          {t.about.trademarkTitle}
+        </h2>
+        <p className={styles.noteBody}>{t.about.trademarkBody}</p>
+      </section>
+
+      <SeeAlso pages={['about', 'privacy']} />
+    </AboutLayout>
+  )
+}
+
+/** Data apa yang disimpan, di mana, dan cara menghapusnya. */
+export function AboutPrivacy() {
+  return (
+    <AboutLayout title={t.about.privacyTitle}>
+      <section className={styles.summary} aria-label={t.about.privacySummary}>
+        <span className={styles.summaryIcon} aria-hidden="true">
+          <Icon name="lock" size={26} />
+        </span>
+        <p className={styles.summaryText}>{t.about.privacySummary}</p>
+        <ul className={styles.facts2}>
+          {t.about.privacyFacts.map((fact) => (
+            <li key={fact}>
+              <Icon name="check" size={16} strokeWidth={3} />
+              {fact}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <dl className={styles.entries}>
+        {t.about.privacy.map((entry) => (
+          <div key={entry.title} className={styles.entry}>
+            <dt>{entry.title}</dt>
+            <dd>{entry.body}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className={styles.footer}>{t.about.privacyEffective}</p>
+
+      <SeeAlso pages={['about', 'sources']} />
+    </AboutLayout>
+  )
+}

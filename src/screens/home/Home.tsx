@@ -1,0 +1,206 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { StatsBar } from '@/components/app/StatsBar'
+import { useToast } from '@/components/app/Toast'
+import { Button, Cat, Paw, Skeleton } from '@/components/ui'
+import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { focusFor } from '@/domain/focus'
+import { clearDemoStatus } from '@/demo/applyPreset'
+import { useAppState } from '@/hooks/useAppState'
+import { useCourseView } from '@/hooks/useCourseView'
+import { useStats } from '@/hooks/useStats'
+import { course } from '@/services/local/contentService'
+import { t } from '@/strings/id'
+import { LoginPrompt } from '../login/LoginPrompt'
+import { FocusCard } from './FocusCard'
+import { LessonPopover } from './LessonPopover'
+import { nextSessionIndex } from './mapLayout'
+import { PawMap } from './PawMap'
+import { StreakSheet } from './StreakSheet'
+import { UnitSheet } from './UnitSheet'
+import styles from './Home.module.css'
+
+type Status = 'ready' | 'loading' | 'failed'
+
+export function Home() {
+  const state = useAppState()
+  const view = useCourseView()
+  const stats = useStats()
+  const navigate = useNavigate()
+  const [toast, showToast] = useToast()
+  const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
+  const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
+  const [streakOpen, setStreakOpen] = useState(false)
+  const [loginFor, setLoginFor] = useState<string | null>(null)
+  const [status, setStatus] = useState<Status>(
+    state.demo.homeStatus === 'test' ? 'loading' : 'ready',
+  )
+  const currentRef = useRef<HTMLButtonElement>(null)
+
+  const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
+
+  useEffect(() => {
+    if (status !== 'loading') return
+    const timer = window.setTimeout(() => setStatus('failed'), 1600)
+    return () => window.clearTimeout(timer)
+  }, [status])
+
+  useEffect(() => {
+    if (status !== 'ready') return
+    const toe = currentRef.current
+    if (toe && toe.getBoundingClientRect().bottom > window.innerHeight - 120) {
+      toe.scrollIntoView({ block: 'center' })
+    }
+  }, [status])
+
+  const startLesson = useCallback(
+    (lesson: LessonView) => {
+      const path = `/pelajaran/${lesson.meta.id}`
+      if (guestBlocked) {
+        setOpen(null)
+        setLoginFor(path)
+        return
+      }
+      navigate(path)
+    },
+    [guestBlocked, navigate],
+  )
+
+  const onToe = (unit: UnitView, lesson: LessonView) => {
+    if (lesson.status === 'locked') {
+      showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.lessonLocked)
+      return
+    }
+    setOpen((current) => (current?.lesson.meta.id === lesson.meta.id ? null : { unit, lesson }))
+  }
+
+  const onPad = (unit: UnitView) => {
+    if (unit.test.status === 'locked') {
+      showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.testLocked)
+      return
+    }
+    if (!unit.meta.test.playable) {
+      showToast(t.lessonCard.notReady)
+      return
+    }
+    const path = `/ulangan-unit/${unit.meta.id}`
+    if (guestBlocked) setLoginFor(path)
+    else navigate(path)
+  }
+
+  const onExam = (stage: StageView) => {
+    if (!stage.exam || stage.exam.status === 'locked') {
+      showToast(t.home.examLocked)
+      return
+    }
+    const path = `/ujian-tahap/${stage.meta.id}`
+    if (guestBlocked) setLoginFor(path)
+    else navigate(path)
+  }
+
+  const onGuide = (unit: UnitView) => {
+    if (unit.status === 'locked') showToast(t.home.nodeLocked)
+    else setSheetUnit(unit)
+  }
+
+  if (status !== 'ready') {
+    return (
+      <div className={styles.screen}>
+        <StatsBar />
+        {status === 'loading' ? (
+          <main className={styles.loading} aria-busy="true" aria-label={t.home.loadingLabel}>
+            <div className={styles.cards}>
+              <Skeleton height={60} />
+              <Skeleton height={60} />
+            </div>
+            <Skeleton height={76} />
+            <div className={styles.walk} aria-hidden="true">
+              {[0, 1, 2, 3].map((index) => (
+                <Paw key={index} size={34} className={styles.walkPaw} />
+              ))}
+            </div>
+            <p className={styles.muted}>{t.home.loadingWalk}</p>
+          </main>
+        ) : (
+          <main className={styles.failed}>
+            <Cat stage={stats.cat.stage} mood="sleep" size={150} label="" />
+            <h1 className={styles.failedTitle}>{t.home.loadFailed}</h1>
+            <Button
+              onClick={() => {
+                clearDemoStatus()
+                setStatus('ready')
+              }}
+            >
+              {t.common.retry}
+            </Button>
+          </main>
+        )}
+      </div>
+    )
+  }
+
+  const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
+
+  return (
+    <div className={styles.screen}>
+      <StatsBar onStreak={() => setStreakOpen(true)} />
+      <main className={styles.main}>
+        <PawMap
+          stages={view.stages}
+          slots={
+            focusRequires
+              ? {
+                  [focusRequires]: (
+                    <FocusCard
+                      onStart={(lessonId) => {
+                        const path = `/pelajaran/${lessonId}`
+                        if (guestBlocked) setLoginFor(path)
+                        else navigate(path)
+                      }}
+                    />
+                  ),
+                }
+              : undefined
+          }
+          catStage={stats.cat.stage}
+          openLessonId={open?.lesson.meta.id ?? null}
+          currentRef={currentRef}
+          onToe={onToe}
+          onPad={onPad}
+          onExam={onExam}
+          onGuide={onGuide}
+          popover={
+            open && (
+              <LessonPopover
+                unit={open.unit}
+                lesson={open.lesson}
+                onClose={() => setOpen(null)}
+                onStart={() => startLesson(open.lesson)}
+              />
+            )
+          }
+        />
+      </main>
+
+      <UnitSheet
+        unit={sheetUnit}
+        onClose={() => setSheetUnit(null)}
+        onStart={(unit) => {
+          setSheetUnit(null)
+          const lesson = unit.lessons.find((item) => item.status === 'current')
+          if (lesson && nextSessionIndex(lesson) < lesson.meta.playableSessions) startLesson(lesson)
+          else if (lesson) setOpen({ unit, lesson })
+          else onPad(unit)
+        }}
+      />
+      <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
+      <LoginPrompt
+        open={loginFor !== null}
+        required
+        returnTo={loginFor ?? '/belajar'}
+        onClose={() => setLoginFor(null)}
+      />
+      {toast}
+    </div>
+  )
+}

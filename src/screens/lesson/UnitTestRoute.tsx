@@ -1,0 +1,125 @@
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { Button } from '@/components/ui'
+import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { findUnit, nextUnit } from '@/domain/courseView'
+import { useAsync } from '@/hooks/useAsync'
+import { useStats } from '@/hooks/useStats'
+import { contentService, progressService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
+import type { TestOutcome } from '@/services/types'
+import { t } from '@/strings/id'
+import { CatGrew } from './CatGrew'
+import { Loading, NotReady } from './NotReady'
+import { formatDuration } from './format'
+import { Summary } from './Summary'
+import { UnitPassed } from './UnitPassed'
+
+type Phase = 'play' | 'result' | 'grew'
+
+export function UnitTestRoute() {
+  const { unitId = '' } = useParams()
+  const navigate = useNavigate()
+  const { cat } = useStats()
+  const meta = findUnit(course, unitId)
+  const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
+  const [attempt, setAttempt] = useState(0)
+  const [phase, setPhase] = useState<Phase>('play')
+  const [outcome, setOutcome] = useState<TestOutcome | null>(null)
+  const [duration, setDuration] = useState(0)
+
+  if (!meta) return <NotReady />
+  if (unit.status === 'loading') return <Loading />
+  const test = unit.data?.test
+  if (!test) return <NotReady />
+
+  const finish = async (result: PlayerResult) => {
+    const next = await progressService.completeUnitTest({
+      unitId,
+      score: result.accuracy,
+      passScore: test.passScore,
+      durationMs: result.durationMs,
+    })
+    setOutcome(next)
+    setDuration(result.durationMs)
+    setPhase('result')
+  }
+
+  if (phase === 'play') {
+    return (
+      <LessonPlayer
+        key={attempt}
+        questions={test.questions}
+        items={itemsById}
+        mode="test"
+        label={meta.test.title}
+        romajiMode={meta.romajiMode}
+        onExit={() => navigate('/belajar')}
+        onFinish={finish}
+      />
+    )
+  }
+
+  if (!outcome) return <Loading />
+
+  if (phase === 'grew') {
+    return (
+      <CatGrew
+        from={outcome.cat.before}
+        xp={outcome.xpTotal}
+        onContinue={() => navigate('/belajar')}
+      />
+    )
+  }
+
+  const afterPass = () =>
+    outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
+
+  if (outcome.passed) {
+    return (
+      <UnitPassed
+        label={t.unitPassed.label}
+        title={t.unitPassed.title(meta.code)}
+        count={{ label: t.unitPassed.lessons, value: meta.lessons.length }}
+        nextLabel={nextUnit(course, unitId) ? t.unitPassed.nextUnit : t.common.continue}
+        next={nextUnit(course, unitId)}
+        outcome={outcome}
+        stage={cat.stage}
+        onNext={afterPass}
+        onMap={() => navigate('/belajar')}
+      />
+    )
+  }
+
+  return (
+    <Summary
+      title={t.summary.testFailed}
+      subtitle={t.summary.testFailedBody(Math.round(outcome.score * 100))}
+      outcome={outcome}
+      stage={cat.stage}
+      mood="sad"
+      stats={[
+        { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },
+        { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' },
+        { label: t.summary.time, value: formatDuration(duration), tone: 'time' },
+      ]}
+      actions={
+        <>
+          <Button
+            block
+            autoFocus
+            onClick={() => {
+              setAttempt((value) => value + 1)
+              setPhase('play')
+            }}
+          >
+            {t.summary.retryTest}
+          </Button>
+          <Button block variant="ghost" onClick={() => navigate('/belajar')}>
+            {t.summary.backToMap}
+          </Button>
+        </>
+      }
+    />
+  )
+}

@@ -2,7 +2,6 @@ import { cx } from '@/lib/cx'
 import styles from './ProgressBar.module.css'
 
 interface ProgressBarProps {
-  /** Nilai 0 sampai 1. */
   value: number
   label: string
   tone?: 'success' | 'primary'

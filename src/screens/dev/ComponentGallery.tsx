@@ -1,73 +1,112 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import {
   BottomSheet,
   Button,
   Card,
+  Cat,
   ChoiceButton,
   Icon,
   IconButton,
   Jp,
+  Logo,
   Modal,
+  Paw,
   ProgressBar,
   ProgressRing,
   Skeleton,
   type ChoiceState,
 } from '@/components/ui'
+import { CAT_MOODS, CAT_STAGES, catGrowth, type CatMood, type CatStage } from '@/domain/catGrowth'
 import { t } from '@/strings/id'
 import styles from './ComponentGallery.module.css'
 
-/*
- * Halaman pengembangan untuk mencoba komponen dasar (PRD Bagian 15 langkah 2).
- * Teks contoh di sini bukan teks antarmuka produk, jadi sengaja tidak masuk ke strings/id.ts.
- */
-
-const colorTokens = [
-  'primary',
-  'primary-dark',
-  'primary-strong',
-  'secondary',
-  'background',
-  'surface',
-  'text',
-  'text-muted',
-  'success',
-  'success-strong',
-  'error',
-  'error-strong',
-  'warning',
-  'locked',
-  'border',
+const palette = [
+  {
+    title: 'Ai',
+    names: ['ai-900', 'ai-800', 'ai-700', 'ai-600', 'ai-500', 'ai-300', 'ai-100', 'ai-50'],
+  },
+  { title: 'Netral', names: ['sumi', 'sumi-2', 'sumi-3', 'line-2', 'line', 'washi-2', 'washi'] },
+  {
+    title: 'Makna',
+    names: ['matcha-700', 'matcha', 'err-700', 'err', 'yama', 'yama-100', 'beni', 'lock'],
+  },
 ]
 
+const stages = [
+  { tahap: 0, name: 'Huruf dan Bunyi', color: 'beni-600' },
+  { tahap: 1, name: 'Bertahan Hidup', color: 'ai-600' },
+  { tahap: 2, name: 'Kalimat Dasar', color: 'asagi' },
+  { tahap: 3, name: 'Menuju N5', color: 'fuji' },
+]
+
+const catSizes: Record<CatStage, number> = {
+  bayi: 44,
+  anak: 54,
+  remaja: 62,
+  muda: 68,
+  dewasa: 76,
+}
+
+const moodNames: Record<CatMood, string> = {
+  idle: 'Diam',
+  happy: 'Senang',
+  sad: 'Sedih',
+  sleep: 'Tidur',
+  cheer: 'Bersorak',
+}
+
 const kanaChoices = ['a', 'i', 'u', 'o']
+const xpFormat = new Intl.NumberFormat('id-ID')
 
 export function ComponentGallery() {
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Jp className={styles.logo}>{t.app.logo}</Jp>
-        <h1 className={styles.pageTitle}>Galeri komponen</h1>
-        <p className={styles.muted}>
-          Fondasi tampilan Fase 1. Semua nilai diambil dari design token.
-        </p>
+      <header className={styles.hero}>
+        <Logo size="lg" tone="white" />
+        <Jp className={styles.tagline}>{t.app.tagline}</Jp>
+        <p className={styles.heroText}>Galeri komponen · fondasi tampilan Fase 1</p>
       </header>
 
+      <Section title="Logo">
+        <div className={styles.logoRow}>
+          <Logo variant="icon" size="md" />
+          <Logo variant="stacked" size="sm" />
+          <Logo size="sm" />
+        </div>
+        <div className={styles.logoDark}>
+          <Logo size="md" tone="white" />
+        </div>
+      </Section>
+
       <Section title="Warna">
-        <div className={styles.swatches}>
-          {colorTokens.map((name) => (
-            <div key={name} className={styles.swatch}>
-              <span className={styles.swatchColor} style={{ background: `var(--color-${name})` }} />
-              <code className={styles.swatchName}>{name}</code>
+        {palette.map((group) => (
+          <div key={group.title} className={styles.stack}>
+            <span className={styles.caption}>{group.title}</span>
+            <div className={styles.swatches}>
+              {group.names.map((name) => (
+                <Swatch key={name} name={name} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <span className={styles.caption}>Warna tahap</span>
+        <div className={styles.stageColors}>
+          {stages.map((stage) => (
+            <div key={stage.tahap} className={styles.stageColor} data-tahap={stage.tahap}>
+              <span className={styles.stageNum}>{stage.tahap}</span>
+              <span>{stage.name}</span>
             </div>
           ))}
         </div>
       </Section>
 
       <Section title="Tipografi">
-        <p className={styles.typeTitle}>Judul layar 22 px</p>
-        <p className={styles.typeCardTitle}>Judul kartu 18 px</p>
-        <p>Teks isi 16 px untuk penjelasan singkat.</p>
-        <p className={styles.typeSmall}>Label kecil 13 px</p>
+        <p className={styles.typeDisplay}>Judul besar 34</p>
+        <p className={styles.typeTitle}>Judul layar 26</p>
+        <p className={styles.typeHeading}>Subjudul 20</p>
+        <p>Teks isi 16 untuk penjelasan singkat.</p>
+        <p className={styles.typeSmall}>Teks kecil 14</p>
+        <p className={styles.typeMicro}>Label 13</p>
         <div className={styles.jpRow}>
           <Jp size="kana">あ</Jp>
           <Jp size="word">ほん</Jp>
@@ -83,15 +122,24 @@ export function ComponentGallery() {
           <Button block variant="secondary">
             Saya sudah punya akun
           </Button>
-          <div className={styles.row}>
+          <div className={styles.grid}>
             <Button variant="success">{t.common.continue}</Button>
-            <Button variant="danger">{t.common.continue}</Button>
+            <Button variant="danger">Mengerti</Button>
+          </div>
+          <div className={styles.grid}>
+            {stages.map((stage) => (
+              <div key={stage.tahap} data-tahap={stage.tahap} className={styles.stack}>
+                <Button block variant="stage">
+                  Tahap {stage.tahap}
+                </Button>
+              </div>
+            ))}
           </div>
           <Button block disabled>
             {t.common.check}
           </Button>
           <LoadingButtonDemo />
-          <Button variant="ghost">Nanti saja</Button>
+          <Button variant="ghost">{t.common.later}</Button>
         </div>
       </Section>
 
@@ -127,24 +175,57 @@ export function ComponentGallery() {
         </div>
       </Section>
 
-      <Section title="Bilah progres">
+      <Section title="Progres">
         <ProgressDemo />
-      </Section>
-
-      <Section title="Cincin progres">
         <div className={styles.row}>
-          <ProgressRing value={0.5} size={72} label="Target harian">
-            <span className={styles.ringText}>1/2</span>
+          <ProgressRing value={0.5} size={72} tone="streak" label="Target harian">
+            <span>1/2</span>
           </ProgressRing>
           <ProgressRing value={1} size={72} tone="success" label="Target harian">
             <Icon name="check" strokeWidth={3} className={styles.ringSuccess} />
           </ProgressRing>
-          <ProgressRing value={0.35} size={80} strokeWidth={6}>
-            <span className={styles.nodeDemo}>
-              <Jp>あ</Jp>
-            </span>
+          <ProgressRing value={0.65} size={72} tone="done" label="Menuju tahap berikutnya">
+            <Paw size={30} className={styles.pawDone} />
           </ProgressRing>
         </div>
+      </Section>
+
+      <Section title="Paw">
+        <div className={styles.row}>
+          {[16, 24, 32, 48].map((size) => (
+            <Paw key={size} size={size} className={styles.pawBrand} />
+          ))}
+          <Paw size={32} className={styles.pawStreak} label="Streak" />
+          <Paw size={32} className={styles.pawDone} label="Selesai" />
+        </div>
+        <span className={styles.caption}>Huruf dikuasai: jari terisi dari level 2 sampai 5</span>
+        <div className={styles.kanaLevels}>
+          {[1, 2, 3, 4, 5, 6].map((level) => (
+            <div key={level} className={styles.kanaCell}>
+              <Jp className={styles.kanaGlyph}>さ</Jp>
+              <span className={styles.kanaRomaji}>sa</span>
+              <Paw
+                size={20}
+                filled={level - 1}
+                className={styles.pawDone}
+                label={level === 6 ? 'Dikuasai' : `Level ${level}`}
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Kucing">
+        <div className={styles.catLineup}>
+          {CAT_STAGES.map((stage) => (
+            <figure key={stage} className={styles.catFigure}>
+              <Cat stage={stage} size={catSizes[stage]} label={t.cat.stageLong[stage]} />
+              <figcaption>{t.cat.stage[stage]}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <MoodDemo />
+        <GrowthDemo />
       </Section>
 
       <Section title="Kartu">
@@ -185,6 +266,18 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h2 className={styles.sectionTitle}>{title}</h2>
       {children}
     </section>
+  )
+}
+
+function Swatch({ name }: { name: string }) {
+  return (
+    <div className={styles.swatch}>
+      <span
+        className={styles.swatchColor}
+        style={{ '--swatch': `var(--${name})` } as CSSProperties}
+      />
+      <span className={styles.swatchName}>{name}</span>
+    </div>
   )
 }
 
@@ -261,7 +354,7 @@ function ProgressDemo() {
     <div className={styles.stack}>
       <ProgressBar value={value} label={t.lesson.progressLabel} />
       <ProgressBar value={value} label={t.lesson.progressLabel} tone="primary" />
-      <div className={styles.row}>
+      <div className={styles.grid}>
         <Button variant="secondary" onClick={() => setValue((v) => Math.max(0, v - 0.1))}>
           −10%
         </Button>
@@ -273,11 +366,76 @@ function ProgressDemo() {
   )
 }
 
+function MoodDemo() {
+  const [stage, setStage] = useState<CatStage>('anak')
+  return (
+    <Card>
+      <div className={styles.moodRow}>
+        {CAT_MOODS.map((mood) => (
+          <figure key={mood} className={styles.catFigure}>
+            <Cat stage={stage} mood={mood} size={60} />
+            <figcaption>{moodNames[mood]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className={styles.chips} role="group" aria-label="Pilih bentuk kucing">
+        {CAT_STAGES.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={styles.chip}
+            aria-pressed={item === stage}
+            onClick={() => setStage(item)}
+          >
+            <Cat stage={item} face size={22} label="" />
+            {t.cat.stage[item]}
+          </button>
+        ))}
+      </div>
+    </Card>
+  )
+}
+
+function GrowthDemo() {
+  const [xp, setXp] = useState(1240)
+  const growth = catGrowth(xp)
+  return (
+    <Card className={styles.growth}>
+      <div className={styles.growthTop}>
+        <Cat stage={growth.stage} size={120} />
+        <div className={styles.stack}>
+          <span className={styles.typeHeading}>
+            {t.cat.stageLong[growth.stage]} · {t.cat.age(growth.ageMonths)}
+          </span>
+          <span className={styles.muted}>{xpFormat.format(xp)} XP</span>
+        </div>
+      </div>
+      <ProgressBar value={growth.progressToNext} label="Menuju bentuk berikutnya" tone="primary" />
+      <span className={styles.typeSmall}>
+        {growth.next
+          ? t.cat.toNextStage(xpFormat.format(growth.xpToNext), t.cat.stageLong[growth.next])
+          : t.cat.maxStage}
+      </span>
+      <label className={styles.slider}>
+        <span className={styles.caption}>Coba geser XP</span>
+        <input
+          type="range"
+          min={0}
+          max={36000}
+          step={20}
+          value={xp}
+          onChange={(event) => setXp(Number(event.target.value))}
+        />
+      </label>
+    </Card>
+  )
+}
+
 const lessons = [
   { title: 'Vokal あいうえお', status: 'Selesai', minutes: 6 },
-  { title: 'Latihan vokal', status: 'Berikutnya', minutes: 5 },
-  { title: 'Baris かきくけこ', status: 'Terkunci', minutes: 7 },
-  { title: 'Ulangan unit H1', status: 'Terkunci', minutes: 8 },
+  { title: 'Baris かきくけこ', status: 'Berikutnya', minutes: 7 },
+  { title: 'Dengar', status: 'Terkunci', minutes: 5 },
+  { title: 'Campur', status: 'Terkunci', minutes: 6 },
 ]
 
 function OverlayDemo() {
@@ -335,6 +493,9 @@ function OverlayDemo() {
           </>
         }
       >
+        <div className={styles.modalCat}>
+          <Cat stage="anak" mood="sad" size={110} />
+        </div>
         <p>{t.lesson.exitBody}</p>
       </Modal>
     </div>
