@@ -1,7 +1,7 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
 import { AppShell } from './AppShell'
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <AppShell />,
     children: [
@@ -16,4 +16,10 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]
+
+// Pratinjau artifact (npm run build:artifact) berjalan di bingkai tanpa alamat URL sendiri.
+const createRouter =
+  import.meta.env.VITE_MEMORY_ROUTER === '1' ? createMemoryRouter : createBrowserRouter
+
+export const router = createRouter(routes)

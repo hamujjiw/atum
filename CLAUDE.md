@@ -17,6 +17,7 @@ npm run typecheck
 npm run lint
 npm run format        # rapikan dengan Prettier
 npm run format:check
+npm run build:artifact  # satu berkas pratinjau di dist-artifact/manabi.html untuk artifact claude.ai
 ```
 
 Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, dan `build`.
@@ -65,4 +66,5 @@ tests/e2e/            Playwright
 - Aturan SRS, XP, target harian, dan streak memakai rumus di Catatan Fase 2 Bagian 7 sampai 9.
 - Alur E: ditambah satu pelajaran contoh pendek di H8 (ア イ ウ エ オ) dan di Unit 1 (salam), supaya hasil tes penempatan punya pelajaran pertama yang bisa dimainkan.
 - Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". Tombol di modal itu membawa ke S10.
+- Pratinjau mockup dipublikasikan sebagai artifact claude.ai dari `dist-artifact/manabi.html` (build mode `artifact`: satu berkas, font tertanam, router memori lewat `.env.artifact`). Terbitkan ulang ke artifact yang sama setiap selesai satu langkah.
 - Galeri komponen ada di `/_komponen`. Untuk sementara `/` diarahkan ke sana sampai S01 dan S04 dibuat. Nanti galeri hanya tampil di mode demo.
