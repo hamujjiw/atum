@@ -192,6 +192,12 @@ export function Home() {
           else if (lesson) setOpen({ unit, lesson })
           else onPad(unit)
         }}
+        onSkip={(unit) => {
+          setSheetUnit(null)
+          const path = `/ulangan-unit/${unit.meta.id}?lompat=1`
+          if (guestBlocked) setLoginFor(path)
+          else navigate(path)
+        }}
       />
       <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
       <LoginPrompt

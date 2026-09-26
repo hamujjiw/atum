@@ -80,6 +80,19 @@ export function buildReviewQuestions(
     }
 
     const meaning = item.meaning ?? ''
+    if (item.type === 'kanji' && level >= 3 && Math.random() < 0.5) {
+      return [
+        {
+          id: qid,
+          type: 'L04',
+          prompt: { id: meaning },
+          choices: shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)]),
+          answer: item.jp,
+          items: [id],
+        },
+      ]
+    }
+
     if (item.type === 'vocab' && level >= 3) {
       const isKatakana = hiraganaToKatakana(item.jp) === item.jp
       if (Math.random() < 0.5 || isKatakana) {
@@ -99,7 +112,8 @@ export function buildReviewQuestions(
           id: qid,
           type: 'L07',
           prompt: { id: `Ketik: ${meaning}` },
-          accept: [item.jp],
+          // Kata berkanji diketik dengan bacaannya.
+          accept: item.jp === item.audioText ? [item.jp] : [item.jp, item.audioText],
           items: [id],
         },
       ]

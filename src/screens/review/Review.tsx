@@ -9,6 +9,7 @@ import { MASTERED_LEVEL, nextReview, REVIEW_SESSION_SIZE } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { itemsById } from '@/services/local/contentService'
+import { CatNap } from '@/components/app/CatNap'
 import { t } from '@/strings/id'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
@@ -18,6 +19,7 @@ const GROUPS: { type: ItemType; glyph: string; tone: string }[] = [
   { type: 'kana', glyph: 'あ', tone: 'kana' },
   { type: 'vocab', glyph: 'ほん', tone: 'vocab' },
   { type: 'pattern', glyph: '〜は', tone: 'pattern' },
+  { type: 'kanji', glyph: '字', tone: 'kanji' },
 ]
 
 function whenText(at: number, now: number) {
@@ -79,9 +81,11 @@ export function Review() {
         </section>
       ) : (
         <section className={`${styles.hero} ${styles.heroDone}`}>
-          <span className={styles.doneTitle}>{t.review.doneTitle}</span>
-          <span className={page.small}>{t.review.empty}</span>
-          <Cat stage={cat.stage} mood="sleep" size={96} label="" className={styles.heroCat} />
+          <div className={styles.doneText}>
+            <span className={styles.doneTitle}>{t.review.doneTitle}</span>
+            <span className={page.small}>{t.review.empty}</span>
+          </div>
+          <CatNap label="" />
         </section>
       )}
 

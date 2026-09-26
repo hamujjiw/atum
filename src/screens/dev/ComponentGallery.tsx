@@ -120,7 +120,7 @@ export function ComponentGallery() {
         <div className={styles.stack}>
           <Button block>Mulai belajar</Button>
           <Button block variant="secondary">
-            Saya sudah punya akun
+            Aku sudah punya akun
           </Button>
           <div className={styles.grid}>
             <Button variant="success">{t.common.continue}</Button>
@@ -387,7 +387,7 @@ function MoodDemo() {
             aria-pressed={item === stage}
             onClick={() => setStage(item)}
           >
-            <Cat stage={item} face size={22} label="" />
+            <Cat stage={item} face size={22} animated={false} label="" />
             {t.cat.stage[item]}
           </button>
         ))}

@@ -5,3 +5,4 @@
 
 利用規約の詳細は以下をご確認ください。  
 https://meimeihimari.wixsite.com/himari/terms-of-use
+

@@ -116,6 +116,7 @@ export function Profile() {
             <li>{t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal)}</li>
             <li>{t.profile.journeyWords(counts.words)}</li>
             <li>{t.profile.journeyKana(counts.kana, KANA_TOTAL)}</li>
+            {counts.kanji > 0 && <li>{t.profile.journeyKanji(counts.kanji)}</li>}
           </ul>
           <p className={page.small}>
             {journey.finishDay

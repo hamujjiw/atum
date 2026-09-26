@@ -53,6 +53,8 @@ const firstLessonOf = (unitId: string) =>
 const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'star', none: 'close' }
 
 function PlacementTest({ content }: { content: PlacementContent }) {
+  // Tes kosakata hanya untuk unit yang punya soal penempatan; unit mulai dihitung dari seluruh jalur.
+  const testOrder = content.kosakata.map((group) => group.unit)
   const navigate = useNavigate()
   const { user } = useAppState()
   const withKatakana = user?.onboarding?.kana === 'both'
@@ -134,7 +136,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             { unitId: step.unitId, correct, total: step.questions.length },
           ]
           setScores({ ...scores, units: list })
-          const unitId = nextVocabUnit(list, unitOrder)
+          const unitId = nextVocabUnit(list, testOrder)
           setStep(unitId ? vocabStep(unitId, round) : { part: 'result' })
         }}
       />
@@ -154,7 +156,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
           <Button
             block
             autoFocus
-            onClick={() => setStep(vocabStep(nextVocabUnit([], unitOrder) ?? 'u1', 0))}
+            onClick={() => setStep(vocabStep(nextVocabUnit([], testOrder) ?? 'u1', 0))}
           >
             {t.common.continue}
           </Button>

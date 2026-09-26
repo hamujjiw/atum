@@ -1,0 +1,37 @@
+.nap {
+  position: relative;
+  flex-shrink: 0;
+  width: 172px;
+  height: 112px;
+  margin-right: var(--space-4);
+}
+
+.cat {
+  position: absolute;
+  bottom: -8px;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 92%;
+  animation: lean 4s ease-in-out var(--phase) infinite alternate;
+}
+
+/* Hanya kucing tengah yang memperlihatkan zzz, dan hanya ekor kucing kanan yang terlihat. */
+.cat:not(:last-child) :global(.zzz),
+.cat:not(:nth-child(2)) :global(.tail) {
+  display: none;
+}
+
+@keyframes lean {
+  from {
+    transform: rotate(var(--tilt));
+  }
+
+  to {
+    transform: rotate(calc(var(--tilt) * 1.4)) translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat {
+    animation: none;
+  }
+}

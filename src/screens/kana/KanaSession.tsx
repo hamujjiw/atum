@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import type { KanaScript } from '@/domain/content'
 import { planKanaSession } from '@/domain/kanaSession'
+import { planKanjiSession } from '@/domain/kanjiSession'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { progressService } from '@/services'
@@ -12,6 +12,7 @@ import { t } from '@/strings/id'
 import { CatGrew } from '../lesson/CatGrew'
 import { newItemsText, resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
+import { scriptOf } from './script'
 
 type Mode = 'learn' | 'practice'
 
@@ -20,10 +21,11 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const { script } = useParams()
   const { srs } = useAppState()
   const { cat } = useStats()
-  const kanaScript: KanaScript | null = script === 'hira' || script === 'kata' ? script : null
-  const [plan] = useState(() =>
-    kanaScript ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById) : null,
-  )
+  const kanaScript = scriptOf(script)
+  const [plan] = useState(() => {
+    if (kanaScript === 'kanji') return planKanjiSession(mode, srs.items, itemsById)
+    return kanaScript ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById) : null
+  })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
   const [grew, setGrew] = useState(false)
 
@@ -68,7 +70,9 @@ export function KanaSession({ mode }: { mode: Mode }) {
         result.perfect
           ? t.summary.perfectTitle
           : mode === 'learn'
-            ? t.kana.learnDone
+            ? kanaScript === 'kanji'
+              ? t.kana.learnKanjiDone
+              : t.kana.learnDone
             : t.kana.practiceDone
       }
       subtitle={result.perfect ? t.summary.perfectBody : undefined}

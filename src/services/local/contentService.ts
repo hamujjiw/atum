@@ -7,7 +7,7 @@ import type {
   StrokeData,
   UnitContent,
 } from '@/domain/content'
-import { tokenize, type Gloss } from '@/domain/hints'
+import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import glossaryJson from '../../../content/glossary.json'
 import courseJson from '../../../content/stages.json'
@@ -27,14 +27,46 @@ export const itemsById: Record<string, Item> = Object.fromEntries(
 )
 
 export const glossary = new Map<string, Gloss>([
-  ...glossaryJson.map((entry): [string, Gloss] => [entry.jp, entry]),
+  ...(glossaryJson as (Gloss & { jp: string })[]).map((entry): [string, Gloss] => [
+    entry.jp,
+    entry,
+  ]),
   ...itemList
     .filter((item) => item.type === 'vocab')
     .map((item): [string, Gloss] => [
       item.jp,
-      { romaji: item.romaji ?? '', meaning: item.meaning ?? '', id: item.id },
+      {
+        romaji: item.romaji ?? '',
+        meaning: item.meaning ?? '',
+        id: item.id,
+        ...(item.kana && item.kana !== item.jp ? { kana: item.kana } : {}),
+      },
     ]),
 ])
+
+/**
+ * Kamus untuk suara: ditambah bacaan kana kata berkanji (かようび untuk 火曜日) supaya teks kana di
+ * `audioText` tidak dipotong jadi partikel. Bacaan satu huruf dilewati karena bentrok dengan partikel.
+ */
+export const speechGlossary = new Map<string, Gloss>([
+  ...[...glossary.values()].flatMap((gloss): [string, Gloss][] =>
+    gloss.kana && gloss.kana.length > 1 && !glossary.has(gloss.kana) ? [[gloss.kana, gloss]] : [],
+  ),
+  ...glossary,
+])
+
+/** Kanji yang diajarkan, dari huruf ke id butir SRS-nya. */
+export const kanjiChars = new Map(
+  itemList.filter((item) => item.type === 'kanji').map((item) => [item.jp, item.id]),
+)
+
+/** Bacaan kana sebuah teks: kata berkanji diganti bacaannya, untuk suara dan romaji. */
+export function kanaOf(text: string): string {
+  if (!hasKanji(text)) return text
+  return tokenize(text, glossary)
+    .map((segment) => segment.gloss?.kana ?? segment.text)
+    .join('')
+}
 
 const kanaByJp = new Map(
   itemList.filter((item) => item.type === 'kana').map((item) => [item.jp, item]),

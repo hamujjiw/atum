@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => ({
     mode === 'artifact'
       ? {
           outDir: 'dist-artifact',
-          assetsInlineLimit: () => true,
+          assetsInlineLimit: (file: string) => !file.endsWith('voice.bin'),
           cssCodeSplit: false,
           rolldownOptions: { output: { codeSplitting: false } },
         }

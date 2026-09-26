@@ -12,7 +12,9 @@ const server = await createServer({
 })
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
 const { voiceKey, isOneMora } = await server.ssrLoadModule('/src/domain/voice.ts')
-const { glossary } = await server.ssrLoadModule('/src/services/local/contentService.ts')
+const { speechGlossary, kanaOf } = await server.ssrLoadModule(
+  '/src/services/local/contentService.ts',
+)
 await server.close()
 
 const files = (dir) =>
@@ -32,12 +34,18 @@ const add = (text, slow) => {
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
   if (texts.has(key)) return
-  const speak = slow ? slowSpeechText(clean, glossary) : clean
-  if (slow && speak === clean) return
-  texts.set(key, { key, text: speak, slow, oneMora: !slow && isOneMora(clean) })
+  // Kanji dibacakan dari bacaan kananya supaya VOICEVOX tidak salah baca (日 bisa ひ atau にち).
+  const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
+  if (slow && paced === clean) return
+  const speak = kanaOf(paced)
+  texts.set(key, { key, text: speak, slow, oneMora: !slow && isOneMora(kanaOf(clean)) })
 }
 
+// Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
+const SILENT = new Set(['on', 'kun'])
+
 const walk = (value, field) => {
+  if (SILENT.has(field)) return
   if (typeof value === 'string') {
     add(value, false)
     if (field === 'audioText') add(value, true)

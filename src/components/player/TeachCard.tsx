@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
+import { furiganaParts } from '@/domain/hints'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { audioService } from '@/services'
-import { romajiOf } from '@/services/local/contentService'
+import { itemList, romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings/id'
 import styles from './Teach.module.css'
 
@@ -101,6 +102,50 @@ function Relation({ item }: { item: Item }) {
   )
 }
 
+/** Arti, bacaan on dan kun, serta satu contoh kata untuk kanji baru. */
+function KanjiFacts({ item }: { item: Item }) {
+  const word = itemList.find((entry) => entry.type === 'vocab' && entry.jp === item.example)
+  return (
+    <>
+      <span className={styles.meaning}>= {item.meaning}</span>
+      <dl className={styles.readings}>
+        {item.on && (
+          <div className={styles.readingRow}>
+            <dt>{t.teach.onyomi}</dt>
+            <dd lang="ja">{item.on}</dd>
+          </div>
+        )}
+        {item.kun && (
+          <div className={styles.readingRow}>
+            <dt>{t.teach.kunyomi}</dt>
+            <dd lang="ja">{item.kun}</dd>
+          </div>
+        )}
+      </dl>
+      {word && (
+        <div className={styles.kanjiExample}>
+          <span className={styles.readingLabel}>{t.teach.example}</span>
+          <Jp className={styles.exampleWord}>
+            {furiganaParts(word.jp, word.audioText).map((part, index) =>
+              part.reading ? (
+                <ruby key={index}>
+                  {part.text}
+                  <rt>{part.reading}</rt>
+                </ruby>
+              ) : (
+                <span key={index}>{part.text}</span>
+              ),
+            )}
+          </Jp>
+          <span className={styles.exampleMeaning}>
+            {word.romaji} · {word.meaning}
+          </span>
+        </div>
+      )}
+    </>
+  )
+}
+
 export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
 
@@ -110,12 +155,13 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
     return () => audioService.stop()
   }, [item, autoAudio])
 
-  const kind =
-    item.type === 'kana'
-      ? t.teach.newKana
-      : item.type === 'vocab'
-        ? t.teach.newWord
-        : t.teach.newPattern
+  const kind = {
+    kana: t.teach.newKana,
+    kanji: t.teach.newKanji,
+    vocab: t.teach.newWord,
+    pattern: t.teach.newPattern,
+  }[item.type]
+  const glyph = item.type === 'kana' || item.type === 'kanji'
 
   return (
     <>
@@ -130,8 +176,10 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.emoji}
             </span>
           )}
-          <Jp className={item.type === 'kana' ? styles.kana : styles.word}>{item.jp}</Jp>
-          {item.type === 'kana' ? (
+          <Jp className={glyph ? styles.kana : styles.word}>{item.jp}</Jp>
+          {item.type === 'kanji' ? (
+            <KanjiFacts item={item} />
+          ) : item.type === 'kana' ? (
             <>
               <span className={styles.reading}>
                 <span className={styles.readingLabel}>{t.teach.readAs}</span>

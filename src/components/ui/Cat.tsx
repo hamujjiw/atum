@@ -34,10 +34,10 @@ export function Cat({
       <CatRig
         mascot={mascot ?? adopted}
         stage={stage}
-        mood={face ? 'idle' : mood}
+        mood={mood}
         alt={label ?? t.cat.mood[mood]}
         face={face}
-        still={!animated || face}
+        still={!animated}
       />
     </span>
   )

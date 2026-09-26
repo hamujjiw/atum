@@ -426,17 +426,25 @@
   animation-duration: 3.6s;
 }
 
-/* Pungkuk, plenger: bengong dengan kepala miring lama, lalu muncul tanda tanya. */
-.rig[data-cat='pungkuk'][data-mood='idle'] :global(.head) {
-  animation: space-out 8s ease-in-out infinite;
+/* Ace, lincah: mata celingukan, lalu loncat dua kali dengan tanda seru. Ekornya paling gesit. */
+.rig[data-cat='ace'][data-mood='idle'] :global(.whole) {
+  animation: bounce-twice 5s ease-in-out 1s infinite;
 }
 
-.rig[data-cat='pungkuk'][data-mood='idle'] :global(.eyes-look) {
-  animation: drift 8s ease-in-out infinite;
+.rig[data-cat='ace'][data-mood='idle'] :global(.shadow) {
+  animation: bounce-twice-shadow 5s ease-in-out 1s infinite;
 }
 
-.rig[data-cat='pungkuk'][data-mood='idle'] :global(.mark) {
-  animation: wonder 8s ease-in-out infinite;
+.rig[data-cat='ace'][data-mood='idle'] :global(.eyes-look) {
+  animation: scan 5s ease-in-out 1s infinite;
+}
+
+.rig[data-cat='ace'][data-mood='idle'] :global(.mark) {
+  animation: alert 5s ease-in-out 1s infinite;
+}
+
+.rig[data-cat='ace'] :global(.tail-move) {
+  animation-duration: 1s;
 }
 
 /* Ketiganya cengeng: saat sedih air mata mengalir deras dan badan terisak. */
@@ -477,12 +485,12 @@
 
   68%,
   90% {
-    transform: rotate(-115deg);
+    transform: rotate(-46deg);
   }
 
   74%,
   84% {
-    transform: rotate(-100deg);
+    transform: rotate(-34deg);
   }
 }
 
@@ -533,45 +541,86 @@
   }
 }
 
-@keyframes space-out {
+@keyframes scan {
   0%,
-  15%,
-  85%,
-  100% {
-    transform: rotate(0);
-  }
-
-  25%,
-  75% {
-    transform: rotate(-11deg);
-  }
-}
-
-@keyframes drift {
-  0%,
-  20%,
-  80%,
+  8%,
+  52%,
   100% {
     transform: translate(0, 0);
   }
 
-  35%,
-  70% {
-    transform: translate(-3px, -2px);
+  14%,
+  26% {
+    transform: translate(-4px, 0);
+  }
+
+  32%,
+  46% {
+    transform: translate(4px, 0);
   }
 }
 
-@keyframes wonder {
+@keyframes bounce-twice {
   0%,
-  40%,
-  78%,
+  60%,
+  82%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  63% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+
+  67% {
+    transform: translateY(-12px) scale(0.97, 1.04);
+  }
+
+  71% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+
+  75% {
+    transform: translateY(-7px) scale(0.98, 1.02);
+  }
+
+  79% {
+    transform: translateY(0) scale(1.02, 0.98);
+  }
+}
+
+@keyframes bounce-twice-shadow {
+  0%,
+  60%,
+  71%,
+  79%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+
+  67% {
+    opacity: 0.06;
+    transform: scale(0.78);
+  }
+
+  75% {
+    opacity: 0.08;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes alert {
+  0%,
+  60%,
+  86%,
   100% {
     opacity: 0;
     transform: scale(0.4);
   }
 
-  48%,
-  70% {
+  66%,
+  80% {
     opacity: 1;
     transform: scale(1);
   }

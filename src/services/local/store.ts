@@ -1,3 +1,4 @@
+import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { emptyProgress } from '@/domain/progressModel'
 import type { AppState } from '../types'
 
@@ -13,11 +14,21 @@ export function initialState(): AppState {
   }
 }
 
+/** Maskot yang sudah diganti: Pungkuk kini Ace. Maskot lain yang tidak dikenal kembali ke Atum. */
+const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
+
+function migrate(state: AppState): AppState {
+  const mascot: unknown = state.user?.mascot
+  if (!state.user || mascot === undefined || isMascot(mascot)) return state
+  const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined
+  return { ...state, user: { ...state.user, mascot: renamed ?? DEFAULT_MASCOT } }
+}
+
 function load(): AppState {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return initialState()
-    return { ...initialState(), ...(JSON.parse(raw) as AppState) }
+    return migrate({ ...initialState(), ...(JSON.parse(raw) as AppState) })
   } catch {
     return initialState()
   }

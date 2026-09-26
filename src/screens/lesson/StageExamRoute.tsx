@@ -43,6 +43,10 @@ export function StageExamRoute() {
       examId: content.id,
       badge: isBadge(badge) ? badge : null,
       score: result.accuracy,
+      answers: result.answers.map((answer) => ({
+        itemIds: answer.itemIds,
+        correct: answer.correct,
+      })),
       passScore: content.passScore,
     })
     setOutcome(next)

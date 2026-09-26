@@ -1,7 +1,7 @@
 import { slowSpeechText } from '@/domain/slowSpeech'
 import { isOneMora } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
-import { glossary } from './contentService'
+import { speechGlossary } from './contentService'
 import { store } from './store'
 import { clipBuffer, hasClip, preloadVoice, voiceSpeaker } from './voicePack'
 
@@ -14,13 +14,14 @@ const LOW_QUALITY = /compact|espeak/i
 
 let cachedVoice: SpeechSynthesisVoice | null = null
 
-// Vibration API tidak bisa mengatur kekuatan getar, jadi getar terasa lebih kuat lewat durasi yang lebih panjang.
+// Vibration API tidak bisa mengatur kekuatan getar; kuatnya terasa dari durasi. Setiap denyut dibuat
+// hampir sama panjang supaya getarannya terasa rata, bedanya hanya di jumlah denyut.
 const VIBRATION: Record<CueKind, number[]> = {
-  correct: [70],
-  wrong: [120, 70, 160],
-  done: [80, 60, 80, 60, 220],
-  celebrate: [70, 50, 70, 50, 70, 50, 320],
-  tap: [35],
+  correct: [80],
+  wrong: [90, 60, 90],
+  done: [80, 60, 80, 60, 110],
+  celebrate: [80, 50, 80, 50, 80, 50, 120],
+  tap: [60],
 }
 
 // Nada di bawah sekitar 300 Hz nyaris hilang di speaker HP, jadi nada "salah" tidak dibuat terlalu rendah.
@@ -73,8 +74,14 @@ let sfxOut: GainNode | null = null
 let voiceOut: AudioNode | null = null
 
 function audioContext() {
-  context ??= new AudioContext()
-  if (context.state === 'suspended') void context.resume()
+  if (!context || context.state === 'closed') {
+    context = new AudioContext()
+    sfxOut = null
+    voiceOut = null
+  }
+  // Selain "suspended", iPhone memakai status "interrupted" setelah pindah aplikasi. Apa pun
+  // selain "running" dicoba dinyalakan lagi supaya suara tidak mati diam-diam.
+  if (context.state !== 'running') void context.resume().catch(() => undefined)
   return context
 }
 
@@ -132,7 +139,7 @@ function tone(frequencies: number[], step: number) {
 /** Cadangan saat klip belum ada: mesin suara bawaan perangkat. */
 function speak(text: string, slow: boolean, busy: boolean) {
   if (!synth) return
-  const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, glossary) : text)
+  const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, speechGlossary) : text)
   utterance.lang = 'ja-JP'
   utterance.rate = slow ? SLOW_RATE : isOneMora(text) ? SHORT_RATE : NORMAL_RATE
   utterance.volume = 1
@@ -169,6 +176,14 @@ if (webAudio) {
     if (session) session.type = 'playback'
   }
   window.addEventListener('pointerdown', unlock, { once: true, capture: true })
+  // Setiap ketukan dan setiap kali halaman terlihat lagi, audio yang sempat terputus dinyalakan kembali.
+  const wake = () => {
+    if (context && context.state !== 'running') audioContext()
+  }
+  window.addEventListener('pointerdown', wake, { capture: true })
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') wake()
+  })
 }
 
 export const audioService: AudioService = {
@@ -209,7 +224,8 @@ export const audioService: AudioService = {
   cue(kind) {
     const settings = store.getState().user?.settings
     const sound = SOUND[kind]
-    if (settings?.sfx && sound) tone(sound.notes, sound.step)
+    // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
     if (settings?.haptics && hapticsSupported) navigator.vibrate(VIBRATION[kind])
+    if (settings?.sfx && sound) tone(sound.notes, sound.step)
   },
 }

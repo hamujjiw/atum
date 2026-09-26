@@ -12,7 +12,7 @@ import {
 import { kanaOrder } from '@/domain/kanaSession'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
-import { newSrsItem, reviewItem, type SrsItem } from '@/domain/srs'
+import { applyAnswers, newSrsItem, type SrsItem } from '@/domain/srs'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { contentService, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -21,10 +21,12 @@ import { store } from './store'
 const HISTORY_DAYS = 30
 
 function countNew(ids: string[]): NewItemCount {
-  const count: NewItemCount = { kana: 0, vocab: 0, pattern: 0 }
+  const count: NewItemCount = { kana: 0, kanji: 0, vocab: 0, pattern: 0 }
   for (const id of ids) {
     const type = id.split(':')[0]
-    if (type === 'kana' || type === 'vocab' || type === 'pattern') count[type] += 1
+    if (type === 'kana' || type === 'kanji' || type === 'vocab' || type === 'pattern') {
+      count[type] += 1
+    }
   }
   return count
 }
@@ -190,9 +192,10 @@ export const progressService: ProgressService = {
     const lessonCompleted = !wasComplete && sessionsDone >= result.sessionsTotal
     const finishedRound = sessionsDone >= result.sessionsTotal
     const firstEver = Object.keys(state.progress.lessons).length === 0
+    const answered = applyAnswers(state.srs.items, result.answers, now).items
 
     const { nextState, outcome } = applyActivity(
-      state,
+      { ...state, srs: { items: answered } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -210,6 +213,7 @@ export const progressService: ProgressService = {
       progress: {
         ...nextState.progress,
         guestLessonUsed: nextState.progress.guestLessonUsed || state.auth.status === 'guest',
+        lastAccuracy: result.accuracy,
         units:
           unitStatus === 'completed'
             ? nextState.progress.units
@@ -243,9 +247,16 @@ export const progressService: ProgressService = {
     const firstUnit = !Object.values(state.progress.units).some(
       (unit) => unit.testScore !== undefined,
     )
+    const answered = applyAnswers(state.srs.items, result.answers, now).items
+    if (result.skip && passed) {
+      const skipped = await unitItemIds([result.unitId])
+      skipped.forEach((id, index) => {
+        answered[id] ??= knownItem(3, now, index)
+      })
+    }
 
     const { nextState, outcome } = applyActivity(
-      state,
+      { ...state, srs: { items: answered } },
       {
         xp: passed && !alreadyPassed ? XP.unitTest : 0,
         lessons: 1,
@@ -279,14 +290,12 @@ export const progressService: ProgressService = {
     for (const answer of result.answers) {
       if (!firstAnswers.has(answer.itemId)) firstAnswers.set(answer.itemId, answer.correct)
     }
-    const items = { ...state.srs.items }
-    let correct = 0
-    for (const [itemId, ok] of firstAnswers) {
-      const item = items[itemId]
-      if (!item) continue
-      items[itemId] = reviewItem(item, ok, now)
-      if (ok) correct += 1
-    }
+    const { items, leveledUp } = applyAnswers(
+      state.srs.items,
+      [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct })),
+      now,
+    )
+    const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { items } },
@@ -299,22 +308,13 @@ export const progressService: ProgressService = {
       now,
     )
     store.replace(nextState)
-    return { ...outcome, correct, total, leveledUp: correct }
+    return { ...outcome, correct, total, leveledUp }
   },
 
   async completeKanaSession(result) {
     const now = Date.now()
     const state = store.getState()
-    const items = { ...state.srs.items }
-    const answered = new Set<string>()
-    for (const answer of result.answers) {
-      for (const id of answer.itemIds) {
-        const item = items[id]
-        if (!item || answered.has(id) || result.newItemIds.includes(id)) continue
-        answered.add(id)
-        items[id] = reviewItem(item, answer.correct, now)
-      }
-    }
+    const { items } = applyAnswers(state.srs.items, result.answers, now)
     for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { items } },
@@ -328,7 +328,7 @@ export const progressService: ProgressService = {
       now,
     )
     store.replace(nextState)
-    return { ...outcome, newItems: { kana: result.newItemIds.length, vocab: 0, pattern: 0 } }
+    return { ...outcome, newItems: countNew(result.newItemIds) }
   },
 
   async completeStageExam(result) {
@@ -336,8 +336,9 @@ export const progressService: ProgressService = {
     const state = store.getState()
     const passed = result.score >= result.passScore
     const alreadyPassed = state.progress.units[result.examId]?.status === 'completed'
+    const { items } = applyAnswers(state.srs.items, result.answers, now)
     const { nextState, outcome } = applyActivity(
-      state,
+      { ...state, srs: { items } },
       {
         xp: passed && !alreadyPassed ? XP.stageExam : 0,
         lessons: 1,

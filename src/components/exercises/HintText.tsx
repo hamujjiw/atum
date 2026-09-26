@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { tokenize, type Segment } from '@/domain/hints'
+import { furiganaParts, hasKanji, tokenize, type Segment } from '@/domain/hints'
 import { wordMora } from '@/domain/ruby'
-import { useAid, useReadingAid } from '@/hooks/useReadingAid'
+import { useAid, useFurigana, useReadingAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { glossary } from '@/services/local/contentService'
 import styles from './Hint.module.css'
@@ -11,7 +11,29 @@ interface HintTextProps {
   newIds?: string[]
   openIds?: string[]
   hints?: boolean
+  /** false untuk soal cara baca kanji: furigana disembunyikan. */
+  furigana?: boolean
   className?: string
+}
+
+const isKanjiWord = (segment: Segment) => Boolean(segment.gloss?.kana) && hasKanji(segment.text)
+
+/** Furigana di atas bagian kanji; bagian kana di kata yang sama tampil biasa. */
+function Furigana({ segment, visible }: { segment: Segment; visible: boolean }) {
+  return (
+    <>
+      {furiganaParts(segment.text, segment.gloss?.kana ?? '').map((part, index) =>
+        part.reading ? (
+          <ruby key={index}>
+            {part.text}
+            <rt className={cx(styles.furigana, !visible && styles.rtHidden)}>{part.reading}</rt>
+          </ruby>
+        ) : (
+          <span key={index}>{part.text}</span>
+        ),
+      )}
+    </>
+  )
 }
 
 /** Romaji tampil untuk seluruh kata bila ada satu suku kata yang hurufnya belum dikuasai. */
@@ -42,14 +64,21 @@ export function HintText({
   newIds = [],
   openIds = [],
   hints: hintsProp = true,
+  furigana = true,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
   const hints = hintsProp && taps
   const segments = useMemo(() => tokenize(text, glossary), [text])
   const needsRomaji = useReadingAid()
-  const showRuby = segments.some((segment) =>
-    wordMora(segment.text, segment.gloss?.romaji).some((unit) => needsRomaji(unit.text)),
+  const needsFurigana = useFurigana()
+  const withFurigana = (segment: Segment) =>
+    furigana && isKanjiWord(segment) && needsFurigana(segment.text)
+  const showRuby = segments.some(
+    (segment) =>
+      withFurigana(segment) ||
+      (!isKanjiWord(segment) &&
+        wordMora(segment.text, segment.gloss?.romaji).some((unit) => needsRomaji(unit.text))),
   )
   const withRuby = (mora: string) => showRuby && needsRomaji(mora)
   const [open, setOpen] = useState<number | null>(() => {
@@ -78,8 +107,11 @@ export function HintText({
     else if (rect.left < gutter) setShift(gutter - rect.left)
   }, [open])
 
-  const content = (segment: Segment) =>
-    showRuby ? <Ruby segment={segment} withRuby={withRuby} /> : segment.text
+  const content = (segment: Segment) => {
+    if (!showRuby) return segment.text
+    if (isKanjiWord(segment)) return <Furigana segment={segment} visible={withFurigana(segment)} />
+    return <Ruby segment={segment} withRuby={withRuby} />
+  }
 
   return (
     <span ref={root} lang="ja" className={cx(styles.text, showRuby && styles.withRuby, className)}>

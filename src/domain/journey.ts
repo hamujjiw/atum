@@ -1,10 +1,9 @@
 import type { Course, Item } from './content'
 import { addDays } from './dates'
+import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
-
-const SESSIONS_PER_UNIT = 13
 
 export interface Journey {
   stageId: number
@@ -36,14 +35,14 @@ export function journeyOf(
     stageCount: course.stages.length,
     unitsDone,
     unitsTotal,
-    finishDay:
-      remaining > 0 ? addDays(today, Math.ceil((remaining * SESSIONS_PER_UNIT) / goal)) : null,
+    finishDay: remaining > 0 ? addDays(today, Math.ceil(sessionsForUnits(remaining) / goal)) : null,
   }
 }
 
 export interface LearningCounts {
   words: number
   kana: number
+  kanji: number
   accuracy: number | null
 }
 
@@ -53,16 +52,18 @@ export function learningCounts(
 ): LearningCounts {
   let words = 0
   let kana = 0
+  let kanji = 0
   let ok = 0
   let ng = 0
   for (const [id, entry] of Object.entries(srs)) {
     const type = dictionary[id]?.type
     if (type === 'vocab') words += 1
     if (type === 'kana') kana += 1
+    if (type === 'kanji') kanji += 1
     ok += entry.ok
     ng += entry.ng
   }
-  return { words, kana, accuracy: ok + ng > 0 ? ok / (ok + ng) : null }
+  return { words, kana, kanji, accuracy: ok + ng > 0 ? ok / (ok + ng) : null }
 }
 
 /** Tanggal lima minggu terakhir, dimulai hari Senin, untuk kalender belajar. */

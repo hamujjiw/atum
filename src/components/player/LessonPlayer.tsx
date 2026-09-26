@@ -105,17 +105,19 @@ export function LessonPlayer({
   const questionKey = `${entry?.index ?? 'x'}-${run.position}`
   const unfamiliar = (id: string) => teaches && !known.has(id) && id in items
   const isKana = (id: string) => items[id]?.type === 'kana'
+  // Di tab Huruf, kanji baru dikenalkan lewat kartu seperti huruf kana.
+  const hasCard = (id: string) => isKana(id) || (mode === 'learn' && items[id]?.type === 'kanji')
   const newItems = (limit: number) =>
     question
       ? question.items.filter((id) => unfamiliar(id) && (exposures.get(id) ?? 0) < limit)
       : []
   const toTeach =
     question && phase === 'answering'
-      ? question.items.find((id) => isKana(id) && unfamiliar(id) && !taught.has(id))
+      ? question.items.find((id) => hasCard(id) && unfamiliar(id) && !taught.has(id))
       : undefined
   const hintIds = newItems(AUTO_HINTS).filter(isKana)
-  const newWordIds = newItems(AUTO_HINTS).filter((id) => !isKana(id))
-  const freshWordIds = newItems(1).filter((id) => !isKana(id))
+  const newWordIds = newItems(AUTO_HINTS).filter((id) => !hasCard(id))
+  const freshWordIds = newItems(1).filter((id) => !hasCard(id))
   const intro =
     hintIds.length > 0 && !question?.bare ? (
       <HintBox ids={hintIds} items={items} fresh={hintIds.some((id) => !exposures.get(id))} />

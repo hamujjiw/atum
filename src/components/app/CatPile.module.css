@@ -1,0 +1,93 @@
+.pile {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(270px * var(--scale));
+  height: calc(240px * var(--scale));
+}
+
+.slot {
+  position: absolute;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 92%;
+}
+
+.slot[data-face] {
+  transform-origin: 50% 96%;
+}
+
+.drop,
+.react {
+  display: block;
+  transform-origin: inherit;
+}
+
+.drop {
+  animation: drop 900ms linear var(--delay) both;
+}
+
+.react[data-squish] {
+  animation: squish 450ms ease-out var(--squish) none;
+}
+
+/* Atum di depan kiri: ekornya akan menimpa badan Ace. */
+.slot:nth-child(3) :global(.tail) {
+  visibility: hidden;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-110px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  58% {
+    transform: translateY(3px) scale(1.12, 0.86);
+    animation-timing-function: ease-in-out;
+  }
+
+  72% {
+    transform: translateY(-14px) scale(0.95, 1.06);
+    animation-timing-function: ease-in;
+  }
+
+  86% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes squish {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: scale(1.06, 0.92);
+  }
+
+  65% {
+    transform: scale(0.98, 1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .react[data-squish] {
+    animation: none;
+  }
+}

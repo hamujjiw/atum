@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { findLesson } from '@/domain/courseView'
+import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
@@ -20,7 +21,7 @@ type Phase = 'play' | 'summary' | 'grew' | 'login'
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const { progress, srs } = useAppState()
   const { cat } = useStats()
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
@@ -33,11 +34,25 @@ export function LessonRoute() {
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
+  const [start] = useState(() => ({
+    srs: srs.items,
+    lastAccuracy: progress.lastAccuracy,
+    now: Date.now(),
+  }))
+  const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
+    sessionIndex
+  ]
+  const questions = useMemo(
+    () =>
+      session
+        ? mixLessonSession(session.questions, start.srs, itemsById, start.now, start.lastAccuracy)
+            .questions
+        : [],
+    [session, start],
+  )
 
   if (!found) return <NotReady />
   if (unit.status === 'loading') return <Loading />
-  const lessonContent = unit.data?.lessons.find((lesson) => lesson.id === lessonId)
-  const session = lessonContent?.sessions[sessionIndex]
   if (!session) return <NotReady />
 
   const finish = async (result: PlayerResult) => {
@@ -54,6 +69,10 @@ export function LessonRoute() {
       accuracy: result.accuracy,
       perfect: result.perfect,
       itemIds,
+      answers: result.answers.map((answer) => ({
+        itemIds: answer.itemIds,
+        correct: answer.correct,
+      })),
       durationMs: result.durationMs,
     })
     setOutcome(next)
@@ -71,7 +90,7 @@ export function LessonRoute() {
   if (phase === 'play') {
     return (
       <LessonPlayer
-        questions={session.questions}
+        questions={questions}
         cards={session.cards}
         items={itemsById}
         romajiMode={found.unit.romajiMode}
@@ -113,9 +132,14 @@ export function LessonRoute() {
           xp: outcome.xpGained,
           accuracy: result.accuracy,
           durationMs: result.durationMs,
-          questions: session.questions.length,
+          questions: questions.length,
         })}
-        items={<span>{newItemsText(outcome.newItems)}</span>}
+        items={
+          <span>
+            {newItemsText(outcome.newItems)}
+            {result.accuracy < SLOW_ACCURACY && ` ${t.summary.slowNext}`}
+          </span>
+        }
         actions={<SummaryButton onClick={afterSummary} />}
       />
       <LoginPrompt

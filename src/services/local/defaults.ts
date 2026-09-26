@@ -8,7 +8,7 @@ export function newUser(now: number): UserDoc {
     createdAt: now,
     contentVersion: 1,
     onboarding: null,
-    settings: { autoAudio: true, sfx: true, haptics: true, furigana: true },
+    settings: { autoAudio: true, sfx: true, haptics: true, furigana: 'auto' },
     stats: {
       xpTotal: 0,
       lessonsCompleted: 0,

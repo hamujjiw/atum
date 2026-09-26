@@ -123,7 +123,8 @@ Data dirancang agar sekali membuka aplikasi hanya butuh sekitar tiga kali baca, 
     "h2": { "status": "inProgress" }
   },
   "placement": { "result": "h8", "takenAt": "timestamp" },
-  "guestLessonUsed": true
+  "guestLessonUsed": true,
+  "lastAccuracy": 0.85
 }
 ```
 
@@ -200,16 +201,17 @@ Skema item, unit, pelajaran, dan soal mengikuti PRD Fase 1 Bagian 10.
 
 ### 7.1 Menjalankan pelajaran
 
-1. Muat soal dari file unit sesuai urutan di JSON.
+1. Muat soal dari file unit sesuai urutan di JSON, lalu sisipkan 3 soal butir lama (jatuh tempo dulu, lalu yang sering salah) di paruh kedua sesi, sebelum bagian tanpa bantuan. Kalau akurasi sesi pelajaran sebelumnya di bawah 70%, sisipkan 5 soal.
 2. Acak urutan pilihan jawaban setiap soal tampil.
 3. Soal yang salah dimasukkan lagi ke akhir antrean, maksimal dua kali per soal.
 4. Akurasi dihitung dari jawaban benar pada percobaan pertama dibagi jumlah soal unik.
-5. Selama pelajaran berlangsung, jawaban tidak mengubah level ulangan. Level hanya berubah di sesi ulangan agar logikanya sederhana dan mudah diperiksa.
+5. Jawaban pertama tiap butir yang sudah ada di antrean ulangan ikut dicatat. Salah menurunkan level seperti di sesi ulangan. Benar hanya menaikkan level kalau butirnya sudah jatuh tempo; kalau belum, hanya `ok` yang bertambah. Aturan yang sama berlaku di ulangan unit, ujian tahap, dan sesi huruf atau kanji, supaya butir tidak dianggap dikuasai karena diulang berkali-kali dalam sehari.
 6. Saat pelajaran selesai: tambahkan semua item dari properti `items` yang belum ada di antrean ulangan dengan level 1, perbarui progres, XP, riwayat, dan streak dalam satu batch.
 
 ### 7.2 Ulangan unit dan ujian tahap
 
 - Ulangan unit lulus jika akurasi minimal 80%. Jika tidak lulus, tampilkan skor dan tombol "Coba lagi". Unit berikutnya baru terbuka setelah lulus.
+- Ulangan unit juga bisa dipakai untuk melompati unit sebelum pelajarannya selesai. Kalau lulus, unit ditandai selesai dan semua butirnya masuk antrean ulangan di level 3.
 - Ujian tahap berformat sama dengan batas lulus 80%. Lulus memberikan lencana tahap.
 
 ### 7.3 Normalisasi jawaban ketik (L07)

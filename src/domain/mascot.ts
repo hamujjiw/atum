@@ -1,5 +1,5 @@
 /** Tiga kucing yang bisa diadopsi. Kepribadian memengaruhi gerak diam dan celetukannya. */
-export const MASCOTS = ['atum', 'miko', 'pungkuk'] as const
+export const MASCOTS = ['atum', 'miko', 'ace'] as const
 export type MascotId = (typeof MASCOTS)[number]
 
 export const DEFAULT_MASCOT: MascotId = 'atum'

@@ -1,6 +1,6 @@
 import type { FocusMeta } from './focus'
 
-export type ItemType = 'kana' | 'vocab' | 'pattern'
+export type ItemType = 'kana' | 'vocab' | 'pattern' | 'kanji'
 
 export interface Item {
   id: string
@@ -12,6 +12,10 @@ export interface Item {
   audioText: string
   mnemonic?: string
   emoji?: string
+  /** Kanji: bacaan on (katakana), kun (hiragana), dan contoh kata. */
+  on?: string
+  kun?: string
+  example?: string
 }
 
 export type RomajiMode = 'always' | 'tap' | 'never'
@@ -49,6 +53,8 @@ export interface ChoiceQuestionL04 extends QuestionBase {
   type: 'L04'
   prompt: { id: string; jp?: string }
   layout?: 'picture'
+  /** Soal cara baca kanji: furigana pada soal disembunyikan. */
+  reading?: boolean
   choices: string[]
   answer: string
 }
@@ -158,11 +164,14 @@ export interface UnitMeta {
 
 export interface StageMeta {
   id: number
+  /** Tingkat JLPT, supaya N4 dan N3 nanti bisa ditambahkan sebagai bagian baru. */
+  level?: string
   title: string
   available: boolean
   units: UnitMeta[]
   summary?: string
   unitCount?: number
+  plannedUnits?: { code: string; title: string }[]
   exam?: { id: string; title: string; badge: string }
 }
 

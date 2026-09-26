@@ -29,7 +29,7 @@ async function freshQuestion(page: Page) {
   await title.evaluate((element) => element.setAttribute('data-e2e-seen', '')).catch(() => {})
 }
 
-/** Jawaban khusus dari Answerer: tekan "Saya tidak tahu" di tes penempatan. */
+/** Jawaban khusus dari Answerer: tekan "Aku belum tahu" di tes penempatan. */
 export const DONT_KNOW = '__tidak_tahu__'
 
 /** Memainkan soal sampai judul penutup muncul. Pilihan default: pilihan pertama. */
@@ -71,7 +71,7 @@ export async function playUntil(page: Page, done: RegExp, answer?: Answerer) {
       await freshQuestion(page)
       const wanted = answer ? await answer(page) : null
       if (wanted === DONT_KNOW) {
-        await button(page, 'Saya tidak tahu').click()
+        await button(page, 'Aku belum tahu').click()
         continue
       }
       const texts = await choices.evaluateAll((buttons) =>

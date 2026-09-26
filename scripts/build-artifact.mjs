@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const outDir = 'dist-artifact'
@@ -25,3 +25,10 @@ const html = `<meta charset="utf-8">
 const target = join(outDir, 'atum.html')
 writeFileSync(target, html)
 console.log(`${target} (${(html.length / 1024).toFixed(0)} KB)`)
+
+// Paket suara diterbitkan di sebelah halaman (VITE_VOICE_URL di .env.artifact).
+const voice = assets.find((name) => name.endsWith('.bin'))
+if (voice) {
+  copyFileSync(join(outDir, 'assets', voice), join(outDir, 'voice.mp3'))
+  console.log(`${join(outDir, 'voice.mp3')} dari ${voice}`)
+}

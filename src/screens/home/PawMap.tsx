@@ -112,6 +112,22 @@ function StageBanner({ stage }: { stage: StageView }) {
           <span className={styles.stageTitle}>{stage.meta.title}</span>
           {stage.meta.summary && <span className={styles.stageSummary}>{stage.meta.summary}</span>}
         </span>
+        {stage.meta.plannedUnits && stage.meta.plannedUnits.length > 0 && (
+          <details className={styles.planned}>
+            <summary className={styles.plannedToggle}>
+              {t.home.plannedUnits(stage.meta.plannedUnits.length)}
+              <Icon name="chevronRight" size={18} className={styles.plannedChevron} />
+            </summary>
+            <ol className={styles.plannedList}>
+              {stage.meta.plannedUnits.map((unit) => (
+                <li key={unit.code} className={styles.plannedItem}>
+                  <span className={styles.plannedCode}>{unit.code}</span>
+                  {unit.title}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <span className={styles.soonChip}>
           <Icon name="lock" size={16} />
           {t.home.comingSoon}

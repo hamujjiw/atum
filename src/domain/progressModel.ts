@@ -15,6 +15,8 @@ export interface ProgressDoc {
   units: Record<string, UnitProgress>
   placement: { result: string; takenAt: number } | null
   guestLessonUsed: boolean
+  /** Akurasi sesi pelajaran terakhir. Di bawah 70%, sesi berikutnya menambah soal ulang. */
+  lastAccuracy?: number
 }
 
 export const BADGE_IDS = [
@@ -24,6 +26,7 @@ export const BADGE_IDS = [
   'streak-7',
   'penakluk-kana',
   'siap-ke-jepang',
+  'jago-waktu',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 

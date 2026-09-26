@@ -31,7 +31,8 @@ export interface Settings {
   autoAudio: boolean
   sfx: boolean
   haptics: boolean
-  furigana: boolean
+  /** Dulu boolean; nilai lama dibaca lewat furiganaMode(). */
+  furigana?: RomajiAid
 }
 
 export interface Onboarding {
@@ -82,6 +83,7 @@ export interface AppState {
 
 export interface NewItemCount {
   kana: number
+  kanji: number
   vocab: number
   pattern: number
 }
@@ -103,6 +105,7 @@ export interface LessonResult {
   accuracy: number
   perfect: boolean
   itemIds: string[]
+  answers: { itemIds: string[]; correct: boolean }[]
   durationMs: number
 }
 
@@ -118,6 +121,9 @@ export interface TestResult {
   score: number
   passScore: number
   durationMs: number
+  answers: { itemIds: string[]; correct: boolean }[]
+  /** Tes lompat unit: kalau lulus, butir unit masuk ulangan di level 3. */
+  skip?: boolean
 }
 
 export interface TestOutcome extends Outcome {
@@ -148,6 +154,7 @@ export interface ExamResult {
   badge: BadgeId | null
   score: number
   passScore: number
+  answers: { itemIds: string[]; correct: boolean }[]
 }
 
 export interface ReviewOutcome extends Outcome {

@@ -29,6 +29,37 @@ export function reviewItem(item: SrsItem, correct: boolean, now: number): SrsIte
   }
 }
 
+/**
+ * Jawaban di luar sesi ulangan (pelajaran, kana, kanji, ulangan unit). Salah selalu menurunkan level;
+ * benar hanya menaikkan level kalau butirnya sudah jatuh tempo, supaya butir tidak dianggap dikuasai
+ * karena diulang berkali-kali dalam sehari.
+ */
+export function answerItem(item: SrsItem, correct: boolean, now: number): SrsItem {
+  if (!correct || item.due <= now) return reviewItem(item, correct, now)
+  return { ...item, ok: item.ok + 1, last: now }
+}
+
+/** Menerapkan jawaban pertama tiap butir. Butir yang belum ada di SRS dilewati. */
+export function applyAnswers(
+  items: Record<string, SrsItem>,
+  answers: { itemIds: string[]; correct: boolean }[],
+  now: number,
+): { items: Record<string, SrsItem>; leveledUp: number } {
+  const next = { ...items }
+  const seen = new Set<string>()
+  let leveledUp = 0
+  for (const answer of answers) {
+    for (const id of answer.itemIds) {
+      const item = next[id]
+      if (!item || seen.has(id)) continue
+      seen.add(id)
+      next[id] = answerItem(item, answer.correct, now)
+      if ((next[id]?.lvl ?? 0) > item.lvl) leveledUp += 1
+    }
+  }
+  return { items: next, leveledUp }
+}
+
 export function dueItemIds(items: Record<string, SrsItem>, now: number): string[] {
   return Object.entries(items)
     .filter(([, item]) => item.due <= now)

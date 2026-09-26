@@ -27,7 +27,7 @@
     },
     {
       "type": "L04",
-      "instruction": "Kamu seorang pelajar. Pilih jawaban yang pas",
+      "instruction": "Kamu pelajar. Pilih jawaban yang pas",
       "prompt": {
         "id": "Tanaka bertanya:",
         "jp": "リナさんはがくせいですか。"
@@ -40,12 +40,17 @@
     {
       "type": "L03",
       "prompt": {
-        "jp": "たなかさんはせんせいです。",
-        "audioText": "たなかさんはせんせいです"
+        "jp": "わたしはインドネシアじんです。",
+        "audioText": "わたしはインドネシアじんです"
       },
-      "choices": ["Pak Tanaka guru.", "Roti dan kopi", "Saya minta air dan teh.", "Sushi dan nasi"],
-      "answer": "Pak Tanaka guru.",
-      "items": ["pattern:san", "pattern:wa-desu", "vocab:sensei"],
+      "choices": [
+        "Saya orang Indonesia.",
+        "Silakan, tehnya.",
+        "Sampai besok, Mbak Rina.",
+        "Ya, saya baik."
+      ],
+      "answer": "Saya orang Indonesia.",
+      "items": ["pattern:wa-desu", "vocab:watashi", "vocab:indonesiajin"],
       "id": "e4"
     },
     {
@@ -60,15 +65,26 @@
       "id": "e5"
     },
     {
+      "type": "L04",
+      "instruction": "Pilih ucapan yang pas",
+      "prompt": {
+        "id": "Makanan sudah datang. Sebelum makan, kamu bilang:"
+      },
+      "choices": ["いただきます", "ごちそうさまでした", "すみません"],
+      "answer": "いただきます",
+      "items": ["vocab:itadakimasu"],
+      "id": "e6"
+    },
+    {
       "type": "L06",
       "prompt": {
         "jp": "パンとコーヒーをください。",
         "audioText": "パンとコーヒーをください"
       },
       "tokens": ["Saya", "minta", "roti", "dan", "kopi"],
-      "distractors": ["salam", "kenal", "Rina"],
+      "distractors": ["ya", "baik", "ini"],
       "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"],
-      "id": "e6"
+      "id": "e7"
     },
     {
       "type": "L05",
@@ -79,17 +95,6 @@
         ["みず", "air"]
       ],
       "items": ["vocab:sushi", "vocab:gohan", "vocab:ocha", "vocab:mizu"],
-      "id": "e7"
-    },
-    {
-      "type": "L04",
-      "instruction": "Kamu mau memesan sushi. Pilih kalimat yang pas",
-      "prompt": {
-        "id": "Kamu mau sushi dan nasi."
-      },
-      "choices": ["すしをください。", "それはなんですか。", "はい、かばんです。"],
-      "answer": "すしをください。",
-      "items": ["pattern:wo-kudasai", "vocab:sushi"],
       "id": "e8"
     },
     {
@@ -110,7 +115,7 @@
         "id": "Tanaka bertanya:",
         "jp": "おいしいですか。"
       },
-      "choices": ["はい、おいしいです。", "いいえ、ペンです。", "わたしはリナです。"],
+      "choices": ["はい、おいしいです。", "いいえ、ちがいます。", "わたしはリナです。"],
       "answer": "はい、おいしいです。",
       "items": ["vocab:hai", "vocab:oishii"],
       "id": "e10"
@@ -118,7 +123,7 @@
     {
       "type": "L02",
       "audioText": "おちゃはあついですか",
-      "choices": ["おちゃはあついですか。", "ごはんはおいしいです。", "はじめまして、たなかです。"],
+      "choices": ["おちゃはあついですか。", "たなかさん、おげんきですか。", "おいしいですね。"],
       "answer": "おちゃはあついですか。",
       "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ocha", "vocab:atsui"],
       "id": "e11"
@@ -126,34 +131,34 @@
     {
       "type": "L06",
       "prompt": {
-        "id": "Tehnya panas."
+        "id": "Pena ini kecil."
       },
-      "tokens": ["おちゃ", "は", "あつい", "です"],
-      "distractors": ["これ", "を"],
-      "items": ["pattern:wa-desu", "vocab:ocha", "vocab:atsui"],
+      "tokens": ["この", "ペン", "は", "ちいさい", "です"],
+      "distractors": ["どうぞ", "の"],
+      "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"],
       "id": "e12"
     },
     {
       "type": "L04",
-      "instruction": "Itu tas milikmu. Pilih jawaban yang pas",
+      "instruction": "Itu buku milikmu. Pilih jawaban yang pas",
       "prompt": {
         "id": "Tanaka menunjuk tasmu:",
         "jp": "それはなんですか。"
       },
-      "choices": ["これはかばんです。", "それはおちゃです。", "たなかさんはせんせいです。"],
-      "answer": "これはかばんです。",
-      "items": ["pattern:wa-desu", "vocab:kore", "vocab:kaban"],
+      "choices": ["これはほんです。", "すしじゃないです。", "たなかさんはせんせいです。"],
+      "answer": "これはほんです。",
+      "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"],
       "id": "e13"
     },
     {
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Pelayan membawakan makananmu."
+        "id": "Makanannya enak. Kamu mengajak temanmu setuju."
       },
-      "choices": ["ありがとうございます。", "はじめまして、リナです。", "たなかさん、こんにちは。"],
-      "answer": "ありがとうございます。",
-      "items": ["vocab:arigatou"],
+      "choices": ["おいしいですね。", "だいじょうぶですよ。", "すしはおいしいです。"],
+      "answer": "おいしいですね。",
+      "items": ["pattern:ne", "vocab:oishii"],
       "id": "e14"
     },
     {
@@ -170,12 +175,19 @@
     {
       "type": "L06",
       "prompt": {
-        "jp": "これはわたしのかさです。",
-        "audioText": "これはわたしのかさです"
+        "jp": "これはわたしのかさですよ。",
+        "audioText": "これはわたしのかさですよ"
       },
-      "tokens": ["Ini", "payung", "saya"],
-      "distractors": ["apa", "apakah", "itu"],
-      "items": ["pattern:no", "pattern:wa-desu", "vocab:kore", "vocab:watashi", "vocab:kasa"],
+      "tokens": ["Ini", "payung", "saya", "lho"],
+      "distractors": ["enak", "ya", "baik"],
+      "items": [
+        "pattern:no",
+        "pattern:wa-desu",
+        "pattern:yo",
+        "vocab:kore",
+        "vocab:watashi",
+        "vocab:kasa"
+      ],
       "bare": true,
       "id": "e16"
     },
@@ -184,7 +196,7 @@
       "prompt": {
         "id": "nasi"
       },
-      "choices": ["ごはん", "おはよう", "さようなら"],
+      "choices": ["ごはん", "おやすみなさい", "おげんきですか"],
       "answer": "ごはん",
       "items": ["vocab:gohan"],
       "bare": true,
@@ -193,12 +205,12 @@
     {
       "type": "L03",
       "prompt": {
-        "jp": "おちゃはあついですか。",
-        "audioText": "おちゃはあついですか"
+        "jp": "これもほんです。",
+        "audioText": "これもほんです"
       },
-      "choices": ["Apakah tehnya panas?", "Bukan, pena.", "Saya minta air."],
-      "answer": "Apakah tehnya panas?",
-      "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ocha", "vocab:atsui"],
+      "choices": ["Ini juga buku.", "Airnya dingin lho.", "Apa kabar, Pak Tanaka?"],
+      "answer": "Ini juga buku.",
+      "items": ["pattern:mo", "vocab:kore", "vocab:hon"],
       "bare": true,
       "id": "e18"
     },

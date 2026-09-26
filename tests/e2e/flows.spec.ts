@@ -89,10 +89,12 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Pelajaran 1, Minuman/ })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: /^Pelajaran 1, Makanan dan minuman/ }),
+  ).toBeVisible()
 })
 
-test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 5', async ({ page }) => {
+test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 6', async ({ page }) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
   await expect(page).toHaveURL(/\/tes/)
@@ -100,9 +102,9 @@ test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 5', async (
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
   await expect(page.getByText(/Hiragana: lulus 4 dari 4 tingkat/)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Unit 5/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit 6/ })).toBeVisible()
   await button(page, 'Mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u5-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u6-l1/)
 })
 
 test('tes penempatan: naik per unit dan berhenti di unit yang belum dikuasai', async ({ page }) => {
@@ -119,20 +121,42 @@ test('tes penempatan: naik per unit dan berhenti di unit yang belum dikuasai', a
 
 test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
   await onboard(page, /Sudah bisa hiragana Tes/)
-  for (let i = 0; i < 4; i += 1) await button(page, 'Saya tidak tahu').click()
+  for (let i = 0; i < 4; i += 1) await button(page, 'Aku belum tahu').click()
   await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
   await expect(page.getByText(/Hiragana: lulus 0 dari 4 tingkat/)).toBeVisible()
 })
 
 test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
-  await tab(page, 'Kana').click()
+  await tab(page, 'Huruf').click()
   await expect(page.getByRole('heading', { name: 'Ayo belajar hiragana!' })).toBeVisible()
   await button(page, /^Pelajari huruf/).click()
   await expect(page.getByText('Huruf baru').first()).toBeVisible()
   await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await expect(page.getByText(/2 dari 104 huruf dipelajari/)).toBeVisible()
+})
+
+test('huruf: kanji beta dikenalkan lewat kartu kenalan', async ({ page }) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await tab(page, 'Huruf').click()
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await expect(page.getByText('BETA', { exact: true })).toBeVisible()
+  await button(page, /^Pelajari kanji/).click()
+  await expect(page.getByText('Kanji baru').first()).toBeVisible()
+  await expect(page.getByText('Bacaan on')).toBeVisible()
+  await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
+  await button(page, 'Lanjut').click()
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await expect(page.getByText(/2 dari 42 kanji dipelajari/)).toBeVisible()
+})
+
+test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await button(page, 'Panduan unit 6').click()
+  await button(page, 'Sudah paham? Lompati unit ini').click()
+  await expect(page).toHaveURL(/\/ulangan-unit\/u6\?lompat=1/)
+  await playUntil(page, /Unit 6 selesai|Belum lulus/)
 })
 
 test('ujian tahap 1 bisa dimainkan setelah semua unit lulus', async ({ page }) => {
@@ -167,11 +191,14 @@ test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   for (let slide = 0; slide < 4; slide += 1) await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Pilih teman belajarmu' })).toBeVisible()
   await expect(button(page, 'Pilih teman belajarmu')).toBeDisabled()
-  await page.getByRole('radio', { name: /Pungkuk/ }).click()
-  await button(page, 'Adopsi Pungkuk').click()
+  await page.getByRole('radio', { name: /Ace/ }).click()
+  await button(page, 'Adopsi Ace').click()
   await expect(page).toHaveURL(/\/onboarding/)
-  const saved = await page.evaluate(() => JSON.stringify(localStorage))
-  expect(saved).toContain('pungkuk')
+  const saved = await page.evaluate(
+    () =>
+      (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { mascot?: string } }).user,
+  )
+  expect(saved?.mascot).toBe('ace')
 })
 
 test('tentang, sumber, dan privasi punya halaman sendiri', async ({ page }) => {
@@ -195,7 +222,7 @@ test('tentang, sumber, dan privasi punya halaman sendiri', async ({ page }) => {
 test('tidak ada gulir ke samping di layar 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await applyPreset(page, /^Pelajar aktif/)
-  for (const name of ['Belajar', 'Ulangan', 'Kana', 'Profil']) {
+  for (const name of ['Belajar', 'Ulangan', 'Huruf', 'Profil']) {
     await tab(page, name).click()
     await expectNoHorizontalScroll(page)
   }
@@ -217,7 +244,7 @@ test('mode gelap mengikuti HP dan bisa diatur di pengaturan', async ({ page }) =
 test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
   await tab(page, 'Ulangan').click()
-  await expect(page.getByRole('heading', { name: 'Kosakata kamu' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Kosakatamu' })).toBeVisible()
   await page.getByRole('radio', { name: 'Lemah' }).click()
   await button(page, /Pasangkan cepat/).click()
   await playUntil(page, /Latihan selesai|Nilai sempurna/)
@@ -251,7 +278,7 @@ async function drawStroke(page: Page, index: number, reverse = false) {
 
 test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
-  await tab(page, 'Kana').click()
+  await tab(page, 'Huruf').click()
   await button(page, /^Pelajari huruf/).click()
   for (let step = 0; step < 40; step += 1) {
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
@@ -267,6 +294,6 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await drawStroke(page, 0, true)
   await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
   for (const index of [0, 1, 2]) await drawStroke(page, index)
-  await expect(page.getByText('Rapi sekali!')).toBeVisible()
+  await expect(page.getByText('Rapi!')).toBeVisible()
   await expect(page.getByText('Urutan goresannya sudah benar.')).toBeVisible()
 })

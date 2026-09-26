@@ -65,7 +65,12 @@ const pictures = new Set(itemList.filter((item) => item.emoji).map((item) => ite
 const isPicture = (question) =>
   question.layout === 'picture' && question.choices.every((choice) => pictures.has(choice))
 
-const INTRO_TYPES = { kana: ['L01', 'L02'], vocab: ['L03', 'L04'], pattern: ['L03', 'L04'] }
+const INTRO_TYPES = {
+  kana: ['L01', 'L02'],
+  vocab: ['L03', 'L04'],
+  pattern: ['L03', 'L04'],
+  kanji: ['L03', 'L04'],
+}
 const seen = new Set()
 const unitFiles = new Set(readdirSync(new URL('../content/units/', import.meta.url)))
 
@@ -173,15 +178,17 @@ const voiceIndex = 'src/assets/voice/index.json'
 if (existsSync(voiceIndex)) {
   const clips = JSON.parse(readFileSync(voiceIndex, 'utf8')).clips
   const missing = new Set()
-  const walk = (value) => {
+  const walk = (value, field) => {
+    if (field === 'on' || field === 'kun') return
     if (typeof value === 'string') {
       const text = value.trim()
       if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) || /[A-Za-z〜~]/.test(text)) return
       if (/^[っッー]+$/.test(text)) return
       const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
       if (!clips[key]) missing.add(text)
-    } else if (Array.isArray(value)) value.forEach(walk)
-    else if (value && typeof value === 'object') Object.values(value).forEach(walk)
+    } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))
+    else if (value && typeof value === 'object')
+      Object.entries(value).forEach(([key, item]) => walk(item, key))
   }
   const files = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>

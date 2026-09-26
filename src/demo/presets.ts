@@ -16,6 +16,7 @@ export const PRESETS = [
   'ulanganKosong',
   'hampirTumbuh',
   'siapUjian',
+  'mulaiKanji',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -252,6 +253,15 @@ function readyForExam(now: number): AppState {
   }
 }
 
+/** Tahap 1 dan ujiannya selesai, siap mulai Unit 6 dengan kanji pertama. */
+function startingKanji(now: number): AppState {
+  const state = readyForExam(now)
+  if (!state.user) return state
+  state.user.badges = { ...state.user.badges, 'siap-ke-jepang': now - DAY }
+  state.progress.units['tahap-1-ujian'] = { status: 'completed', testScore: 0.9 }
+  return state
+}
+
 const withMascot = (state: AppState, mascot: MascotId): AppState =>
   state.user ? { ...state, user: { ...state.user, mascot } } : state
 
@@ -268,7 +278,9 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
     case 'hampirTumbuh':
       return withMascot(almostGrowing(now), 'miko')
     case 'siapUjian':
-      return withMascot(readyForExam(now), 'pungkuk')
+      return withMascot(readyForExam(now), 'ace')
+    case 'mulaiKanji':
+      return withMascot(startingKanji(now), 'atum')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

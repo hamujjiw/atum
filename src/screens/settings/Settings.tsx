@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented, Switch } from '@/components/app/Segmented'
 import { SignOutModal } from '@/components/app/SignOutModal'
-import { Button, Cat, Icon, IconButton, Jp, type IconName } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
 import { applyPreset, demoEnabled } from '@/demo/applyPreset'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { useAppState } from '@/hooks/useAppState'
+import { furiganaMode } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
@@ -113,13 +114,20 @@ export function Settings() {
               />
             </div>
           ))}
-          <div className={page.row}>
-            <Jp className={cx(styles.icon, styles.locked)}>ふり</Jp>
+          <div className={cx(page.row, page.stack)}>
             <span className={page.grow}>
-              <span className={styles.lockedText}>{t.settings.furigana}</span>
-              <span className={page.small}>{t.settings.furiganaLocked}</span>
+              <span>{t.settings.furigana}</span>
+              <span className={page.small}>{t.settings.furiganaBody}</span>
             </span>
-            <Icon name="lock" size={20} className={styles.lockIcon} />
+            <Segmented<RomajiAid>
+              label={t.settings.furigana}
+              value={furiganaMode(settings?.furigana)}
+              options={ROMAJI_OPTIONS.map((value) => ({
+                value,
+                label: t.settings.romajiModes[value],
+              }))}
+              onChange={(value) => void progressService.updateSettings({ furigana: value })}
+            />
           </div>
         </div>
 

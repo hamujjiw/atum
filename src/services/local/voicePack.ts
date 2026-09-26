@@ -18,7 +18,8 @@ const packs = import.meta.glob<string>('../../assets/voice/voice.bin', {
 })
 
 const index = Object.values(indexes)[0]
-const packUrl = Object.values(packs)[0]
+const packUrl: string | undefined =
+  (import.meta.env.VITE_VOICE_URL as string | undefined) ?? Object.values(packs)[0]
 
 let pack: Promise<ArrayBuffer | null> | null = null
 const decoded = new Map<string, Promise<AudioBuffer | null>>()

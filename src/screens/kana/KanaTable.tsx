@@ -11,6 +11,8 @@ import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, itemsById, kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings/id'
+import { KanjiBoard } from './KanjiBoard'
+import { scriptOf, type Script } from './script'
 import styles from './KanaTable.module.css'
 
 const SECTIONS: KanaSection[] = ['gojuon', 'dakuten', 'yoon']
@@ -33,11 +35,30 @@ function exampleFor(kana: string, srs: Record<string, SrsItem>): Item | undefine
 }
 
 export function KanaTable() {
-  const navigate = useNavigate()
   const location = useLocation()
+  const back = location.state as { script?: unknown } | null
+  const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
+
+  return (
+    <main className={page.page}>
+      <Segmented<Script>
+        label={t.kana.title}
+        value={script}
+        options={[
+          { value: 'hira', label: t.kana.tabs.hira },
+          { value: 'kata', label: t.kana.tabs.kata },
+          { value: 'kanji', label: t.kana.tabs.kanji },
+        ]}
+        onChange={setScript}
+      />
+      {script === 'kanji' ? <KanjiBoard /> : <KanaBoard key={script} script={script} />}
+    </main>
+  )
+}
+
+function KanaBoard({ script }: { script: KanaScript }) {
+  const navigate = useNavigate()
   const { srs } = useAppState()
-  const back = location.state as { script?: KanaScript } | null
-  const [script, setScript] = useState<KanaScript>(back?.script ?? 'hira')
   const [open, setOpen] = useState<KanaCell | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
@@ -55,17 +76,7 @@ export function KanaTable() {
   }
 
   return (
-    <main className={page.page}>
-      <Segmented<KanaScript>
-        label={t.kana.title}
-        value={script}
-        options={[
-          { value: 'hira', label: t.kana.tabs.hira },
-          { value: 'kata', label: t.kana.tabs.kata },
-        ]}
-        onChange={setScript}
-      />
-
+    <>
       <section className={styles.hero}>
         <h1 className={page.title}>{t.kana.heading(t.kana.tabs[script])}</h1>
         <p className={page.small}>{t.kana.subtitle}</p>
@@ -184,6 +195,6 @@ export function KanaTable() {
           </div>
         )}
       </BottomSheet>
-    </main>
+    </>
   )
 }

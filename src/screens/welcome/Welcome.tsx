@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { CatHuddle } from '@/components/app/CatHuddle'
+import { CatPile } from '@/components/app/CatPile'
 import { BottomSheet, Button, Icon, Jp, Logo } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
@@ -18,7 +18,7 @@ export function Welcome() {
         <Logo size="lg" tone="white" />
         <Jp className={styles.tagline}>{t.app.tagline}</Jp>
         <div className={styles.catWrap}>
-          <CatHuddle label={t.welcome.catAlt} scale={1.2} />
+          <CatPile label={t.welcome.catAlt} />
         </div>
       </div>
       <div className={styles.body}>

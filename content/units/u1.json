@@ -13,7 +13,7 @@
               "prompt": {
                 "id": "air"
               },
-              "choices": ["みず", "おちゃ", "ごはん", "パン"],
+              "choices": ["みず", "おちゃ", "パン", "ごはん"],
               "answer": "みず",
               "items": ["vocab:mizu"]
             },
@@ -24,76 +24,110 @@
               "prompt": {
                 "id": "teh"
               },
-              "choices": ["おちゃ", "みず", "パン", "コーヒー"],
+              "choices": ["おちゃ", "みず", "ジュース", "たまご"],
               "answer": "おちゃ",
               "items": ["vocab:ocha"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "みず",
-              "choices": ["みず", "おちゃ", "すし"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "kopi"
+              },
+              "choices": ["コーヒー", "みず", "おちゃ", "パン"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii"]
             },
             {
               "id": "q4",
               "type": "L02",
+              "audioText": "みず",
+              "choices": ["みず", "コーヒー", "おちゃ"],
+              "answer": "みず",
+              "items": ["vocab:mizu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
               "audioText": "おちゃ",
-              "choices": ["おちゃ", "みず", "コーヒー"],
+              "choices": ["おちゃ", "コーヒー", "みず"],
               "answer": "おちゃ",
               "items": ["vocab:ocha"]
             },
             {
-              "id": "q5",
-              "type": "L03",
-              "prompt": {
-                "jp": "みず",
-                "audioText": "みず"
-              },
-              "choices": ["air", "teh", "sushi"],
-              "answer": "air",
-              "items": ["vocab:mizu"]
-            },
-            {
               "id": "q6",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "おちゃ",
-                "audioText": "おちゃ"
+                "id": "air"
               },
-              "choices": ["teh", "air", "dan"],
-              "answer": "teh",
-              "items": ["vocab:ocha"]
+              "choices": ["みず", "おちゃ", "コーヒー"],
+              "answer": "みず",
+              "items": ["vocab:mizu"]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "みず",
-              "choices": ["みず", "おちゃ", "コーヒー", "パン"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "type": "L04",
+              "prompt": {
+                "id": "teh"
+              },
+              "choices": ["おちゃ", "コーヒー", "みず"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "air"
+                "id": "kopi"
               },
-              "choices": ["みず", "おちゃ", "パン", "ごはん"],
-              "answer": "みず",
-              "items": ["vocab:mizu"],
-              "bare": true
+              "choices": ["コーヒー", "おちゃ", "みず"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii"]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L05",
+              "pairs": [
+                ["みず", "air"],
+                ["おちゃ", "teh"],
+                ["コーヒー", "kopi"]
+              ],
+              "items": ["vocab:mizu", "vocab:ocha", "vocab:koohii"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
               "prompt": {
-                "id": "teh"
+                "jp": "みず",
+                "audioText": "みず"
               },
-              "choices": ["おちゃ", "みず", "パン", "すし"],
-              "answer": "おちゃ",
+              "choices": ["air", "kopi", "teh", "daging"],
+              "answer": "air",
+              "items": ["vocab:mizu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "おちゃ",
+                "audioText": "おちゃ"
+              },
+              "choices": ["teh", "kopi", "air", "terima kasih atas makanannya"],
+              "answer": "teh",
               "items": ["vocab:ocha"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "コーヒー",
+                "audioText": "コーヒー"
+              },
+              "choices": ["kopi", "teh", "air", "telur"],
+              "answer": "kopi",
+              "items": ["vocab:koohii"],
               "bare": true
             }
           ]
@@ -107,85 +141,120 @@
               "prompt": {
                 "id": "nasi"
               },
-              "choices": ["ごはん", "おちゃ", "みず", "パン"],
+              "choices": ["ごはん", "コーヒー", "みず", "おちゃ"],
               "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
             {
               "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "roti"
+              },
+              "choices": ["パン", "ごはん", "みず", "コーヒー"],
+              "answer": "パン",
+              "items": ["vocab:pan"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "sushi"
+              },
+              "choices": ["すし", "パン", "みず", "コーヒー"],
+              "answer": "すし",
+              "items": ["vocab:sushi"]
+            },
+            {
+              "id": "q4",
               "type": "L02",
               "audioText": "ごはん",
-              "choices": ["ごはん", "おちゃ", "みず"],
+              "choices": ["ごはん", "パン", "みず"],
               "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
             {
-              "id": "q3",
-              "type": "L03",
+              "id": "q5",
+              "type": "L02",
+              "audioText": "パン",
+              "choices": ["パン", "コーヒー", "すし"],
+              "answer": "パン",
+              "items": ["vocab:pan"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "jp": "ごはん",
-                "audioText": "ごはん"
+                "id": "nasi"
               },
-              "choices": ["nasi", "air", "teh"],
-              "answer": "nasi",
+              "choices": ["ごはん", "みず", "コーヒー"],
+              "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
             {
-              "id": "q4",
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "roti"
+              },
+              "choices": ["パン", "コーヒー", "ごはん"],
+              "answer": "パン",
+              "items": ["vocab:pan"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "sushi"
+              },
+              "choices": ["すし", "コーヒー", "パン"],
+              "answer": "すし",
+              "items": ["vocab:sushi"]
+            },
+            {
+              "id": "q9",
               "type": "L05",
               "pairs": [
-                ["ごはん", "nasi"],
+                ["パン", "roti"],
+                ["すし", "sushi"],
                 ["みず", "air"],
                 ["おちゃ", "teh"]
               ],
-              "items": ["vocab:gohan", "vocab:mizu", "vocab:ocha"]
+              "items": ["vocab:pan", "vocab:sushi", "vocab:mizu", "vocab:ocha"]
             },
             {
-              "id": "q5",
+              "id": "q10",
               "type": "L04",
               "prompt": {
                 "id": "air"
               },
-              "choices": ["みず", "ごはん", "おちゃ"],
+              "choices": ["みず", "パン", "おちゃ"],
               "answer": "みず",
               "items": ["vocab:mizu"]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "みず",
-              "choices": ["みず", "おちゃ", "ごはん", "コーヒー"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "おちゃ",
-              "choices": ["おちゃ", "みず", "ごはん", "パン"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"]
-            },
-            {
-              "id": "q8",
+              "id": "q11",
               "type": "L03",
               "prompt": {
                 "jp": "おちゃ",
                 "audioText": "おちゃ"
               },
-              "choices": ["teh", "air", "nasi"],
+              "choices": ["teh", "roti", "air"],
               "answer": "teh",
               "items": ["vocab:ocha"],
               "bare": true
             },
             {
-              "id": "q9",
-              "type": "L04",
+              "id": "q12",
+              "type": "L03",
               "prompt": {
-                "id": "nasi"
+                "jp": "ごはん",
+                "audioText": "ごはん"
               },
-              "choices": ["ごはん", "みず", "おちゃ", "パン"],
-              "answer": "ごはん",
+              "choices": ["nasi", "teh", "roti", "air"],
+              "answer": "nasi",
               "items": ["vocab:gohan"],
               "bare": true
             }
@@ -198,91 +267,123 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "sushi"
+                "id": "jus"
               },
-              "choices": ["すし", "みず", "おちゃ", "ごはん"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
+              "choices": ["ジュース", "すし", "おちゃ", "コーヒー"],
+              "answer": "ジュース",
+              "items": ["vocab:juusu"]
             },
             {
               "id": "q2",
-              "type": "L02",
-              "audioText": "すし",
-              "choices": ["すし", "みず", "ごはん"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "susu"
+              },
+              "choices": ["ぎゅうにゅう", "パン", "ごはん", "おちゃ"],
+              "answer": "ぎゅうにゅう",
+              "items": ["vocab:gyuunyuu"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "すし",
-                "audioText": "すし"
+                "id": "telur"
               },
-              "choices": ["sushi", "air", "nasi"],
-              "answer": "sushi",
-              "items": ["vocab:sushi"]
+              "choices": ["たまご", "コーヒー", "ジュース", "おちゃ"],
+              "answer": "たまご",
+              "items": ["vocab:tamago"]
             },
             {
               "id": "q4",
-              "type": "L05",
-              "pairs": [
-                ["すし", "sushi"],
-                ["ごはん", "nasi"],
-                ["みず", "air"],
-                ["おちゃ", "teh"]
-              ],
-              "items": ["vocab:sushi", "vocab:gohan", "vocab:mizu", "vocab:ocha"]
+              "type": "L02",
+              "audioText": "ジュース",
+              "choices": ["ジュース", "コーヒー", "ぎゅうにゅう"],
+              "answer": "ジュース",
+              "items": ["vocab:juusu"]
             },
             {
               "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "nasi"
-              },
-              "choices": ["ごはん", "すし", "みず"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "type": "L02",
+              "audioText": "ぎゅうにゅう",
+              "choices": ["ぎゅうにゅう", "みず", "たまご"],
+              "answer": "ぎゅうにゅう",
+              "items": ["vocab:gyuunyuu"]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "みず",
-                "audioText": "みず"
+                "id": "jus"
               },
-              "choices": ["air", "sushi", "teh"],
-              "answer": "air",
-              "items": ["vocab:mizu"]
+              "choices": ["ジュース", "みず", "ぎゅうにゅう"],
+              "answer": "ジュース",
+              "items": ["vocab:juusu"]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "ごはん",
-              "choices": ["ごはん", "すし", "みず", "おちゃ"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "type": "L04",
+              "prompt": {
+                "id": "susu"
+              },
+              "choices": ["ぎゅうにゅう", "ごはん", "すし"],
+              "answer": "ぎゅうにゅう",
+              "items": ["vocab:gyuunyuu"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "teh"
+                "id": "telur"
               },
-              "choices": ["おちゃ", "すし", "みず"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"],
-              "bare": true
+              "choices": ["たまご", "パン", "ごはん"],
+              "answer": "たまご",
+              "items": ["vocab:tamago"]
             },
             {
               "id": "q9",
+              "type": "L05",
+              "pairs": [
+                ["たまご", "telur"],
+                ["みず", "air"],
+                ["ごはん", "nasi"],
+                ["パン", "roti"]
+              ],
+              "items": ["vocab:tamago", "vocab:mizu", "vocab:gohan", "vocab:pan"]
+            },
+            {
+              "id": "q10",
               "type": "L04",
               "prompt": {
-                "id": "sushi"
+                "id": "air"
               },
-              "choices": ["すし", "みず", "ごはん", "おちゃ"],
-              "answer": "すし",
-              "items": ["vocab:sushi"],
+              "choices": ["みず", "おちゃ", "コーヒー"],
+              "answer": "みず",
+              "items": ["vocab:mizu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "ごはん",
+                "audioText": "ごはん"
+              },
+              "choices": ["nasi", "roti", "teh"],
+              "answer": "nasi",
+              "items": ["vocab:gohan"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "ジュース",
+                "audioText": "ジュース"
+              },
+              "choices": ["jus", "sushi", "telur", "roti"],
+              "answer": "jus",
+              "items": ["vocab:juusu"],
               "bare": true
             }
           ]
@@ -299,164 +400,79 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "roti"
+                "id": "ikan"
               },
-              "choices": ["パン", "すし", "ごはん", "みず"],
-              "answer": "パン",
-              "items": ["vocab:pan"]
+              "choices": ["さかな", "すし", "たまご", "ごはん"],
+              "answer": "さかな",
+              "items": ["vocab:sakana"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kopi"
+                "id": "daging"
               },
-              "choices": ["コーヒー", "みず", "おちゃ", "パン"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"]
+              "choices": ["にく", "コーヒー", "みず", "パン"],
+              "answer": "にく",
+              "items": ["vocab:niku"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "パン",
-              "choices": ["パン", "すし", "みず"],
-              "answer": "パン",
-              "items": ["vocab:pan"]
-            },
-            {
-              "id": "q4",
-              "type": "L02",
-              "audioText": "コーヒー",
-              "choices": ["コーヒー", "すし", "みず"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"]
-            },
-            {
-              "id": "q5",
-              "type": "L03",
-              "prompt": {
-                "jp": "パン",
-                "audioText": "パン"
-              },
-              "choices": ["roti", "nasi", "teh"],
-              "answer": "roti",
-              "items": ["vocab:pan"]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "コーヒー",
-                "audioText": "コーヒー"
-              },
-              "choices": ["kopi", "sushi", "teh"],
-              "answer": "kopi",
-              "items": ["vocab:koohii"]
-            },
-            {
-              "id": "q7",
-              "type": "L05",
-              "pairs": [
-                ["パン", "roti"],
-                ["コーヒー", "kopi"],
-                ["すし", "sushi"],
-                ["ごはん", "nasi"]
-              ],
-              "items": ["vocab:pan", "vocab:koohii", "vocab:sushi", "vocab:gohan"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "sushi"
-              },
-              "choices": ["すし", "パン", "コーヒー"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごはん",
-                "audioText": "ごはん"
-              },
-              "choices": ["nasi", "roti", "kopi"],
-              "answer": "nasi",
-              "items": ["vocab:gohan"]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "roti"
-              },
-              "choices": ["パン", "おちゃ", "コーヒー", "みず"],
-              "answer": "パン",
-              "items": ["vocab:pan"],
-              "bare": true
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "kopi"
-              },
-              "choices": ["コーヒー", "おちゃ", "ごはん", "パン"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
               "type": "L03",
               "prompt": {
                 "jp": "みずとおちゃ",
                 "audioText": "みずとおちゃ"
               },
-              "choices": ["Air dan teh", "Roti dan kopi", "Saya minta air dan teh."],
+              "choices": ["Air dan teh", "Susu dan jus", "Daging dan ikan"],
               "answer": "Air dan teh",
               "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
             },
             {
-              "id": "q2",
+              "id": "q4",
               "type": "L03",
               "prompt": {
                 "jp": "すしとごはん",
                 "audioText": "すしとごはん"
               },
-              "choices": ["Sushi dan nasi", "Roti dan kopi", "Air dan teh"],
+              "choices": ["Sushi dan nasi", "Telur dan roti", "Air dan teh"],
               "answer": "Sushi dan nasi",
               "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
             },
             {
-              "id": "q3",
+              "id": "q5",
+              "type": "L03",
+              "prompt": {
+                "jp": "パンとコーヒー",
+                "audioText": "パンとコーヒー"
+              },
+              "choices": ["Roti dan kopi", "Telur dan roti", "Daging dan ikan"],
+              "answer": "Roti dan kopi",
+              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
+            },
+            {
+              "id": "q6",
               "type": "L06",
               "prompt": {
                 "jp": "みずとおちゃ",
                 "audioText": "みずとおちゃ"
               },
               "tokens": ["Air", "dan", "teh"],
-              "distractors": ["roti", "kopi", "sushi"],
+              "distractors": ["sushi", "nasi", "susu"],
               "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
             },
             {
-              "id": "q4",
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Air dan teh"
               },
               "tokens": ["みず", "と", "おちゃ"],
-              "distractors": ["ごはん"],
+              "distractors": ["ジュース"],
               "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
             },
             {
-              "id": "q5",
+              "id": "q8",
               "type": "L06",
               "prompt": {
                 "id": "Sushi dan nasi"
@@ -466,188 +482,48 @@
               "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "みずとおちゃ",
-              "choices": ["みずとおちゃ", "パンとコーヒー", "すしとごはん"],
-              "answer": "みずとおちゃ",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "すしとごはん",
-              "choices": ["すしとごはん", "パンとコーヒー", "みずとおちゃ"],
-              "answer": "すしとごはん",
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Sushi dan nasi"
-              },
-              "choices": ["すしとごはん", "みずとおちゃ", "パンとコーヒー"],
-              "answer": "すしとごはん",
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
               "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "jp": "すしとごはん",
-                "audioText": "すしとごはん"
-              },
-              "tokens": ["Sushi", "dan", "nasi"],
-              "distractors": ["air", "teh", "roti"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
+              "type": "L02",
+              "audioText": "パンとコーヒー",
+              "choices": ["パンとコーヒー", "たまごとパン", "すしとごはん"],
+              "answer": "パンとコーヒー",
+              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
             },
             {
               "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "roti"
-              },
-              "choices": ["パン", "みず", "コーヒー"],
-              "answer": "パン",
-              "items": ["vocab:pan"],
-              "bare": true
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "kopi"
-              },
-              "choices": ["コーヒー", "ごはん", "すし"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "パンとコーヒー",
-                "audioText": "パンとコーヒー"
-              },
-              "choices": ["Roti dan kopi", "Air dan teh", "Sushi dan nasi"],
-              "answer": "Roti dan kopi",
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "すしとごはん",
-                "audioText": "すしとごはん"
-              },
-              "choices": ["Sushi dan nasi", "Air dan teh", "Roti dan kopi"],
-              "answer": "Sushi dan nasi",
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "みずとおちゃ",
-                "audioText": "みずとおちゃ"
-              },
-              "choices": ["Air dan teh", "Sushi dan nasi", "Roti dan kopi"],
-              "answer": "Air dan teh",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "パンとコーヒー",
-                "audioText": "パンとコーヒー"
-              },
-              "tokens": ["Roti", "dan", "kopi"],
-              "distractors": ["air", "teh", "sushi"],
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Roti dan kopi"
-              },
-              "tokens": ["パン", "と", "コーヒー"],
-              "distractors": ["おちゃ"],
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Sushi dan nasi"
-              },
-              "tokens": ["すし", "と", "ごはん"],
-              "distractors": ["コーヒー"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "すしとごはん",
-              "choices": ["すしとごはん", "みずとおちゃ", "パンとコーヒー"],
-              "answer": "すしとごはん",
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "みずとおちゃ",
-              "choices": ["みずとおちゃ", "パンとコーヒー", "すしとごはん"],
-              "answer": "みずとおちゃ",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
-            },
-            {
-              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Air dan teh"
               },
-              "choices": ["みずとおちゃ", "すしとごはん", "パンとコーヒー"],
+              "choices": ["みずとおちゃ", "たまごとパン", "パンとコーヒー"],
               "answer": "みずとおちゃ",
               "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
             },
             {
-              "id": "q10",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "jus"
+              },
+              "choices": ["ジュース", "おちゃ", "たまご"],
+              "answer": "ジュース",
+              "items": ["vocab:juusu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "すしとごはん",
                 "audioText": "すしとごはん"
               },
               "tokens": ["Sushi", "dan", "nasi"],
-              "distractors": ["air", "teh", "roti"],
+              "distractors": ["roti", "kopi", "air"],
               "items": ["vocab:sushi", "vocab:to", "vocab:gohan"],
-              "bare": true
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "sushi"
-              },
-              "choices": ["すし", "パン", "コーヒー"],
-              "answer": "すし",
-              "items": ["vocab:sushi"],
               "bare": true
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "u1-l3",
-      "sessions": [
+        },
         {
           "cards": [
             {
@@ -671,75 +547,89 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "おちゃをください。",
-                "audioText": "おちゃをください"
+                "id": "buah"
               },
-              "choices": ["Saya minta teh.", "Sushi dan nasi", "Air dan teh"],
-              "answer": "Saya minta teh.",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": ["くだもの", "ぎゅうにゅう", "ごはん", "パン"],
+              "answer": "くだもの",
+              "items": ["vocab:kudamono"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
+                "jp": "おちゃをください。",
+                "audioText": "おちゃをください"
+              },
+              "choices": ["Saya minta teh.", "Roti dan kopi", "Sushi dan nasi"],
+              "answer": "Saya minta teh.",
+              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
                 "jp": "みずをください。",
                 "audioText": "みずをください"
               },
-              "choices": ["Saya minta air.", "Sushi dan nasi", "Saya minta nasi."],
+              "choices": ["Saya minta air.", "Roti dan kopi", "Telur dan roti"],
               "answer": "Saya minta air.",
               "items": ["pattern:wo-kudasai", "vocab:mizu"]
             },
             {
-              "id": "q3",
+              "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "すしをください。",
+                "audioText": "すしをください"
+              },
+              "choices": ["Saya minta sushi.", "Saya minta air.", "Saya minta teh."],
+              "answer": "Saya minta sushi.",
+              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+            },
+            {
+              "id": "q5",
               "type": "L06",
               "prompt": {
                 "jp": "おちゃをください。",
                 "audioText": "おちゃをください"
               },
               "tokens": ["Saya", "minta", "teh"],
-              "distractors": ["roti", "dan", "kopi"],
+              "distractors": ["air", "daging", "dan"],
               "items": ["pattern:wo-kudasai", "vocab:ocha"]
             },
             {
-              "id": "q4",
+              "id": "q6",
               "type": "L06",
               "prompt": {
                 "id": "Saya minta teh."
               },
               "tokens": ["おちゃ", "を", "ください"],
-              "distractors": ["ごはん", "と"],
+              "distractors": ["みず", "と"],
               "items": ["pattern:wo-kudasai", "vocab:ocha"]
             },
             {
-              "id": "q5",
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Saya minta air."
               },
               "tokens": ["みず", "を", "ください"],
-              "distractors": ["パン", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "おちゃをください",
-              "choices": ["おちゃをください。", "パンとコーヒー", "みずとおちゃ"],
-              "answer": "おちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "みずをください",
-              "choices": ["みずをください。", "ごはんをください。", "みずとおちゃ"],
-              "answer": "みずをください。",
+              "distractors": ["ごはん", "と"],
               "items": ["pattern:wo-kudasai", "vocab:mizu"]
             },
             {
               "id": "q8",
+              "type": "L02",
+              "audioText": "すしをください",
+              "choices": ["すしをください。", "にくとさかな", "おちゃをください。"],
+              "answer": "すしをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "before": "みずを",
@@ -750,133 +640,37 @@
               "items": ["pattern:wo-kudasai", "vocab:mizu"]
             },
             {
-              "id": "q9",
+              "id": "q10",
               "type": "L04",
               "prompt": {
-                "id": "Saya minta air."
+                "id": "Saya minta teh."
               },
-              "choices": ["みずをください。", "みずとおちゃ", "みずとおちゃをください。"],
-              "answer": "みずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu"],
-              "bare": true
+              "choices": ["おちゃをください。", "パンとコーヒー", "すしをください。"],
+              "answer": "おちゃをください。",
+              "items": ["pattern:wo-kudasai", "vocab:ocha"]
             },
             {
-              "id": "q10",
+              "id": "q11",
               "type": "L06",
               "prompt": {
                 "jp": "みずをください。",
                 "audioText": "みずをください"
               },
               "tokens": ["Saya", "minta", "air"],
-              "distractors": ["sushi", "dan", "nasi"],
+              "distractors": ["daging", "dan", "ikan"],
               "items": ["pattern:wo-kudasai", "vocab:mizu"],
               "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
+            },
             {
-              "id": "q1",
+              "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "すしをください。",
-                "audioText": "すしをください"
+                "jp": "ぎゅうにゅう",
+                "audioText": "ぎゅうにゅう"
               },
-              "choices": ["Saya minta sushi.", "Saya minta roti dan kopi.", "Saya minta nasi."],
-              "answer": "Saya minta sushi.",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごはんをください。",
-                "audioText": "ごはんをください"
-              },
-              "choices": ["Saya minta nasi.", "Saya minta roti dan kopi.", "Air dan teh"],
-              "answer": "Saya minta nasi.",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
-            },
-            {
-              "id": "q3",
-              "type": "L06",
-              "prompt": {
-                "jp": "すしをください。",
-                "audioText": "すしをください"
-              },
-              "tokens": ["Saya", "minta", "sushi"],
-              "distractors": ["nasi", "roti", "dan"],
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta sushi."
-              },
-              "tokens": ["すし", "を", "ください"],
-              "distractors": ["おちゃ", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta nasi."
-              },
-              "tokens": ["ごはん", "を", "ください"],
-              "distractors": ["すし", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "すしをください",
-              "choices": ["すしをください。", "パンとコーヒーをください。", "みずとおちゃ"],
-              "answer": "すしをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ごはんをください",
-              "choices": ["ごはんをください。", "みずとおちゃをください。", "すしとごはん"],
-              "answer": "ごはんをください。",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "before": "すし",
-                "after": "ください。"
-              },
-              "choices": ["を", "と", "ごはん"],
-              "answer": "を",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya minta nasi."
-              },
-              "choices": ["ごはんをください。", "すしをください。", "みずとおちゃをください。"],
-              "answer": "ごはんをください。",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"],
-              "bare": true
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "jp": "ごはんをください。",
-                "audioText": "ごはんをください"
-              },
-              "tokens": ["Saya", "minta", "nasi"],
-              "distractors": ["teh", "air", "sushi"],
-              "items": ["pattern:wo-kudasai", "vocab:gohan"],
+              "choices": ["susu", "jus", "ikan", "air"],
+              "answer": "susu",
+              "items": ["vocab:gyuunyuu"],
               "bare": true
             }
           ]
@@ -890,7 +684,7 @@
                 "jp": "パンとコーヒーをください。",
                 "audioText": "パンとコーヒーをください"
               },
-              "choices": ["Saya minta roti dan kopi.", "Roti dan kopi", "Saya minta air."],
+              "choices": ["Saya minta roti dan kopi.", "Sushi dan nasi", "Saya minta jus."],
               "answer": "Saya minta roti dan kopi.",
               "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
@@ -898,59 +692,66 @@
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "みずとおちゃをください。",
-                "audioText": "みずとおちゃをください"
+                "jp": "たまごとごはんをください。",
+                "audioText": "たまごとごはんをください"
               },
-              "choices": ["Saya minta air dan teh.", "Saya minta teh.", "Saya minta nasi."],
-              "answer": "Saya minta air dan teh.",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "choices": [
+                "Saya minta telur dan nasi.",
+                "Daging dan ikan",
+                "Saya minta roti dan kopi."
+              ],
+              "answer": "Saya minta telur dan nasi.",
+              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
             },
             {
               "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "ジュースをください。",
+                "audioText": "ジュースをください"
+              },
+              "choices": ["Saya minta jus.", "Sushi dan nasi", "Saya minta buah."],
+              "answer": "Saya minta jus.",
+              "items": ["pattern:wo-kudasai", "vocab:juusu"]
+            },
+            {
+              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "パンとコーヒーをください。",
                 "audioText": "パンとコーヒーをください"
               },
               "tokens": ["Saya", "minta", "roti", "dan", "kopi"],
-              "distractors": ["sushi", "nasi", "teh"],
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta roti dan kopi."
-              },
-              "tokens": ["パン", "と", "コーヒー", "を", "ください"],
-              "distractors": ["すし"],
+              "distractors": ["jus", "teh", "air"],
               "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta air dan teh."
+                "id": "Saya minta roti dan kopi."
               },
-              "tokens": ["みず", "と", "おちゃ", "を", "ください"],
-              "distractors": ["ごはん"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "tokens": ["パン", "と", "コーヒー", "を", "ください"],
+              "distractors": ["にく"],
+              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
             {
               "id": "q6",
-              "type": "L02",
-              "audioText": "パンとコーヒーをください",
-              "choices": ["パンとコーヒーをください。", "みずをください。", "すしとごはん"],
-              "answer": "パンとコーヒーをください。",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "type": "L06",
+              "prompt": {
+                "id": "Saya minta telur dan nasi."
+              },
+              "tokens": ["たまご", "と", "ごはん", "を", "ください"],
+              "distractors": ["みず"],
+              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "みずとおちゃをください",
-              "choices": ["みずとおちゃをください。", "すしとごはん", "おちゃをください。"],
-              "answer": "みずとおちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "audioText": "ジュースをください",
+              "choices": ["ジュースをください。", "みずをください。", "パンとコーヒーをください。"],
+              "answer": "ジュースをください。",
+              "items": ["pattern:wo-kudasai", "vocab:juusu"]
             },
             {
               "id": "q8",
@@ -967,23 +768,443 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya minta air dan teh."
+                "id": "Saya minta roti dan kopi."
               },
-              "choices": ["みずとおちゃをください。", "すしとごはん", "パンとコーヒー"],
-              "answer": "みずとおちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"],
-              "bare": true
+              "choices": ["パンとコーヒーをください。", "みずとおちゃ", "くだものをください。"],
+              "answer": "パンとコーヒーをください。",
+              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
             {
               "id": "q10",
+              "type": "L04",
+              "prompt": {
+                "id": "susu"
+              },
+              "choices": ["ぎゅうにゅう", "パン", "くだもの"],
+              "answer": "ぎゅうにゅう",
+              "items": ["vocab:gyuunyuu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "telur"
+              },
+              "choices": ["たまご", "さかな", "と"],
+              "answer": "たまご",
+              "items": ["vocab:tamago"],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "みずとおちゃをください。",
-                "audioText": "みずとおちゃをください"
+                "jp": "たまごとごはんをください。",
+                "audioText": "たまごとごはんをください"
               },
-              "tokens": ["Saya", "minta", "air", "dan", "teh"],
-              "distractors": ["roti", "kopi", "sushi"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"],
+              "tokens": ["Saya", "minta", "telur", "dan", "nasi"],
+              "distractors": ["air", "roti", "susu"],
+              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"],
+              "bare": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u1-l3",
+      "sessions": [
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "ありがとう",
+                "audioText": "ありがとう"
+              },
+              "choices": ["terima kasih", "kopi", "teh"],
+              "answer": "terima kasih",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "すみません",
+                "audioText": "すみません"
+              },
+              "choices": ["permisi, maaf", "kopi", "sushi"],
+              "answer": "permisi, maaf",
+              "items": ["vocab:sumimasen"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "ありがとうございます。",
+                "audioText": "ありがとうございます"
+              },
+              "choices": ["Terima kasih.", "Saya minta buah.", "Saya minta teh."],
+              "answer": "Terima kasih.",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "すみません、みずをください。",
+                "audioText": "すみません みずをください"
+              },
+              "choices": ["Permisi, saya minta air.", "Daging dan ikan", "Air dan teh"],
+              "answer": "Permisi, saya minta air.",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Terima kasih."
+              },
+              "tokens": ["ありがとう", "ございます"],
+              "distractors": ["くだもの", "と"],
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "before": "すみません、みず",
+                "after": "ください。"
+              },
+              "choices": ["を", "と", "ください"],
+              "answer": "を",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "すみません、みずをください。",
+                "audioText": "すみません みずをください"
+              },
+              "tokens": ["Permisi", "saya", "minta", "air"],
+              "distractors": ["terima", "kasih", "buah"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "すし",
+                "audioText": "すし"
+              },
+              "choices": ["sushi", "ikan", "jus", "susu"],
+              "answer": "sushi",
+              "items": ["vocab:sushi"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "nasi"
+              },
+              "choices": ["ごはん", "ジュース", "コーヒー", "たまご"],
+              "answer": "ごはん",
+              "items": ["vocab:gohan"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "さかな",
+              "choices": ["さかな", "コーヒー", "にく"],
+              "answer": "さかな",
+              "items": ["vocab:sakana"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "くだもの",
+                "audioText": "くだもの"
+              },
+              "choices": ["buah", "susu", "terima kasih", "roti"],
+              "answer": "buah",
+              "items": ["vocab:kudamono"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "air"
+              },
+              "choices": ["みず", "ジュース", "パン", "おちゃ"],
+              "answer": "みず",
+              "items": ["vocab:mizu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "いただきます",
+                "audioText": "いただきます"
+              },
+              "choices": ["selamat makan", "terima kasih", "teh"],
+              "answer": "selamat makan",
+              "items": ["vocab:itadakimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "ごちそうさまでした",
+                "audioText": "ごちそうさまでした"
+              },
+              "choices": ["terima kasih atas makanannya", "susu", "buah"],
+              "answer": "terima kasih atas makanannya",
+              "items": ["vocab:gochisousama"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "すみません、おちゃをください。",
+                "audioText": "すみません おちゃをください"
+              },
+              "choices": ["Permisi, saya minta teh.", "Saya minta jus.", "Saya minta buah."],
+              "answer": "Permisi, saya minta teh.",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+            },
+            {
+              "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "にくとさかな",
+                "audioText": "にくとさかな"
+              },
+              "choices": ["Daging dan ikan", "Permisi, saya minta teh.", "Saya minta air."],
+              "answer": "Daging dan ikan",
+              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Permisi, saya minta teh."
+              },
+              "tokens": ["すみません", "おちゃ", "を", "ください"],
+              "distractors": ["みず", "と"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "にくとさかな",
+                "audioText": "にくとさかな"
+              },
+              "tokens": ["Daging", "dan", "ikan"],
+              "distractors": ["air", "teh", "telur"],
+              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
+            },
+            {
+              "id": "q7",
+              "type": "L03",
+              "prompt": {
+                "jp": "おちゃ",
+                "audioText": "おちゃ"
+              },
+              "choices": ["teh", "sushi", "roti", "terima kasih"],
+              "answer": "teh",
+              "items": ["vocab:ocha"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "ありがとう",
+                "audioText": "ありがとう"
+              },
+              "choices": ["terima kasih", "sushi", "kopi", "roti"],
+              "answer": "terima kasih",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "すし",
+              "choices": ["すし", "みず", "さかな"],
+              "answer": "すし",
+              "items": ["vocab:sushi"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "ごはん",
+              "choices": ["ごはん", "たまご", "ごちそうさまでした"],
+              "answer": "ごはん",
+              "items": ["vocab:gohan"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "terima kasih atas makanannya"
+              },
+              "choices": ["ごちそうさまでした", "コーヒー", "にく", "さかな"],
+              "answer": "ごちそうさまでした",
+              "items": ["vocab:gochisousama"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "kopi"
+              },
+              "choices": ["コーヒー", "いただきます", "ごちそうさまでした", "たまご"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "ぎゅうにゅうとジュース",
+                "audioText": "ぎゅうにゅうとジュース"
+              },
+              "choices": ["Susu dan jus", "Saya minta roti dan kopi.", "Saya minta air."],
+              "answer": "Susu dan jus",
+              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "くだものをください。",
+                "audioText": "くだものをください"
+              },
+              "choices": ["Saya minta buah.", "Telur dan roti", "Saya minta air."],
+              "answer": "Saya minta buah.",
+              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "すみません、おちゃをください。",
+                "audioText": "すみません おちゃをください"
+              },
+              "choices": ["Permisi, saya minta teh.", "Roti dan kopi", "Sushi dan nasi"],
+              "answer": "Permisi, saya minta teh.",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "ぎゅうにゅうとジュース",
+                "audioText": "ぎゅうにゅうとジュース"
+              },
+              "tokens": ["Susu", "dan", "jus"],
+              "distractors": ["roti", "kopi", "saya"],
+              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Susu dan jus"
+              },
+              "tokens": ["ぎゅうにゅう", "と", "ジュース"],
+              "distractors": ["さかな", "を"],
+              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya minta buah."
+              },
+              "tokens": ["くだもの", "を", "ください"],
+              "distractors": ["にく", "と"],
+              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "すみません おちゃをください",
+              "choices": [
+                "すみません、おちゃをください。",
+                "すみません、みずをください。",
+                "ありがとうございます。"
+              ],
+              "answer": "すみません、おちゃをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "before": "",
+                "after": "をください。"
+              },
+              "choices": ["くだもの", "と", "を"],
+              "answer": "くだもの",
+              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Susu dan jus"
+              },
+              "choices": ["ぎゅうにゅうとジュース", "にくとさかな", "みずとおちゃ"],
+              "answer": "ぎゅうにゅうとジュース",
+              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+            },
+            {
+              "id": "q10",
+              "type": "L04",
+              "prompt": {
+                "id": "daging"
+              },
+              "choices": ["にく", "たまご", "くだもの"],
+              "answer": "にく",
+              "items": ["vocab:niku"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "ikan"
+              },
+              "choices": ["さかな", "ぎゅうにゅう", "おちゃ"],
+              "answer": "さかな",
+              "items": ["vocab:sakana"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "くだものをください。",
+                "audioText": "くだものをください"
+              },
+              "tokens": ["Saya", "minta", "buah"],
+              "distractors": ["permisi", "teh", "air"],
+              "items": ["pattern:wo-kudasai", "vocab:kudamono"],
               "bare": true
             }
           ]
@@ -1014,14 +1235,14 @@
                 "audioText": "おちゃをください"
               },
               "tokens": ["Saya", "minta", "teh"],
-              "distractors": ["sushi", "roti", "dan"],
+              "distractors": ["air", "dan", "jus"],
               "items": ["pattern:wo-kudasai", "vocab:ocha"]
             },
             {
               "id": "q3",
               "type": "L02",
               "audioText": "パンとコーヒーをください",
-              "choices": ["パンとコーヒーをください。", "すしとごはん", "みずとおちゃ"],
+              "choices": ["パンとコーヒーをください。", "ぎゅうにゅうとジュース", "みずとおちゃ"],
               "answer": "パンとコーヒーをください。",
               "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
@@ -1029,56 +1250,55 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "before": "みず",
-                "after": "おちゃをください。"
+                "before": "たまご",
+                "after": "ごはんをください。"
               },
               "choices": ["と", "を", "ください"],
               "answer": "と",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta nasi."
+                "id": "Saya minta jus."
               },
-              "tokens": ["ごはん", "を", "ください"],
-              "distractors": ["すし", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
+              "tokens": ["ジュース", "を", "ください"],
+              "distractors": ["いただきます", "と"],
+              "items": ["pattern:wo-kudasai", "vocab:juusu"]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "instruction": "Pilih ucapan yang pas",
               "prompt": {
-                "id": "Kamu mau memesan teh."
+                "id": "Makanan sudah datang. Sebelum makan, kamu bilang:"
               },
-              "choices": ["おちゃをください。", "ごはんをください。", "みずとおちゃ"],
-              "answer": "おちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": ["いただきます", "ごちそうさまでした", "すみません"],
+              "answer": "いただきます",
+              "items": ["vocab:itadakimasu"]
             },
             {
               "id": "q7",
-              "type": "L05",
-              "pairs": [
-                ["みず", "air"],
-                ["おちゃ", "teh"],
-                ["ごはん", "nasi"],
-                ["すし", "sushi"]
-              ],
-              "items": ["vocab:mizu", "vocab:ocha", "vocab:gohan", "vocab:sushi"]
-            },
-            {
-              "id": "q8",
               "type": "L06",
               "prompt": {
                 "jp": "すしとごはん",
                 "audioText": "すしとごはん"
               },
               "tokens": ["Sushi", "dan", "nasi"],
-              "distractors": ["air", "teh", "saya"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"],
-              "bare": true
+              "distractors": ["terima", "kasih", "saya"],
+              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
+            },
+            {
+              "id": "q8",
+              "type": "L05",
+              "pairs": [
+                ["みず", "air"],
+                ["おちゃ", "teh"],
+                ["ジュース", "jus"],
+                ["ぎゅうにゅう", "susu"]
+              ],
+              "items": ["vocab:mizu", "vocab:ocha", "vocab:juusu", "vocab:gyuunyuu"]
             },
             {
               "id": "q9",
@@ -1086,9 +1306,39 @@
               "prompt": {
                 "id": "kopi"
               },
-              "choices": ["コーヒー", "すし", "ごはん"],
+              "choices": ["コーヒー", "いただきます", "にく"],
               "answer": "コーヒー",
-              "items": ["vocab:koohii"],
+              "items": ["vocab:koohii"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "たまご",
+              "choices": ["たまご", "ありがとう", "くだもの"],
+              "answer": "たまご",
+              "items": ["vocab:tamago"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "パン",
+                "audioText": "パン"
+              },
+              "choices": ["roti", "kopi", "terima kasih atas makanannya", "daging"],
+              "answer": "roti",
+              "items": ["vocab:pan"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "teh"
+              },
+              "choices": ["おちゃ", "すみません", "いただきます", "みず"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"],
               "bare": true
             }
           ]
@@ -1100,11 +1350,11 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Kamu lapar dan mau sushi."
+                "id": "Kamu mau memesan teh."
               },
-              "choices": ["すしをください。", "みずをください。", "おちゃをください。"],
-              "answer": "すしをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+              "choices": ["おちゃをください。", "ジュースをください。", "みずとおちゃ"],
+              "answer": "おちゃをください。",
+              "items": ["pattern:wo-kudasai", "vocab:ocha"]
             },
             {
               "id": "q2",
@@ -1114,75 +1364,70 @@
                 "audioText": "パンとコーヒーをください"
               },
               "tokens": ["Saya", "minta", "roti", "dan", "kopi"],
-              "distractors": ["air", "teh", "sushi"],
+              "distractors": ["air", "teh", "permisi"],
               "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
             },
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "みずとおちゃをください",
-              "choices": [
-                "みずとおちゃをください。",
-                "おちゃをください。",
-                "パンとコーヒーをください。"
-              ],
-              "answer": "みずとおちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "audioText": "みずとおちゃ",
+              "choices": ["みずとおちゃ", "ありがとうございます。", "ジュースをください。"],
+              "answer": "みずとおちゃ",
+              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "before": "ごはんを",
+                "before": "すしを",
                 "after": "。"
               },
               "choices": ["ください", "と", "パン"],
               "answer": "ください",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
+              "items": ["pattern:wo-kudasai", "vocab:sushi"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta sushi."
+                "id": "Saya minta buah."
               },
-              "tokens": ["すし", "を", "ください"],
-              "distractors": ["コーヒー", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+              "tokens": ["くだもの", "を", "ください"],
+              "distractors": ["ごはん", "と"],
+              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "instruction": "Pilih ucapan yang pas",
               "prompt": {
-                "id": "Kamu mau sarapan roti dan kopi."
+                "id": "Kamu selesai makan."
               },
-              "choices": ["パンとコーヒーをください。", "すしとごはん", "みずをください。"],
-              "answer": "パンとコーヒーをください。",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "choices": ["ごちそうさまでした", "いただきます", "ありがとう"],
+              "answer": "ごちそうさまでした",
+              "items": ["vocab:gochisousama"]
             },
             {
               "id": "q7",
-              "type": "L05",
-              "pairs": [
-                ["パン", "roti"],
-                ["コーヒー", "kopi"],
-                ["みず", "air"],
-                ["すし", "sushi"]
-              ],
-              "items": ["vocab:pan", "vocab:koohii", "vocab:mizu", "vocab:sushi"]
+              "type": "L06",
+              "prompt": {
+                "jp": "にくとさかな",
+                "audioText": "にくとさかな"
+              },
+              "tokens": ["Daging", "dan", "ikan"],
+              "distractors": ["telur", "roti", "kopi"],
+              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
             },
             {
               "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "みずをください。",
-                "audioText": "みずをください"
-              },
-              "tokens": ["Saya", "minta", "air"],
-              "distractors": ["nasi", "teh", "roti"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu"],
-              "bare": true
+              "type": "L05",
+              "pairs": [
+                ["たまご", "telur"],
+                ["さかな", "ikan"],
+                ["にく", "daging"],
+                ["くだもの", "buah"]
+              ],
+              "items": ["vocab:tamago", "vocab:sakana", "vocab:niku", "vocab:kudamono"]
             },
             {
               "id": "q9",
@@ -1190,9 +1435,39 @@
               "prompt": {
                 "id": "nasi"
               },
-              "choices": ["ごはん", "おちゃ", "すし"],
+              "choices": ["ごはん", "さかな", "にく"],
               "answer": "ごはん",
-              "items": ["vocab:gohan"],
+              "items": ["vocab:gohan"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "ありがとう",
+              "choices": ["ありがとう", "コーヒー", "いただきます"],
+              "answer": "ありがとう",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "おちゃ",
+                "audioText": "おちゃ"
+              },
+              "choices": ["teh", "roti", "air", "jus"],
+              "answer": "teh",
+              "items": ["vocab:ocha"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "daging"
+              },
+              "choices": ["にく", "パン", "ぎゅうにゅう", "コーヒー"],
+              "answer": "にく",
+              "items": ["vocab:niku"],
               "bare": true
             }
           ]
@@ -1204,30 +1479,34 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Kamu mau makan nasi."
+                "id": "Kamu memanggil pelayan dan minta air."
               },
-              "choices": ["ごはんをください。", "パンとコーヒー", "おちゃをください。"],
-              "answer": "ごはんをください。",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
+              "choices": [
+                "すみません、みずをください。",
+                "ありがとうございます。",
+                "おちゃをください。"
+              ],
+              "answer": "すみません、みずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
             },
             {
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "jp": "ごはんをください。",
-                "audioText": "ごはんをください"
+                "jp": "すみません、おちゃをください。",
+                "audioText": "すみません おちゃをください"
               },
-              "tokens": ["Saya", "minta", "nasi"],
-              "distractors": ["roti", "dan", "kopi"],
-              "items": ["pattern:wo-kudasai", "vocab:gohan"]
+              "tokens": ["Permisi", "saya", "minta", "teh"],
+              "distractors": ["susu", "dan", "jus"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
             },
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "すしをください",
-              "choices": ["すしをください。", "パンとコーヒーをください。", "みずとおちゃ"],
-              "answer": "すしをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+              "audioText": "すみません みずをください",
+              "choices": ["すみません、みずをください。", "にくとさかな", "みずとおちゃ"],
+              "answer": "すみません、みずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
             },
             {
               "id": "q4",
@@ -1244,49 +1523,44 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta air dan teh."
+                "id": "Saya minta telur dan nasi."
               },
-              "tokens": ["みず", "と", "おちゃ", "を", "ください"],
-              "distractors": ["ごはん"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "tokens": ["たまご", "と", "ごはん", "を", "ください"],
+              "distractors": ["ありがとう"],
+              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "instruction": "Pilih ucapan yang pas",
               "prompt": {
-                "id": "Kamu mau air dan teh."
+                "id": "Pelayan membawakan kopimu."
               },
-              "choices": [
-                "みずとおちゃをください。",
-                "すしをください。",
-                "パンとコーヒーをください。"
-              ],
-              "answer": "みずとおちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"]
+              "choices": ["ありがとう", "すみません", "いただきます"],
+              "answer": "ありがとう",
+              "items": ["vocab:arigatou"]
             },
             {
               "id": "q7",
-              "type": "L05",
-              "pairs": [
-                ["おちゃ", "teh"],
-                ["ごはん", "nasi"],
-                ["パン", "roti"],
-                ["コーヒー", "kopi"]
-              ],
-              "items": ["vocab:ocha", "vocab:gohan", "vocab:pan", "vocab:koohii"]
+              "type": "L06",
+              "prompt": {
+                "jp": "ぎゅうにゅうとジュース",
+                "audioText": "ぎゅうにゅうとジュース"
+              },
+              "tokens": ["Susu", "dan", "jus"],
+              "distractors": ["permisi", "saya", "minta"],
+              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
             },
             {
               "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "パンとコーヒー",
-                "audioText": "パンとコーヒー"
-              },
-              "tokens": ["Roti", "dan", "kopi"],
-              "distractors": ["saya", "minta", "air"],
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"],
-              "bare": true
+              "type": "L05",
+              "pairs": [
+                ["パン", "roti"],
+                ["すし", "sushi"],
+                ["コーヒー", "kopi"],
+                ["ごはん", "nasi"]
+              ],
+              "items": ["vocab:pan", "vocab:sushi", "vocab:koohii", "vocab:gohan"]
             },
             {
               "id": "q9",
@@ -1294,9 +1568,39 @@
               "prompt": {
                 "id": "air"
               },
-              "choices": ["みず", "と", "コーヒー"],
+              "choices": ["みず", "おちゃ", "ぎゅうにゅう"],
               "answer": "みず",
-              "items": ["vocab:mizu"],
+              "items": ["vocab:mizu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "ジュース",
+              "choices": ["ジュース", "たまご", "さかな"],
+              "answer": "ジュース",
+              "items": ["vocab:juusu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "コーヒー",
+                "audioText": "コーヒー"
+              },
+              "choices": ["kopi", "daging", "selamat makan", "terima kasih atas makanannya"],
+              "answer": "kopi",
+              "items": ["vocab:koohii"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "teh"
+              },
+              "choices": ["おちゃ", "ジュース", "すし", "ごはん"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"],
               "bare": true
             }
           ]
@@ -1311,24 +1615,13 @@
       {
         "type": "L03",
         "prompt": {
-          "jp": "ごはん",
-          "audioText": "ごはん"
+          "jp": "いただきます",
+          "audioText": "いただきます"
         },
-        "choices": ["nasi", "sushi", "kopi", "air"],
-        "answer": "nasi",
-        "items": ["vocab:gohan"],
+        "choices": ["selamat makan", "terima kasih", "dan", "ikan"],
+        "answer": "selamat makan",
+        "items": ["vocab:itadakimasu"],
         "id": "t1"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "すし",
-          "audioText": "すし"
-        },
-        "choices": ["sushi", "teh", "roti", "kopi"],
-        "answer": "sushi",
-        "items": ["vocab:sushi"],
-        "id": "t2"
       },
       {
         "type": "L03",
@@ -1336,51 +1629,62 @@
           "jp": "パン",
           "audioText": "パン"
         },
-        "choices": ["roti", "dan", "air", "nasi"],
+        "choices": ["roti", "buah", "telur", "terima kasih"],
         "answer": "roti",
         "items": ["vocab:pan"],
+        "id": "t2"
+      },
+      {
+        "type": "L03",
+        "prompt": {
+          "jp": "ぎゅうにゅう",
+          "audioText": "ぎゅうにゅう"
+        },
+        "choices": ["susu", "sushi", "terima kasih atas makanannya", "jus"],
+        "answer": "susu",
+        "items": ["vocab:gyuunyuu"],
         "id": "t3"
       },
       {
         "type": "L04",
         "prompt": {
-          "id": "roti"
+          "id": "selamat makan"
         },
-        "choices": ["パン", "と", "ごはん"],
-        "answer": "パン",
-        "items": ["vocab:pan"],
+        "choices": ["いただきます", "と", "すし"],
+        "answer": "いただきます",
+        "items": ["vocab:itadakimasu"],
         "id": "t4"
       },
       {
         "type": "L04",
         "prompt": {
-          "id": "kopi"
+          "id": "ikan"
         },
-        "choices": ["コーヒー", "と", "パン"],
-        "answer": "コーヒー",
-        "items": ["vocab:koohii"],
+        "choices": ["さかな", "すし", "ジュース"],
+        "answer": "さかな",
+        "items": ["vocab:sakana"],
         "id": "t5"
       },
       {
         "type": "L05",
         "pairs": [
+          ["ありがとう", "terima kasih"],
           ["と", "dan"],
-          ["パン", "roti"],
-          ["ごはん", "nasi"],
-          ["コーヒー", "kopi"]
+          ["いただきます", "selamat makan"],
+          ["みず", "air"]
         ],
-        "items": ["vocab:to", "vocab:pan", "vocab:gohan", "vocab:koohii"],
+        "items": ["vocab:arigatou", "vocab:to", "vocab:itadakimasu", "vocab:mizu"],
         "id": "t6"
       },
       {
         "type": "L03",
         "prompt": {
-          "jp": "パンとコーヒー",
-          "audioText": "パンとコーヒー"
+          "jp": "おちゃをください。",
+          "audioText": "おちゃをください"
         },
-        "choices": ["Roti dan kopi", "Saya minta nasi.", "Saya minta air."],
-        "answer": "Roti dan kopi",
-        "items": ["vocab:pan", "vocab:to", "vocab:koohii"],
+        "choices": ["Saya minta teh.", "Sushi dan nasi", "Saya minta telur dan nasi."],
+        "answer": "Saya minta teh.",
+        "items": ["pattern:wo-kudasai", "vocab:ocha"],
         "id": "t7"
       },
       {
@@ -1390,66 +1694,66 @@
           "audioText": "すしとごはん"
         },
         "tokens": ["Sushi", "dan", "nasi"],
-        "distractors": ["saya", "minta", "air"],
+        "distractors": ["terima", "kasih", "permisi"],
         "items": ["vocab:sushi", "vocab:to", "vocab:gohan"],
         "id": "t8"
       },
       {
         "type": "L02",
-        "audioText": "みずをください",
-        "choices": ["みずをください。", "すしとごはん", "パンとコーヒーをください。"],
-        "answer": "みずをください。",
-        "items": ["pattern:wo-kudasai", "vocab:mizu"],
+        "audioText": "パンとコーヒーをください",
+        "choices": ["パンとコーヒーをください。", "すみません、おちゃをください。", "みずとおちゃ"],
+        "answer": "パンとコーヒーをください。",
+        "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"],
         "id": "t9"
       },
       {
         "type": "L06",
         "prompt": {
-          "id": "Air dan teh"
+          "id": "Roti dan kopi"
         },
-        "tokens": ["みず", "と", "おちゃ"],
-        "distractors": ["パン", "を"],
-        "items": ["vocab:mizu", "vocab:to", "vocab:ocha"],
+        "tokens": ["パン", "と", "コーヒー"],
+        "distractors": ["さかな", "を"],
+        "items": ["vocab:pan", "vocab:to", "vocab:koohii"],
         "id": "t10"
       },
       {
         "type": "L04",
         "prompt": {
-          "id": "Saya minta sushi."
+          "id": "Saya minta air."
         },
-        "choices": ["すしをください。", "おちゃをください。", "みずをください。"],
-        "answer": "すしをください。",
-        "items": ["pattern:wo-kudasai", "vocab:sushi"],
+        "choices": ["みずをください。", "にくとさかな", "パンとコーヒー"],
+        "answer": "みずをください。",
+        "items": ["pattern:wo-kudasai", "vocab:mizu"],
         "id": "t11"
       },
       {
         "type": "L02",
-        "audioText": "パン",
-        "choices": ["パン", "すし", "と"],
-        "answer": "パン",
-        "items": ["vocab:pan"],
+        "audioText": "ジュース",
+        "choices": ["ジュース", "たまご", "みず"],
+        "answer": "ジュース",
+        "items": ["vocab:juusu"],
         "id": "t12"
       },
       {
         "type": "L04",
         "prompt": {
-          "id": "sushi"
+          "id": "air"
         },
-        "choices": ["すし", "コーヒー", "みず"],
-        "answer": "すし",
-        "items": ["vocab:sushi"],
+        "choices": ["みず", "いただきます", "ごはん"],
+        "answer": "みず",
+        "items": ["vocab:mizu"],
         "bare": true,
         "id": "t13"
       },
       {
         "type": "L03",
         "prompt": {
-          "jp": "みずとおちゃをください。",
-          "audioText": "みずとおちゃをください"
+          "jp": "みずとおちゃ",
+          "audioText": "みずとおちゃ"
         },
-        "choices": ["Saya minta air dan teh.", "Saya minta teh.", "Roti dan kopi"],
-        "answer": "Saya minta air dan teh.",
-        "items": ["pattern:wo-kudasai", "vocab:mizu", "vocab:to", "vocab:ocha"],
+        "choices": ["Air dan teh", "Roti dan kopi", "Saya minta air."],
+        "answer": "Air dan teh",
+        "items": ["vocab:mizu", "vocab:to", "vocab:ocha"],
         "bare": true,
         "id": "t14"
       },
@@ -1464,18 +1768,6 @@
         "items": ["pattern:wo-kudasai", "vocab:sushi"],
         "bare": true,
         "id": "t15"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "jp": "パンとコーヒー",
-          "audioText": "パンとコーヒー"
-        },
-        "tokens": ["Roti", "dan", "kopi"],
-        "distractors": ["saya", "minta", "air"],
-        "items": ["vocab:pan", "vocab:to", "vocab:koohii"],
-        "bare": true,
-        "id": "t16"
       }
     ]
   }

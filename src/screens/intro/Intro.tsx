@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
-import { CatHuddle } from '@/components/app/CatHuddle'
+import { CatPile } from '@/components/app/CatPile'
 import { Button, Cat, IconButton, Jp, Logo, Paw } from '@/components/ui'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
@@ -19,9 +19,7 @@ function Scene({ index }: { index: number }) {
     return (
       <div className={styles.scene}>
         <Logo size="lg" className={styles.pop} />
-        <span className={styles.pop} style={delay(250)}>
-          <CatHuddle label={t.welcome.catAlt} scale={0.85} />
-        </span>
+        <CatPile label={t.welcome.catAlt} scale={0.8} />
       </div>
     )
   }

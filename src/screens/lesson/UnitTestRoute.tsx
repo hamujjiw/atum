@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { findUnit, nextUnit } from '@/domain/courseView'
@@ -19,6 +19,8 @@ type Phase = 'play' | 'result' | 'grew'
 
 export function UnitTestRoute() {
   const { unitId = '' } = useParams()
+  const [search] = useSearchParams()
+  const skip = search.get('lompat') === '1'
   const navigate = useNavigate()
   const { cat } = useStats()
   const meta = findUnit(course, unitId)
@@ -39,6 +41,11 @@ export function UnitTestRoute() {
       score: result.accuracy,
       passScore: test.passScore,
       durationMs: result.durationMs,
+      answers: result.answers.map((answer) => ({
+        itemIds: answer.itemIds,
+        correct: answer.correct,
+      })),
+      skip,
     })
     setOutcome(next)
     setDuration(result.durationMs)
@@ -52,7 +59,7 @@ export function UnitTestRoute() {
         questions={test.questions}
         items={itemsById}
         mode="test"
-        label={meta.test.title}
+        label={skip ? t.summary.skipLabel(meta.code) : meta.test.title}
         romajiMode={meta.romajiMode}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
@@ -94,7 +101,9 @@ export function UnitTestRoute() {
   return (
     <Summary
       title={t.summary.testFailed}
-      subtitle={t.summary.testFailedBody(Math.round(outcome.score * 100))}
+      subtitle={(skip ? t.summary.skipFailedBody : t.summary.testFailedBody)(
+        Math.round(outcome.score * 100),
+      )}
       outcome={outcome}
       stage={cat.stage}
       mood="sad"

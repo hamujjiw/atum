@@ -8,10 +8,13 @@ interface UnitSheetProps {
   unit: UnitView | null
   onClose: () => void
   onStart: (unit: UnitView) => void
+  onSkip: (unit: UnitView) => void
 }
 
-export function UnitSheet({ unit, onClose, onStart }: UnitSheetProps) {
+export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
+  const canSkip =
+    unit?.status === 'current' && unit.test.status === 'locked' && unit.meta.test.playable
   return (
     <BottomSheet
       open={unit !== null}
@@ -19,9 +22,16 @@ export function UnitSheet({ unit, onClose, onStart }: UnitSheetProps) {
       title={unit ? `${unit.meta.code} · ${unit.meta.title}` : ''}
       footer={
         unit && unit.status === 'current' ? (
-          <Button block variant="stage" onClick={() => onStart(unit)}>
-            {current && current.index > 0 ? t.common.resume : t.common.start}
-          </Button>
+          <>
+            <Button block variant="stage" onClick={() => onStart(unit)}>
+              {current && current.index > 0 ? t.common.resume : t.common.start}
+            </Button>
+            {canSkip && (
+              <Button block variant="ghost" onClick={() => onSkip(unit)}>
+                {t.lessonCard.skip}
+              </Button>
+            )}
+          </>
         ) : undefined
       }
     >
@@ -67,6 +77,7 @@ export function UnitSheet({ unit, onClose, onStart }: UnitSheetProps) {
               </span>
             </li>
           </ol>
+          {canSkip && <p className={styles.small}>{t.lessonCard.skipBody}</p>}
         </div>
       )}
     </BottomSheet>

@@ -27,9 +27,16 @@ interface ChoiceExerciseProps {
 }
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
+const isKanjiId = (id: string) => id.startsWith('kanji:')
 
 function questionTitle(question: ChoiceQuestion): string {
   if (question.instruction) return question.instruction
+  if (question.items.length > 0 && question.items.every(isKanjiId)) {
+    if (question.type === 'L03') return t.questions.kanjiMeaning
+    if (question.type === 'L04') {
+      return question.reading ? t.questions.kanjiReading : t.questions.kanjiPick
+    }
+  }
   if (question.type === 'L04' && question.layout === 'picture') {
     return t.questions.L04Picture(question.prompt.id)
   }
@@ -59,9 +66,14 @@ export function ChoiceExercise({
   const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
   const picture = question.type === 'L04' && question.layout === 'picture'
+  // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
+  const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   const grid =
-    (question.type === 'L01' || question.type === 'L02') &&
-    choices.every((choice) => kanaTexts.has(choice) || (!isJapanese(choice) && choice.length <= 4))
+    ((question.type === 'L01' || question.type === 'L02') &&
+      choices.every(
+        (choice) => kanaTexts.has(choice) || (!isJapanese(choice) && choice.length <= 4),
+      )) ||
+    (kanjiDrill && choices.every((choice) => [...choice].length === 1))
   const introducing = hintIds.length > 0
   const speaksChoices = question.type === 'L04' || question.type === 'L09'
 
@@ -102,7 +114,8 @@ export function ChoiceExercise({
     const jp = isJapanese(choice)
     if (!jp) return choice
     const kanaDrill = (question.type === 'L01' || question.type === 'L02') && kanaTexts.has(choice)
-    return kanaDrill ? choice : <HintText text={choice} hints={false} />
+    if (kanaDrill) return choice
+    return <HintText text={choice} hints={false} furigana={!kanjiDrill} />
   }
 
   return (
@@ -151,7 +164,8 @@ export function ChoiceExercise({
               text={question.prompt.jp}
               newIds={newIds}
               openIds={openIds}
-              className={styles.bubbleJp}
+              furigana={!kanjiDrill}
+              className={kanjiDrill ? styles.bubbleKanji : styles.bubbleJp}
             />
           </span>
         </Speech>
@@ -159,13 +173,19 @@ export function ChoiceExercise({
 
       {question.type === 'L04' && !picture && (
         <Speech stage={stage}>
-          {question.prompt.jp && <ListenButton text={question.prompt.jp} />}
+          {question.prompt.jp && !question.reading && <ListenButton text={question.prompt.jp} />}
           <span className={styles.bubbleStack}>
             <span className={question.prompt.jp ? styles.bubbleContext : styles.bubbleText}>
               {question.prompt.id}
             </span>
             {question.prompt.jp && (
-              <HintText text={question.prompt.jp} newIds={newIds} className={styles.bubbleJp} />
+              <HintText
+                text={question.prompt.jp}
+                newIds={newIds}
+                hints={!question.reading}
+                furigana={!question.reading}
+                className={kanjiDrill ? styles.bubbleKanji : styles.bubbleJp}
+              />
             )}
           </span>
         </Speech>
