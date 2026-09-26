@@ -90,7 +90,12 @@ export function Onboarding() {
         <span className={styles.stepText}>{step + 1}/3</span>
       </div>
 
-      <div className={styles.body} role="radiogroup" aria-labelledby="judul-langkah">
+      <div
+        className={styles.body}
+        role="radiogroup"
+        aria-labelledby="judul-langkah"
+        data-grid={step === 0 || undefined}
+      >
         {step === 0 && (
           <>
             <h1 id="judul-langkah" className={styles.title}>

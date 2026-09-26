@@ -61,13 +61,15 @@ export function CardView({
                   {t.lesson.showRomaji}
                 </Button>
               ))}
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => audioService.play(item.audioText)}
-            >
-              {t.common.listen}
-            </Button>
+            {audioService.canPlay(item.audioText) && (
+              <Button
+                variant="secondary"
+                icon={<Icon name="volume" size={20} />}
+                onClick={() => audioService.play(item.audioText)}
+              >
+                {t.common.listen}
+              </Button>
+            )}
           </div>
           <div className={styles.cardRow}>
             <span className={styles.cardRowText}>

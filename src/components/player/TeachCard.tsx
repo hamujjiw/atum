@@ -194,21 +194,23 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}
-          <div className={styles.listen}>
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => audioService.play(item.audioText)}
-            >
-              {t.common.listen}
-            </Button>
-            <Button
-              variant="secondary"
-              icon={<Icon name="turtle" size={20} />}
-              aria-label={t.common.listenSlow}
-              onClick={() => audioService.play(item.audioText, { slow: true })}
-            />
-          </div>
+          {audioService.canPlay(item.audioText) && (
+            <div className={styles.listen}>
+              <Button
+                variant="secondary"
+                icon={<Icon name="volume" size={20} />}
+                onClick={() => audioService.play(item.audioText)}
+              >
+                {t.common.listen}
+              </Button>
+              <Button
+                variant="secondary"
+                icon={<Icon name="turtle" size={20} />}
+                aria-label={t.common.listenSlow}
+                onClick={() => audioService.play(item.audioText, { slow: true })}
+              />
+            </div>
+          )}
         </section>
         {item.mnemonic && (
           <p className={styles.mnemonic}>

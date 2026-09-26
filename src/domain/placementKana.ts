@@ -1,7 +1,7 @@
 import { confusablesOf } from './confusable'
 import type {
   ChoiceQuestionL01,
-  ChoiceQuestionL02,
+  ChoiceQuestionL04,
   KanaCell,
   KanaScript,
   KanaTable,
@@ -54,7 +54,7 @@ function readQuestion(cell: KanaCell, pool: KanaCell[], id: string): ChoiceQuest
   }
 }
 
-function hearQuestion(cell: KanaCell, pool: KanaCell[], id: string): ChoiceQuestionL02 {
+function pickQuestion(cell: KanaCell, pool: KanaCell[], id: string): ChoiceQuestionL04 {
   const others = similarFirst(
     cell.kana,
     pool.filter((other) => other.romaji !== cell.romaji).map((other) => other.kana),
@@ -62,8 +62,8 @@ function hearQuestion(cell: KanaCell, pool: KanaCell[], id: string): ChoiceQuest
   )
   return {
     id: nextId(),
-    type: 'L02',
-    audioText: cell.kana,
+    type: 'L04',
+    prompt: { id: cell.romaji },
     choices: shuffle([cell.kana, ...others]),
     answer: cell.kana,
     items: [id],
@@ -132,7 +132,7 @@ export function kanaTierQuestions(
   ]
   const picks = sample(cells, TIER_SIZE)
   const questions: Question[] = picks.map((cell, index) =>
-    index % 2 === 0 ? readQuestion(cell, pool, cell.id) : hearQuestion(cell, pool, cell.id),
+    index % 2 === 0 ? readQuestion(cell, pool, cell.id) : pickQuestion(cell, pool, cell.id),
   )
   if (tier !== 'gabungan') return questions
   const reading = sample(words, 2).flatMap((word) => wordQuestion(word, []) ?? [])

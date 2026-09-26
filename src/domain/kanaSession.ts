@@ -1,6 +1,6 @@
 import type {
   ChoiceQuestionL01,
-  ChoiceQuestionL02,
+  ChoiceQuestionL04,
   Item,
   KanaCell,
   KanaScript,
@@ -48,12 +48,14 @@ function readKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL01 {
   }
 }
 
-function hearKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL02 {
+/** Kebalikan readKana: bunyinya ditulis dalam romaji, pengguna memilih hurufnya. Huruf tunggal tidak diberi suara. */
+function pickKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL04 {
+  const others = pool.filter((item) => item.romaji !== kana.romaji)
   return {
     id: nextId(),
-    type: 'L02',
-    audioText: kana.audioText,
-    choices: [kana.jp, ...distractors(pool, kana, count, (item) => item.jp)],
+    type: 'L04',
+    prompt: { id: kana.romaji ?? '' },
+    choices: [kana.jp, ...distractors(others, kana, count, (item) => item.jp)],
     answer: kana.jp,
     items: [kana.id],
   }
@@ -136,16 +138,16 @@ export function kanaLearnQuestions(
   const warm = sample(known, 2)
   const pair = b ? [a, b] : [a, ...warm.slice(0, 1)]
   const pool = [...fresh, ...warm]
-  const questions: Question[] = [readKana(a, pair, 1), hearKana(a, pair, 1), ...trace(a, true)]
+  const questions: Question[] = [readKana(a, pair, 1), pickKana(a, pair, 1), ...trace(a, true)]
   if (b) {
-    questions.push(readKana(b, pair, 1), hearKana(b, pair, 1), ...trace(b, true))
+    questions.push(readKana(b, pair, 1), pickKana(b, pair, 1), ...trace(b, true))
     questions.push(readKana(a, pool, 2))
   }
-  for (const item of warm) questions.push(hearKana(item, pool, 3))
+  for (const item of warm) questions.push(pickKana(item, pool, 3))
   if (pool.length >= 3) questions.push(matchKana(pool.slice(0, 5)))
-  if (b) questions.push(hearKana(b, pool, 3))
+  if (b) questions.push(pickKana(b, pool, 3))
   questions.push(readKana(a, pool, 3))
-  if (b) questions.push(readKana(b, pool, 3), hearKana(a, pool, 3))
+  if (b) questions.push(readKana(b, pool, 3), pickKana(a, pool, 3))
   const [first, second] = sample(words, 2)
   if (first) {
     const question = readWord(first, words)
@@ -161,7 +163,7 @@ export function kanaPracticeQuestions(
   words: ReadingWord[] = [],
 ): Question[] {
   const questions: Question[] = shuffle(focus).map((item, index) =>
-    index % 2 === 0 ? readKana(item, pool) : hearKana(item, pool),
+    index % 2 === 0 ? readKana(item, pool) : pickKana(item, pool),
   )
   if (focus.length >= 3) {
     questions.splice(Math.min(4, questions.length), 0, matchKana(sample(focus, 5)))

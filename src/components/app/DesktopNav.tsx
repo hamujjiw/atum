@@ -49,7 +49,11 @@ export function DesktopNav() {
         <Logo size="md" />
       </Link>
       <div className={styles.items}>
-        <NavItems itemClass={styles.item} activeClass={styles.itemActive} />
+        <NavItems
+          itemClass={styles.item}
+          activeClass={styles.itemActive}
+          settingsInProfile={false}
+        />
       </div>
       <NavLink
         to="/pengaturan"

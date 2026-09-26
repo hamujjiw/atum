@@ -128,3 +128,46 @@
   padding: var(--space-4) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
   background: var(--color-background);
 }
+
+@media (min-width: 1024px) {
+  .top,
+  .body {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .top {
+    height: 80px;
+  }
+
+  .body {
+    padding-top: var(--space-6);
+  }
+
+  .body[data-grid] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+
+  .body[data-grid] .title {
+    grid-column: 1 / -1;
+  }
+
+  .title {
+    font-size: var(--text-display);
+  }
+
+  .foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-6) max(20px, calc((100% - 640px) / 2));
+    border-top: 2px solid var(--color-border);
+  }
+
+  .foot > button {
+    width: auto;
+    min-width: 200px;
+  }
+}

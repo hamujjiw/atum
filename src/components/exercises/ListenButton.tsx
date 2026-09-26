@@ -6,7 +6,7 @@ import styles from './Exercises.module.css'
 
 export function ListenButton({ text, label = t.common.listen }: { text: string; label?: string }) {
   const { audio } = useAid()
-  if (!audio) return null
+  if (!audio || !audioService.canPlay(text)) return null
   return (
     <button
       type="button"

@@ -9,7 +9,7 @@ import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { itemList, itemsById, kanaTable } from '@/services/local/contentService'
+import { itemList, kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings/id'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
@@ -67,13 +67,9 @@ function KanaBoard({ script }: { script: KanaScript }) {
   const learned = cells.filter((cell) => level(cell.id) > 0).length
   const mastered = cells.filter((cell) => level(cell.id) >= MASTERED_LEVEL).length
   const openLevel = open ? level(open.id) : 0
-  const openItem = open ? itemsById[open.id] : undefined
   const example = open && openLevel > 0 ? exampleFor(open.kana, srs.items) : undefined
 
-  const tap = (cell: KanaCell) => {
-    audioService.play(itemsById[cell.id]?.audioText ?? cell.kana)
-    setOpen(cell)
-  }
+  const tap = (cell: KanaCell) => setOpen(cell)
 
   return (
     <>
@@ -165,14 +161,6 @@ function KanaBoard({ script }: { script: KanaScript }) {
                 </span>
               </span>
             </div>
-            <Button
-              variant="secondary"
-              block
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => audioService.play(openItem?.audioText ?? open.kana)}
-            >
-              {t.common.listen}
-            </Button>
             <div className={styles.example}>
               <span className={page.micro}>{t.kana.example}</span>
               {example ? (

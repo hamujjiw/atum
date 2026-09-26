@@ -2,6 +2,7 @@ import type { Item, MatchQuestion, Question } from './content'
 import { buildReviewQuestions, distractors } from './reviewQuestions'
 import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
 import { chunk, sample, shuffle } from './shuffle'
+import { isOneMora } from './voice'
 
 export const PRACTICE_KINDS = ['due', 'weak', 'listen', 'bare', 'pairs'] as const
 export type PracticeKind = (typeof PRACTICE_KINDS)[number]
@@ -21,6 +22,9 @@ function learnedWords(srs: Record<string, SrsItem>, dictionary: Record<string, I
     return item?.type === 'vocab' && item.meaning ? [item] : []
   })
 }
+
+/** Kata satu suku kata tidak diputar, jadi tidak bisa jadi soal dengar. */
+const listenable = (words: Item[]) => words.filter((item) => !isOneMora(item.audioText))
 
 export function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
   return Object.entries(srs)
@@ -42,7 +46,10 @@ export function practiceSize(
       return Math.min(dueItemIds(srs, now).length, REVIEW_SESSION_SIZE)
     case 'weak':
       return Math.min(Object.keys(srs).length, PRACTICE_SIZE)
-    case 'listen':
+    case 'listen': {
+      const count = listenable(learnedWords(srs, dictionary)).length
+      return count >= MIN_WORDS ? Math.min(count, PRACTICE_SIZE) : 0
+    }
     case 'bare':
       return words >= MIN_WORDS ? Math.min(words, PRACTICE_SIZE) : 0
     case 'pairs':
@@ -76,7 +83,7 @@ export function buildPractice(
       }))
   }
 
-  const picks = sample(words, PRACTICE_SIZE)
+  const picks = sample(kind === 'listen' ? listenable(words) : words, PRACTICE_SIZE)
   return picks.map((item, index): Question => {
     const id = `${kind}-${item.id}`
     const jpChoices = () =>

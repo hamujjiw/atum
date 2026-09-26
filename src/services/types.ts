@@ -197,6 +197,8 @@ export interface AudioService {
   readonly hapticsSupported: boolean
   /** Nama suara rekaman untuk kredit, misalnya "VOICEVOX:No.7". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
+  /** Satu suku kata (huruf tunggal, partikel) tidak diputar: suara VOICEVOX-nya terdengar berdesah. */
+  canPlay(text: string): boolean
   play(text: string, options?: { slow?: boolean }): void
   stop(): void
   cue(kind: CueKind): void

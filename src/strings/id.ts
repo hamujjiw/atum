@@ -227,6 +227,7 @@ export const t = {
     L02Word: 'Dengarkan, lalu pilih katanya',
     L03: 'Apa artinya?',
     L04: 'Pilih terjemahan yang benar',
+    kanaPick: 'Pilih huruf yang benar',
     L04Picture: (meaning: string) => `Mana yang artinya “${meaning}”?`,
     kanjiMeaning: 'Apa arti kanji ini?',
     kanjiPick: 'Pilih kanjinya',
@@ -312,7 +313,7 @@ export const t = {
     time: 'Waktu',
     timeFast: 'Kilat',
     score: 'Skor',
-    newItems: (parts: string[]) => `${parts.join(' dan ')} baru masuk ulanganmu`,
+    newItems: (parts: string[]) => `${parts.join(' dan ')} baru masuk ulanganmu.`,
     itemCount: (count: number, label: string) => `${count} ${label}`,
     itemLabel: { kana: 'huruf', kanji: 'kanji', vocab: 'kata', pattern: 'pola' },
     noNewItems: 'Tidak ada item baru kali ini.',
@@ -391,6 +392,7 @@ export const t = {
       email: 'Format email belum benar.',
       password: 'Kata sandi minimal 8 karakter.',
     },
+    perks: ['Progres dan kucingmu tersimpan', 'Gratis, tanpa langganan', 'Tanpa iklan'],
     privacyNote: 'Data akunmu disimpan di perangkat ini dan tidak dikirim ke server.',
     privacyLink: 'Baca Privasi dan data',
     back: 'Kembali',
@@ -746,7 +748,7 @@ export const t = {
     how: [
       {
         title: 'Sesi singkat',
-        body: 'Tiap sesi berisi 2 sampai 3 hal baru dan sekitar 10 soal. Cukup 5 sampai 10 menit.',
+        body: 'Tiap sesi berisi 2 sampai 3 hal baru dan sekitar 12 soal. Cukup 5 sampai 10 menit.',
       },
       {
         title: 'Ulangan tepat waktu',
@@ -766,10 +768,10 @@ export const t = {
       'Semua materi di atum bisa kamu pakai secara gratis. Tidak ada langganan dan tidak ada biaya tersembunyi.',
     releaseTitle: 'Isi versi ini',
     release: [
-      'Tahap 1 sudah lengkap: 5 unit, ulangan tiap unit, dan ujian tahap.',
-      'Semua huruf hiragana dan katakana sudah bisa dipelajari.',
+      'Tahap 1 dan 2 sudah lengkap: 12 unit, ulangan tiap unit, dan ujian tiap tahap.',
+      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula kanji Tahap 2 (beta).',
     ],
-    releaseNext: 'Tahap 2 sampai 8 akan menyusul secara bertahap.',
+    releaseNext: 'Tahap 3 sampai 8 akan menyusul secara bertahap.',
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:

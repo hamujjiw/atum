@@ -28,7 +28,16 @@ function ReviewIcon() {
 }
 
 /** Empat tujuan utama, dipakai bar tab HP dan menu desktop. */
-export function NavItems({ itemClass, activeClass }: { itemClass?: string; activeClass?: string }) {
+export function NavItems({
+  itemClass,
+  activeClass,
+  settingsInProfile = true,
+}: {
+  itemClass?: string
+  activeClass?: string
+  /** Di HP Pengaturan dibuka dari Profil, jadi tab Profil ikut menyala. */
+  settingsInProfile?: boolean
+}) {
   const { cat, due } = useStats()
   const { srs } = useAppState()
   const { pathname } = useLocation()
@@ -65,7 +74,9 @@ export function NavItems({ itemClass, activeClass }: { itemClass?: string; activ
       <NavLink
         to="/profil"
         className={({ isActive }) =>
-          link({ isActive: isActive || pathname.startsWith('/pengaturan') })
+          link({
+            isActive: isActive || (settingsInProfile && pathname.startsWith('/pengaturan')),
+          })
         }
       >
         <Cat stage={cat.stage} face size={32} animated={false} label="" />

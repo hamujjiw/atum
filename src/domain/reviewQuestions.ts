@@ -70,8 +70,8 @@ export function buildReviewQuestions(
       return [
         {
           id: qid,
-          type: 'L02',
-          audioText: item.audioText,
+          type: 'L04',
+          prompt: { id: romaji },
           choices: shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)]),
           answer: item.jp,
           items: [id],

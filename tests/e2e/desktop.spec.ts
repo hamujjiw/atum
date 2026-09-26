@@ -1,0 +1,61 @@
+import { expect, test, type Page } from '@playwright/test'
+import { applyPreset, expectNoHorizontalScroll, freshStart } from './helpers.ts'
+
+test.use({ viewport: { width: 1440, height: 900 } })
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+
+async function box(page: Page, selector: string) {
+  const rect = await page.locator(selector).first().boundingBox()
+  if (!rect) throw new Error(`${selector} tidak terlihat`)
+  return rect
+}
+
+test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ page }) => {
+  await freshStart(page)
+  await expect(page.getByText(/Huruf, kosakata, dan percakapan dasar/)).toBeVisible()
+  const hero = await box(page, 'main > div:first-child')
+  expect(hero.width).toBeGreaterThan(600)
+  await expectNoHorizontalScroll(page)
+
+  await button(page, 'Mulai belajar').click()
+  await button(page, 'Lewati').click()
+  const cards = page.getByRole('radio')
+  const [first, second] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()]
+  expect(second?.y).toBe(first?.y)
+  await page.getByRole('radio', { name: /Atum/ }).click()
+  await button(page, 'Adopsi Atum').click()
+
+  const reasons = page.getByRole('radio')
+  const [budaya, kerja] = [await reasons.nth(0).boundingBox(), await reasons.nth(1).boundingBox()]
+  expect(kerja?.y).toBe(budaya?.y)
+  await expectNoHorizontalScroll(page)
+})
+
+test('desktop: Pengaturan tampil di kolom tengah dengan menu dan panel kanan', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.goto('/pengaturan')
+  await expect(page.getByRole('heading', { name: 'Pengaturan' })).toBeVisible()
+  const nav = await box(page, 'nav[aria-label]')
+  const header = await box(page, 'header')
+  const rail = await box(page, 'aside')
+  expect(header.x).toBeGreaterThanOrEqual(nav.x + nav.width)
+  expect(rail.x).toBeGreaterThanOrEqual(header.x + header.width)
+  await expect(page.getByRole('link', { name: 'Pengaturan' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await expect(page.getByRole('link', { name: /^Profil/ })).not.toHaveAttribute('aria-current')
+  await expectNoHorizontalScroll(page)
+})
+
+test('desktop: menu kiri tetap terlihat saat lembar bawah terbuka', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page
+    .getByRole('button', { name: /^Panduan unit/ })
+    .first()
+    .click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  const nav = await box(page, 'nav[aria-label]')
+  expect(nav.y).toBeGreaterThanOrEqual(0)
+})

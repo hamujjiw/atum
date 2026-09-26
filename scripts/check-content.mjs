@@ -8,6 +8,12 @@ const byId = new Map(itemList.map((item) => [item.id, item]))
 const problems = []
 const JAPANESE = /[぀-ヿ一-龯]/
 const LESSON_BARE = 2
+// Sama dengan isOneMora di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku kata tidak
+// pernah diputar, jadi tidak dibuatkan klip dan tidak boleh jadi soal dengar.
+const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
+const readings = new Map(itemList.map((item) => [item.jp, item.audioText]))
+const isOneMora = (text) =>
+  ONE_MORA.test((readings.get(text) ?? text).replace(/[。、？！?!\s]/g, ''))
 
 function checkQuestion(question, where) {
   const at = `${where} ${question.id}`
@@ -32,6 +38,8 @@ function checkQuestion(question, where) {
   }
   if (question.type === 'L07' && !Array.isArray(question.accept))
     problems.push(`${at}: accept harus array`)
+  if (question.type === 'L02' && isOneMora(question.audioText))
+    problems.push(`${at}: soal dengar tidak boleh satu suku kata karena tidak diputar`)
   if (question.bare && (question.type === 'L02' || question.audioText))
     problems.push(`${at}: soal tanpa bantuan tidak boleh bergantung pada suara`)
 }
@@ -183,7 +191,7 @@ if (existsSync(voiceIndex)) {
     if (typeof value === 'string') {
       const text = value.trim()
       if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) || /[A-Za-z〜~]/.test(text)) return
-      if (/^[っッー]+$/.test(text)) return
+      if (/^[っッー]+$/.test(text) || isOneMora(text)) return
       const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
       if (!clips[key]) missing.add(text)
     } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))

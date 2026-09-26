@@ -33,12 +33,13 @@ const add = (text, slow) => {
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
-  if (texts.has(key)) return
+  // Satu suku kata (huruf tunggal, partikel) tidak diputar aplikasi, jadi tidak dibuatkan klip.
+  if (texts.has(key) || isOneMora(kanaOf(clean))) return
   // Kanji dibacakan dari bacaan kananya supaya VOICEVOX tidak salah baca (日 bisa ひ atau にち).
+  // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
+  // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
-  if (slow && paced === clean) return
-  const speak = kanaOf(paced)
-  texts.set(key, { key, text: speak, slow, oneMora: !slow && isOneMora(kanaOf(clean)) })
+  texts.set(key, { key, text: kanaOf(paced), slow })
 }
 
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.

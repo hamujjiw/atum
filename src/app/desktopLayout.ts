@@ -1,14 +1,5 @@
-/** Rute yang memakai tata letak lebar di desktop (menu kiri, kolom tengah, panel kanan). */
-const WIDE_PREFIXES = [
-  '/belajar',
-  '/ulangan',
-  '/kana',
-  '/profil',
-  '/pelajaran/',
-  '/ujian-tahap/',
-  '/pelajari-kana/',
-  '/latihan-kana/',
-]
+/** Halaman pengembangan tetap berupa kolom HP di desktop; layar lain mengatur tata letak lebarnya sendiri. */
+const NARROW_PREFIXES = ['/_komponen', '/gerak-kucing']
 
 export const isWideRoute = (pathname: string) =>
-  WIDE_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  !NARROW_PREFIXES.some((prefix) => pathname.startsWith(prefix))

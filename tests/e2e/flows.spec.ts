@@ -58,6 +58,19 @@ async function recordSpeech(page: Page) {
 function placementAnswers(failFrom?: string): Answerer {
   return async (page: Page) => {
     const card = (await page.locator('[class*="kanaCard"]').allInnerTexts())[0]?.trim()
+    // Soal pilih huruf: kartunya berisi romaji, jawabannya huruf dengan bunyi itu.
+    if (card && /^[a-z]+$/.test(card)) {
+      const options = await page
+        .locator('[role="group"][aria-label="Jawabanmu"] button')
+        .evaluateAll((buttons) =>
+          buttons.map((button) => {
+            const copy = button.cloneNode(true) as HTMLElement
+            copy.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove())
+            return (copy.textContent ?? '').replace(/\s+/g, '')
+          }),
+        )
+      return options.find((option) => romajiOfKana.get(option) === card) ?? null
+    }
     if (card) return romajiOfKana.get(card) ?? kanaToRomaji(card)
     const text = await page.locator('main, [class*="screen"]').first().innerText()
     const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)

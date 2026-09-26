@@ -36,14 +36,16 @@ export function HintBox({ ids, items, fresh }: HintBoxProps) {
               <span>{t.questions.soundsLike(item.romaji ?? '')}</span>
             )}
           </span>
-          <button
-            type="button"
-            className={styles.introListen}
-            aria-label={t.common.listen}
-            onClick={() => audioService.play(item.audioText)}
-          >
-            <Icon name="volume" size={20} />
-          </button>
+          {audioService.canPlay(item.audioText) && (
+            <button
+              type="button"
+              className={styles.introListen}
+              aria-label={t.common.listen}
+              onClick={() => audioService.play(item.audioText)}
+            >
+              <Icon name="volume" size={20} />
+            </button>
+          )}
         </div>
       ))}
     </div>

@@ -100,3 +100,41 @@
     opacity: 0;
   }
 }
+
+/* Di desktop lembar bawah tampil sebagai jendela di tengah layar. */
+@media (min-width: 1024px) {
+  .sheet {
+    inset: 0;
+    width: calc(100% - 2 * var(--space-8));
+    max-width: 520px;
+    height: fit-content;
+    margin: auto;
+    border-radius: 24px;
+  }
+
+  .sheet[open] {
+    animation-name: sheet-pop;
+  }
+
+  .sheet[data-closing] {
+    animation-name: sheet-drop;
+  }
+
+  .handle {
+    display: none;
+  }
+}
+
+@keyframes sheet-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes sheet-drop {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}

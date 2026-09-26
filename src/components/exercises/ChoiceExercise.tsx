@@ -28,6 +28,9 @@ interface ChoiceExerciseProps {
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 const isKanjiId = (id: string) => id.startsWith('kanji:')
+/** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
+const isKanaPick = (question: ChoiceQuestion) =>
+  question.type === 'L04' && question.choices.every((choice) => kanaTexts.has(choice))
 
 function questionTitle(question: ChoiceQuestion): string {
   if (question.instruction) return question.instruction
@@ -37,6 +40,7 @@ function questionTitle(question: ChoiceQuestion): string {
       return question.reading ? t.questions.kanjiReading : t.questions.kanjiPick
     }
   }
+  if (isKanaPick(question)) return t.questions.kanaPick
   if (question.type === 'L04' && question.layout === 'picture') {
     return t.questions.L04Picture(question.prompt.id)
   }
@@ -68,7 +72,9 @@ export function ChoiceExercise({
   const picture = question.type === 'L04' && question.layout === 'picture'
   // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
+  const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
+    kanaPick ||
     ((question.type === 'L01' || question.type === 'L02') &&
       choices.every(
         (choice) => kanaTexts.has(choice) || (!isJapanese(choice) && choice.length <= 4),
@@ -113,7 +119,8 @@ export function ChoiceExercise({
   const label = (choice: string) => {
     const jp = isJapanese(choice)
     if (!jp) return choice
-    const kanaDrill = (question.type === 'L01' || question.type === 'L02') && kanaTexts.has(choice)
+    const kanaDrill =
+      (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
     return <HintText text={choice} hints={false} furigana={!kanjiDrill} />
   }
@@ -171,7 +178,11 @@ export function ChoiceExercise({
         </Speech>
       )}
 
-      {question.type === 'L04' && !picture && (
+      {kanaPick && question.type === 'L04' && (
+        <div className={cx(styles.kanaCard, styles.kanaCardWord)}>{question.prompt.id}</div>
+      )}
+
+      {question.type === 'L04' && !picture && !kanaPick && (
         <Speech stage={stage}>
           {question.prompt.jp && !question.reading && <ListenButton text={question.prompt.jp} />}
           <span className={styles.bubbleStack}>

@@ -1,7 +1,7 @@
 import { slowSpeechText } from '@/domain/slowSpeech'
 import { isOneMora } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
-import { speechGlossary } from './contentService'
+import { kanaOf, speechGlossary } from './contentService'
 import { store } from './store'
 import { clipBuffer, hasClip, preloadVoice, voiceSpeaker } from './voicePack'
 
@@ -40,7 +40,6 @@ const loudness = (frequency: number) => Math.min(1.15, Math.max(0.75, (600 / fre
 const hapticsSupported = typeof navigator !== 'undefined' && 'vibrate' in navigator
 
 const NORMAL_RATE = 0.95
-const SHORT_RATE = 0.8
 const SLOW_RATE = 0.5
 
 let current: SpeechSynthesisUtterance | null = null
@@ -141,7 +140,7 @@ function speak(text: string, slow: boolean, busy: boolean) {
   if (!synth) return
   const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, speechGlossary) : text)
   utterance.lang = 'ja-JP'
-  utterance.rate = slow ? SLOW_RATE : isOneMora(text) ? SHORT_RATE : NORMAL_RATE
+  utterance.rate = slow ? SLOW_RATE : NORMAL_RATE
   utterance.volume = 1
   const voice = japaneseVoice()
   if (voice) utterance.voice = voice
@@ -186,15 +185,20 @@ if (webAudio) {
   })
 }
 
+const canPlay = (text: string) => !isOneMora(kanaOf(text))
+
 export const audioService: AudioService = {
   supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
   hapticsSupported,
   voiceCredit: voiceSpeaker,
 
+  canPlay,
+
   play(text, options) {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
+    if (!canPlay(text)) return
     if (!webAudio || !hasClip(text, slow)) {
       speak(text, slow, busy)
       return
