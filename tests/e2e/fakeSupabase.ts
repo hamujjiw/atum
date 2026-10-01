@@ -1,0 +1,140 @@
+import type { Page, Route } from '@playwright/test'
+
+/** Alamat Supabase palsu untuk server uji di port 5198 (lihat playwright.config.ts). */
+export const FAKE_SUPABASE = 'https://atum-uji.supabase.test'
+
+type Row = Record<string, unknown>
+
+interface FakeUser {
+  id: string
+  email: string
+  password?: string
+  provider: 'google' | 'email'
+  name: string
+}
+
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+  'access-control-expose-headers': '*',
+}
+
+const base64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
+
+function session(user: FakeUser) {
+  const exp = Math.floor(Date.now() / 1000) + 3600
+  return {
+    access_token: `${base64url({ alg: 'HS256', typ: 'JWT' })}.${base64url({ sub: user.id, email: user.email, role: 'authenticated', aud: 'authenticated', exp })}.sig`,
+    token_type: 'bearer',
+    expires_in: 3600,
+    expires_at: exp,
+    refresh_token: `refresh-${user.id}`,
+    user: account(user),
+  }
+}
+
+function account(user: FakeUser) {
+  return {
+    id: user.id,
+    aud: 'authenticated',
+    role: 'authenticated',
+    email: user.email,
+    email_confirmed_at: new Date().toISOString(),
+    app_metadata: { provider: user.provider, providers: [user.provider] },
+    user_metadata: { full_name: user.name },
+    identities: [{ id: user.id, provider: user.provider }],
+    created_at: new Date().toISOString(),
+  }
+}
+
+/**
+ * Server Supabase tiruan lewat page.route: auth (password, PKCE, logout), tabel profiles, progress, dan
+ * srs, serta rpc delete_account. Setiap tulisan dicatat supaya tes bisa memeriksa isi yang terkirim.
+ */
+export async function fakeSupabase(page: Page, users: FakeUser[]) {
+  const tables: Record<string, Map<string, Row>> = {
+    profiles: new Map(),
+    progress: new Map(),
+    srs: new Map(),
+  }
+  const writes: { table: string; row: Row }[] = []
+  let current: FakeUser | null = null
+  const keyOf = (table: string) => (table === 'profiles' ? 'id' : 'user_id')
+  const json = (route: Route, status: number, body?: unknown) =>
+    route.fulfill({
+      status,
+      headers: CORS,
+      contentType: 'application/json',
+      body: body === undefined ? '' : JSON.stringify(body),
+    })
+
+  await page.route(`${FAKE_SUPABASE}/**`, async (route) => {
+    const request = route.request()
+    const url = new URL(request.url())
+    const path = url.pathname
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS })
+
+    if (path === '/auth/v1/authorize') {
+      current = users.find((user) => user.provider === 'google') ?? null
+      const back = new URL(url.searchParams.get('redirect_to') ?? '')
+      back.searchParams.set('code', 'kode-google')
+      return route.fulfill({ status: 302, headers: { location: back.toString() } })
+    }
+    if (path === '/auth/v1/token') {
+      const grant = url.searchParams.get('grant_type')
+      if (grant === 'password') {
+        const body = request.postDataJSON() as { email: string; password: string }
+        const user = users.find((entry) => entry.email === body.email)
+        if (!user || user.password !== body.password)
+          return json(route, 400, {
+            code: 'invalid_credentials',
+            error_code: 'invalid_credentials',
+            msg: 'Invalid login credentials',
+          })
+        current = user
+        return json(route, 200, session(user))
+      }
+      if (grant === 'pkce' && current) return json(route, 200, session(current))
+      if (grant === 'refresh_token' && current) return json(route, 200, session(current))
+      return json(route, 400, { code: 'bad_code_verifier', error_code: 'bad_code_verifier' })
+    }
+    if (path === '/auth/v1/user')
+      return current ? json(route, 200, account(current)) : json(route, 401, {})
+    if (path === '/auth/v1/logout') {
+      current = null
+      return route.fulfill({ status: 204, headers: CORS })
+    }
+
+    if (path === '/rest/v1/rpc/delete_account') {
+      if (current) for (const table of Object.values(tables)) table.delete(current.id)
+      return route.fulfill({ status: 204, headers: CORS })
+    }
+    const table = path.replace('/rest/v1/', '')
+    const rows = tables[table]
+    if (!rows) return json(route, 404, {})
+    if (request.method() === 'GET') {
+      const id = url.searchParams.get(keyOf(table))?.replace('eq.', '')
+      const row = id ? rows.get(id) : undefined
+      return json(route, 200, row ? [row] : [])
+    }
+    if (request.method() === 'POST') {
+      const body = request.postDataJSON() as Row | Row[]
+      for (const row of Array.isArray(body) ? body : [body]) {
+        const id = row[keyOf(table)] as string
+        rows.set(id, { ...rows.get(id), ...row })
+        writes.push({ table, row })
+      }
+      return route.fulfill({ status: 201, headers: CORS })
+    }
+    return json(route, 405, {})
+  })
+
+  return {
+    tables,
+    writes,
+    seed(table: 'profiles' | 'progress' | 'srs', row: Row) {
+      tables[table].set(row[keyOf(table)] as string, row)
+    },
+  }
+}

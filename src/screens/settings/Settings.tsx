@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented, Switch } from '@/components/app/Segmented'
-import { SignOutModal } from '@/components/app/SignOutModal'
+import { DeleteAccountModal, SignOutModal } from '@/components/app/SignOutModal'
 import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
 import { applyPreset, demoEnabled } from '@/demo/applyPreset'
 import { DemoPresets } from '@/demo/DemoPresets'
@@ -12,7 +12,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { furiganaMode } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { audioService, progressService } from '@/services'
+import { audioService, authService, progressService } from '@/services'
 import type { RomajiAid, Settings as SettingsDoc, ThemeMode } from '@/services/types'
 import { t } from '@/strings/id'
 import styles from './Settings.module.css'
@@ -35,6 +35,7 @@ export function Settings() {
   const { auth, user } = useAppState()
   const { cat } = useStats()
   const [signOutOpen, setSignOutOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const settings = user?.settings
   const goal = user?.onboarding?.dailyGoal ?? 2
   const reason = user?.onboarding?.reason
@@ -182,6 +183,16 @@ export function Settings() {
             <Icon name="logOut" size={20} />
             {t.settings.signOut}
           </button>
+          {authService.cloud && auth.uid && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton, styles.danger)}
+              onClick={() => setDeleteOpen(true)}
+            >
+              <Icon name="trash" size={20} />
+              {t.settings.deleteAccount}
+            </button>
+          )}
         </div>
 
         {demoEnabled && (
@@ -233,6 +244,7 @@ export function Settings() {
       </main>
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
+      <DeleteAccountModal open={deleteOpen} onClose={() => setDeleteOpen(false)} />
     </div>
   )
 }

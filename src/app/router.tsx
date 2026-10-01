@@ -10,6 +10,7 @@ import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
 import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
+import { AuthCallback } from '@/screens/login/AuthCallback'
 import { Login } from '@/screens/login/Login'
 import { Onboarding } from '@/screens/onboarding/Onboarding'
 import { Placement } from '@/screens/placement/Placement'
@@ -30,6 +31,7 @@ const routes: RouteObject[] = [
       { index: true, element: <RootRedirect /> },
       { element: <RequireSignedOut />, children: [{ path: 'mulai', element: <Welcome /> }] },
       { path: 'masuk', element: <Login /> },
+      { path: 'masuk/lanjut', element: <AuthCallback /> },
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },

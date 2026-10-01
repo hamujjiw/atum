@@ -1,0 +1,86 @@
+// Dibuat dari skema Supabase (generate_typescript_types). Perbarui setelah menambah migrasi.
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: '14.5'
+  }
+  public: {
+    Tables: {
+      profiles: {
+        Row: {
+          badges: Json
+          content_version: number
+          created_at: string
+          display_name: string | null
+          history: Json
+          id: string
+          mascot: string
+          onboarding: Json | null
+          provider: string | null
+          settings: Json
+          stats: Json
+          updated_at: string
+        }
+        Insert: {
+          badges?: Json
+          content_version?: number
+          created_at?: string
+          display_name?: string | null
+          history?: Json
+          id: string
+          mascot?: string
+          onboarding?: Json | null
+          provider?: string | null
+          settings?: Json
+          stats?: Json
+          updated_at?: string
+        }
+        Update: Partial<Database['public']['Tables']['profiles']['Insert']>
+        Relationships: []
+      }
+      progress: {
+        Row: {
+          guest_lesson_used: boolean
+          last_accuracy: number | null
+          lessons: Json
+          placement: Json | null
+          units: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          guest_lesson_used?: boolean
+          last_accuracy?: number | null
+          lessons?: Json
+          placement?: Json | null
+          units?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: Partial<Database['public']['Tables']['progress']['Insert']>
+        Relationships: []
+      }
+      srs: {
+        Row: {
+          items: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          items?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: Partial<Database['public']['Tables']['srs']['Insert']>
+        Relationships: []
+      }
+    }
+    Views: { [_ in never]: never }
+    Functions: {
+      delete_account: { Args: never; Returns: undefined }
+    }
+    Enums: { [_ in never]: never }
+    CompositeTypes: { [_ in never]: never }
+  }
+}

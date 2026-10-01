@@ -1,9 +1,10 @@
 import { existingAccount } from '@/demo/presets'
-import type { AuthService, Provider } from '../types'
+import type { AuthResult, AuthService, Provider } from '../types'
 import { newUser, wait } from './defaults'
 import { initialState, store } from './store'
 
 const SIMULATED_DELAY = 900
+const OK: AuthResult = { status: 'ok' }
 
 function displayNameFromEmail(email: string) {
   const local = email.split('@')[0] ?? ''
@@ -26,7 +27,10 @@ function link(provider: Provider, name: string | null, email: string | null) {
   })
 }
 
+/** Akun simulasi di perangkat, untuk mockup dan pratinjau artifact. */
 export const authService: AuthService = {
+  cloud: false,
+
   startGuest() {
     store.setState((state) =>
       state.user
@@ -40,6 +44,7 @@ export const authService: AuthService = {
     const { auth } = store.getState()
     if (auth.status === 'signedOut') store.replace(existingAccount('google', 'Qiyala'))
     else link('google', 'Pengguna Google', null)
+    return OK
   },
 
   async signUpWithEmail(name, email) {
@@ -53,6 +58,7 @@ export const authService: AuthService = {
       })
     }
     link('email', name, email)
+    return OK
   },
 
   async signInWithEmail(email) {
@@ -62,9 +68,19 @@ export const authService: AuthService = {
       const state = existingAccount('email', displayNameFromEmail(email))
       store.replace({ ...state, user: state.user && { ...state.user, email } })
     } else link('email', null, email)
+    return OK
   },
 
-  signOut() {
+  async completeSignIn() {
+    return OK
+  },
+
+  async signOut() {
     store.replace(initialState())
+  },
+
+  async deleteAccount() {
+    store.replace(initialState())
+    return OK
   },
 }

@@ -49,9 +49,12 @@ export function LoginPrompt({
             onClick={async () => {
               if (required) return toLogin()
               setLoading(true)
-              await authService.signInWithGoogle()
+              const result = await authService.signInWithGoogle(returnTo)
+              // Dengan akun server, halaman sedang pindah ke Google.
+              if (authService.cloud && result.status === 'ok') return
               setLoading(false)
-              onLinked?.()
+              if (result.status === 'ok') onLinked?.()
+              else toLogin()
             }}
           >
             {t.loginPrompt.google}

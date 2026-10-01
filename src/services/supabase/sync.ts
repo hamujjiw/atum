@@ -1,0 +1,247 @@
+import type { Session, User } from '@supabase/supabase-js'
+import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
+import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
+import { newUser } from '../local/defaults'
+import { initialState, migrate, store } from '../local/store'
+import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
+import type { SupabaseClient } from './client'
+import type { Json } from './database'
+
+/** Penanda di perangkat: akun yang tersambung dan apakah ada perubahan yang belum terkirim. */
+const META_KEY = 'atum:sync'
+const PUSH_DELAY_MS = 1500
+
+interface Meta {
+  uid: string
+  dirty: boolean
+}
+
+interface Remote {
+  user: UserDoc
+  progress: ProgressDoc
+  srs: SrsDoc
+}
+
+function readMeta(): Meta | null {
+  try {
+    const raw = window.localStorage.getItem(META_KEY)
+    return raw ? (JSON.parse(raw) as Meta) : null
+  } catch {
+    return null
+  }
+}
+
+function writeMeta(meta: Meta | null) {
+  try {
+    if (meta) window.localStorage.setItem(META_KEY, JSON.stringify(meta))
+    else window.localStorage.removeItem(META_KEY)
+  } catch {
+    // Penyimpanan diblokir: sinkron tetap jalan selama halaman terbuka.
+  }
+}
+
+const json = (value: unknown) => value as Json
+const fromJson = <T>(value: Json | null) => value as unknown as T
+
+function account(user: User, name?: string) {
+  const meta = user.user_metadata as Record<string, unknown>
+  const provider: Provider = user.app_metadata.provider === 'google' ? 'google' : 'email'
+  const candidate = name ?? meta.full_name ?? meta.name
+  return {
+    provider,
+    email: user.email ?? null,
+    name: typeof candidate === 'string' && candidate.trim() ? candidate.trim() : null,
+  }
+}
+
+/** Akun yang baru dibuat di perangkat lain tanpa sempat belajar dianggap kosong. */
+function isBlank(remote: Remote) {
+  return (
+    !remote.user.onboarding &&
+    Object.keys(remote.progress.lessons).length === 0 &&
+    Object.keys(remote.srs.items).length === 0
+  )
+}
+
+export function createSync(supabase: SupabaseClient) {
+  let connectedUid: string | null = null
+  let connecting: Promise<void> | null = null
+  let timer: number | undefined
+  let applying = false
+
+  async function pull(uid: string): Promise<Remote | null> {
+    const [profile, progress, srs] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
+      supabase.from('progress').select('*').eq('user_id', uid).maybeSingle(),
+      supabase.from('srs').select('*').eq('user_id', uid).maybeSingle(),
+    ])
+    const error = profile.error ?? progress.error ?? srs.error
+    if (error) throw error
+    if (!profile.data) return null
+    const row = profile.data
+    const base = newUser(Date.parse(row.created_at))
+    const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
+    return {
+      user: {
+        ...base,
+        displayName: row.display_name,
+        provider: row.provider === 'google' || row.provider === 'email' ? row.provider : null,
+        contentVersion: row.content_version,
+        onboarding,
+        // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
+        mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
+        settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
+        stats: { ...base.stats, ...fromJson<Partial<UserDoc['stats']>>(row.stats) },
+        history: fromJson<UserDoc['history']>(row.history),
+        badges: fromJson<UserDoc['badges']>(row.badges),
+      },
+      progress: progress.data
+        ? {
+            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons),
+            units: fromJson<ProgressDoc['units']>(progress.data.units),
+            placement: fromJson<ProgressDoc['placement']>(progress.data.placement),
+            guestLessonUsed: progress.data.guest_lesson_used,
+            lastAccuracy: progress.data.last_accuracy ?? undefined,
+          }
+        : emptyProgress(),
+      srs: { items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}) },
+    }
+  }
+
+  async function push(uid: string, state: AppState) {
+    const { user, progress, srs } = state
+    if (!user) return
+    const results = await Promise.all([
+      supabase.from('profiles').upsert({
+        id: uid,
+        display_name: user.displayName,
+        provider: user.provider,
+        content_version: user.contentVersion,
+        mascot: user.mascot ?? DEFAULT_MASCOT,
+        onboarding: json(user.onboarding),
+        settings: json(user.settings),
+        stats: json(user.stats),
+        history: json(user.history),
+        badges: json(user.badges),
+        created_at: new Date(user.createdAt).toISOString(),
+      }),
+      supabase.from('progress').upsert({
+        user_id: uid,
+        lessons: json(progress.lessons),
+        units: json(progress.units),
+        placement: json(progress.placement),
+        guest_lesson_used: progress.guestLessonUsed,
+        last_accuracy: progress.lastAccuracy ?? null,
+      }),
+      supabase.from('srs').upsert({ user_id: uid, items: json(srs.items) }),
+    ])
+    const failed = results.find((result) => result.error)
+    if (failed?.error) throw failed.error
+  }
+
+  /** Mengirim perubahan yang belum terkirim. Kalau gagal (misalnya offline), dicoba lagi nanti. */
+  async function flush() {
+    window.clearTimeout(timer)
+    const uid = connectedUid
+    const meta = readMeta()
+    const state = store.getState()
+    if (!uid || meta?.uid !== uid || !meta.dirty || state.auth.uid !== uid) return
+    try {
+      await push(uid, state)
+      if (store.getState() === state) writeMeta({ uid, dirty: false })
+    } catch {
+      // Tetap ditandai belum terkirim.
+    }
+  }
+
+  function apply(next: AppState) {
+    applying = true
+    store.replace(next)
+    applying = false
+  }
+
+  store.subscribe(() => {
+    if (applying || !connectedUid || store.getState().auth.uid !== connectedUid) return
+    writeMeta({ uid: connectedUid, dirty: true })
+    window.clearTimeout(timer)
+    timer = window.setTimeout(() => void flush(), PUSH_DELAY_MS)
+  })
+  window.addEventListener('online', () => void flush())
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') void flush()
+  })
+
+  /**
+   * Menyambungkan perangkat ke akun. Perubahan yang belum terkirim di perangkat ini didahulukan; kalau
+   * tidak ada, progres di akun dipakai. Akun yang masih kosong mengambil progres di perangkat (misalnya
+   * progres tamu), jadi tidak ada yang hilang saat baru membuat akun.
+   */
+  async function run(session: Session, name?: string) {
+    const uid = session.user.id
+    const info = account(session.user, name)
+    const local = store.getState()
+    const meta = readMeta()
+    const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
+    let remote: Remote | null = null
+    if (!unsent) {
+      try {
+        remote = await pull(uid)
+      } catch (error) {
+        // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
+        if (local.auth.uid !== uid) throw error
+        connectedUid = uid
+        return
+      }
+    }
+    const auth = { status: 'linked', provider: info.provider, uid } as const
+    if (remote && !isBlank(remote)) {
+      apply(
+        migrate({
+          ...initialState(),
+          demo: local.demo,
+          ...remote,
+          auth,
+          user: {
+            ...remote.user,
+            provider: remote.user.provider ?? info.provider,
+            email: info.email,
+            displayName: remote.user.displayName ?? info.name,
+          },
+        }),
+      )
+      connectedUid = uid
+      writeMeta({ uid, dirty: false })
+      return
+    }
+    const user = local.user ?? newUser(Date.now())
+    apply({
+      ...local,
+      auth,
+      user: {
+        ...user,
+        provider: info.provider,
+        email: info.email,
+        displayName: user.displayName ?? info.name,
+      },
+    })
+    connectedUid = uid
+    writeMeta({ uid, dirty: true })
+    await flush()
+  }
+
+  return {
+    connect(session: Session, name?: string): Promise<void> {
+      if (connectedUid === session.user.id) return Promise.resolve()
+      connecting ??= run(session, name).finally(() => {
+        connecting = null
+      })
+      return connecting
+    },
+    flush,
+    disconnect() {
+      window.clearTimeout(timer)
+      connectedUid = null
+      writeMeta(null)
+    },
+  }
+}

@@ -392,10 +392,33 @@ export const t = {
       email: 'Format email belum benar.',
       password: 'Kata sandi minimal 8 karakter.',
     },
+    failed: {
+      wrongPassword: 'Email atau kata sandinya salah.',
+      notConfirmed: 'Emailmu belum dikonfirmasi. Buka dulu tautan yang dikirim ke emailmu.',
+      emailTaken: 'Email ini sudah terdaftar. Coba masuk.',
+      weakPassword:
+        'Kata sandinya terlalu gampang ditebak. Coba yang lebih panjang atau campur angka.',
+      rateLimited: 'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.',
+      cancelled: 'Masuk dengan Google dibatalkan.',
+      signInAgain: 'Emailmu sudah terkonfirmasi. Sekarang masuk pakai email dan kata sandimu.',
+      network: 'Koneksinya lagi putus. Cek internetmu, lalu coba lagi.',
+      unknown: 'Ada yang tidak beres. Coba lagi sebentar.',
+    },
+    sentTitle: 'Cek emailmu',
+    sentBody: (email: string) =>
+      `Tautan konfirmasi sudah dikirim ke ${email}. Buka tautannya di HP atau laptop ini, lalu kamu langsung masuk.`,
+    sentBack: 'Kembali',
     perks: ['Progres dan kucingmu tersimpan', 'Gratis, tanpa langganan', 'Tanpa iklan'],
     privacyNote: 'Data akunmu disimpan di perangkat ini dan tidak dikirim ke server.',
+    privacyNoteCloud: 'Progresmu disimpan di akun, jadi bisa dilanjutkan di HP atau laptop lain.',
     privacyLink: 'Baca Privasi dan data',
     back: 'Kembali',
+  },
+
+  authCallback: {
+    connecting: 'Menyambungkan akunmu',
+    failedTitle: 'Belum bisa masuk',
+    retry: 'Coba lagi',
   },
 
   home: {
@@ -691,6 +714,14 @@ export const t = {
     signOut: 'Keluar',
     signOutTitle: 'Keluar dari akun?',
     signOutBody: 'Keluar akan menghapus semua progres dan pengaturan di perangkat ini.',
+    signOutBodyCloud:
+      'Progresmu tetap tersimpan di akun. Di perangkat ini datanya dihapus sampai kamu masuk lagi.',
+    deleteAccount: 'Hapus akun',
+    deleteTitle: 'Hapus akun dan semua progres?',
+    deleteBody:
+      'Akun, kucing, streak, dan semua progresmu dihapus permanen dari server dan perangkat ini. Ini tidak bisa dibatalkan.',
+    deleteConfirm: 'Hapus permanen',
+    deleteFailed: 'Akunnya belum bisa dihapus. Cek koneksimu, lalu coba lagi.',
     accountActive: 'Aktif',
     demo: 'Mode demo',
     catLab: 'Lihat gerak kucing',
@@ -843,16 +874,17 @@ export const t = {
     },
 
     privacyTitle: 'Privasi dan data',
-    privacySummary: 'Singkatnya, semua data belajarmu tetap tersimpan di perangkat ini.',
-    privacyFacts: ['Progres di perangkat', 'Tanpa iklan', 'Analitik anonim'],
+    privacySummary:
+      'Singkatnya, data belajarmu tersimpan di perangkat ini. Kalau kamu membuat akun, data itu juga disimpan di server supaya bisa dilanjutkan di perangkat lain.',
+    privacyFacts: ['Akun bisa dihapus', 'Tanpa iklan', 'Analitik anonim'],
     privacy: [
       {
         title: 'Data yang disimpan',
-        body: 'Nama dan email kalau kamu membuat akun, jawaban saat pertama kali memulai (tujuan belajar, target harian, dan kemampuan huruf), kucing yang kamu adopsi, progres belajar (pelajaran, XP, streak, dan hasil ulangan), serta pengaturan aplikasi.',
+        body: 'Nama dan email kalau kamu membuat akun, jawaban saat pertama kali memulai (tujuan belajar, target harian, dan kemampuan huruf), kucing yang kamu adopsi, progres belajar (pelajaran, XP, streak, dan hasil ulangan), serta pengaturan aplikasi. Kalau kamu masuk dengan Google, atum hanya menerima nama dan alamat email dari akun Google tersebut, tanpa kata sandi.',
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Semua data tersebut disimpan di penyimpanan browser pada perangkat ini. Versi ini belum memakai server, jadi datamu tidak dikirim ke atum maupun pihak lain. Tombol masuk dengan Google juga belum terhubung ke layanan Google.',
+        body: 'Tanpa akun, semua data disimpan di penyimpanan browser pada perangkat ini dan tidak dikirim ke mana pun. Setelah kamu masuk atau membuat akun, data yang sama juga disimpan di server Supabase yang dipakai atum (wilayah Seoul, Korea Selatan), supaya progresmu tidak hilang dan bisa dilanjutkan di perangkat lain. Setiap akun hanya bisa membaca dan mengubah datanya sendiri.',
       },
       {
         title: 'Suara',
@@ -864,15 +896,15 @@ export const t = {
       },
       {
         title: 'Hak kamu',
-        body: 'Kamu bisa melihat progresmu di Profil, mengubah nama, target, dan pengaturan lain di Pengaturan, serta menghapus semua data kapan saja.',
+        body: 'Kamu bisa melihat progresmu di Profil, mengubah target dan pengaturan lain di Pengaturan, serta menghapus akun dan semua datamu kapan saja.',
       },
       {
         title: 'Menghapus data',
-        body: 'Buka Pengaturan, lalu pilih Keluar. Semua data di perangkat ini akan terhapus. Data juga ikut terhapus kalau kamu membersihkan data situs di pengaturan browser.',
+        body: 'Untuk menghapus akun beserta semua progres di server, buka Pengaturan, lalu pilih Hapus akun. Penghapusan ini permanen. Kalau kamu hanya memilih Keluar, data di perangkat ini dihapus, tetapi progres di akunmu tetap tersimpan. Tanpa akun, data juga terhapus kalau kamu membersihkan data situs di pengaturan browser.',
       },
       {
         title: 'Perubahan kebijakan',
-        body: 'Kalau nanti atum mulai menyimpan data di server, halaman ini akan diperbarui lebih dulu dan kamu akan dimintai persetujuan sebelum datamu dikirim.',
+        body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
     privacyEffective: 'Berlaku sejak 26 September 2026',

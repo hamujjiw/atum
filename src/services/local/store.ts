@@ -17,7 +17,7 @@ export function initialState(): AppState {
 /** Maskot yang sudah diganti: Pungkuk kini Ace. Maskot lain yang tidak dikenal kembali ke Atum. */
 const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
 
-function migrate(state: AppState): AppState {
+export function migrate(state: AppState): AppState {
   const mascot: unknown = state.user?.mascot
   if (!state.user || mascot === undefined || isMascot(mascot)) return state
   const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined

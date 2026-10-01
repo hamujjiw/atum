@@ -67,6 +67,8 @@ export type AuthStatus = 'signedOut' | 'guest' | 'linked'
 export interface AuthState {
   status: AuthStatus
   provider: Provider | null
+  /** Id akun di server. Kosong untuk tamu, akun simulasi, dan preset demo; progres hanya disinkronkan kalau terisi. */
+  uid?: string
 }
 
 export interface DemoState {
@@ -163,12 +165,37 @@ export interface ReviewOutcome extends Outcome {
   leveledUp: number
 }
 
+export type AuthError =
+  | 'wrongPassword'
+  | 'notConfirmed'
+  | 'emailTaken'
+  | 'weakPassword'
+  | 'rateLimited'
+  | 'cancelled'
+  /** Tautan email dibuka di browser lain: emailnya sudah terkonfirmasi, tinggal masuk lagi. */
+  | 'signInAgain'
+  | 'network'
+  | 'unknown'
+
+export type AuthResult =
+  | { status: 'ok' }
+  /** Akun email baru aktif setelah tautan di emailnya dibuka. */
+  | { status: 'confirmEmail' }
+  | { status: 'error'; error: AuthError }
+
 export interface AuthService {
+  /** true kalau akun dan progres tersimpan di server; false untuk akun simulasi di perangkat. */
+  readonly cloud: boolean
   startGuest(): void
-  signInWithGoogle(): Promise<void>
-  signUpWithEmail(name: string, email: string, password: string): Promise<void>
-  signInWithEmail(email: string, password: string): Promise<void>
-  signOut(): void
+  /** Dengan akun server, halaman pindah ke Google lalu kembali ke /masuk/lanjut. */
+  signInWithGoogle(returnTo: string): Promise<AuthResult>
+  signUpWithEmail(name: string, email: string, password: string): Promise<AuthResult>
+  signInWithEmail(email: string, password: string): Promise<AuthResult>
+  /** Dipanggil /masuk/lanjut setelah kembali dari Google atau dari tautan di email. */
+  completeSignIn(): Promise<AuthResult>
+  signOut(): Promise<void>
+  /** Menghapus akun beserta semua progresnya di server, lalu keluar. */
+  deleteAccount(): Promise<AuthResult>
 }
 
 export interface ProgressService {
