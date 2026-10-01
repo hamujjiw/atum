@@ -4,7 +4,7 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { buildPractice, isPracticeKind } from '@/domain/practice'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
-import { progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import type { ReviewOutcome } from '@/services/types'
 import { t } from '@/strings/id'
@@ -19,7 +19,9 @@ export function ReviewSession() {
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'
-  const [questions] = useState(() => buildPractice(kind, srs.items, itemsById, Date.now()))
+  const [questions] = useState(() =>
+    buildPractice(kind, srs.items, itemsById, Date.now(), audioService.hasVoice),
+  )
   const [outcome, setOutcome] = useState<ReviewOutcome | null>(null)
   const [duration, setDuration] = useState(0)
   const [grew, setGrew] = useState(false)

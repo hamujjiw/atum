@@ -1,4 +1,5 @@
 import type { Session, User } from '@supabase/supabase-js'
+import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
@@ -90,6 +91,7 @@ export function createSync(supabase: SupabaseClient) {
         onboarding,
         // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
         mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
+        costume: isCostume(row.costume) ? row.costume : null,
         settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
         stats: { ...base.stats, ...fromJson<Partial<UserDoc['stats']>>(row.stats) },
         history: fromJson<UserDoc['history']>(row.history),
@@ -118,6 +120,7 @@ export function createSync(supabase: SupabaseClient) {
         provider: user.provider,
         content_version: user.contentVersion,
         mascot: user.mascot ?? DEFAULT_MASCOT,
+        costume: user.costume ?? null,
         onboarding: json(user.onboarding),
         settings: json(user.settings),
         stats: json(user.stats),

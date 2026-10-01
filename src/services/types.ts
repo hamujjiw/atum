@@ -12,6 +12,7 @@ import type {
 import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { MascotId } from '@/domain/mascot'
+import type { CostumeId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 
@@ -52,6 +53,8 @@ export interface UserDoc {
   onboarding: Onboarding | null
   /** Kucing yang diadopsi saat pertama kali memulai. Kosong berarti Atum. */
   mascot?: MascotId
+  /** Kostum yang sedang dipakai. Kosong berarti tanpa kostum. */
+  costume?: CostumeId | null
   settings: Settings
   stats: Stats & { timezone: string }
   history: Record<string, DayHistory>
@@ -214,9 +217,11 @@ export interface ProgressService {
   setDailyGoal(goal: DailyGoal): Promise<void>
   setReason(reason: Reason): Promise<void>
   setMascot(mascot: MascotId): Promise<void>
+  /** Memakai kostum yang sudah dimiliki, atau null untuk melepasnya. */
+  setCostume(costume: CostumeId | null): Promise<void>
 }
 
-export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'tap'
+export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate'
 
 export interface AudioService {
   readonly supported: boolean
@@ -224,8 +229,8 @@ export interface AudioService {
   readonly hapticsSupported: boolean
   /** Nama suara rekaman untuk kredit, misalnya "VOICEVOX:No.7". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
-  /** Satu suku kata (huruf tunggal, partikel) tidak diputar: suara VOICEVOX-nya terdengar berdesah. */
-  canPlay(text: string): boolean
+  /** Ada rekaman suara untuk teks ini (bukan suara bawaan browser). */
+  hasVoice(text: string): boolean
   play(text: string, options?: { slow?: boolean }): void
   stop(): void
   cue(kind: CueKind): void

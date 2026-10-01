@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import { PuzzleCard } from '@/components/app/CostumePuzzle'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { UNIT_COSTUMES, unitPieces } from '@/domain/costume'
 import { findLesson } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
+import { varyLesson } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
-import { contentService, progressService } from '@/services'
+import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { LessonOutcome } from '@/services/types'
 import { t } from '@/strings/id'
@@ -38,18 +41,18 @@ export function LessonRoute() {
     srs: srs.items,
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
+    unitPassed: progress.units[unitId]?.status === 'completed',
   }))
   const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
     sessionIndex
   ]
-  const questions = useMemo(
-    () =>
-      session
-        ? mixLessonSession(session.questions, start.srs, itemsById, start.now, start.lastAccuracy)
-            .questions
-        : [],
-    [session, start],
-  )
+  const questions = useMemo(() => {
+    if (!session) return []
+    const voiced = audioService.hasVoice
+    const varied = varyLesson(session.questions, new Set(Object.keys(start.srs)), voiced)
+    return mixLessonSession(varied, start.srs, itemsById, start.now, start.lastAccuracy, voiced)
+      .questions
+  }, [session, start])
 
   if (!found) return <NotReady />
   if (unit.status === 'loading') return <Loading />
@@ -112,6 +115,18 @@ export function LessonRoute() {
     )
   }
 
+  const costume = UNIT_COSTUMES[unitId]
+  const newPiece = outcome.sessionsDone < outcome.sessionsTotal || outcome.lessonCompleted
+  const puzzle =
+    costume && newPiece && !start.unitPassed ? (
+      <PuzzleCard
+        costume={costume}
+        pieces={unitPieces(found.unit, progress)}
+        unitCode={found.unit.code}
+        wait={1100}
+      />
+    ) : undefined
+
   return (
     <>
       <Summary
@@ -140,6 +155,7 @@ export function LessonRoute() {
             {result.accuracy < SLOW_ACCURACY && ` ${t.summary.slowNext}`}
           </span>
         }
+        extra={puzzle}
         actions={<SummaryButton onClick={afterSummary} />}
       />
       <LoginPrompt

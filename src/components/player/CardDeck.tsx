@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
-import { Button, Cat, Icon, Jp } from '@/components/ui'
+import { Button, Cat, Jp } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
-import { audioService } from '@/services'
 import { t } from '@/strings/id'
 import styles from './Player.module.css'
 
@@ -61,15 +60,6 @@ export function CardView({
                   {t.lesson.showRomaji}
                 </Button>
               ))}
-            {audioService.canPlay(item.audioText) && (
-              <Button
-                variant="secondary"
-                icon={<Icon name="volume" size={20} />}
-                onClick={() => audioService.play(item.audioText)}
-              >
-                {t.common.listen}
-              </Button>
-            )}
           </div>
           <div className={styles.cardRow}>
             <span className={styles.cardRowText}>

@@ -447,7 +447,28 @@
   animation-duration: 1s;
 }
 
-/* Ketiganya cengeng: saat sedih air mata mengalir deras dan badan terisak. */
+/* Mochi, manja: menggosokkan kepala ke samping sambil merona, lalu hati kecil muncul. */
+.rig[data-cat='mochi'][data-mood='idle'] :global(.whole) {
+  animation: none;
+}
+
+.rig[data-cat='mochi'][data-mood='idle'] :global(.head) {
+  animation: nuzzle 7s ease-in-out infinite;
+}
+
+.rig[data-cat='mochi'][data-mood='idle'] :global(.blush) {
+  animation: fluster 7s ease-in-out infinite;
+}
+
+.rig[data-cat='mochi'][data-mood='idle'] :global(.mark) {
+  animation: love 7s ease-in-out infinite;
+}
+
+.rig[data-cat='mochi'] :global(.tail-move) {
+  animation-duration: 2.4s;
+}
+
+/* Keempatnya cengeng: saat sedih air mata mengalir deras dan badan terisak. */
 .rig[data-mood='sad'] :global(.streams) {
   opacity: 1;
   animation: stream 1.6s ease-in-out infinite alternate;
@@ -623,6 +644,62 @@
   80% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes nuzzle {
+  0%,
+  40%,
+  92%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+
+  50%,
+  62%,
+  74% {
+    transform: rotate(-10deg) translateX(-3px);
+  }
+
+  56%,
+  68%,
+  80% {
+    transform: rotate(-6deg) translateX(-1px);
+  }
+}
+
+@keyframes fluster {
+  0%,
+  44%,
+  90%,
+  100% {
+    opacity: 0.4;
+  }
+
+  54%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@keyframes love {
+  0%,
+  52%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+
+  66%,
+  80% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
   }
 }
 

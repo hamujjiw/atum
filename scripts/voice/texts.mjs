@@ -33,20 +33,32 @@ const add = (text, slow) => {
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
-  // Satu suku kata (huruf tunggal, partikel) tidak diputar aplikasi, jadi tidak dibuatkan klip.
-  if (texts.has(key) || isOneMora(kanaOf(clean))) return
+  if (texts.has(key)) return
   // Kanji dibacakan dari bacaan kananya supaya VOICEVOX tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
-  texts.set(key, { key, text: kanaOf(paced), slow })
+  const oneMora = isOneMora(kanaOf(clean))
+  texts.set(key, { key, text: oneMora ? particle(kanaOf(paced)) : kanaOf(paced), slow, oneMora })
 }
+
+/**
+ * Kata satu suku kata di pelajaran hampir selalu partikel, jadi は, へ, を dibaca wa, e, o. Ditulis katakana
+ * supaya VOICEVOX membacanya sebagai satu bunyi utuh.
+ */
+const PARTICLE = { は: 'わ', へ: 'え', を: 'お' }
+const particle = (text) =>
+  text
+    .replace(/[はへを]/g, (char) => PARTICLE[char])
+    .replace(/[ぁ-ゖ]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 0x60))
 
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
 const SILENT = new Set(['on', 'kun'])
 
 const walk = (value, field) => {
   if (SILENT.has(field)) return
+  // Huruf di tab Huruf tidak diberi suara, jadi tabel kana dan butir huruf dilewati.
+  if (value && typeof value === 'object' && !Array.isArray(value) && value.type === 'kana') return
   if (typeof value === 'string') {
     add(value, false)
     if (field === 'audioText') add(value, true)
@@ -55,7 +67,8 @@ const walk = (value, field) => {
     Object.entries(value).forEach(([key, item]) => walk(item, key))
 }
 
-for (const file of files('content')) walk(JSON.parse(readFileSync(file, 'utf8')))
+for (const file of files('content'))
+  if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
 
 const list = [...texts.values()].sort((a, b) => a.key.localeCompare(b.key, 'ja'))
 writeFileSync('scripts/voice/texts.json', `${JSON.stringify(list, null, 1)}\n`)

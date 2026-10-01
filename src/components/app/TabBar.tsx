@@ -75,7 +75,10 @@ export function NavItems({
         to="/profil"
         className={({ isActive }) =>
           link({
-            isActive: isActive || (settingsInProfile && pathname.startsWith('/pengaturan')),
+            isActive:
+              isActive ||
+              pathname.startsWith('/lemari') ||
+              (settingsInProfile && pathname.startsWith('/pengaturan')),
           })
         }
       >

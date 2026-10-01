@@ -3,6 +3,7 @@ import type { Item, Question } from './content'
 import { hiraganaToKatakana } from './romaji'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
+import { isOneMora } from './voice'
 
 function scriptOf(item: Item): 'hira' | 'kata' {
   return item.id.startsWith('kana:kata:') ? 'kata' : 'hira'
@@ -36,10 +37,30 @@ export function distractors(
   return Array.from(new Set(chosen.map(pick))).filter((value) => value !== pick(target))
 }
 
+type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
+
+/** Bentuk soal kata sesuai levelnya: makin hafal, makin banyak bentuk yang menuntut mengingat sendiri. */
+function wordFormat(item: Item, level: number, voiced?: (text: string) => boolean): WordFormat {
+  const katakana = hiraganaToKatakana(item.jp) === item.jp
+  const listen = Boolean(voiced?.(item.audioText)) && !isOneMora(item.audioText)
+  const options: WordFormat[] =
+    level <= 1
+      ? ['meaning']
+      : level === 2
+        ? ['meaning', 'pick', ...(listen ? (['listen'] as const) : [])]
+        : [
+            'pick',
+            ...(listen ? (['listen'] as const) : []),
+            ...(katakana ? [] : (['type'] as const)),
+          ]
+  return options[Math.floor(Math.random() * options.length)] ?? 'meaning'
+}
+
 export function buildReviewQuestions(
   itemIds: string[],
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
+  voiced?: (text: string) => boolean,
 ): Question[] {
   const items = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
@@ -93,20 +114,24 @@ export function buildReviewQuestions(
       ]
     }
 
-    if (item.type === 'vocab' && level >= 3) {
-      const isKatakana = hiraganaToKatakana(item.jp) === item.jp
-      if (Math.random() < 0.5 || isKatakana) {
-        return [
-          {
-            id: qid,
-            type: 'L04',
-            prompt: { id: meaning },
-            choices: shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)]),
-            answer: item.jp,
-            items: [id],
-          },
-        ]
-      }
+    const format = item.type === 'vocab' ? wordFormat(item, level, voiced) : 'meaning'
+    if (format === 'pick' || format === 'listen') {
+      const choices = shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)])
+      return [
+        format === 'pick'
+          ? { id: qid, type: 'L04', prompt: { id: meaning }, choices, answer: item.jp, items: [id] }
+          : {
+              id: qid,
+              type: 'L02',
+              audioText: item.audioText,
+              choices,
+              answer: item.jp,
+              items: [id],
+            },
+      ]
+    }
+
+    if (format === 'type') {
       return [
         {
           id: qid,

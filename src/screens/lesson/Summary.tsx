@@ -24,6 +24,8 @@ interface SummaryProps {
   outcome: Outcome
   stats: SummaryStat[]
   items?: ReactNode
+  /** Kartu tambahan setelah lencana, misalnya keping puzzle kostum. */
+  extra?: ReactNode
   stage: CatStage
   mood?: 'cheer' | 'sad'
   perfect?: boolean
@@ -107,6 +109,7 @@ export function Summary({
   outcome,
   stats,
   items,
+  extra,
   stage,
   mood = 'cheer',
   perfect = false,
@@ -152,6 +155,11 @@ export function Summary({
           ))}
         </div>
         <BadgeRow badges={outcome.badges} />
+        {extra && (
+          <div className={cx(styles.extra, styles.rise)} style={delay(880)}>
+            {extra}
+          </div>
+        )}
         <div className={cx(styles.listCard, styles.rise)} style={delay(900)}>
           {items && <div className={styles.listRow}>{items}</div>}
           <div className={styles.listRow}>

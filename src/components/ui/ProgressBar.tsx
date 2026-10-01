@@ -4,7 +4,7 @@ import styles from './ProgressBar.module.css'
 interface ProgressBarProps {
   value: number
   label: string
-  tone?: 'success' | 'primary'
+  tone?: 'success' | 'primary' | 'gold'
   className?: string
 }
 

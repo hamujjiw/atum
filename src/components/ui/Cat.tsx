@@ -1,6 +1,7 @@
 import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
-import { useMascot } from '@/hooks/useMascot'
+import { useCostume, useMascot } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings/id'
 import { CatRig } from './CatRig'
@@ -9,8 +10,10 @@ import styles from './Cat.module.css'
 interface CatProps {
   stage: CatStage
   mood?: CatMood
-  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna. */
+  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
   mascot?: MascotId
+  /** Kostum tertentu, atau null tanpa kostum. Tanpa ini, kucing pengguna memakai kostum pilihannya. */
+  costume?: CostumeId | null
   face?: boolean
   size?: number | string
   animated?: boolean
@@ -22,6 +25,7 @@ export function Cat({
   stage,
   mood = 'idle',
   mascot,
+  costume,
   face = false,
   size = 120,
   animated = true,
@@ -29,6 +33,7 @@ export function Cat({
   className,
 }: CatProps) {
   const adopted = useMascot()
+  const worn = useCostume()
   return (
     <span className={cx(styles.cat, className)} style={{ width: size }}>
       <CatRig
@@ -38,6 +43,7 @@ export function Cat({
         alt={label ?? t.cat.mood[mood]}
         face={face}
         still={!animated}
+        costume={costume !== undefined ? costume : mascot ? null : worn}
       />
     </span>
   )

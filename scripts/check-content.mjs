@@ -8,8 +8,8 @@ const byId = new Map(itemList.map((item) => [item.id, item]))
 const problems = []
 const JAPANESE = /[぀-ヿ一-龯]/
 const LESSON_BARE = 2
-// Sama dengan isOneMora di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku kata tidak
-// pernah diputar, jadi tidak dibuatkan klip dan tidak boleh jadi soal dengar.
+// Sama dengan isOneMora di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku kata terlalu
+// singkat untuk soal dengar.
 const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
 const readings = new Map(itemList.map((item) => [item.jp, item.audioText]))
 const isOneMora = (text) =>
@@ -39,7 +39,9 @@ function checkQuestion(question, where) {
   if (question.type === 'L07' && !Array.isArray(question.accept))
     problems.push(`${at}: accept harus array`)
   if (question.type === 'L02' && isOneMora(question.audioText))
-    problems.push(`${at}: soal dengar tidak boleh satu suku kata karena tidak diputar`)
+    problems.push(
+      `${at}: soal dengar tidak boleh satu suku kata karena terlalu singkat untuk didengar`,
+    )
   if (question.bare && (question.type === 'L02' || question.audioText))
     problems.push(`${at}: soal tanpa bantuan tidak boleh bergantung pada suara`)
 }
@@ -188,10 +190,12 @@ if (existsSync(voiceIndex)) {
   const missing = new Set()
   const walk = (value, field) => {
     if (field === 'on' || field === 'kun') return
+    // Huruf di tab Huruf tidak diberi suara (sama dengan scripts/voice/texts.mjs).
+    if (value && typeof value === 'object' && !Array.isArray(value) && value.type === 'kana') return
     if (typeof value === 'string') {
       const text = value.trim()
       if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) || /[A-Za-z〜~]/.test(text)) return
-      if (/^[っッー]+$/.test(text) || isOneMora(text)) return
+      if (/^[っッー]+$/.test(text)) return
       const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
       if (!clips[key]) missing.add(text)
     } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))
@@ -206,7 +210,8 @@ if (existsSync(voiceIndex)) {
           ? [`${dir}/${entry.name}`]
           : [],
     )
-  for (const file of files('content')) walk(JSON.parse(readFileSync(file, 'utf8')))
+  for (const file of files('content'))
+    if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
   if (missing.size)
     console.warn(
       `Peringatan: ${missing.size} teks belum punya klip suara (${[...missing].slice(0, 5).join(', ')}). Jalankan npm run voice.`,

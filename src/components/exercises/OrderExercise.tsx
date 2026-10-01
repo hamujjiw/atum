@@ -111,7 +111,7 @@ export function OrderExercise({
               aria-hidden={used || undefined}
               tabIndex={used ? -1 : undefined}
               onClick={() => {
-                if (!translating && audio) audioService.play(token)
+                if (!translating && !question.kana && audio) audioService.play(token)
                 update([...picked, index])
               }}
             >

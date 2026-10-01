@@ -85,7 +85,12 @@ export function LessonPlayer({
   const [exposures, setExposures] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [taught, setTaught] = useState<ReadonlySet<string>>(() => new Set())
 
-  const [run, setRun] = useState(() => createRun(questions.length))
+  const [run, setRun] = useState(() =>
+    createRun(
+      questions.length,
+      questions.map((question) => question.bare === true),
+    ),
+  )
   const [phase, setPhase] = useState<Phase>(cards.length > 0 ? 'cards' : 'answering')
   const [cardIndex, setCardIndex] = useState(0)
   const [choice, setChoice] = useState<string | null>(null)
@@ -381,7 +386,7 @@ export function LessonPlayer({
                   <MatchExercise question={question} onDone={onMatchDone} />
                 )}
                 {question.type === 'L08' && (
-                  <TraceExercise question={question} autoAudio={autoAudio} onDone={onMatchDone} />
+                  <TraceExercise question={question} onDone={onMatchDone} />
                 )}
                 {question.type === 'L06' && (
                   <OrderExercise

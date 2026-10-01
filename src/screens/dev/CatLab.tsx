@@ -4,10 +4,10 @@ import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, IconButton } from '@/components/ui'
 import { CAT_STAGES, type CatMood, type CatStage } from '@/domain/catGrowth'
+import { COSTUMES, type CostumeId } from '@/domain/costume'
 import { MASCOTS } from '@/domain/mascot'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
-import { audioService } from '@/services'
 import { t } from '@/strings/id'
 import styles from './CatLab.module.css'
 
@@ -21,6 +21,7 @@ export function CatLab() {
   const { cat } = useStats()
   const [stage, setStage] = useState<CatStage>(cat.stage)
   const [mood, setMood] = useState<CatMood>('idle')
+  const [costume, setCostume] = useState<CostumeId | null>(null)
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
   const [still] = useState(reducedMotion)
@@ -38,7 +39,6 @@ export function CatLab() {
   }, [autoplay])
 
   const pet = () => {
-    audioService.cue('tap')
     setPetted(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setPetted(false), PET_MS)
@@ -56,7 +56,7 @@ export function CatLab() {
       {still && <p className={styles.notice}>{t.catLab.reducedMotion}</p>}
 
       <button type="button" className={styles.stageCat} onClick={pet} aria-label={t.catLab.petHint}>
-        <Cat stage={stage} mood={shown} size={210} label="" />
+        <Cat stage={stage} mood={shown} size={210} costume={costume} label="" />
       </button>
       <p className={styles.hint}>{t.catLab.petHint}</p>
 
@@ -79,8 +79,33 @@ export function CatLab() {
       <div className={styles.compare}>
         {MASCOTS.map((mascot) => (
           <figure key={mascot}>
-            <Cat mascot={mascot} stage={stage} mood={shown} size={104} label="" />
+            <Cat mascot={mascot} stage={stage} mood={shown} size={104} costume={costume} label="" />
             <figcaption>{t.mascots[mascot].name}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <h2 className={page.section}>{t.catLab.costume}</h2>
+      <div className={styles.chips} role="radiogroup" aria-label={t.catLab.costume}>
+        {[null, ...COSTUMES].map((value) => (
+          <button
+            key={value ?? 'none'}
+            type="button"
+            role="radio"
+            aria-checked={costume === value}
+            className={styles.costumeChip}
+            onClick={() => setCostume(value)}
+          >
+            {value ? t.costumes[value].name : t.catLab.noCostume}
+          </button>
+        ))}
+      </div>
+      <h2 className={page.section}>{t.catLab.stages}</h2>
+      <div className={styles.stages}>
+        {CAT_STAGES.map((value) => (
+          <figure key={value}>
+            <Cat stage={value} mood={shown} size={120} costume={costume} label="" />
+            <figcaption>{t.cat.stage[value]}</figcaption>
           </figure>
         ))}
       </div>

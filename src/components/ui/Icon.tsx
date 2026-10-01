@@ -142,6 +142,12 @@ const paths = {
       <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
     </>
   ),
+  puzzle: (
+    <path d="M5 8h3.5a2.5 2.5 0 1 1 5 0H17v3.5a2.5 2.5 0 1 1 0 5V20H5v-3.5a2.5 2.5 0 1 0 0-5z" />
+  ),
+  hanger: (
+    <path d="M12 7.5a2.2 2.2 0 1 1 2.2-2.2c0 1.2-2.2 1.6-2.2 3.2v.5l8.2 5.6a1.4 1.4 0 0 1-.8 2.6H4.6a1.4 1.4 0 0 1-.8-2.6L12 9" />
+  ),
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof paths

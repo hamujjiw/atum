@@ -3,11 +3,12 @@ import { Cat } from '@/components/ui'
 import type { MascotId } from '@/domain/mascot'
 import styles from './CatNap.module.css'
 
-/** Tiga kucing tertidur berdempetan, saling bersandar. Kotak 172 x 112. */
+/** Empat kucing tertidur berdempetan, saling bersandar. Kotak 188 x 112. */
 const ROW: { mascot: MascotId; x: number; tilt: number; z: number }[] = [
-  { mascot: 'miko', x: -24, tilt: 9, z: 1 },
-  { mascot: 'ace', x: 66, tilt: -9, z: 1 },
-  { mascot: 'atum', x: 21, tilt: 0, z: 2 },
+  { mascot: 'miko', x: -22, tilt: 9, z: 1 },
+  { mascot: 'ace', x: 88, tilt: -9, z: 1 },
+  { mascot: 'mochi', x: 46, tilt: -4, z: 2 },
+  { mascot: 'atum', x: 12, tilt: 3, z: 3 },
 ]
 
 export function CatNap({ label }: { label: string }) {
@@ -26,7 +27,7 @@ export function CatNap({ label }: { label: string }) {
             } as CSSProperties
           }
         >
-          <Cat mascot={cat.mascot} stage="remaja" mood="sleep" size={130} label="" />
+          <Cat mascot={cat.mascot} stage="remaja" mood="sleep" size={120} label="" />
         </span>
       ))}
     </div>

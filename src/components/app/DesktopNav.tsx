@@ -73,7 +73,7 @@ export function DesktopRail() {
   const { auth } = useAppState()
   const stats = useStats()
   const mascot = useMascot()
-  const onProfile = pathname.startsWith('/profil')
+  const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
   const { cat } = stats
   const due = stats.due.length
   const goalReached = stats.goalDone >= stats.goal

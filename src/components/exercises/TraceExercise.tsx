@@ -1,13 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
 import type { TraceQuestion } from '@/domain/content'
-import { useAid } from '@/hooks/useReadingAid'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
-import { audioService, contentService } from '@/services'
+import { contentService } from '@/services'
 import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings/id'
-import { ListenButton } from './ListenButton'
 import styles from './Exercises.module.css'
 
 interface Point {
@@ -180,19 +178,12 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
 
 interface TraceExerciseProps {
   question: TraceQuestion
-  autoAudio: boolean
   onDone: (hadMistake: boolean) => void
 }
 
-export function TraceExercise({ question, autoAudio, onDone }: TraceExerciseProps) {
+export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   const data = useAsync(() => contentService.getStrokes(), [])
-  const { audio } = useAid()
   const paths = data.data?.strokes[question.kana]
-
-  useEffect(() => {
-    if (autoAudio && audio) audioService.play(question.kana)
-    return () => audioService.stop()
-  }, [question, autoAudio, audio])
 
   return (
     <>
@@ -200,7 +191,6 @@ export function TraceExercise({ question, autoAudio, onDone }: TraceExerciseProp
       <div className={styles.traceHead}>
         <Jp className={styles.traceKana}>{question.kana}</Jp>
         <span className={styles.traceRomaji}>{romajiOf(question.kana)}</span>
-        <ListenButton text={question.kana} />
       </div>
       <p className={styles.traceHelp}>
         {question.guided ? t.questions.traceGuided : t.questions.traceFree}

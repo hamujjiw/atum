@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
+import { STAGE_COSTUMES } from '@/domain/costume'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
+import { varyTest } from '@/domain/sessionVariety'
+import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
-import { contentService, progressService } from '@/services'
+import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings/id'
@@ -27,10 +30,19 @@ export function StageExamRoute() {
   const stage = course.stages.find((entry) => String(entry.id) === stageId)
   const examId = stage?.exam?.id ?? ''
   const exam = useAsync(() => contentService.getExam(examId), [examId])
+  const { progress } = useAppState()
+  const [passedBefore] = useState(() => progress.units[examId]?.status === 'completed')
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
+  const source = exam.data?.questions
+  // Setiap percobaan mendapat urutan dan bentuk soal yang berbeda.
+  const questions = useMemo(
+    () => (source ? varyTest(source, audioService.hasVoice) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [source, attempt],
+  )
 
   if (!stage?.exam) return <NotReady />
   if (exam.status === 'loading') return <Loading />
@@ -58,7 +70,7 @@ export function StageExamRoute() {
     return (
       <LessonPlayer
         key={attempt}
-        questions={content.questions}
+        questions={questions}
         items={itemsById}
         mode="test"
         label={stage.exam.title}
@@ -81,8 +93,10 @@ export function StageExamRoute() {
   }
 
   if (outcome.passed) {
+    const costume = STAGE_COSTUMES[stage.id]
     return (
       <UnitPassed
+        costume={costume && !passedBefore ? { id: costume, special: true } : undefined}
         label={t.unitPassed.examLabel}
         title={t.unitPassed.examTitle(stage.id)}
         count={{ label: t.unitPassed.units, value: stage.units.length }}

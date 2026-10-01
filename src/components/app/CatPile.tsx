@@ -19,32 +19,15 @@ interface Slot {
 }
 
 /**
- * Tiga kucing berdempetan rapat, semuanya utuh: Miko berdiri di belakang dan kepalanya menyembul di antara
- * kepala Ace dan Atum. Mereka jatuh bergiliran lalu memantul. Posisi dalam piksel pada skala 1
- * (kotak 270 x 240).
+ * Empat kucing berdempetan rapat, semuanya utuh: Miko dan Mochi berdiri di belakang dan kepalanya menyembul
+ * di atas kepala Atum dan Ace. Mereka jatuh bergiliran lalu memantul. Posisi dalam piksel pada skala 1
+ * (kotak 290 x 240).
  */
 const SLOTS: Slot[] = [
-  { mascot: 'miko', mood: 'idle', face: false, size: 200, x: 35, y: -40, tilt: 0, delay: 0.1 },
-  {
-    mascot: 'ace',
-    mood: 'idle',
-    face: false,
-    size: 210,
-    x: 88,
-    y: 30,
-    tilt: -5,
-    delay: 0.35,
-  },
-  {
-    mascot: 'atum',
-    mood: 'happy',
-    face: false,
-    size: 210,
-    x: -28,
-    y: 30,
-    tilt: 5,
-    delay: 0.6,
-  },
+  { mascot: 'miko', mood: 'idle', face: false, size: 190, x: 4, y: -36, tilt: -6, delay: 0.1 },
+  { mascot: 'mochi', mood: 'idle', face: false, size: 190, x: 96, y: -36, tilt: 6, delay: 0.3 },
+  { mascot: 'ace', mood: 'idle', face: false, size: 210, x: 96, y: 30, tilt: -5, delay: 0.5 },
+  { mascot: 'atum', mood: 'happy', face: false, size: 210, x: -16, y: 30, tilt: 5, delay: 0.7 },
 ]
 
 export function CatPile({ label, scale = 1 }: { label: string; scale?: number }) {

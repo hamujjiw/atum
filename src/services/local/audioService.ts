@@ -14,28 +14,25 @@ const LOW_QUALITY = /compact|espeak/i
 
 let cachedVoice: SpeechSynthesisVoice | null = null
 
-// Vibration API tidak bisa mengatur kekuatan getar; kuatnya terasa dari durasi. Setiap denyut dibuat
-// hampir sama panjang supaya getarannya terasa rata, bedanya hanya di jumlah denyut.
-const VIBRATION: Record<CueKind, number[]> = {
-  correct: [80],
-  wrong: [90, 60, 90],
-  done: [80, 60, 80, 60, 110],
-  celebrate: [80, 50, 80, 50, 80, 50, 120],
-  tap: [60],
+// Getar hanya saat selesai belajar, seperti Duolingo; menjawab soal cukup dengan bunyi. Vibration API
+// tidak bisa mengatur kekuatan, jadi rasanya diatur lewat panjang dan jumlah denyut.
+const VIBRATION: Partial<Record<CueKind, number[]>> = {
+  done: [60, 70, 110],
+  celebrate: [60, 60, 60, 60, 140],
 }
 
-// Nada di bawah sekitar 300 Hz nyaris hilang di speaker HP, jadi nada "salah" tidak dibuat terlalu rendah.
-const SOUND: Record<CueKind, { notes: number[]; step: number } | null> = {
-  correct: { notes: [660, 880], step: 0.13 },
-  wrong: { notes: [392, 311], step: 0.17 },
-  done: { notes: [523, 659, 784, 1047], step: 0.12 },
-  celebrate: { notes: [523, 659, 784, 1047, 1319], step: 0.11 },
-  tap: { notes: [880], step: 0.1 },
+// Bunyi lonceng lembut: nada saling menyambung dan meluruh pelan. Nada di bawah sekitar 300 Hz nyaris hilang
+// di speaker HP, jadi bunyi "salah" tetap di atasnya.
+const SOUND: Record<CueKind, { notes: number[]; step: number; ring: number }> = {
+  correct: { notes: [784, 1175], step: 0.08, ring: 0.42 },
+  wrong: { notes: [370, 311], step: 0.11, ring: 0.3 },
+  done: { notes: [523, 659, 784, 1047], step: 0.09, ring: 0.7 },
+  celebrate: { notes: [523, 659, 784, 1047, 1319], step: 0.085, ring: 0.9 },
 }
 
-/** Puncak tiap nada sama keras. Nada tinggi terdengar lebih keras di telinga, jadi sedikit diturunkan. */
-const NOTE_PEAK = 0.95
-const loudness = (frequency: number) => Math.min(1.15, Math.max(0.75, (600 / frequency) ** 0.35))
+/** Puncak tiap nada. Nada tinggi terdengar lebih keras di telinga, jadi sedikit diturunkan. */
+const NOTE_PEAK = 0.55
+const loudness = (frequency: number) => Math.min(1.2, Math.max(0.7, (700 / frequency) ** 0.4))
 
 const hapticsSupported = typeof navigator !== 'undefined' && 'vibrate' in navigator
 
@@ -97,33 +94,36 @@ function louder(ctx: AudioContext, level: number, threshold: number) {
   return gain
 }
 
-function tone(frequencies: number[], step: number) {
+function tone({ notes, step, ring }: { notes: number[]; step: number; ring: number }) {
   try {
     const ctx = audioContext()
-    // Tanpa kompresor: nada tidak saling menumpuk, jadi kerasnya sama untuk setiap jenis bunyi.
     if (!sfxOut) {
+      // Kompresor lembut menjaga nada yang saling menyambung supaya tidak pecah.
+      const compressor = ctx.createDynamicsCompressor()
+      compressor.threshold.value = -12
+      compressor.ratio.value = 4
       sfxOut = ctx.createGain()
-      sfxOut.connect(ctx.destination)
+      sfxOut.connect(compressor).connect(ctx.destination)
     }
     const out = sfxOut
     const start = ctx.currentTime + 0.01
-    frequencies.forEach((frequency, index) => {
+    notes.forEach((frequency, index) => {
       const at = start + index * step
-      const last = index === frequencies.length - 1
-      const end = at + (last ? step * 2.2 : step * 0.98)
+      const last = index === notes.length - 1
+      const end = at + (last ? ring : ring * 0.6)
       const peak = NOTE_PEAK * loudness(frequency)
-      // Nada utama segitiga ditambah oktaf atas supaya jelas di speaker HP.
-      for (const [type, multiple, share] of [
-        ['triangle', 1, 0.78],
-        ['sine', 2, 0.22],
+      // Sinus dengan sedikit nada atas, seperti lonceng kecil: serangan cepat lalu meluruh.
+      for (const [multiple, share] of [
+        [1, 0.86],
+        [2, 0.1],
+        [3, 0.04],
       ] as const) {
         const oscillator = ctx.createOscillator()
         const gain = ctx.createGain()
-        oscillator.type = type
+        oscillator.type = 'sine'
         oscillator.frequency.value = frequency * multiple
         gain.gain.setValueAtTime(0.0001, at)
-        gain.gain.exponentialRampToValueAtTime(peak * share, at + 0.01)
-        gain.gain.setValueAtTime(peak * share, at + Math.min(0.05, step * 0.4))
+        gain.gain.exponentialRampToValueAtTime(peak * share, at + 0.006)
         gain.gain.exponentialRampToValueAtTime(0.0001, end)
         oscillator.connect(gain).connect(out)
         oscillator.start(at)
@@ -185,20 +185,19 @@ if (webAudio) {
   })
 }
 
-const canPlay = (text: string) => !isOneMora(kanaOf(text))
-
 export const audioService: AudioService = {
   supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
   hapticsSupported,
   voiceCredit: voiceSpeaker,
 
-  canPlay,
+  hasVoice: (text) => hasClip(text),
 
   play(text, options) {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
-    if (!canPlay(text)) return
+    // Satu suku kata tanpa rekaman (huruf tunggal) tidak dibacakan suara browser yang berdesah.
+    if (!hasClip(text, slow) && isOneMora(kanaOf(text))) return
     if (!webAudio || !hasClip(text, slow)) {
       speak(text, slow, busy)
       return
@@ -228,8 +227,9 @@ export const audioService: AudioService = {
   cue(kind) {
     const settings = store.getState().user?.settings
     const sound = SOUND[kind]
+    const pattern = VIBRATION[kind]
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
-    if (settings?.haptics && hapticsSupported) navigator.vibrate(VIBRATION[kind])
-    if (settings?.sfx && sound) tone(sound.notes, sound.step)
+    if (settings?.haptics && hapticsSupported && pattern) navigator.vibrate(pattern)
+    if (settings?.sfx) tone(sound)
   },
 }

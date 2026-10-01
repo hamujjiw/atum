@@ -41,12 +41,15 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
     if (matched.length === question.pairs.length) onDone(mistake)
   }, [matched, question.pairs.length, mistake, onDone])
 
+  // Pasangan huruf di tab Huruf tidak diberi suara; hanya kata yang dibacakan.
+  const speaks = audio && !question.items.every((id) => id.startsWith('kana:'))
+
   const pick = (side: Side, index: number, text: string) => {
     if (matched.includes(index) && selected?.index !== index) {
-      if (side === 'left' && audio) audioService.play(text)
+      if (side === 'left' && speaks) audioService.play(text)
       return
     }
-    if (side === 'left' && audio) audioService.play(text)
+    if (side === 'left' && speaks) audioService.play(text)
     if (!selected || selected.side === side) {
       setSelected({ side, index })
       return

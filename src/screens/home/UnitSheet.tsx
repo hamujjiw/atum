@@ -1,5 +1,8 @@
+import { UnitCostumeCard } from '@/components/app/CostumeReward'
 import { BottomSheet, Button, Icon } from '@/components/ui'
+import { UNIT_COSTUMES, unitPieces } from '@/domain/costume'
 import type { UnitView } from '@/domain/courseView'
+import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings/id'
 import styles from './Home.module.css'
@@ -12,6 +15,8 @@ interface UnitSheetProps {
 }
 
 export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
+  const { progress } = useAppState()
+  const costume = unit ? UNIT_COSTUMES[unit.meta.id] : undefined
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
   const canSkip =
     unit?.status === 'current' && unit.test.status === 'locked' && unit.meta.test.playable
@@ -38,6 +43,13 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
       {unit && (
         <div className={styles.sheetBody} data-tahap={unit.meta.stage}>
           <p className={styles.muted}>{unit.meta.goal}</p>
+          {costume && (
+            <UnitCostumeCard
+              costume={costume}
+              pieces={unitPieces(unit.meta, progress)}
+              owned={progress.units[unit.meta.id]?.status === 'completed'}
+            />
+          )}
           <ol className={styles.lessonList}>
             {unit.lessons.map((lesson) => (
               <li
@@ -77,7 +89,12 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
               </span>
             </li>
           </ol>
-          {canSkip && <p className={styles.small}>{t.lessonCard.skipBody}</p>}
+          {canSkip && (
+            <p className={styles.small}>
+              {t.lessonCard.skipBody}
+              {costume && ` ${t.puzzle.skipHint}`}
+            </p>
+          )}
         </div>
       )}
     </BottomSheet>

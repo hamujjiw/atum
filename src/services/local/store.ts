@@ -1,3 +1,4 @@
+import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { emptyProgress } from '@/domain/progressModel'
 import type { AppState } from '../types'
@@ -18,10 +19,17 @@ export function initialState(): AppState {
 const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
 
 export function migrate(state: AppState): AppState {
-  const mascot: unknown = state.user?.mascot
-  if (!state.user || mascot === undefined || isMascot(mascot)) return state
-  const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined
-  return { ...state, user: { ...state.user, mascot: renamed ?? DEFAULT_MASCOT } }
+  if (!state.user) return state
+  let user = state.user
+  const mascot: unknown = user.mascot
+  if (mascot !== undefined && !isMascot(mascot)) {
+    const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined
+    user = { ...user, mascot: renamed ?? DEFAULT_MASCOT }
+  }
+  const costume: unknown = user.costume
+  if (costume !== undefined && costume !== null && !isCostume(costume))
+    user = { ...user, costume: null }
+  return user === state.user ? state : { ...state, user }
 }
 
 function load(): AppState {

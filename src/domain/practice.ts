@@ -62,15 +62,21 @@ export function buildPractice(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   now: number,
+  voiced?: (text: string) => boolean,
 ): Question[] {
   const all = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
   const words = learnedWords(srs, dictionary)
 
   if (kind === 'due') {
-    return buildReviewQuestions(dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE), srs, dictionary)
+    return buildReviewQuestions(
+      dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE),
+      srs,
+      dictionary,
+      voiced,
+    )
   }
-  if (kind === 'weak') return buildReviewQuestions(weakestIds(srs), srs, dictionary)
+  if (kind === 'weak') return buildReviewQuestions(weakestIds(srs), srs, dictionary, voiced)
 
   if (kind === 'pairs') {
     return chunk(sample(words, PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)

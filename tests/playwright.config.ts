@@ -1,10 +1,15 @@
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
+
+// Server pengembangan dijalankan dari akar repo, bukan dari folder tests.
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 const PORT = 5199
 const CLOUD_PORT = 5198
 
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: 'e2e',
   timeout: 180_000,
   fullyParallel: false,
   reporter: 'list',
@@ -16,12 +21,14 @@ export default defineConfig({
   webServer: [
     {
       command: `npm run dev -- --port ${PORT} --strictPort`,
+      cwd: ROOT,
       url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
     },
     {
       // Akun server dengan Supabase tiruan (tests/e2e/fakeSupabase.ts), dipakai cloud.spec.ts.
       command: `npm run dev -- --port ${CLOUD_PORT} --strictPort`,
+      cwd: ROOT,
       url: `http://localhost:${CLOUD_PORT}`,
       env: {
         VITE_SUPABASE_URL: 'https://atum-uji.supabase.test',

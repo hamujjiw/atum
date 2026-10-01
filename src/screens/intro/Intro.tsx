@@ -5,7 +5,7 @@ import { Button, Cat, IconButton, Jp, Logo, Paw } from '@/components/ui'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { audioService, progressService } from '@/services'
+import { progressService } from '@/services'
 import { t } from '@/strings/id'
 import styles from './Intro.module.css'
 
@@ -100,7 +100,6 @@ export function Intro() {
     if (!chosen) return
     setBusy(true)
     await progressService.setMascot(chosen)
-    audioService.cue('celebrate')
     navigate('/onboarding', { replace: true })
   }
 
@@ -159,10 +158,7 @@ export function Intro() {
                   role="radio"
                   aria-checked={selected}
                   className={cx(styles.card, selected && styles.cardOn)}
-                  onClick={() => {
-                    audioService.cue('tap')
-                    setChosen(mascot)
-                  }}
+                  onClick={() => setChosen(mascot)}
                 >
                   <Cat
                     mascot={mascot}
@@ -182,6 +178,9 @@ export function Intro() {
               )
             })}
           </div>
+          <p className={styles.detail} aria-hidden="true">
+            {chosen ? t.mascots[chosen].body : t.intro.adoptHint}
+          </p>
           <p className={styles.note}>{t.intro.adoptNote}</p>
         </section>
       )}

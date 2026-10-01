@@ -6,6 +6,7 @@ import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
 import { CAT_STAGES } from '@/domain/catGrowth'
+import { ownedCostumes } from '@/domain/costume'
 import { dayTime, lastDays, weekday } from '@/domain/dates'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
 import { kanaOrder } from '@/domain/kanaSession'
@@ -158,6 +159,18 @@ export function Profile() {
                 : t.cat.maxStage}
             </span>
           </div>
+          <button type="button" className={styles.wardrobe} onClick={() => navigate('/lemari')}>
+            <span className={styles.wardrobeIcon}>
+              <Icon name="hanger" size={22} />
+            </span>
+            <span className={page.grow}>
+              <span>{t.wardrobe.entry}</span>
+              <span className={page.small}>
+                {t.wardrobe.entryBody(ownedCostumes(course, progress).length)}
+              </span>
+            </span>
+            <Icon name="chevronRight" size={20} />
+          </button>
         </section>
 
         <div className={styles.stats}>

@@ -190,9 +190,10 @@
   text-align: center;
 }
 
+/* HP: kartu 2 x 2, cerita kucing yang dipilih tampil di bawahnya. */
 .cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
   width: 100%;
   max-width: 420px;
@@ -200,15 +201,16 @@
 
 .card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: 10px 14px;
+  gap: var(--space-2);
+  padding: 12px 10px 14px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: 0 4px 0 var(--color-border-strong);
   color: var(--color-text);
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-out),
@@ -224,14 +226,17 @@
 .cardText {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 4px;
   min-width: 0;
 }
 
 .cardName {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  gap: 4px var(--space-2);
   font-size: var(--text-heading);
   font-weight: var(--font-weight-heavy);
 }
@@ -246,10 +251,21 @@
 }
 
 .cardBody {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.detail {
+  max-width: 420px;
+  min-height: calc(3 * 1.45em);
   color: var(--color-text-2);
   font-size: var(--text-small);
-  font-weight: var(--font-weight);
   line-height: 1.45;
+  text-align: center;
 }
 
 .foot {
@@ -341,25 +357,35 @@
   }
 
   .cards {
-    flex-direction: row;
+    display: flex;
     gap: var(--space-5);
     max-width: 920px;
   }
 
   .card {
     flex: 1 1 0;
-    flex-direction: column;
-    gap: var(--space-2);
     padding: var(--space-5) var(--space-5) var(--space-6);
-    text-align: center;
   }
 
   .card > :first-child {
     zoom: 1.5;
   }
 
-  .cardText {
-    align-items: center;
+  .cardBody {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--color-text-2);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight);
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .detail {
+    display: none;
   }
 
   .foot {

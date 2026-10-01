@@ -11,7 +11,7 @@
     "typecheck": "tsc -b",
     "check:content": "node scripts/check-content.mjs",
     "voice": "node scripts/voice/texts.mjs && node scripts/voice/synth.mjs",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test -c tests/playwright.config.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -40,5 +40,11 @@
     "typescript": "~6.0",
     "typescript-eslint": "^8.70.1",
     "vite": "^8.3.1"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 100,
+    "trailingComma": "all"
   }
 }

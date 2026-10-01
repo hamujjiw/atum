@@ -18,6 +18,7 @@ import { Profile } from '@/screens/profile/Profile'
 import { Review } from '@/screens/review/Review'
 import { ReviewSession } from '@/screens/review/ReviewSession'
 import { Settings } from '@/screens/settings/Settings'
+import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { AppShell } from './AppShell'
 import { RequireGuestOrUser, RequireSignedOut, RequireUser, RootRedirect } from './guards'
@@ -53,6 +54,7 @@ const routes: RouteObject[] = [
               { path: 'kana', element: <KanaTable /> },
               { path: 'profil', element: <Profile /> },
               { path: 'pengaturan', element: <Settings /> },
+              { path: 'lemari', element: <Wardrobe /> },
             ],
           },
           { path: 'tes', element: <Placement /> },

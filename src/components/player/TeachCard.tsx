@@ -151,7 +151,8 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
 
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
-    if (autoAudio) audioService.play(item.audioText)
+    // Huruf tunggal tidak diberi suara: rekaman satu suku kata dari VOICEVOX selalu berdesah.
+    if (autoAudio && item.type !== 'kana') audioService.play(item.audioText)
     return () => audioService.stop()
   }, [item, autoAudio])
 
@@ -194,7 +195,7 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}
-          {audioService.canPlay(item.audioText) && (
+          {item.type !== 'kana' && (
             <div className={styles.listen}>
               <Button
                 variant="secondary"

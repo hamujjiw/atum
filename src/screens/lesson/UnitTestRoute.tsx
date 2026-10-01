@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { UNIT_COSTUMES } from '@/domain/costume'
 import { findUnit, nextUnit } from '@/domain/courseView'
+import { varyTest } from '@/domain/sessionVariety'
+import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
-import { contentService, progressService } from '@/services'
+import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings/id'
@@ -25,10 +28,19 @@ export function UnitTestRoute() {
   const { cat } = useStats()
   const meta = findUnit(course, unitId)
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
+  const { progress } = useAppState()
+  const [passedBefore] = useState(() => progress.units[unitId]?.status === 'completed')
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
+  const source = unit.data?.test?.questions
+  // Setiap percobaan mendapat urutan dan bentuk soal yang berbeda.
+  const questions = useMemo(
+    () => (source ? varyTest(source, audioService.hasVoice) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [source, attempt],
+  )
 
   if (!meta) return <NotReady />
   if (unit.status === 'loading') return <Loading />
@@ -56,7 +68,7 @@ export function UnitTestRoute() {
     return (
       <LessonPlayer
         key={attempt}
-        questions={test.questions}
+        questions={questions}
         items={itemsById}
         mode="test"
         label={skip ? t.summary.skipLabel(meta.code) : meta.test.title}
@@ -83,8 +95,10 @@ export function UnitTestRoute() {
     outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
 
   if (outcome.passed) {
+    const costume = UNIT_COSTUMES[unitId]
     return (
       <UnitPassed
+        costume={costume && !passedBefore ? { id: costume, special: false } : undefined}
         label={t.unitPassed.label}
         title={t.unitPassed.title(meta.code)}
         count={{ label: t.unitPassed.lessons, value: meta.lessons.length }}

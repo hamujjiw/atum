@@ -388,6 +388,10 @@ export const progressService: ProgressService = {
     store.setState((state) => (state.user ? { ...state, user: { ...state.user, mascot } } : state))
   },
 
+  async setCostume(costume) {
+    store.setState((state) => (state.user ? { ...state, user: { ...state.user, costume } } : state))
+  },
+
   async setReason(reason) {
     store.setState((state) =>
       state.user?.onboarding

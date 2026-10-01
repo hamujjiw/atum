@@ -12,9 +12,11 @@ export interface LessonRun {
   attempts: number[]
   firstTry: (boolean | null)[]
   finished: boolean[]
+  /** Soal di bagian tanpa bantuan (di akhir sesi). */
+  bare: boolean[]
 }
 
-export function createRun(count: number): LessonRun {
+export function createRun(count: number, bare: boolean[] = []): LessonRun {
   return {
     count,
     entries: Array.from({ length: count }, (_, index) => ({ index, retry: false })),
@@ -22,6 +24,7 @@ export function createRun(count: number): LessonRun {
     attempts: Array(count).fill(0),
     firstTry: Array(count).fill(null),
     finished: Array(count).fill(false),
+    bare: Array.from({ length: count }, (_, index) => bare[index] === true),
   }
 }
 
@@ -40,8 +43,14 @@ export function recordAnswer(run: LessonRun, correct: boolean, repeatable = true
   const finished = [...run.finished]
   const entries = [...run.entries]
   const retry = !correct && repeatable && (attempts[index] ?? 0) <= MAX_RETRIES
-  if (retry) entries.push({ index, retry: true })
-  else finished[index] = true
+  if (retry) {
+    // Soal biasa diulang sebelum bagian tanpa bantuan dimulai, supaya bagian itu tetap utuh di akhir.
+    const bareAt = run.bare[index]
+      ? -1
+      : entries.findIndex((item, at) => at > run.position && run.bare[item.index])
+    if (bareAt === -1) entries.push({ index, retry: true })
+    else entries.splice(bareAt, 0, { index, retry: true })
+  } else finished[index] = true
   return { ...run, entries, attempts, firstTry, finished, position: run.position + 1 }
 }
 

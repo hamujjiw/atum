@@ -2,11 +2,11 @@ import type { Item, Question } from './content'
 import { buildReviewQuestions } from './reviewQuestions'
 import type { SrsItem } from './srs'
 
-/** Jumlah soal butir lama per sesi pelajaran, sekitar seperempat sesi. */
-export const REFRESH_COUNT = 3
+/** Jumlah soal butir lama (dari pelajaran dan unit sebelumnya) per sesi pelajaran, sekitar sepertiga sesi. */
+export const REFRESH_COUNT = 4
 /** Setelah sesi dengan akurasi di bawah batas ini, sesi berikutnya menambah soal ulang. */
 export const SLOW_ACCURACY = 0.7
-export const SLOW_REFRESH_COUNT = 5
+export const SLOW_REFRESH_COUNT = 6
 
 /** Butir lama untuk disisipkan: yang jatuh tempo dulu, lalu yang paling sering salah. */
 export function refreshItemIds(
@@ -37,6 +37,7 @@ export function mixLessonSession(
   dictionary: Record<string, Item>,
   now: number,
   lastAccuracy: number | undefined,
+  voiced?: (text: string) => boolean,
 ): { questions: Question[]; refreshed: number; slow: boolean } {
   const slow = lastAccuracy !== undefined && lastAccuracy < SLOW_ACCURACY
   const exclude = new Set(questions.flatMap((question) => question.items))
@@ -47,7 +48,7 @@ export function mixLessonSession(
     now,
     slow ? SLOW_REFRESH_COUNT : REFRESH_COUNT,
   )
-  const extra = buildReviewQuestions(ids, srs, dictionary)
+  const extra = buildReviewQuestions(ids, srs, dictionary, voiced)
   if (extra.length === 0) return { questions, refreshed: 0, slow: false }
 
   const main = questions.filter((question) => !question.bare)

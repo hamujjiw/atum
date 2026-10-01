@@ -28,6 +28,7 @@ interface ChoiceExerciseProps {
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 const isKanjiId = (id: string) => id.startsWith('kanji:')
+const isKanaId = (id: string) => id.startsWith('kana:')
 /** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
 const isKanaPick = (question: ChoiceQuestion) =>
   question.type === 'L04' && question.choices.every((choice) => kanaTexts.has(choice))
@@ -72,6 +73,8 @@ export function ChoiceExercise({
   const picture = question.type === 'L04' && question.layout === 'picture'
   // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
+  // Soal huruf di tab Huruf tidak diberi suara: rekaman satu suku kata dari VOICEVOX selalu berdesah.
+  const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
   const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
     kanaPick ||
@@ -84,16 +87,17 @@ export function ChoiceExercise({
   const speaksChoices = question.type === 'L04' || question.type === 'L09'
 
   useEffect(() => {
-    if (question.type === 'L01' && sound && introducing) audioService.play(question.prompt.jp)
+    if (question.type === 'L01' && sound && introducing && !kanaDrill)
+      audioService.play(question.prompt.jp)
     if (question.type === 'L02' && sound) audioService.play(question.audioText)
     if (question.type === 'L03' && sound)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
     return () => audioService.stop()
-  }, [question, sound, introducing])
+  }, [question, sound, introducing, kanaDrill])
 
   const choose = (choice: string) => {
     if (checked) return
-    if (speaksChoices && sound && isJapanese(choice)) audioService.play(choice)
+    if (speaksChoices && sound && !kanaDrill && isJapanese(choice)) audioService.play(choice)
     onSelect(choice)
   }
 

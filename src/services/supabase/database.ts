@@ -11,6 +11,7 @@ export type Database = {
         Row: {
           badges: Json
           content_version: number
+          costume: string | null
           created_at: string
           display_name: string | null
           history: Json
@@ -25,6 +26,7 @@ export type Database = {
         Insert: {
           badges?: Json
           content_version?: number
+          costume?: string | null
           created_at?: string
           display_name?: string | null
           history?: Json

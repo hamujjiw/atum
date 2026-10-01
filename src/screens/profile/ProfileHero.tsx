@@ -6,7 +6,6 @@ import { dayPart } from '@/domain/dates'
 import type { SrsItem } from '@/domain/srs'
 import { useMascot } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
-import { audioService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import { t, type BubbleLine } from '@/strings/id'
 import styles from './Profile.module.css'
@@ -78,7 +77,6 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
     const count = time - combo.current.last < COMBO_MS ? combo.current.count + 1 : 1
     const love = count >= LOVE_TAPS
     combo.current = { count: love ? 0 : count, last: time }
-    audioService.cue(love ? 'celebrate' : 'tap')
     setTaps(taps + 1)
     setReaction(
       love

@@ -1,5 +1,6 @@
 import type { CatMood, CatStage } from '@/domain/catGrowth'
 import type { LessonKind } from '@/domain/content'
+import type { CostumeId } from '@/domain/costume'
 import type { DayPart } from '@/domain/dates'
 import type { MascotId } from '@/domain/mascot'
 import type { BadgeId } from '@/domain/progressModel'
@@ -64,7 +65,7 @@ export const t = {
     body: 'Huruf, kosakata, dan percakapan dasar, dijelaskan dalam bahasa Indonesia. Ditemani kucing yang ikut tumbuh setiap kamu belajar.',
     start: 'Mulai belajar',
     haveAccount: 'Aku sudah punya akun',
-    catAlt: 'Atum, Miko, dan Ace menyambutmu',
+    catAlt: 'Atum, Miko, Ace, dan Mochi menyambutmu',
     free: 'Gratis sepenuhnya, tanpa langganan',
     aboutLink: 'Tentang atum dan privasi',
     demo: 'Coba mode demo',
@@ -96,8 +97,9 @@ export const t = {
     adoptTitle: 'Pilih teman belajarmu',
     adoptBody: 'Dia bakal nemenin kamu dari huruf pertama sampai N5.',
     adoptGroup: 'Kucing yang bisa diadopsi',
+    adoptHint: 'Ketuk salah satu buat kenalan dulu.',
     adoptNote:
-      'Ketiganya sama-sama gampang nangis kalau kamu salah jawab. Tenang, cukup coba lagi.',
+      'Keempatnya sama-sama gampang nangis kalau kamu salah jawab. Tenang, cukup coba lagi.',
     adopt: (name: string) => `Adopsi ${name}`,
     wordMeaning: 'air',
     goal: 'N5',
@@ -627,6 +629,12 @@ export const t = {
         { jp: 'よゆう！', romaji: 'yoyū', id: 'Gampang!' },
         { jp: 'あそぼう！', romaji: 'asobō', id: 'Main yuk!' },
       ],
+      mochi: [
+        { jp: 'だっこ！', romaji: 'dakko', id: 'Gendong, dong!' },
+        { jp: 'もっとなでて！', romaji: 'motto nadete', id: 'Elus lagi!' },
+        { jp: 'いっしょにいて', romaji: 'issho ni ite', id: 'Temenin aku terus' },
+        { jp: 'にゃーん', romaji: 'nyān', id: 'Meong~' },
+      ],
     } satisfies Record<MascotId, BubbleLine[]>,
     love: { jp: 'だいすき！', romaji: 'daisuki', id: 'Sayang kamu!' } as BubbleLine,
     petHint: { jp: 'なでて！', romaji: 'nadete', id: 'Elus aku, dong!' } as BubbleLine,
@@ -701,8 +709,7 @@ export const t = {
     autoAudio: 'Putar audio otomatis',
     sfx: 'Efek suara',
     haptics: 'Getaran',
-    hapticsBody:
-      'Getar singkat saat jawaban benar atau salah, selesai belajar, dan saat mengelus kucing.',
+    hapticsBody: 'Getar singkat saat selesai belajar, lulus unit, dan saat kucingmu tumbuh.',
     hapticsUnsupported:
       'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
     furigana: 'Furigana',
@@ -822,7 +829,7 @@ export const t = {
       },
       {
         title: 'Maskot dan ilustrasi',
-        use: 'Atum, Miko, Ace, logo, dan ikon aplikasi.',
+        use: 'Atum, Miko, Ace, Mochi, logo, dan ikon aplikasi.',
         by: 'Tim atum',
         license: 'Hak cipta atum',
       },
@@ -930,8 +937,11 @@ export const t = {
       sad: 'Sedih',
       sleep: 'Tidur',
     } satisfies Record<CatMood, string>,
-    compare: 'Tiga kucing',
+    compare: 'Empat kucing',
     stage: 'Bentuk',
+    costume: 'Kostum',
+    noCostume: 'Tanpa kostum',
+    stages: 'Semua bentuk',
   },
 
   mascots: {
@@ -950,7 +960,75 @@ export const t = {
       trait: 'Lincah',
       body: 'Kucing bengal yang nggak bisa diam. Paling cepat nyamber jawaban, habis itu ngajak main.',
     },
+    mochi: {
+      name: 'Mochi',
+      trait: 'Manja',
+      body: 'Putih empuk kayak mochi dan selalu minta dielus. Tiap kamu belajar, dia nempel terus di sampingmu.',
+    },
   } satisfies Record<MascotId, { name: string; trait: string; body: string }>,
+
+  costumes: {
+    onigiri: { name: 'Onigiri', line: 'Nasi kepal isi umeboshi. Jangan digigit.' },
+    purin: { name: 'Purin', line: 'Manis, goyang-goyang, lengkap sama ceri.' },
+    'jas-hujan': { name: 'Jas hujan', line: 'Siap hujan-hujanan walau payungnya ketinggalan.' },
+    maneki: { name: 'Maneki-neko', line: 'Kucing pemanggil teman baru.' },
+    domba: { name: 'Piyama domba', line: 'Wolnya empuk, pas buat bilang selamat tidur.' },
+    gurita: { name: 'Gurita', line: 'Kakinya delapan, pas buat belajar berhitung.' },
+    celengan: { name: 'Celengan babi', line: 'Isinya koin hasil belajar.' },
+    'jam-weker': { name: 'Jam weker', line: 'Kring! Waktunya belajar.' },
+    katak: { name: 'Katak', line: 'Paling semangat kalau hari hujan.' },
+    kue: { name: 'Kue ulang tahun', line: 'Tiup lilinnya, jangan kumisnya.' },
+    bebek: { name: 'Anak bebek', line: 'Ngintil terus di belakang keluarganya.' },
+    dino: { name: 'Dinosaurus', line: 'Umurnya jutaan tahun, katanya.' },
+    daruma: { name: 'Daruma', line: 'Lambang pantang menyerah.' },
+    yukata: { name: 'Yukata', line: 'Siap ke festival musim panas.' },
+  } satisfies Record<CostumeId, { name: string; line: string }>,
+
+  wardrobe: {
+    title: 'Lemari',
+    back: 'Kembali ke Profil',
+    intro:
+      'Tiap sesi pelajaran kasih 1 keping puzzle. Lengkapi 12 keping, lalu lulus ulangan unit buat buka kostumnya.',
+    worn: (name: string) => `Dipakai: ${name}`,
+    none: 'Tanpa kostum',
+    takeOff: 'Lepas kostum',
+    shelf: (stage: number, title: string) => `Tahap ${stage} · ${title}`,
+    count: (owned: number, total: number) => `${owned} dari ${total}`,
+    secret: 'Rahasia',
+    special: 'Kostum spesial',
+    unit: (code: string) => `Unit ${code}`,
+    pieces: (count: number) => `${count}/12 keping`,
+    needsTest: 'Tinggal ulangan unit',
+    exam: 'Lulus ujian tahap',
+    wear: (name: string) => `Pakai kostum ${name}`,
+    wearing: (name: string) => `Kostum ${name}, sedang dipakai`,
+    lockedLabel: (where: string) => `Kostum rahasia, ${where}`,
+    entry: 'Lemari kostum',
+    entryBody: (count: number) =>
+      count > 0 ? `${count} kostum terkumpul` : 'Kumpulkan kostum dari tiap unit',
+  },
+
+  puzzle: {
+    title: 'Dapat 1 keping puzzle',
+    subtitle: (code: string) => `Kostum Unit ${code}`,
+    left: (sessions: number) =>
+      `${sessions} sesi lagi, lalu lulus ulangan unit buat buka kostumnya.`,
+    full: 'Puzzle lengkap! Lulus ulangan unit buat buka kostumnya.',
+    alt: (count: number) => `Puzzle kostum, ${count} dari 12 keping terpasang`,
+    reward: 'Kostum unit',
+    secret: 'Masih rahasia',
+    progress: (count: number) => `${count} dari 12 keping`,
+    owned: 'Sudah ada di lemari',
+    hint: 'Tiap sesi kasih 1 keping. Lengkapi 12 keping, lalu lulus ulangan unit.',
+    skipHint: 'Lulus tes lompat langsung dapat 12 keping.',
+  },
+
+  costumeReward: {
+    unit: 'Kostum baru!',
+    stage: 'Kostum spesial!',
+    wear: 'Pakai sekarang',
+    worn: 'Dipakai',
+  },
 
   cat: {
     stage: {

@@ -36,6 +36,7 @@ function seedProfile(server: Awaited<ReturnType<typeof fakeSupabase>>, id: strin
     provider: 'email',
     content_version: 1,
     mascot: 'miko',
+    costume: 'katak',
     onboarding: ONBOARDED,
     settings: { autoAudio: true, sfx: true, haptics: true },
     stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 2, streakLongest: 2 },
@@ -72,7 +73,12 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   await expect(page).toHaveURL(/\/belajar/)
   const pulled = await localState(page)
   expect(pulled.auth).toMatchObject({ status: 'linked', provider: 'email', uid: RINA.id })
-  expect(pulled.user).toMatchObject({ displayName: 'Rina', mascot: 'miko', email: RINA.email })
+  expect(pulled.user).toMatchObject({
+    displayName: 'Rina',
+    mascot: 'miko',
+    costume: 'katak',
+    email: RINA.email,
+  })
   expect(pulled.user.stats.xpTotal).toBe(250)
 
   await page.goto('/pengaturan')
@@ -82,6 +88,7 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
       () => (server.tables.profiles.get(RINA.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
     )
     .toBe(4)
+  expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
 })
 
 test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ page }) => {

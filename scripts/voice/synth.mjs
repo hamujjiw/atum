@@ -14,6 +14,10 @@ const STYLE = process.env.VOICEVOX_STYLE ?? 'ノーマル'
 const RATE = 24000
 const KBPS = 40
 const VERSION = 2
+// Kata satu suku kata (partikel, 二, 五): vokal paling pendek (detik) dan kenaikan nada. VOICEVOX memberi vokal
+// kurang dari 0,2 detik yang cepat memudar jadi desah, jadi vokalnya dipanjangkan dan nadanya sedikit dinaikkan.
+const ONE_MORA_VOWEL = 0.34
+const ONE_MORA_LIFT = 0.3
 const CACHE = 'node_modules/.cache/atum-voice'
 const OUT = 'src/assets/voice'
 
@@ -50,6 +54,15 @@ async function synthesize(entry) {
   query.outputSamplingRate = RATE
   query.outputStereo = false
   if (entry.slow) query.pauseLengthScale = 1.3
+  if (entry.oneMora)
+    for (const phrase of query.accent_phrases)
+      for (const mora of phrase.moras) {
+        mora.vowel_length =
+          mora.vowel === 'N'
+            ? mora.vowel_length * 1.8
+            : Math.max(mora.vowel_length * 1.8, ONE_MORA_VOWEL)
+        if (mora.pitch > 0) mora.pitch += ONE_MORA_LIFT
+      }
   const wav = await (
     await api(`/synthesis?speaker=${style.id}`, {
       method: 'POST',
@@ -110,7 +123,17 @@ let offset = 0
 let made = 0
 for (const [position, entry] of texts.entries()) {
   const hash = createHash('sha1')
-    .update(JSON.stringify([VERSION, SPEAKER, STYLE, entry.text, entry.slow]))
+    .update(
+      JSON.stringify([
+        VERSION,
+        SPEAKER,
+        STYLE,
+        entry.text,
+        entry.slow,
+        // Hanya kata satu suku kata yang punya pengaturan tambahan; klip lain tetap memakai cache lama.
+        ...(entry.oneMora ? [[ONE_MORA_VOWEL, ONE_MORA_LIFT]] : []),
+      ]),
+    )
     .digest('hex')
   const file = join(CACHE, `${hash}.mp3`)
   if (!existsSync(file)) {

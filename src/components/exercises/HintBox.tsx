@@ -36,7 +36,7 @@ export function HintBox({ ids, items, fresh }: HintBoxProps) {
               <span>{t.questions.soundsLike(item.romaji ?? '')}</span>
             )}
           </span>
-          {audioService.canPlay(item.audioText) && (
+          {item.type !== 'kana' && (
             <button
               type="button"
               className={styles.introListen}
