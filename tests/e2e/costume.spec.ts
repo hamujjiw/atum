@@ -21,6 +21,11 @@ test('sesi pelajaran memberi satu keping puzzle kostum unit', async ({ page }) =
   await expect(page.getByText('0 dari 12 keping')).toBeVisible()
   await page.goto('/pelajaran/u6-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  // Popup keping muncul, kepingnya mendarat, lalu popup menutup sendiri.
+  const pop = page.getByRole('status').filter({ hasText: 'Dapat 1 keping puzzle' })
+  await expect(pop).toBeVisible()
+  await expect(pop).toContainText('Puzzle kostum, 1 dari 12 keping terpasang')
+  await expect(pop).toBeHidden({ timeout: 8000 })
   await expect(page.getByText('Dapat 1 keping puzzle')).toBeVisible()
   await expect(page.getByText('1/12')).toBeVisible()
   await expect(

@@ -89,7 +89,7 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
   user.stats = {
     ...user.stats,
     xpTotal: xp,
-    lessonsCompleted: Math.round(xp / 55),
+    lessonsCompleted: Math.round(xp / 12),
     streakCurrent: 6,
     streakLongest: 9,
     lastGoalDate: addDays(today, -1),
@@ -103,7 +103,7 @@ function activeLearner(
   name = 'Qiyala',
   provider: Provider = 'google',
 ): AppState {
-  const user = linkedUser(now, name, provider, 1240)
+  const user = linkedUser(now, name, provider, 420)
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,
@@ -199,7 +199,7 @@ function guestAfterFirstSession(now: number): AppState {
 }
 
 function almostGrowing(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 992)
+  const user = linkedUser(now, 'Qiyala', 'google', 92)
   user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
   user.badges = { 'langkah-pertama': now - 20 * DAY }
   const lessons: Record<string, LessonProgress> = {}
@@ -225,7 +225,7 @@ function almostGrowing(now: number): AppState {
 }
 
 function readyForExam(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 2380)
+  const user = linkedUser(now, 'Qiyala', 'google', 960)
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,

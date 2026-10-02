@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
+import { placementCostumes, UNIT_COSTUMES, type CostumeId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import {
   canTakeVocab,
@@ -29,6 +30,7 @@ import { contentService, progressService } from '@/services'
 import { course, itemsById, kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings/id'
 import { Loading } from '../lesson/NotReady'
+import { SkipCelebration } from './SkipCelebration'
 import styles from './Placement.module.css'
 
 type Step =
@@ -36,6 +38,7 @@ type Step =
   | { part: 'bridge' }
   | { part: 'vocab'; unitId: string; questions: Question[]; round: number }
   | { part: 'result' }
+  | { part: 'celebrate'; costume: CostumeId }
 
 const VOCAB_MAX = 16
 
@@ -183,7 +186,23 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       knownScripts: scripts,
       knownKanaIds: uniqueKana,
     })
-    navigate(`/pelajaran/${firstLessonOf(startUnitId)}`, { replace: true })
+    const [rare] = placementCostumes(course, startUnitId)
+    if (rare) setStep({ part: 'celebrate', costume: rare })
+    else navigate(`/pelajaran/${firstLessonOf(startUnitId)}`, { replace: true })
+  }
+
+  if (step.part === 'celebrate') {
+    return (
+      <SkipCelebration
+        costume={step.costume}
+        bonus={skipped.flatMap((unit) => UNIT_COSTUMES[unit.id] ?? [])}
+        unit={startUnit}
+        onStart={async (wear) => {
+          if (wear) await progressService.setCostume(step.costume)
+          navigate(`/pelajaran/${firstLessonOf(startUnitId)}`, { replace: true })
+        }}
+      />
+    )
   }
 
   const row = (key: string, label: string, level: KanaLevel) => (

@@ -17,6 +17,7 @@ export const COSTUMES = [
   'dino',
   'daruma',
   'yukata',
+  'samurai',
 ] as const
 export type CostumeId = (typeof COSTUMES)[number]
 
@@ -45,6 +46,22 @@ export const UNIT_COSTUMES: Partial<Record<string, CostumeId>> = {
 /** Kostum spesial, terbuka setelah lulus ujian tahap. */
 export const STAGE_COSTUMES: Partial<Record<number, CostumeId>> = { 1: 'daruma', 2: 'yukata' }
 
+/** Kostum khusus untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
+export const PLACEMENT_COSTUMES: Partial<Record<number, CostumeId>> = { 1: 'samurai' }
+
+/** Kostum khusus yang didapat kalau tes awal menempatkan pengguna di `startUnit`. */
+export function placementCostumes(course: Course, startUnit: string | undefined): CostumeId[] {
+  const order = course.stages.flatMap((stage) => stage.units.map((unit) => unit.id))
+  const start = startUnit ? order.indexOf(startUnit) : -1
+  if (start < 0) return []
+  return course.stages.flatMap((stage) => {
+    const costume = PLACEMENT_COSTUMES[stage.id]
+    const skipped =
+      stage.units.length > 0 && stage.units.every((unit) => order.indexOf(unit.id) < start)
+    return costume && skipped ? [costume] : []
+  })
+}
+
 /** Urutan keping yang terbuka, supaya gambar muncul acak seperti puzzle sungguhan. */
 export const PIECE_ORDER = [5, 0, 10, 3, 6, 9, 1, 11, 4, 8, 2, 7] as const
 
@@ -66,14 +83,19 @@ export function unitPieces(unit: UnitMeta, progress: ProgressDoc): number {
 export type CostumeSlot =
   | { kind: 'unit'; costume: CostumeId; unit: UnitMeta; pieces: number; owned: boolean }
   | { kind: 'stage'; costume: CostumeId; stage: StageMeta; owned: boolean }
+  | { kind: 'placement'; costume: CostumeId; stage: StageMeta; owned: true }
 
 export interface CostumeShelf {
   stage: StageMeta
   slots: CostumeSlot[]
 }
 
-/** Isi lemari per tahap: kostum tiap unit lalu kostum spesial tahapnya. */
+/**
+ * Isi lemari per tahap: kostum tes awal, kostum tiap unit, lalu kostum spesial tahapnya. Kostum tes awal
+ * hanya tampil kalau dimiliki, karena tes awal tidak bisa diulang.
+ */
 export function costumeShelves(course: Course, progress: ProgressDoc): CostumeShelf[] {
+  const fromPlacement = placementCostumes(course, progress.placement?.result)
   return course.stages
     .filter((stage) => stage.available)
     .map((stage) => {
@@ -97,6 +119,9 @@ export function costumeShelves(course: Course, progress: ProgressDoc): CostumeSh
           stage,
           owned: passed(progress, stage.exam.id),
         })
+      const rare = PLACEMENT_COSTUMES[stage.id]
+      if (rare && fromPlacement.includes(rare))
+        slots.unshift({ kind: 'placement', costume: rare, stage, owned: true })
       return { stage, slots }
     })
     .filter((shelf) => shelf.slots.length > 0)

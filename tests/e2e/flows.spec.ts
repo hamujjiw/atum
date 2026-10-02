@@ -117,7 +117,17 @@ test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 6', async (
   await expect(page.getByText(/Hiragana: lulus 4 dari 4 tingkat/)).toBeVisible()
   await expect(page.getByRole('heading', { name: /Unit 6/ })).toBeVisible()
   await button(page, 'Mulai').click()
+  // Lolos sampai Unit 6: perayaan dengan kostum langka Samurai dan kostum Tahap 1.
+  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 6!' })).toBeVisible()
+  await expect(page.getByText('+5 kostum Tahap 1 juga masuk lemari')).toBeVisible()
+  await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/pelajaran\/u6-l1/)
+  const saved = await page.evaluate(
+    () =>
+      (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
+        ?.costume,
+  )
+  expect(saved).toBe('samurai')
 })
 
 test('tes penempatan: naik per unit dan berhenti di unit yang belum dikuasai', async ({ page }) => {
@@ -137,6 +147,31 @@ test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async
   for (let i = 0; i < 4; i += 1) await button(page, 'Aku belum tahu').click()
   await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
   await expect(page.getByText(/Hiragana: lulus 0 dari 4 tingkat/)).toBeVisible()
+})
+
+test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) => {
+  await applyPreset(page, /^Mulai kanji/)
+  // Dua sesi pertama Unit 6 Pelajaran 1 sudah selesai, jadi sesi ini menuntaskan jarinya.
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.progress.lessons['u6-l1'] = {
+      completedAt: null,
+      bestAccuracy: 1,
+      timesCompleted: 0,
+      sessionsDone: 2,
+      xpEarned: 25,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/pelajaran/u6-l1')
+  await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Pertumbuhan kucing remaja' })).toBeVisible()
+  await expect(page.getByText(/^\+3\d XP$/)).toBeVisible()
+  await expect(page.getByText(/XP lagi menuju kucing muda/)).toBeVisible()
+  await button(page, 'Lanjut').click()
+  await expect(page).toHaveURL(/\/belajar/)
 })
 
 test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {

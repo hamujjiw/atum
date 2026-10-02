@@ -3,6 +3,8 @@ export interface LessonProgress {
   bestAccuracy: number
   timesCompleted: number
   sessionsDone: number
+  /** XP dari sesi-sesi putaran yang sedang berjalan, untuk layar jari paw selesai. */
+  xpEarned?: number
 }
 
 export interface UnitProgress {

@@ -1,0 +1,135 @@
+.body {
+  justify-content: center;
+}
+
+.paw {
+  width: 112px;
+  height: 108px;
+  margin-top: var(--space-2);
+  overflow: visible;
+}
+
+.toeOn {
+  fill: var(--color-done);
+}
+
+.toeOff {
+  fill: var(--color-locked);
+}
+
+/* Jari yang baru selesai menyala emas dengan pantulan kecil. */
+.toeNew {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: toe 520ms var(--ease-spring) 200ms both;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.ringWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.ring {
+  display: block;
+}
+
+.track {
+  fill: none;
+  stroke: var(--color-done-soft);
+}
+
+.arc {
+  fill: none;
+  stroke: var(--color-done);
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.cat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gain {
+  position: absolute;
+  right: -6px;
+  bottom: 14px;
+  padding: 4px 10px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-heavy);
+}
+
+.numbers {
+  color: var(--color-done-text);
+  font-weight: var(--font-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+@keyframes toe {
+  0% {
+    fill: var(--color-locked);
+    transform: scale(1);
+  }
+
+  45% {
+    fill: var(--color-done);
+    transform: scale(1.35);
+  }
+
+  100% {
+    fill: var(--color-done);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toeNew {
+    animation: none;
+  }
+
+  .arc {
+    transition: none;
+  }
+}

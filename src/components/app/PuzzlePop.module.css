@@ -1,0 +1,285 @@
+.pop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--color-backdrop);
+  cursor: pointer;
+  animation: fade-in var(--duration-slow) ease-out both;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border: 2px solid var(--color-done-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 6px 0 var(--color-done-edge);
+  pointer-events: none;
+  animation: card-in 320ms var(--ease-spring) both;
+}
+
+.pop[data-leaving] .scrim {
+  animation: fade-out 260ms ease-in forwards;
+}
+
+.pop[data-leaving] .card {
+  animation: card-out 260ms ease-in forwards;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-top: calc(-1 * var(--space-8));
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  box-shadow: 0 3px 0 var(--color-done-edge);
+}
+
+.title {
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-heavy);
+}
+
+.subtitle {
+  margin-top: -6px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+/* Ukuran tetap sama dengan viewBox keping (288 x 216), supaya clip-path keping cocok dengan gambar. */
+.board {
+  position: relative;
+  width: 288px;
+  height: 216px;
+  margin-top: var(--space-1);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.missing,
+.slot {
+  fill: var(--color-locked);
+  stroke: var(--color-locked-dark);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+
+.slot {
+  fill: var(--color-locked-dark);
+  animation: slot-wait 900ms ease-in-out 200ms infinite alternate;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--color-on-color);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+}
+
+.land {
+  fill: none;
+  stroke: var(--color-done);
+  stroke-linejoin: round;
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: land 420ms var(--ease-spring) both;
+}
+
+/* Keping baru: terbang dari bawah, berputar sedikit, lalu masuk tepat ke tempatnya. */
+.flight {
+  position: absolute;
+  inset: 0;
+  animation: fly 900ms cubic-bezier(0.25, 0.9, 0.3, 1.12) 300ms both;
+}
+
+.piece {
+  position: absolute;
+  inset: 0;
+}
+
+.pieceEdge {
+  fill: none;
+  stroke: var(--color-done);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.sparks {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.sparks span {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-done);
+  transform: rotate(var(--angle)) translateY(0);
+  animation: spark 650ms var(--ease-out) both;
+}
+
+.sparks span:nth-child(even) {
+  width: 6px;
+  height: 6px;
+  background: var(--color-done-light);
+}
+
+.complete .frame {
+  box-shadow: 0 0 0 4px var(--color-done);
+  animation: complete 900ms ease-in-out 200ms 2 alternate;
+}
+
+.count {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.countPop {
+  animation: count-pop 360ms var(--ease-spring) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+}
+
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) rotate(-24deg) scale(1.2);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slot-wait {
+  to {
+    fill-opacity: 0.55;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-46px) scale(0.4);
+  }
+}
+
+@keyframes count-pop {
+  from {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes complete {
+  to {
+    box-shadow: 0 0 0 7px var(--color-done-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .card,
+  .pop[data-leaving] .scrim,
+  .pop[data-leaving] .card,
+  .slot,
+  .land,
+  .flight,
+  .countPop,
+  .complete .frame {
+    animation: none;
+  }
+
+  .sparks {
+    display: none;
+  }
+}

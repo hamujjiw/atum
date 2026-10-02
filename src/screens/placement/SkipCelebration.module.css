@@ -1,0 +1,463 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  height: 310px;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  animation: shake 380ms ease-out 760ms both;
+}
+
+/* Sinar emas berputar pelan di belakang kucing. */
+.rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--color-done) 42%, transparent) 0deg 9deg,
+    transparent 9deg 22.5deg
+  );
+  mask-image: radial-gradient(circle, var(--color-text) 22%, transparent 62%);
+  animation:
+    fade-in 600ms ease-out 400ms both,
+    spin 30s linear infinite;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  margin: -150px 0 0 -140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-done-light) 75%, transparent) 0,
+    transparent 68%
+  );
+  animation:
+    glow-in 700ms var(--ease-out) 650ms both,
+    pulse 2.4s ease-in-out 1.4s infinite alternate;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.drop {
+  position: relative;
+  display: block;
+  animation: drop 720ms cubic-bezier(0.3, 0.7, 0.4, 1) 150ms both;
+  transform-origin: 50% 100%;
+}
+
+.shadow {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 120px;
+  height: 18px;
+  margin-left: -60px;
+  border-radius: 50%;
+  background: var(--color-backdrop);
+  animation: shadow-in 720ms ease-out 150ms both;
+}
+
+.dust {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+}
+
+.dust span {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-on-color) 75%, transparent);
+  opacity: 0;
+  animation: puff 600ms ease-out 760ms forwards;
+}
+
+.dust span:nth-child(1) {
+  --dx: -78px;
+}
+
+.dust span:nth-child(2) {
+  --dx: 78px;
+}
+
+.dust span:nth-child(3) {
+  --dx: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  top: -16px;
+  left: calc(2% + var(--i) * 4%);
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-done);
+  opacity: 0;
+  animation: fall 2.8s linear calc(900ms + var(--i) * 70ms) infinite;
+}
+
+.confetti span:nth-child(4n + 1) {
+  background: var(--color-on-color);
+  animation-duration: 3.3s;
+}
+
+.confetti span:nth-child(4n + 2) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-streak);
+  animation-duration: 2.5s;
+}
+
+.confetti span:nth-child(4n + 3) {
+  background: var(--color-success);
+  animation-duration: 3s;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+.chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-primary-ink);
+  font-size: var(--text-display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-text-2);
+}
+
+.rare {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-3) var(--space-4);
+  overflow: hidden;
+  border: 2px solid var(--color-done-border);
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  box-shadow: 0 4px 0 var(--color-done-edge);
+}
+
+/* Kilau yang menyapu kartu kostum langka sekali. */
+.rare::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-on-color) 55%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: sweep 900ms ease-in-out 1700ms both;
+  content: '';
+}
+
+.rareLabel {
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.rareName {
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-heavy);
+}
+
+.rareNote {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.bonusText {
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+}
+
+.minis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini {
+  display: flex;
+  padding: 1px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  animation: pop 360ms var(--ease-spring) var(--delay, 0ms) both;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.step {
+  animation: rise 360ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-260px);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  62% {
+    transform: translateY(0) scale(1.08, 0.88);
+  }
+
+  78% {
+    transform: translateY(-22px) scale(0.97, 1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shadow-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  62% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes puff {
+  0% {
+    opacity: 0.9;
+    transform: translateX(0) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(var(--dx)) translateY(-14px) scale(1.3);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25% {
+    transform: translateY(4px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+
+  75% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(330px) rotate(540deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .rays,
+  .glow,
+  .drop,
+  .shadow,
+  .mini,
+  .step,
+  .rare::after {
+    animation: none;
+  }
+
+  .dust,
+  .confetti {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .screen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .hero {
+    grid-row: 1 / 3;
+    align-items: center;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .stage {
+    transform: scale(1.5);
+  }
+
+  .rays {
+    width: 900px;
+    height: 900px;
+    margin: -450px 0 0 -450px;
+  }
+
+  .body {
+    justify-content: center;
+    padding: var(--space-8);
+  }
+
+  .foot {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-8);
+    border-top: 2px solid var(--color-border);
+  }
+
+  .foot > button {
+    width: auto;
+    min-width: 200px;
+  }
+}

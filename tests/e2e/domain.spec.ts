@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { ownedCostumes, unitPieces } from '../../src/domain/costume.ts'
+import { catGrowth } from '../../src/domain/catGrowth.ts'
+import { ownedCostumes, placementCostumes, unitPieces } from '../../src/domain/costume.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
 
@@ -71,4 +72,27 @@ test('kostum: keping dari sesi, kostum terbuka saat unit lulus', () => {
   expect(ownedCostumes(course, progress)).toEqual(['onigiri'])
   progress.units['tahap-1-ujian'] = { status: 'completed', testScore: 0.9 }
   expect(ownedCostumes(course, progress)).toEqual(['onigiri', 'daruma'])
+
+  // Samurai hanya untuk yang tes awalnya melewati seluruh Tahap 1.
+  const later = { ...unit, id: 'u6', stage: 2, code: '6' }
+  const twoStages = {
+    ...course,
+    stages: [...course.stages, { id: 2, title: '', available: true, units: [later] }],
+  }
+  expect(placementCostumes(twoStages, 'u1')).toEqual([])
+  expect(placementCostumes(twoStages, 'u6')).toEqual(['samurai'])
+  expect(placementCostumes(twoStages, undefined)).toEqual([])
+  expect(ownedCostumes(twoStages, progress)).not.toContain('samurai')
+  progress.placement = { result: 'u6', takenAt: 1 }
+  expect(ownedCostumes(twoStages, progress)).toEqual(['samurai', 'onigiri', 'daruma'])
+})
+
+test('kucing tumbuh: bayi 0, anak 100, remaja 500, muda 1.500, dewasa 4.000', () => {
+  expect(catGrowth(0).stage).toBe('bayi')
+  expect(catGrowth(99).stage).toBe('bayi')
+  expect(catGrowth(100).stage).toBe('anak')
+  expect(catGrowth(500).stage).toBe('remaja')
+  expect(catGrowth(1500).stage).toBe('muda')
+  expect(catGrowth(4000)).toMatchObject({ stage: 'dewasa', next: null, progressToNext: 1 })
+  expect(catGrowth(300)).toMatchObject({ next: 'remaja', xpToNext: 200, progressToNext: 0.5 })
 })

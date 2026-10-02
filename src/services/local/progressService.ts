@@ -206,6 +206,10 @@ export const progressService: ProgressService = {
       now,
     )
 
+    // Data lama belum punya xpEarned, jadi sesi sebelumnya dihitung dengan XP dasar.
+    const roundXp =
+      (wasComplete ? 0 : (previous.xpEarned ?? previous.sessionsDone * XP.lesson)) +
+      outcome.xpGained
     const askToSignIn = state.auth.status === 'guest' && !state.progress.guestLessonUsed
     const unitStatus = state.progress.units[result.unitId]?.status
     store.replace({
@@ -225,6 +229,7 @@ export const progressService: ProgressService = {
             bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
             timesCompleted: previous.timesCompleted + (finishedRound ? 1 : 0),
             sessionsDone,
+            xpEarned: roundXp,
           },
         },
       },
@@ -235,6 +240,7 @@ export const progressService: ProgressService = {
       sessionsDone,
       sessionsTotal: result.sessionsTotal,
       lessonCompleted,
+      lessonXp: roundXp,
       askToSignIn,
     }
   },

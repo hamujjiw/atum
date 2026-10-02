@@ -1,4 +1,5 @@
 import type { CostumeId } from '@/domain/costume'
+import { PAW_PAD, PAW_TOES } from './pawShape'
 
 /*
  * Kostum penuh digambar di atas rig kucing: tudung di dalam kepala (ikut bergerak), baju di dalam badan
@@ -82,6 +83,20 @@ function hood(ink: string, w: number, fill: string, parts: HoodParts = {}) {
     (parts.front ?? '')
   )
 }
+
+/** Lambang paw atum selebar `size`, berpusat di (cx, cy). */
+function pawMon(cx: number, cy: number, size: number, fill: string) {
+  const s = size / 44
+  const toes = PAW_TOES.map(
+    (toe) =>
+      `<ellipse cx="${toe.cx}" cy="${toe.cy}" rx="${toe.rx}" ry="${toe.ry}" transform="rotate(${toe.rotate} ${toe.cx} ${toe.cy})"/>`,
+  ).join('')
+  return `<g transform="translate(${n(cx - 32 * s)} ${n(cy - 34 * s)}) scale(${n(s)})" fill="${fill}"><path d="${PAW_PAD}"/>${toes}</g>`
+}
+
+/** Baris titik di sepanjang garis lengkung, seperti tali pengikat. */
+const stitches = (d: string, color: string, w: number) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${n(w * 0.75)}" stroke-linecap="round" stroke-dasharray="0 ${n(w * 1.9)}"/>`
 
 const dots = (spots: [number, number, number][], fill: string) =>
   spots.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('')
@@ -624,6 +639,75 @@ function yukata(): Art {
   }
 }
 
+function samurai(): Art {
+  const lacquer = '#2A2D45'
+  const crimson = '#D0343C'
+  const deep = '#8E1F2A'
+  const gold = '#F2C14E'
+  const outer =
+    'M32 112 C32 62 70 32 120 32 C170 32 208 62 208 112 C210 132 212 148 210 162 ' +
+    'C206 180 168 188 120 188 C72 188 34 180 30 162 C28 148 30 132 32 112 Z'
+  const bowl =
+    'M14 118 C14 70 60 26 120 26 C180 26 226 70 226 118 C190 100 160 90 120 90 C80 90 50 100 14 118 Z'
+  const lame = (y: number) => `M10 ${y + 12} Q120 ${y - 22} 230 ${y + 12}`
+  const ribs = [40, 62, 88, 152, 178, 200]
+  // Fukigaeshi: sayap di kiri dan kanan helm yang melipat ke luar.
+  const flap = (ink: string, w: number, mirror: boolean) => {
+    const d =
+      'M63 100 C57 88 43 84 32 88 C25 92 25 104 28 113 C32 123 42 128 52 125 C58 121 62 114 63 108 Z'
+    const g = mirror ? ' transform="matrix(-1 0 0 1 240 0)"' : ''
+    return (
+      `<g${g}><path d="${d}" fill="${crimson}" ${line(ink, w * 0.85)}/>` +
+      `<path d="${d}" fill="none" stroke="${gold}" stroke-width="${n(w * 0.7)}" transform="translate(45 106) scale(.74) translate(-45 -106)"/>` +
+      `${pawMon(44.5, 106.5, 12, gold)}</g>`
+    )
+  }
+  return {
+    sleeve: crimson,
+    hood: (ink, w) =>
+      hood(ink, w, crimson, {
+        outer,
+        inside:
+          [118, 136, 154, 172]
+            .map(
+              (y) =>
+                `<path d="${lame(y)}" fill="none" stroke="${deep}" stroke-width="${n(w * 0.55)}"/>` +
+                stitches(lame(y + 9), gold, w),
+            )
+            .join('') +
+          `<path d="${bowl}" fill="${lacquer}" ${line(ink, w * 0.7)}/>` +
+          ribs
+            .map(
+              (x) =>
+                `<path d="M120 34 Q${x} 40 ${x} ${x < 120 ? 108 - (x - 40) * 0.2 : 108 - (200 - x) * 0.2}" fill="none" stroke="#5A5F86" stroke-width="${n(w * 0.45)}"/>`,
+            )
+            .join('') +
+          shine('M58 78 Q68 56 92 44', w) +
+          `<path d="M33 164 C42 177 78 183 120 183 C162 183 198 177 207 164" fill="none" stroke="${gold}" stroke-width="${n(w * 0.7)}"/>` +
+          `<circle cx="120" cy="36" r="4.5" fill="${gold}" ${line(ink, w * 0.5)}/>`,
+        front:
+          flap(ink, w, false) +
+          flap(ink, w, true) +
+          `<path d="M48 104 C70 80 170 80 192 104 C170 92 70 92 48 104 Z" fill="${lacquer}" ${line(ink, w * 0.8)}/>` +
+          `<path d="M56 100 C78 90 162 90 184 100" fill="none" stroke="${gold}" stroke-width="${n(w * 0.5)}" stroke-linecap="round"/>` +
+          // Maedate: bulan sabit emas dengan lambang paw di tengahnya.
+          `<path d="M44 24 C68 94 172 94 196 24 C166 68 74 68 44 24 Z" fill="${gold}" ${line(ink, w * 0.8)}/>` +
+          `<path d="M58 40 C78 68 100 74 112 75" fill="none" stroke="#FFF3C4" stroke-width="${n(w * 0.6)}" stroke-linecap="round"/>` +
+          `<circle cx="120" cy="72" r="12" fill="${lacquer}" ${line(ink, w * 0.7)}/>` +
+          `<circle cx="120" cy="72" r="9.2" fill="none" stroke="${gold}" stroke-width="${n(w * 0.45)}"/>` +
+          pawMon(120, 72.5, 12, gold),
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${lacquer}"/>` +
+      `<path d="M20 204 Q120 212 220 204 V240 H20 Z" fill="${crimson}"/>` +
+      `<path d="M97 209 V240 M120 211 V240 M143 209 V240" stroke="${deep}" stroke-width="${n(w * 0.45)}"/>` +
+      stitches('M20 215 Q120 223 220 215', gold, w) +
+      `<path d="M20 204 Q120 212 220 204" fill="none" stroke="${gold}" stroke-width="${n(w * 0.8)}"/>` +
+      `<path d="M78 188 Q120 196 162 188" fill="none" stroke="#5A5F86" stroke-width="${n(w * 0.45)}"/>` +
+      pawMon(120, 197, 12, gold),
+  }
+}
+
 const ART: Record<CostumeId, () => Art> = {
   onigiri,
   purin,
@@ -639,6 +723,7 @@ const ART: Record<CostumeId, () => Art> = {
   dino,
   daruma,
   yukata,
+  samurai,
 }
 
 const cache = new Map<CostumeId, Art>()

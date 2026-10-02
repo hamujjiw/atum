@@ -6,10 +6,10 @@ export type CatMood = (typeof CAT_MOODS)[number]
 
 export const STAGE_MIN_XP: Record<CatStage, number> = {
   bayi: 0,
-  anak: 1000,
-  remaja: 5500,
-  muda: 12000,
-  dewasa: 30000,
+  anak: 100,
+  remaja: 500,
+  muda: 1500,
+  dewasa: 4000,
 }
 
 const STAGE_AGE_MONTHS: Record<CatStage, number> = {
@@ -20,7 +20,7 @@ const STAGE_AGE_MONTHS: Record<CatStage, number> = {
   dewasa: 36,
 }
 
-const XP_PER_MONTH_AFTER_ADULT = 1500
+const XP_PER_MONTH_AFTER_ADULT = 250
 
 export function stageForXp(xp: number): CatStage {
   let stage: CatStage = 'bayi'

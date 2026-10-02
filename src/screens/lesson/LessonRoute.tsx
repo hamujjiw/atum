@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { PuzzleCard } from '@/components/app/CostumePuzzle'
+import { PuzzlePop } from '@/components/app/PuzzlePop'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { UNIT_COSTUMES, unitPieces } from '@/domain/costume'
-import { findLesson } from '@/domain/courseView'
+import { findLesson, isLessonDone } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { varyLesson } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
@@ -15,11 +16,12 @@ import type { LessonOutcome } from '@/services/types'
 import { t } from '@/strings/id'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { CatGrew } from './CatGrew'
+import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 
-type Phase = 'play' | 'summary' | 'grew' | 'login'
+type Phase = 'play' | 'summary' | 'grew' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
@@ -86,6 +88,7 @@ export function LessonRoute() {
   const afterSummary = () => {
     if (!outcome) return
     if (outcome.cat.before !== outcome.cat.after) setPhase('grew')
+    else if (outcome.lessonCompleted) setPhase('finger')
     else if (outcome.askToSignIn) setPhase('login')
     else navigate('/belajar')
   }
@@ -105,6 +108,20 @@ export function LessonRoute() {
 
   if (!outcome || !result) return <Loading />
 
+  if (phase === 'finger') {
+    return (
+      <FingerDone
+        unitCode={found.unit.code}
+        lessonTitle={found.lesson.title}
+        finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
+        done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
+        xpTotal={outcome.xpTotal}
+        xpGained={outcome.lessonXp}
+        onContinue={() => (outcome.askToSignIn ? setPhase('login') : navigate('/belajar'))}
+      />
+    )
+  }
+
   if (phase === 'grew') {
     return (
       <CatGrew
@@ -117,15 +134,8 @@ export function LessonRoute() {
 
   const costume = UNIT_COSTUMES[unitId]
   const newPiece = outcome.sessionsDone < outcome.sessionsTotal || outcome.lessonCompleted
-  const puzzle =
-    costume && newPiece && !start.unitPassed ? (
-      <PuzzleCard
-        costume={costume}
-        pieces={unitPieces(found.unit, progress)}
-        unitCode={found.unit.code}
-        wait={1100}
-      />
-    ) : undefined
+  const earned = costume && newPiece && !start.unitPassed ? costume : null
+  const pieces = unitPieces(found.unit, progress)
 
   return (
     <>
@@ -155,9 +165,14 @@ export function LessonRoute() {
             {result.accuracy < SLOW_ACCURACY && ` ${t.summary.slowNext}`}
           </span>
         }
-        extra={puzzle}
+        extra={
+          earned && (
+            <PuzzleCard costume={earned} pieces={pieces} unitCode={found.unit.code} wait={1100} />
+          )
+        }
         actions={<SummaryButton onClick={afterSummary} />}
       />
+      {earned && <PuzzlePop costume={earned} pieces={pieces} unitCode={found.unit.code} />}
       <LoginPrompt
         open={phase === 'login'}
         onLater={() => navigate('/belajar')}

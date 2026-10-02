@@ -118,6 +118,8 @@ export interface LessonOutcome extends Outcome {
   sessionsDone: number
   sessionsTotal: number
   lessonCompleted: boolean
+  /** XP dari semua sesi pelajaran ini di putaran yang sedang berjalan, termasuk sesi ini. */
+  lessonXp: number
   askToSignIn: boolean
 }
 

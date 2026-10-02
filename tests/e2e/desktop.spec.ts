@@ -25,6 +25,9 @@ test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ pa
   expect(second?.y).toBe(first?.y)
   await page.getByRole('radio', { name: /Atum/ }).click()
   await button(page, 'Adopsi Atum').click()
+  // Tunggu onboarding tampil, supaya yang diukur bukan kartu adopsi yang sedang hilang.
+  await expect(page).toHaveURL(/\/onboarding/)
+  await expect(page.getByRole('radio', { name: /Atum/ })).toHaveCount(0)
 
   const reasons = page.getByRole('radio')
   const [budaya, kerja] = [await reasons.nth(0).boundingBox(), await reasons.nth(1).boundingBox()]

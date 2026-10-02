@@ -194,10 +194,21 @@ export const t = {
       `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
     skipped: (code: string) =>
       code === '1'
-        ? 'Unit 1 ditandai selesai di peta.'
-        : `Unit 1 sampai ${code} ditandai selesai di peta.`,
+        ? 'Unit 1 ditandai selesai di peta, kostumnya langsung masuk lemari.'
+        : `Unit 1 sampai ${code} ditandai selesai di peta, kostumnya langsung masuk lemari.`,
     fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
+  },
+
+  skipCelebration: {
+    chip: 'Lolos tes awal',
+    title: (code: string) => `Langsung ke Unit ${code}!`,
+    body: 'Dasar-dasarnya udah kamu kuasai. Ini hadiah khusus buat kamu.',
+    rare: 'Kostum langka',
+    rareNote: 'Cuma bisa didapat dari tes awal',
+    bonus: (count: number) => `+${count} kostum Tahap 1 juga masuk lemari`,
+    wear: (name: string) => `Pakai ${name} dan mulai`,
+    start: 'Mulai tanpa kostum',
   },
 
   lesson: {
@@ -348,6 +359,13 @@ export const t = {
     examLabel: 'Ujian tahap lulus',
     examTitle: (stage: number) => `Tahap ${stage} selesai!`,
     units: 'Unit',
+  },
+
+  fingerDone: {
+    chip: (code: string) => `Unit ${code} · jari paw selesai`,
+    title: (finger: number) => `Jari ke-${finger} selesai!`,
+    ring: (stage: string) => `Pertumbuhan ${stage.toLowerCase()}`,
+    of: (xp: string, target: string) => `${xp} / ${target} XP`,
   },
 
   catGrew: {
@@ -643,7 +661,7 @@ export const t = {
   badges: {
     'langkah-pertama': { name: 'Langkah Pertama', requirement: 'Selesaikan pelajaran pertama' },
     'unit-pertama': { name: 'Unit Pertama', requirement: 'Lulus ulangan unit pertama' },
-    'anak-kucing': { name: 'Anak Kucing', requirement: 'Kumpulkan 1.000 XP' },
+    'anak-kucing': { name: 'Anak Kucing', requirement: 'Kumpulkan 100 XP' },
     'streak-7': { name: 'Seminggu Penuh', requirement: 'Streak 7 hari' },
     'penakluk-kana': { name: 'Penakluk Kana', requirement: 'Pelajari semua hiragana dan katakana' },
     'siap-ke-jepang': { name: 'Siap ke Jepang', requirement: 'Lulus Ujian Tahap 1' },
@@ -743,14 +761,14 @@ export const t = {
         name: 'Tamu setelah sesi pertama',
         detail: 'Sesi pertama Unit 1 selesai, belum login',
       },
-      aktif: { name: 'Pelajar aktif', detail: 'Unit 3, streak 6 hari, 1.240 XP, 12 ulangan' },
+      aktif: { name: 'Pelajar aktif', detail: 'Unit 3, streak 6 hari, 420 XP, 12 ulangan' },
       ulanganKosong: {
         name: 'Ulangan kosong',
         detail: 'Seperti pelajar aktif, antrean ulangan kosong',
       },
       hampirTumbuh: {
         name: 'Kucing hampir tumbuh',
-        detail: '992 XP, selesaikan satu sesi untuk melihat kucing tumbuh',
+        detail: '92 XP, selesaikan satu sesi untuk melihat kucing tumbuh',
       },
       siapUjian: {
         name: 'Siap ujian tahap',
@@ -982,6 +1000,7 @@ export const t = {
     dino: { name: 'Dinosaurus', line: 'Umurnya jutaan tahun, katanya.' },
     daruma: { name: 'Daruma', line: 'Lambang pantang menyerah.' },
     yukata: { name: 'Yukata', line: 'Siap ke festival musim panas.' },
+    samurai: { name: 'Samurai', line: 'Zirah buat yang langsung lolos ke Unit 6.' },
   } satisfies Record<CostumeId, { name: string; line: string }>,
 
   wardrobe: {
@@ -996,6 +1015,7 @@ export const t = {
     count: (owned: number, total: number) => `${owned} dari ${total}`,
     secret: 'Rahasia',
     special: 'Kostum spesial',
+    placement: 'Lolos tes awal',
     unit: (code: string) => `Unit ${code}`,
     pieces: (count: number) => `${count}/12 keping`,
     needsTest: 'Tinggal ulangan unit',
@@ -1010,6 +1030,7 @@ export const t = {
 
   puzzle: {
     title: 'Dapat 1 keping puzzle',
+    complete: 'Puzzle lengkap!',
     subtitle: (code: string) => `Kostum Unit ${code}`,
     left: (sessions: number) =>
       `${sessions} sesi lagi, lalu lulus ulangan unit buat buka kostumnya.`,

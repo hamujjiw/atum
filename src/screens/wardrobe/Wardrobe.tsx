@@ -12,7 +12,8 @@ import { t } from '@/strings/id'
 import styles from './Wardrobe.module.css'
 
 function where(slot: CostumeSlot) {
-  return slot.kind === 'unit' ? t.wardrobe.unit(slot.unit.code) : t.wardrobe.special
+  if (slot.kind === 'unit') return t.wardrobe.unit(slot.unit.code)
+  return slot.kind === 'placement' ? t.wardrobe.placement : t.wardrobe.special
 }
 
 function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
@@ -22,7 +23,11 @@ function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
     return (
       <button
         type="button"
-        className={cx(styles.tile, worn && styles.worn)}
+        className={cx(
+          styles.tile,
+          worn && styles.worn,
+          !worn && slot.kind === 'placement' && styles.rare,
+        )}
         aria-pressed={worn}
         aria-label={worn ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
         onClick={() => void progressService.setCostume(worn ? null : slot.costume)}
