@@ -57,8 +57,11 @@
   margin-left: auto;
 }
 
+/* Dasar `auto`, bukan `flex: 1`: Safari menghitung dasar 0% sebagai 0 di kolom yang tingginya mengikuti
+   isi, sehingga lembar mengecil dan isinya tersembunyi. */
 .body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   padding: var(--space-3) var(--space-6) var(--space-6);
   overflow-y: auto;
   overscroll-behavior: contain;
