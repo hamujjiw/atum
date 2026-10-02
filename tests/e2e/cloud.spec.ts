@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { fakeSupabase } from './fakeSupabase.ts'
+import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
 test.use({ baseURL: 'http://localhost:5198' })
@@ -103,11 +103,45 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   await button(page, 'Lanjut dengan Google').click()
   // Tamu ini belum selesai onboarding, jadi penjaga rute mengarahkan ke sana dulu.
   await expect(page).toHaveURL(/\/onboarding/)
+  // Langsung ke Google dengan alamat kembali milik atum, bukan alamat Supabase.
+  const [asked] = server.google
+  expect(asked?.pathname).toBe('/o/oauth2/v2/auth')
+  expect(Object.fromEntries(asked?.searchParams ?? [])).toMatchObject({
+    client_id: FAKE_GOOGLE_CLIENT,
+    redirect_uri: 'http://localhost:5198/masuk/lanjut',
+    response_type: 'id_token',
+    scope: 'openid email profile',
+  })
+  expect(asked?.searchParams.get('nonce')).toMatch(/^[0-9a-f]{64}$/)
+  expect(page.url()).not.toContain('id_token')
   const linked = await localState(page)
   expect(linked.auth).toMatchObject({ status: 'linked', provider: 'google', uid: BAYU.id })
   expect(linked.user).toMatchObject({ displayName: 'Bayu', mascot: 'ace' })
   await expect.poll(() => server.tables.profiles.get(BAYU.id)?.mascot).toBe('ace')
   expect(server.tables.srs.has(BAYU.id)).toBe(true)
+})
+
+test('akun: batal di Google atau hasil yang bukan milik sesi ini tidak masuk', async ({ page }) => {
+  await fakeSupabase(page, [BAYU])
+  // Didaftarkan sesudah fakeSupabase, jadi menggantikan halaman Google tiruan di sana.
+  let reply = (state: string) => `error=access_denied&state=${state}`
+  await page.route('https://accounts.google.com/**', (route) => {
+    const url = new URL(route.request().url())
+    const back = new URL(url.searchParams.get('redirect_uri') ?? '')
+    back.hash = reply(url.searchParams.get('state') ?? '')
+    return route.fulfill({ status: 302, headers: { location: back.toString() } })
+  })
+  await start(page)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+  await expect(page.getByRole('alert')).toHaveText(/dibatalkan/)
+  expect(page.url()).not.toContain('#')
+
+  reply = () => 'id_token=palsu&state=bukan-punyaku'
+  await button(page, 'Coba lagi').click()
+  await button(page, 'Lanjut dengan Google').click()
+  await expect(page.getByRole('alert')).toHaveText(/Ada yang tidak beres/)
+  expect((await localState(page))?.auth?.status).not.toBe('linked')
 })
 
 test('akun: akun baru tanpa progres mulai dari kenalan dan langsung tersimpan', async ({

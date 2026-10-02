@@ -33,6 +33,7 @@ export default defineConfig({
       env: {
         VITE_SUPABASE_URL: 'https://atum-uji.supabase.test',
         VITE_SUPABASE_PUBLISHABLE_KEY: 'kunci-uji',
+        VITE_GOOGLE_CLIENT_ID: 'klien-uji.apps.googleusercontent.com',
       },
       reuseExistingServer: !process.env.CI,
     },

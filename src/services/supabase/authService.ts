@@ -1,7 +1,9 @@
 import { authService as deviceAuth } from '../local/authService'
 import { initialState, store } from '../local/store'
+import type { Session } from '@supabase/supabase-js'
 import type { AuthError, AuthResult, AuthService } from '../types'
 import type { SupabaseClient } from './client'
+import { googleClientId, redirectToGoogle, takeGoogleReturn, type GoogleReturn } from './google'
 import { createSync } from './sync'
 
 const OK: AuthResult = { status: 'ok' }
@@ -28,15 +30,42 @@ function failure(error: { code?: string; name?: string } | null | undefined): Au
   return { status: 'error', error: 'unknown' }
 }
 
-/** Alamat kembali setelah Google atau tautan email; hanya jalur di dalam aplikasi yang diterima. */
+/** Hanya jalur di dalam aplikasi yang diterima sebagai tujuan kembali. */
+const safeReturn = (returnTo: string) =>
+  returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/belajar'
+
+/** Alamat kembali setelah Google atau tautan email. */
 function callbackUrl(returnTo: string) {
-  const target = returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/belajar'
-  return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(target)}`
+  return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(safeReturn(returnTo))}`
 }
 
 /** Akun dan progres tersimpan di Supabase; progres tetap dipakai dari perangkat dan dikirim di belakang. */
 export function createCloudAuth(supabase: SupabaseClient): AuthService {
   const sync = createSync(supabase)
+  // Dibaca saat layanan dibuat, sebelum router membaca alamat halaman.
+  const googleReturn = googleClientId ? takeGoogleReturn() : null
+  // StrictMode memanggil completeSignIn dua kali; token Google hanya boleh ditukar sekali.
+  let googleSignIn: Promise<AuthResult> | null = null
+
+  async function connect(session: Session, name?: string): Promise<AuthResult> {
+    try {
+      await sync.connect(session, name)
+      return OK
+    } catch (syncError) {
+      return failure(syncError as { code?: string })
+    }
+  }
+
+  async function finishGoogle(result: GoogleReturn): Promise<AuthResult> {
+    if ('error' in result) return { status: 'error', error: result.error }
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'google',
+      token: result.token,
+      nonce: result.nonce,
+    })
+    if (error || !data.session) return failure(error)
+    return connect(data.session)
+  }
 
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT') {
@@ -53,6 +82,14 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     startGuest: deviceAuth.startGuest,
 
     async signInWithGoogle(returnTo) {
+      if (googleClientId) {
+        try {
+          await redirectToGoogle(googleClientId, safeReturn(returnTo))
+          return OK
+        } catch {
+          return failure(null)
+        }
+      }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: callbackUrl(returnTo) },
@@ -71,26 +108,17 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       if (data.user && data.user.identities?.length === 0)
         return { status: 'error', error: 'emailTaken' }
       if (!data.session) return { status: 'confirmEmail' }
-      try {
-        await sync.connect(data.session, name)
-        return OK
-      } catch (syncError) {
-        return failure(syncError as { code?: string })
-      }
+      return connect(data.session, name)
     },
 
     async signInWithEmail(email, password) {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) return failure(error)
-      try {
-        await sync.connect(data.session)
-        return OK
-      } catch (syncError) {
-        return failure(syncError as { code?: string })
-      }
+      return connect(data.session)
     },
 
     async completeSignIn() {
+      if (googleReturn) return (googleSignIn ??= finishGoogle(googleReturn))
       const params = new URLSearchParams(window.location.search)
       const denied = params.get('error')
       if (denied)
@@ -98,12 +126,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       // Kode dari Google atau tautan email ditukar jadi sesi saat klien dibuat; getSession menunggunya.
       const { data, error } = await supabase.auth.getSession()
       if (error || !data.session) return failure(error ?? { code: 'flow_state_not_found' })
-      try {
-        await sync.connect(data.session)
-        return OK
-      } catch (syncError) {
-        return failure(syncError as { code?: string })
-      }
+      return connect(data.session)
     },
 
     async signOut() {

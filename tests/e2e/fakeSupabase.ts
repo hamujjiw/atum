@@ -1,7 +1,9 @@
+import { createHash } from 'node:crypto'
 import type { Page, Route } from '@playwright/test'
 
 /** Alamat Supabase palsu untuk server uji di port 5198 (lihat playwright.config.ts). */
 export const FAKE_SUPABASE = 'https://atum-uji.supabase.test'
+export const FAKE_GOOGLE_CLIENT = 'klien-uji.apps.googleusercontent.com'
 
 type Row = Record<string, unknown>
 
@@ -49,8 +51,9 @@ function account(user: FakeUser) {
 }
 
 /**
- * Server Supabase tiruan lewat page.route: auth (password, PKCE, logout), tabel profiles, progress, dan
- * srs, serta rpc delete_account. Setiap tulisan dicatat supaya tes bisa memeriksa isi yang terkirim.
+ * Server Supabase tiruan lewat page.route: auth (password, PKCE, id_token Google, logout), tabel profiles,
+ * progress, dan srs, serta rpc delete_account, ditambah halaman login Google. Setiap tulisan dicatat
+ * supaya tes bisa memeriksa isi yang terkirim.
  */
 export async function fakeSupabase(page: Page, users: FakeUser[]) {
   const tables: Record<string, Map<string, Row>> = {
@@ -83,6 +86,28 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     }
     if (path === '/auth/v1/token') {
       const grant = url.searchParams.get('grant_type')
+      if (grant === 'id_token') {
+        const body = request.postDataJSON() as {
+          provider: string
+          id_token: string
+          nonce?: string
+        }
+        const claims = JSON.parse(
+          Buffer.from(body.id_token.split('.')[1] ?? '', 'base64url').toString(),
+        ) as { sub?: string; nonce?: string }
+        const user = users.find((entry) => entry.id === claims.sub && entry.provider === 'google')
+        const hashed = createHash('sha256')
+          .update(body.nonce ?? '')
+          .digest('hex')
+        if (body.provider !== 'google' || !user || claims.nonce !== hashed)
+          return json(route, 400, {
+            code: 'bad_jwt',
+            error_code: 'bad_jwt',
+            msg: 'Nonces mismatch',
+          })
+        current = user
+        return json(route, 200, session(user))
+      }
       if (grant === 'password') {
         const body = request.postDataJSON() as { email: string; password: string }
         const user = users.find((entry) => entry.email === body.email)
@@ -130,9 +155,38 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     return json(route, 405, {})
   })
 
+  // Halaman login Google tiruan: langsung kembali dengan id_token berisi nonce dari permintaan.
+  const google: URL[] = []
+  await page.route('https://accounts.google.com/**', (route) => {
+    const url = new URL(route.request().url())
+    google.push(url)
+    const user = users.find((entry) => entry.provider === 'google')
+    const back = new URL(url.searchParams.get('redirect_uri') ?? '')
+    const token = [
+      base64url({ alg: 'RS256', typ: 'JWT' }),
+      base64url({
+        iss: 'https://accounts.google.com',
+        aud: url.searchParams.get('client_id'),
+        sub: user?.id,
+        email: user?.email,
+        name: user?.name,
+        nonce: url.searchParams.get('nonce'),
+      }),
+      'sig',
+    ].join('.')
+    back.hash = new URLSearchParams({
+      state: url.searchParams.get('state') ?? '',
+      id_token: token,
+      authuser: '0',
+      prompt: 'consent',
+    }).toString()
+    return route.fulfill({ status: 302, headers: { location: back.toString() } })
+  })
+
   return {
     tables,
     writes,
+    google,
     seed(table: 'profiles' | 'progress' | 'srs', row: Row) {
       tables[table].set(row[keyOf(table)] as string, row)
     },
