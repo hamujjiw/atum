@@ -116,11 +116,12 @@ export function Summary({
   actions,
 }: SummaryProps) {
   useScrollTop()
-  const growth = catGrowth(outcome.xpTotal)
+  const growth = catGrowth(outcome.xpTotal, outcome.cat.after)
   const grew = outcome.cat.before !== outcome.cat.after
-  const before = catGrowth(outcome.xpTotal - outcome.xpGained)
-  const after = grew ? 1 : growth.progressToNext
-  const [bar, setBar] = useState(before.stage === growth.stage ? before.progressToNext : 0)
+  const before = catGrowth(outcome.xpTotal - outcome.xpGained, outcome.cat.before)
+  const leveled = growth.level > before.level
+  const after = grew ? 1 : growth.progressToLevel
+  const [bar, setBar] = useState(leveled ? 0 : before.progressToLevel)
   const cheer = mood === 'cheer'
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
@@ -135,6 +136,7 @@ export function Summary({
         {cheer && <Confetti />}
         <div className={cx(styles.burstWrap, styles.popIn)}>
           <span className={styles.burst} aria-hidden="true" />
+          {cheer && <span className={styles.sticker} aria-hidden="true" />}
           {cheer && <Sparkburst />}
           {perfect && (
             <span className={styles.twinkles} aria-hidden="true">
@@ -188,17 +190,14 @@ export function Summary({
                 <span>
                   {grew
                     ? t.summary.catReady
-                    : growth.next
-                      ? t.summary.toNextCat(
-                          formatNumber(growth.xpToNext),
-                          t.cat.stageLong[growth.next],
-                        )
-                      : t.cat.maxStage}
+                    : leveled
+                      ? t.summary.levelUp(growth.level)
+                      : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
                 </span>
               </span>
               <ProgressBar
                 value={bar}
-                label={t.summary.xp}
+                label={t.cat.levelLabel(growth.level)}
                 tone="primary"
                 className={styles.thinBar}
               />

@@ -1,3 +1,4 @@
+import type { CatStage } from './catGrowth'
 import { addDays } from './dates'
 
 export const XP = {
@@ -19,6 +20,8 @@ export interface Stats {
   streakCurrent: number
   streakLongest: number
   lastGoalDate: string | null
+  /** Bentuk kucing terbesar yang pernah dicapai, supaya kucing tidak mengecil saat batas XP diubah. */
+  catStage?: CatStage
 }
 
 export interface DayHistory {

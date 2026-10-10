@@ -1,6 +1,6 @@
 # Silabus N5 atum
 
-Acuan kurikulum. Tahap 1 dan 2 sudah dibuat sesuai dokumen ini; Tahap 3 sampai 8 masih rencana. Isinya: patokan N5, ritme unit dan sesi, usulan algoritma soal, perkiraan waktu, dan daftar isi 56 unit.
+Acuan kurikulum. Kedelapan tahap (56 unit dan 8 ujian tahap) sudah dibuat sesuai dokumen ini. Isi yang dipakai aplikasi ada di `content/stages.json` dan `content/units/`; beberapa unit mendapat kata tambahan saat dibuat supaya soalnya cukup bervariasi, misalnya えいがかん, プール, dan ギター di Unit 53. Isinya: patokan N5, ritme unit dan sesi, usulan algoritma soal, perkiraan waktu, dan daftar isi 56 unit.
 
 ## 1. Tujuan dan patokan
 
@@ -91,8 +91,8 @@ Target harian tetap pilihan pengguna. `monthsToN5` diganti menghitung sisa sesi 
 |---|---|
 | `stages.json` | 56 unit dengan daftar `items`, dan `level: "N5"` di tiap tahap |
 | `items.json` | butir baru, termasuk jenis baru `kanji:一` |
-| Konten unit | Tahap 1 dibuat ulang dengan ritme baru. Tahap 2 dibuat bisa dimainkan untuk membuktikan alur kanji. Tahap 3 sampai 8 tampil "Segera hadir" dengan daftar unit dari silabus ini. |
-| Suara | klip baru lewat `npm run voice` |
+| Konten unit | Tahap 1 dibuat ulang dengan ritme baru. Tahap 2 membuktikan alur kanji. Tahap 3 sampai 8 dibuat dengan generator yang sama, masing-masing dengan ujian tahap, pos tes penempatan, dan kostum per unit. |
+| Suara | klip baru lewat `npm run voice`, satu paket kecil per unit (paket 0 untuk tes penempatan) |
 | Kode | jenis butir kanji dan furigana, penyusun sesi, perubahan SRS, tes lompat unit, `monthsToN5`, aturan baru `check:content` (hal baru per sesi, format Pelajaran 4, kanji dikenalkan sebelum dipakai) |
 | Dokumen | CLAUDE.md (kurikulum Tahap 1, ritme sesi) dan Catatan Fase 2 (aturan SRS di pelajaran) |
 

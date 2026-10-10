@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, type CSSProperties, type ReactNode } from 'react'
 import type { CatStage } from '@/domain/catGrowth'
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { shuffle } from '@/domain/shuffle'
@@ -14,6 +14,8 @@ import styles from './Exercises.module.css'
 interface OrderExerciseProps {
   question: OrderQuestion
   checked: boolean
+  /** Jawaban sudah diperiksa dan benar: ubin memantul bergelombang lalu berubah hijau. */
+  correct?: boolean
   picked: number[]
   onChange: (picked: number[], words: string[]) => void
   stage: CatStage
@@ -26,6 +28,7 @@ interface OrderExerciseProps {
 export function OrderExercise({
   question,
   checked,
+  correct = false,
   picked,
   onChange,
   stage,
@@ -81,12 +84,18 @@ export function OrderExercise({
       </Speech>
       {intro}
       <div className={styles.answerArea} aria-label={t.questions.answerArea} role="group">
-        {picked.map((index) => (
+        {picked.map((index, order) => (
           <button
             key={index}
             type="button"
             lang={translating ? undefined : 'ja'}
-            className={cx(styles.token, translating && styles.tokenWord)}
+            className={cx(
+              styles.token,
+              translating && styles.tokenWord,
+              correct && styles.tokenRight,
+              correct && styles.win,
+            )}
+            style={correct ? ({ '--i': order } as CSSProperties) : undefined}
             disabled={checked}
             onClick={() => update(picked.filter((value) => value !== index))}
           >

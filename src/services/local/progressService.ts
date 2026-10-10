@@ -1,4 +1,4 @@
-import { stageForXp } from '@/domain/catGrowth'
+import { catStageOf } from '@/domain/catGrowth'
 import { localDate } from '@/domain/dates'
 import {
   applyGoalMet,
@@ -41,9 +41,13 @@ const ALL_KANA_IDS = [...kanaOrder(kanaTable, 'hira'), ...kanaOrder(kanaTable, '
   (cell) => cell.id,
 )
 
-function knownItem(level: number, now: number, index: number): SrsItem {
-  return { lvl: level, due: now + (2 + (index % 12)) * DAY, ok: level, ng: 0, last: now }
+/** Butir yang sudah dikuasai saat tes awal. Jatuh temponya disebar supaya ulangan tidak menumpuk. */
+function knownItem(level: number, now: number, index: number, spread = 12): SrsItem {
+  return { lvl: level, due: now + (2 + (index % spread)) * DAY, ok: level, ng: 0, last: now }
 }
+
+/** Paling banyak sekitar 25 butir lama jatuh tempo per hari. */
+const MAX_DUE_PER_DAY = 25
 
 function kanaBadge(items: Record<string, SrsItem>): BadgeId[] {
   return ALL_KANA_IDS.every((id) => items[id]) ? ['penakluk-kana'] : []
@@ -95,8 +99,9 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const added = activity.newItemIds.filter((id) => !srsItems[id])
   for (const id of added) srsItems[id] = newSrsItem(now)
 
-  const catBefore = stageForXp(user.stats.xpTotal)
-  const catAfter = stageForXp(stats.xpTotal)
+  const catBefore = catStageOf(user.stats.xpTotal, user.stats.catStage)
+  const catAfter = catStageOf(stats.xpTotal, catBefore)
+  stats = { ...stats, catStage: catAfter }
   const earned: BadgeId[] = [...(activity.extraBadges ?? [])]
   if (catBefore !== catAfter && catAfter === 'anak') earned.push('anak-kucing')
   if (stats.streakCurrent >= 7) earned.push('streak-7')
@@ -153,8 +158,10 @@ export const progressService: ProgressService = {
       const kanaIds = knownScripts.flatMap((script) =>
         kanaOrder(kanaTable, script).map((cell) => cell.id),
       )
-      ;[...kanaIds, ...learned].forEach((id, index) => {
-        srsItems[id] ??= knownItem(id.startsWith('kana:') ? 4 : 3, now, index)
+      const known = [...kanaIds, ...learned]
+      const spread = Math.max(12, Math.ceil(known.length / MAX_DUE_PER_DAY))
+      known.forEach((id, index) => {
+        srsItems[id] ??= knownItem(id.startsWith('kana:') ? 4 : 3, now, index, spread)
       })
       knownKanaIds.forEach((id, index) => {
         srsItems[id] ??= knownItem(3, now, index)

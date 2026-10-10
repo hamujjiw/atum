@@ -10,13 +10,13 @@ import {
   KANA_TIERS,
   kanaLevel,
   knownScripts,
+  nextCheckpoint,
   nextTier,
-  nextVocabUnit,
   placementStartUnit,
+  stagePassed,
   tierPassed,
   tiersPassed,
   TIER_SIZE,
-  unitPassed,
   type KanaLevel,
   type KanaTier,
   type PlacementScores,
@@ -36,11 +36,12 @@ import styles from './Placement.module.css'
 type Step =
   | { part: 'kana'; script: KanaScript; tier: KanaTier; questions: Question[]; round: number }
   | { part: 'bridge' }
-  | { part: 'vocab'; unitId: string; questions: Question[]; round: number }
+  | { part: 'vocab'; stage: number; questions: Question[]; round: number }
   | { part: 'result' }
   | { part: 'celebrate'; costume: CostumeId }
 
-const VOCAB_MAX = 16
+/** Perkiraan soal kosakata untuk bilah kemajuan: biasanya tiga pos tahap. */
+const VOCAB_ESTIMATE = 12
 
 const correctCount = (result: PlayerResult) =>
   result.answers.filter((answer) => answer.correct).length
@@ -50,14 +51,18 @@ const correctItems = (result: PlayerResult) =>
 
 const units = allUnits(course)
 const unitOrder = units.map((unit) => unit.id)
+const stageUnits = course.stages.map((stage) => ({
+  id: stage.id,
+  units: stage.units.map((unit) => unit.id),
+}))
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? 'u1-l1'
 
 const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'star', none: 'close' }
 
 function PlacementTest({ content }: { content: PlacementContent }) {
-  // Tes kosakata hanya untuk unit yang punya soal penempatan; unit mulai dihitung dari seluruh jalur.
-  const testOrder = content.kosakata.map((group) => group.unit)
+  // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
+  const checkpoints = content.kosakata.map((group) => group.stage)
   const navigate = useNavigate()
   const { user } = useAppState()
   const withKatakana = user?.onboarding?.kana === 'both'
@@ -68,17 +73,17 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     round,
     questions: kanaTierQuestions(kanaTable, script, tier, content.readingWords[script]),
   })
-  const vocabStep = (unitId: string, round: number): Step => ({
+  const vocabStep = (stage: number, round: number): Step => ({
     part: 'vocab',
-    unitId,
+    stage,
     round,
-    questions: content.kosakata.find((group) => group.unit === unitId)?.questions ?? [],
+    questions: content.kosakata.find((group) => group.stage === stage)?.questions ?? [],
   })
   const [step, setStep] = useState<Step>(() => kanaStep('hira', 'dasar', 0))
   const [scores, setScores] = useState<PlacementScores>({
     hiragana: [],
     katakana: withKatakana ? [] : null,
-    units: [],
+    stages: [],
   })
   const [knownKana, setKnownKana] = useState<string[]>([])
   const [answered, setAnswered] = useState(0)
@@ -91,7 +96,9 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     const kanaLeft = (list: TierScore[] | null) =>
       list && nextTier(list) ? (KANA_TIERS.length - list.length) * TIER_SIZE : 0
     return (
-      kanaLeft(scores.hiragana) + kanaLeft(scores.katakana) + VOCAB_MAX - scores.units.length * 4
+      kanaLeft(scores.hiragana) +
+      kanaLeft(scores.katakana) +
+      Math.max(4, VOCAB_ESTIMATE - scores.stages.length * 4)
     )
   }
 
@@ -103,7 +110,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             t.placement.parts[step.script === 'hira' ? 'hiragana' : 'katakana'],
             t.placement.tiers[step.tier],
           )
-        : t.placement.unitPart(units.find((unit) => unit.id === step.unitId)?.code ?? '')
+        : t.placement.stagePart(step.stage)
     return (
       <LessonPlayer
         key={`${step.part}-${step.round}`}
@@ -135,12 +142,12 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             return
           }
           const list = [
-            ...scores.units,
-            { unitId: step.unitId, correct, total: step.questions.length },
+            ...scores.stages,
+            { stage: step.stage, correct, total: step.questions.length },
           ]
-          setScores({ ...scores, units: list })
-          const unitId = nextVocabUnit(list, testOrder)
-          setStep(unitId ? vocabStep(unitId, round) : { part: 'result' })
+          setScores({ ...scores, stages: list })
+          const stage = nextCheckpoint(list, checkpoints)
+          setStep(stage ? vocabStep(stage, round) : { part: 'result' })
         }}
       />
     )
@@ -159,7 +166,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
           <Button
             block
             autoFocus
-            onClick={() => setStep(vocabStep(nextVocabUnit([], testOrder) ?? 'u1', 0))}
+            onClick={() => setStep(vocabStep(nextCheckpoint([], checkpoints) ?? 1, 0))}
           >
             {t.common.continue}
           </Button>
@@ -172,7 +179,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   }
 
   const scripts = knownScripts(scores)
-  const startUnitId = placementStartUnit(scores, unitOrder)
+  const startUnitId = placementStartUnit(scores, stageUnits)
   const startIndex = Math.max(0, unitOrder.indexOf(startUnitId))
   const startUnit = units[startIndex]
   const skipped = units.slice(0, startIndex)
@@ -258,19 +265,20 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         <ul className={styles.scores}>
           {scriptRow('hira', scores.hiragana)}
           {scriptRow('kata', scores.katakana)}
-          {scores.units.map((score) => {
-            const unit = units.find((entry) => entry.id === score.unitId)
-            return row(
-              score.unitId,
-              t.placement.unitScore(
-                unit?.code ?? '',
-                unit?.title ?? '',
-                score.correct,
-                score.total,
+          {[...scores.stages]
+            .sort((a, b) => a.stage - b.stage)
+            .map((score) =>
+              row(
+                `tahap-${score.stage}`,
+                t.placement.stageScore(
+                  score.stage,
+                  course.stages.find((stage) => stage.id === score.stage)?.title ?? '',
+                  score.correct,
+                  score.total,
+                ),
+                stagePassed(score) ? 'fluent' : 'none',
               ),
-              unitPassed(score) ? 'fluent' : 'none',
-            )
-          })}
+            )}
         </ul>
         <p className={styles.muted}>
           {notes.length > 0 ? notes.join(' ') : t.placement.kanaFromStart}

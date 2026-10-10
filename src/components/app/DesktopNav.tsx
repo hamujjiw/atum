@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, Paw, ProgressBar, ProgressRing } from '@/components/ui'
+import { STAGE_LEVEL } from '@/domain/catGrowth'
 import { useAppState } from '@/hooks/useAppState'
 import { useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
@@ -113,15 +114,17 @@ export function DesktopRail() {
               t.cat.age(cat.ageMonths),
             )}
           </span>
+          <span className={styles.levelChip}>{t.cat.level(cat.level)}</span>
           <ProgressBar
-            value={cat.progressToNext}
+            value={cat.progressToLevel}
             tone="primary"
-            label={t.cat.stageLong[cat.stage]}
+            label={t.cat.levelLabel(cat.level)}
           />
           <span className={styles.muted}>
+            {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
             {cat.next
-              ? t.cat.toNextStage(formatNumber(cat.xpToNext), t.cat.stageLong[cat.next])
-              : t.cat.maxStage}
+              ? ` · ${t.cat.stageAt(t.cat.stageLong[cat.next], STAGE_LEVEL[cat.next])}`
+              : ` ${t.cat.maxStage}`}
           </span>
         </section>
       )}

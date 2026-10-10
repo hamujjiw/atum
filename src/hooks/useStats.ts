@@ -22,7 +22,7 @@ export function useStats() {
       lessonsCompleted: stats?.lessonsCompleted ?? 0,
       goal,
       goalDone: user?.history[today]?.lessons ?? 0,
-      cat: catGrowth(xp),
+      cat: catGrowth(xp, stats?.catStage),
       due: dueItemIds(srs.items, now),
       mastered: Object.values(srs.items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,

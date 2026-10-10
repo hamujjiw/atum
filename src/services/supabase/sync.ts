@@ -93,7 +93,12 @@ export function createSync(supabase: SupabaseClient) {
         mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
         costume: isCostume(row.costume) ? row.costume : null,
         settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
-        stats: { ...base.stats, ...fromJson<Partial<UserDoc['stats']>>(row.stats) },
+        // Tanpa catStage bawaan: profil lama yang belum menyimpannya dihitung ulang oleh migrate.
+        stats: {
+          ...base.stats,
+          catStage: undefined,
+          ...fromJson<Partial<UserDoc['stats']>>(row.stats),
+        },
         history: fromJson<UserDoc['history']>(row.history),
         badges: fromJson<UserDoc['badges']>(row.badges),
       },

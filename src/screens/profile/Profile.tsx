@@ -5,7 +5,7 @@ import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
-import { CAT_STAGES } from '@/domain/catGrowth'
+import { CAT_STAGES, STAGE_LEVEL } from '@/domain/catGrowth'
 import { ownedCostumes } from '@/domain/costume'
 import { dayTime, lastDays, weekday } from '@/domain/dates'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
@@ -134,7 +134,7 @@ export function Profile() {
             <h2 className={styles.cardTitle}>
               {t.profile.catTitle(t.mascots[mascot].name, stageName, age)}
             </h2>
-            <span className={page.small}>{t.common.xp(stats.xp)}</span>
+            <span className={styles.stageChip}>{t.cat.level(cat.level)}</span>
           </div>
           <ol className={styles.lineup} aria-label={t.profile.catLineup}>
             {CAT_STAGES.map((stage, index) => (
@@ -148,15 +148,21 @@ export function Profile() {
               >
                 <Cat stage={stage} size={LINEUP_SIZE[index]} animated={false} label="" />
                 <span>{t.cat.stage[stage]}</span>
+                <span className={styles.lineupLevel}>{t.cat.level(STAGE_LEVEL[stage])}</span>
               </li>
             ))}
           </ol>
           <div className={styles.growth}>
-            <ProgressBar value={cat.progressToNext} tone="primary" label={stageName} />
+            <ProgressBar
+              value={cat.progressToLevel}
+              tone="primary"
+              label={t.cat.levelLabel(cat.level)}
+            />
             <span className={page.small}>
+              {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
               {cat.next
-                ? t.cat.toNextStage(formatNumber(cat.xpToNext), t.cat.stageLong[cat.next])
-                : t.cat.maxStage}
+                ? ` · ${t.cat.stageAt(t.cat.stageLong[cat.next], STAGE_LEVEL[cat.next])}`
+                : ` ${t.cat.maxStage}`}
             </span>
           </div>
           <button type="button" className={styles.wardrobe} onClick={() => navigate('/lemari')}>

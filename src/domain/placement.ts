@@ -1,19 +1,18 @@
 import type { KanaScript } from './content'
 
 /**
- * Tes penempatan adaptif. Huruf diuji bertingkat: tingkat berikutnya hanya muncul kalau
- * tingkat sebelumnya lulus. Kosakata diuji per unit dengan cara naik-turun: mulai di unit
- * kedua, naik kalau lulus, turun satu kali kalau gagal.
+ * Tes penempatan adaptif yang singkat. Huruf diuji dua putaran per aksara: huruf dasar (gojūon), lalu
+ * dakuten dan huruf gabungan; putaran kedua hanya muncul kalau putaran pertama lulus. Kosakata diuji
+ * per tahap: mulai Tahap 1, lompat dua tahap kalau lulus, mundur satu tahap kalau gagal.
  */
-export const KANA_TIERS = ['dasar', 'lanjut', 'dakuten', 'gabungan'] as const
+export const KANA_TIERS = ['dasar', 'lanjut'] as const
 export type KanaTier = (typeof KANA_TIERS)[number]
 
 export const TIER_SIZE = 4
 export const TIER_PASS = 3
-export const UNIT_PASS = 3
-/** Tingkat hiragana yang harus lulus sebelum tes kosakata. */
-export const VOCAB_GATE_TIERS = 2
-const VOCAB_START_INDEX = 1
+export const STAGE_PASS = 3
+/** Putaran hiragana yang harus lulus sebelum tes kosakata. */
+export const VOCAB_GATE_TIERS = 1
 
 export type KanaLevel = 'fluent' | 'partial' | 'none'
 
@@ -23,8 +22,8 @@ export interface TierScore {
   total: number
 }
 
-export interface UnitScore {
-  unitId: string
+export interface StageScore {
+  stage: number
   correct: number
   total: number
 }
@@ -32,11 +31,11 @@ export interface UnitScore {
 export interface PlacementScores {
   hiragana: TierScore[]
   katakana: TierScore[] | null
-  units: UnitScore[]
+  stages: StageScore[]
 }
 
 export const tierPassed = (score: TierScore) => score.correct >= Math.min(TIER_PASS, score.total)
-export const unitPassed = (score: UnitScore) => score.correct >= Math.min(UNIT_PASS, score.total)
+export const stagePassed = (score: StageScore) => score.correct >= Math.min(STAGE_PASS, score.total)
 
 export function tiersPassed(scores: TierScore[] | null): number {
   if (!scores) return 0
@@ -44,7 +43,7 @@ export function tiersPassed(scores: TierScore[] | null): number {
   return failed === -1 ? scores.length : failed
 }
 
-/** Tingkat huruf berikutnya, atau null kalau tes huruf untuk aksara ini selesai. */
+/** Putaran huruf berikutnya, atau null kalau tes huruf untuk aksara ini selesai. */
 export function nextTier(scores: TierScore[]): KanaTier | null {
   const last = scores.at(-1)
   if (last && !tierPassed(last)) return null
@@ -67,32 +66,49 @@ export function knownScripts(scores: PlacementScores): KanaScript[] {
   return scripts
 }
 
-/** Unit berikutnya yang diuji, atau null kalau tes kosakata selesai. */
-export function nextVocabUnit(scores: UnitScore[], unitOrder: string[]): string | null {
-  const last = scores.at(-1)
-  if (!last) return unitOrder[Math.min(VOCAB_START_INDEX, unitOrder.length - 1)] ?? null
-  const index = unitOrder.indexOf(last.unitId)
-  const tested = new Set(scores.map((score) => score.unitId))
-  const candidate = unitPassed(last) ? unitOrder[index + 1] : unitOrder[index - 1]
-  if (!candidate || tested.has(candidate)) return null
-  if (!unitPassed(last) && scores.length > 1) return null
-  return candidate
+/** Tahap tertinggi yang lulus. Tahap yang dilompati di bawahnya dianggap ikut dikuasai. */
+export function highestPassedStage(scores: StageScore[]): number {
+  return Math.max(0, ...scores.filter(stagePassed).map((score) => score.stage))
 }
 
-/** Unit sesudah unit tertinggi yang lulus. */
-export function placementStartUnit(scores: PlacementScores, unitOrder: string[]): string {
-  const first = unitOrder[0] ?? 'u1'
+/**
+ * Tahap berikutnya yang diuji dari daftar tahap yang punya soal, atau null kalau tes kosakata selesai.
+ * Lulus: lompat dua tahap (tidak melewati tahap yang sudah gagal). Gagal: uji tahap tepat di bawahnya
+ * kalau belum diuji dan masih di atas tahap tertinggi yang lulus.
+ */
+export function nextCheckpoint(scores: StageScore[], available: number[]): number | null {
+  const last = scores.at(-1)
+  if (!last) return available[0] ?? null
+  const tested = new Set(scores.map((score) => score.stage))
+  const failed = scores.filter((score) => !stagePassed(score)).map((score) => score.stage)
+  const lowestFailed = Math.min(Number.POSITIVE_INFINITY, ...failed)
+  const index = available.indexOf(last.stage)
+  if (stagePassed(last)) {
+    const jump = available[Math.min(index + 2, available.length - 1)]
+    const step = available[index + 1]
+    const candidate = jump !== undefined && jump < lowestFailed && !tested.has(jump) ? jump : step
+    return candidate !== undefined && candidate < lowestFailed && !tested.has(candidate)
+      ? candidate
+      : null
+  }
+  const below = available[index - 1]
+  return below !== undefined && below > highestPassedStage(scores) && !tested.has(below)
+    ? below
+    : null
+}
+
+export interface StageUnits {
+  id: number
+  units: string[]
+}
+
+/** Unit pertama di tahap sesudah tahap tertinggi yang lulus. */
+export function placementStartUnit(scores: PlacementScores, stages: StageUnits[]): string {
+  const order = stages.flatMap((stage) => stage.units)
+  const first = order[0] ?? 'u1'
   if (!canTakeVocab(scores)) return first
-  const highest = Math.max(
-    -1,
-    ...scores.units.filter(unitPassed).map((score) => unitOrder.indexOf(score.unitId)),
-  )
-  const lowestFailed = Math.min(
-    unitOrder.length,
-    ...scores.units
-      .filter((score) => !unitPassed(score))
-      .map((score) => unitOrder.indexOf(score.unitId)),
-  )
-  const start = Math.min(highest + 1, lowestFailed, unitOrder.length - 1)
-  return unitOrder[Math.max(0, start)] ?? first
+  const highest = highestPassedStage(scores.stages)
+  if (highest === 0) return first
+  const next = stages.find((stage) => stage.id > highest && stage.units.length > 0)
+  return next?.units[0] ?? order.at(-1) ?? first
 }

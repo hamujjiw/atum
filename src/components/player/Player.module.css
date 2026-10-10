@@ -18,8 +18,10 @@
   background: var(--color-background);
 }
 
-.bar {
+.barWrap {
+  position: relative;
   flex: 1;
+  min-width: 0;
 }
 
 .topLabel {
@@ -29,14 +31,73 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Label kombo di atas ujung isian bilah, emas mulai kombo 5. */
 .combo {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 2px;
-  color: var(--color-streak-text);
-  font-size: var(--text-body);
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: clamp(5.6em, var(--at), 100%);
+  color: var(--color-success-strong);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-100%);
+  transform-origin: 100% 100%;
+  animation: combo-pop var(--duration-slow) var(--ease-spring);
+}
+
+.comboHot {
+  color: var(--color-done-text);
+}
+
+/* Ledakan kombo: lencana emas miring yang meletup di bawah bilah lalu menghilang. */
+.burst {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.burstText {
+  padding: 6px 18px;
+  border: 2px solid var(--color-done-edge);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--color-done-light), var(--color-done));
+  box-shadow: 0 4px 0 var(--color-done-edge);
+  color: var(--color-done-ink);
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: combo-burst 1.4s var(--ease-out) forwards;
+}
+
+.burstSparks {
+  position: absolute;
+  inset: 50% auto auto 50%;
+}
+
+.burstSparks span {
+  position: absolute;
+  width: 6px;
+  height: 14px;
+  margin: -7px 0 0 -3px;
+  border-radius: 3px;
+  background: var(--color-done);
+  opacity: 0;
+  transform: rotate(var(--angle)) translateY(-30px);
+  animation: combo-spark 700ms var(--ease-out) 120ms forwards;
+}
+
+.burstSparks span:nth-child(odd) {
+  background: var(--color-streak);
 }
 
 .body {
@@ -166,6 +227,28 @@
   gap: 16px;
   padding: 0 28px;
   text-align: center;
+}
+
+.markerCat {
+  animation: marker-drop 620ms var(--ease-spring) both;
+}
+
+.markerChip,
+.markerTitle,
+.marker .muted {
+  animation: marker-rise var(--duration-slow) var(--ease-out) both;
+}
+
+.markerChip {
+  animation-delay: 260ms;
+}
+
+.markerTitle {
+  animation-delay: 340ms;
+}
+
+.marker .muted {
+  animation-delay: 420ms;
 }
 
 .markerChip {
@@ -343,11 +426,77 @@
   }
 }
 
+@keyframes combo-pop {
+  from {
+    transform: translateX(-100%) scale(1.5);
+  }
+}
+
+@keyframes combo-burst {
+  0% {
+    transform: scale(0.3) rotate(-14deg);
+    opacity: 0;
+  }
+
+  18% {
+    transform: scale(1.15) rotate(-4deg);
+    opacity: 1;
+  }
+
+  30% {
+    transform: scale(1) rotate(-6deg);
+  }
+
+  78% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.9) translateY(-10px) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes combo-spark {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(var(--angle)) translateY(-74px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes marker-drop {
+  0% {
+    transform: translateY(-60px) scale(0.85);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(6px) scale(1.04, 0.96);
+    opacity: 1;
+  }
+}
+
+@keyframes marker-rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
 @keyframes pop {
   from {
     transform: scale(0.4);
     opacity: 0;
   }
+}
+
+.retryChip {
+  color: var(--color-streak-text);
 }
 
 .newChip {

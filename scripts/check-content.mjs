@@ -71,7 +71,10 @@ for (const file of readdirSync(new URL('../content/units/', import.meta.url))) {
   if (unit.test) checkBareAtEnd(unit.test.questions, `${unit.id} ujian`)
 }
 
-const pictures = new Set(itemList.filter((item) => item.emoji).map((item) => item.jp))
+// Sama dengan pictureOf di contentService: gambar juga dicari lewat bacaan kana kata berkanji.
+const pictures = new Set(
+  itemList.filter((item) => item.emoji).flatMap((item) => [item.jp, item.kana].filter(Boolean)),
+)
 const isPicture = (question) =>
   question.layout === 'picture' && question.choices.every((choice) => pictures.has(choice))
 

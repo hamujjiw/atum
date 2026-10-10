@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
@@ -6,6 +6,7 @@ import { HintBox } from '@/components/exercises/HintBox'
 import { HintText } from '@/components/exercises/HintText'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
+import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { Button, Cat, Icon, IconButton, Jp, Modal, ProgressBar } from '@/components/ui'
 import { isChoiceCorrect, isOrderCorrect, isTypedCorrect, orderAnswerText } from '@/domain/answers'
 import type { Card, Item, Question, RomajiMode } from '@/domain/content'
@@ -23,6 +24,7 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
+import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { randomPraise, t } from '@/strings/id'
 import { CardDeck } from './CardDeck'
@@ -63,10 +65,23 @@ type Phase = 'cards' | 'answering' | 'checked' | 'marker'
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 
 const AUTO_HINTS = 2
+/** Kombo mulai tampil di atas bilah kemajuan, lalu bilahnya berubah emas. */
+const COMBO_SHOWN = 2
+const COMBO_HOT = 5
+const NO_CARDS: Card[] = []
+
+/** Semua teks di soal dan kartu, untuk mengunduh paket suaranya lebih awal. */
+function textsOf(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value)
+  else if (Array.isArray(value)) value.forEach((item) => textsOf(item, out))
+  else if (value && typeof value === 'object')
+    Object.values(value).forEach((item) => textsOf(item, out))
+  return out
+}
 
 export function LessonPlayer({
   questions,
-  cards = [],
+  cards = NO_CARDS,
   items,
   mode = 'lesson',
   label,
@@ -104,6 +119,10 @@ export function LessonPlayer({
   const answers = useRef<PlayerAnswer[]>([])
   const [startedAt] = useState(() => Date.now())
   const finished = useRef(false)
+
+  useEffect(() => {
+    audioService.preload(textsOf([questions, cards]))
+  }, [questions, cards])
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
@@ -237,6 +256,11 @@ export function LessonPlayer({
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // Kombo hilang diam-diam saat salah. Setiap kelipatan 5 ada ledakan kecil di bawah bilah kemajuan.
+  const hot = !silent && combo >= COMBO_HOT
+  const burst = hot && phase === 'checked' && lastCorrect && combo % COMBO_HOT === 0 ? combo : 0
+  const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
+
   const progress = useMemo(() => {
     if (phase === 'cards') return 0
     const within = silent ? run.position / Math.max(1, run.count) : runProgress(run)
@@ -287,12 +311,33 @@ export function LessonPlayer({
             label={mode === 'placement' ? t.placement.exit : t.lesson.exitLabel}
             onClick={() => (mode === 'placement' ? onExit() : setExitOpen(true))}
           />
-          <ProgressBar className={styles.bar} value={progress} label={t.lesson.progressLabel} />
+          <div className={styles.barWrap}>
+            <ProgressBar
+              value={progress}
+              label={t.lesson.progressLabel}
+              tone={hot ? 'gold' : 'success'}
+              flash={silent ? 0 : combo}
+            />
+            {!silent && combo >= COMBO_SHOWN && (
+              <span
+                key={combo}
+                className={cx(styles.combo, hot && styles.comboHot)}
+                style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
+                aria-label={t.lesson.combo(combo)}
+              >
+                {t.lesson.comboLabel(combo)}
+              </span>
+            )}
+          </div>
           {label && <span className={styles.topLabel}>{label}</span>}
-          {!label && combo >= 2 && (
-            <span className={styles.combo} aria-label={t.lesson.combo(combo)}>
-              <Icon name="star" size={20} strokeWidth={2.4} />
-              {combo}
+          {burst > 0 && (
+            <span key={burst} className={styles.burst} role="status">
+              <span className={styles.burstSparks} aria-hidden="true">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
+                ))}
+              </span>
+              <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
             </span>
           )}
         </div>
@@ -316,7 +361,13 @@ export function LessonPlayer({
           <>
             {question?.bare && !entry?.retry ? (
               <div className={styles.marker}>
-                <Cat stage={cat.stage} mood="cheer" size={160} label="" />
+                <Cat
+                  stage={cat.stage}
+                  mood="cheer"
+                  size={160}
+                  label=""
+                  className={styles.markerCat}
+                />
                 <span className={styles.markerChip}>
                   <Icon name="bulb" size={18} />
                   {t.lesson.bareChip}
@@ -326,7 +377,7 @@ export function LessonPlayer({
               </div>
             ) : (
               <div className={styles.marker}>
-                <Cat stage={cat.stage} size={160} label="" />
+                <Cat stage={cat.stage} size={160} label="" className={styles.markerCat} />
                 <span className={styles.markerChip}>
                   <Icon name="review" size={18} />
                   {t.feedback.retryCount(retryCount(run))}
@@ -355,73 +406,88 @@ export function LessonPlayer({
         {question && !toTeach && (phase === 'answering' || phase === 'checked') && (
           <>
             <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : FULL_AID}>
-              <div className={styles.body} key={questionKey}>
-                {question.bare && (
-                  <span className={styles.newChip}>
-                    <Icon name="bulb" size={16} strokeWidth={2.6} />
-                    {t.lesson.bareChip}
-                  </span>
-                )}
-                {freshWordIds.length > 0 && (
-                  <span className={styles.newChip}>
-                    <Icon name="star" size={16} strokeWidth={2.6} />
-                    {t.questions.newWord}
-                  </span>
-                )}
-                {isChoiceQuestion(question) && (
-                  <ChoiceExercise
-                    question={question}
-                    checked={phase === 'checked'}
-                    selected={choice}
-                    onSelect={(value) => phase === 'answering' && setChoice(value)}
-                    stage={cat.stage}
-                    autoAudio={autoAudio}
-                    hintIds={hintIds}
-                    newIds={newWordIds}
-                    openIds={freshWordIds}
-                    intro={intro}
-                  />
-                )}
-                {question.type === 'L05' && (
-                  <MatchExercise question={question} onDone={onMatchDone} />
-                )}
-                {question.type === 'L08' && (
-                  <TraceExercise question={question} onDone={onMatchDone} />
-                )}
-                {question.type === 'L06' && (
-                  <OrderExercise
-                    question={question}
-                    checked={phase === 'checked'}
-                    picked={picked}
-                    onChange={(nextPicked, nextWords) => {
-                      setPicked(nextPicked)
-                      setWords(nextWords)
-                    }}
-                    stage={cat.stage}
-                    autoAudio={autoAudio}
-                    newIds={newWordIds}
-                    openIds={freshWordIds}
-                    intro={intro}
-                  />
-                )}
-                {question.type === 'L07' && (
-                  <TypeExercise
-                    question={question}
-                    checked={phase === 'checked'}
-                    correct={lastCorrect}
-                    value={typed}
-                    onChange={setTyped}
-                    stage={cat.stage}
-                    intro={intro}
-                  />
-                )}
-              </div>
+              <SpeakerMood value={speakerMood}>
+                <div className={styles.body} key={questionKey}>
+                  {entry?.retry && !silent && (
+                    <span className={cx(styles.newChip, styles.retryChip)}>
+                      <Icon name="review" size={16} strokeWidth={2.6} />
+                      {t.lesson.retryChip}
+                    </span>
+                  )}
+                  {question.bare && (
+                    <span className={styles.newChip}>
+                      <Icon name="bulb" size={16} strokeWidth={2.6} />
+                      {t.lesson.bareChip}
+                    </span>
+                  )}
+                  {freshWordIds.length > 0 && (
+                    <span className={styles.newChip}>
+                      <Icon name="star" size={16} strokeWidth={2.6} />
+                      {t.questions.newWord}
+                    </span>
+                  )}
+                  {isChoiceQuestion(question) && (
+                    <ChoiceExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      selected={choice}
+                      onSelect={(value) => phase === 'answering' && setChoice(value)}
+                      stage={cat.stage}
+                      autoAudio={autoAudio}
+                      hintIds={hintIds}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L05' && (
+                    <MatchExercise question={question} onDone={onMatchDone} />
+                  )}
+                  {question.type === 'L08' && (
+                    <TraceExercise question={question} onDone={onMatchDone} />
+                  )}
+                  {question.type === 'L06' && (
+                    <OrderExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={phase === 'checked' && lastCorrect === true}
+                      picked={picked}
+                      onChange={(nextPicked, nextWords) => {
+                        setPicked(nextPicked)
+                        setWords(nextWords)
+                      }}
+                      stage={cat.stage}
+                      autoAudio={autoAudio}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L07' && (
+                    <TypeExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={lastCorrect}
+                      value={typed}
+                      onChange={setTyped}
+                      stage={cat.stage}
+                      intro={intro}
+                    />
+                  )}
+                </div>
+              </SpeakerMood>
             </AidContext>
 
             {phase === 'checked' && lastCorrect !== null ? (
               <FeedbackPanel
                 correct={lastCorrect}
-                title={lastCorrect ? praise : t.feedback.wrong}
+                title={
+                  lastCorrect
+                    ? question.type === 'L05'
+                      ? t.feedback.sweep
+                      : praise
+                    : t.feedback.wrong
+                }
                 detail={feedbackDetail()}
                 stage={cat.stage}
                 onContinue={next}

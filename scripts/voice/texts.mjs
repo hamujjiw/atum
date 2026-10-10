@@ -1,5 +1,8 @@
 // Mengumpulkan semua teks Jepang yang bisa diputar aplikasi, beserta versi pelannya.
-// Keluaran: scripts/voice/texts.json, dipakai scripts/voice/synth.mjs.
+// Tiap teks masuk satu paket kecil supaya satu sesi tidak perlu mengunduh banyak: paket 0 untuk tes penempatan,
+// paket 1 sampai 56 untuk unit tempat teks itu pertama kali dipakai, 100 + tahap untuk kalimat yang hanya ada
+// di ujian tahap, dan 200 ke atas untuk paket fokus. Keluaran: scripts/voice/texts.json, dipakai
+// scripts/voice/synth.mjs.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createServer } from 'vite'
@@ -28,18 +31,28 @@ const files = (dir) =>
 
 const texts = new Map()
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
-const add = (text, slow) => {
+const add = (text, slow, pack, fallback) => {
   const clean = text.trim()
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
-  if (texts.has(key)) return
+  const known = texts.get(key)
+  if (known) {
+    if (!fallback) known.pack = Math.min(known.pack, pack)
+    return
+  }
   // Kanji dibacakan dari bacaan kananya supaya VOICEVOX tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
   const oneMora = isOneMora(kanaOf(clean))
-  texts.set(key, { key, text: oneMora ? particle(kanaOf(paced)) : kanaOf(paced), slow, oneMora })
+  texts.set(key, {
+    key,
+    text: oneMora ? particle(kanaOf(paced)) : kanaOf(paced),
+    slow,
+    oneMora,
+    pack,
+  })
 }
 
 /**
@@ -55,22 +68,47 @@ const particle = (text) =>
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
 const SILENT = new Set(['on', 'kun'])
 
-const walk = (value, field) => {
+const walk = (value, field, pack, fallback = false) => {
   if (SILENT.has(field)) return
   // Huruf di tab Huruf tidak diberi suara, jadi tabel kana dan butir huruf dilewati.
   if (value && typeof value === 'object' && !Array.isArray(value) && value.type === 'kana') return
   if (typeof value === 'string') {
-    add(value, false)
-    if (field === 'audioText') add(value, true)
-  } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))
+    add(value, false, pack, fallback)
+    if (field === 'audioText') add(value, true, pack, fallback)
+  } else if (Array.isArray(value)) value.forEach((item) => walk(item, field, pack, fallback))
   else if (value && typeof value === 'object')
-    Object.entries(value).forEach(([key, item]) => walk(item, key))
+    Object.entries(value).forEach(([key, item]) => walk(item, key, pack, fallback))
 }
 
-for (const file of files('content'))
-  if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+const course = read('content/stages.json')
+const PLACEMENT_PACK = 0
+const EXAM_PACK = 100
+const FOCUS_PACK = 200
+const unitPack = new Map()
+const itemPack = new Map()
+for (const unit of course.stages.flatMap((stage) => stage.units)) {
+  const pack = unitPack.size + 1
+  unitPack.set(unit.id, pack)
+  for (const id of unit.items) if (!itemPack.has(id)) itemPack.set(id, pack)
+}
+;(course.focus ?? []).forEach((focus, index) => unitPack.set(focus.id, FOCUS_PACK + index))
+
+walk(read('content/placement.json'), undefined, PLACEMENT_PACK)
+for (const file of files('content/units'))
+  walk(read(file), undefined, unitPack.get(file.replace(/^.*\/|\.json$/g, '')) ?? 1)
+for (const file of files('content/exams'))
+  walk(read(file), undefined, EXAM_PACK + Number(/tahap-(\d+)/.exec(file)?.[1] ?? 1))
+for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
+// Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
+walk(read('content/glossary.json'), undefined, 1, true)
 
 const list = [...texts.values()].sort((a, b) => a.key.localeCompare(b.key, 'ja'))
 writeFileSync('scripts/voice/texts.json', `${JSON.stringify(list, null, 1)}\n`)
 const slow = list.filter((entry) => entry.slow).length
-console.log(`${list.length} teks (${slow} versi pelan) → scripts/voice/texts.json`)
+const perPack = Object.entries(Object.groupBy(list, (entry) => entry.pack))
+  .map(([pack, entries]) => `${pack}:${entries.length}`)
+  .join(' ')
+console.log(
+  `${list.length} teks (${slow} versi pelan, per paket ${perPack}) → scripts/voice/texts.json`,
+)

@@ -360,6 +360,19 @@
   transform-origin: 50% 0;
 }
 
+/* Berbicara: mulut membuka dan menutup dan kepala sedikit mengangguk selama suara diputar. */
+.rig[data-talking][data-mood='idle'] :global(.face-idle.mouth) {
+  animation: talk-shut 0.32s steps(1, end) infinite;
+}
+
+.rig[data-talking][data-mood='idle'] :global(.face-happy.mouth) {
+  animation: talk-open 0.32s steps(1, end) infinite;
+}
+
+.rig[data-talking] :global(.head-move) {
+  animation: chatter 0.32s ease-in-out infinite;
+}
+
 /* Mode wajah: hanya kepala, untuk ikon kecil. Mode diam: tanpa gerak sama sekali. */
 .rig[data-face] :global(.body),
 .rig[data-face] :global(.tail),
@@ -739,6 +752,32 @@
 @keyframes bob {
   50% {
     transform: translateY(-1.5px);
+  }
+}
+
+@keyframes talk-open {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes talk-shut {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes chatter {
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
   }
 }
 

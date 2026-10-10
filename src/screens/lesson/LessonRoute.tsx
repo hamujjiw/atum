@@ -117,6 +117,7 @@ export function LessonRoute() {
         done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
         xpTotal={outcome.xpTotal}
         xpGained={outcome.lessonXp}
+        stage={outcome.cat.after}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : navigate('/belajar'))}
       />
     )

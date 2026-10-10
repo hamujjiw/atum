@@ -1,11 +1,11 @@
 // Membuat klip suara dari scripts/voice/texts.json lewat VOICEVOX Engine yang berjalan di komputer ini.
 // Pakai: jalankan VOICEVOX Engine (port 50021), lalu `npm run voice`.
 // Pilihan: VOICEVOX_URL, VOICEVOX_SPEAKER (nama karakter), VOICEVOX_STYLE (nama gaya).
-// Keluaran: src/assets/voice/voice.bin (MP3 berurutan), index.json (posisi tiap klip), dan
-// scripts/voice/policy.md (syarat pemakaian suara, termasuk cara menulis kreditnya).
+// Keluaran: src/assets/voice/voice-{paket}.bin (MP3 berurutan, satu berkas per paket), index.json (paket dan
+// posisi tiap klip), dan scripts/voice/policy.md (syarat pemakaian suara, termasuk cara menulis kreditnya).
 import { Mp3Encoder } from '@breezystack/lamejs'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ENGINE = process.env.VOICEVOX_URL ?? 'http://127.0.0.1:50021'
@@ -118,8 +118,7 @@ function encode(samples) {
 mkdirSync(CACHE, { recursive: true })
 mkdirSync(OUT, { recursive: true })
 const clips = {}
-const chunks = []
-let offset = 0
+const packs = new Map()
 let made = 0
 for (const [position, entry] of texts.entries()) {
   const hash = createHash('sha1')
@@ -141,17 +140,21 @@ for (const [position, entry] of texts.entries()) {
     made += 1
   }
   const data = readFileSync(file)
-  clips[entry.key] = [offset, data.length]
-  chunks.push(data)
-  offset += data.length
+  const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
+  packs.set(entry.pack, pack)
+  clips[entry.key] = [entry.pack, pack.size, data.length]
+  pack.chunks.push(data)
+  pack.size += data.length
   if ((position + 1) % 50 === 0) console.log(`${position + 1}/${texts.length}`)
 }
 
-writeFileSync(join(OUT, 'voice.bin'), Buffer.concat(chunks))
+for (const name of readdirSync(OUT)) if (/^voice(-\d+)?\.bin$/.test(name)) rmSync(join(OUT, name))
+for (const [id, pack] of [...packs].sort(([a], [b]) => a - b)) {
+  writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
+  console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
+}
 writeFileSync(
   join(OUT, 'index.json'),
   `${JSON.stringify({ speaker: `VOICEVOX:${SPEAKER}`, clips })}\n`,
 )
-console.log(
-  `${texts.length} klip (${made} baru), ${(offset / 1024 / 1024).toFixed(1)} MB → ${OUT}/voice.bin`,
-)
+console.log(`${texts.length} klip (${made} baru) → ${OUT}/voice-*.bin`)

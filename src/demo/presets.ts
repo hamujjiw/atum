@@ -17,6 +17,8 @@ export const PRESETS = [
   'hampirTumbuh',
   'siapUjian',
   'mulaiKanji',
+  'mulaiTahap3',
+  'mulaiTahap8',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -199,7 +201,7 @@ function guestAfterFirstSession(now: number): AppState {
 }
 
 function almostGrowing(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 92)
+  const user = linkedUser(now, 'Qiyala', 'google', 115)
   user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
   user.badges = { 'langkah-pertama': now - 20 * DAY }
   const lessons: Record<string, LessonProgress> = {}
@@ -262,6 +264,29 @@ function startingKanji(now: number): AppState {
   return state
 }
 
+/** Tahap 1 sampai `last` beserta ujiannya selesai, siap mulai tahap berikutnya. */
+function stagesDone(now: number, last: number, xp: number): AppState {
+  const state = startingKanji(now)
+  if (!state.user) return state
+  const stages = course.stages.filter((stage) => stage.id <= last)
+  const unitIds = allUnits(course)
+    .filter((unit) => unit.stage <= last)
+    .map((unit) => unit.id)
+  const examBadges = stages.flatMap((stage) => (stage.exam ? [[stage.exam.badge, now - DAY]] : []))
+  state.user = {
+    ...state.user,
+    stats: { ...state.user.stats, xpTotal: xp, lessonsCompleted: unitIds.length * 12 },
+    badges: { ...state.user.badges, ...Object.fromEntries(examBadges) },
+  }
+  for (const id of unitIds) state.progress.units[id] = { status: 'completed', testScore: 0.9 }
+  for (const stage of stages) {
+    if (stage.exam) state.progress.units[stage.exam.id] = { status: 'completed', testScore: 0.9 }
+  }
+  state.progress.lessons = doneLessons(unitIds, now)
+  learnItems(state.srs.items, unitIds.flatMap(unitItems), now, (index) => (index % 3) + 2)
+  return state
+}
+
 const withMascot = (state: AppState, mascot: MascotId): AppState =>
   state.user ? { ...state, user: { ...state.user, mascot } } : state
 
@@ -281,6 +306,10 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
       return withMascot(readyForExam(now), 'ace')
     case 'mulaiKanji':
       return withMascot(startingKanji(now), 'atum')
+    case 'mulaiTahap3':
+      return withMascot(stagesDone(now, 2, 2350), 'mochi')
+    case 'mulaiTahap8':
+      return withMascot(stagesDone(now, 7, 8600), 'ace')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

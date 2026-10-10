@@ -1,3 +1,4 @@
+import { legacyStageForXp } from '@/domain/catGrowth'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { emptyProgress } from '@/domain/progressModel'
@@ -29,6 +30,9 @@ export function migrate(state: AppState): AppState {
   const costume: unknown = user.costume
   if (costume !== undefined && costume !== null && !isCostume(costume))
     user = { ...user, costume: null }
+  // Data dari sebelum kursus diperluas: bentuk kucingnya dihitung dengan batas lama supaya tidak mengecil.
+  if (!user.stats.catStage)
+    user = { ...user, stats: { ...user.stats, catStage: legacyStageForXp(user.stats.xpTotal) } }
   return user === state.user ? state : { ...state, user }
 }
 

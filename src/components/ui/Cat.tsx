@@ -17,6 +17,8 @@ interface CatProps {
   face?: boolean
   size?: number | string
   animated?: boolean
+  /** Mulut bergerak seperti berbicara, misalnya selama suara diputar. */
+  talking?: boolean
   label?: string
   className?: string
 }
@@ -29,6 +31,7 @@ export function Cat({
   face = false,
   size = 120,
   animated = true,
+  talking = false,
   label,
   className,
 }: CatProps) {
@@ -43,6 +46,7 @@ export function Cat({
         alt={label ?? t.cat.mood[mood]}
         face={face}
         still={!animated}
+        talking={talking}
         costume={costume !== undefined ? costume : mascot ? null : worn}
       />
     </span>

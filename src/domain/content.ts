@@ -191,7 +191,9 @@ export type KanaSection = 'gojuon' | 'dakuten' | 'yoon'
 export type KanaScript = 'hira' | 'kata'
 export type KanaTable = Record<KanaScript, Record<KanaSection, (KanaCell | null)[][]>>
 
+/** Pos kosakata satu tahap. `unit` adalah unit terakhir tahap itu: soalnya hanya memakai butir sampai unit ini. */
 export interface PlacementGroup {
+  stage: number
   unit: string
   questions: Question[]
 }

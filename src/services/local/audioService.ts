@@ -43,6 +43,14 @@ let current: SpeechSynthesisUtterance | null = null
 let pendingSpeak: ReturnType<typeof setTimeout> | undefined
 let currentSource: AudioBufferSourceNode | null = null
 let playToken = 0
+let speaking = false
+const speakingListeners = new Set<() => void>()
+
+function setSpeaking(value: boolean) {
+  if (speaking === value) return
+  speaking = value
+  for (const listener of speakingListeners) listener()
+}
 
 function score(voice: SpeechSynthesisVoice) {
   return (
@@ -144,6 +152,8 @@ function speak(text: string, slow: boolean, busy: boolean) {
   utterance.volume = 1
   const voice = japaneseVoice()
   if (voice) utterance.voice = voice
+  utterance.onstart = () => current === utterance && setSpeaking(true)
+  utterance.onend = utterance.onerror = () => current === utterance && setSpeaking(false)
   // Disimpan supaya tidak dibersihkan browser sebelum selesai diucapkan.
   current = utterance
   // Di Chrome, bicara tepat setelah cancel bisa memotong awal suara. Beri jeda sebentar.
@@ -162,15 +172,15 @@ function silence() {
     // Klip sudah selesai.
   }
   currentSource = null
+  setSpeaking(false)
 }
 
 const webAudio = typeof window !== 'undefined' && 'AudioContext' in window
 
-// iPhone baru mengizinkan suara setelah ketukan pertama. Saat itu juga paket suara mulai diunduh.
+// iPhone baru mengizinkan suara setelah ketukan pertama.
 if (webAudio) {
   const unlock = () => {
     audioContext()
-    preloadVoice()
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
     if (session) session.type = 'playback'
   }
@@ -192,9 +202,15 @@ export const audioService: AudioService = {
 
   hasVoice: (text) => hasClip(text),
 
-  play(text, options) {
+  preload(texts) {
+    if (webAudio) preloadVoice(texts)
+  },
+
+  play(original, options) {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
+    // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
+    const text = hasClip(original, slow) ? original : kanaOf(original)
     silence()
     // Satu suku kata tanpa rekaman (huruf tunggal) tidak dibacakan suara browser yang berdesah.
     if (!hasClip(text, slow) && isOneMora(kanaOf(text))) return
@@ -215,8 +231,10 @@ export const audioService: AudioService = {
       const source = ctx.createBufferSource()
       source.buffer = buffer
       source.connect(voiceOut)
+      source.onended = () => currentSource === source && setSpeaking(false)
       source.start()
       currentSource = source
+      setSpeaking(true)
     })
   },
 
@@ -231,5 +249,12 @@ export const audioService: AudioService = {
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
     if (settings?.haptics && hapticsSupported && pattern) navigator.vibrate(pattern)
     if (settings?.sfx) tone(sound)
+  },
+
+  isSpeaking: () => speaking,
+
+  onSpeakingChange(listener) {
+    speakingListeners.add(listener)
+    return () => speakingListeners.delete(listener)
   },
 }

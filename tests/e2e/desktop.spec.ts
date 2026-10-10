@@ -13,9 +13,12 @@ async function box(page: Page, selector: string) {
 
 test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ page }) => {
   await freshStart(page)
-  await expect(page.getByText(/Huruf, kosakata, dan percakapan dasar/)).toBeVisible()
-  const hero = await box(page, 'main > div:first-child')
-  expect(hero.width).toBeGreaterThan(600)
+  await expect(page.getByText('Gratis sepenuhnya, tanpa langganan')).toBeVisible()
+  // Sambutan memenuhi layar, susunannya di tengah.
+  const screen = await box(page, 'main')
+  expect(screen.width).toBeGreaterThan(1200)
+  const start = await box(page, 'main button:has-text("Mulai belajar")')
+  expect(Math.abs(start.x + start.width / 2 - 720)).toBeLessThan(40)
   await expectNoHorizontalScroll(page)
 
   await button(page, 'Mulai belajar').click()

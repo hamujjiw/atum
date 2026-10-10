@@ -30,12 +30,19 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
   const [matched, setMatched] = useState<number[]>([])
   const [wrong, setWrong] = useState<{ left: number; right: number } | null>(null)
   const [mistake, setMistake] = useState(false)
+  const [fresh, setFresh] = useState<number | null>(null)
 
   useEffect(() => {
     if (!wrong) return
     const timer = window.setTimeout(() => setWrong(null), 450)
     return () => window.clearTimeout(timer)
   }, [wrong])
+
+  useEffect(() => {
+    if (fresh === null) return
+    const timer = window.setTimeout(() => setFresh(null), 700)
+    return () => window.clearTimeout(timer)
+  }, [fresh])
 
   useEffect(() => {
     if (matched.length === question.pairs.length) onDone(mistake)
@@ -59,6 +66,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
     setSelected(null)
     if (leftIndex === rightIndex) {
       setMatched((list) => [...list, leftIndex])
+      setFresh(leftIndex)
       audioService.cue('correct')
     } else {
       setMistake(true)
@@ -81,6 +89,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
           isSelected && styles.matchSelected,
           isWrong && styles.matchWrong,
           done && styles.matchDone,
+          fresh === entry.index && styles.matchFresh,
         )}
         aria-pressed={isSelected}
         disabled={done}

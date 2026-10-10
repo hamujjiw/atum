@@ -1,5 +1,5 @@
 import { Button, Cat, ProgressBar } from '@/components/ui'
-import { CAT_STAGES, catGrowth, type CatStage } from '@/domain/catGrowth'
+import { CAT_STAGES, catGrowth, STAGE_LEVEL, type CatStage } from '@/domain/catGrowth'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
@@ -30,7 +30,7 @@ export function CatGrew({ from, xp, onContinue }: CatGrewProps) {
   return (
     <div className={styles.summary}>
       <div className={cx(styles.growHero, 'mizutama')}>
-        <span className={cx(styles.growChip, styles.rise)}>{t.catGrew.chip}</span>
+        <span className={cx(styles.growChip, styles.rise)}>{t.catGrew.chip(growth.level)}</span>
         <div className={cx(styles.growCat, styles.popIn)} style={delay(150)}>
           <span className={cx(styles.burst, styles.burstLight)} aria-hidden="true" />
           <Sparkburst />
@@ -68,7 +68,7 @@ export function CatGrew({ from, xp, onContinue }: CatGrewProps) {
               />
               <span className={styles.rowTop}>
                 <span className={styles.small}>
-                  {t.catGrew.toNext(t.cat.stageLong[growth.next])}
+                  {t.cat.stageAt(t.cat.stageLong[growth.next], STAGE_LEVEL[growth.next])}
                 </span>
                 <span className={styles.small}>{formatNumber(xp)} XP</span>
               </span>

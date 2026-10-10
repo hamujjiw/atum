@@ -13,6 +13,7 @@ interface CatRigProps {
   alt: string
   face: boolean
   still: boolean
+  talking?: boolean
   costume: CostumeId | null
 }
 
@@ -20,7 +21,16 @@ interface CatRigProps {
  * Kucing SVG yang bagian tubuhnya digerakkan CSS. Kostum ditambahkan lebih dulu, lalu id di dalam SVG
  * diberi awalan per instans. Mode wajah memakai kotak pandang kepala dari atribut data-face-box.
  */
-export function CatRig({ mascot, stage, mood, alt, face, still, costume }: CatRigProps) {
+export function CatRig({
+  mascot,
+  stage,
+  mood,
+  alt,
+  face,
+  still,
+  talking = false,
+  costume,
+}: CatRigProps) {
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
     const base = rigs[`${mascot}-${stage}`] ?? ''
@@ -41,6 +51,7 @@ export function CatRig({ mascot, stage, mood, alt, face, still, costume }: CatRi
       data-mood={mood}
       data-face={face || undefined}
       data-still={still || undefined}
+      data-talking={talking || undefined}
       role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}

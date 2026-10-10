@@ -29,6 +29,12 @@ export const BADGE_IDS = [
   'penakluk-kana',
   'siap-ke-jepang',
   'jago-waktu',
+  'aktif-harian',
+  'jago-cerita',
+  'penjelajah',
+  'ahli-bentuk-te',
+  'pemimpi',
+  'siap-n5',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 

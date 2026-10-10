@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, Cat } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
-import { catGrowth, STAGE_MIN_XP } from '@/domain/catGrowth'
+import { catGrowth, STAGE_LEVEL, type CatStage } from '@/domain/catGrowth'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
@@ -26,6 +26,8 @@ interface FingerDoneProps {
   xpTotal: number
   /** XP yang didapat dari semua sesi jari ini. */
   xpGained: number
+  /** Bentuk kucing sekarang, supaya kucing pengguna lama tidak tampil mengecil. */
+  stage?: CatStage
   onContinue: () => void
 }
 
@@ -37,17 +39,18 @@ export function FingerDone({
   done,
   xpTotal,
   xpGained,
+  stage,
   onContinue,
 }: FingerDoneProps) {
   useScrollTop()
-  const growth = catGrowth(xpTotal)
-  const floor = STAGE_MIN_XP[growth.stage]
-  const ceiling = growth.next ? STAGE_MIN_XP[growth.next] : xpTotal
-  // Kalau kucing sudah tumbuh di tengah jari ini, cincin bentuk baru mulai dari kosong.
+  const growth = catGrowth(xpTotal, stage)
+  const floor = growth.levelFrom
+  const ceiling = growth.levelTo
+  // Kalau kucing naik level di tengah jari ini, cincin level baru mulai dari kosong.
+  const leveled = xpTotal - xpGained < floor
   const startXp = Math.max(floor, xpTotal - xpGained)
-  const span = Math.max(1, ceiling - floor)
-  const from = growth.next ? (startXp - floor) / span : 1
-  const to = growth.progressToNext
+  const from = (startXp - floor) / Math.max(1, ceiling - floor)
+  const to = growth.progressToLevel
   const [fill, setFill] = useState(() => (reducedMotion() ? to : from))
   const shown = useCountUp(xpTotal, FILL_AT, FILL_MS, startXp)
 
@@ -94,7 +97,7 @@ export function FingerDone({
               viewBox={`0 0 ${RING} ${RING}`}
               className={styles.ring}
               role="progressbar"
-              aria-label={t.fingerDone.ring(t.cat.stageLong[growth.stage])}
+              aria-label={t.cat.levelLabel(growth.level)}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(to * 100)}
@@ -125,16 +128,18 @@ export function FingerDone({
               +{xpGained} XP
             </span>
           </div>
-          <span className={styles.stage}>{t.cat.stageLong[growth.stage]}</span>
+          <span className={styles.stage}>
+            {leveled
+              ? t.fingerDone.levelUp(growth.level)
+              : `${t.cat.stageLong[growth.stage]} · ${t.cat.level(growth.level)}`}
+          </span>
           <span className={styles.numbers}>
-            {growth.next
-              ? t.fingerDone.of(formatNumber(shown), formatNumber(ceiling))
-              : `${formatNumber(shown)} XP`}
+            {t.fingerDone.of(formatNumber(shown), formatNumber(ceiling))}
           </span>
           <span className={cx(styles.hint, lesson.rise)} style={delay(FILL_AT + FILL_MS)}>
-            {growth.next
-              ? t.summary.toNextCat(formatNumber(growth.xpToNext), t.cat.stageLong[growth.next])
-              : t.cat.maxStage}
+            {t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
+            {growth.next &&
+              ` · ${t.cat.stageAt(t.cat.stageLong[growth.next], STAGE_LEVEL[growth.next])}`}
           </span>
         </div>
       </div>

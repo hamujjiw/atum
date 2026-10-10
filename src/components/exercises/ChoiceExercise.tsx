@@ -10,7 +10,7 @@ import { kanaTexts, pictureOf, readingOf } from '@/services/local/contentService
 import { t } from '@/strings/id'
 import { HintText } from './HintText'
 import { ListenButton } from './ListenButton'
-import { Speech } from './Speech'
+import { SpeakerCat, Speech } from './Speech'
 import styles from './Exercises.module.css'
 
 interface ChoiceExerciseProps {
@@ -113,6 +113,8 @@ export function ChoiceExercise({
     return () => window.removeEventListener('keydown', onKey)
   }, [checked, choices, onSelect])
 
+  const won = (choice: string) => checked && choice === selected && choice === question.answer
+
   const stateOf = (choice: string): ChoiceState => {
     if (!checked) return choice === selected ? 'selected' : 'idle'
     if (choice === question.answer) return 'correct'
@@ -148,6 +150,7 @@ export function ChoiceExercise({
 
       {question.type === 'L02' && (
         <div className={styles.audioRow}>
+          <SpeakerCat stage={stage} />
           <button
             type="button"
             className={styles.speaker}
@@ -233,7 +236,7 @@ export function ChoiceExercise({
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
-              className={styles.pictureCard}
+              className={cx(styles.pictureCard, won(choice) && styles.win)}
               onClick={() => choose(choice)}
             >
               <span className={styles.pictureInner}>
@@ -262,7 +265,7 @@ export function ChoiceExercise({
                 shortcut={index + 1}
                 state={stateOf(choice)}
                 lang={jp ? 'ja' : undefined}
-                className={grid ? undefined : styles.rowChoice}
+                className={cx(!grid && styles.rowChoice, won(choice) && styles.win)}
                 onClick={() => choose(choice)}
               >
                 <span

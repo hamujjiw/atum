@@ -233,9 +233,14 @@ export interface AudioService {
   readonly voiceCredit: string | null
   /** Ada rekaman suara untuk teks ini (bukan suara bawaan browser). */
   hasVoice(text: string): boolean
+  /** Mulai mengunduh rekaman untuk teks-teks ini, misalnya semua teks di satu sesi. */
+  preload(texts: Iterable<string>): void
   play(text: string, options?: { slow?: boolean }): void
   stop(): void
   cue(kind: CueKind): void
+  /** Sedang membacakan teks Jepang, untuk kucing yang ikut berbicara. */
+  isSpeaking(): boolean
+  onSpeakingChange(listener: () => void): () => void
 }
 
 export interface ContentService {

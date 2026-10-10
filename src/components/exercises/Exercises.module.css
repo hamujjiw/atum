@@ -110,7 +110,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-2) 0;
 }
 
@@ -424,6 +424,87 @@
 
 .muted {
   color: var(--color-text-muted);
+}
+
+/* Jawaban benar: ubin memantul bergiliran seperti ombak, lalu kilau menyapu. */
+.win {
+  position: relative;
+  overflow: hidden;
+  animation: win-bounce 420ms var(--ease-spring) calc(var(--i, 0) * 70ms) backwards;
+}
+
+.win::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--color-on-color) 65%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  animation: sweep 650ms var(--ease-out) calc(160ms + var(--i, 0) * 70ms) forwards;
+  content: '';
+  pointer-events: none;
+}
+
+.tokenRight {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  box-shadow: 0 4px 0 var(--color-success);
+  color: var(--color-success-strong);
+  transition:
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Pasangan yang baru cocok menyala hijau dengan kilau diagonal sebelum memudar. */
+.matchFresh {
+  position: relative;
+  overflow: hidden;
+  border-style: solid;
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  box-shadow: 0 4px 0 var(--color-success);
+  opacity: 1;
+  animation: win-bounce 380ms var(--ease-spring);
+}
+
+.matchFresh::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 35%,
+    color-mix(in srgb, var(--color-on-color) 70%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  animation: sweep 600ms var(--ease-out) 80ms forwards;
+  content: '';
+  pointer-events: none;
+}
+
+@keyframes win-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  40% {
+    transform: translateY(-8px) scale(1.04);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(110%);
+  }
 }
 
 @keyframes shake {

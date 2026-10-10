@@ -40,7 +40,7 @@ const romajiOfKana = new Map(
 )
 
 const vocab = placement.kosakata.flatMap((group) =>
-  group.questions.map((question) => ({ ...question, unit: group.unit })),
+  group.questions.map((question) => ({ ...question, stage: group.stage })),
 )
 
 /** Mencatat teks yang diucapkan supaya soal dengar bisa dijawab. */
@@ -54,8 +54,8 @@ async function recordSpeech(page: Page) {
   })
 }
 
-/** Menjawab benar semua soal, kecuali soal kosakata dari unit di `failFrom` ke atas. */
-function placementAnswers(failFrom?: string): Answerer {
+/** Menjawab benar semua soal, kecuali soal kosakata dari tahap `failFrom` ke atas. */
+function placementAnswers(failFrom?: number): Answerer {
   return async (page: Page) => {
     const card = (await page.locator('[class*="kanaCard"]').allInnerTexts())[0]?.trim()
     // Soal pilih huruf: kartunya berisi romaji, jawabannya huruf dengan bunyi itu.
@@ -81,9 +81,11 @@ function placementAnswers(failFrom?: string): Answerer {
       if (!prompt) return listening > 0 && 'audioText' in question && question.audioText === spoken
       if (prompt.before !== undefined)
         return text.includes(`${prompt.before}`) && text.includes(prompt.after ?? '')
-      return (prompt.jp && text.includes(prompt.jp)) || (prompt.id && text.includes(prompt.id))
+      // Teks Jepang lebih khas daripada arti (arti bisa muncul sebagai pilihan soal lain).
+      if (prompt.jp) return text.includes(prompt.jp)
+      return prompt.id ? text.includes(prompt.id) : false
     })
-    if (match && failFrom && match.unit >= failFrom) return DONT_KNOW
+    if (match && failFrom && match.stage >= failFrom) return DONT_KNOW
     if (match) return match.answer
     return listening > 0 ? (spoken ?? null) : null
   }
@@ -93,7 +95,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await onboard(page, /Belum sama sekali/)
   await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
   await expect(page.getByText('Kata baru')).toBeVisible()
-  await playUntil(page, /Sekarang tanpa bantuan/)
+  await playUntil(page, /Siap tanpa bantuan/)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Tanpa bantuan')).toBeVisible()
   await expect(page.locator('rt')).toHaveCount(0)
@@ -107,21 +109,29 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   ).toBeVisible()
 })
 
-test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 6', async ({ page }) => {
+test('tes penempatan: semua tahap dikuasai, lompat sampai tahap terakhir yang ada', async ({
+  page,
+}) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
   await expect(page).toHaveURL(/\/tes/)
   await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
-  await expect(page.getByText(/Hiragana: lulus 4 dari 4 tingkat/)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Unit 6/ })).toBeVisible()
+  await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
+  // Lulus melompat dua tahap: 1, 3, 5, 7, lalu tahap terakhir.
+  await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Kegiatan Harian: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 8 Menuju N5: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Angka/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /Unit 56/ })).toBeVisible()
   await button(page, 'Mulai').click()
-  // Lolos sampai Unit 6: perayaan dengan kostum langka Samurai dan kostum Tahap 1.
-  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 6!' })).toBeVisible()
-  await expect(page.getByText('+5 kostum Tahap 1 juga masuk lemari')).toBeVisible()
+  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum unit yang dilewati.
+  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 56!' })).toBeVisible()
+  await expect(page.getByText('+55 kostum unit juga masuk lemari')).toBeVisible()
+  await expect(page.getByText('+47 lagi')).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u6-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u56-l1/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
@@ -130,23 +140,23 @@ test('tes penempatan: semua tingkat dan unit dikuasai, mulai di Unit 6', async (
   expect(saved).toBe('samurai')
 })
 
-test('tes penempatan: naik per unit dan berhenti di unit yang belum dikuasai', async ({ page }) => {
+test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 13', async ({ page }) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers('u3'))
+  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers(3))
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers('u3'))
-  await expect(page.getByRole('heading', { name: /Unit 3/ })).toBeVisible()
-  await expect(page.getByText(/Unit 2 Enak!: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Unit 3 Benda di Sekitar: 0 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Unit 4/)).toHaveCount(0)
+  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
+  await expect(page.getByRole('heading', { name: /Unit 13/ })).toBeVisible()
+  await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Angka dan Waktu: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Kegiatan Harian: 0 dari 4/)).toBeVisible()
 })
 
 test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
   await onboard(page, /Sudah bisa hiragana Tes/)
   for (let i = 0; i < 4; i += 1) await button(page, 'Aku belum tahu').click()
   await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
-  await expect(page.getByText(/Hiragana: lulus 0 dari 4 tingkat/)).toBeVisible()
+  await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
 })
 
 test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) => {
@@ -167,9 +177,9 @@ test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) 
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
-  await expect(page.getByRole('progressbar', { name: 'Pertumbuhan kucing remaja' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: /^Level \d+$/ })).toBeVisible()
   await expect(page.getByText(/^\+3\d XP$/)).toBeVisible()
-  await expect(page.getByText(/XP lagi menuju kucing muda/)).toBeVisible()
+  await expect(page.getByText(/XP lagi ke Lv \d+/)).toBeVisible()
   await button(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/belajar/)
 })
@@ -196,7 +206,7 @@ test('huruf: kanji beta dikenalkan lewat kartu kenalan', async ({ page }) => {
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByText(/2 dari 42 kanji dipelajari/)).toBeVisible()
+  await expect(page.getByText(/2 dari 104 kanji dipelajari/)).toBeVisible()
 })
 
 test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {

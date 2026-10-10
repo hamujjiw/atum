@@ -100,11 +100,16 @@ export const kanaChars = new Map(
     .map((item) => [item.jp, item.id]),
 )
 
-const pictureByJp = new Map(
-  itemList.flatMap((item) =>
-    item.type === 'vocab' && item.emoji ? [[item.jp, item.emoji] as const] : [],
+const pictured = itemList.filter((item) => item.type === 'vocab' && item.emoji)
+// Kata yang kemudian ditulis dengan kanji (がっこう jadi 学校) tetap bergambar di soal lama yang memakai kananya.
+const pictureByJp = new Map([
+  ...pictured.flatMap((item) =>
+    item.kana && item.kana !== item.jp && !pictured.some((other) => other.jp === item.kana)
+      ? [[item.kana, item.emoji ?? ''] as const]
+      : [],
   ),
-)
+  ...pictured.map((item) => [item.jp, item.emoji ?? ''] as const),
+])
 
 export function pictureOf(jp: string): string | undefined {
   return pictureByJp.get(jp)

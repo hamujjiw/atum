@@ -13,20 +13,15 @@ import { sample, shuffle } from './shuffle'
 
 const GOJUON_SPLIT = 5
 
+const cellsOf = (rows: (KanaCell | null)[][]) =>
+  rows.flat().filter((cell): cell is KanaCell => cell !== null)
+
+/** Putaran dasar: semua gojūon. Putaran lanjut: dakuten dan huruf gabungan. */
 export function tierCells(table: KanaTable, script: KanaScript, tier: KanaTier): KanaCell[] {
   const sections = table[script]
-  const cells = (rows: (KanaCell | null)[][]) =>
-    rows.flat().filter((cell): cell is KanaCell => cell !== null)
-  switch (tier) {
-    case 'dasar':
-      return cells(sections.gojuon.slice(0, GOJUON_SPLIT))
-    case 'lanjut':
-      return cells(sections.gojuon.slice(GOJUON_SPLIT))
-    case 'dakuten':
-      return cells(sections.dakuten)
-    case 'gabungan':
-      return cells(sections.yoon)
-  }
+  return tier === 'dasar'
+    ? cellsOf(sections.gojuon)
+    : [...cellsOf(sections.dakuten), ...cellsOf(sections.yoon)]
 }
 
 let counter = 0
@@ -115,26 +110,29 @@ function wordQuestion(word: string, ids: string[]): ChoiceQuestionL01 | null {
   }
 }
 
-/** Empat soal untuk satu tingkat: baca, dengar, baca, dengar (tingkat gabungan memakai kata). */
+/**
+ * Empat soal untuk satu putaran, bergantian baca huruf dan pilih huruf. Putaran dasar mengambil dua huruf
+ * dari tiap separuh tabel; putaran lanjut dua dakuten, satu huruf gabungan, dan satu kata yang rawan salah baca.
+ */
 export function kanaTierQuestions(
   table: KanaTable,
   script: KanaScript,
   tier: KanaTier,
   words: string[],
 ): Question[] {
-  const cells = tierCells(table, script, tier)
-  const pool = [
-    ...new Map(
-      [...tierCells(table, script, 'dasar'), ...tierCells(table, script, 'lanjut'), ...cells].map(
-        (cell) => [cell.id, cell],
-      ),
-    ).values(),
-  ]
-  const picks = sample(cells, TIER_SIZE)
+  const sections = table[script]
+  const pool = [...tierCells(table, script, 'dasar'), ...tierCells(table, script, 'lanjut')]
+  const picks =
+    tier === 'dasar'
+      ? [
+          ...sample(cellsOf(sections.gojuon.slice(0, GOJUON_SPLIT)), TIER_SIZE / 2),
+          ...sample(cellsOf(sections.gojuon.slice(GOJUON_SPLIT)), TIER_SIZE / 2),
+        ]
+      : [...sample(cellsOf(sections.dakuten), 2), ...sample(cellsOf(sections.yoon), 1)]
   const questions: Question[] = picks.map((cell, index) =>
     index % 2 === 0 ? readQuestion(cell, pool, cell.id) : pickQuestion(cell, pool, cell.id),
   )
-  if (tier !== 'gabungan') return questions
-  const reading = sample(words, 2).flatMap((word) => wordQuestion(word, []) ?? [])
-  return [...questions.slice(0, TIER_SIZE - reading.length), ...reading]
+  if (tier === 'dasar') return questions
+  const reading = sample(words, 3).flatMap((word) => wordQuestion(word, []) ?? [])
+  return [...questions, ...reading].slice(0, TIER_SIZE)
 }
