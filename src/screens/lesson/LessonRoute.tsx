@@ -2,13 +2,15 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { PuzzleCard } from '@/components/app/CostumePuzzle'
 import { PuzzlePop } from '@/components/app/PuzzlePop'
+import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { UNIT_COSTUMES, unitPieces } from '@/domain/costume'
-import { findLesson, isLessonDone } from '@/domain/courseView'
+import { newPieces, stagePieces, stagePuzzles } from '@/domain/costume'
+import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
-import { varyLesson } from '@/domain/sessionVariety'
+import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
+import { usePuzzleSeed } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
@@ -31,6 +33,12 @@ export function LessonRoute() {
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
+  // Kalimat dari unit sebelumnya ikut dipakai sebagai pengingat konteks saat sesi disusun.
+  const previousId = previousUnitId(course, unitId)
+  const previous = useAsync(
+    () => (previousId ? contentService.getUnit(previousId) : Promise.resolve(null)),
+    [previousId],
+  )
   const [sessionIndex] = useState(() => {
     const done = progress.lessons[lessonId]?.sessionsDone ?? 0
     const total = found?.lesson.sessions ?? 1
@@ -39,11 +47,13 @@ export function LessonRoute() {
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
+  const seed = usePuzzleSeed()
+  const stageMeta = course.stages.find((stage) => stage.id === found?.unit.stage)
   const [start] = useState(() => ({
     srs: srs.items,
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
-    unitPassed: progress.units[unitId]?.status === 'completed',
+    pieces: stageMeta ? stagePieces(stageMeta, progress, seed) : 0,
   }))
   const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
     sessionIndex
@@ -51,13 +61,20 @@ export function LessonRoute() {
   const questions = useMemo(() => {
     if (!session) return []
     const voiced = audioService.hasVoice
-    const varied = varyLesson(session.questions, new Set(Object.keys(start.srs)), voiced)
+    const known = new Set(Object.keys(start.srs))
+    const pool = [unit.data, previous.data].flatMap(
+      (content) =>
+        content?.lessons.flatMap((lesson) => lesson.sessions.flatMap((other) => other.questions)) ??
+        [],
+    )
+    const diverse = diversifyLesson(session.questions, pool, known, voiced)
+    const varied = varyLesson(diverse, known, voiced)
     return mixLessonSession(varied, start.srs, itemsById, start.now, start.lastAccuracy, voiced)
       .questions
-  }, [session, start])
+  }, [session, start, unit.data, previous.data])
 
   if (!found) return <NotReady />
-  if (unit.status === 'loading') return <Loading />
+  if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
   if (!session) return <NotReady />
 
   const finish = async (result: PlayerResult) => {
@@ -85,12 +102,20 @@ export function LessonRoute() {
     setPhase('summary')
   }
 
+  // Kembali ke peta membawa XP dan streak yang baru didapat supaya terbang ke bar atas.
+  const home = () => {
+    const rewards: Reward[] = []
+    if (outcome?.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
+    if (outcome?.xpGained) rewards.push({ kind: 'xp', amount: outcome.xpGained })
+    navigate('/belajar', { state: { rewards } })
+  }
+
   const afterSummary = () => {
     if (!outcome) return
     if (outcome.cat.before !== outcome.cat.after) setPhase('grew')
     else if (outcome.lessonCompleted) setPhase('finger')
     else if (outcome.askToSignIn) setPhase('login')
-    else navigate('/belajar')
+    else home()
   }
 
   if (phase === 'play') {
@@ -118,7 +143,7 @@ export function LessonRoute() {
         xpTotal={outcome.xpTotal}
         xpGained={outcome.lessonXp}
         stage={outcome.cat.after}
-        onContinue={() => (outcome.askToSignIn ? setPhase('login') : navigate('/belajar'))}
+        onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )
   }
@@ -128,15 +153,19 @@ export function LessonRoute() {
       <CatGrew
         from={outcome.cat.before}
         xp={outcome.xpTotal}
-        onContinue={() => (outcome.askToSignIn ? setPhase('login') : navigate('/belajar'))}
+        onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )
   }
 
-  const costume = UNIT_COSTUMES[unitId]
-  const newPiece = outcome.sessionsDone < outcome.sessionsTotal || outcome.lessonCompleted
-  const earned = costume && newPiece && !start.unitPassed ? costume : null
-  const pieces = unitPieces(found.unit, progress)
+  // Sebagian sesi yang pertama kali selesai memberi satu keping acak untuk salah satu kostum tahap ini.
+  const piece = stageMeta
+    ? newPieces(stageMeta, seed, start.pieces, stagePieces(stageMeta, progress, seed)).at(-1)
+    : undefined
+  const puzzle =
+    piece && stageMeta
+      ? stagePuzzles(stageMeta, progress, seed).find((item) => item.costume === piece.costume)
+      : undefined
 
   return (
     <>
@@ -167,18 +196,32 @@ export function LessonRoute() {
           </span>
         }
         extra={
-          earned && (
-            <PuzzleCard costume={earned} pieces={pieces} unitCode={found.unit.code} wait={1100} />
+          piece &&
+          puzzle && (
+            <PuzzleCard
+              costume={piece.costume}
+              total={puzzle.total}
+              pieces={puzzle.pieces}
+              fresh={piece.piece}
+              stage={found.unit.stage}
+              wait={1100}
+            />
           )
         }
         actions={<SummaryButton onClick={afterSummary} />}
       />
-      {earned && <PuzzlePop costume={earned} pieces={pieces} unitCode={found.unit.code} />}
-      <LoginPrompt
-        open={phase === 'login'}
-        onLater={() => navigate('/belajar')}
-        onLinked={() => navigate('/belajar')}
-      />
+      {/* Popup keping menunggu spanduk, judul, dan kotak nilai selesai muncul. */}
+      {piece && puzzle && (
+        <PuzzlePop
+          costume={piece.costume}
+          total={puzzle.total}
+          pieces={puzzle.pieces}
+          fresh={piece.piece}
+          stage={found.unit.stage}
+          wait={2400}
+        />
+      )}
+      <LoginPrompt open={phase === 'login'} onLater={home} onLinked={home} />
     </>
   )
 }

@@ -10,3 +10,8 @@ export function useMascot(): MascotId {
 export function useCostume(): CostumeId | null {
   return useAppState().user?.costume ?? null
 }
+
+/** Biji urutan keping puzzle: waktu akun dibuat, jadi tiap akun mendapat urutan keping sendiri. */
+export function usePuzzleSeed(): number {
+  return useAppState().user?.createdAt ?? 0
+}

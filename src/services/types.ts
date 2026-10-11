@@ -223,7 +223,7 @@ export interface ProgressService {
   setCostume(costume: CostumeId | null): Promise<void>
 }
 
-export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate'
+export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
 
 export interface AudioService {
   readonly supported: boolean

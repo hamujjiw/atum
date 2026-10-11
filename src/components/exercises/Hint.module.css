@@ -43,46 +43,62 @@
 }
 
 .wordNew {
-  border-radius: 6px;
-  background-color: var(--color-done-soft);
-  color: var(--color-done-strong);
+  background-image: linear-gradient(to right, var(--color-accent-text) 45%, transparent 45%);
+  color: var(--color-accent-text);
 }
 
 .word[aria-expanded='true'] {
   color: var(--color-primary-ink);
 }
 
+.wordNew[aria-expanded='true'] {
+  color: var(--color-accent-text);
+}
+
+/* Tooltip arti kata: kotak sederhana dengan panah ke kata, seperti Duolingo. */
 .popover {
   position: absolute;
-  top: calc(100% + 2px);
+  top: calc(100% + 10px);
   left: 50%;
   z-index: 3;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
   width: max-content;
   max-width: 220px;
-  padding: 8px 12px;
-  border: 2px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-small);
   background: var(--color-surface);
-  box-shadow: var(--shadow-float);
+  color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: var(--text-small);
-  line-height: 1.35;
-  text-align: left;
+  font-size: var(--text-body);
+  line-height: 1.3;
+  text-align: center;
   white-space: normal;
   transform: translateX(calc(-50% + var(--shift, 0px)));
   animation: pop-in var(--duration-fast) var(--ease-out);
 }
 
-.meaning {
-  color: var(--color-text);
+.popover::before {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - var(--shift, 0px));
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--color-border-strong);
+  border-left: 2px solid var(--color-border-strong);
+  border-top-left-radius: 3px;
+  background: var(--color-surface);
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
 }
 
 .reading {
   color: var(--color-text-muted);
-  font-size: var(--text-micro);
+  font-family: var(--font-jp);
+  font-size: var(--text-small);
 }
 
 .intro {

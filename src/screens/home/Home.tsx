@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
+import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Paw, Skeleton } from '@/components/ui'
@@ -9,6 +10,7 @@ import { clearDemoStatus } from '@/demo/applyPreset'
 import { useAppState } from '@/hooks/useAppState'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
+import { reducedMotion } from '@/lib/motion'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings/id'
 import { LoginPrompt } from '../login/LoginPrompt'
@@ -27,7 +29,13 @@ export function Home() {
   const view = useCourseView()
   const stats = useStats()
   const navigate = useNavigate()
+  const location = useLocation()
   const [toast, showToast] = useToast()
+  // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
+  const [rewards, setRewards] = useState<Reward[] | null>(() => {
+    const list = (location.state as { rewards?: Reward[] } | null)?.rewards
+    return list?.length && !reducedMotion() ? list : null
+  })
   const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
   const [streakOpen, setStreakOpen] = useState(false)
@@ -38,6 +46,11 @@ export function Home() {
   const currentRef = useRef<HTMLButtonElement>(null)
 
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
+
+  useEffect(() => {
+    if ((location.state as { rewards?: Reward[] } | null)?.rewards)
+      navigate(location.pathname, { replace: true, state: null })
+  }, [location, navigate])
 
   useEffect(() => {
     if (status !== 'loading') return
@@ -207,6 +220,7 @@ export function Home() {
         onClose={() => setLoginFor(null)}
       />
       {toast}
+      {rewards && <RewardFly rewards={rewards} onDone={() => setRewards(null)} />}
     </div>
   )
 }

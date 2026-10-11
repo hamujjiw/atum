@@ -63,7 +63,7 @@ function Scene({ index }: { index: number }) {
               <Paw size={46} />
             </span>
           ))}
-          <span className={cx(styles.goal, styles.pop)} style={delay(1750)}>
+          <span lang="ja" className={cx(styles.goal, styles.pop)} style={delay(1750)}>
             {t.intro.goal}
           </span>
         </div>

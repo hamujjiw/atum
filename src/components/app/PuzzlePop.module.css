@@ -1,3 +1,8 @@
+/*
+ * Popup keping puzzle seperti peti keping Duolingo: kartu kecil muncul dan berbalik memperlihatkan keping,
+ * melayang di atas bayangannya, lalu papan kostum muncul dan keping masuk ke tempatnya. Papan berukuran tetap
+ * 288 x 216, sama dengan viewBox keping, supaya clip-path keping cocok dengan gambar.
+ */
 .pop {
   position: fixed;
   inset: 0;
@@ -11,80 +16,53 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: var(--color-backdrop);
+  background: color-mix(in srgb, var(--color-scrim-blue) 92%, transparent);
   cursor: pointer;
   animation: fade-in var(--duration-slow) ease-out both;
 }
 
-.card {
+.stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-4) var(--space-3);
-  border: 2px solid var(--color-done-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 6px 0 var(--color-done-edge);
+  color: var(--color-on-color);
   pointer-events: none;
-  animation: card-in 320ms var(--ease-spring) both;
+  text-align: center;
 }
 
-.pop[data-leaving] .scrim {
+.pop[data-leaving] .scrim,
+.pop[data-leaving] .stage {
   animation: fade-out 260ms ease-in forwards;
 }
 
-.pop[data-leaving] .card {
-  animation: card-out 260ms ease-in forwards;
-}
-
-.badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-top: calc(-1 * var(--space-8));
-  border: 3px solid var(--color-surface);
-  border-radius: 50%;
-  background: var(--color-done);
-  color: var(--color-done-ink);
-  box-shadow: 0 3px 0 var(--color-done-edge);
-}
-
 .title {
-  font-size: var(--text-card-title);
+  font-size: var(--text-heading);
   font-weight: var(--font-weight-heavy);
+  animation: fade-in var(--duration-slow) ease-out 200ms both;
 }
 
 .subtitle {
-  margin-top: -6px;
-  color: var(--color-text-muted);
+  color: var(--color-on-primary-muted);
   font-size: var(--text-small);
+  animation: fade-in var(--duration-slow) ease-out 300ms both;
 }
 
-/* Ukuran tetap sama dengan viewBox keping (288 x 216), supaya clip-path keping cocok dengan gambar. */
 .board {
   position: relative;
   width: 288px;
   height: 216px;
-  margin-top: var(--space-1);
+  margin-block: var(--space-3);
+  perspective: 900px;
 }
 
 .frame {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: var(--radius-small);
-}
-
-.picture {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--radius-card);
+  animation: board-in 420ms var(--ease-out) 1250ms both;
 }
 
 .grid {
@@ -95,53 +73,100 @@
   overflow: visible;
 }
 
+/* Celah antarkeping memakai warna nampan; tiap keping punya tepi bawah seperti tombol. */
+.tray {
+  fill: var(--color-background-2);
+  fill-rule: evenodd;
+}
+
+.edge,
+.edgeShown,
+.edgeFresh {
+  fill: var(--color-locked-dark);
+  fill-rule: evenodd;
+}
+
+.edgeShown {
+  fill: var(--color-primary-dark);
+}
+
+.edgeFresh {
+  fill: var(--color-done-edge);
+}
+
 .missing,
 .slot {
   fill: var(--color-locked);
-  stroke: var(--color-locked-dark);
-  stroke-dasharray: 5 5;
-  stroke-width: 2;
 }
 
 .slot {
   fill: var(--color-locked-dark);
-  animation: slot-wait 900ms ease-in-out 200ms infinite alternate;
-}
-
-.edge {
-  fill: none;
-  stroke: var(--color-on-color);
-  stroke-opacity: 0.6;
-  stroke-width: 1.5;
+  animation: slot-wait 700ms ease-in-out 1400ms infinite alternate;
 }
 
 .land {
   fill: none;
   stroke: var(--color-done);
   stroke-linejoin: round;
-  stroke-width: 4;
+  stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
   animation: land 420ms var(--ease-spring) both;
 }
 
-/* Keping baru: terbang dari bawah, berputar sedikit, lalu masuk tepat ke tempatnya. */
+/*
+ * Keping baru: dua sisi yang berbalik, lalu terbang dari titik melayang ke tempatnya di papan. Jangan
+ * menganimasikan opacity di sini: opacity membuat Chrome meratakan 3D sehingga sisi belakang tidak tampil.
+ */
 .flight {
   position: absolute;
   inset: 0;
-  animation: fly 900ms cubic-bezier(0.25, 0.9, 0.3, 1.12) 300ms both;
+  transform-style: preserve-3d;
+  animation: reveal 2300ms linear both;
 }
 
-.piece {
+.side,
+.back {
+  backface-visibility: hidden;
+}
+
+.front {
   position: absolute;
   inset: 0;
 }
 
 .pieceEdge {
   fill: none;
-  stroke: var(--color-done);
+  stroke: var(--color-on-color);
   stroke-linejoin: round;
-  stroke-width: 3;
+  stroke-width: 2;
+}
+
+/* Sisi belakang: kartu biru berlambang paw, bergaya tombol. */
+.back {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-small);
+  background: linear-gradient(var(--color-primary-light), var(--color-primary));
+  box-shadow:
+    0 0 0 2px var(--color-on-color),
+    0 4px 0 2px var(--color-primary-dark);
+  color: var(--color-on-color);
+  transform: rotateY(180deg);
+}
+
+.shadow {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  width: 92px;
+  height: 14px;
+  margin-left: -46px;
+  border-radius: 50%;
+  background: var(--color-backdrop);
+  opacity: 0;
+  animation: shadow 2300ms linear both;
 }
 
 .sparks {
@@ -168,11 +193,6 @@
   background: var(--color-done-light);
 }
 
-.complete .frame {
-  box-shadow: 0 0 0 4px var(--color-done);
-  animation: complete 900ms ease-in-out 200ms 2 alternate;
-}
-
 .count {
   padding: 4px 12px;
   border-radius: var(--radius-pill);
@@ -187,6 +207,77 @@
   animation: count-pop 360ms var(--ease-spring) both;
 }
 
+.complete .frame {
+  box-shadow: 0 0 0 4px var(--color-done);
+  animation: complete 900ms ease-in-out 200ms 2 alternate;
+}
+
+@keyframes reveal {
+  0% {
+    transform: translate(var(--dx), var(--dy)) scale(calc(var(--s) * 0.1)) rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  14% {
+    transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+
+  30% {
+    transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  42% {
+    transform: translate(var(--dx), calc(var(--dy) - 8px)) scale(var(--s)) rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  54% {
+    transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  62% {
+    transform: translate(var(--dx), calc(var(--dy) - 10px)) scale(var(--s)) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes shadow {
+  12% {
+    opacity: 0;
+  }
+
+  24%,
+  54% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  42% {
+    opacity: 0.45;
+    transform: scaleX(0.85);
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -196,36 +287,6 @@
 @keyframes fade-out {
   to {
     opacity: 0;
-  }
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.9);
-  }
-}
-
-@keyframes card-out {
-  to {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-}
-
-@keyframes fly {
-  0% {
-    opacity: 0;
-    transform: translate(var(--from-x), var(--from-y)) rotate(-24deg) scale(1.2);
-  }
-
-  18% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -266,14 +327,25 @@
   }
 }
 
+/* Papan berukuran tetap supaya keping cocok; di desktop seluruh isi diperbesar. */
+@media (min-width: 1024px) {
+  .stage {
+    scale: 1.4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scrim,
-  .card,
+  .stage,
+  .title,
+  .subtitle,
+  .frame,
   .pop[data-leaving] .scrim,
-  .pop[data-leaving] .card,
+  .pop[data-leaving] .stage,
   .slot,
   .land,
   .flight,
+  .shadow,
   .countPop,
   .complete .frame {
     animation: none;

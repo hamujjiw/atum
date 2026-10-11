@@ -1,8 +1,10 @@
-import { UnitCostumeCard } from '@/components/app/CostumeReward'
+import { StageCostumeCard } from '@/components/app/CostumeReward'
 import { BottomSheet, Button, Icon } from '@/components/ui'
-import { UNIT_COSTUMES, unitPieces } from '@/domain/costume'
+import { stagePuzzles } from '@/domain/costume'
 import type { UnitView } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
+import { usePuzzleSeed } from '@/hooks/useMascot'
+import { course } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings/id'
 import styles from './Home.module.css'
@@ -16,7 +18,11 @@ interface UnitSheetProps {
 
 export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
   const { progress } = useAppState()
-  const costume = unit ? UNIT_COSTUMES[unit.meta.id] : undefined
+  const seed = usePuzzleSeed()
+  const stage = unit ? course.stages.find((item) => item.id === unit.meta.stage) : undefined
+  // Kostum yang sedang dikumpulkan: yang pertama belum lengkap, atau yang terakhir kalau semua lengkap.
+  const puzzles = stage ? stagePuzzles(stage, progress, seed) : []
+  const costume = puzzles.find((puzzle) => !puzzle.owned) ?? puzzles.at(-1)
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
   const canSkip =
     unit?.status === 'current' && unit.test.status === 'locked' && unit.meta.test.playable
@@ -44,10 +50,11 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
         <div className={styles.sheetBody} data-tahap={unit.meta.stage}>
           <p className={styles.muted}>{unit.meta.goal}</p>
           {costume && (
-            <UnitCostumeCard
-              costume={costume}
-              pieces={unitPieces(unit.meta, progress)}
-              owned={progress.units[unit.meta.id]?.status === 'completed'}
+            <StageCostumeCard
+              costume={costume.costume}
+              pieces={costume.pieces.length}
+              total={costume.total}
+              owned={costume.owned}
             />
           )}
           <ol className={styles.lessonList}>

@@ -1,46 +1,43 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { Cat, Icon } from '@/components/ui'
-import { PIECE_ORDER, PUZZLE_PIECES, type CostumeId } from '@/domain/costume'
-import { useStats } from '@/hooks/useStats'
+import { Paw } from '@/components/ui'
+import type { CostumeId } from '@/domain/costume'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { t } from '@/strings/id'
-import { PUZZLE_COLS, PUZZLE_PATHS, PUZZLE_VIEWBOX } from './puzzleShape'
+import { PuzzlePicture } from './CostumePuzzle'
+import { BOARD_W, PUZZLE_VIEWBOX, puzzleGrid } from './puzzleShape'
 import styles from './PuzzlePop.module.css'
 
-/** Keping mendarat 1,2 detik setelah popup muncul (jeda 300 ms + terbang 900 ms di CSS). */
-const LAND_MS = 1200
-/** Popup tampil sekitar 3,4 detik, lalu menghilang sendiri. */
-const STAY_MS = 3400
+/** Keping muncul, berbalik, melayang, lalu masuk ke tempatnya di papan dalam 2,3 detik (lihat CSS). */
+const LAND_MS = 2300
+/** Popup tampil sekitar 4,3 detik, lalu menghilang sendiri. */
+const STAY_MS = 4300
 const LEAVE_MS = 260
-const SIZE = 72
+/** Ukuran keping saat melayang di atas papan, dan titik melayangnya. */
+const HOVER_SIZE = 150
+const HOVER_Y = 92
 const SPARKS = 8
 
 interface PuzzlePopProps {
   costume: CostumeId
-  /** Jumlah keping sesudah sesi ini, termasuk keping baru. */
-  pieces: number
-  unitCode: string
+  total: number
+  /** Keping yang terpasang sesudah sesi ini, termasuk keping baru. */
+  pieces: number[]
+  /** Nomor keping baru. */
+  fresh: number
+  stage: number
   /** Jeda sebelum popup muncul, supaya ringkasan sempat tampil dulu. */
   wait?: number
 }
 
-function Picture({ costume }: { costume: CostumeId }) {
-  const { cat } = useStats()
-  return (
-    <div className={cx(styles.picture, 'mizutama')}>
-      <Cat stage={cat.stage} costume={costume} animated={false} size="56%" label="" />
-    </div>
-  )
-}
-
 /**
- * Popup di akhir sesi pelajaran: keping puzzle baru terbang ke tempatnya di gambar kostum, lalu popup
- * menutup sendiri. Ketuk di mana saja untuk menutup lebih cepat.
+ * Popup keping puzzle di akhir sesi pelajaran, seperti peti keping di Duolingo: kartu kecil muncul, berbalik
+ * memperlihatkan kepingnya, melayang sebentar, lalu papan kostum muncul dan keping masuk ke tempatnya.
+ * Popup menutup sendiri; ketuk di mana saja untuk menutup lebih cepat.
  */
-export function PuzzlePop({ costume, pieces, unitCode, wait = 1300 }: PuzzlePopProps) {
+export function PuzzlePop({ costume, total, pieces, fresh, stage, wait = 1300 }: PuzzlePopProps) {
   const [phase, setPhase] = useState<'wait' | 'show' | 'leave' | 'gone'>('wait')
   const [landed, setLanded] = useState(false)
 
@@ -66,16 +63,18 @@ export function PuzzlePop({ costume, pieces, unitCode, wait = 1300 }: PuzzlePopP
     return () => window.clearTimeout(timer)
   }, [phase])
 
-  if (phase === 'wait' || phase === 'gone' || pieces < 1) return null
+  if (phase === 'wait' || phase === 'gone' || pieces.length < 1) return null
 
-  const newest = PIECE_ORDER[pieces - 1] ?? 0
-  const placed = new Set<number>(PIECE_ORDER.slice(0, pieces - 1))
-  const cx0 = (newest % PUZZLE_COLS) * SIZE + SIZE / 2
-  const cy0 = Math.floor(newest / PUZZLE_COLS) * SIZE + SIZE / 2
-  const full = pieces >= PUZZLE_PIECES
+  const grid = puzzleGrid(total)
+  const face = grid.faces[fresh] ?? ''
+  const box = grid.boxes[fresh] ?? { x: 0, y: 0, w: 1, h: 1 }
+  const [cx0, cy0] = grid.centers[fresh] ?? [0, 0]
+  const placed = new Set(pieces.filter((piece) => piece !== fresh))
+  const full = pieces.length >= total
   const flight = {
-    '--from-x': `${144 - cx0}px`,
-    '--from-y': `${300 - cy0}px`,
+    '--dx': `${BOARD_W / 2 - cx0}px`,
+    '--dy': `${HOVER_Y - cy0}px`,
+    '--s': HOVER_SIZE / Math.max(box.w, box.h),
     transformOrigin: `${cx0}px ${cy0}px`,
   } as CSSProperties
 
@@ -87,43 +86,58 @@ export function PuzzlePop({ costume, pieces, unitCode, wait = 1300 }: PuzzlePopP
         aria-label={t.common.close}
         onClick={() => setPhase((now) => (now === 'show' ? 'leave' : now))}
       />
-      <div className={styles.card} role="status">
-        <span className={styles.badge} aria-hidden="true">
-          <Icon name="puzzle" size={24} strokeWidth={2.4} />
-        </span>
+      <div className={styles.stage} role="status">
         <span className={styles.title}>{full && landed ? t.puzzle.complete : t.puzzle.title}</span>
-        <span className={styles.subtitle}>{t.puzzle.subtitle(unitCode)}</span>
+        <span className={styles.subtitle}>{t.puzzle.subtitle(stage)}</span>
         <div className={cx(styles.board, full && landed && styles.complete)}>
           <div className={styles.frame}>
-            <Picture costume={costume} />
+            <PuzzlePicture costume={costume} />
             <svg viewBox={PUZZLE_VIEWBOX} className={styles.grid} aria-hidden="true">
-              {PUZZLE_PATHS.map((d, index) => {
-                if (index === newest) {
-                  return landed ? (
-                    <path key={index} d={d} className={styles.land} />
-                  ) : (
-                    <path key={index} d={d} className={styles.slot} />
-                  )
-                }
+              <path d={grid.gaps} className={styles.tray} />
+              {grid.faces.map((d, index) => {
+                const shown = index === fresh ? landed : placed.has(index)
+                const tone =
+                  index === fresh && landed
+                    ? styles.edgeFresh
+                    : shown
+                      ? styles.edgeShown
+                      : styles.edge
                 return (
-                  <path
-                    key={index}
-                    d={d}
-                    className={placed.has(index) ? styles.edge : styles.missing}
-                  />
+                  <g key={index}>
+                    <path d={grid.edges[index]} className={tone} />
+                    {!shown && (
+                      <path d={d} className={index === fresh ? styles.slot : styles.missing} />
+                    )}
+                    {index === fresh && landed && <path d={d} className={styles.land} />}
+                  </g>
                 )
               })}
             </svg>
           </div>
           {!landed && (
-            <div className={styles.flight} style={flight} aria-hidden="true">
-              <div className={styles.piece} style={{ clipPath: `path('${PUZZLE_PATHS[newest]}')` }}>
-                <Picture costume={costume} />
+            <>
+              <span className={styles.shadow} aria-hidden="true" />
+              <div className={styles.flight} style={flight} aria-hidden="true">
+                <svg viewBox={PUZZLE_VIEWBOX} className={cx(styles.grid, styles.side)}>
+                  <path d={grid.edges[fresh]} className={styles.edgeShown} />
+                </svg>
+                <div
+                  className={cx(styles.front, styles.side)}
+                  style={{ clipPath: `path('${face}')` }}
+                >
+                  <PuzzlePicture costume={costume} />
+                </div>
+                <svg viewBox={PUZZLE_VIEWBOX} className={cx(styles.grid, styles.side)}>
+                  <path d={face} className={styles.pieceEdge} />
+                </svg>
+                <span
+                  className={styles.back}
+                  style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+                >
+                  <Paw size={Math.round(Math.min(box.w, box.h) * 0.55)} />
+                </span>
               </div>
-              <svg viewBox={PUZZLE_VIEWBOX} className={styles.grid}>
-                <path d={PUZZLE_PATHS[newest]} className={styles.pieceEdge} />
-              </svg>
-            </div>
+            </>
           )}
           {landed && (
             <span className={styles.sparks} style={{ left: cx0, top: cy0 }} aria-hidden="true">
@@ -137,9 +151,9 @@ export function PuzzlePop({ costume, pieces, unitCode, wait = 1300 }: PuzzlePopP
           )}
         </div>
         <span className={cx(styles.count, landed && styles.countPop)} aria-hidden="true">
-          {landed ? pieces : pieces - 1}/{PUZZLE_PIECES}
+          {landed ? pieces.length : pieces.length - 1}/{total}
         </span>
-        <span className="sr-only">{t.puzzle.alt(pieces)}</span>
+        <span className="sr-only">{t.puzzle.alt(pieces.length, total)}</span>
       </div>
     </div>,
     document.body,

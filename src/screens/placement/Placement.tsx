@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
-import { placementCostumes, UNIT_COSTUMES, type CostumeId } from '@/domain/costume'
+import { ownedCostumes, placementCostumes, type CostumeId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import {
   canTakeVocab,
@@ -12,11 +12,16 @@ import {
   knownScripts,
   nextCheckpoint,
   nextTier,
+  nextUnitProbe,
   placementStartUnit,
+  probeUnits,
   stagePassed,
   tierPassed,
   tiersPassed,
   TIER_SIZE,
+  UNIT_PROBE_SIZE,
+  unitPassed,
+  unitProbeQuestions,
   type KanaLevel,
   type KanaTier,
   type PlacementScores,
@@ -37,11 +42,14 @@ type Step =
   | { part: 'kana'; script: KanaScript; tier: KanaTier; questions: Question[]; round: number }
   | { part: 'bridge' }
   | { part: 'vocab'; stage: number; questions: Question[]; round: number }
+  | { part: 'unit'; unit: string; questions: Question[]; round: number }
+  | { part: 'loading' }
   | { part: 'result' }
   | { part: 'celebrate'; costume: CostumeId }
 
-/** Perkiraan soal kosakata untuk bilah kemajuan: biasanya tiga pos tahap. */
+/** Perkiraan soal kosakata untuk bilah kemajuan: biasanya tiga pos tahap, lalu dua atau tiga unit. */
 const VOCAB_ESTIMATE = 12
+const UNIT_ESTIMATE = 3 * UNIT_PROBE_SIZE
 
 const correctCount = (result: PlayerResult) =>
   result.answers.filter((answer) => answer.correct).length
@@ -55,6 +63,7 @@ const stageUnits = course.stages.map((stage) => ({
   id: stage.id,
   units: stage.units.map((unit) => unit.id),
 }))
+const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? 'u1-l1'
 
@@ -64,7 +73,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
   const checkpoints = content.kosakata.map((group) => group.stage)
   const navigate = useNavigate()
-  const { user } = useAppState()
+  const { user, progress } = useAppState()
   const withKatakana = user?.onboarding?.kana === 'both'
   const kanaStep = (script: KanaScript, tier: KanaTier, round: number): Step => ({
     part: 'kana',
@@ -84,6 +93,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     hiragana: [],
     katakana: withKatakana ? [] : null,
     stages: [],
+    units: [],
   })
   const [knownKana, setKnownKana] = useState<string[]>([])
   const [answered, setAnswered] = useState(0)
@@ -98,11 +108,36 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       kanaLeft(scores.hiragana) +
       kanaLeft(scores.katakana) +
-      Math.max(4, VOCAB_ESTIMATE - scores.stages.length * 4)
+      Math.max(4, VOCAB_ESTIMATE - scores.stages.length * 4) +
+      Math.max(UNIT_PROBE_SIZE, UNIT_ESTIMATE - (scores.units?.length ?? 0) * UNIT_PROBE_SIZE)
     )
   }
 
-  if (step.part === 'kana' || step.part === 'vocab') {
+  // Sesudah pos tahap: uji unit di tahap awal satu per satu sampai unit mulainya ketemu.
+  const probeNext = (next: PlacementScores, round: number) => {
+    const unit = nextUnitProbe(probeUnits(next, stageUnits), next.units ?? [])
+    if (!unit) {
+      setStep({ part: 'result' })
+      return
+    }
+    setStep({ part: 'loading' })
+    void contentService.getUnit(unit).then((content) => {
+      const questions = unitProbeQuestions(content?.test?.questions ?? [])
+      if (questions.length > 0) {
+        setStep({ part: 'unit', unit, questions, round })
+        return
+      }
+      // Unit tanpa soal ulangan dianggap dikuasai supaya pencarian tetap berjalan.
+      const units = [...(next.units ?? []), { unit, correct: 1, total: 1 }]
+      const scored = { ...next, units }
+      setScores(scored)
+      probeNext(scored, round)
+    })
+  }
+
+  if (step.part === 'loading') return <Loading />
+
+  if (step.part === 'kana' || step.part === 'vocab' || step.part === 'unit') {
     const total = answered + Math.max(remaining(), step.questions.length)
     const label =
       step.part === 'kana'
@@ -110,7 +145,9 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             t.placement.parts[step.script === 'hira' ? 'hiragana' : 'katakana'],
             t.placement.tiers[step.tier],
           )
-        : t.placement.stagePart(step.stage)
+        : step.part === 'vocab'
+          ? t.placement.stagePart(step.stage)
+          : t.placement.unitPart(unitCode(step.unit))
     return (
       <LessonPlayer
         key={`${step.part}-${step.round}`}
@@ -141,13 +178,25 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             else setStep(canTakeVocab(next) ? { part: 'bridge' } : { part: 'result' })
             return
           }
+          if (step.part === 'unit') {
+            const units = [
+              ...(scores.units ?? []),
+              { unit: step.unit, correct, total: step.questions.length },
+            ]
+            const next = { ...scores, units }
+            setScores(next)
+            probeNext(next, round)
+            return
+          }
           const list = [
             ...scores.stages,
             { stage: step.stage, correct, total: step.questions.length },
           ]
-          setScores({ ...scores, stages: list })
+          const next = { ...scores, stages: list }
+          setScores(next)
           const stage = nextCheckpoint(list, checkpoints)
-          setStep(stage ? vocabStep(stage, round) : { part: 'result' })
+          if (stage) setStep(vocabStep(stage, round))
+          else probeNext(next, round)
         }}
       />
     )
@@ -202,7 +251,9 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       <SkipCelebration
         costume={step.costume}
-        bonus={skipped.flatMap((unit) => UNIT_COSTUMES[unit.id] ?? [])}
+        bonus={ownedCostumes(course, progress, user?.createdAt ?? 0).filter(
+          (costume) => costume !== step.costume,
+        )}
         unit={startUnit}
         onStart={async (wear) => {
           if (wear) await progressService.setCostume(step.costume)
@@ -279,6 +330,18 @@ function PlacementTest({ content }: { content: PlacementContent }) {
                 stagePassed(score) ? 'fluent' : 'none',
               ),
             )}
+          {(scores.units ?? []).map((score) =>
+            row(
+              `unit-${score.unit}`,
+              t.placement.unitScore(
+                unitCode(score.unit),
+                units.find((unit) => unit.id === score.unit)?.title ?? '',
+                score.correct,
+                score.total,
+              ),
+              unitPassed(score) ? 'fluent' : 'none',
+            ),
+          )}
         </ul>
         <p className={styles.muted}>
           {notes.length > 0 ? notes.join(' ') : t.placement.kanaFromStart}

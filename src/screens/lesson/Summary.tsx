@@ -34,6 +34,10 @@ interface SummaryProps {
 
 const SPARKS = 14
 const AWARD_START = 420
+/** Dengan spanduk, kotak nilai menunggu judul selesai muncul. */
+const BANNER_OFFSET = 830
+const LETTERS_START = 560
+const LETTER_STEP = 38
 const AWARD_STEP = 140
 
 /** Ledakan kecil di belakang kucing saat layar ringkasan muncul. */
@@ -66,8 +70,16 @@ function AwardValue({ value, wait }: { value: string; wait: number }) {
 }
 
 /** Kotak nilai yang muncul bergiliran lalu angkanya menghitung naik. */
-export function Award({ stat, index }: { stat: SummaryStat; index: number }) {
-  const wait = AWARD_START + index * AWARD_STEP
+export function Award({
+  stat,
+  index,
+  offset = 0,
+}: {
+  stat: SummaryStat
+  index: number
+  offset?: number
+}) {
+  const wait = AWARD_START + offset + index * AWARD_STEP
   return (
     <div className={cx(styles.award, styles[stat.tone], styles.popIn)} style={delay(wait)}>
       <div className={styles.awardHead}>{stat.label}</div>
@@ -89,10 +101,53 @@ export function Confetti() {
   )
 }
 
-export function BadgeRow({ badges }: { badges: BadgeId[] }) {
+/**
+ * Spanduk selesai: pita biru miring dengan ujung terlipat menyapu masuk dari kiri sambil membawa kucing,
+ * kucingnya melompat saat pita berhenti, lalu pita disapu kilau dan bintang berkelip di ujungnya.
+ */
+function Banner({ stage }: { stage: CatStage }) {
+  return (
+    <div className={styles.banner} aria-hidden="true">
+      <div className={styles.bannerTilt}>
+        <span className={styles.bannerLines}>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className={cx(styles.bannerTail, styles.bannerTailStart)} />
+        <span className={cx(styles.bannerTail, styles.bannerTailEnd)} />
+        <span className={styles.bannerBand}>
+          <span className={styles.bannerShine} />
+        </span>
+        <span className={styles.bannerStar} />
+        <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
+        <span className={styles.bannerRider} data-stage={stage}>
+          <span className={styles.bannerJump}>
+            <Cat stage={stage} mood="cheer" size="100%" label="" />
+          </span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** Judul yang muncul huruf demi huruf setelah spanduk berhenti. */
+function Letters({ text, start }: { text: string; start: number }) {
+  return (
+    <>
+      {[...text].map((letter, index) => (
+        <span key={index} className={styles.letter} style={delay(start + index * LETTER_STEP)}>
+          {letter}
+        </span>
+      ))}
+    </>
+  )
+}
+
+export function BadgeRow({ badges, offset = 0 }: { badges: BadgeId[]; offset?: number }) {
   if (badges.length === 0) return null
   return (
-    <div className={cx(styles.badgeRow, styles.popIn)} style={delay(860)}>
+    <div className={cx(styles.badgeRow, styles.popIn)} style={delay(860 + offset)}>
       {badges.map((badge) => (
         <span key={badge} className={styles.badgeChip}>
           <Icon name="star" size={18} />
@@ -123,21 +178,48 @@ export function Summary({
   const after = grew ? 1 : growth.progressToLevel
   const [bar, setBar] = useState(leveled ? 0 : before.progressToLevel)
   const cheer = mood === 'cheer'
+  const offset = cheer ? BANNER_OFFSET : 0
+  // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
+  const [lettersDone, setLettersDone] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setLettersDone(true),
+      LETTERS_START + title.length * LETTER_STEP + 420,
+    )
+    return () => window.clearTimeout(timer)
+  }, [title])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setBar(after), 1100)
+    const timer = window.setTimeout(() => setBar(after), 1100 + offset)
     return () => window.clearTimeout(timer)
-  }, [after])
+  }, [after, offset])
   return (
     <div className={styles.summary}>
       <div className={styles.summaryBody}>
         {cheer && <Confetti />}
-        <div className={cx(styles.burstWrap, styles.popIn)}>
-          <span className={styles.burst} aria-hidden="true" />
-          {cheer && <span className={styles.sticker} aria-hidden="true" />}
-          {cheer && <Sparkburst />}
+        {cheer ? (
+          <Banner stage={stage} />
+        ) : (
+          <div className={cx(styles.burstWrap, styles.popIn)}>
+            <span className={styles.burst} aria-hidden="true" />
+            <Cat stage={stage} mood={mood} size={170} label="" />
+          </div>
+        )}
+        <div className={styles.center}>
+          {cheer ? (
+            <h1
+              className={cx(styles.display, perfect && lettersDone && styles.shine)}
+              aria-label={title}
+            >
+              {lettersDone ? title : <Letters text={title} start={LETTERS_START} />}
+            </h1>
+          ) : (
+            <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
+              {title}
+            </h1>
+          )}
           {perfect && (
             <span className={styles.twinkles} aria-hidden="true">
               <Icon name="star" size={22} strokeWidth={2.4} />
@@ -145,24 +227,24 @@ export function Summary({
               <Icon name="star" size={18} strokeWidth={2.4} />
             </span>
           )}
-          <Cat stage={stage} mood={mood} size={170} label="" />
-        </div>
-        <div className={cx(styles.center, styles.rise)} style={delay(200)}>
-          <h1 className={cx(styles.display, perfect && styles.shine)}>{title}</h1>
-          {subtitle && <p className={styles.muted}>{subtitle}</p>}
+          {subtitle && (
+            <p className={cx(styles.muted, styles.rise)} style={delay(cheer ? 1100 : 260)}>
+              {subtitle}
+            </p>
+          )}
         </div>
         <div className={styles.awards}>
           {stats.map((stat, index) => (
-            <Award key={stat.label} stat={stat} index={index} />
+            <Award key={stat.label} stat={stat} index={index} offset={offset} />
           ))}
         </div>
-        <BadgeRow badges={outcome.badges} />
+        <BadgeRow badges={outcome.badges} offset={offset} />
         {extra && (
-          <div className={cx(styles.extra, styles.rise)} style={delay(880)}>
+          <div className={cx(styles.extra, styles.rise)} style={delay(880 + offset)}>
             {extra}
           </div>
         )}
-        <div className={cx(styles.listCard, styles.rise)} style={delay(900)}>
+        <div className={cx(styles.listCard, styles.rise)} style={delay(900 + offset)}>
           {items && <div className={styles.listRow}>{items}</div>}
           <div className={styles.listRow}>
             <ProgressRing
@@ -205,7 +287,7 @@ export function Summary({
           </div>
         </div>
       </div>
-      <div className={cx(styles.footer, styles.rise)} style={delay(1000)}>
+      <div className={cx(styles.footer, styles.rise)} style={delay(1000 + offset)}>
         {actions}
       </div>
     </div>

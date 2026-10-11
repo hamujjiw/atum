@@ -3,6 +3,7 @@ import { Button, Cat, Icon, Logo, Paw, ProgressBar, ProgressRing } from '@/compo
 import { STAGE_LEVEL } from '@/domain/catGrowth'
 import { useAppState } from '@/hooks/useAppState'
 import { useMascot } from '@/hooks/useMascot'
+import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { formatNumber, t } from '@/strings/id'
@@ -11,7 +12,11 @@ import { NavItems } from './TabBar'
 import styles from './Desktop.module.css'
 
 function StatRow() {
-  const { cat, streak, xp } = useStats()
+  const stats = useStats()
+  const hold = useRewardHold()
+  const { cat } = stats
+  const streak = stats.streak - hold.streak
+  const xp = stats.xp - hold.xp
   const mascot = useMascot()
   return (
     <div className={styles.statRow}>
@@ -30,11 +35,16 @@ function StatRow() {
       <span
         className={cx(styles.stat, streak > 0 ? styles.streak : styles.off)}
         aria-label={t.home.streakLabel(streak)}
+        data-reward-target="streak"
       >
         <Paw size={24} />
         {streak}
       </span>
-      <span className={cx(styles.stat, styles.xp)} aria-label={t.home.xpLabel(xp)}>
+      <span
+        className={cx(styles.stat, styles.xp)}
+        aria-label={t.home.xpLabel(xp)}
+        data-reward-target="xp"
+      >
         <XpIcon />
         {formatNumber(xp)}
       </span>

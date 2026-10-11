@@ -1,0 +1,327 @@
+/*
+ * Hadiah setelah sesi: lencana kecil dengan sinar bergerigi dan konfeti meletup tepat di bawah
+ * penghitungnya, lalu melompat masuk ke ikon. Posisi dan lintasan diatur di RewardFly.tsx.
+ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast) + 1);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.center {
+  --burst-fill: var(--color-done-soft);
+  --burst-edge: var(--color-done);
+  --badge-top: var(--color-done-light);
+  --badge-bottom: var(--color-done);
+  --badge-edge: var(--color-done-edge);
+  --badge-ink: var(--color-done-ink);
+  --spark: var(--color-done);
+
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.center[data-kind='streak'] {
+  --burst-fill: var(--color-streak-soft);
+  --burst-edge: var(--color-streak);
+  --badge-top: var(--color-streak-light);
+  --badge-bottom: var(--color-streak);
+  --badge-edge: var(--color-streak-edge);
+  --badge-ink: var(--color-streak-ink);
+  --spark: var(--color-streak);
+}
+
+/* Cahaya lembut supaya hadiah terbaca di atas peta. */
+.center::before {
+  position: absolute;
+  top: -110px;
+  left: -110px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-background) 0%,
+    color-mix(in srgb, var(--color-background) 80%, transparent) 45%,
+    transparent 70%
+  );
+  animation: fade-in 260ms ease-out both;
+  content: '';
+}
+
+.burst {
+  position: absolute;
+  top: -75px;
+  left: -75px;
+  width: 150px;
+  max-width: none;
+  height: 150px;
+  overflow: visible;
+  animation:
+    burst-in 420ms cubic-bezier(0.34, 1.5, 0.64, 1) both,
+    spin 6s linear infinite;
+}
+
+.burst polygon {
+  fill: var(--burst-fill);
+  stroke: var(--burst-edge);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.shock {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  width: 96px;
+  height: 96px;
+  border: 4px solid var(--burst-edge);
+  border-radius: 50%;
+  opacity: 0;
+  animation: shock 620ms ease-out 80ms both;
+}
+
+.confetti {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 8px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--color-done);
+  opacity: 0;
+  animation: confetti 1100ms cubic-bezier(0.2, 0.7, 0.4, 1) 120ms both;
+}
+
+.confetti:nth-of-type(5n + 1) {
+  background: var(--color-primary-light);
+}
+
+.confetti:nth-of-type(5n + 2) {
+  background: var(--color-streak);
+}
+
+.confetti:nth-of-type(5n + 3) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.confetti:nth-of-type(5n + 4) {
+  background: var(--color-accent);
+}
+
+.trail {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--spark);
+  opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* Saat lencana melesat, sinar dan cahaya di belakangnya ikut pergi. */
+.center[data-flying]::before,
+.center[data-flying] .burst {
+  opacity: 0;
+  transition: opacity var(--duration-slow) ease-in;
+}
+
+.center[data-flying] .burst {
+  scale: 0.4;
+  transition:
+    opacity var(--duration-slow) ease-in,
+    scale var(--duration-slow) ease-in;
+}
+
+.flyer {
+  position: absolute;
+  top: -42px;
+  left: -42px;
+  width: 84px;
+  height: 84px;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 84px;
+  height: 84px;
+  border: 3px solid var(--badge-edge);
+  border-radius: 24px;
+  background: linear-gradient(var(--badge-top), var(--badge-bottom));
+  box-shadow: 0 4px 0 var(--badge-edge);
+  color: var(--badge-ink);
+  text-align: center;
+  animation: badge 520ms cubic-bezier(0.34, 1.6, 0.64, 1) both;
+}
+
+.badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.center[data-kind='streak'] .badge svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-on-color);
+  filter: drop-shadow(0 2px 0 var(--badge-edge));
+}
+
+.badge b {
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.badge small {
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.2;
+}
+
+/* Tempat hadiah mendarat: cincin melebar dan angka +N yang naik lalu hilang. */
+.landing {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+
+.ring {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--color-done);
+  border-radius: 50%;
+  animation: ring 600ms ease-out both;
+}
+
+.landing[data-kind='streak'] .ring {
+  border-color: var(--color-streak);
+}
+
+.plus {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-heavy);
+  white-space: nowrap;
+  animation: plus 1000ms var(--ease-out) both;
+}
+
+.landing[data-kind='streak'] .plus {
+  background: var(--color-streak);
+  color: var(--color-streak-ink);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes burst-in {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes shock {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.3);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 30px)) rotate(var(--r)) scale(1);
+  }
+}
+
+@keyframes badge {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes ring {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes plus {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.6);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(1);
+  }
+}

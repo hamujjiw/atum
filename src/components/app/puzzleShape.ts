@@ -1,53 +1,78 @@
-/** Keping puzzle 4 x 3 di kotak 288 x 216. Tepi dalam berlekuk, tepi luar lurus. */
-export const PUZZLE_COLS = 4
-export const PUZZLE_ROWS = 3
-const SIZE = 72
-export const PUZZLE_VIEWBOX = `0 0 ${PUZZLE_COLS * SIZE} ${PUZZLE_ROWS * SIZE}`
+/**
+ * Papan puzzle 288 x 216. Tiap keping berupa kartu membulat bergaya tombol atum: muka yang memperlihatkan
+ * gambar dan tepi bawah tebal, dengan celah kecil antarkeping.
+ */
+export const BOARD_W = 288
+export const BOARD_H = 216
+export const PUZZLE_VIEWBOX = `0 0 ${BOARD_W} ${BOARD_H}`
+
+const GAP = 5
+const EDGE = 4
+const RADIUS = 12
 
 type Point = [number, number]
 
-/** Tepi berlekuk dari a ke b; lekuknya menghadap arah normal kali sign. */
-function knob(a: Point, b: Point, normal: Point, sign: number): string {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1])
-  const dx = (b[0] - a[0]) / length
-  const dy = (b[1] - a[1]) / length
-  const nx = normal[0] * sign
-  const ny = normal[1] * sign
-  const p = (u: number, v: number) =>
-    `${Math.round((a[0] + dx * u * length + nx * v * length) * 10) / 10} ${Math.round((a[1] + dy * u * length + ny * v * length) * 10) / 10}`
+export interface PuzzleBox {
+  x: number
+  y: number
+  w: number
+  /** Tinggi muka keping, tanpa tepi bawah. */
+  h: number
+}
+
+export interface PuzzleGrid {
+  cols: number
+  rows: number
+  /** Muka tiap keping, urut baris lalu kolom. */
+  faces: string[]
+  /** Tepi bawah tiap keping (isi dengan `fill-rule: evenodd`). */
+  edges: string[]
+  /** Celah antarkeping dan pinggir papan (isi dengan `fill-rule: evenodd`). */
+  gaps: string
+  /** Titik tengah muka tiap keping. */
+  centers: Point[]
+  boxes: PuzzleBox[]
+}
+
+const n = (value: number) => Math.round(value * 10) / 10
+
+function roundRect(x: number, y: number, w: number, h: number) {
+  const r = Math.min(RADIUS, w / 2, h / 2)
   return (
-    `L${p(0.36, 0)} C${p(0.41, 0)} ${p(0.42, 0.06)} ${p(0.39, 0.1)} ` +
-    `C${p(0.33, 0.18)} ${p(0.41, 0.27)} ${p(0.5, 0.27)} ` +
-    `C${p(0.59, 0.27)} ${p(0.67, 0.18)} ${p(0.61, 0.1)} ` +
-    `C${p(0.58, 0.06)} ${p(0.59, 0)} ${p(0.64, 0)} L${b[0]} ${b[1]}`
+    `M${n(x + r)} ${n(y)} H${n(x + w - r)} Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + r)} ` +
+    `V${n(y + h - r)} Q${n(x + w)} ${n(y + h)} ${n(x + w - r)} ${n(y + h)} ` +
+    `H${n(x + r)} Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - r)} V${n(y + r)} Q${n(x)} ${n(y)} ${n(x + r)} ${n(y)} Z`
   )
 }
 
-const vertical = (row: number, col: number) => ((row + col) % 2 === 0 ? 1 : -1)
-const horizontal = (row: number, col: number) => ((row * 3 + col) % 2 === 1 ? 1 : -1)
+const grids = new Map<number, PuzzleGrid>()
 
-function piece(col: number, row: number): string {
-  const x0 = col * SIZE
-  const y0 = row * SIZE
-  const x1 = x0 + SIZE
-  const y1 = y0 + SIZE
-  const parts = [`M${x0} ${y0}`]
-  parts.push(
-    row === 0 ? `L${x1} ${y0}` : knob([x0, y0], [x1, y0], [0, 1], horizontal(row - 1, col)),
-  )
-  parts.push(
-    col === PUZZLE_COLS - 1 ? `L${x1} ${y1}` : knob([x1, y0], [x1, y1], [1, 0], vertical(row, col)),
-  )
-  parts.push(
-    row === PUZZLE_ROWS - 1
-      ? `L${x0} ${y1}`
-      : knob([x1, y1], [x0, y1], [0, 1], horizontal(row, col)),
-  )
-  parts.push(col === 0 ? 'Z' : `${knob([x0, y1], [x0, y0], [1, 0], vertical(row, col - 1))} Z`)
-  return parts.join(' ')
+/** Papan untuk `total` keping: 4 baris kalau habis dibagi 4, selain itu 3 baris (9 keping jadi 3 x 3). */
+export function puzzleGrid(total: number): PuzzleGrid {
+  const cached = grids.get(total)
+  if (cached) return cached
+  const rows = total % 4 === 0 ? 4 : 3
+  const cols = Math.max(1, Math.ceil(total / rows))
+  const cellW = (BOARD_W - GAP) / cols
+  const cellH = (BOARD_H - GAP) / rows
+  const boxes = Array.from({ length: total }, (_, index) => ({
+    x: GAP + (index % cols) * cellW,
+    y: GAP + Math.floor(index / cols) * cellH,
+    w: cellW - GAP,
+    h: cellH - GAP - EDGE,
+  }))
+  const tiles = boxes.map((box) => roundRect(box.x, box.y, box.w, box.h + EDGE))
+  const grid: PuzzleGrid = {
+    cols,
+    rows,
+    boxes,
+    faces: boxes.map((box) => roundRect(box.x, box.y, box.w, box.h)),
+    edges: boxes.map(
+      (box, index) => `${tiles[index] ?? ''} ${roundRect(box.x, box.y, box.w, box.h)}`,
+    ),
+    gaps: `M0 0 H${BOARD_W} V${BOARD_H} H0 Z ${tiles.join(' ')}`,
+    centers: boxes.map((box) => [box.x + box.w / 2, box.y + box.h / 2]),
+  }
+  grids.set(total, grid)
+  return grid
 }
-
-/** Jalur 12 keping, urut baris lalu kolom. */
-export const PUZZLE_PATHS = Array.from({ length: PUZZLE_COLS * PUZZLE_ROWS }, (_, index) =>
-  piece(index % PUZZLE_COLS, Math.floor(index / PUZZLE_COLS)),
-)

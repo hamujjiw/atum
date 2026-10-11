@@ -174,13 +174,6 @@ export function AboutSources() {
         ))}
       </ul>
 
-      <section className={styles.note} aria-labelledby="merek">
-        <h2 id="merek" className={styles.noteTitle}>
-          {t.about.trademarkTitle}
-        </h2>
-        <p className={styles.noteBody}>{t.about.trademarkBody}</p>
-      </section>
-
       <SeeAlso pages={['about', 'privacy']} />
     </AboutLayout>
   )

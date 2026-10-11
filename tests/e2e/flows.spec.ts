@@ -8,6 +8,7 @@ import {
   expectNoHorizontalScroll,
   freshStart,
   playUntil,
+  settled,
   type Answerer,
 } from './helpers.ts'
 
@@ -122,14 +123,15 @@ test('tes penempatan: semua tahap dikuasai, lompat sampai tahap terakhir yang ad
   // Lulus melompat dua tahap: 1, 3, 5, 7, lalu tahap terakhir.
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Kegiatan Harian: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 8 Menuju N5: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 8 Bentuk Biasa: 4 dari 4/)).toBeVisible()
   await expect(page.getByText(/Tahap 2 Angka/)).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /Unit 56/ })).toBeVisible()
   await button(page, 'Mulai').click()
-  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum unit yang dilewati.
+  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum yang ikut lengkap
+  // (Tahap 1 sampai 7 penuh, ditambah 2 kostum Tahap 8 dari Unit 51 sampai 55).
   await expect(page.getByRole('heading', { name: 'Langsung ke Unit 56!' })).toBeVisible()
-  await expect(page.getByText('+55 kostum unit juga masuk lemari')).toBeVisible()
-  await expect(page.getByText('+47 lagi')).toBeVisible()
+  await expect(page.getByText('+23 kostum lain juga masuk lemari')).toBeVisible()
+  await expect(page.getByText('+15 lagi')).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/pelajaran\/u56-l1/)
   const saved = await page.evaluate(
@@ -150,6 +152,28 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 13', as
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
   await expect(page.getByText(/Tahap 2 Angka dan Waktu: 4 dari 4/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Kegiatan Harian: 0 dari 4/)).toBeVisible()
+})
+
+test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
+  await recordSpeech(page)
+  await onboard(page, /Sudah bisa hiragana Tes/)
+  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await button(page, 'Lanjut').click()
+  // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
+  let stageTwo = 0
+  const base = placementAnswers(3)
+  await playUntil(page, /Kamu mulai dari Unit/, async (current) => {
+    const label = await current.getByText(/^Kosakata · Tahap 2$/).count()
+    if (label > 0) {
+      stageTwo += 1
+      if (stageTwo > 2) return DONT_KNOW
+    }
+    return base(current)
+  })
+  await expect(page.getByText(/Tahap 2 Angka dan Waktu: 2 dari 4/)).toBeVisible()
+  // Pencarian unit mulai dari tengah Tahap 2.
+  await expect(page.getByText(/^Unit 9 /)).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit (6|7|8|9|10|11|12):/ })).toBeVisible()
 })
 
 test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
@@ -182,6 +206,9 @@ test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) 
   await expect(page.getByText(/XP lagi ke Lv \d+/)).toBeVisible()
   await button(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/belajar/)
+  // XP sesi terbang ke bar atas, lalu hadiahnya hilang sendiri.
+  await expect(page.getByRole('status').filter({ hasText: /^Dapat \d+ XP/ })).toBeAttached()
+  await expect(page.getByText(/^Dapat \d+ XP/)).toHaveCount(0, { timeout: 10_000 })
 })
 
 test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
@@ -339,6 +366,7 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await tab(page, 'Huruf').click()
   await button(page, /^Pelajari huruf/).click()
   for (let step = 0; step < 40; step += 1) {
+    await settled(page)
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
     if (await button(page, 'Oke, sudah kenal').isVisible())
       await button(page, 'Oke, sudah kenal').click()

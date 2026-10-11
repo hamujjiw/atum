@@ -28,6 +28,7 @@ const SOUND: Record<CueKind, { notes: number[]; step: number; ring: number }> = 
   wrong: { notes: [370, 311], step: 0.11, ring: 0.3 },
   done: { notes: [523, 659, 784, 1047], step: 0.09, ring: 0.7 },
   celebrate: { notes: [523, 659, 784, 1047, 1319], step: 0.085, ring: 0.9 },
+  combo: { notes: [784, 988, 1175, 1568], step: 0.06, ring: 0.6 },
 }
 
 /** Puncak tiap nada. Nada tinggi terdengar lebih keras di telinga, jadi sedikit diturunkan. */

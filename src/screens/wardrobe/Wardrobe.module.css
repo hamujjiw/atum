@@ -148,11 +148,6 @@ button.tile:active {
   box-shadow: none;
 }
 
-.special {
-  border-color: var(--color-done-border);
-  background: var(--color-done-soft);
-}
-
 .lock {
   display: flex;
   align-items: center;
@@ -174,10 +169,6 @@ button.tile:active {
   line-height: 1.25;
 }
 
-.special .sub {
-  color: var(--color-done-text);
-}
-
 .rare {
   border-color: var(--color-done-border);
   background: var(--color-done-soft);
@@ -193,8 +184,9 @@ button.tile:active {
   height: 8px;
 }
 
+/* Rak dengan kostum tes awal berisi 4; di desktop keempatnya muat sebaris. */
 @media (min-width: 1024px) {
-  .grid {
+  .grid:has(> :nth-child(4)) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -3,7 +3,7 @@ import type { CatMood, CatStage } from '@/domain/catGrowth'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import { rigs } from './catRigs'
-import { applyCostume } from './costumeArt'
+import { applyCostume, applyHeadband } from './costumeArt'
 import styles from './CatRig.module.css'
 
 interface CatRigProps {
@@ -15,6 +15,8 @@ interface CatRigProps {
   still: boolean
   talking?: boolean
   costume: CostumeId | null
+  /** Ikat kepala untuk kucing tanpa kostum. */
+  headband?: boolean
 }
 
 /**
@@ -30,11 +32,14 @@ export function CatRig({
   still,
   talking = false,
   costume,
+  headband = false,
 }: CatRigProps) {
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
     const base = rigs[`${mascot}-${stage}`] ?? ''
-    let svg = (costume && base ? applyCostume(base, costume, face) : base)
+    let svg = costume && base ? applyCostume(base, costume, face) : base
+    if (headband && !costume && base) svg = applyHeadband(svg)
+    svg = svg
       .replace(/id="([^"]+)"/g, `id="${prefix}-$1"`)
       .replace(/url\(#([^)]+)\)/g, `url(#${prefix}-$1)`)
     if (face) {
@@ -42,7 +47,7 @@ export function CatRig({
       if (box) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`)
     }
     return svg
-  }, [mascot, stage, face, prefix, costume])
+  }, [mascot, stage, face, prefix, costume, headband])
   return (
     <span
       className={styles.rig}

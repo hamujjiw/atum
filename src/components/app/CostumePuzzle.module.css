@@ -2,16 +2,34 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-card);
   aspect-ratio: 4 / 3;
 }
 
+/* Sinar dan cahaya mengarah ke kucing, jadi keping dari pinggir pun punya isi dan arah. */
 .picture {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--color-primary-border) 70%, transparent) 0 18%,
+      transparent 58%
+    ),
+    repeating-conic-gradient(
+      from 4deg at 50% 50%,
+      color-mix(in srgb, var(--color-on-color) 14%, transparent) 0 8deg,
+      transparent 8deg 20deg
+    ),
+    linear-gradient(var(--color-primary-light), var(--color-primary));
+}
+
+/* Kucing dibuat besar dan dinaikkan ke tengah supaya hampir semua keping berisi bagian kucing. */
+.picture > * {
+  translate: 0 -14%;
 }
 
 .grid {
@@ -22,27 +40,36 @@
   overflow: visible;
 }
 
-.missing {
-  fill: var(--color-locked);
-  stroke: var(--color-locked-dark);
-  stroke-dasharray: 5 5;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+/* Celah antarkeping memakai warna nampan; tiap keping punya tepi bawah seperti tombol. */
+.tray {
+  fill: var(--color-background-2);
+  fill-rule: evenodd;
 }
 
-.edge {
-  fill: none;
-  stroke: var(--color-on-color);
-  stroke-opacity: 0.6;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
+.edge,
+.edgeShown,
+.edgeFresh {
+  fill: var(--color-locked-dark);
+  fill-rule: evenodd;
+}
+
+.edgeShown {
+  fill: var(--color-primary-dark);
+}
+
+.edgeFresh {
+  fill: var(--color-done-edge);
+}
+
+.missing {
+  fill: var(--color-locked);
 }
 
 .fresh {
   fill: none;
   stroke: var(--color-done);
   stroke-linejoin: round;
-  stroke-width: 4;
+  stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
   vector-effect: non-scaling-stroke;

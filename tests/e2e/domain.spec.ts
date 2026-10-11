@@ -1,8 +1,28 @@
 import { expect, test } from '@playwright/test'
 import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
-import { ownedCostumes, placementCostumes, unitPieces } from '../../src/domain/costume.ts'
+import { comboPageFor } from '../../src/domain/combo.ts'
+import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
+import {
+  completedBetween,
+  newPieces,
+  ownedCostumes,
+  PIECES_PER_COSTUME,
+  pieceOrder,
+  pieceSessions,
+  placementCostumes,
+  stagePieces,
+  stagePuzzles,
+} from '../../src/domain/costume.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
-import { nextCheckpoint, placementStartUnit, type StageScore } from '../../src/domain/placement.ts'
+import {
+  nextCheckpoint,
+  nextUnitProbe,
+  placementStartUnit,
+  probeUnits,
+  unitProbeQuestions,
+  type StageScore,
+} from '../../src/domain/placement.ts'
+import type { Question } from '../../src/domain/content.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
 
 const upcoming = (run: ReturnType<typeof createRun>) =>
@@ -21,26 +41,57 @@ test('antrean: soal yang salah diulang sebelum bagian tanpa bantuan', () => {
   expect(upcoming(run)).toEqual([4, 3])
 })
 
-test('kostum: keping dari sesi, kostum terbuka saat unit lulus', () => {
-  const lessons = [1, 2, 3, 4].map((n) => ({
-    id: `u1-l${n}`,
-    title: '',
-    kind: 'kata' as const,
-    sessions: 3,
-    playableSessions: 3,
-  }))
-  const unit = {
-    id: 'u1',
+test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per akun', () => {
+  const makeUnit = (index: number) => ({
+    id: `u${index}`,
     stage: 1,
-    order: 1,
-    code: '1',
+    order: index,
+    code: String(index),
     title: '',
     goal: '',
     romajiMode: 'tap' as const,
     items: [],
-    lessons,
-    test: { id: 'u1-test', title: '', playable: true },
+    lessons: [1, 2, 3, 4].map((n) => ({
+      id: `u${index}-l${n}`,
+      title: '',
+      kind: 'kata' as const,
+      sessions: 3,
+      playableSessions: 3,
+    })),
+    test: { id: `u${index}-test`, title: '', playable: true },
+  })
+  const unit = makeUnit(1)
+  const course = {
+    contentVersion: 1,
+    stages: [
+      {
+        id: 1,
+        title: '',
+        available: true,
+        units: [1, 2, 3, 4, 5].map(makeUnit),
+        exam: { id: 'tahap-1-ujian', title: '', badge: '' },
+      },
+    ],
   }
+  const stage = course.stages[0]!
+  expect(PIECES_PER_COSTUME).toBe(9)
+
+  // 60 sesi, 27 keping: tidak setiap sesi dapat keping, jadwalnya tetap untuk akun yang sama dan beda antarakun.
+  const sessions = pieceSessions(stage, 1111)
+  expect(sessions).toHaveLength(27)
+  expect(new Set(sessions).size).toBe(27)
+  expect(sessions.every((session, index) => index === 0 || session > sessions[index - 1]!)).toBe(
+    true,
+  )
+  expect(Math.max(...sessions)).toBeLessThan(60)
+  // Sesi pertama tahap selalu memberi keping, untuk akun mana pun.
+  expect([1111, 2222, 3333].map((seed) => pieceSessions(stage, seed)[0])).toEqual([0, 0, 0])
+  expect(pieceSessions(stage, 1111)).toEqual(sessions)
+  const schedules = [2222, 3333, 4444, 5555].map((seed) =>
+    JSON.stringify(pieceSessions(stage, seed)),
+  )
+  expect(schedules.some((other) => other !== JSON.stringify(sessions))).toBe(true)
+
   const progress = emptyProgress()
   progress.lessons['u1-l1'] = {
     completedAt: 1,
@@ -54,25 +105,36 @@ test('kostum: keping dari sesi, kostum terbuka saat unit lulus', () => {
     timesCompleted: 0,
     sessionsDone: 2,
   }
-  expect(unitPieces(unit, progress)).toBe(5)
-  const course = {
-    contentVersion: 1,
-    stages: [
-      {
-        id: 1,
-        title: '',
-        available: true,
-        units: [unit],
-        exam: { id: 'tahap-1-ujian', title: '', badge: '' },
-      },
-    ],
-  }
-  expect(ownedCostumes(course, progress)).toEqual([])
-  progress.units.u1 = { status: 'completed', testScore: 0.9 }
-  expect(unitPieces(unit, progress)).toBe(12)
-  expect(ownedCostumes(course, progress)).toEqual(['onigiri'])
-  progress.units['tahap-1-ujian'] = { status: 'completed', testScore: 0.9 }
-  expect(ownedCostumes(course, progress)).toEqual(['onigiri', 'daruma'])
+  expect(stagePieces(stage, progress, 1111)).toBe(sessions.filter((session) => session < 5).length)
+
+  // Urutan keping sama untuk akun yang sama, beda untuk akun lain, dan tidak pernah kembar.
+  const order = pieceOrder(stage, 1111)
+  expect(pieceOrder(stage, 1111)).toEqual(order)
+  expect(new Set(order.map((slot) => `${slot.costume}-${slot.piece}`)).size).toBe(27)
+  expect(new Set(order.map((slot) => slot.costume))).toEqual(
+    new Set(['onigiri', 'katak', 'maneki']),
+  )
+  const others = [2222, 3333, 4444, 5555].map((seed) => JSON.stringify(pieceOrder(stage, seed)))
+  expect(others.some((other) => other !== JSON.stringify(order))).toBe(true)
+  expect(newPieces(stage, 1111, 4, 5)).toEqual([order[4]])
+
+  // Kostum pertama di giliran akun ini lengkap setelah 9 keping, yang lain belum.
+  for (const id of ['u1', 'u2']) progress.units[id] = { status: 'completed', testScore: 0.9 }
+  const got = stagePieces(stage, progress, 1111)
+  expect(got).toBeGreaterThanOrEqual(9)
+  expect(got).toBeLessThan(18)
+  const puzzles = stagePuzzles(stage, progress, 1111)
+  expect(puzzles[0]).toMatchObject({ owned: true, total: 9 })
+  expect(puzzles[1]).toMatchObject({ owned: false })
+  expect(puzzles[1]!.pieces).toHaveLength(got - 9)
+  expect(ownedCostumes(course, progress, 1111)).toEqual([order[0]!.costume])
+
+  // Semua unit lulus (termasuk lewat tes lompat): ketiga kostum lengkap.
+  const before = structuredClone(progress)
+  for (const id of ['u3', 'u4', 'u5']) progress.units[id] = { status: 'completed', testScore: 0.9 }
+  expect(stagePieces(stage, progress, 1111)).toBe(27)
+  expect(ownedCostumes(course, progress, 1111)).toHaveLength(3)
+  expect(completedBetween(course, before, progress, 1111)).toHaveLength(2)
 
   // Samurai hanya untuk yang tes awalnya melewati seluruh Tahap 1.
   const later = { ...unit, id: 'u6', stage: 2, code: '6' }
@@ -83,9 +145,9 @@ test('kostum: keping dari sesi, kostum terbuka saat unit lulus', () => {
   expect(placementCostumes(twoStages, 'u1')).toEqual([])
   expect(placementCostumes(twoStages, 'u6')).toEqual(['samurai'])
   expect(placementCostumes(twoStages, undefined)).toEqual([])
-  expect(ownedCostumes(twoStages, progress)).not.toContain('samurai')
+  expect(ownedCostumes(twoStages, progress, 1111)).not.toContain('samurai')
   progress.placement = { result: 'u6', takenAt: 1 }
-  expect(ownedCostumes(twoStages, progress)).toEqual(['samurai', 'onigiri', 'daruma'])
+  expect(ownedCostumes(twoStages, progress, 1111)[0]).toBe('samurai')
 })
 
 test('kucing tumbuh: anak Lv 3, remaja Lv 10, muda Lv 20, dewasa Lv 35', () => {
@@ -144,4 +206,90 @@ test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gaga
   expect(start([pass(1), fail(3), pass(2)])).toBe('u4')
   expect(start([pass(1), pass(3)])).toBe('u5')
   expect(placementStartUnit({ hiragana: [], katakana: null, stages: [pass(1)] }, stages)).toBe('u1')
+})
+
+test('tes penempatan: unit di tahap awal dicari dengan pencarian biner', () => {
+  const stages = [
+    { id: 1, units: ['u1', 'u2', 'u3', 'u4', 'u5'] },
+    { id: 2, units: ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12'] },
+    { id: 3, units: ['u13'] },
+  ]
+  const hiragana = [{ tier: 'dasar' as const, correct: 4, total: 4 }]
+  const scores = {
+    hiragana,
+    katakana: null,
+    stages: [
+      { stage: 1, correct: 4, total: 4 },
+      { stage: 3, correct: 1, total: 4 },
+      { stage: 2, correct: 2, total: 4 },
+    ],
+  }
+  const units = probeUnits(scores, stages)
+  expect(units[0]).toBe('u6')
+  const pass = (unit: string) => ({ unit, correct: 3, total: 3 })
+  const fail = (unit: string) => ({ unit, correct: 1, total: 3 })
+  expect(nextUnitProbe(units, [])).toBe('u9')
+  expect(nextUnitProbe(units, [pass('u9')])).toBe('u11')
+  expect(nextUnitProbe(units, [pass('u9'), fail('u11')])).toBe('u10')
+  expect(nextUnitProbe(units, [pass('u9'), fail('u11'), pass('u10')])).toBeNull()
+  expect(
+    placementStartUnit({ ...scores, units: [pass('u9'), fail('u11'), pass('u10')] }, stages),
+  ).toBe('u11')
+  // Tidak mulai dari Unit 6 hanya karena pos Tahap 2 belum lulus.
+  expect(placementStartUnit({ ...scores, units: [pass('u9'), pass('u11')] }, stages)).toBe('u12')
+  // Pos tahap yang tidak benar sama sekali: mulai dari unit pertamanya tanpa uji unit.
+  const blank = {
+    ...scores,
+    stages: [scores.stages[0]!, scores.stages[1]!, { stage: 2, correct: 0, total: 4 }],
+  }
+  expect(probeUnits(blank, stages)).toEqual([])
+
+  const q = (id: string, type: string, items: string[]) =>
+    ({ id, type, items }) as unknown as Question
+  const picked = unitProbeQuestions([
+    q('a', 'L03', ['vocab:a']),
+    q('b', 'L05', ['vocab:b']),
+    q('c', 'L03', ['kanji:半']),
+    q('d', 'L06', ['pat:x']),
+    q('e', 'L09', ['vocab:e']),
+    q('f', 'L02', ['vocab:f']),
+  ])
+  expect(picked.map((question) => question.id)).toEqual(['d', 'e', 'a'])
+})
+
+test('sesi: satu kata tidak diulang terus, sisanya diganti soal kalimat', () => {
+  const word = (id: string, item: string) =>
+    ({
+      id,
+      type: 'L03',
+      prompt: { jp: item },
+      choices: ['a', 'b'],
+      answer: 'a',
+      items: [`vocab:${item}`],
+    }) as unknown as Question
+  const sentence = (id: string, items: string[], jp: string) =>
+    ({ id, type: 'L06', prompt: { id: 'x' }, tokens: [jp, 'です'], items }) as unknown as Question
+  const session = [1, 2, 3, 4, 5, 6].map((n) => word(`q${n}`, 'mizu'))
+  const pool = [
+    sentence('q1', ['vocab:mizu', 'pattern:desu'], 'みず'),
+    sentence('q2', ['vocab:ocha'], 'おちゃ'),
+    sentence('q3', ['vocab:asa'], 'あさ'),
+    sentence('q4', ['vocab:pan'], 'パン'),
+    sentence('q5', ['vocab:gohan'], 'ごはん'),
+    sentence('q6', ['vocab:koohii'], 'コーヒー'),
+  ]
+  const known = new Set(['pattern:desu', 'vocab:ocha', 'vocab:pan', 'vocab:gohan', 'vocab:koohii'])
+  const out = diversifyLesson(session, pool, known, () => true)
+  // Soal perkenalan tetap di depan, kata tidak lebih dari batas, kalimat hanya dari butir yang dikenal.
+  expect(out[0]).toBe(session[0])
+  expect(
+    out.filter((question) => question.items.includes('vocab:mizu')).length,
+  ).toBeLessThanOrEqual(MAX_REPEAT)
+  expect(out.filter(isSentence).length).toBeGreaterThan(0)
+  expect(out.some((question) => question.items.includes('vocab:asa'))).toBe(false)
+  expect(new Set(out.map((question) => question.id)).size).toBe(out.length)
+})
+
+test('kombo: pop hanya di 5 dan 10', () => {
+  expect([1, 4, 5, 6, 10, 15].map(comboPageFor)).toEqual([null, null, 5, null, 10, null])
 })

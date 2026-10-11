@@ -54,6 +54,13 @@ export function nextUnit(course: Course, unitId: string): UnitMeta | null {
   return units[index + 1] ?? null
 }
 
+/** Unit sebelum unit ini di jalur belajar, atau null untuk unit pertama dan paket fokus. */
+export function previousUnitId(course: Course, unitId: string): string | null {
+  const units = allUnits(course)
+  const index = units.findIndex((unit) => unit.id === unitId)
+  return index > 0 ? (units[index - 1]?.id ?? null) : null
+}
+
 export function isLessonDone(progress: ProgressDoc, lesson: LessonMeta): boolean {
   return (progress.lessons[lesson.id]?.sessionsDone ?? 0) >= lesson.sessions
 }

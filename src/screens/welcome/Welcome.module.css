@@ -1,6 +1,7 @@
 /*
  * Sambutan minim tulisan: jejak paw berjalan ke paw logo, paw menghentak, huruf atum keluar dari balik
- * paw, lalu keempat kucing melompat masuk. Jeda tiap langkah dibaca dari var(--delay).
+ * paw, lalu keempat kucing melompat masuk. Jeda tiap langkah dibaca dari var(--delay). Di desktop logo dan
+ * tombol di kiri, kucing besar di kanan dengan jejak paw yang berjalan masuk ke arah mereka.
  */
 .screen {
   position: relative;
@@ -11,19 +12,18 @@
   color: var(--color-on-color);
 }
 
-.hero {
-  position: relative;
+.brand {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: var(--space-3);
+  margin-top: auto;
   padding: var(--space-8) var(--space-4) 0;
 }
 
 .lockup {
   --logo-size: 64px;
+  --paw-size: 96px;
 
   position: relative;
   display: flex;
@@ -40,7 +40,7 @@
 .trail {
   position: absolute;
   top: 50%;
-  left: 48px;
+  left: calc(var(--paw-size) / 2);
   width: 0;
   height: 0;
 }
@@ -62,8 +62,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 96px;
-  height: 96px;
+  width: var(--paw-size);
+  height: var(--paw-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -77,6 +77,12 @@
   filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--color-primary-dark) 60%, transparent));
 }
 
+.pawShape :global(svg) {
+  display: block;
+  width: var(--paw-size);
+  height: var(--paw-size);
+}
+
 .squish {
   animation: squish 520ms var(--ease-spring);
 }
@@ -85,13 +91,13 @@
   position: absolute;
   top: 55%;
   left: 50%;
-  width: 150px;
-  height: 150px;
-  margin: -75px 0 0 -75px;
+  width: calc(var(--paw-size) * 1.56);
+  height: calc(var(--paw-size) * 1.56);
   border: 5px solid color-mix(in srgb, var(--color-on-color) 70%, transparent);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
+  transform: translate(-50%, -50%);
   animation: ring 700ms ease-out 1080ms both;
 }
 
@@ -112,17 +118,32 @@
   animation: rise 420ms var(--ease-out) 1400ms both;
 }
 
-.cats {
+.art {
+  --cat-size: 128px;
+
+  position: relative;
   display: flex;
   justify-content: center;
-  margin-top: var(--space-5);
+  margin: var(--space-8) 0 auto;
+}
+
+.glow,
+.wideTrail {
+  display: none;
+}
+
+.cats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .catButton {
   position: relative;
-  width: 84px;
-  height: 128px;
-  margin: 0 -4px;
+  width: calc(var(--cat-size) * 0.656);
+  height: var(--cat-size);
+  margin: 0 calc(var(--cat-size) * -0.031);
   padding: 0;
   border: 0;
   background: none;
@@ -132,8 +153,9 @@
 .cat {
   position: absolute;
   bottom: 0;
-  left: -22px;
+  left: calc(var(--cat-size) * -0.172);
   display: block;
+  width: var(--cat-size);
   transform-origin: 50% 93%;
 }
 
@@ -147,7 +169,7 @@
   display: flex;
   flex-direction: column;
   align-self: center;
-  gap: var(--space-1);
+  gap: var(--space-3);
   width: 100%;
   max-width: 480px;
   padding: var(--space-4) var(--space-5) calc(var(--space-4) + env(safe-area-inset-bottom));
@@ -162,7 +184,6 @@
   align-items: center;
   align-self: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
   padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-on-color) 16%, transparent);
@@ -188,17 +209,36 @@
   --btn-edge: var(--color-primary-dark);
 }
 
-.actions .onBlue {
+/*
+ * Tiga tingkat tombol di atas biru: Mulai belajar putih penuh, Aku sudah punya akun bergaris putih
+ * selebar tombol utama, dan mode demo berupa tombol kecil bergaris.
+ */
+.account,
+.demo {
+  --btn-top: color-mix(in srgb, var(--color-on-color) 14%, transparent);
+  --btn-bg: color-mix(in srgb, var(--color-on-color) 10%, transparent);
   --btn-fg: var(--color-on-color);
+  --btn-edge: var(--color-primary-dark);
+  --btn-border: color-mix(in srgb, var(--color-on-color) 75%, transparent);
 }
 
-.actions .onBlue:active:not(:disabled) {
-  background: color-mix(in srgb, var(--color-on-color) 14%, transparent);
+.demo {
+  --btn-border: color-mix(in srgb, var(--color-on-color) 50%, transparent);
+
+  align-self: center;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
 }
 
 @media (hover: hover) {
-  .actions .onBlue:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--color-on-color) 12%, transparent);
+  .account:hover:not(:disabled),
+  .demo:hover:not(:disabled) {
+    --btn-top: color-mix(in srgb, var(--color-on-color) 20%, transparent);
+    --btn-bg: color-mix(in srgb, var(--color-on-color) 16%, transparent);
+
+    filter: none;
   }
 }
 
@@ -216,28 +256,41 @@
   color: var(--color-text-muted);
 }
 
-/* Saat Mulai belajar: paw raksasa menutup layar, lalu warna latar halaman berikutnya. */
+/*
+ * Saat Mulai belajar: isi halaman naik sedikit sambil memudar, lalu latar biru melebur pelan ke warna
+ * latar layar perkenalan.
+ */
+.screen[data-leaving] .brand,
+.screen[data-leaving] .art,
+.screen[data-leaving] .actions {
+  animation: drift-away 300ms ease-in forwards;
+}
+
+.screen[data-leaving] .art {
+  animation-delay: 60ms;
+}
+
 .leave {
   position: fixed;
   inset: 0;
   z-index: 50;
-  pointer-events: none;
-}
-
-.leavePaw {
-  position: absolute;
-  top: 30%;
-  left: 50%;
-  margin: -60px 0 0 -60px;
-  color: var(--color-on-color);
-  animation: cover 620ms cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-
-.leaveFlat {
-  position: absolute;
-  inset: 0;
   background: var(--color-background);
-  animation: fade-in 240ms ease 380ms both;
+  opacity: 0;
+  pointer-events: none;
+  animation: fade-in 320ms ease-in-out 180ms forwards;
+}
+
+@keyframes drift-away {
+  to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes print-stamp {
@@ -295,12 +348,12 @@
 @keyframes ring {
   0% {
     opacity: 1;
-    transform: scale(0.3);
+    transform: translate(-50%, -50%) scale(0.3);
   }
 
   100% {
     opacity: 0;
-    transform: scale(1.5);
+    transform: translate(-50%, -50%) scale(1.5);
   }
 }
 
@@ -335,19 +388,10 @@
   }
 }
 
-@keyframes cover {
-  from {
-    transform: scale(0.6);
-  }
-
-  to {
-    transform: scale(16);
-  }
-}
-
-@keyframes fade-in {
+@keyframes glow-in {
   from {
     opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
   }
 }
 
@@ -364,26 +408,126 @@
   .catButton,
   .hop,
   .squish,
+  .glow,
   .actions > * {
     animation: none;
   }
 }
 
+/* Desktop: logo, tagline, dan tombol rata kiri; kucing besar di kolom kanan. */
 @media (min-width: 1024px) {
-  .hero {
-    padding-top: var(--space-8);
+  .screen {
+    display: grid;
+    grid-template-areas:
+      '. art'
+      'brand art'
+      'actions art'
+      '. art';
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: clamp(var(--space-8), 4vw, 80px);
+    padding: var(--space-8) clamp(48px, 7vw, 140px);
+  }
+
+  .brand {
+    grid-area: brand;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
   }
 
   .lockup {
-    --logo-size: 76px;
+    --logo-size: clamp(88px, 7.5vw, 124px);
+    --paw-size: clamp(100px, 8.5vw, 140px);
+
+    gap: var(--space-3);
   }
 
-  .cats {
-    margin-top: var(--space-6);
+  .trail {
+    display: none;
+  }
+
+  .tagline {
+    padding-left: var(--space-2);
+    font-size: var(--text-title);
+    letter-spacing: 0.2em;
+  }
+
+  .art {
+    grid-area: art;
+    align-items: flex-end;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    --cat-size: clamp(170px, 17vw, 300px);
+
+    max-width: 760px;
+    aspect-ratio: 1 / 0.86;
+    margin: 0;
+    padding-bottom: 22%;
+  }
+
+  .glow {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    display: block;
+    width: 92%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-on-color) 28%, transparent) 0%,
+      color-mix(in srgb, var(--color-on-color) 12%, transparent) 50%,
+      transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    animation: glow-in 900ms var(--ease-out) 1250ms both;
+  }
+
+  /* Bayangan tempat keempat kucing berdiri. */
+  .cats::before {
+    position: absolute;
+    bottom: calc(var(--cat-size) * 0.03);
+    left: 50%;
+    z-index: -1;
+    width: 112%;
+    height: calc(var(--cat-size) * 0.16);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary-dark) 45%, transparent);
+    transform: translate(-50%, 50%);
+    content: '';
+  }
+
+  .wideTrail {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: block;
+    width: 0;
+    height: 0;
+  }
+
+  .wideTrail .print {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
   }
 
   .actions {
-    max-width: 420px;
-    padding-bottom: var(--space-8);
+    grid-area: actions;
+    align-self: start;
+    max-width: 400px;
+    padding: var(--space-6) 0 0;
+  }
+
+  .free,
+  .demo {
+    align-self: flex-start;
+  }
+
+  .aboutLink {
+    justify-content: flex-start;
   }
 }

@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { PuzzlePop } from '@/components/app/PuzzlePop'
 import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
+import { ComboPop } from '@/components/player/ComboPop'
 import { Button, Cat, IconButton } from '@/components/ui'
 import { CAT_STAGES, type CatMood, type CatStage } from '@/domain/catGrowth'
-import { COSTUMES, type CostumeId } from '@/domain/costume'
+import type { ComboPage } from '@/domain/combo'
+import { COSTUMES, PIECES_PER_COSTUME, STAGE_COSTUMES, type CostumeId } from '@/domain/costume'
 import { MASCOTS } from '@/domain/mascot'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
@@ -25,7 +28,12 @@ export function CatLab() {
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
   const [still] = useState(reducedMotion)
+  const [combo, setCombo] = useState<{ page: ComboPage; key: number } | null>(null)
+  const [puzzle, setPuzzle] = useState<{ pieces: number[]; fresh: number; key: number } | null>(
+    null,
+  )
   const timer = useRef(0)
+  const closeCombo = useCallback(() => setCombo(null), [])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -44,6 +52,12 @@ export function CatLab() {
     timer.current = window.setTimeout(() => setPetted(false), PET_MS)
   }
   const shown = petted ? 'happy' : mood
+
+  const playPuzzle = (last: boolean) => {
+    const fresh = Math.floor(Math.random() * PIECES_PER_COSTUME)
+    const pieces = last ? Array.from({ length: PIECES_PER_COSTUME }, (_, index) => index) : [fresh]
+    setPuzzle({ pieces, fresh, key: Date.now() })
+  }
 
   return (
     <main className={styles.lab}>
@@ -109,6 +123,51 @@ export function CatLab() {
           </figure>
         ))}
       </div>
+
+      <h2 className={page.section}>{t.catLab.combo}</h2>
+      <p className={page.small}>{t.catLab.comboBody}</p>
+      <div className={styles.comboButtons}>
+        {([5, 10] as const).map((value) => (
+          <Button
+            key={value}
+            variant="secondary"
+            onClick={() => setCombo({ page: value, key: Date.now() })}
+          >
+            {t.catLab.comboPlay(value)}
+          </Button>
+        ))}
+      </div>
+      {combo && (
+        <ComboPop
+          key={combo.key}
+          page={combo.page}
+          stage={stage}
+          costume={costume}
+          onDone={closeCombo}
+        />
+      )}
+
+      <h2 className={page.section}>{t.catLab.puzzle}</h2>
+      <p className={page.small}>{t.catLab.puzzleBody}</p>
+      <div className={styles.comboButtons}>
+        <Button variant="secondary" onClick={() => playPuzzle(false)}>
+          {t.catLab.puzzleFirst}
+        </Button>
+        <Button variant="secondary" onClick={() => playPuzzle(true)}>
+          {t.catLab.puzzleLast}
+        </Button>
+      </div>
+      {puzzle && (
+        <PuzzlePop
+          key={puzzle.key}
+          costume={costume ?? STAGE_COSTUMES[1]?.[0] ?? 'onigiri'}
+          total={PIECES_PER_COSTUME}
+          pieces={puzzle.pieces}
+          fresh={puzzle.fresh}
+          stage={2}
+          wait={0}
+        />
+      )}
 
       <h2 className={page.section}>{t.catLab.stage}</h2>
       <Segmented<CatStage>

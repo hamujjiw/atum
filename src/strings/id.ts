@@ -1,4 +1,5 @@
 import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { ComboPage } from '@/domain/combo'
 import type { LessonKind } from '@/domain/content'
 import type { CostumeId } from '@/domain/costume'
 import type { DayPart } from '@/domain/dates'
@@ -87,7 +88,7 @@ export const t = {
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Satu unit, satu jejak kaki kucing. Ikuti terus sampai kamu siap JLPT N5.',
+        body: 'Satu unit, satu jejak kaki kucing. Ikuti terus, selangkah demi selangkah.',
       },
       {
         title: 'Temanmu ikut tumbuh',
@@ -95,14 +96,14 @@ export const t = {
       },
     ],
     adoptTitle: 'Pilih teman belajarmu',
-    adoptBody: 'Dia bakal nemenin kamu dari huruf pertama sampai N5.',
+    adoptBody: 'Dia bakal nemenin kamu dari huruf pertama sampai unit terakhir.',
     adoptGroup: 'Kucing yang bisa diadopsi',
     adoptHint: 'Ketuk salah satu buat kenalan dulu.',
     adoptNote:
       'Keempatnya sama-sama gampang nangis kalau kamu salah jawab. Tenang, cukup coba lagi.',
     adopt: (name: string) => `Adopsi ${name}`,
     wordMeaning: 'air',
-    goal: 'N5',
+    goal: 'できた！',
   },
 
   onboarding: {
@@ -116,17 +117,18 @@ export const t = {
     },
     reasonDetails: {
       budaya: 'Paket bonus kata anime, manga, dan hewan kesayangan',
-      kerja: 'Ungkapan sopan di tempat kerja, target N5 dan JFT Basic',
-      studi: 'Kata sekolah dan ujian, target JLPT N5',
+      kerja: 'Ungkapan sopan buat di tempat kerja',
+      studi: 'Kata-kata buat di sekolah dan kampus',
       penasaran: 'Ungkapan jalan-jalan, santai tanpa target',
     },
     goalFor: {
       budaya: 'Cukup buat pelan-pelan paham anime, lagu, dan budaya Jepang.',
       kerja: 'Buat kerja atau magang, latihan 20 menit sehari paling kerasa hasilnya.',
-      studi: 'Buat persiapan studi, target Serius bikin kamu siap N5 lebih cepat.',
+      studi: 'Buat persiapan studi, target Serius bikin kamu maju lebih cepat.',
       penasaran: 'Santai dulu. Targetnya bisa dinaikkan kapan saja.',
     },
-    goalEstimate: (detail: string, months: number) => `${detail} · N5 sekitar ${months} bulan`,
+    goalEstimate: (detail: string, months: number) =>
+      `${detail} · semua unit selesai ±${months} bulan`,
     goalTitle: 'Mau belajar berapa banyak tiap hari?',
     goalHint: 'Bisa diubah kapan saja di Pengaturan.',
     goals: {
@@ -168,6 +170,7 @@ export const t = {
     bridgeBody:
       'Empat soal per tahap, mulai dari Tahap 1. Kalau lulus, langsung lompat ke tahap yang lebih tinggi. Kalau belum, cukup sampai di situ.',
     stagePart: (stage: number) => `Kosakata · Tahap ${stage}`,
+    unitPart: (code: string) => `Kalimat · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
       dasar: 'huruf dasar',
@@ -179,6 +182,8 @@ export const t = {
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
     stageScore: (stage: number, title: string, correct: number, total: number) =>
       `Tahap ${stage} ${title}: ${correct} dari ${total}`,
+    unitScore: (code: string, title: string, correct: number, total: number) =>
+      `Unit ${code} ${title}: ${correct} dari ${total}`,
     skipVocab: 'Lewati, mulai dari Unit 1',
     resultTitle: 'Hasil tesmu',
     resultStart: (code: string, title: string) => `Kamu mulai dari Unit ${code}: ${title}`,
@@ -192,8 +197,8 @@ export const t = {
       `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
     skipped: (code: string) =>
       code === '1'
-        ? 'Unit 1 ditandai selesai di peta, kostumnya langsung masuk lemari.'
-        : `Unit 1 sampai ${code} ditandai selesai di peta, kostumnya langsung masuk lemari.`,
+        ? 'Unit 1 ditandai selesai di peta, keping puzzle-nya ikut terkumpul.'
+        : `Unit 1 sampai ${code} ditandai selesai di peta, keping puzzle-nya ikut terkumpul.`,
     fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
   },
@@ -204,7 +209,7 @@ export const t = {
     body: 'Dasar-dasarnya udah kamu kuasai. Ini hadiah khusus buat kamu.',
     rare: 'Kostum langka',
     rareNote: 'Cuma bisa didapat dari tes awal',
-    bonus: (count: number) => `+${count} kostum unit juga masuk lemari`,
+    bonus: (count: number) => `+${count} kostum lain juga masuk lemari`,
     bonusMore: (count: number) => `+${count} lagi`,
     wear: (name: string) => `Pakai ${name} dan mulai`,
     start: 'Mulai tanpa kostum',
@@ -212,6 +217,9 @@ export const t = {
 
   lesson: {
     bareChip: 'Tanpa bantuan',
+    /** Sapaan Jepang kucing di layar penanda. */
+    bareJp: 'がんばって！',
+    retryJp: 'もういちど！',
     bareTitle: 'Keren! Siap tanpa bantuan?',
     bareBody: 'Beberapa soal terakhir tampil tanpa romaji, arti, dan suara. Coba ingat sendiri.',
     exitTitle: 'Keluar dari pelajaran?',
@@ -232,6 +240,18 @@ export const t = {
     showRomaji: 'Lihat romaji',
     notAvailable: 'Konten pelajaran ini sedang disiapkan',
     loadFailed: 'Pelajaran gagal dimuat.',
+  },
+
+  reward: {
+    xpUnit: 'XP',
+    streakUnit: 'hari',
+    announce: (xp: number, streakUp: boolean) =>
+      streakUp ? `Dapat ${xp} XP dan streak bertambah 1 hari` : `Dapat ${xp} XP`,
+  },
+
+  comboPop: {
+    /** Seruan Jepang di lencana kombo. */
+    word: { 5: 'すごい！', 10: 'さいこう！' } satisfies Record<ComboPage, string>,
   },
 
   questions: {
@@ -606,15 +626,15 @@ export const t = {
     guestNote: 'Progres belum tersimpan',
     catLineup: 'Tahap pertumbuhan kucing',
     goalChip: (name: string) => `Target ${name.toLowerCase()}`,
-    journeyTitle: 'Perjalanan ke N5',
+    journeyTitle: 'Perjalanan belajar',
     journeyStage: (id: number, count: number) => `Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
     journeyWords: (count: number) => `${count} kata`,
     journeyKana: (count: number, total: number) => `${count} dari ${total} huruf`,
     journeyKanji: (count: number) => `${count} kanji`,
     journeyFinish: (goal: string, month: string) =>
-      `Dengan target ${goal.toLowerCase()}, kamu sampai N5 sekitar ${month}.`,
-    journeyDone: 'Semua unit sudah selesai. Kamu siap ikut JLPT N5!',
+      `Dengan target ${goal.toLowerCase()}, semua unit selesai sekitar ${month}.`,
+    journeyDone: 'Semua unit sudah selesai. Terus ulangi biar makin nempel!',
     journeyChange: 'Ubah target',
     calendarTitle: 'Kalender belajar',
     calendarCount: (days: number) => `${days} hari aktif`,
@@ -675,7 +695,7 @@ export const t = {
     penjelajah: { name: 'Penjelajah Jepang', requirement: 'Lulus Ujian Tahap 5' },
     'ahli-bentuk-te': { name: 'Ahli Bentuk Te', requirement: 'Lulus Ujian Tahap 6' },
     pemimpi: { name: 'Pemimpi Besar', requirement: 'Lulus Ujian Tahap 7' },
-    'siap-n5': { name: 'Siap N5', requirement: 'Lulus Ujian Tahap 8' },
+    'siap-n5': { name: 'Tamat Semua Tahap', requirement: 'Lulus Ujian Tahap 8' },
   } satisfies Record<BadgeId, { name: string; requirement: string }>,
 
   kana: {
@@ -794,7 +814,7 @@ export const t = {
       },
       mulaiTahap8: {
         name: 'Mulai Tahap 8',
-        detail: 'Tahap 1 sampai 7 selesai, tinggal satu tahap lagi menuju N5',
+        detail: 'Tahap 1 sampai 7 selesai, tinggal satu tahap terakhir',
       },
       ujiStatus: { name: 'Uji status', detail: 'Beranda memuat lalu gagal' },
     },
@@ -816,7 +836,7 @@ export const t = {
     whatTitle: 'Apa itu atum',
     whatBody: [
       'atum adalah aplikasi web untuk belajar bahasa Jepang dari nol, dibuat khusus untuk penutur bahasa Indonesia.',
-      'Materinya disusun bertahap, mulai dari huruf hiragana dan katakana, kosakata sehari-hari, sampai pola kalimat dasar menuju level JLPT N5.',
+      'Materinya disusun bertahap, mulai dari huruf hiragana dan katakana, kosakata sehari-hari, sampai pola kalimat dasar untuk percakapan sehari-hari.',
     ],
     howTitle: 'Cara belajarnya',
     how: [
@@ -906,9 +926,6 @@ export const t = {
         'Dibuat dengan VOICEVOX dan dipakai sesuai syarat pemakaian karakter suaranya. Teks yang belum punya rekaman dibacakan mesin suara bawaan perangkat.',
       links: ['voicevox'] as const,
     }),
-    trademarkTitle: 'Tentang JLPT dan JFT Basic',
-    trademarkBody:
-      'JLPT diselenggarakan oleh Japan Foundation dan Japan Educational Exchanges and Services, sedangkan JFT Basic diselenggarakan oleh Japan Foundation. atum tidak berafiliasi dengan penyelenggara kedua ujian tersebut.',
     links: {
       kanjivg: 'Situs KanjiVG',
       ccBySa: 'Lisensi CC BY-SA 3.0',
@@ -978,6 +995,13 @@ export const t = {
     costume: 'Kostum',
     noCostume: 'Tanpa kostum',
     stages: 'Semua bentuk',
+    combo: 'Pop kombo',
+    comboBody: 'Putar pop kombo dengan kucingmu, kostum, dan bentuk yang dipilih di atas.',
+    comboPlay: (count: number) => `Putar kombo x${count}`,
+    puzzle: 'Pop keping puzzle',
+    puzzleBody: 'Putar popup keping di akhir sesi dengan kostum yang dipilih di atas.',
+    puzzleFirst: 'Keping pertama',
+    puzzleLast: 'Keping terakhir',
   },
 
   mascots: {
@@ -1005,69 +1029,29 @@ export const t = {
 
   costumes: {
     onigiri: { name: 'Onigiri', line: 'Nasi kepal isi umeboshi. Jangan digigit.' },
-    purin: { name: 'Purin', line: 'Manis, goyang-goyang, lengkap sama ceri.' },
-    'jas-hujan': { name: 'Jas hujan', line: 'Siap hujan-hujanan walau payungnya ketinggalan.' },
     maneki: { name: 'Maneki-neko', line: 'Kucing pemanggil teman baru.' },
-    domba: { name: 'Piyama domba', line: 'Wolnya empuk, pas buat bilang selamat tidur.' },
-    gurita: { name: 'Gurita', line: 'Kakinya delapan, pas buat belajar berhitung.' },
-    celengan: { name: 'Celengan babi', line: 'Isinya koin hasil belajar.' },
     'jam-weker': { name: 'Jam weker', line: 'Kring! Waktunya belajar.' },
     katak: { name: 'Katak', line: 'Paling semangat kalau hari hujan.' },
-    kue: { name: 'Kue ulang tahun', line: 'Tiup lilinnya, jangan kumisnya.' },
     bebek: { name: 'Anak bebek', line: 'Ngintil terus di belakang keluarganya.' },
-    dino: { name: 'Dinosaurus', line: 'Umurnya jutaan tahun, katanya.' },
     daruma: { name: 'Daruma', line: 'Lambang pantang menyerah.' },
-    yukata: { name: 'Yukata', line: 'Siap ke festival musim panas.' },
     samurai: { name: 'Samurai', line: 'Zirah buat yang lolos tes awal melewati Tahap 1.' },
     shinkansen: {
       name: 'Shinkansen',
       line: 'Melaju 300 km per jam, tetap sampai sekolah tepat waktu.',
     },
-    tempura: { name: 'Tempura udang', line: 'Renyah di luar, empuk di dalam.' },
-    ayam: { name: 'Ayam jago', line: 'Kukuruyuk! Waktunya bangun.' },
-    panda: { name: 'Panda', line: 'Hobinya makan bambu sambil rebahan.' },
-    stroberi: { name: 'Stroberi', line: 'Paling manis di rak supermarket.' },
-    'burung-hantu': { name: 'Burung hantu', line: 'Ingat semua cerita tadi malam.' },
     shiba: { name: 'Shiba', line: 'Selalu semangat kalau diajak main.' },
-    'kotak-pos': { name: 'Kotak pos', line: 'Isinya surat dari teman-teman.' },
     happi: { name: 'Happi', line: 'Jaket festival buat yang aktif setiap hari.' },
-    jerapah: { name: 'Jerapah', line: 'Lehernya panjang, pas buat belajar kata sifat.' },
     sakura: { name: 'Sakura', line: 'Indah, tenang, dan cuma mekar sebentar.' },
     tanuki: { name: 'Tanuki', line: 'Jago menyamar, tapi ekornya selalu ketahuan.' },
     'teru-teru': { name: 'Teru teru bozu', line: 'Digantung di jendela supaya besok cerah.' },
-    kelinci: { name: 'Kelinci', line: 'Suka wortel, nggak suka bangun pagi.' },
-    kardus: { name: 'Kardus', line: 'Kucingnya di mana? Di dalam kardus, dong.' },
     pinguin: { name: 'Penguin', line: 'Kanan, kiri, tetap jalan lurus.' },
-    kappa: { name: 'Kappa', line: 'Penunggu sungai yang doyan timun.' },
     ramen: { name: 'Ramen', line: 'Satu mangkuk, kuahnya sampai habis.' },
-    dango: { name: 'Dango', line: 'Tiga bulatan, tiga warna, satu tusuk.' },
-    pelangi: { name: 'Pelangi', line: 'Semua warna yang sudah kamu hafal.' },
-    masinis: { name: 'Masinis', line: 'Kereta berikutnya berangkat dari peron tiga.' },
-    taiyaki: { name: 'Taiyaki', line: 'Ikan isi kacang merah, hangat dari cetakan.' },
-    hamster: { name: 'Hamster', line: 'Pipinya penuh camilan buat di jalan.' },
-    'monyet-salju': { name: 'Monyet salju', line: 'Liburan terbaik itu berendam di onsen.' },
-    lebah: { name: 'Lebah', line: 'Rajin kerja dari pagi sampai sore.' },
-    robot: { name: 'Robot', line: 'Siap membantu, tinggal minta tolong.' },
-    hiu: { name: 'Hiu', line: 'Lagi berenang, jangan diganggu.' },
     penyihir: { name: 'Penyihir', line: 'Topinya runcing, tongkatnya selalu dibawa.' },
-    'kura-kura': { name: 'Kura-kura', line: 'Boleh pelan, asal sampai.' },
     dokter: { name: 'Dokter', line: 'Periksa dulu, baru minum obat.' },
     koki: { name: 'Koki', line: 'Pertama cuci tangan, lalu mulai masak.' },
-    seifuku: { name: 'Seragam pelaut', line: 'Seragam sekolah klasik Jepang.' },
-    polisi: { name: 'Polisi', line: 'Cita-cita sejak kecil.' },
-    'ikan-mas': { name: 'Ikan mas koki', line: 'Hewan peliharaan yang paling gampang dirawat.' },
-    singa: { name: 'Singa', line: 'Paling kuat di antara semuanya.' },
-    koala: { name: 'Koala', line: 'Ngantuk terus, karena itu tidur terus.' },
-    'kupu-kupu': { name: 'Kupu-kupu', line: 'Dulu ulat, sekarang bisa terbang.' },
     kado: { name: 'Kado', line: 'Isinya kejutan dari teman.' },
-    siput: { name: 'Siput', line: 'Rumah impiannya selalu dibawa ke mana-mana.' },
-    rusa: { name: 'Rusa Nara', line: 'Membungkuk sopan sebelum minta kerupuk.' },
-    gajah: { name: 'Gajah', line: 'Katanya nggak pernah lupa.' },
-    harimau: { name: 'Harimau', line: 'Hari libur dipakai buat tidur dan jalan-jalan.' },
     unicorn: { name: 'Unicorn', line: 'Teman ngobrol yang paling santai.' },
-    'lumba-lumba': { name: 'Lumba-lumba', line: 'Selalu dengar pengumuman paling awal.' },
-    wisuda: { name: 'Toga wisuda', line: 'Selamat, kamu siap N5!' },
-    oni: { name: 'Oni', line: 'Seram di luar, ramah di dalam.' },
+    wisuda: { name: 'Toga wisuda', line: 'Selamat, semua unit sudah kamu tamatkan!' },
     ninja: { name: 'Ninja', line: 'Bisa ke mana saja tanpa nyasar.' },
     naga: { name: 'Naga', line: 'Penguasa semua bentuk te.' },
     kitsune: { name: 'Kitsune', line: 'Rubah penjaga kuil yang suka mengabulkan keinginan.' },
@@ -1078,46 +1062,40 @@ export const t = {
     title: 'Lemari',
     back: 'Kembali ke Profil',
     intro:
-      'Tiap sesi pelajaran kasih 1 keping puzzle. Lengkapi 12 keping, lalu lulus ulangan unit buat buka kostumnya.',
+      'Tiap tahap punya 3 kostum. Keping puzzle muncul sesekali di akhir sesi pelajaran, dan kostum terbuka begitu 9 kepingnya lengkap.',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
     shelf: (stage: number, title: string) => `Tahap ${stage} · ${title}`,
     count: (owned: number, total: number) => `${owned} dari ${total}`,
     secret: 'Rahasia',
-    special: 'Kostum spesial',
     placement: 'Lolos tes awal',
-    unit: (code: string) => `Unit ${code}`,
-    pieces: (count: number) => `${count}/12 keping`,
-    needsTest: 'Tinggal ulangan unit',
-    exam: 'Lulus ujian tahap',
+    pieces: (count: number, total: number) => `${count}/${total} keping`,
     wear: (name: string) => `Pakai kostum ${name}`,
     wearing: (name: string) => `Kostum ${name}, sedang dipakai`,
     lockedLabel: (where: string) => `Kostum rahasia, ${where}`,
     entry: 'Lemari kostum',
     entryBody: (count: number) =>
-      count > 0 ? `${count} kostum terkumpul` : 'Kumpulkan kostum dari tiap unit',
+      count > 0 ? `${count} kostum terkumpul` : 'Kumpulkan kostum dari tiap tahap',
   },
 
   puzzle: {
     title: 'Dapat 1 keping puzzle',
-    complete: 'Puzzle lengkap!',
-    subtitle: (code: string) => `Kostum Unit ${code}`,
-    left: (sessions: number) =>
-      `${sessions} sesi lagi, lalu lulus ulangan unit buat buka kostumnya.`,
-    full: 'Puzzle lengkap! Lulus ulangan unit buat buka kostumnya.',
-    alt: (count: number) => `Puzzle kostum, ${count} dari 12 keping terpasang`,
-    reward: 'Kostum unit',
+    complete: 'Kostum lengkap!',
+    subtitle: (stage: number) => `Kostum Tahap ${stage}`,
+    left: (count: number) => `${count} keping lagi buat buka kostumnya.`,
+    full: 'Kostum lengkap! Sudah masuk lemari.',
+    alt: (count: number, total: number) => `Puzzle kostum, ${count} dari ${total} keping terpasang`,
+    reward: 'Kostum tahap ini',
     secret: 'Masih rahasia',
-    progress: (count: number) => `${count} dari 12 keping`,
+    progress: (count: number, total: number) => `${count} dari ${total} keping`,
     owned: 'Sudah ada di lemari',
-    hint: 'Tiap sesi kasih 1 keping. Lengkapi 12 keping, lalu lulus ulangan unit.',
-    skipHint: 'Lulus tes lompat langsung dapat 12 keping.',
+    skipHint: 'Lulus tes lompat langsung dapat semua keping unit ini.',
   },
 
   costumeReward: {
     unit: 'Kostum baru!',
-    stage: 'Kostum spesial!',
+    stage: 'Kostum langka!',
     wear: 'Pakai sekarang',
     worn: 'Dipakai',
   },

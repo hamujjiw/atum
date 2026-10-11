@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Cat, Logo, Paw, ProgressRing } from '@/components/ui'
 import { useMascot } from '@/hooks/useMascot'
+import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { formatNumber, t } from '@/strings/id'
@@ -21,7 +22,11 @@ export function StatsBar({
   onStreak?: () => void
   showLogo?: boolean
 }) {
-  const { cat, streak, xp, goal, goalDone } = useStats()
+  const stats = useStats()
+  const { cat, goal, goalDone } = stats
+  const hold = useRewardHold()
+  const streak = stats.streak - hold.streak
+  const xp = stats.xp - hold.xp
   const mascot = useMascot()
   const goalReached = goalDone >= goal
   const stage = t.cat.stageLong[cat.stage]
@@ -56,12 +61,17 @@ export function StatsBar({
           type="button"
           className={cx(styles.stat, streak > 0 ? styles.statStreak : styles.statOff)}
           aria-label={t.home.streakLabel(streak)}
+          data-reward-target="streak"
           onClick={onStreak}
         >
           <Paw size={26} />
           {streak}
         </button>
-        <span className={cx(styles.stat, styles.statXp)} aria-label={t.home.xpLabel(xp)}>
+        <span
+          className={cx(styles.stat, styles.statXp)}
+          aria-label={t.home.xpLabel(xp)}
+          data-reward-target="xp"
+        >
           <XpIcon />
           {formatNumber(xp)}
         </span>

@@ -172,7 +172,7 @@ export function Profile() {
             <span className={page.grow}>
               <span>{t.wardrobe.entry}</span>
               <span className={page.small}>
-                {t.wardrobe.entryBody(ownedCostumes(course, progress).length)}
+                {t.wardrobe.entryBody(ownedCostumes(course, progress, user?.createdAt ?? 0).length)}
               </span>
             </span>
             <Icon name="chevronRight" size={20} />

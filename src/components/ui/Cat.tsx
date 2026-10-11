@@ -19,6 +19,8 @@ interface CatProps {
   animated?: boolean
   /** Mulut bergerak seperti berbicara, misalnya selama suara diputar. */
   talking?: boolean
+  /** Ikat kepala, dipakai halaman kombo saat kucing tanpa kostum. */
+  headband?: boolean
   label?: string
   className?: string
 }
@@ -32,6 +34,7 @@ export function Cat({
   size = 120,
   animated = true,
   talking = false,
+  headband = false,
   label,
   className,
 }: CatProps) {
@@ -47,6 +50,7 @@ export function Cat({
         face={face}
         still={!animated}
         talking={talking}
+        headband={headband}
         costume={costume !== undefined ? costume : mascot ? null : worn}
       />
     </span>

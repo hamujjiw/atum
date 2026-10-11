@@ -84,6 +84,149 @@ function spread(questions: Question[]): Question[] {
   return out
 }
 
+/** Satu kata paling banyak muncul sekian kali di bagian utama sesi; kelebihannya diganti soal kalimat. */
+export const MAX_REPEAT = 3
+/** Porsi soal kalimat yang dikejar di bagian latihan. */
+const SENTENCE_SHARE = 0.4
+
+/** Soal yang berupa kalimat: susun kalimat, isi bagian kosong, atau soal yang teks Jepangnya kalimat. */
+export function isSentence(question: Question): boolean {
+  if (question.type === 'L06' || question.type === 'L09') return true
+  const jp =
+    question.type === 'L03'
+      ? question.prompt.jp
+      : question.type === 'L04'
+        ? (question.prompt.jp ?? question.answer)
+        : question.type === 'L02'
+          ? question.audioText
+          : ''
+  return /[。？！]|\S\s+\S/.test(jp.trim())
+}
+
+/** Kalimat Jepang di dalam soal, tanpa spasi dan tanda baca, supaya kalimat yang sama tidak muncul dua kali. */
+function textOf(question: Question): string {
+  const text =
+    question.type === 'L06'
+      ? 'jp' in question.prompt
+        ? question.prompt.jp
+        : question.tokens.join('')
+      : question.type === 'L09'
+        ? `${question.prompt.before}${question.answer}${question.prompt.after}`
+        : question.type === 'L03'
+          ? question.prompt.jp
+          : question.type === 'L04'
+            ? (question.prompt.jp ?? question.answer)
+            : question.type === 'L02'
+              ? question.audioText
+              : question.id
+  return text.replace(/[\s。、？！?!.,]/g, '')
+}
+
+/** Batas soal perkenalan: soal terakhir yang mengenalkan butir yang belum dikenal. */
+function introLength(main: Question[], known: ReadonlySet<string>): number {
+  const seen = new Set(known)
+  let boundary = -1
+  main.forEach((question, index) => {
+    if (question.items.some((id) => !seen.has(id))) boundary = index
+    question.items.forEach((id) => seen.add(id))
+  })
+  return boundary + 1
+}
+
+/**
+ * Supaya sesi tidak mengulang satu kata dan satu konteks terus-menerus: soal yang pertama kali mengenalkan
+ * kata tetap di tempatnya, sedangkan soal lain yang katanya sudah muncul cukup sering diganti soal kalimat
+ * lain dari unit ini atau unit sebelumnya, lalu soal kata ditukar dengan soal kalimat sampai porsi kalimat cukup. Kalimat
+ * pengganti hanya memakai butir yang sudah dikenal sebelum posisinya, dan soal dengar hanya kalau ada
+ * rekamannya. Pasangkan tidak dihitung karena memang memuat banyak kata sekaligus.
+ */
+export function diversifyLesson(
+  questions: Question[],
+  pool: Question[],
+  known: ReadonlySet<string>,
+  voiced: (text: string) => boolean,
+): Question[] {
+  const main = questions.filter((question) => !question.bare)
+  const ending = questions.filter((question) => question.bare)
+  const counts = new Map<string, number>()
+  // Kanji ikut menempel pada katanya, jadi yang dibatasi hanya kata dan pola.
+  const capped = (question: Question) => question.items.filter((id) => !id.startsWith('kanji:'))
+  const count = (question: Question, step = 1) => {
+    if (question.type === 'L05') return
+    capped(question).forEach((id) => counts.set(id, (counts.get(id) ?? 0) + step))
+  }
+  const texts = new Set(questions.map(textOf))
+  const sessionItems = new Set(main.flatMap((question) => question.items))
+  const candidates = shuffle(
+    pool.filter(
+      (question) =>
+        isSentence(question) &&
+        !questions.includes(question) &&
+        question.type !== 'L05' &&
+        question.type !== 'L08' &&
+        (question.type !== 'L02' || voiced(question.audioText)),
+    ),
+  )
+  const fits = (question: Question, usable: ReadonlySet<string>) =>
+    !texts.has(textOf(question)) &&
+    question.items.every((id) => usable.has(id)) &&
+    capped(question).every((id) => (counts.get(id) ?? 0) < MAX_REPEAT)
+  // Kalimat yang memuat kata soal itu didahulukan, lalu kata lain di sesi ini, lalu kalimat pengingat.
+  const replacement = (wanted: string[], usable: ReadonlySet<string>) =>
+    candidates.find(
+      (question) => fits(question, usable) && question.items.some((id) => wanted.includes(id)),
+    ) ??
+    candidates.find(
+      (question) => fits(question, usable) && question.items.some((id) => sessionItems.has(id)),
+    ) ??
+    candidates.find((question) => fits(question, usable))
+  // Id soal hanya unik di dalam satu sesi, jadi soal pengganti diberi id baru.
+  let swaps = 0
+  const take = (question: Question): Question => {
+    candidates.splice(candidates.indexOf(question), 1)
+    texts.add(textOf(question))
+    count(question)
+    swaps += 1
+    return { ...question, id: `mix${swaps}-${question.id}`, bare: false }
+  }
+
+  // Bagian tanpa bantuan di akhir ikut dihitung, karena katanya juga muncul di sesi yang sama.
+  ending.forEach((question) => count(question))
+  const seen = new Set(known)
+  const usableAt: ReadonlySet<string>[] = []
+  const fixed: boolean[] = []
+  const out = main.map((question) => {
+    const introduces = question.items.some((id) => !seen.has(id))
+    question.items.forEach((id) => seen.add(id))
+    usableAt.push(new Set(seen))
+    fixed.push(introduces || question.type === 'L05')
+    if (!introduces && question.type !== 'L05') {
+      const over = capped(question).some((id) => (counts.get(id) ?? 0) >= MAX_REPEAT)
+      const swap = over ? replacement(question.items, seen) : undefined
+      if (swap) return take(swap)
+    }
+    count(question)
+    return question
+  })
+
+  const free = out.filter((_, index) => !fixed[index])
+  let sentences = free.filter(isSentence).length
+  const target = Math.ceil(free.length * SENTENCE_SHARE)
+  for (let index = out.length - 1; index >= 0 && sentences < target; index -= 1) {
+    const question = out[index]!
+    if (fixed[index] || isSentence(question)) continue
+    count(question, -1)
+    const swap = replacement(question.items, usableAt[index]!)
+    if (!swap) {
+      count(question)
+      continue
+    }
+    out[index] = take(swap)
+    sentences += 1
+  }
+  return [...out, ...ending]
+}
+
 /**
  * Membuat sesi pelajaran tidak terasa itu-itu saja: soal perkenalan tetap di depan dan bagian tanpa bantuan
  * tetap di akhir, sedangkan soal latihan di antaranya diacak dan sebagian diganti bentuknya (arti, pilih
@@ -96,14 +239,9 @@ export function varyLesson(
 ): Question[] {
   const main = questions.filter((question) => !question.bare)
   const ending = questions.filter((question) => question.bare)
-  const seen = new Set(known)
-  let boundary = -1
-  main.forEach((question, index) => {
-    if (question.items.some((id) => !seen.has(id))) boundary = index
-    question.items.forEach((id) => seen.add(id))
-  })
-  const intro = main.slice(0, boundary + 1)
-  const practice = main.slice(boundary + 1)
+  const boundary = introLength(main, known)
+  const intro = main.slice(0, boundary)
+  const practice = main.slice(boundary)
   const bank = questions
     .map(entryOf)
     .filter((entry): entry is Entry => entry !== null && voiced(entry.jp))

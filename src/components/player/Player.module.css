@@ -106,6 +106,49 @@
   flex-direction: column;
   gap: 18px;
   padding: 4px 18px 20px;
+  isolation: isolate;
+}
+
+/*
+ * Perpindahan antar soal: isi soal masuk dari kanan bergiliran (label, judul, kalimat, lalu pilihan),
+ * dan saat Lanjut seluruh soal bergeser ke kiri sementara lembar pujian turun. Spesifisitas nol supaya
+ * gerak milik bagian soal (misalnya pantulan jawaban benar) tetap menang.
+ */
+/*
+ * Bagian yang lebih atas ditumpuk lebih tinggi, supaya arti kata yang terbuka ke bawah (misalnya kata baru)
+ * tidak tertutup pilihan jawaban yang sedang bergerak masuk.
+ */
+:where(.body) > * {
+  z-index: 5;
+  animation: q-enter 420ms cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+:where(.body) > :nth-child(2) {
+  z-index: 4;
+  animation-delay: 60ms;
+}
+
+:where(.body) > :nth-child(3) {
+  z-index: 3;
+  animation-delay: 120ms;
+}
+
+:where(.body) > :nth-child(4) {
+  z-index: 2;
+  animation-delay: 180ms;
+}
+
+:where(.body) > :nth-child(n + 5) {
+  z-index: 1;
+  animation-delay: 240ms;
+}
+
+.body.leave > * {
+  animation: q-leave 240ms cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+
+.feedback.leave {
+  animation: sheet-down 240ms ease-in forwards;
 }
 
 .foot {
@@ -144,12 +187,41 @@
 }
 
 .fbPeek {
+  --peek-size: 150px;
+  --peek-show: 0.86;
+
   position: absolute;
-  right: 26px;
+  right: 12px;
   bottom: calc(100% - 2px);
-  height: 60px;
+  display: block;
+  height: calc(var(--peek-size) * var(--peek-show));
   overflow: hidden;
+  line-height: 0;
   pointer-events: none;
+}
+
+/*
+ * Batas potong tepat di bawah ujung tangan tiap bentuk. Kucing muda tampil lebih kecil dalam kotaknya,
+ * jadi diperbesar supaya kepalanya setara.
+ */
+.fbPeek[data-stage='bayi'] {
+  --peek-size: 196px;
+  --peek-show: 0.91;
+}
+
+.fbPeek[data-stage='anak'] {
+  --peek-size: 170px;
+  --peek-show: 0.885;
+}
+
+.fbPeek[data-stage='muda'] {
+  --peek-size: 140px;
+  --peek-show: 0.83;
+}
+
+.fbPeek[data-stage='dewasa'] {
+  --peek-size: 130px;
+  --peek-show: 0.8;
 }
 
 .fbPeek > * {
@@ -213,59 +285,44 @@
   font-size: 18px;
 }
 
+/* Jawaban yang benar muncul seperti kartu yang berbalik, lalu disapu kilau. */
+.bad .fbAnswer {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 4px;
+  padding: 4px 12px;
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-success);
+  color: var(--color-success-strong);
+  transform-origin: 50% 0;
+  animation: answer-flip 620ms cubic-bezier(0.4, 1.4, 0.5, 1) 160ms backwards;
+}
+
+/* Kilau digeser lewat posisi latar, bukan overflow: hidden, supaya furigana di atas kanji tidak terpotong. */
+.bad .fbAnswer::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+      115deg,
+      transparent 40%,
+      color-mix(in srgb, var(--color-on-color) 80%, transparent) 50%,
+      transparent 60%
+    )
+    no-repeat;
+  background-position: 160% 0;
+  background-size: 250% 100%;
+  pointer-events: none;
+  animation: answer-gloss 700ms ease-out 760ms forwards;
+  content: '';
+}
+
 .fbReading {
   font-size: var(--text-micro);
   opacity: 0.85;
-}
-
-.marker {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 0 28px;
-  text-align: center;
-}
-
-.markerCat {
-  animation: marker-drop 620ms var(--ease-spring) both;
-}
-
-.markerChip,
-.markerTitle,
-.marker .muted {
-  animation: marker-rise var(--duration-slow) var(--ease-out) both;
-}
-
-.markerChip {
-  animation-delay: 260ms;
-}
-
-.markerTitle {
-  animation-delay: 340ms;
-}
-
-.marker .muted {
-  animation-delay: 420ms;
-}
-
-.markerChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-streak-soft);
-  color: var(--color-streak-strong);
-  font-size: var(--text-small);
-}
-
-.markerTitle {
-  font-size: var(--text-title);
-  line-height: 1.2;
 }
 
 .muted {
@@ -414,6 +471,43 @@
   margin-top: -8px;
 }
 
+@keyframes answer-flip {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-100deg);
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes answer-gloss {
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes q-enter {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+@keyframes q-leave {
+  to {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
 @keyframes sheet-up {
   from {
     transform: translateY(100%);
@@ -465,25 +559,6 @@
 
   100% {
     transform: rotate(var(--angle)) translateY(-74px) scale(0.4);
-    opacity: 0;
-  }
-}
-
-@keyframes marker-drop {
-  0% {
-    transform: translateY(-60px) scale(0.85);
-    opacity: 0;
-  }
-
-  60% {
-    transform: translateY(6px) scale(1.04, 0.96);
-    opacity: 1;
-  }
-}
-
-@keyframes marker-rise {
-  from {
-    transform: translateY(10px);
     opacity: 0;
   }
 }

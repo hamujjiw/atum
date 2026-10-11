@@ -146,8 +146,13 @@ export function HintText({
                 className={styles.popover}
                 style={{ '--shift': `${shift}px` } as CSSProperties}
               >
-                <span className={styles.meaning}>{gloss.meaning}</span>
-                <span className={styles.reading}>{gloss.romaji}</span>
+                {gloss.meaning}
+                {/* Cara baca hanya untuk kata berkanji yang furigananya sudah tidak tampil. */}
+                {isKanjiWord(segment) && !withFurigana(segment) && (
+                  <span className={styles.reading} lang="ja">
+                    {gloss.kana}
+                  </span>
+                )}
               </span>
             )}
           </button>

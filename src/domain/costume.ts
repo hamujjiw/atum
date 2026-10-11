@@ -4,149 +4,46 @@ import type { ProgressDoc } from './progressModel'
 /** Kostum penuh untuk kucing. Gambarnya ada di src/components/ui/costumeArt.ts. */
 export const COSTUMES = [
   'onigiri',
-  'purin',
-  'jas-hujan',
-  'maneki',
-  'domba',
-  'gurita',
-  'celengan',
-  'jam-weker',
   'katak',
-  'kue',
+  'maneki',
+  'jam-weker',
   'bebek',
-  'dino',
   'daruma',
-  'yukata',
-  'samurai',
   'shinkansen',
-  'tempura',
-  'ayam',
-  'panda',
-  'stroberi',
-  'burung-hantu',
   'shiba',
-  'kotak-pos',
   'happi',
-  'jerapah',
   'sakura',
   'tanuki',
   'teru-teru',
-  'kelinci',
-  'kardus',
-  'pinguin',
-  'kappa',
   'ramen',
-  'dango',
-  'pelangi',
-  'masinis',
-  'taiyaki',
-  'hamster',
-  'monyet-salju',
-  'lebah',
-  'robot',
-  'hiu',
-  'penyihir',
-  'kura-kura',
+  'pinguin',
+  'ninja',
   'dokter',
   'koki',
-  'seifuku',
-  'polisi',
-  'ikan-mas',
-  'singa',
-  'koala',
-  'kupu-kupu',
-  'kado',
-  'siput',
-  'rusa',
-  'gajah',
-  'harimau',
-  'unicorn',
-  'lumba-lumba',
-  'wisuda',
-  'oni',
-  'ninja',
   'naga',
+  'kado',
+  'unicorn',
   'kitsune',
+  'wisuda',
+  'penyihir',
   'raja',
+  'samurai',
 ] as const
 export type CostumeId = (typeof COSTUMES)[number]
 
 export const isCostume = (value: unknown): value is CostumeId =>
   typeof value === 'string' && (COSTUMES as readonly string[]).includes(value)
 
-/** Satu keping per sesi pelajaran: 4 pelajaran x 3 sesi. */
-export const PUZZLE_PIECES = 12
-
-/** Kostum unit, terbuka setelah lulus ulangan unit (atau tes lompat). */
-export const UNIT_COSTUMES: Partial<Record<string, CostumeId>> = {
-  u1: 'onigiri',
-  u2: 'purin',
-  u3: 'jas-hujan',
-  u4: 'maneki',
-  u5: 'domba',
-  u6: 'gurita',
-  u7: 'celengan',
-  u8: 'jam-weker',
-  u9: 'katak',
-  u10: 'kue',
-  u11: 'bebek',
-  u12: 'dino',
-  u13: 'shinkansen',
-  u14: 'tempura',
-  u15: 'ayam',
-  u16: 'panda',
-  u17: 'stroberi',
-  u18: 'burung-hantu',
-  u19: 'shiba',
-  u20: 'kotak-pos',
-  u21: 'jerapah',
-  u22: 'sakura',
-  u23: 'tanuki',
-  u24: 'teru-teru',
-  u25: 'kelinci',
-  u26: 'kardus',
-  u27: 'pinguin',
-  u28: 'kappa',
-  u29: 'ramen',
-  u30: 'dango',
-  u31: 'pelangi',
-  u32: 'masinis',
-  u33: 'taiyaki',
-  u34: 'hamster',
-  u35: 'monyet-salju',
-  u36: 'lebah',
-  u37: 'robot',
-  u38: 'hiu',
-  u39: 'penyihir',
-  u40: 'kura-kura',
-  u41: 'dokter',
-  u42: 'koki',
-  u43: 'seifuku',
-  u44: 'polisi',
-  u45: 'ikan-mas',
-  u46: 'singa',
-  u47: 'koala',
-  u48: 'kupu-kupu',
-  u49: 'kado',
-  u50: 'siput',
-  u51: 'rusa',
-  u52: 'gajah',
-  u53: 'harimau',
-  u54: 'unicorn',
-  u55: 'lumba-lumba',
-  u56: 'wisuda',
-}
-
-/** Kostum spesial, terbuka setelah lulus ujian tahap. */
-export const STAGE_COSTUMES: Partial<Record<number, CostumeId>> = {
-  1: 'daruma',
-  2: 'yukata',
-  3: 'happi',
-  4: 'oni',
-  5: 'ninja',
-  6: 'naga',
-  7: 'kitsune',
-  8: 'raja',
+/** Tiga kostum tiap tahap, sama untuk semua akun. Yang berbeda hanya urutan kepingnya. */
+export const STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, CostumeId]> = {
+  1: ['onigiri', 'katak', 'maneki'],
+  2: ['jam-weker', 'bebek', 'daruma'],
+  3: ['shinkansen', 'shiba', 'happi'],
+  4: ['sakura', 'tanuki', 'teru-teru'],
+  5: ['ramen', 'pinguin', 'ninja'],
+  6: ['dokter', 'koki', 'naga'],
+  7: ['kado', 'unicorn', 'kitsune'],
+  8: ['wisuda', 'penyihir', 'raja'],
 }
 
 /** Kostum khusus untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
@@ -165,27 +62,127 @@ export function placementCostumes(course: Course, startUnit: string | undefined)
   })
 }
 
-/** Urutan keping yang terbuka, supaya gambar muncul acak seperti puzzle sungguhan. */
-export const PIECE_ORDER = [5, 0, 10, 3, 6, 9, 1, 11, 4, 8, 2, 7] as const
+/** Keping tiap kostum: papan 3 x 3, sama untuk semua tahap. */
+export const PIECES_PER_COSTUME = 9
+/** Keping satu tahap: tiga kostum. */
+const STAGE_PIECES = PIECES_PER_COSTUME * 3
 
-const passed = (progress: ProgressDoc, id: string) => progress.units[id]?.status === 'completed'
+const sessionsOf = (unit: UnitMeta) =>
+  unit.lessons.reduce((sum, lesson) => sum + lesson.sessions, 0)
 
-/** Keping yang sudah terkumpul di satu unit. Unit yang sudah lulus selalu lengkap. */
-export function unitPieces(unit: UnitMeta, progress: ProgressDoc): number {
-  if (passed(progress, unit.id)) return PUZZLE_PIECES
-  const total = unit.lessons.reduce((sum, lesson) => sum + lesson.sessions, 0)
-  if (total === 0) return 0
-  const done = unit.lessons.reduce(
-    (sum, lesson) =>
-      sum + Math.min(progress.lessons[lesson.id]?.sessionsDone ?? 0, lesson.sessions),
-    0,
+/** Sesi pelajaran yang sudah selesai di satu tahap. Unit yang sudah lulus (termasuk lewat tes lompat dan tes awal) dihitung penuh. */
+function sessionsDone(stage: StageMeta, progress: ProgressDoc) {
+  return stage.units.reduce((sum, unit) => {
+    if (progress.units[unit.id]?.status === 'completed') return sum + sessionsOf(unit)
+    return (
+      sum +
+      unit.lessons.reduce(
+        (inner, lesson) =>
+          inner + Math.min(progress.lessons[lesson.id]?.sessionsDone ?? 0, lesson.sessions),
+        0,
+      )
+    )
+  }, 0)
+}
+
+/** Bilangan acak berbiji (mulberry32), supaya hasilnya tetap sama untuk akun yang sama. */
+function random(seed: number) {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let value = state
+    value = Math.imul(value ^ (value >>> 15), value | 1)
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function shuffled<T>(list: readonly T[], next: () => number): T[] {
+  const copy = [...list]
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(next() * (index + 1))
+    const held = copy[index] as T
+    copy[index] = copy[other] as T
+    copy[other] = held
+  }
+  return copy
+}
+
+/**
+ * Sesi (urutan ke-n di tahap itu, mulai 0) yang memberi keping untuk satu akun. Sesi pertama tahap itu selalu
+ * memberi keping. Sisanya: sesi tahap dibagi rata jadi 27 bagian dan di tiap bagian satu sesi acak memberi
+ * keping, jadi tidak setiap sesi dapat keping, jaraknya tidak tertebak, dan ketiga kostum lengkap tepat saat
+ * semua sesi tahap itu selesai.
+ */
+export function pieceSessions(stage: StageMeta, seed: number): number[] {
+  const total = stage.units.reduce((sum, unit) => sum + sessionsOf(unit), 0)
+  if (total === 0) return []
+  const next = random(seed ^ Math.imul(stage.id, 0x85ebca6b))
+  return Array.from({ length: STAGE_PIECES }, (_, index) => {
+    if (index === 0) return 0
+    const start = Math.floor((index * total) / STAGE_PIECES)
+    const end = Math.floor(((index + 1) * total) / STAGE_PIECES)
+    return Math.min(total - 1, start + Math.floor(next() * Math.max(1, end - start)))
+  })
+}
+
+/** Jumlah keping yang sudah didapat di satu tahap. */
+export function stagePieces(stage: StageMeta, progress: ProgressDoc, seed: number): number {
+  const done = sessionsDone(stage, progress)
+  return pieceSessions(stage, seed).filter((session) => session < done).length
+}
+
+export interface PieceSlot {
+  costume: CostumeId
+  piece: number
+}
+
+/**
+ * Urutan keping satu tahap untuk satu akun: urutan ketiga kostum dan urutan keping di tiap kostum diacak
+ * dari `seed` (waktu akun dibuat), jadi tiap akun mendapat keping berbeda tapi kostumnya sama.
+ */
+export function pieceOrder(stage: StageMeta, seed: number): PieceSlot[] {
+  const set = STAGE_COSTUMES[stage.id]
+  if (!set) return []
+  const next = random(seed ^ Math.imul(stage.id, 0x9e3779b1))
+  const pieces = Array.from({ length: PIECES_PER_COSTUME }, (_, index) => index)
+  return shuffled(set, next).flatMap((costume) =>
+    shuffled(pieces, next).map((piece) => ({ costume, piece })),
   )
-  return Math.min(PUZZLE_PIECES, Math.round((done * PUZZLE_PIECES) / total))
+}
+
+export interface CostumePuzzleState {
+  costume: CostumeId
+  stage: StageMeta
+  /** Nomor keping yang sudah terpasang, urut sesuai waktu didapat. */
+  pieces: number[]
+  total: number
+  owned: boolean
+}
+
+/** Puzzle ketiga kostum di satu tahap, urut sesuai giliran kostum di akun itu. */
+export function stagePuzzles(
+  stage: StageMeta,
+  progress: ProgressDoc,
+  seed: number,
+): CostumePuzzleState[] {
+  const order = pieceOrder(stage, seed)
+  const got = order.slice(0, stagePieces(stage, progress, seed))
+  const total = PIECES_PER_COSTUME
+  const costumes = [...new Set(order.map((slot) => slot.costume))]
+  return costumes.map((costume) => {
+    const pieces = got.filter((slot) => slot.costume === costume).map((slot) => slot.piece)
+    return { costume, stage, pieces, total, owned: pieces.length >= total }
+  })
+}
+
+/** Keping yang didapat saat jumlah keping tahap naik dari `before` ke `after`. */
+export function newPieces(stage: StageMeta, seed: number, before: number, after: number) {
+  return pieceOrder(stage, seed).slice(before, after)
 }
 
 export type CostumeSlot =
-  | { kind: 'unit'; costume: CostumeId; unit: UnitMeta; pieces: number; owned: boolean }
-  | { kind: 'stage'; costume: CostumeId; stage: StageMeta; owned: boolean }
+  | ({ kind: 'stage' } & CostumePuzzleState)
   | { kind: 'placement'; costume: CostumeId; stage: StageMeta; owned: true }
 
 export interface CostumeShelf {
@@ -194,44 +191,42 @@ export interface CostumeShelf {
 }
 
 /**
- * Isi lemari per tahap: kostum tes awal, kostum tiap unit, lalu kostum spesial tahapnya. Kostum tes awal
- * hanya tampil kalau dimiliki, karena tes awal tidak bisa diulang.
+ * Isi lemari per tahap: kostum tes awal (hanya kalau dimiliki, karena tes awal tidak bisa diulang), lalu
+ * ketiga kostum tahap itu beserta kepingnya.
  */
-export function costumeShelves(course: Course, progress: ProgressDoc): CostumeShelf[] {
+export function costumeShelves(
+  course: Course,
+  progress: ProgressDoc,
+  seed: number,
+): CostumeShelf[] {
   const fromPlacement = placementCostumes(course, progress.placement?.result)
   return course.stages
-    .filter((stage) => stage.available)
+    .filter((stage) => stage.available && STAGE_COSTUMES[stage.id])
     .map((stage) => {
-      const slots: CostumeSlot[] = []
-      for (const unit of stage.units) {
-        const costume = UNIT_COSTUMES[unit.id]
-        if (!costume) continue
-        slots.push({
-          kind: 'unit',
-          costume,
-          unit,
-          pieces: unitPieces(unit, progress),
-          owned: passed(progress, unit.id),
-        })
-      }
-      const special = STAGE_COSTUMES[stage.id]
-      if (special && stage.exam)
-        slots.push({
-          kind: 'stage',
-          costume: special,
-          stage,
-          owned: passed(progress, stage.exam.id),
-        })
+      const slots: CostumeSlot[] = stagePuzzles(stage, progress, seed).map((puzzle) => ({
+        kind: 'stage',
+        ...puzzle,
+      }))
       const rare = PLACEMENT_COSTUMES[stage.id]
       if (rare && fromPlacement.includes(rare))
         slots.unshift({ kind: 'placement', costume: rare, stage, owned: true })
       return { stage, slots }
     })
-    .filter((shelf) => shelf.slots.length > 0)
 }
 
-export function ownedCostumes(course: Course, progress: ProgressDoc): CostumeId[] {
-  return costumeShelves(course, progress).flatMap((shelf) =>
+export function ownedCostumes(course: Course, progress: ProgressDoc, seed: number): CostumeId[] {
+  return costumeShelves(course, progress, seed).flatMap((shelf) =>
     shelf.slots.filter((slot) => slot.owned).map((slot) => slot.costume),
   )
+}
+
+/** Kostum yang baru lengkap di antara dua keadaan progres, misalnya setelah lulus tes lompat. */
+export function completedBetween(
+  course: Course,
+  before: ProgressDoc,
+  after: ProgressDoc,
+  seed: number,
+): CostumeId[] {
+  const had = new Set(ownedCostumes(course, before, seed))
+  return ownedCostumes(course, after, seed).filter((costume) => !had.has(costume))
 }

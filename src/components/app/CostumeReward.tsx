@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button, Cat, ProgressBar } from '@/components/ui'
-import { PUZZLE_PIECES, type CostumeId } from '@/domain/costume'
+import type { CostumeId } from '@/domain/costume'
 import { useCostume } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -38,14 +38,16 @@ export function CostumeFigure({
   )
 }
 
-/** Kartu kostum unit di lembar unit: rahasia dengan jumlah keping, atau sudah dimiliki. */
-export function UnitCostumeCard({
+/** Kartu kostum yang sedang dikumpulkan di tahap ini: rahasia dengan jumlah keping, atau sudah dimiliki. */
+export function StageCostumeCard({
   costume,
   pieces,
+  total,
   owned,
 }: {
   costume: CostumeId
   pieces: number
+  total: number
   owned: boolean
 }) {
   return (
@@ -61,12 +63,12 @@ export function UnitCostumeCard({
         ) : (
           <>
             <ProgressBar
-              value={pieces / PUZZLE_PIECES}
-              label={t.puzzle.progress(pieces)}
+              value={pieces / total}
+              label={t.puzzle.progress(pieces, total)}
               tone="gold"
               className={styles.bar}
             />
-            <span className={styles.small}>{t.puzzle.progress(pieces)}</span>
+            <span className={styles.small}>{t.puzzle.progress(pieces, total)}</span>
           </>
         )}
       </span>
@@ -74,7 +76,7 @@ export function UnitCostumeCard({
   )
 }
 
-/** Kostum yang baru terbuka di layar lulus unit atau lulus ujian tahap, dengan tombol pakai. */
+/** Kostum yang baru lengkap (misalnya setelah lulus tes lompat), dengan tombol pakai. */
 export function CostumeUnlocked({ costume, special }: { costume: CostumeId; special: boolean }) {
   const worn = useCostume()
   const [busy, setBusy] = useState(false)

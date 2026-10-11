@@ -9,6 +9,7 @@ import { TypeExercise } from '@/components/exercises/TypeExercise'
 import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { Button, Cat, Icon, IconButton, Jp, Modal, ProgressBar } from '@/components/ui'
 import { isChoiceCorrect, isOrderCorrect, isTypedCorrect, orderAnswerText } from '@/domain/answers'
+import { comboPageFor, type ComboPage } from '@/domain/combo'
 import type { Card, Item, Question, RomajiMode } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
 import {
@@ -25,10 +26,13 @@ import { useAppState } from '@/hooks/useAppState'
 import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
+import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { randomPraise, t } from '@/strings/id'
 import { CardDeck } from './CardDeck'
+import { ComboPop } from './ComboPop'
 import { FeedbackPanel } from './FeedbackPanel'
+import { MarkerScene } from './MarkerScene'
 import { TeachCard } from './TeachCard'
 import styles from './Player.module.css'
 
@@ -65,6 +69,8 @@ type Phase = 'cards' | 'answering' | 'checked' | 'marker'
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 
 const AUTO_HINTS = 2
+/** Lama soal bergeser keluar sebelum soal berikutnya masuk. */
+const LEAVE_MS = 240
 /** Kombo mulai tampil di atas bilah kemajuan, lalu bilahnya berubah emas. */
 const COMBO_SHOWN = 2
 const COMBO_HOT = 5
@@ -96,6 +102,8 @@ export function LessonPlayer({
   const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const teaches = mode === 'lesson' || mode === 'learn'
   const silent = mode === 'placement'
+  // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
+  const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(() => new Set(Object.keys(srs.items)))
   const [exposures, setExposures] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [taught, setTaught] = useState<ReadonlySet<string>>(() => new Set())
@@ -114,6 +122,10 @@ export function LessonPlayer({
   const [typed, setTyped] = useState('')
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null)
   const [combo, setCombo] = useState(0)
+  const [pop, setPop] = useState<ComboPage | null>(null)
+  const [pagesShown, setPagesShown] = useState<ReadonlySet<ComboPage>>(() => new Set())
+  const [leaving, setLeaving] = useState(false)
+  const leaveTimer = useRef(0)
   const [exitOpen, setExitOpen] = useState(false)
   const [praise, setPraise] = useState(randomPraise)
   const answers = useRef<PlayerAnswer[]>([])
@@ -216,8 +228,16 @@ export function LessonPlayer({
     else if (question.type === 'L07') grade(isTypedCorrect(question, typed))
   }
 
+  const selfPaced = question?.type === 'L05' || question?.type === 'L08'
+  const nextRun = () => recordAnswer(run, lastCorrect === true, repeatable && !selfPaced)
+  const reached = comboPages && phase === 'checked' && lastCorrect ? comboPageFor(combo) : null
+  const pageAhead =
+    reached !== null && !pagesShown.has(reached) && !isRunDone(nextRun()) ? reached : null
+
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
+
   const next = () => {
-    if (lastCorrect === null) return
+    if (lastCorrect === null || leaving) return
     if (question) {
       setExposures((previous) => {
         const next = new Map(previous)
@@ -225,9 +245,24 @@ export function LessonPlayer({
         return next
       })
     }
-    const selfPaced = question?.type === 'L05' || question?.type === 'L08'
-    advance(recordAnswer(run, lastCorrect, repeatable && !selfPaced))
+    // Kombo 5 dan 10 dirayakan dengan pop singkat; soal berikutnya (dan suaranya) menunggu pop selesai.
+    if (pageAhead !== null) {
+      setPagesShown((shown) => new Set([...shown, pageAhead]))
+      setPop(pageAhead)
+    }
+    const after = nextRun()
+    if (reducedMotion()) {
+      advance(after)
+      return
+    }
+    setLeaving(true)
+    leaveTimer.current = window.setTimeout(() => {
+      setLeaving(false)
+      advance(after)
+    }, LEAVE_MS)
   }
+
+  const closePop = useCallback(() => setPop(null), [])
 
   const onMatchDone = useCallback(
     (hadMistake: boolean) => {
@@ -246,7 +281,7 @@ export function LessonPlayer({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || exitOpen) return
+      if (event.key !== 'Enter' || exitOpen || leaving) return
       const target = event.target as HTMLElement | null
       if (target?.closest('button, a')) return
       if (phase === 'answering') check()
@@ -258,7 +293,15 @@ export function LessonPlayer({
 
   // Kombo hilang diam-diam saat salah. Setiap kelipatan 5 ada ledakan kecil di bawah bilah kemajuan.
   const hot = !silent && combo >= COMBO_HOT
-  const burst = hot && phase === 'checked' && lastCorrect && combo % COMBO_HOT === 0 ? combo : 0
+  const burst =
+    hot &&
+    phase === 'checked' &&
+    lastCorrect &&
+    combo % COMBO_HOT === 0 &&
+    pageAhead === null &&
+    !pop
+      ? combo
+      : 0
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
   const progress = useMemo(() => {
@@ -357,44 +400,18 @@ export function LessonPlayer({
           />
         )}
 
-        {phase === 'marker' && (
-          <>
-            {question?.bare && !entry?.retry ? (
-              <div className={styles.marker}>
-                <Cat
-                  stage={cat.stage}
-                  mood="cheer"
-                  size={160}
-                  label=""
-                  className={styles.markerCat}
-                />
-                <span className={styles.markerChip}>
-                  <Icon name="bulb" size={18} />
-                  {t.lesson.bareChip}
-                </span>
-                <h1 className={styles.markerTitle}>{t.lesson.bareTitle}</h1>
-                <p className={styles.muted}>{t.lesson.bareBody}</p>
-              </div>
-            ) : (
-              <div className={styles.marker}>
-                <Cat stage={cat.stage} size={160} label="" className={styles.markerCat} />
-                <span className={styles.markerChip}>
-                  <Icon name="review" size={18} />
-                  {t.feedback.retryCount(retryCount(run))}
-                </span>
-                <h1 className={styles.markerTitle}>{t.feedback.retryMarker}</h1>
-                <p className={styles.muted}>{t.feedback.retryBody}</p>
-              </div>
-            )}
-            <div className={styles.foot}>
-              <Button block onClick={() => setPhase('answering')} autoFocus>
-                {t.common.continue}
-              </Button>
-            </div>
-          </>
+        {/* Layar penanda menunggu pop kombo selesai, supaya tidak ada dua kucing sekaligus. */}
+        {phase === 'marker' && !pop && (
+          <MarkerScene
+            key={run.position}
+            kind={question?.bare && !entry?.retry ? 'bare' : 'retry'}
+            stage={cat.stage}
+            retries={retryCount(run)}
+            onContinue={() => setPhase('answering')}
+          />
         )}
 
-        {question && toTeach && items[toTeach] && (
+        {question && toTeach && items[toTeach] && !pop && (
           <TeachCard
             key={toTeach}
             item={items[toTeach]}
@@ -403,117 +420,127 @@ export function LessonPlayer({
           />
         )}
 
-        {question && !toTeach && (phase === 'answering' || phase === 'checked') && (
-          <>
-            <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : FULL_AID}>
-              <SpeakerMood value={speakerMood}>
-                <div className={styles.body} key={questionKey}>
-                  {entry?.retry && !silent && (
-                    <span className={cx(styles.newChip, styles.retryChip)}>
-                      <Icon name="review" size={16} strokeWidth={2.6} />
-                      {t.lesson.retryChip}
-                    </span>
-                  )}
-                  {question.bare && (
-                    <span className={styles.newChip}>
-                      <Icon name="bulb" size={16} strokeWidth={2.6} />
-                      {t.lesson.bareChip}
-                    </span>
-                  )}
-                  {freshWordIds.length > 0 && (
-                    <span className={styles.newChip}>
-                      <Icon name="star" size={16} strokeWidth={2.6} />
-                      {t.questions.newWord}
-                    </span>
-                  )}
-                  {isChoiceQuestion(question) && (
-                    <ChoiceExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      selected={choice}
-                      onSelect={(value) => phase === 'answering' && setChoice(value)}
-                      stage={cat.stage}
-                      autoAudio={autoAudio}
-                      hintIds={hintIds}
-                      newIds={newWordIds}
-                      openIds={freshWordIds}
-                      intro={intro}
-                    />
-                  )}
-                  {question.type === 'L05' && (
-                    <MatchExercise question={question} onDone={onMatchDone} />
-                  )}
-                  {question.type === 'L08' && (
-                    <TraceExercise question={question} onDone={onMatchDone} />
-                  )}
-                  {question.type === 'L06' && (
-                    <OrderExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      correct={phase === 'checked' && lastCorrect === true}
-                      picked={picked}
-                      onChange={(nextPicked, nextWords) => {
-                        setPicked(nextPicked)
-                        setWords(nextWords)
-                      }}
-                      stage={cat.stage}
-                      autoAudio={autoAudio}
-                      newIds={newWordIds}
-                      openIds={freshWordIds}
-                      intro={intro}
-                    />
-                  )}
-                  {question.type === 'L07' && (
-                    <TypeExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      correct={lastCorrect}
-                      value={typed}
-                      onChange={setTyped}
-                      stage={cat.stage}
-                      intro={intro}
-                    />
-                  )}
-                </div>
-              </SpeakerMood>
-            </AidContext>
+        {question &&
+          !toTeach &&
+          (phase === 'answering' || phase === 'checked') &&
+          (!pop || leaving) && (
+            <>
+              <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : FULL_AID}>
+                <SpeakerMood value={speakerMood}>
+                  <div
+                    className={cx(styles.body, leaving && styles.leave)}
+                    key={questionKey}
+                    inert={leaving}
+                  >
+                    {entry?.retry && !silent && (
+                      <span className={cx(styles.newChip, styles.retryChip)}>
+                        <Icon name="review" size={16} strokeWidth={2.6} />
+                        {t.lesson.retryChip}
+                      </span>
+                    )}
+                    {question.bare && (
+                      <span className={styles.newChip}>
+                        <Icon name="bulb" size={16} strokeWidth={2.6} />
+                        {t.lesson.bareChip}
+                      </span>
+                    )}
+                    {freshWordIds.length > 0 && (
+                      <span className={styles.newChip}>
+                        <Icon name="star" size={16} strokeWidth={2.6} />
+                        {t.questions.newWord}
+                      </span>
+                    )}
+                    {isChoiceQuestion(question) && (
+                      <ChoiceExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        selected={choice}
+                        onSelect={(value) => phase === 'answering' && setChoice(value)}
+                        stage={cat.stage}
+                        autoAudio={autoAudio}
+                        hintIds={hintIds}
+                        newIds={newWordIds}
+                        openIds={freshWordIds}
+                        intro={intro}
+                      />
+                    )}
+                    {question.type === 'L05' && (
+                      <MatchExercise question={question} onDone={onMatchDone} />
+                    )}
+                    {question.type === 'L08' && (
+                      <TraceExercise question={question} onDone={onMatchDone} />
+                    )}
+                    {question.type === 'L06' && (
+                      <OrderExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        correct={phase === 'checked' && lastCorrect === true}
+                        picked={picked}
+                        onChange={(nextPicked, nextWords) => {
+                          setPicked(nextPicked)
+                          setWords(nextWords)
+                        }}
+                        stage={cat.stage}
+                        autoAudio={autoAudio}
+                        newIds={newWordIds}
+                        openIds={freshWordIds}
+                        intro={intro}
+                      />
+                    )}
+                    {question.type === 'L07' && (
+                      <TypeExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        correct={lastCorrect}
+                        value={typed}
+                        onChange={setTyped}
+                        stage={cat.stage}
+                        intro={intro}
+                      />
+                    )}
+                  </div>
+                </SpeakerMood>
+              </AidContext>
 
-            {phase === 'checked' && lastCorrect !== null ? (
-              <FeedbackPanel
-                correct={lastCorrect}
-                title={
-                  lastCorrect
-                    ? question.type === 'L05'
-                      ? t.feedback.sweep
-                      : praise
-                    : t.feedback.wrong
-                }
-                detail={feedbackDetail()}
-                stage={cat.stage}
-                onContinue={next}
-              />
-            ) : question.type === 'L08' ? (
-              <div className={styles.foot}>
-                <Button block variant="ghost" onClick={() => onMatchDone(false)}>
-                  {t.questions.traceSkip}
-                </Button>
-              </div>
-            ) : (
-              question.type !== 'L05' && (
+              {phase === 'checked' && lastCorrect !== null ? (
+                <FeedbackPanel
+                  correct={lastCorrect}
+                  title={
+                    lastCorrect
+                      ? question.type === 'L05'
+                        ? t.feedback.sweep
+                        : praise
+                      : t.feedback.wrong
+                  }
+                  detail={feedbackDetail()}
+                  stage={cat.stage}
+                  leaving={leaving}
+                  onContinue={next}
+                />
+              ) : question.type === 'L08' ? (
                 <div className={styles.foot}>
-                  <Button block disabled={!canCheck} onClick={check}>
-                    {silent ? t.common.continue : t.common.check}
+                  <Button block variant="ghost" onClick={() => onMatchDone(false)}>
+                    {t.questions.traceSkip}
                   </Button>
-                  {silent && (
-                    <Button block variant="ghost" onClick={() => grade(false)}>
-                      {t.placement.dontKnow}
-                    </Button>
-                  )}
                 </div>
-              )
-            )}
-          </>
-        )}
+              ) : (
+                question.type !== 'L05' && (
+                  <div className={styles.foot}>
+                    <Button block disabled={!canCheck} onClick={check}>
+                      {silent ? t.common.continue : t.common.check}
+                    </Button>
+                    {silent && (
+                      <Button block variant="ghost" onClick={() => grade(false)}>
+                        {t.placement.dontKnow}
+                      </Button>
+                    )}
+                  </div>
+                )
+              )}
+            </>
+          )}
+
+        {pop && <ComboPop page={pop} stage={cat.stage} onDone={closePop} />}
 
         <Modal
           open={exitOpen}

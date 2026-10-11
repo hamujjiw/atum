@@ -1,9 +1,10 @@
-import type { KanaScript } from './content'
+import type { KanaScript, Question } from './content'
 
 /**
  * Tes penempatan adaptif yang singkat. Huruf diuji dua putaran per aksara: huruf dasar (gojūon), lalu
  * dakuten dan huruf gabungan; putaran kedua hanya muncul kalau putaran pertama lulus. Kosakata diuji
- * per tahap: mulai Tahap 1, lompat dua tahap kalau lulus, mundur satu tahap kalau gagal.
+ * per tahap: mulai Tahap 1, lompat dua tahap kalau lulus, mundur satu tahap kalau gagal. Setelah tahap
+ * awalnya ketemu, unit di dalam tahap itu diuji dengan pencarian biner supaya titik mulainya pas.
  */
 export const KANA_TIERS = ['dasar', 'lanjut'] as const
 export type KanaTier = (typeof KANA_TIERS)[number]
@@ -28,14 +29,26 @@ export interface StageScore {
   total: number
 }
 
+export interface UnitScore {
+  unit: string
+  correct: number
+  total: number
+}
+
 export interface PlacementScores {
   hiragana: TierScore[]
   katakana: TierScore[] | null
   stages: StageScore[]
+  units?: UnitScore[]
 }
+
+/** Soal per unit yang diuji di dalam tahap awal, dan jumlah benar supaya unit itu dianggap dikuasai. */
+export const UNIT_PROBE_SIZE = 3
+export const UNIT_PASS = 2
 
 export const tierPassed = (score: TierScore) => score.correct >= Math.min(TIER_PASS, score.total)
 export const stagePassed = (score: StageScore) => score.correct >= Math.min(STAGE_PASS, score.total)
+export const unitPassed = (score: UnitScore) => score.correct >= Math.min(UNIT_PASS, score.total)
 
 export function tiersPassed(scores: TierScore[] | null): number {
   if (!scores) return 0
@@ -102,13 +115,81 @@ export interface StageUnits {
   units: string[]
 }
 
-/** Unit pertama di tahap sesudah tahap tertinggi yang lulus. */
+/**
+ * Tahap tempat pengguna mulai: tahap sesudah tahap tertinggi yang lulus. Null kalau tes kosakata tidak
+ * diikuti atau semua tahap lulus.
+ */
+export function placementStage(scores: PlacementScores, stages: StageUnits[]): StageUnits | null {
+  if (!canTakeVocab(scores) || scores.stages.length === 0) return null
+  const highest = highestPassedStage(scores.stages)
+  return stages.find((stage) => stage.id > highest && stage.units.length > 0) ?? null
+}
+
+/**
+ * Unit di tahap awal yang perlu diuji. Pos tahap itu yang tidak dijawab benar sama sekali berarti
+ * mulai dari unit pertamanya tanpa uji unit.
+ */
+export function probeUnits(scores: PlacementScores, stages: StageUnits[]): string[] {
+  const stage = placementStage(scores, stages)
+  if (!stage) return []
+  const post = scores.stages.find((score) => score.stage === stage.id)
+  return post && post.correct === 0 ? [] : stage.units
+}
+
+/** Rentang kemungkinan unit mulai: unit sebelum `low` dikuasai, unit `high` belum. */
+function unitBounds(units: string[], scores: UnitScore[]) {
+  let low = 0
+  let high = Math.max(0, units.length - 1)
+  for (const score of scores) {
+    const index = units.indexOf(score.unit)
+    if (index < 0) continue
+    if (unitPassed(score)) low = Math.max(low, index + 1)
+    else high = Math.min(high, index)
+  }
+  return { low: Math.min(low, high), high }
+}
+
+/** Unit berikutnya yang diuji (pencarian biner), atau null kalau unit mulai sudah ketemu. */
+export function nextUnitProbe(units: string[], scores: UnitScore[]): string | null {
+  const { low, high } = unitBounds(units, scores)
+  if (low >= high) return null
+  return units[Math.floor((low + high) / 2)] ?? null
+}
+
+/** Unit tempat pengguna mulai belajar. */
 export function placementStartUnit(scores: PlacementScores, stages: StageUnits[]): string {
   const order = stages.flatMap((stage) => stage.units)
   const first = order[0] ?? 'u1'
-  if (!canTakeVocab(scores)) return first
-  const highest = highestPassedStage(scores.stages)
-  if (highest === 0) return first
-  const next = stages.find((stage) => stage.id > highest && stage.units.length > 0)
-  return next?.units[0] ?? order.at(-1) ?? first
+  if (!canTakeVocab(scores) || scores.stages.length === 0) return first
+  const stage = placementStage(scores, stages)
+  if (!stage) return order.at(-1) ?? first
+  const units = probeUnits(scores, stages)
+  if (units.length === 0) return stage.units[0] ?? first
+  return units[unitBounds(units, scores.units ?? []).low] ?? first
+}
+
+/**
+ * Soal untuk menguji satu unit, diambil dari ulangan unitnya: soal kalimat didahulukan, lalu arti dan
+ * dengar. Soal kanji dan soal yang perlu diketuk berpasangan atau digores dilewati.
+ */
+export function unitProbeQuestions(test: Question[], size = UNIT_PROBE_SIZE): Question[] {
+  const usable = test.filter(
+    (question) =>
+      question.type !== 'L05' &&
+      question.type !== 'L08' &&
+      !question.items.some((id) => id.startsWith('kanji:')),
+  )
+  const sentence = (question: Question) => question.type === 'L06' || question.type === 'L09'
+  const picked: Question[] = []
+  const covered = new Set<string>()
+  const take = (question: Question) => {
+    if (picked.length >= size || picked.includes(question)) return
+    if (question.items.some((id) => covered.has(id)) && usable.length > size) return
+    picked.push(question)
+    question.items.forEach((id) => covered.add(id))
+  }
+  usable.filter(sentence).slice(0, 2).forEach(take)
+  usable.filter((question) => !sentence(question) && question.type !== 'L02').forEach(take)
+  usable.forEach(take)
+  return picked
 }

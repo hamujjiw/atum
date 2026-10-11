@@ -32,9 +32,19 @@ async function freshQuestion(page: Page) {
 /** Jawaban khusus dari Answerer: tekan "Aku belum tahu" di tes penempatan. */
 export const DONT_KNOW = '__tidak_tahu__'
 
+/** Soal dan lembar yang sedang keluar dibuat inert; tunggu sampai hilang supaya tidak diketuk. */
+export async function settled(page: Page) {
+  await page
+    .locator('[inert]')
+    .first()
+    .waitFor({ state: 'detached', timeout: 3000 })
+    .catch(() => {})
+}
+
 /** Memainkan soal sampai judul penutup muncul. Pilihan default: pilihan pertama. */
 export async function playUntil(page: Page, done: RegExp, answer?: Answerer) {
   for (let step = 0; step < 250; step += 1) {
+    await settled(page)
     if (await page.getByRole('heading', { name: done }).isVisible()) return
     if (await visible(page, 'Oke, sudah kenal')) {
       await button(page, 'Oke, sudah kenal').click()

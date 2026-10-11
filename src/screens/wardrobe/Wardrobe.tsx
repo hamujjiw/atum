@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router'
 import { CostumeFigure } from '@/components/app/CostumeReward'
 import { Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
-import { costumeShelves, PUZZLE_PIECES, type CostumeSlot } from '@/domain/costume'
+import { costumeShelves, type CostumeSlot } from '@/domain/costume'
 import { useAppState } from '@/hooks/useAppState'
-import { useCostume } from '@/hooks/useMascot'
+import { useCostume, usePuzzleSeed } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
@@ -12,8 +12,9 @@ import { t } from '@/strings/id'
 import styles from './Wardrobe.module.css'
 
 function where(slot: CostumeSlot) {
-  if (slot.kind === 'unit') return t.wardrobe.unit(slot.unit.code)
-  return slot.kind === 'placement' ? t.wardrobe.placement : t.wardrobe.special
+  return slot.kind === 'placement'
+    ? t.wardrobe.placement
+    : t.wardrobe.pieces(slot.pieces.length, slot.total)
 }
 
 function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
@@ -43,39 +44,25 @@ function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
       </button>
     )
   }
-  const pieces = slot.kind === 'unit' ? slot.pieces : 0
-  const started = slot.kind === 'stage' || pieces > 0
-  const status =
-    slot.kind === 'stage'
-      ? t.wardrobe.exam
-      : pieces >= PUZZLE_PIECES
-        ? t.wardrobe.needsTest
-        : pieces > 0
-          ? t.wardrobe.pieces(pieces)
-          : where(slot)
+  const pieces = slot.kind === 'stage' ? slot.pieces.length : 0
+  const total = slot.kind === 'stage' ? slot.total : 1
+  const status = where(slot)
   return (
     <div
-      className={cx(styles.tile, styles.locked, slot.kind === 'stage' && styles.special)}
+      className={cx(styles.tile, styles.locked)}
       role="img"
-      aria-label={t.wardrobe.lockedLabel(`${where(slot)}, ${status}`)}
+      aria-label={t.wardrobe.lockedLabel(status)}
     >
-      {started ? (
+      {pieces > 0 ? (
         <CostumeFigure costume={slot.costume} owned={false} size={92} />
       ) : (
         <span className={styles.lock}>
           <Icon name="lock" size={26} />
         </span>
       )}
-      <span className={styles.name}>
-        {slot.kind === 'stage' ? t.wardrobe.special : t.wardrobe.secret}
-      </span>
-      {slot.kind === 'unit' && pieces > 0 && pieces < PUZZLE_PIECES && (
-        <ProgressBar
-          value={pieces / PUZZLE_PIECES}
-          label={t.wardrobe.pieces(pieces)}
-          tone="gold"
-          className={styles.bar}
-        />
+      <span className={styles.name}>{t.wardrobe.secret}</span>
+      {pieces > 0 && (
+        <ProgressBar value={pieces / total} label={status} tone="gold" className={styles.bar} />
       )}
       <span className={styles.sub}>{status}</span>
     </div>
@@ -87,7 +74,7 @@ export function Wardrobe() {
   const { progress } = useAppState()
   const { cat } = useStats()
   const worn = useCostume()
-  const shelves = costumeShelves(course, progress)
+  const shelves = costumeShelves(course, progress, usePuzzleSeed())
   return (
     <div className={styles.screen}>
       <header className={styles.top}>

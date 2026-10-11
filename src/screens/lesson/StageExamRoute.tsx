@@ -2,10 +2,8 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
-import { STAGE_COSTUMES } from '@/domain/costume'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
@@ -30,8 +28,6 @@ export function StageExamRoute() {
   const stage = course.stages.find((entry) => String(entry.id) === stageId)
   const examId = stage?.exam?.id ?? ''
   const exam = useAsync(() => contentService.getExam(examId), [examId])
-  const { progress } = useAppState()
-  const [passedBefore] = useState(() => progress.units[examId]?.status === 'completed')
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
@@ -93,10 +89,8 @@ export function StageExamRoute() {
   }
 
   if (outcome.passed) {
-    const costume = STAGE_COSTUMES[stage.id]
     return (
       <UnitPassed
-        costume={costume && !passedBefore ? { id: costume, special: true } : undefined}
         label={t.unitPassed.examLabel}
         title={t.unitPassed.examTitle(stage.id)}
         count={{ label: t.unitPassed.units, value: stage.units.length }}
