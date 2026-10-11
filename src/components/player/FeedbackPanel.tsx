@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Button, Cat, Icon } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Player.module.css'
 
 interface FeedbackPanelProps {

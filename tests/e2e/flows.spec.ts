@@ -22,6 +22,9 @@ const tab = (page: Page, name: string) =>
 async function onboard(page: Page, kana: RegExp) {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
+  // Sapaan, lalu pilihan bahasa (bahasa Indonesia sudah terpilih).
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
   await page.getByRole('radio', { name: /Atum/ }).click()
   await button(page, 'Adopsi Atum').click()
@@ -273,7 +276,11 @@ test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
   await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
-  for (let slide = 0; slide < 4; slide += 1) await button(page, 'Lanjut').click()
+  await expect(button(page, 'Lewati')).toHaveCount(0)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Mau belajar pakai bahasa apa?' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: /Bahasa Indonesia/ })).toBeChecked()
+  for (let step = 0; step < 4; step += 1) await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Pilih teman belajarmu' })).toBeVisible()
   await expect(button(page, 'Pilih teman belajarmu')).toBeDisabled()
   await page.getByRole('radio', { name: /Ace/ }).click()

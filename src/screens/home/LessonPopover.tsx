@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { nextSessionIndex, toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
 

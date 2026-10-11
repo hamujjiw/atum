@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Icon } from '@/components/ui'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { applyPreset } from './applyPreset'
 import { PRESETS } from './presets'
 import styles from './Demo.module.css'

@@ -5,7 +5,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
 import { contentService } from '@/services'
 import { romajiOf } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
 interface Point {

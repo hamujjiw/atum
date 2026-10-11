@@ -5,7 +5,7 @@ import { cx } from '@/lib/cx'
 import { shuffle } from '@/domain/shuffle'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { HintText } from './HintText'
 import styles from './Exercises.module.css'
 

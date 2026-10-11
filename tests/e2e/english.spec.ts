@@ -1,0 +1,71 @@
+import { expect, test, type Page } from '@playwright/test'
+import { applyPreset, expectNoHorizontalScroll, freshStart, LABELS, playUntil } from './helpers.ts'
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' })
+
+test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa Inggris', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 760 })
+  await freshStart(page)
+  await expect(button(page, 'English')).toHaveCount(0)
+  await button(page, 'Mulai belajar').click()
+  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Which language do you want to learn in?')).toBeVisible()
+  await page.getByRole('radio', { name: /English/ }).click()
+  await button(page, 'Lanjut').click()
+
+  // Halaman dimuat ulang dalam bahasa Inggris dan perkenalan berlanjut ke bagian berikutnya.
+  await expect(page.getByRole('heading', { name: 'A little, every day' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await button(page, 'Back').click()
+  await expect(page.getByRole('radio', { name: /English/ })).toBeChecked()
+  await button(page, 'Next').click()
+  await button(page, 'Skip').click()
+  await page.getByRole('radio', { name: /Atum/ }).click()
+  await button(page, 'Adopt Atum').click()
+  await page.getByRole('radio', { name: /Culture/ }).click()
+  await button(page, 'Continue').click()
+  await page.getByRole('radio', { name: /Regular/ }).click()
+  await button(page, 'Continue').click()
+  await page.getByRole('radio', { name: /Not at all/ }).click()
+  await button(page, 'Continue').click()
+
+  await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
+  await expect(page.getByText('New word')).toBeVisible()
+  // Pilihan arti diterjemahkan, teks Jepangnya tetap.
+  const choices = page.locator('[role="group"][aria-label="Your answer"] button')
+  await expect(choices.first()).toBeVisible()
+  expect((await choices.allInnerTexts()).join(' ')).toMatch(/[a-z]/)
+  await expectNoHorizontalScroll(page)
+
+  await playUntil(page, /Ready to go without hints/, undefined, LABELS.en)
+  await button(page, 'Continue').click()
+  await expect(page.getByText('No hints')).toBeVisible()
+  await playUntil(page, /Lesson complete|Perfect score/, undefined, LABELS.en)
+  await button(page, 'Continue').click()
+  await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
+  await button(page, 'Maybe later').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('button', { name: /^Lesson 1, Food and drinks/ })).toBeVisible()
+})
+
+test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'English' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'English' })).toBeChecked()
+
+  await page.goto('/belajar')
+  await expect(page.getByText('Stage 1', { exact: false }).first()).toBeVisible()
+  await expect(page.getByText('First Steps').first()).toBeVisible()
+
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
+  await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
+  await page.goto('/belajar')
+  await expect(page.getByText('Langkah Pertama').first()).toBeVisible()
+})

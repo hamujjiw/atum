@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import { useStats } from '@/hooks/useStats'
 import { authService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Login.module.css'
 
 interface LoginPromptProps {

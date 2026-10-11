@@ -5,7 +5,7 @@ import { furiganaParts } from '@/domain/hints'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { audioService } from '@/services'
 import { itemList, romajiOf } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Teach.module.css'
 
 interface TeachCardProps {

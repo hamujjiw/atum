@@ -7,7 +7,7 @@ import { useScrollTop } from '@/hooks/useScrollTop'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './SkipCelebration.module.css'
 
 const CONFETTI = 24

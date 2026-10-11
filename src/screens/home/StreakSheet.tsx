@@ -3,7 +3,7 @@ import { lastDays, weekday } from '@/domain/dates'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Home.module.css'
 
 export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

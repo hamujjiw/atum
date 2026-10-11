@@ -3,7 +3,7 @@ import { findUnit } from '@/domain/courseView'
 import { focusFor, focusUnlocked } from '@/domain/focus'
 import { useAppState } from '@/hooks/useAppState'
 import { course } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Home.module.css'
 
 export function FocusCard({ onStart }: { onStart: (lessonId: string) => void }) {

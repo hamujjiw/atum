@@ -6,7 +6,7 @@ import type { CostumeId } from '@/domain/costume'
 import { useCostume, useMascot } from '@/hooks/useMascot'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './ComboPop.module.css'
 
 /** Lama pop tampil sebelum menutup sendiri. */

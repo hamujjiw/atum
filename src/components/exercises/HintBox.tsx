@@ -1,7 +1,7 @@
 import { Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Hint.module.css'
 
 interface HintBoxProps {

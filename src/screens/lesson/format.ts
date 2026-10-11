@@ -1,6 +1,6 @@
 import type { NewItemCount } from '@/services/types'
 import type { SummaryStat } from './Summary'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 
 export function formatDuration(ms: number) {
   const total = Math.max(1, Math.round(ms / 1000))

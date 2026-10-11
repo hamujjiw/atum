@@ -4,7 +4,7 @@ import { useMascot } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { formatNumber, t } from '@/strings/id'
+import { formatNumber, t } from '@/strings'
 import styles from './App.module.css'
 
 export function XpIcon() {

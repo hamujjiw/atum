@@ -16,7 +16,7 @@ import { useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { course, itemsById, kanaTable } from '@/services/local/contentService'
-import { formatMonth, formatNumber, t } from '@/strings/id'
+import { formatMonth, formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { ProfileHero } from './ProfileHero'
 

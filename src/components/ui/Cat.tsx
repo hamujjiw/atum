@@ -3,7 +3,7 @@ import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import { useCostume, useMascot } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { CatRig } from './CatRig'
 import styles from './Cat.module.css'
 

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router'
 import { Button, Cat } from '@/components/ui'
 import { useStats } from '@/hooks/useStats'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Lesson.module.css'
 
 export function NotReady({ message = t.lesson.notAvailable }: { message?: string }) {

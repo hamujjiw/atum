@@ -1,4 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { checkLocale } from './i18n/check.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -179,11 +181,23 @@ for (const group of placement.kosakata) {
   }
 }
 
+const english = checkLocale('en', fileURLToPath(new URL('../content', import.meta.url)))
+problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
+
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
 console.log('Konten valid.')
+
+// Teks yang belum diterjemahkan tetap tampil dalam bahasa Indonesia, jadi cukup peringatan.
+if (english.missing.length)
+  console.warn(
+    `Peringatan: ${english.missing.length} teks belum ada di content/i18n/en.json (${english.missing
+      .slice(0, 5)
+      .map(([text]) => text)
+      .join(', ')}).`,
+  )
 
 // Klip suara: hanya peringatan, karena membuat klip butuh VOICEVOX Engine (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
@@ -208,7 +222,9 @@ if (existsSync(voiceIndex)) {
   const files = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
       entry.isDirectory()
-        ? files(`${dir}/${entry.name}`)
+        ? entry.name === 'i18n'
+          ? []
+          : files(`${dir}/${entry.name}`)
         : entry.name.endsWith('.json') && entry.name !== 'strokes.json'
           ? [`${dir}/${entry.name}`]
           : [],

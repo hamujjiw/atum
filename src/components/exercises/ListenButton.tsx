@@ -1,7 +1,7 @@
 import { Icon } from '@/components/ui'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
 export function ListenButton({ text, label = t.common.listen }: { text: string; label?: string }) {

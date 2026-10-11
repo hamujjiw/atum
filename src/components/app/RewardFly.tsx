@@ -3,7 +3,7 @@ import { Paw } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { XpIcon } from './StatsBar'
 import styles from './RewardFly.module.css'
 

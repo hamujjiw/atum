@@ -5,7 +5,7 @@ import { Button, Cat, Jp } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Player.module.css'
 
 interface CardDeckProps {

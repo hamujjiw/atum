@@ -8,7 +8,7 @@ import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import type { TestOutcome } from '@/services/types'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { Award, BadgeRow, Confetti, Sparkburst } from './Summary'
 import styles from './Lesson.module.css'
 

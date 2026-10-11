@@ -6,7 +6,7 @@ import { useCountUp } from '@/hooks/useCountUp'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
-import { formatNumber, t } from '@/strings/id'
+import { formatNumber, t } from '@/strings'
 import styles from './FingerDone.module.css'
 import lesson from './Lesson.module.css'
 

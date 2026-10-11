@@ -3,7 +3,7 @@ import type { CostumeId } from '@/domain/costume'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { PUZZLE_VIEWBOX, puzzleGrid } from './puzzleShape'
 import styles from './CostumePuzzle.module.css'
 

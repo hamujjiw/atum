@@ -6,7 +6,7 @@ import type { DailyGoal } from '@/domain/goals'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import type { KanaKnowledge, Reason } from '@/services/types'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Onboarding.module.css'
 
 const reasons: { value: Reason; icon: IconName }[] = [

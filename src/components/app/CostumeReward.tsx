@@ -5,7 +5,7 @@ import { useCostume } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './CostumeReward.module.css'
 
 /** Gambar kucing pengguna memakai kostum; siluet kalau kostumnya masih rahasia. */

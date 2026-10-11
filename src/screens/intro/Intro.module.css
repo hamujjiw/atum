@@ -193,6 +193,60 @@
   text-align: center;
 }
 
+.language {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: 0 var(--space-5);
+  animation: slide-in var(--duration-slow) var(--ease-out);
+}
+
+.languages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+}
+
+.languageCode {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-weight: var(--font-weight-heavy);
+}
+
+.cardOn .languageCode {
+  background: var(--color-primary);
+  color: var(--color-on-color);
+}
+
+.languageText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.languageName {
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-heavy);
+}
+
+.languageDetail {
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
 /* HP: kartu 2 x 2, cerita kucing yang dipilih tampil di bawahnya. */
 .cards {
   display: grid;
@@ -372,6 +426,19 @@
 
   .card > :first-child {
     zoom: 1.5;
+  }
+
+  .languages {
+    max-width: 520px;
+  }
+
+  .languageCard {
+    flex: none;
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .languageCard > :first-child {
+    zoom: 1;
   }
 
   .cardBody {

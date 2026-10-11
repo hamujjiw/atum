@@ -15,12 +15,26 @@ import itemsJson from '../../../content/items.json'
 import kanaJson from '../../../content/kana.json'
 import placementJson from '../../../content/placement.json'
 import type { ContentService } from '../types'
+import { contentTranslator, type ContentTranslator, type Dictionary } from './contentLocale'
+import { localeService } from './localeService'
 
 const unitFiles = import.meta.glob<{ default: UnitContent }>('../../../content/units/*.json')
 const examFiles = import.meta.glob<{ default: ExamContent }>('../../../content/exams/*.json')
 
-export const course = courseJson as unknown as Course
-export const itemList = itemsJson as unknown as Item[]
+/** Isi pelajaran ditulis dalam bahasa Indonesia; bahasa lain diterjemahkan dari kamusnya saat dimuat. */
+const translator: ContentTranslator | null =
+  localeService.locale === 'en'
+    ? contentTranslator(
+        (await import('../../../content/i18n/en.json')).default as unknown as Dictionary,
+      )
+    : null
+
+export const course = (
+  translator ? translator.course(courseJson as unknown as Course) : courseJson
+) as Course
+export const itemList = (itemsJson as unknown as Item[]).map((item) =>
+  translator ? translator.item(item) : item,
+)
 export const kanaTable = kanaJson as unknown as KanaTable
 export const itemsById: Record<string, Item> = Object.fromEntries(
   itemList.map((item) => [item.id, item]),
@@ -29,7 +43,7 @@ export const itemsById: Record<string, Item> = Object.fromEntries(
 export const glossary = new Map<string, Gloss>([
   ...(glossaryJson as (Gloss & { jp: string })[]).map((entry): [string, Gloss] => [
     entry.jp,
-    entry,
+    translator ? translator.gloss(entry) : entry,
   ]),
   ...itemList
     .filter((item) => item.type === 'vocab')
@@ -122,7 +136,8 @@ export const contentService: ContentService = {
   async getUnit(unitId) {
     const loader = unitFiles[`../../../content/units/${unitId}.json`]
     if (!loader) return null
-    return (await loader()).default
+    const unit = (await loader()).default
+    return translator ? translator.unit(unit) : unit
   },
   async getItems() {
     return itemsById
@@ -131,7 +146,8 @@ export const contentService: ContentService = {
     return kanaTable
   },
   async getPlacement() {
-    return placementJson as unknown as PlacementContent
+    const placement = placementJson as unknown as PlacementContent
+    return translator ? translator.placement(placement) : placement
   },
   async getStrokes() {
     return (await import('../../../content/strokes.json')).default as StrokeData
@@ -139,6 +155,7 @@ export const contentService: ContentService = {
   async getExam(examId) {
     const loader = examFiles[`../../../content/exams/${examId}.json`]
     if (!loader) return null
-    return (await loader()).default
+    const exam = (await loader()).default
+    return translator ? translator.exam(exam) : exam
   },
 }

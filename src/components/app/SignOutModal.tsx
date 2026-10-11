@@ -4,7 +4,7 @@ import { Button, Cat, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { authService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 
 export function SignOutModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate()

@@ -17,7 +17,7 @@ import {
   type ChoiceState,
 } from '@/components/ui'
 import { CAT_MOODS, CAT_STAGES, catGrowth, type CatMood, type CatStage } from '@/domain/catGrowth'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './ComponentGallery.module.css'
 
 const palette = [

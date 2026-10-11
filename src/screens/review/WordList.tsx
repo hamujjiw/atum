@@ -6,7 +6,7 @@ import { allUnits } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Review.module.css'
 
 type Filter = 'all' | 'vocab' | 'pattern' | 'weak'

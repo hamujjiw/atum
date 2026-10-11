@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { IconButton } from './IconButton'
 import { useModalDialog } from './useModalDialog'
 import styles from './Modal.module.css'

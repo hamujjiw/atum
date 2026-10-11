@@ -5,7 +5,7 @@ import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { cx } from '@/lib/cx'
 import { course } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
 

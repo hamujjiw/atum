@@ -4,7 +4,7 @@ import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Review.module.css'
 
 const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string }[] = [

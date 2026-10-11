@@ -7,7 +7,7 @@ import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import { authService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Welcome.module.css'
 
 interface Step {

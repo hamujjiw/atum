@@ -11,21 +11,27 @@ const indexes = import.meta.glob<VoiceIndex>('../../assets/voice/index.json', {
   eager: true,
   import: 'default',
 })
-const bundled = import.meta.glob<string>('../../assets/voice/voice-*.bin', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+// Pratinjau artifact menerbitkan paket di sebelah halaman dengan nama dari pola ini, misalnya voice-{pack}.mp3,
+// jadi berkas paketnya tidak ikut dibundel.
+const template = import.meta.env.VITE_VOICE_URL as string | undefined
+const bundled = template
+  ? {}
+  : import.meta.glob<string>('../../assets/voice/voice-*.bin', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    })
 
 const index = Object.values(indexes)[0]
-// Pratinjau artifact menerbitkan paket di sebelah halaman dengan nama dari pola ini, misalnya voice-{pack}.mp3.
-const template = import.meta.env.VITE_VOICE_URL as string | undefined
 const packUrls = new Map<number, string>(
-  Object.entries(bundled).flatMap(([path, url]): [number, string][] => {
-    const pack = Number(/voice-(\d+)\.bin$/.exec(path)?.[1])
-    if (!Number.isInteger(pack)) return []
-    return [[pack, template ? template.replace('{pack}', String(pack)) : url]]
-  }),
+  template
+    ? [...new Set(Object.values(index?.clips ?? {}).map(([pack]) => pack))].map(
+        (pack): [number, string] => [pack, template.replace('{pack}', String(pack))],
+      )
+    : Object.entries(bundled).flatMap(([path, url]): [number, string][] => {
+        const pack = Number(/voice-(\d+)\.bin$/.exec(path)?.[1])
+        return Number.isInteger(pack) ? [[pack, url]] : []
+      }),
 )
 
 const packs = new Map<number, Promise<ArrayBuffer | null>>()

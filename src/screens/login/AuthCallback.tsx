@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Button, Cat } from '@/components/ui'
 import { authService, type AuthError } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Login.module.css'
 
 /** Halaman kembali dari Google atau dari tautan konfirmasi email: menyambungkan akun, lalu lanjut. */

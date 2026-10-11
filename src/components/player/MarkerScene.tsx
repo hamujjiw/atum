@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import { reducedMotion } from '@/lib/motion'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './MarkerScene.module.css'
 import player from './Player.module.css'
 

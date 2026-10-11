@@ -26,12 +26,14 @@ const target = join(outDir, 'atum.html')
 writeFileSync(target, html)
 console.log(`${target} (${(html.length / 1024).toFixed(0)} KB)`)
 
-// Paket suara diterbitkan di sebelah halaman, satu berkas per paket (VITE_VOICE_URL di .env.artifact).
+// Paket suara diterbitkan di sebelah halaman, satu berkas per paket (VITE_VOICE_URL di .env.artifact), dan
+// tidak ikut dibundel.
+const voiceDir = 'src/assets/voice'
 for (const name of readdirSync(outDir))
   if (/^voice(-\d+)?\.mp3$/.test(name)) rmSync(join(outDir, name))
-for (const name of assets) {
-  const pack = /^voice-(\d+)-.+\.bin$/.exec(name)?.[1]
+for (const name of readdirSync(voiceDir)) {
+  const pack = /^voice-(\d+)\.bin$/.exec(name)?.[1]
   if (pack === undefined) continue
-  copyFileSync(join(outDir, 'assets', name), join(outDir, `voice-${pack}.mp3`))
-  console.log(`${join(outDir, `voice-${pack}.mp3`)} dari ${name}`)
+  copyFileSync(join(voiceDir, name), join(outDir, `voice-${pack}.mp3`))
+  console.log(`${join(outDir, `voice-${pack}.mp3`)} dari ${join(voiceDir, name)}`)
 }

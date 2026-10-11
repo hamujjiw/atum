@@ -15,6 +15,30 @@ export async function applyPreset(page: Page, name: RegExp) {
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
+/** Label tombol dan grup yang dipakai playUntil, per bahasa tampilan. */
+export const LABELS = {
+  id: {
+    gotIt: 'Oke, sudah kenal',
+    continue: 'Lanjut',
+    traceSkip: 'Lewati, tidak bisa menulis sekarang',
+    check: 'Periksa',
+    dontKnow: 'Aku belum tahu',
+    answers: 'Jawabanmu',
+    wordBank: 'Potongan kata',
+  },
+  en: {
+    gotIt: 'Got it',
+    continue: 'Continue',
+    traceSkip: 'Skip, I can’t write right now',
+    check: 'Check',
+    dontKnow: "I don't know yet",
+    answers: 'Your answer',
+    wordBank: 'Word bank',
+  },
+}
+
+type Labels = (typeof LABELS)['id']
+
 async function visible(page: Page, name: string) {
   const locator = button(page, name).first()
   return (await locator.count()) > 0 && (await locator.isVisible()) && (await locator.isEnabled())
@@ -42,26 +66,31 @@ export async function settled(page: Page) {
 }
 
 /** Memainkan soal sampai judul penutup muncul. Pilihan default: pilihan pertama. */
-export async function playUntil(page: Page, done: RegExp, answer?: Answerer) {
+export async function playUntil(
+  page: Page,
+  done: RegExp,
+  answer?: Answerer,
+  labels: Labels = LABELS.id,
+) {
   for (let step = 0; step < 250; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: done }).isVisible()) return
-    if (await visible(page, 'Oke, sudah kenal')) {
-      await button(page, 'Oke, sudah kenal').click()
+    if (await visible(page, labels.gotIt)) {
+      await button(page, labels.gotIt).click()
       continue
     }
-    if (await visible(page, 'Lanjut')) {
-      await button(page, 'Lanjut').first().click()
+    if (await visible(page, labels.continue)) {
+      await button(page, labels.continue).first().click()
       continue
     }
-    if (await visible(page, 'Lewati, tidak bisa menulis sekarang')) {
-      await button(page, 'Lewati, tidak bisa menulis sekarang').click()
+    if (await visible(page, labels.traceSkip)) {
+      await button(page, labels.traceSkip).click()
       continue
     }
     const input = page.locator('input[lang="ja"]')
     if (await input.count()) {
       await input.fill('a')
-      await button(page, 'Periksa').click()
+      await button(page, labels.check).click()
       continue
     }
     const lefts = page.locator('[class*="matchTile"][lang="ja"]:not([disabled])')
@@ -76,12 +105,12 @@ export async function playUntil(page: Page, done: RegExp, answer?: Answerer) {
       }
       continue
     }
-    const choices = page.locator('[role="group"][aria-label="Jawabanmu"] button')
+    const choices = page.locator(`[role="group"][aria-label="${labels.answers}"] button`)
     if (await choices.count()) {
       await freshQuestion(page)
       const wanted = answer ? await answer(page) : null
       if (wanted === DONT_KNOW) {
-        await button(page, 'Aku belum tahu').click()
+        await button(page, labels.dontKnow).click()
         continue
       }
       const texts = await choices.evaluateAll((buttons) =>
@@ -93,15 +122,15 @@ export async function playUntil(page: Page, done: RegExp, answer?: Answerer) {
       )
       const index = wanted ? texts.indexOf(wanted.replace(/\s+/g, '')) : -1
       await choices.nth(Math.max(0, index)).click()
-      if (await visible(page, 'Periksa')) await button(page, 'Periksa').click()
+      if (await visible(page, labels.check)) await button(page, labels.check).click()
       continue
     }
     const bank = page.locator(
-      '[role="group"][aria-label="Potongan kata"] button:not([aria-hidden="true"])',
+      `[role="group"][aria-label="${labels.wordBank}"] button:not([aria-hidden="true"])`,
     )
     if (await bank.count()) {
       await bank.first().click()
-      await button(page, 'Periksa').click()
+      await button(page, labels.check).click()
       continue
     }
     await page.waitForTimeout(150)

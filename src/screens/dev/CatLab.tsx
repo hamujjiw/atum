@@ -11,7 +11,7 @@ import { COSTUMES, PIECES_PER_COSTUME, STAGE_COSTUMES, type CostumeId } from '@/
 import { MASCOTS } from '@/domain/mascot'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './CatLab.module.css'
 
 const MOODS: CatMood[] = ['idle', 'happy', 'cheer', 'sad', 'sleep']

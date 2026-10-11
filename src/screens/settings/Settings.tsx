@@ -12,9 +12,16 @@ import { useAppState } from '@/hooks/useAppState'
 import { furiganaMode } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { audioService, authService, progressService } from '@/services'
+import {
+  audioService,
+  authService,
+  LOCALES,
+  localeService,
+  progressService,
+  type Locale,
+} from '@/services'
 import type { RomajiAid, Settings as SettingsDoc, ThemeMode } from '@/services/types'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Settings.module.css'
 
 const ROMAJI_OPTIONS: RomajiAid[] = ['auto', 'always', 'never']
@@ -134,6 +141,18 @@ export function Settings() {
 
         <h2 className={page.section}>{t.settings.appearance}</h2>
         <div className={page.list}>
+          <div className={cx(page.row, page.stack)}>
+            <span className={page.grow}>
+              <span>{t.language.label}</span>
+              <span className={page.small}>{t.language.body}</span>
+            </span>
+            <Segmented<Locale>
+              label={t.language.label}
+              value={localeService.locale}
+              options={LOCALES.map((value) => ({ value, label: t.language.names[value] }))}
+              onChange={(value) => localeService.set(value)}
+            />
+          </div>
           <div className={cx(page.row, page.stack)}>
             <span className={page.grow}>
               <span>{t.settings.theme}</span>

@@ -61,6 +61,22 @@ export const t = {
     reviewStart: 'Mulai ulangan',
   },
 
+  language: {
+    label: 'Bahasa',
+    body: 'Bahasa untuk tampilan dan isi pelajaran.',
+    /** Nama, pertanyaan, dan keterangan tiap bahasa ditulis dalam bahasanya sendiri, sama di semua versi. */
+    names: { id: 'Bahasa Indonesia', en: 'English' },
+    short: { id: 'ID', en: 'EN' },
+    question: {
+      id: 'Mau belajar pakai bahasa apa?',
+      en: 'Which language do you want to learn in?',
+    },
+    details: {
+      id: 'Penjelasan dan arti kata dalam bahasa Indonesia',
+      en: 'Explanations and word meanings in English',
+    },
+  },
+
   welcome: {
     pawLabel: 'Ketuk paw atum',
     pet: (name: string) => `Elus ${name}`,
@@ -80,7 +96,7 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Tempat belajar bahasa Jepang dari nol, pakai bahasa Indonesia.',
+        body: 'Tempat belajar bahasa Jepang dari nol.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
@@ -1137,7 +1153,15 @@ export const t = {
   },
 } as const
 
-export function randomPraise(): string {
-  const list = t.feedback.praise
-  return list[Math.floor(Math.random() * list.length)] ?? list[0]
-}
+type Widen<T> = T extends string
+  ? string
+  : T extends (...args: infer A) => infer R
+    ? (...args: A) => Widen<R>
+    : T extends readonly (infer U)[]
+      ? readonly Widen<U>[]
+      : T extends object
+        ? { readonly [K in keyof T]: Widen<T[K]> }
+        : T
+
+/** Bentuk teks antarmuka yang harus diikuti tiap bahasa (en.ts). */
+export type Strings = Widen<typeof t>

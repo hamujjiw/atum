@@ -1,5 +1,5 @@
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import { Paw } from './Paw'
 import styles from './Logo.module.css'
 

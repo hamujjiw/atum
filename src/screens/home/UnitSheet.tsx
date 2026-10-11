@@ -6,7 +6,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { usePuzzleSeed } from '@/hooks/useMascot'
 import { course } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Home.module.css'
 
 interface UnitSheetProps {

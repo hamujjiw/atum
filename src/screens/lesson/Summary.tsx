@@ -9,7 +9,7 @@ import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
-import { formatNumber, t } from '@/strings/id'
+import { formatNumber, t } from '@/strings'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {

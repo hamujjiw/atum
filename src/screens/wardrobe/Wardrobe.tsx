@@ -8,7 +8,7 @@ import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Wardrobe.module.css'
 
 function where(slot: CostumeSlot) {

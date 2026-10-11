@@ -3,7 +3,7 @@ import { Cat, Jp } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './App.module.css'
 
 function ToriiIcon() {

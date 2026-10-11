@@ -10,7 +10,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { course, itemList, itemsById } from '@/services/local/contentService'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)

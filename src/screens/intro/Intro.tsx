@@ -5,11 +5,19 @@ import { Button, Cat, IconButton, Jp, Logo, Paw } from '@/components/ui'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { progressService } from '@/services'
-import { t } from '@/strings/id'
+import { LOCALES, localeService, progressService, type Locale } from '@/services'
+import { t } from '@/strings'
 import styles from './Intro.module.css'
 
 const STORY = t.intro.slides.length
+/** Pilihan bahasa tampil tepat setelah sapaan pertama, lalu cerita berlanjut dan diakhiri adopsi. */
+const LANGUAGE = 1
+const ADOPT = STORY + 1
+const STEPS = ADOPT + 1
+/** Penanda supaya perkenalan berlanjut setelah halaman dimuat ulang karena bahasa diganti. */
+const RESUME = 'kenalan'
+const slideOf = (step: number) => (step < LANGUAGE ? step : step - 1)
+const otherLocale = LOCALES.find((locale) => locale !== localeService.locale) ?? 'en'
 const KANA = ['あ', 'い', 'う', 'え', 'お']
 const GROWTH = ['bayi', 'remaja', 'dewasa'] as const
 const GROWTH_SIZE = [100, 120, 132]
@@ -86,11 +94,13 @@ function Scene({ index }: { index: number }) {
 /** Pengenalan singkat untuk pengguna baru, diakhiri memilih kucing yang diadopsi. */
 export function Intro() {
   const navigate = useNavigate()
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => (localeService.resume === RESUME ? LANGUAGE + 1 : 0))
+  const [locale, setLocale] = useState<Locale>(localeService.locale)
   const [chosen, setChosen] = useState<MascotId | null>(null)
   const [busy, setBusy] = useState(false)
   const title = useRef<HTMLHeadingElement>(null)
-  const adopting = index >= STORY
+  const adopting = index === ADOPT
+  const choosing = index === LANGUAGE
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true })
@@ -103,6 +113,11 @@ export function Intro() {
     navigate('/onboarding', { replace: true })
   }
 
+  const chooseLanguage = () => {
+    if (locale === localeService.locale) setIndex(LANGUAGE + 1)
+    else localeService.set(locale, RESUME)
+  }
+
   return (
     <main className={styles.screen}>
       <header className={styles.top}>
@@ -111,17 +126,13 @@ export function Intro() {
           label={t.intro.back}
           onClick={() => (index === 0 ? navigate('/mulai') : setIndex(index - 1))}
         />
-        <div
-          className={styles.dots}
-          role="img"
-          aria-label={t.intro.progress(Math.min(index + 1, STORY + 1), STORY + 1)}
-        >
-          {Array.from({ length: STORY + 1 }, (_, dot) => (
+        <div className={styles.dots} role="img" aria-label={t.intro.progress(index + 1, STEPS)}>
+          {Array.from({ length: STEPS }, (_, dot) => (
             <span key={dot} className={cx(dot <= index && styles.dotOn)} />
           ))}
         </div>
-        {!adopting ? (
-          <button type="button" className={styles.skip} onClick={() => setIndex(STORY)}>
+        {index > LANGUAGE && !adopting ? (
+          <button type="button" className={styles.skip} onClick={() => setIndex(ADOPT)}>
             {t.intro.skip}
           </button>
         ) : (
@@ -129,14 +140,46 @@ export function Intro() {
         )}
       </header>
 
-      {!adopting ? (
-        <section key={index} className={styles.slide}>
-          <Scene index={index} />
+      {choosing ? (
+        <section className={styles.language}>
           <div className={styles.text}>
             <h1 ref={title} tabIndex={-1} className={styles.title}>
-              {t.intro.slides[index]?.title}
+              {t.language.question[localeService.locale]}
             </h1>
-            <p className={styles.body}>{t.intro.slides[index]?.body}</p>
+            <p className={styles.body} lang={otherLocale}>
+              {t.language.question[otherLocale]}
+            </p>
+          </div>
+          <div className={styles.languages} role="radiogroup" aria-label={t.language.label}>
+            {LOCALES.map((option) => (
+              <button
+                key={option}
+                type="button"
+                role="radio"
+                aria-checked={locale === option}
+                lang={option}
+                className={cx(styles.card, styles.languageCard, locale === option && styles.cardOn)}
+                onClick={() => setLocale(option)}
+              >
+                <span className={styles.languageCode} aria-hidden="true">
+                  {t.language.short[option]}
+                </span>
+                <span className={styles.languageText}>
+                  <span className={styles.languageName}>{t.language.names[option]}</span>
+                  <span className={styles.languageDetail}>{t.language.details[option]}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : !adopting ? (
+        <section key={index} className={styles.slide}>
+          <Scene index={slideOf(index)} />
+          <div className={styles.text}>
+            <h1 ref={title} tabIndex={-1} className={styles.title}>
+              {t.intro.slides[slideOf(index)]?.title}
+            </h1>
+            <p className={styles.body}>{t.intro.slides[slideOf(index)]?.body}</p>
           </div>
         </section>
       ) : (
@@ -191,7 +234,11 @@ export function Intro() {
             {chosen ? t.intro.adopt(t.mascots[chosen].name) : t.intro.adoptTitle}
           </Button>
         ) : (
-          <Button block onClick={() => setIndex(index + 1)} autoFocus={index === 0}>
+          <Button
+            block
+            onClick={choosing ? chooseLanguage : () => setIndex(index + 1)}
+            autoFocus={index === 0}
+          >
             {t.intro.next}
           </Button>
         )}

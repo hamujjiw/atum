@@ -6,7 +6,7 @@ import { useToast } from '@/components/app/Toast'
 import { Button, Icon, IconButton, Logo } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { authService, type AuthError } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './Login.module.css'
 
 type Mode = 'daftar' | 'masuk'

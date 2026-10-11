@@ -7,7 +7,7 @@ import type { SrsItem } from '@/domain/srs'
 import { useMascot } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
-import { t, type BubbleLine } from '@/strings/id'
+import { t, type BubbleLine } from '@/strings'
 import styles from './Profile.module.css'
 
 const FLOATERS = 6

@@ -24,6 +24,9 @@ test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ pa
   await expectNoHorizontalScroll(page)
 
   await button(page, 'Mulai belajar').click()
+  // Sapaan, lalu pilihan bahasa (bahasa Indonesia sudah terpilih).
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
   const cards = page.getByRole('radio')
   const [first, second] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()]

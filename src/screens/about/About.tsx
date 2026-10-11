@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
 import { audioService } from '@/services'
-import { t } from '@/strings/id'
+import { t } from '@/strings'
 import styles from './About.module.css'
 
 const LINKS = {
@@ -154,7 +154,7 @@ export function AboutSources() {
                 <dt>{fields.license}</dt>
                 <dd>{source.license}</dd>
               </div>
-              {'changes' in source && (
+              {'changes' in source && typeof source.changes === 'string' && (
                 <div>
                   <dt>{fields.changes}</dt>
                   <dd>{source.changes}</dd>

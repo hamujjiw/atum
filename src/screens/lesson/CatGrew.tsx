@@ -4,7 +4,7 @@ import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { formatNumber, t } from '@/strings/id'
+import { formatNumber, t } from '@/strings'
 import styles from './Lesson.module.css'
 import { Sparkburst } from './Summary'
 
