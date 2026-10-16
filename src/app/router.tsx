@@ -1,5 +1,4 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
-import { demoEnabled } from '@/demo/applyPreset'
 import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
@@ -25,7 +24,13 @@ import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
 import { AppShell } from './AppShell'
-import { RequireGuestOrUser, RequireSignedOut, RequireUser, RootRedirect } from './guards'
+import {
+  RequireDemoTools,
+  RequireGuestOrUser,
+  RequireSignedOut,
+  RequireUser,
+  RootRedirect,
+} from './guards'
 import { TabLayout } from './TabLayout'
 
 const routes: RouteObject[] = [
@@ -85,7 +90,14 @@ const routes: RouteObject[] = [
             },
           ]
         : []),
-      ...(demoEnabled ? [{ path: 'gerak-kucing', element: <CatLab /> }] : []),
+      {
+        path: 'gerak-kucing',
+        element: (
+          <RequireDemoTools>
+            <CatLab />
+          </RequireDemoTools>
+        ),
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

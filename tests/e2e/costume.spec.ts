@@ -14,30 +14,32 @@ const savedCostume = (page: Page) =>
       ).user?.costume ?? null,
   )
 
-test('setiap sesi tahap memberi keping, sesi pertama tepat satu', async ({ page }) => {
+test('sesi pertama tahap memberi satu keping, sesi lain paling banyak satu', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
   await button(page, 'Panduan unit 3').click()
   await expect(page.getByText('Kostum tahap ini')).toBeVisible()
-  await expect(page.getByText('0 dari 9 keping')).toBeVisible()
+  await expect(page.getByText('0 dari 6 keping')).toBeVisible()
 
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   // Popup keping muncul, kepingnya mendarat, lalu popup menutup sendiri.
   const pop = page.getByRole('status').filter({ hasText: 'Dapat 1 keping puzzle' })
   await expect(pop).toBeVisible()
-  await expect(pop).toContainText('Puzzle kostum, 1 dari 9 keping terpasang')
+  await expect(pop).toContainText('Puzzle kostum, 1 dari 6 keping terpasang')
   await expect(pop).toBeHidden({ timeout: 9000 })
   await expect(page.getByText('Dapat 1 keping puzzle')).toBeVisible()
-  await expect(page.getByText('1/9')).toBeVisible()
+  await expect(page.getByText('1/6')).toBeVisible()
   await expect(
-    page.getByRole('img', { name: 'Puzzle kostum, 1 dari 9 keping terpasang' }),
+    page.getByRole('img', { name: 'Puzzle kostum, 1 dari 6 keping terpasang' }),
   ).toBeVisible()
 
-  // Tahap 2 punya 24 sesi untuk 27 keping: sesi berikutnya memberi satu atau dua keping.
+  // Tahap 2 punya 24 sesi untuk 18 keping: sesi berikutnya memberi satu keping atau tidak sama sekali.
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
-  await expect(page.getByText(/^Dapat [12] keping puzzle$/).first()).toBeVisible()
-  await expect(page.getByText(/^[23]\/9$/)).toBeVisible()
+  await page.waitForTimeout(3000)
+  await expect(page.getByText(/^Dapat 2 keping puzzle$/)).toHaveCount(0)
+  if (await page.getByText('Dapat 1 keping puzzle').count())
+    await expect(page.getByText('2/6')).toBeVisible()
 })
 
 test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipakai', async ({

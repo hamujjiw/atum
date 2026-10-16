@@ -41,7 +41,7 @@ test('antrean: soal yang salah diulang sebelum bagian tanpa bantuan', () => {
   expect(upcoming(run)).toEqual([4, 3])
 })
 
-test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per akun', () => {
+test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per akun', () => {
   const makeUnit = (index: number) => ({
     id: `u${index}`,
     stage: 1,
@@ -74,12 +74,12 @@ test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per a
     ],
   }
   const stage = course.stages[0]!
-  expect(PIECES_PER_COSTUME).toBe(9)
+  expect(PIECES_PER_COSTUME).toBe(6)
 
-  // 60 sesi, 27 keping: tidak setiap sesi dapat keping, jadwalnya tetap untuk akun yang sama dan beda antarakun.
+  // 60 sesi, 18 keping: tidak setiap sesi dapat keping, jadwalnya tetap untuk akun yang sama dan beda antarakun.
   const sessions = pieceSessions(stage, 1111)
-  expect(sessions).toHaveLength(27)
-  expect(new Set(sessions).size).toBe(27)
+  expect(sessions).toHaveLength(18)
+  expect(new Set(sessions).size).toBe(18)
   expect(sessions.every((session, index) => index === 0 || session > sessions[index - 1]!)).toBe(
     true,
   )
@@ -110,7 +110,7 @@ test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per a
   // Urutan keping sama untuk akun yang sama, beda untuk akun lain, dan tidak pernah kembar.
   const order = pieceOrder(stage, 1111)
   expect(pieceOrder(stage, 1111)).toEqual(order)
-  expect(new Set(order.map((slot) => `${slot.costume}-${slot.piece}`)).size).toBe(27)
+  expect(new Set(order.map((slot) => `${slot.costume}-${slot.piece}`)).size).toBe(18)
   expect(new Set(order.map((slot) => slot.costume))).toEqual(
     new Set(['onigiri', 'katak', 'maneki']),
   )
@@ -118,21 +118,21 @@ test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per a
   expect(others.some((other) => other !== JSON.stringify(order))).toBe(true)
   expect(newPieces(stage, 1111, 4, 5)).toEqual([order[4]])
 
-  // Kostum pertama di giliran akun ini lengkap setelah 9 keping, yang lain belum.
+  // Kostum pertama di giliran akun ini lengkap setelah 6 keping, yang lain belum.
   for (const id of ['u1', 'u2']) progress.units[id] = { status: 'completed', testScore: 0.9 }
   const got = stagePieces(stage, progress, 1111)
-  expect(got).toBeGreaterThanOrEqual(9)
-  expect(got).toBeLessThan(18)
+  expect(got).toBeGreaterThanOrEqual(6)
+  expect(got).toBeLessThan(12)
   const puzzles = stagePuzzles(stage, progress, 1111)
-  expect(puzzles[0]).toMatchObject({ owned: true, total: 9 })
+  expect(puzzles[0]).toMatchObject({ owned: true, total: 6 })
   expect(puzzles[1]).toMatchObject({ owned: false })
-  expect(puzzles[1]!.pieces).toHaveLength(got - 9)
+  expect(puzzles[1]!.pieces).toHaveLength(got - 6)
   expect(ownedCostumes(course, progress, 1111)).toEqual([order[0]!.costume])
 
   // Semua unit lulus (termasuk lewat tes lompat): ketiga kostum lengkap.
   const before = structuredClone(progress)
   for (const id of ['u3', 'u4', 'u5']) progress.units[id] = { status: 'completed', testScore: 0.9 }
-  expect(stagePieces(stage, progress, 1111)).toBe(27)
+  expect(stagePieces(stage, progress, 1111)).toBe(18)
   expect(ownedCostumes(course, progress, 1111)).toHaveLength(3)
   expect(completedBetween(course, before, progress, 1111)).toHaveLength(2)
 
@@ -149,14 +149,14 @@ test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per a
   progress.placement = { result: 'u6', takenAt: 1 }
   expect(ownedCostumes(twoStages, progress, 1111)[0]).toBe('samurai')
 
-  // Tahap dua unit (24 sesi): setiap sesi memberi keping, sesi pertama tepat satu, sisanya kadang dua.
+  // Tahap dua unit (24 sesi): 18 keping, sesi pertama tepat satu, tidak ada sesi yang memberi dua.
   const shortStage = { ...course.stages[0]!, units: [1, 2].map(makeUnit) }
   for (const seed of [1111, 2222, 3333]) {
     const short = pieceSessions(shortStage, seed)
-    expect(short).toHaveLength(27)
-    expect(short.filter((session) => session === 0)).toHaveLength(1)
-    expect(new Set(short).size).toBe(24)
-    expect(Math.max(...short)).toBe(23)
+    expect(short).toHaveLength(18)
+    expect(short[0]).toBe(0)
+    expect(new Set(short).size).toBe(18)
+    expect(Math.max(...short)).toBeLessThanOrEqual(23)
   }
 })
 

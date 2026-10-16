@@ -82,6 +82,8 @@ export interface AuthState {
   provider: Provider | null
   /** Id akun di server. Kosong untuk tamu, akun simulasi, dan preset demo; progres hanya disinkronkan kalau terisi. */
   uid?: string
+  /** Akun admin (tabel admins di Supabase): semua isi terbuka dan menu demo tampil. */
+  admin?: boolean
 }
 
 export interface DemoState {

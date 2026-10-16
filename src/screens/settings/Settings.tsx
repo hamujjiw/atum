@@ -5,9 +5,11 @@ import { Segmented, Switch } from '@/components/app/Segmented'
 import { DeleteAccountModal, SignOutModal } from '@/components/app/SignOutModal'
 import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
 import { applyPreset, demoEnabled } from '@/demo/applyPreset'
+import { course } from '@/services/local/contentService'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
+import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { furiganaMode } from '@/hooks/useReadingAid'
@@ -55,6 +57,8 @@ export function Settings() {
   const reason = user?.onboarding?.reason
   const linked = auth.status === 'linked' && user?.provider
   const deviceVoice = useDeviceVoice()
+  const admin = useAdmin()
+  const demoTools = useDemoTools()
 
   return (
     <div className={styles.screen}>
@@ -248,7 +252,31 @@ export function Settings() {
           )}
         </div>
 
-        {demoEnabled && (
+        {admin && (
+          <>
+            <h2 className={page.section}>{t.settings.admin}</h2>
+            <section className={styles.demo}>
+              <span className={page.small}>{t.settings.adminBody}</span>
+              <h3 className={styles.adminTitle}>{t.settings.adminChats}</h3>
+              <div className={styles.adminChats}>
+                {course.stages
+                  .flatMap((stage) => stage.units)
+                  .map((unit) => (
+                    <button
+                      key={unit.id}
+                      type="button"
+                      className={styles.adminChat}
+                      onClick={() => navigate(`/ngobrol?unit=${unit.id}`)}
+                    >
+                      {t.settings.adminChatUnit(unit.code)}
+                    </button>
+                  ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {demoTools && (
           <>
             <h2 className={page.section}>{t.settings.demo}</h2>
             <section className={styles.demo}>
@@ -269,7 +297,9 @@ export function Settings() {
                   {t.settings.reset}
                 </Button>
               </div>
-              <span className={page.micro}>{t.settings.demoNote}</span>
+              <span className={page.micro}>
+                {demoEnabled ? t.settings.demoNote : t.settings.adminDemoNote}
+              </span>
             </section>
           </>
         )}

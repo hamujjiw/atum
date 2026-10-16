@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
@@ -9,13 +9,21 @@ import styles from './PawMap.module.css'
 interface LessonPopoverProps {
   unit: UnitView
   lesson: LessonView
+  /** Admin bisa memilih sesi mana pun, termasuk di pelajaran yang sudah selesai atau masih terkunci. */
+  admin?: boolean
   onClose: () => void
-  onStart: () => void
+  onStart: (session?: number) => void
 }
 
-export function LessonPopover({ unit, lesson, onClose, onStart }: LessonPopoverProps) {
+export function LessonPopover({
+  unit,
+  lesson,
+  admin = false,
+  onClose,
+  onStart,
+}: LessonPopoverProps) {
   const position = toePosition(lesson.index)
-  const session = nextSessionIndex(lesson)
+  const [session, setSession] = useState(() => nextSessionIndex(lesson))
   const ready = session < lesson.meta.playableSessions
   const done = lesson.status === 'done'
 
@@ -53,15 +61,35 @@ export function LessonPopover({ unit, lesson, onClose, onStart }: LessonPopoverP
         </h2>
         <p className={styles.popBody}>{t.lessonKind[lesson.meta.kind]}</p>
         <div className={styles.chips}>
-          {lesson.meta.sessions > 1 && (
+          {lesson.meta.sessions > 1 && !admin && (
             <span className={styles.chip}>
               {t.lessonCard.session(session + 1, lesson.meta.sessions)}
             </span>
           )}
           <span className={styles.chip}>{t.lessonCard.minutes(7)}</span>
         </div>
+        {admin && (
+          <div className={styles.sessionPick} role="group" aria-label={t.lessonCard.pickSession}>
+            {Array.from({ length: lesson.meta.sessions }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={styles.sessionButton}
+                aria-pressed={index === session}
+                onClick={() => setSession(index)}
+              >
+                {t.lessonCard.sessionNumber(index + 1)}
+              </button>
+            ))}
+          </div>
+        )}
         {ready ? (
-          <Button block variant="stage" onClick={onStart} autoFocus>
+          <Button
+            block
+            variant="stage"
+            onClick={() => onStart(admin ? session : undefined)}
+            autoFocus
+          >
             {done ? t.lessonCard.replay : t.lessonCard.start(XP.lesson)}
           </Button>
         ) : (

@@ -118,6 +118,17 @@ export function createSync(supabase: SupabaseClient) {
     }
   }
 
+  /** Akun admin dibaca dari tabel admins; pengguna biasa hanya bisa melihat barisnya sendiri. */
+  async function isAdmin(uid: string): Promise<boolean> {
+    const { data, error } = await supabase
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', uid)
+      .maybeSingle()
+    if (error) throw error
+    return data !== null
+  }
+
   async function push(uid: string, state: AppState) {
     const { user, progress, srs } = state
     if (!user) return
@@ -196,6 +207,7 @@ export function createSync(supabase: SupabaseClient) {
     const meta = readMeta()
     const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
     let remote: Remote | null = null
+    const admin = isAdmin(uid).catch(() => local.auth.uid === uid && local.auth.admin === true)
     if (!unsent) {
       try {
         remote = await pull(uid)
@@ -206,7 +218,7 @@ export function createSync(supabase: SupabaseClient) {
         return
       }
     }
-    const auth = { status: 'linked', provider: info.provider, uid } as const
+    const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
     if (remote && !isBlank(remote)) {
       const next = migrate({
         ...initialState(),

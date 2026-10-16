@@ -97,6 +97,63 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
 })
 
+test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obrolan unit mana pun', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('admins', { user_id: RINA.id })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  expect((await localState(page)).auth).toMatchObject({ uid: RINA.id, admin: true })
+
+  // Pelajaran 3 Unit 1 masih terkunci, tapi admin bisa membukanya dan memilih sesinya.
+  await page
+    .getByRole('button', { name: /^Pelajaran 3, .*, terkunci$/ })
+    .first()
+    .click()
+  const sessions = page.getByRole('group', { name: 'Pilih sesi' })
+  await sessions.getByRole('button', { name: 'Sesi 2' }).click()
+  await expect(sessions.getByRole('button', { name: 'Sesi 2' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /^Mulai/ })
+    .click()
+  await expect(page).toHaveURL(/\/pelajaran\/u1-l3\?sesi=2/)
+
+  // Pengaturan punya bagian Admin dengan obrolan tiap unit dan menu demo.
+  await page.goto('/pengaturan')
+  await expect(page.getByRole('heading', { name: 'Admin' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mode demo' })).toBeVisible()
+  await button(page, 'Unit 3').click()
+  await expect(page).toHaveURL(/\/ngobrol\?unit=u3/)
+  await expect(
+    page.getByRole('group', { name: 'Pilih balasanmu' }).or(page.getByLabel('Ketik balasanmu')),
+  ).toBeVisible({ timeout: 10_000 })
+})
+
+test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu admin', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  expect((await localState(page)).auth.admin).toBe(false)
+  await page
+    .getByRole('button', { name: /^Pelajaran 3, .*, terkunci$/ })
+    .first()
+    .click()
+  await expect(page.getByText('Selesaikan pelajaran sebelumnya dulu')).toBeVisible()
+  await page.goto('/pengaturan')
+  await expect(page.getByRole('heading', { name: 'Admin' })).toHaveCount(0)
+})
+
 test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
   seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION - 1)

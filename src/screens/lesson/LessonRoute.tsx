@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { PuzzleCard } from '@/components/app/CostumePuzzle'
 import { PuzzlePop } from '@/components/app/PuzzlePop'
 import type { Reward } from '@/components/app/RewardFly'
@@ -8,6 +8,7 @@ import { newPieces, stagePieces, stagePuzzles } from '@/domain/costume'
 import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { usePuzzleSeed } from '@/hooks/useMascot'
@@ -39,9 +40,14 @@ export function LessonRoute() {
     () => (previousId ? contentService.getUnit(previousId) : Promise.resolve(null)),
     [previousId],
   )
+  const [params] = useSearchParams()
+  const admin = useAdmin()
   const [sessionIndex] = useState(() => {
     const done = progress.lessons[lessonId]?.sessionsDone ?? 0
     const total = found?.lesson.sessions ?? 1
+    // Admin memilih sesinya sendiri dari kartu pelajaran (?sesi=2).
+    const picked = Number(params.get('sesi'))
+    if (admin && Number.isInteger(picked) && picked >= 1 && picked <= total) return picked - 1
     return done >= total ? 0 : done
   })
   const [phase, setPhase] = useState<Phase>('play')

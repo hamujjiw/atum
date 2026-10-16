@@ -8,6 +8,7 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
@@ -50,6 +51,8 @@ export function Home() {
   )
   const currentRef = useRef<HTMLButtonElement>(null)
 
+  // Admin bisa membuka pelajaran, ulangan, dan ujian mana pun untuk memeriksa isinya.
+  const admin = useAdmin()
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
@@ -74,8 +77,8 @@ export function Home() {
   }, [status])
 
   const startLesson = useCallback(
-    (lesson: LessonView) => {
-      const path = `/pelajaran/${lesson.meta.id}`
+    (lesson: LessonView, session?: number) => {
+      const path = `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
       if (guestBlocked) {
         setOpen(null)
         setLoginFor(path)
@@ -87,7 +90,7 @@ export function Home() {
   )
 
   const onToe = (unit: UnitView, lesson: LessonView) => {
-    if (lesson.status === 'locked') {
+    if (lesson.status === 'locked' && !admin) {
       showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.lessonLocked)
       return
     }
@@ -95,7 +98,7 @@ export function Home() {
   }
 
   const onPad = (unit: UnitView) => {
-    if (unit.test.status === 'locked') {
+    if (unit.test.status === 'locked' && !admin) {
       showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.testLocked)
       return
     }
@@ -109,7 +112,7 @@ export function Home() {
   }
 
   const onExam = (stage: StageView) => {
-    if (!stage.exam || stage.exam.status === 'locked') {
+    if (!stage.exam || (stage.exam.status === 'locked' && !admin)) {
       showToast(t.home.examLocked)
       return
     }
@@ -121,7 +124,7 @@ export function Home() {
   const onSkipStage = (stage: StageView) => setSkipTarget(stage)
 
   const onGuide = (unit: UnitView) => {
-    if (unit.status === 'locked') showToast(t.home.nodeLocked)
+    if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
     else setSheetUnit(unit)
   }
 
@@ -194,8 +197,9 @@ export function Home() {
               <LessonPopover
                 unit={open.unit}
                 lesson={open.lesson}
+                admin={admin}
                 onClose={() => setOpen(null)}
-                onStart={() => startLesson(open.lesson)}
+                onStart={(session) => startLesson(open.lesson, session)}
               />
             )
           }

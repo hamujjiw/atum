@@ -576,6 +576,8 @@ export const t: Strings = {
     position: (code: string, index: number, total: number) =>
       `Unit ${code} · Lesson ${index} of ${total}`,
     session: (current: number, total: number) => `Session ${current} of ${total}`,
+    pickSession: 'Pick a session',
+    sessionNumber: (value: number) => `Session ${value}`,
     questions: (count: number) => `${count} ${plural(count, 'question', 'questions')}`,
     minutes: (value: number) => `about ${value} min`,
     start: (xp: number) => `Start · +${xp} XP`,
@@ -870,6 +872,13 @@ export const t: Strings = {
     deleteConfirm: 'Delete permanently',
     deleteFailed: 'Couldn’t delete the account yet. Check your connection, then try again.',
     accountActive: 'Active',
+    admin: 'Admin',
+    adminBody:
+      'This account can open every lesson, review, exam, and chat. On a lesson card you can pick the session.',
+    adminChats: 'Chats by unit',
+    adminChatUnit: (code: string) => `Unit ${code}`,
+    adminDemoNote:
+      'Demo presets only replace the data on this device. Reload the page to get back to your account.',
     demo: 'Demo mode',
     catLab: 'See cat animations',
     demoBody: 'Switch user state to try other flows.',
@@ -1170,7 +1179,7 @@ export const t: Strings = {
     title: 'Wardrobe',
     back: 'Back to Profile',
     intro:
-      'Each stage has 3 costumes. Puzzle pieces show up at the end of every lesson session, and a costume unlocks once all 9 pieces are in.',
+      'Each stage has 3 costumes. Puzzle pieces show up at the end of most lesson sessions, and a costume unlocks once all 6 pieces are in.',
     worn: (name: string) => `Wearing: ${name}`,
     none: 'No costume',
     takeOff: 'Take off costume',

@@ -52,7 +52,7 @@ function account(user: FakeUser) {
 
 /**
  * Server Supabase tiruan lewat page.route: auth (password, PKCE, id_token Google, logout), tabel profiles,
- * progress, dan srs, serta rpc delete_account, ditambah halaman login Google. Setiap tulisan dicatat
+ * progress, srs, dan admins, serta rpc delete_account, ditambah halaman login Google. Setiap tulisan dicatat
  * supaya tes bisa memeriksa isi yang terkirim.
  */
 export async function fakeSupabase(page: Page, users: FakeUser[]) {
@@ -60,6 +60,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     profiles: new Map(),
     progress: new Map(),
     srs: new Map(),
+    admins: new Map(),
   }
   const writes: { table: string; row: Row }[] = []
   let current: FakeUser | null = null
@@ -187,7 +188,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     tables,
     writes,
     google,
-    seed(table: 'profiles' | 'progress' | 'srs', row: Row) {
+    seed(table: 'profiles' | 'progress' | 'srs' | 'admins', row: Row) {
       tables[table].set(row[keyOf(table)] as string, row)
     },
   }

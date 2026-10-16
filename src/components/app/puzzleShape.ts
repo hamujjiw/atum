@@ -47,12 +47,22 @@ function roundRect(x: number, y: number, w: number, h: number) {
 
 const grids = new Map<number, PuzzleGrid>()
 
-/** Papan untuk `total` keping: 4 baris kalau habis dibagi 4, selain itu 3 baris (9 keping jadi 3 x 3). */
+/** Susunan kolom x baris yang kepingnya paling mendekati persegi (6 keping jadi 3 x 2, 9 jadi 3 x 3). */
+function layout(total: number): { cols: number; rows: number } {
+  let best = { cols: total, rows: 1, score: Infinity }
+  for (let rows = 1; rows <= total; rows += 1) {
+    if (total % rows !== 0) continue
+    const cols = total / rows
+    const score = Math.abs(Math.log(BOARD_W / cols / (BOARD_H / rows)))
+    if (score < best.score) best = { cols, rows, score }
+  }
+  return best
+}
+
 export function puzzleGrid(total: number): PuzzleGrid {
   const cached = grids.get(total)
   if (cached) return cached
-  const rows = total % 4 === 0 ? 4 : 3
-  const cols = Math.max(1, Math.ceil(total / rows))
+  const { cols, rows } = layout(Math.max(1, total))
   const cellW = (BOARD_W - GAP) / cols
   const cellH = (BOARD_H - GAP) / rows
   const boxes = Array.from({ length: total }, (_, index) => ({

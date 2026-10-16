@@ -12,6 +12,18 @@ name('キム', 'キム', 'Kim', 'Kim (nama)', 'Kim (name)')
 name('ジョン', 'ジョン', 'John', 'John (nama)', 'John (name)')
 name('さくら', 'さくら', 'Sakura', 'Sakura (nama)', 'Sakura (name)')
 name('みどり', 'みどり', 'Midori', 'Midori (nama)', 'Midori (name)')
+
+# Kelompok kata sejenis untuk pengecoh isi bagian kosong dan soal ubah bentuk. Kata yang belum diajarkan
+# dilewati saat dipakai, jadi kelompok boleh memuat kata dari unit sesudahnya.
+fill_group('たなか', 'やまだ', 'キム', 'ジョン', 'リナ')  # nama tidak pernah dikosongkan, hanya diganti di soal ubah bentuk
+fill_group('にほん', 'インドネシア', 'かんこく', 'アメリカ')
+fill_group('がくせい', 'せんせい', 'いしゃ', 'かいしゃいん', 'エンジニア', 'ぎんこういん', 'てんいん')
+fill_group('これ', 'それ', 'あれ')
+fill_group('この', 'その', 'あの')
+fill_group('ここ', 'そこ', 'あそこ')
+fill_group('きょう', 'あした', 'きのう')
+fill_group('毎日', '毎朝', '毎週')
+fill_group('学校', '駅', 'スーパー', 'ぎんこう', 'こうえん', 'びょういん', 'デパート', 'としょかん', 'えいがかん')
 gloss('じん', 'じん', 'orang (negara)', 'person from (country)')
 
 # =====================================================================================================
@@ -95,25 +107,25 @@ anohito = word('anohito', 'あのひと', 'あのひと', 'orang itu', 'that per
 dare = word('dare', 'だれ', 'だれ', 'siapa', 'who', pos='q')
 soudesu = word('soudesu', 'そうです', 'そうです', 'betul, iya', "that's right", pos='exp')
 
-AN_GAKU_Q = S('あなたはがくせいですか。', 'Apakah Anda pelajar?', 'Are you a student?', [WD, KA])
+AN_GAKU_Q = S('あなたはがくせいですか。', 'Apakah Anda adalah pelajar?', 'Are you a student?', [WD, KA])
 HAI_GAKU = S('はい、がくせいです。', 'Ya, saya pelajar.', "Yes, I'm a student.")
-R_GAKU_Q = S('リナさんはがくせいですか。', 'Apakah Mbak Rina pelajar?', 'Is Rina a student?', [SAN, WD, KA])
-T_KAI_Q = S('たなかさんはかいしゃいんですか。', 'Apakah Pak Tanaka karyawan?', 'Is Mr. Tanaka an office worker?',
+R_GAKU_Q = S('リナさんはがくせいですか。', 'Apakah Mbak Rina adalah pelajar?', 'Is Rina a student?', [SAN, WD, KA])
+T_KAI_Q = S('たなかさんはかいしゃいんですか。', 'Apakah Pak Tanaka adalah karyawan?', 'Is Mr. Tanaka an office worker?',
             [SAN, WD, KA])
 HAI_KAI = S('はい、かいしゃいんです。', 'Ya, dia karyawan.', "Yes, he's an office worker.")
-AN_SEN_Q = S('あなたはせんせいですか。', 'Apakah Anda guru?', 'Are you a teacher?', [WD, KA])
+AN_SEN_Q = S('あなたはせんせいですか。', 'Apakah Anda adalah guru?', 'Are you a teacher?', [WD, KA])
 W_SEN_NEG = S('わたしはせんせいじゃありません。', 'Saya bukan guru.', "I'm not a teacher.", [JA])
 IIE_GAKU_NEG = S('いいえ、がくせいじゃありません。', 'Bukan, saya bukan pelajar.', "No, I'm not a student.", [JA])
 IIE_KAI = S('いいえ、かいしゃいんです。', 'Bukan, saya karyawan.', "No, I'm an office worker.")
 K_ISHA_NEG = S('キムさんはいしゃじゃありません。', 'Mas Kim bukan dokter.', "Kim isn't a doctor.", [SAN, JA])
-J_SEN_Q = S('ジョンさんはせんせいですか。', 'Apakah Mas John guru?', 'Is John a teacher?', [SAN, WD, KA])
+J_SEN_Q = S('ジョンさんはせんせいですか。', 'Apakah Mas John adalah guru?', 'Is John a teacher?', [SAN, WD, KA])
 IIE_ISHA = S('いいえ、いしゃです。', 'Bukan, dia dokter.', "No, he's a doctor.")
 W_TEN_NEG = S('わたしはてんいんじゃありません。', 'Saya bukan pegawai toko.', "I'm not a shop clerk.", [JA])
 ANO_DARE = S('あのひとはだれですか。', 'Orang itu siapa?', 'Who is that person?', [WD, KA])
 ANO_TAN = S('あのひとはたなかさんです。', 'Orang itu adalah Pak Tanaka.', 'That person is Mr. Tanaka.', [WD, SAN])
 ANO_YAM = S('あのひとはやまださんです。', 'Orang itu adalah Bu Yamada.', 'That person is Ms. Yamada.', [WD, SAN])
 HAI_SOU = S('はい、そうです。', 'Ya, betul.', "Yes, that's right.")
-ANO_ENG_Q = S('あのひとはエンジニアですか。', 'Apakah orang itu insinyur?', 'Is that person an engineer?', [WD, KA])
+ANO_ENG_Q = S('あのひとはエンジニアですか。', 'Apakah orang itu adalah insinyur?', 'Is that person an engineer?', [WD, KA])
 ANO_TEN = S('あのひとはてんいんです。', 'Orang itu adalah pegawai toko.', 'That person is a shop clerk.', [WD])
 
 CARD_KA = card('〜ですか',
@@ -162,7 +174,7 @@ kaisha = word('kaisha', 'かいしゃ', 'かいしゃ', 'perusahaan', 'company',
 W_INDO = S('わたしはインドネシアじんです。', 'Saya adalah orang Indonesia.', "I'm Indonesian.", [WD, JIN])
 T_NIHON = S('たなかさんはにほんじんです。', 'Pak Tanaka adalah orang Jepang.', 'Mr. Tanaka is Japanese.', [SAN, WD, JIN])
 K_KAN = S('キムさんはかんこくじんです。', 'Mas Kim adalah orang Korea.', 'Kim is Korean.', [SAN, WD, JIN])
-R_INDO_Q = S('リナさんはインドネシアじんですか。', 'Apakah Mbak Rina orang Indonesia?', 'Is Rina Indonesian?',
+R_INDO_Q = S('リナさんはインドネシアじんですか。', 'Apakah Mbak Rina adalah orang Indonesia?', 'Is Rina Indonesian?',
              [SAN, WD, KA, JIN])
 T_KAN_NEG = S('たなかさんはかんこくじんじゃありません。', 'Pak Tanaka bukan orang Korea.', "Mr. Tanaka isn't Korean.",
               [SAN, JA, JIN])
@@ -228,7 +240,7 @@ K_TOMO = S('キムさんはわたしのともだちです。', 'Mas Kim adalah t
 J_TOMO = S('ジョンさんもともだちです。', 'Mas John juga teman.', 'John is a friend too.', [SAN, MO])
 TOMO_INDO = S('ともだちはインドネシアじんです。', 'Teman saya adalah orang Indonesia.', 'My friend is Indonesian.',
               [WD, JIN])
-AN_INDO_Q = S('あなたはインドネシアじんですか。', 'Apakah Anda orang Indonesia?', 'Are you Indonesian?',
+AN_INDO_Q = S('あなたはインドネシアじんですか。', 'Apakah Anda adalah orang Indonesia?', 'Are you Indonesian?',
               [WD, KA, JIN])
 HAI_INDO = S('はい、インドネシアじんです。', 'Ya, saya orang Indonesia.', "Yes, I'm Indonesian.", [JIN])
 TOMO_GAKU_Q = S('ともだちもがくせいですか。', 'Apakah teman Anda juga pelajar?', 'Is your friend a student too?',

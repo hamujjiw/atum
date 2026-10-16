@@ -101,6 +101,9 @@ export function ChoiceExercise({
     if (question.type === 'L02' && sound) audioService.play(question.audioText)
     if (question.type === 'L03' && sound)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
+    // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
+    if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
+      audioService.play(question.prompt.jp)
     // Kartu emoji tidak bersuara: suaranya akan membocorkan jawaban.
     if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
       audioService.play(word.audioText)

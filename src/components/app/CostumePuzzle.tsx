@@ -22,7 +22,7 @@ export function PuzzlePicture({ costume }: { costume: CostumeId }) {
   const { cat } = useStats()
   return (
     <div className={styles.picture}>
-      <Cat stage={cat.stage} costume={costume} animated={false} size="84%" label="" />
+      <Cat stage={cat.stage} costume={costume} animated={false} size="100%" label="" />
     </div>
   )
 }

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router'
+import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
-import { chatTurns, nextChat } from '@/domain/chat'
+import { chatFor, chatTurns, nextChat } from '@/domain/chat'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
@@ -25,8 +26,14 @@ export function ChatRoute() {
   const { progress } = useAppState()
   const mascot = useMascot()
   const { cat } = useStats()
-  // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan.
-  const [offer] = useState(() => nextChat(course, progress, mascot))
+  const [params] = useSearchParams()
+  const admin = useAdmin()
+  // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan. Admin bisa membuka
+  // obrolan unit mana pun lewat ?unit=u5.
+  const [offer] = useState(() => {
+    const picked = admin ? params.get('unit') : null
+    return picked ? chatFor(course, picked, mascot) : nextChat(course, progress, mascot)
+  })
   const scripts = useAsync(() => contentService.getChats(), [])
   const turns = useMemo(
     () =>

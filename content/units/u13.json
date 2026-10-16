@@ -793,7 +793,7 @@
                 "before": "せんせいは",
                 "after": "休みだと言いました。"
               },
-              "choices": ["あした", "らいしゅう", "木曜日"],
+              "choices": ["あした", "きょう", "きのう"],
               "answer": "あした",
               "items": [
                 "pattern:to-iimasu",
@@ -807,21 +807,15 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kepala bagian bilang rapatnya mulai jam tiga."
+                "id": "Rapatnya mulai jam berapa?"
               },
               "choices": [
-                "ぶちょうはかいぎは三時からだと言いました。",
-                "せんせいはあした休みだと言いました。",
-                "キムさんはわからないと言いました。"
+                "かいぎは何時からですか。",
+                "あなたのいけんはどうですか。",
+                "ぶちょうはかいぎは三時からだと言いました。"
               ],
-              "answer": "ぶちょうはかいぎは三時からだと言いました。",
-              "items": [
-                "pattern:to-iimasu",
-                "pattern:kara-alasan",
-                "vocab:buchou",
-                "vocab:kaigi",
-                "vocab:iimasu"
-              ]
+              "answer": "かいぎは何時からですか。",
+              "items": ["pattern:desu-ka", "vocab:kaigi", "vocab:nanji"]
             },
             {
               "id": "q6",
@@ -831,7 +825,7 @@
                 "audioText": "いそがしいといいました"
               },
               "tokens": ["Dia", "bilang", "sibuk"],
-              "distractors": ["kalah", "menang", "pendapat"],
+              "distractors": ["mungkin", "menang", "pendapat"],
               "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"]
             },
             {
@@ -850,13 +844,19 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Rapatnya mulai jam berapa?",
+                "id": "Kepala bagian bilang rapatnya mulai jam tiga.",
                 "before": "",
-                "after": "は何時からですか。"
+                "after": "はかいぎは三時からだと言いました。"
               },
-              "choices": ["かいぎ", "ニュース", "ぶちょう"],
-              "answer": "かいぎ",
-              "items": ["pattern:desu-ka", "vocab:kaigi", "vocab:nanji"]
+              "choices": ["ぶちょう", "ニュース", "いけん"],
+              "answer": "ぶちょう",
+              "items": [
+                "pattern:to-iimasu",
+                "pattern:kara-alasan",
+                "vocab:buchou",
+                "vocab:kaigi",
+                "vocab:iimasu"
+              ]
             },
             {
               "id": "q9",

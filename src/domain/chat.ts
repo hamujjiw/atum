@@ -63,6 +63,14 @@ export function nextChat(course: Course, progress: ProgressDoc, own: MascotId): 
   return { number: done + 1, unit, partner: chatPartner(own, `${CHAT_KEY}-${done + 1}`) }
 }
 
+/** Obrolan unit tertentu, untuk admin yang memeriksa isinya. Lawan bicaranya sama dengan urutan obrolan itu. */
+export function chatFor(course: Course, unitId: string, own: MascotId): ChatOffer | null {
+  const index = units(course).findIndex((unit) => unit.id === unitId)
+  const unit = units(course)[index]
+  if (!unit) return null
+  return { number: index + 1, unit, partner: chatPartner(own, `${CHAT_KEY}-${index + 1}`) }
+}
+
 /**
  * Giliran obrolan unit ini. `prompt.id` jadi situasi yang ditampilkan: giliran pertama memuat pembuka dan
  * catatannya, giliran berikutnya catatannya sendiri, atau pembukanya lagi kalau tidak punya catatan, supaya

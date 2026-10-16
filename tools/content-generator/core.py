@@ -1186,6 +1186,38 @@ def _toggle_q(text):
     return (body[:-1] if body.endswith('か') else body + 'か') + '。'
 
 
+def _swapped(jp):
+    """Kalimat berbentuk sama dengan satu kata diganti kata sekelompok (pekerjaan, negara, kata tunjuk, waktu,
+    tempat), jadi artinya lain tapi kalimatnya tetap wajar. Kata lain tidak diganti supaya tidak muncul kalimat
+    ngawur seperti うちを飲みます."""
+    toks = tokenize(jp)
+    cands = []
+    for tok in toks:
+        group = next((g for g in FILL_GROUPS if tok in g), None)
+        if not group or toks.count(tok) > 1:
+            continue
+        subs = [w for w in group if w != tok and w in DICT and _usable_token(w) and w not in toks]
+        if subs:
+            item = DICT[tok].get('item')
+            cands.append((0 if item and UNIT_OF.get(item) == CUR['unit'] else 1, random.random(), tok, subs))
+    out = []
+    for _, _, tok, subs in sorted(cands):
+        random.shuffle(subs)
+        out += [''.join(sub if t == tok else t for t, _ in segment(jp)) for sub in subs]
+    return out
+
+
+def _form_wrong(src, target, variants, kind):
+    """Dua pengecoh ubah bentuk: bentuk lain yang sudah diajarkan, kalimat sekelompok yang artinya berubah, lalu
+    versi tanya kalimat asal. Kalimat asal sendiri tidak pernah jadi pilihan, karena membingungkan."""
+    fallback = [_toggle_q(src.jp)] if kind != 'q' else []
+    pool = variants[:1] + _swapped(target) + variants[1:] + fallback
+    wrong = [w for w in dict.fromkeys(pool) if w not in (src.jp, target)]
+    if len(wrong) < 2:
+        raise SystemExit(f'pengecoh ubah bentuk kurang untuk "{target}"')
+    return wrong[:2]
+
+
 def change(src, kind):
     """Soal ubah bentuk otomatis: positif, negatif, lampau, lampau negatif, atau jadi kalimat tanya."""
     def make(s):
@@ -1193,16 +1225,16 @@ def change(src, kind):
         if kind == 'q':
             target = _toggle_q(src.jp)
             fam = _family(parts)
-            wrong = []
+            variants = []
             if fam:
                 at, family, form, item = fam
+                # Bentuk lain tetap kalimat berita, supaya jelas bukan kalimat tanya.
                 for other in ('neg', 'pos', 'past'):
                     pat = FORM_PAT.get((family, other))
                     if other != form and (other == 'pos' or pat in TAUGHT):
-                        wrong.append(_toggle_q(_rebuild(parts, at, _surface(family, other, item))))
-            wrong = [src.jp] + wrong
+                        variants.append(_rebuild(parts, at, _surface(family, other, item)))
             pats = [i for i in src.items if i.startswith('pattern:')] + [FORM_PAT.get(('q', 'q'))]
-            s_form(s, src, Var(target, [p for p in pats if p]), wrong[:2], 'q')
+            s_form(s, src, Var(target, [p for p in pats if p]), _form_wrong(src, target, variants, 'q'), 'q')
             return
         fam = _family(parts)
         if not fam:
@@ -1211,17 +1243,18 @@ def change(src, kind):
         if form == kind:
             raise SystemExit(f'"{src.jp}" sudah berbentuk {kind}')
         target = _rebuild(parts, at, _surface(family, kind, item))
-        wrong = [src.jp]
+        variants = []
+        # Lampau negatif juga negatif dan juga lampau, jadi tidak dipakai sebagai pengecoh keduanya.
+        skip = {kind, form} | ({'pastneg'} if kind in ('neg', 'past') else set())
         for other in ('pos', 'neg', 'past', 'pastneg'):
             pat = FORM_PAT.get((family, other))
-            if other not in (kind, form) and (other == 'pos' or pat in TAUGHT):
-                wrong.append(_rebuild(parts, at, _surface(family, other, item)))
-        wrong.append(_toggle_q(target))
+            if other not in skip and (other == 'pos' or pat in TAUGHT):
+                variants.append(_rebuild(parts, at, _surface(family, other, item)))
         own = {v for (f, _), v in FORM_PAT.items() if f == family}
         pats = [i for i in src.items if i.startswith('pattern:') and i not in own]
         if FORM_PAT.get((family, kind)):
             pats.append(FORM_PAT[(family, kind)])
-        s_form(s, src, Var(target, pats), wrong[:2], kind)
+        s_form(s, src, Var(target, pats), _form_wrong(src, target, variants, kind), kind)
     return make
 
 

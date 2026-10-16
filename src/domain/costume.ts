@@ -62,8 +62,8 @@ export function placementCostumes(course: Course, startUnit: string | undefined)
   })
 }
 
-/** Keping tiap kostum: papan 3 x 3, sama untuk semua tahap. */
-export const PIECES_PER_COSTUME = 9
+/** Keping tiap kostum: papan 3 x 2, sama untuk semua tahap. */
+export const PIECES_PER_COSTUME = 6
 /** Keping satu tahap: tiga kostum. */
 const STAGE_PIECES = PIECES_PER_COSTUME * 3
 
@@ -110,10 +110,10 @@ function shuffled<T>(list: readonly T[], next: () => number): T[] {
 
 /**
  * Sesi (urutan ke-n di tahap itu, mulai 0) yang memberi keping untuk satu akun. Sesi pertama tahap itu selalu
- * memberi keping. Sisanya: sesi tahap dibagi rata jadi 27 bagian dan di tiap bagian satu sesi acak memberi
- * keping, jadi jaraknya tidak tertebak dan ketiga kostum lengkap tepat saat semua sesi tahap itu selesai.
- * Tahap dengan kurang dari 27 sesi (dua unit berisi 24 sesi) memberi keping di setiap sesi, dan beberapa
- * sesi sesudah sesi pertama memberi dua.
+ * memberi keping. Sisanya: sesi tahap dibagi rata jadi 17 bagian dan di tiap bagian satu sesi acak memberi
+ * keping, jadi jaraknya tidak tertebak, satu sesi paling banyak memberi satu keping, dan ketiga kostum lengkap
+ * tepat saat semua sesi tahap itu selesai. Satu tahap berisi 24 sesi, jadi 18 keping jatuh di sekitar 3 dari
+ * 4 sesi.
  */
 export function pieceSessions(stage: StageMeta, seed: number): number[] {
   const total = stage.units.reduce((sum, unit) => sum + sessionsOf(unit), 0)

@@ -7,6 +7,18 @@ export type Database = {
   }
   public: {
     Tables: {
+      admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: Partial<Database['public']['Tables']['admins']['Insert']>
+        Relationships: []
+      }
       profiles: {
         Row: {
           badges: Json

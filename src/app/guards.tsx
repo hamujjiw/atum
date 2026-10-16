@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 import { Navigate, Outlet } from 'react-router'
+import { useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 
 export function RootRedirect() {
@@ -25,4 +27,9 @@ export function RequireSignedOut() {
   const { user } = useAppState()
   if (user?.onboarding) return <Navigate to="/belajar" replace />
   return <Outlet />
+}
+
+/** Halaman demo (gerak kucing) hanya untuk mode demo dan admin. */
+export function RequireDemoTools({ children }: { children: ReactNode }) {
+  return useDemoTools() ? children : <Navigate to="/" replace />
 }

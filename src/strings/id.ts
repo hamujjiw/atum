@@ -599,6 +599,8 @@ export const t = {
     position: (code: string, index: number, total: number) =>
       `Unit ${code} · Pelajaran ${index} dari ${total}`,
     session: (current: number, total: number) => `Sesi ${current} dari ${total}`,
+    pickSession: 'Pilih sesi',
+    sessionNumber: (value: number) => `Sesi ${value}`,
     questions: (count: number) => `${count} soal`,
     minutes: (value: number) => `±${value} menit`,
     start: (xp: number) => `Mulai · +${xp} XP`,
@@ -884,6 +886,13 @@ export const t = {
     deleteConfirm: 'Hapus permanen',
     deleteFailed: 'Akunnya belum bisa dihapus. Cek koneksimu, lalu coba lagi.',
     accountActive: 'Aktif',
+    admin: 'Admin',
+    adminBody:
+      'Akun ini bisa membuka semua pelajaran, ulangan, ujian, dan obrolan. Di kartu pelajaran kamu bisa memilih sesinya.',
+    adminChats: 'Obrolan per unit',
+    adminChatUnit: (code: string) => `Unit ${code}`,
+    adminDemoNote:
+      'Preset demo hanya mengganti data di perangkat ini. Muat ulang halaman untuk kembali ke akunmu.',
     demo: 'Mode demo',
     catLab: 'Lihat gerak kucing',
     demoBody: 'Ganti status pengguna untuk mencoba alur lain.',
@@ -1184,7 +1193,7 @@ export const t = {
     title: 'Lemari',
     back: 'Kembali ke Profil',
     intro:
-      'Tiap tahap punya 3 kostum. Keping puzzle muncul di akhir setiap sesi pelajaran, dan kostum terbuka begitu 9 kepingnya lengkap.',
+      'Tiap tahap punya 3 kostum. Keping puzzle muncul di akhir sebagian besar sesi pelajaran, dan kostum terbuka begitu 6 kepingnya lengkap.',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',
     takeOff: 'Lepas kostum',

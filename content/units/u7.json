@@ -214,8 +214,8 @@
               },
               "choices": [
                 "にわに花がありません。",
-                "にわに花があります。",
-                "にわに花がありました。"
+                "にわに花がありました。",
+                "にわに花がありますか。"
               ],
               "answer": "にわに花がありません。",
               "items": [
@@ -389,7 +389,7 @@
                 "before": "",
                 "after": "にだれがいますか。"
               },
-              "choices": ["こうえん", "つくえ", "いぬ"],
+              "choices": ["こうえん", "スーパー", "学校"],
               "answer": "こうえん",
               "items": [
                 "pattern:ni-ga-arimasu",
@@ -413,78 +413,72 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "こうえんに男の人がいます。",
-                "audioText": "こうえんにおとこのひとがいます"
+                "jp": "こうえんに木があります。",
+                "audioText": "こうえんにきがあります"
               },
-              "tokens": ["Di", "taman", "ada", "seorang", "pria"],
-              "distractors": ["kursi", "pohon", "kucing"],
-              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:otokonohito", "vocab:imasu"]
+              "tokens": ["Di", "taman", "ada", "pohon"],
+              "distractors": ["anjing", "kursi", "meja"],
+              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:ki", "vocab:arimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "にわにねこがいます",
-              "choices": ["にわにねこがいます。", "あそこにねこがいます。", "ここにいぬがいます。"],
-              "answer": "にわにねこがいます。",
-              "items": ["pattern:ni-ga-arimasu", "vocab:niwa", "vocab:neko", "vocab:imasu"]
+              "audioText": "こうえんにおとこのひとがいます",
+              "choices": [
+                "こうえんに男の人がいます。",
+                "こうえんにだれがいますか。",
+                "にわにねこがいます。"
+              ],
+              "answer": "こうえんに男の人がいます。",
+              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:otokonohito", "vocab:imasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Di taman ada pohon.",
-                "before": "こうえんに",
-                "after": "があります。"
+                "id": "Di halaman ada kucing.",
+                "before": "",
+                "after": "にねこがいます。"
               },
-              "choices": ["木", "いす", "にわ"],
-              "answer": "木",
-              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:ki", "vocab:arimasu"]
+              "choices": ["にわ", "男の人", "木"],
+              "answer": "にわ",
+              "items": ["pattern:ni-ga-arimasu", "vocab:niwa", "vocab:neko", "vocab:imasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ada pohon dan bunga."
+                "id": "Di taman ada seorang pria."
               },
-              "tokens": ["木", "と", "花", "が", "あります"],
-              "distractors": ["男の人", "か"],
-              "items": ["pattern:ni-ga-arimasu", "vocab:ki", "vocab:hana", "vocab:arimasu"]
+              "tokens": ["こうえん", "に", "男の人", "が", "います"],
+              "distractors": ["いぬ", "ね"],
+              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:otokonohito", "vocab:imasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "にわにねこがいます。",
-                "audioText": "にわにねこがいます"
+                "jp": "こうえんに木があります。",
+                "audioText": "こうえんにきがあります"
               },
               "choices": [
-                "Di halaman ada kucing.",
-                "Di sana ada kucing.",
-                "Apakah di situ ada anjing?"
+                "Di taman ada pohon.",
+                "Di taman ada seorang pria.",
+                "Di ruang kelas ada meja."
               ],
-              "answer": "Di halaman ada kucing.",
-              "items": ["pattern:ni-ga-arimasu", "vocab:niwa", "vocab:neko", "vocab:imasu"],
+              "answer": "Di taman ada pohon.",
+              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:ki", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Siapa yang ada di taman?"
+                "id": "Di halaman ada apa?"
               },
-              "choices": [
-                "こうえんにだれがいますか。",
-                "こうえんに男の人がいます。",
-                "そこにいぬがいますか。"
-              ],
-              "answer": "こうえんにだれがいますか。",
-              "items": [
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:kouen",
-                "vocab:dare",
-                "vocab:imasu"
-              ],
+              "choices": ["にわに何がありますか。", "にわに花があります。", "いすがありますか。"],
+              "answer": "にわに何がありますか。",
+              "items": ["pattern:ni-ga-arimasu", "pattern:desu-ka", "vocab:niwa", "vocab:arimasu"],
               "bare": true
             }
           ]
@@ -522,7 +516,7 @@
               "prompt": {
                 "id": "atas"
               },
-              "choices": ["上", "男の人", "いぬ", "いす"],
+              "choices": ["上", "こうえん", "木", "にわ"],
               "answer": "上",
               "items": ["vocab:ue"]
             },
@@ -533,7 +527,7 @@
               "prompt": {
                 "id": "bawah"
               },
-              "choices": ["下", "こうえん", "男の人", "いぬ"],
+              "choices": ["下", "男の人", "上", "いぬ"],
               "answer": "下",
               "items": ["vocab:shita"]
             },
@@ -544,7 +538,7 @@
                 "jp": "中",
                 "audioText": "なか"
               },
-              "choices": ["dalam", "pohon", "taman"],
+              "choices": ["dalam", "anjing", "halaman"],
               "answer": "dalam",
               "items": ["vocab:naka"]
             },
@@ -577,7 +571,7 @@
                 "id": "Di bawah meja ada apa?"
               },
               "tokens": ["つくえ", "の", "下", "に", "何", "が", "あります", "か"],
-              "distractors": ["木", "じゃありません"],
+              "distractors": ["男の人", "と"],
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
@@ -591,11 +585,105 @@
               "id": "q6",
               "type": "L09",
               "prompt": {
+                "id": "Ada pena di dalam tas.",
+                "before": "かばんの",
+                "after": "にペンがあります。"
+              },
+              "choices": ["中", "上", "いす"],
+              "answer": "中",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:pen",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Ada kucing di bawah kursi."
+              },
+              "choices": [
+                "いすの下にねこがいます。",
+                "にわにねこがいます。",
+                "つくえの下に何がありますか。"
+              ],
+              "answer": "いすの下にねこがいます。",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:isu",
+                "vocab:shita",
+                "vocab:neko",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "かばんの中に何がありますか。",
+                "audioText": "かばんのなかになにがありますか"
+              },
+              "tokens": ["Di", "dalam", "tas", "ada", "apa"],
+              "distractors": ["kucing", "pria", "bawah"],
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "つくえのしたになにがありますか",
+              "choices": [
+                "つくえの下に何がありますか。",
+                "かばんの中に何がありますか。",
+                "にわに何がありますか。"
+              ],
+              "answer": "つくえの下に何がありますか。",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:tsukue",
+                "vocab:shita",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Ada pena di dalam tas."
+              },
+              "tokens": ["かばん", "の", "中", "に", "ペン", "が", "あります"],
+              "distractors": ["います", "から"],
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:pen",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
                 "id": "Ada kucing di bawah kursi.",
                 "before": "いすの",
                 "after": "にねこがいます。"
               },
-              "choices": ["下", "男の人", "中"],
+              "choices": ["下", "中", "いぬ"],
               "answer": "下",
               "items": [
                 "pattern:ichi",
@@ -604,100 +692,6 @@
                 "vocab:shita",
                 "vocab:neko",
                 "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Di dalam tas ada apa?"
-              },
-              "choices": [
-                "かばんの中に何がありますか。",
-                "つくえの下に何がありますか。",
-                "かばんの中にペンがあります。"
-              ],
-              "answer": "かばんの中に何がありますか。",
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:kaban",
-                "vocab:naka",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "かばんの中にペンがあります。",
-                "audioText": "かばんのなかにペンがあります"
-              },
-              "tokens": ["Ada", "pena", "di", "dalam", "tas"],
-              "distractors": ["kursi", "bawah", "anjing"],
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:kaban",
-                "vocab:naka",
-                "vocab:pen",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "かばんのなかにペンがあります",
-              "choices": [
-                "かばんの中にペンがあります。",
-                "かばんの中に何がありますか。",
-                "つくえの下に何がありますか。"
-              ],
-              "answer": "かばんの中にペンがあります。",
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:kaban",
-                "vocab:naka",
-                "vocab:pen",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Di dalam tas ada apa?"
-              },
-              "tokens": ["かばん", "の", "中", "に", "何", "が", "あります", "か"],
-              "distractors": ["にわ", "ね"],
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:kaban",
-                "vocab:naka",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Ada buku di atas meja.",
-                "before": "つくえの",
-                "after": "にほんがあります。"
-              },
-              "choices": ["上", "いぬ", "ねこ"],
-              "answer": "上",
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:tsukue",
-                "vocab:ue",
-                "vocab:nihon",
-                "vocab:arimasu"
               ],
               "bare": true
             },
@@ -705,22 +699,22 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "いすの下にねこがいます。",
-                "audioText": "いすのしたにねこがいます"
+                "jp": "かばんの中に何がありますか。",
+                "audioText": "かばんのなかになにがありますか"
               },
               "choices": [
-                "Ada kucing di bawah kursi.",
-                "Di sana ada kucing.",
-                "Di bawah meja ada apa?"
+                "Di dalam tas ada apa?",
+                "Di bawah meja ada apa?",
+                "Ada pena di dalam tas."
               ],
-              "answer": "Ada kucing di bawah kursi.",
+              "answer": "Di dalam tas ada apa?",
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
-                "vocab:isu",
-                "vocab:shita",
-                "vocab:neko",
-                "vocab:imasu"
+                "pattern:desu-ka",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:arimasu"
               ],
               "bare": true
             }
@@ -754,7 +748,7 @@
                 "jp": "前",
                 "audioText": "まえ"
               },
-              "choices": ["depan; sebelum", "halaman", "pria"],
+              "choices": ["depan; sebelum", "kursi", "meja"],
               "answer": "depan; sebelum",
               "items": ["vocab:mae"]
             },
@@ -765,7 +759,7 @@
                 "jp": "うしろ",
                 "audioText": "うしろ"
               },
-              "choices": ["belakang", "meja", "bawah"],
+              "choices": ["belakang", "kucing", "depan; sebelum"],
               "answer": "belakang",
               "items": ["vocab:ushiro"]
             },
@@ -776,7 +770,7 @@
                 "jp": "となり",
                 "audioText": "となり"
               },
-              "choices": ["sebelah", "pria", "meja"],
+              "choices": ["sebelah", "atas", "pohon"],
               "answer": "sebelah",
               "items": ["vocab:tonari"]
             },
@@ -789,7 +783,7 @@
               },
               "choices": [
                 "Stasiun ada di depan sekolah.",
-                "Di dalam tas ada apa?",
+                "Supermarketnya ada di mana?",
                 "Kucingnya ada di belakang kursi."
               ],
               "answer": "Stasiun ada di depan sekolah.",
@@ -806,48 +800,29 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Supermarketnya ada di mana?"
+                "id": "Kucingnya ada di belakang kursi."
               },
-              "tokens": ["スーパー", "は", "どこ", "に", "あります", "か"],
-              "distractors": ["中", "じゃありません"],
+              "tokens": ["ねこ", "は", "いす", "の", "うしろ", "に", "います"],
+              "distractors": ["前", "まで"],
               "items": [
                 "pattern:wa-ni-arimasu",
-                "pattern:desu-ka",
-                "vocab:suupaa",
-                "vocab:doko",
-                "vocab:arimasu"
+                "pattern:ichi",
+                "vocab:neko",
+                "vocab:isu",
+                "vocab:ushiro",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Ada di sebelah rumah sakit.",
-                "before": "びょういんの",
-                "after": "にあります。"
+                "id": "Ada di dalam ruang kelas.",
+                "before": "きょうしつの",
+                "after": "にいます。"
               },
-              "choices": ["となり", "下", "いす"],
-              "answer": "となり",
-              "items": [
-                "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:byouin",
-                "vocab:tonari",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Ada di dalam ruang kelas."
-              },
-              "choices": [
-                "きょうしつの中にいます。",
-                "かばんの中にペンがあります。",
-                "きょうしつにせんせいがいます。"
-              ],
-              "answer": "きょうしつの中にいます。",
+              "choices": ["中", "男の人", "下"],
+              "answer": "中",
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:ichi",
@@ -857,14 +832,17 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
-                "jp": "リナさんはどこにいますか。",
-                "audioText": "リナさんはどこにいますか"
+                "id": "Mbak Rina ada di mana?"
               },
-              "tokens": ["Mbak", "Rina", "ada", "di", "mana"],
-              "distractors": ["belakang", "kursi", "pohon"],
+              "choices": [
+                "リナさんはどこにいますか。",
+                "スーパーはどこにありますか。",
+                "リナさんはインドネシアじんですか。"
+              ],
+              "answer": "リナさんはどこにいますか。",
               "items": [
                 "pattern:san",
                 "pattern:wa-ni-arimasu",
@@ -874,37 +852,53 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "スーパーはどこにありますか。",
+                "audioText": "スーパーはどこにありますか"
+              },
+              "tokens": ["Supermarketnya", "ada", "di", "mana"],
+              "distractors": ["bawah", "anjing", "pria"],
+              "items": [
+                "pattern:wa-ni-arimasu",
+                "pattern:desu-ka",
+                "vocab:suupaa",
+                "vocab:doko",
+                "vocab:arimasu"
+              ]
+            },
+            {
               "id": "q9",
               "type": "L02",
-              "audioText": "ねこはいすのうしろにいます",
+              "audioText": "びょういんのとなりにあります",
               "choices": [
-                "ねこはいすのうしろにいます。",
-                "いすの下にねこがいます。",
-                "にわにねこがいます。"
+                "びょういんのとなりにあります。",
+                "かばんの中に何がありますか。",
+                "かばんの中にペンがあります。"
               ],
-              "answer": "ねこはいすのうしろにいます。",
+              "answer": "びょういんのとなりにあります。",
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "vocab:neko",
-                "vocab:isu",
-                "vocab:ushiro",
-                "vocab:imasu"
+                "vocab:byouin",
+                "vocab:tonari",
+                "vocab:arimasu"
               ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ada di dalam ruang kelas."
+                "id": "Mbak Rina ada di mana?"
               },
-              "tokens": ["きょうしつ", "の", "中", "に", "います"],
-              "distractors": ["つくえ", "も"],
+              "tokens": ["リナ", "さん", "は", "どこ", "に", "います", "か"],
+              "distractors": ["男の人", "な"],
               "items": [
+                "pattern:san",
                 "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:kyoushitsu",
-                "vocab:naka",
+                "pattern:desu-ka",
+                "vocab:doko",
                 "vocab:imasu"
               ]
             },
@@ -912,17 +906,17 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Supermarketnya ada di mana?",
-                "before": "",
-                "after": "はどこにありますか。"
+                "id": "Ada di sebelah rumah sakit.",
+                "before": "びょういんの",
+                "after": "にあります。"
               },
-              "choices": ["スーパー", "こうえん", "うしろ"],
-              "answer": "スーパー",
+              "choices": ["となり", "いす", "下"],
+              "answer": "となり",
               "items": [
                 "pattern:wa-ni-arimasu",
-                "pattern:desu-ka",
-                "vocab:suupaa",
-                "vocab:doko",
+                "pattern:ichi",
+                "vocab:byouin",
+                "vocab:tonari",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -931,22 +925,21 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "ねこはいすのうしろにいます。",
-                "audioText": "ねこはいすのうしろにいます"
+                "jp": "スーパーはどこにありますか。",
+                "audioText": "スーパーはどこにありますか"
               },
               "choices": [
-                "Kucingnya ada di belakang kursi.",
-                "Ada kucing di bawah kursi.",
-                "Ada di dalam ruang kelas."
+                "Supermarketnya ada di mana?",
+                "Mbak Rina ada di mana?",
+                "Di bawah meja ada apa?"
               ],
-              "answer": "Kucingnya ada di belakang kursi.",
+              "answer": "Supermarketnya ada di mana?",
               "items": [
                 "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:neko",
-                "vocab:isu",
-                "vocab:ushiro",
-                "vocab:imasu"
+                "pattern:desu-ka",
+                "vocab:suupaa",
+                "vocab:doko",
+                "vocab:arimasu"
               ],
               "bare": true
             }
@@ -961,7 +954,7 @@
               "prompt": {
                 "id": "kanan"
               },
-              "choices": ["右", "いす", "いぬ", "にわ"],
+              "choices": ["右", "上", "こうえん", "男の人"],
               "answer": "右",
               "items": ["vocab:migi"]
             },
@@ -972,7 +965,7 @@
               "prompt": {
                 "id": "kiri"
               },
-              "choices": ["左", "にわ", "右", "上"],
+              "choices": ["左", "木", "つくえ", "こうえん"],
               "answer": "左",
               "items": ["vocab:hidari"]
             },
@@ -983,7 +976,7 @@
                 "jp": "ちかく",
                 "audioText": "ちかく"
               },
-              "choices": ["dekat", "dalam", "sebelah"],
+              "choices": ["dekat", "taman", "anjing"],
               "answer": "dekat",
               "items": ["vocab:chikaku"]
             },
@@ -997,8 +990,8 @@
               },
               "choices": [
                 "うちのちかくにスーパーがありますか。",
-                "うちのちかくにスーパーがあります。",
-                "うちのちかくにスーパーがありませんか。"
+                "うちのちかくにスーパーがありません。",
+                "うちのちかくに駅がありますか。"
               ],
               "answer": "うちのちかくにスーパーがありますか。",
               "items": [
@@ -1015,16 +1008,16 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Toilet ada di sebelah kanan lift."
+                "id": "Ada taman di sebelah kiri stasiun."
               },
-              "tokens": ["トイレ", "は", "エレベーター", "の", "右", "に", "あります"],
-              "distractors": ["つくえ", "な"],
+              "tokens": ["駅", "の", "左", "に", "こうえん", "が", "あります"],
+              "distractors": ["つくえ", "ね"],
               "items": [
-                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "vocab:toire",
-                "vocab:erebeetaa",
-                "vocab:migi",
+                "pattern:ni-ga-arimasu",
+                "vocab:eki",
+                "vocab:hidari",
+                "vocab:kouen",
                 "vocab:arimasu"
               ]
             },
@@ -1036,7 +1029,7 @@
                 "before": "学校の",
                 "after": "にこうえんがありますか。"
               },
-              "choices": ["ちかく", "木", "となり"],
+              "choices": ["ちかく", "つくえ", "うしろ"],
               "answer": "ちかく",
               "items": [
                 "pattern:ichi",
@@ -1052,20 +1045,20 @@
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Ada buku di atas meja."
+                "id": "Toilet ada di sebelah kanan lift."
               },
               "choices": [
-                "つくえの上にほんがあります。",
-                "つくえの下に何がありますか。",
-                "きょうしつにつくえがあります。"
+                "トイレはエレベーターの右にあります。",
+                "駅は学校の前にあります。",
+                "ねこはいすのうしろにいます。"
               ],
-              "answer": "つくえの上にほんがあります。",
+              "answer": "トイレはエレベーターの右にあります。",
               "items": [
+                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:tsukue",
-                "vocab:ue",
-                "vocab:nihon",
+                "vocab:toire",
+                "vocab:erebeetaa",
+                "vocab:migi",
                 "vocab:arimasu"
               ]
             },
@@ -1077,7 +1070,7 @@
                 "audioText": "えきはがっこうのまえにあります"
               },
               "tokens": ["Stasiun", "ada", "di", "depan", "sekolah"],
-              "distractors": ["anjing", "pria", "kanan"],
+              "distractors": ["meja", "pria", "kursi"],
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:ichi",
@@ -1090,19 +1083,19 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "えきのひだりにこうえんがあります",
+              "audioText": "うちのちかくにスーパーがあります",
               "choices": [
-                "駅の左にこうえんがあります。",
+                "うちのちかくにスーパーがあります。",
                 "学校のちかくにこうえんがありますか。",
-                "かばんの中にペンがあります。"
+                "かばんの中に何がありますか。"
               ],
-              "answer": "駅の左にこうえんがあります。",
+              "answer": "うちのちかくにスーパーがあります。",
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
-                "vocab:eki",
-                "vocab:hidari",
-                "vocab:kouen",
+                "vocab:uchi",
+                "vocab:chikaku",
+                "vocab:suupaa",
                 "vocab:arimasu"
               ]
             },
@@ -1110,16 +1103,17 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ada buku di atas meja."
+                "id": "Apakah ada taman di dekat sekolah?"
               },
-              "tokens": ["つくえ", "の", "上", "にほん", "が", "あります"],
-              "distractors": ["にわ", "よ"],
+              "tokens": ["学校", "の", "ちかく", "に", "こうえん", "が", "あります", "か"],
+              "distractors": ["木", "で"],
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
-                "vocab:tsukue",
-                "vocab:ue",
-                "vocab:nihon",
+                "pattern:desu-ka",
+                "vocab:gakkou",
+                "vocab:chikaku",
+                "vocab:kouen",
                 "vocab:arimasu"
               ]
             },
@@ -1127,18 +1121,18 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Ada supermarket di dekat rumah.",
-                "before": "うちの",
-                "after": "にスーパーがあります。"
+                "id": "Ada buku di atas meja.",
+                "before": "つくえの",
+                "after": "にほんがあります。"
               },
-              "choices": ["ちかく", "左", "うしろ"],
-              "answer": "ちかく",
+              "choices": ["上", "ちかく", "となり"],
+              "answer": "上",
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
-                "vocab:uchi",
-                "vocab:chikaku",
-                "vocab:suupaa",
+                "vocab:tsukue",
+                "vocab:ue",
+                "vocab:nihon",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -1147,21 +1141,21 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "駅の左にこうえんがあります。",
-                "audioText": "えきのひだりにこうえんがあります"
+                "jp": "トイレはエレベーターの右にあります。",
+                "audioText": "トイレはエレベーターのみぎにあります"
               },
               "choices": [
-                "Ada taman di sebelah kiri stasiun.",
-                "Apakah ada taman di dekat sekolah?",
-                "Di bawah meja ada apa?"
+                "Toilet ada di sebelah kanan lift.",
+                "Stasiun ada di depan sekolah.",
+                "Supermarketnya ada di mana?"
               ],
-              "answer": "Ada taman di sebelah kiri stasiun.",
+              "answer": "Toilet ada di sebelah kanan lift.",
               "items": [
+                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:eki",
-                "vocab:hidari",
-                "vocab:kouen",
+                "vocab:toire",
+                "vocab:erebeetaa",
+                "vocab:migi",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -1182,7 +1176,7 @@
               "prompt": {
                 "id": "kamar"
               },
-              "choices": ["へや", "右", "上", "いぬ"],
+              "choices": ["へや", "いぬ", "つくえ", "右"],
               "answer": "へや",
               "items": ["vocab:heya"]
             },
@@ -1193,7 +1187,7 @@
               "prompt": {
                 "id": "tempat tidur"
               },
-              "choices": ["ベッド", "右", "男の人", "こうえん"],
+              "choices": ["ベッド", "男の人", "つくえ", "こうえん"],
               "answer": "ベッド",
               "items": ["vocab:beddo"]
             },
@@ -1204,7 +1198,7 @@
               "prompt": {
                 "id": "kulkas"
               },
-              "choices": ["れいぞうこ", "右", "木", "いぬ"],
+              "choices": ["れいぞうこ", "つくえ", "こうえん", "いぬ"],
               "answer": "れいぞうこ",
               "items": ["vocab:reizouko"]
             },
@@ -1212,17 +1206,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Siapa yang ada di kamar?"
+                "id": "Di kamar ada tempat tidur."
               },
-              "tokens": ["へや", "に", "だれ", "が", "います", "か"],
-              "distractors": ["中", "まで"],
-              "items": [
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:heya",
-                "vocab:dare",
-                "vocab:imasu"
-              ]
+              "tokens": ["へや", "に", "ベッド", "が", "あります"],
+              "distractors": ["うしろ", "ね"],
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
             },
             {
               "id": "q5",
@@ -1232,107 +1220,12 @@
                 "before": "",
                 "after": "に何もありません。"
               },
-              "choices": ["へや", "いぬ", "上"],
+              "choices": ["へや", "右", "にわ"],
               "answer": "へや",
               "items": ["pattern:masen", "vocab:heya", "vocab:nanimo", "vocab:arimasu"]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Ada air di dalam kulkas."
-              },
-              "choices": [
-                "れいぞうこの中にみずがあります。",
-                "かばんの中にペンがあります。",
-                "かばんの中に何がありますか。"
-              ],
-              "answer": "れいぞうこの中にみずがあります。",
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:reizouko",
-                "vocab:naka",
-                "vocab:mizu",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "れいぞうこに何がありますか。",
-                "audioText": "れいぞうこになにがありますか"
-              },
-              "tokens": ["Di", "kulkas", "ada", "apa"],
-              "distractors": ["anjing", "kamar", "kucing"],
-              "items": [
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:reizouko",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "へやにベッドがあります",
-              "choices": [
-                "へやにベッドがあります。",
-                "つくえの下に何がありますか。",
-                "へやにだれがいますか。"
-              ],
-              "answer": "へやにベッドがあります。",
-              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Ada kucing di bawah kursi.",
-                "before": "いすの",
-                "after": "にねこがいます。"
-              },
-              "choices": ["下", "中", "前"],
-              "answer": "下",
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:isu",
-                "vocab:shita",
-                "vocab:neko",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Di kamar tidak ada apa-apa."
-              },
-              "tokens": ["へや", "に", "何も", "ありません"],
-              "distractors": ["こうえん", "ね"],
-              "items": ["pattern:masen", "vocab:heya", "vocab:nanimo", "vocab:arimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "れいぞうこに何がありますか。",
-                "audioText": "れいぞうこになにがありますか"
-              },
-              "choices": ["Di kulkas ada apa?", "Di dalam tas ada apa?", "Di halaman ada apa?"],
-              "answer": "Di kulkas ada apa?",
-              "items": [
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:reizouko",
-                "vocab:arimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
               "type": "L04",
               "prompt": {
                 "id": "Siapa yang ada di kamar?"
@@ -1349,7 +1242,113 @@
                 "vocab:heya",
                 "vocab:dare",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "れいぞうこに何がありますか。",
+                "audioText": "れいぞうこになにがありますか"
+              },
+              "tokens": ["Di", "kulkas", "ada", "apa"],
+              "distractors": ["pohon", "kiri", "kursi"],
+              "items": [
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:reizouko",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "れいぞうこのなかにみずがあります",
+              "choices": [
+                "れいぞうこの中にみずがあります。",
+                "かばんの中に何がありますか。",
+                "かばんの中にペンがあります。"
               ],
+              "answer": "れいぞうこの中にみずがあります。",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:reizouko",
+                "vocab:naka",
+                "vocab:mizu",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ada kucing di bawah kursi.",
+                "before": "いすの下にねこが",
+                "after": "。"
+              },
+              "choices": ["います", "ならいます", "飲みます"],
+              "answer": "います",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:isu",
+                "vocab:shita",
+                "vocab:neko",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Di kulkas ada apa?"
+              },
+              "tokens": ["れいぞうこ", "に", "何", "が", "あります", "か"],
+              "distractors": ["右", "な"],
+              "items": [
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:reizouko",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "れいぞうこの中にみずがあります。",
+                "audioText": "れいぞうこのなかにみずがあります"
+              },
+              "choices": [
+                "Ada air di dalam kulkas.",
+                "Di dalam tas ada apa?",
+                "Ada pena di dalam tas."
+              ],
+              "answer": "Ada air di dalam kulkas.",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:reizouko",
+                "vocab:naka",
+                "vocab:mizu",
+                "vocab:arimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Di kamar ada tempat tidur."
+              },
+              "choices": [
+                "へやにベッドがあります。",
+                "駅の左にこうえんがあります。",
+                "かばんの中に何がありますか。"
+              ],
+              "answer": "へやにベッドがあります。",
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"],
               "bare": true
             }
           ]
@@ -1382,7 +1381,7 @@
               "prompt": {
                 "id": "meja makan"
               },
-              "choices": ["テーブル", "こうえん", "左", "にわ"],
+              "choices": ["テーブル", "ねこ", "こうえん", "いぬ"],
               "answer": "テーブル",
               "items": ["vocab:teeburu"]
             },
@@ -1393,7 +1392,7 @@
               "prompt": {
                 "id": "foto"
               },
-              "choices": ["しゃしん", "男の人", "にわ", "右"],
+              "choices": ["しゃしん", "つくえ", "右", "テーブル"],
               "answer": "しゃしん",
               "items": ["vocab:shashin"]
             },
@@ -1424,60 +1423,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ada di atas meja."
+                "id": "Di dalam tas ada apa?"
               },
-              "tokens": ["テーブル", "の", "上", "に", "あります"],
-              "distractors": ["うしろ", "を"],
-              "items": [
-                "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:teeburu",
-                "vocab:ue",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Di kamar ada tempat tidur.",
-                "before": "",
-                "after": "にベッドがあります。"
-              },
-              "choices": ["へや", "上", "前"],
-              "answer": "へや",
-              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Di kamar ada tempat tidur, meja, dan lain-lain."
-              },
-              "choices": [
-                "へやにベッドやテーブルがあります。",
-                "テーブルの上にしゃしんや花などがあります。",
-                "へやにベッドがあります。"
-              ],
-              "answer": "へやにベッドやテーブルがあります。",
-              "items": [
-                "pattern:ya",
-                "pattern:ni-ga-arimasu",
-                "vocab:heya",
-                "vocab:beddo",
-                "vocab:teeburu",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "かばんの中に何がありますか。",
-                "audioText": "かばんのなかになにがありますか"
-              },
-              "tokens": ["Di", "dalam", "tas", "ada", "apa"],
-              "distractors": ["pria", "meja", "belakang"],
+              "tokens": ["かばん", "の", "中", "に", "何", "が", "あります", "か"],
+              "distractors": ["こうえん", "から"],
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
@@ -1488,15 +1437,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "しゃしんはどこにありますか",
-              "choices": [
-                "しゃしんはどこにありますか。",
-                "スーパーはどこにありますか。",
-                "リナさんはどこにいますか。"
-              ],
-              "answer": "しゃしんはどこにありますか。",
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Fotonya ada di mana?",
+                "before": "",
+                "after": "はどこにありますか。"
+              },
+              "choices": ["しゃしん", "テーブル", "いぬ"],
+              "answer": "しゃしん",
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:desu-ka",
@@ -1506,15 +1455,28 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "id": "Di kamar ada tempat tidur, meja, dan lain-lain.",
-                "before": "へやにベッドや",
-                "after": "があります。"
+                "id": "Di kamar ada tempat tidur."
               },
-              "choices": ["テーブル", "左", "右"],
-              "answer": "テーブル",
+              "choices": [
+                "へやにベッドがあります。",
+                "へやにベッドやテーブルがあります。",
+                "にわに花があります。"
+              ],
+              "answer": "へやにベッドがあります。",
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "へやにベッドやテーブルがあります。",
+                "audioText": "へやにベッドやテーブルがあります"
+              },
+              "tokens": ["Di", "kamar", "ada", "tempat", "tidur", "meja", "dan", "lain-lain"],
+              "distractors": ["taman", "pria", "kanan"],
               "items": [
                 "pattern:ya",
                 "pattern:ni-ga-arimasu",
@@ -1525,19 +1487,49 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "テーブルのうえにあります",
+              "choices": [
+                "テーブルの上にあります。",
+                "テーブルの上にしゃしんや花などがあります。",
+                "駅は学校の前にあります。"
+              ],
+              "answer": "テーブルの上にあります。",
+              "items": [
+                "pattern:wa-ni-arimasu",
+                "pattern:ichi",
+                "vocab:teeburu",
+                "vocab:ue",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Di kamar ada tempat tidur.",
+                "before": "へやに",
+                "after": "があります。"
+              },
+              "choices": ["ベッド", "つくえ", "となり"],
+              "answer": "ベッド",
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Di dalam tas ada apa?"
+                "id": "Di kamar ada tempat tidur, meja, dan lain-lain."
               },
-              "tokens": ["かばん", "の", "中", "に", "何", "が", "あります", "か"],
-              "distractors": ["ちかく", "も"],
+              "tokens": ["へや", "に", "ベッド", "や", "テーブル", "が", "あります"],
+              "distractors": ["いす", "へ"],
               "items": [
-                "pattern:ichi",
+                "pattern:ya",
                 "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:kaban",
-                "vocab:naka",
+                "vocab:heya",
+                "vocab:beddo",
+                "vocab:teeburu",
                 "vocab:arimasu"
               ]
             },
@@ -1545,37 +1537,42 @@
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "へやにベッドがあります。",
-                "audioText": "へやにベッドがあります"
+                "jp": "かばんの中に何がありますか。",
+                "audioText": "かばんのなかになにがありますか"
               },
               "choices": [
-                "Di kamar ada tempat tidur.",
-                "Di kamar ada tempat tidur, meja, dan lain-lain.",
-                "Di dalam tas ada apa?"
+                "Di dalam tas ada apa?",
+                "Ada pena di dalam tas.",
+                "Di bawah meja ada apa?"
               ],
-              "answer": "Di kamar ada tempat tidur.",
-              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"],
+              "answer": "Di dalam tas ada apa?",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:arimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Di atas meja ada foto, bunga, dan lain-lain."
+                "id": "Ada di atas meja."
               },
               "choices": [
-                "テーブルの上にしゃしんや花などがあります。",
                 "テーブルの上にあります。",
-                "へやにベッドやテーブルがあります。"
+                "テーブルの上にしゃしんや花などがあります。",
+                "駅は学校の前にあります。"
               ],
-              "answer": "テーブルの上にしゃしんや花などがあります。",
+              "answer": "テーブルの上にあります。",
               "items": [
+                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "pattern:ya",
                 "vocab:teeburu",
                 "vocab:ue",
-                "vocab:shashin",
-                "vocab:hana",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -1591,7 +1588,7 @@
               "prompt": {
                 "id": "anak"
               },
-              "choices": ["子ども", "男の人", "いす", "左"],
+              "choices": ["子ども", "左", "れいぞうこ", "テーブル"],
               "answer": "子ども",
               "items": ["vocab:kodomo"]
             },
@@ -1602,7 +1599,7 @@
               "prompt": {
                 "id": "anak perempuan"
               },
-              "choices": ["女の子", "男の人", "しゃしん", "下"],
+              "choices": ["女の子", "下", "テーブル", "上"],
               "answer": "女の子",
               "items": ["vocab:onnanoko"]
             },
@@ -1613,7 +1610,7 @@
               "prompt": {
                 "id": "anak laki-laki"
               },
-              "choices": ["男の子", "男の人", "テーブル", "しゃしん"],
+              "choices": ["男の子", "しゃしん", "ねこ", "上"],
               "answer": "男の子",
               "items": ["vocab:otokonoko"]
             },
@@ -1627,8 +1624,8 @@
               },
               "choices": [
                 "こうえんに子どもがいません。",
-                "こうえんに子どもがいます。",
-                "こうえんに子どもがいました。"
+                "こうえんに子どもがいました。",
+                "びょういんに子どもがいません。"
               ],
               "answer": "こうえんに子どもがいません。",
               "items": [
@@ -1643,47 +1640,22 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Di taman ada anak-anak."
+                "id": "Di kamar ada anak perempuan."
               },
-              "tokens": ["こうえん", "に", "子ども", "が", "います"],
-              "distractors": ["ベッド", "よ"],
-              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:kodomo", "vocab:imasu"]
+              "tokens": ["へや", "に", "女の子", "が", "います"],
+              "distractors": ["こうえん", "から"],
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:onnanoko", "vocab:imasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Ada di halaman.",
-                "before": "にわに",
-                "after": "。"
+                "id": "Anak laki-laki itu ada di mana?",
+                "before": "",
+                "after": "はどこにいますか。"
               },
-              "choices": ["います", "ねます", "帰ります"],
-              "answer": "います",
-              "items": ["pattern:wa-ni-arimasu", "vocab:niwa", "vocab:imasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Di kamar ada anak perempuan."
-              },
-              "choices": [
-                "へやに女の子がいます。",
-                "へやにだれがいますか。",
-                "いすの下にねこがいます。"
-              ],
-              "answer": "へやに女の子がいます。",
-              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:onnanoko", "vocab:imasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "男の子はどこにいますか。",
-                "audioText": "おとこのこはどこにいますか"
-              },
-              "tokens": ["Anak", "laki-laki", "itu", "ada", "di", "mana"],
-              "distractors": ["kulkas", "taman", "kiri"],
+              "choices": ["男の子", "しゃしん", "こうえん"],
+              "answer": "男の子",
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:desu-ka",
@@ -1693,21 +1665,45 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Di taman ada anak-anak."
+              },
+              "choices": [
+                "こうえんに子どもがいます。",
+                "こうえんに子どもや男の人などがいます。",
+                "こうえんに男の人がいます。"
+              ],
+              "answer": "こうえんに子どもがいます。",
+              "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:kodomo", "vocab:imasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "にわにいます。",
+                "audioText": "にわにいます"
+              },
+              "tokens": ["Ada", "di", "halaman"],
+              "distractors": ["taman", "kulkas", "dalam"],
+              "items": ["pattern:wa-ni-arimasu", "vocab:niwa", "vocab:imasu"]
+            },
+            {
               "id": "q9",
               "type": "L02",
-              "audioText": "こうえんにこどもやおとこのひとなどがいます",
+              "audioText": "へやにだれがいますか",
               "choices": [
-                "こうえんに子どもや男の人などがいます。",
-                "こうえんに男の人がいます。",
-                "こうえんに子どもがいます。"
+                "へやにだれがいますか。",
+                "こうえんにだれがいますか。",
+                "へやに女の子がいます。"
               ],
-              "answer": "こうえんに子どもや男の人などがいます。",
+              "answer": "へやにだれがいますか。",
               "items": [
-                "pattern:ya",
                 "pattern:ni-ga-arimasu",
-                "vocab:kouen",
-                "vocab:kodomo",
-                "vocab:otokonohito",
+                "pattern:desu-ka",
+                "vocab:heya",
+                "vocab:dare",
                 "vocab:imasu"
               ]
             },
@@ -1715,15 +1711,15 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Siapa yang ada di kamar?"
+                "id": "Anak laki-laki itu ada di mana?"
               },
-              "tokens": ["へや", "に", "だれ", "が", "います", "か"],
-              "distractors": ["いす", "じゃありません"],
+              "tokens": ["男の子", "は", "どこ", "に", "います", "か"],
+              "distractors": ["ベッド", "まで"],
               "items": [
-                "pattern:ni-ga-arimasu",
+                "pattern:wa-ni-arimasu",
                 "pattern:desu-ka",
-                "vocab:heya",
-                "vocab:dare",
+                "vocab:otokonoko",
+                "vocab:doko",
                 "vocab:imasu"
               ]
             },
@@ -1731,17 +1727,18 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Siapa yang ada di kamar?",
-                "before": "へやにだれが",
-                "after": "か。"
+                "id": "Di taman ada anak-anak, pria, dan lain-lain.",
+                "before": "こうえんに",
+                "after": "や男の人などがいます。"
               },
-              "choices": ["います", "かります", "行きます"],
-              "answer": "います",
+              "choices": ["子ども", "いす", "にわ"],
+              "answer": "子ども",
               "items": [
+                "pattern:ya",
                 "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:heya",
-                "vocab:dare",
+                "vocab:kouen",
+                "vocab:kodomo",
+                "vocab:otokonohito",
                 "vocab:imasu"
               ],
               "bare": true
@@ -1750,20 +1747,20 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "男の子はどこにいますか。",
-                "audioText": "おとこのこはどこにいますか"
+                "jp": "へやにだれがいますか。",
+                "audioText": "へやにだれがいますか"
               },
               "choices": [
-                "Anak laki-laki itu ada di mana?",
-                "Mbak Rina ada di mana?",
-                "Supermarketnya ada di mana?"
+                "Siapa yang ada di kamar?",
+                "Siapa yang ada di taman?",
+                "Di kamar ada anak perempuan."
               ],
-              "answer": "Anak laki-laki itu ada di mana?",
+              "answer": "Siapa yang ada di kamar?",
               "items": [
-                "pattern:wa-ni-arimasu",
+                "pattern:ni-ga-arimasu",
                 "pattern:desu-ka",
-                "vocab:otokonoko",
-                "vocab:doko",
+                "vocab:heya",
+                "vocab:dare",
                 "vocab:imasu"
               ],
               "bare": true
@@ -1784,7 +1781,7 @@
               "prompt": {
                 "id": "dompet"
               },
-              "choices": ["さいふ", "上", "れいぞうこ", "ねこ"],
+              "choices": ["さいふ", "いぬ", "男の人", "にわ"],
               "answer": "さいふ",
               "items": ["vocab:saifu"]
             },
@@ -1795,7 +1792,7 @@
               "prompt": {
                 "id": "kunci"
               },
-              "choices": ["かぎ", "左", "女の子", "にわ"],
+              "choices": ["かぎ", "にわ", "下", "右"],
               "answer": "かぎ",
               "items": ["vocab:kagi"]
             },
@@ -1806,7 +1803,7 @@
               "prompt": {
                 "id": "HP, ponsel"
               },
-              "choices": ["ケータイ", "いぬ", "木", "れいぞうこ"],
+              "choices": ["ケータイ", "しゃしん", "右", "下"],
               "answer": "ケータイ",
               "items": ["vocab:keitai"]
             },
@@ -1838,10 +1835,43 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
+                "id": "HP saya tidak ada."
+              },
+              "tokens": ["ケータイ", "が", "ありません"],
+              "distractors": ["しゃしん", "は"],
+              "items": ["pattern:ga-arimasu", "pattern:masen", "vocab:keitai", "vocab:arimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Ada HP di atas meja.",
+                "before": "テーブルの上に",
+                "after": "があります。"
+              },
+              "choices": ["ケータイ", "前", "子ども"],
+              "answer": "ケータイ",
+              "items": [
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:teeburu",
+                "vocab:ue",
+                "vocab:keitai",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
                 "id": "Kunci saya ada di mana?"
               },
-              "tokens": ["わたし", "の", "かぎ", "は", "どこ", "に", "あります", "か"],
-              "distractors": ["つくえ", "じゃありません"],
+              "choices": [
+                "わたしのかぎはどこにありますか。",
+                "かぎはつくえの上にありますよ。",
+                "しゃしんはどこにありますか。"
+              ],
+              "answer": "わたしのかぎはどこにありますか。",
               "items": [
                 "pattern:no",
                 "pattern:wa-ni-arimasu",
@@ -1853,30 +1883,20 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
+              "id": "q8",
+              "type": "L06",
               "prompt": {
-                "id": "Dompetnya ada di dalam tas.",
-                "before": "",
-                "after": "はかばんの中にあります。"
+                "jp": "さいふはどこですか。",
+                "audioText": "さいふはどこですか"
               },
-              "choices": ["さいふ", "男の人", "いす"],
-              "answer": "さいふ",
-              "items": [
-                "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:saifu",
-                "vocab:kaban",
-                "vocab:naka",
-                "vocab:arimasu"
-              ]
+              "tokens": ["Dompetnya", "di", "mana"],
+              "distractors": ["foto", "kucing", "kursi"],
+              "items": ["pattern:doko", "vocab:saifu", "vocab:doko"]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Kuncinya ada di atas meja lho."
-              },
+              "id": "q9",
+              "type": "L02",
+              "audioText": "かぎはつくえのうえにありますよ",
               "choices": [
                 "かぎはつくえの上にありますよ。",
                 "ねこはベッドの上にいますよ。",
@@ -1894,43 +1914,13 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "テーブルの上にケータイがあります。",
-                "audioText": "テーブルのうえにケータイがあります"
-              },
-              "tokens": ["Ada", "HP", "di", "atas", "meja"],
-              "distractors": ["dalam", "kucing", "kanan"],
-              "items": [
-                "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:teeburu",
-                "vocab:ue",
-                "vocab:keitai",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "さいふはどこですか",
-              "choices": [
-                "さいふはどこですか。",
-                "しょくどうはどこですか。",
-                "このとけいはどこのですか。"
-              ],
-              "answer": "さいふはどこですか。",
-              "items": ["pattern:doko", "vocab:saifu", "vocab:doko"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Kuncinya ada di atas meja lho."
               },
               "tokens": ["かぎ", "は", "つくえ", "の", "上", "に", "あります", "よ"],
-              "distractors": ["うしろ", "か"],
+              "distractors": ["木", "や"],
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:ichi",
@@ -1945,25 +1935,44 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "HP saya tidak ada.",
+                "id": "Dompetnya ada di dalam tas.",
                 "before": "",
-                "after": "がありません。"
+                "after": "はかばんの中にあります。"
               },
-              "choices": ["ケータイ", "男の子", "テーブル"],
-              "answer": "ケータイ",
-              "items": ["pattern:ga-arimasu", "pattern:masen", "vocab:keitai", "vocab:arimasu"],
+              "choices": ["さいふ", "となり", "れいぞうこ"],
+              "answer": "さいふ",
+              "items": [
+                "pattern:wa-ni-arimasu",
+                "pattern:ichi",
+                "vocab:saifu",
+                "vocab:kaban",
+                "vocab:naka",
+                "vocab:arimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "さいふはどこですか。",
-                "audioText": "さいふはどこですか"
+                "jp": "わたしのかぎはどこにありますか。",
+                "audioText": "わたしのかぎはどこにありますか"
               },
-              "choices": ["Dompetnya di mana?", "Kantinnya di mana?", "Jam ini buatan mana?"],
-              "answer": "Dompetnya di mana?",
-              "items": ["pattern:doko", "vocab:saifu", "vocab:doko"],
+              "choices": [
+                "Kunci saya ada di mana?",
+                "Supermarketnya ada di mana?",
+                "Kuncinya ada di atas meja lho."
+              ],
+              "answer": "Kunci saya ada di mana?",
+              "items": [
+                "pattern:no",
+                "pattern:wa-ni-arimasu",
+                "pattern:desu-ka",
+                "vocab:watashi",
+                "vocab:kagi",
+                "vocab:doko",
+                "vocab:arimasu"
+              ],
               "bare": true
             }
           ]
@@ -2011,17 +2020,15 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "HP-nya ada di bawah tempat tidur."
+                "id": "Fotonya ada di mana?"
               },
-              "tokens": ["ケータイ", "は", "ベッド", "の", "下", "に", "ありました"],
-              "distractors": ["しゃしん", "な"],
+              "tokens": ["しゃしん", "は", "どこ", "に", "あります", "か"],
+              "distractors": ["上", "の"],
               "items": [
                 "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "pattern:mashita",
-                "vocab:keitai",
-                "vocab:beddo",
-                "vocab:shita",
+                "pattern:desu-ka",
+                "vocab:shashin",
+                "vocab:doko",
                 "vocab:arimasu"
               ]
             },
@@ -2086,19 +2093,20 @@
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "うちのちかくにスーパーがあります",
+              "audioText": "ケータイはベッドのしたにありました",
               "choices": [
-                "うちのちかくにスーパーがあります。",
-                "学校のちかくにこうえんがありますか。",
-                "テーブルの上にしゃしんや花などがあります。"
+                "ケータイはベッドの下にありました。",
+                "ねこはベッドの上にいますよ。",
+                "かぎはつくえの上にありますよ。"
               ],
-              "answer": "うちのちかくにスーパーがあります。",
+              "answer": "ケータイはベッドの下にありました。",
               "items": [
+                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:uchi",
-                "vocab:chikaku",
-                "vocab:suupaa",
+                "pattern:mashita",
+                "vocab:keitai",
+                "vocab:beddo",
+                "vocab:shita",
                 "vocab:arimasu"
               ]
             },
@@ -2126,15 +2134,16 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Fotonya ada di mana?"
+                "id": "Ada supermarket di dekat rumah."
               },
-              "tokens": ["しゃしん", "は", "どこ", "に", "あります", "か"],
-              "distractors": ["いす", "が"],
+              "tokens": ["うち", "の", "ちかく", "に", "スーパー", "が", "あります"],
+              "distractors": ["へや", "よ"],
               "items": [
-                "pattern:wa-ni-arimasu",
-                "pattern:desu-ka",
-                "vocab:shashin",
-                "vocab:doko",
+                "pattern:ichi",
+                "pattern:ni-ga-arimasu",
+                "vocab:uchi",
+                "vocab:chikaku",
+                "vocab:suupaa",
                 "vocab:arimasu"
               ]
             },
@@ -2142,21 +2151,22 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "うちのちかくにスーパーがあります。",
-                "audioText": "うちのちかくにスーパーがあります"
+                "jp": "かぎはつくえの上にありますよ。",
+                "audioText": "かぎはつくえのうえにありますよ"
               },
               "choices": [
-                "Ada supermarket di dekat rumah.",
-                "Apakah ada taman di dekat sekolah?",
-                "Di atas meja ada foto, bunga, dan lain-lain."
+                "Kuncinya ada di atas meja lho.",
+                "Kunci saya ada di mana?",
+                "Kucingnya ada di atas tempat tidur lho."
               ],
-              "answer": "Ada supermarket di dekat rumah.",
+              "answer": "Kuncinya ada di atas meja lho.",
               "items": [
+                "pattern:wa-ni-arimasu",
                 "pattern:ichi",
-                "pattern:ni-ga-arimasu",
-                "vocab:uchi",
-                "vocab:chikaku",
-                "vocab:suupaa",
+                "pattern:yo",
+                "vocab:kagi",
+                "vocab:tsukue",
+                "vocab:ue",
                 "vocab:arimasu"
               ]
             },
@@ -2227,8 +2237,8 @@
               },
               "choices": [
                 "さいふはかばんの中にありません。",
-                "さいふはかばんの中にあります。",
-                "さいふはかばんの中にありました。"
+                "さいふはかばんの中にありました。",
+                "さいふはかばんの中にありますか。"
               ],
               "answer": "さいふはかばんの中にありません。",
               "items": [
@@ -2335,7 +2345,7 @@
                 "before": "",
                 "after": "に子どもや男の人などがいます。"
               },
-              "choices": ["こうえん", "右", "下"],
+              "choices": ["こうえん", "駅", "学校"],
               "answer": "こうえん",
               "items": [
                 "pattern:ya",
@@ -2353,7 +2363,7 @@
                 "id": "Mbak Rina ada di mana?"
               },
               "tokens": ["リナ", "さん", "は", "どこ", "に", "います", "か"],
-              "distractors": ["ちかく", "も"],
+              "distractors": ["れいぞうこ", "じゃありません"],
               "items": [
                 "pattern:san",
                 "pattern:wa-ni-arimasu",
@@ -2366,36 +2376,15 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "トイレはエレベーターの右にあります。",
-                "audioText": "トイレはエレベーターのみぎにあります"
+                "jp": "こうえんに子どもや男の人などがいます。",
+                "audioText": "こうえんにこどもやおとこのひとなどがいます"
               },
               "choices": [
-                "Toilet ada di sebelah kanan lift.",
-                "Stasiun ada di depan sekolah.",
-                "Dompetnya ada di dalam tas."
+                "Di taman ada anak-anak, pria, dan lain-lain.",
+                "Di taman ada anak-anak.",
+                "Di taman ada seorang pria."
               ],
-              "answer": "Toilet ada di sebelah kanan lift.",
-              "items": [
-                "pattern:wa-ni-arimasu",
-                "pattern:ichi",
-                "vocab:toire",
-                "vocab:erebeetaa",
-                "vocab:migi",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Di taman ada anak-anak, pria, dan lain-lain."
-              },
-              "choices": [
-                "こうえんに子どもや男の人などがいます。",
-                "こうえんに男の人がいます。",
-                "こうえんに子どもがいます。"
-              ],
-              "answer": "こうえんに子どもや男の人などがいます。",
+              "answer": "Di taman ada anak-anak, pria, dan lain-lain.",
               "items": [
                 "pattern:ya",
                 "pattern:ni-ga-arimasu",
@@ -2403,6 +2392,27 @@
                 "vocab:kodomo",
                 "vocab:otokonohito",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Di kamar ada tempat tidur, meja, dan lain-lain."
+              },
+              "choices": [
+                "へやにベッドやテーブルがあります。",
+                "へやにベッドがあります。",
+                "テーブルの上にしゃしんや花などがあります。"
+              ],
+              "answer": "へやにベッドやテーブルがあります。",
+              "items": [
+                "pattern:ya",
+                "pattern:ni-ga-arimasu",
+                "vocab:heya",
+                "vocab:beddo",
+                "vocab:teeburu",
+                "vocab:arimasu"
               ],
               "bare": true
             },
@@ -2414,7 +2424,7 @@
                 "audioText": "きょうしつのなかにいます"
               },
               "tokens": ["Ada", "di", "dalam", "ruang", "kelas"],
-              "distractors": ["foto", "dompet", "kulkas"],
+              "distractors": ["taman", "pohon", "foto"],
               "items": [
                 "pattern:wa-ni-arimasu",
                 "pattern:ichi",
@@ -2648,7 +2658,7 @@
           "before": "",
           "after": "に木があります。"
         },
-        "choices": ["こうえん", "テーブル", "にわ"],
+        "choices": ["こうえん", "スーパー", "学校"],
         "answer": "こうえん",
         "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:ki", "vocab:arimasu"],
         "bare": true
@@ -2657,20 +2667,21 @@
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Siapa yang ada di taman?"
+          "id": "Ada buku di atas meja."
         },
         "choices": [
-          "こうえんにだれがいますか。",
-          "へやにだれがいますか。",
-          "こうえんに男の人がいます。"
+          "つくえの上にほんがあります。",
+          "テーブルの上にしゃしんや花などがあります。",
+          "テーブルの上にケータイがあります。"
         ],
-        "answer": "こうえんにだれがいますか。",
+        "answer": "つくえの上にほんがあります。",
         "items": [
+          "pattern:ichi",
           "pattern:ni-ga-arimasu",
-          "pattern:desu-ka",
-          "vocab:kouen",
-          "vocab:dare",
-          "vocab:imasu"
+          "vocab:tsukue",
+          "vocab:ue",
+          "vocab:nihon",
+          "vocab:arimasu"
         ],
         "bare": true
       },
@@ -2678,12 +2689,20 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "きょうしつにつくえがあります。",
-          "audioText": "きょうしつにつくえがあります"
+          "jp": "テーブルの上にしゃしんや花などがあります。",
+          "audioText": "テーブルのうえにしゃしんやはななどがあります"
         },
-        "tokens": ["Di", "ruang", "kelas", "ada", "meja"],
-        "distractors": ["belakang", "kiri", "kanan"],
-        "items": ["pattern:ni-ga-arimasu", "vocab:kyoushitsu", "vocab:tsukue", "vocab:arimasu"],
+        "tokens": ["Di", "atas", "meja", "ada", "foto", "bunga", "dan", "lain-lain"],
+        "distractors": ["taman", "anak", "belakang"],
+        "items": [
+          "pattern:ichi",
+          "pattern:ya",
+          "vocab:teeburu",
+          "vocab:ue",
+          "vocab:shashin",
+          "vocab:hana",
+          "vocab:arimasu"
+        ],
         "bare": true
       }
     ]

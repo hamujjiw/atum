@@ -491,7 +491,7 @@
               "examples": [
                 {
                   "jp": "あなたはがくせいですか。",
-                  "meaning": "Apakah Anda pelajar?",
+                  "meaning": "Apakah Anda adalah pelajar?",
                   "audioText": "あなたはがくせいですか"
                 },
                 {
@@ -532,8 +532,12 @@
                 "jp": "あなたはがくせいですか。",
                 "audioText": "あなたはがくせいですか"
               },
-              "choices": ["Apakah Anda pelajar?", "Apakah Anda guru?", "Apakah Mbak Rina pelajar?"],
-              "answer": "Apakah Anda pelajar?",
+              "choices": [
+                "Apakah Anda adalah pelajar?",
+                "Apakah Anda adalah guru?",
+                "Apakah Mbak Rina adalah pelajar?"
+              ],
+              "answer": "Apakah Anda adalah pelajar?",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:gakusei"]
             },
             {
@@ -544,7 +548,11 @@
                 "id": "Pak Tanaka adalah karyawan.",
                 "jp": "たなかさんはかいしゃいんです。"
               },
-              "choices": ["たなかさんはかいしゃいんですか。", "たなかさんはかいしゃいんです。"],
+              "choices": [
+                "たなかさんはかいしゃいんですか。",
+                "たなかさんはせんせいですか。",
+                "たなかさんはがくせいですか。"
+              ],
               "answer": "たなかさんはかいしゃいんですか。",
               "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
             },
@@ -552,53 +560,30 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Ya, dia karyawan."
+                "id": "Ya, saya pelajar."
               },
-              "tokens": ["はい", "かいしゃいん", "です"],
-              "distractors": ["ぎんこういん", "か"],
-              "items": ["vocab:hai", "vocab:kaishain"]
+              "tokens": ["はい", "がくせい", "です"],
+              "distractors": ["はじめまして", "か"],
+              "items": ["vocab:hai", "vocab:gakusei"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda guru?",
-                "before": "あなたは",
+                "id": "Apakah Pak Tanaka adalah karyawan?",
+                "before": "たなかさんは",
                 "after": "ですか。"
               },
-              "choices": ["せんせい", "ぎんこういん", "かいしゃいん"],
-              "answer": "せんせい",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:sensei"]
+              "choices": ["かいしゃいん", "いしゃ", "エンジニア"],
+              "answer": "かいしゃいん",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Ya, saya pelajar."
+                "id": "Apakah Mbak Rina adalah pelajar?"
               },
-              "choices": [
-                "はい、がくせいです。",
-                "はい、かいしゃいんです。",
-                "リナさんはがくせいです。"
-              ],
-              "answer": "はい、がくせいです。",
-              "items": ["vocab:hai", "vocab:gakusei"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "たなかさんはかいしゃいんですか。",
-                "audioText": "たなかさんはかいしゃいんですか"
-              },
-              "tokens": ["Apakah", "Pak", "Tanaka", "karyawan"],
-              "distractors": ["ya", "insinyur", "guru"],
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "リナさんはがくせいですか",
               "choices": [
                 "リナさんはがくせいですか。",
                 "リナさんはがくせいです。",
@@ -608,42 +593,65 @@
               "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:gakusei"]
             },
             {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "あなたはせんせいですか。",
+                "audioText": "あなたはせんせいですか"
+              },
+              "tokens": ["Apakah", "Anda", "adalah", "guru"],
+              "distractors": ["dokter", "ya", "pelajar"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:sensei"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "はい かいしゃいんです",
+              "choices": [
+                "はい、かいしゃいんです。",
+                "たなかさんはかいしゃいんです。",
+                "わたしはかいしゃいんです。"
+              ],
+              "answer": "はい、かいしゃいんです。",
+              "items": ["vocab:hai", "vocab:kaishain"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ya, saya pelajar."
+                "id": "Apakah Pak Tanaka adalah karyawan?"
               },
-              "tokens": ["はい", "がくせい", "です"],
-              "distractors": ["あなた", "か"],
-              "items": ["vocab:hai", "vocab:gakusei"]
+              "tokens": ["たなか", "さん", "は", "かいしゃいん", "です", "か"],
+              "distractors": ["ぎんこういん", "よろしくおねがいします"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Pak Tanaka karyawan?",
-                "before": "たなかさんは",
-                "after": "ですか。"
+                "id": "Ya, dia karyawan.",
+                "before": "",
+                "after": "、かいしゃいんです。"
               },
-              "choices": ["かいしゃいん", "エンジニア", "せんせい"],
-              "answer": "かいしゃいん",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"],
+              "choices": ["はい", "よろしくおねがいします", "はじめまして"],
+              "answer": "はい",
+              "items": ["vocab:hai", "vocab:kaishain"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "リナさんはがくせいですか。",
-                "audioText": "リナさんはがくせいですか"
+                "jp": "はい、がくせいです。",
+                "audioText": "はい がくせいです"
               },
               "choices": [
-                "Apakah Mbak Rina pelajar?",
-                "Mbak Rina adalah pelajar.",
-                "Apakah Mas John guru?"
+                "Ya, saya pelajar.",
+                "Apakah Anda adalah pelajar?",
+                "Apakah Mbak Rina adalah pelajar?"
               ],
-              "answer": "Apakah Mbak Rina pelajar?",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:gakusei"],
+              "answer": "Ya, saya pelajar.",
+              "items": ["vocab:hai", "vocab:gakusei"],
               "bare": true
             }
           ]
@@ -712,8 +720,8 @@
               },
               "choices": [
                 "わたしはがくせいじゃありません。",
-                "わたしはがくせいです。",
-                "わたしはがくせいじゃありませんか。"
+                "わたしはかいしゃいんじゃありません。",
+                "わたしはてんいんじゃありません。"
               ],
               "answer": "わたしはがくせいじゃありません。",
               "items": ["pattern:wa-desu", "pattern:ja-arimasen", "vocab:watashi", "vocab:gakusei"]
@@ -722,37 +730,37 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya bukan pegawai toko."
+                "id": "Bukan, saya karyawan."
               },
-              "tokens": ["わたし", "は", "てんいん", "じゃありません"],
-              "distractors": ["かいしゃいん", "か"],
-              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:tenin"]
+              "tokens": ["いいえ", "かいしゃいん", "です"],
+              "distractors": ["いしゃ", "じゃありません"],
+              "items": ["vocab:iie", "vocab:kaishain"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Bukan, saya karyawan.",
+                "id": "Bukan, dia dokter.",
                 "before": "",
-                "after": "、かいしゃいんです。"
+                "after": "、いしゃです。"
               },
               "choices": ["いいえ", "はい", "よろしくおねがいします"],
               "answer": "いいえ",
-              "items": ["vocab:iie", "vocab:kaishain"]
+              "items": ["vocab:iie", "vocab:isha"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Apakah Mas John guru?"
+                "id": "Saya bukan pegawai toko."
               },
               "choices": [
-                "ジョンさんはせんせいですか。",
-                "たなかさんはかいしゃいんですか。",
-                "あなたはせんせいですか。"
+                "わたしはてんいんじゃありません。",
+                "わたしはせんせいじゃありません。",
+                "わたしはリナです。"
               ],
-              "answer": "ジョンさんはせんせいですか。",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"]
+              "answer": "わたしはてんいんじゃありません。",
+              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:tenin"]
             },
             {
               "id": "q8",
@@ -762,54 +770,58 @@
                 "audioText": "キムさんはいしゃじゃありません"
               },
               "tokens": ["Mas", "Kim", "bukan", "dokter"],
-              "distractors": ["insinyur", "pelajar", "guru"],
+              "distractors": ["ya", "pelajar", "insinyur"],
               "items": ["pattern:san", "pattern:ja-arimasen", "vocab:isha"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "いいえ いしゃです",
+              "audioText": "いいえ がくせいじゃありません",
               "choices": [
-                "いいえ、いしゃです。",
-                "ジョンさんはいしゃです。",
-                "いいえ、かいしゃいんです。"
+                "いいえ、がくせいじゃありません。",
+                "リナさんはがくせいです。",
+                "あなたはがくせいですか。"
               ],
-              "answer": "いいえ、いしゃです。",
-              "items": ["vocab:iie", "vocab:isha"]
+              "answer": "いいえ、がくせいじゃありません。",
+              "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:gakusei"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya bukan guru."
+                "id": "Apakah Mas John adalah guru?"
               },
-              "tokens": ["わたし", "は", "せんせい", "じゃありません"],
-              "distractors": ["てんいん", "か"],
-              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:sensei"]
+              "tokens": ["ジョン", "さん", "は", "せんせい", "です", "か"],
+              "distractors": ["てんいん", "じゃありません"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Bukan, saya bukan pelajar.",
-                "before": "",
-                "after": "、がくせいじゃありません。"
+                "id": "Apakah Mas John adalah guru?",
+                "before": "ジョンさんは",
+                "after": "ですか。"
               },
-              "choices": ["いいえ", "よろしくおねがいします", "はい"],
-              "answer": "いいえ",
-              "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:gakusei"],
+              "choices": ["せんせい", "いしゃ", "がくせい"],
+              "answer": "せんせい",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "いいえ、いしゃです。",
-                "audioText": "いいえ いしゃです"
+                "jp": "いいえ、かいしゃいんです。",
+                "audioText": "いいえ かいしゃいんです"
               },
-              "choices": ["Bukan, dia dokter.", "Bukan, saya karyawan.", "Mas John adalah dokter."],
-              "answer": "Bukan, dia dokter.",
-              "items": ["vocab:iie", "vocab:isha"],
+              "choices": [
+                "Bukan, saya karyawan.",
+                "Apakah Pak Tanaka adalah karyawan?",
+                "Pak Tanaka adalah karyawan."
+              ],
+              "answer": "Bukan, saya karyawan.",
+              "items": ["vocab:iie", "vocab:kaishain"],
               "bare": true
             }
           ]
@@ -834,7 +846,7 @@
                 "jp": "だれ",
                 "audioText": "だれ"
               },
-              "choices": ["siapa", "insinyur", "saya"],
+              "choices": ["siapa", "salam kenal", "Anda"],
               "answer": "siapa",
               "items": ["vocab:dare"]
             },
@@ -845,7 +857,7 @@
                 "jp": "そうです",
                 "audioText": "そうです"
               },
-              "choices": ["betul, iya", "salam kenal", "bukan, tidak"],
+              "choices": ["betul, iya", "ya", "bukan, tidak"],
               "answer": "betul, iya",
               "items": ["vocab:soudesu"]
             },
@@ -859,8 +871,8 @@
               },
               "choices": [
                 "キムさんはエンジニアじゃありません。",
-                "キムさんはエンジニアです。",
-                "キムさんはエンジニアじゃありませんか。"
+                "キムさんはてんいんじゃありません。",
+                "キムさんはいしゃじゃありません。"
               ],
               "answer": "キムさんはエンジニアじゃありません。",
               "items": ["pattern:san", "pattern:wa-desu", "pattern:ja-arimasen", "vocab:enjinia"]
@@ -869,34 +881,34 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Orang itu adalah pegawai toko."
+                "id": "Orang itu siapa?"
               },
-              "tokens": ["あのひと", "は", "てんいん", "です"],
-              "distractors": ["エンジニア", "か"],
-              "items": ["pattern:wa-desu", "vocab:anohito", "vocab:tenin"]
+              "tokens": ["あのひと", "は", "だれ", "です", "か"],
+              "distractors": ["せんせい", "じゃありません"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Orang itu siapa?",
+                "id": "Orang itu adalah Pak Tanaka.",
                 "before": "",
-                "after": "はだれですか。"
+                "after": "はたなかさんです。"
               },
-              "choices": ["あのひと", "わたし", "あなた"],
+              "choices": ["あのひと", "あなた", "わたし"],
               "answer": "あのひと",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Apakah orang itu insinyur?"
+                "id": "Apakah orang itu adalah insinyur?"
               },
               "choices": [
                 "あのひとはエンジニアですか。",
                 "あのひとはだれですか。",
-                "あなたはせんせいですか。"
+                "あのひとはやまださんです。"
               ],
               "answer": "あのひとはエンジニアですか。",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:enjinia"]
@@ -909,14 +921,14 @@
                 "audioText": "あのひとはやまださんです"
               },
               "tokens": ["Orang", "itu", "adalah", "Bu", "Yamada"],
-              "distractors": ["siapa", "ya", "guru"],
+              "distractors": ["siapa", "insinyur", "dokter"],
               "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
             },
             {
               "id": "q9",
               "type": "L02",
               "audioText": "はい そうです",
-              "choices": ["はい、そうです。", "はい、かいしゃいんです。", "はい、がくせいです。"],
+              "choices": ["はい、そうです。", "はい、がくせいです。", "はい、かいしゃいんです。"],
               "answer": "はい、そうです。",
               "items": ["vocab:hai", "vocab:soudesu"]
             },
@@ -924,39 +936,35 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Orang itu adalah Bu Yamada."
+                "id": "Apakah orang itu adalah insinyur?"
               },
-              "tokens": ["あのひと", "は", "やまだ", "さん", "です"],
-              "distractors": ["そうです", "か"],
-              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
+              "tokens": ["あのひと", "は", "エンジニア", "です", "か"],
+              "distractors": ["よろしくおねがいします", "じゃありません"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:enjinia"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Orang itu adalah Pak Tanaka.",
+                "id": "Orang itu adalah pegawai toko.",
                 "before": "",
-                "after": "はたなかさんです。"
+                "after": "はてんいんです。"
               },
-              "choices": ["あのひと", "わたし", "あなた"],
+              "choices": ["あのひと", "あなた", "わたし"],
               "answer": "あのひと",
-              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"],
+              "items": ["pattern:wa-desu", "vocab:anohito", "vocab:tenin"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "あのひとはたなかさんです。",
-                "audioText": "あのひとはたなかさんです"
+                "jp": "はい、そうです。",
+                "audioText": "はい そうです"
               },
-              "choices": [
-                "Orang itu adalah Pak Tanaka.",
-                "Pak Tanaka adalah karyawan.",
-                "Orang itu adalah Bu Yamada."
-              ],
-              "answer": "Orang itu adalah Pak Tanaka.",
-              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"],
+              "choices": ["Ya, betul.", "Ya, dia karyawan.", "Ya, saya pelajar."],
+              "answer": "Ya, betul.",
+              "items": ["vocab:hai", "vocab:soudesu"],
               "bare": true
             }
           ]
@@ -994,7 +1002,7 @@
               "prompt": {
                 "id": "Jepang"
               },
-              "choices": ["にほん", "がくせい", "てんいん", "かいしゃいん"],
+              "choices": ["にほん", "せんせい", "エンジニア", "ぎんこういん"],
               "answer": "にほん",
               "items": ["vocab:nihon"]
             },
@@ -1005,7 +1013,7 @@
               "prompt": {
                 "id": "Indonesia"
               },
-              "choices": ["インドネシア", "せんせい", "エンジニア", "にほん"],
+              "choices": ["インドネシア", "かいしゃいん", "せんせい", "てんいん"],
               "answer": "インドネシア",
               "items": ["vocab:indoneshia"]
             },
@@ -1016,7 +1024,7 @@
               "prompt": {
                 "id": "Korea Selatan"
               },
-              "choices": ["かんこく", "にほん", "かいしゃいん", "ぎんこういん"],
+              "choices": ["かんこく", "がくせい", "せんせい", "てんいん"],
               "answer": "かんこく",
               "items": ["vocab:kankoku"]
             },
@@ -1029,8 +1037,8 @@
               },
               "choices": [
                 "Saya adalah orang Indonesia.",
-                "Apakah Mbak Rina orang Indonesia?",
-                "Mas Kim adalah orang Korea."
+                "Apakah Mbak Rina adalah orang Indonesia?",
+                "Saya adalah pegawai bank."
               ],
               "answer": "Saya adalah orang Indonesia.",
               "items": ["pattern:wa-desu", "pattern:jin", "vocab:watashi", "vocab:indoneshia"]
@@ -1039,10 +1047,22 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Apakah Mbak Rina orang Indonesia?"
+                "id": "Mas Kim adalah orang Korea."
               },
-              "tokens": ["リナ", "さん", "は", "インドネシア", "じん", "です", "か"],
-              "distractors": ["かいしゃいん", "じゃありません"],
+              "tokens": ["キム", "さん", "は", "かんこく", "じん", "です"],
+              "distractors": ["にほん", "じゃありません"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah Mbak Rina adalah orang Indonesia?",
+                "before": "リナさんは",
+                "after": "じんですか。"
+              },
+              "choices": ["インドネシア", "かんこく", "にほん"],
+              "answer": "インドネシア",
               "items": [
                 "pattern:san",
                 "pattern:wa-desu",
@@ -1052,18 +1072,6 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Mas Kim adalah orang Korea.",
-                "before": "キムさんは",
-                "after": "じんです。"
-              },
-              "choices": ["かんこく", "インドネシア", "かいしゃいん"],
-              "answer": "かんこく",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
-            },
-            {
               "id": "q7",
               "type": "L04",
               "prompt": {
@@ -1071,8 +1079,8 @@
               },
               "choices": [
                 "たなかさんはにほんじんです。",
-                "たなかさんはかんこくじんじゃありません。",
-                "あのひとはたなかさんです。"
+                "あのひとはたなかさんです。",
+                "たなかさんはかいしゃいんですか。"
               ],
               "answer": "たなかさんはにほんじんです。",
               "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"]
@@ -1085,42 +1093,42 @@
                 "audioText": "たなかさんはかんこくじんじゃありません"
               },
               "tokens": ["Pak", "Tanaka", "bukan", "orang", "Korea"],
-              "distractors": ["ya", "insinyur", "guru"],
+              "distractors": ["insinyur", "guru", "ya"],
               "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "たなかさんはかんこくじんじゃありません",
+              "audioText": "たなかさんはにほんじんです",
               "choices": [
-                "たなかさんはかんこくじんじゃありません。",
-                "キムさんはかんこくじんです。",
-                "たなかさんはにほんじんです。"
+                "たなかさんはにほんじんです。",
+                "たなかさんはかいしゃいんです。",
+                "たなかさんはかいしゃいんですか。"
               ],
-              "answer": "たなかさんはかんこくじんじゃありません。",
-              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
+              "answer": "たなかさんはにほんじんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Mas Kim adalah orang Korea."
+                "id": "Saya adalah orang Indonesia."
               },
-              "tokens": ["キム", "さん", "は", "かんこく", "じん", "です"],
+              "tokens": ["わたし", "は", "インドネシア", "じん", "です"],
               "distractors": ["そうです", "か"],
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
+              "items": ["pattern:wa-desu", "pattern:jin", "vocab:watashi", "vocab:indoneshia"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Pak Tanaka adalah orang Jepang.",
-                "before": "たなかさんは",
+                "id": "Mas Kim adalah orang Korea.",
+                "before": "キムさんは",
                 "after": "じんです。"
               },
-              "choices": ["にほん", "せんせい", "いしゃ"],
-              "answer": "にほん",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"],
+              "choices": ["かんこく", "インドネシア", "にほん"],
+              "answer": "かんこく",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"],
               "bare": true
             },
             {
@@ -1131,11 +1139,11 @@
                 "audioText": "リナさんはインドネシアじんですか"
               },
               "choices": [
-                "Apakah Mbak Rina orang Indonesia?",
-                "Apakah Mbak Rina pelajar?",
-                "Apakah Pak Tanaka karyawan?"
+                "Apakah Mbak Rina adalah orang Indonesia?",
+                "Apakah Mbak Rina adalah pelajar?",
+                "Apakah Mas John adalah guru?"
               ],
-              "answer": "Apakah Mbak Rina orang Indonesia?",
+              "answer": "Apakah Mbak Rina adalah orang Indonesia?",
               "items": [
                 "pattern:san",
                 "pattern:wa-desu",
@@ -1175,7 +1183,7 @@
               "prompt": {
                 "id": "Amerika"
               },
-              "choices": ["アメリカ", "ぎんこういん", "てんいん", "かいしゃいん"],
+              "choices": ["アメリカ", "インドネシア", "ぎんこういん", "かんこく"],
               "answer": "アメリカ",
               "items": ["vocab:amerika"]
             },
@@ -1186,7 +1194,7 @@
               "prompt": {
                 "id": "universitas"
               },
-              "choices": ["だいがく", "エンジニア", "てんいん", "いしゃ"],
+              "choices": ["だいがく", "てんいん", "ぎんこういん", "アメリカ"],
               "answer": "だいがく",
               "items": ["vocab:daigaku"]
             },
@@ -1197,7 +1205,7 @@
               "prompt": {
                 "id": "rumah sakit"
               },
-              "choices": ["びょういん", "インドネシア", "にほん", "てんいん"],
+              "choices": ["びょういん", "いしゃ", "てんいん", "アメリカ"],
               "answer": "びょういん",
               "items": ["vocab:byouin"]
             },
@@ -1232,8 +1240,8 @@
               },
               "choices": [
                 "ジョンさんはアメリカじんじゃありません。",
-                "ジョンさんはアメリカじんです。",
-                "ジョンさんはアメリカじんじゃありませんか。"
+                "ジョンさんはかんこくじんじゃありません。",
+                "ジョンさんはにほんじんじゃありません。"
               ],
               "answer": "ジョンさんはアメリカじんじゃありません。",
               "items": [
@@ -1248,10 +1256,28 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Bu Yamada adalah guru di Universitas Sakura."
+                "id": "Apakah Mbak Rina adalah orang Indonesia?"
               },
-              "tokens": ["やまだ", "さん", "は", "さくら", "だいがく", "の", "せんせい", "です"],
-              "distractors": ["だれ", "じゃありません"],
+              "tokens": ["リナ", "さん", "は", "インドネシア", "じん", "です", "か"],
+              "distractors": ["いしゃ", "じゃありません"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:indoneshia"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Bu Yamada adalah guru di Universitas Sakura.",
+                "before": "やまださんはさくら",
+                "after": "のせんせいです。"
+              },
+              "choices": ["だいがく", "アメリカ", "かいしゃいん"],
+              "answer": "だいがく",
               "items": [
                 "pattern:san",
                 "pattern:wa-desu",
@@ -1261,41 +1287,11 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Mas John adalah dokter di Rumah Sakit Midori.",
-                "before": "ジョンさんはみどり",
-                "after": "のいしゃです。"
-              },
-              "choices": ["びょういん", "かいしゃいん", "てんいん"],
-              "answer": "びょういん",
-              "items": [
-                "pattern:san",
-                "pattern:wa-desu",
-                "pattern:no",
-                "vocab:byouin",
-                "vocab:isha"
-              ]
-            },
-            {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Mas John adalah orang Amerika."
+                "id": "Saya adalah pelajar di Universitas Sakura."
               },
-              "choices": [
-                "ジョンさんはアメリカじんです。",
-                "ジョンさんはいしゃです。",
-                "たなかさんはにほんじんです。"
-              ],
-              "answer": "ジョンさんはアメリカじんです。",
-              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "わたしはさくらだいがくのがくせいです",
               "choices": [
                 "わたしはさくらだいがくのがくせいです。",
                 "リナさんはさくらだいがくのがくせいです。",
@@ -1311,55 +1307,61 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Mbak Rina adalah pelajar di Universitas Sakura."
-              },
-              "tokens": ["リナ", "さん", "は", "さくら", "だいがく", "の", "がくせい", "です"],
-              "distractors": ["よろしくおねがいします", "じゃありません"],
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ジョンさんはみどりびょういんのいしゃです",
+              "choices": [
+                "ジョンさんはみどりびょういんのいしゃです。",
+                "ジョンさんはいしゃです。",
+                "ジョンさんはせんせいですか。"
+              ],
+              "answer": "ジョンさんはみどりびょういんのいしゃです。",
               "items": [
                 "pattern:san",
                 "pattern:wa-desu",
                 "pattern:no",
-                "vocab:daigaku",
-                "vocab:gakusei"
+                "vocab:byouin",
+                "vocab:isha"
               ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Mas John adalah orang Amerika."
+              },
+              "tokens": ["ジョン", "さん", "は", "アメリカ", "じん", "です"],
+              "distractors": ["あのひと", "か"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "リナさんはインドネシアじんですか。",
-                "audioText": "リナさんはインドネシアじんですか"
+                "jp": "ジョンさんはアメリカじんです。",
+                "audioText": "ジョンさんはアメリカじんです"
               },
-              "tokens": ["Apakah", "Mbak", "Rina", "orang", "Indonesia"],
-              "distractors": ["pelajar", "ya", "insinyur"],
-              "items": [
-                "pattern:san",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "pattern:jin",
-                "vocab:indoneshia"
-              ],
+              "tokens": ["Mas", "John", "adalah", "orang", "Amerika"],
+              "distractors": ["dokter", "ya", "guru"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya adalah pelajar di Universitas Sakura.",
-                "before": "わたしはさくら",
-                "after": "のがくせいです。"
+                "id": "Apakah Mbak Rina adalah orang Indonesia?",
+                "before": "リナさんは",
+                "after": "じんですか。"
               },
-              "choices": ["だいがく", "てんいん", "せんせい"],
-              "answer": "だいがく",
+              "choices": ["インドネシア", "アメリカ", "にほん"],
+              "answer": "インドネシア",
               "items": [
+                "pattern:san",
                 "pattern:wa-desu",
-                "pattern:no",
-                "vocab:watashi",
-                "vocab:daigaku",
-                "vocab:gakusei"
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:indoneshia"
               ],
               "bare": true
             }
@@ -1393,7 +1395,7 @@
               "prompt": {
                 "id": "perusahaan"
               },
-              "choices": ["かいしゃ", "エンジニア", "ぎんこういん", "にほん"],
+              "choices": ["かいしゃ", "てんいん", "かいしゃいん", "いしゃ"],
               "answer": "かいしゃ",
               "items": ["vocab:kaisha"]
             },
@@ -1422,8 +1424,8 @@
               },
               "choices": [
                 "やまださんもにほんじんですか。",
-                "やまださんもにほんじんです。",
-                "やまださんもにほんじんじゃありませんか。"
+                "やまださんもにほんじんじゃありません。",
+                "やまださんもアメリカじんですか。"
               ],
               "answer": "やまださんもにほんじんですか。",
               "items": [
@@ -1441,7 +1443,7 @@
                 "id": "Saya adalah pelajar di Universitas Sakura."
               },
               "tokens": ["わたし", "は", "さくら", "だいがく", "の", "がくせい", "です"],
-              "distractors": ["ぎんこういん", "じゃありません"],
+              "distractors": ["あのひと", "か"],
               "items": [
                 "pattern:wa-desu",
                 "pattern:no",
@@ -1454,26 +1456,12 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Bu Yamada juga orang Jepang.",
-                "before": "やまださんも",
-                "after": "じんです。"
+                "id": "Mas Kim adalah insinyur di Perusahaan Midori.",
+                "before": "キムさんはみどり",
+                "after": "のエンジニアです。"
               },
-              "choices": ["にほん", "がくせい", "かいしゃ"],
-              "answer": "にほん",
-              "items": ["pattern:san", "pattern:mo", "pattern:jin", "vocab:nihon"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Mas Kim adalah insinyur di Perusahaan Midori."
-              },
-              "choices": [
-                "キムさんはみどりかいしゃのエンジニアです。",
-                "ジョンさんはみどりびょういんのいしゃです。",
-                "キムさんはエンジニアです。"
-              ],
-              "answer": "キムさんはみどりかいしゃのエンジニアです。",
+              "choices": ["かいしゃ", "インドネシア", "にほん"],
+              "answer": "かいしゃ",
               "items": [
                 "pattern:san",
                 "pattern:wa-desu",
@@ -1483,14 +1471,17 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "jp": "あのひともインドネシアじんですか。",
-                "audioText": "あのひともインドネシアじんですか"
+                "id": "Apakah orang itu juga orang Indonesia?"
               },
-              "tokens": ["Apakah", "orang", "itu", "juga", "orang", "Indonesia"],
-              "distractors": ["guru", "insinyur", "pelajar"],
+              "choices": [
+                "あのひともインドネシアじんですか。",
+                "リナさんはインドネシアじんですか。",
+                "わたしはインドネシアじんです。"
+              ],
+              "answer": "あのひともインドネシアじんですか。",
               "items": [
                 "pattern:mo",
                 "pattern:desu-ka",
@@ -1500,13 +1491,24 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "やまださんもにほんじんです。",
+                "audioText": "やまださんもにほんじんです"
+              },
+              "tokens": ["Bu", "Yamada", "juga", "orang", "Jepang"],
+              "distractors": ["dokter", "siapa", "ya"],
+              "items": ["pattern:san", "pattern:mo", "pattern:jin", "vocab:nihon"]
+            },
+            {
               "id": "q8",
               "type": "L02",
               "audioText": "キムさんはかんこくじんです",
               "choices": [
                 "キムさんはかんこくじんです。",
-                "たなかさんはにほんじんです。",
-                "キムさんはみどりかいしゃのエンジニアです。"
+                "ジョンさんはアメリカじんです。",
+                "たなかさんはかんこくじんじゃありません。"
               ],
               "answer": "キムさんはかんこくじんです。",
               "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
@@ -1519,7 +1521,7 @@
                 "before": "たなかさんも",
                 "after": "です。"
               },
-              "choices": ["かいしゃいん", "かんこく", "かいしゃ"],
+              "choices": ["かいしゃいん", "ぎんこういん", "せんせい"],
               "answer": "かいしゃいん",
               "items": ["pattern:san", "pattern:mo", "vocab:kaishain"]
             },
@@ -1527,16 +1529,16 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Mas Kim adalah insinyur di Perusahaan Midori."
+                "id": "Apakah orang itu juga orang Indonesia?"
               },
-              "tokens": ["キム", "さん", "は", "みどり", "かいしゃ", "の", "エンジニア", "です"],
-              "distractors": ["よろしくおねがいします", "も"],
+              "tokens": ["あのひと", "も", "インドネシア", "じん", "です", "か"],
+              "distractors": ["かいしゃ", "の"],
               "items": [
-                "pattern:san",
-                "pattern:wa-desu",
-                "pattern:no",
-                "vocab:kaisha",
-                "vocab:enjinia"
+                "pattern:mo",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:anohito",
+                "vocab:indoneshia"
               ]
             },
             {
@@ -1548,8 +1550,8 @@
               },
               "choices": [
                 "Mas Kim adalah orang Korea.",
-                "Mas Kim adalah insinyur.",
-                "Apakah Mbak Rina orang Indonesia?"
+                "Mas Kim adalah insinyur di Perusahaan Midori.",
+                "Mas John adalah orang Amerika."
               ],
               "answer": "Mas Kim adalah orang Korea.",
               "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"],
@@ -1559,20 +1561,20 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya adalah pelajar di Universitas Sakura."
+                "id": "Mas Kim adalah insinyur di Perusahaan Midori."
               },
               "choices": [
-                "わたしはさくらだいがくのがくせいです。",
-                "リナさんはさくらだいがくのがくせいです。",
-                "やまださんはさくらだいがくのせんせいです。"
+                "キムさんはみどりかいしゃのエンジニアです。",
+                "キムさんはエンジニアです。",
+                "ジョンさんはみどりびょういんのいしゃです。"
               ],
-              "answer": "わたしはさくらだいがくのがくせいです。",
+              "answer": "キムさんはみどりかいしゃのエンジニアです。",
               "items": [
+                "pattern:san",
                 "pattern:wa-desu",
                 "pattern:no",
-                "vocab:watashi",
-                "vocab:daigaku",
-                "vocab:gakusei"
+                "vocab:kaisha",
+                "vocab:enjinia"
               ],
               "bare": true
             }
@@ -1592,7 +1594,7 @@
               "prompt": {
                 "id": "nama"
               },
-              "choices": ["なまえ", "いしゃ", "かいしゃいん", "てんいん"],
+              "choices": ["なまえ", "エンジニア", "アメリカ", "てんいん"],
               "answer": "なまえ",
               "items": ["vocab:namae"]
             },
@@ -1642,48 +1644,48 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Nama saya Tanaka."
+                "id": "Nama saya Rina."
               },
-              "tokens": ["わたし", "の", "なまえ", "は", "たなか", "です"],
-              "distractors": ["ぎんこういん", "じゃありません"],
+              "tokens": ["わたし", "の", "なまえ", "は", "リナ", "です"],
+              "distractors": ["よろしくおねがいします", "も"],
               "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Mohon bantuannya.",
+                "id": "Ini Mas Kim.",
                 "before": "",
-                "after": "。"
+                "after": "はキムさんです。"
               },
-              "choices": ["よろしくおねがいします", "はじめまして", "はい"],
-              "answer": "よろしくおねがいします",
-              "items": ["vocab:yoroshiku"]
+              "choices": ["こちら", "あのひと", "わたし"],
+              "answer": "こちら",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Nama saya Rina."
+                "id": "Ini Pak Tanaka."
               },
               "choices": [
-                "わたしのなまえはリナです。",
-                "わたしのなまえはたなかです。",
-                "わたしはリナです。"
+                "こちらはたなかさんです。",
+                "あのひとはたなかさんです。",
+                "たなかさんはにほんじんです。"
               ],
-              "answer": "わたしのなまえはリナです。",
-              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
+              "answer": "こちらはたなかさんです。",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "こちらはキムさんです。",
-                "audioText": "こちらはキムさんです"
+                "jp": "よろしくおねがいします。",
+                "audioText": "よろしくおねがいします"
               },
-              "tokens": ["Ini", "Mas", "Kim"],
-              "distractors": ["insinyur", "dokter", "perusahaan"],
-              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
+              "tokens": ["Mohon", "bantuannya"],
+              "distractors": ["pelajar", "nama", "siapa"],
+              "items": ["vocab:yoroshiku"]
             },
             {
               "id": "q9",
@@ -1691,7 +1693,7 @@
               "audioText": "はじめましてリナです",
               "choices": [
                 "はじめまして。リナです。",
-                "リナさんはさくらだいがくのがくせいです。",
+                "リナさんはがくせいです。",
                 "はじめまして。たなかです。"
               ],
               "answer": "はじめまして。リナです。",
@@ -1704,20 +1706,20 @@
                 "id": "Ini Pak Tanaka."
               },
               "tokens": ["こちら", "は", "たなか", "さん", "です"],
-              "distractors": ["せんせい", "じゃありません"],
+              "distractors": ["エンジニア", "か"],
               "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Ini Pak Tanaka.",
-                "before": "",
-                "after": "はたなかさんです。"
+                "id": "Nama saya Tanaka.",
+                "before": "わたしの",
+                "after": "はたなかです。"
               },
-              "choices": ["こちら", "あのひと", "あなた"],
-              "answer": "こちら",
-              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"],
+              "choices": ["なまえ", "いしゃ", "がくせい"],
+              "answer": "なまえ",
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"],
               "bare": true
             },
             {
@@ -1729,8 +1731,8 @@
               },
               "choices": [
                 "Salam kenal. Saya Rina.",
-                "Apakah Mbak Rina orang Indonesia?",
-                "Mbak Rina adalah pelajar."
+                "Apakah Mbak Rina adalah orang Indonesia?",
+                "Salam kenal. Saya Tanaka."
               ],
               "answer": "Salam kenal. Saya Rina.",
               "items": ["vocab:hajimemashite"],
@@ -1747,7 +1749,7 @@
               "prompt": {
                 "id": "teman"
               },
-              "choices": ["ともだち", "だいがく", "なまえ", "びょういん"],
+              "choices": ["ともだち", "なまえ", "だいがく", "にほん"],
               "answer": "ともだち",
               "items": ["vocab:tomodachi"]
             },
@@ -1771,36 +1773,71 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Bukan, teman saya karyawan."
+                "id": "Mas John juga teman."
               },
-              "tokens": ["いいえ", "ともだち", "は", "かいしゃいん", "です"],
-              "distractors": ["いしゃ", "も"],
-              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+              "tokens": ["ジョン", "さん", "も", "ともだち", "です"],
+              "distractors": ["よろしくおねがいします", "の"],
+              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Teman saya adalah orang Indonesia.",
-                "before": "",
-                "after": "はインドネシアじんです。"
+                "id": "Bukan, teman saya karyawan.",
+                "before": "いいえ、",
+                "after": "はかいしゃいんです。"
               },
-              "choices": ["ともだち", "エンジニア", "がくせい"],
+              "choices": ["ともだち", "がくせい", "アメリカ"],
               "answer": "ともだち",
-              "items": ["pattern:wa-desu", "pattern:jin", "vocab:tomodachi", "vocab:indoneshia"]
+              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Mas Kim adalah teman saya."
+                "id": "Apakah teman Anda juga pelajar?"
               },
               "choices": [
-                "キムさんはわたしのともだちです。",
-                "キムさんはみどりかいしゃのエンジニアです。",
-                "わたしのなまえはたなかです。"
+                "ともだちもがくせいですか。",
+                "ジョンさんもともだちです。",
+                "あなたはがくせいですか。"
               ],
-              "answer": "キムさんはわたしのともだちです。",
+              "answer": "ともだちもがくせいですか。",
+              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "こちらはやまだせんせいです。",
+                "audioText": "こちらはやまだせんせいです"
+              },
+              "tokens": ["Ini", "Bu", "Guru", "Yamada"],
+              "distractors": ["universitas", "nama", "pelajar"],
+              "items": ["pattern:wa-desu", "vocab:kochira", "vocab:sensei"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ともだちはインドネシアじんです",
+              "choices": [
+                "ともだちはインドネシアじんです。",
+                "あなたはインドネシアじんですか。",
+                "わたしはインドネシアじんです。"
+              ],
+              "answer": "ともだちはインドネシアじんです。",
+              "items": ["pattern:wa-desu", "pattern:jin", "vocab:tomodachi", "vocab:indoneshia"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Mas Kim adalah teman saya.",
+                "before": "キムさんはわたしの",
+                "after": "です。"
+              },
+              "choices": ["ともだち", "エンジニア", "かんこく"],
+              "answer": "ともだち",
               "items": [
                 "pattern:san",
                 "pattern:no",
@@ -1810,90 +1847,61 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "ともだちもがくせいですか。",
-                "audioText": "ともだちもがくせいですか"
-              },
-              "tokens": ["Apakah", "teman", "Anda", "juga", "pelajar"],
-              "distractors": ["siapa", "universitas", "insinyur"],
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "こちらはやまだせんせいです",
-              "choices": [
-                "こちらはやまだせんせいです。",
-                "やまださんはさくらだいがくのせんせいです。",
-                "やまださんはせんせいです。"
-              ],
-              "answer": "こちらはやまだせんせいです。",
-              "items": ["pattern:wa-desu", "vocab:kochira", "vocab:sensei"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Mas John juga teman.",
-                "before": "ジョンさんも",
-                "after": "です。"
-              },
-              "choices": ["ともだち", "エンジニア", "てんいん"],
-              "answer": "ともだち",
-              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"]
-            },
-            {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Mas John juga teman."
+                "id": "Mas Kim adalah teman saya."
               },
-              "tokens": ["ジョン", "さん", "も", "ともだち", "です"],
-              "distractors": ["インドネシア", "は"],
-              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"]
+              "tokens": ["キム", "さん", "は", "わたし", "の", "ともだち", "です"],
+              "distractors": ["かいしゃ", "か"],
+              "items": [
+                "pattern:san",
+                "pattern:no",
+                "pattern:wa-desu",
+                "vocab:watashi",
+                "vocab:tomodachi"
+              ]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "いいえ、ともだちはかいしゃいんです。",
-                "audioText": "いいえ ともだちはかいしゃいんです"
+                "jp": "ともだちもがくせいですか。",
+                "audioText": "ともだちもがくせいですか"
               },
               "choices": [
-                "Bukan, teman saya karyawan.",
-                "Bukan, saya karyawan.",
-                "Pak Tanaka adalah karyawan."
+                "Apakah teman Anda juga pelajar?",
+                "Apakah Mbak Rina adalah pelajar?",
+                "Apakah Anda adalah pelajar?"
               ],
-              "answer": "Bukan, teman saya karyawan.",
-              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+              "answer": "Apakah teman Anda juga pelajar?",
+              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Apakah teman Anda juga pelajar?"
+                "id": "Bukan, teman saya karyawan."
               },
               "choices": [
-                "ともだちもがくせいですか。",
-                "あのひともインドネシアじんですか。",
-                "ジョンさんもともだちです。"
+                "いいえ、ともだちはかいしゃいんです。",
+                "ともだちはインドネシアじんです。",
+                "たなかさんはかいしゃいんです。"
               ],
-              "answer": "ともだちもがくせいですか。",
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"],
+              "answer": "いいえ、ともだちはかいしゃいんです。",
+              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ともだちはインドネシアじんです。",
-                "audioText": "ともだちはインドネシアじんです"
+                "jp": "ジョンさんもともだちです。",
+                "audioText": "ジョンさんもともだちです"
               },
-              "tokens": ["Teman", "saya", "adalah", "orang", "Indonesia"],
-              "distractors": ["universitas", "ya", "dokter"],
-              "items": ["pattern:wa-desu", "pattern:jin", "vocab:tomodachi", "vocab:indoneshia"],
+              "tokens": ["Mas", "John", "juga", "teman"],
+              "distractors": ["guru", "perusahaan", "pelajar"],
+              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"],
               "bare": true
             }
           ]
@@ -1938,8 +1946,8 @@
               },
               "choices": [
                 "ともだちはインドネシアじんじゃありません。",
-                "ともだちはインドネシアじんです。",
-                "ともだちはインドネシアじんじゃありませんか。"
+                "ともだちはかんこくじんじゃありません。",
+                "ともだちはアメリカじんじゃありません。"
               ],
               "answer": "ともだちはインドネシアじんじゃありません。",
               "items": [
@@ -1954,65 +1962,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Pak Tanaka bukan orang Korea."
+                "id": "Mas Kim adalah teman saya."
               },
-              "tokens": ["たなか", "さん", "は", "かんこく", "じん", "じゃありません"],
-              "distractors": ["せんせい", "の"],
-              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Mbak Rina adalah pelajar di Universitas Sakura.",
-                "before": "リナさんはさくらだいがくの",
-                "after": "です。"
-              },
-              "choices": ["がくせい", "エンジニア", "アメリカ"],
-              "answer": "がくせい",
-              "items": [
-                "pattern:san",
-                "pattern:wa-desu",
-                "pattern:no",
-                "vocab:daigaku",
-                "vocab:gakusei"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Ya, saya orang Indonesia."
-              },
-              "choices": [
-                "はい、インドネシアじんです。",
-                "わたしはインドネシアじんです。",
-                "ともだちはインドネシアじんです。"
-              ],
-              "answer": "はい、インドネシアじんです。",
-              "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "わたしのなまえはリナです。",
-                "audioText": "わたしのなまえはリナです"
-              },
-              "tokens": ["Nama", "saya", "Rina"],
-              "distractors": ["dokter", "teman", "siapa"],
-              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "キムさんはわたしのともだちです",
-              "choices": [
-                "キムさんはわたしのともだちです。",
-                "キムさんはみどりかいしゃのエンジニアです。",
-                "わたしはさくらだいがくのがくせいです。"
-              ],
-              "answer": "キムさんはわたしのともだちです。",
+              "tokens": ["キム", "さん", "は", "わたし", "の", "ともだち", "です"],
+              "distractors": ["あのひと", "じゃありません"],
               "items": [
                 "pattern:san",
                 "pattern:no",
@@ -2022,15 +1975,86 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Pak Tanaka bukan orang Korea.",
+                "before": "たなかさんは",
+                "after": "じんじゃありません。"
+              },
+              "choices": ["かんこく", "にほん", "アメリカ"],
+              "answer": "かんこく",
+              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Nama saya Rina."
+              },
+              "choices": [
+                "わたしのなまえはリナです。",
+                "わたしのなまえはたなかです。",
+                "わたしはリナです。"
+              ],
+              "answer": "わたしのなまえはリナです。",
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんはさくらだいがくのがくせいです。",
+                "audioText": "リナさんはさくらだいがくのがくせいです"
+              },
+              "tokens": ["Mbak", "Rina", "adalah", "pelajar", "di", "Universitas", "Sakura"],
+              "distractors": ["nama", "ya", "dokter"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "あのひとはだれですか",
+              "choices": [
+                "あのひとはだれですか。",
+                "あのひとはエンジニアですか。",
+                "あのひとはたなかさんです。"
+              ],
+              "answer": "あのひとはだれですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda orang Indonesia?",
-                "before": "",
-                "after": "はインドネシアじんですか。"
+                "id": "Saya adalah pelajar di Universitas Sakura.",
+                "before": "わたしはさくら",
+                "after": "のがくせいです。"
               },
-              "choices": ["あなた", "こちら", "あのひと"],
-              "answer": "あなた",
+              "choices": ["だいがく", "にほん", "いしゃ"],
+              "answer": "だいがく",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah Anda adalah orang Indonesia?"
+              },
+              "tokens": ["あなた", "は", "インドネシア", "じん", "です", "か"],
+              "distractors": ["はじめまして", "じゃありません"],
               "items": [
                 "pattern:wa-desu",
                 "pattern:desu-ka",
@@ -2040,50 +2064,34 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Orang itu siapa?"
-              },
-              "tokens": ["あのひと", "は", "だれ", "です", "か"],
-              "distractors": ["わたし", "も"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "わたしはさくらだいがくのがくせいです。",
-                "audioText": "わたしはさくらだいがくのがくせいです"
+                "jp": "はい、インドネシアじんです。",
+                "audioText": "はい インドネシアじんです"
               },
               "choices": [
-                "Saya adalah pelajar di Universitas Sakura.",
-                "Mbak Rina adalah pelajar di Universitas Sakura.",
-                "Bu Yamada adalah guru di Universitas Sakura."
+                "Ya, saya orang Indonesia.",
+                "Apakah Anda adalah orang Indonesia?",
+                "Teman saya adalah orang Indonesia."
               ],
-              "answer": "Saya adalah pelajar di Universitas Sakura.",
-              "items": [
-                "pattern:wa-desu",
-                "pattern:no",
-                "vocab:watashi",
-                "vocab:daigaku",
-                "vocab:gakusei"
-              ],
+              "answer": "Ya, saya orang Indonesia.",
+              "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Nama saya Rina."
+                "id": "Ya, saya orang Indonesia."
               },
               "choices": [
-                "わたしのなまえはリナです。",
-                "わたしのなまえはたなかです。",
-                "わたしはさくらだいがくのがくせいです。"
+                "はい、インドネシアじんです。",
+                "わたしはインドネシアじんです。",
+                "リナさんはインドネシアじんですか。"
               ],
-              "answer": "わたしのなまえはリナです。",
-              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"],
+              "answer": "はい、インドネシアじんです。",
+              "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"],
               "bare": true
             }
           ]
@@ -2151,7 +2159,7 @@
           "before": "たなかさんも",
           "after": "です。"
         },
-        "choices": ["かいしゃいん", "エンジニア", "せんせい"],
+        "choices": ["かいしゃいん", "いしゃ", "ぎんこういん"],
         "answer": "かいしゃいん",
         "items": ["pattern:san", "pattern:mo", "vocab:kaishain"]
       },
@@ -2159,156 +2167,152 @@
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Salam kenal. Saya Tanaka."
+          "id": "Mas Kim bukan dokter."
         },
-        "tokens": ["はじめまして", "たなか", "です"],
-        "distractors": ["わたし", "か"],
-        "items": ["vocab:hajimemashite"]
+        "tokens": ["キム", "さん", "は", "いしゃ", "じゃありません"],
+        "distractors": ["かんこく", "も"],
+        "items": ["pattern:san", "pattern:ja-arimasen", "vocab:isha"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Pak Tanaka adalah orang Jepang."
+          "id": "Mas John adalah orang Amerika."
         },
         "choices": [
-          "たなかさんはにほんじんです。",
-          "たなかさんはかいしゃいんです。",
-          "たなかさんはぎんこういんです。"
+          "ジョンさんはアメリカじんです。",
+          "キムさんはかんこくじんです。",
+          "リナさんはインドネシアじんですか。"
         ],
-        "answer": "たなかさんはにほんじんです。",
-        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"]
+        "answer": "ジョンさんはアメリカじんです。",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "あのひとはてんいんです",
+        "audioText": "キムさんはみどりかいしゃのエンジニアです",
         "choices": [
-          "あのひとはてんいんです。",
-          "あのひとはエンジニアですか。",
-          "あのひとはたなかさんです。"
+          "キムさんはみどりかいしゃのエンジニアです。",
+          "ジョンさんはみどりびょういんのいしゃです。",
+          "キムさんはエンジニアです。"
         ],
-        "answer": "あのひとはてんいんです。",
-        "items": ["pattern:wa-desu", "vocab:anohito", "vocab:tenin"]
+        "answer": "キムさんはみどりかいしゃのエンジニアです。",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:no", "vocab:kaisha", "vocab:enjinia"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "ともだちもがくせいですか。",
-          "audioText": "ともだちもがくせいですか"
+          "jp": "あのひとはやまださんです。",
+          "audioText": "あのひとはやまださんです"
         },
-        "tokens": ["Apakah", "teman", "Anda", "juga", "pelajar"],
-        "distractors": ["guru", "dokter", "insinyur"],
-        "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
+        "tokens": ["Orang", "itu", "adalah", "Bu", "Yamada"],
+        "distractors": ["siapa", "universitas", "ya"],
+        "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "たなかさんはかいしゃいんです。",
-          "audioText": "たなかさんはかいしゃいんです"
+          "jp": "ジョンさんはいしゃです。",
+          "audioText": "ジョンさんはいしゃです"
         },
         "choices": [
-          "Pak Tanaka adalah karyawan.",
-          "Apakah Pak Tanaka karyawan?",
-          "Orang itu adalah Pak Tanaka."
+          "Mas John adalah dokter.",
+          "Mas John adalah dokter di Rumah Sakit Midori.",
+          "Apakah Mas John adalah guru?"
         ],
-        "answer": "Pak Tanaka adalah karyawan.",
-        "items": ["pattern:san", "pattern:wa-desu", "vocab:kaishain"]
+        "answer": "Mas John adalah dokter.",
+        "items": ["pattern:san", "pattern:wa-desu", "vocab:isha"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Bukan, teman saya karyawan."
+          "id": "Ya, saya pelajar."
         },
-        "tokens": ["いいえ", "ともだち", "は", "かいしゃいん", "です"],
-        "distractors": ["わたし", "の"],
-        "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+        "tokens": ["はい", "がくせい", "です"],
+        "distractors": ["あのひと", "の"],
+        "items": ["vocab:hai", "vocab:gakusei"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Mas John adalah orang Amerika.",
-          "before": "ジョンさんは",
-          "after": "じんです。"
+          "id": "Ini Mas Kim.",
+          "before": "",
+          "after": "はキムさんです。"
         },
-        "choices": ["アメリカ", "せんせい", "かいしゃいん"],
-        "answer": "アメリカ",
-        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
+        "choices": ["こちら", "わたし", "あなた"],
+        "answer": "こちら",
+        "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "わたしはリナです",
+        "audioText": "リナさんはインドネシアじんですか",
         "choices": [
-          "わたしはリナです。",
-          "わたしのなまえはリナです。",
-          "わたしのなまえはたなかです。"
+          "リナさんはインドネシアじんですか。",
+          "リナさんはがくせいですか。",
+          "あなたはインドネシアじんですか。"
         ],
-        "answer": "わたしはリナです。",
-        "items": ["pattern:wa-desu", "vocab:watashi"]
+        "answer": "リナさんはインドネシアじんですか。",
+        "items": [
+          "pattern:san",
+          "pattern:wa-desu",
+          "pattern:desu-ka",
+          "pattern:jin",
+          "vocab:indoneshia"
+        ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya bukan pegawai toko."
+          "id": "Ya, betul."
         },
-        "choices": [
-          "わたしはてんいんじゃありません。",
-          "わたしはせんせいじゃありません。",
-          "たなかさんはかんこくじんじゃありません。"
-        ],
-        "answer": "わたしはてんいんじゃありません。",
-        "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:tenin"]
+        "choices": ["はい、そうです。", "はい、がくせいです。", "はい、インドネシアじんです。"],
+        "answer": "はい、そうです。",
+        "items": ["vocab:hai", "vocab:soudesu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Apakah Anda orang Indonesia?",
-          "before": "あなたは",
-          "after": "じんですか。"
+          "id": "Apakah Mas John adalah guru?",
+          "before": "ジョンさんは",
+          "after": "ですか。"
         },
-        "choices": ["インドネシア", "かいしゃいん", "アメリカ"],
-        "answer": "インドネシア",
-        "items": [
-          "pattern:wa-desu",
-          "pattern:desu-ka",
-          "pattern:jin",
-          "vocab:anata",
-          "vocab:indoneshia"
-        ],
+        "choices": ["せんせい", "いしゃ", "がくせい"],
+        "answer": "せんせい",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Apakah Pak Tanaka karyawan?"
+          "id": "Nama saya Rina."
         },
         "choices": [
-          "たなかさんはかいしゃいんですか。",
-          "たなかさんはかいしゃいんです。",
-          "たなかさんはにほんじんです。"
+          "わたしのなまえはリナです。",
+          "わたしのなまえはたなかです。",
+          "リナさんはさくらだいがくのがくせいです。"
         ],
-        "answer": "たなかさんはかいしゃいんですか。",
-        "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"],
+        "answer": "わたしのなまえはリナです。",
+        "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "キムさんはエンジニアです。",
-          "audioText": "キムさんはエンジニアです"
+          "jp": "キムさんはかんこくじんです。",
+          "audioText": "キムさんはかんこくじんです"
         },
-        "tokens": ["Mas", "Kim", "adalah", "insinyur"],
-        "distractors": ["siapa", "teman", "pelajar"],
-        "items": ["pattern:san", "pattern:wa-desu", "vocab:enjinia"],
+        "tokens": ["Mas", "Kim", "adalah", "orang", "Korea"],
+        "distractors": ["teman", "universitas", "insinyur"],
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"],
         "bare": true
       }
     ]
