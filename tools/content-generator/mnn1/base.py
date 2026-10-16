@@ -1,0 +1,25 @@
+# Kata fungsi yang dipakai di semua unit. Hanya yang benar-benar muncul di kalimat yang ditulis ke glossary.json.
+from core import gloss
+
+gloss('は', 'は', '(penanda topik)', '(topic marker)', romaji='wa')
+gloss('が', 'が', '(penanda subjek)', '(subject marker)')
+gloss('を', 'を', '(penanda objek)', '(object marker)', romaji='o')
+gloss('に', 'に', 'di, ke, pada', 'at, to, on')
+gloss('へ', 'へ', 'ke (arah)', 'to (direction)', romaji='e')
+gloss('で', 'で', 'di, dengan', 'at, by, with')
+gloss('と', 'と', 'dan, dengan', 'and, with')
+gloss('も', 'も', 'juga', 'also, too')
+gloss('の', 'の', 'milik, dari', "'s, of")
+gloss('か', 'か', '(tanda tanya)', '(question marker)')
+gloss('ね', 'ね', '..., ya', '..., right?')
+gloss('よ', 'よ', '..., lho', '..., you know')
+gloss('や', 'や', 'dan (antara lain)', 'and (among others)')
+gloss('から', 'から', 'dari, karena', 'from, because')
+gloss('まで', 'まで', 'sampai', 'until, up to')
+gloss('です', 'です', 'adalah (sopan)', 'is (polite)')
+gloss('じゃありません', 'じゃありません', 'bukan (sopan)', 'is not (polite)', romaji='ja arimasen')
+gloss('でした', 'でした', 'adalah (lampau, sopan)', 'was (polite)')
+gloss('じゃありませんでした', 'じゃありませんでした', 'bukan (lampau, sopan)', 'was not (polite)',
+      romaji='ja arimasen deshita')
+gloss('ください', 'ください', 'tolong, saya minta', 'please (give me)')
+gloss('さん', 'さん', 'Pak, Bu, Mbak, Mas', 'Mr., Ms.')

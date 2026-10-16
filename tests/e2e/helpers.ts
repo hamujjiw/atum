@@ -130,7 +130,8 @@ export async function playUntil(
     )
     if (await bank.count()) {
       await bank.first().click()
-      await button(page, labels.check).click()
+      // Tes penempatan tidak punya tombol Periksa: jawaban dikirim lewat Lanjut di putaran berikutnya.
+      if (await visible(page, labels.check)) await button(page, labels.check).click()
       continue
     }
     await page.waitForTimeout(150)

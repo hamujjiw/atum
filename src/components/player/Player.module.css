@@ -3,8 +3,12 @@
   flex-direction: column;
   min-height: 100dvh;
   background: var(--color-background);
-  /* Soal yang masuk bergeser dari kanan; clip (bukan hidden) supaya bar atas tetap sticky. */
-  overflow-x: clip;
+  /*
+   * Soal yang masuk bergeser dari kanan, dan lembar umpan masuk dari bawah. Dipotong (clip, bukan hidden, supaya
+   * bar atas tetap sticky) agar halaman tidak sempat melebar atau memanjang: di desktop scrollbar yang muncul
+   * sesaat menggeser seluruh kolom tengah dan terasa bergetar.
+   */
+  overflow: clip;
 }
 
 .top {
@@ -15,7 +19,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 10px;
-  height: 64px;
+  height: 56px;
   padding: 0 12px 0 8px;
   background: var(--color-background);
 }
@@ -106,8 +110,8 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 18px;
-  padding: 4px 18px 20px;
+  gap: 16px;
+  padding: 4px 18px 16px;
   isolation: isolate;
 }
 
@@ -160,21 +164,24 @@
   flex-shrink: 0;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
   border-top: 2px solid var(--color-border);
   background: var(--color-background);
 }
 
+/*
+ * Lembar umpan balik menimpa bagian bawah layar seperti di Duolingo, tidak ikut memanjangkan halaman,
+ * jadi menjawab soal tidak pernah membuat halaman perlu digulir.
+ */
 .feedback {
-  position: sticky;
+  position: fixed;
+  inset-inline: 0;
   bottom: 0;
-  z-index: 2;
+  z-index: var(--z-header);
   display: flex;
-  flex-shrink: 0;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 44px;
-  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  gap: 14px;
+  padding: 18px 20px calc(16px + env(safe-area-inset-bottom));
   border-radius: 28px 28px 0 0;
   box-shadow: var(--shadow-sheet);
   animation: sheet-up var(--duration-slow) var(--ease-spring);
@@ -186,6 +193,11 @@
 
 .bad {
   background: var(--color-error-soft);
+}
+
+/* Catatan tanpa benar atau salah: biru netral. */
+.note {
+  background: var(--color-primary-faint);
 }
 
 .fbPeek {
@@ -256,6 +268,10 @@
   background: var(--color-error-strong);
 }
 
+.note .fbIcon {
+  background: var(--color-primary);
+}
+
 .fbText {
   display: flex;
   flex: 1;
@@ -277,6 +293,11 @@
 .bad .fbTitle,
 .bad .fbDetail {
   color: var(--color-error-text);
+}
+
+.note .fbTitle,
+.note .fbDetail {
+  color: var(--color-primary-ink);
 }
 
 .fbDetail {
@@ -586,6 +607,16 @@
   font-size: var(--text-small);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+@media (max-height: 720px) {
+  .top {
+    height: 50px;
+  }
+
+  .body {
+    gap: 10px;
+  }
 }
 
 /* Desktop: soal di kolom tengah, bar bawah selebar layar dengan tombol di kanan. */

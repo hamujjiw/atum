@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -29,12 +30,17 @@ const ONBOARDED = {
   completedAt: Date.now(),
 }
 
-function seedProfile(server: Awaited<ReturnType<typeof fakeSupabase>>, id: string, name: string) {
+function seedProfile(
+  server: Awaited<ReturnType<typeof fakeSupabase>>,
+  id: string,
+  name: string,
+  version = CURRICULUM_VERSION,
+) {
   server.seed('profiles', {
     id,
     display_name: name,
     provider: 'email',
-    content_version: 1,
+    content_version: version,
     mascot: 'miko',
     costume: 'katak',
     onboarding: ONBOARDED,
@@ -89,6 +95,24 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
     )
     .toBe(4)
   expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
+})
+
+test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION - 1)
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  const pulled = await localState(page)
+  expect(pulled.user).toMatchObject({
+    displayName: 'Rina',
+    costume: null,
+    contentVersion: CURRICULUM_VERSION,
+  })
+  await expect
+    .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
+    .toBe(CURRICULUM_VERSION)
+  expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
 })
 
 test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ page }) => {

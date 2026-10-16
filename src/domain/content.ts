@@ -66,7 +66,8 @@ export interface MatchQuestion extends QuestionBase {
 
 export interface ChoiceQuestionL09 extends QuestionBase {
   type: 'L09'
-  prompt: { before: string; after: string }
+  /** `id`: arti kalimat utuh, tampil di atas supaya kata yang dikosongkan bisa ditentukan. */
+  prompt: { before: string; after: string; id?: string }
   choices: string[]
   answer: string
 }
@@ -89,8 +90,25 @@ export interface TypeQuestion extends QuestionBase {
   script?: 'hira' | 'kata'
 }
 
+/**
+ * Kartu kata di tab Kata: muka depan emoji dan kata berfurigana, muka belakang arti dan romaji. `face` menentukan
+ * yang tampil di depan: keduanya (kata baru), kata saja (pilih arti), atau emoji saja (pilih kata Jepang).
+ */
+export interface ChoiceQuestionL10 extends QuestionBase {
+  type: 'L10'
+  face: 'both' | 'word' | 'emoji'
+  fresh?: boolean
+  choices: string[]
+  answer: string
+}
+
 export type ChoiceQuestion =
-  ChoiceQuestionL01 | ChoiceQuestionL02 | ChoiceQuestionL03 | ChoiceQuestionL04 | ChoiceQuestionL09
+  | ChoiceQuestionL01
+  | ChoiceQuestionL02
+  | ChoiceQuestionL03
+  | ChoiceQuestionL04
+  | ChoiceQuestionL09
+  | ChoiceQuestionL10
 
 export interface TraceQuestion extends QuestionBase {
   type: 'L08'
@@ -158,6 +176,8 @@ export interface UnitMeta {
   goal: string
   romajiMode: RomajiMode
   items: string[]
+  /** Kata benda bergambar untuk tab Kata, urut sesuai waktu dikenalkan. */
+  words?: string[]
   lessons: LessonMeta[]
   test: { id: string; title: string; playable: boolean }
 }
@@ -215,7 +235,8 @@ export function isChoiceQuestion(question: Question): question is ChoiceQuestion
     question.type === 'L02' ||
     question.type === 'L03' ||
     question.type === 'L04' ||
-    question.type === 'L09'
+    question.type === 'L09' ||
+    question.type === 'L10'
   )
 }
 

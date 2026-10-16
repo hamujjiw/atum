@@ -49,7 +49,7 @@ function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
   const status = where(slot)
   return (
     <div
-      className={cx(styles.tile, styles.locked)}
+      className={cx(styles.tile, styles.locked, pieces === 0 && styles.empty)}
       role="img"
       aria-label={t.wardrobe.lockedLabel(status)}
     >

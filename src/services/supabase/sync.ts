@@ -111,7 +111,10 @@ export function createSync(supabase: SupabaseClient) {
             lastAccuracy: progress.data.last_accuracy ?? undefined,
           }
         : emptyProgress(),
-      srs: { items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}) },
+      srs: {
+        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}),
+        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}),
+      },
     }
   }
 
@@ -141,7 +144,9 @@ export function createSync(supabase: SupabaseClient) {
         guest_lesson_used: progress.guestLessonUsed,
         last_accuracy: progress.lastAccuracy ?? null,
       }),
-      supabase.from('srs').upsert({ user_id: uid, items: json(srs.items) }),
+      supabase
+        .from('srs')
+        .upsert({ user_id: uid, items: json(srs.items), words: json(srs.words ?? {}) }),
     ])
     const failed = results.find((result) => result.error)
     if (failed?.error) throw failed.error
@@ -203,22 +208,24 @@ export function createSync(supabase: SupabaseClient) {
     }
     const auth = { status: 'linked', provider: info.provider, uid } as const
     if (remote && !isBlank(remote)) {
-      apply(
-        migrate({
-          ...initialState(),
-          demo: local.demo,
-          ...remote,
-          auth,
-          user: {
-            ...remote.user,
-            provider: remote.user.provider ?? info.provider,
-            email: info.email,
-            displayName: remote.user.displayName ?? info.name,
-          },
-        }),
-      )
+      const next = migrate({
+        ...initialState(),
+        demo: local.demo,
+        ...remote,
+        auth,
+        user: {
+          ...remote.user,
+          provider: remote.user.provider ?? info.provider,
+          email: info.email,
+          displayName: remote.user.displayName ?? info.name,
+        },
+      })
+      apply(next)
       connectedUid = uid
-      writeMeta({ uid, dirty: false })
+      // Progres akun dari kurikulum lama baru saja di-reset: kirim balik supaya akun ikut berganti versi.
+      const reset = next.user?.contentVersion !== remote.user.contentVersion
+      writeMeta({ uid, dirty: reset })
+      if (reset) await flush()
       return
     }
     const user = local.user ?? newUser(Date.now())

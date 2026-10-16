@@ -1,6 +1,7 @@
 import type { CatMood, CatStage } from '@/domain/catGrowth'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
+import type { WearableOutfit } from '@/domain/outfit'
 import { useCostume, useMascot } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -14,6 +15,8 @@ interface CatProps {
   mascot?: MascotId
   /** Kostum tertentu, atau null tanpa kostum. Tanpa ini, kucing pengguna memakai kostum pilihannya. */
   costume?: CostumeId | null
+  /** Pakaian obrolan sesuai tempat dan peran; menggantikan kostum selama dipakai. */
+  outfit?: WearableOutfit
   face?: boolean
   size?: number | string
   animated?: boolean
@@ -30,6 +33,7 @@ export function Cat({
   mood = 'idle',
   mascot,
   costume,
+  outfit,
   face = false,
   size = 120,
   animated = true,
@@ -52,6 +56,7 @@ export function Cat({
         talking={talking}
         headband={headband}
         costume={costume !== undefined ? costume : mascot ? null : worn}
+        outfit={outfit}
       />
     </span>
   )

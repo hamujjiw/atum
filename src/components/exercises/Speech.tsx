@@ -9,7 +9,15 @@ import styles from './Exercises.module.css'
 export function SpeakerCat({ stage }: { stage: CatStage }) {
   const mood = use(SpeakerMood)
   const speaking = useSpeaking()
-  return <Cat stage={stage} mood={mood} talking={speaking && mood === 'idle'} size={84} label="" />
+  return (
+    <Cat
+      stage={stage}
+      mood={mood}
+      talking={speaking && mood === 'idle'}
+      size="var(--speaker-cat)"
+      label=""
+    />
+  )
 }
 
 export function Speech({ stage, children }: { stage: CatStage; children: ReactNode }) {

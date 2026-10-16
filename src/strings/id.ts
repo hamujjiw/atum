@@ -17,6 +17,13 @@ export interface BubbleLine {
   id: string
 }
 
+export interface IntroSlide {
+  title: string
+  body: string
+  /** Sorotan kecil di atas judul. */
+  badge?: string
+}
+
 export const t = {
   app: {
     name: 'atum',
@@ -48,6 +55,7 @@ export const t = {
     learn: 'Belajar',
     review: 'Ulangan',
     kana: 'Huruf',
+    words: 'Kata',
     profile: 'Profil',
   },
 
@@ -104,13 +112,14 @@ export const t = {
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Satu unit, satu jejak kaki kucing. Ikuti terus, selangkah demi selangkah.',
+        body: 'Satu unit, satu jejak kaki kucing. Urutan babnya mengikuti Minna no Nihongo 1, dengan kalimat dan latihan khas atum.',
+        badge: 'Mengikuti Minna no Nihongo 1',
       },
       {
         title: 'Temanmu ikut tumbuh',
         body: 'Setiap kamu belajar, kucingmu ikut besar. Jangan lupa dielus juga.',
       },
-    ],
+    ] as IntroSlide[],
     adoptTitle: 'Pilih teman belajarmu',
     adoptBody: 'Dia bakal nemenin kamu dari huruf pertama sampai unit terakhir.',
     adoptGroup: 'Kucing yang bisa diadopsi',
@@ -291,6 +300,9 @@ export const t = {
     L07Kata: 'Ketik dalam katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',
+    L10: 'Apa artinya?',
+    L10New: 'Kenalan dulu, apa artinya?',
+    L10Emoji: 'Bahasa Jepangnya yang mana?',
     L08: 'Tulis huruf ini',
     L08Free: 'Tulis dari ingatan',
     traceGuided: 'Mulai dari titik biru, ikuti garis putus-putus sesuai urutan goresan.',
@@ -374,7 +386,7 @@ export const t = {
     goal: (done: number, target: number) =>
       `${Math.min(done, target)} dari ${target} pelajaran hari ini`,
     goalReached: 'Target hari ini tercapai!',
-    streakUp: (days: number) => `Streak kamu jadi ${days} hari`,
+    streakUp: (days: number) => `Streak ${days} hari`,
     sessionProgress: (done: number, total: number) => `Sesi ${done} dari ${total} selesai`,
     catReady: 'Kucingmu siap tumbuh! Ketuk Lanjut.',
     levelUp: (level: number) => `Kucingmu naik ke Lv ${level}!`,
@@ -385,6 +397,54 @@ export const t = {
     skipFailedBody: (score: number) =>
       `Skormu ${score}%, minimal 80% untuk melompat. Tenang, pelajari unitnya dari awal juga seru kok.`,
     skipLabel: (code: string) => `Tes lompat unit ${code}`,
+  },
+
+  skipStage: {
+    button: (stage: number) => `Lompat ke Tahap ${stage}`,
+    title: (stage: number) => `Lompat ke Tahap ${stage}?`,
+    body: (from: number, to: number) =>
+      from === to
+        ? `Kerjakan tes berisi materi Tahap ${from}.`
+        : `Kerjakan tes berisi materi Tahap ${from} sampai ${to}.`,
+    rule: 'Lulus 80%: semua unit yang kamu lewati langsung selesai, kostumnya ikut terbuka, dan kata-katanya masuk ulanganmu.',
+    start: 'Mulai tes',
+    later: 'Nanti saja',
+    label: (stage: number) => `Tes lompat ke Tahap ${stage}`,
+    passedLabel: 'Lolos tes lompat',
+    passedTitle: (stage: number) => `Selamat datang di Tahap ${stage}!`,
+    failedBody: (score: number) =>
+      `Skormu ${score}%, minimal 80% untuk melompat. Belajar dari tahap sekarang dulu, nanti coba lagi.`,
+  },
+
+  chat: {
+    offerChip: 'Ngobrol',
+    offerTitle: (name: string) => `Mau coba ngobrol dengan ${name}?`,
+    offerBody: (unit: string) =>
+      `Pakai kalimat dari Unit ${unit}. Cuma sebentar, sekitar lima giliran.`,
+    start: 'Mulai ngobrol',
+    later: 'Nanti saja',
+    title: (name: string) => `Ngobrol dengan ${name}`,
+    close: 'Keluar dari obrolan',
+    musicOn: 'Nyalakan musik',
+    musicOff: 'Matikan musik',
+    turn: (index: number, total: number) => `Giliran ${index} dari ${total}`,
+    situation: 'Situasi',
+    pick: 'Pilih balasanmu',
+    typeLabel: 'Ketik balasanmu',
+    typePlaceholder: 'ketik di sini',
+    typeHint: 'Ketik dengan huruf Latin, nanti jadi hiragana sendiri.',
+    send: 'Kirim',
+    exact: 'Pas!',
+    almost: 'Hampir benar!',
+    model: 'Begini cara bilangnya',
+    yours: 'Ketikanmu:',
+    example: 'Contohnya:',
+    doneTitle: 'Obrolan selesai!',
+    doneBody: (name: string) => `${name} senang ngobrol denganmu. Sampai nanti!`,
+    exitTitle: 'Keluar dari obrolan?',
+    exitBody: 'Obrolan ini tidak tersimpan kalau kamu keluar sekarang.',
+    exitStay: 'Lanjut ngobrol',
+    exitLeave: 'Keluar',
   },
 
   unitPassed: {
@@ -626,33 +686,31 @@ export const t = {
       `${name}, ${stage.toLowerCase()} · ${age}`,
     stats: {
       streak: 'Hari streak',
-      streakBest: (days: number) => `rekor ${days}`,
       xp: 'Total XP',
-      lessons: 'Pelajaran',
-      mastered: 'Dikuasai',
       words: 'Kata dipelajari',
-      accuracy: 'Akurasi jawaban',
     },
-    chartTitle: 'XP 7 hari terakhir',
+    chartTitle: 'XP 7 hari',
     chartTotal: (xp: number) => `${formatNumber(xp)} XP minggu ini`,
     chartLabel: (day: string, xp: number) => `${day}: ${xp} XP`,
     badgesTitle: 'Lencana',
     badgesCount: (got: number, total: number) => `${got} dari ${total}`,
     badgeLocked: 'belum didapat',
     guestNote: 'Progres belum tersimpan',
-    catLineup: 'Tahap pertumbuhan kucing',
     goalChip: (name: string) => `Target ${name.toLowerCase()}`,
     journeyTitle: 'Perjalanan belajar',
     journeyStage: (id: number, count: number) => `Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
-    journeyWords: (count: number) => `${count} kata`,
     journeyKana: (count: number, total: number) => `${count} dari ${total} huruf`,
     journeyKanji: (count: number) => `${count} kanji`,
     journeyFinish: (goal: string, month: string) =>
       `Dengan target ${goal.toLowerCase()}, semua unit selesai sekitar ${month}.`,
     journeyDone: 'Semua unit sudah selesai. Terus ulangi biar makin nempel!',
-    journeyChange: 'Ubah target',
-    calendarTitle: 'Kalender belajar',
+    activityTitle: 'Aktivitas',
+    weekCount: (days: number) => `${days} hari aktif minggu ini`,
+    seeMonth: 'Lihat progres bulananmu',
+    monthTitle: 'Progres bulananmu',
+    seeBadges: 'Lihat semua lencana',
+    calendarTitle: 'Kalender',
     calendarCount: (days: number) => `${days} hari aktif`,
     calendarDay: (date: string, active: boolean) =>
       `${date}, ${active ? 'belajar' : 'tidak belajar'}`,
@@ -714,6 +772,30 @@ export const t = {
     'siap-n5': { name: 'Tamat Semua Tahap', requirement: 'Lulus Ujian Tahap 8' },
   } satisfies Record<BadgeId, { name: string; requirement: string }>,
 
+  words: {
+    heading: 'Koleksi kata',
+    subtitle: 'Kata benda bergambar dari tiap unit. Progresnya terpisah dari pelajaran di peta.',
+    count: (count: number, total: number) => `${count} dari ${total} kata dipelajari`,
+    mastered: (count: number) => `${count} dikuasai`,
+    learn: 'Pelajari kata',
+    allLearned: 'Semua kata sudah kamu kumpulkan',
+    practice: 'Latihan',
+    practiceEmpty: 'Latihan terbuka setelah kamu mempelajari beberapa kata',
+    section: (code: string, title: string) => `Unit ${code} · ${title}`,
+    legend: 'Titik terisi saat levelnya naik. Bintang emas berarti dikuasai.',
+    cellLabel: (word: string, meaning: string, status: string) => `${word}, ${meaning}, ${status}`,
+    notLearned: 'Belum dipelajari',
+    level: (level: number) => (level >= 6 ? 'Dikuasai' : `Level ${level} dari 6`),
+    flip: 'Balik kartu',
+    flipBack: 'Lihat depan',
+    learnLabel: 'Pelajari kata',
+    practiceLabel: 'Latihan kata',
+    learnDone: 'Kata baru terkumpul!',
+    practiceDone: 'Latihan selesai!',
+    practiceCount: (count: number) => `${count} soal latihan`,
+    showMore: (units: number) => `Lihat ${units} unit berikutnya`,
+  },
+
   kana: {
     title: 'Huruf',
     body: 'Ketuk huruf untuk mendengar dan melihat contoh kata.',
@@ -746,7 +828,7 @@ export const t = {
     practiceCount: (count: number) => `${count} soal latihan`,
     beta: 'BETA',
     betaNote:
-      'Kanji masih versi beta. Baru ada kanji dari Tahap 2, sisanya menyusul seiring tahap baru dibuka.',
+      'Kanji masih versi beta. Kanji dikelompokkan per unit, mulai dari Tahap 2, sesuai kata berkanji yang muncul di pelajaran.',
     kanjiHeading: 'Ayo kenalan sama kanji!',
     kanjiSubtitle: 'Arti, cara baca, dan contoh katanya. Dua kanji tiap sesi.',
     kanjiCount: (count: number, total: number) => `${count} dari ${total} kanji dipelajari`,
@@ -771,13 +853,21 @@ export const t = {
     themeBody: 'Ikuti HP: berganti sendiri sesuai mode gelap di perangkatmu.',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
     autoAudio: 'Putar audio otomatis',
+    voice: 'Jenis suara',
+    voiceBody: (name: string) =>
+      `Rekaman: suara atum yang sama di semua perangkat. Perangkat: suara bawaan HP atau browser (${name}).`,
+    voiceNoDevice: 'Rekaman suara atum, sama di semua perangkat.',
+    voiceModes: { recorded: 'Rekaman', device: 'Perangkat' },
     sfx: 'Efek suara',
+    music: 'Musik obrolan',
+    musicBody: 'Jazz pelan saat kamu ngobrol dengan kucing lain.',
     haptics: 'Getaran',
     hapticsBody: 'Getar singkat saat selesai belajar, lulus unit, dan saat kucingmu tumbuh.',
     hapticsUnsupported:
       'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
     furigana: 'Furigana',
-    furiganaBody: 'Otomatis: cara baca di atas kanji hilang setelah kanjinya kamu kuasai.',
+    furiganaBody:
+      'Cara baca di atas kanji selalu tampil, kecuali di soal yang menguji cara bacanya.',
     account: 'Akun',
     accountGuest: 'Tamu, belum terhubung',
     accountLinked: (provider: string, name: string) => `Terhubung dengan ${provider} · ${name}`,
@@ -807,26 +897,26 @@ export const t = {
         name: 'Tamu setelah sesi pertama',
         detail: 'Sesi pertama Unit 1 selesai, belum login',
       },
-      aktif: { name: 'Pelajar aktif', detail: 'Unit 3, streak 6 hari, 420 XP, 12 ulangan' },
+      aktif: { name: 'Pelajar aktif', detail: 'Unit 3, streak 6 hari, 300 XP, 12 ulangan' },
       ulanganKosong: {
         name: 'Ulangan kosong',
         detail: 'Seperti pelajar aktif, antrean ulangan kosong',
       },
       hampirTumbuh: {
         name: 'Kucing hampir tumbuh',
-        detail: '115 XP, selesaikan satu sesi untuk melihat kucing tumbuh',
+        detail: '60 XP, selesaikan satu sesi untuk melihat kucing tumbuh',
       },
       siapUjian: {
         name: 'Siap ujian tahap',
-        detail: 'Unit 1 sampai 5 lulus, Ujian Tahap 1 terbuka',
+        detail: 'Unit 1 dan 2 lulus, Ujian Tahap 1 terbuka',
       },
       mulaiKanji: {
         name: 'Mulai kanji',
-        detail: 'Tahap 1 lulus, siap Unit 6 dengan kanji pertama',
+        detail: 'Tahap 1 lulus, siap Unit 3 dengan kanji pertama',
       },
       mulaiTahap3: {
         name: 'Mulai Tahap 3',
-        detail: 'Tahap 1 dan 2 selesai, siap belajar kata kerja di Unit 13',
+        detail: 'Tahap 1 dan 2 selesai, siap memberi dan menerima di Unit 5',
       },
       mulaiTahap8: {
         name: 'Mulai Tahap 8',
@@ -844,7 +934,7 @@ export const t = {
   about: {
     back: 'Kembali',
     version: (version: string) => `Versi ${version}`,
-    updated: 'Diperbarui 25 September 2026',
+    updated: 'Diperbarui 16 Oktober 2026',
     copyright: '© 2026 atum',
     seeAlso: 'Lihat juga',
 
@@ -858,7 +948,7 @@ export const t = {
     how: [
       {
         title: 'Sesi singkat',
-        body: 'Tiap sesi berisi 2 sampai 3 hal baru dan sekitar 12 soal. Cukup 5 sampai 10 menit.',
+        body: 'Tiap sesi berisi paling banyak 3 kata baru dan sekitar 12 soal, kebanyakan berupa kalimat. Cukup 5 sampai 10 menit.',
       },
       {
         title: 'Ulangan tepat waktu',
@@ -873,15 +963,22 @@ export const t = {
         body: 'Kucing pilihanmu ikut besar setiap kali kamu belajar.',
       },
     ],
+    curriculumTitle: 'Urutan materi',
+    curriculumBody: [
+      'Urutan pola kalimat di atum mengikuti 25 bab buku Minna no Nihongo Shokyu I, buku pelajaran bahasa Jepang dasar yang banyak dipakai di kelas dan lembaga kursus. Satu atau dua bab dirangkum jadi satu unit, sehingga ada 16 unit dalam 8 tahap.',
+      'Kalimat contoh, kosakata, penjelasan pola, dan soal latihannya ditulis sendiri oleh tim atum, lalu dipadukan dengan cara belajar atum: sesi singkat, ulangan tepat waktu, dan latihan tanpa bantuan di akhir sesi.',
+      'Minna no Nihongo adalah merek dagang 3A Corporation. atum tidak berafiliasi dengan 3A Corporation dan tidak memuat teks, gambar, atau audio dari buku itu.',
+    ],
     freeTitle: 'Gratis sepenuhnya',
     freeBody:
       'Semua materi di atum bisa kamu pakai secara gratis. Tidak ada langganan dan tidak ada biaya tersembunyi.',
     releaseTitle: 'Isi versi ini',
     release: [
-      'Tahap 1 dan 2 sudah lengkap: 12 unit, ulangan tiap unit, dan ujian tiap tahap.',
-      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula kanji Tahap 2 (beta).',
+      'Tahap 1 sampai 8 sudah lengkap: 16 unit yang mengikuti bab 1 sampai 25, ulangan tiap unit, dan ujian tiap tahap.',
+      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula 75 kanji dasar (beta).',
     ],
-    releaseNext: 'Tahap 3 sampai 8 akan menyusul secara bertahap.',
+    releaseNext:
+      'Lanjutan materi dari Minna no Nihongo Shokyu II akan menyusul sebagai dunia baru, terpisah dari peta yang sekarang.',
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:
@@ -898,6 +995,13 @@ export const t = {
         use: 'Kosakata, kalimat contoh, penjelasan pola kalimat, dan soal latihan.',
         by: 'Tim atum',
         license: 'Hak cipta atum',
+      },
+      {
+        title: 'Acuan urutan materi',
+        use: 'Urutan pola kalimat dan tema kosakata tiap bab, sebagai acuan menyusun unit.',
+        by: 'Minna no Nihongo Shokyu I, 3A Corporation',
+        license:
+          'Hanya urutan babnya yang diacu. Tidak ada teks, gambar, atau audio dari buku yang dipakai.',
       },
       {
         title: 'Maskot dan ilustrasi',
@@ -928,25 +1032,27 @@ export const t = {
         license: 'Tidak disertakan di atum, ditampilkan langsung oleh perangkat.',
       },
     ],
-    voiceDevice: {
+    voicePack: {
       title: 'Suara',
-      use: 'Cara baca kata dan kalimat bahasa Jepang.',
+      use: 'Rekaman cara baca semua kata dan kalimat bahasa Jepang.',
+      by: 'Model suara Kokoro-82M (suara jf_alpha) oleh hexgrad',
+      license: 'Apache License 2.0',
+      changes:
+        'Rekaman dibuat dari teks atum dengan model ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
+      links: ['kokoro', 'apache'] as const,
+    },
+    voiceDevice: {
+      title: 'Suara cadangan',
+      use: 'Membacakan teks yang belum punya rekaman, atau semua teks kalau kamu memilih suara Perangkat di Pengaturan.',
       by: 'Mesin suara (text to speech) bawaan perangkat atau browser',
       license: 'Tidak disertakan di atum, diputar langsung oleh perangkat.',
     },
-    voicePack: (credit: string) => ({
-      title: 'Suara',
-      use: 'Rekaman cara baca kata dan kalimat bahasa Jepang.',
-      by: credit,
-      license:
-        'Dibuat dengan VOICEVOX dan dipakai sesuai syarat pemakaian karakter suaranya. Teks yang belum punya rekaman dibacakan mesin suara bawaan perangkat.',
-      links: ['voicevox'] as const,
-    }),
     links: {
       kanjivg: 'Situs KanjiVG',
       ccBySa: 'Lisensi CC BY-SA 3.0',
       ofl: 'Lisensi SIL OFL 1.1',
-      voicevox: 'Situs VOICEVOX',
+      kokoro: 'Halaman model Kokoro',
+      apache: 'Lisensi Apache 2.0',
     },
 
     privacyTitle: 'Privasi dan data',
@@ -993,7 +1099,7 @@ export const t = {
   catLab: {
     title: 'Gerak kucing',
     chip: 'Prototipe',
-    body: 'Kucing sekarang bergerak per bagian: ekor, telinga, kepala, mata, kumis, dan kaki.',
+    body: 'Kucing sekarang bergerak per bagian: ekor, telinga, kepala, mata, dan tangan.',
     autoplay: 'Putar semua ekspresi',
     reducedMotion:
       'HP-mu sedang memakai pengaturan "kurangi gerakan", jadi kucing tampil diam. Matikan pengaturan itu untuk melihat gerakannya.',
@@ -1078,7 +1184,7 @@ export const t = {
     title: 'Lemari',
     back: 'Kembali ke Profil',
     intro:
-      'Tiap tahap punya 3 kostum. Keping puzzle muncul sesekali di akhir sesi pelajaran, dan kostum terbuka begitu 9 kepingnya lengkap.',
+      'Tiap tahap punya 3 kostum. Keping puzzle muncul di akhir setiap sesi pelajaran, dan kostum terbuka begitu 9 kepingnya lengkap.',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
@@ -1096,10 +1202,9 @@ export const t = {
   },
 
   puzzle: {
-    title: 'Dapat 1 keping puzzle',
+    title: (count: number) => `Dapat ${count} keping puzzle`,
     complete: 'Kostum lengkap!',
     subtitle: (stage: number) => `Kostum Tahap ${stage}`,
-    left: (count: number) => `${count} keping lagi buat buka kostumnya.`,
     full: 'Kostum lengkap! Sudah masuk lemari.',
     alt: (count: number, total: number) => `Puzzle kostum, ${count} dari ${total} keping terpasang`,
     reward: 'Kostum tahap ini',

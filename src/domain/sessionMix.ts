@@ -1,5 +1,7 @@
 import type { Item, Question } from './content'
 import { buildReviewQuestions } from './reviewQuestions'
+import { isSentence } from './sessionVariety'
+import { shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
 /** Jumlah soal butir lama (dari pelajaran dan unit sebelumnya) per sesi pelajaran, sekitar sepertiga sesi. */
@@ -16,15 +18,46 @@ export function refreshItemIds(
   now: number,
   count: number,
 ): string[] {
-  const entries = Object.entries(srs).filter(([id]) => {
-    const type = dictionary[id]?.type
-    return !exclude.has(id) && (type === 'vocab' || type === 'kanji')
-  })
+  // Kanji diulang di tab Huruf, jadi yang disisipkan ke pelajaran hanya kata.
+  const entries = Object.entries(srs).filter(
+    ([id]) => !exclude.has(id) && dictionary[id]?.type === 'vocab',
+  )
   const due = entries.filter(([, item]) => item.due <= now).sort(([, a], [, b]) => a.due - b.due)
   const weak = entries
     .filter(([, item]) => item.due > now && item.ng > 0)
     .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - a.ng)
   return [...due, ...weak].slice(0, count).map(([id]) => id)
+}
+
+/**
+ * Soal ulang untuk butir lama: kalau ada, soal kalimat dari `pool` yang memuat butir itu dan semua butirnya sudah
+ * dikenal, supaya kata diulang di dalam kalimat. Kalau tidak ada, soal kata biasa.
+ */
+function refreshQuestions(
+  ids: string[],
+  questions: Question[],
+  pool: Question[],
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  voiced?: (text: string) => boolean,
+): Question[] {
+  const used = new Set(questions.map((question) => question.id))
+  const sentences = shuffle(
+    pool.filter(
+      (question) =>
+        isSentence(question) &&
+        !question.bare &&
+        !used.has(question.id) &&
+        question.items.every((id) => srs[id]) &&
+        (question.type !== 'L02' || !voiced || voiced(question.audioText)),
+    ),
+  )
+  return ids.flatMap((id, index) => {
+    const found = sentences.find((question) => question.items.includes(id))
+    if (!found) return buildReviewQuestions([id], srs, dictionary, voiced)
+    sentences.splice(sentences.indexOf(found), 1)
+    return [{ ...found, id: `r${index}-${found.id}` }]
+  })
 }
 
 /**
@@ -38,6 +71,7 @@ export function mixLessonSession(
   now: number,
   lastAccuracy: number | undefined,
   voiced?: (text: string) => boolean,
+  pool: Question[] = [],
 ): { questions: Question[]; refreshed: number; slow: boolean } {
   const slow = lastAccuracy !== undefined && lastAccuracy < SLOW_ACCURACY
   const exclude = new Set(questions.flatMap((question) => question.items))
@@ -48,7 +82,7 @@ export function mixLessonSession(
     now,
     slow ? SLOW_REFRESH_COUNT : REFRESH_COUNT,
   )
-  const extra = buildReviewQuestions(ids, srs, dictionary, voiced)
+  const extra = refreshQuestions(ids, questions, pool, srs, dictionary, voiced)
   if (extra.length === 0) return { questions, refreshed: 0, slow: false }
 
   const main = questions.filter((question) => !question.bare)

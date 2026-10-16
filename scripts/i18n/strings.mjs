@@ -51,6 +51,7 @@ export function collectContentStrings(root = 'content') {
       case 'L01':
         return
       case 'L04':
+      case 'L09':
         add(q.prompt.id, 'prompt')
         q.choices.forEach(choice)
         choice(q.answer)
@@ -108,6 +109,9 @@ export function collectContentStrings(root = 'content') {
   for (const file of readdirSync(join(root, 'exams')))
     read(join('exams', file)).questions.forEach(question)
   for (const group of read('placement.json').kosakata) group.questions.forEach(question)
+  // Giliran obrolan hanya menerjemahkan catatan situasi; pilihannya selalu kalimat Jepang.
+  for (const chat of read('chats.json').chats)
+    for (const turn of chat.turns) add(turn.prompt.id, 'prompt')
 
   return strings
 }

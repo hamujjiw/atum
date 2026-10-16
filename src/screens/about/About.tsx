@@ -10,7 +10,8 @@ const LINKS = {
   kanjivg: 'https://kanjivg.tagaini.net',
   ccBySa: 'https://creativecommons.org/licenses/by-sa/3.0/',
   ofl: 'https://openfontlicense.org',
-  voicevox: 'https://voicevox.hiroshiba.jp',
+  kokoro: 'https://huggingface.co/hexgrad/Kokoro-82M',
+  apache: 'https://www.apache.org/licenses/LICENSE-2.0',
 }
 
 type LinkKey = keyof typeof LINKS
@@ -59,7 +60,7 @@ function SeeAlso({ pages }: { pages: PageKey[] }) {
   )
 }
 
-/** Tentang atum: apa itu, cara belajarnya, gratis, dan isi versi ini. */
+/** Tentang atum: apa itu, cara belajarnya, urutan materi, gratis, dan isi versi ini. */
 export function About() {
   return (
     <AboutLayout title={t.about.title}>
@@ -100,6 +101,17 @@ export function About() {
         </ul>
       </section>
 
+      <section className={styles.section} aria-labelledby="urutan">
+        <h2 id="urutan" className={styles.heading}>
+          {t.about.curriculumTitle}
+        </h2>
+        {t.about.curriculumBody.map((paragraph) => (
+          <p key={paragraph} className={styles.text}>
+            {paragraph}
+          </p>
+        ))}
+      </section>
+
       <section className={styles.freeCard} aria-labelledby="gratis">
         <h2 id="gratis" className={styles.heading}>
           {t.about.freeTitle}
@@ -131,8 +143,12 @@ export function About() {
 /** Semua karya yang dipakai beserta pembuat, lisensi, dan perubahannya. */
 export function AboutSources() {
   const fields = t.about.fields
-  const credit = audioService.voiceCredit
-  const sources = [...t.about.sources, credit ? t.about.voicePack(credit) : t.about.voiceDevice]
+  // Rekaman Kokoro jadi suara utama; suara perangkat hanya cadangan.
+  const sources = [
+    ...t.about.sources,
+    ...(audioService.voiceCredit ? [t.about.voicePack] : []),
+    t.about.voiceDevice,
+  ]
   return (
     <AboutLayout title={t.about.sourcesTitle}>
       <p className={styles.lead}>{t.about.sourcesIntro}</p>

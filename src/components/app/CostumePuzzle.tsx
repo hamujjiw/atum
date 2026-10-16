@@ -1,4 +1,4 @@
-import { Cat, Icon } from '@/components/ui'
+import { Cat } from '@/components/ui'
 import type { CostumeId } from '@/domain/costume'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -73,28 +73,36 @@ interface PuzzleCardProps {
   pieces: number[]
   fresh: number
   stage: number
+  /** Jumlah keping yang didapat di sesi ini (kadang dua). */
+  count?: number
   wait?: number
 }
 
-/** Kartu di ringkasan sesi: satu keping baru untuk salah satu kostum tahap ini. */
-export function PuzzleCard({ costume, total, pieces, fresh, stage, wait = 0 }: PuzzleCardProps) {
+/** Kartu di ringkasan sesi: keping baru untuk salah satu kostum tahap ini. */
+export function PuzzleCard({
+  costume,
+  total,
+  pieces,
+  fresh,
+  stage,
+  count = 1,
+  wait = 0,
+}: PuzzleCardProps) {
   const left = total - pieces.length
   return (
     <section className={styles.card}>
-      <div className={styles.head}>
-        <span className={styles.badge}>
-          <Icon name="puzzle" size={20} strokeWidth={2.4} />
-        </span>
-        <span className={styles.titles}>
-          <span className={styles.title}>{t.puzzle.title}</span>
-          <span className={styles.subtitle}>{t.puzzle.subtitle(stage)}</span>
-        </span>
-        <span className={styles.count}>
-          {pieces.length}/{total}
-        </span>
+      <div className={styles.thumb}>
+        <CostumePuzzle costume={costume} total={total} pieces={pieces} fresh={fresh} wait={wait} />
       </div>
-      <CostumePuzzle costume={costume} total={total} pieces={pieces} fresh={fresh} wait={wait} />
-      <p className={styles.caption}>{left > 0 ? t.puzzle.left(left) : t.puzzle.full}</p>
+      <span className={styles.titles}>
+        <span className={styles.title}>{t.puzzle.title(count)}</span>
+        <span className={styles.subtitle}>
+          {left > 0 ? t.puzzle.subtitle(stage) : t.puzzle.full}
+        </span>
+      </span>
+      <span className={styles.count}>
+        {pieces.length}/{total}
+      </span>
     </section>
   )
 }

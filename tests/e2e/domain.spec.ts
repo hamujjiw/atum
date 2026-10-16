@@ -148,33 +148,43 @@ test('kostum: 3 per tahap, 9 keping, keping dari sebagian sesi secara acak per a
   expect(ownedCostumes(twoStages, progress, 1111)).not.toContain('samurai')
   progress.placement = { result: 'u6', takenAt: 1 }
   expect(ownedCostumes(twoStages, progress, 1111)[0]).toBe('samurai')
+
+  // Tahap dua unit (24 sesi): setiap sesi memberi keping, sesi pertama tepat satu, sisanya kadang dua.
+  const shortStage = { ...course.stages[0]!, units: [1, 2].map(makeUnit) }
+  for (const seed of [1111, 2222, 3333]) {
+    const short = pieceSessions(shortStage, seed)
+    expect(short).toHaveLength(27)
+    expect(short.filter((session) => session === 0)).toHaveLength(1)
+    expect(new Set(short).size).toBe(24)
+    expect(Math.max(...short)).toBe(23)
+  }
 })
 
-test('kucing tumbuh: anak Lv 3, remaja Lv 10, muda Lv 20, dewasa Lv 35', () => {
-  expect(catGrowth(0)).toMatchObject({ stage: 'bayi', level: 1, levelTo: 50 })
-  expect(catGrowth(124).stage).toBe('bayi')
-  expect(catGrowth(125)).toMatchObject({ stage: 'anak', level: 3 })
-  expect(catGrowth(1350)).toMatchObject({ stage: 'remaja', level: 10 })
-  expect(catGrowth(4325)).toMatchObject({ stage: 'muda', level: 20 })
-  expect(catGrowth(8825)).toMatchObject({
+test('kucing tumbuh: anak Lv 3, remaja Lv 8, muda Lv 17, dewasa Lv 24', () => {
+  expect(catGrowth(0)).toMatchObject({ stage: 'bayi', level: 1, levelTo: 30 })
+  expect(catGrowth(64).stage).toBe('bayi')
+  expect(catGrowth(65)).toMatchObject({ stage: 'anak', level: 3 })
+  expect(catGrowth(315)).toMatchObject({ stage: 'remaja', level: 8 })
+  expect(catGrowth(1075)).toMatchObject({ stage: 'muda', level: 17 })
+  expect(catGrowth(1775)).toMatchObject({
     stage: 'dewasa',
-    level: 35,
+    level: 24,
     next: null,
     progressToNext: 1,
   })
-  // Biaya per level naik 25 sampai paling banyak 300.
-  expect(catGrowth(1925)).toMatchObject({ level: 12, levelFrom: 1925, levelTo: 2225 })
-  expect(catGrowth(2075)).toMatchObject({ level: 12, xpToLevel: 150, progressToLevel: 0.5 })
+  // Biaya per level naik 5 sampai paling banyak 100.
+  expect(catGrowth(605)).toMatchObject({ level: 12, levelFrom: 605, levelTo: 690 })
+  expect(catGrowth(1025)).toMatchObject({ level: 16, xpToLevel: 50, progressToLevel: 0.5 })
 })
 
-test('kucing pengguna lama tidak mengecil saat batas diubah', () => {
+test('kucing tidak mengecil walau XP-nya di bawah batas bentuk yang sudah dicapai', () => {
   expect(legacyStageForXp(1500)).toBe('muda')
-  expect(catGrowth(1600, 'muda')).toMatchObject({
+  expect(catGrowth(100, 'muda')).toMatchObject({
     stage: 'muda',
     next: 'dewasa',
     progressToNext: 0,
   })
-  expect(catGrowth(5000, 'anak').stage).toBe('muda')
+  expect(catGrowth(5000, 'anak').stage).toBe('dewasa')
 })
 
 test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gagal', () => {

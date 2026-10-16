@@ -151,7 +151,7 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
 
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
-    // Huruf tunggal tidak diberi suara: rekaman satu suku kata dari VOICEVOX selalu berdesah.
+    // Huruf tunggal tidak diberi suara: satu suku kata yang dibacakan sendirian selalu terdengar berdesah.
     if (autoAudio && item.type !== 'kana') audioService.play(item.audioText)
     return () => audioService.stop()
   }, [item, autoAudio])

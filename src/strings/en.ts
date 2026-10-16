@@ -38,6 +38,7 @@ export const t: Strings = {
     learn: 'Learn',
     review: 'Review',
     kana: 'Characters',
+    words: 'Words',
     profile: 'Profile',
   },
 
@@ -95,7 +96,8 @@ export const t: Strings = {
       },
       {
         title: 'Follow the paw prints',
-        body: 'One unit, one paw print. Keep following them, one step at a time.',
+        body: 'One unit, one paw print. The chapters follow Minna no Nihongo 1, with sentences and practice made by atum.',
+        badge: 'Follows Minna no Nihongo 1',
       },
       {
         title: 'Your buddy grows with you',
@@ -281,6 +283,9 @@ export const t: Strings = {
     L07Kata: 'Type it in katakana',
     L07Listen: 'Listen, then type',
     L09: 'Fill in the blank',
+    L10: 'What does it mean?',
+    L10New: 'Meet this word. What does it mean?',
+    L10Emoji: 'Which Japanese word is it?',
     L08: 'Write this character',
     L08Free: 'Write it from memory',
     traceGuided: 'Start at the blue dot and follow the dashed line in stroke order.',
@@ -361,7 +366,7 @@ export const t: Strings = {
     leveledUp: (count: number) => `${count} ${plural(count, 'item', 'items')} leveled up`,
     goal: (done: number, target: number) => `${Math.min(done, target)} of ${target} lessons today`,
     goalReached: "Today's goal is done!",
-    streakUp: (days: number) => `Your streak is now ${days} ${plural(days, 'day', 'days')}`,
+    streakUp: (days: number) => `${days}-day streak`,
     sessionProgress: (done: number, total: number) => `Session ${done} of ${total} done`,
     catReady: 'Your cat is ready to grow! Tap Continue.',
     levelUp: (level: number) => `Your cat reached Lv ${level}!`,
@@ -372,6 +377,52 @@ export const t: Strings = {
     skipFailedBody: (score: number) =>
       `You scored ${score}%, you need 80% to skip. No worries, going through the unit is fun too.`,
     skipLabel: (code: string) => `Unit ${code} skip test`,
+  },
+
+  skipStage: {
+    button: (stage: number) => `Jump to Stage ${stage}`,
+    title: (stage: number) => `Jump to Stage ${stage}?`,
+    body: (from: number, to: number) =>
+      from === to ? `Take a test on Stage ${from}.` : `Take a test on Stages ${from} to ${to}.`,
+    rule: 'Score 80% and every unit you skip is done, its costumes unlock, and its words join your review.',
+    start: 'Start the test',
+    later: 'Not now',
+    label: (stage: number) => `Jump test to Stage ${stage}`,
+    passedLabel: 'Jump test passed',
+    passedTitle: (stage: number) => `Welcome to Stage ${stage}!`,
+    failedBody: (score: number) =>
+      `You scored ${score}%. You need 80% to jump. Keep learning from your current stage and try again later.`,
+  },
+
+  chat: {
+    offerChip: 'Chat',
+    offerTitle: (name: string) => `Wanna try chatting with ${name}?`,
+    offerBody: (unit: string) =>
+      `Use the sentences from Unit ${unit}. It's quick, about five turns.`,
+    start: 'Start chatting',
+    later: 'Maybe later',
+    title: (name: string) => `Chat with ${name}`,
+    close: 'Leave the chat',
+    musicOn: 'Turn music on',
+    musicOff: 'Turn music off',
+    turn: (index: number, total: number) => `Turn ${index} of ${total}`,
+    situation: 'Situation',
+    pick: 'Pick your reply',
+    typeLabel: 'Type your reply',
+    typePlaceholder: 'type here',
+    typeHint: 'Type in Latin letters. It turns into hiragana by itself.',
+    send: 'Send',
+    exact: 'Spot on!',
+    almost: 'Almost there!',
+    model: "Here's how to say it",
+    yours: 'You typed:',
+    example: 'For example:',
+    doneTitle: 'Chat done!',
+    doneBody: (name: string) => `${name} loved chatting with you. See you!`,
+    exitTitle: 'Leave the chat?',
+    exitBody: "This chat won't be saved if you leave now.",
+    exitStay: 'Keep chatting',
+    exitLeave: 'Leave',
   },
 
   unitPassed: {
@@ -620,33 +671,31 @@ export const t: Strings = {
       `${name}, ${stage.toLowerCase()} · ${age}`,
     stats: {
       streak: 'Day streak',
-      streakBest: (days: number) => `best ${days}`,
       xp: 'Total XP',
-      lessons: 'Lessons',
-      mastered: 'Mastered',
       words: 'Words learned',
-      accuracy: 'Answer accuracy',
     },
-    chartTitle: 'XP over the last 7 days',
+    chartTitle: '7-day XP',
     chartTotal: (xp: number) => `${formatNumber(xp)} XP this week`,
     chartLabel: (day: string, xp: number) => `${day}: ${xp} XP`,
     badgesTitle: 'Badges',
     badgesCount: (got: number, total: number) => `${got} of ${total}`,
     badgeLocked: 'not earned yet',
     guestNote: 'Progress isn’t saved yet',
-    catLineup: 'Cat growth stages',
     goalChip: (name: string) => `${name} goal`,
     journeyTitle: 'Learning path',
     journeyStage: (id: number, count: number) => `Stage ${id} of ${count}`,
     journeyUnits: (done: number, total: number) => `${done} of ${total} units`,
-    journeyWords: (count: number) => `${count} ${plural(count, 'word', 'words')}`,
     journeyKana: (count: number, total: number) => `${count} of ${total} characters`,
     journeyKanji: (count: number) => `${count} kanji`,
     journeyFinish: (goal: string, month: string) =>
       `On the ${goal.toLowerCase()} goal, you’ll finish every unit around ${month}.`,
     journeyDone: 'Every unit is done. Keep reviewing so it sticks!',
-    journeyChange: 'Change goal',
-    calendarTitle: 'Study calendar',
+    activityTitle: 'Activity',
+    weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
+    seeMonth: 'See your monthly progress',
+    monthTitle: 'Your monthly progress',
+    seeBadges: 'See all badges',
+    calendarTitle: 'Calendar',
     calendarCount: (days: number) => `${days} active ${plural(days, 'day', 'days')}`,
     calendarDay: (date: string, active: boolean) => `${date}, ${active ? 'studied' : 'no study'}`,
     calendarWeek: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
@@ -707,6 +756,32 @@ export const t: Strings = {
     'siap-n5': { name: 'Every Stage Done', requirement: 'Pass the Stage 8 exam' },
   },
 
+  words: {
+    heading: 'Word collection',
+    subtitle:
+      'Picture words from every unit. Progress here is separate from the lessons on the map.',
+    count: (count: number, total: number) => `${count} of ${total} words learned`,
+    mastered: (count: number) => `${count} mastered`,
+    learn: 'Learn words',
+    allLearned: "You've collected every word",
+    practice: 'Practice',
+    practiceEmpty: 'Practice opens once you learn a few words',
+    section: (code: string, title: string) => `Unit ${code} · ${title}`,
+    legend: 'Dots fill up as the level rises. A gold star means mastered.',
+    cellLabel: (word: string, meaning: string, status: string) => `${word}, ${meaning}, ${status}`,
+    notLearned: 'Not learned yet',
+    level: (level: number) => (level >= 6 ? 'Mastered' : `Level ${level} of 6`),
+    flip: 'Flip the card',
+    flipBack: 'Show the front',
+    learnLabel: 'Learn words',
+    practiceLabel: 'Word practice',
+    learnDone: 'New words collected!',
+    practiceDone: 'Practice done!',
+    practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
+    showMore: (units: number) =>
+      units === 1 ? 'Show the next unit' : `Show the next ${units} units`,
+  },
+
   kana: {
     title: 'Characters',
     body: 'Tap a character to hear it and see an example word.',
@@ -739,7 +814,7 @@ export const t: Strings = {
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     beta: 'BETA',
     betaNote:
-      'Kanji is still in beta. Only the Stage 2 kanji are here for now, the rest come as new stages open.',
+      'Kanji is still in beta. They’re grouped by unit from Stage 2 on, following the kanji words in your lessons.',
     kanjiHeading: 'Let’s meet some kanji!',
     kanjiSubtitle: 'Meaning, readings, and example words. Two kanji per session.',
     kanjiCount: (count: number, total: number) => `${count} of ${total} kanji learned`,
@@ -763,14 +838,22 @@ export const t: Strings = {
     theme: 'Dark mode',
     themeBody: 'Match phone: switches on its own with your device’s dark mode.',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },
+    voice: 'Voice',
+    voiceBody: (name: string) =>
+      `Recorded: the same atum voice on every device. Device: your phone’s or browser’s built-in voice (${name}).`,
+    voiceNoDevice: 'atum’s recorded voice, the same on every device.',
+    voiceModes: { recorded: 'Recorded', device: 'Device' },
     autoAudio: 'Autoplay audio',
     sfx: 'Sound effects',
+    music: 'Chat music',
+    musicBody: 'Mellow jazz while you chat with another cat.',
     haptics: 'Vibration',
     hapticsBody: 'A short buzz when you finish studying, pass a unit, and when your cat grows.',
     hapticsUnsupported:
       'This browser doesn’t support vibration yet, like Safari on iPhone. It works on Android phones.',
     furigana: 'Furigana',
-    furiganaBody: 'Auto: the reading above a kanji disappears once you’ve mastered it.',
+    furiganaBody:
+      'The reading above a kanji always shows, except in questions that test the reading.',
     account: 'Account',
     accountGuest: 'Guest, not connected',
     accountLinked: (provider: string, name: string) => `Connected with ${provider} · ${name}`,
@@ -800,26 +883,26 @@ export const t: Strings = {
         name: 'Guest after first session',
         detail: 'First session of Unit 1 done, not signed in',
       },
-      aktif: { name: 'Active learner', detail: 'Unit 3, 6-day streak, 420 XP, 12 reviews' },
+      aktif: { name: 'Active learner', detail: 'Unit 3, 6-day streak, 300 XP, 12 reviews' },
       ulanganKosong: {
         name: 'Empty reviews',
         detail: 'Like the active learner, with an empty review queue',
       },
       hampirTumbuh: {
         name: 'Cat about to grow',
-        detail: '115 XP, finish one session to watch the cat grow',
+        detail: '60 XP, finish one session to watch the cat grow',
       },
       siapUjian: {
         name: 'Ready for stage exam',
-        detail: 'Units 1 to 5 passed, Stage 1 exam unlocked',
+        detail: 'Units 1 and 2 passed, Stage 1 exam unlocked',
       },
       mulaiKanji: {
         name: 'Start kanji',
-        detail: 'Stage 1 passed, ready for Unit 6 with the first kanji',
+        detail: 'Stage 1 passed, ready for Unit 3 with the first kanji',
       },
       mulaiTahap3: {
         name: 'Start Stage 3',
-        detail: 'Stages 1 and 2 done, ready to learn verbs in Unit 13',
+        detail: 'Stages 1 and 2 done, ready for giving and receiving in Unit 5',
       },
       mulaiTahap8: {
         name: 'Start Stage 8',
@@ -837,7 +920,7 @@ export const t: Strings = {
   about: {
     back: 'Back',
     version: (version: string) => `Version ${version}`,
-    updated: 'Updated September 25, 2026',
+    updated: 'Updated October 16, 2026',
     copyright: '© 2026 atum',
     seeAlso: 'See also',
 
@@ -851,7 +934,7 @@ export const t: Strings = {
     how: [
       {
         title: 'Short sessions',
-        body: 'Each session covers 2 to 3 new things in about 12 questions. Five to ten minutes is enough.',
+        body: 'Each session brings up to 3 new words in about 12 questions, mostly full sentences. Five to ten minutes is enough.',
       },
       {
         title: 'Reviews at the right time',
@@ -866,15 +949,22 @@ export const t: Strings = {
         body: 'The cat you pick grows a little every time you study.',
       },
     ],
+    curriculumTitle: 'How the lessons are ordered',
+    curriculumBody: [
+      'The order of sentence patterns in atum follows the 25 chapters of Minna no Nihongo Shokyu I, a beginner Japanese textbook used in many classes and language schools. One or two chapters make up each unit, for 16 units across 8 stages.',
+      'The example sentences, vocabulary, pattern notes, and practice questions are written by the atum team and paired with the atum way of learning: short sessions, reviews at the right time, and a no-hints round at the end of each session.',
+      'Minna no Nihongo is a trademark of 3A Corporation. atum is not affiliated with 3A Corporation and does not include any text, images, or audio from the book.',
+    ],
     freeTitle: 'Completely free',
     freeBody:
       'All of atum’s material is free to use. There is no subscription and there are no hidden costs.',
     releaseTitle: 'What’s in this version',
     release: [
-      'Stages 1 and 2 are complete: 12 units, a test for every unit, and an exam for every stage.',
-      'Every hiragana and katakana character can be learned, along with the Stage 2 kanji (beta).',
+      'Stages 1 to 8 are complete: 16 units covering chapters 1 to 25, a test for every unit, and an exam for every stage.',
+      'Every hiragana and katakana character can be learned, along with 75 basic kanji (beta).',
     ],
-    releaseNext: 'Stages 3 to 8 will follow gradually.',
+    releaseNext:
+      'Material following Minna no Nihongo Shokyu II will come later as a new world, separate from the current map.',
 
     sourcesTitle: 'Sources and licenses',
     sourcesIntro:
@@ -891,6 +981,13 @@ export const t: Strings = {
         use: 'Vocabulary, example sentences, pattern explanations, and practice questions.',
         by: 'The atum team',
         license: 'Copyright atum',
+      },
+      {
+        title: 'Lesson order reference',
+        use: 'The order of sentence patterns and vocabulary themes per chapter, used as a guide for building the units.',
+        by: 'Minna no Nihongo Shokyu I, 3A Corporation',
+        license:
+          'Only the chapter order is used as a reference. No text, images, or audio from the book are included.',
       },
       {
         title: 'Mascots and illustrations',
@@ -921,25 +1018,27 @@ export const t: Strings = {
         license: 'Not included in atum, shown directly by your device.',
       },
     ],
-    voiceDevice: {
+    voicePack: {
       title: 'Voice',
-      use: 'Pronunciation of Japanese words and sentences.',
+      use: 'Recorded pronunciation of every Japanese word and sentence.',
+      by: 'Kokoro-82M voice model (jf_alpha voice) by hexgrad',
+      license: 'Apache License 2.0',
+      changes:
+        'Recordings were made from atum’s text with this model, then trimmed and leveled to the same loudness.',
+      links: ['kokoro', 'apache'],
+    },
+    voiceDevice: {
+      title: 'Backup voice',
+      use: 'Reads text that has no recording yet, or all text if you pick the Device voice in Settings.',
       by: 'Your device’s or browser’s built-in text to speech',
       license: 'Not included in atum, played directly by your device.',
     },
-    voicePack: (credit: string) => ({
-      title: 'Voice',
-      use: 'Recorded pronunciation of Japanese words and sentences.',
-      by: credit,
-      license:
-        'Made with VOICEVOX and used under the terms of each voice character. Text without a recording is read by your device’s built-in text to speech.',
-      links: ['voicevox'],
-    }),
     links: {
       kanjivg: 'KanjiVG website',
       ccBySa: 'CC BY-SA 3.0 license',
       ofl: 'SIL OFL 1.1 license',
-      voicevox: 'VOICEVOX website',
+      kokoro: 'Kokoro model page',
+      apache: 'Apache 2.0 license',
     },
 
     privacyTitle: 'Privacy and data',
@@ -986,7 +1085,7 @@ export const t: Strings = {
   catLab: {
     title: 'Cat animations',
     chip: 'Prototype',
-    body: 'The cats now move part by part: tail, ears, head, eyes, whiskers, and paws.',
+    body: 'The cats now move part by part: tail, ears, head, eyes, and arms.',
     autoplay: 'Play every expression',
     reducedMotion:
       'Your phone is set to "reduce motion", so the cats stay still. Turn that setting off to see them move.',
@@ -1071,7 +1170,7 @@ export const t: Strings = {
     title: 'Wardrobe',
     back: 'Back to Profile',
     intro:
-      'Each stage has 3 costumes. Puzzle pieces show up now and then at the end of a lesson session, and a costume unlocks once all 9 pieces are in.',
+      'Each stage has 3 costumes. Puzzle pieces show up at the end of every lesson session, and a costume unlocks once all 9 pieces are in.',
     worn: (name: string) => `Wearing: ${name}`,
     none: 'No costume',
     takeOff: 'Take off costume',
@@ -1091,11 +1190,9 @@ export const t: Strings = {
   },
 
   puzzle: {
-    title: 'Got 1 puzzle piece',
+    title: (count: number) => `Got ${count} puzzle ${count === 1 ? 'piece' : 'pieces'}`,
     complete: 'Costume complete!',
     subtitle: (stage: number) => `Stage ${stage} costume`,
-    left: (count: number) =>
-      `${count} more ${plural(count, 'piece', 'pieces')} to unlock the costume.`,
     full: 'Costume complete! It’s in your wardrobe.',
     alt: (count: number, total: number) => `Costume puzzle, ${count} of ${total} pieces placed`,
     reward: 'This stage’s costume',

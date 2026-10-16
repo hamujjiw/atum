@@ -1,0 +1,513 @@
+# Tahap 3: Unit 5 (bab 7, alat dan memberi-menerima) dan Unit 6 (bab 8 dan 9, kata sifat, suka, bisa).
+from core import *
+from t1 import KA, WD, JA, NO, SAN, KONO, KORE, DOKO
+from t2 import (JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_BASHO, E, TO_WITH, MASENKA,
+                GOHAN_TABE, ISSHO_GOHAN)
+
+stage(3, 'Barang dan Perasaan', 'Things and Feelings',
+      'Alat, memberi dan menerima, kata sifat, suka dan tidak suka, serta alasan.',
+      'Tools, giving and receiving, adjectives, likes and dislikes, and reasons.', 'aktif-harian')
+
+# =====================================================================================================
+unit('u5', 3, 'Memberi dan Menerima', 'Giving and Receiving',
+     'Bilang pakai alat apa, memberi dan menerima barang, dan bertanya sudah atau belum',
+     'Say what you use, give and receive things, and ask whether something is done yet', [
+         ('Pakai apa?', 'With what?', 'pola'),
+         ('Memberi dan menerima', 'Giving and receiving', 'pola'),
+         ('Sudah atau belum?', 'Done yet?', 'pola'),
+         ('Oleh-oleh', 'Souvenirs', 'cerita'),
+     ])
+
+DE_TOOL = pattern('de-shudan', 'N(alat, bahasa)でVます', 'V dengan N, V dalam bahasa N', 'V with N, V in language N',
+                  'はしでたべます')
+GO_DE = pattern('go-de-nan', 'Nは〜語で何ですか', 'N dalam bahasa ~ apa?', 'What is N in ~?',
+                'これはにほんごでなんですか')
+AGERU = pattern('ni-agemasu', 'N(orang)にNをあげます', 'memberi N kepada orang', 'give N to someone',
+                'ともだちにはなをあげます')
+MORAU = pattern('ni-moraimasu', 'N(orang)にNをもらいます', 'menerima N dari orang', 'receive N from someone',
+                'ともだちにはなをもらいます')
+MOU = pattern('mou-mashita', 'もうVました', 'sudah V', 'have already V-ed', 'もうたべました')
+spare('に', AGERU)
+
+# ---------- Pelajaran 1: pakai apa? ----------
+hashi = word('hashi', 'はし', meaning='sumpit', english='chopsticks', emoji='🥢')
+supuun = word('supuun', 'スプーン', meaning='sendok', english='spoon', emoji='🥄')
+kaku = verb('kakimasu', '書く', 'かく', 'u')
+pasokon = word('pasokon', 'パソコン', meaning='komputer', english='computer', emoji='💻')
+meeru = word('meeru', 'メール')
+okuru = verb('okurimasu', 'おくる', 'おくる', 'u')
+kami = word('kami', 'かみ', meaning='kertas', english='paper', emoji='📄')
+hasami = word('hasami', 'はさみ', meaning='gunting', english='scissors', emoji='✂️')
+kiru = verb('kirimasu', 'きる', 'きる', 'u', 'memotong', 'cut')
+
+HASHI_TABE = S('はしで食べます。', 'Saya makan pakai sumpit.', 'I eat with chopsticks.', [DE_TOOL])
+SUPUUN_GOHAN = S('スプーンでごはんを食べます。', 'Saya makan nasi pakai sendok.', 'I eat rice with a spoon.', [DE_TOOL, WO])
+NANDE_TABE = S('何で食べますか。', 'Anda makan pakai apa?', 'What do you eat with?', [DE_TOOL, KA])
+EIGO_KAKI = S('えいごで書きます。', 'Saya menulis dalam bahasa Inggris.', 'I write in English.', [DE_TOOL])
+NIHONGO_KAKI_Q = S('にほんごで書きますか。', 'Apakah Anda menulis dalam bahasa Jepang?', 'Do you write in Japanese?',
+                   [DE_TOOL, KA])
+HAI_NIHONGO = S('はい、にほんごで書きます。', 'Ya, saya menulis dalam bahasa Jepang.', 'Yes, I write in Japanese.', [DE_TOOL])
+PC_MEERU = S('パソコンでメールを書きます。', 'Saya menulis surel pakai komputer.', 'I write emails on my computer.',
+             [DE_TOOL, WO])
+MEERU_OKURI = S('メールをおくります。', 'Saya mengirim surel.', 'I send an email.', [WO])
+KINOU_MEERU = S('きのうたなかさんにメールをおくりました。', 'Kemarin saya mengirim surel ke Pak Tanaka.',
+                'I sent Mr. Tanaka an email yesterday.', [WO, MASHITA])
+NIHONGO_MEERU = S('にほんごでメールを書きました。', 'Saya menulis surel dalam bahasa Jepang.', 'I wrote an email in Japanese.',
+                  [DE_TOOL, WO, MASHITA])
+HASAMI_KIRI = S('はさみでかみをきります。', 'Saya memotong kertas pakai gunting.', 'I cut paper with scissors.', [DE_TOOL, WO])
+KORE_NIHONGO_NAN = S('これはにほんごで何ですか。', 'Ini bahasa Jepangnya apa?', "What's this in Japanese?", [GO_DE])
+HASAMI_DESU = S('はさみです。', 'Gunting.', "It's scissors.")
+KORE_EIGO_NAN = S('これはえいごで何ですか。', 'Ini bahasa Inggrisnya apa?', "What's this in English?", [GO_DE])
+KAMI_KIRI_Q = S('何でかみをきりますか。', 'Anda memotong kertas pakai apa?', 'What do you cut paper with?', [DE_TOOL, WO, KA])
+
+CARD_DE_TOOL = card('N(alat, bahasa)でVます',
+                    'で setelah alat atau bahasa artinya "pakai" atau "dalam": はしで pakai sumpit, えいごで dalam bahasa Inggris.',
+                    'で after a tool or language means "with" or "in": はしで is with chopsticks, えいごで is in English.',
+                    [HASHI_TABE, EIGO_KAKI])
+CARD_GO_DE = card('Nは〜語で何ですか',
+                  'Untuk menanyakan sebutan suatu benda dalam bahasa lain: これはにほんごで何ですか artinya "Ini bahasa Jepangnya apa?".',
+                  'To ask what something is called in another language: これはにほんごで何ですか means "What\'s this in Japanese?".',
+                  [KORE_NIHONGO_NAN, HASAMI_DESU])
+
+lesson(
+    lambda: sesi(new=[hashi, supuun, kaku], card=CARD_DE_TOOL,
+                 sents=[HASHI_TABE, SUPUUN_GOHAN, NANDE_TABE, EIGO_KAKI, NIHONGO_KAKI_Q, HAI_NIHONGO]),
+    lambda: sesi(new=[pasokon, meeru, okuru],
+                 sents=[PC_MEERU, MEERU_OKURI, KINOU_MEERU, NIHONGO_MEERU, EIGO_KAKI, HASHI_TABE],
+                 extra=[change(MEERU_OKURI, 'past')]),
+    lambda: sesi(new=[kami, hasami, kiru], card=CARD_GO_DE,
+                 sents=[HASAMI_KIRI, KORE_NIHONGO_NAN, HASAMI_DESU, KORE_EIGO_NAN, KAMI_KIRI_Q, PC_MEERU]),
+)
+
+
+@exam_extra
+def _r_nande(s):
+    reply(s, 'Temanmu bertanya. Kamu makan pakai sumpit:', "Your friend asks. You're eating with chopsticks:",
+          NANDE_TABE, HASHI_TABE, [SUPUUN_GOHAN, HASAMI_DESU])
+
+
+# ---------- Pelajaran 2: memberi dan menerima ----------
+ageru = verb('agemasu', 'あげる', 'あげる', 'ru', 'memberi', 'give')
+morau = verb('moraimasu', 'もらう', 'もらう', 'u', 'menerima', 'receive')
+purezento = word('purezento', 'プレゼント', meaning='hadiah', english='present, gift', emoji='🎁')
+hana = word('hana', '花', 'はな', 'bunga', 'flower', '💐')
+kasu = verb('kashimasu', 'かす', 'かす', 'u')
+kariru = verb('karimasu', 'かりる', 'かりる', 'ru')
+oshieru = verb('oshiemasu', 'おしえる', 'おしえる', 'ru')
+narau = verb('naraimasu', 'ならう', 'ならう', 'u')
+
+TOMO_HANA = S('ともだちに花をあげます。', 'Saya memberi bunga kepada teman.', 'I give flowers to a friend.', [AGERU, WO])
+TANAKA_PURE = S('たなかさんにプレゼントをもらいました。', 'Saya menerima hadiah dari Pak Tanaka.', 'I got a present from Mr. Tanaka.',
+                [MORAU, MASHITA])
+DARE_AGE = S('だれに花をあげますか。', 'Anda memberi bunga kepada siapa?', 'Who are you giving the flowers to?', [AGERU, KA])
+HAHA_AGE = S('リナさんにあげます。', 'Saya memberikannya kepada Mbak Rina.', "I'm giving them to Rina.", [AGERU, SAN])
+DARE_MORAI = S('だれにもらいましたか。', 'Anda menerimanya dari siapa?', 'Who did you get it from?', [MORAU, MASHITA, KA])
+KIM_MORAI = S('キムさんにもらいました。', 'Saya menerimanya dari Mas Kim.', 'I got it from Kim.', [MORAU, MASHITA])
+PURE_AGE = S('やまださんにプレゼントをあげました。', 'Saya memberi hadiah kepada Bu Yamada.', 'I gave Ms. Yamada a present.',
+             [AGERU, MASHITA])
+KIM_PEN_KASHI = S('キムさんにペンをかしました。', 'Saya meminjamkan pena kepada Mas Kim.', 'I lent Kim a pen.', [AGERU, MASHITA])
+TOMO_KASA_KARI = S('ともだちにかさをかりました。', 'Saya meminjam payung dari teman.', 'I borrowed an umbrella from a friend.',
+                   [MORAU, MASHITA])
+JISHO_KARI_Q = S('じしょをかりますか。', 'Apakah Anda meminjam kamus?', 'Will you borrow a dictionary?', [WO, KA])
+HON_KASHI = S('リナさんにほんをかします。', 'Saya meminjamkan buku kepada Mbak Rina.', "I'm lending Rina a book.", [AGERU])
+YAMADA_NARAI = S('やまださんににほんごをならいます。', 'Saya belajar bahasa Jepang dari Bu Yamada.',
+                 'I learn Japanese from Ms. Yamada.', [MORAU])
+RINA_OSHIE = S('リナさんにえいごをおしえます。', 'Saya mengajari Mbak Rina bahasa Inggris.', 'I teach Rina English.', [AGERU])
+DARE_NARAI = S('だれににほんごをならいましたか。', 'Anda belajar bahasa Jepang dari siapa?', 'Who did you learn Japanese from?',
+               [MORAU, MASHITA, KA])
+SENSEI_NARAI = S('やまだせんせいにならいました。', 'Saya belajar dari Bu Guru Yamada.', 'I learned from Professor Yamada.',
+                 [MORAU, MASHITA])
+
+CARD_AGERU = card('N(orang)にNをあげます・もらいます',
+                  'あげます memberi, もらいます menerima. Orangnya ditandai に: ともだちにあげます memberi kepada teman, ともだちにもらいます menerima dari teman.',
+                  'あげます is give and もらいます is receive. The person is marked with に: ともだちにあげます is give to a friend, ともだちにもらいます is receive from a friend.',
+                  [TOMO_HANA, TANAKA_PURE])
+CARD_KASU = card('かします・かります・おしえます・ならいます',
+                 'Pasangan yang sama: かします meminjamkan, かります meminjam, おしえます mengajari, ならいます belajar dari. Orangnya tetap ditandai に.',
+                 'Same idea in pairs: かします lend, かります borrow, おしえます teach, ならいます learn from. The person is still marked with に.',
+                 [KIM_PEN_KASHI, TOMO_KASA_KARI])
+
+lesson(
+    lambda: sesi(new=[ageru, morau, purezento], card=CARD_AGERU,
+                 sents=[TANAKA_PURE, DARE_MORAI, KIM_MORAI, PURE_AGE, HAHA_AGE]),
+    lambda: sesi(new=[hana, kasu, kariru], card=CARD_KASU,
+                 sents=[TOMO_HANA, DARE_AGE, KIM_PEN_KASHI, TOMO_KASA_KARI, JISHO_KARI_Q, HON_KASHI],
+                 extra=[change(TOMO_HANA, 'past')]),
+    lambda: sesi(new=[oshieru, narau],
+                 sents=[YAMADA_NARAI, RINA_OSHIE, DARE_NARAI, SENSEI_NARAI, TANAKA_PURE, KIM_PEN_KASHI]),
+)
+
+
+@exam_extra
+def _r_morai(s):
+    reply(s, 'Temanmu bertanya soal hadiahmu. Hadiah itu dari Mas Kim:', 'Your friend asks about your present. It was from Kim:',
+          DARE_MORAI, KIM_MORAI, [HAHA_AGE, PURE_AGE])
+
+
+# ---------- Pelajaran 3: sudah atau belum? ----------
+mou = word('mou', 'もう', meaning='sudah', english='already', pos='adv')
+mada = word('mada', 'まだ', meaning='belum, masih', english='not yet, still', pos='adv')
+hirugohan = word('hirugohan', 'ひるごはん')
+korekara = word('korekara', 'これから', meaning='sebentar lagi, mulai sekarang', english='from now on, about to',
+                pos='adv')
+shukudai = word('shukudai', 'しゅくだい')
+nimotsu = word('nimotsu', 'にもつ')
+chichi = word('chichi', '父', 'ちち', emoji='👨')
+haha = word('haha', '母', 'はは', emoji='👩')
+
+MOU_HIRU_Q = S('もうひるごはんを食べましたか。', 'Apakah Anda sudah makan siang?', 'Have you had lunch yet?', [MOU, WO, KA])
+HAI_MOU = S('はい、もう食べました。', 'Ya, saya sudah makan.', "Yes, I've already eaten.", [MOU])
+IIE_MADA = S('いいえ、まだです。', 'Belum.', 'Not yet.')
+KOREKARA_TABE = S('これから食べます。', 'Saya mau makan sekarang.', "I'm about to eat.")
+MOU_HIRU = S('もうひるごはんを食べました。', 'Saya sudah makan siang.', "I've already had lunch.", [MOU, WO])
+MOU_SHUKU_Q = S('もうしゅくだいをしましたか。', 'Apakah Anda sudah mengerjakan PR?', 'Have you done your homework yet?',
+                [MOU, KA])
+KOREKARA_SHUKU = S('いいえ、これからします。', 'Belum, saya mau mengerjakannya sekarang.', "No, I'm about to do it.")
+MOU_NIMOTSU = S('もうにもつをおくりました。', 'Saya sudah mengirim paketnya.', "I've already sent the package.", [MOU, WO])
+NIMOTSU_Q = S('もうにもつをおくりましたか。', 'Apakah Anda sudah mengirim paketnya?', 'Have you sent the package yet?',
+              [MOU, WO, KA])
+HAHA_MORAI = S('母にかばんをもらいました。', 'Saya menerima tas dari ibu.', 'I got a bag from my mom.', [MORAU, MASHITA])
+CHICHI_MEERU = S('父にメールをおくりました。', 'Saya mengirim surel ke ayah.', 'I sent my dad an email.', [WO, MASHITA])
+HAHA_HANA = S('母に花をあげました。', 'Saya memberi bunga kepada ibu.', 'I gave my mom flowers.', [AGERU, MASHITA])
+
+CARD_MOU = card('もうVました・まだです',
+                'もう artinya sudah. Untuk menjawab "belum", cukup bilang いいえ、まだです.',
+                "もう means already. To answer \"not yet\", just say いいえ、まだです.",
+                [MOU_HIRU_Q, IIE_MADA])
+
+lesson(
+    lambda: sesi(new=[mou, mada, hirugohan], card=CARD_MOU,
+                 sents=[MOU_HIRU_Q, HAI_MOU, IIE_MADA, MOU_HIRU, TANAKA_PURE, HASHI_TABE]),
+    lambda: sesi(new=[korekara, shukudai, nimotsu],
+                 sents=[KOREKARA_TABE, MOU_SHUKU_Q, KOREKARA_SHUKU, MOU_NIMOTSU, NIMOTSU_Q, IIE_MADA]),
+    lambda: sesi(new=[chichi, haha],
+                 sents=[HAHA_MORAI, CHICHI_MEERU, HAHA_HANA, MOU_NIMOTSU, DARE_MORAI, YAMADA_NARAI],
+                 extra=[change(CHICHI_MEERU, 'q')]),
+)
+
+
+@exam_extra
+def _r_mou(s):
+    reply(s, 'Temanmu bertanya. Kamu belum makan siang:', "Your friend asks. You haven't had lunch yet:", MOU_HIRU_Q,
+          IIE_MADA, [HAI_MOU, KOREKARA_SHUKU])
+
+
+# ---------- Pelajaran 4: oleh-oleh ----------
+omiyage = word('omiyage', 'おみやげ', meaning='oleh-oleh', english='souvenir', emoji='🛍️')
+ryokou = word('ryokou', 'りょこう', meaning='perjalanan wisata', english='trip, travel', emoji='🧳')
+okaasan = word('okaasan', 'お母さん', 'おかあさん')
+otousan = word('otousan', 'お父さん', 'おとうさん')
+douzo = word('douzo', 'どうぞ', pos='exp')
+arigatou = word('arigatou', 'ありがとうございます', meaning='terima kasih (sopan)', english='thank you (polite)', pos='exp',
+                romaji='arigatō gozaimasu')
+
+OMIYAGE_DOUZO = S('おみやげです。どうぞ。', 'Ini oleh-oleh. Silakan.', 'This is a souvenir. Here you go.')
+ARIGATOU_S = S('ありがとうございます。', 'Terima kasih banyak.', 'Thank you very much.')
+RYOKOU_OMIYAGE = S('りょこうのおみやげです。', 'Ini oleh-oleh dari perjalanan.', "It's a souvenir from my trip.", [NO])
+OMIYAGE_KAI = S('おみやげをもらいました。', 'Saya menerima oleh-oleh.', 'I got a souvenir.', [MORAU, MASHITA])
+OKAASAN_AGE = S('お母さんにおみやげをあげますか。', 'Apakah Anda memberi oleh-oleh kepada ibu Anda?',
+                'Are you giving your mom a souvenir?', [AGERU, KA])
+HAI_HAHA = S('はい、母にあげます。', 'Ya, saya memberikannya kepada ibu.', "Yes, I'm giving it to my mom.", [AGERU])
+OTOUSAN_Q = S('お父さんに何をもらいましたか。', 'Anda menerima apa dari ayah Anda?', 'What did you get from your dad?',
+              [MORAU, MASHITA, KA])
+CHICHI_TOKEI = S('父にとけいをもらいました。', 'Saya menerima jam dari ayah.', 'I got a watch from my dad.', [MORAU, MASHITA])
+
+
+@exam_extra
+def _r_douzo(s):
+    reply(s, 'Temanmu memberimu oleh-oleh:', 'Your friend gives you a souvenir:', OMIYAGE_DOUZO, ARIGATOU_S,
+          [IIE_MADA, OMIYAGE_KAI])
+
+
+@exam_extra
+def _s_omiyage(s):
+    scene(s, 'Kamu memberi oleh-oleh kepada temanmu.', "You're giving a souvenir to your friend.", OMIYAGE_DOUZO,
+          [OMIYAGE_KAI, ARIGATOU_S])
+
+
+lesson(
+    lambda: sesi(new=[omiyage, douzo, arigatou],
+                 sents=[OMIYAGE_DOUZO, ARIGATOU_S, OMIYAGE_KAI, TOMO_HANA, PURE_AGE],
+                 extra=[_r_douzo]),
+    lambda: sesi(new=[ryokou, okaasan, otousan],
+                 sents=[RYOKOU_OMIYAGE, OKAASAN_AGE, HAI_HAHA, OTOUSAN_Q, CHICHI_TOKEI, HAHA_MORAI],
+                 extra=[_s_omiyage]),
+    lambda: sesi(sents=[MOU_HIRU_Q, KOREKARA_TABE, NIHONGO_MEERU, KORE_NIHONGO_NAN, KIM_PEN_KASHI, CHICHI_TOKEI,
+                        RYOKOU_OMIYAGE],
+                 extra=[_r_mou, _r_morai, change(HAI_HAHA, 'neg')]),
+)
+end_unit()
+
+# =====================================================================================================
+unit('u6', 3, 'Suka dan Bisa', 'Likes and Skills',
+     'Menjelaskan benda dan tempat dengan kata sifat, bilang suka, pandai, dan alasannya',
+     'Describe things and places with adjectives, and say what you like, what you are good at, and why', [
+         ('Mahal atau murah?', 'Pricey or cheap?', 'pola'),
+         ('Kota yang tenang', 'A quiet town', 'pola'),
+         ('Suka dan pandai', 'Likes and skills', 'pola'),
+         ('Kenapa?', 'Why?', 'cerita'),
+     ])
+
+I_DESU = pattern('i-desu', 'Nは(い)です', 'N itu ~ (kata sifat -i)', 'N is ~ (i-adjective)', 'このくるまはたかいです')
+I_NOUN = pattern('i-adj-noun', '(い) + N', 'kata sifat -i di depan benda', 'i-adjective before a noun', 'あたらしいかばん')
+KUNAI = pattern('kunai', '(い)くないです', 'tidak ~ (kata sifat -i)', 'not ~ (i-adjective)', 'おもしろくないです')
+NA_DESU = pattern('na-desu', 'Nは(な)です', 'N itu ~ (kata sifat -na)', 'N is ~ (na-adjective)', 'このはなはきれいです')
+NA_NOUN = pattern('na-adj-noun', '(な)な + N', 'kata sifat -na di depan benda', 'na-adjective before a noun',
+                  'しずかなまち')
+DOU = pattern('dou-desuka', 'Nはどうですか', 'Bagaimana N?', 'How is N?', 'にほんごはどうですか')
+TOTEMO = pattern('totemo-amari', 'とても・あまり', 'sangat, tidak begitu', 'very, not very', 'とてもおもしろいです')
+GA_SUKI = pattern('ga-suki', 'Nがすきです', 'suka N', 'like N', 'おんがくがすきです')
+GA_JOUZU = pattern('ga-jouzu', 'Nがじょうずです', 'pandai N', 'good at N', 'りょうりがじょうずです')
+GA_WAKARU = pattern('ga-wakarimasu', 'Nがわかります', 'mengerti N', 'understand N', 'かんじがわかります')
+GA_ARU = pattern('ga-arimasu', 'Nがあります', 'punya N, ada N', 'have N', 'じかんがあります')
+KARA = pattern('kara-alasan', '〜から、〜', 'karena ~', 'because ~', 'いそがしいですから')
+DONNA = pattern('donna', 'どんなN', 'N seperti apa', 'what kind of N', 'どんなえいがですか')
+GA_DEMO = pattern('ga-shikashi', '〜が、〜', '~, tetapi ~', '~, but ~', 'むずかしいですが、おもしろいです')
+form_pattern('adj', 'neg', KUNAI)
+gloss('な', 'な', '(penghubung kata sifat -na)', '(na-adjective link)')
+spare('が', GA_SUKI)
+spare('な', NA_NOUN)
+spare('から', KARA)
+
+# ---------- Pelajaran 1: mahal atau murah? ----------
+takai = adj_i('takai', '高い', 'たかい', 'mahal; tinggi', 'expensive; tall')
+yasui = adj_i('yasui', '安い', 'やすい')
+atarashii = adj_i('atarashii', '新しい', 'あたらしい')
+ookii = adj_i('ookii', '大きい', 'おおきい', emoji=False)
+chiisai = adj_i('chiisai', '小さい', 'ちいさい', emoji=False)
+furui = adj_i('furui', '古い', 'ふるい')
+oishii = adj_i('oishii', 'おいしい')
+omoshiroi = adj_i('omoshiroi', 'おもしろい')
+tsumaranai = adj_i('tsumaranai', 'つまらない')
+
+KURUMA_TAKAI = S('このくるまは高いです。', 'Mobil ini mahal.', 'This car is expensive.', [KONO, I_DESU])
+PEN_YASUI = S('このペンは安いです。', 'Pena ini murah.', 'This pen is cheap.', [KONO, I_DESU])
+ATARASHII_PC_Q = S('それは新しいパソコンですか。', 'Apakah itu komputer baru?', 'Is that a new computer?', [I_NOUN, KA])
+ATARASHII_KABAN = S('新しいかばんです。', 'Ini tas baru.', "It's a new bag.", [I_NOUN])
+TAKAI_TOKEI_NE = S('高いとけいですね。', 'Jamnya mahal, ya.', "That's an expensive watch.", [I_NOUN, NE])
+KABAN_OOKII = S('このかばんは大きいです。', 'Tas ini besar.', 'This bag is big.', [KONO, I_DESU])
+CHIISAI_KURUMA = S('小さいくるまです。', 'Ini mobil kecil.', "It's a small car.", [I_NOUN])
+GAKKOU_FURUI = S('この学校は古いです。', 'Sekolah ini tua.', 'This school is old.', [KONO, I_DESU])
+PC_FURUI = S('わたしのパソコンは古いです。', 'Komputer saya sudah lama.', 'My computer is old.', [NO, I_DESU])
+OOKII_EKI = S('大きい駅ですね。', 'Stasiunnya besar, ya.', "It's a big station, huh.", [I_NOUN, NE])
+EIGA_OMOSHIROI = S('このえいがはおもしろいです。', 'Film ini seru.', 'This movie is fun.', [KONO, I_DESU])
+HON_KUNAI = S('このほんはおもしろくないです。', 'Buku ini tidak menarik.', "This book isn't interesting.", [KONO, KUNAI])
+GOHAN_OISHII = S('このごはんはおいしいです。', 'Nasi ini enak.', 'This rice is delicious.', [KONO, I_DESU])
+TSUMARANAI_EIGA = S('つまらないえいがでした。', 'Filmnya membosankan.', 'It was a boring movie.', [I_NOUN])
+TAKAKUNAI = S('このとけいは高くないです。', 'Jam ini tidak mahal.', "This watch isn't expensive.", [KONO, KUNAI])
+
+CARD_I = card('Nは(い)です・(い) + N',
+              'Kata sifat -i berakhiran い: 高い mahal. Bisa di akhir kalimat (このくるまは高いです) atau langsung di depan benda (高いくるま).',
+              'i-adjectives end in い: 高い is expensive. They go at the end (このくるまは高いです) or right before a noun (高いくるま).',
+              [KURUMA_TAKAI, ATARASHII_KABAN])
+CARD_KUNAI = card('(い)くないです',
+                  'Untuk bilang "tidak", ganti い terakhir dengan くない: 高い jadi 高くない.',
+                  'To say "not", swap the last い for くない: 高い becomes 高くない.',
+                  [HON_KUNAI, TAKAKUNAI])
+
+lesson(
+    lambda: sesi(new=[takai, yasui, atarashii], card=CARD_I,
+                 sents=[KURUMA_TAKAI, PEN_YASUI, ATARASHII_PC_Q, ATARASHII_KABAN, TAKAI_TOKEI_NE]),
+    lambda: sesi(new=[ookii, chiisai, furui],
+                 sents=[KABAN_OOKII, CHIISAI_KURUMA, GAKKOU_FURUI, PC_FURUI, OOKII_EKI, PEN_YASUI]),
+    lambda: sesi(new=[oishii, omoshiroi, tsumaranai], card=CARD_KUNAI,
+                 sents=[EIGA_OMOSHIROI, HON_KUNAI, GOHAN_OISHII, TSUMARANAI_EIGA, TAKAKUNAI, KABAN_OOKII],
+                 extra=[change(KURUMA_TAKAI, 'neg')]),
+)
+
+
+@exam_extra
+def _s_takai(s):
+    scene(s, 'Harga jam itu tinggi sekali. Kamu kaget.', 'That watch is really pricey. You are surprised.',
+          TAKAI_TOKEI_NE, [PEN_YASUI, TAKAKUNAI])
+
+
+# ---------- Pelajaran 2: kota yang tenang ----------
+kirei = adj_na('kirei', 'きれい')
+shizuka = adj_na('shizuka', 'しずか')
+nigiyaka = adj_na('nigiyaka', 'にぎやか')
+machi = word('machi', 'まち', meaning='kota', english='town', emoji='🏙️')
+yuumei = adj_na('yuumei', '有名', 'ゆうめい')
+shinsetsu = adj_na('shinsetsu', 'しんせつ')
+totemo = word('totemo', 'とても', pos='adv')
+amari = word('amari', 'あまり', pos='adv')
+dou = word('dou', 'どう', pos='q')
+
+HANA_KIREI = S('この花はきれいです。', 'Bunga ini indah.', 'These flowers are pretty.', [KONO, NA_DESU])
+KIREI_HANA = S('きれいな花ですね。', 'Bunganya indah, ya.', 'What pretty flowers.', [NA_NOUN, NE])
+EKI_NIGIYAKA = S('駅はにぎやかです。', 'Stasiunnya ramai.', 'The station is lively.', [NA_DESU])
+SHIZUKA_KYOU = S('しずかなきょうしつです。', 'Ini ruang kelas yang tenang.', "It's a quiet classroom.", [NA_NOUN])
+KYOU_SHIZUKA_Q = S('きょうしつはしずかですか。', 'Apakah ruang kelasnya tenang?', 'Is the classroom quiet?', [NA_DESU, KA])
+MACHI_SHIZUKA = S('わたしのまちはしずかです。', 'Kota saya tenang.', 'My town is quiet.', [NO, NA_DESU])
+YAMADA_SHINSETSU = S('やまださんはしんせつです。', 'Bu Yamada ramah.', 'Ms. Yamada is kind.', [SAN, NA_DESU])
+YUUMEI_MACHI_Q = S('有名なまちですか。', 'Apakah ini kota terkenal?', 'Is it a famous town?', [NA_NOUN, KA])
+SHINSETSU_SENSEI = S('しんせつなせんせいです。', 'Gurunya baik hati.', "She's a kind teacher.", [NA_NOUN])
+MACHI_NEG = S('このまちはしずかじゃありません。', 'Kota ini tidak tenang.', "This town isn't quiet.", [KONO, JA])
+NIHONGO_DOU = S('にほんごはどうですか。', 'Bagaimana bahasa Jepang?', "How's Japanese?", [DOU])
+TOTEMO_OMOSHIROI = S('とてもおもしろいです。', 'Sangat menarik.', "It's really interesting.", [TOTEMO])
+AMARI_TAKAKUNAI = S('あまり高くないです。', 'Tidak begitu mahal.', "It's not very expensive.", [TOTEMO, KUNAI])
+MACHI_TOTEMO = S('このまちはとてもきれいです。', 'Kota ini sangat indah.', 'This town is very pretty.', [KONO, TOTEMO])
+AMARI_SHIZUKA_NEG = S('あまりしずかじゃありません。', 'Tidak begitu tenang.', "It's not very quiet.", [TOTEMO, JA])
+MACHI_DOU = S('あなたのまちはどうですか。', 'Bagaimana kota Anda?', "How's your town?", [NO, DOU])
+
+CARD_NA = card('Nは(な)です・(な)な + N',
+               'Kata sifat -na seperti きれい dan しずか memakai です di akhir kalimat, dan な kalau ada di depan benda: しずかなまち.',
+               'na-adjectives like きれい and しずか take です at the end, and な before a noun: しずかなまち.',
+               [HANA_KIREI, KIREI_HANA])
+CARD_TOTEMO = card('とても・あまり・どう',
+                   'とても artinya sangat. あまり dipakai dengan bentuk negatif, artinya tidak begitu. どうですか untuk bertanya bagaimana.',
+                   'とても means very. あまり goes with a negative and means not very. どうですか asks how something is.',
+                   [NIHONGO_DOU, AMARI_TAKAKUNAI])
+
+lesson(
+    lambda: sesi(new=[kirei, shizuka, nigiyaka], card=CARD_NA,
+                 sents=[HANA_KIREI, KIREI_HANA, EKI_NIGIYAKA, SHIZUKA_KYOU, KYOU_SHIZUKA_Q]),
+    lambda: sesi(new=[machi, yuumei, shinsetsu],
+                 sents=[MACHI_SHIZUKA, YAMADA_SHINSETSU, YUUMEI_MACHI_Q, SHINSETSU_SENSEI, MACHI_NEG, KIREI_HANA],
+                 extra=[change(EKI_NIGIYAKA, 'neg')]),
+    lambda: sesi(new=[totemo, amari, dou], card=CARD_TOTEMO,
+                 sents=[NIHONGO_DOU, TOTEMO_OMOSHIROI, AMARI_TAKAKUNAI, MACHI_TOTEMO, AMARI_SHIZUKA_NEG, MACHI_DOU]),
+)
+
+
+@exam_extra
+def _r_dou(s):
+    reply(s, 'Temanmu bertanya. Menurutmu bahasa Jepang seru sekali:', 'Your friend asks. You think Japanese is really fun:',
+          NIHONGO_DOU, TOTEMO_OMOSHIROI, [AMARI_TAKAKUNAI, MACHI_NEG])
+
+
+# ---------- Pelajaran 3: suka dan pandai ----------
+suki = adj_na('suki', 'すき', meaning='suka', english='like')
+kirai = adj_na('kirai', 'きらい', meaning='benci, tidak suka', english='dislike, hate')
+ongaku = word('ongaku', 'おんがく')
+jouzu = adj_na('jouzu', 'じょうず', meaning='pandai, jago', english='good at')
+heta = adj_na('heta', 'へた', meaning='payah, tidak pandai', english='bad at')
+ryouri = word('ryouri', 'りょうり')
+wakaru = verb('wakarimasu', 'わかる', 'わかる', 'u', 'mengerti', 'understand')
+kanji_w = word('kanji', 'かんじ')
+sukoshi = word('sukoshi', 'すこし', meaning='sedikit', english='a little', pos='adv')
+
+ONGAKU_SUKI = S('おんがくがすきです。', 'Saya suka musik.', 'I like music.', [GA_SUKI])
+SAKKAA_SUKI_Q = S('サッカーがすきですか。', 'Apakah Anda suka sepak bola?', 'Do you like soccer?', [GA_SUKI, KA])
+HAI_TOTEMO_SUKI = S('はい、とてもすきです。', 'Ya, saya sangat suka.', 'Yes, I really like it.', [TOTEMO])
+SHUKUDAI_KIRAI = S('しゅくだいがきらいです。', 'Saya benci PR.', 'I hate homework.', [GA_SUKI])
+EIGA_SUKI_Q = S('えいががすきですか。', 'Apakah Anda suka film?', 'Do you like movies?', [GA_SUKI, KA])
+ONGAKU_KIRAI_NEG = S('おんがくはきらいじゃありません。', 'Saya tidak benci musik.', "I don't dislike music.", [JA])
+RINA_RYOURI = S('リナさんはりょうりがじょうずです。', 'Mbak Rina pandai memasak.', 'Rina is good at cooking.',
+                [SAN, GA_JOUZU])
+W_RYOURI_HETA = S('わたしはりょうりがへたです。', 'Saya payah dalam memasak.', "I'm bad at cooking.", [GA_JOUZU])
+KIM_SAKKAA = S('キムさんはサッカーがじょうずですね。', 'Mas Kim jago sepak bola, ya.', "Kim is good at soccer, isn't he?",
+               [SAN, GA_JOUZU, NE])
+NIHONGO_JOUZU = S('にほんごがじょうずですね。', 'Bahasa Jepang Anda bagus, ya.', 'Your Japanese is good.', [GA_JOUZU, NE])
+RYOURI_SUKI = S('りょうりがすきです。', 'Saya suka memasak.', 'I like cooking.', [GA_SUKI])
+KANJI_WAKARU_Q = S('かんじがわかりますか。', 'Apakah Anda mengerti kanji?', 'Do you understand kanji?', [GA_WAKARU, KA])
+SUKOSHI_WAKARU = S('すこしわかります。', 'Saya sedikit mengerti.', 'I understand a little.')
+NIHONGO_SUKOSHI = S('にほんごがすこしわかります。', 'Saya sedikit mengerti bahasa Jepang.', 'I understand a little Japanese.',
+                    [GA_WAKARU])
+EIGO_WAKARU = S('えいごがわかります。', 'Saya mengerti bahasa Inggris.', 'I understand English.', [GA_WAKARU])
+KANJI_WAKARANAI = S('かんじはわかりません。', 'Saya tidak mengerti kanji.', "I don't understand kanji.", [MASEN])
+
+CARD_SUKI = card('Nがすきです・Nがじょうずです',
+                 'Benda yang disukai atau dikuasai ditandai が, bukan を: おんがくがすきです saya suka musik.',
+                 'The thing you like or are good at is marked with が, not を: おんがくがすきです means I like music.',
+                 [ONGAKU_SUKI, RINA_RYOURI])
+CARD_WAKARU = card('Nがわかります',
+                   'わかります (mengerti) juga memakai が: かんじがわかります. すこし artinya sedikit.',
+                   'わかります (understand) also takes が: かんじがわかります. すこし means a little.',
+                   [KANJI_WAKARU_Q, SUKOSHI_WAKARU])
+
+lesson(
+    lambda: sesi(new=[suki, kirai, ongaku], card=CARD_SUKI,
+                 sents=[ONGAKU_SUKI, SAKKAA_SUKI_Q, HAI_TOTEMO_SUKI, SHUKUDAI_KIRAI, EIGA_SUKI_Q, ONGAKU_KIRAI_NEG]),
+    lambda: sesi(new=[jouzu, heta, ryouri],
+                 sents=[RINA_RYOURI, W_RYOURI_HETA, KIM_SAKKAA, NIHONGO_JOUZU, RYOURI_SUKI, ONGAKU_SUKI],
+                 extra=[change(RYOURI_SUKI, 'neg')]),
+    lambda: sesi(new=[wakaru, kanji_w, sukoshi], card=CARD_WAKARU,
+                 sents=[KANJI_WAKARU_Q, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, EIGO_WAKARU, KANJI_WAKARANAI, RINA_RYOURI]),
+)
+
+
+@exam_extra
+def _r_suki(s):
+    reply(s, 'Temanmu bertanya. Kamu suka sekali sepak bola:', 'Your friend asks. You love soccer:', SAKKAA_SUKI_Q,
+          HAI_TOTEMO_SUKI, [SHUKUDAI_KIRAI, SUKOSHI_WAKARU])
+
+
+@exam_extra
+def _r_kanji(s):
+    reply(s, 'Gurumu bertanya. Kamu baru sedikit mengerti kanji:', 'Your teacher asks. You only understand a little kanji:',
+          KANJI_WAKARU_Q, SUKOSHI_WAKARU, [HAI_TOTEMO_SUKI, EIGO_WAKARU])
+
+
+# ---------- Pelajaran 4: kenapa? ----------
+doushite = word('doushite', 'どうして', meaning='kenapa', english='why', pos='q')
+jikan = word('jikan', '時間', 'じかん', 'waktu', 'time', '⏳')
+aru = verb('arimasu', 'ある', 'ある', 'u', 'ada, punya (benda)', 'have, there is (things)')
+isogashii = adj_i('isogashii', 'いそがしい')
+zenzen = word('zenzen', 'ぜんぜん', meaning='sama sekali (tidak)', english='(not) at all', pos='adv')
+yoku = word('yoku', 'よく', meaning='sering; dengan baik', english='often; well', pos='adv')
+donna = word('donna', 'どんな', pos='q')
+muzukashii = adj_i('muzukashii', 'むずかしい')
+
+JIKAN_Q = S('時間がありますか。', 'Apakah Anda punya waktu?', 'Do you have time?', [GA_ARU, KA])
+KYOU_JIKAN_NEG = S('きょうは時間がありません。', 'Hari ini saya tidak punya waktu.', "I don't have time today.",
+                   [GA_ARU, MASEN])
+DOUSHITE_Q = S('どうしてきのう来ませんでしたか。', 'Kenapa kemarin Anda tidak datang?', "Why didn't you come yesterday?",
+               [MASENDESHITA, KA])
+JIKAN_KARA = S('時間がありませんでしたから。', 'Karena saya tidak punya waktu.', "Because I didn't have time.",
+               [GA_ARU, KARA])
+ISOGASHII_KARA = S('いそがしいですから、行きません。', 'Karena sibuk, saya tidak pergi.', "I'm busy, so I'm not going.",
+                   [KARA, MASEN])
+ASHITA_JIKAN = S('あしたは時間があります。', 'Besok saya punya waktu.', 'I have time tomorrow.', [GA_ARU])
+ZENZEN_WAKARANAI = S('かんじがぜんぜんわかりません。', 'Saya sama sekali tidak mengerti kanji.',
+                     "I don't understand kanji at all.", [GA_WAKARU, MASEN])
+YOKU_EIGA = S('よくえいがを見ます。', 'Saya sering menonton film.', 'I often watch movies.', [WO])
+YOKU_WAKARU = S('よくわかります。', 'Saya mengerti dengan baik.', 'I understand well.')
+DOUSHITE_ISOGASHII = S('どうしていそがしいですか。', 'Kenapa Anda sibuk?', 'Why are you busy?', [KA])
+SHIGOTO_KARA = S('しごとがありますから。', 'Karena ada pekerjaan.', 'Because I have work.', [GA_ARU, KARA])
+DONNA_EIGA = S('どんなえいががすきですか。', 'Anda suka film seperti apa?', 'What kind of movies do you like?',
+               [DONNA, GA_SUKI])
+OMOSHIROI_EIGA_SUKI = S('おもしろいえいががすきです。', 'Saya suka film yang lucu.', 'I like funny movies.',
+                        [I_NOUN, GA_SUKI])
+MUZUKASHII_GA = S('にほんごはむずかしいですが、おもしろいです。', 'Bahasa Jepang sulit, tetapi menarik.',
+                  'Japanese is hard, but interesting.', [GA_DEMO, I_DESU])
+DONNA_MACHI = S('どんなまちですか。', 'Kotanya seperti apa?', 'What kind of town is it?', [DONNA])
+SHIZUKA_MACHI = S('しずかなまちです。', 'Kotanya tenang.', "It's a quiet town.", [NA_NOUN])
+
+CARD_KARA = card('〜から、〜・どうして',
+                 'どうして artinya kenapa. Jawab dengan alasan + から (karena): いそがしいですから.',
+                 'どうして means why. Answer with a reason + から (because): いそがしいですから.',
+                 [DOUSHITE_Q, JIKAN_KARA])
+CARD_DONNA = card('どんなN・〜が、〜',
+                  'どんな + benda untuk bertanya "seperti apa". が di tengah kalimat artinya "tetapi".',
+                  'どんな + noun asks "what kind of". が in the middle of a sentence means "but".',
+                  [DONNA_EIGA, MUZUKASHII_GA])
+
+
+@exam_extra
+def _r_doushite(s):
+    reply(s, 'Temanmu bertanya kenapa kamu tidak datang. Kamu tidak punya waktu:',
+          "Your friend asks why you didn't come. You didn't have time:", DOUSHITE_Q, JIKAN_KARA,
+          [ASHITA_JIKAN, YOKU_WAKARU])
+
+
+@exam_extra
+def _r_donna(s):
+    reply(s, 'Temanmu bertanya soal kotamu. Kotamu tenang:', 'Your friend asks about your town. It is quiet:',
+          DONNA_MACHI, SHIZUKA_MACHI, [MACHI_NEG, NIHONGO_DOU])
+
+
+lesson(
+    lambda: sesi(new=[doushite, jikan, aru], card=CARD_KARA,
+                 sents=[JIKAN_Q, KYOU_JIKAN_NEG, DOUSHITE_Q, JIKAN_KARA, ASHITA_JIKAN, SHIGOTO_KARA]),
+    lambda: sesi(new=[isogashii, zenzen, yoku],
+                 sents=[ISOGASHII_KARA, ZENZEN_WAKARANAI, YOKU_EIGA, YOKU_WAKARU, DOUSHITE_ISOGASHII, JIKAN_KARA],
+                 extra=[_r_doushite]),
+    lambda: sesi(new=[donna, muzukashii], card=CARD_DONNA,
+                 sents=[DONNA_EIGA, OMOSHIROI_EIGA_SUKI, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI, ONGAKU_SUKI],
+                 extra=[_r_donna, _r_suki]),
+)
+end_unit()
+
+stage_exam(3)
+checkpoint(3, 'vocab:hashi', TANAKA_PURE, ONGAKU_SUKI, MUZUKASHII_GA)

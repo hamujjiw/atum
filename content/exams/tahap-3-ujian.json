@@ -3,289 +3,266 @@
   "passScore": 0.8,
   "questions": [
     {
+      "id": "e1",
       "type": "L04",
-      "instruction": "Kamu mau ke stasiun. Pilih jawaban yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Temanmu bertanya:",
-        "jp": "どこへ行きますか。"
+        "id": "Temanmu bertanya. Kamu belum makan siang:",
+        "jp": "もうひるごはんを食べましたか。"
       },
-      "choices": ["えきへ行きます。", "うちへかえります。", "なんで行きますか。"],
-      "answer": "えきへ行きます。",
-      "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu", "kanji:行"],
-      "id": "e1"
+      "choices": ["いいえ、まだです。", "はい、もう食べました。", "いいえ、これからします。"],
+      "answer": "いいえ、まだです。",
+      "items": ["vocab:iie", "vocab:mada"]
     },
     {
+      "id": "e2",
+      "type": "L04",
+      "instruction": "Pilih jawaban yang pas",
+      "prompt": {
+        "id": "Temanmu bertanya kenapa kamu tidak datang. Kamu tidak punya waktu:",
+        "jp": "どうしてきのう来ませんでしたか。"
+      },
+      "choices": ["時間がありませんでしたから。", "あしたは時間があります。", "よくわかります。"],
+      "answer": "時間がありませんでしたから。",
+      "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:jikan", "vocab:arimasu"]
+    },
+    {
+      "id": "e3",
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Kamu bilang kamu naik bus ke sekolah."
+        "id": "Kamu memberi oleh-oleh kepada temanmu."
       },
-      "choices": ["バスで学校へ行きます。", "でんしゃで行きます。", "会社へ行きます。"],
-      "answer": "バスで学校へ行きます。",
-      "items": [
-        "pattern:de-ikimasu",
-        "pattern:e-ikimasu",
-        "vocab:basu",
-        "vocab:gakkou",
-        "vocab:ikimasu",
-        "kanji:学",
-        "kanji:校",
-        "kanji:行"
-      ],
-      "id": "e2"
+      "choices": ["おみやげです。どうぞ。", "おみやげをもらいました。", "ありがとうございます。"],
+      "answer": "おみやげです。どうぞ。",
+      "items": ["vocab:omiyage", "vocab:douzo"]
     },
     {
-      "type": "L03",
-      "instruction": "Apa arti kanji ini?",
-      "prompt": {
-        "jp": "行",
-        "audioText": "いきます"
-      },
-      "choices": ["pergi", "berkata", "listrik"],
-      "answer": "pergi",
-      "items": ["kanji:行"],
-      "id": "e3"
-    },
-    {
-      "type": "L03",
-      "prompt": {
-        "jp": "食堂でひるごはんを食べます。",
-        "audioText": "しょくどうでひるごはんをたべます"
-      },
-      "choices": [
-        "Saya makan siang di kantin.",
-        "Ini dalam bahasa Jepang disebut apa?",
-        "Ya, sudah saya kirim.",
-        "Ayo bicara lewat telepon."
-      ],
-      "answer": "Saya makan siang di kantin.",
-      "items": [
-        "pattern:de-basho",
-        "pattern:wo-tabemasu",
-        "vocab:shokudou",
-        "vocab:hirugohan",
-        "vocab:tabemasu",
-        "kanji:食"
-      ],
-      "id": "e4"
-    },
-    {
+      "id": "e4",
       "type": "L04",
-      "instruction": "Kamu bangun jam tujuh. Pilih jawaban yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Temanmu bertanya:",
-        "jp": "何時におきますか。"
+        "id": "Temanmu bertanya. Kamu makan pakai sumpit:",
+        "jp": "何で食べますか。"
       },
-      "choices": ["七時におきます。", "毎晩十時にねます。", "九時から五時まではたらきます。"],
-      "answer": "七時におきます。",
-      "items": ["pattern:ji-ni", "vocab:shichiji", "vocab:okimasu", "kanji:七", "kanji:時"],
-      "id": "e5"
+      "choices": ["はしで食べます。", "スプーンでごはんを食べます。", "はさみです。"],
+      "answer": "はしで食べます。",
+      "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"]
     },
     {
-      "type": "L06",
+      "id": "e5",
+      "type": "L04",
       "prompt": {
-        "jp": "九時から五時まではたらきます。",
-        "audioText": "くじからごじまではたらきます"
+        "id": "sumpit"
       },
-      "tokens": ["Saya", "bekerja", "dari", "jam", "sembilan", "sampai", "jam", "lima"],
-      "distractors": ["menulis", "kartu", "pos"],
-      "items": [
-        "pattern:kara-made",
-        "vocab:kuji",
-        "vocab:hatarakimasu",
-        "kanji:九",
-        "kanji:時",
-        "kanji:五"
-      ],
-      "id": "e6"
+      "choices": ["はし", "時間", "りょうり"],
+      "answer": "はし",
+      "items": ["vocab:hashi"]
     },
     {
+      "id": "e6",
       "type": "L09",
       "prompt": {
-        "before": "ぶたにくは",
+        "id": "Saya menerima jam dari ayah.",
+        "before": "父にとけいを",
         "after": "。"
       },
-      "choices": ["食べません", "へ", "の"],
-      "answer": "食べません",
-      "items": ["pattern:masen", "vocab:butaniku", "vocab:tabemasu", "kanji:食"],
-      "id": "e7"
+      "choices": ["もらいました", "ありました", "わかりました"],
+      "answer": "もらいました",
+      "items": [
+        "pattern:ni-moraimasu",
+        "pattern:mashita",
+        "vocab:chichi",
+        "vocab:tokei",
+        "vocab:moraimasu"
+      ]
     },
     {
-      "type": "L04",
-      "instruction": "Pilih cara bacanya",
-      "reading": true,
+      "id": "e7",
+      "type": "L06",
       "prompt": {
-        "id": "membaca",
-        "jp": "読みます"
+        "id": "Saya mengerti bahasa Inggris."
       },
-      "choices": ["よみます", "でんわします", "いいます"],
-      "answer": "よみます",
-      "items": ["vocab:yomimasu", "kanji:読"],
-      "id": "e8"
+      "tokens": ["えいご", "が", "わかります"],
+      "distractors": ["きれい", "の"],
+      "items": ["pattern:ga-wakarimasu", "vocab:eigo", "vocab:wakarimasu"]
     },
     {
-      "type": "L05",
-      "pairs": [
-        ["えいが", "film"],
-        ["おんがく", "musik"],
-        ["しんぶん", "koran"],
-        ["てがみ", "surat"]
-      ],
-      "items": ["vocab:eiga", "vocab:ongaku", "vocab:shinbun", "vocab:tegami"],
-      "id": "e9"
-    },
-    {
+      "id": "e8",
       "type": "L04",
-      "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Kamu mau tahu harga sweter yang kamu pegang."
+        "id": "Saya suka memasak."
       },
-      "choices": ["このセーターはいくらですか。", "このセーターは高いです。", "これをください。"],
-      "answer": "このセーターはいくらですか。",
-      "items": ["pattern:kono", "pattern:ikura-desu-ka", "vocab:seetaa", "vocab:ikura"],
-      "id": "e10"
+      "choices": ["りょうりがすきです。", "どんなえいががすきですか。", "おんがくがすきです。"],
+      "answer": "りょうりがすきです。",
+      "items": ["pattern:ga-suki", "vocab:ryouri", "vocab:suki"]
     },
     {
+      "id": "e9",
       "type": "L02",
-      "audioText": "きのうえいがをみました",
-      "choices": [
-        "きのうえいがを見ました。",
-        "電話で話しましょう。",
-        "リナさんにノートをかりました。"
-      ],
-      "answer": "きのうえいがを見ました。",
-      "items": [
-        "pattern:mashita",
-        "pattern:wo-tabemasu",
-        "vocab:kinou",
-        "vocab:eiga",
-        "vocab:mimasu",
-        "kanji:見"
-      ],
-      "id": "e11"
+      "audioText": "かんじがわかりますか",
+      "choices": ["かんじがわかりますか。", "えいががすきですか。", "にほんごがすこしわかります。"],
+      "answer": "かんじがわかりますか。",
+      "items": ["pattern:ga-wakarimasu", "pattern:desu-ka", "vocab:kanji", "vocab:wakarimasu"]
     },
     {
-      "type": "L04",
-      "instruction": "Kamu di rumah saja. Pilih jawaban yang pas",
-      "prompt": {
-        "id": "Temanmu bertanya:",
-        "jp": "しゅうまつ、どこかへ行きましたか。"
-      },
-      "choices": [
-        "いいえ、どこも行きませんでした。",
-        "はい、きょうとへ行きました。",
-        "ゆうべべんきょうしました。"
-      ],
-      "answer": "いいえ、どこも行きませんでした。",
-      "items": [
-        "pattern:dokomo",
-        "pattern:masendeshita",
-        "vocab:iie",
-        "vocab:dokomo",
-        "vocab:ikimasu",
-        "kanji:行"
-      ],
-      "id": "e12"
-    },
-    {
-      "type": "L04",
-      "instruction": "Kamu mau ikut. Pilih jawaban yang pas",
-      "prompt": {
-        "id": "Temanmu mengajak:",
-        "jp": "こんどコンサートへ行きませんか。"
-      },
-      "choices": ["いいですね。行きましょう。", "あしたはちょっと…。", "ざんねんです。"],
-      "answer": "いいですね。行きましょう。",
-      "items": ["pattern:mashou", "vocab:iidesune", "vocab:ikimasu", "kanji:行"],
-      "id": "e13"
-    },
-    {
+      "id": "e10",
       "type": "L06",
       "prompt": {
-        "id": "Ayo bertemu di stasiun."
+        "jp": "おみやげです。どうぞ。",
+        "audioText": "おみやげですどうぞ"
       },
-      "tokens": ["えき", "で", "会いましょう"],
-      "distractors": ["話します", "です"],
-      "items": ["pattern:mashou", "pattern:de-basho", "vocab:eki", "vocab:aimasu", "kanji:会"],
-      "id": "e14"
+      "tokens": ["Ini", "oleh-oleh", "Silakan"],
+      "distractors": ["terkenal", "kanji", "membosankan"],
+      "items": ["vocab:omiyage", "vocab:douzo"]
     },
     {
+      "id": "e11",
       "type": "L03",
-      "instruction": "Apa arti kanji ini?",
       "prompt": {
-        "jp": "話",
-        "audioText": "でんわします"
+        "jp": "このとけいは高くないです。",
+        "audioText": "このとけいはたかくないです"
       },
-      "choices": ["bicara; cerita", "listrik", "berkata"],
-      "answer": "bicara; cerita",
-      "items": ["kanji:話"],
-      "id": "e15"
+      "choices": ["Jam ini tidak mahal.", "Jam ini punya Pak Tanaka.", "Jam ini buatan mana?"],
+      "answer": "Jam ini tidak mahal.",
+      "items": ["pattern:kono", "pattern:kunai", "vocab:kono", "vocab:tokei", "vocab:takai"]
     },
     {
+      "id": "e12",
       "type": "L06",
       "prompt": {
-        "jp": "友だちにかさをかりました。",
-        "audioText": "ともだちにかさをかりました"
+        "id": "Kota ini sangat indah."
       },
-      "tokens": ["Saya", "meminjam", "payung", "dari", "teman"],
-      "distractors": ["menelepon", "Anda", "siapa"],
+      "tokens": ["この", "まち", "は", "とても", "きれい", "です"],
+      "distractors": ["すこし", "を"],
       "items": [
-        "pattern:ni-wo",
-        "pattern:mashita",
-        "vocab:tomodachi",
-        "vocab:kasa",
-        "vocab:karimasu",
-        "kanji:友"
-      ],
-      "bare": true,
-      "id": "e16"
+        "pattern:kono",
+        "pattern:totemo-amari",
+        "vocab:kono",
+        "vocab:machi",
+        "vocab:totemo",
+        "vocab:kirei"
+      ]
     },
     {
-      "type": "L04",
-      "prompt": {
-        "id": "membeli"
-      },
-      "choices": ["買います", "電話します", "言います"],
-      "answer": "買います",
-      "items": ["vocab:kaimasu", "kanji:買"],
-      "bare": true,
-      "id": "e17"
-    },
-    {
-      "type": "L03",
-      "prompt": {
-        "jp": "けさは何も食べませんでした。",
-        "audioText": "けさはなにもたべませんでした"
-      },
-      "choices": [
-        "Tadi pagi saya tidak makan apa-apa.",
-        "Saya meminjam payung dari teman.",
-        "Saya berbicara dalam bahasa Jepang."
-      ],
-      "answer": "Tadi pagi saya tidak makan apa-apa.",
-      "items": [
-        "pattern:masendeshita",
-        "pattern:nanimo-masen",
-        "vocab:kesa",
-        "vocab:nanimo",
-        "vocab:tabemasu",
-        "kanji:何",
-        "kanji:食"
-      ],
-      "bare": true,
-      "id": "e18"
-    },
-    {
+      "id": "e13",
       "type": "L09",
       "prompt": {
-        "before": "母",
-        "after": "メールをおくります。"
+        "id": "Saya sedikit mengerti.",
+        "before": "すこし",
+        "after": "。"
       },
-      "choices": ["に", "で", "の"],
-      "answer": "に",
-      "items": ["pattern:ni-wo", "vocab:haha", "vocab:meeru", "vocab:okurimasu", "kanji:母"],
-      "bare": true,
-      "id": "e19"
+      "choices": ["わかります", "あります", "ねます"],
+      "answer": "わかります",
+      "items": ["vocab:sukoshi", "vocab:wakarimasu"]
+    },
+    {
+      "id": "e14",
+      "type": "L02",
+      "audioText": "このえいがはおもしろいです",
+      "choices": [
+        "このえいがはおもしろいです。",
+        "このとけいは高くないです。",
+        "このかばんは大きいです。"
+      ],
+      "answer": "このえいがはおもしろいです。",
+      "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:eiga", "vocab:omoshiroi"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya sama sekali tidak mengerti kanji."
+      },
+      "choices": [
+        "かんじがぜんぜんわかりません。",
+        "かんじがわかりますか。",
+        "かんじはわかりません。"
+      ],
+      "answer": "かんじがぜんぜんわかりません。",
+      "items": [
+        "pattern:ga-wakarimasu",
+        "pattern:masen",
+        "vocab:kanji",
+        "vocab:zenzen",
+        "vocab:wakarimasu"
+      ]
+    },
+    {
+      "id": "e16",
+      "type": "L03",
+      "prompt": {
+        "jp": "何でかみをきりますか。",
+        "audioText": "なんでかみをきりますか"
+      },
+      "choices": [
+        "Anda memotong kertas pakai apa?",
+        "Saya memotong kertas pakai gunting.",
+        "Apakah Anda sudah makan siang?"
+      ],
+      "answer": "Anda memotong kertas pakai apa?",
+      "items": [
+        "pattern:de-shudan",
+        "pattern:wo-tabemasu",
+        "pattern:desu-ka",
+        "vocab:kami",
+        "vocab:kirimasu"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "L09",
+      "prompt": {
+        "id": "Kota ini sangat indah.",
+        "before": "このまちは",
+        "after": "きれいです。"
+      },
+      "choices": ["とても", "よく", "ぜんぜん"],
+      "answer": "とても",
+      "items": [
+        "pattern:kono",
+        "pattern:totemo-amari",
+        "vocab:kono",
+        "vocab:machi",
+        "vocab:totemo",
+        "vocab:kirei"
+      ],
+      "bare": true
+    },
+    {
+      "id": "e18",
+      "type": "L04",
+      "prompt": {
+        "id": "Besok saya punya waktu."
+      },
+      "choices": ["あしたは時間があります。", "きょうは時間がありません。", "時間がありますか。"],
+      "answer": "あしたは時間があります。",
+      "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:jikan", "vocab:arimasu"],
+      "bare": true
+    },
+    {
+      "id": "e19",
+      "type": "L06",
+      "prompt": {
+        "jp": "やまだせんせいにならいました。",
+        "audioText": "やまだせんせいにならいました"
+      },
+      "tokens": ["Saya", "belajar", "dari", "Bu", "Guru", "Yamada"],
+      "distractors": ["enak", "suka", "membosankan"],
+      "items": ["pattern:ni-moraimasu", "pattern:mashita", "vocab:sensei", "vocab:naraimasu"],
+      "bare": true
+    },
+    {
+      "id": "e20",
+      "type": "L03",
+      "prompt": {
+        "jp": "いそがしいですから、行きません。",
+        "audioText": "いそがしいですから いきません"
+      },
+      "choices": ["Karena sibuk, saya tidak pergi.", "Kenapa Anda sibuk?", "Saya suka musik."],
+      "answer": "Karena sibuk, saya tidak pergi.",
+      "items": ["pattern:kara-alasan", "pattern:masen", "vocab:isogashii", "vocab:ikimasu"],
+      "bare": true
     }
   ]
 }

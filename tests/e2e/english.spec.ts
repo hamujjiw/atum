@@ -34,9 +34,17 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Continue').click()
 
   await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
-  await expect(page.getByText('New word')).toBeVisible()
-  // Pilihan arti diterjemahkan, teks Jepangnya tetap.
+  // Kartu pola diterjemahkan, kalimat Jepangnya tetap.
+  await expect(page.getByText(/^New pattern/)).toBeVisible()
+  await expect(page.getByText(/^To say "N1 is N2"/)).toBeVisible()
+  await expect(page.getByText("I'm a student.")).toBeVisible()
+  await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')
+  for (let card = 0; card < 4 && !(await choices.count()); card += 1) {
+    await button(page, 'Continue').click()
+    await page.waitForTimeout(300)
+  }
+  // Pilihan arti diterjemahkan.
   await expect(choices.first()).toBeVisible()
   expect((await choices.allInnerTexts()).join(' ')).toMatch(/[a-z]/)
   await expectNoHorizontalScroll(page)
@@ -49,7 +57,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
   await button(page, 'Maybe later').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Lesson 1, Food and drinks/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Lesson 1, Nice to meet you/ })).toBeVisible()
 })
 
 test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {

@@ -3,293 +3,311 @@
   "passScore": 0.8,
   "questions": [
     {
+      "id": "e1",
       "type": "L04",
-      "instruction": "Menurutmu bahasa Jepang mudah. Pilih jawaban yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Temanmu bertanya:",
-        "jp": "にほんごはむずかしいですか。"
-      },
-      "choices": ["いいえ、やさしいです。", "このかばんはおもいです。", "このみせはせまいです。"],
-      "answer": "いいえ、やさしいです。",
-      "items": ["vocab:iie", "vocab:yasashii"],
-      "id": "e1"
-    },
-    {
-      "type": "L03",
-      "instruction": "Apa arti kanji ini?",
-      "prompt": {
-        "jp": "新",
-        "audioText": "あたらしい"
-      },
-      "choices": ["baru", "gunung", "sungai"],
-      "answer": "baru",
-      "items": ["kanji:新"],
-      "id": "e2"
-    },
-    {
-      "type": "L03",
-      "prompt": {
-        "jp": "しずかなレストランへ行きました。",
-        "audioText": "しずかなレストランへいきました"
+        "id": "Temanmu bertanya. Buah favoritmu apel:",
+        "jp": "くだもので何がいちばんすきですか。"
       },
       "choices": [
-        "Saya pergi ke restoran yang tenang.",
-        "Saya pergi ke rumah sakit.",
-        "Kotanya ramai.",
-        "Ada bank, kantor pos, dan lain-lain."
+        "りんごがいちばんすきです。",
+        "みかんはりんごより安いです。",
+        "りんごをひとつください。"
       ],
-      "answer": "Saya pergi ke restoran yang tenang.",
-      "items": [
-        "pattern:na-adj-noun",
-        "pattern:mashita",
-        "pattern:e-ikimasu",
-        "vocab:shizuka",
-        "vocab:resutoran",
-        "vocab:ikimasu",
-        "kanji:行"
-      ],
-      "id": "e3"
+      "answer": "りんごがいちばんすきです。",
+      "items": ["pattern:ichiban", "pattern:ga-suki", "vocab:ringo", "vocab:ichiban", "vocab:suki"]
     },
     {
+      "id": "e2",
       "type": "L04",
-      "instruction": "Pilih kalimat yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Makan siang tadi biasa saja, tidak begitu enak."
+        "id": "Temanmu bertanya. Kamu tidak melihat kucing:",
+        "jp": "ねこがいますか。"
+      },
+      "choices": ["いいえ、いません。", "いいえ、ありません。", "あそこにねこがいます。"],
+      "answer": "いいえ、いません。",
+      "items": ["pattern:masen", "vocab:iie", "vocab:imasu"]
+    },
+    {
+      "id": "e3",
+      "type": "L04",
+      "instruction": "Pilih jawaban yang pas",
+      "prompt": {
+        "id": "Ibumu mencari kuncinya. Kamu melihatnya di atas meja:",
+        "jp": "わたしのかぎはどこにありますか。"
       },
       "choices": [
-        "ひるごはんはあまりおいしくなかったです。",
-        "このすしはおいしくないです。",
-        "このパンはとてもおいしいです。"
+        "かぎはつくえの上にありますよ。",
+        "ケータイがありません。",
+        "さいふはかばんの中にあります。"
       ],
-      "answer": "ひるごはんはあまりおいしくなかったです。",
+      "answer": "かぎはつくえの上にありますよ。",
       "items": [
-        "pattern:amari",
-        "pattern:kunakatta",
-        "vocab:hirugohan",
-        "vocab:amari",
-        "vocab:oishii"
+        "pattern:wa-ni-arimasu",
+        "pattern:ichi",
+        "pattern:yo",
+        "vocab:kagi",
+        "vocab:tsukue",
+        "vocab:ue",
+        "vocab:arimasu"
+      ]
+    },
+    {
+      "id": "e4",
+      "type": "L04",
+      "instruction": "Pilih jawaban yang pas",
+      "prompt": {
+        "id": "Temanmu bertanya. Ke stasiun kamu jalan kaki sepuluh menit:",
+        "jp": "うちから駅までどのくらいかかりますか。"
+      },
+      "choices": [
+        "あるいて十分かかります。",
+        "でんしゃで二時間かかります。",
+        "一時間だけべんきょうしました。"
       ],
-      "id": "e4"
+      "answer": "あるいて十分かかります。",
+      "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"]
     },
     {
-      "type": "L06",
-      "prompt": {
-        "jp": "パーティーはとてもたのしかったです。",
-        "audioText": "パーティーはとてもたのしかったです"
-      },
-      "tokens": ["Pestanya", "sangat", "menyenangkan"],
-      "distractors": ["jalan", "ini", "sempit"],
-      "items": ["pattern:katta", "vocab:paatii", "vocab:totemo", "vocab:tanoshii"],
-      "id": "e5"
-    },
-    {
+      "id": "e5",
       "type": "L04",
-      "instruction": "Ramalan cuaca bilang besok mungkin hujan. Pilih jawaban yang pas",
       "prompt": {
-        "id": "Temanmu bertanya:",
-        "jp": "あしたの天気はどうですか。"
+        "id": "cepat"
       },
-      "choices": ["あしたは雨でしょう。", "きょうははれです。", "空がきれいですね。"],
-      "answer": "あしたは雨でしょう。",
-      "items": ["pattern:deshou", "vocab:ashita", "vocab:ame", "kanji:雨"],
-      "id": "e6"
+      "choices": ["はやい", "あつい", "さむい"],
+      "answer": "はやい",
+      "items": ["vocab:hayai"]
     },
     {
-      "type": "L04",
-      "instruction": "Pilih cara bacanya",
-      "reading": true,
-      "prompt": {
-        "id": "cuaca",
-        "jp": "天気"
-      },
-      "choices": ["てんき", "やま", "みち"],
-      "answer": "てんき",
-      "items": ["vocab:tenki", "kanji:天", "kanji:気"],
-      "id": "e7"
-    },
-    {
+      "id": "e6",
       "type": "L09",
       "prompt": {
-        "before": "すし",
-        "after": "すきです。"
+        "id": "Jeruk lebih murah daripada apel.",
+        "before": "みかんは",
+        "after": "より安いです。"
       },
-      "choices": ["が", "を", "へ"],
-      "answer": "が",
-      "items": ["pattern:ga-suki", "vocab:sushi", "vocab:suki"],
-      "id": "e8"
+      "choices": ["りんご", "テニス", "天気"],
+      "answer": "りんご",
+      "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"]
     },
     {
-      "type": "L05",
-      "pairs": [
-        ["右", "kanan"],
-        ["左", "kiri"],
-        ["上", "atas"],
-        ["下", "bawah"]
-      ],
-      "items": [
-        "vocab:migi",
-        "kanji:右",
-        "vocab:hidari",
-        "kanji:左",
-        "vocab:ue",
-        "kanji:上",
-        "vocab:shita",
-        "kanji:下"
-      ],
-      "id": "e9"
-    },
-    {
-      "type": "L02",
-      "audioText": "はこのなかにねこがいます",
-      "choices": [
-        "はこの中にねこがいます。",
-        "としょかんでべんきょうします。",
-        "このまちにはこうえんがあります。"
-      ],
-      "answer": "はこの中にねこがいます。",
-      "items": [
-        "pattern:no",
-        "pattern:ni-ga-arimasu",
-        "vocab:naka",
-        "vocab:neko",
-        "vocab:imasu",
-        "kanji:中"
-      ],
-      "id": "e10"
-    },
-    {
-      "type": "L04",
-      "instruction": "Kamu sangat suka musik. Pilih jawaban yang pas",
-      "prompt": {
-        "id": "Ketua klub bertanya:",
-        "jp": "何がすきですか。"
-      },
-      "choices": ["おんがくがだいすきです。", "わたしはえがへたです。", "えいごはわかりません。"],
-      "answer": "おんがくがだいすきです。",
-      "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:daisuki"],
-      "id": "e11"
-    },
-    {
+      "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Kuncinya ada di dalam tas."
+        "id": "Kereta lebih cepat daripada bus."
       },
-      "tokens": ["かぎ", "は", "かばん", "の", "中", "に", "あります"],
-      "distractors": ["こうえん", "か"],
-      "items": [
-        "pattern:wa-ni-arimasu",
-        "pattern:no",
-        "vocab:kagi",
-        "vocab:kaban",
-        "vocab:naka",
-        "vocab:arimasu",
-        "kanji:中"
-      ],
-      "id": "e12"
+      "tokens": ["でんしゃ", "は", "バス", "より", "はやい", "です"],
+      "distractors": ["きょうだい", "に"],
+      "items": ["pattern:yori", "vocab:densha", "vocab:basu", "vocab:hayai"]
     },
     {
+      "id": "e8",
       "type": "L04",
-      "instruction": "Pintu timur ada di kanan. Pilih jawaban yang pas",
       "prompt": {
-        "id": "Orang asing bertanya:",
-        "jp": "東口はどこですか。"
+        "id": "Musim panas sangat panas."
       },
-      "choices": ["右にありますよ。", "まっすぐ行きます。", "学校は南がわです。"],
-      "answer": "右にありますよ。",
-      "items": ["pattern:yo", "vocab:migi", "vocab:arimasu", "kanji:右"],
-      "id": "e13"
+      "choices": [
+        "なつはとてもあついです。",
+        "ふゆはなつよりさむいです。",
+        "きのうはとてもあつかったです。"
+      ],
+      "answer": "なつはとてもあついです。",
+      "items": ["pattern:totemo-amari", "vocab:natsu", "vocab:totemo", "vocab:atsui"]
     },
     {
+      "id": "e9",
+      "type": "L02",
+      "audioText": "りんごはいくつありますか",
+      "choices": [
+        "りんごはいくつありますか。",
+        "スーパーはどこにありますか。",
+        "しゃしんはどこにありますか。"
+      ],
+      "answer": "りんごはいくつありますか。",
+      "items": [
+        "pattern:ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:ringo",
+        "vocab:ikutsu",
+        "vocab:arimasu"
+      ]
+    },
+    {
+      "id": "e10",
+      "type": "L06",
+      "prompt": {
+        "jp": "なつのほうがすきです。",
+        "audioText": "なつのほうがすきです"
+      },
+      "tokens": ["Saya", "lebih", "suka", "musim", "panas"],
+      "distractors": ["tenis", "hujan", "membeli"],
+      "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"]
+    },
+    {
+      "id": "e11",
       "type": "L03",
-      "instruction": "Apa arti kanji ini?",
       "prompt": {
-        "jp": "道",
-        "audioText": "みち"
+        "jp": "しゃしんはどこにありますか。",
+        "audioText": "しゃしんはどこにありますか"
       },
-      "choices": ["jalan", "gunung", "sungai"],
-      "answer": "jalan",
-      "items": ["kanji:道"],
-      "id": "e14"
-    },
-    {
-      "type": "L02",
-      "audioText": "やまやかわなどがあります",
-      "choices": [
-        "山や川などがあります。",
-        "としょかんでべんきょうします。",
-        "こうえんやとしょかんなどへ行きました。"
-      ],
-      "answer": "山や川などがあります。",
-      "items": [
-        "pattern:ya-nado",
-        "vocab:yama",
-        "vocab:kawa",
-        "vocab:arimasu",
-        "kanji:山",
-        "kanji:川"
-      ],
-      "id": "e15"
-    },
-    {
-      "type": "L06",
-      "prompt": {
-        "jp": "ぎんこうはゆうびんきょくのとなりにあります。",
-        "audioText": "ぎんこうはゆうびんきょくのとなりにあります"
-      },
-      "tokens": ["Banknya", "ada", "di", "sebelah", "kantor", "pos"],
-      "distractors": ["mana", "kolam", "taman"],
+      "choices": ["Fotonya ada di mana?", "Kunci saya ada di mana?", "Supermarketnya ada di mana?"],
+      "answer": "Fotonya ada di mana?",
       "items": [
         "pattern:wa-ni-arimasu",
-        "pattern:no",
-        "vocab:ginkou",
-        "vocab:yuubinkyoku",
-        "vocab:tonari",
+        "pattern:desu-ka",
+        "vocab:shashin",
+        "vocab:doko",
+        "vocab:arimasu"
+      ]
+    },
+    {
+      "id": "e12",
+      "type": "L06",
+      "prompt": {
+        "id": "Apakah di situ ada anjing?"
+      },
+      "tokens": ["そこ", "に", "いぬ", "が", "います", "か"],
+      "distractors": ["買います", "の"],
+      "items": [
+        "pattern:ni-ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:soko",
+        "vocab:inu",
+        "vocab:imasu"
+      ]
+    },
+    {
+      "id": "e13",
+      "type": "L09",
+      "prompt": {
+        "id": "Hari ini panas, ya.",
+        "before": "きょうは",
+        "after": "ですね。"
+      },
+      "choices": ["あつい", "たのしい", "はやい"],
+      "answer": "あつい",
+      "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
+    },
+    {
+      "id": "e14",
+      "type": "L02",
+      "audioText": "いちじかんだけべんきょうしました",
+      "choices": [
+        "一時間だけべんきょうしました。",
+        "きょうしつに一人だけいます。",
+        "きのうべんきょうしましたか。"
+      ],
+      "answer": "一時間だけべんきょうしました。",
+      "items": ["pattern:dake", "pattern:mashita", "vocab:benkyoushimasu"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya makan dua apel."
+      },
+      "choices": [
+        "りんごをふたつ食べました。",
+        "りんごをひとつください。",
+        "きのう何を食べましたか。"
+      ],
+      "answer": "りんごをふたつ食べました。",
+      "items": [
+        "pattern:wo-tabemasu",
+        "pattern:mashita",
+        "vocab:ringo",
+        "vocab:futatsu",
+        "vocab:tabemasu"
+      ]
+    },
+    {
+      "id": "e16",
+      "type": "L03",
+      "prompt": {
+        "jp": "きのうは雨でした。",
+        "audioText": "きのうはあめでした"
+      },
+      "choices": ["Kemarin hujan.", "Bagaimana cuaca kemarin?", "Kemarin tidak hujan."],
+      "answer": "Kemarin hujan.",
+      "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
+    },
+    {
+      "id": "e17",
+      "type": "L09",
+      "prompt": {
+        "id": "Kemarin panas sekali.",
+        "before": "きのうはとても",
+        "after": "です。"
+      },
+      "choices": ["あつかった", "たのしかった", "よかった"],
+      "answer": "あつかった",
+      "items": [
+        "pattern:totemo-amari",
+        "pattern:katta",
+        "vocab:kinou",
+        "vocab:totemo",
+        "vocab:atsui"
+      ],
+      "bare": true
+    },
+    {
+      "id": "e18",
+      "type": "L04",
+      "prompt": {
+        "id": "Ada supermarket di dekat rumah."
+      },
+      "choices": [
+        "うちのちかくにスーパーがあります。",
+        "学校のちかくにこうえんがありますか。",
+        "かばんの中に何がありますか。"
+      ],
+      "answer": "うちのちかくにスーパーがあります。",
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:uchi",
+        "vocab:chikaku",
+        "vocab:suupaa",
         "vocab:arimasu"
       ],
-      "bare": true,
-      "id": "e16"
+      "bare": true
     },
     {
-      "type": "L04",
+      "id": "e19",
+      "type": "L06",
       "prompt": {
-        "id": "dingin (udara)"
+        "jp": "かばんの中にペンがあります。",
+        "audioText": "かばんのなかにペンがあります"
       },
-      "choices": ["さむい", "はし", "こうえん"],
-      "answer": "さむい",
-      "items": ["vocab:samui"],
-      "bare": true,
-      "id": "e17"
+      "tokens": ["Ada", "pena", "di", "dalam", "tas"],
+      "distractors": ["membeli", "buah", "perangko"],
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:kaban",
+        "vocab:naka",
+        "vocab:pen",
+        "vocab:arimasu"
+      ],
+      "bare": true
     },
     {
+      "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "えきはにぎやかです。",
-        "audioText": "えきはにぎやかです"
+        "jp": "木と花があります。",
+        "audioText": "きとはながあります"
       },
-      "choices": ["Stasiunnya ramai.", "Laut di kota ini indah.", "Ada sungai di bawah jembatan."],
-      "answer": "Stasiunnya ramai.",
-      "items": ["pattern:na-desu", "vocab:eki", "vocab:nigiyaka"],
-      "bare": true,
-      "id": "e18"
-    },
-    {
-      "type": "L09",
-      "prompt": {
-        "before": "このくつは",
-        "after": "高くないです。"
-      },
-      "choices": ["あまり", "を", "へ"],
-      "answer": "あまり",
-      "items": [
-        "pattern:kono",
-        "pattern:amari",
-        "vocab:kutsu",
-        "vocab:amari",
-        "vocab:takai",
-        "kanji:高"
+      "choices": [
+        "Ada pohon dan bunga.",
+        "Di atas meja ada foto, bunga, dan lain-lain.",
+        "Di taman ada pohon."
       ],
-      "bare": true,
-      "id": "e19"
+      "answer": "Ada pohon dan bunga.",
+      "items": ["pattern:ni-ga-arimasu", "vocab:ki", "vocab:hana", "vocab:arimasu"],
+      "bare": true
     }
   ]
 }

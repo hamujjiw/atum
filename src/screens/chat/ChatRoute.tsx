@@ -1,0 +1,120 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Navigate, useNavigate } from 'react-router'
+import type { Reward } from '@/components/app/RewardFly'
+import type { PlayerResult } from '@/components/player/LessonPlayer'
+import { chatTurns, nextChat } from '@/domain/chat'
+import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
+import { useMascot } from '@/hooks/useMascot'
+import { useStats } from '@/hooks/useStats'
+import { audioService, contentService, progressService } from '@/services'
+import { course } from '@/services/local/contentService'
+import type { Outcome } from '@/services/types'
+import { t } from '@/strings'
+import { CatGrew } from '../lesson/CatGrew'
+import { resultStats } from '../lesson/format'
+import { Loading } from '../lesson/NotReady'
+import { Summary, SummaryButton } from '../lesson/Summary'
+import { ChatPlayer } from './ChatPlayer'
+
+type Phase = 'chat' | 'summary' | 'grew'
+
+/** Ngobrol dengan kucing lain di tempat yang sesuai situasinya, ditawarkan setelah pelajaran percakapan tiap unit. */
+export function ChatRoute() {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const mascot = useMascot()
+  const { cat } = useStats()
+  // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan.
+  const [offer] = useState(() => nextChat(course, progress, mascot))
+  const scripts = useAsync(() => contentService.getChats(), [])
+  const turns = useMemo(
+    () =>
+      scripts.data && offer
+        ? chatTurns(scripts.data, offer.unit.id, t.mascots[offer.partner].name)
+        : [],
+    [scripts.data, offer],
+  )
+  const [phase, setPhase] = useState<Phase>('chat')
+  const [startedAt] = useState(() => Date.now())
+  const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
+
+  useEffect(() => {
+    if (turns.length > 0)
+      audioService.preload(turns.flatMap((turn) => [turn.prompt.jp, ...turn.choices]))
+  }, [turns])
+
+  // Musik mulai pelan begitu obrolan siap, dan berhenti saat halaman ditinggalkan.
+  useEffect(() => {
+    if (turns.length === 0) return
+    audioService.startMusic()
+    return () => audioService.stopMusic()
+  }, [turns.length])
+
+  if (!offer) return <Navigate to="/belajar" replace />
+  if (scripts.status === 'loading') return <Loading />
+  if (turns.length === 0) return <Navigate to="/belajar" replace />
+
+  const name = t.mascots[offer.partner].name
+  const leave = () => {
+    audioService.stopMusic()
+    navigate('/belajar')
+  }
+
+  if (phase === 'chat' || !done) {
+    return (
+      <ChatPlayer
+        turns={turns}
+        partner={offer.partner}
+        startedAt={startedAt}
+        onExit={leave}
+        onFinish={async (result) => {
+          audioService.stopMusic()
+          const outcome = await progressService.completeChat({
+            answers: result.answers.map((answer) => ({
+              itemIds: answer.itemIds,
+              correct: answer.correct,
+            })),
+            accuracy: result.accuracy,
+            perfect: result.perfect,
+          })
+          setDone({ outcome, result })
+          setPhase('summary')
+        }}
+      />
+    )
+  }
+
+  const { outcome, result } = done
+  const home = () => {
+    const rewards: Reward[] = []
+    if (outcome.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
+    if (outcome.xpGained) rewards.push({ kind: 'xp', amount: outcome.xpGained })
+    navigate('/belajar', { state: { rewards } })
+  }
+
+  if (phase === 'grew') {
+    return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={home} />
+  }
+
+  return (
+    <Summary
+      title={result.perfect ? t.summary.perfectTitle : t.chat.doneTitle}
+      subtitle={t.chat.doneBody(name)}
+      outcome={outcome}
+      stage={cat.stage}
+      perfect={result.perfect}
+      stats={resultStats({
+        xp: outcome.xpGained,
+        accuracy: result.accuracy,
+        durationMs: result.durationMs,
+        questions: turns.length,
+      })}
+      actions={
+        <SummaryButton
+          onClick={() => (outcome.cat.before !== outcome.cat.after ? setPhase('grew') : home())}
+        />
+      }
+    />
+  )
+}

@@ -2,6 +2,7 @@ import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } f
 import { demoEnabled } from '@/demo/applyPreset'
 import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
+import { ChatRoute } from '@/screens/chat/ChatRoute'
 import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
 import { KanaSession } from '@/screens/kana/KanaSession'
@@ -9,6 +10,7 @@ import { KanaTable } from '@/screens/kana/KanaTable'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
+import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
 import { AuthCallback } from '@/screens/login/AuthCallback'
 import { Login } from '@/screens/login/Login'
@@ -20,6 +22,8 @@ import { ReviewSession } from '@/screens/review/ReviewSession'
 import { Settings } from '@/screens/settings/Settings'
 import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
+import { WordBoard } from '@/screens/words/WordBoard'
+import { WordSession } from '@/screens/words/WordSession'
 import { AppShell } from './AppShell'
 import { RequireGuestOrUser, RequireSignedOut, RequireUser, RootRedirect } from './guards'
 import { TabLayout } from './TabLayout'
@@ -52,6 +56,7 @@ const routes: RouteObject[] = [
               { path: 'belajar', element: <Home /> },
               { path: 'ulangan', element: <Review /> },
               { path: 'kana', element: <KanaTable /> },
+              { path: 'kata', element: <WordBoard /> },
               { path: 'profil', element: <Profile /> },
               { path: 'pengaturan', element: <Settings /> },
               { path: 'lemari', element: <Wardrobe /> },
@@ -61,9 +66,13 @@ const routes: RouteObject[] = [
           { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
           { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
           { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
+          { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
+          { path: 'ngobrol', element: <ChatRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
+          { path: 'pelajari-kata', element: <WordSession mode="learn" /> },
+          { path: 'latihan-kata', element: <WordSession mode="practice" /> },
         ],
       },
       ...(import.meta.env.DEV

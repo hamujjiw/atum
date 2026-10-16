@@ -1,0 +1,164 @@
+import { useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { Button } from '@/components/ui'
+import { completedBetween } from '@/domain/costume'
+import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
+import { varyTest } from '@/domain/sessionVariety'
+import { skippedStages, stageSkipQuestions } from '@/domain/stageSkip'
+import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
+import { useCourseView } from '@/hooks/useCourseView'
+import { usePuzzleSeed } from '@/hooks/useMascot'
+import { useStats } from '@/hooks/useStats'
+import { audioService, contentService, progressService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
+import type { TestOutcome } from '@/services/types'
+import { t } from '@/strings'
+import { CatGrew } from './CatGrew'
+import { formatDuration } from './format'
+import { Loading, NotReady } from './NotReady'
+import { Summary } from './Summary'
+import { UnitPassed } from './UnitPassed'
+
+type Phase = 'play' | 'result' | 'grew'
+
+const PASS_SCORE = 0.8
+
+const isBadge = (value: string | undefined): value is BadgeId =>
+  (BADGE_IDS as readonly string[]).includes(value ?? '')
+
+/** Tes lompat tahap: soal dari ujian tiap tahap yang dilewati, lulus 80% langsung masuk tahap tujuan. */
+export function StageSkipRoute() {
+  const { stageId = '' } = useParams()
+  const target = Number(stageId)
+  const navigate = useNavigate()
+  const { cat } = useStats()
+  const { progress } = useAppState()
+  const seed = usePuzzleSeed()
+  const view = useCourseView()
+  // Tahap yang dilewati dan progres sebelum tes dibekukan saat rute dibuka, supaya hasilnya tetap
+  // bisa dibandingkan setelah tes lulus mengubah progres.
+  const [skipped] = useState(() => skippedStages(view, target))
+  const [before] = useState(() => progress)
+  const examIds = skipped.flatMap((stage) => (stage.meta.exam ? [stage.meta.exam.id] : []))
+  const exams = useAsync(
+    () => Promise.all(examIds.map((id) => contentService.getExam(id))),
+    [examIds.join()],
+  )
+  const [attempt, setAttempt] = useState(0)
+  const [phase, setPhase] = useState<Phase>('play')
+  const [outcome, setOutcome] = useState<TestOutcome | null>(null)
+  const [duration, setDuration] = useState(0)
+  const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
+  // Setiap percobaan mendapat pilihan soal, urutan, dan bentuk yang berbeda.
+  const questions = useMemo(
+    () => (loaded ? varyTest(stageSkipQuestions(loaded), audioService.hasVoice) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [exams.data, attempt],
+  )
+
+  const goal = course.stages.find((stage) => stage.id === target)
+  if (!goal || skipped.length === 0) return <NotReady />
+  if (exams.status === 'loading') return <Loading />
+  if (!loaded || loaded.length !== examIds.length) return <NotReady />
+  const units = skipped.flatMap((stage) => stage.units.map((unit) => unit.meta.id))
+
+  const finish = async (result: PlayerResult) => {
+    const next = await progressService.completeStageSkip({
+      unitIds: units,
+      examIds,
+      badges: skipped.flatMap((stage) => {
+        const badge = stage.meta.exam?.badge
+        return isBadge(badge) ? [badge] : []
+      }),
+      score: result.accuracy,
+      passScore: PASS_SCORE,
+      answers: result.answers.map((answer) => ({
+        itemIds: answer.itemIds,
+        correct: answer.correct,
+      })),
+    })
+    setOutcome(next)
+    setDuration(result.durationMs)
+    setPhase('result')
+  }
+
+  if (phase === 'play') {
+    return (
+      <LessonPlayer
+        key={attempt}
+        questions={questions}
+        items={itemsById}
+        mode="test"
+        label={t.skipStage.label(target)}
+        onExit={() => navigate('/belajar')}
+        onFinish={finish}
+      />
+    )
+  }
+
+  if (!outcome) return <Loading />
+
+  if (phase === 'grew') {
+    return (
+      <CatGrew
+        from={outcome.cat.before}
+        xp={outcome.xpTotal}
+        onContinue={() => navigate('/belajar')}
+      />
+    )
+  }
+
+  if (outcome.passed) {
+    const costume = completedBetween(course, before, progress, seed)[0]
+    return (
+      <UnitPassed
+        costume={costume ? { id: costume, special: false } : undefined}
+        label={t.skipStage.passedLabel}
+        title={t.skipStage.passedTitle(target)}
+        count={{ label: t.unitPassed.units, value: units.length }}
+        next={goal.units[0] ?? null}
+        nextLabel={t.common.continue}
+        outcome={outcome}
+        stage={cat.stage}
+        onNext={() =>
+          outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
+        }
+        onMap={() => navigate('/belajar')}
+      />
+    )
+  }
+
+  return (
+    <Summary
+      title={t.summary.testFailed}
+      subtitle={t.skipStage.failedBody(Math.round(outcome.score * 100))}
+      outcome={outcome}
+      stage={cat.stage}
+      mood="sad"
+      stats={[
+        { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },
+        { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' },
+        { label: t.summary.time, value: formatDuration(duration), tone: 'time' },
+      ]}
+      actions={
+        <>
+          <Button
+            block
+            autoFocus
+            onClick={() => {
+              setAttempt((value) => value + 1)
+              setPhase('play')
+            }}
+          >
+            {t.summary.retryTest}
+          </Button>
+          <Button block variant="ghost" onClick={() => navigate('/belajar')}>
+            {t.summary.backToMap}
+          </Button>
+        </>
+      }
+    />
+  )
+}

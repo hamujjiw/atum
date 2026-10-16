@@ -5,129 +5,325 @@
       "id": "u1-l1",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "N1はN2です",
+              "body": "Untuk bilang \"N1 adalah N2\". は di sini dibaca \"wa\", dan です di akhir membuat kalimat sopan.",
+              "examples": [
+                {
+                  "jp": "わたしはリナです。",
+                  "meaning": "Saya Rina.",
+                  "audioText": "わたしはリナです"
+                },
+                {
+                  "jp": "わたしはがくせいです。",
+                  "meaning": "Saya adalah pelajar.",
+                  "audioText": "わたしはがくせいです"
+                }
+              ]
+            },
+            {
+              "kind": "pattern",
+              "title": "〜さん",
+              "body": "Tambahkan さん setelah nama orang lain supaya sopan, seperti Pak, Bu, Mbak, atau Mas. Jangan dipakai untuk namamu sendiri.",
+              "examples": [
+                {
+                  "jp": "やまださんはせんせいです。",
+                  "meaning": "Bu Yamada adalah guru.",
+                  "audioText": "やまださんはせんせいです"
+                },
+                {
+                  "jp": "リナさんはがくせいです。",
+                  "meaning": "Mbak Rina adalah pelajar.",
+                  "audioText": "リナさんはがくせいです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "layout": "picture",
+              "type": "L03",
               "prompt": {
-                "id": "air"
+                "jp": "わたし",
+                "audioText": "わたし"
               },
-              "choices": ["みず", "おちゃ", "パン", "ごはん"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "choices": ["saya", "pelajar", "insinyur"],
+              "answer": "saya",
+              "items": ["vocab:watashi"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "teh"
+                "id": "pelajar"
               },
-              "choices": ["おちゃ", "みず", "ジュース", "たまご"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"]
+              "choices": ["がくせい", "エンジニア", "せんせい", "ぎんこういん"],
+              "answer": "がくせい",
+              "items": ["vocab:gakusei"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kopi"
+                "id": "guru"
               },
-              "choices": ["コーヒー", "みず", "おちゃ", "パン"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"]
+              "choices": ["せんせい", "がくせい", "かいしゃいん", "エンジニア"],
+              "answer": "せんせい",
+              "items": ["vocab:sensei"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "みず",
-              "choices": ["みず", "コーヒー", "おちゃ"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "type": "L03",
+              "prompt": {
+                "jp": "わたしはリナです。",
+                "audioText": "わたしはリナです"
+              },
+              "choices": ["Saya Rina.", "Saya adalah pelajar.", "Saya adalah guru."],
+              "answer": "Saya Rina.",
+              "items": ["pattern:wa-desu", "vocab:watashi"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "おちゃ",
-              "choices": ["おちゃ", "コーヒー", "みず"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"]
+              "type": "L03",
+              "prompt": {
+                "jp": "やまださんはせんせいです。",
+                "audioText": "やまださんはせんせいです"
+              },
+              "choices": [
+                "Bu Yamada adalah guru.",
+                "Mbak Rina adalah pelajar.",
+                "Saya adalah guru."
+              ],
+              "answer": "Bu Yamada adalah guru.",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:sensei"]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "air"
+                "id": "Saya adalah pelajar."
               },
-              "choices": ["みず", "おちゃ", "コーヒー"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "tokens": ["わたし", "は", "がくせい", "です"],
+              "distractors": ["せんせい"],
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:gakusei"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "teh"
+                "id": "Saya adalah guru."
               },
-              "choices": ["おちゃ", "コーヒー", "みず"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"]
+              "choices": [
+                "わたしはせんせいです。",
+                "わたしはがくせいです。",
+                "やまださんはせんせいです。"
+              ],
+              "answer": "わたしはせんせいです。",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:sensei"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "kopi"
+                "jp": "リナさんはがくせいです。",
+                "audioText": "リナさんはがくせいです"
               },
-              "choices": ["コーヒー", "おちゃ", "みず"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"]
+              "tokens": ["Mbak", "Rina", "adalah", "pelajar"],
+              "distractors": ["guru"],
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:gakusei"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["みず", "air"],
-                ["おちゃ", "teh"],
-                ["コーヒー", "kopi"]
+              "type": "L02",
+              "audioText": "わたしはリナです",
+              "choices": [
+                "わたしはリナです。",
+                "リナさんはがくせいです。",
+                "わたしはがくせいです。"
               ],
-              "items": ["vocab:mizu", "vocab:ocha", "vocab:koohii"]
+              "answer": "わたしはリナです。",
+              "items": ["pattern:wa-desu", "vocab:watashi"]
             },
             {
               "id": "q10",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "みず",
-                "audioText": "みず"
+                "id": "Bu Yamada adalah guru."
               },
-              "choices": ["air", "kopi", "teh", "daging"],
-              "answer": "air",
-              "items": ["vocab:mizu"]
+              "tokens": ["やまだ", "さん", "は", "せんせい", "です"],
+              "distractors": ["がくせい", "わたし"],
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:sensei"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "おちゃ",
-                "audioText": "おちゃ"
+                "jp": "リナさんはがくせいです。",
+                "audioText": "リナさんはがくせいです"
               },
-              "choices": ["teh", "kopi", "air", "terima kasih atas makanannya"],
-              "answer": "teh",
-              "items": ["vocab:ocha"],
+              "choices": ["Mbak Rina adalah pelajar.", "Saya Rina.", "Bu Yamada adalah guru."],
+              "answer": "Mbak Rina adalah pelajar.",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:gakusei"],
               "bare": true
             },
             {
               "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya adalah pelajar."
+              },
+              "choices": ["わたしはがくせいです。", "わたしはリナです。", "わたしはせんせいです。"],
+              "answer": "わたしはがくせいです。",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:gakusei"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "コーヒー",
-                "audioText": "コーヒー"
+                "jp": "はじめまして",
+                "audioText": "はじめまして"
               },
-              "choices": ["kopi", "teh", "air", "telur"],
-              "answer": "kopi",
-              "items": ["vocab:koohii"],
+              "choices": ["salam kenal", "pelajar", "saya"],
+              "answer": "salam kenal",
+              "items": ["vocab:hajimemashite"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "よろしくおねがいします",
+                "audioText": "よろしくおねがいします"
+              },
+              "choices": ["mohon bantuannya", "salam kenal", "guru"],
+              "answer": "mohon bantuannya",
+              "items": ["vocab:yoroshiku"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "karyawan"
+              },
+              "choices": ["かいしゃいん", "せんせい", "がくせい", "ぎんこういん"],
+              "answer": "かいしゃいん",
+              "items": ["vocab:kaishain"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "id": "Salam kenal. Saya Rina."
+              },
+              "tokens": ["はじめまして", "リナ", "です"],
+              "distractors": ["よろしくおねがいします", "は"],
+              "items": ["vocab:hajimemashite"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Pak Tanaka adalah karyawan.",
+                "before": "たなかさんは",
+                "after": "です。"
+              },
+              "choices": ["かいしゃいん", "がくせい", "せんせい"],
+              "answer": "かいしゃいん",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:kaishain"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Mohon bantuannya."
+              },
+              "choices": [
+                "よろしくおねがいします。",
+                "わたしはせんせいです。",
+                "たなかさんはかいしゃいんです。"
+              ],
+              "answer": "よろしくおねがいします。",
+              "items": ["vocab:yoroshiku"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "わたしはがくせいです。",
+                "audioText": "わたしはがくせいです"
+              },
+              "tokens": ["Saya", "adalah", "pelajar"],
+              "distractors": ["guru"],
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:gakusei"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "わたしはかいしゃいんです",
+              "choices": [
+                "わたしはかいしゃいんです。",
+                "たなかさんはかいしゃいんです。",
+                "わたしはリナです。"
+              ],
+              "answer": "わたしはかいしゃいんです。",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:kaishain"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya adalah karyawan.",
+                "before": "わたしは",
+                "after": "です。"
+              },
+              "choices": ["かいしゃいん", "がくせい", "せんせい"],
+              "answer": "かいしゃいん",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:kaishain"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Salam kenal. Saya Tanaka."
+              },
+              "tokens": ["はじめまして", "たなか", "です"],
+              "distractors": ["よろしくおねがいします", "は"],
+              "items": ["vocab:hajimemashite"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "はじめまして。リナです。",
+                "audioText": "はじめましてリナです"
+              },
+              "choices": ["Salam kenal. Saya Rina.", "Salam kenal. Saya Tanaka.", "Saya Rina."],
+              "answer": "Salam kenal. Saya Rina.",
+              "items": ["vocab:hajimemashite"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Pak Tanaka adalah karyawan."
+              },
+              "choices": [
+                "たなかさんはかいしゃいんです。",
+                "わたしはかいしゃいんです。",
+                "リナさんはがくせいです。"
+              ],
+              "answer": "たなかさんはかいしゃいんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:kaishain"],
               "bare": true
             }
           ]
@@ -139,251 +335,144 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "nasi"
+                "id": "dokter"
               },
-              "choices": ["ごはん", "コーヒー", "みず", "おちゃ"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "choices": ["いしゃ", "かいしゃいん", "がくせい", "せんせい"],
+              "answer": "いしゃ",
+              "items": ["vocab:isha"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "roti"
+                "id": "insinyur"
               },
-              "choices": ["パン", "ごはん", "みず", "コーヒー"],
-              "answer": "パン",
-              "items": ["vocab:pan"]
+              "choices": ["エンジニア", "いしゃ", "かいしゃいん", "がくせい"],
+              "answer": "エンジニア",
+              "items": ["vocab:enjinia"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "sushi"
+                "id": "pegawai bank"
               },
-              "choices": ["すし", "パン", "みず", "コーヒー"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
+              "choices": ["ぎんこういん", "いしゃ", "せんせい", "かいしゃいん"],
+              "answer": "ぎんこういん",
+              "items": ["vocab:ginkouin"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "ごはん",
-              "choices": ["ごはん", "パン", "みず"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "type": "L06",
+              "prompt": {
+                "id": "Saya adalah pegawai bank."
+              },
+              "tokens": ["わたし", "は", "ぎんこういん", "です"],
+              "distractors": ["よろしくおねがいします", "かいしゃいん"],
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:ginkouin"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "パン",
-              "choices": ["パン", "コーヒー", "すし"],
-              "answer": "パン",
-              "items": ["vocab:pan"]
+              "type": "L09",
+              "prompt": {
+                "id": "Saya adalah dokter.",
+                "before": "わたしは",
+                "after": "です。"
+              },
+              "choices": ["いしゃ", "エンジニア", "せんせい"],
+              "answer": "いしゃ",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:isha"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "nasi"
+                "id": "Bu Yamada adalah guru."
               },
-              "choices": ["ごはん", "みず", "コーヒー"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "choices": [
+                "やまださんはせんせいです。",
+                "わたしはせんせいです。",
+                "たなかさんはぎんこういんです。"
+              ],
+              "answer": "やまださんはせんせいです。",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:sensei"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "roti"
+                "jp": "キムさんはエンジニアです。",
+                "audioText": "キムさんはエンジニアです"
               },
-              "choices": ["パン", "コーヒー", "ごはん"],
-              "answer": "パン",
-              "items": ["vocab:pan"]
+              "tokens": ["Mas", "Kim", "adalah", "insinyur"],
+              "distractors": ["guru", "pelajar", "dokter"],
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:enjinia"]
             },
             {
               "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "sushi"
-              },
-              "choices": ["すし", "コーヒー", "パン"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
+              "type": "L02",
+              "audioText": "たなかさんはぎんこういんです",
+              "choices": [
+                "たなかさんはぎんこういんです。",
+                "たなかさんはかいしゃいんです。",
+                "キムさんはエンジニアです。"
+              ],
+              "answer": "たなかさんはぎんこういんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:ginkouin"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["パン", "roti"],
-                ["すし", "sushi"],
-                ["みず", "air"],
-                ["おちゃ", "teh"]
-              ],
-              "items": ["vocab:pan", "vocab:sushi", "vocab:mizu", "vocab:ocha"]
+              "type": "L09",
+              "prompt": {
+                "id": "Mas John adalah dokter.",
+                "before": "ジョンさんは",
+                "after": "です。"
+              },
+              "choices": ["いしゃ", "かいしゃいん", "がくせい"],
+              "answer": "いしゃ",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:isha"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "air"
+                "id": "Bu Yamada adalah guru."
               },
-              "choices": ["みず", "パン", "おちゃ"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "tokens": ["やまだ", "さん", "は", "せんせい", "です"],
+              "distractors": ["かいしゃいん", "わたし"],
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:sensei"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "おちゃ",
-                "audioText": "おちゃ"
+                "jp": "わたしはぎんこういんです。",
+                "audioText": "わたしはぎんこういんです"
               },
-              "choices": ["teh", "roti", "air"],
-              "answer": "teh",
-              "items": ["vocab:ocha"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごはん",
-                "audioText": "ごはん"
-              },
-              "choices": ["nasi", "teh", "roti", "air"],
-              "answer": "nasi",
-              "items": ["vocab:gohan"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "jus"
-              },
-              "choices": ["ジュース", "すし", "おちゃ", "コーヒー"],
-              "answer": "ジュース",
-              "items": ["vocab:juusu"]
-            },
-            {
-              "id": "q2",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "susu"
-              },
-              "choices": ["ぎゅうにゅう", "パン", "ごはん", "おちゃ"],
-              "answer": "ぎゅうにゅう",
-              "items": ["vocab:gyuunyuu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "telur"
-              },
-              "choices": ["たまご", "コーヒー", "ジュース", "おちゃ"],
-              "answer": "たまご",
-              "items": ["vocab:tamago"]
-            },
-            {
-              "id": "q4",
-              "type": "L02",
-              "audioText": "ジュース",
-              "choices": ["ジュース", "コーヒー", "ぎゅうにゅう"],
-              "answer": "ジュース",
-              "items": ["vocab:juusu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ぎゅうにゅう",
-              "choices": ["ぎゅうにゅう", "みず", "たまご"],
-              "answer": "ぎゅうにゅう",
-              "items": ["vocab:gyuunyuu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "jus"
-              },
-              "choices": ["ジュース", "みず", "ぎゅうにゅう"],
-              "answer": "ジュース",
-              "items": ["vocab:juusu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "susu"
-              },
-              "choices": ["ぎゅうにゅう", "ごはん", "すし"],
-              "answer": "ぎゅうにゅう",
-              "items": ["vocab:gyuunyuu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "telur"
-              },
-              "choices": ["たまご", "パン", "ごはん"],
-              "answer": "たまご",
-              "items": ["vocab:tamago"]
-            },
-            {
-              "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["たまご", "telur"],
-                ["みず", "air"],
-                ["ごはん", "nasi"],
-                ["パン", "roti"]
+              "choices": [
+                "Saya adalah pegawai bank.",
+                "Pak Tanaka adalah pegawai bank.",
+                "Saya Rina."
               ],
-              "items": ["vocab:tamago", "vocab:mizu", "vocab:gohan", "vocab:pan"]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "air"
-              },
-              "choices": ["みず", "おちゃ", "コーヒー"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごはん",
-                "audioText": "ごはん"
-              },
-              "choices": ["nasi", "roti", "teh"],
-              "answer": "nasi",
-              "items": ["vocab:gohan"],
+              "answer": "Saya adalah pegawai bank.",
+              "items": ["pattern:wa-desu", "vocab:watashi", "vocab:ginkouin"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "ジュース",
-                "audioText": "ジュース"
+                "id": "Mas Kim adalah insinyur."
               },
-              "choices": ["jus", "sushi", "telur", "roti"],
-              "answer": "jus",
-              "items": ["vocab:juusu"],
+              "choices": [
+                "キムさんはエンジニアです。",
+                "ジョンさんはいしゃです。",
+                "たなかさんはぎんこういんです。"
+              ],
+              "answer": "キムさんはエンジニアです。",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:enjinia"],
               "bare": true
             }
           ]
@@ -394,132 +483,167 @@
       "id": "u1-l2",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "〜ですか",
+              "body": "Tambahkan か di akhir kalimat untuk bertanya. Jawab dengan はい (ya) atau いいえ (bukan).",
+              "examples": [
+                {
+                  "jp": "あなたはがくせいですか。",
+                  "meaning": "Apakah Anda pelajar?",
+                  "audioText": "あなたはがくせいですか"
+                },
+                {
+                  "jp": "はい、がくせいです。",
+                  "meaning": "Ya, saya pelajar.",
+                  "audioText": "はい がくせいです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "layout": "picture",
+              "type": "L03",
               "prompt": {
-                "id": "ikan"
+                "jp": "あなた",
+                "audioText": "あなた"
               },
-              "choices": ["さかな", "すし", "たまご", "ごはん"],
-              "answer": "さかな",
-              "items": ["vocab:sakana"]
+              "choices": ["Anda", "saya", "orang itu"],
+              "answer": "Anda",
+              "items": ["vocab:anata"]
             },
             {
               "id": "q2",
-              "type": "L04",
-              "layout": "picture",
+              "type": "L03",
               "prompt": {
-                "id": "daging"
+                "jp": "はい",
+                "audioText": "はい"
               },
-              "choices": ["にく", "コーヒー", "みず", "パン"],
-              "answer": "にく",
-              "items": ["vocab:niku"]
+              "choices": ["ya", "mohon bantuannya", "salam kenal"],
+              "answer": "ya",
+              "items": ["vocab:hai"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "みずとおちゃ",
-                "audioText": "みずとおちゃ"
+                "jp": "あなたはがくせいですか。",
+                "audioText": "あなたはがくせいですか"
               },
-              "choices": ["Air dan teh", "Susu dan jus", "Daging dan ikan"],
-              "answer": "Air dan teh",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
+              "choices": ["Apakah Anda pelajar?", "Apakah Anda guru?", "Apakah Mbak Rina pelajar?"],
+              "answer": "Apakah Anda pelajar?",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:gakusei"]
             },
             {
               "id": "q4",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Ubah jadi kalimat tanya",
               "prompt": {
-                "jp": "すしとごはん",
-                "audioText": "すしとごはん"
+                "id": "Pak Tanaka adalah karyawan.",
+                "jp": "たなかさんはかいしゃいんです。"
               },
-              "choices": ["Sushi dan nasi", "Telur dan roti", "Air dan teh"],
-              "answer": "Sushi dan nasi",
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
+              "choices": ["たなかさんはかいしゃいんですか。", "たなかさんはかいしゃいんです。"],
+              "answer": "たなかさんはかいしゃいんですか。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
             },
             {
               "id": "q5",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "パンとコーヒー",
-                "audioText": "パンとコーヒー"
+                "id": "Ya, dia karyawan."
               },
-              "choices": ["Roti dan kopi", "Telur dan roti", "Daging dan ikan"],
-              "answer": "Roti dan kopi",
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
+              "tokens": ["はい", "かいしゃいん", "です"],
+              "distractors": ["ぎんこういん", "か"],
+              "items": ["vocab:hai", "vocab:kaishain"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "みずとおちゃ",
-                "audioText": "みずとおちゃ"
+                "id": "Apakah Anda guru?",
+                "before": "あなたは",
+                "after": "ですか。"
               },
-              "tokens": ["Air", "dan", "teh"],
-              "distractors": ["sushi", "nasi", "susu"],
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
+              "choices": ["せんせい", "ぎんこういん", "かいしゃいん"],
+              "answer": "せんせい",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:sensei"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Air dan teh"
+                "id": "Ya, saya pelajar."
               },
-              "tokens": ["みず", "と", "おちゃ"],
-              "distractors": ["ジュース"],
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
+              "choices": [
+                "はい、がくせいです。",
+                "はい、かいしゃいんです。",
+                "リナさんはがくせいです。"
+              ],
+              "answer": "はい、がくせいです。",
+              "items": ["vocab:hai", "vocab:gakusei"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Sushi dan nasi"
+                "jp": "たなかさんはかいしゃいんですか。",
+                "audioText": "たなかさんはかいしゃいんですか"
               },
-              "tokens": ["すし", "と", "ごはん"],
-              "distractors": ["コーヒー"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
+              "tokens": ["Apakah", "Pak", "Tanaka", "karyawan"],
+              "distractors": ["ya", "insinyur", "guru"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "パンとコーヒー",
-              "choices": ["パンとコーヒー", "たまごとパン", "すしとごはん"],
-              "answer": "パンとコーヒー",
-              "items": ["vocab:pan", "vocab:to", "vocab:koohii"]
+              "audioText": "リナさんはがくせいですか",
+              "choices": [
+                "リナさんはがくせいですか。",
+                "リナさんはがくせいです。",
+                "ジョンさんはせんせいですか。"
+              ],
+              "answer": "リナさんはがくせいですか。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:gakusei"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Air dan teh"
+                "id": "Ya, saya pelajar."
               },
-              "choices": ["みずとおちゃ", "たまごとパン", "パンとコーヒー"],
-              "answer": "みずとおちゃ",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
+              "tokens": ["はい", "がくせい", "です"],
+              "distractors": ["あなた", "か"],
+              "items": ["vocab:hai", "vocab:gakusei"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "jus"
+                "id": "Apakah Pak Tanaka karyawan?",
+                "before": "たなかさんは",
+                "after": "ですか。"
               },
-              "choices": ["ジュース", "おちゃ", "たまご"],
-              "answer": "ジュース",
-              "items": ["vocab:juusu"],
+              "choices": ["かいしゃいん", "エンジニア", "せんせい"],
+              "answer": "かいしゃいん",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "すしとごはん",
-                "audioText": "すしとごはん"
+                "jp": "リナさんはがくせいですか。",
+                "audioText": "リナさんはがくせいですか"
               },
-              "tokens": ["Sushi", "dan", "nasi"],
-              "distractors": ["roti", "kopi", "air"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"],
+              "choices": [
+                "Apakah Mbak Rina pelajar?",
+                "Mbak Rina adalah pelajar.",
+                "Apakah Mas John guru?"
+              ],
+              "answer": "Apakah Mbak Rina pelajar?",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:gakusei"],
               "bare": true
             }
           ]
@@ -528,18 +652,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "〜をください",
-              "body": "Untuk meminta sesuatu dengan sopan. Sebut bendanya, lalu tambahkan をください. を di sini dibaca \"o\".",
+              "title": "N1はN2じゃありません",
+              "body": "Untuk bilang \"N1 bukan N2\", ganti です dengan じゃありません.",
               "examples": [
                 {
-                  "jp": "おちゃをください。",
-                  "meaning": "Saya minta teh.",
-                  "audioText": "おちゃをください"
+                  "jp": "わたしはせんせいじゃありません。",
+                  "meaning": "Saya bukan guru.",
+                  "audioText": "わたしはせんせいじゃありません"
                 },
                 {
-                  "jp": "みずをください。",
-                  "meaning": "Saya minta air.",
-                  "audioText": "みずをください"
+                  "jp": "いいえ、がくせいじゃありません。",
+                  "meaning": "Bukan, saya bukan pelajar.",
+                  "audioText": "いいえ がくせいじゃありません"
                 }
               ]
             }
@@ -547,130 +671,145 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "layout": "picture",
+              "type": "L03",
               "prompt": {
-                "id": "buah"
+                "jp": "いいえ",
+                "audioText": "いいえ"
               },
-              "choices": ["くだもの", "ぎゅうにゅう", "ごはん", "パン"],
-              "answer": "くだもの",
-              "items": ["vocab:kudamono"]
+              "choices": ["bukan, tidak", "salam kenal", "ya"],
+              "answer": "bukan, tidak",
+              "items": ["vocab:iie"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "おちゃをください。",
-                "audioText": "おちゃをください"
+                "id": "pegawai toko"
               },
-              "choices": ["Saya minta teh.", "Roti dan kopi", "Sushi dan nasi"],
-              "answer": "Saya minta teh.",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": ["てんいん", "がくせい", "いしゃ", "ぎんこういん"],
+              "answer": "てんいん",
+              "items": ["vocab:tenin"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "みずをください。",
-                "audioText": "みずをください"
+                "jp": "わたしはせんせいじゃありません。",
+                "audioText": "わたしはせんせいじゃありません"
               },
-              "choices": ["Saya minta air.", "Roti dan kopi", "Telur dan roti"],
-              "answer": "Saya minta air.",
-              "items": ["pattern:wo-kudasai", "vocab:mizu"]
+              "choices": ["Saya bukan guru.", "Saya bukan pegawai toko.", "Saya adalah guru."],
+              "answer": "Saya bukan guru.",
+              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:sensei"]
             },
             {
               "id": "q4",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "jp": "すしをください。",
-                "audioText": "すしをください"
+                "id": "Saya adalah pelajar.",
+                "jp": "わたしはがくせいです。"
               },
-              "choices": ["Saya minta sushi.", "Saya minta air.", "Saya minta teh."],
-              "answer": "Saya minta sushi.",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+              "choices": [
+                "わたしはがくせいじゃありません。",
+                "わたしはがくせいです。",
+                "わたしはがくせいじゃありませんか。"
+              ],
+              "answer": "わたしはがくせいじゃありません。",
+              "items": ["pattern:wa-desu", "pattern:ja-arimasen", "vocab:watashi", "vocab:gakusei"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "おちゃをください。",
-                "audioText": "おちゃをください"
+                "id": "Saya bukan pegawai toko."
               },
-              "tokens": ["Saya", "minta", "teh"],
-              "distractors": ["air", "daging", "dan"],
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "tokens": ["わたし", "は", "てんいん", "じゃありません"],
+              "distractors": ["かいしゃいん", "か"],
+              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:tenin"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Saya minta teh."
+                "id": "Bukan, saya karyawan.",
+                "before": "",
+                "after": "、かいしゃいんです。"
               },
-              "tokens": ["おちゃ", "を", "ください"],
-              "distractors": ["みず", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": ["いいえ", "はい", "よろしくおねがいします"],
+              "answer": "いいえ",
+              "items": ["vocab:iie", "vocab:kaishain"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Saya minta air."
+                "id": "Apakah Mas John guru?"
               },
-              "tokens": ["みず", "を", "ください"],
-              "distractors": ["ごはん", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu"]
+              "choices": [
+                "ジョンさんはせんせいですか。",
+                "たなかさんはかいしゃいんですか。",
+                "あなたはせんせいですか。"
+              ],
+              "answer": "ジョンさんはせんせいですか。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "すしをください",
-              "choices": ["すしをください。", "にくとさかな", "おちゃをください。"],
-              "answer": "すしをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
+              "type": "L06",
+              "prompt": {
+                "jp": "キムさんはいしゃじゃありません。",
+                "audioText": "キムさんはいしゃじゃありません"
+              },
+              "tokens": ["Mas", "Kim", "bukan", "dokter"],
+              "distractors": ["insinyur", "pelajar", "guru"],
+              "items": ["pattern:san", "pattern:ja-arimasen", "vocab:isha"]
             },
             {
               "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "before": "みずを",
-                "after": "。"
-              },
-              "choices": ["ください", "と", "おちゃ"],
-              "answer": "ください",
-              "items": ["pattern:wo-kudasai", "vocab:mizu"]
+              "type": "L02",
+              "audioText": "いいえ いしゃです",
+              "choices": [
+                "いいえ、いしゃです。",
+                "ジョンさんはいしゃです。",
+                "いいえ、かいしゃいんです。"
+              ],
+              "answer": "いいえ、いしゃです。",
+              "items": ["vocab:iie", "vocab:isha"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Saya minta teh."
+                "id": "Saya bukan guru."
               },
-              "choices": ["おちゃをください。", "パンとコーヒー", "すしをください。"],
-              "answer": "おちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "tokens": ["わたし", "は", "せんせい", "じゃありません"],
+              "distractors": ["てんいん", "か"],
+              "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:sensei"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "みずをください。",
-                "audioText": "みずをください"
+                "id": "Bukan, saya bukan pelajar.",
+                "before": "",
+                "after": "、がくせいじゃありません。"
               },
-              "tokens": ["Saya", "minta", "air"],
-              "distractors": ["daging", "dan", "ikan"],
-              "items": ["pattern:wo-kudasai", "vocab:mizu"],
+              "choices": ["いいえ", "よろしくおねがいします", "はい"],
+              "answer": "いいえ",
+              "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:gakusei"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "ぎゅうにゅう",
-                "audioText": "ぎゅうにゅう"
+                "jp": "いいえ、いしゃです。",
+                "audioText": "いいえ いしゃです"
               },
-              "choices": ["susu", "jus", "ikan", "air"],
-              "answer": "susu",
-              "items": ["vocab:gyuunyuu"],
+              "choices": ["Bukan, dia dokter.", "Bukan, saya karyawan.", "Mas John adalah dokter."],
+              "answer": "Bukan, dia dokter.",
+              "items": ["vocab:iie", "vocab:isha"],
               "bare": true
             }
           ]
@@ -681,130 +820,143 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "パンとコーヒーをください。",
-                "audioText": "パンとコーヒーをください"
+                "jp": "あのひと",
+                "audioText": "あのひと"
               },
-              "choices": ["Saya minta roti dan kopi.", "Sushi dan nasi", "Saya minta jus."],
-              "answer": "Saya minta roti dan kopi.",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "choices": ["orang itu", "Anda", "saya"],
+              "answer": "orang itu",
+              "items": ["vocab:anohito"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "たまごとごはんをください。",
-                "audioText": "たまごとごはんをください"
+                "jp": "だれ",
+                "audioText": "だれ"
               },
-              "choices": [
-                "Saya minta telur dan nasi.",
-                "Daging dan ikan",
-                "Saya minta roti dan kopi."
-              ],
-              "answer": "Saya minta telur dan nasi.",
-              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
+              "choices": ["siapa", "insinyur", "saya"],
+              "answer": "siapa",
+              "items": ["vocab:dare"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "ジュースをください。",
-                "audioText": "ジュースをください"
+                "jp": "そうです",
+                "audioText": "そうです"
               },
-              "choices": ["Saya minta jus.", "Sushi dan nasi", "Saya minta buah."],
-              "answer": "Saya minta jus.",
-              "items": ["pattern:wo-kudasai", "vocab:juusu"]
+              "choices": ["betul, iya", "salam kenal", "bukan, tidak"],
+              "answer": "betul, iya",
+              "items": ["vocab:soudesu"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "jp": "パンとコーヒーをください。",
-                "audioText": "パンとコーヒーをください"
+                "id": "Mas Kim adalah insinyur.",
+                "jp": "キムさんはエンジニアです。"
               },
-              "tokens": ["Saya", "minta", "roti", "dan", "kopi"],
-              "distractors": ["jus", "teh", "air"],
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "choices": [
+                "キムさんはエンジニアじゃありません。",
+                "キムさんはエンジニアです。",
+                "キムさんはエンジニアじゃありませんか。"
+              ],
+              "answer": "キムさんはエンジニアじゃありません。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:ja-arimasen", "vocab:enjinia"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta roti dan kopi."
+                "id": "Orang itu adalah pegawai toko."
               },
-              "tokens": ["パン", "と", "コーヒー", "を", "ください"],
-              "distractors": ["にく"],
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "tokens": ["あのひと", "は", "てんいん", "です"],
+              "distractors": ["エンジニア", "か"],
+              "items": ["pattern:wa-desu", "vocab:anohito", "vocab:tenin"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Saya minta telur dan nasi."
+                "id": "Orang itu siapa?",
+                "before": "",
+                "after": "はだれですか。"
               },
-              "tokens": ["たまご", "と", "ごはん", "を", "ください"],
-              "distractors": ["みず"],
-              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
+              "choices": ["あのひと", "わたし", "あなた"],
+              "answer": "あのひと",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "ジュースをください",
-              "choices": ["ジュースをください。", "みずをください。", "パンとコーヒーをください。"],
-              "answer": "ジュースをください。",
-              "items": ["pattern:wo-kudasai", "vocab:juusu"]
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah orang itu insinyur?"
+              },
+              "choices": [
+                "あのひとはエンジニアですか。",
+                "あのひとはだれですか。",
+                "あなたはせんせいですか。"
+              ],
+              "answer": "あのひとはエンジニアですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:enjinia"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "パン",
-                "after": "コーヒーをください。"
+                "jp": "あのひとはやまださんです。",
+                "audioText": "あのひとはやまださんです"
               },
-              "choices": ["と", "を", "ください"],
-              "answer": "と",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "tokens": ["Orang", "itu", "adalah", "Bu", "Yamada"],
+              "distractors": ["siapa", "ya", "guru"],
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya minta roti dan kopi."
-              },
-              "choices": ["パンとコーヒーをください。", "みずとおちゃ", "くだものをください。"],
-              "answer": "パンとコーヒーをください。",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
+              "type": "L02",
+              "audioText": "はい そうです",
+              "choices": ["はい、そうです。", "はい、かいしゃいんです。", "はい、がくせいです。"],
+              "answer": "はい、そうです。",
+              "items": ["vocab:hai", "vocab:soudesu"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "susu"
+                "id": "Orang itu adalah Bu Yamada."
               },
-              "choices": ["ぎゅうにゅう", "パン", "くだもの"],
-              "answer": "ぎゅうにゅう",
-              "items": ["vocab:gyuunyuu"]
+              "tokens": ["あのひと", "は", "やまだ", "さん", "です"],
+              "distractors": ["そうです", "か"],
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "telur"
+                "id": "Orang itu adalah Pak Tanaka.",
+                "before": "",
+                "after": "はたなかさんです。"
               },
-              "choices": ["たまご", "さかな", "と"],
-              "answer": "たまご",
-              "items": ["vocab:tamago"],
+              "choices": ["あのひと", "わたし", "あなた"],
+              "answer": "あのひと",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "たまごとごはんをください。",
-                "audioText": "たまごとごはんをください"
+                "jp": "あのひとはたなかさんです。",
+                "audioText": "あのひとはたなかさんです"
               },
-              "tokens": ["Saya", "minta", "telur", "dan", "nasi"],
-              "distractors": ["air", "roti", "susu"],
-              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"],
+              "choices": [
+                "Orang itu adalah Pak Tanaka.",
+                "Pak Tanaka adalah karyawan.",
+                "Orang itu adalah Bu Yamada."
+              ],
+              "answer": "Orang itu adalah Pak Tanaka.",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"],
               "bare": true
             }
           ]
@@ -815,396 +967,613 @@
       "id": "u1-l3",
       "sessions": [
         {
-          "questions": [
+          "cards": [
             {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "ありがとう",
-                "audioText": "ありがとう"
-              },
-              "choices": ["terima kasih", "kopi", "teh"],
-              "answer": "terima kasih",
-              "items": ["vocab:arigatou"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "すみません",
-                "audioText": "すみません"
-              },
-              "choices": ["permisi, maaf", "kopi", "sushi"],
-              "answer": "permisi, maaf",
-              "items": ["vocab:sumimasen"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "ありがとうございます。",
-                "audioText": "ありがとうございます"
-              },
-              "choices": ["Terima kasih.", "Saya minta buah.", "Saya minta teh."],
-              "answer": "Terima kasih.",
-              "items": ["vocab:arigatou"]
-            },
-            {
-              "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "すみません、みずをください。",
-                "audioText": "すみません みずをください"
-              },
-              "choices": ["Permisi, saya minta air.", "Daging dan ikan", "Air dan teh"],
-              "answer": "Permisi, saya minta air.",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Terima kasih."
-              },
-              "tokens": ["ありがとう", "ございます"],
-              "distractors": ["くだもの", "と"],
-              "items": ["vocab:arigatou"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "before": "すみません、みず",
-                "after": "ください。"
-              },
-              "choices": ["を", "と", "ください"],
-              "answer": "を",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "すみません、みずをください。",
-                "audioText": "すみません みずをください"
-              },
-              "tokens": ["Permisi", "saya", "minta", "air"],
-              "distractors": ["terima", "kasih", "buah"],
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "すし",
-                "audioText": "すし"
-              },
-              "choices": ["sushi", "ikan", "jus", "susu"],
-              "answer": "sushi",
-              "items": ["vocab:sushi"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "nasi"
-              },
-              "choices": ["ごはん", "ジュース", "コーヒー", "たまご"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "さかな",
-              "choices": ["さかな", "コーヒー", "にく"],
-              "answer": "さかな",
-              "items": ["vocab:sakana"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "くだもの",
-                "audioText": "くだもの"
-              },
-              "choices": ["buah", "susu", "terima kasih", "roti"],
-              "answer": "buah",
-              "items": ["vocab:kudamono"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "air"
-              },
-              "choices": ["みず", "ジュース", "パン", "おちゃ"],
-              "answer": "みず",
-              "items": ["vocab:mizu"],
-              "bare": true
+              "kind": "pattern",
+              "title": "〜じん",
+              "body": "Nama negara + じん artinya orang dari negara itu: にほんじん orang Jepang, インドネシアじん orang Indonesia.",
+              "examples": [
+                {
+                  "jp": "わたしはインドネシアじんです。",
+                  "meaning": "Saya adalah orang Indonesia.",
+                  "audioText": "わたしはインドネシアじんです"
+                },
+                {
+                  "jp": "たなかさんはにほんじんです。",
+                  "meaning": "Pak Tanaka adalah orang Jepang.",
+                  "audioText": "たなかさんはにほんじんです"
+                }
+              ]
             }
-          ]
-        },
-        {
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "いただきます",
-                "audioText": "いただきます"
+                "id": "Jepang"
               },
-              "choices": ["selamat makan", "terima kasih", "teh"],
-              "answer": "selamat makan",
-              "items": ["vocab:itadakimasu"]
+              "choices": ["にほん", "がくせい", "てんいん", "かいしゃいん"],
+              "answer": "にほん",
+              "items": ["vocab:nihon"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "ごちそうさまでした",
-                "audioText": "ごちそうさまでした"
+                "id": "Indonesia"
               },
-              "choices": ["terima kasih atas makanannya", "susu", "buah"],
-              "answer": "terima kasih atas makanannya",
-              "items": ["vocab:gochisousama"]
+              "choices": ["インドネシア", "せんせい", "エンジニア", "にほん"],
+              "answer": "インドネシア",
+              "items": ["vocab:indoneshia"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "すみません、おちゃをください。",
-                "audioText": "すみません おちゃをください"
+                "id": "Korea Selatan"
               },
-              "choices": ["Permisi, saya minta teh.", "Saya minta jus.", "Saya minta buah."],
-              "answer": "Permisi, saya minta teh.",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+              "choices": ["かんこく", "にほん", "かいしゃいん", "ぎんこういん"],
+              "answer": "かんこく",
+              "items": ["vocab:kankoku"]
             },
             {
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "にくとさかな",
-                "audioText": "にくとさかな"
+                "jp": "わたしはインドネシアじんです。",
+                "audioText": "わたしはインドネシアじんです"
               },
-              "choices": ["Daging dan ikan", "Permisi, saya minta teh.", "Saya minta air."],
-              "answer": "Daging dan ikan",
-              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Permisi, saya minta teh."
-              },
-              "tokens": ["すみません", "おちゃ", "を", "ください"],
-              "distractors": ["みず", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "にくとさかな",
-                "audioText": "にくとさかな"
-              },
-              "tokens": ["Daging", "dan", "ikan"],
-              "distractors": ["air", "teh", "telur"],
-              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "おちゃ",
-                "audioText": "おちゃ"
-              },
-              "choices": ["teh", "sushi", "roti", "terima kasih"],
-              "answer": "teh",
-              "items": ["vocab:ocha"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "ありがとう",
-                "audioText": "ありがとう"
-              },
-              "choices": ["terima kasih", "sushi", "kopi", "roti"],
-              "answer": "terima kasih",
-              "items": ["vocab:arigatou"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "すし",
-              "choices": ["すし", "みず", "さかな"],
-              "answer": "すし",
-              "items": ["vocab:sushi"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ごはん",
-              "choices": ["ごはん", "たまご", "ごちそうさまでした"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "terima kasih atas makanannya"
-              },
-              "choices": ["ごちそうさまでした", "コーヒー", "にく", "さかな"],
-              "answer": "ごちそうさまでした",
-              "items": ["vocab:gochisousama"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "kopi"
-              },
-              "choices": ["コーヒー", "いただきます", "ごちそうさまでした", "たまご"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "ぎゅうにゅうとジュース",
-                "audioText": "ぎゅうにゅうとジュース"
-              },
-              "choices": ["Susu dan jus", "Saya minta roti dan kopi.", "Saya minta air."],
-              "answer": "Susu dan jus",
-              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "くだものをください。",
-                "audioText": "くだものをください"
-              },
-              "choices": ["Saya minta buah.", "Telur dan roti", "Saya minta air."],
-              "answer": "Saya minta buah.",
-              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "すみません、おちゃをください。",
-                "audioText": "すみません おちゃをください"
-              },
-              "choices": ["Permisi, saya minta teh.", "Roti dan kopi", "Sushi dan nasi"],
-              "answer": "Permisi, saya minta teh.",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "ぎゅうにゅうとジュース",
-                "audioText": "ぎゅうにゅうとジュース"
-              },
-              "tokens": ["Susu", "dan", "jus"],
-              "distractors": ["roti", "kopi", "saya"],
-              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Susu dan jus"
-              },
-              "tokens": ["ぎゅうにゅう", "と", "ジュース"],
-              "distractors": ["さかな", "を"],
-              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta buah."
-              },
-              "tokens": ["くだもの", "を", "ください"],
-              "distractors": ["にく", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "すみません おちゃをください",
               "choices": [
-                "すみません、おちゃをください。",
-                "すみません、みずをください。",
-                "ありがとうございます。"
+                "Saya adalah orang Indonesia.",
+                "Apakah Mbak Rina orang Indonesia?",
+                "Mas Kim adalah orang Korea."
               ],
-              "answer": "すみません、おちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
+              "answer": "Saya adalah orang Indonesia.",
+              "items": ["pattern:wa-desu", "pattern:jin", "vocab:watashi", "vocab:indoneshia"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah Mbak Rina orang Indonesia?"
+              },
+              "tokens": ["リナ", "さん", "は", "インドネシア", "じん", "です", "か"],
+              "distractors": ["かいしゃいん", "じゃありません"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:indoneshia"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Mas Kim adalah orang Korea.",
+                "before": "キムさんは",
+                "after": "じんです。"
+              },
+              "choices": ["かんこく", "インドネシア", "かいしゃいん"],
+              "answer": "かんこく",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Pak Tanaka adalah orang Jepang."
+              },
+              "choices": [
+                "たなかさんはにほんじんです。",
+                "たなかさんはかんこくじんじゃありません。",
+                "あのひとはたなかさんです。"
+              ],
+              "answer": "たなかさんはにほんじんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "",
-                "after": "をください。"
+                "jp": "たなかさんはかんこくじんじゃありません。",
+                "audioText": "たなかさんはかんこくじんじゃありません"
               },
-              "choices": ["くだもの", "と", "を"],
-              "answer": "くだもの",
-              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
+              "tokens": ["Pak", "Tanaka", "bukan", "orang", "Korea"],
+              "distractors": ["ya", "insinyur", "guru"],
+              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Susu dan jus"
-              },
-              "choices": ["ぎゅうにゅうとジュース", "にくとさかな", "みずとおちゃ"],
-              "answer": "ぎゅうにゅうとジュース",
-              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+              "type": "L02",
+              "audioText": "たなかさんはかんこくじんじゃありません",
+              "choices": [
+                "たなかさんはかんこくじんじゃありません。",
+                "キムさんはかんこくじんです。",
+                "たなかさんはにほんじんです。"
+              ],
+              "answer": "たなかさんはかんこくじんじゃありません。",
+              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "daging"
+                "id": "Mas Kim adalah orang Korea."
               },
-              "choices": ["にく", "たまご", "くだもの"],
-              "answer": "にく",
-              "items": ["vocab:niku"]
+              "tokens": ["キム", "さん", "は", "かんこく", "じん", "です"],
+              "distractors": ["そうです", "か"],
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "ikan"
+                "id": "Pak Tanaka adalah orang Jepang.",
+                "before": "たなかさんは",
+                "after": "じんです。"
               },
-              "choices": ["さかな", "ぎゅうにゅう", "おちゃ"],
-              "answer": "さかな",
-              "items": ["vocab:sakana"],
+              "choices": ["にほん", "せんせい", "いしゃ"],
+              "answer": "にほん",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"],
               "bare": true
             },
             {
               "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "リナさんはインドネシアじんですか。",
+                "audioText": "リナさんはインドネシアじんですか"
+              },
+              "choices": [
+                "Apakah Mbak Rina orang Indonesia?",
+                "Apakah Mbak Rina pelajar?",
+                "Apakah Pak Tanaka karyawan?"
+              ],
+              "answer": "Apakah Mbak Rina orang Indonesia?",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:indoneshia"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "N1のN2",
+              "body": "の menghubungkan dua kata benda. さくらだいがくのがくせい artinya pelajar di Universitas Sakura. Yang menjelaskan disebut lebih dulu.",
+              "examples": [
+                {
+                  "jp": "リナさんはさくらだいがくのがくせいです。",
+                  "meaning": "Mbak Rina adalah pelajar di Universitas Sakura.",
+                  "audioText": "リナさんはさくらだいがくのがくせいです"
+                },
+                {
+                  "jp": "ジョンさんはみどりびょういんのいしゃです。",
+                  "meaning": "Mas John adalah dokter di Rumah Sakit Midori.",
+                  "audioText": "ジョンさんはみどりびょういんのいしゃです"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "Amerika"
+              },
+              "choices": ["アメリカ", "ぎんこういん", "てんいん", "かいしゃいん"],
+              "answer": "アメリカ",
+              "items": ["vocab:amerika"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "universitas"
+              },
+              "choices": ["だいがく", "エンジニア", "てんいん", "いしゃ"],
+              "answer": "だいがく",
+              "items": ["vocab:daigaku"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "rumah sakit"
+              },
+              "choices": ["びょういん", "インドネシア", "にほん", "てんいん"],
+              "answer": "びょういん",
+              "items": ["vocab:byouin"]
+            },
+            {
+              "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "リナさんはさくらだいがくのがくせいです。",
+                "audioText": "リナさんはさくらだいがくのがくせいです"
+              },
+              "choices": [
+                "Mbak Rina adalah pelajar di Universitas Sakura.",
+                "Saya adalah pelajar di Universitas Sakura.",
+                "Bu Yamada adalah guru di Universitas Sakura."
+              ],
+              "answer": "Mbak Rina adalah pelajar di Universitas Sakura.",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
+              "prompt": {
+                "id": "Mas John adalah orang Amerika.",
+                "jp": "ジョンさんはアメリカじんです。"
+              },
+              "choices": [
+                "ジョンさんはアメリカじんじゃありません。",
+                "ジョンさんはアメリカじんです。",
+                "ジョンさんはアメリカじんじゃありませんか。"
+              ],
+              "answer": "ジョンさんはアメリカじんじゃありません。",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:jin",
+                "pattern:ja-arimasen",
+                "vocab:amerika"
+              ]
+            },
+            {
+              "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "くだものをください。",
-                "audioText": "くだものをください"
+                "id": "Bu Yamada adalah guru di Universitas Sakura."
               },
-              "tokens": ["Saya", "minta", "buah"],
-              "distractors": ["permisi", "teh", "air"],
-              "items": ["pattern:wo-kudasai", "vocab:kudamono"],
+              "tokens": ["やまだ", "さん", "は", "さくら", "だいがく", "の", "せんせい", "です"],
+              "distractors": ["だれ", "じゃありません"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:daigaku",
+                "vocab:sensei"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Mas John adalah dokter di Rumah Sakit Midori.",
+                "before": "ジョンさんはみどり",
+                "after": "のいしゃです。"
+              },
+              "choices": ["びょういん", "かいしゃいん", "てんいん"],
+              "answer": "びょういん",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:byouin",
+                "vocab:isha"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Mas John adalah orang Amerika."
+              },
+              "choices": [
+                "ジョンさんはアメリカじんです。",
+                "ジョンさんはいしゃです。",
+                "たなかさんはにほんじんです。"
+              ],
+              "answer": "ジョンさんはアメリカじんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "わたしはさくらだいがくのがくせいです",
+              "choices": [
+                "わたしはさくらだいがくのがくせいです。",
+                "リナさんはさくらだいがくのがくせいです。",
+                "やまださんはさくらだいがくのせんせいです。"
+              ],
+              "answer": "わたしはさくらだいがくのがくせいです。",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Mbak Rina adalah pelajar di Universitas Sakura."
+              },
+              "tokens": ["リナ", "さん", "は", "さくら", "だいがく", "の", "がくせい", "です"],
+              "distractors": ["よろしくおねがいします", "じゃありません"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんはインドネシアじんですか。",
+                "audioText": "リナさんはインドネシアじんですか"
+              },
+              "tokens": ["Apakah", "Mbak", "Rina", "orang", "Indonesia"],
+              "distractors": ["pelajar", "ya", "insinyur"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:indoneshia"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya adalah pelajar di Universitas Sakura.",
+                "before": "わたしはさくら",
+                "after": "のがくせいです。"
+              },
+              "choices": ["だいがく", "てんいん", "せんせい"],
+              "answer": "だいがく",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "N1もN2です",
+              "body": "も artinya juga. Pakai も sebagai ganti は: わたしもがくせいです artinya saya juga pelajar.",
+              "examples": [
+                {
+                  "jp": "わたしもがくせいです。",
+                  "meaning": "Saya juga pelajar.",
+                  "audioText": "わたしもがくせいです"
+                },
+                {
+                  "jp": "やまださんもにほんじんです。",
+                  "meaning": "Bu Yamada juga orang Jepang.",
+                  "audioText": "やまださんもにほんじんです"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "perusahaan"
+              },
+              "choices": ["かいしゃ", "エンジニア", "ぎんこういん", "にほん"],
+              "answer": "かいしゃ",
+              "items": ["vocab:kaisha"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "わたしもがくせいです。",
+                "audioText": "わたしもがくせいです"
+              },
+              "choices": [
+                "Saya juga pelajar.",
+                "Saya adalah pelajar di Universitas Sakura.",
+                "Saya adalah pelajar."
+              ],
+              "answer": "Saya juga pelajar.",
+              "items": ["pattern:mo", "vocab:watashi", "vocab:gakusei"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "instruction": "Ubah jadi kalimat tanya",
+              "prompt": {
+                "id": "Bu Yamada juga orang Jepang.",
+                "jp": "やまださんもにほんじんです。"
+              },
+              "choices": [
+                "やまださんもにほんじんですか。",
+                "やまださんもにほんじんです。",
+                "やまださんもにほんじんじゃありませんか。"
+              ],
+              "answer": "やまださんもにほんじんですか。",
+              "items": [
+                "pattern:san",
+                "pattern:mo",
+                "pattern:jin",
+                "pattern:desu-ka",
+                "vocab:nihon"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya adalah pelajar di Universitas Sakura."
+              },
+              "tokens": ["わたし", "は", "さくら", "だいがく", "の", "がくせい", "です"],
+              "distractors": ["ぎんこういん", "じゃありません"],
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Bu Yamada juga orang Jepang.",
+                "before": "やまださんも",
+                "after": "じんです。"
+              },
+              "choices": ["にほん", "がくせい", "かいしゃ"],
+              "answer": "にほん",
+              "items": ["pattern:san", "pattern:mo", "pattern:jin", "vocab:nihon"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Mas Kim adalah insinyur di Perusahaan Midori."
+              },
+              "choices": [
+                "キムさんはみどりかいしゃのエンジニアです。",
+                "ジョンさんはみどりびょういんのいしゃです。",
+                "キムさんはエンジニアです。"
+              ],
+              "answer": "キムさんはみどりかいしゃのエンジニアです。",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:kaisha",
+                "vocab:enjinia"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "あのひともインドネシアじんですか。",
+                "audioText": "あのひともインドネシアじんですか"
+              },
+              "tokens": ["Apakah", "orang", "itu", "juga", "orang", "Indonesia"],
+              "distractors": ["guru", "insinyur", "pelajar"],
+              "items": [
+                "pattern:mo",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:anohito",
+                "vocab:indoneshia"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "キムさんはかんこくじんです",
+              "choices": [
+                "キムさんはかんこくじんです。",
+                "たなかさんはにほんじんです。",
+                "キムさんはみどりかいしゃのエンジニアです。"
+              ],
+              "answer": "キムさんはかんこくじんです。",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Pak Tanaka juga karyawan.",
+                "before": "たなかさんも",
+                "after": "です。"
+              },
+              "choices": ["かいしゃいん", "かんこく", "かいしゃ"],
+              "answer": "かいしゃいん",
+              "items": ["pattern:san", "pattern:mo", "vocab:kaishain"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Mas Kim adalah insinyur di Perusahaan Midori."
+              },
+              "tokens": ["キム", "さん", "は", "みどり", "かいしゃ", "の", "エンジニア", "です"],
+              "distractors": ["よろしくおねがいします", "も"],
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:kaisha",
+                "vocab:enjinia"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "キムさんはかんこくじんです。",
+                "audioText": "キムさんはかんこくじんです"
+              },
+              "choices": [
+                "Mas Kim adalah orang Korea.",
+                "Mas Kim adalah insinyur.",
+                "Apakah Mbak Rina orang Indonesia?"
+              ],
+              "answer": "Mas Kim adalah orang Korea.",
+              "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya adalah pelajar di Universitas Sakura."
+              },
+              "choices": [
+                "わたしはさくらだいがくのがくせいです。",
+                "リナさんはさくらだいがくのがくせいです。",
+                "やまださんはさくらだいがくのせんせいです。"
+              ],
+              "answer": "わたしはさくらだいがくのがくせいです。",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ],
               "bare": true
             }
           ]
@@ -1219,388 +1588,502 @@
             {
               "id": "q1",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "layout": "picture",
               "prompt": {
-                "id": "Kamu haus dan mau air."
+                "id": "nama"
               },
-              "choices": ["みずをください。", "すしをください。", "パンとコーヒー"],
-              "answer": "みずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:mizu"]
+              "choices": ["なまえ", "いしゃ", "かいしゃいん", "てんいん"],
+              "answer": "なまえ",
+              "items": ["vocab:namae"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "おちゃをください。",
-                "audioText": "おちゃをください"
+                "jp": "こちら",
+                "audioText": "こちら"
               },
-              "tokens": ["Saya", "minta", "teh"],
-              "distractors": ["air", "dan", "jus"],
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": ["ini (sopan, untuk orang)", "saya", "Anda"],
+              "answer": "ini (sopan, untuk orang)",
+              "items": ["vocab:kochira"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "パンとコーヒーをください",
-              "choices": ["パンとコーヒーをください。", "ぎゅうにゅうとジュース", "みずとおちゃ"],
-              "answer": "パンとコーヒーをください。",
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "before": "たまご",
-                "after": "ごはんをください。"
-              },
-              "choices": ["と", "を", "ください"],
-              "answer": "と",
-              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta jus."
-              },
-              "tokens": ["ジュース", "を", "ください"],
-              "distractors": ["いただきます", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:juusu"]
-            },
-            {
-              "id": "q6",
               "type": "L04",
-              "instruction": "Pilih ucapan yang pas",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "id": "Makanan sudah datang. Sebelum makan, kamu bilang:"
-              },
-              "choices": ["いただきます", "ごちそうさまでした", "すみません"],
-              "answer": "いただきます",
-              "items": ["vocab:itadakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "すしとごはん",
-                "audioText": "すしとごはん"
-              },
-              "tokens": ["Sushi", "dan", "nasi"],
-              "distractors": ["terima", "kasih", "saya"],
-              "items": ["vocab:sushi", "vocab:to", "vocab:gohan"]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["みず", "air"],
-                ["おちゃ", "teh"],
-                ["ジュース", "jus"],
-                ["ぎゅうにゅう", "susu"]
-              ],
-              "items": ["vocab:mizu", "vocab:ocha", "vocab:juusu", "vocab:gyuunyuu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "kopi"
-              },
-              "choices": ["コーヒー", "いただきます", "にく"],
-              "answer": "コーヒー",
-              "items": ["vocab:koohii"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "たまご",
-              "choices": ["たまご", "ありがとう", "くだもの"],
-              "answer": "たまご",
-              "items": ["vocab:tamago"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "パン",
-                "audioText": "パン"
-              },
-              "choices": ["roti", "kopi", "terima kasih atas makanannya", "daging"],
-              "answer": "roti",
-              "items": ["vocab:pan"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "teh"
-              },
-              "choices": ["おちゃ", "すみません", "いただきます", "みず"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Kamu mau memesan teh."
-              },
-              "choices": ["おちゃをください。", "ジュースをください。", "みずとおちゃ"],
-              "answer": "おちゃをください。",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "jp": "パンとコーヒーをください。",
-                "audioText": "パンとコーヒーをください"
-              },
-              "tokens": ["Saya", "minta", "roti", "dan", "kopi"],
-              "distractors": ["air", "teh", "permisi"],
-              "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"]
-            },
-            {
-              "id": "q3",
-              "type": "L02",
-              "audioText": "みずとおちゃ",
-              "choices": ["みずとおちゃ", "ありがとうございます。", "ジュースをください。"],
-              "answer": "みずとおちゃ",
-              "items": ["vocab:mizu", "vocab:to", "vocab:ocha"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "before": "すしを",
-                "after": "。"
-              },
-              "choices": ["ください", "と", "パン"],
-              "answer": "ください",
-              "items": ["pattern:wo-kudasai", "vocab:sushi"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya minta buah."
-              },
-              "tokens": ["くだもの", "を", "ください"],
-              "distractors": ["ごはん", "と"],
-              "items": ["pattern:wo-kudasai", "vocab:kudamono"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih ucapan yang pas",
-              "prompt": {
-                "id": "Kamu selesai makan."
-              },
-              "choices": ["ごちそうさまでした", "いただきます", "ありがとう"],
-              "answer": "ごちそうさまでした",
-              "items": ["vocab:gochisousama"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "にくとさかな",
-                "audioText": "にくとさかな"
-              },
-              "tokens": ["Daging", "dan", "ikan"],
-              "distractors": ["telur", "roti", "kopi"],
-              "items": ["vocab:niku", "vocab:to", "vocab:sakana"]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["たまご", "telur"],
-                ["さかな", "ikan"],
-                ["にく", "daging"],
-                ["くだもの", "buah"]
-              ],
-              "items": ["vocab:tamago", "vocab:sakana", "vocab:niku", "vocab:kudamono"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "nasi"
-              },
-              "choices": ["ごはん", "さかな", "にく"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ありがとう",
-              "choices": ["ありがとう", "コーヒー", "いただきます"],
-              "answer": "ありがとう",
-              "items": ["vocab:arigatou"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "おちゃ",
-                "audioText": "おちゃ"
-              },
-              "choices": ["teh", "roti", "air", "jus"],
-              "answer": "teh",
-              "items": ["vocab:ocha"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "daging"
-              },
-              "choices": ["にく", "パン", "ぎゅうにゅう", "コーヒー"],
-              "answer": "にく",
-              "items": ["vocab:niku"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Kamu memanggil pelayan dan minta air."
+                "id": "Kamu Rina. Tanaka bilang:",
+                "jp": "はじめまして。たなかです。"
               },
               "choices": [
-                "すみません、みずをください。",
-                "ありがとうございます。",
-                "おちゃをください。"
+                "はじめまして。リナです。",
+                "あのひとはたなかさんです。",
+                "わたしもがくせいです。"
               ],
-              "answer": "すみません、みずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "jp": "すみません、おちゃをください。",
-                "audioText": "すみません おちゃをください"
-              },
-              "tokens": ["Permisi", "saya", "minta", "teh"],
-              "distractors": ["susu", "dan", "jus"],
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:ocha"]
-            },
-            {
-              "id": "q3",
-              "type": "L02",
-              "audioText": "すみません みずをください",
-              "choices": ["すみません、みずをください。", "にくとさかな", "みずとおちゃ"],
-              "answer": "すみません、みずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
+              "answer": "はじめまして。リナです。",
+              "items": ["vocab:hajimemashite"]
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L04",
+              "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "before": "おちゃ",
-                "after": "ください。"
+                "id": "Kamu mengenalkan Pak Tanaka ke temanmu."
               },
-              "choices": ["を", "と", "すし"],
-              "answer": "を",
-              "items": ["pattern:wo-kudasai", "vocab:ocha"]
+              "choices": [
+                "こちらはたなかさんです。",
+                "あのひとはたなかさんです。",
+                "たなかさんはかいしゃいんです。"
+              ],
+              "answer": "こちらはたなかさんです。",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta telur dan nasi."
+                "id": "Nama saya Tanaka."
               },
-              "tokens": ["たまご", "と", "ごはん", "を", "ください"],
-              "distractors": ["ありがとう"],
-              "items": ["pattern:wo-kudasai", "vocab:tamago", "vocab:to", "vocab:gohan"]
+              "tokens": ["わたし", "の", "なまえ", "は", "たなか", "です"],
+              "distractors": ["ぎんこういん", "じゃありません"],
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Mohon bantuannya.",
+                "before": "",
+                "after": "。"
+              },
+              "choices": ["よろしくおねがいします", "はじめまして", "はい"],
+              "answer": "よろしくおねがいします",
+              "items": ["vocab:yoroshiku"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Nama saya Rina."
+              },
+              "choices": [
+                "わたしのなまえはリナです。",
+                "わたしのなまえはたなかです。",
+                "わたしはリナです。"
+              ],
+              "answer": "わたしのなまえはリナです。",
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "こちらはキムさんです。",
+                "audioText": "こちらはキムさんです"
+              },
+              "tokens": ["Ini", "Mas", "Kim"],
+              "distractors": ["insinyur", "dokter", "perusahaan"],
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "はじめましてリナです",
+              "choices": [
+                "はじめまして。リナです。",
+                "リナさんはさくらだいがくのがくせいです。",
+                "はじめまして。たなかです。"
+              ],
+              "answer": "はじめまして。リナです。",
+              "items": ["vocab:hajimemashite"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini Pak Tanaka."
+              },
+              "tokens": ["こちら", "は", "たなか", "さん", "です"],
+              "distractors": ["せんせい", "じゃありません"],
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Ini Pak Tanaka.",
+                "before": "",
+                "after": "はたなかさんです。"
+              },
+              "choices": ["こちら", "あのひと", "あなた"],
+              "answer": "こちら",
+              "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "はじめまして。リナです。",
+                "audioText": "はじめましてリナです"
+              },
+              "choices": [
+                "Salam kenal. Saya Rina.",
+                "Apakah Mbak Rina orang Indonesia?",
+                "Mbak Rina adalah pelajar."
+              ],
+              "answer": "Salam kenal. Saya Rina.",
+              "items": ["vocab:hajimemashite"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "teman"
+              },
+              "choices": ["ともだち", "だいがく", "なまえ", "びょういん"],
+              "answer": "ともだち",
+              "items": ["vocab:tomodachi"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Kamu orang Indonesia. Temanmu bertanya:",
+                "jp": "あなたはインドネシアじんですか。"
+              },
+              "choices": [
+                "はい、インドネシアじんです。",
+                "いいえ、がくせいじゃありません。",
+                "たなかさんはにほんじんです。"
+              ],
+              "answer": "はい、インドネシアじんです。",
+              "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Bukan, teman saya karyawan."
+              },
+              "tokens": ["いいえ", "ともだち", "は", "かいしゃいん", "です"],
+              "distractors": ["いしゃ", "も"],
+              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Teman saya adalah orang Indonesia.",
+                "before": "",
+                "after": "はインドネシアじんです。"
+              },
+              "choices": ["ともだち", "エンジニア", "がくせい"],
+              "answer": "ともだち",
+              "items": ["pattern:wa-desu", "pattern:jin", "vocab:tomodachi", "vocab:indoneshia"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Mas Kim adalah teman saya."
+              },
+              "choices": [
+                "キムさんはわたしのともだちです。",
+                "キムさんはみどりかいしゃのエンジニアです。",
+                "わたしのなまえはたなかです。"
+              ],
+              "answer": "キムさんはわたしのともだちです。",
+              "items": [
+                "pattern:san",
+                "pattern:no",
+                "pattern:wa-desu",
+                "vocab:watashi",
+                "vocab:tomodachi"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ともだちもがくせいですか。",
+                "audioText": "ともだちもがくせいですか"
+              },
+              "tokens": ["Apakah", "teman", "Anda", "juga", "pelajar"],
+              "distractors": ["siapa", "universitas", "insinyur"],
+              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "こちらはやまだせんせいです",
+              "choices": [
+                "こちらはやまだせんせいです。",
+                "やまださんはさくらだいがくのせんせいです。",
+                "やまださんはせんせいです。"
+              ],
+              "answer": "こちらはやまだせんせいです。",
+              "items": ["pattern:wa-desu", "vocab:kochira", "vocab:sensei"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Mas John juga teman.",
+                "before": "ジョンさんも",
+                "after": "です。"
+              },
+              "choices": ["ともだち", "エンジニア", "てんいん"],
+              "answer": "ともだち",
+              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Mas John juga teman."
+              },
+              "tokens": ["ジョン", "さん", "も", "ともだち", "です"],
+              "distractors": ["インドネシア", "は"],
+              "items": ["pattern:san", "pattern:mo", "vocab:tomodachi"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "いいえ、ともだちはかいしゃいんです。",
+                "audioText": "いいえ ともだちはかいしゃいんです"
+              },
+              "choices": [
+                "Bukan, teman saya karyawan.",
+                "Bukan, saya karyawan.",
+                "Pak Tanaka adalah karyawan."
+              ],
+              "answer": "Bukan, teman saya karyawan.",
+              "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah teman Anda juga pelajar?"
+              },
+              "choices": [
+                "ともだちもがくせいですか。",
+                "あのひともインドネシアじんですか。",
+                "ジョンさんもともだちです。"
+              ],
+              "answer": "ともだちもがくせいですか。",
+              "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "ともだちはインドネシアじんです。",
+                "audioText": "ともだちはインドネシアじんです"
+              },
+              "tokens": ["Teman", "saya", "adalah", "orang", "Indonesia"],
+              "distractors": ["universitas", "ya", "dokter"],
+              "items": ["pattern:wa-desu", "pattern:jin", "vocab:tomodachi", "vocab:indoneshia"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Temanmu bertanya. Mbak Rina memang pelajar:",
+                "jp": "リナさんはがくせいですか。"
+              },
+              "choices": ["はい、そうです。", "いいえ、いしゃです。", "あのひとはたなかさんです。"],
+              "answer": "はい、そうです。",
+              "items": ["vocab:hai", "vocab:soudesu"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Kamu pelajar. Pak Tanaka bertanya:",
+                "jp": "あなたはがくせいですか。"
+              },
+              "choices": [
+                "はい、がくせいです。",
+                "いいえ、かいしゃいんです。",
+                "はい、かいしゃいんです。"
+              ],
+              "answer": "はい、がくせいです。",
+              "items": ["vocab:hai", "vocab:gakusei"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
+              "prompt": {
+                "id": "Teman saya adalah orang Indonesia.",
+                "jp": "ともだちはインドネシアじんです。"
+              },
+              "choices": [
+                "ともだちはインドネシアじんじゃありません。",
+                "ともだちはインドネシアじんです。",
+                "ともだちはインドネシアじんじゃありませんか。"
+              ],
+              "answer": "ともだちはインドネシアじんじゃありません。",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:jin",
+                "pattern:ja-arimasen",
+                "vocab:tomodachi",
+                "vocab:indoneshia"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "id": "Pak Tanaka bukan orang Korea."
+              },
+              "tokens": ["たなか", "さん", "は", "かんこく", "じん", "じゃありません"],
+              "distractors": ["せんせい", "の"],
+              "items": ["pattern:san", "pattern:ja-arimasen", "pattern:jin", "vocab:kankoku"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Mbak Rina adalah pelajar di Universitas Sakura.",
+                "before": "リナさんはさくらだいがくの",
+                "after": "です。"
+              },
+              "choices": ["がくせい", "エンジニア", "アメリカ"],
+              "answer": "がくせい",
+              "items": [
+                "pattern:san",
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih ucapan yang pas",
               "prompt": {
-                "id": "Pelayan membawakan kopimu."
+                "id": "Ya, saya orang Indonesia."
               },
-              "choices": ["ありがとう", "すみません", "いただきます"],
-              "answer": "ありがとう",
-              "items": ["vocab:arigatou"]
+              "choices": [
+                "はい、インドネシアじんです。",
+                "わたしはインドネシアじんです。",
+                "ともだちはインドネシアじんです。"
+              ],
+              "answer": "はい、インドネシアじんです。",
+              "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "ぎゅうにゅうとジュース",
-                "audioText": "ぎゅうにゅうとジュース"
+                "jp": "わたしのなまえはリナです。",
+                "audioText": "わたしのなまえはリナです"
               },
-              "tokens": ["Susu", "dan", "jus"],
-              "distractors": ["permisi", "saya", "minta"],
-              "items": ["vocab:gyuunyuu", "vocab:to", "vocab:juusu"]
+              "tokens": ["Nama", "saya", "Rina"],
+              "distractors": ["dokter", "teman", "siapa"],
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"]
             },
             {
               "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["パン", "roti"],
-                ["すし", "sushi"],
-                ["コーヒー", "kopi"],
-                ["ごはん", "nasi"]
+              "type": "L02",
+              "audioText": "キムさんはわたしのともだちです",
+              "choices": [
+                "キムさんはわたしのともだちです。",
+                "キムさんはみどりかいしゃのエンジニアです。",
+                "わたしはさくらだいがくのがくせいです。"
               ],
-              "items": ["vocab:pan", "vocab:sushi", "vocab:koohii", "vocab:gohan"]
+              "answer": "キムさんはわたしのともだちです。",
+              "items": [
+                "pattern:san",
+                "pattern:no",
+                "pattern:wa-desu",
+                "vocab:watashi",
+                "vocab:tomodachi"
+              ]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "air"
+                "id": "Apakah Anda orang Indonesia?",
+                "before": "",
+                "after": "はインドネシアじんですか。"
               },
-              "choices": ["みず", "おちゃ", "ぎゅうにゅう"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "choices": ["あなた", "こちら", "あのひと"],
+              "answer": "あなた",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "pattern:jin",
+                "vocab:anata",
+                "vocab:indoneshia"
+              ]
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "ジュース",
-              "choices": ["ジュース", "たまご", "さかな"],
-              "answer": "ジュース",
-              "items": ["vocab:juusu"]
+              "type": "L06",
+              "prompt": {
+                "id": "Orang itu siapa?"
+              },
+              "tokens": ["あのひと", "は", "だれ", "です", "か"],
+              "distractors": ["わたし", "も"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anohito", "vocab:dare"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "コーヒー",
-                "audioText": "コーヒー"
+                "jp": "わたしはさくらだいがくのがくせいです。",
+                "audioText": "わたしはさくらだいがくのがくせいです"
               },
-              "choices": ["kopi", "daging", "selamat makan", "terima kasih atas makanannya"],
-              "answer": "kopi",
-              "items": ["vocab:koohii"],
+              "choices": [
+                "Saya adalah pelajar di Universitas Sakura.",
+                "Mbak Rina adalah pelajar di Universitas Sakura.",
+                "Bu Yamada adalah guru di Universitas Sakura."
+              ],
+              "answer": "Saya adalah pelajar di Universitas Sakura.",
+              "items": [
+                "pattern:wa-desu",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:daigaku",
+                "vocab:gakusei"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "teh"
+                "id": "Nama saya Rina."
               },
-              "choices": ["おちゃ", "ジュース", "すし", "ごはん"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"],
+              "choices": [
+                "わたしのなまえはリナです。",
+                "わたしのなまえはたなかです。",
+                "わたしはさくらだいがくのがくせいです。"
+              ],
+              "answer": "わたしのなまえはリナです。",
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:watashi", "vocab:namae"],
               "bare": true
             }
           ]
@@ -1613,161 +2096,220 @@
     "passScore": 0.8,
     "questions": [
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "いただきます",
-          "audioText": "いただきます"
-        },
-        "choices": ["selamat makan", "terima kasih", "dan", "ikan"],
-        "answer": "selamat makan",
-        "items": ["vocab:itadakimasu"],
-        "id": "t1"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "パン",
-          "audioText": "パン"
-        },
-        "choices": ["roti", "buah", "telur", "terima kasih"],
-        "answer": "roti",
-        "items": ["vocab:pan"],
-        "id": "t2"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "ぎゅうにゅう",
-          "audioText": "ぎゅうにゅう"
-        },
-        "choices": ["susu", "sushi", "terima kasih atas makanannya", "jus"],
-        "answer": "susu",
-        "items": ["vocab:gyuunyuu"],
-        "id": "t3"
-      },
-      {
+        "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "selamat makan"
+          "id": "pegawai bank"
         },
-        "choices": ["いただきます", "と", "すし"],
-        "answer": "いただきます",
-        "items": ["vocab:itadakimasu"],
-        "id": "t4"
+        "choices": ["ぎんこういん", "インドネシア", "にほん"],
+        "answer": "ぎんこういん",
+        "items": ["vocab:ginkouin"]
       },
       {
-        "type": "L04",
+        "id": "t2",
+        "type": "L03",
         "prompt": {
-          "id": "ikan"
+          "jp": "かいしゃ",
+          "audioText": "かいしゃ"
         },
-        "choices": ["さかな", "すし", "ジュース"],
-        "answer": "さかな",
-        "items": ["vocab:sakana"],
-        "id": "t5"
+        "choices": ["perusahaan", "universitas", "teman", "Amerika"],
+        "answer": "perusahaan",
+        "items": ["vocab:kaisha"]
       },
       {
-        "type": "L05",
-        "pairs": [
-          ["ありがとう", "terima kasih"],
-          ["と", "dan"],
-          ["いただきます", "selamat makan"],
-          ["みず", "air"]
+        "id": "t3",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu bertanya. Mbak Rina memang pelajar:",
+          "jp": "リナさんはがくせいですか。"
+        },
+        "choices": ["はい、そうです。", "いいえ、いしゃです。", "あのひとはたなかさんです。"],
+        "answer": "はい、そうです。",
+        "items": ["vocab:hai", "vocab:soudesu"]
+      },
+      {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih kalimat yang pas",
+        "prompt": {
+          "id": "Kamu mengenalkan Pak Tanaka ke temanmu."
+        },
+        "choices": [
+          "こちらはたなかさんです。",
+          "あのひとはたなかさんです。",
+          "たなかさんはかいしゃいんです。"
         ],
-        "items": ["vocab:arigatou", "vocab:to", "vocab:itadakimasu", "vocab:mizu"],
-        "id": "t6"
+        "answer": "こちらはたなかさんです。",
+        "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
       },
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "おちゃをください。",
-          "audioText": "おちゃをください"
-        },
-        "choices": ["Saya minta teh.", "Sushi dan nasi", "Saya minta telur dan nasi."],
-        "answer": "Saya minta teh.",
-        "items": ["pattern:wo-kudasai", "vocab:ocha"],
-        "id": "t7"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "jp": "すしとごはん",
-          "audioText": "すしとごはん"
-        },
-        "tokens": ["Sushi", "dan", "nasi"],
-        "distractors": ["terima", "kasih", "permisi"],
-        "items": ["vocab:sushi", "vocab:to", "vocab:gohan"],
-        "id": "t8"
-      },
-      {
-        "type": "L02",
-        "audioText": "パンとコーヒーをください",
-        "choices": ["パンとコーヒーをください。", "すみません、おちゃをください。", "みずとおちゃ"],
-        "answer": "パンとコーヒーをください。",
-        "items": ["pattern:wo-kudasai", "vocab:pan", "vocab:to", "vocab:koohii"],
-        "id": "t9"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "id": "Roti dan kopi"
-        },
-        "tokens": ["パン", "と", "コーヒー"],
-        "distractors": ["さかな", "を"],
-        "items": ["vocab:pan", "vocab:to", "vocab:koohii"],
-        "id": "t10"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "Saya minta air."
-        },
-        "choices": ["みずをください。", "にくとさかな", "パンとコーヒー"],
-        "answer": "みずをください。",
-        "items": ["pattern:wo-kudasai", "vocab:mizu"],
-        "id": "t11"
-      },
-      {
-        "type": "L02",
-        "audioText": "ジュース",
-        "choices": ["ジュース", "たまご", "みず"],
-        "answer": "ジュース",
-        "items": ["vocab:juusu"],
-        "id": "t12"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "air"
-        },
-        "choices": ["みず", "いただきます", "ごはん"],
-        "answer": "みず",
-        "items": ["vocab:mizu"],
-        "bare": true,
-        "id": "t13"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "みずとおちゃ",
-          "audioText": "みずとおちゃ"
-        },
-        "choices": ["Air dan teh", "Roti dan kopi", "Saya minta air."],
-        "answer": "Air dan teh",
-        "items": ["vocab:mizu", "vocab:to", "vocab:ocha"],
-        "bare": true,
-        "id": "t14"
-      },
-      {
+        "id": "t5",
         "type": "L09",
         "prompt": {
-          "before": "すしを",
-          "after": "。"
+          "id": "Pak Tanaka juga karyawan.",
+          "before": "たなかさんも",
+          "after": "です。"
         },
-        "choices": ["ください", "と", "みず"],
-        "answer": "ください",
-        "items": ["pattern:wo-kudasai", "vocab:sushi"],
-        "bare": true,
-        "id": "t15"
+        "choices": ["かいしゃいん", "エンジニア", "せんせい"],
+        "answer": "かいしゃいん",
+        "items": ["pattern:san", "pattern:mo", "vocab:kaishain"]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Salam kenal. Saya Tanaka."
+        },
+        "tokens": ["はじめまして", "たなか", "です"],
+        "distractors": ["わたし", "か"],
+        "items": ["vocab:hajimemashite"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Pak Tanaka adalah orang Jepang."
+        },
+        "choices": [
+          "たなかさんはにほんじんです。",
+          "たなかさんはかいしゃいんです。",
+          "たなかさんはぎんこういんです。"
+        ],
+        "answer": "たなかさんはにほんじんです。",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:nihon"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "あのひとはてんいんです",
+        "choices": [
+          "あのひとはてんいんです。",
+          "あのひとはエンジニアですか。",
+          "あのひとはたなかさんです。"
+        ],
+        "answer": "あのひとはてんいんです。",
+        "items": ["pattern:wa-desu", "vocab:anohito", "vocab:tenin"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "ともだちもがくせいですか。",
+          "audioText": "ともだちもがくせいですか"
+        },
+        "tokens": ["Apakah", "teman", "Anda", "juga", "pelajar"],
+        "distractors": ["guru", "dokter", "insinyur"],
+        "items": ["pattern:mo", "pattern:desu-ka", "vocab:tomodachi", "vocab:gakusei"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "たなかさんはかいしゃいんです。",
+          "audioText": "たなかさんはかいしゃいんです"
+        },
+        "choices": [
+          "Pak Tanaka adalah karyawan.",
+          "Apakah Pak Tanaka karyawan?",
+          "Orang itu adalah Pak Tanaka."
+        ],
+        "answer": "Pak Tanaka adalah karyawan.",
+        "items": ["pattern:san", "pattern:wa-desu", "vocab:kaishain"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Bukan, teman saya karyawan."
+        },
+        "tokens": ["いいえ", "ともだち", "は", "かいしゃいん", "です"],
+        "distractors": ["わたし", "の"],
+        "items": ["pattern:wa-desu", "vocab:iie", "vocab:tomodachi", "vocab:kaishain"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Mas John adalah orang Amerika.",
+          "before": "ジョンさんは",
+          "after": "じんです。"
+        },
+        "choices": ["アメリカ", "せんせい", "かいしゃいん"],
+        "answer": "アメリカ",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:amerika"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "わたしはリナです",
+        "choices": [
+          "わたしはリナです。",
+          "わたしのなまえはリナです。",
+          "わたしのなまえはたなかです。"
+        ],
+        "answer": "わたしはリナです。",
+        "items": ["pattern:wa-desu", "vocab:watashi"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya bukan pegawai toko."
+        },
+        "choices": [
+          "わたしはてんいんじゃありません。",
+          "わたしはせんせいじゃありません。",
+          "たなかさんはかんこくじんじゃありません。"
+        ],
+        "answer": "わたしはてんいんじゃありません。",
+        "items": ["pattern:ja-arimasen", "vocab:watashi", "vocab:tenin"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Apakah Anda orang Indonesia?",
+          "before": "あなたは",
+          "after": "じんですか。"
+        },
+        "choices": ["インドネシア", "かいしゃいん", "アメリカ"],
+        "answer": "インドネシア",
+        "items": [
+          "pattern:wa-desu",
+          "pattern:desu-ka",
+          "pattern:jin",
+          "vocab:anata",
+          "vocab:indoneshia"
+        ],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Apakah Pak Tanaka karyawan?"
+        },
+        "choices": [
+          "たなかさんはかいしゃいんですか。",
+          "たなかさんはかいしゃいんです。",
+          "たなかさんはにほんじんです。"
+        ],
+        "answer": "たなかさんはかいしゃいんですか。",
+        "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:kaishain"],
+        "bare": true
+      },
+      {
+        "id": "t17",
+        "type": "L06",
+        "prompt": {
+          "jp": "キムさんはエンジニアです。",
+          "audioText": "キムさんはエンジニアです"
+        },
+        "tokens": ["Mas", "Kim", "adalah", "insinyur"],
+        "distractors": ["siapa", "teman", "pelajar"],
+        "items": ["pattern:san", "pattern:wa-desu", "vocab:enjinia"],
+        "bare": true
       }
     ]
   }

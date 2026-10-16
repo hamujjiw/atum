@@ -10,12 +10,33 @@ const byId = new Map(itemList.map((item) => [item.id, item]))
 const problems = []
 const JAPANESE = /[぀-ヿ一-龯]/
 const LESSON_BARE = 2
-// Sama dengan isOneMora di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku kata terlalu
-// singkat untuk soal dengar.
+// Sama dengan isOneMora dan isSilent di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku
+// kata terlalu singkat untuk soal dengar. Bacaan butir kanji (audioText) adalah contoh katanya, jadi tidak dipakai.
 const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
-const readings = new Map(itemList.map((item) => [item.jp, item.audioText]))
-const isOneMora = (text) =>
-  ONE_MORA.test((readings.get(text) ?? text).replace(/[。、？！?!\s]/g, ''))
+const LONE_KANJI = /^[一-鿿]$/
+const readings = new Map(
+  itemList.filter((item) => item.type !== 'kanji').map((item) => [item.jp, item.audioText]),
+)
+const readingOf = (text) => (readings.get(text) ?? text).replace(/[。、？！?!\s]/g, '')
+const isOneMora = (text) => ONE_MORA.test(readingOf(text))
+const isSilent = (text) => isOneMora(text) || LONE_KANJI.test(readingOf(text))
+
+// Sama dengan SCENES di src/domain/scene.ts.
+const SCENES = new Set([
+  'taman',
+  'sekolah',
+  'kantor',
+  'rumah',
+  'toko',
+  'stasiun',
+  'jalan',
+  'restoran',
+  'klinik',
+  'museum',
+  'bandara',
+])
+// Sama dengan OUTFITS di src/domain/outfit.ts.
+const OUTFITS = new Set(['jas', 'seragam', 'kemeja', 'celemek', 'jas-putih', 'petugas', 'koper'])
 
 function checkQuestion(question, where) {
   const at = `${where} ${question.id}`
@@ -181,6 +202,34 @@ for (const group of placement.kosakata) {
   }
 }
 
+// Naskah obrolan: satu per unit, hanya memakai butir yang sudah diajarkan sampai unit itu.
+const chatUnits = new Set()
+for (const chat of read('chats.json').chats) {
+  const at = `obrolan ${chat.unit}`
+  const upTo = mainUnits.slice(0, mainUnits.findIndex((unit) => unit.id === chat.unit) + 1)
+  const allowed = new Set(upTo.flatMap((unit) => unit.items ?? []))
+  if (upTo.length === 0) problems.push(`${at}: unit tidak ada`)
+  if (chatUnits.has(chat.unit)) problems.push(`${at}: naskah ganda`)
+  chatUnits.add(chat.unit)
+  if (!SCENES.has(chat.scene)) problems.push(`${at}: latar ${chat.scene} tidak dikenal`)
+  for (const [who, outfit] of Object.entries(chat.outfits ?? {}))
+    if (!['me', 'them'].includes(who) || !OUTFITS.has(outfit))
+      problems.push(`${at}: pakaian ${who}=${outfit} tidak dikenal`)
+  const ids = chat.turns.map((turn) => turn.id)
+  if (new Set(ids).size !== ids.length) problems.push(`${at}: id giliran ganda`)
+  for (const turn of chat.turns) {
+    if (turn.type !== 'L04' || !turn.prompt?.jp || typeof turn.prompt.id !== 'string')
+      problems.push(`${at} ${turn.id}: giliran harus L04 dengan kalimat lawan bicara`)
+    checkQuestion(turn, at)
+    if (turn.accept && (!turn.typed || !turn.accept.every((text) => JAPANESE.test(text))))
+      problems.push(`${at} ${turn.id}: balasan lain hanya untuk giliran ketik, dalam bahasa Jepang`)
+    for (const id of turn.items ?? [])
+      if (!allowed.has(id)) problems.push(`${at} ${turn.id}: ${id} belum diajarkan di unit ini`)
+  }
+}
+for (const unit of mainUnits)
+  if (!chatUnits.has(unit.id)) problems.push(`obrolan: unit ${unit.id} belum punya naskah`)
+
 const english = checkLocale('en', fileURLToPath(new URL('../content', import.meta.url)))
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
@@ -199,7 +248,7 @@ if (english.missing.length)
       .join(', ')}).`,
   )
 
-// Klip suara: hanya peringatan, karena membuat klip butuh VOICEVOX Engine (npm run voice).
+// Klip suara: hanya peringatan, karena membuat klip butuh Python dan model Kokoro (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
 if (existsSync(voiceIndex)) {
@@ -212,7 +261,8 @@ if (existsSync(voiceIndex)) {
     if (typeof value === 'string') {
       const text = value.trim()
       if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) || /[A-Za-z〜~]/.test(text)) return
-      if (/^[っッー]+$/.test(text)) return
+      // Kata satu suku kata dan kanji tunggal tanpa bacaan sengaja tanpa suara (sama dengan scripts/voice/texts.mjs).
+      if (/^[っッー]+$/.test(text) || isSilent(text)) return
       const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
       if (!clips[key]) missing.add(text)
     } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))

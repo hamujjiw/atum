@@ -27,7 +27,7 @@ function ReviewIcon() {
   )
 }
 
-/** Empat tujuan utama, dipakai bar tab HP dan menu desktop. */
+/** Lima tujuan utama, dipakai bar tab HP dan menu desktop. */
 export function NavItems({
   itemClass,
   activeClass,
@@ -70,6 +70,14 @@ export function NavItems({
         </span>
         {t.nav.kana}
         {!kanaStarted && <span className="sr-only">, {t.nav.kanaBadge.toLowerCase()}</span>}
+      </NavLink>
+      <NavLink to="/kata" className={link}>
+        <span className={styles.iconWrap}>
+          <span className={styles.wordIcon} aria-hidden="true">
+            <Jp>語</Jp>
+          </span>
+        </span>
+        {t.nav.words}
       </NavLink>
       <NavLink
         to="/profil"

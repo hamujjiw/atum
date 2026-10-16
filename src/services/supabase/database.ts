@@ -68,11 +68,13 @@ export type Database = {
           items: Json
           updated_at: string
           user_id: string
+          words: Json
         }
         Insert: {
           items?: Json
           updated_at?: string
           user_id: string
+          words?: Json
         }
         Update: Partial<Database['public']['Tables']['srs']['Insert']>
         Relationships: []

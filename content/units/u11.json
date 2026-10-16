@@ -5,138 +5,178 @@
       "id": "u11-l1",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "Vないでください",
+              "body": "Bentuk ない adalah bentuk negatif biasa: とります → とらない, あけます → あけない. Tambah でください untuk minta jangan.",
+              "examples": [
+                {
+                  "jp": "しんぱいしないでください。",
+                  "meaning": "Jangan khawatir.",
+                  "audioText": "しんぱいしないでください"
+                },
+                {
+                  "jp": "ここでしゃしんをとらないでください。",
+                  "meaning": "Tolong jangan memotret di sini.",
+                  "audioText": "ここでしゃしんをとらないでください"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "keluarga"
+                "id": "obat"
               },
-              "choices": ["かぞく", "せんせい", "二", "えんぴつ"],
-              "answer": "かぞく",
-              "items": ["vocab:kazoku"]
+              "choices": ["くすり", "父", "はさみ", "ともだち"],
+              "answer": "くすり",
+              "items": ["vocab:kusuri"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "父",
-                "audioText": "ちち"
+                "id": "khawatir"
               },
-              "choices": ["ayah (saya)", "keluarga", "hari Sabtu"],
-              "answer": "ayah (saya)",
-              "items": ["vocab:chichi", "kanji:父"]
+              "choices": ["しんぱいします", "くすり", "まち", "七"],
+              "answer": "しんぱいします",
+              "items": ["vocab:shinpaishimasu"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "母",
-                "audioText": "はは"
+                "jp": "だいじょうぶ",
+                "audioText": "だいじょうぶ"
               },
-              "choices": ["ibu (saya)", "keluarga", "ayah (saya)"],
-              "answer": "ibu (saya)",
-              "items": ["vocab:haha", "kanji:母"]
+              "choices": ["tidak apa-apa", "berat, repot", "tenang, sepi"],
+              "answer": "tidak apa-apa",
+              "items": ["vocab:daijoubu"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "かぞく",
-              "choices": ["かぞく", "ただいま", "にく"],
-              "answer": "かぞく",
-              "items": ["vocab:kazoku"]
+              "type": "L03",
+              "prompt": {
+                "jp": "しんぱいしないでください。",
+                "audioText": "しんぱいしないでください"
+              },
+              "choices": [
+                "Jangan khawatir.",
+                "Tolong jangan memotret di sini.",
+                "Tolong jangan buka jendelanya."
+              ],
+              "answer": "Jangan khawatir.",
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "ちち",
-              "choices": ["父", "母", "二日"],
-              "answer": "父",
-              "items": ["vocab:chichi", "kanji:父"]
+              "type": "L06",
+              "prompt": {
+                "id": "Tolong jangan buka jendelanya."
+              },
+              "tokens": ["まど", "を", "あけないで", "ください"],
+              "distractors": ["くすり", "じゃありません"],
+              "items": ["pattern:naide-kudasai", "vocab:mado", "vocab:akemasu"]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "keluarga"
+                "id": "Tidak apa-apa kok.",
+                "before": "",
+                "after": "ですよ。"
               },
-              "choices": ["かぞく", "こんにちは", "にほん"],
-              "answer": "かぞく",
-              "items": ["vocab:kazoku"]
+              "choices": ["だいじょうぶ", "じょうず", "しずか"],
+              "answer": "だいじょうぶ",
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q7",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "父",
-                "audioText": "ちち"
+                "id": "Apakah Anda baik-baik saja?"
               },
-              "choices": ["ayah (saya)", "keluarga", "ibu (saya)"],
-              "answer": "ayah (saya)",
-              "items": ["vocab:chichi", "kanji:父"]
+              "choices": [
+                "だいじょうぶですか。",
+                "だいじょうぶですよ。",
+                "あなたはがくせいですか。"
+              ],
+              "answer": "だいじょうぶですか。",
+              "items": ["pattern:desu-ka", "vocab:daijoubu"]
             },
             {
               "id": "q8",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "母",
-                "audioText": "はは"
+                "jp": "ここでしゃしんをとらないでください。",
+                "audioText": "ここでしゃしんをとらないでください"
               },
-              "choices": ["ibu (saya)", "ayah (saya)", "keluarga"],
-              "answer": "ibu (saya)",
-              "items": ["vocab:haha", "kanji:母"]
-            },
-            {
-              "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["父", "ayah (saya)"],
-                ["母", "ibu (saya)"],
-                ["わたし", "saya"],
-                ["せんせい", "guru"]
-              ],
+              "tokens": ["Tolong", "jangan", "memotret", "di", "sini"],
+              "distractors": ["khawatir", "obat", "pohon"],
               "items": [
-                "vocab:chichi",
-                "kanji:父",
-                "vocab:haha",
-                "kanji:母",
-                "vocab:watashi",
-                "vocab:sensei"
+                "pattern:naide-kudasai",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:shashin",
+                "vocab:torimasu"
               ]
             },
             {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "だいじょうぶですか",
+              "choices": ["だいじょうぶですか。", "だいじょうぶですよ。", "トイレはどこですか。"],
+              "answer": "だいじょうぶですか。",
+              "items": ["pattern:desu-ka", "vocab:daijoubu"]
+            },
+            {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "saya"
+                "id": "Tolong jangan memotret di sini."
               },
-              "choices": ["わたし", "かぞく", "よろしくおねがいします"],
-              "answer": "わたし",
-              "items": ["vocab:watashi"]
+              "tokens": ["ここ", "で", "しゃしん", "を", "とらないで", "ください"],
+              "distractors": ["だいじょうぶ", "います"],
+              "items": [
+                "pattern:naide-kudasai",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:shashin",
+                "vocab:torimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "せんせい",
-                "audioText": "せんせい"
+                "id": "Jangan khawatir.",
+                "before": "",
+                "after": "ください。"
               },
-              "choices": ["guru", "keluarga", "ibu (saya)"],
-              "answer": "guru",
-              "items": ["vocab:sensei"],
+              "choices": ["しんぱいしないで", "行かないで", "てつだわないで"],
+              "answer": "しんぱいしないで",
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "かぞく",
-                "audioText": "かぞく"
+                "jp": "だいじょうぶですよ。",
+                "audioText": "だいじょうぶですよ"
               },
-              "choices": ["keluarga", "ayah (saya)", "ibu (saya)", "selamat pagi"],
-              "answer": "keluarga",
-              "items": ["vocab:kazoku"],
+              "choices": [
+                "Tidak apa-apa kok.",
+                "Apakah Anda baik-baik saja?",
+                "Besok ulang tahun saya lho."
+              ],
+              "answer": "Tidak apa-apa kok.",
+              "items": ["pattern:yo", "vocab:daijoubu"],
               "bare": true
             }
           ]
@@ -145,135 +185,147 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "あに",
-                "audioText": "あに"
+                "id": "lupa"
               },
-              "choices": ["kakak laki-laki (saya)", "keluarga", "ibu (saya)"],
-              "answer": "kakak laki-laki (saya)",
-              "items": ["vocab:ani"]
+              "choices": ["わすれます", "しんぱいします", "くすり", "すき"],
+              "answer": "わすれます",
+              "items": ["vocab:wasuremasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "あね",
-                "audioText": "あね"
+                "id": "paspor"
               },
-              "choices": ["kakak perempuan (saya)", "keluarga", "kakak laki-laki (saya)"],
-              "answer": "kakak perempuan (saya)",
-              "items": ["vocab:ane"]
+              "choices": ["パスポート", "くすり", "わすれます", "しんぱいします"],
+              "answer": "パスポート",
+              "items": ["vocab:pasupooto"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "おとうと",
-                "audioText": "おとうと"
+                "id": "Jangan lupa obatnya."
               },
-              "choices": ["adik laki-laki", "keluarga", "kakak laki-laki (saya)"],
-              "answer": "adik laki-laki",
-              "items": ["vocab:otouto"]
+              "tokens": ["くすり", "を", "わすれないで", "ください"],
+              "distractors": ["わすれます", "へ"],
+              "items": ["pattern:naide-kudasai", "vocab:kusuri", "vocab:wasuremasu"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "あに",
-              "choices": ["あに", "おとうと", "かぞく"],
-              "answer": "あに",
-              "items": ["vocab:ani"]
+              "type": "L09",
+              "prompt": {
+                "id": "Jangan lupa paspor.",
+                "before": "パスポートを",
+                "after": "ください。"
+              },
+              "choices": ["わすれないで", "しんぱいしないで", "きらないで"],
+              "answer": "わすれないで",
+              "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "あね",
-              "choices": ["あね", "おとうと", "あに"],
-              "answer": "あね",
-              "items": ["vocab:ane"]
+              "type": "L04",
+              "prompt": {
+                "id": "Tolong jangan buka jendelanya."
+              },
+              "choices": [
+                "まどをあけないでください。",
+                "まどをあけてください。",
+                "くすりをわすれないでください。"
+              ],
+              "answer": "まどをあけないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:mado", "vocab:akemasu"]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "あに",
-                "audioText": "あに"
+                "jp": "でんしゃにかさをわすれました。",
+                "audioText": "でんしゃにかさをわすれました"
               },
-              "choices": ["kakak laki-laki (saya)", "adik laki-laki", "ayah (saya)"],
-              "answer": "kakak laki-laki (saya)",
-              "items": ["vocab:ani"]
+              "tokens": ["Payung", "saya", "ketinggalan", "di", "kereta"],
+              "distractors": ["khawatir", "lupa", "obat"],
+              "items": ["pattern:mashita", "vocab:densha", "vocab:kasa", "vocab:wasuremasu"]
             },
             {
               "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "あね",
-                "audioText": "あね"
-              },
-              "choices": ["kakak perempuan (saya)", "keluarga", "kakak laki-laki (saya)"],
-              "answer": "kakak perempuan (saya)",
-              "items": ["vocab:ane"]
+              "type": "L02",
+              "audioText": "しんぱいしないでください",
+              "choices": [
+                "しんぱいしないでください。",
+                "くすりをわすれないでください。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "しんぱいしないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"]
             },
             {
               "id": "q8",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "おとうと",
-                "audioText": "おとうと"
+                "id": "Tidak apa-apa kok.",
+                "before": "",
+                "after": "ですよ。"
               },
-              "choices": ["adik laki-laki", "ayah (saya)", "keluarga"],
-              "answer": "adik laki-laki",
-              "items": ["vocab:otouto"]
+              "choices": ["だいじょうぶ", "へた", "だめ"],
+              "answer": "だいじょうぶ",
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["あね", "kakak perempuan (saya)"],
-                ["おとうと", "adik laki-laki"],
-                ["父", "ayah (saya)"],
-                ["母", "ibu (saya)"]
-              ],
-              "items": [
-                "vocab:ane",
-                "vocab:otouto",
-                "vocab:chichi",
-                "kanji:父",
-                "vocab:haha",
-                "kanji:母"
-              ]
+              "type": "L06",
+              "prompt": {
+                "id": "Jangan lupa paspor."
+              },
+              "tokens": ["パスポート", "を", "わすれないで", "ください"],
+              "distractors": ["しんぱいします", "まで"],
+              "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "ayah (saya)"
+                "jp": "だいじょうぶですよ。",
+                "audioText": "だいじょうぶですよ"
               },
-              "choices": ["父", "母", "十日"],
-              "answer": "父",
-              "items": ["vocab:chichi", "kanji:父"]
+              "choices": [
+                "Tidak apa-apa kok.",
+                "Apakah Anda baik-baik saja?",
+                "Besok ulang tahun saya lho."
+              ],
+              "answer": "Tidak apa-apa kok.",
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "母",
-                "audioText": "はは"
+                "id": "Jangan lupa obatnya."
               },
-              "choices": ["ibu (saya)", "keluarga", "kakak perempuan (saya)"],
-              "answer": "ibu (saya)",
-              "items": ["vocab:haha", "kanji:母"],
+              "choices": [
+                "くすりをわすれないでください。",
+                "パスポートをわすれないでください。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "くすりをわすれないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:kusuri", "vocab:wasuremasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "kakak laki-laki (saya)"
+                "jp": "しんぱいしないでください。",
+                "audioText": "しんぱいしないでください"
               },
-              "choices": ["あに", "あね", "かぞく", "おとうと"],
-              "answer": "あに",
-              "items": ["vocab:ani"],
+              "tokens": ["Jangan", "khawatir"],
+              "distractors": ["paspor", "obat", "lupa"],
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"],
               "bare": true
             }
           ]
@@ -282,128 +334,164 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "いもうと",
-                "audioText": "いもうと"
+                "id": "menyentuh"
               },
-              "choices": ["adik perempuan", "ibu (saya)", "keluarga"],
-              "answer": "adik perempuan",
-              "items": ["vocab:imouto"]
+              "choices": ["さわります", "くすり", "わすれます", "しんぱいします"],
+              "answer": "さわります",
+              "items": ["vocab:sawarimasu"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "きょうだい",
-                "audioText": "きょうだい"
+                "jp": "おきます",
+                "audioText": "おきます"
               },
-              "choices": ["saudara kandung", "keluarga", "adik laki-laki"],
-              "answer": "saudara kandung",
-              "items": ["vocab:kyoudai"]
+              "choices": ["menaruh", "lupa", "khawatir"],
+              "answer": "menaruh",
+              "items": ["vocab:okimasu-put"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Pilih bentuk yang pas",
               "prompt": {
-                "jp": "りょうしん",
-                "audioText": "りょうしん"
+                "id": "Tolong taruh barangnya di sana.",
+                "jp": "にもつはあそこにおいてください。"
               },
-              "choices": ["orang tua", "kakak laki-laki (saya)", "adik laki-laki"],
-              "answer": "orang tua",
-              "items": ["vocab:ryoushin"]
+              "choices": [
+                "にもつはあそこにおかないでください。",
+                "にもつはあそこにおきました。",
+                "にもつはあそこにおきたいです。"
+              ],
+              "answer": "にもつはあそこにおかないでください。",
+              "items": [
+                "pattern:naide-kudasai",
+                "pattern:te-kudasai",
+                "vocab:nimotsu",
+                "vocab:asoko",
+                "vocab:okimasu-put"
+              ]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "いもうと",
-              "choices": ["いもうと", "かぞく", "おとうと"],
-              "answer": "いもうと",
-              "items": ["vocab:imouto"]
+              "type": "L06",
+              "prompt": {
+                "id": "Jangan lupa paspor."
+              },
+              "tokens": ["パスポート", "を", "わすれないで", "ください"],
+              "distractors": ["さわります", "ね"],
+              "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "きょうだい",
-              "choices": ["きょうだい", "あね", "いもうと"],
-              "answer": "きょうだい",
-              "items": ["vocab:kyoudai"]
+              "type": "L09",
+              "prompt": {
+                "id": "Payung saya ketinggalan di kereta.",
+                "before": "でんしゃにかさを",
+                "after": "。"
+              },
+              "choices": ["わすれました", "しんぱいしました", "さわりました"],
+              "answer": "わすれました",
+              "items": ["pattern:mashita", "vocab:densha", "vocab:kasa", "vocab:wasuremasu"]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "いもうと",
-                "audioText": "いもうと"
+                "id": "Tolong jangan taruh barang di sini."
               },
-              "choices": ["adik perempuan", "adik laki-laki", "ibu (saya)"],
-              "answer": "adik perempuan",
-              "items": ["vocab:imouto"]
+              "choices": [
+                "ここににもつをおかないでください。",
+                "ここにカードを入れてください。",
+                "ここになまえを書いてください。"
+              ],
+              "answer": "ここににもつをおかないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:nimotsu", "vocab:okimasu-put"]
             },
             {
               "id": "q7",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "きょうだい",
-                "audioText": "きょうだい"
+                "jp": "にもつはあそこにおいてください。",
+                "audioText": "にもつはあそこにおいてください"
               },
-              "choices": ["saudara kandung", "ibu (saya)", "kakak laki-laki (saya)"],
-              "answer": "saudara kandung",
-              "items": ["vocab:kyoudai"]
+              "tokens": ["Tolong", "taruh", "barangnya", "di", "sana"],
+              "distractors": ["obat", "khawatir", "paspor"],
+              "items": ["pattern:te-kudasai", "vocab:nimotsu", "vocab:asoko", "vocab:okimasu-put"]
             },
             {
               "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "りょうしん",
-                "audioText": "りょうしん"
-              },
-              "choices": ["orang tua", "adik perempuan", "kakak perempuan (saya)"],
-              "answer": "orang tua",
-              "items": ["vocab:ryoushin"]
+              "type": "L02",
+              "audioText": "これにさわらないでください",
+              "choices": [
+                "これにさわらないでください。",
+                "ここににもつをおかないでください。",
+                "にもつはあそこにおいてください。"
+              ],
+              "answer": "これにさわらないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:kore", "vocab:sawarimasu"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["きょうだい", "saudara kandung"],
-                ["りょうしん", "orang tua"],
-                ["あに", "kakak laki-laki (saya)"],
-                ["おとうと", "adik laki-laki"]
-              ],
-              "items": ["vocab:kyoudai", "vocab:ryoushin", "vocab:ani", "vocab:otouto"]
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong jangan memotret di sini.",
+                "before": "ここでしゃしんを",
+                "after": "ください。"
+              },
+              "choices": ["とらないで", "さわらないで", "わすれないで"],
+              "answer": "とらないで",
+              "items": [
+                "pattern:naide-kudasai",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:shashin",
+                "vocab:torimasu"
+              ]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "kakak laki-laki (saya)"
+                "id": "Tolong taruh barangnya di sana."
               },
-              "choices": ["あに", "いもうと", "かぞく"],
-              "answer": "あに",
-              "items": ["vocab:ani"]
+              "tokens": ["にもつ", "は", "あそこ", "に", "おいて", "ください"],
+              "distractors": ["パスポート", "だけ"],
+              "items": ["pattern:te-kudasai", "vocab:nimotsu", "vocab:asoko", "vocab:okimasu-put"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "おとうと",
-                "audioText": "おとうと"
+                "jp": "でんしゃにかさをわすれました。",
+                "audioText": "でんしゃにかさをわすれました"
               },
-              "choices": ["adik laki-laki", "ibu (saya)", "kakak perempuan (saya)"],
-              "answer": "adik laki-laki",
-              "items": ["vocab:otouto"],
+              "choices": [
+                "Payung saya ketinggalan di kereta.",
+                "Saya meminjam payung dari teman.",
+                "Tolong jangan taruh barang di sini."
+              ],
+              "answer": "Payung saya ketinggalan di kereta.",
+              "items": ["pattern:mashita", "vocab:densha", "vocab:kasa", "vocab:wasuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "adik perempuan"
+                "id": "Jangan lupa paspor."
               },
-              "choices": ["いもうと", "かぞく", "おとうと", "あね"],
-              "answer": "いもうと",
-              "items": ["vocab:imouto"],
+              "choices": [
+                "パスポートをわすれないでください。",
+                "くすりをわすれないでください。",
+                "ここににもつをおかないでください。"
+              ],
+              "answer": "パスポートをわすれないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"],
               "bare": true
             }
           ]
@@ -417,18 +505,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "ちち・お父さん",
-              "body": "Untuk keluargamu sendiri pakai ちち, はは, あに, あね. Untuk keluarga orang lain pakai お父さん, お母さん, おにいさん, おねえさん.",
+              "title": "Vなければなりません・Vなくてもいいです",
+              "body": "Harus: bentuk ない tanpa い + ければなりません (出さなければなりません). Tidak perlu: ない jadi なくてもいいです. までに artinya paling lambat.",
               "examples": [
                 {
-                  "jp": "わたしの父です。",
-                  "meaning": "Ini ayah saya.",
-                  "audioText": "わたしのちちです"
+                  "jp": "あしたまでにレポートを出さなければなりません。",
+                  "meaning": "Saya harus menyerahkan laporan paling lambat besok.",
+                  "audioText": "あしたまでにレポートをださなければなりません"
                 },
                 {
-                  "jp": "たなかさんのお父さんですか。",
-                  "meaning": "Apakah beliau ayah Pak Tanaka?",
-                  "audioText": "たなかさんのおとうさんですか"
+                  "jp": "おかねをはらわなくてもいいです。",
+                  "meaning": "Tidak perlu membayar.",
+                  "audioText": "おかねをはらわなくてもいいです"
                 }
               ]
             }
@@ -438,136 +526,347 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "わたしの父です。",
-                "audioText": "わたしのちちです"
+                "jp": "出します",
+                "audioText": "だします"
               },
-              "choices": [
-                "Ini ayah saya.",
-                "Ini keluarga saya.",
-                "Adik laki-laki dan adik perempuan"
-              ],
-              "answer": "Ini ayah saya.",
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "choices": ["menyerahkan, mengeluarkan", "khawatir", "menyentuh"],
+              "answer": "menyerahkan, mengeluarkan",
+              "items": ["vocab:dashimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "母はせんせいです。",
-                "audioText": "はははせんせいです"
+                "id": "laporan"
               },
-              "choices": ["Ibu saya guru.", "Ini keluarga saya.", "Ini ayah saya."],
-              "answer": "Ibu saya guru.",
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "choices": ["レポート", "わすれます", "さわります", "くすり"],
+              "answer": "レポート",
+              "items": ["vocab:repooto"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "わたしのかぞくです。",
-                "audioText": "わたしのかぞくです"
+                "jp": "あしたまでにレポートを出さなければなりません。",
+                "audioText": "あしたまでにレポートをださなければなりません"
               },
               "choices": [
-                "Ini keluarga saya.",
-                "Adik laki-laki dan adik perempuan",
-                "Orang tua saya orang Indonesia."
+                "Saya harus menyerahkan laporan paling lambat besok.",
+                "Paling lambat jam berapa saya harus datang?",
+                "Hari ini saya harus belajar."
               ],
-              "answer": "Ini keluarga saya.",
-              "items": ["pattern:no", "vocab:watashi", "vocab:kazoku"]
+              "answer": "Saya harus menyerahkan laporan paling lambat besok.",
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "vocab:ashita",
+                "vocab:repooto",
+                "vocab:dashimasu"
+              ]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "わたしの父です。",
-                "audioText": "わたしのちちです"
+                "jp": "あしたは来なくてもいいです。",
+                "audioText": "あしたはこなくてもいいです"
               },
-              "tokens": ["Ini", "ayah", "saya"],
-              "distractors": ["adik", "laki-laki", "dan"],
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "choices": [
+                "Besok Anda tidak perlu datang.",
+                "Apakah besok hari Selasa?",
+                "Besok ulang tahun saya lho."
+              ],
+              "answer": "Besok Anda tidak perlu datang.",
+              "items": ["pattern:nakutemo", "vocab:ashita", "vocab:kimasu"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Ini ayah saya."
+                "id": "Tolong datang paling lambat jam sembilan."
               },
-              "tokens": ["わたし", "の", "父", "です"],
-              "distractors": ["おとうと", "か"],
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "tokens": ["九時", "までに", "来て", "ください"],
+              "distractors": ["さわります", "な"],
+              "items": ["pattern:madeni", "pattern:te-kudasai", "vocab:kimasu"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Ibu saya guru."
+                "id": "Paling lambat jam berapa saya harus datang?",
+                "before": "何時までに",
+                "after": "なりませんか。"
               },
-              "tokens": ["母", "は", "せんせい", "です"],
-              "distractors": ["あね", "を"],
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "choices": ["来なければ", "さわらなければ", "わすれなければ"],
+              "answer": "来なければ",
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "pattern:desu-ka",
+                "vocab:nanji",
+                "vocab:kimasu"
+              ]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "わたしのかぞくです",
-              "choices": ["わたしのかぞくです。", "おとうとといもうと", "いもうとはがくせいです。"],
-              "answer": "わたしのかぞくです。",
-              "items": ["pattern:no", "vocab:watashi", "vocab:kazoku"]
+              "type": "L04",
+              "prompt": {
+                "id": "Hari ini saya harus belajar."
+              },
+              "choices": [
+                "きょうはべんきょうしなければなりません。",
+                "きょうはあついですね。",
+                "きょうはやすみです。"
+              ],
+              "answer": "きょうはべんきょうしなければなりません。",
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:benkyoushimasu"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "母は",
-                "after": "です。"
+                "jp": "きょうはべんきょうしなければなりません。",
+                "audioText": "きょうはべんきょうしなければなりません"
               },
-              "choices": ["せんせい", "を", "と"],
-              "answer": "せんせい",
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "tokens": ["Hari", "ini", "saya", "harus", "belajar"],
+              "distractors": ["khawatir", "paspor", "laporan"],
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:benkyoushimasu"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini ayah saya."
-              },
-              "choices": ["わたしの父です。", "母はせんせいです。", "いもうとはがくせいです。"],
-              "answer": "わたしの父です。",
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "type": "L02",
+              "audioText": "あしたはこなくてもいいです",
+              "choices": [
+                "あしたは来なくてもいいです。",
+                "あしたはやすみですか。",
+                "あしたはちょっと…。"
+              ],
+              "answer": "あしたは来なくてもいいです。",
+              "items": ["pattern:nakutemo", "vocab:ashita", "vocab:kimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "母はせんせいです。",
-                "audioText": "はははせんせいです"
+                "id": "Paling lambat jam berapa saya harus datang?"
               },
-              "tokens": ["Ibu", "saya", "guru"],
-              "distractors": ["orang", "tua", "Indonesia"],
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "tokens": ["何時", "までに", "来なければ", "なりません", "か"],
+              "distractors": ["だいじょうぶ", "は"],
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "pattern:desu-ka",
+                "vocab:nanji",
+                "vocab:kimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "かぞく",
-                "audioText": "かぞく"
+                "id": "Saya harus menyerahkan laporan paling lambat besok.",
+                "before": "あしたまでに",
+                "after": "を出さなければなりません。"
               },
-              "choices": ["keluarga", "adik laki-laki", "ayah (saya)", "kakak perempuan (saya)"],
-              "answer": "keluarga",
-              "items": ["vocab:kazoku"],
+              "choices": ["レポート", "パスポート", "くすり"],
+              "answer": "レポート",
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "vocab:ashita",
+                "vocab:repooto",
+                "vocab:dashimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "りょうしん",
-                "audioText": "りょうしん"
+                "jp": "九時までに来てください。",
+                "audioText": "くじまでにきてください"
               },
-              "choices": ["orang tua", "keluarga", "saudara kandung", "adik laki-laki"],
-              "answer": "orang tua",
-              "items": ["vocab:ryoushin"],
+              "choices": [
+                "Tolong datang paling lambat jam sembilan.",
+                "Tolong jangan sentuh ini.",
+                "Saya harus menyerahkan laporan paling lambat besok."
+              ],
+              "answer": "Tolong datang paling lambat jam sembilan.",
+              "items": ["pattern:madeni", "pattern:te-kudasai", "vocab:kimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "membayar"
+              },
+              "choices": ["はらいます", "さわります", "わすれます", "くすり"],
+              "answer": "はらいます",
+              "items": ["vocab:haraimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "flu, masuk angin"
+              },
+              "choices": ["かぜ", "さわります", "わすれます", "はらいます"],
+              "answer": "かぜ",
+              "items": ["vocab:kaze"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Karena flu, saya libur sekolah."
+              },
+              "tokens": ["かぜ", "です", "から", "学校", "を", "休みます"],
+              "distractors": ["パスポート", "まで"],
+              "items": ["pattern:kara-alasan", "vocab:kaze", "vocab:gakkou", "vocab:yasumimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya harus menyerahkan laporan paling lambat besok.",
+                "before": "あしたまでにレポートを",
+                "after": "なりません。"
+              },
+              "choices": ["出さなければ", "さわらなければ", "おかなければ"],
+              "answer": "出さなければ",
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "vocab:ashita",
+                "vocab:repooto",
+                "vocab:dashimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Karena flu, saya harus minum obat."
+              },
+              "choices": [
+                "かぜですから、くすりを飲まなければなりません。",
+                "かぜですから、学校を休みます。",
+                "くすりをわすれないでください。"
+              ],
+              "answer": "かぜですから、くすりを飲まなければなりません。",
+              "items": [
+                "pattern:kara-alasan",
+                "pattern:nakereba",
+                "vocab:kaze",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "きょうはべんきょうしなければなりません。",
+                "audioText": "きょうはべんきょうしなければなりません"
+              },
+              "tokens": ["Hari", "ini", "saya", "harus", "belajar"],
+              "distractors": ["laporan", "membayar", "paspor"],
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:benkyoushimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "おかねをはらわなければなりませんか",
+              "choices": [
+                "おかねをはらわなければなりませんか。",
+                "どうやっておかねをおろしますか。",
+                "かぜですから、くすりを飲まなければなりません。"
+              ],
+              "answer": "おかねをはらわなければなりませんか。",
+              "items": ["pattern:nakereba", "pattern:desu-ka", "vocab:okane", "vocab:haraimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Tidak perlu membayar.",
+                "before": "おかねを",
+                "after": "もいいです。"
+              },
+              "choices": ["はらわなくて", "出さなくて", "おかなくて"],
+              "answer": "はらわなくて",
+              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya harus menyerahkan laporan paling lambat besok."
+              },
+              "tokens": ["あした", "までに", "レポート", "を", "出さなければ", "なりません"],
+              "distractors": ["しんぱいします", "か"],
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "vocab:ashita",
+                "vocab:repooto",
+                "vocab:dashimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "おかねをはらわなければなりませんか。",
+                "audioText": "おかねをはらわなければなりませんか"
+              },
+              "choices": [
+                "Apakah saya harus membayar?",
+                "Bagaimana cara menarik uang?",
+                "Paling lambat jam berapa saya harus datang?"
+              ],
+              "answer": "Apakah saya harus membayar?",
+              "items": ["pattern:nakereba", "pattern:desu-ka", "vocab:okane", "vocab:haraimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Tidak perlu membayar."
+              },
+              "choices": [
+                "おかねをはらわなくてもいいです。",
+                "おかねをはらわなければなりませんか。",
+                "あしたは来なくてもいいです。"
+              ],
+              "answer": "おかねをはらわなくてもいいです。",
+              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "かぜですから、くすりを飲まなければなりません。",
+                "audioText": "かぜですから くすりをのまなければなりません"
+              },
+              "tokens": ["Karena", "flu", "saya", "harus", "minum", "obat"],
+              "distractors": ["laporan", "lupa", "menyentuh"],
+              "items": [
+                "pattern:kara-alasan",
+                "pattern:nakereba",
+                "vocab:kaze",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ],
               "bare": true
             }
           ]
@@ -578,336 +877,173 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "お父さん",
-                "audioText": "おとうさん"
+                "jp": "かえします",
+                "audioText": "かえします"
               },
-              "choices": ["ayah (orang lain)", "kakak perempuan (saya)", "kakak laki-laki (saya)"],
-              "answer": "ayah (orang lain)",
-              "items": ["vocab:otousan", "kanji:父"]
+              "choices": ["mengembalikan", "membayar", "menyerahkan, mengeluarkan"],
+              "answer": "mengembalikan",
+              "items": ["vocab:kaeshimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Pilih bentuk yang pas",
               "prompt": {
-                "jp": "お母さん",
-                "audioText": "おかあさん"
-              },
-              "choices": ["ibu (orang lain)", "keluarga", "adik laki-laki"],
-              "answer": "ibu (orang lain)",
-              "items": ["vocab:okaasan", "kanji:母"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "おにいさん",
-                "audioText": "おにいさん"
+                "id": "Hari ini saya harus belajar.",
+                "jp": "きょうはべんきょうしなければなりません。"
               },
               "choices": [
-                "kakak laki-laki (orang lain)",
-                "kakak perempuan (saya)",
-                "adik perempuan"
+                "きょうはべんきょうしなくてもいいです。",
+                "きょうはべんきょうしました。",
+                "きょうはべんきょうしたいです。"
               ],
-              "answer": "kakak laki-laki (orang lain)",
-              "items": ["vocab:oniisan"]
-            },
-            {
-              "id": "q4",
-              "type": "L02",
-              "audioText": "おとうさん",
-              "choices": ["お父さん", "母", "お母さん"],
-              "answer": "お父さん",
-              "items": ["vocab:otousan", "kanji:父"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "おかあさん",
-              "choices": ["お母さん", "母", "父"],
-              "answer": "お母さん",
-              "items": ["vocab:okaasan", "kanji:母"]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "お父さん",
-                "audioText": "おとうさん"
-              },
-              "choices": ["ayah (orang lain)", "kakak perempuan (saya)", "ibu (orang lain)"],
-              "answer": "ayah (orang lain)",
-              "items": ["vocab:otousan", "kanji:父"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "お母さん",
-                "audioText": "おかあさん"
-              },
-              "choices": ["ibu (orang lain)", "adik perempuan", "keluarga"],
-              "answer": "ibu (orang lain)",
-              "items": ["vocab:okaasan", "kanji:母"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "おにいさん",
-                "audioText": "おにいさん"
-              },
-              "choices": ["kakak laki-laki (orang lain)", "ibu (saya)", "ayah (saya)"],
-              "answer": "kakak laki-laki (orang lain)",
-              "items": ["vocab:oniisan"]
-            },
-            {
-              "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["お母さん", "ibu (orang lain)"],
-                ["おにいさん", "kakak laki-laki (orang lain)"],
-                ["父", "ayah (saya)"],
-                ["母", "ibu (saya)"]
-              ],
+              "answer": "きょうはべんきょうしなくてもいいです。",
               "items": [
-                "vocab:okaasan",
-                "kanji:母",
-                "vocab:oniisan",
-                "vocab:chichi",
-                "kanji:父",
-                "vocab:haha"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "ayah (saya)"
-              },
-              "choices": ["父", "お母さん", "お父さん"],
-              "answer": "父",
-              "items": ["vocab:chichi", "kanji:父"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "母",
-                "audioText": "はは"
-              },
-              "choices": ["ibu (saya)", "ayah (orang lain)", "ayah (saya)"],
-              "answer": "ibu (saya)",
-              "items": ["vocab:haha", "kanji:母"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "ayah (orang lain)"
-              },
-              "choices": ["お父さん", "父", "母", "お母さん"],
-              "answer": "お父さん",
-              "items": ["vocab:otousan", "kanji:父"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "おねえさん",
-                "audioText": "おねえさん"
-              },
-              "choices": ["kakak perempuan (orang lain)", "ibu (orang lain)", "orang tua"],
-              "answer": "kakak perempuan (orang lain)",
-              "items": ["vocab:oneesan"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "たなかさんのお父さんですか。",
-                "audioText": "たなかさんのおとうさんですか"
-              },
-              "choices": [
-                "Apakah beliau ayah Pak Tanaka?",
-                "Ini keluarga saya.",
-                "Adik perempuan saya pelajar."
-              ],
-              "answer": "Apakah beliau ayah Pak Tanaka?",
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
+                "pattern:nakutemo",
+                "pattern:nakereba",
+                "vocab:kyou",
+                "vocab:benkyoushimasu"
               ]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "リナさんのお母さんはにほんじんですか。",
-                "audioText": "リナさんのおかあさんはにほんじんですか"
+                "id": "Apakah saya harus membayar?"
               },
-              "choices": [
-                "Apakah ibu Mbak Rina orang Jepang?",
-                "Ini keluarga saya.",
-                "Ini ayah saya."
-              ],
-              "answer": "Apakah ibu Mbak Rina orang Jepang?",
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:okaasan",
-                "vocab:nihonjin",
-                "kanji:母"
-              ]
+              "tokens": ["おかね", "を", "はらわなければ", "なりません", "か"],
+              "distractors": ["さわります", "まで"],
+              "items": ["pattern:nakereba", "pattern:desu-ka", "vocab:okane", "vocab:haraimasu"]
             },
             {
               "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "おにいさんはせんせいですか。",
-                "audioText": "おにいさんはせんせいですか"
-              },
-              "choices": [
-                "Apakah kakak laki-laki Anda guru?",
-                "Apakah ibu Mbak Rina orang Jepang?",
-                "Ibu saya guru."
-              ],
-              "answer": "Apakah kakak laki-laki Anda guru?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:oniisan", "vocab:sensei"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "たなかさんのお父さんですか。",
-                "audioText": "たなかさんのおとうさんですか"
-              },
-              "tokens": ["Apakah", "beliau", "ayah", "Pak", "Tanaka"],
-              "distractors": ["kakak", "perempuan", "saya"],
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah beliau ayah Pak Tanaka?"
-              },
-              "tokens": ["たなかさん", "の", "お父さん", "です", "か"],
-              "distractors": ["おねえさん", "ね"],
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah ibu Mbak Rina orang Jepang?"
-              },
-              "tokens": ["リナさん", "の", "お母さん", "は", "にほんじん", "です", "か"],
-              "distractors": ["あね", "よ"],
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:okaasan",
-                "vocab:nihonjin",
-                "kanji:母"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "おにいさんはせんせいですか",
-              "choices": [
-                "おにいさんはせんせいですか。",
-                "わたしのかぞくです。",
-                "あねはかいしゃいんです。"
-              ],
-              "answer": "おにいさんはせんせいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:oniisan", "vocab:sensei"]
-            },
-            {
-              "id": "q9",
               "type": "L09",
               "prompt": {
-                "before": "たなかさんの",
-                "after": "ですか。"
+                "id": "Bukunya belum perlu dikembalikan.",
+                "before": "ほんはまだ",
+                "after": "もいいです。"
               },
-              "choices": ["お父さん", "を", "と"],
-              "answer": "お父さん",
+              "choices": ["かえさなくて", "しんぱいしなくて", "はらわなくて"],
+              "answer": "かえさなくて",
+              "items": ["pattern:nakutemo", "vocab:hon", "vocab:mada", "vocab:kaeshimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Karena flu, saya harus minum obat."
+              },
+              "choices": [
+                "かぜですから、くすりを飲まなければなりません。",
+                "かぜですから、学校を休みます。",
+                "あしたまでにレポートを出さなければなりません。"
+              ],
+              "answer": "かぜですから、くすりを飲まなければなりません。",
               "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
+                "pattern:kara-alasan",
+                "pattern:nakereba",
+                "vocab:kaze",
+                "vocab:kusuri",
+                "vocab:nomimasu"
               ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "あしたは来なくてもいいです。",
+                "audioText": "あしたはこなくてもいいです"
+              },
+              "tokens": ["Besok", "Anda", "tidak", "perlu", "datang"],
+              "distractors": ["khawatir", "membayar", "lupa"],
+              "items": ["pattern:nakutemo", "vocab:ashita", "vocab:kimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "きんようびまでにほんをかえしてください",
+              "choices": [
+                "金曜日までにほんをかえしてください。",
+                "ここでしゃしんをとらないでください。",
+                "まどをあけないでください。"
+              ],
+              "answer": "金曜日までにほんをかえしてください。",
+              "items": [
+                "pattern:madeni",
+                "pattern:te-kudasai",
+                "vocab:kinyoubi",
+                "vocab:nihon",
+                "vocab:kaeshimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong datang paling lambat jam sembilan.",
+                "before": "九時までに",
+                "after": "ください。"
+              },
+              "choices": ["来て", "出して", "おいて"],
+              "answer": "来て",
+              "items": ["pattern:madeni", "pattern:te-kudasai", "vocab:kimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Tolong datang paling lambat jam sembilan."
+              },
+              "tokens": ["九時", "までに", "来て", "ください"],
+              "distractors": ["パスポート", "から"],
+              "items": ["pattern:madeni", "pattern:te-kudasai", "vocab:kimasu"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Apakah beliau ayah Pak Tanaka?"
+                "jp": "おかねをはらわなければなりませんか。",
+                "audioText": "おかねをはらわなければなりませんか"
               },
               "choices": [
-                "たなかさんのお父さんですか。",
-                "わたしの父です。",
-                "わたしのかぞくです。"
+                "Apakah saya harus membayar?",
+                "Bagaimana cara menarik uang?",
+                "Karena flu, saya harus minum obat."
               ],
-              "answer": "たなかさんのお父さんですか。",
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
-              ]
+              "answer": "Apakah saya harus membayar?",
+              "items": ["pattern:nakereba", "pattern:desu-ka", "vocab:okane", "vocab:haraimasu"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "リナさんのお母さんはにほんじんですか。",
-                "audioText": "リナさんのおかあさんはにほんじんですか"
+                "id": "Bukunya belum perlu dikembalikan."
               },
-              "tokens": ["Apakah", "ibu", "Mbak", "Rina", "orang", "Jepang"],
-              "distractors": ["beliau", "ayah", "Pak"],
-              "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:okaasan",
-                "vocab:nihonjin",
-                "kanji:母"
+              "choices": [
+                "ほんはまだかえさなくてもいいです。",
+                "あしたは来なくてもいいです。",
+                "おかねをはらわなくてもいいです。"
               ],
+              "answer": "ほんはまだかえさなくてもいいです。",
+              "items": ["pattern:nakutemo", "vocab:hon", "vocab:mada", "vocab:kaeshimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "ayah (orang lain)"
+                "jp": "金曜日までにほんをかえしてください。",
+                "audioText": "きんようびまでにほんをかえしてください"
               },
-              "choices": ["お父さん", "母", "父", "お母さん"],
-              "answer": "お父さん",
-              "items": ["vocab:otousan", "kanji:父"],
+              "tokens": ["Tolong", "kembalikan", "bukunya", "paling", "lambat", "hari", "Jumat"],
+              "distractors": ["khawatir", "paspor", "membayar"],
+              "items": [
+                "pattern:madeni",
+                "pattern:te-kudasai",
+                "vocab:kinyoubi",
+                "vocab:nihon",
+                "vocab:kaeshimasu"
+              ],
               "bare": true
             }
           ]
@@ -918,186 +1054,186 @@
       "id": "u11-l3",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "Vことができます・しゅみはVことです",
+              "body": "Bentuk kamus adalah bentuk dasar kata kerja: 見ます → 見る, 行きます → 行く. Bentuk kamus + ことができます artinya bisa.",
+              "examples": [
+                {
+                  "jp": "ピアノをひくことができます。",
+                  "meaning": "Saya bisa bermain piano.",
+                  "audioText": "ピアノをひくことができます"
+                },
+                {
+                  "jp": "わたしのしゅみはうたをうたうことです。",
+                  "meaning": "Hobi saya adalah bernyanyi.",
+                  "audioText": "わたしのしゅみはうたをうたうことです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "人",
-                "audioText": "ひと"
+                "id": "bisa, dapat"
               },
-              "choices": ["orang", "saudara kandung", "ibu (saya)"],
-              "answer": "orang",
-              "items": ["vocab:hito", "kanji:人"]
+              "choices": ["できます", "わすれます", "かぜ", "はらいます"],
+              "answer": "できます",
+              "items": ["vocab:dekimasu"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "anak"
+                "id": "piano"
               },
-              "choices": ["子ども", "かぞく", "かぎ", "ペン"],
-              "answer": "子ども",
-              "items": ["vocab:kodomo", "kanji:子"]
+              "choices": ["ピアノ", "くすり", "わすれます", "パスポート"],
+              "answer": "ピアノ",
+              "items": ["vocab:piano"]
             },
             {
               "id": "q3",
               "type": "L03",
-              "instruction": "Apa arti kanji ini?",
               "prompt": {
-                "jp": "人",
-                "audioText": "ひと"
+                "jp": "ひきます",
+                "audioText": "ひきます"
               },
-              "choices": ["orang", "ayah", "anak"],
-              "answer": "orang",
-              "items": ["kanji:人"]
+              "choices": ["memainkan (alat musik)", "khawatir", "membayar"],
+              "answer": "memainkan (alat musik)",
+              "items": ["vocab:hikimasu"]
             },
             {
               "id": "q4",
               "type": "L03",
-              "instruction": "Apa arti kanji ini?",
               "prompt": {
-                "jp": "子",
-                "audioText": "こども"
-              },
-              "choices": ["anak", "ibu", "ayah"],
-              "answer": "anak",
-              "items": ["kanji:子"]
-            },
-            {
-              "id": "q5",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "父",
-                "audioText": "ちち"
-              },
-              "choices": ["ayah", "orang", "anak"],
-              "answer": "ayah",
-              "items": ["kanji:父"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
-              "prompt": {
-                "id": "orang",
-                "jp": "人"
-              },
-              "choices": ["ひと", "ちち", "おとうさん"],
-              "answer": "ひと",
-              "items": ["vocab:hito", "kanji:人"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
-              "prompt": {
-                "id": "anak",
-                "jp": "子ども"
-              },
-              "choices": ["こども", "ひと", "おかあさん"],
-              "answer": "こども",
-              "items": ["vocab:kodomo", "kanji:子"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
-              "prompt": {
-                "id": "ayah (saya)",
-                "jp": "父"
-              },
-              "choices": ["ちち", "こども", "はは"],
-              "answer": "ちち",
-              "items": ["vocab:chichi", "kanji:父"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "この人はだれですか。",
-                "audioText": "このひとはだれですか"
+                "jp": "ピアノをひくことができます。",
+                "audioText": "ピアノをひくことができます"
               },
               "choices": [
-                "Orang ini siapa?",
-                "Ini ayah saya.",
-                "Adik laki-laki dan adik perempuan"
+                "Saya bisa bermain piano.",
+                "Apakah Anda bisa berenang?",
+                "Anda bisa apa?"
               ],
-              "answer": "Orang ini siapa?",
-              "items": ["pattern:kono", "pattern:desu-ka", "vocab:hito", "vocab:dare", "kanji:人"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "あにの子どもです。",
-                "audioText": "あにのこどもです"
-              },
-              "choices": [
-                "Anak kakak laki-laki saya.",
-                "Orang tua saya orang Indonesia.",
-                "Ini keluarga saya."
-              ],
-              "answer": "Anak kakak laki-laki saya.",
-              "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "id": "Orang ini siapa?"
-              },
-              "tokens": ["この", "人", "は", "だれ", "です", "か"],
-              "distractors": ["父", "ね"],
-              "items": ["pattern:kono", "pattern:desu-ka", "vocab:hito", "vocab:dare", "kanji:人"]
-            },
-            {
-              "id": "q12",
-              "type": "L05",
-              "pairs": [
-                ["人", "orang"],
-                ["子ども", "anak"],
-                ["父", "ayah (saya)"],
-                ["母", "ibu (saya)"]
-              ],
+              "answer": "Saya bisa bermain piano.",
               "items": [
-                "vocab:hito",
-                "kanji:人",
-                "vocab:kodomo",
-                "kanji:子",
-                "vocab:chichi",
-                "kanji:父",
-                "vocab:haha",
-                "kanji:母"
+                "pattern:koto-ga-dekimasu",
+                "vocab:piano",
+                "vocab:hikimasu",
+                "vocab:dekimasu"
               ]
             },
             {
-              "id": "q13",
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah Anda bisa berenang?"
+              },
+              "tokens": ["およぐ", "こと", "が", "できます", "か"],
+              "distractors": ["さわります", "だけ"],
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "pattern:desu-ka",
+                "vocab:oyogimasu",
+                "vocab:dekimasu"
+              ]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "before": "この",
-                "after": "はだれですか。"
+                "id": "Anda bisa apa?",
+                "before": "何が",
+                "after": "か。"
               },
-              "choices": ["人", "を", "と"],
-              "answer": "人",
-              "items": ["pattern:kono", "pattern:desu-ka", "vocab:hito", "vocab:dare", "kanji:人"],
+              "choices": ["できます", "かえします", "ひきます"],
+              "answer": "できます",
+              "items": ["pattern:koto-ga-dekimasu", "pattern:desu-ka", "vocab:dekimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Tidak, saya tidak bisa."
+              },
+              "choices": [
+                "いいえ、できません。",
+                "いいえ、あしたはやすみじゃありません。",
+                "いいえ、しりません。"
+              ],
+              "answer": "いいえ、できません。",
+              "items": ["pattern:masen", "vocab:iie", "vocab:dekimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "にほんごができます。",
+                "audioText": "にほんごができます"
+              },
+              "tokens": ["Saya", "bisa", "bahasa", "Jepang"],
+              "distractors": ["paspor", "khawatir", "piano"],
+              "items": ["pattern:koto-ga-dekimasu", "vocab:nihongo", "vocab:dekimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "なにができますか",
+              "choices": ["何ができますか。", "およぐことができますか。", "にわに何がありますか。"],
+              "answer": "何ができますか。",
+              "items": ["pattern:koto-ga-dekimasu", "pattern:desu-ka", "vocab:dekimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Tidak, saya tidak bisa."
+              },
+              "tokens": ["いいえ", "できません"],
+              "distractors": ["くすり", "ね"],
+              "items": ["pattern:masen", "vocab:iie", "vocab:dekimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya bisa bermain piano.",
+                "before": "ピアノを",
+                "after": "ことができます。"
+              },
+              "choices": ["ひく", "わすれる", "出す"],
+              "answer": "ひく",
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "vocab:piano",
+                "vocab:hikimasu",
+                "vocab:dekimasu"
+              ],
               "bare": true
             },
             {
-              "id": "q14",
-              "type": "L06",
+              "id": "q12",
+              "type": "L03",
               "prompt": {
-                "jp": "あにの子どもです。",
-                "audioText": "あにのこどもです"
+                "jp": "およぐことができますか。",
+                "audioText": "およぐことができますか"
               },
-              "tokens": ["Anak", "kakak", "laki-laki", "saya"],
-              "distractors": ["ibu", "guru", "adik"],
-              "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"],
+              "choices": [
+                "Apakah Anda bisa berenang?",
+                "Anda bisa apa?",
+                "Saya bisa bermain piano."
+              ],
+              "answer": "Apakah Anda bisa berenang?",
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "pattern:desu-ka",
+                "vocab:oyogimasu",
+                "vocab:dekimasu"
+              ],
               "bare": true
             }
           ]
@@ -1106,304 +1242,358 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "あねはかいしゃいんです。",
-                "audioText": "あねはかいしゃいんです"
+                "id": "hobi"
               },
-              "choices": [
-                "Kakak perempuan saya karyawan.",
-                "Ini ayah saya.",
-                "Apa kabar kakak perempuan Anda?"
-              ],
-              "answer": "Kakak perempuan saya karyawan.",
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "choices": ["しゅみ", "わすれます", "かぜ", "パスポート"],
+              "answer": "しゅみ",
+              "items": ["vocab:shumi"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "いもうとはがくせいです。",
-                "audioText": "いもうとはがくせいです"
+                "id": "lagu"
               },
-              "choices": [
-                "Adik perempuan saya pelajar.",
-                "Kakak perempuan saya karyawan.",
-                "Apakah ibu Mbak Rina orang Jepang?"
-              ],
-              "answer": "Adik perempuan saya pelajar.",
-              "items": ["pattern:wa-desu", "vocab:imouto", "vocab:gakusei"]
+              "choices": ["うた", "しんぱいします", "かぜ", "できます"],
+              "answer": "うた",
+              "items": ["vocab:uta"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "りょうしんはインドネシアじんです。",
-                "audioText": "りょうしんはインドネシアじんです"
+                "jp": "うたいます",
+                "audioText": "うたいます"
               },
-              "choices": [
-                "Orang tua saya orang Indonesia.",
-                "Kakak perempuan saya karyawan.",
-                "Apakah kakak laki-laki Anda guru?"
-              ],
-              "answer": "Orang tua saya orang Indonesia.",
-              "items": ["pattern:wa-desu", "vocab:ryoushin", "vocab:indonesiajin"]
+              "choices": ["menyanyi", "menyerahkan, mengeluarkan", "membayar"],
+              "answer": "menyanyi",
+              "items": ["vocab:utaimasu"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "あねはかいしゃいんです。",
-                "audioText": "あねはかいしゃいんです"
+                "jp": "わたしのしゅみはうたをうたうことです。",
+                "audioText": "わたしのしゅみはうたをうたうことです"
               },
-              "tokens": ["Kakak", "perempuan", "saya", "karyawan"],
-              "distractors": ["apakah", "ibu", "Mbak"],
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "choices": [
+                "Hobi saya adalah bernyanyi.",
+                "Hobi saya adalah menonton film.",
+                "Mas Kim adalah teman saya."
+              ],
+              "answer": "Hobi saya adalah bernyanyi.",
+              "items": [
+                "pattern:shumi-koto",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:shumi",
+                "vocab:uta",
+                "vocab:utaimasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Kakak perempuan saya karyawan."
+                "id": "Hobi saya adalah menonton film."
               },
-              "tokens": ["あね", "は", "かいしゃいん", "です"],
-              "distractors": ["いもうと", "か"],
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "tokens": ["しゅみ", "は", "えいが", "を", "見る", "こと", "です"],
+              "distractors": ["出します", "ください"],
+              "items": ["pattern:shumi-koto", "vocab:shumi", "vocab:eiga", "vocab:mimasu"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Adik perempuan saya pelajar."
+                "id": "Saya bisa bermain piano.",
+                "before": "ピアノを",
+                "after": "ことができます。"
               },
-              "tokens": ["いもうと", "は", "がくせい", "です"],
-              "distractors": ["おにいさん", "か"],
-              "items": ["pattern:wa-desu", "vocab:imouto", "vocab:gakusei"]
+              "choices": ["ひく", "うたう", "かえす"],
+              "answer": "ひく",
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "vocab:piano",
+                "vocab:hikimasu",
+                "vocab:dekimasu"
+              ]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "りょうしんはインドネシアじんです",
+              "type": "L04",
+              "prompt": {
+                "id": "Mbak Rina pandai bernyanyi."
+              },
               "choices": [
-                "りょうしんはインドネシアじんです。",
-                "この人はだれですか。",
-                "いもうとはがくせいです。"
+                "リナさんはうたがじょうずです。",
+                "リナさんはりょうりがじょうずです。",
+                "キムさんはサッカーがじょうずですね。"
               ],
-              "answer": "りょうしんはインドネシアじんです。",
-              "items": ["pattern:wa-desu", "vocab:ryoushin", "vocab:indonesiajin"]
+              "answer": "リナさんはうたがじょうずです。",
+              "items": ["pattern:san", "pattern:ga-jouzu", "vocab:uta", "vocab:jouzu"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "",
-                "after": "はかいしゃいんです。"
+                "jp": "しゅみは何ですか。",
+                "audioText": "しゅみはなにですか"
               },
-              "choices": ["あね", "を", "と"],
-              "answer": "あね",
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "tokens": ["Hobi", "Anda", "apa"],
+              "distractors": ["piano", "laporan", "lagu"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shumi"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kakak perempuan saya karyawan."
-              },
+              "type": "L02",
+              "audioText": "なにができますか",
               "choices": [
-                "あねはかいしゃいんです。",
-                "おねえさんはおげんきですか。",
-                "たなかさんのお父さんですか。"
+                "何ができますか。",
+                "およぐことができますか。",
+                "つくえの下に何がありますか。"
               ],
-              "answer": "あねはかいしゃいんです。",
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "answer": "何ができますか。",
+              "items": ["pattern:koto-ga-dekimasu", "pattern:desu-ka", "vocab:dekimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "いもうとはがくせいです。",
-                "audioText": "いもうとはがくせいです"
+                "id": "Anda bisa apa?"
               },
-              "tokens": ["Adik", "perempuan", "saya", "pelajar"],
-              "distractors": ["ini", "ayah", "apakah"],
-              "items": ["pattern:wa-desu", "vocab:imouto", "vocab:gakusei"]
+              "tokens": ["何", "が", "できます", "か"],
+              "distractors": ["レポート", "へ"],
+              "items": ["pattern:koto-ga-dekimasu", "pattern:desu-ka", "vocab:dekimasu"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "saudara kandung"
+                "id": "Hobi saya adalah bernyanyi.",
+                "before": "わたしの",
+                "after": "はうたをうたうことです。"
               },
-              "choices": ["きょうだい", "あね", "かぞく", "おとうと"],
-              "answer": "きょうだい",
-              "items": ["vocab:kyoudai"],
+              "choices": ["しゅみ", "ピアノ", "くすり"],
+              "answer": "しゅみ",
+              "items": [
+                "pattern:shumi-koto",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:shumi",
+                "vocab:uta",
+                "vocab:utaimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "いもうと",
-                "audioText": "いもうと"
+                "jp": "ピアノをひくことができます。",
+                "audioText": "ピアノをひくことができます"
               },
               "choices": [
-                "adik perempuan",
-                "ayah (orang lain)",
-                "kakak perempuan (orang lain)",
-                "orang"
+                "Saya bisa bermain piano.",
+                "Apakah Anda bisa berenang?",
+                "Hobi saya adalah bernyanyi."
               ],
-              "answer": "adik perempuan",
-              "items": ["vocab:imouto"],
+              "answer": "Saya bisa bermain piano.",
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "vocab:piano",
+                "vocab:hikimasu",
+                "vocab:dekimasu"
+              ],
               "bare": true
             }
           ]
         },
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "V(kamus)まえに",
+              "body": "Bentuk kamus + まえに artinya sebelum: ねるまえに sebelum tidur.",
+              "examples": [
+                {
+                  "jp": "ねるまえに、ほんを読みます。",
+                  "meaning": "Sebelum tidur, saya membaca buku.",
+                  "audioText": "ねるまえに ほんをよみます"
+                },
+                {
+                  "jp": "食べるまえに、手をあらいます。",
+                  "meaning": "Sebelum makan, saya mencuci tangan.",
+                  "audioText": "たべるまえに てをあらいます"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "おねえさんはおげんきですか。",
-                "audioText": "おねえさんはおげんきですか"
+                "jp": "ぜひ",
+                "audioText": "ぜひ"
               },
-              "choices": [
-                "Apa kabar kakak perempuan Anda?",
-                "Ibu saya guru.",
-                "Ini keluarga saya."
-              ],
-              "answer": "Apa kabar kakak perempuan Anda?",
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
+              "choices": ["tentu, pasti mau", "sedikit", "sangat"],
+              "answer": "tentu, pasti mau",
+              "items": ["vocab:zehi"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "おとうとといもうと",
-                "audioText": "おとうとといもうと"
+                "jp": "ねるまえに、ほんを読みます。",
+                "audioText": "ねるまえに ほんをよみます"
               },
               "choices": [
-                "Adik laki-laki dan adik perempuan",
-                "Apakah kakak laki-laki Anda guru?",
-                "Orang tua saya orang Indonesia."
+                "Sebelum tidur, saya membaca buku.",
+                "Sebelum makan, saya mencuci tangan.",
+                "Sebelum pergi ke Jepang, saya belajar bahasa Jepang."
               ],
-              "answer": "Adik laki-laki dan adik perempuan",
-              "items": ["vocab:otouto", "vocab:to", "vocab:imouto"]
+              "answer": "Sebelum tidur, saya membaca buku.",
+              "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:hon", "vocab:yomimasu"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "わたしのかぞくです。",
-                "audioText": "わたしのかぞくです"
+                "id": "Sebelum makan, saya mencuci tangan."
               },
-              "choices": [
-                "Ini keluarga saya.",
-                "Orang ini siapa?",
-                "Apa kabar kakak perempuan Anda?"
-              ],
-              "answer": "Ini keluarga saya.",
-              "items": ["pattern:no", "vocab:watashi", "vocab:kazoku"]
+              "tokens": ["食べる", "まえに", "手", "を", "あらいます"],
+              "distractors": ["ひきます", "から"],
+              "items": ["pattern:mae-ni", "vocab:tabemasu", "vocab:te", "vocab:araimasu"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "おねえさんはおげんきですか。",
-                "audioText": "おねえさんはおげんきですか"
+                "id": "Sebelum pergi ke Jepang, saya belajar bahasa Jepang.",
+                "before": "にほんへ行くまえに、にほんごを",
+                "after": "。"
               },
-              "tokens": ["Apa", "kabar", "kakak", "perempuan", "Anda"],
-              "distractors": ["adik", "laki-laki", "dan"],
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
+              "choices": ["べんきょうしました", "はらいました", "ひきました"],
+              "answer": "べんきょうしました",
+              "items": [
+                "pattern:mae-ni",
+                "pattern:mashita",
+                "vocab:nihon",
+                "vocab:ikimasu",
+                "vocab:nihongo",
+                "vocab:benkyoushimasu"
+              ]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apa kabar kakak perempuan Anda?"
+                "id": "Saya ingin sekali pergi."
               },
-              "tokens": ["おねえさん", "は", "おげんきですか"],
-              "distractors": ["あに", "を"],
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
+              "choices": [
+                "ぜひ行きたいです。",
+                "うみへ行きたいです。",
+                "リナさんはうたがじょうずです。"
+              ],
+              "answer": "ぜひ行きたいです。",
+              "items": ["pattern:tai", "vocab:zehi", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Adik laki-laki dan adik perempuan"
+                "jp": "しゅみはえいがを見ることです。",
+                "audioText": "しゅみはえいがをみることです"
               },
-              "tokens": ["おとうと", "と", "いもうと"],
-              "distractors": ["父", "か"],
-              "items": ["vocab:otouto", "vocab:to", "vocab:imouto"]
+              "tokens": ["Hobi", "saya", "adalah", "menonton", "film"],
+              "distractors": ["lupa", "piano", "paspor"],
+              "items": ["pattern:shumi-koto", "vocab:shumi", "vocab:eiga", "vocab:mimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "わたしのかぞくです",
+              "audioText": "ぜひきてください",
               "choices": [
-                "わたしのかぞくです。",
-                "おねえさんはおげんきですか。",
-                "あにの子どもです。"
+                "ぜひ来てください。",
+                "九時までに来てください。",
+                "パスポートをわすれないでください。"
               ],
-              "answer": "わたしのかぞくです。",
-              "items": ["pattern:no", "vocab:watashi", "vocab:kazoku"]
+              "answer": "ぜひ来てください。",
+              "items": ["pattern:te-kudasai", "vocab:zehi", "vocab:kimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "before": "おとうと",
-                "after": "いもうと"
+                "id": "Sebelum makan, saya mencuci tangan.",
+                "before": "食べるまえに、手を",
+                "after": "。"
               },
-              "choices": ["と", "を", "は"],
-              "answer": "と",
-              "items": ["vocab:otouto", "vocab:to", "vocab:imouto"]
+              "choices": ["あらいます", "はらいます", "ひきます"],
+              "answer": "あらいます",
+              "items": ["pattern:mae-ni", "vocab:tabemasu", "vocab:te", "vocab:araimasu"]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Apa kabar kakak perempuan Anda?"
+                "id": "Hobi saya adalah menonton film."
               },
-              "choices": [
-                "おねえさんはおげんきですか。",
-                "いもうとはがくせいです。",
-                "おにいさんはせんせいですか。"
-              ],
-              "answer": "おねえさんはおげんきですか。",
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
+              "tokens": ["しゅみ", "は", "えいが", "を", "見る", "こと", "です"],
+              "distractors": ["しんぱいします", "ね"],
+              "items": ["pattern:shumi-koto", "vocab:shumi", "vocab:eiga", "vocab:mimasu"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "ibu (orang lain)"
+                "jp": "にほんへ行くまえに、にほんごをべんきょうしました。",
+                "audioText": "にほんへいくまえに にほんごをべんきょうしました"
               },
-              "choices": ["お母さん", "父", "お父さん"],
-              "answer": "お母さん",
-              "items": ["vocab:okaasan", "kanji:母"]
+              "choices": [
+                "Sebelum pergi ke Jepang, saya belajar bahasa Jepang.",
+                "Tolong kembalikan bukunya paling lambat hari Jumat.",
+                "Sebelum tidur, saya membaca buku."
+              ],
+              "answer": "Sebelum pergi ke Jepang, saya belajar bahasa Jepang.",
+              "items": [
+                "pattern:mae-ni",
+                "pattern:mashita",
+                "vocab:nihon",
+                "vocab:ikimasu",
+                "vocab:nihongo",
+                "vocab:benkyoushimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "ayah (orang lain)"
+                "id": "Sebelum tidur, saya membaca buku."
               },
-              "choices": ["お父さん", "人", "子ども"],
-              "answer": "お父さん",
-              "items": ["vocab:otousan", "kanji:父"],
+              "choices": [
+                "ねるまえに、ほんを読みます。",
+                "食べるまえに、手をあらいます。",
+                "にほんへ行くまえに、にほんごをべんきょうしました。"
+              ],
+              "answer": "ねるまえに、ほんを読みます。",
+              "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:hon", "vocab:yomimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "おとうとといもうと",
-                "audioText": "おとうとといもうと"
+                "jp": "ぜひ行きたいです。",
+                "audioText": "ぜひいきたいです"
               },
-              "tokens": ["Adik", "laki-laki", "dan", "adik", "perempuan"],
-              "distractors": ["ini", "ayah", "saya"],
-              "items": ["vocab:otouto", "vocab:to", "vocab:imouto"],
+              "tokens": ["Saya", "ingin", "sekali", "pergi"],
+              "distractors": ["hobi", "lagu", "lupa"],
+              "items": ["pattern:tai", "vocab:zehi", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -1417,149 +1607,179 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "type": "L03",
               "prompt": {
-                "id": "Kamu menunjukkan foto ayahmu."
+                "jp": "のど",
+                "audioText": "のど"
               },
-              "choices": ["わたしの父です。", "たなかさんのお父さんですか。", "あにの子どもです。"],
-              "answer": "わたしの父です。",
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "choices": ["tenggorokan", "obat", "flu, masuk angin"],
+              "answer": "tenggorokan",
+              "items": ["vocab:nodo"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "わたしのかぞくです。",
-                "audioText": "わたしのかぞくです"
+                "id": "sakit"
               },
-              "tokens": ["Ini", "keluarga", "saya"],
-              "distractors": ["orang", "tua", "Indonesia"],
-              "items": ["pattern:no", "vocab:watashi", "vocab:kazoku"]
+              "choices": ["いたい", "うた", "はらいます", "しんぱいします"],
+              "answer": "いたい",
+              "items": ["vocab:itai"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "はははせんせいです",
-              "choices": [
-                "母はせんせいです。",
-                "おねえさんはおげんきですか。",
-                "あねはかいしゃいんです。"
-              ],
-              "answer": "母はせんせいです。",
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "demam"
+              },
+              "choices": ["ねつ", "パスポート", "うた", "しんぱいします"],
+              "answer": "ねつ",
+              "items": ["vocab:netsu"]
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "before": "わたしの",
-                "after": "です。"
+                "id": "Dokter bertanya. Tenggorokanmu sakit:",
+                "jp": "どうしましたか。"
               },
-              "choices": ["父", "を", "と"],
-              "answer": "父",
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "choices": [
+                "のどがいたいです。",
+                "ねつがありますから、しごとを休みます。",
+                "このくすりを飲んでください。"
+              ],
+              "answer": "のどがいたいです。",
+              "items": ["pattern:i-desu", "vocab:nodo", "vocab:itai"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Kakak perempuan saya karyawan."
+                "id": "Karena flu, saya harus minum obat."
               },
-              "tokens": ["あね", "は", "かいしゃいん", "です"],
-              "distractors": ["父", "か"],
-              "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"]
+              "tokens": ["かぜ", "です", "から", "くすり", "を", "飲まなければ", "なりません"],
+              "distractors": ["ひきます", "います"],
+              "items": [
+                "pattern:kara-alasan",
+                "pattern:nakereba",
+                "vocab:kaze",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "type": "L09",
               "prompt": {
-                "id": "Kamu bertanya apakah itu ayah Pak Tanaka."
+                "id": "Tolong minum obat ini.",
+                "before": "この",
+                "after": "を飲んでください。"
               },
-              "choices": ["たなかさんのお父さんですか。", "わたしの父です。", "母はせんせいです。"],
-              "answer": "たなかさんのお父さんですか。",
+              "choices": ["くすり", "うた", "レポート"],
+              "answer": "くすり",
               "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
+                "pattern:te-kudasai",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:kusuri",
+                "vocab:nomimasu"
               ]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "いもうとはがくせいです。",
-                "audioText": "いもうとはがくせいです"
+                "id": "Ada apa?"
               },
-              "tokens": ["Adik", "perempuan", "saya", "pelajar"],
-              "distractors": ["kakak", "karyawan", "anak"],
-              "items": ["pattern:wa-desu", "vocab:imouto", "vocab:gakusei"]
+              "choices": [
+                "どうしましたか。",
+                "でんしゃにかさをわすれました。",
+                "しんぱいしないでください。"
+              ],
+              "answer": "どうしましたか。",
+              "items": ["pattern:desu-ka"]
             },
             {
               "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["かぞく", "keluarga"],
-                ["父", "ayah (saya)"],
-                ["母", "ibu (saya)"],
-                ["あに", "kakak laki-laki (saya)"]
-              ],
-              "items": [
-                "vocab:kazoku",
-                "vocab:chichi",
-                "kanji:父",
-                "vocab:haha",
-                "kanji:母",
-                "vocab:ani"
-              ]
+              "type": "L06",
+              "prompt": {
+                "jp": "ねつがあります。",
+                "audioText": "ねつがあります"
+              },
+              "tokens": ["Saya", "demam"],
+              "distractors": ["laporan", "lupa", "paspor"],
+              "items": ["pattern:ga-arimasu", "vocab:netsu", "vocab:arimasu"]
             },
             {
               "id": "q9",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "父",
-                "audioText": "ちち"
-              },
-              "choices": ["ayah", "anak", "orang"],
-              "answer": "ayah",
-              "items": ["kanji:父"]
+              "type": "L02",
+              "audioText": "のどがいたいです",
+              "choices": [
+                "のどがいたいです。",
+                "リナさんはうたがじょうずです。",
+                "どんなえいががすきですか。"
+              ],
+              "answer": "のどがいたいです。",
+              "items": ["pattern:i-desu", "vocab:nodo", "vocab:itai"]
             },
             {
               "id": "q10",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
+              "type": "L06",
               "prompt": {
-                "jp": "母",
-                "audioText": "はは"
+                "id": "Tolong minum obat ini."
               },
-              "choices": ["ibu", "anak", "ayah"],
-              "answer": "ibu",
-              "items": ["kanji:母"]
+              "tokens": ["この", "くすり", "を", "飲んで", "ください"],
+              "distractors": ["ねつ", "じゃありません"],
+              "items": [
+                "pattern:te-kudasai",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "kakak perempuan (saya)"
+                "id": "Karena demam, saya tidak masuk kerja.",
+                "before": "",
+                "after": "がありますから、しごとを休みます。"
               },
-              "choices": ["あね", "おにいさん", "いもうと"],
-              "answer": "あね",
-              "items": ["vocab:ane"],
+              "choices": ["ねつ", "かぜ", "くすり"],
+              "answer": "ねつ",
+              "items": [
+                "pattern:kara-alasan",
+                "vocab:netsu",
+                "vocab:arimasu",
+                "vocab:shigoto",
+                "vocab:yasumimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "adik laki-laki"
+                "jp": "かぜですから、くすりを飲まなければなりません。",
+                "audioText": "かぜですから くすりをのまなければなりません"
               },
-              "choices": ["おとうと", "りょうしん", "おねえさん", "おにいさん"],
-              "answer": "おとうと",
-              "items": ["vocab:otouto"],
+              "choices": [
+                "Karena flu, saya harus minum obat.",
+                "Apakah saya harus minum obat setiap hari?",
+                "Karena flu, saya libur sekolah."
+              ],
+              "answer": "Karena flu, saya harus minum obat.",
+              "items": [
+                "pattern:kara-alasan",
+                "pattern:nakereba",
+                "vocab:kaze",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ],
               "bare": true
             }
           ]
@@ -1569,146 +1789,169 @@
             {
               "id": "q1",
               "type": "L04",
-              "instruction": "Itu anak kakak laki-lakimu. Pilih jawaban yang pas",
+              "layout": "picture",
               "prompt": {
-                "id": "Temanmu bertanya:",
-                "jp": "この人はだれですか。"
+                "id": "bak mandi"
               },
-              "choices": ["あにの子どもです。", "母はせんせいです。", "いもうとはがくせいです。"],
-              "answer": "あにの子どもです。",
-              "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"]
+              "choices": ["おふろ", "しんぱいします", "しゅみ", "うた"],
+              "answer": "おふろ",
+              "items": ["vocab:ofuro"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "jp": "あにの子どもです。",
-                "audioText": "あにのこどもです"
+                "id": "Kamu dokternya. Pasien bertanya soal obat. Obatnya cukup tiga hari:",
+                "jp": "毎日くすりを飲まなければなりませんか。"
               },
-              "tokens": ["Anak", "kakak", "laki-laki", "saya"],
-              "distractors": ["ini", "ayah", "apakah"],
-              "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"]
+              "choices": [
+                "三日飲んでください。",
+                "きょうはおふろに入らないでください。",
+                "のどがいたいです。"
+              ],
+              "answer": "三日飲んでください。",
+              "items": ["pattern:te-kudasai", "vocab:nomimasu"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "このひとはだれですか",
-              "choices": [
-                "この人はだれですか。",
-                "あねはかいしゃいんです。",
-                "おにいさんはせんせいですか。"
-              ],
-              "answer": "この人はだれですか。",
-              "items": ["pattern:kono", "pattern:desu-ka", "vocab:hito", "vocab:dare", "kanji:人"]
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah saya harus minum obat setiap hari?"
+              },
+              "tokens": ["毎日", "くすり", "を", "飲まなければ", "なりません", "か"],
+              "distractors": ["かえします", "が"],
+              "items": [
+                "pattern:nakereba",
+                "pattern:desu-ka",
+                "vocab:mainichi",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "before": "おにいさんはせんせいです",
-                "after": "。"
+                "id": "Tolong minum selama tiga hari.",
+                "before": "三日",
+                "after": "ください。"
               },
-              "choices": ["か", "を", "と"],
-              "answer": "か",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:oniisan", "vocab:sensei"]
+              "choices": ["飲んで", "さわって", "しんぱいして"],
+              "answer": "飲んで",
+              "items": ["pattern:te-kudasai", "vocab:nomimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apa kabar kakak perempuan Anda?"
+                "id": "Tidak apa-apa kok."
               },
-              "tokens": ["おねえさん", "は", "おげんきですか"],
-              "distractors": ["あね", "よ"],
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
+              "choices": [
+                "だいじょうぶですよ。",
+                "だいじょうぶですか。",
+                "あしたはたんじょうびですよ。"
+              ],
+              "answer": "だいじょうぶですよ。",
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Kamu menanyakan kabar kakak perempuan temanmu."
-              },
-              "choices": [
-                "おねえさんはおげんきですか。",
-                "あねはかいしゃいんです。",
-                "おにいさんはせんせいですか。"
-              ],
-              "answer": "おねえさんはおげんきですか。",
-              "items": ["pattern:wa-desu", "vocab:oneesan", "vocab:ogenki"]
-            },
-            {
-              "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "リナさんのお母さんはにほんじんですか。",
-                "audioText": "リナさんのおかあさんはにほんじんですか"
+                "jp": "このくすりを飲んでください。",
+                "audioText": "このくすりをのんでください"
               },
-              "tokens": ["Apakah", "ibu", "Mbak", "Rina", "orang", "Jepang"],
-              "distractors": ["ini", "keluarga", "saya"],
+              "tokens": ["Tolong", "minum", "obat", "ini"],
+              "distractors": ["lagu", "piano", "tenggorokan"],
               "items": [
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:okaasan",
-                "vocab:nihonjin",
-                "kanji:母"
+                "pattern:te-kudasai",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:kusuri",
+                "vocab:nomimasu"
               ]
             },
             {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["おとうと", "adik laki-laki"],
-                ["いもうと", "adik perempuan"],
-                ["きょうだい", "saudara kandung"],
-                ["りょうしん", "orang tua"]
+              "id": "q7",
+              "type": "L02",
+              "audioText": "きょうはおふろにはいらないでください",
+              "choices": [
+                "きょうはおふろに入らないでください。",
+                "にもつはあそこにおいてください。",
+                "きょうはべんきょうしなければなりません。"
               ],
-              "items": ["vocab:otouto", "vocab:imouto", "vocab:kyoudai", "vocab:ryoushin"]
+              "answer": "きょうはおふろに入らないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:kyou", "vocab:ofuro", "vocab:hairimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Jangan khawatir.",
+                "before": "",
+                "after": "ください。"
+              },
+              "choices": ["しんぱいしないで", "わすれないで", "さわらないで"],
+              "answer": "しんぱいしないで",
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"]
             },
             {
               "id": "q9",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
+              "type": "L06",
               "prompt": {
-                "jp": "子",
-                "audioText": "こども"
+                "id": "Jangan khawatir."
               },
-              "choices": ["anak", "orang", "ibu"],
-              "answer": "anak",
-              "items": ["kanji:子"]
+              "tokens": ["しんぱいしないで", "ください"],
+              "distractors": ["できます", "いけません"],
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
-              "instruction": "Apa arti kanji ini?",
               "prompt": {
-                "jp": "人",
-                "audioText": "ひと"
+                "jp": "きょうはおふろに入らないでください。",
+                "audioText": "きょうはおふろにはいらないでください"
               },
-              "choices": ["orang", "ibu", "anak"],
-              "answer": "orang",
-              "items": ["kanji:人"]
+              "choices": [
+                "Hari ini jangan berendam dulu.",
+                "Tolong taruh barangnya di sana.",
+                "Tolong jangan sentuh ini."
+              ],
+              "answer": "Hari ini jangan berendam dulu.",
+              "items": ["pattern:naide-kudasai", "vocab:kyou", "vocab:ofuro", "vocab:hairimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "kakak laki-laki (orang lain)"
+                "id": "Apakah saya harus minum obat setiap hari?"
               },
-              "choices": ["おにいさん", "いもうと", "あね"],
-              "answer": "おにいさん",
-              "items": ["vocab:oniisan"],
+              "choices": [
+                "毎日くすりを飲まなければなりませんか。",
+                "かぜですから、くすりを飲まなければなりません。",
+                "おかねをはらわなければなりませんか。"
+              ],
+              "answer": "毎日くすりを飲まなければなりませんか。",
+              "items": [
+                "pattern:nakereba",
+                "pattern:desu-ka",
+                "vocab:mainichi",
+                "vocab:kusuri",
+                "vocab:nomimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "saudara kandung"
+                "jp": "三日飲んでください。",
+                "audioText": "みっかのんでください"
               },
-              "choices": ["きょうだい", "おとうと", "おにいさん", "あね"],
-              "answer": "きょうだい",
-              "items": ["vocab:kyoudai"],
+              "tokens": ["Tolong", "minum", "selama", "tiga", "hari"],
+              "distractors": ["hobi", "lagu", "paspor"],
+              "items": ["pattern:te-kudasai", "vocab:nomimasu"],
               "bare": true
             }
           ]
@@ -1718,148 +1961,192 @@
             {
               "id": "q1",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "id": "Ibumu guru."
+                "id": "Temanmu bertanya. Kamu tidak bisa berenang:",
+                "jp": "およぐことができますか。"
               },
-              "choices": ["母はせんせいです。", "あねはかいしゃいんです。", "わたしのかぞくです。"],
-              "answer": "母はせんせいです。",
-              "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"]
+              "choices": ["いいえ、できません。", "にほんごができます。", "ぜひ行きたいです。"],
+              "answer": "いいえ、できません。",
+              "items": ["pattern:masen", "vocab:iie", "vocab:dekimasu"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "jp": "りょうしんはインドネシアじんです。",
-                "audioText": "りょうしんはインドネシアじんです"
+                "id": "Temanmu cemas soal ujian. Kamu menenangkannya."
               },
-              "tokens": ["Orang", "tua", "saya", "orang", "Indonesia"],
-              "distractors": ["adik", "perempuan", "pelajar"],
-              "items": ["pattern:wa-desu", "vocab:ryoushin", "vocab:indonesiajin"]
+              "choices": [
+                "しんぱいしないでください。",
+                "だいじょうぶですか。",
+                "これにさわらないでください。"
+              ],
+              "answer": "しんぱいしないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:shinpaishimasu"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "おとうとといもうと",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Kamu petugas museum. Pengunjung bertanya. Masuknya gratis:",
+                "jp": "おかねをはらわなければなりませんか。"
+              },
               "choices": [
-                "おとうとといもうと",
-                "おにいさんはせんせいですか。",
-                "わたしのかぞくです。"
+                "おかねをはらわなくてもいいです。",
+                "あしたまでにレポートを出さなければなりません。",
+                "九時までに来てください。"
               ],
-              "answer": "おとうとといもうと",
-              "items": ["vocab:otouto", "vocab:to", "vocab:imouto"]
+              "answer": "おかねをはらわなくてもいいです。",
+              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "あにの",
-                "after": "です。"
+                "id": "Sebelum tidur, saya membaca buku."
               },
-              "choices": ["子ども", "を", "と"],
-              "answer": "子ども",
-              "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"]
+              "tokens": ["ねる", "まえに", "ほん", "を", "読みます"],
+              "distractors": ["おふろ", "も"],
+              "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:hon", "vocab:yomimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Ini ayah saya."
+                "id": "Tidak perlu membayar.",
+                "before": "おかねを",
+                "after": "もいいです。"
               },
-              "tokens": ["わたし", "の", "父", "です"],
-              "distractors": ["おにいさん", "も"],
-              "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"]
+              "choices": ["はらわなくて", "できなくて", "かえさなくて"],
+              "answer": "はらわなくて",
+              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Orang tuamu orang Indonesia."
+                "id": "Saya harus menyerahkan laporan paling lambat besok."
               },
               "choices": [
-                "りょうしんはインドネシアじんです。",
-                "リナさんのお母さんはにほんじんですか。",
-                "わたしはインドネシアじんです。"
+                "あしたまでにレポートを出さなければなりません。",
+                "毎日くすりを飲まなければなりませんか。",
+                "おかねをはらわなければなりませんか。"
               ],
-              "answer": "りょうしんはインドネシアじんです。",
-              "items": ["pattern:wa-desu", "vocab:ryoushin", "vocab:indonesiajin"]
+              "answer": "あしたまでにレポートを出さなければなりません。",
+              "items": [
+                "pattern:nakereba",
+                "pattern:madeni",
+                "vocab:ashita",
+                "vocab:repooto",
+                "vocab:dashimasu"
+              ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "たなかさんのお父さんですか。",
-                "audioText": "たなかさんのおとうさんですか"
+                "jp": "およぐことができますか。",
+                "audioText": "およぐことができますか"
               },
-              "tokens": ["Apakah", "beliau", "ayah", "Pak", "Tanaka"],
-              "distractors": ["ibu", "Mbak", "Rina"],
+              "tokens": ["Apakah", "Anda", "bisa", "berenang"],
+              "distractors": ["obat", "lupa", "khawatir"],
               "items": [
-                "pattern:no",
+                "pattern:koto-ga-dekimasu",
                 "pattern:desu-ka",
-                "pattern:kazoku",
-                "vocab:otousan",
-                "kanji:父"
+                "vocab:oyogimasu",
+                "vocab:dekimasu"
               ]
             },
             {
               "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["お父さん", "ayah (orang lain)"],
-                ["お母さん", "ibu (orang lain)"],
-                ["おねえさん", "kakak perempuan (orang lain)"],
-                ["子ども", "anak"]
+              "type": "L02",
+              "audioText": "わたしのしゅみはうたをうたうことです",
+              "choices": [
+                "わたしのしゅみはうたをうたうことです。",
+                "しゅみはえいがを見ることです。",
+                "わたしのなまえはたなかです。"
               ],
+              "answer": "わたしのしゅみはうたをうたうことです。",
               "items": [
-                "vocab:otousan",
-                "kanji:父",
-                "vocab:okaasan",
-                "kanji:母",
-                "vocab:oneesan",
-                "vocab:kodomo",
-                "kanji:子"
+                "pattern:shumi-koto",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:shumi",
+                "vocab:uta",
+                "vocab:utaimasu"
               ]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "orang"
+                "id": "Karena demam, saya tidak masuk kerja.",
+                "before": "",
+                "after": "がありますから、しごとを休みます。"
               },
-              "choices": ["人", "子ども", "お母さん"],
-              "answer": "人",
-              "items": ["vocab:hito", "kanji:人"]
+              "choices": ["ねつ", "のど", "かぜ"],
+              "answer": "ねつ",
+              "items": [
+                "pattern:kara-alasan",
+                "vocab:netsu",
+                "vocab:arimasu",
+                "vocab:shigoto",
+                "vocab:yasumimasu"
+              ]
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "かぞく",
-              "choices": ["かぞく", "りょうしん", "いもうと"],
-              "answer": "かぞく",
-              "items": ["vocab:kazoku"]
+              "type": "L06",
+              "prompt": {
+                "id": "Jangan lupa paspor."
+              },
+              "tokens": ["パスポート", "を", "わすれないで", "ください"],
+              "distractors": ["しゅみ", "いけません"],
+              "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "adik laki-laki"
+                "jp": "わたしのしゅみはうたをうたうことです。",
+                "audioText": "わたしのしゅみはうたをうたうことです"
               },
-              "choices": ["おとうと", "いもうと", "あに", "おねえさん"],
-              "answer": "おとうと",
-              "items": ["vocab:otouto"],
+              "choices": [
+                "Hobi saya adalah bernyanyi.",
+                "Hobi saya adalah menonton film.",
+                "Kota saya tenang."
+              ],
+              "answer": "Hobi saya adalah bernyanyi.",
+              "items": [
+                "pattern:shumi-koto",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:shumi",
+                "vocab:uta",
+                "vocab:utaimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "おにいさん",
-                "audioText": "おにいさん"
+                "id": "Apakah Anda bisa berenang?"
               },
-              "choices": ["kakak laki-laki (orang lain)", "orang tua", "orang", "saudara kandung"],
-              "answer": "kakak laki-laki (orang lain)",
-              "items": ["vocab:oniisan"],
+              "choices": [
+                "およぐことができますか。",
+                "ピアノをひくことができます。",
+                "何ができますか。"
+              ],
+              "answer": "およぐことができますか。",
+              "items": [
+                "pattern:koto-ga-dekimasu",
+                "pattern:desu-ka",
+                "vocab:oyogimasu",
+                "vocab:dekimasu"
+              ],
               "bare": true
             }
           ]
@@ -1872,188 +2159,232 @@
     "passScore": 0.8,
     "questions": [
       {
+        "id": "t1",
+        "type": "L04",
+        "prompt": {
+          "id": "demam"
+        },
+        "choices": ["ねつ", "おふろ", "かぜ"],
+        "answer": "ねつ",
+        "items": ["vocab:netsu"]
+      },
+      {
+        "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "あね",
-          "audioText": "あね"
+          "jp": "ピアノ",
+          "audioText": "ピアノ"
+        },
+        "choices": ["piano", "hobi", "laporan", "obat"],
+        "answer": "piano",
+        "items": ["vocab:piano"]
+      },
+      {
+        "id": "t3",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu bertanya. Kamu tidak bisa berenang:",
+          "jp": "およぐことができますか。"
+        },
+        "choices": ["いいえ、できません。", "にほんごができます。", "ぜひ行きたいです。"],
+        "answer": "いいえ、できません。",
+        "items": ["pattern:masen", "vocab:iie", "vocab:dekimasu"]
+      },
+      {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Kamu petugas museum. Pengunjung bertanya. Masuknya gratis:",
+          "jp": "おかねをはらわなければなりませんか。"
         },
         "choices": [
-          "kakak perempuan (saya)",
-          "kakak perempuan (orang lain)",
-          "ibu (saya)",
-          "orang"
+          "おかねをはらわなくてもいいです。",
+          "あしたまでにレポートを出さなければなりません。",
+          "九時までに来てください。"
         ],
-        "answer": "kakak perempuan (saya)",
-        "items": ["vocab:ane"],
-        "id": "t1"
+        "answer": "おかねをはらわなくてもいいです。",
+        "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
       },
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "りょうしん",
-          "audioText": "りょうしん"
-        },
-        "choices": ["orang tua", "kakak laki-laki (orang lain)", "adik laki-laki", "orang"],
-        "answer": "orang tua",
-        "items": ["vocab:ryoushin"],
-        "id": "t2"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "おねえさん",
-          "audioText": "おねえさん"
-        },
-        "choices": [
-          "kakak perempuan (orang lain)",
-          "ibu (orang lain)",
-          "saudara kandung",
-          "kakak perempuan (saya)"
-        ],
-        "answer": "kakak perempuan (orang lain)",
-        "items": ["vocab:oneesan"],
-        "id": "t3"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "ibu (orang lain)"
-        },
-        "choices": ["お母さん", "父", "子ども"],
-        "answer": "お母さん",
-        "items": ["vocab:okaasan", "kanji:母"],
-        "id": "t4"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "adik perempuan"
-        },
-        "choices": ["いもうと", "きょうだい", "あね"],
-        "answer": "いもうと",
-        "items": ["vocab:imouto"],
-        "id": "t5"
-      },
-      {
-        "type": "L05",
-        "pairs": [
-          ["あね", "kakak perempuan (saya)"],
-          ["おにいさん", "kakak laki-laki (orang lain)"],
-          ["きょうだい", "saudara kandung"],
-          ["父", "ayah (saya)"]
-        ],
-        "items": ["vocab:ane", "vocab:oniisan", "vocab:kyoudai", "vocab:chichi", "kanji:父"],
-        "id": "t6"
-      },
-      {
-        "type": "L04",
-        "instruction": "Pilih cara bacanya",
-        "reading": true,
-        "prompt": {
-          "id": "ibu (saya)",
-          "jp": "母"
-        },
-        "choices": ["はは", "おかあさん", "ひと"],
-        "answer": "はは",
-        "items": ["vocab:haha", "kanji:母"],
-        "id": "t7"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "この人はだれですか。",
-          "audioText": "このひとはだれですか"
-        },
-        "choices": ["Orang ini siapa?", "Adik perempuan saya pelajar.", "Ini keluarga saya."],
-        "answer": "Orang ini siapa?",
-        "items": ["pattern:kono", "pattern:desu-ka", "vocab:hito", "vocab:dare", "kanji:人"],
-        "id": "t8"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "jp": "あねはかいしゃいんです。",
-          "audioText": "あねはかいしゃいんです"
-        },
-        "tokens": ["Kakak", "perempuan", "saya", "karyawan"],
-        "distractors": ["orang", "ini", "siapa"],
-        "items": ["pattern:wa-desu", "vocab:ane", "vocab:kaishain"],
-        "id": "t9"
-      },
-      {
-        "type": "L02",
-        "audioText": "たなかさんのおとうさんですか",
-        "choices": [
-          "たなかさんのお父さんですか。",
-          "おにいさんはせんせいですか。",
-          "おねえさんはおげんきですか。"
-        ],
-        "answer": "たなかさんのお父さんですか。",
-        "items": ["pattern:no", "pattern:desu-ka", "pattern:kazoku", "vocab:otousan", "kanji:父"],
-        "id": "t10"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "id": "Anak kakak laki-laki saya."
-        },
-        "tokens": ["あに", "の", "子ども", "です"],
-        "distractors": ["かぞく", "も"],
-        "items": ["pattern:no", "vocab:ani", "vocab:kodomo", "kanji:子"],
-        "id": "t11"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "Ibu saya guru."
-        },
-        "choices": ["母はせんせいです。", "わたしの父です。", "おねえさんはおげんきですか。"],
-        "answer": "母はせんせいです。",
-        "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"],
-        "id": "t12"
-      },
-      {
-        "type": "L02",
-        "audioText": "あに",
-        "choices": ["あに", "きょうだい", "おとうと"],
-        "answer": "あに",
-        "items": ["vocab:ani"],
-        "id": "t13"
-      },
-      {
-        "type": "L04",
-        "prompt": {
-          "id": "saudara kandung"
-        },
-        "choices": ["きょうだい", "おとうと", "あに"],
-        "answer": "きょうだい",
-        "items": ["vocab:kyoudai"],
-        "bare": true,
-        "id": "t14"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "わたしの父です。",
-          "audioText": "わたしのちちです"
-        },
-        "choices": ["Ini ayah saya.", "Apakah ibu Mbak Rina orang Jepang?", "Orang ini siapa?"],
-        "answer": "Ini ayah saya.",
-        "items": ["pattern:no", "pattern:kazoku", "vocab:watashi", "vocab:chichi", "kanji:父"],
-        "bare": true,
-        "id": "t15"
-      },
-      {
+        "id": "t5",
         "type": "L09",
         "prompt": {
-          "before": "母",
-          "after": "せんせいです。"
+          "id": "Tolong jangan memotret di sini.",
+          "before": "ここでしゃしんを",
+          "after": "ください。"
         },
-        "choices": ["は", "を", "と"],
-        "answer": "は",
-        "items": ["pattern:wa-desu", "vocab:haha", "vocab:sensei", "kanji:母"],
-        "bare": true,
-        "id": "t16"
+        "choices": ["とらないで", "かえさないで", "うたわないで"],
+        "answer": "とらないで",
+        "items": [
+          "pattern:naide-kudasai",
+          "pattern:de-basho",
+          "vocab:koko",
+          "vocab:shashin",
+          "vocab:torimasu"
+        ]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Tolong minum selama tiga hari."
+        },
+        "tokens": ["三日", "飲んで", "ください"],
+        "distractors": ["ぜひ", "も"],
+        "items": ["pattern:te-kudasai", "vocab:nomimasu"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya harus menyerahkan laporan paling lambat besok."
+        },
+        "choices": [
+          "あしたまでにレポートを出さなければなりません。",
+          "何時までに来なければなりませんか。",
+          "毎日くすりを飲まなければなりませんか。"
+        ],
+        "answer": "あしたまでにレポートを出さなければなりません。",
+        "items": [
+          "pattern:nakereba",
+          "pattern:madeni",
+          "vocab:ashita",
+          "vocab:repooto",
+          "vocab:dashimasu"
+        ]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "なんじまでにこなければなりませんか",
+        "choices": [
+          "何時までに来なければなりませんか。",
+          "あしたまでにレポートを出さなければなりません。",
+          "毎日くすりを飲まなければなりませんか。"
+        ],
+        "answer": "何時までに来なければなりませんか。",
+        "items": [
+          "pattern:nakereba",
+          "pattern:madeni",
+          "pattern:desu-ka",
+          "vocab:nanji",
+          "vocab:kimasu"
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "リナさんはうたがじょうずです。",
+          "audioText": "リナさんはうたがじょうずです"
+        },
+        "tokens": ["Mbak", "Rina", "pandai", "bernyanyi"],
+        "distractors": ["demam", "laporan", "khawatir"],
+        "items": ["pattern:san", "pattern:ga-jouzu", "vocab:uta", "vocab:jouzu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "だいじょうぶですか。",
+          "audioText": "だいじょうぶですか"
+        },
+        "choices": ["Apakah Anda baik-baik saja?", "Tidak apa-apa kok.", "Hobi Anda apa?"],
+        "answer": "Apakah Anda baik-baik saja?",
+        "items": ["pattern:desu-ka", "vocab:daijoubu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Apakah saya harus membayar?"
+        },
+        "tokens": ["おかね", "を", "はらわなければ", "なりません", "か"],
+        "distractors": ["のど", "へ"],
+        "items": ["pattern:nakereba", "pattern:desu-ka", "vocab:okane", "vocab:haraimasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Tidak apa-apa kok.",
+          "before": "",
+          "after": "ですよ。"
+        },
+        "choices": ["だいじょうぶ", "有名", "じょうず"],
+        "answer": "だいじょうぶ",
+        "items": ["pattern:yo", "vocab:daijoubu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "ここににもつをおかないでください",
+        "choices": [
+          "ここににもつをおかないでください。",
+          "ここになまえを書いてください。",
+          "ここにカードを入れてください。"
+        ],
+        "answer": "ここににもつをおかないでください。",
+        "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:nimotsu", "vocab:okimasu-put"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Anda bisa apa?"
+        },
+        "choices": ["何ができますか。", "およぐことができますか。", "何が食べたいですか。"],
+        "answer": "何ができますか。",
+        "items": ["pattern:koto-ga-dekimasu", "pattern:desu-ka", "vocab:dekimasu"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Jangan lupa paspor.",
+          "before": "",
+          "after": "をわすれないでください。"
+        },
+        "choices": ["パスポート", "レポート", "しゅみ"],
+        "answer": "パスポート",
+        "items": ["pattern:naide-kudasai", "vocab:pasupooto", "vocab:wasuremasu"],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Tolong jangan buka jendelanya."
+        },
+        "choices": [
+          "まどをあけないでください。",
+          "まどをあけてください。",
+          "ここでしゃしんをとらないでください。"
+        ],
+        "answer": "まどをあけないでください。",
+        "items": ["pattern:naide-kudasai", "vocab:mado", "vocab:akemasu"],
+        "bare": true
+      },
+      {
+        "id": "t17",
+        "type": "L06",
+        "prompt": {
+          "jp": "にほんへ行くまえに、にほんごをべんきょうしました。",
+          "audioText": "にほんへいくまえに にほんごをべんきょうしました"
+        },
+        "tokens": ["Sebelum", "pergi", "ke", "Jepang", "saya", "belajar", "bahasa", "Jepang"],
+        "distractors": ["paspor", "obat", "piano"],
+        "items": [
+          "pattern:mae-ni",
+          "pattern:mashita",
+          "vocab:nihon",
+          "vocab:ikimasu",
+          "vocab:nihongo",
+          "vocab:benkyoushimasu"
+        ],
+        "bare": true
       }
     ]
   }

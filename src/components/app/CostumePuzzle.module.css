@@ -80,33 +80,21 @@
   animation: vanish var(--duration-slow) ease-out var(--delay, 0ms) both;
 }
 
+/* Satu baris ringkas: papan mini di kiri, karena papan besarnya sudah tampil di popup keping. */
 .card {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
   width: 100%;
-  padding: var(--space-3) var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
-.head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.badge {
-  display: flex;
+.thumb {
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-small);
-  background: var(--color-done-soft);
-  color: var(--color-done-text);
+  width: 60px;
 }
 
 .titles {
@@ -120,15 +108,9 @@
   font-weight: var(--font-weight-strong);
 }
 
-.subtitle,
-.caption {
+.subtitle {
   color: var(--color-text-muted);
   font-size: var(--text-small);
-}
-
-.caption {
-  margin: 0;
-  text-align: center;
 }
 
 .count {

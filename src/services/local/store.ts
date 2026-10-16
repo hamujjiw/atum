@@ -1,8 +1,10 @@
 import { legacyStageForXp } from '@/domain/catGrowth'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
-import { emptyProgress } from '@/domain/progressModel'
+import { CURRICULUM_VERSION, emptyProgress } from '@/domain/progressModel'
+import type { SrsItem } from '@/domain/srs'
 import type { AppState } from '../types'
+import { itemsById } from './contentService'
 
 const KEY = 'atum:v1'
 
@@ -19,7 +21,30 @@ export function initialState(): AppState {
 /** Maskot yang sudah diganti: Pungkuk kini Ace. Maskot lain yang tidak dikenal kembali ke Atum. */
 const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
 
-export function migrate(state: AppState): AppState {
+/**
+ * Progres dari kurikulum lama dimulai ulang: unit, pelajaran, tes awal, dan kostum dipakai. XP, streak, kucing,
+ * lencana, dan riwayat tetap. Hafalan SRS dipertahankan untuk butir yang masih ada (huruf, kanji, dan kata yang sama).
+ */
+function resetCurriculum(state: AppState): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= CURRICULUM_VERSION) return state
+  const known = (entries: Record<string, SrsItem>) =>
+    Object.fromEntries(Object.entries(entries).filter(([id]) => Object.hasOwn(itemsById, id)))
+  return {
+    ...state,
+    user: {
+      ...user,
+      contentVersion: CURRICULUM_VERSION,
+      costume: null,
+      onboarding: user.onboarding ? { ...user.onboarding, startUnit: 'u1' } : user.onboarding,
+    },
+    progress: { ...emptyProgress(), guestLessonUsed: state.progress.guestLessonUsed },
+    srs: { items: known(state.srs.items), words: known(state.srs.words ?? {}) },
+  }
+}
+
+export function migrate(input: AppState): AppState {
+  const state = resetCurriculum(input)
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

@@ -6,19 +6,19 @@ export type CatMood = (typeof CAT_MOODS)[number]
 
 /**
  * Level tempat kucing berganti bentuk. Dengan satu unit sekitar 170 XP: anak di Unit 1, remaja di awal Tahap 2,
- * muda di akhir Tahap 3, dewasa di Tahap 6. Sampai N5 kira-kira Lv 45.
+ * muda di akhir Tahap 3, dewasa di Tahap 6. Sampai unit terakhir kira-kira Lv 33.
  */
 export const STAGE_LEVEL: Record<CatStage, number> = {
   bayi: 1,
   anak: 3,
-  remaja: 10,
-  muda: 20,
-  dewasa: 35,
+  remaja: 8,
+  muda: 17,
+  dewasa: 24,
 }
 
-/** XP untuk naik dari `level` ke level berikutnya: 50 di awal, naik 25 tiap level, paling banyak 300. */
+/** XP untuk naik dari `level` ke level berikutnya: 30 di awal, naik 5 tiap level, paling banyak 100. */
 function levelCost(level: number): number {
-  return Math.min(50 + 25 * (level - 1), 300)
+  return Math.min(30 + 5 * (level - 1), 100)
 }
 
 export function levelMinXp(level: number): number {

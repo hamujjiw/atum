@@ -28,6 +28,8 @@ interface PuzzlePopProps {
   /** Nomor keping baru. */
   fresh: number
   stage: number
+  /** Jumlah keping yang didapat di sesi ini (kadang dua). */
+  count?: number
   /** Jeda sebelum popup muncul, supaya ringkasan sempat tampil dulu. */
   wait?: number
 }
@@ -37,7 +39,15 @@ interface PuzzlePopProps {
  * memperlihatkan kepingnya, melayang sebentar, lalu papan kostum muncul dan keping masuk ke tempatnya.
  * Popup menutup sendiri; ketuk di mana saja untuk menutup lebih cepat.
  */
-export function PuzzlePop({ costume, total, pieces, fresh, stage, wait = 1300 }: PuzzlePopProps) {
+export function PuzzlePop({
+  costume,
+  total,
+  pieces,
+  fresh,
+  stage,
+  count = 1,
+  wait = 1300,
+}: PuzzlePopProps) {
   const [phase, setPhase] = useState<'wait' | 'show' | 'leave' | 'gone'>('wait')
   const [landed, setLanded] = useState(false)
 
@@ -87,7 +97,9 @@ export function PuzzlePop({ costume, total, pieces, fresh, stage, wait = 1300 }:
         onClick={() => setPhase((now) => (now === 'show' ? 'leave' : now))}
       />
       <div className={styles.stage} role="status">
-        <span className={styles.title}>{full && landed ? t.puzzle.complete : t.puzzle.title}</span>
+        <span className={styles.title}>
+          {full && landed ? t.puzzle.complete : t.puzzle.title(count)}
+        </span>
         <span className={styles.subtitle}>{t.puzzle.subtitle(stage)}</span>
         <div className={cx(styles.board, full && landed && styles.complete)}>
           <div className={styles.frame}>

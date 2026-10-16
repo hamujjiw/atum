@@ -69,8 +69,15 @@ export function LessonRoute() {
     )
     const diverse = diversifyLesson(session.questions, pool, known, voiced)
     const varied = varyLesson(diverse, known, voiced)
-    return mixLessonSession(varied, start.srs, itemsById, start.now, start.lastAccuracy, voiced)
-      .questions
+    return mixLessonSession(
+      varied,
+      start.srs,
+      itemsById,
+      start.now,
+      start.lastAccuracy,
+      voiced,
+      pool,
+    ).questions
   }, [session, start, unit.data, previous.data])
 
   if (!found) return <NotReady />
@@ -158,14 +165,15 @@ export function LessonRoute() {
     )
   }
 
-  // Sebagian sesi yang pertama kali selesai memberi satu keping acak untuk salah satu kostum tahap ini.
-  const piece = stageMeta
-    ? newPieces(stageMeta, seed, start.pieces, stagePieces(stageMeta, progress, seed)).at(-1)
-    : undefined
-  const puzzle =
-    piece && stageMeta
-      ? stagePuzzles(stageMeta, progress, seed).find((item) => item.costume === piece.costume)
-      : undefined
+  // Sesi yang pertama kali selesai memberi keping acak untuk salah satu kostum tahap ini, kadang dua.
+  // Kalau salah satunya melengkapi kostum, keping itu yang ditampilkan.
+  const fresh = stageMeta
+    ? newPieces(stageMeta, seed, start.pieces, stagePieces(stageMeta, progress, seed))
+    : []
+  const puzzles = stageMeta ? stagePuzzles(stageMeta, progress, seed) : []
+  const owned = (costume: string) => puzzles.some((item) => item.costume === costume && item.owned)
+  const piece = fresh.findLast((slot) => owned(slot.costume)) ?? fresh.at(-1)
+  const puzzle = piece ? puzzles.find((item) => item.costume === piece.costume) : undefined
 
   return (
     <>
@@ -204,6 +212,7 @@ export function LessonRoute() {
               pieces={puzzle.pieces}
               fresh={piece.piece}
               stage={found.unit.stage}
+              count={fresh.length}
               wait={1100}
             />
           )
@@ -218,6 +227,7 @@ export function LessonRoute() {
           pieces={puzzle.pieces}
           fresh={piece.piece}
           stage={found.unit.stage}
+          count={fresh.length}
           wait={2400}
         />
       )}

@@ -1,0 +1,1249 @@
+{
+  "chats": [
+    {
+      "unit": "u1",
+      "scene": "restoran",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Acara kenalan pelajar asing di sebuah kedai ramen. {nama} menghampirimu. Kamu pelajar dari Indonesia.",
+            "jp": "はじめまして。"
+          },
+          "choices": [
+            "よろしくおねがいします。",
+            "あのひとはたなかさんです。",
+            "いいえ、がくせいじゃありません。"
+          ],
+          "answer": "よろしくおねがいします。",
+          "items": ["vocab:yoroshiku"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "あなたはがくせいですか。"
+          },
+          "choices": [
+            "はい、がくせいです。",
+            "いいえ、かいしゃいんです。",
+            "はい、かいしゃいんです。"
+          ],
+          "answer": "はい、がくせいです。",
+          "items": ["vocab:hai", "vocab:gakusei"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "あなたはインドネシアじんですか。"
+          },
+          "choices": [
+            "はい、インドネシアじんです。",
+            "いいえ、がくせいじゃありません。",
+            "たなかさんはにほんじんです。"
+          ],
+          "answer": "はい、インドネシアじんです。",
+          "items": ["pattern:jin", "vocab:hai", "vocab:indoneshia"],
+          "typed": true,
+          "accept": ["はい、そうです。"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia menunjuk gurumu, Bu Yamada.",
+            "jp": "あのひとはだれですか。"
+          },
+          "choices": [
+            "あのひとはやまださんです。",
+            "あのひとはたなかさんです。",
+            "あのひとはてんいんです。"
+          ],
+          "answer": "あのひとはやまださんです。",
+          "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Mas John, temanmu, bekerja sebagai dokter.",
+            "jp": "ジョンさんはせんせいですか。"
+          },
+          "choices": [
+            "いいえ、いしゃです。",
+            "はい、そうです。",
+            "わたしはせんせいじゃありません。"
+          ],
+          "answer": "いいえ、いしゃです。",
+          "items": ["vocab:iie", "vocab:isha"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u2",
+      "scene": "toko",
+      "outfits": {
+        "them": "celemek"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu masuk ke toko jam. {nama} pegawai tokonya. Kamu tertarik pada sebuah jam dan ingin tahu buatan mana.",
+            "jp": "いらっしゃいませ。"
+          },
+          "choices": [
+            "このとけいはどこのですか。",
+            "これはほんです。",
+            "あのくるまはだれのですか。"
+          ],
+          "answer": "このとけいはどこのですか。",
+          "items": [
+            "pattern:kono",
+            "pattern:no-mono",
+            "pattern:desu-ka",
+            "vocab:kono",
+            "vocab:tokei",
+            "vocab:doko"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu memutuskan membelinya.",
+            "jp": "にほんのです。"
+          },
+          "choices": [
+            "じゃ、これをください。",
+            "それはペンじゃありません。",
+            "しょくどうはそこです。"
+          ],
+          "answer": "じゃ、これをください。",
+          "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Payung di dekat kasir memang punyamu.",
+            "jp": "そのかさはあなたのですか。"
+          },
+          "choices": [
+            "はい、わたしのです。",
+            "いいえ、かばんです。",
+            "このじしょはキムさんのです。"
+          ],
+          "answer": "はい、わたしのです。",
+          "items": ["pattern:no-mono", "vocab:hai", "vocab:watashi"],
+          "typed": true,
+          "accept": ["はい、そうです。"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Tadi kamu sempat bertanya letak toilet.",
+            "jp": "トイレはあそこです。"
+          },
+          "choices": ["どうも。", "いらっしゃいませ。", "そこはしょくどうですか。"],
+          "answer": "どうも。",
+          "items": ["vocab:doumo"]
+        }
+      ]
+    },
+    {
+      "unit": "u3",
+      "scene": "kantor",
+      "outfits": {
+        "me": "jas",
+        "them": "jas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Jam istirahat di kantor. {nama} rekan kerjamu. Jam dinding menunjukkan jam tiga.",
+            "jp": "今何時ですか。"
+          },
+          "choices": ["三時です。", "きょうはやすみです。", "いいえ、五時です。"],
+          "answer": "三時です。",
+          "items": ["pattern:ima-nanji"],
+          "typed": true
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia bertanya kerjamu sampai jam berapa. Kerjamu selesai jam lima.",
+            "jp": "何時までですか。"
+          },
+          "choices": [
+            "しごとは五時までです。",
+            "いいえ、あしたはやすみじゃありません。",
+            "七時半です。"
+          ],
+          "answer": "しごとは五時までです。",
+          "items": ["pattern:kara-made", "vocab:shigoto"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Besok kamu libur.",
+            "jp": "あしたはたらきますか。"
+          },
+          "choices": ["あしたははたらきません。", "毎日はたらきます。", "月曜日にはたらきます。"],
+          "answer": "あしたははたらきません。",
+          "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu biasanya bangun jam enam.",
+            "jp": "何時におきますか。"
+          },
+          "choices": ["六時におきます。", "七時におきます。", "十一時にねます。"],
+          "answer": "六時におきます。",
+          "items": ["pattern:ji-ni", "vocab:okimasu"],
+          "typed": true
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu biasanya tidur jam sebelas.",
+            "jp": "何時にねますか。"
+          },
+          "choices": ["十一時にねます。", "六時におきます。", "きのう十時にねました。"],
+          "answer": "十一時にねます。",
+          "items": ["pattern:ji-ni", "vocab:nemasu"]
+        }
+      ]
+    },
+    {
+      "unit": "u4",
+      "scene": "jalan",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu bertemu {nama} di jalan. Dia ingin mengajakmu nonton film. Kamu mau ikut.",
+            "jp": "いっしょにえいがを見ませんか。"
+          },
+          "choices": ["ええ、いいですね。", "あしたはちょっと…。", "何も食べません。"],
+          "answer": "ええ、いいですね。",
+          "items": ["vocab:ee", "vocab:iidesune"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Stasiun paling dekat untuk kalian berdua.",
+            "jp": "どこで会いましょうか。"
+          },
+          "choices": ["駅で会いましょう。", "学校でごはんを食べます。", "うちへ帰ります。"],
+          "answer": "駅で会いましょう。",
+          "items": ["pattern:mashou", "pattern:de-basho", "vocab:eki", "vocab:aimasu"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Jam enam pas untukmu.",
+            "jp": "何時に会いましょうか。"
+          },
+          "choices": ["六時に会いましょう。", "六時に帰ります。", "七時におきます。"],
+          "answer": "六時に会いましょう。",
+          "items": ["pattern:mashou", "pattern:ji-ni", "vocab:aimasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu akan naik bus.",
+            "jp": "何で行きますか。"
+          },
+          "choices": ["バスで行きます。", "一人で行きます。", "あるいて駅へ行きます。"],
+          "answer": "バスで行きます。",
+          "items": ["pattern:de-ikimasu", "vocab:basu", "vocab:ikimasu"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Habis nonton, dia mengajak makan. Kamu mau.",
+            "jp": "いっしょにごはんを食べませんか。"
+          },
+          "choices": [
+            "いっしょに食べましょう。",
+            "あしたはちょっと…。",
+            "きのうはごはんを食べませんでした。"
+          ],
+          "answer": "いっしょに食べましょう。",
+          "items": ["pattern:mashou", "vocab:issho", "vocab:tabemasu"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u5",
+      "scene": "rumah",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} main ke rumahmu sambil membawa oleh-oleh.",
+            "jp": "おみやげです。どうぞ。"
+          },
+          "choices": ["ありがとうございます。", "いいえ、まだです。", "キムさんにもらいました。"],
+          "answer": "ありがとうございます。",
+          "items": ["vocab:arigatou"],
+          "typed": true
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia menanyakan tas barumu. Tas itu dari ibumu.",
+            "jp": "だれにもらいましたか。"
+          },
+          "choices": [
+            "母にかばんをもらいました。",
+            "母に花をあげました。",
+            "ともだちにかさをかりました。"
+          ],
+          "answer": "母にかばんをもらいました。",
+          "items": [
+            "pattern:ni-moraimasu",
+            "pattern:mashita",
+            "vocab:haha",
+            "vocab:kaban",
+            "vocab:moraimasu"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu belum makan siang.",
+            "jp": "もうひるごはんを食べましたか。"
+          },
+          "choices": [
+            "いいえ、まだです。",
+            "はい、もう食べました。",
+            "もうひるごはんを食べました。"
+          ],
+          "answer": "いいえ、まだです。",
+          "items": ["vocab:iie", "vocab:mada"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau makan bersama.",
+            "jp": "いっしょにごはんを食べませんか。"
+          },
+          "choices": ["ええ、いいですね。", "あしたはちょっと…。", "はい、もう食べました。"],
+          "answer": "ええ、いいですね。",
+          "items": ["vocab:ee", "vocab:iidesune"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu biasa makan pakai sumpit.",
+            "jp": "何で食べますか。"
+          },
+          "choices": ["はしで食べます。", "スプーンでごはんを食べます。", "えいごで書きます。"],
+          "answer": "はしで食べます。",
+          "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"]
+        }
+      ]
+    },
+    {
+      "unit": "u6",
+      "scene": "taman",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu dan {nama} duduk-duduk di taman sambil mengobrol. Kota asalmu tenang.",
+            "jp": "あなたのまちはどうですか。"
+          },
+          "choices": ["しずかなまちです。", "駅はにぎやかです。", "このくるまは高いです。"],
+          "answer": "しずかなまちです。",
+          "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:machi"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Menurutmu bahasa Jepang sulit, tapi menarik.",
+            "jp": "にほんごはどうですか。"
+          },
+          "choices": [
+            "にほんごはむずかしいですが、おもしろいです。",
+            "このほんはおもしろくないです。",
+            "つまらないえいがでした。"
+          ],
+          "answer": "にほんごはむずかしいですが、おもしろいです。",
+          "items": [
+            "pattern:ga-shikashi",
+            "pattern:i-desu",
+            "vocab:nihongo",
+            "vocab:muzukashii",
+            "vocab:omoshiroi"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu baru mengerti sedikit kanji.",
+            "jp": "かんじがわかりますか。"
+          },
+          "choices": ["すこしわかります。", "かんじがぜんぜんわかりません。", "よくわかります。"],
+          "answer": "すこしわかります。",
+          "items": ["vocab:sukoshi", "vocab:wakarimasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu suka sekali sepak bola.",
+            "jp": "サッカーがすきですか。"
+          },
+          "choices": [
+            "はい、とてもすきです。",
+            "しゅくだいがきらいです。",
+            "おんがくはきらいじゃありません。"
+          ],
+          "answer": "はい、とてもすきです。",
+          "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"],
+          "typed": true
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia mengajak main bola sekarang, tapi hari ini kamu sibuk.",
+            "jp": "時間がありますか。"
+          },
+          "choices": ["きょうは時間がありません。", "よくえいがを見ます。", "りょうりがすきです。"],
+          "answer": "きょうは時間がありません。",
+          "items": [
+            "pattern:ga-arimasu",
+            "pattern:masen",
+            "vocab:kyou",
+            "vocab:jikan",
+            "vocab:arimasu"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "u7",
+      "scene": "rumah",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} menginap di rumahmu dan sedang bersiap pulang. Kamu melihat kuncinya di atas meja.",
+            "jp": "わたしのかぎはどこにありますか。"
+          },
+          "choices": [
+            "かぎはつくえの上にありますよ。",
+            "さいふはかばんの中にあります。",
+            "ケータイはベッドの下にありました。"
+          ],
+          "answer": "かぎはつくえの上にありますよ。",
+          "items": [
+            "pattern:wa-ni-arimasu",
+            "pattern:ichi",
+            "pattern:yo",
+            "vocab:kagi",
+            "vocab:tsukue",
+            "vocab:ue",
+            "vocab:arimasu"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Dompetnya ada di dalam tasnya.",
+            "jp": "さいふはどこですか。"
+          },
+          "choices": [
+            "さいふはかばんの中にあります。",
+            "かぎはつくえの上にありますよ。",
+            "テーブルの上にあります。"
+          ],
+          "answer": "さいふはかばんの中にあります。",
+          "items": [
+            "pattern:wa-ni-arimasu",
+            "pattern:ichi",
+            "vocab:saifu",
+            "vocab:kaban",
+            "vocab:naka",
+            "vocab:arimasu"
+          ],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Sebelum pulang dia haus. Di kulkas cuma ada air.",
+            "jp": "れいぞうこに何がありますか。"
+          },
+          "choices": [
+            "れいぞうこの中にみずがあります。",
+            "へやに何もありません。",
+            "かばんの中にペンがあります。"
+          ],
+          "answer": "れいぞうこの中にみずがあります。",
+          "items": [
+            "pattern:ichi",
+            "pattern:ni-ga-arimasu",
+            "vocab:reizouko",
+            "vocab:naka",
+            "vocab:mizu",
+            "vocab:arimasu"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia mau belanja di jalan pulang. Supermarketnya di sebelah rumah sakit.",
+            "jp": "スーパーはどこにありますか。"
+          },
+          "choices": [
+            "びょういんのとなりにあります。",
+            "駅の左にこうえんがあります。",
+            "きょうしつの中にいます。"
+          ],
+          "answer": "びょういんのとなりにあります。",
+          "items": [
+            "pattern:wa-ni-arimasu",
+            "pattern:ichi",
+            "vocab:byouin",
+            "vocab:tonari",
+            "vocab:arimasu"
+          ],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u8",
+      "scene": "toko",
+      "outfits": {
+        "them": "celemek"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu belanja buah. {nama} pegawai tokonya. Kamu mau beli satu apel.",
+            "jp": "いらっしゃいませ。"
+          },
+          "choices": [
+            "りんごをひとつください。",
+            "みかんはりんごより安いです。",
+            "ふたつあります。"
+          ],
+          "answer": "りんごをひとつください。",
+          "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu juga mau tiga jeruk.",
+            "jp": "みかんをいくつ買いますか。"
+          },
+          "choices": ["みっつ買います。", "ふたつあります。", "週に一回です。"],
+          "answer": "みっつ買います。",
+          "items": ["vocab:mittsu", "vocab:kaimasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu paling suka apel.",
+            "jp": "くだもので何がいちばんすきですか。"
+          },
+          "choices": [
+            "りんごがいちばんすきです。",
+            "みかんはりんごより安いです。",
+            "なつのほうがすきです。"
+          ],
+          "answer": "りんごがいちばんすきです。",
+          "items": [
+            "pattern:ichiban",
+            "pattern:ga-suki",
+            "vocab:ringo",
+            "vocab:ichiban",
+            "vocab:suki"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu lebih suka musim panas.",
+            "jp": "なつとふゆとどちらがすきですか。"
+          },
+          "choices": [
+            "なつのほうがすきです。",
+            "ふゆはなつよりさむいです。",
+            "きのうはさむかったです。"
+          ],
+          "answer": "なつのほうがすきです。",
+          "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u9",
+      "scene": "stasiun",
+      "outfits": {
+        "me": "koper"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu baru tiba di stasiun dengan koper besar. {nama} datang menjemputmu. Kopermu berat sekali.",
+            "jp": "にもつをもちましょうか。"
+          },
+          "choices": [
+            "ええ、おねがいします。",
+            "カメラがほしいです。",
+            "きょうは何もしたくないです。"
+          ],
+          "answer": "ええ、おねがいします。",
+          "items": ["vocab:ee", "vocab:onegaishimasu"],
+          "typed": true
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Sejak pagi kamu belum makan apa-apa.",
+            "jp": "何か食べましたか。"
+          },
+          "choices": [
+            "いいえ、何も食べませんでした。",
+            "はい、もう食べました。",
+            "何か飲みたいです。"
+          ],
+          "answer": "いいえ、何も食べませんでした。",
+          "items": [
+            "pattern:nanimo-masen",
+            "pattern:masendeshita",
+            "vocab:iie",
+            "vocab:nanimo",
+            "vocab:tabemasu"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu ingin makan ramen.",
+            "jp": "何が食べたいですか。"
+          },
+          "choices": ["ラーメンが食べたいです。", "すしが食べたいです。", "うみへ行きたいです。"],
+          "answer": "ラーメンが食べたいです。",
+          "items": ["pattern:tai", "vocab:raamen", "vocab:tabemasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Akhir pekan kamu ingin ke pantai.",
+            "jp": "しゅうまつは何をしたいですか。"
+          },
+          "choices": [
+            "うみへ行きたいです。",
+            "きょうは何もしたくないです。",
+            "山にのぼりたいです。"
+          ],
+          "answer": "うみへ行きたいです。",
+          "items": ["pattern:tai", "pattern:e-ikimasu", "vocab:umi", "vocab:ikimasu"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia bicara terlalu cepat, kamu belum menangkapnya.",
+            "jp": "しゅうまつにえいがかんへえいがを見に行きます。"
+          },
+          "choices": ["ゆっくり話してください。", "ええ、おねがいします。", "てつだいましょうか。"],
+          "answer": "ゆっくり話してください。",
+          "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:hanashimasu"]
+        }
+      ]
+    },
+    {
+      "unit": "u10",
+      "scene": "museum",
+      "outfits": {
+        "them": "petugas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu berkunjung ke museum. {nama} petugas di sana. Kamu ingin memotret lukisannya.",
+            "jp": "いらっしゃいませ。"
+          },
+          "choices": [
+            "ここでしゃしんをとってもいいですか。",
+            "このへやに入ってはいけません。",
+            "いいえ、だめです。"
+          ],
+          "answer": "ここでしゃしんをとってもいいですか。",
+          "items": [
+            "pattern:te-mo-ii",
+            "pattern:de-basho",
+            "vocab:koko",
+            "vocab:shashin",
+            "vocab:torimasu"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kakimu pegal dan ada bangku di dekatmu.",
+            "jp": "はい、いいですよ。"
+          },
+          "choices": [
+            "ここにすわってもいいですか。",
+            "ここで食べてはいけません。",
+            "はい、しっています。"
+          ],
+          "answer": "ここにすわってもいいですか。",
+          "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Sambil istirahat kalian mengobrol. Kamu tinggal di Tokyo.",
+            "jp": "どこにすんでいますか。"
+          },
+          "choices": [
+            "とうきょうにすんでいます。",
+            "リナさんはとうきょうにすんでいます。",
+            "父はぎんこうではたらいています。"
+          ],
+          "answer": "とうきょうにすんでいます。",
+          "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia menunjuk lukisan karya Pak Tanaka. Kamu belum pernah dengar namanya.",
+            "jp": "たなかさんをしっていますか。"
+          },
+          "choices": [
+            "いいえ、しりません。",
+            "はい、しっています。",
+            "やまださんはけっこんしています。"
+          ],
+          "answer": "いいえ、しりません。",
+          "items": ["pattern:masen", "vocab:iie", "vocab:shirimasu"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u11",
+      "scene": "klinik",
+      "outfits": {
+        "them": "jas-putih"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu sedang tidak enak badan dan periksa ke klinik. {nama} dokternya. Tenggorokanmu sakit.",
+            "jp": "どうしましたか。"
+          },
+          "choices": [
+            "のどがいたいです。",
+            "ピアノをひくことができます。",
+            "わたしのしゅみはうたをうたうことです。"
+          ],
+          "answer": "のどがいたいです。",
+          "items": ["pattern:i-desu", "vocab:nodo", "vocab:itai"],
+          "typed": true
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu ingin tahu apakah obatnya harus diminum setiap hari.",
+            "jp": "このくすりを飲んでください。"
+          },
+          "choices": [
+            "毎日くすりを飲まなければなりませんか。",
+            "くすりをわすれないでください。",
+            "おかねをはらわなければなりませんか。"
+          ],
+          "answer": "毎日くすりを飲まなければなりませんか。",
+          "items": [
+            "pattern:nakereba",
+            "pattern:desu-ka",
+            "vocab:mainichi",
+            "vocab:kusuri",
+            "vocab:nomimasu"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu masih agak cemas.",
+            "jp": "三日飲んでください。"
+          },
+          "choices": ["だいじょうぶですか。", "にほんごができます。", "ぜひ行きたいです。"],
+          "answer": "だいじょうぶですか。",
+          "items": ["pattern:desu-ka", "vocab:daijoubu"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu memutuskan tidak masuk sekolah dulu.",
+            "jp": "しんぱいしないでください。"
+          },
+          "choices": [
+            "かぜですから、学校を休みます。",
+            "ピアノをひくことができます。",
+            "ぜひ行きたいです。"
+          ],
+          "answer": "かぜですから、学校を休みます。",
+          "items": ["pattern:kara-alasan", "vocab:kaze", "vocab:gakkou", "vocab:yasumimasu"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "あしたは来なくてもいいです。"
+          },
+          "choices": [
+            "ありがとうございます。",
+            "いいえ、できません。",
+            "おかねをはらわなければなりませんか。"
+          ],
+          "answer": "ありがとうございます。",
+          "items": ["vocab:arigatou"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u12",
+      "scene": "sekolah",
+      "outfits": {
+        "me": "seragam",
+        "them": "seragam"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Jam istirahat di sekolah. {nama} teman sekelas yang baru kamu kenal. Di hari libur kamu biasanya main gim dan nonton film.",
+            "jp": "休みの日は何をしますか。"
+          },
+          "choices": [
+            "ゲームをしたり、えいがを見たりします。",
+            "きょうはへやをそうじしなければなりません。",
+            "せんせいになりたいです。"
+          ],
+          "answer": "ゲームをしたり、えいがを見たりします。",
+          "items": [
+            "pattern:tari-tari",
+            "vocab:geemu",
+            "vocab:shimasu",
+            "vocab:eiga",
+            "vocab:mimasu"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu belum pernah mendaki Gunung Fuji.",
+            "jp": "ふじさんにのぼったことがありますか。"
+          },
+          "choices": [
+            "いいえ、一度もありません。",
+            "はい、一度あります。",
+            "すもうを見たことがあります。"
+          ],
+          "answer": "いいえ、一度もありません。",
+          "items": ["pattern:ta-koto-ga-arimasu", "vocab:iie", "vocab:arimasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kalian makin akrab, jadi dia mulai bicara santai. Besok kamu senggang.",
+            "jp": "あした、ひま？"
+          },
+          "choices": ["うん、ひまだよ。", "ううん、行かない。", "ううん、あまりおいしくない。"],
+          "answer": "うん、ひまだよ。",
+          "items": ["pattern:futsuu", "pattern:yo", "vocab:hima"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau ikut.",
+            "jp": "いっしょにえいが見ない？"
+          },
+          "choices": ["うん、見る。", "ううん、行かない。", "えいがを見た。"],
+          "answer": "うん、見る。",
+          "items": ["pattern:futsuu", "vocab:mimasu"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u13",
+      "scene": "taman",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Minggu ini ada festival di taman. {nama} mengajakmu. Kamu mau ikut.",
+            "jp": "いっしょにおまつりに行きませんか。"
+          },
+          "choices": ["ええ、いいですね。", "あしたはちょっと…。", "きのうはまけました。"],
+          "answer": "ええ、いいですね。",
+          "items": ["vocab:ee", "vocab:iidesune"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu ingin tahu kapan kembang apinya.",
+            "jp": "はなびが見たいです。"
+          },
+          "choices": ["はなびはいつですか。", "土曜日です。", "にほんがかつと思います。"],
+          "answer": "はなびはいつですか。",
+          "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Mbak Rina, teman kalian, sibuk hari Sabtu.",
+            "jp": "土曜日です。"
+          },
+          "choices": [
+            "たぶんリナさんは来ないと思います。",
+            "リナさんはきっと来ると思います。",
+            "ええ、行きます。"
+          ],
+          "answer": "たぶんリナさんは来ないと思います。",
+          "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "リナさんは何と言いましたか。"
+          },
+          "choices": [
+            "いそがしいと言いました。",
+            "キムさんはわからないと言いました。",
+            "たなかさんはパーティーに行くと言いました。"
+          ],
+          "answer": "いそがしいと言いました。",
+          "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"],
+          "typed": true
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu juga berpikir begitu.",
+            "jp": "おまつりはたのしいと思います。"
+          },
+          "choices": [
+            "わたしもおなじいけんです。",
+            "いいえ、おもしろいですよ。",
+            "ええ、とてもつかれました。"
+          ],
+          "answer": "わたしもおなじいけんです。",
+          "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u14",
+      "scene": "jalan",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} baru pindah ke kotamu. Kamu menemaninya jalan-jalan. Kalau belok kanan, ada stasiun.",
+            "jp": "駅はどこですか。"
+          },
+          "choices": [
+            "右へまがると、駅があります。",
+            "まっすぐ行くと、こうえんがあります。",
+            "どこできっぷを買いますか。"
+          ],
+          "answer": "右へまがると、駅があります。",
+          "items": [
+            "pattern:to-jouken",
+            "vocab:migi",
+            "vocab:magarimasu",
+            "vocab:eki",
+            "vocab:arimasu"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Orang berkacamata itu Pak Tanaka, tetanggamu.",
+            "jp": "めがねをかけている人はだれですか。"
+          },
+          "choices": [
+            "めがねをかけている人はたなかさんです。",
+            "あかいぼうしをかぶっている人はリナさんです。",
+            "くろいかばんをもっている人はせんせいです。"
+          ],
+          "answer": "めがねをかけている人はたなかさんです。",
+          "items": [
+            "pattern:meishi-shuushoku",
+            "pattern:te-imasu-keadaan",
+            "pattern:san",
+            "vocab:megane",
+            "vocab:kakemasu",
+            "vocab:imasu"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Saat senggang kamu main gim.",
+            "jp": "ひまなとき、何をしますか。"
+          },
+          "choices": [
+            "ひまなとき、ゲームをします。",
+            "さむいとき、あついおちゃを飲みます。",
+            "ねるとき、「おやすみなさい」と言います。"
+          ],
+          "answer": "ひまなとき、ゲームをします。",
+          "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kalian mau menyeberang jalan.",
+            "jp": "道をわたるとき、気をつけてください。"
+          },
+          "choices": [
+            "ありがとうございます。",
+            "子どものとき、とうきょうにすんでいました。",
+            "あかいくつがほしいです。"
+          ],
+          "answer": "ありがとうございます。",
+          "items": ["vocab:arigatou"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "u15",
+      "scene": "rumah",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Hari ini ulang tahun nenek. Kamu dan {nama} menyiapkan kejutan. Kamu ingin memberi hadiah.",
+            "jp": "きょうはおばあさんのたんじょうびです。"
+          },
+          "choices": [
+            "おいわいに何をあげましょうか。",
+            "おかしをぜんぶ食べました。",
+            "じぶんでなおします。"
+          ],
+          "answer": "おいわいに何をあげましょうか。",
+          "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu setuju.",
+            "jp": "花をあげましょう。"
+          },
+          "choices": ["ええ、いいですね。", "ともだちは何をくれましたか。", "だれがくれましたか。"],
+          "answer": "ええ、いいですね。",
+          "items": ["vocab:ee", "vocab:iidesune"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia menunjuk camilan di meja. Itu dari nenek.",
+            "jp": "だれがくれましたか。"
+          },
+          "choices": [
+            "おばあさんがくれました。",
+            "ともだちがおかしをくれました。",
+            "おじいさんがとけいをくれました。"
+          ],
+          "answer": "おばあさんがくれました。",
+          "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Dia bertanya siapa yang membantu menyiapkan pesta. Ibumu yang menyiapkannya.",
+            "jp": "だれにてつだってもらいましたか。"
+          },
+          "choices": [
+            "母がパーティーのじゅんびをしてくれました。",
+            "ともだちにしゅくだいをてつだってもらいました。",
+            "たなかさんがせつめいしてくれました。"
+          ],
+          "answer": "母がパーティーのじゅんびをしてくれました。",
+          "items": [
+            "pattern:te-kuremasu",
+            "pattern:no",
+            "pattern:mashita",
+            "vocab:haha",
+            "vocab:paatii",
+            "vocab:junbi",
+            "vocab:shimasu",
+            "vocab:kuremasu"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "u16",
+      "scene": "bandara",
+      "outfits": {
+        "me": "koper"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu akan berangkat kuliah ke Jepang. {nama} mengantarmu ke bandara. Kamu ingin jadi guru bahasa Jepang.",
+            "jp": "あなたのゆめは何ですか。"
+          },
+          "choices": [
+            "にほんごのせんせいになることです。",
+            "せかいりょこうをしたいです。",
+            "しょうらい、いなかにすみたいです。"
+          ],
+          "answer": "にほんごのせんせいになることです。",
+          "items": ["pattern:ni-narimasu", "vocab:nihongo", "vocab:sensei", "vocab:narimasu"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "がんばったら、きっとできると思います。"
+          },
+          "choices": [
+            "はい、がんばります。",
+            "いくらねても、ねむいです。",
+            "いくらべんきょうしても、かんじはむずかしいです。"
+          ],
+          "answer": "はい、がんばります。",
+          "items": ["vocab:hai", "vocab:ganbarimasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "くうこうについたら、電話してください。"
+          },
+          "choices": [
+            "はい、ついたら電話します。",
+            "駅についたら、れんらくします。",
+            "うちへ帰ったら、シャワーをあびます。"
+          ],
+          "answer": "はい、ついたら電話します。",
+          "items": ["pattern:tara", "vocab:hai", "vocab:tsukimasu", "vocab:denwashimasu"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "むずかしくても、あきらめないでください。"
+          },
+          "choices": [
+            "ありがとうございます。",
+            "雨がふったら、行きません。",
+            "高くても、買います。"
+          ],
+          "answer": "ありがとうございます。",
+          "items": ["vocab:arigatou"],
+          "typed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { createContext, use, useCallback, useMemo } from 'react'
 import { hasKanji } from '@/domain/hints'
-import { kanaChars, kanjiChars } from '@/services/local/contentService'
+import { kanaChars } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 
 const READABLE_LEVEL = 2
@@ -48,27 +48,14 @@ export function useReadingAid() {
   )
 }
 
-/** Nilai lama pengaturan furigana berupa boolean; true berarti otomatis. */
-export function furiganaMode(value: unknown): 'auto' | 'always' | 'never' {
-  if (value === 'always' || value === 'never') return value
-  return value === false ? 'never' : 'auto'
+/** Nilai lama pengaturan furigana berupa boolean atau 'auto'; semuanya dibaca sebagai selalu tampil. */
+export function furiganaMode(value: unknown): 'always' | 'never' {
+  return value === 'never' || value === false ? 'never' : 'always'
 }
 
-/** Menentukan apakah furigana perlu tampil di atas sebuah kata berkanji. */
+/** Furigana selalu tampil di atas kata berkanji, termasuk di bagian "Tanpa bantuan", kecuali dimatikan di Pengaturan. */
 export function useFurigana() {
-  const { user, srs } = useAppState()
-  const { romaji } = useAid()
-  const mode = romaji ? furiganaMode(user?.settings.furigana) : 'never'
-  return useCallback(
-    (word: string): boolean => {
-      if (mode === 'never') return false
-      if (mode === 'always') return true
-      return [...word].some((char) => {
-        if (!hasKanji(char)) return false
-        const id = kanjiChars.get(char)
-        return id === undefined || (srs.items[id]?.lvl ?? 0) < READABLE_LEVEL
-      })
-    },
-    [mode, srs],
-  )
+  const { user } = useAppState()
+  const mode = furiganaMode(user?.settings.furigana)
+  return useCallback((word: string): boolean => mode === 'always' && hasKanji(word), [mode])
 }

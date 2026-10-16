@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import kana from '../../content/kana.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
@@ -76,19 +77,53 @@ function placementAnswers(failFrom?: number): Answerer {
       return options.find((option) => romajiOfKana.get(option) === card) ?? null
     }
     if (card) return romajiOfKana.get(card) ?? kanaToRomaji(card)
-    const text = await page.locator('main, [class*="screen"]').first().innerText()
+    const screen = page.locator('main, [class*="screen"]').first()
+    const text = await screen.innerText()
+    // Teks Jepang dibaca tanpa furigana supaya kata berkanji bisa dicocokkan.
+    const japanese = await screen.evaluate((element) => {
+      const copy = element.cloneNode(true) as HTMLElement
+      copy.querySelectorAll('rt').forEach((node) => node.remove())
+      return copy.textContent ?? ''
+    })
     const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)
     const listening = await page.getByRole('button', { name: 'Putar suara' }).count()
-    const match = vocab.find((question) => {
-      const prompt = question.prompt as
+    const promptOf = (question: (typeof vocab)[number]) =>
+      ('prompt' in question ? question.prompt : undefined) as
         { jp?: string; id?: string; before?: string; after?: string } | undefined
-      if (!prompt) return listening > 0 && 'audioText' in question && question.audioText === spoken
-      if (prompt.before !== undefined)
-        return text.includes(`${prompt.before}`) && text.includes(prompt.after ?? '')
-      // Teks Jepang lebih khas daripada arti (arti bisa muncul sebagai pilihan soal lain).
-      if (prompt.jp) return text.includes(prompt.jp)
-      return prompt.id ? text.includes(prompt.id) : false
-    })
+    const word = (meaning: string) =>
+      new RegExp(`(^|[^\\p{L}])${meaning.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'u')
+    // Soal dengar dikenali dari suaranya, karena pilihannya bisa sama dengan kalimat soal lain. Sisanya dari
+    // yang paling khas: kalimat Jepang, kalimat rumpang, lalu arti satu kata (arti bisa muncul di pilihan soal
+    // lain, jadi dicocokkan sebagai kata utuh dan paling akhir).
+    const match =
+      (listening > 0
+        ? vocab.find(
+            (question) =>
+              !promptOf(question) && 'audioText' in question && question.audioText === spoken,
+          )
+        : undefined) ??
+      vocab.find((question) => {
+        const prompt = promptOf(question)
+        return prompt?.jp !== undefined && japanese.includes(prompt.jp)
+      }) ??
+      vocab.find((question) => {
+        const prompt = promptOf(question)
+        return (
+          prompt?.after !== undefined &&
+          japanese.includes(prompt.before ?? '') &&
+          japanese.includes(prompt.after) &&
+          (!prompt.id || text.includes(prompt.id))
+        )
+      }) ??
+      vocab.find((question) => {
+        const prompt = promptOf(question)
+        return (
+          prompt?.id !== undefined &&
+          prompt.jp === undefined &&
+          prompt.after === undefined &&
+          word(prompt.id).test(text)
+        )
+      })
     if (match && failFrom && match.stage >= failFrom) return DONT_KNOW
     if (match) return match.answer
     return listening > 0 ? (spoken ?? null) : null
@@ -98,7 +133,8 @@ function placementAnswers(failFrom?: number): Answerer {
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
   await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
-  await expect(page.getByText('Kata baru')).toBeVisible()
+  // Sesi pertama dibuka dengan kartu pola kalimat.
+  await expect(page.getByText(/^Pola baru/)).toBeVisible()
   await playUntil(page, /Siap tanpa bantuan/)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Tanpa bantuan')).toBeVisible()
@@ -108,9 +144,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(
-    page.getByRole('button', { name: /^Pelajaran 1, Makanan dan minuman/ }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Pelajaran 1, Salam kenal/ })).toBeVisible()
 })
 
 test('tes penempatan: semua tahap dikuasai, lompat sampai tahap terakhir yang ada', async ({
@@ -125,18 +159,18 @@ test('tes penempatan: semua tahap dikuasai, lompat sampai tahap terakhir yang ad
   await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
   // Lulus melompat dua tahap: 1, 3, 5, 7, lalu tahap terakhir.
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Kegiatan Harian: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 8 Bentuk Biasa: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Angka/)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Unit 56/ })).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 8 Saling Membantu: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Waktu/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /Unit 16:/ })).toBeVisible()
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum yang ikut lengkap
-  // (Tahap 1 sampai 7 penuh, ditambah 2 kostum Tahap 8 dari Unit 51 sampai 55).
-  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 56!' })).toBeVisible()
-  await expect(page.getByText('+23 kostum lain juga masuk lemari')).toBeVisible()
-  await expect(page.getByText('+15 lagi')).toBeVisible()
+  // (Tahap 1 sampai 7 penuh, ditambah 1 kostum Tahap 8 dari 12 sesi Unit 15).
+  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 16!' })).toBeVisible()
+  await expect(page.getByText('+22 kostum lain juga masuk lemari')).toBeVisible()
+  await expect(page.getByText('+14 lagi')).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u56-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u16-l1/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
@@ -145,16 +179,16 @@ test('tes penempatan: semua tahap dikuasai, lompat sampai tahap terakhir yang ad
   expect(saved).toBe('samurai')
 })
 
-test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 13', async ({ page }) => {
+test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
   await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers(3))
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
-  await expect(page.getByRole('heading', { name: /Unit 13/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit 5:/ })).toBeVisible()
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Angka dan Waktu: 4 dari 4/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Kegiatan Harian: 0 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Waktu dan Kegiatan: 4 dari 4/)).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 0 dari 4/)).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -173,10 +207,10 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
     }
     return base(current)
   })
-  await expect(page.getByText(/Tahap 2 Angka dan Waktu: 2 dari 4/)).toBeVisible()
-  // Pencarian unit mulai dari tengah Tahap 2.
-  await expect(page.getByText(/^Unit 9 /)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Unit (6|7|8|9|10|11|12):/ })).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Waktu dan Kegiatan: 2 dari 4/)).toBeVisible()
+  // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
+  await expect(page.getByText(/^Unit 3 /)).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit (3|4):/ })).toBeVisible()
 })
 
 test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
@@ -188,10 +222,10 @@ test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async
 
 test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
-  // Dua sesi pertama Unit 6 Pelajaran 1 sudah selesai, jadi sesi ini menuntaskan jarinya.
+  // Dua sesi pertama Unit 3 Pelajaran 1 sudah selesai, jadi sesi ini menuntaskan jarinya.
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    state.progress.lessons['u6-l1'] = {
+    state.progress.lessons['u3-l1'] = {
       completedAt: null,
       bestAccuracy: 1,
       timesCompleted: 0,
@@ -200,7 +234,7 @@ test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) 
     }
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
-  await page.goto('/pelajaran/u6-l1')
+  await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
@@ -236,15 +270,123 @@ test('huruf: kanji beta dikenalkan lewat kartu kenalan', async ({ page }) => {
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByText(/2 dari 104 kanji dipelajari/)).toBeVisible()
+  await expect(page.getByText(/2 dari 75 kanji dipelajari/)).toBeVisible()
+})
+
+test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  const lessonItems = await page.evaluate(
+    () => Object.keys(JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs.items).length,
+  )
+  await tab(page, 'Kata').click()
+  await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
+  await expect(page.getByText(/^0 dari \d+ kata dipelajari/)).toBeVisible()
+  await button(page, /^Pelajari kata/).click()
+  // Kartu kata baru bisa dibalik untuk melihat artinya sebelum menjawab.
+  await expect(page.getByText('Kata baru').first()).toBeVisible()
+  await button(page, 'Balik kartu').click()
+  await expect(button(page, 'Lihat depan')).toBeVisible()
+  await playUntil(page, /Kata baru terkumpul|Nilai sempurna/)
+  for (let step = 0; step < 3 && !page.url().endsWith('/kata'); step += 1)
+    await button(page, 'Lanjut').click()
+  await expect(page.getByText(/^3 dari \d+ kata dipelajari/)).toBeVisible()
+  // Progres tab Kata disimpan terpisah dan tidak menambah butir pelajaran.
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
+  expect(Object.keys(saved.words)).toHaveLength(3)
+  expect(Object.keys(saved.items)).toHaveLength(lessonItems)
 })
 
 test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 6').click()
+  await button(page, 'Panduan unit 3').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
-  await expect(page).toHaveURL(/\/ulangan-unit\/u6\?lompat=1/)
-  await playUntil(page, /Unit 6 selesai|Belum lulus/)
+  await expect(page).toHaveURL(/\/ulangan-unit\/u3\?lompat=1/)
+  await playUntil(page, /Unit 3 selesai|Belum lulus/)
+})
+
+test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk tahap tujuan', async ({
+  page,
+}) => {
+  // Soal ujian Tahap 2 dan 3 diganti soal satu pilihan supaya tes lompat pasti lulus.
+  for (const stage of [2, 3]) {
+    const exam = JSON.parse(readFileSync(`content/exams/tahap-${stage}-ujian.json`, 'utf8')) as {
+      questions: { id: string; items: string[] }[]
+    }
+    exam.questions = exam.questions.map((question) => ({
+      id: question.id,
+      items: question.items,
+      type: 'L09',
+      prompt: { before: 'これは', after: 'です' },
+      choices: ['ほん'],
+      answer: 'ほん',
+    }))
+    await page.route(`**/content/exams/tahap-${stage}-ujian.json*`, (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: `export default ${JSON.stringify(exam)}`,
+      }),
+    )
+  }
+  // Pelajar aktif sedang di Unit 3 (Tahap 2), jadi lompat ke Tahap 4 menguji Tahap 2 dan 3.
+  await applyPreset(page, /^Pelajar aktif/)
+  await expect(button(page, 'Lompat ke Tahap 2')).toHaveCount(0)
+  await button(page, 'Lompat ke Tahap 4').click()
+  await expect(page.getByText('Kerjakan tes berisi materi Tahap 2 sampai 3.')).toBeVisible()
+  await button(page, 'Mulai tes').click()
+  await expect(page).toHaveURL(/\/lompat-tahap\/4/)
+  await playUntil(page, /Selamat datang di Tahap 4/)
+  const units = await page.evaluate(
+    () =>
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          progress: { units: Record<string, { status: string }> }
+        }
+      ).progress.units,
+  )
+  for (const id of ['u3', 'u4', 'u5', 'u6', 'tahap-2-ujian', 'tahap-3-ujian'])
+    expect(units[id]?.status).toBe('completed')
+  expect(units.u7?.status).toBeUndefined()
+})
+
+test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async ({ page }) => {
+  // Pelajar aktif sudah menyelesaikan Unit 1 dan 2, jadi dua obrolan terbuka.
+  await applyPreset(page, /^Pelajar aktif/)
+  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toBeVisible()
+  await button(page, 'Mulai ngobrol').click()
+  await expect(page).toHaveURL(/\/ngobrol/)
+  const replies = page.getByRole('group', { name: 'Pilih balasanmu' })
+  const typing = page.getByLabel('Ketik balasanmu')
+  for (let turn = 0; turn < 5; turn += 1) {
+    const done = page.getByText('Obrolan selesai!')
+    await expect(replies.or(typing).or(done)).toBeVisible()
+    if (await done.isVisible()) break
+    if (await typing.isVisible()) {
+      // Balasan ketik tidak dinilai salah: yang meleset jauh tetap diberi contoh cara bilangnya.
+      await typing.fill('hai')
+      await button(page, 'Kirim').click()
+      await expect(page.getByText(/^(Pas!|Hampir benar!|Begini cara bilangnya)$/)).toBeVisible()
+    } else {
+      await replies.getByRole('button').first().click()
+      await button(page, 'Periksa').click()
+    }
+    await button(page, 'Lanjut').click()
+  }
+  await expect(page.getByText('Obrolan selesai!')).toBeVisible()
+  await button(page, 'Lanjut').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  const chats = await page.evaluate(
+    () =>
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          progress: { lessons: Record<string, { timesCompleted: number }> }
+        }
+      ).progress.lessons.ngobrol?.timesCompleted,
+  )
+  expect(chats).toBe(1)
+  // Obrolan kedua (Unit 2) langsung ditawarkan, dan bisa ditutup sampai aplikasi dibuka ulang.
+  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toBeVisible()
+  await button(page, 'Nanti saja').click()
+  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toHaveCount(0)
 })
 
 test('ujian tahap 1 bisa dimainkan setelah semua unit lulus', async ({ page }) => {
@@ -309,6 +451,20 @@ test('tentang, sumber, dan privasi punya halaman sendiri', async ({ page }) => {
     await expectNoHorizontalScroll(page)
     await page.getByRole('button', { name: 'Kembali' }).click()
   }
+})
+
+test('soal muat satu layar di HP kecil tanpa perlu digulir', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await applyPreset(page, /^Pelajar aktif/)
+  const fits = async () => {
+    await page.locator('h1').first().waitFor()
+    await settled(page)
+    return page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)
+  }
+  await page.goto('/pelajari-kata')
+  expect(await fits()).toBe(true)
+  await page.goto('/pelajaran/u3-l1')
+  expect(await fits()).toBe(true)
 })
 
 test('tidak ada gulir ke samping di layar 360 px', async ({ page }) => {

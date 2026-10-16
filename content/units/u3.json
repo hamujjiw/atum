@@ -5,129 +5,158 @@
       "id": "u3-l1",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "N1とN2",
+              "body": "と menyambung dua kata benda, artinya \"dan\": 一と二 satu dan dua.",
+              "examples": [
+                {
+                  "jp": "一と二です。",
+                  "meaning": "Satu dan dua.",
+                  "audioText": "いちとにです"
+                },
+                {
+                  "jp": "四と五です。",
+                  "meaning": "Empat dan lima.",
+                  "audioText": "よんとごです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "buku"
+                "id": "satu"
               },
-              "choices": ["ほん", "おちゃ", "すし", "あつい"],
-              "answer": "ほん",
-              "items": ["vocab:hon"]
+              "choices": ["一", "ともだち", "かばん", "エレベーター"],
+              "answer": "一",
+              "items": ["vocab:ichi"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "buku tulis"
+                "id": "dua"
               },
-              "choices": ["ノート", "ほん", "ごはん", "にく"],
-              "answer": "ノート",
-              "items": ["vocab:nooto"]
+              "choices": ["二", "一", "エンジニア", "かいしゃ"],
+              "answer": "二",
+              "items": ["vocab:ni"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "pena"
+                "id": "tiga"
               },
-              "choices": ["ペン", "ほん", "ノート", "たまご"],
-              "answer": "ペン",
-              "items": ["vocab:pen"]
+              "choices": ["三", "一", "二", "しょくどう"],
+              "answer": "三",
+              "items": ["vocab:san-3"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "ほん",
-              "choices": ["ほん", "ペン", "ノート"],
-              "answer": "ほん",
-              "items": ["vocab:hon"]
+              "type": "L03",
+              "prompt": {
+                "jp": "一と二です。",
+                "audioText": "いちとにです"
+              },
+              "choices": ["Satu dan dua.", "Itu dua.", "Apakah ini satu?"],
+              "answer": "Satu dan dua.",
+              "items": ["pattern:to", "vocab:ichi", "vocab:ni"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "ノート",
-              "choices": ["ノート", "ほん", "ペン"],
-              "answer": "ノート",
-              "items": ["vocab:nooto"]
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah ini satu?"
+              },
+              "tokens": ["これ", "は", "一", "です", "か"],
+              "distractors": ["三", "と"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:ichi"]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "buku"
+                "id": "Bukan, tiga.",
+                "before": "いいえ、",
+                "after": "です。"
               },
-              "choices": ["ほん", "ノート", "ペン"],
-              "answer": "ほん",
-              "items": ["vocab:hon"]
+              "choices": ["三", "一", "二"],
+              "answer": "三",
+              "items": ["vocab:iie", "vocab:san-3"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "buku tulis"
+                "id": "Itu dua."
               },
-              "choices": ["ノート", "ほん", "ペン"],
-              "answer": "ノート",
-              "items": ["vocab:nooto"]
+              "choices": [
+                "それは二です。",
+                "それはにほんごのほんですか。",
+                "それはえいごのじしょです。"
+              ],
+              "answer": "それは二です。",
+              "items": ["pattern:wa-desu", "vocab:sore", "vocab:ni"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "pena"
+                "jp": "これは三です。",
+                "audioText": "これはさんです"
               },
-              "choices": ["ペン", "ノート", "ほん"],
-              "answer": "ペン",
-              "items": ["vocab:pen"]
+              "tokens": ["Ini", "tiga"],
+              "distractors": ["satu", "dua", "dokter"],
+              "items": ["pattern:wa-desu", "vocab:kore", "vocab:san-3"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["ノート", "buku tulis"],
-                ["ペン", "pena"],
-                ["みず", "air"],
-                ["おいしい", "enak"]
-              ],
-              "items": ["vocab:nooto", "vocab:pen", "vocab:mizu", "vocab:oishii"]
+              "type": "L02",
+              "audioText": "いちとにです",
+              "choices": ["一と二です。", "これは一ですか。", "それは二です。"],
+              "answer": "一と二です。",
+              "items": ["pattern:to", "vocab:ichi", "vocab:ni"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "air"
+                "id": "Bukan, tiga."
               },
-              "choices": ["みず", "ノート", "ペン"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
+              "tokens": ["いいえ", "三", "です"],
+              "distractors": ["二", "も"],
+              "items": ["vocab:iie", "vocab:san-3"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "おいしい",
-                "audioText": "おいしい"
+                "id": "Apakah ini satu?",
+                "before": "これは",
+                "after": "ですか。"
               },
-              "choices": ["enak", "buku", "pena"],
-              "answer": "enak",
-              "items": ["vocab:oishii"],
+              "choices": ["一", "三", "二"],
+              "answer": "一",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:ichi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "ほん",
-                "audioText": "ほん"
+                "jp": "それは二です。",
+                "audioText": "それはにです"
               },
-              "choices": ["buku", "buku tulis", "pena", "sushi"],
-              "answer": "buku",
-              "items": ["vocab:hon"],
+              "choices": ["Itu dua.", "Apakah itu buku bahasa Jepang?", "Apakah itu payung?"],
+              "answer": "Itu dua.",
+              "items": ["pattern:wa-desu", "vocab:sore", "vocab:ni"],
               "bare": true
             }
           ]
@@ -139,123 +168,136 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "pensil"
+                "id": "empat"
               },
-              "choices": ["えんぴつ", "ペン", "ほん", "ノート"],
-              "answer": "えんぴつ",
-              "items": ["vocab:enpitsu"]
+              "choices": ["四", "一", "二", "三"],
+              "answer": "四",
+              "items": ["vocab:yon"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "tas"
+                "id": "lima"
               },
-              "choices": ["かばん", "ペン", "ノート", "えんぴつ"],
-              "answer": "かばん",
-              "items": ["vocab:kaban"]
+              "choices": ["五", "四", "一", "三"],
+              "answer": "五",
+              "items": ["vocab:go"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "payung"
+                "id": "enam"
               },
-              "choices": ["かさ", "ノート", "えんぴつ", "ペン"],
-              "answer": "かさ",
-              "items": ["vocab:kasa"]
+              "choices": ["六", "一", "二", "五"],
+              "answer": "六",
+              "items": ["vocab:roku"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "えんぴつ",
-              "choices": ["えんぴつ", "かさ", "かばん"],
-              "answer": "えんぴつ",
-              "items": ["vocab:enpitsu"]
+              "type": "L06",
+              "prompt": {
+                "id": "Yang di sana itu lima."
+              },
+              "tokens": ["あれ", "は", "五", "です"],
+              "distractors": ["六", "じゃありません"],
+              "items": ["pattern:wa-desu", "vocab:are", "vocab:go"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "かばん",
-              "choices": ["かばん", "かさ", "ほん"],
-              "answer": "かばん",
-              "items": ["vocab:kaban"]
+              "type": "L09",
+              "prompt": {
+                "id": "Ini bukan empat.",
+                "before": "これは",
+                "after": "じゃありません。"
+              },
+              "choices": ["四", "二", "五"],
+              "answer": "四",
+              "items": ["pattern:ja-arimasen", "vocab:kore", "vocab:yon"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "pensil"
+                "id": "Ini tiga."
               },
-              "choices": ["えんぴつ", "ペン", "かさ"],
-              "answer": "えんぴつ",
-              "items": ["vocab:enpitsu"]
+              "choices": ["これは三です。", "これは一ですか。", "これはほんですか。"],
+              "answer": "これは三です。",
+              "items": ["pattern:wa-desu", "vocab:kore", "vocab:san-3"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "tas"
+                "jp": "はい、六です。",
+                "audioText": "はい ろくです"
               },
-              "choices": ["かばん", "ノート", "ほん"],
-              "answer": "かばん",
-              "items": ["vocab:kaban"]
+              "tokens": ["Ya", "enam"],
+              "distractors": ["satu", "tiga", "dua"],
+              "items": ["vocab:hai", "vocab:roku"]
             },
             {
               "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "payung"
-              },
-              "choices": ["かさ", "えんぴつ", "ほん"],
-              "answer": "かさ",
-              "items": ["vocab:kasa"]
+              "type": "L02",
+              "audioText": "それはろくですか",
+              "choices": ["それは六ですか。", "それはにほんごのほんですか。", "それはほんですか。"],
+              "answer": "それは六ですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:roku"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["かばん", "tas"],
-                ["かさ", "payung"],
-                ["ほん", "buku"],
-                ["ペン", "pena"]
-              ],
-              "items": ["vocab:kaban", "vocab:kasa", "vocab:hon", "vocab:pen"]
+              "type": "L09",
+              "prompt": {
+                "id": "Empat dan lima.",
+                "before": "四と",
+                "after": "です。"
+              },
+              "choices": ["五", "二", "一"],
+              "answer": "五",
+              "items": ["pattern:to", "vocab:yon", "vocab:go"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "buku"
+                "id": "Ya, enam."
               },
-              "choices": ["ほん", "えんぴつ", "かさ"],
-              "answer": "ほん",
-              "items": ["vocab:hon"]
+              "tokens": ["はい", "六", "です"],
+              "distractors": ["二", "は"],
+              "items": ["vocab:hai", "vocab:roku"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "ペン",
-                "audioText": "ペン"
+                "jp": "あれは五です。",
+                "audioText": "あれはごです"
               },
-              "choices": ["pena", "tas", "payung"],
-              "answer": "pena",
-              "items": ["vocab:pen"],
+              "choices": [
+                "Yang di sana itu lima.",
+                "Yang di sana itu adalah payung.",
+                "Yang di sana itu apa?"
+              ],
+              "answer": "Yang di sana itu lima.",
+              "items": ["pattern:wa-desu", "vocab:are", "vocab:go"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "えんぴつ",
-                "audioText": "えんぴつ"
+                "id": "Ini bukan empat."
               },
-              "choices": ["pensil", "tas", "payung", "buku"],
-              "answer": "pensil",
-              "items": ["vocab:enpitsu"],
+              "choices": [
+                "これは四じゃありません。",
+                "これはほんじゃありません。",
+                "これは一ですか。"
+              ],
+              "answer": "これは四じゃありません。",
+              "items": ["pattern:ja-arimasen", "vocab:kore", "vocab:yon"],
               "bare": true
             }
           ]
@@ -267,123 +309,138 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "jam"
+                "id": "tujuh"
               },
-              "choices": ["とけい", "ノート", "かばん", "ほん"],
-              "answer": "とけい",
-              "items": ["vocab:tokei"]
+              "choices": ["七", "三", "一", "二"],
+              "answer": "七",
+              "items": ["vocab:nana"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "telepon"
+                "id": "delapan"
               },
-              "choices": ["でんわ", "とけい", "かさ", "ノート"],
-              "answer": "でんわ",
-              "items": ["vocab:denwa"]
+              "choices": ["八", "三", "四", "二"],
+              "answer": "八",
+              "items": ["vocab:hachi"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kunci"
+                "id": "sembilan"
               },
-              "choices": ["かぎ", "ノート", "えんぴつ", "かさ"],
-              "answer": "かぎ",
-              "items": ["vocab:kagi"]
+              "choices": ["九", "四", "六", "七"],
+              "answer": "九",
+              "items": ["vocab:kyuu"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "とけい",
-              "choices": ["とけい", "でんわ", "かばん"],
-              "answer": "とけい",
-              "items": ["vocab:tokei"]
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
+              "prompt": {
+                "id": "Yang di sana itu lima.",
+                "jp": "あれは五です。"
+              },
+              "choices": [
+                "あれは五じゃありません。",
+                "あれは五です。",
+                "あれは五じゃありませんか。"
+              ],
+              "answer": "あれは五じゃありません。",
+              "items": ["pattern:wa-desu", "pattern:ja-arimasen", "vocab:are", "vocab:go"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "でんわ",
-              "choices": ["でんわ", "えんぴつ", "とけい"],
-              "answer": "でんわ",
-              "items": ["vocab:denwa"]
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah yang di sana itu sembilan?"
+              },
+              "tokens": ["あれ", "は", "九", "です", "か"],
+              "distractors": ["三", "も"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:are", "vocab:kyuu"]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "jam"
+                "id": "Enam dan sembilan.",
+                "before": "六と",
+                "after": "です。"
               },
-              "choices": ["とけい", "かさ", "ペン"],
-              "answer": "とけい",
-              "items": ["vocab:tokei"]
+              "choices": ["九", "四", "一"],
+              "answer": "九",
+              "items": ["pattern:to", "vocab:roku", "vocab:kyuu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "telepon"
+                "id": "Itu bukan delapan."
               },
-              "choices": ["でんわ", "ほん", "ノート"],
-              "answer": "でんわ",
-              "items": ["vocab:denwa"]
+              "choices": [
+                "それは八じゃありません。",
+                "それはペンじゃありません。",
+                "それは六ですか。"
+              ],
+              "answer": "それは八じゃありません。",
+              "items": ["pattern:ja-arimasen", "vocab:sore", "vocab:hachi"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "kunci"
+                "jp": "それは二です。",
+                "audioText": "それはにです"
               },
-              "choices": ["かぎ", "ペン", "でんわ"],
-              "answer": "かぎ",
-              "items": ["vocab:kagi"]
+              "tokens": ["Itu", "dua"],
+              "distractors": ["lima", "delapan", "tiga"],
+              "items": ["pattern:wa-desu", "vocab:sore", "vocab:ni"]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["かぎ", "kunci"],
-                ["かばん", "tas"],
-                ["ノート", "buku tulis"],
-                ["かさ", "payung"]
-              ],
-              "items": ["vocab:kagi", "vocab:kaban", "vocab:nooto", "vocab:kasa"]
+              "type": "L02",
+              "audioText": "いいえ ななです",
+              "choices": ["いいえ、七です。", "七と八です。", "いいえ、三です。"],
+              "answer": "いいえ、七です。",
+              "items": ["vocab:iie", "vocab:nana"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "tas"
+                "id": "Tujuh dan delapan."
               },
-              "choices": ["かばん", "でんわ", "ペン"],
-              "answer": "かばん",
-              "items": ["vocab:kaban"]
+              "tokens": ["七", "と", "八", "です"],
+              "distractors": ["二", "は"],
+              "items": ["pattern:to", "vocab:nana", "vocab:hachi"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "ノート",
-                "audioText": "ノート"
+                "id": "Tujuh dan delapan.",
+                "before": "",
+                "after": "と八です。"
               },
-              "choices": ["buku tulis", "buku", "pena"],
-              "answer": "buku tulis",
-              "items": ["vocab:nooto"],
+              "choices": ["七", "五", "三"],
+              "answer": "七",
+              "items": ["pattern:to", "vocab:nana", "vocab:hachi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "とけい",
-                "audioText": "とけい"
+                "jp": "いいえ、七です。",
+                "audioText": "いいえ ななです"
               },
-              "choices": ["jam", "pensil", "buku tulis", "telepon"],
-              "answer": "jam",
-              "items": ["vocab:tokei"],
+              "choices": ["Bukan, tujuh.", "Bukan, tiga.", "Tujuh dan delapan."],
+              "answer": "Bukan, tujuh.",
+              "items": ["vocab:iie", "vocab:nana"],
               "bare": true
             }
           ]
@@ -397,18 +454,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "これ・それ・あれ",
-              "body": "これ untuk benda di dekatmu, それ untuk benda di dekat lawan bicara, あれ untuk benda yang jauh dari kalian berdua.",
+              "title": "今〜時です",
+              "body": "Jam disebut dengan angka + 時 (じ). Jam 4, 7, dan 9 dibaca よじ, しちじ, dan くじ. 半 artinya lewat tiga puluh menit.",
               "examples": [
                 {
-                  "jp": "これはほんです。",
-                  "meaning": "Ini buku.",
-                  "audioText": "これはほんです"
+                  "jp": "今何時ですか。",
+                  "meaning": "Jam berapa sekarang?",
+                  "audioText": "いまなんじですか"
                 },
                 {
-                  "jp": "それはペンです。",
-                  "meaning": "Itu pena.",
-                  "audioText": "それはペンです"
+                  "jp": "三時です。",
+                  "meaning": "Jam tiga.",
+                  "audioText": "さんじです"
                 }
               ]
             }
@@ -416,412 +473,420 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "これ",
-                "audioText": "これ"
+                "id": "sepuluh"
               },
-              "choices": ["ini", "buku tulis", "kunci"],
-              "answer": "ini",
-              "items": ["vocab:kore"]
+              "choices": ["十", "三", "一", "四"],
+              "answer": "十",
+              "items": ["vocab:juu"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "それ",
-                "audioText": "それ"
+                "jp": "今",
+                "audioText": "いま"
               },
-              "choices": ["itu", "pena", "tas"],
-              "answer": "itu",
-              "items": ["vocab:sore"]
+              "choices": ["sekarang", "delapan", "empat"],
+              "answer": "sekarang",
+              "items": ["vocab:ima"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "これはほんです。",
-                "audioText": "これはほんです"
+                "jp": "何時",
+                "audioText": "なんじ"
               },
-              "choices": ["Ini buku.", "Itu pena.", "Apakah ini payung?"],
-              "answer": "Ini buku.",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
+              "choices": ["jam berapa", "siapa", "di mana"],
+              "answer": "jam berapa",
+              "items": ["vocab:nanji"]
             },
             {
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "それはペンです。",
-                "audioText": "それはペンです"
+                "jp": "今何時ですか。",
+                "audioText": "いまなんじですか"
               },
-              "choices": ["Itu pena.", "Ini pensil.", "Apakah ini payung?"],
-              "answer": "Itu pena.",
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:pen"]
+              "choices": [
+                "Jam berapa sekarang?",
+                "Apakah sekarang jam empat?",
+                "Sekarang jam sepuluh."
+              ],
+              "answer": "Jam berapa sekarang?",
+              "items": ["pattern:ima-nanji", "vocab:ima", "vocab:nanji"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "これはほんです。",
-                "audioText": "これはほんです"
+                "id": "Bukan, jam lima."
               },
-              "tokens": ["Ini", "buku"],
-              "distractors": ["apakah", "payung", "itu"],
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
+              "tokens": ["いいえ", "五時", "です"],
+              "distractors": ["六", "か"],
+              "items": ["pattern:ima-nanji", "vocab:iie"]
             },
             {
               "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini buku."
-              },
-              "tokens": ["これ", "は", "ほん", "です"],
-              "distractors": ["ペン", "か"],
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Itu pena."
-              },
-              "tokens": ["それ", "は", "ペン", "です"],
-              "distractors": ["ノート", "か"],
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:pen"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "それはペンです",
-              "choices": ["それはペンです。", "これはえんぴつです。", "これはかさですか。"],
-              "answer": "それはペンです。",
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:pen"]
-            },
-            {
-              "id": "q9",
               "type": "L09",
               "prompt": {
-                "before": "これは",
+                "id": "Sembilan dan sepuluh.",
+                "before": "九と",
                 "after": "です。"
               },
-              "choices": ["ほん", "を", "と"],
-              "answer": "ほん",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini buku."
-              },
-              "choices": ["これはほんです。", "これはえんぴつです。", "それはかぎです。"],
-              "answer": "これはほんです。",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "それはペンです。",
-                "audioText": "それはペンです"
-              },
-              "tokens": ["Itu", "pena"],
-              "distractors": ["ini", "buku", "kunci"],
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:pen"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "かばん",
-                "audioText": "かばん"
-              },
-              "choices": ["tas", "pensil", "jam", "itu"],
-              "answer": "tas",
-              "items": ["vocab:kaban"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "あれ",
-                "audioText": "あれ"
-              },
-              "choices": ["itu (yang jauh)", "kunci", "jam"],
-              "answer": "itu (yang jauh)",
-              "items": ["vocab:are"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "あれはとけいです。",
-                "audioText": "あれはとけいです"
-              },
-              "choices": ["Yang di sana itu jam.", "Itu kunci.", "Apakah ini payung?"],
-              "answer": "Yang di sana itu jam.",
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはえんぴつです。",
-                "audioText": "これはえんぴつです"
-              },
-              "choices": ["Ini pensil.", "Ini buku.", "Itu pena."],
-              "answer": "Ini pensil.",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:enpitsu"]
-            },
-            {
-              "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "それはかぎです。",
-                "audioText": "それはかぎです"
-              },
-              "choices": ["Itu kunci.", "Apakah itu telepon?", "Ini buku."],
-              "answer": "Itu kunci.",
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:kagi"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "あれはとけいです。",
-                "audioText": "あれはとけいです"
-              },
-              "tokens": ["Yang", "di", "sana", "itu", "jam"],
-              "distractors": ["ini", "buku", "apakah"],
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Yang di sana itu jam."
-              },
-              "tokens": ["あれ", "は", "とけい", "です"],
-              "distractors": ["ペン", "を"],
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
+              "choices": ["十", "七", "二"],
+              "answer": "十",
+              "items": ["pattern:to", "vocab:kyuu", "vocab:juu"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ini pensil."
+                "id": "Jam tiga."
               },
-              "tokens": ["これ", "は", "えんぴつ", "です"],
-              "distractors": ["かばん", "と"],
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:enpitsu"]
+              "choices": ["三時です。", "今三時五分です。", "六と九です。"],
+              "answer": "三時です。",
+              "items": ["pattern:ima-nanji"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "それはかぎです",
-              "choices": ["それはかぎです。", "これはかさですか。", "それはペンです。"],
-              "answer": "それはかぎです。",
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:kagi"]
+              "type": "L06",
+              "prompt": {
+                "jp": "今十時です。",
+                "audioText": "いまじゅうじです"
+              },
+              "tokens": ["Sekarang", "jam", "sepuluh"],
+              "distractors": ["dua", "lima", "delapan"],
+              "items": ["pattern:ima-nanji", "vocab:ima"]
             },
             {
               "id": "q9",
+              "type": "L02",
+              "audioText": "いまよじですか",
+              "choices": ["今四時ですか。", "今何時ですか。", "あれは九ですか。"],
+              "answer": "今四時ですか。",
+              "items": ["pattern:ima-nanji", "pattern:desu-ka", "vocab:ima"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Sekarang jam sepuluh."
+              },
+              "tokens": ["今", "十時", "です"],
+              "distractors": ["七", "か"],
+              "items": ["pattern:ima-nanji", "vocab:ima"]
+            },
+            {
+              "id": "q11",
               "type": "L09",
               "prompt": {
+                "id": "Bukan, jam lima.",
                 "before": "",
-                "after": "はとけいです。"
+                "after": "、五時です。"
               },
-              "choices": ["あれ", "を", "と"],
-              "answer": "あれ",
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "Yang di sana itu jam."
-              },
-              "choices": ["あれはとけいです。", "それはでんわですか。", "これはえんぴつです。"],
-              "answer": "あれはとけいです。",
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "これはえんぴつです。",
-                "audioText": "これはえんぴつです"
-              },
-              "tokens": ["Ini", "pensil"],
-              "distractors": ["buku", "apakah", "itu"],
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:enpitsu"],
+              "choices": ["いいえ", "はじめまして", "いらっしゃいませ"],
+              "answer": "いいえ",
+              "items": ["pattern:ima-nanji", "vocab:iie"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "ini"
+                "jp": "今四時ですか。",
+                "audioText": "いまよじですか"
               },
-              "choices": ["これ", "あれ", "かぎ", "でんわ"],
-              "answer": "これ",
-              "items": ["vocab:kore"],
+              "choices": [
+                "Apakah sekarang jam empat?",
+                "Jam berapa sekarang?",
+                "Sekarang jam sepuluh."
+              ],
+              "answer": "Apakah sekarang jam empat?",
+              "items": ["pattern:ima-nanji", "pattern:desu-ka", "vocab:ima"],
               "bare": true
             }
           ]
         },
         {
-          "cards": [
-            {
-              "kind": "pattern",
-              "title": "〜はなんですか",
-              "body": "なん artinya apa. これはなんですか artinya \"Ini apa?\".",
-              "examples": [
-                {
-                  "jp": "これはなんですか。",
-                  "meaning": "Ini apa?",
-                  "audioText": "これはなんですか"
-                },
-                {
-                  "jp": "それはなんですか。",
-                  "meaning": "Itu apa?",
-                  "audioText": "それはなんですか"
-                }
-              ]
-            }
-          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "なん",
-                "audioText": "なん"
+                "id": "setengah"
               },
-              "choices": ["apa", "itu (yang jauh)", "kunci"],
-              "answer": "apa",
-              "items": ["vocab:nan"]
+              "choices": ["半", "七", "十", "九"],
+              "answer": "半",
+              "items": ["vocab:han"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "これはなんですか。",
-                "audioText": "これはなんですか"
+                "jp": "午前",
+                "audioText": "ごぜん"
               },
-              "choices": ["Ini apa?", "Itu kunci.", "Yang di sana itu apa?"],
-              "answer": "Ini apa?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "choices": ["pagi (a.m.)", "jam berapa", "tiga"],
+              "answer": "pagi (a.m.)",
+              "items": ["vocab:gozen"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "それはなんですか。",
-                "audioText": "それはなんですか"
+                "jp": "午後",
+                "audioText": "ごご"
               },
-              "choices": ["Itu apa?", "Itu pena.", "Yang di sana itu apa?"],
-              "answer": "Itu apa?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"]
+              "choices": ["siang, sore (p.m.)", "pagi (a.m.)", "sembilan"],
+              "answer": "siang, sore (p.m.)",
+              "items": ["vocab:gogo"]
             },
             {
               "id": "q4",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "あれはなんですか。",
-                "audioText": "あれはなんですか"
+                "id": "Jam dua siang."
               },
-              "choices": ["Yang di sana itu apa?", "Ini apa?", "Ini pensil."],
-              "answer": "Yang di sana itu apa?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:are", "vocab:nan"]
+              "tokens": ["午後", "二時", "です"],
+              "distractors": ["午前", "じゃありません"],
+              "items": ["pattern:ima-nanji", "vocab:gogo"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "これはなんですか。",
-                "audioText": "これはなんですか"
+                "id": "Sekarang jam enam lewat tiga puluh sore.",
+                "before": "今午後六時",
+                "after": "です。"
               },
-              "tokens": ["Ini", "apa"],
-              "distractors": ["buku", "itu", "kunci"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "choices": ["半", "ペン", "かいしゃいん"],
+              "answer": "半",
+              "items": ["pattern:ima-nanji", "vocab:ima", "vocab:gogo", "vocab:han"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ini apa?"
+                "id": "Apakah jam sebelas pagi?"
               },
-              "tokens": ["これ", "は", "なん", "です", "か"],
-              "distractors": ["それ", "と"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "choices": ["午前十一時ですか。", "あれは九ですか。", "これは一ですか。"],
+              "answer": "午前十一時ですか。",
+              "items": ["pattern:ima-nanji", "pattern:desu-ka", "vocab:gozen"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Itu apa?"
+                "jp": "午前九時です。",
+                "audioText": "ごぜんくじです"
               },
-              "tokens": ["それ", "は", "なん", "です", "か"],
-              "distractors": ["とけい", "と"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"]
+              "tokens": ["Jam", "sembilan", "pagi"],
+              "distractors": ["tujuh", "lima", "sepuluh"],
+              "items": ["pattern:ima-nanji", "vocab:gozen"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "あれはなんですか",
-              "choices": ["あれはなんですか。", "これはほんです。", "あれはとけいです。"],
-              "answer": "あれはなんですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:are", "vocab:nan"]
+              "audioText": "しちじはんです",
+              "choices": ["七時半です。", "今午後六時半です。", "今三時五分です。"],
+              "answer": "七時半です。",
+              "items": ["pattern:ima-nanji", "vocab:han"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "before": "これは",
-                "after": "ですか。"
+                "id": "Bukan, siang hari.",
+                "before": "",
+                "after": "、午後です。"
               },
-              "choices": ["なん", "を", "と"],
-              "answer": "なん",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "choices": ["いいえ", "すみません", "はじめまして"],
+              "answer": "いいえ",
+              "items": ["vocab:iie", "vocab:gogo"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Ini apa?"
+                "id": "Jam berapa sekarang?"
               },
-              "choices": ["これはなんですか。", "それはなんですか。", "それはでんわですか。"],
-              "answer": "これはなんですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "tokens": ["今", "何時", "です", "か"],
+              "distractors": ["十", "の"],
+              "items": ["pattern:ima-nanji", "vocab:ima", "vocab:nanji"]
             },
             {
               "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "七時半です。",
+                "audioText": "しちじはんです"
+              },
+              "choices": [
+                "Jam tujuh lewat tiga puluh.",
+                "Sekarang jam enam lewat tiga puluh sore.",
+                "Apakah sekarang jam empat?"
+              ],
+              "answer": "Jam tujuh lewat tiga puluh.",
+              "items": ["pattern:ima-nanji", "vocab:han"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Jam sembilan pagi."
+              },
+              "choices": ["午前九時です。", "午前十一時ですか。", "七時半です。"],
+              "answer": "午前九時です。",
+              "items": ["pattern:ima-nanji", "vocab:gozen"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "きょう",
+                "audioText": "きょう"
+              },
+              "choices": ["hari ini", "satu", "sembilan"],
+              "answer": "hari ini",
+              "items": ["vocab:kyou"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "あした",
+                "audioText": "あした"
+              },
+              "choices": ["besok", "pagi (a.m.)", "sekarang"],
+              "answer": "besok",
+              "items": ["vocab:ashita"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "libur"
+              },
+              "choices": ["やすみ", "二", "八", "十"],
+              "answer": "やすみ",
+              "items": ["vocab:yasumi"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
+              "prompt": {
+                "id": "Hari ini libur.",
+                "jp": "きょうはやすみです。"
+              },
+              "choices": [
+                "きょうはやすみじゃありません。",
+                "きょうはやすみです。",
+                "きょうはやすみじゃありませんか。"
+              ],
+              "answer": "きょうはやすみじゃありません。",
+              "items": ["pattern:wa-desu", "pattern:ja-arimasen", "vocab:kyou", "vocab:yasumi"]
+            },
+            {
+              "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "それはなんですか。",
-                "audioText": "それはなんですか"
+                "id": "Tidak, besok tidak libur."
               },
-              "tokens": ["Itu", "apa"],
-              "distractors": ["apakah", "telepon", "yang"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"],
+              "tokens": ["いいえ", "あした", "は", "やすみ", "じゃありません"],
+              "distractors": ["半", "を"],
+              "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:ashita", "vocab:yasumi"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Hari ini libur.",
+                "before": "きょうは",
+                "after": "です。"
+              },
+              "choices": ["やすみ", "半", "ともだち"],
+              "answer": "やすみ",
+              "items": ["pattern:wa-desu", "vocab:kyou", "vocab:yasumi"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah besok libur?"
+              },
+              "choices": ["あしたはやすみですか。", "きょうはやすみです。", "それは六ですか。"],
+              "answer": "あしたはやすみですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "きょうの午後はやすみです。",
+                "audioText": "きょうのごごはやすみです"
+              },
+              "tokens": ["Siang", "ini", "libur"],
+              "distractors": ["satu", "besok", "delapan"],
+              "items": ["pattern:no", "pattern:wa-desu", "vocab:kyou", "vocab:gogo", "vocab:yasumi"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "じゅうじじゅっぷんです",
+              "choices": ["十時十分です。", "今十時です。", "四と五です。"],
+              "answer": "十時十分です。",
+              "items": ["pattern:ima-nanji"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Sekarang jam tiga lewat lima."
+              },
+              "tokens": ["今", "三時", "五分", "です"],
+              "distractors": ["二", "は"],
+              "items": ["pattern:ima-nanji", "vocab:ima"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Tidak, besok tidak libur.",
+                "before": "いいえ、あしたは",
+                "after": "じゃありません。"
+              },
+              "choices": ["やすみ", "半", "がくせい"],
+              "answer": "やすみ",
+              "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:ashita", "vocab:yasumi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "ペン",
-                "audioText": "ペン"
+                "jp": "今三時五分です。",
+                "audioText": "いまさんじごふんです"
               },
-              "choices": ["pena", "apa", "buku tulis", "pensil"],
-              "answer": "pena",
-              "items": ["vocab:pen"],
+              "choices": [
+                "Sekarang jam tiga lewat lima.",
+                "Jam berapa sekarang?",
+                "Sekarang jam enam lewat tiga puluh sore."
+              ],
+              "answer": "Sekarang jam tiga lewat lima.",
+              "items": ["pattern:ima-nanji", "vocab:ima"],
               "bare": true
             }
           ]
@@ -835,18 +900,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "この・その・あの",
-              "body": "Selalu diikuti benda. このペン artinya pena ini, そのかばん artinya tas itu.",
+              "title": "Vます",
+              "body": "Kata kerja bentuk sopan berakhiran ます. Waktu kegiatan ditandai に: 七時におきます artinya bangun jam tujuh.",
               "examples": [
                 {
-                  "jp": "このペンはちいさいです。",
-                  "meaning": "Pena ini kecil.",
-                  "audioText": "このペンはちいさいです"
+                  "jp": "毎朝六時におきます。",
+                  "meaning": "Setiap pagi saya bangun jam enam.",
+                  "audioText": "まいあさろくじにおきます"
                 },
                 {
-                  "jp": "そのかばんはおおきいです。",
-                  "meaning": "Tas itu besar.",
-                  "audioText": "そのかばんはおおきいです"
+                  "jp": "七時におきます。",
+                  "meaning": "Saya bangun jam tujuh.",
+                  "audioText": "しちじにおきます"
                 }
               ]
             }
@@ -857,135 +922,137 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kursi"
+                "id": "bangun"
               },
-              "choices": ["いす", "かばん", "ペン", "かさ"],
-              "answer": "いす",
-              "items": ["vocab:isu"]
+              "choices": ["おきます", "五", "半", "八"],
+              "answer": "おきます",
+              "items": ["vocab:okimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "つくえ",
-                "audioText": "つくえ"
+                "id": "tidur"
               },
-              "choices": ["meja", "itu (yang jauh)", "apa"],
-              "answer": "meja",
-              "items": ["vocab:tsukue"]
+              "choices": ["ねます", "五", "九", "やすみ"],
+              "answer": "ねます",
+              "items": ["vocab:nemasu"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "このペンはちいさいです。",
-                "audioText": "このペンはちいさいです"
+                "jp": "毎朝",
+                "audioText": "まいあさ"
               },
-              "choices": ["Pena ini kecil.", "Itu kunci.", "Yang di sana itu jam."],
-              "answer": "Pena ini kecil.",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
+              "choices": ["setiap pagi", "sekarang", "setiap hari"],
+              "answer": "setiap pagi",
+              "items": ["vocab:maiasa"]
             },
             {
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "そのかばんはおおきいです。",
-                "audioText": "そのかばんはおおきいです"
+                "jp": "毎朝六時におきます。",
+                "audioText": "まいあさろくじにおきます"
               },
-              "choices": ["Tas itu besar.", "Itu pena.", "Meja dan kursi"],
-              "answer": "Tas itu besar.",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:kaban", "vocab:ookii"]
+              "choices": [
+                "Setiap pagi saya bangun jam enam.",
+                "Saya bangun jam enam.",
+                "Jam berapa Anda bangun?"
+              ],
+              "answer": "Setiap pagi saya bangun jam enam.",
+              "items": ["pattern:masu", "pattern:ji-ni", "vocab:maiasa", "vocab:okimasu"]
             },
             {
               "id": "q5",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "あのとけいはおおきいです。",
-                "audioText": "あのとけいはおおきいです"
+                "id": "Jam berapa Anda bangun?"
               },
-              "choices": ["Jam yang di sana itu besar.", "Itu pena.", "Meja dan kursi"],
-              "answer": "Jam yang di sana itu besar.",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:tokei", "vocab:ookii"]
+              "tokens": ["何時", "に", "おきます", "か"],
+              "distractors": ["一", "は"],
+              "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:okimasu"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "このペンはちいさいです。",
-                "audioText": "このペンはちいさいです"
+                "id": "Jam berapa Anda tidur?",
+                "before": "",
+                "after": "にねますか。"
               },
-              "tokens": ["Pena", "ini", "kecil"],
-              "distractors": ["pensil", "tas", "itu"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
+              "choices": ["何時", "どこ", "だれ"],
+              "answer": "何時",
+              "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:nemasu"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Pena ini kecil."
+                "id": "Saya bangun jam enam."
               },
-              "tokens": ["この", "ペン", "は", "ちいさい", "です"],
-              "distractors": ["つくえ", "と"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
+              "choices": ["六時におきます。", "毎朝六時におきます。", "何時におきますか。"],
+              "answer": "六時におきます。",
+              "items": ["pattern:ji-ni", "vocab:okimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Tas itu besar."
+                "jp": "七時におきます。",
+                "audioText": "しちじにおきます"
               },
-              "tokens": ["その", "かばん", "は", "おおきい", "です"],
-              "distractors": ["いす", "を"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:kaban", "vocab:ookii"]
+              "tokens": ["Saya", "bangun", "jam", "tujuh"],
+              "distractors": ["tidur", "delapan", "enam"],
+              "items": ["pattern:ji-ni", "vocab:okimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "あのとけいはおおきいです",
-              "choices": [
-                "あのとけいはおおきいです。",
-                "あれはとけいです。",
-                "それはでんわですか。"
-              ],
-              "answer": "あのとけいはおおきいです。",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:tokei", "vocab:ookii"]
+              "audioText": "じゅういちじにねます",
+              "choices": ["十一時にねます。", "何時にねますか。", "七時におきます。"],
+              "answer": "十一時にねます。",
+              "items": ["pattern:ji-ni", "vocab:nemasu"]
             },
             {
               "id": "q10",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "before": "",
-                "after": "ペンはちいさいです。"
+                "id": "Saya bangun jam enam."
               },
-              "choices": ["この", "を", "と"],
-              "answer": "この",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
+              "tokens": ["六時", "に", "おきます"],
+              "distractors": ["何時", "も"],
+              "items": ["pattern:ji-ni", "vocab:okimasu"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Pena ini kecil."
+                "id": "Jam berapa Anda bangun?",
+                "before": "",
+                "after": "におきますか。"
               },
-              "choices": [
-                "このペンはちいさいです。",
-                "そのかばんはおおきいです。",
-                "あのとけいはおおきいです。"
-              ],
-              "answer": "このペンはちいさいです。",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"],
+              "choices": ["何時", "なん", "だれ"],
+              "answer": "何時",
+              "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:okimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "そのかばんはおおきいです。",
-                "audioText": "そのかばんはおおきいです"
+                "jp": "何時にねますか。",
+                "audioText": "なんじにねますか"
               },
-              "tokens": ["Tas", "itu", "besar"],
-              "distractors": ["apa", "ini", "jam"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:kaban", "vocab:ookii"],
+              "choices": [
+                "Jam berapa Anda tidur?",
+                "Jam berapa Anda bangun?",
+                "Jam berapa sekarang?"
+              ],
+              "answer": "Jam berapa Anda tidur?",
+              "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:nemasu"],
               "bare": true
             }
           ]
@@ -994,18 +1061,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "〜も",
-              "body": "も artinya juga. Pakai も sebagai ganti は: これもほんです artinya ini juga buku.",
+              "title": "Vません",
+              "body": "Untuk bilang \"tidak\", ganti ます dengan ません: はたらきます bekerja, はたらきません tidak bekerja.",
               "examples": [
                 {
-                  "jp": "これもほんです。",
-                  "meaning": "Ini juga buku.",
-                  "audioText": "これもほんです"
+                  "jp": "あしたははたらきません。",
+                  "meaning": "Besok saya tidak bekerja.",
+                  "audioText": "あしたははたらきません"
                 },
                 {
-                  "jp": "それもペンですか。",
-                  "meaning": "Apakah itu juga pena?",
-                  "audioText": "それもペンですか"
+                  "jp": "いいえ、べんきょうしません。",
+                  "meaning": "Tidak, saya tidak belajar.",
+                  "audioText": "いいえ べんきょうしません"
                 }
               ]
             }
@@ -1015,257 +1082,322 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "これもほんです。",
-                "audioText": "これもほんです"
+                "jp": "はたらきます",
+                "audioText": "はたらきます"
               },
-              "choices": ["Ini juga buku.", "Pena ini kecil.", "Itu apa?"],
-              "answer": "Ini juga buku.",
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "choices": ["bekerja", "bangun", "tidur"],
+              "answer": "bekerja",
+              "items": ["vocab:hatarakimasu"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "それもペンですか。",
-                "audioText": "それもペンですか"
+                "jp": "べんきょうします",
+                "audioText": "べんきょうします"
               },
-              "choices": ["Apakah itu juga pena?", "Jam yang di sana itu besar.", "Itu kunci."],
-              "answer": "Apakah itu juga pena?",
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:sore", "vocab:pen"]
+              "choices": ["belajar", "bekerja", "tidur"],
+              "answer": "belajar",
+              "items": ["vocab:benkyoushimasu"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "このノートはちいさいです。",
-                "audioText": "このノートはちいさいです"
+                "jp": "毎日",
+                "audioText": "まいにち"
               },
-              "choices": ["Buku tulis ini kecil.", "Itu pena.", "Apakah itu juga pena?"],
-              "answer": "Buku tulis ini kecil.",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:nooto", "vocab:chiisai"]
+              "choices": ["setiap hari", "setiap pagi", "sekarang"],
+              "answer": "setiap hari",
+              "items": ["vocab:mainichi"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "これもほんです。",
-                "audioText": "これもほんです"
+                "jp": "あしたははたらきません。",
+                "audioText": "あしたははたらきません"
               },
-              "tokens": ["Ini", "juga", "buku"],
-              "distractors": ["itu", "apa", "apakah"],
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "choices": [
+                "Besok saya tidak bekerja.",
+                "Tidak, besok tidak libur.",
+                "Apakah besok libur?"
+              ],
+              "answer": "Besok saya tidak bekerja.",
+              "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "id": "Ini juga buku."
+                "id": "Saya bekerja setiap hari.",
+                "jp": "毎日はたらきます。"
               },
-              "tokens": ["これ", "も", "ほん", "です"],
-              "distractors": ["ノート", "か"],
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "choices": ["毎日はたらきません。", "毎日はたらきます。", "毎日はたらきませんか。"],
+              "answer": "毎日はたらきません。",
+              "items": ["pattern:masu", "pattern:masen", "vocab:mainichi", "vocab:hatarakimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Apakah itu juga pena?"
+                "id": "Saya belajar setiap hari."
               },
-              "tokens": ["それ", "も", "ペン", "です", "か"],
-              "distractors": ["でんわ", "と"],
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:sore", "vocab:pen"]
+              "tokens": ["毎日", "べんきょうします"],
+              "distractors": ["はたらきます", "じゃありません"],
+              "items": ["pattern:masu", "vocab:mainichi", "vocab:benkyoushimasu"]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "このノートはちいさいです",
-              "choices": ["このノートはちいさいです。", "あれはなんですか。", "あれはとけいです。"],
-              "answer": "このノートはちいさいです。",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:nooto", "vocab:chiisai"]
+              "type": "L09",
+              "prompt": {
+                "id": "Tidak, saya tidak belajar.",
+                "before": "いいえ、",
+                "after": "。"
+              },
+              "choices": ["べんきょうしません", "ねません", "おきません"],
+              "answer": "べんきょうしません",
+              "items": ["pattern:masen", "vocab:iie", "vocab:benkyoushimasu"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "before": "これ",
-                "after": "ほんです。"
+                "id": "Apakah Anda belajar setiap hari?"
               },
-              "choices": ["も", "を", "と"],
-              "answer": "も",
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "choices": ["毎日べんきょうしますか。", "毎日べんきょうします。", "これは一ですか。"],
+              "answer": "毎日べんきょうしますか。",
+              "items": ["pattern:masu", "pattern:desu-ka", "vocab:mainichi", "vocab:benkyoushimasu"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini juga buku."
-              },
-              "choices": ["これもほんです。", "これはなんですか。", "このペンはちいさいです。"],
-              "answer": "これもほんです。",
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "type": "L02",
+              "audioText": "まいにちはたらきます",
+              "choices": [
+                "毎日はたらきます。",
+                "毎日べんきょうします。",
+                "毎日べんきょうしますか。"
+              ],
+              "answer": "毎日はたらきます。",
+              "items": ["pattern:masu", "vocab:mainichi", "vocab:hatarakimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "それもペンですか。",
-                "audioText": "それもペンですか"
+                "id": "Saya bekerja setiap hari."
               },
-              "tokens": ["Apakah", "itu", "juga", "pena"],
-              "distractors": ["ini", "kecil", "buku"],
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:sore", "vocab:pen"]
+              "tokens": ["毎日", "はたらきます"],
+              "distractors": ["二", "か"],
+              "items": ["pattern:masu", "vocab:mainichi", "vocab:hatarakimasu"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "ほん",
-                "audioText": "ほん"
+                "jp": "あしたはたらきますか。",
+                "audioText": "あしたはたらきますか"
               },
-              "choices": ["buku", "itu", "tas", "jam"],
-              "answer": "buku",
-              "items": ["vocab:hon"],
+              "tokens": ["Apakah", "besok", "Anda", "bekerja"],
+              "distractors": ["sekarang", "tiga", "sepuluh"],
+              "items": ["pattern:masu", "pattern:desu-ka", "vocab:ashita", "vocab:hatarakimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "kursi"
+                "id": "Besok saya tidak bekerja.",
+                "before": "あしたは",
+                "after": "。"
               },
-              "choices": ["いす", "つくえ", "かさ", "とけい"],
-              "answer": "いす",
-              "items": ["vocab:isu"],
+              "choices": ["はたらきません", "おきません", "べんきょうしません"],
+              "answer": "はたらきません",
+              "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"],
               "bare": true
             }
           ]
         },
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "Vました・Vませんでした",
+              "body": "Untuk kejadian yang sudah lewat, pakai ました (sudah) atau ませんでした (tidak). Biasanya ada kata waktu seperti きのう.",
+              "examples": [
+                {
+                  "jp": "きのう十時にねました。",
+                  "meaning": "Kemarin saya tidur jam sepuluh.",
+                  "audioText": "きのうじゅうじにねました"
+                },
+                {
+                  "jp": "いいえ、きのうはべんきょうしませんでした。",
+                  "meaning": "Tidak, kemarin saya tidak belajar.",
+                  "audioText": "いいえ きのうはべんきょうしませんでした"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "これはかさですか。",
-                "audioText": "これはかさですか"
+                "jp": "休みます",
+                "audioText": "やすみます"
               },
-              "choices": ["Apakah ini payung?", "Yang di sana itu jam.", "Ini buku."],
-              "answer": "Apakah ini payung?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": ["istirahat; libur", "bangun", "tidur"],
+              "answer": "istirahat; libur",
+              "items": ["vocab:yasumimasu"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "それはでんわですか。",
-                "audioText": "それはでんわですか"
+                "jp": "おわります",
+                "audioText": "おわります"
               },
-              "choices": ["Apakah itu telepon?", "Ini pensil.", "Yang di sana itu jam."],
-              "answer": "Apakah itu telepon?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:denwa"]
+              "choices": ["selesai", "belajar", "tidur"],
+              "answer": "selesai",
+              "items": ["vocab:owarimasu"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "つくえといす",
-                "audioText": "つくえといす"
+                "jp": "きのう",
+                "audioText": "きのう"
               },
-              "choices": ["Meja dan kursi", "Itu apa?", "Apakah itu telepon?"],
-              "answer": "Meja dan kursi",
-              "items": ["vocab:tsukue", "vocab:to", "vocab:isu"]
+              "choices": ["kemarin", "hari ini", "besok"],
+              "answer": "kemarin",
+              "items": ["vocab:kinou"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "これはかさですか。",
-                "audioText": "これはかさですか"
+                "jp": "きのう休みました。",
+                "audioText": "きのうやすみました"
               },
-              "tokens": ["Apakah", "ini", "payung"],
-              "distractors": ["buku", "yang", "di"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": [
+                "Kemarin saya libur.",
+                "Kemarin Anda bangun jam berapa?",
+                "Apakah kemarin Anda belajar?"
+              ],
+              "answer": "Kemarin saya libur.",
+              "items": ["pattern:mashita", "vocab:kinou", "vocab:yasumimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "id": "Apakah ini payung?"
+                "jp": "いいえ、きのうはべんきょうしませんでした。",
+                "audioText": "いいえ きのうはべんきょうしませんでした"
               },
-              "tokens": ["これ", "は", "かさ", "です", "か"],
-              "distractors": ["それ", "を"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": [
+                "Tidak, kemarin saya tidak belajar.",
+                "Tidak, besok tidak libur.",
+                "Kemarin saya tidak bekerja."
+              ],
+              "answer": "Tidak, kemarin saya tidak belajar.",
+              "items": ["pattern:masendeshita", "vocab:iie", "vocab:kinou", "vocab:benkyoushimasu"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk lampau",
               "prompt": {
-                "id": "Apakah itu telepon?"
+                "id": "Saya belajar setiap hari.",
+                "jp": "毎日べんきょうします。"
               },
-              "tokens": ["それ", "は", "でんわ", "です", "か"],
-              "distractors": ["ノート", "と"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:denwa"]
+              "choices": [
+                "毎日べんきょうしました。",
+                "毎日べんきょうします。",
+                "毎日べんきょうしません。"
+              ],
+              "answer": "毎日べんきょうしました。",
+              "items": ["pattern:masu", "pattern:mashita", "vocab:mainichi", "vocab:benkyoushimasu"]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "つくえといす",
-              "choices": ["つくえといす", "このペンはちいさいです。", "あれはとけいです。"],
-              "answer": "つくえといす",
-              "items": ["vocab:tsukue", "vocab:to", "vocab:isu"]
+              "type": "L06",
+              "prompt": {
+                "id": "Selesai jam lima."
+              },
+              "tokens": ["五時", "に", "おわります"],
+              "distractors": ["八", "を"],
+              "items": ["pattern:ji-ni", "vocab:owarimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "before": "それは",
-                "after": "ですか。"
+                "id": "Selesainya jam berapa?",
+                "before": "何時に",
+                "after": "か。"
               },
-              "choices": ["でんわ", "を", "と"],
-              "answer": "でんわ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:denwa"]
+              "choices": ["おわります", "はたらきます", "べんきょうします"],
+              "answer": "おわります",
+              "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:owarimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Apakah ini payung?"
+                "id": "Kemarin saya tidak bekerja."
               },
-              "choices": ["これはかさですか。", "これはえんぴつです。", "つくえといす"],
-              "answer": "これはかさですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": [
+                "きのうははたらきませんでした。",
+                "いいえ、きのうはべんきょうしませんでした。",
+                "きょうの午後はやすみです。"
+              ],
+              "answer": "きのうははたらきませんでした。",
+              "items": ["pattern:masendeshita", "vocab:kinou", "vocab:hatarakimasu"]
             },
             {
               "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "meja"
-              },
-              "choices": ["つくえ", "かぎ", "いす"],
-              "answer": "つくえ",
-              "items": ["vocab:tsukue"]
+              "type": "L02",
+              "audioText": "きのうなんじにおきましたか",
+              "choices": ["きのう何時におきましたか。", "何時におわりますか。", "何時にねますか。"],
+              "answer": "きのう何時におきましたか。",
+              "items": [
+                "pattern:ji-ni",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:kinou",
+                "vocab:nanji",
+                "vocab:okimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "kursi"
+                "jp": "きのう十時にねました。",
+                "audioText": "きのうじゅうじにねました"
               },
-              "choices": ["いす", "ノート", "かさ"],
-              "answer": "いす",
-              "items": ["vocab:isu"],
+              "tokens": ["Kemarin", "saya", "tidur", "jam", "sepuluh"],
+              "distractors": ["delapan", "lima", "sekarang"],
+              "items": ["pattern:ji-ni", "pattern:mashita", "vocab:kinou", "vocab:nemasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "それはでんわですか。",
-                "audioText": "それはでんわですか"
+                "id": "Apakah kemarin Anda belajar?",
+                "before": "",
+                "after": "べんきょうしましたか。"
               },
-              "tokens": ["Apakah", "itu", "telepon"],
-              "distractors": ["kunci", "ini", "payung"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:denwa"],
+              "choices": ["きのう", "きょう", "あした"],
+              "answer": "きのう",
+              "items": [
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:kinou",
+                "vocab:benkyoushimasu"
+              ],
               "bare": true
             }
           ]
@@ -1276,396 +1408,497 @@
       "id": "u3-l4",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "〜曜日",
+              "body": "Nama hari berakhiran 曜日 (ようび): 月曜日 Senin, 火曜日 Selasa, 水曜日 Rabu, 木曜日 Kamis, 金曜日 Jumat, 土曜日 Sabtu, 日曜日 Minggu.",
+              "examples": [
+                {
+                  "jp": "きょうは月曜日です。",
+                  "meaning": "Hari ini hari Senin.",
+                  "audioText": "きょうはげつようびです"
+                },
+                {
+                  "jp": "いいえ、水曜日です。",
+                  "meaning": "Bukan, hari Rabu.",
+                  "audioText": "いいえ すいようびです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "instruction": "Itu buku milikmu. Pilih jawaban yang pas",
+              "type": "L03",
               "prompt": {
-                "id": "Temanmu menunjuk bukumu:",
-                "jp": "それはなんですか。"
+                "jp": "月曜日",
+                "audioText": "げつようび"
               },
-              "choices": ["これはほんです。", "それはペンです。", "おいしいですか。"],
-              "answer": "これはほんです。",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
+              "choices": ["hari Senin", "kemarin", "besok"],
+              "answer": "hari Senin",
+              "items": ["vocab:getsuyoubi"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "これはほんです。",
-                "audioText": "これはほんです"
+                "jp": "火曜日",
+                "audioText": "かようび"
               },
-              "tokens": ["Ini", "buku"],
-              "distractors": ["itu", "kunci", "apakah"],
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:hon"]
+              "choices": ["hari Selasa", "hari ini", "kemarin"],
+              "answer": "hari Selasa",
+              "items": ["vocab:kayoubi"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "これはなんですか",
-              "choices": ["これはなんですか。", "これはほんです。", "これはかさですか。"],
-              "answer": "これはなんですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "type": "L03",
+              "prompt": {
+                "jp": "水曜日",
+                "audioText": "すいようび"
+              },
+              "choices": ["hari Rabu", "besok", "hari Selasa"],
+              "answer": "hari Rabu",
+              "items": ["vocab:suiyoubi"]
             },
             {
               "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "きょうは月曜日です。",
+                "audioText": "きょうはげつようびです"
+              },
+              "choices": ["Hari ini hari Senin.", "Siang ini libur.", "Hari ini libur."],
+              "answer": "Hari ini hari Senin.",
+              "items": ["pattern:youbi", "vocab:kyou", "vocab:getsuyoubi"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari Rabu libur."
+              },
+              "tokens": ["水曜日", "は", "やすみ", "です"],
+              "distractors": ["きょう", "じゃありません"],
+              "items": ["pattern:wa-desu", "vocab:suiyoubi", "vocab:yasumi"]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "before": "それは",
+                "id": "Saya bekerja hari Senin.",
+                "before": "",
+                "after": "にはたらきます。"
+              },
+              "choices": ["月曜日", "あした", "火曜日"],
+              "answer": "月曜日",
+              "items": ["pattern:ji-ni", "vocab:getsuyoubi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah besok hari Selasa?"
+              },
+              "choices": ["あしたは火曜日ですか。", "あしたはやすみですか。", "これは一ですか。"],
+              "answer": "あしたは火曜日ですか。",
+              "items": ["pattern:youbi", "pattern:desu-ka", "vocab:ashita", "vocab:kayoubi"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "いいえ、水曜日です。",
+                "audioText": "いいえ すいようびです"
+              },
+              "tokens": ["Bukan", "hari", "Rabu"],
+              "distractors": ["sekarang", "kemarin", "belajar"],
+              "items": ["pattern:youbi", "vocab:iie", "vocab:suiyoubi"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "あしたはかようびですか",
+              "choices": ["あしたは火曜日ですか。", "あしたはやすみですか。", "あれは九ですか。"],
+              "answer": "あしたは火曜日ですか。",
+              "items": ["pattern:youbi", "pattern:desu-ka", "vocab:ashita", "vocab:kayoubi"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari ini hari Senin."
+              },
+              "tokens": ["きょう", "は", "月曜日", "です"],
+              "distractors": ["きのう", "を"],
+              "items": ["pattern:youbi", "vocab:kyou", "vocab:getsuyoubi"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Bukan, hari Rabu.",
+                "before": "いいえ、",
                 "after": "です。"
               },
-              "choices": ["ペン", "を", "と"],
-              "answer": "ペン",
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:pen"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Itu kunci."
-              },
-              "tokens": ["それ", "は", "かぎ", "です"],
-              "distractors": ["とけい", "か"],
-              "items": ["pattern:wa-desu", "vocab:sore", "vocab:kagi"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Kamu menunjuk jam besar di dinding yang jauh."
-              },
-              "choices": ["あれはとけいです。", "これはほんです。", "それはかぎです。"],
-              "answer": "あれはとけいです。",
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "あれはとけいです。",
-                "audioText": "あれはとけいです"
-              },
-              "tokens": ["Yang", "di", "sana", "itu", "jam"],
-              "distractors": ["pena", "besar", "apakah"],
-              "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["ほん", "buku"],
-                ["ペン", "pena"],
-                ["ノート", "buku tulis"],
-                ["えんぴつ", "pensil"]
-              ],
-              "items": ["vocab:hon", "vocab:pen", "vocab:nooto", "vocab:enpitsu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "ini"
-              },
-              "choices": ["これ", "えんぴつ", "ノート"],
-              "answer": "これ",
-              "items": ["vocab:kore"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あれ",
-              "choices": ["あれ", "ペン", "かぎ"],
-              "answer": "あれ",
-              "items": ["vocab:are"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "いす",
-                "audioText": "いす"
-              },
-              "choices": ["kursi", "pensil", "meja", "buku"],
-              "answer": "kursi",
-              "items": ["vocab:isu"],
+              "choices": ["水曜日", "月曜日", "きのう"],
+              "answer": "水曜日",
+              "items": ["pattern:youbi", "vocab:iie", "vocab:suiyoubi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "それ",
-                "audioText": "それ"
+                "jp": "水曜日はやすみです。",
+                "audioText": "すいようびはやすみです"
               },
-              "choices": ["itu", "buku tulis", "pensil", "apa"],
-              "answer": "itu",
-              "items": ["vocab:sore"],
+              "choices": ["Hari Rabu libur.", "Hari ini libur.", "Siang ini libur."],
+              "answer": "Hari Rabu libur.",
+              "items": ["pattern:wa-desu", "vocab:suiyoubi", "vocab:yasumi"],
               "bare": true
             }
           ]
         },
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "N1からN2まで",
+              "body": "から artinya dari, まで artinya sampai. Bisa untuk waktu maupun hari.",
+              "examples": [
+                {
+                  "jp": "九時から五時まではたらきます。",
+                  "meaning": "Saya bekerja dari jam sembilan sampai jam lima.",
+                  "audioText": "くじからごじまではたらきます"
+                },
+                {
+                  "jp": "月曜日から金曜日まではたらきます。",
+                  "meaning": "Saya bekerja dari hari Senin sampai Jumat.",
+                  "audioText": "げつようびからきんようびまではたらきます"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "type": "L03",
               "prompt": {
-                "id": "Kamu mengangkat payung dan bertanya apakah ini payung."
+                "jp": "木曜日",
+                "audioText": "もくようび"
               },
-              "choices": ["これはかさですか。", "それはペンです。", "あれはなんですか。"],
-              "answer": "これはかさですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": ["hari Kamis", "kemarin", "hari Selasa"],
+              "answer": "hari Kamis",
+              "items": ["vocab:mokuyoubi"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "これはかさですか。",
-                "audioText": "これはかさですか"
+                "jp": "金曜日",
+                "audioText": "きんようび"
               },
-              "tokens": ["Apakah", "ini", "payung"],
-              "distractors": ["pena", "kecil", "buku"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
+              "choices": ["hari Jumat", "hari ini", "hari Kamis"],
+              "answer": "hari Jumat",
+              "items": ["vocab:kinyoubi"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "これはえんぴつです",
-              "choices": ["これはえんぴつです。", "それはなんですか。", "つくえといす"],
-              "answer": "これはえんぴつです。",
-              "items": ["pattern:wa-desu", "vocab:kore", "vocab:enpitsu"]
+              "type": "L03",
+              "prompt": {
+                "jp": "土曜日",
+                "audioText": "どようび"
+              },
+              "choices": ["hari Sabtu", "kemarin", "hari Selasa"],
+              "answer": "hari Sabtu",
+              "items": ["vocab:doyoubi"]
             },
             {
               "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "before": "",
-                "after": "はなんですか。"
-              },
-              "choices": ["あれ", "を", "と"],
-              "answer": "あれ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:are", "vocab:nan"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Itu apa?"
-              },
-              "tokens": ["それ", "は", "なん", "です", "か"],
-              "distractors": ["つくえ", "と"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "instruction": "Yang dia pegang bukan payung. Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Temanmu bertanya:",
-                "jp": "これはかさですか。"
-              },
-              "choices": ["いいえ、ちがいます。", "はい、おいしいです。", "それはなんですか。"],
-              "answer": "いいえ、ちがいます。",
-              "items": ["vocab:iie", "vocab:chigaimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "そのかばんはおおきいです。",
-                "audioText": "そのかばんはおおきいです"
-              },
-              "tokens": ["Tas", "itu", "besar"],
-              "distractors": ["ini", "apa", "pena"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:kaban", "vocab:ookii"]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["かばん", "tas"],
-                ["かさ", "payung"],
-                ["とけい", "jam"],
-                ["でんわ", "telepon"]
-              ],
-              "items": ["vocab:kaban", "vocab:kasa", "vocab:tokei", "vocab:denwa"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "itu (yang jauh)"
-              },
-              "choices": ["あれ", "かぎ", "ペン"],
-              "answer": "あれ",
-              "items": ["vocab:are"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "これ",
-              "choices": ["これ", "かさ", "それ"],
-              "answer": "これ",
-              "items": ["vocab:kore"]
-            },
-            {
-              "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "かばん",
-                "audioText": "かばん"
-              },
-              "choices": ["tas", "pensil", "payung", "jam"],
-              "answer": "tas",
-              "items": ["vocab:kaban"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "jam"
-              },
-              "choices": ["とけい", "えんぴつ", "かばん", "でんわ"],
-              "answer": "とけい",
-              "items": ["vocab:tokei"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Pena yang kamu pegang kecil sekali."
+                "jp": "月曜日から金曜日まではたらきます。",
+                "audioText": "げつようびからきんようびまではたらきます"
               },
               "choices": [
-                "このペンはちいさいです。",
-                "そのかばんはおおきいです。",
-                "あのとけいはおおきいです。"
+                "Saya bekerja dari hari Senin sampai Jumat.",
+                "Saya bekerja dari jam sembilan sampai jam lima.",
+                "Saya bekerja hari Senin."
               ],
-              "answer": "このペンはちいさいです。",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "jp": "このノートはちいさいです。",
-                "audioText": "このノートはちいさいです"
-              },
-              "tokens": ["Buku", "tulis", "ini", "kecil"],
-              "distractors": ["apakah", "itu", "telepon"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:nooto", "vocab:chiisai"]
-            },
-            {
-              "id": "q3",
-              "type": "L02",
-              "audioText": "これもほんです",
-              "choices": ["これもほんです。", "つくえといす", "これはなんですか。"],
-              "answer": "これもほんです。",
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "before": "",
-                "after": "とけいはおおきいです。"
-              },
-              "choices": ["あの", "を", "と"],
-              "answer": "あの",
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:tokei", "vocab:ookii"]
+              "answer": "Saya bekerja dari hari Senin sampai Jumat.",
+              "items": [
+                "pattern:kara-made",
+                "vocab:getsuyoubi",
+                "vocab:kinyoubi",
+                "vocab:hatarakimasu"
+              ]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "id": "Pena ini kecil."
+                "id": "Rekan kerjamu bertanya. Besok kamu libur:",
+                "jp": "あしたはたらきますか。"
               },
-              "tokens": ["この", "ペン", "は", "ちいさい", "です"],
-              "distractors": ["ノート", "と"],
-              "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"]
+              "choices": ["あしたははたらきません。", "毎日はたらきます。", "きのう休みました。"],
+              "answer": "あしたははたらきません。",
+              "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "type": "L06",
               "prompt": {
-                "id": "Temanmu memegang buku. Kamu juga memegang buku."
+                "id": "Sampai jam berapa?"
               },
-              "choices": ["これもほんです。", "これはほんです。", "それもペンですか。"],
-              "answer": "これもほんです。",
-              "items": ["pattern:mo", "vocab:kore", "vocab:hon"]
+              "tokens": ["何時", "まで", "です", "か"],
+              "distractors": ["おきます", "から"],
+              "items": ["pattern:kara-made", "pattern:desu-ka", "vocab:nanji"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "それもペンですか。",
-                "audioText": "それもペンですか"
+                "id": "Saya bekerja dari jam sembilan sampai jam lima.",
+                "before": "九時から五時まで",
+                "after": "。"
               },
-              "tokens": ["Apakah", "itu", "juga", "pena"],
-              "distractors": ["yang", "di", "sana"],
-              "items": ["pattern:mo", "pattern:desu-ka", "vocab:sore", "vocab:pen"]
+              "choices": ["はたらきます", "休みます", "おわります"],
+              "answer": "はたらきます",
+              "items": ["pattern:kara-made", "vocab:hatarakimasu"]
             },
             {
               "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["かぎ", "kunci"],
-                ["いす", "kursi"],
-                ["つくえ", "meja"],
-                ["それ", "itu"]
+              "type": "L04",
+              "prompt": {
+                "id": "Hari ini hari Senin."
+              },
+              "choices": [
+                "きょうは月曜日です。",
+                "きょうはやすみです。",
+                "きょうの午後はやすみです。"
               ],
-              "items": ["vocab:kagi", "vocab:isu", "vocab:tsukue", "vocab:sore"]
+              "answer": "きょうは月曜日です。",
+              "items": ["pattern:youbi", "vocab:kyou", "vocab:getsuyoubi"]
             },
             {
               "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "apa"
-              },
-              "choices": ["なん", "かさ", "それ"],
-              "answer": "なん",
-              "items": ["vocab:nan"]
+              "type": "L02",
+              "audioText": "どようびはやすみです",
+              "choices": [
+                "土曜日はやすみです。",
+                "きょうの午後はやすみです。",
+                "水曜日はやすみです。"
+              ],
+              "answer": "土曜日はやすみです。",
+              "items": ["pattern:wa-desu", "vocab:doyoubi", "vocab:yasumi"]
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "つくえ",
-              "choices": ["つくえ", "かさ", "いす"],
-              "answer": "つくえ",
-              "items": ["vocab:tsukue"]
+              "type": "L06",
+              "prompt": {
+                "id": "Saya bekerja dari hari Senin sampai Jumat."
+              },
+              "tokens": ["月曜日", "から", "金曜日", "まで", "はたらきます"],
+              "distractors": ["おきます", "の"],
+              "items": [
+                "pattern:kara-made",
+                "vocab:getsuyoubi",
+                "vocab:kinyoubi",
+                "vocab:hatarakimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "ノート",
-                "audioText": "ノート"
+                "jp": "木曜日にべんきょうします。",
+                "audioText": "もくようびにべんきょうします"
               },
-              "choices": ["buku tulis", "telepon", "itu", "itu (yang jauh)"],
-              "answer": "buku tulis",
-              "items": ["vocab:nooto"],
+              "tokens": ["Saya", "belajar", "hari", "Kamis"],
+              "distractors": ["bekerja", "delapan", "tujuh"],
+              "items": ["pattern:ji-ni", "vocab:mokuyoubi", "vocab:benkyoushimasu"],
               "bare": true
             },
             {
               "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya belajar hari Kamis.",
+                "before": "",
+                "after": "にべんきょうします。"
+              },
+              "choices": ["木曜日", "火曜日", "水曜日"],
+              "answer": "木曜日",
+              "items": ["pattern:ji-ni", "vocab:mokuyoubi", "vocab:benkyoushimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "Nでした・〜ね",
+              "body": "でした adalah bentuk lampau です. ね di akhir kalimat mengajak lawan bicara setuju, seperti \"..., ya\".",
+              "examples": [
+                {
+                  "jp": "きのうは日曜日でした。",
+                  "meaning": "Kemarin hari Minggu.",
+                  "audioText": "きのうはにちようびでした"
+                },
+                {
+                  "jp": "たいへんですね。",
+                  "meaning": "Berat, ya.",
+                  "audioText": "たいへんですね"
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "これ",
-                "audioText": "これ"
+                "jp": "日曜日",
+                "audioText": "にちようび"
               },
-              "choices": ["ini", "pena", "kunci", "kursi"],
-              "answer": "ini",
-              "items": ["vocab:kore"],
+              "choices": ["hari Minggu", "kemarin", "besok"],
+              "answer": "hari Minggu",
+              "items": ["vocab:nichiyoubi"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "pekerjaan"
+              },
+              "choices": ["しごと", "半", "ねます", "八"],
+              "answer": "しごと",
+              "items": ["vocab:shigoto"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "たいへん",
+                "audioText": "たいへん"
+              },
+              "choices": ["berat, repot", "sepuluh", "setiap hari"],
+              "answer": "berat, repot",
+              "items": ["vocab:taihen"]
+            },
+            {
+              "id": "q4",
+              "type": "L03",
+              "prompt": {
+                "jp": "きのうは日曜日でした。",
+                "audioText": "きのうはにちようびでした"
+              },
+              "choices": [
+                "Kemarin hari Minggu.",
+                "Kemarin libur.",
+                "Tidak, kemarin saya tidak belajar."
+              ],
+              "answer": "Kemarin hari Minggu.",
+              "items": ["pattern:deshita", "vocab:kinou", "vocab:nichiyoubi"]
+            },
+            {
+              "id": "q5",
+              "type": "L03",
+              "prompt": {
+                "jp": "たいへんですね。",
+                "audioText": "たいへんですね"
+              },
+              "choices": ["Berat, ya.", "Pekerjaannya berat, ya.", "Jam tujuh lewat tiga puluh."],
+              "answer": "Berat, ya.",
+              "items": ["pattern:ne", "vocab:taihen"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk lampau",
+              "prompt": {
+                "id": "Hari Sabtu libur.",
+                "jp": "土曜日はやすみです。"
+              },
+              "choices": [
+                "土曜日はやすみでした。",
+                "土曜日はやすみです。",
+                "土曜日はやすみじゃありません。"
+              ],
+              "answer": "土曜日はやすみでした。",
+              "items": ["pattern:wa-desu", "pattern:deshita", "vocab:doyoubi", "vocab:yasumi"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Temanmu bertanya. Kamu biasanya bangun jam enam:",
+                "jp": "何時におきますか。"
+              },
+              "choices": ["六時におきます。", "十一時にねます。", "きのう十時にねました。"],
+              "answer": "六時におきます。",
+              "items": ["pattern:ji-ni", "vocab:okimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Kerjanya sampai jam lima."
+              },
+              "tokens": ["しごと", "は", "五時", "まで", "です"],
+              "distractors": ["毎朝", "じゃありません"],
+              "items": ["pattern:kara-made", "vocab:shigoto"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Pekerjaannya berat, ya.",
+                "before": "",
+                "after": "はたいへんですね。"
+              },
+              "choices": ["しごと", "やすみ", "半"],
+              "answer": "しごと",
+              "items": ["pattern:ne", "vocab:shigoto", "vocab:taihen"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "にちようびにじゅうじまでねます",
+              "choices": ["日曜日に十時までねます。", "きのう十時にねました。", "十一時にねます。"],
+              "answer": "日曜日に十時までねます。",
+              "items": ["pattern:ji-ni", "pattern:kara-made", "vocab:nichiyoubi", "vocab:nemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kemarin libur."
+              },
+              "choices": [
+                "きのうはやすみでした。",
+                "きのうは日曜日でした。",
+                "きょうはやすみです。"
+              ],
+              "answer": "きのうはやすみでした。",
+              "items": ["pattern:deshita", "vocab:kinou", "vocab:yasumi"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "日曜日に十時までねます。",
+                "audioText": "にちようびにじゅうじまでねます"
+              },
+              "tokens": ["Hari", "Minggu", "saya", "tidur", "sampai", "jam", "sepuluh"],
+              "distractors": ["tujuh", "besok", "sembilan"],
+              "items": ["pattern:ji-ni", "pattern:kara-made", "vocab:nichiyoubi", "vocab:nemasu"],
               "bare": true
             }
           ]
@@ -1678,161 +1911,199 @@
     "passScore": 0.8,
     "questions": [
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "つくえ",
-          "audioText": "つくえ"
-        },
-        "choices": ["meja", "ini", "buku", "pena"],
-        "answer": "meja",
-        "items": ["vocab:tsukue"],
-        "id": "t1"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "ペン",
-          "audioText": "ペン"
-        },
-        "choices": ["pena", "itu", "telepon", "payung"],
-        "answer": "pena",
-        "items": ["vocab:pen"],
-        "id": "t2"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "これ",
-          "audioText": "これ"
-        },
-        "choices": ["ini", "buku tulis", "payung", "kursi"],
-        "answer": "ini",
-        "items": ["vocab:kore"],
-        "id": "t3"
-      },
-      {
+        "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "jam"
+          "id": "hari ini"
         },
-        "choices": ["とけい", "でんわ", "これ"],
-        "answer": "とけい",
-        "items": ["vocab:tokei"],
-        "id": "t4"
+        "choices": ["きょう", "土曜日", "きのう"],
+        "answer": "きょう",
+        "items": ["vocab:kyou"]
       },
       {
-        "type": "L04",
-        "prompt": {
-          "id": "tas"
-        },
-        "choices": ["かばん", "これ", "いす"],
-        "answer": "かばん",
-        "items": ["vocab:kaban"],
-        "id": "t5"
-      },
-      {
-        "type": "L05",
-        "pairs": [
-          ["これ", "ini"],
-          ["なん", "apa"],
-          ["ペン", "pena"],
-          ["ほん", "buku"]
-        ],
-        "items": ["vocab:kore", "vocab:nan", "vocab:pen", "vocab:hon"],
-        "id": "t6"
-      },
-      {
+        "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "あれはとけいです。",
-          "audioText": "あれはとけいです"
+          "jp": "毎日",
+          "audioText": "まいにち"
         },
-        "choices": ["Yang di sana itu jam.", "Itu kunci.", "Meja dan kursi"],
-        "answer": "Yang di sana itu jam.",
-        "items": ["pattern:wa-desu", "vocab:are", "vocab:tokei"],
-        "id": "t7"
+        "choices": ["setiap hari", "hari Senin", "dua", "sembilan"],
+        "answer": "setiap hari",
+        "items": ["vocab:mainichi"]
       },
       {
-        "type": "L06",
-        "prompt": {
-          "jp": "これはなんですか。",
-          "audioText": "これはなんですか"
-        },
-        "tokens": ["Ini", "apa"],
-        "distractors": ["pena", "kecil", "meja"],
-        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:nan"],
-        "id": "t8"
-      },
-      {
-        "type": "L02",
-        "audioText": "このペンはちいさいです",
-        "choices": ["このペンはちいさいです。", "あれはとけいです。", "それもペンですか。"],
-        "answer": "このペンはちいさいです。",
-        "items": ["pattern:kono", "pattern:wa-desu", "vocab:pen", "vocab:chiisai"],
-        "id": "t9"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "id": "Itu apa?"
-        },
-        "tokens": ["それ", "は", "なん", "です", "か"],
-        "distractors": ["とけい", "を"],
-        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"],
-        "id": "t10"
-      },
-      {
+        "id": "t3",
         "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Apakah ini payung?"
+          "id": "Rekan kerjamu bertanya. Besok kamu libur:",
+          "jp": "あしたはたらきますか。"
         },
-        "choices": ["これはかさですか。", "このペンはちいさいです。", "あれはとけいです。"],
-        "answer": "これはかさですか。",
-        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:kore", "vocab:kasa"],
-        "id": "t11"
+        "choices": ["あしたははたらきません。", "毎日はたらきます。", "きのう休みました。"],
+        "answer": "あしたははたらきません。",
+        "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"]
       },
       {
-        "type": "L02",
-        "audioText": "これ",
-        "choices": ["これ", "あれ", "かぎ"],
-        "answer": "これ",
-        "items": ["vocab:kore"],
-        "id": "t12"
-      },
-      {
+        "id": "t4",
         "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "apa"
+          "id": "Temanmu bertanya. Kamu biasanya bangun jam enam:",
+          "jp": "何時におきますか。"
         },
-        "choices": ["なん", "でんわ", "いす"],
-        "answer": "なん",
-        "items": ["vocab:nan"],
-        "bare": true,
-        "id": "t13"
+        "choices": ["六時におきます。", "十一時にねます。", "きのう十時にねました。"],
+        "answer": "六時におきます。",
+        "items": ["pattern:ji-ni", "vocab:okimasu"]
       },
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "それもペンですか。",
-          "audioText": "それもペンですか"
-        },
-        "choices": ["Apakah itu juga pena?", "Itu kunci.", "Jam yang di sana itu besar."],
-        "answer": "Apakah itu juga pena?",
-        "items": ["pattern:mo", "pattern:desu-ka", "vocab:sore", "vocab:pen"],
-        "bare": true,
-        "id": "t14"
-      },
-      {
+        "id": "t5",
         "type": "L09",
         "prompt": {
-          "before": "それは",
-          "after": "ですか。"
+          "id": "Saya bekerja setiap hari.",
+          "before": "毎日",
+          "after": "。"
         },
-        "choices": ["なん", "を", "と"],
-        "answer": "なん",
-        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:nan"],
-        "bare": true,
-        "id": "t15"
+        "choices": ["はたらきます", "おきます", "おわります"],
+        "answer": "はたらきます",
+        "items": ["pattern:masu", "vocab:mainichi", "vocab:hatarakimasu"]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Bukan, siang hari."
+        },
+        "tokens": ["いいえ", "午後", "です"],
+        "distractors": ["きのう", "を"],
+        "items": ["vocab:iie", "vocab:gogo"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Hari ini hari Senin."
+        },
+        "choices": ["きょうは月曜日です。", "きょうの午後はやすみです。", "きょうはやすみです。"],
+        "answer": "きょうは月曜日です。",
+        "items": ["pattern:youbi", "vocab:kyou", "vocab:getsuyoubi"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "げつようびからきんようびまではたらきます",
+        "choices": [
+          "月曜日から金曜日まではたらきます。",
+          "九時から五時まではたらきます。",
+          "月曜日にはたらきます。"
+        ],
+        "answer": "月曜日から金曜日まではたらきます。",
+        "items": ["pattern:kara-made", "vocab:getsuyoubi", "vocab:kinyoubi", "vocab:hatarakimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "今四時ですか。",
+          "audioText": "いまよじですか"
+        },
+        "tokens": ["Apakah", "sekarang", "jam", "empat"],
+        "distractors": ["besok", "dua", "bekerja"],
+        "items": ["pattern:ima-nanji", "pattern:desu-ka", "vocab:ima"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "それは六ですか。",
+          "audioText": "それはろくですか"
+        },
+        "choices": [
+          "Apakah itu enam?",
+          "Itu buku bahasa Inggris atau buku bahasa Jepang?",
+          "Apakah itu buku?"
+        ],
+        "answer": "Apakah itu enam?",
+        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:roku"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Sekarang jam sepuluh."
+        },
+        "tokens": ["今", "十時", "です"],
+        "distractors": ["土曜日", "の"],
+        "items": ["pattern:ima-nanji", "vocab:ima"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Apakah Anda belajar setiap hari?",
+          "before": "毎日",
+          "after": "か。"
+        },
+        "choices": ["べんきょうします", "はたらきます", "ねます"],
+        "answer": "べんきょうします",
+        "items": ["pattern:masu", "pattern:desu-ka", "vocab:mainichi", "vocab:benkyoushimasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "きのうじゅうじにねました",
+        "choices": [
+          "きのう十時にねました。",
+          "きのう何時におきましたか。",
+          "日曜日に十時までねます。"
+        ],
+        "answer": "きのう十時にねました。",
+        "items": ["pattern:ji-ni", "pattern:mashita", "vocab:kinou", "vocab:nemasu"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Jam tujuh lewat tiga puluh."
+        },
+        "choices": ["七時半です。", "今午後六時半です。", "いいえ、五時です。"],
+        "answer": "七時半です。",
+        "items": ["pattern:ima-nanji", "vocab:han"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Sekarang jam enam lewat tiga puluh sore.",
+          "before": "今午後六時",
+          "after": "です。"
+        },
+        "choices": ["半", "やすみ", "しごと"],
+        "answer": "半",
+        "items": ["pattern:ima-nanji", "vocab:ima", "vocab:gogo", "vocab:han"],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya bangun jam tujuh."
+        },
+        "choices": ["七時におきます。", "何時におきますか。", "六時におきます。"],
+        "answer": "七時におきます。",
+        "items": ["pattern:ji-ni", "vocab:okimasu"],
+        "bare": true
+      },
+      {
+        "id": "t17",
+        "type": "L06",
+        "prompt": {
+          "jp": "きのう十時にねました。",
+          "audioText": "きのうじゅうじにねました"
+        },
+        "tokens": ["Kemarin", "saya", "tidur", "jam", "sepuluh"],
+        "distractors": ["satu", "dua", "delapan"],
+        "items": ["pattern:ji-ni", "pattern:mashita", "vocab:kinou", "vocab:nemasu"],
+        "bare": true
       }
     ]
   }

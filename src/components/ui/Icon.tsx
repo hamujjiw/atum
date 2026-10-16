@@ -123,6 +123,13 @@ const paths = {
       <circle cx="17" cy="16" r="3" />
     </>
   ),
+  musicOff: (
+    <>
+      <path d="M9 9.5V5l11-2v10.5M9 13v5" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M3 3l18 18" />
+    </>
+  ),
   vibrate: (
     <>
       <rect x="7" y="3" width="10" height="18" rx="2.5" />

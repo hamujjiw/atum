@@ -1,77 +1,68 @@
-// Membuat klip suara dari scripts/voice/texts.json lewat VOICEVOX Engine yang berjalan di komputer ini.
-// Pakai: jalankan VOICEVOX Engine (port 50021), lalu `npm run voice`.
-// Pilihan: VOICEVOX_URL, VOICEVOX_SPEAKER (nama karakter), VOICEVOX_STYLE (nama gaya).
-// Keluaran: src/assets/voice/voice-{paket}.bin (MP3 berurutan, satu berkas per paket), index.json (paket dan
-// posisi tiap klip), dan scripts/voice/policy.md (syarat pemakaian suara, termasuk cara menulis kreditnya).
+// Membuat klip suara dari scripts/voice/texts.json dengan model Kokoro (Apache 2.0, suara jf_alpha).
+// Pakai: siapkan Python sekali (lihat scripts/voice/requirements.txt), lalu `npm run voice`.
+// Model dan suaranya diambil dari npm (kokoro-q8-shards dan kokoro-js) ke node_modules/.cache/atum-voice/kokoro.
+// Pilihan: VOICE_PYTHON (Python yang sudah berisi paket di requirements.txt, bawaan .venv-voice/bin/python).
+// Keluaran: src/assets/voice/voice-{paket}.bin (MP3 berurutan, satu berkas per paket) dan index.json (paket dan
+// posisi tiap klip). Klip yang lolos dengan catatan dicantumkan di node_modules/.cache/atum-voice/periksa.txt.
 import { Mp3Encoder } from '@breezystack/lamejs'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ENGINE = process.env.VOICEVOX_URL ?? 'http://127.0.0.1:50021'
-const SPEAKER = process.env.VOICEVOX_SPEAKER ?? '春日部つむぎ'
-const STYLE = process.env.VOICEVOX_STYLE ?? 'ノーマル'
+const VOICE = 'jf_alpha'
+const MODEL = { name: 'kokoro-q8-shards', version: '1.0.0', parts: 6 }
+// Bobot model dari npm dibandingkan dengan sidik model_quantized.onnx di onnx-community/Kokoro-82M-v1.0-ONNX.
+const MODEL_SHA256 = 'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478'
+const VOICES = { name: 'kokoro-js', version: '1.2.1' }
 const RATE = 24000
 const KBPS = 40
-const VERSION = 2
-// Kata satu suku kata (partikel, 二, 五): vokal paling pendek (detik) dan kenaikan nada. VOICEVOX memberi vokal
-// kurang dari 0,2 detik yang cepat memudar jadi desah, jadi vokalnya dipanjangkan dan nadanya sedikit dinaikkan.
-const ONE_MORA_VOWEL = 0.34
-const ONE_MORA_LIFT = 0.3
+const VERSION = 3
 const CACHE = 'node_modules/.cache/atum-voice'
+const KOKORO = join(CACHE, 'kokoro')
 const OUT = 'src/assets/voice'
+const PYTHON =
+  process.env.VOICE_PYTHON ??
+  (existsSync('.venv-voice/bin/python') ? '.venv-voice/bin/python' : 'python3')
 
 const texts = JSON.parse(readFileSync('scripts/voice/texts.json', 'utf8'))
 
-async function api(path, init) {
-  const response = await fetch(`${ENGINE}${path}`, init)
-  if (!response.ok) throw new Error(`${path}: ${response.status} ${await response.text()}`)
-  return response
+/** Ambil isi paket npm tanpa memasangnya ke proyek. */
+function unpack({ name, version }) {
+  const dir = join(KOKORO, `${name}-${version}`)
+  if (!existsSync(join(dir, 'package'))) {
+    mkdirSync(dir, { recursive: true })
+    const file = execFileSync('npm', ['pack', `${name}@${version}`, '--pack-destination', dir], {
+      encoding: 'utf8',
+    })
+      .trim()
+      .split('\n')
+      .pop()
+    execFileSync('tar', ['xzf', join(dir, file), '-C', dir])
+    rmSync(join(dir, file))
+  }
+  return join(dir, 'package')
 }
 
-const speakers = await (await api('/speakers')).json()
-const speaker = speakers.find((entry) => entry.name === SPEAKER)
-const style = speaker?.styles.find((entry) => entry.name === STYLE)
-if (!speaker || !style) {
-  console.error(`Suara "${SPEAKER}" gaya "${STYLE}" tidak ada. Pilihan yang tersedia:`)
-  for (const entry of speakers)
-    console.error(`  ${entry.name}: ${entry.styles.map((item) => item.name).join(', ')}`)
-  process.exit(1)
+function prepareModel() {
+  const model = join(KOKORO, 'kokoro-q8.onnx')
+  if (!existsSync(model)) {
+    const dir = unpack(MODEL)
+    const parts = Array.from({ length: MODEL.parts }, (_, index) =>
+      readFileSync(join(dir, `kokoro-q8.part${index}.bin`)),
+    )
+    writeFileSync(model, Buffer.concat(parts))
+  }
+  const sha = createHash('sha256').update(readFileSync(model)).digest('hex')
+  if (sha !== MODEL_SHA256) throw new Error(`Sidik model Kokoro tidak cocok: ${sha}`)
+  const voice = join(unpack(VOICES), 'voices', `${VOICE}.bin`)
+  return { model, voice }
 }
-const info = await (await api(`/speaker_info?speaker_uuid=${speaker.speaker_uuid}`)).json()
-writeFileSync('scripts/voice/policy.md', `# ${SPEAKER}\n\n${info.policy}\n`)
 
-async function synthesize(entry) {
-  const query = await (
-    await api(`/audio_query?speaker=${style.id}&text=${encodeURIComponent(entry.text)}`, {
-      method: 'POST',
-    })
-  ).json()
-  query.speedScale = entry.slow ? 0.75 : 0.95
-  query.intonationScale = 1.1
-  query.prePhonemeLength = 0.08
-  query.postPhonemeLength = 0.2
-  query.outputSamplingRate = RATE
-  query.outputStereo = false
-  if (entry.slow) query.pauseLengthScale = 1.3
-  if (entry.oneMora)
-    for (const phrase of query.accent_phrases)
-      for (const mora of phrase.moras) {
-        mora.vowel_length =
-          mora.vowel === 'N'
-            ? mora.vowel_length * 1.8
-            : Math.max(mora.vowel_length * 1.8, ONE_MORA_VOWEL)
-        if (mora.pitch > 0) mora.pitch += ONE_MORA_LIFT
-      }
-  const wav = await (
-    await api(`/synthesis?speaker=${style.id}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(query),
-    })
-  ).arrayBuffer()
-  return encode(pcm16(Buffer.from(wav)))
-}
+const clipHash = (entry) =>
+  createHash('sha1')
+    .update(JSON.stringify([VERSION, 'kokoro', VOICE, entry.text, entry.slow]))
+    .digest('hex')
 
 function pcm16(wav) {
   let at = 12
@@ -94,8 +85,9 @@ function encode(samples) {
   let end = samples.findLastIndex((value) => Math.abs(value) > threshold)
   if (start < 0) start = end = 0
   start = Math.max(0, start - RATE * 0.05)
-  end = Math.min(samples.length, end + RATE * 0.18)
-  const clip = samples.slice(start, end)
+  end = Math.min(samples.length, end + RATE * 0.12)
+  const clip = new Int16Array(Math.round(RATE * 0.06) + (end - start) + Math.round(RATE * 0.12))
+  clip.set(samples.subarray(start, end), Math.round(RATE * 0.06))
   let peak = 1
   let energy = 0
   for (const value of clip) {
@@ -115,37 +107,68 @@ function encode(samples) {
   return Buffer.concat(parts.map((part) => Buffer.from(part)))
 }
 
-mkdirSync(CACHE, { recursive: true })
+/** Simpan klip yang sudah jadi di folder kerja ke cache, termasuk sisa proses yang terhenti di tengah. */
+function collect(work) {
+  if (!existsSync(work)) return
+  for (const name of readdirSync(work)) {
+    if (!/^[0-9a-f]{40}\.json$/.test(name)) continue
+    const result = JSON.parse(readFileSync(join(work, name), 'utf8'))
+    const wav = join(work, `${result.id}.wav`)
+    if (result.status === 'gagal' || !existsSync(wav)) {
+      console.error(`Gagal: ${result.text} (${result.problems.join(', ')})`)
+      continue
+    }
+    writeFileSync(join(CACHE, `${result.id}.json`), JSON.stringify(result))
+    writeFileSync(join(CACHE, `${result.id}.mp3`), encode(pcm16(readFileSync(wav))))
+  }
+  rmSync(work, { recursive: true, force: true })
+}
+
+mkdirSync(KOKORO, { recursive: true })
 mkdirSync(OUT, { recursive: true })
+
+const work = join(CACHE, 'kokoro-kerja')
+collect(work)
+const jobs = texts
+  .map((entry) => ({ id: clipHash(entry), text: entry.text, words: entry.words, slow: entry.slow }))
+  .filter((job, index, all) => all.findIndex((other) => other.id === job.id) === index)
+  .filter((job) => !existsSync(join(CACHE, `${job.id}.mp3`)))
+
+if (jobs.length) {
+  const { model, voice } = prepareModel()
+  mkdirSync(work)
+  writeFileSync(join(work, 'jobs.json'), JSON.stringify(jobs))
+  console.log(`Membuat ${jobs.length} klip baru dengan Kokoro (${VOICE})…`)
+  const run = spawnSync(
+    PYTHON,
+    ['-I', 'scripts/voice/kokoro.py', model, voice, join(work, 'jobs.json'), work],
+    { stdio: 'inherit' },
+  )
+  collect(work)
+  if (run.status !== 0) throw new Error(`kokoro.py terhenti (${run.status ?? run.signal})`)
+}
+
 const clips = {}
 const packs = new Map()
-let made = 0
-for (const [position, entry] of texts.entries()) {
-  const hash = createHash('sha1')
-    .update(
-      JSON.stringify([
-        VERSION,
-        SPEAKER,
-        STYLE,
-        entry.text,
-        entry.slow,
-        // Hanya kata satu suku kata yang punya pengaturan tambahan; klip lain tetap memakai cache lama.
-        ...(entry.oneMora ? [[ONE_MORA_VOWEL, ONE_MORA_LIFT]] : []),
-      ]),
-    )
-    .digest('hex')
-  const file = join(CACHE, `${hash}.mp3`)
-  if (!existsSync(file)) {
-    writeFileSync(file, await synthesize(entry))
-    made += 1
+const notes = []
+const status = {}
+for (const entry of texts) {
+  const hash = clipHash(entry)
+  // Teks yang gagal dibuat tetap tanpa klip dan dibacakan suara perangkat.
+  if (!existsSync(join(CACHE, `${hash}.mp3`))) {
+    notes.push(`${entry.key}\tgagal dibuat`)
+    continue
   }
-  const data = readFileSync(file)
+  const data = readFileSync(join(CACHE, `${hash}.mp3`))
+  const result = JSON.parse(readFileSync(join(CACHE, `${hash}.json`), 'utf8'))
+  status[result.status] = (status[result.status] ?? 0) + 1
+  if (result.status === 'periksa')
+    notes.push(`${entry.key}\t${result.problems.join(', ')}\t${result.phonemes}`)
   const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
   packs.set(entry.pack, pack)
   clips[entry.key] = [entry.pack, pack.size, data.length]
   pack.chunks.push(data)
   pack.size += data.length
-  if ((position + 1) % 50 === 0) console.log(`${position + 1}/${texts.length}`)
 }
 
 for (const name of readdirSync(OUT)) if (/^voice(-\d+)?\.bin$/.test(name)) rmSync(join(OUT, name))
@@ -153,8 +176,11 @@ for (const [id, pack] of [...packs].sort(([a], [b]) => a - b)) {
   writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
   console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
 }
-writeFileSync(
-  join(OUT, 'index.json'),
-  `${JSON.stringify({ speaker: `VOICEVOX:${SPEAKER}`, clips })}\n`,
+writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker: `Kokoro:${VOICE}`, clips })}\n`)
+writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)
+console.log(
+  `${texts.length} klip → ${OUT}/voice-*.bin (${Object.entries(status)
+    .map(([key, count]) => `${key} ${count}`)
+    .join(', ')})`,
 )
-console.log(`${texts.length} klip (${made} baru) → ${OUT}/voice-*.bin`)
+if (notes.length) console.log(`${notes.length} klip perlu didengar: ${CACHE}/periksa.txt`)

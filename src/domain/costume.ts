@@ -111,17 +111,19 @@ function shuffled<T>(list: readonly T[], next: () => number): T[] {
 /**
  * Sesi (urutan ke-n di tahap itu, mulai 0) yang memberi keping untuk satu akun. Sesi pertama tahap itu selalu
  * memberi keping. Sisanya: sesi tahap dibagi rata jadi 27 bagian dan di tiap bagian satu sesi acak memberi
- * keping, jadi tidak setiap sesi dapat keping, jaraknya tidak tertebak, dan ketiga kostum lengkap tepat saat
- * semua sesi tahap itu selesai.
+ * keping, jadi jaraknya tidak tertebak dan ketiga kostum lengkap tepat saat semua sesi tahap itu selesai.
+ * Tahap dengan kurang dari 27 sesi (dua unit berisi 24 sesi) memberi keping di setiap sesi, dan beberapa
+ * sesi sesudah sesi pertama memberi dua.
  */
 export function pieceSessions(stage: StageMeta, seed: number): number[] {
   const total = stage.units.reduce((sum, unit) => sum + sessionsOf(unit), 0)
   if (total === 0) return []
   const next = random(seed ^ Math.imul(stage.id, 0x85ebca6b))
+  const rest = Math.max(1, total - 1)
   return Array.from({ length: STAGE_PIECES }, (_, index) => {
     if (index === 0) return 0
-    const start = Math.floor((index * total) / STAGE_PIECES)
-    const end = Math.floor(((index + 1) * total) / STAGE_PIECES)
+    const start = 1 + Math.floor(((index - 1) * rest) / (STAGE_PIECES - 1))
+    const end = 1 + Math.floor((index * rest) / (STAGE_PIECES - 1))
     return Math.min(total - 1, start + Math.floor(next() * Math.max(1, end - start)))
   })
 }

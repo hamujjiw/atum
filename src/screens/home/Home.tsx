@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Paw, Skeleton } from '@/components/ui'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { chatAnchor } from '@/domain/chat'
 import { focusFor } from '@/domain/focus'
+import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { useAppState } from '@/hooks/useAppState'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -14,10 +16,12 @@ import { reducedMotion } from '@/lib/motion'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
+import { ChatOffer } from './ChatOffer'
 import { FocusCard } from './FocusCard'
 import { LessonPopover } from './LessonPopover'
 import { nextSessionIndex } from './mapLayout'
 import { PawMap } from './PawMap'
+import { SkipStageSheet } from './SkipStageSheet'
 import { StreakSheet } from './StreakSheet'
 import { UnitSheet } from './UnitSheet'
 import styles from './Home.module.css'
@@ -38,12 +42,14 @@ export function Home() {
   })
   const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
+  const [skipTarget, setSkipTarget] = useState<StageView | null>(null)
   const [streakOpen, setStreakOpen] = useState(false)
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>(
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
   )
   const currentRef = useRef<HTMLButtonElement>(null)
+  const offerRef = useRef<HTMLElement>(null)
 
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
@@ -60,9 +66,10 @@ export function Home() {
 
   useEffect(() => {
     if (status !== 'ready') return
-    const toe = currentRef.current
-    if (toe && toe.getBoundingClientRect().bottom > window.innerHeight - 120) {
-      toe.scrollIntoView({ block: 'center' })
+    // Tawaran ngobrol didahulukan supaya kartunya langsung terlihat; selain itu simpul yang sedang berjalan.
+    const target = offerRef.current ?? currentRef.current
+    if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
+      target.scrollIntoView({ block: 'center' })
     }
   }, [status])
 
@@ -111,6 +118,8 @@ export function Home() {
     else navigate(path)
   }
 
+  const onSkipStage = (stage: StageView) => setSkipTarget(stage)
+
   const onGuide = (unit: UnitView) => {
     if (unit.status === 'locked') showToast(t.home.nodeLocked)
     else setSheetUnit(unit)
@@ -153,6 +162,26 @@ export function Home() {
   }
 
   const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
+  const chatAt = view.currentUnitId ?? chatAnchor(course, state.progress)
+  const slots: Partial<Record<string, ReactNode>> = {}
+  if (focusRequires)
+    slots[focusRequires] = (
+      <FocusCard
+        onStart={(lessonId) => {
+          const path = `/pelajaran/${lessonId}`
+          if (guestBlocked) setLoginFor(path)
+          else navigate(path)
+        }}
+      />
+    )
+  // Tawaran ngobrol menyusul unit yang sedang berjalan, dekat posisi belajar.
+  if (chatAt)
+    slots[chatAt] = (
+      <>
+        <ChatOffer ref={offerRef} onStart={() => navigate('/ngobrol')} />
+        {slots[chatAt]}
+      </>
+    )
 
   return (
     <div className={styles.screen}>
@@ -160,21 +189,7 @@ export function Home() {
       <main className={styles.main}>
         <PawMap
           stages={view.stages}
-          slots={
-            focusRequires
-              ? {
-                  [focusRequires]: (
-                    <FocusCard
-                      onStart={(lessonId) => {
-                        const path = `/pelajaran/${lessonId}`
-                        if (guestBlocked) setLoginFor(path)
-                        else navigate(path)
-                      }}
-                    />
-                  ),
-                }
-              : undefined
-          }
+          slots={slots}
           catStage={stats.cat.stage}
           openLessonId={open?.lesson.meta.id ?? null}
           currentRef={currentRef}
@@ -182,6 +197,7 @@ export function Home() {
           onPad={onPad}
           onExam={onExam}
           onGuide={onGuide}
+          onSkipStage={onSkipStage}
           popover={
             open && (
               <LessonPopover
@@ -208,6 +224,17 @@ export function Home() {
         onSkip={(unit) => {
           setSheetUnit(null)
           const path = `/ulangan-unit/${unit.meta.id}?lompat=1`
+          if (guestBlocked) setLoginFor(path)
+          else navigate(path)
+        }}
+      />
+      <SkipStageSheet
+        stage={skipTarget}
+        skipped={skipTarget ? skippedStages(view, skipTarget.meta.id) : []}
+        onClose={() => setSkipTarget(null)}
+        onStart={(stage) => {
+          setSkipTarget(null)
+          const path = `/lompat-tahap/${stage.meta.id}`
           if (guestBlocked) setLoginFor(path)
           else navigate(path)
         }}

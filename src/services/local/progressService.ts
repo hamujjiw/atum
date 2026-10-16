@@ -1,4 +1,5 @@
 import { catStageOf } from '@/domain/catGrowth'
+import { CHAT_KEY } from '@/domain/chat'
 import { localDate } from '@/domain/dates'
 import {
   applyGoalMet,
@@ -117,7 +118,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       badges,
       history: trimHistory({ ...user.history, [today]: nextDay }),
     },
-    srs: { items: srsItems },
+    srs: { ...state.srs, items: srsItems },
   }
 
   const outcome: Outcome = {
@@ -180,7 +181,7 @@ export const progressService: ProgressService = {
           units,
           placement: { result: startUnit, takenAt: now },
         },
-        srs: { items: srsItems },
+        srs: { ...state.srs, items: srsItems },
       }
     })
   },
@@ -202,7 +203,7 @@ export const progressService: ProgressService = {
     const answered = applyAnswers(state.srs.items, result.answers, now).items
 
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { items: answered } },
+      { ...state, srs: { ...state.srs, items: answered } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -269,7 +270,7 @@ export const progressService: ProgressService = {
     }
 
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { items: answered } },
+      { ...state, srs: { ...state.srs, items: answered } },
       {
         xp: passed && !alreadyPassed ? XP.unitTest : 0,
         lessons: 1,
@@ -311,7 +312,7 @@ export const progressService: ProgressService = {
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { items } },
+      { ...state, srs: { ...state.srs, items } },
       {
         xp: reviewXp(correct),
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
@@ -330,7 +331,7 @@ export const progressService: ProgressService = {
     const { items } = applyAnswers(state.srs.items, result.answers, now)
     for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { items } },
+      { ...state, srs: { ...state.srs, items } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -344,6 +345,48 @@ export const progressService: ProgressService = {
     return { ...outcome, newItems: countNew(result.newItemIds) }
   },
 
+  async completeWordSession(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const words = applyAnswers(state.srs.words ?? {}, result.answers, now).items
+    for (const id of result.newItemIds) words[id] ??= newSrsItem(now)
+    const { nextState, outcome } = applyActivity(
+      { ...state, srs: { ...state.srs, words } },
+      { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
+      now,
+    )
+    store.replace(nextState)
+    return { ...outcome, newItems: countNew(result.newItemIds) }
+  },
+
+  async completeChat(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const { items } = applyAnswers(state.srs.items, result.answers, now)
+    const { nextState, outcome } = applyActivity(
+      { ...state, srs: { ...state.srs, items } },
+      { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
+      now,
+    )
+    const previous = state.progress.lessons[CHAT_KEY]
+    store.replace({
+      ...nextState,
+      progress: {
+        ...nextState.progress,
+        lessons: {
+          ...nextState.progress.lessons,
+          [CHAT_KEY]: {
+            completedAt: now,
+            bestAccuracy: Math.max(previous?.bestAccuracy ?? 0, result.accuracy),
+            timesCompleted: (previous?.timesCompleted ?? 0) + 1,
+            sessionsDone: 0,
+          },
+        },
+      },
+    })
+    return outcome
+  },
+
   async completeStageExam(result) {
     const now = Date.now()
     const state = store.getState()
@@ -351,7 +394,7 @@ export const progressService: ProgressService = {
     const alreadyPassed = state.progress.units[result.examId]?.status === 'completed'
     const { items } = applyAnswers(state.srs.items, result.answers, now)
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { items } },
+      { ...state, srs: { ...state.srs, items } },
       {
         xp: passed && !alreadyPassed ? XP.stageExam : 0,
         lessons: 1,
@@ -375,6 +418,39 @@ export const progressService: ProgressService = {
         },
       },
     })
+    return { ...outcome, passed, score: result.score }
+  },
+
+  async completeStageSkip(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const passed = result.score >= result.passScore
+    const items = applyAnswers(state.srs.items, result.answers, now).items
+    if (passed) {
+      const learned = await unitItemIds(result.unitIds)
+      const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
+      learned.forEach((id, index) => {
+        items[id] ??= knownItem(3, now, index, spread)
+      })
+    }
+    const { nextState, outcome } = applyActivity(
+      { ...state, srs: { ...state.srs, items } },
+      {
+        xp: passed ? XP.stageExam : 0,
+        lessons: 1,
+        reviews: 0,
+        newItemIds: [],
+        extraBadges: passed ? result.badges : [],
+      },
+      now,
+    )
+    const units = { ...nextState.progress.units }
+    if (passed) {
+      for (const id of [...result.unitIds, ...result.examIds]) {
+        units[id] = { ...units[id], status: 'completed' }
+      }
+    }
+    store.replace({ ...nextState, progress: { ...nextState.progress, units } })
     return { ...outcome, passed, score: result.score }
   },
 

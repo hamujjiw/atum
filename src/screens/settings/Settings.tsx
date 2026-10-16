@@ -9,6 +9,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { useAppState } from '@/hooks/useAppState'
+import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { furiganaMode } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -20,20 +21,26 @@ import {
   progressService,
   type Locale,
 } from '@/services'
-import type { RomajiAid, Settings as SettingsDoc, ThemeMode } from '@/services/types'
+import type { RomajiAid, Settings as SettingsDoc, ThemeMode, VoiceSource } from '@/services/types'
 import { t } from '@/strings'
 import styles from './Settings.module.css'
 
 const ROMAJI_OPTIONS: RomajiAid[] = ['auto', 'always', 'never']
+const FURIGANA_OPTIONS: RomajiAid[] = ['always', 'never']
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
+const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
+/** Contoh kalimat saat jenis suara diganti, supaya bedanya langsung terdengar. */
+// Harus kalimat dari materi supaya punya rekaman.
+const VOICE_SAMPLE = 'はじめまして。リナです。'
 
 const TOGGLES: {
-  key: Exclude<keyof SettingsDoc, 'furigana' | 'romaji' | 'theme'>
+  key: Exclude<keyof SettingsDoc, 'furigana' | 'romaji' | 'theme' | 'voice'>
   icon: IconName
   tone: string
 }[] = [
   { key: 'autoAudio', icon: 'volume', tone: 'blue' },
   { key: 'sfx', icon: 'music', tone: 'gold' },
+  { key: 'music', icon: 'headphones', tone: 'green' },
   { key: 'haptics', icon: 'vibrate', tone: 'purple' },
 ]
 
@@ -47,6 +54,7 @@ export function Settings() {
   const goal = user?.onboarding?.dailyGoal ?? 2
   const reason = user?.onboarding?.reason
   const linked = auth.status === 'linked' && user?.provider
+  const deviceVoice = useDeviceVoice()
 
   return (
     <div className={styles.screen}>
@@ -107,6 +115,9 @@ export function Settings() {
               </span>
               <span className={page.grow}>
                 <span>{t.settings[toggle.key]}</span>
+                {toggle.key === 'music' && (
+                  <span className={page.small}>{t.settings.musicBody}</span>
+                )}
                 {toggle.key === 'haptics' && (
                   <span className={page.small}>
                     {audioService.hapticsSupported
@@ -116,12 +127,35 @@ export function Settings() {
                 )}
               </span>
               <Switch
-                checked={settings?.[toggle.key] ?? false}
+                checked={settings?.[toggle.key] ?? toggle.key === 'music'}
                 label={t.settings[toggle.key]}
                 onChange={(value) => void progressService.updateSettings({ [toggle.key]: value })}
               />
             </div>
           ))}
+          <div className={cx(page.row, page.stack)}>
+            <span className={page.grow}>
+              <span>{t.settings.voice}</span>
+              <span className={page.small}>
+                {deviceVoice ? t.settings.voiceBody(deviceVoice) : t.settings.voiceNoDevice}
+              </span>
+            </span>
+            {deviceVoice && (
+              <Segmented<VoiceSource>
+                label={t.settings.voice}
+                value={settings?.voice ?? 'recorded'}
+                options={VOICE_OPTIONS.map((value) => ({
+                  value,
+                  label: t.settings.voiceModes[value],
+                }))}
+                onChange={(value) => {
+                  void progressService.updateSettings({ voice: value }).then(() => {
+                    audioService.play(VOICE_SAMPLE)
+                  })
+                }}
+              />
+            )}
+          </div>
           <div className={cx(page.row, page.stack)}>
             <span className={page.grow}>
               <span>{t.settings.furigana}</span>
@@ -130,7 +164,7 @@ export function Settings() {
             <Segmented<RomajiAid>
               label={t.settings.furigana}
               value={furiganaMode(settings?.furigana)}
-              options={ROMAJI_OPTIONS.map((value) => ({
+              options={FURIGANA_OPTIONS.map((value) => ({
                 value,
                 label: t.settings.romajiModes[value],
               }))}

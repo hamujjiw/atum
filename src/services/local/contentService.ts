@@ -7,6 +7,7 @@ import type {
   StrokeData,
   UnitContent,
 } from '@/domain/content'
+import type { ChatScript } from '@/domain/chat'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import glossaryJson from '../../../content/glossary.json'
@@ -56,6 +57,20 @@ export const glossary = new Map<string, Gloss>([
         ...(item.kana && item.kana !== item.jp ? { kana: item.kana } : {}),
       },
     ]),
+])
+
+/**
+ * Kamus untuk teks yang ditampilkan: kanji tunggal ikut masuk (dengan bacaan untuk suaranya sebagai furigana)
+ * supaya soal seperti "Apa artinya? 六" juga berfurigana. Tidak dipakai untuk suara.
+ */
+export const displayGlossary = new Map<string, Gloss>([
+  ...itemList
+    .filter((item) => item.type === 'kanji' && item.audioText)
+    .map((item): [string, Gloss] => [
+      item.jp,
+      { romaji: '', meaning: item.meaning ?? '', id: item.id, kana: item.audioText },
+    ]),
+  ...glossary,
 ])
 
 /**
@@ -157,5 +172,11 @@ export const contentService: ContentService = {
     if (!loader) return null
     const exam = (await loader()).default
     return translator ? translator.exam(exam) : exam
+  },
+  async getChats() {
+    const { chats } = (await import('../../../content/chats.json')).default as unknown as {
+      chats: ChatScript[]
+    }
+    return translator ? chats.map(translator.chat) : chats
   },
 }

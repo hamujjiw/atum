@@ -17,13 +17,13 @@ export const SUGGESTED_GOAL: Record<Reason, DailyGoal> = {
   penasaran: 1,
 }
 
-const UNITS_TO_N5 = 56
+const UNITS_TO_N5 = 16
 /** Tiap unit berisi 12 sesi pelajaran dan satu ulangan unit. */
 const SESSIONS_PER_UNIT = 13
 /** Sesi ulangan SRS, kira-kira satu untuk tiap tiga sesi pelajaran. */
 const REVIEW_SHARE = 1 / 3
 
-/** Perkiraan sesi untuk menyelesaikan sejumlah unit, termasuk sesi ulangan. 56 unit sekitar 970 sesi. */
+/** Perkiraan sesi untuk menyelesaikan sejumlah unit, termasuk sesi ulangan. 16 unit sekitar 280 sesi. */
 export function sessionsForUnits(units: number): number {
   return Math.round(units * SESSIONS_PER_UNIT * (1 + REVIEW_SHARE))
 }

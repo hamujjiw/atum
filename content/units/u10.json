@@ -5,138 +5,198 @@
       "id": "u10-l1",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "Vてもいいですか・Vてはいけません",
+              "body": "Bentuk て + もいいですか untuk minta izin. Bentuk て + はいけません artinya tidak boleh.",
+              "examples": [
+                {
+                  "jp": "ここでしゃしんをとってもいいですか。",
+                  "meaning": "Bolehkah saya memotret di sini?",
+                  "audioText": "ここでしゃしんをとってもいいですか"
+                },
+                {
+                  "jp": "このへやに入ってはいけません。",
+                  "meaning": "Tidak boleh masuk ke kamar ini.",
+                  "audioText": "このへやにはいってはいけません"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "ulang tahun"
+                "id": "mengambil; memotret"
               },
-              "choices": ["たんじょうび", "せんせい", "一", "みず"],
-              "answer": "たんじょうび",
-              "items": ["vocab:tanjoubi"]
+              "choices": ["とります", "なまえ", "じしょ", "母"],
+              "answer": "とります",
+              "items": ["vocab:torimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "いつ",
-                "audioText": "いつ"
+                "id": "duduk"
               },
-              "choices": ["kapan", "ulang tahun", "bahasa Jepang"],
-              "answer": "kapan",
-              "items": ["vocab:itsu"]
+              "choices": ["すわります", "とります", "しょくどう", "エレベーター"],
+              "answer": "すわります",
+              "items": ["vocab:suwarimasu"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "一日",
-                "audioText": "ついたち"
+                "id": "masuk"
               },
-              "choices": ["tanggal 1", "kapan", "ulang tahun"],
-              "answer": "tanggal 1",
-              "items": ["vocab:tsuitachi", "kanji:一", "kanji:日"]
+              "choices": ["入ります", "とります", "すわります", "うみ"],
+              "answer": "入ります",
+              "items": ["vocab:hairimasu"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "たんじょうび",
-              "choices": ["たんじょうび", "いつ", "ジュース"],
-              "answer": "たんじょうび",
-              "items": ["vocab:tanjoubi"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "いつ",
-              "choices": ["いつ", "たんじょうび", "きのう"],
-              "answer": "いつ",
-              "items": ["vocab:itsu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "ulang tahun"
-              },
-              "choices": ["たんじょうび", "いつ", "ぜんぶで"],
-              "answer": "たんじょうび",
-              "items": ["vocab:tanjoubi"]
-            },
-            {
-              "id": "q7",
               "type": "L03",
               "prompt": {
-                "jp": "いつ",
-                "audioText": "いつ"
+                "jp": "ここでしゃしんをとってもいいですか。",
+                "audioText": "ここでしゃしんをとってもいいですか"
               },
-              "choices": ["kapan", "tanggal 1", "ulang tahun"],
-              "answer": "kapan",
-              "items": ["vocab:itsu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "一日",
-                "audioText": "ついたち"
-              },
-              "choices": ["tanggal 1", "ulang tahun", "kapan"],
-              "answer": "tanggal 1",
-              "items": ["vocab:tsuitachi", "kanji:一", "kanji:日"]
-            },
-            {
-              "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["いつ", "kapan"],
-                ["一日", "tanggal 1"],
-                ["きょう", "hari ini"],
-                ["あした", "besok"]
+              "choices": [
+                "Bolehkah saya memotret di sini?",
+                "Bolehkah saya duduk di sini?",
+                "Anda makan di mana?"
               ],
+              "answer": "Bolehkah saya memotret di sini?",
               "items": [
-                "vocab:itsu",
-                "vocab:tsuitachi",
-                "kanji:一",
-                "kanji:日",
-                "vocab:kyou",
-                "vocab:ashita"
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:shashin",
+                "vocab:torimasu"
               ]
             },
             {
-              "id": "q10",
+              "id": "q5",
+              "type": "L03",
+              "prompt": {
+                "jp": "このへやに入ってはいけません。",
+                "audioText": "このへやにはいってはいけません"
+              },
+              "choices": [
+                "Tidak boleh masuk ke kamar ini.",
+                "Tidak boleh makan di sini.",
+                "Jam ini tidak mahal."
+              ],
+              "answer": "Tidak boleh masuk ke kamar ini.",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:heya",
+                "vocab:hairimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Ya, boleh."
+              },
+              "tokens": ["はい", "いいです", "よ"],
+              "distractors": ["とります", "も"],
+              "items": ["pattern:yo", "vocab:hai"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Bolehkah saya masuk?",
+                "before": "",
+                "after": "いいですか。"
+              },
+              "choices": ["入っても", "すわっても", "とっても"],
+              "answer": "入っても",
+              "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
+            },
+            {
+              "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "hari ini"
+                "id": "Bolehkah saya duduk di sini?"
               },
-              "choices": ["きょう", "たんじょうび", "いつ"],
-              "answer": "きょう",
-              "items": ["vocab:kyou"]
+              "choices": [
+                "ここにすわってもいいですか。",
+                "ここでしゃしんをとってもいいですか。",
+                "入ってもいいですか。"
+              ],
+              "answer": "ここにすわってもいいですか。",
+              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "はい いいですよ",
+              "choices": [
+                "はい、いいですよ。",
+                "ここでしゃしんをとってもいいですか。",
+                "ここにすわってもいいですか。"
+              ],
+              "answer": "はい、いいですよ。",
+              "items": ["pattern:yo", "vocab:hai"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Tidak boleh masuk ke kamar ini."
+              },
+              "tokens": ["この", "へや", "に", "入って", "は", "いけません"],
+              "distractors": ["とります", "の"],
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:heya",
+                "vocab:hairimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "あした",
-                "audioText": "あした"
+                "jp": "ここで食べてはいけません。",
+                "audioText": "ここでたべてはいけません"
               },
-              "choices": ["besok", "ulang tahun", "tanggal 1"],
-              "answer": "besok",
-              "items": ["vocab:ashita"],
+              "tokens": ["Tidak", "boleh", "makan", "di", "sini"],
+              "distractors": ["masuk", "duduk", "waktu"],
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "たんじょうび",
-                "audioText": "たんじょうび"
+                "id": "Tidak boleh makan di sini.",
+                "before": "",
+                "after": "で食べてはいけません。"
               },
-              "choices": ["ulang tahun", "tanggal 1", "kapan", "buku"],
-              "answer": "ulang tahun",
-              "items": ["vocab:tanjoubi"],
+              "choices": ["ここ", "あそこ", "そこ"],
+              "answer": "ここ",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ],
               "bare": true
             }
           ]
@@ -147,135 +207,179 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "二日",
-                "audioText": "ふつか"
+                "jp": "つかいます",
+                "audioText": "つかいます"
               },
-              "choices": ["tanggal 2", "ulang tahun", "kapan"],
-              "answer": "tanggal 2",
-              "items": ["vocab:futsuka", "kanji:二", "kanji:日"]
+              "choices": ["memakai, menggunakan", "masuk", "duduk"],
+              "answer": "memakai, menggunakan",
+              "items": ["vocab:tsukaimasu"]
             },
             {
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "三日",
-                "audioText": "みっか"
+                "jp": "電話します",
+                "audioText": "でんわします"
               },
-              "choices": ["tanggal 3", "tanggal 1", "kapan"],
-              "answer": "tanggal 3",
-              "items": ["vocab:mikka", "kanji:三", "kanji:日"]
+              "choices": ["menelepon", "masuk", "duduk"],
+              "answer": "menelepon",
+              "items": ["vocab:denwashimasu"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "四日",
-                "audioText": "よっか"
+                "id": "perpustakaan"
               },
-              "choices": ["tanggal 4", "ulang tahun", "tanggal 3"],
-              "answer": "tanggal 4",
-              "items": ["vocab:yokka", "kanji:四", "kanji:日"]
+              "choices": ["としょかん", "とります", "入ります", "すわります"],
+              "answer": "としょかん",
+              "items": ["vocab:toshokan"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "ふつか",
-              "choices": ["二日", "四日", "三日"],
-              "answer": "二日",
-              "items": ["vocab:futsuka", "kanji:二", "kanji:日"]
+              "type": "L06",
+              "prompt": {
+                "id": "Ya, boleh."
+              },
+              "tokens": ["はい", "いいです", "よ"],
+              "distractors": ["電話します", "な"],
+              "items": ["pattern:yo", "vocab:hai"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "みっか",
-              "choices": ["三日", "四日", "一日"],
-              "answer": "三日",
-              "items": ["vocab:mikka", "kanji:三", "kanji:日"]
+              "type": "L09",
+              "prompt": {
+                "id": "Bolehkah saya membaca buku di perpustakaan?",
+                "before": "",
+                "after": "でほんを読んでもいいですか。"
+              },
+              "choices": ["としょかん", "おんがく", "ちかく"],
+              "answer": "としょかん",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "二日",
-                "audioText": "ふつか"
+                "id": "Bolehkah saya menelepon?"
               },
-              "choices": ["tanggal 2", "tanggal 4", "tanggal 3"],
-              "answer": "tanggal 2",
-              "items": ["vocab:futsuka", "kanji:二", "kanji:日"]
+              "choices": [
+                "電話してもいいですか。",
+                "としょかんでほんを読んでもいいですか。",
+                "ここにすわってもいいですか。"
+              ],
+              "answer": "電話してもいいですか。",
+              "items": ["pattern:te-mo-ii", "vocab:denwashimasu"]
             },
             {
               "id": "q7",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "三日",
-                "audioText": "みっか"
+                "jp": "すみません、ちょっと…。",
+                "audioText": "すみません ちょっと"
               },
-              "choices": ["tanggal 3", "tanggal 1", "ulang tahun"],
-              "answer": "tanggal 3",
-              "items": ["vocab:mikka", "kanji:三", "kanji:日"]
+              "tokens": ["Maaf", "agak", "susah"],
+              "distractors": ["perpustakaan", "masuk", "duduk"],
+              "items": ["vocab:sumimasen", "vocab:chotto"]
             },
             {
               "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "四日",
-                "audioText": "よっか"
-              },
-              "choices": ["tanggal 4", "tanggal 3", "tanggal 2"],
-              "answer": "tanggal 4",
-              "items": ["vocab:yokka", "kanji:四", "kanji:日"]
+              "type": "L02",
+              "audioText": "としょかんででんわしてはいけません",
+              "choices": [
+                "としょかんで電話してはいけません。",
+                "としょかんでしゃしんをとってはいけません。",
+                "ここで食べてはいけません。"
+              ],
+              "answer": "としょかんで電話してはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:denwashimasu"
+              ]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["三日", "tanggal 3"],
-                ["四日", "tanggal 4"],
-                ["一日", "tanggal 1"],
-                ["たんじょうび", "ulang tahun"]
-              ],
+              "type": "L09",
+              "prompt": {
+                "id": "Bolehkah saya memakai komputer ini?",
+                "before": "このパソコンを",
+                "after": "いいですか。"
+              },
+              "choices": ["つかっても", "入っても", "電話しても"],
+              "answer": "つかっても",
               "items": [
-                "vocab:mikka",
-                "kanji:三",
-                "kanji:日",
-                "vocab:yokka",
-                "kanji:四",
-                "vocab:tsuitachi",
-                "kanji:一",
-                "vocab:tanjoubi"
+                "pattern:te-mo-ii",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:pasokon",
+                "vocab:tsukaimasu"
               ]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "tanggal 1"
+                "id": "Bolehkah saya memakai komputer ini?"
               },
-              "choices": ["一日", "二日", "四日"],
-              "answer": "一日",
-              "items": ["vocab:tsuitachi", "kanji:一", "kanji:日"]
+              "tokens": ["この", "パソコン", "を", "つかっても", "いいです", "か"],
+              "distractors": ["電話します", "な"],
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:pasokon",
+                "vocab:tsukaimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "たんじょうび",
-                "audioText": "たんじょうび"
+                "jp": "としょかんで電話してはいけません。",
+                "audioText": "としょかんででんわしてはいけません"
               },
-              "choices": ["ulang tahun", "kapan", "tanggal 1"],
-              "answer": "ulang tahun",
-              "items": ["vocab:tanjoubi"],
+              "choices": [
+                "Tidak boleh menelepon di perpustakaan.",
+                "Tidak boleh memotret di perpustakaan.",
+                "Tidak boleh makan di sini."
+              ],
+              "answer": "Tidak boleh menelepon di perpustakaan.",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:denwashimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "tanggal 2"
+                "id": "Bolehkah saya membaca buku di perpustakaan?"
               },
-              "choices": ["二日", "四日", "一日", "三日"],
-              "answer": "二日",
-              "items": ["vocab:futsuka", "kanji:二", "kanji:日"],
+              "choices": [
+                "としょかんでほんを読んでもいいですか。",
+                "ここでしゃしんをとってもいいですか。",
+                "このパソコンをつかってもいいですか。"
+              ],
+              "answer": "としょかんでほんを読んでもいいですか。",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ],
               "bare": true
             }
           ]
@@ -284,138 +388,193 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "五日",
-                "audioText": "いつか"
+                "id": "tidak boleh, jangan"
               },
-              "choices": ["tanggal 5", "tanggal 2", "tanggal 4"],
-              "answer": "tanggal 5",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"]
+              "choices": ["だめ", "とります", "すわります", "としょかん"],
+              "answer": "だめ",
+              "items": ["vocab:dame"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Pilih bentuk yang pas",
               "prompt": {
-                "jp": "六日",
-                "audioText": "むいか"
+                "id": "Bolehkah saya duduk di sini?",
+                "jp": "ここにすわってもいいですか。"
               },
-              "choices": ["tanggal 6", "kapan", "tanggal 5"],
-              "answer": "tanggal 6",
-              "items": ["vocab:muika", "kanji:六", "kanji:日"]
+              "choices": [
+                "ここにすわってはいけません。",
+                "ここにすわりました。",
+                "ここにすわりたいです。"
+              ],
+              "answer": "ここにすわってはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:te-mo-ii",
+                "vocab:koko",
+                "vocab:suwarimasu"
+              ]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "七日",
-                "audioText": "なのか"
+                "id": "Bolehkah saya duduk di sini?"
               },
-              "choices": ["tanggal 7", "tanggal 2", "tanggal 4"],
-              "answer": "tanggal 7",
-              "items": ["vocab:nanoka", "kanji:七", "kanji:日"]
+              "tokens": ["ここ", "に", "すわっても", "いいです", "か"],
+              "distractors": ["としょかん", "だけ"],
+              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "いつか",
-              "choices": ["五日", "六日", "一日"],
-              "answer": "五日",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"]
+              "type": "L09",
+              "prompt": {
+                "id": "Bolehkah saya memakai komputer ini?",
+                "before": "このパソコンを",
+                "after": "いいですか。"
+              },
+              "choices": ["つかっても", "電話しても", "入っても"],
+              "answer": "つかっても",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:pasokon",
+                "vocab:tsukaimasu"
+              ]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "むいか",
-              "choices": ["六日", "七日", "一日"],
-              "answer": "六日",
-              "items": ["vocab:muika", "kanji:六", "kanji:日"]
+              "type": "L04",
+              "prompt": {
+                "id": "Tidak, tidak boleh."
+              },
+              "choices": ["いいえ、だめです。", "いいえ、五時です。", "いいえ、まだです。"],
+              "answer": "いいえ、だめです。",
+              "items": ["vocab:iie", "vocab:dame"]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "五日",
-                "audioText": "いつか"
+                "jp": "としょかんでしゃしんをとってはいけません。",
+                "audioText": "としょかんでしゃしんをとってはいけません"
               },
-              "choices": ["tanggal 5", "tanggal 4", "tanggal 3"],
-              "answer": "tanggal 5",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"]
+              "tokens": ["Tidak", "boleh", "memotret", "di", "perpustakaan"],
+              "distractors": ["masuk", "duduk", "menulis"],
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:shashin",
+                "vocab:torimasu"
+              ]
             },
             {
               "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "六日",
-                "audioText": "むいか"
-              },
-              "choices": ["tanggal 6", "tanggal 3", "ulang tahun"],
-              "answer": "tanggal 6",
-              "items": ["vocab:muika", "kanji:六", "kanji:日"]
+              "type": "L02",
+              "audioText": "ここでたべてはいけません",
+              "choices": [
+                "ここで食べてはいけません。",
+                "としょかんで電話してはいけません。",
+                "としょかんでしゃしんをとってはいけません。"
+              ],
+              "answer": "ここで食べてはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q8",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "七日",
-                "audioText": "なのか"
+                "id": "Bolehkah saya membaca buku di perpustakaan?",
+                "before": "",
+                "after": "でほんを読んでもいいですか。"
               },
-              "choices": ["tanggal 7", "tanggal 3", "ulang tahun"],
-              "answer": "tanggal 7",
-              "items": ["vocab:nanoka", "kanji:七", "kanji:日"]
+              "choices": ["としょかん", "いしゃ", "はさみ"],
+              "answer": "としょかん",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ]
             },
             {
               "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["六日", "tanggal 6"],
-                ["七日", "tanggal 7"],
-                ["三日", "tanggal 3"],
-                ["四日", "tanggal 4"]
-              ],
+              "type": "L06",
+              "prompt": {
+                "id": "Tidak boleh memotret di perpustakaan."
+              },
+              "tokens": ["としょかん", "で", "しゃしん", "を", "とって", "は", "いけません"],
+              "distractors": ["入ります", "へ"],
               "items": [
-                "vocab:muika",
-                "kanji:六",
-                "kanji:日",
-                "vocab:nanoka",
-                "kanji:七",
-                "vocab:mikka",
-                "kanji:三",
-                "vocab:yokka",
-                "kanji:四"
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:shashin",
+                "vocab:torimasu"
               ]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "tanggal 3"
+                "jp": "ここにすわってもいいですか。",
+                "audioText": "ここにすわってもいいですか"
               },
-              "choices": ["三日", "一日", "五日"],
-              "answer": "三日",
-              "items": ["vocab:mikka", "kanji:三", "kanji:日"]
+              "choices": [
+                "Bolehkah saya duduk di sini?",
+                "Bolehkah saya memotret di sini?",
+                "Bolehkah saya masuk?"
+              ],
+              "answer": "Bolehkah saya duduk di sini?",
+              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "四日",
-                "audioText": "よっか"
+                "id": "Tidak boleh makan di sini."
               },
-              "choices": ["tanggal 4", "tanggal 5", "kapan"],
-              "answer": "tanggal 4",
-              "items": ["vocab:yokka", "kanji:四", "kanji:日"],
+              "choices": [
+                "ここで食べてはいけません。",
+                "としょかんでしゃしんをとってはいけません。",
+                "としょかんで電話してはいけません。"
+              ],
+              "answer": "ここで食べてはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "tanggal 5"
+                "jp": "としょかんでほんを読んでもいいですか。",
+                "audioText": "としょかんでほんをよんでもいいですか"
               },
-              "choices": ["五日", "一日", "六日", "四日"],
-              "answer": "五日",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"],
+              "tokens": ["Bolehkah", "saya", "membaca", "buku", "di", "perpustakaan"],
+              "distractors": ["duduk", "masuk", "foto"],
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ],
               "bare": true
             }
           ]
@@ -426,161 +585,21 @@
       "id": "u10-l2",
       "sessions": [
         {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "八日",
-                "audioText": "ようか"
-              },
-              "choices": ["tanggal 8", "tanggal 4", "tanggal 5"],
-              "answer": "tanggal 8",
-              "items": ["vocab:youka", "kanji:八", "kanji:日"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "九日",
-                "audioText": "ここのか"
-              },
-              "choices": ["tanggal 9", "kapan", "tanggal 2"],
-              "answer": "tanggal 9",
-              "items": ["vocab:kokonoka", "kanji:九", "kanji:日"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "十日",
-                "audioText": "とおか"
-              },
-              "choices": ["tanggal 10", "tanggal 7", "tanggal 3"],
-              "answer": "tanggal 10",
-              "items": ["vocab:tooka", "kanji:十", "kanji:日"]
-            },
-            {
-              "id": "q4",
-              "type": "L02",
-              "audioText": "ようか",
-              "choices": ["八日", "二日", "九日"],
-              "answer": "八日",
-              "items": ["vocab:youka", "kanji:八", "kanji:日"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ここのか",
-              "choices": ["九日", "四日", "五日"],
-              "answer": "九日",
-              "items": ["vocab:kokonoka", "kanji:九", "kanji:日"]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "八日",
-                "audioText": "ようか"
-              },
-              "choices": ["tanggal 8", "ulang tahun", "tanggal 5"],
-              "answer": "tanggal 8",
-              "items": ["vocab:youka", "kanji:八", "kanji:日"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "九日",
-                "audioText": "ここのか"
-              },
-              "choices": ["tanggal 9", "kapan", "tanggal 3"],
-              "answer": "tanggal 9",
-              "items": ["vocab:kokonoka", "kanji:九", "kanji:日"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "十日",
-                "audioText": "とおか"
-              },
-              "choices": ["tanggal 10", "tanggal 6", "tanggal 5"],
-              "answer": "tanggal 10",
-              "items": ["vocab:tooka", "kanji:十", "kanji:日"]
-            },
-            {
-              "id": "q9",
-              "type": "L05",
-              "pairs": [
-                ["九日", "tanggal 9"],
-                ["十日", "tanggal 10"],
-                ["五日", "tanggal 5"],
-                ["七日", "tanggal 7"]
-              ],
-              "items": [
-                "vocab:kokonoka",
-                "kanji:九",
-                "kanji:日",
-                "vocab:tooka",
-                "kanji:十",
-                "vocab:itsuka",
-                "kanji:五",
-                "vocab:nanoka",
-                "kanji:七"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "tanggal 5"
-              },
-              "choices": ["五日", "四日", "一日"],
-              "answer": "五日",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "七日",
-                "audioText": "なのか"
-              },
-              "choices": ["tanggal 7", "kapan", "tanggal 9"],
-              "answer": "tanggal 7",
-              "items": ["vocab:nanoka", "kanji:七", "kanji:日"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "tanggal 8"
-              },
-              "choices": ["八日", "五日", "七日", "九日"],
-              "answer": "八日",
-              "items": ["vocab:youka", "kanji:八", "kanji:日"],
-              "bare": true
-            }
-          ]
-        },
-        {
           "cards": [
             {
               "kind": "pattern",
-              "title": "〜月〜日",
-              "body": "Bulan: angka + 月 (がつ). April, Juli, dan September dibaca しがつ, しちがつ, dan くがつ. Tanggal 1 sampai 10 dan 20 punya bacaan khusus seperti ついたち dan はつか.",
+              "title": "Vています (keadaan)",
+              "body": "ています juga dipakai untuk keadaan yang sedang berlangsung: すんでいます tinggal, しっています tahu, けっこんしています sudah menikah. Negatif しっています adalah しりません.",
               "examples": [
                 {
-                  "jp": "たんじょうびは五月五日です。",
-                  "meaning": "Ulang tahun saya tanggal 5 Mei.",
-                  "audioText": "たんじょうびはごがついつかです"
+                  "jp": "とうきょうにすんでいます。",
+                  "meaning": "Saya tinggal di Tokyo.",
+                  "audioText": "とうきょうにすんでいます"
                 },
                 {
-                  "jp": "きょうは四月一日です。",
-                  "meaning": "Hari ini tanggal 1 April.",
-                  "audioText": "きょうはしがつついたちです"
+                  "jp": "たなかさんをしっていますか。",
+                  "meaning": "Apakah Anda kenal Pak Tanaka?",
+                  "audioText": "たなかさんをしっていますか"
                 }
               ]
             }
@@ -588,165 +607,173 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "二十日",
-                "audioText": "はつか"
+                "id": "tinggal"
               },
-              "choices": ["tanggal 20", "tanggal 2", "tanggal 1"],
-              "answer": "tanggal 20",
-              "items": ["vocab:hatsuka", "kanji:二", "kanji:十", "kanji:日"]
+              "choices": ["すみます", "入ります", "すわります", "とります"],
+              "answer": "すみます",
+              "items": ["vocab:sumimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "たんじょうびはいつですか。",
-                "audioText": "たんじょうびはいつですか"
+                "id": "Tokyo"
               },
-              "choices": ["Ulang tahunnya kapan?", "Bukan, tanggal 6.", "Besok tanggal 20."],
-              "answer": "Ulang tahunnya kapan?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": ["とうきょう", "とります", "すみます", "入ります"],
+              "answer": "とうきょう",
+              "items": ["vocab:toukyou"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "たんじょうびは五月五日です。",
-                "audioText": "たんじょうびはごがついつかです"
+                "jp": "どこにすんでいますか。",
+                "audioText": "どこにすんでいますか"
               },
               "choices": [
-                "Ulang tahun saya tanggal 5 Mei.",
-                "Besok tanggal 20.",
-                "Apakah besok tanggal 4?"
+                "Anda tinggal di mana?",
+                "Anak laki-laki itu ada di mana?",
+                "Mbak Rina ada di mana?"
               ],
-              "answer": "Ulang tahun saya tanggal 5 Mei.",
+              "answer": "Anda tinggal di mana?",
               "items": [
-                "pattern:gappi",
-                "vocab:tanjoubi",
-                "vocab:go",
-                "vocab:itsuka",
-                "kanji:五",
-                "kanji:月",
-                "kanji:日"
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:sumimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q4",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "きょうは四月一日です。",
-                "audioText": "きょうはしがつついたちです"
+                "id": "Saya tinggal di Tokyo."
               },
-              "choices": [
-                "Hari ini tanggal 1 April.",
-                "Besok tanggal 20.",
-                "Ulang tahunnya kapan?"
-              ],
-              "answer": "Hari ini tanggal 1 April.",
+              "tokens": ["とうきょう", "に", "すんで", "います"],
+              "distractors": ["としょかん", "な"],
               "items": [
-                "pattern:gappi",
-                "vocab:kyou",
-                "vocab:tsuitachi",
-                "kanji:四",
-                "kanji:月",
-                "kanji:一",
-                "kanji:日"
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "たんじょうびはいつですか。",
-                "audioText": "たんじょうびはいつですか"
+                "id": "Mbak Rina tinggal di Tokyo.",
+                "before": "リナさんは",
+                "after": "にすんでいます。"
               },
-              "tokens": ["Ulang", "tahunnya", "kapan"],
-              "distractors": ["besok", "tanggal", "20"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": ["とうきょう", "としょかん", "へや"],
+              "answer": "とうきょう",
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ulang tahunnya kapan?"
+                "id": "Tidak boleh makan di sini."
               },
-              "tokens": ["たんじょうび", "は", "いつ", "です", "か"],
-              "distractors": ["二十日", "ね"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": [
+                "ここで食べてはいけません。",
+                "としょかんで電話してはいけません。",
+                "としょかんでしゃしんをとってはいけません。"
+              ],
+              "answer": "ここで食べてはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ulang tahun saya tanggal 5 Mei."
+                "jp": "はい、いいですよ。",
+                "audioText": "はい いいですよ"
               },
-              "tokens": ["たんじょうび", "は", "五", "月", "五日", "です"],
-              "distractors": ["十日", "ね"],
-              "items": [
-                "pattern:gappi",
-                "vocab:tanjoubi",
-                "vocab:go",
-                "vocab:itsuka",
-                "kanji:五",
-                "kanji:月",
-                "kanji:日"
-              ]
+              "tokens": ["Ya", "boleh"],
+              "distractors": ["perpustakaan", "masuk", "duduk"],
+              "items": ["pattern:yo", "vocab:hai"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "きょうはしがつついたちです",
-              "choices": ["きょうは四月一日です。", "やすみはいつですか。", "七月七日です。"],
-              "answer": "きょうは四月一日です。",
+              "audioText": "ここでたべてはいけません",
+              "choices": [
+                "ここで食べてはいけません。",
+                "としょかんで電話してはいけません。",
+                "としょかんでしゃしんをとってはいけません。"
+              ],
+              "answer": "ここで食べてはいけません。",
               "items": [
-                "pattern:gappi",
-                "vocab:kyou",
-                "vocab:tsuitachi",
-                "kanji:四",
-                "kanji:月",
-                "kanji:一",
-                "kanji:日"
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
               ]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "before": "たんじょうびは",
-                "after": "ですか。"
+                "id": "Anda tinggal di mana?",
+                "before": "どこに",
+                "after": "いますか。"
               },
-              "choices": ["いつ", "を", "と"],
-              "answer": "いつ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": ["すんで", "電話して", "すわって"],
+              "answer": "すんで",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Ulang tahunnya kapan?"
+                "id": "Ya, boleh."
               },
-              "choices": ["たんじょうびはいつですか。", "七月七日です。", "やすみはいつですか。"],
-              "answer": "たんじょうびはいつですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "tokens": ["はい", "いいです", "よ"],
+              "distractors": ["とります", "じゃありません"],
+              "items": ["pattern:yo", "vocab:hai"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "たんじょうびは五月五日です。",
-                "audioText": "たんじょうびはごがついつかです"
+                "jp": "とうきょうにすんでいます。",
+                "audioText": "とうきょうにすんでいます"
               },
-              "tokens": ["Ulang", "tahun", "saya", "tanggal", "5", "Mei"],
-              "distractors": ["7", "Juli", "tahunnya"],
+              "choices": [
+                "Saya tinggal di Tokyo.",
+                "Mbak Rina tinggal di Tokyo.",
+                "Anda tinggal di mana?"
+              ],
+              "answer": "Saya tinggal di Tokyo.",
               "items": [
-                "pattern:gappi",
-                "vocab:tanjoubi",
-                "vocab:go",
-                "vocab:itsuka",
-                "kanji:五",
-                "kanji:月",
-                "kanji:日"
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
               ],
               "bare": true
             },
@@ -754,11 +781,21 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "tanggal 7"
+                "id": "Mbak Rina tinggal di Tokyo."
               },
-              "choices": ["七日", "六日", "九日", "四日"],
-              "answer": "七日",
-              "items": ["vocab:nanoka", "kanji:七", "kanji:日"],
+              "choices": [
+                "リナさんはとうきょうにすんでいます。",
+                "リナさんはどこにいますか。",
+                "とうきょうにすんでいます。"
+              ],
+              "answer": "リナさんはとうきょうにすんでいます。",
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -769,173 +806,394 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "あしたは二十日です。",
-                "audioText": "あしたははつかです"
+                "jp": "しります",
+                "audioText": "しります"
               },
-              "choices": ["Besok tanggal 20.", "Liburnya kapan?", "Apakah besok tanggal 4?"],
-              "answer": "Besok tanggal 20.",
-              "items": [
-                "pattern:wa-desu",
-                "vocab:ashita",
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日"
-              ]
+              "choices": ["mengetahui, kenal", "masuk", "tinggal"],
+              "answer": "mengetahui, kenal",
+              "items": ["vocab:shirimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "七月七日です。",
-                "audioText": "しちがつなのかです"
+                "id": "menikah"
               },
-              "choices": [
-                "Tanggal 7 Juli.",
-                "Apakah besok tanggal 4?",
-                "Hari ini tanggal 1 April."
-              ],
-              "answer": "Tanggal 7 Juli.",
-              "items": ["pattern:gappi", "vocab:nanoka", "kanji:七", "kanji:月", "kanji:日"]
+              "choices": ["けっこんします", "としょかん", "とります", "すわります"],
+              "answer": "けっこんします",
+              "items": ["vocab:kekkonshimasu"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "あしたは四日ですか。",
-                "audioText": "あしたはよっかですか"
+                "id": "nomor telepon"
               },
-              "choices": ["Apakah besok tanggal 4?", "Liburnya kapan?", "Besok tanggal 20."],
-              "answer": "Apakah besok tanggal 4?",
-              "items": [
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:ashita",
-                "vocab:yokka",
-                "kanji:四",
-                "kanji:日"
-              ]
+              "choices": ["でんわばんごう", "すわります", "けっこんします", "だめ"],
+              "answer": "でんわばんごう",
+              "items": ["vocab:denwabangou"]
             },
             {
               "id": "q4",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "いいえ、六日です。",
-                "audioText": "いいえ むいかです"
+                "id": "Tidak, saya tidak tahu."
               },
-              "choices": ["Bukan, tanggal 6.", "Tanggal 7 Juli.", "Apakah besok tanggal 4?"],
-              "answer": "Bukan, tanggal 6.",
-              "items": ["vocab:iie", "vocab:muika", "kanji:六", "kanji:日"]
+              "tokens": ["いいえ", "しりません"],
+              "distractors": ["けっこんします", "だけ"],
+              "items": ["pattern:masen", "vocab:iie", "vocab:shirimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "あしたは二十日です。",
-                "audioText": "あしたははつかです"
+                "id": "Apakah Anda sudah menikah?",
+                "before": "",
+                "after": "いますか。"
               },
-              "tokens": ["Besok", "tanggal", "20"],
-              "distractors": ["hari", "ini", "1"],
+              "choices": ["けっこんして", "しって", "すんで"],
+              "answer": "けっこんして",
               "items": [
-                "pattern:wa-desu",
-                "vocab:ashita",
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日"
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Besok tanggal 20."
+                "id": "Ya, saya kenal."
               },
-              "tokens": ["あした", "は", "二十日", "です"],
-              "distractors": ["六日", "ね"],
-              "items": [
-                "pattern:wa-desu",
-                "vocab:ashita",
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日"
-              ]
+              "choices": [
+                "はい、しっています。",
+                "たなかさんをしっていますか。",
+                "リナさんのでんわばんごうをしっていますか。"
+              ],
+              "answer": "はい、しっています。",
+              "items": ["pattern:te-imasu-keadaan", "vocab:hai", "vocab:shirimasu", "vocab:imasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Tanggal 7 Juli."
+                "jp": "リナさんのでんわばんごうをしっていますか。",
+                "audioText": "リナさんのでんわばんごうをしっていますか"
               },
-              "tokens": ["七月", "七日", "です"],
-              "distractors": ["四日", "の"],
-              "items": ["pattern:gappi", "vocab:nanoka", "kanji:七", "kanji:月", "kanji:日"]
+              "tokens": ["Apakah", "Anda", "tahu", "nomor", "telepon", "Mbak", "Rina"],
+              "distractors": ["duduk", "masuk", "perpustakaan"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:no",
+                "pattern:desu-ka",
+                "vocab:denwabangou",
+                "vocab:shirimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "いいえ むいかです",
-              "choices": ["いいえ、六日です。", "あしたは四日ですか。", "きょうは四月一日です。"],
-              "answer": "いいえ、六日です。",
-              "items": ["vocab:iie", "vocab:muika", "kanji:六", "kanji:日"]
+              "audioText": "いいえ けっこんしていません",
+              "choices": [
+                "いいえ、けっこんしていません。",
+                "いいえ、いません。",
+                "やまださんはけっこんしています。"
+              ],
+              "answer": "いいえ、けっこんしていません。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:masen",
+                "vocab:iie",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "before": "あしたは四日です",
-                "after": "。"
+                "id": "Bu Yamada sudah menikah.",
+                "before": "やまださんは",
+                "after": "います。"
               },
-              "choices": ["か", "を", "と"],
-              "answer": "か",
+              "choices": ["けっこんして", "すわって", "すんで"],
+              "answer": "けっこんして",
               "items": [
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:ashita",
-                "vocab:yokka",
-                "kanji:四",
-                "kanji:日"
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Besok tanggal 20."
+                "id": "Apakah Anda kenal Pak Tanaka?"
               },
-              "choices": ["あしたは二十日です。", "七月七日です。", "やすみはいつですか。"],
-              "answer": "あしたは二十日です。",
+              "tokens": ["たなか", "さん", "を", "しって", "います", "か"],
+              "distractors": ["とります", "や"],
               "items": [
-                "pattern:wa-desu",
-                "vocab:ashita",
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日"
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shirimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "七月七日です。",
-                "audioText": "しちがつなのかです"
+                "jp": "いいえ、しりません。",
+                "audioText": "いいえ しりません"
               },
-              "tokens": ["Tanggal", "7", "Juli"],
-              "distractors": ["ulang", "tahun", "saya"],
-              "items": ["pattern:gappi", "vocab:nanoka", "kanji:七", "kanji:月", "kanji:日"],
+              "choices": [
+                "Tidak, saya tidak tahu.",
+                "Belum, saya belum menikah.",
+                "Tidak, tidak boleh."
+              ],
+              "answer": "Tidak, saya tidak tahu.",
+              "items": ["pattern:masen", "vocab:iie", "vocab:shirimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "tanggal 5"
+                "id": "Belum, saya belum menikah."
               },
-              "choices": ["五日", "二十日", "六日", "九日"],
-              "answer": "五日",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"],
+              "choices": [
+                "いいえ、けっこんしていません。",
+                "いいえ、いません。",
+                "やまださんはけっこんしています。"
+              ],
+              "answer": "いいえ、けっこんしていません。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:masen",
+                "vocab:iie",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "bank"
+              },
+              "choices": ["ぎんこう", "とります", "すわります", "だめ"],
+              "answer": "ぎんこう",
+              "items": ["vocab:ginkou"]
+            },
+            {
+              "id": "q2",
+              "type": "L06",
+              "prompt": {
+                "id": "Anda bekerja di mana?"
+              },
+              "tokens": ["どこ", "で", "はたらいて", "います", "か"],
+              "distractors": ["ぎんこう", "が"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:de-basho",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:hatarakimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Bu Yamada sudah menikah.",
+                "before": "やまださんは",
+                "after": "います。"
+              },
+              "choices": ["けっこんして", "すわって", "しって"],
+              "answer": "けっこんして",
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Mbak Rina tinggal di Tokyo."
+              },
+              "choices": [
+                "リナさんはとうきょうにすんでいます。",
+                "リナさんはどこにいますか。",
+                "とうきょうにすんでいます。"
+              ],
+              "answer": "リナさんはとうきょうにすんでいます。",
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "どこにすんでいますか。",
+                "audioText": "どこにすんでいますか"
+              },
+              "tokens": ["Anda", "tinggal", "di", "mana"],
+              "distractors": ["duduk", "bank", "perpustakaan"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "ちちはぎんこうではたらいています",
+              "choices": [
+                "父はぎんこうではたらいています。",
+                "どこではたらいていますか。",
+                "父はしんぶんを読んでいます。"
+              ],
+              "answer": "父はぎんこうではたらいています。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:de-basho",
+                "vocab:chichi",
+                "vocab:ginkou",
+                "vocab:hatarakimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah Anda kenal Pak Tanaka?",
+                "before": "たなかさんを",
+                "after": "いますか。"
+              },
+              "choices": ["しって", "入って", "けっこんして"],
+              "answer": "しって",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shirimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Mbak Rina tinggal di Tokyo."
+              },
+              "tokens": ["リナ", "さん", "は", "とうきょう", "に", "すんで", "います"],
+              "distractors": ["すわります", "や"],
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "やまださんはけっこんしています。",
+                "audioText": "やまださんはけっこんしています"
+              },
+              "choices": [
+                "Bu Yamada sudah menikah.",
+                "Mbak Rina tinggal di Tokyo.",
+                "Mbak Rina sedang membaca buku."
+              ],
+              "answer": "Bu Yamada sudah menikah.",
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "どこにすんでいますか",
+              "choices": [
+                "どこにすんでいますか。",
+                "リナさんはどこにいますか。",
+                "男の子はどこにいますか。"
+              ],
+              "answer": "どこにすんでいますか。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah Anda kenal Pak Tanaka?"
+              },
+              "choices": [
+                "たなかさんをしっていますか。",
+                "リナさんのでんわばんごうをしっていますか。",
+                "たなかさんは何をしていますか。"
+              ],
+              "answer": "たなかさんをしっていますか。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shirimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "どこではたらいていますか。",
+                "audioText": "どこではたらいていますか"
+              },
+              "tokens": ["Anda", "bekerja", "di", "mana"],
+              "distractors": ["masuk", "bank", "duduk"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:de-basho",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:hatarakimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -946,191 +1204,218 @@
       "id": "u10-l3",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "V1て、V2て、V3ます・V1てから",
+              "body": "Beberapa kegiatan berurutan disambung dengan bentuk て, dan kata kerja terakhir menentukan waktunya. てから artinya setelah.",
+              "examples": [
+                {
+                  "jp": "あさおきて、シャワーをあびて、学校へ行きます。",
+                  "meaning": "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+                  "audioText": "あさおきて シャワーをあびて がっこうへいきます"
+                },
+                {
+                  "jp": "ごはんを食べてから、しゅくだいをします。",
+                  "meaning": "Setelah makan, saya mengerjakan PR.",
+                  "audioText": "ごはんをたべてから しゅくだいをします"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "今年",
-                "audioText": "ことし"
+                "id": "pagi"
               },
-              "choices": ["tahun ini", "tanggal 6", "tanggal 8"],
-              "answer": "tahun ini",
-              "items": ["vocab:kotoshi", "kanji:今", "kanji:年"]
+              "choices": ["あさ", "入ります", "ぎんこう", "だめ"],
+              "answer": "あさ",
+              "items": ["vocab:asa"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "らいねん",
-                "audioText": "らいねん"
+                "id": "pancuran, shower"
               },
-              "choices": ["tahun depan", "tanggal 3", "tanggal 5"],
-              "answer": "tahun depan",
-              "items": ["vocab:rainen"]
+              "choices": ["シャワー", "けっこんします", "すみます", "とうきょう"],
+              "answer": "シャワー",
+              "items": ["vocab:shawaa"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "きょねん",
-                "audioText": "きょねん"
+                "jp": "あびます",
+                "audioText": "あびます"
               },
-              "choices": ["tahun lalu", "tanggal 9", "tanggal 3"],
-              "answer": "tahun lalu",
-              "items": ["vocab:kyonen"]
+              "choices": ["mandi (pancuran)", "tinggal", "mengetahui, kenal"],
+              "answer": "mandi (pancuran)",
+              "items": ["vocab:abimasu"]
             },
             {
               "id": "q4",
               "type": "L03",
-              "instruction": "Apa arti kanji ini?",
               "prompt": {
-                "jp": "年",
-                "audioText": "ことし"
+                "jp": "あさおきて、シャワーをあびて、学校へ行きます。",
+                "audioText": "あさおきて シャワーをあびて がっこうへいきます"
               },
-              "choices": ["tahun", "hari; matahari", "tujuh"],
-              "answer": "tahun",
-              "items": ["kanji:年"]
+              "choices": [
+                "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+                "Anda pergi ke supermarket untuk membeli apa?",
+                "Saya pergi ke sekolah naik kereta."
+              ],
+              "answer": "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q5",
-              "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
+              "type": "L03",
               "prompt": {
-                "id": "tahun ini",
-                "jp": "今年"
+                "jp": "ごはんを食べてから、しゅくだいをします。",
+                "audioText": "ごはんをたべてから しゅくだいをします"
               },
-              "choices": ["ことし", "むいか", "みっか"],
-              "answer": "ことし",
-              "items": ["vocab:kotoshi", "kanji:今", "kanji:年"]
+              "choices": [
+                "Setelah makan, saya mengerjakan PR.",
+                "Saya main tenis setiap minggu.",
+                "Maukah makan bersama?"
+              ],
+              "answer": "Setelah makan, saya mengerjakan PR.",
+              "items": [
+                "pattern:te-kara",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:shukudai",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "今年は二千二十六年です。",
-                "audioText": "ことしはにせんにじゅうろくねんです"
+                "id": "Setelah pekerjaan selesai, saya pulang ke rumah."
               },
-              "choices": ["Tahun ini tahun 2026.", "Liburnya kapan?", "Ulang tahunnya kapan?"],
-              "answer": "Tahun ini tahun 2026.",
+              "tokens": ["しごと", "が", "おわって", "から", "うち", "へ", "帰ります"],
+              "distractors": ["ぎんこう", "よ"],
               "items": [
-                "pattern:wa-desu",
-                "vocab:kotoshi",
-                "vocab:ni",
-                "vocab:sen-1000",
-                "vocab:juu",
-                "vocab:roku",
-                "kanji:今",
-                "kanji:年",
-                "kanji:二",
-                "kanji:千",
-                "kanji:十",
-                "kanji:六"
+                "pattern:te-kara",
+                "vocab:shigoto",
+                "vocab:owarimasu",
+                "vocab:uchi",
+                "vocab:kaerimasu"
               ]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Tahun ini tahun 2026."
+                "id": "Setiap pagi saya mandi.",
+                "before": "毎朝シャワーを",
+                "after": "。"
               },
-              "tokens": ["今年", "は", "二", "千", "二", "十", "六", "年", "です"],
-              "distractors": ["九日", "か"],
-              "items": [
-                "pattern:wa-desu",
-                "vocab:kotoshi",
-                "vocab:ni",
-                "vocab:sen-1000",
-                "vocab:juu",
-                "vocab:roku",
-                "kanji:今",
-                "kanji:年",
-                "kanji:二",
-                "kanji:千",
-                "kanji:十",
-                "kanji:六"
-              ]
+              "choices": ["あびます", "電話します", "しります"],
+              "answer": "あびます",
+              "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:shawaa", "vocab:abimasu"]
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "before": "今年は二千二十六",
-                "after": "です。"
+                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
               },
-              "choices": ["年", "を", "と"],
-              "answer": "年",
+              "choices": [
+                "きのうはデパートへ行って、くつを買いました。",
+                "きのうはごはんを食べませんでした。",
+                "キムさんはきのう学校へ来ました。"
+              ],
+              "answer": "きのうはデパートへ行って、くつを買いました。",
               "items": [
-                "pattern:wa-desu",
-                "vocab:kotoshi",
-                "vocab:ni",
-                "vocab:sen-1000",
-                "vocab:juu",
-                "vocab:roku",
-                "kanji:今",
-                "kanji:年",
-                "kanji:二",
-                "kanji:千",
-                "kanji:十",
-                "kanji:六"
+                "pattern:te-renzoku",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:depaato",
+                "vocab:ikimasu",
+                "vocab:kutsu",
+                "vocab:kaimasu"
               ]
             },
             {
               "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "jp": "今年は二千二十六年です。",
-                "audioText": "ことしはにせんにじゅうろくねんです"
-              },
-              "tokens": ["Tahun", "ini", "tahun", "2026"],
-              "distractors": ["tanggal", "7", "Juli"],
+              "type": "L02",
+              "audioText": "しごとがおわってから うちへかえります",
+              "choices": [
+                "しごとがおわってから、うちへ帰ります。",
+                "バスでうちへ帰ります。",
+                "うちへ帰ります。"
+              ],
+              "answer": "しごとがおわってから、うちへ帰ります。",
               "items": [
-                "pattern:wa-desu",
-                "vocab:kotoshi",
-                "vocab:ni",
-                "vocab:sen-1000",
-                "vocab:juu",
-                "vocab:roku",
-                "kanji:今",
-                "kanji:年",
-                "kanji:二",
-                "kanji:千",
-                "kanji:十",
-                "kanji:六"
+                "pattern:te-kara",
+                "vocab:shigoto",
+                "vocab:owarimasu",
+                "vocab:uchi",
+                "vocab:kaerimasu"
               ]
             },
             {
               "id": "q10",
-              "type": "L05",
-              "pairs": [
-                ["今年", "tahun ini"],
-                ["らいねん", "tahun depan"],
-                ["きょねん", "tahun lalu"]
-              ],
-              "items": ["vocab:kotoshi", "kanji:今", "kanji:年", "vocab:rainen", "vocab:kyonen"]
+              "type": "L06",
+              "prompt": {
+                "id": "Setiap pagi saya mandi."
+              },
+              "tokens": ["毎朝", "シャワー", "を", "あびます"],
+              "distractors": ["あさ", "や"],
+              "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:shawaa", "vocab:abimasu"]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "tahun ini"
+                "jp": "きのうはデパートへ行って、くつを買いました。",
+                "audioText": "きのうはデパートへいって くつをかいました"
               },
-              "choices": ["今年", "二日", "四日", "五日"],
-              "answer": "今年",
-              "items": ["vocab:kotoshi", "kanji:今", "kanji:年"],
+              "tokens": ["Kemarin", "saya", "pergi", "ke", "mal", "lalu", "membeli", "sepatu"],
+              "distractors": ["bank", "duduk", "perpustakaan"],
+              "items": [
+                "pattern:te-renzoku",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:depaato",
+                "vocab:ikimasu",
+                "vocab:kutsu",
+                "vocab:kaimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "九日",
-                "audioText": "ここのか"
+                "id": "Setelah makan, saya mengerjakan PR.",
+                "before": "ごはんを食べてから、しゅくだいを",
+                "after": "。"
               },
-              "choices": ["tanggal 9", "tanggal 5", "tanggal 8", "tahun depan"],
-              "answer": "tanggal 9",
-              "items": ["vocab:kokonoka", "kanji:九", "kanji:日"],
+              "choices": ["します", "入ります", "あびます"],
+              "answer": "します",
+              "items": [
+                "pattern:te-kara",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:shukudai",
+                "vocab:shimasu"
+              ],
               "bare": true
             }
           ]
@@ -1139,178 +1424,194 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "先週",
-                "audioText": "せんしゅう"
+                "id": "mencuci"
               },
-              "choices": ["minggu lalu", "ulang tahun", "tahun lalu"],
-              "answer": "minggu lalu",
-              "items": ["vocab:senshuu", "kanji:先", "kanji:週"]
+              "choices": ["あらいます", "としょかん", "だめ", "とります"],
+              "answer": "あらいます",
+              "items": ["vocab:araimasu"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "今週",
-                "audioText": "こんしゅう"
+                "id": "tangan"
               },
-              "choices": ["minggu ini", "tahun lalu", "tanggal 10"],
-              "answer": "minggu ini",
-              "items": ["vocab:konshuu", "kanji:今", "kanji:週"]
+              "choices": ["手", "あらいます", "けっこんします", "シャワー"],
+              "answer": "手",
+              "items": ["vocab:te"]
             },
             {
               "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "らいしゅう",
-                "audioText": "らいしゅう"
-              },
-              "choices": ["minggu depan", "minggu ini", "tanggal 8"],
-              "answer": "minggu depan",
-              "items": ["vocab:raishuu"]
-            },
-            {
-              "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "毎日",
-                "audioText": "まいにち"
-              },
-              "choices": ["setiap hari", "minggu lalu", "tanggal 5"],
-              "answer": "setiap hari",
-              "items": ["vocab:mainichi", "kanji:毎", "kanji:日"]
-            },
-            {
-              "id": "q5",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "先",
-                "audioText": "せんしゅう"
-              },
-              "choices": ["sebelumnya; ujung", "setiap", "tahun"],
-              "answer": "sebelumnya; ujung",
-              "items": ["kanji:先"]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "週",
-                "audioText": "せんしゅう"
-              },
-              "choices": ["minggu", "sebelumnya; ujung", "tahun"],
-              "answer": "minggu",
-              "items": ["kanji:週"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "毎",
-                "audioText": "まいにち"
-              },
-              "choices": ["setiap", "tahun", "sebelumnya; ujung"],
-              "answer": "setiap",
-              "items": ["kanji:毎"]
-            },
-            {
-              "id": "q8",
               "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
+              "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "id": "minggu lalu",
-                "jp": "先週"
+                "id": "Setiap pagi saya mandi.",
+                "jp": "毎朝シャワーをあびます。"
               },
-              "choices": ["せんしゅう", "ふつか", "ようか"],
-              "answer": "せんしゅう",
-              "items": ["vocab:senshuu", "kanji:先", "kanji:週"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "instruction": "Pilih cara bacanya",
-              "reading": true,
-              "prompt": {
-                "id": "setiap hari",
-                "jp": "毎日"
-              },
-              "choices": ["まいにち", "こんしゅう", "とおか"],
-              "answer": "まいにち",
-              "items": ["vocab:mainichi", "kanji:毎", "kanji:日"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "今週はやすみです。",
-                "audioText": "こんしゅうはやすみです"
-              },
-              "choices": ["Minggu ini libur.", "Liburnya kapan?", "Tahun ini tahun 2026."],
-              "answer": "Minggu ini libur.",
-              "items": ["pattern:wa-desu", "vocab:konshuu", "vocab:yasumi", "kanji:今", "kanji:週"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "id": "Minggu ini libur."
-              },
-              "tokens": ["今週", "は", "やすみ", "です"],
-              "distractors": ["十日", "を"],
-              "items": ["pattern:wa-desu", "vocab:konshuu", "vocab:yasumi", "kanji:今", "kanji:週"]
-            },
-            {
-              "id": "q12",
-              "type": "L05",
-              "pairs": [
-                ["先週", "minggu lalu"],
-                ["今週", "minggu ini"],
-                ["らいしゅう", "minggu depan"],
-                ["毎日", "setiap hari"]
+              "choices": [
+                "毎朝シャワーをあびません。",
+                "毎朝シャワーをあびます。",
+                "毎朝シャワーをあびました。"
               ],
+              "answer": "毎朝シャワーをあびません。",
               "items": [
-                "vocab:senshuu",
-                "kanji:先",
-                "kanji:週",
-                "vocab:konshuu",
-                "kanji:今",
-                "vocab:raishuu",
-                "vocab:mainichi",
-                "kanji:毎",
-                "kanji:日"
+                "pattern:wo-tabemasu",
+                "pattern:masen",
+                "vocab:maiasa",
+                "vocab:shawaa",
+                "vocab:abimasu"
               ]
             },
             {
-              "id": "q13",
-              "type": "L03",
+              "id": "q4",
+              "type": "L06",
               "prompt": {
-                "jp": "毎日あついですね。",
-                "audioText": "まいにちあついですね"
+                "id": "Setelah pekerjaan selesai, saya pulang ke rumah."
+              },
+              "tokens": ["しごと", "が", "おわって", "から", "うち", "へ", "帰ります"],
+              "distractors": ["けっこんします", "よ"],
+              "items": [
+                "pattern:te-kara",
+                "vocab:shigoto",
+                "vocab:owarimasu",
+                "vocab:uchi",
+                "vocab:kaerimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong cuci tangan.",
+                "before": "手を",
+                "after": "ください。"
+              },
+              "choices": ["あらって", "けっこんして", "あびて"],
+              "answer": "あらって",
+              "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
               "choices": [
-                "Setiap hari panas, ya.",
-                "Ulang tahun saya hari Senin minggu depan.",
-                "Besok tanggal 20."
+                "あさおきて、シャワーをあびて、学校へ行きます。",
+                "あした学校へ行きますか。",
+                "でんしゃで学校へ行きます。"
               ],
-              "answer": "Setiap hari panas, ya.",
-              "items": ["pattern:ne", "vocab:mainichi", "vocab:atsui", "kanji:毎", "kanji:日"],
+              "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "手をあらってから、食べます。",
+                "audioText": "てをあらってから たべます"
+              },
+              "tokens": ["Saya", "mencuci", "tangan", "lalu", "makan"],
+              "distractors": ["duduk", "bank", "perpustakaan"],
+              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きのうはデパートへいって くつをかいました",
+              "choices": [
+                "きのうはデパートへ行って、くつを買いました。",
+                "キムさんはきのう学校へ来ました。",
+                "きのうはごはんを食べませんでした。"
+              ],
+              "answer": "きのうはデパートへ行って、くつを買いました。",
+              "items": [
+                "pattern:te-renzoku",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:depaato",
+                "vocab:ikimasu",
+                "vocab:kutsu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Setelah makan, saya mengerjakan PR.",
+                "before": "",
+                "after": "を食べてから、しゅくだいをします。"
+              },
+              "choices": ["ごはん", "手", "としょかん"],
+              "answer": "ごはん",
+              "items": [
+                "pattern:te-kara",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:shukudai",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya mencuci tangan, lalu makan."
+              },
+              "tokens": ["手", "を", "あらって", "から", "食べます"],
+              "distractors": ["電話します", "と"],
+              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "手をあらってください。",
+                "audioText": "てをあらってください"
+              },
+              "choices": [
+                "Tolong cuci tangan.",
+                "Saya mencuci tangan, lalu makan.",
+                "Kalau begitu, saya minta ini."
+              ],
+              "answer": "Tolong cuci tangan.",
+              "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"],
               "bare": true
             },
             {
-              "id": "q14",
-              "type": "L06",
+              "id": "q12",
+              "type": "L04",
               "prompt": {
-                "jp": "毎日あついですね。",
-                "audioText": "まいにちあついですね"
+                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
               },
-              "tokens": ["Setiap", "hari", "panas", "ya"],
-              "distractors": ["ulang", "tahun", "saya"],
-              "items": ["pattern:ne", "vocab:mainichi", "vocab:atsui", "kanji:毎", "kanji:日"],
+              "choices": [
+                "きのうはデパートへ行って、くつを買いました。",
+                "きのうはごはんを食べませんでした。",
+                "キムさんはきのう学校へ来ました。"
+              ],
+              "answer": "きのうはデパートへ行って、くつを買いました。",
+              "items": [
+                "pattern:te-renzoku",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:depaato",
+                "vocab:ikimasu",
+                "vocab:kutsu",
+                "vocab:kaimasu"
+              ],
               "bare": true
             }
           ]
@@ -1319,18 +1620,18 @@
           "cards": [
             {
               "kind": "pattern",
-              "title": "〜でした",
-              "body": "でした adalah bentuk lampau です. きのうはやすみでした artinya kemarin libur.",
+              "title": "(い)くて・(な)で",
+              "body": "Dua sifat disambung: い jadi くて (ひろくて), kata sifat -na pakai で (しずかで).",
               "examples": [
                 {
-                  "jp": "きのうは十日でした。",
-                  "meaning": "Kemarin tanggal 10.",
-                  "audioText": "きのうはとおかでした"
+                  "jp": "このへやはひろくて、あかるいです。",
+                  "meaning": "Kamar ini luas dan terang.",
+                  "audioText": "このへやはひろくて あかるいです"
                 },
                 {
-                  "jp": "先週はやすみでした。",
-                  "meaning": "Minggu lalu libur.",
-                  "audioText": "せんしゅうはやすみでした"
+                  "jp": "このまちはしずかで、きれいです。",
+                  "meaning": "Kota ini tenang dan indah.",
+                  "audioText": "このまちはしずかで きれいです"
                 }
               ]
             }
@@ -1340,139 +1641,187 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "きのうは十日でした。",
-                "audioText": "きのうはとおかでした"
+                "jp": "ひろい",
+                "audioText": "ひろい"
               },
-              "choices": ["Kemarin tanggal 10.", "Tanggal 7 Juli.", "Bukan, tanggal 6."],
-              "answer": "Kemarin tanggal 10.",
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"]
+              "choices": ["luas, lebar", "baru", "mahal; tinggi"],
+              "answer": "luas, lebar",
+              "items": ["vocab:hiroi"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "先週はやすみでした。",
-                "audioText": "せんしゅうはやすみでした"
+                "id": "terang, ceria"
               },
-              "choices": [
-                "Minggu lalu libur.",
-                "Setiap hari panas, ya.",
-                "Tahun lalu saya pelajar."
-              ],
-              "answer": "Minggu lalu libur.",
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
+              "choices": ["あかるい", "すわります", "としょかん", "あらいます"],
+              "answer": "あかるい",
+              "items": ["vocab:akarui"]
             },
             {
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "きょねんはがくせいでした。",
-                "audioText": "きょねんはがくせいでした"
+                "jp": "このへやはひろくて、あかるいです。",
+                "audioText": "このへやはひろくて あかるいです"
               },
               "choices": [
-                "Tahun lalu saya pelajar.",
-                "Hari ini tanggal 1 April.",
-                "Apakah besok tanggal 4?"
+                "Kamar ini luas dan terang.",
+                "Tidak boleh masuk ke kamar ini.",
+                "Apakah kamar Anda luas?"
               ],
-              "answer": "Tahun lalu saya pelajar.",
-              "items": ["pattern:deshita", "vocab:kyonen", "vocab:gakusei"]
+              "answer": "Kamar ini luas dan terang.",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:heya",
+                "vocab:hiroi",
+                "vocab:akarui"
+              ]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "きのうは十日でした。",
-                "audioText": "きのうはとおかでした"
+                "id": "Saya mencuci tangan, lalu makan."
               },
-              "tokens": ["Kemarin", "tanggal", "10"],
-              "distractors": ["tahun", "lalu", "saya"],
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"]
+              "tokens": ["手", "を", "あらって", "から", "食べます"],
+              "distractors": ["すみます", "まで"],
+              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Kemarin tanggal 10."
+                "id": "Bu Yamada ramah dan lucu.",
+                "before": "やまださんはしんせつで、",
+                "after": "です。"
               },
-              "tokens": ["きのう", "は", "十日", "でした"],
-              "distractors": ["六日", "ね"],
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"]
+              "choices": ["おもしろい", "ひろい", "あかるい"],
+              "answer": "おもしろい",
+              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Minggu lalu libur."
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
-              "tokens": ["先週", "は", "やすみ", "でした"],
-              "distractors": ["今年", "も"],
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
+              "choices": [
+                "あさおきて、シャワーをあびて、学校へ行きます。",
+                "あした学校へ行きますか。",
+                "スーパーへ何を買いに行きますか。"
+              ],
+              "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q7",
-              "type": "L02",
-              "audioText": "きょねんはがくせいでした",
-              "choices": [
-                "きょねんはがくせいでした。",
-                "あしたは二十日です。",
-                "やすみはいつですか。"
-              ],
-              "answer": "きょねんはがくせいでした。",
-              "items": ["pattern:deshita", "vocab:kyonen", "vocab:gakusei"]
+              "type": "L06",
+              "prompt": {
+                "jp": "あなたのへやはひろいですか。",
+                "audioText": "あなたのへやはひろいですか"
+              },
+              "tokens": ["Apakah", "kamar", "Anda", "luas"],
+              "distractors": ["bank", "perpustakaan", "pagi"],
+              "items": [
+                "pattern:i-desu",
+                "pattern:desu-ka",
+                "vocab:anata",
+                "vocab:heya",
+                "vocab:hiroi"
+              ]
             },
             {
               "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "before": "先週はやすみ",
-                "after": "。"
-              },
-              "choices": ["でした", "を", "と"],
-              "answer": "でした",
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
+              "type": "L02",
+              "audioText": "このまちはしずかで きれいです",
+              "choices": [
+                "このまちはしずかで、きれいです。",
+                "このまちはとてもきれいです。",
+                "このまちはしずかじゃありません。"
+              ],
+              "answer": "このまちはしずかで、きれいです。",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:shizuka",
+                "vocab:kirei"
+              ]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Kemarin tanggal 10."
+                "id": "Saya mencuci tangan, lalu makan.",
+                "before": "手を",
+                "after": "から、食べます。"
               },
-              "choices": ["きのうは十日でした。", "七月七日です。", "やすみはいつですか。"],
-              "answer": "きのうは十日でした。",
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"]
+              "choices": ["あらって", "すわって", "しって"],
+              "answer": "あらって",
+              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "先週はやすみでした。",
-                "audioText": "せんしゅうはやすみでした"
+                "id": "Apakah kamar Anda luas?"
               },
-              "tokens": ["Minggu", "lalu", "libur"],
-              "distractors": ["ulang", "tahun", "saya"],
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
+              "tokens": ["あなた", "の", "へや", "は", "ひろい", "です", "か"],
+              "distractors": ["シャワー", "いけません"],
+              "items": [
+                "pattern:i-desu",
+                "pattern:desu-ka",
+                "vocab:anata",
+                "vocab:heya",
+                "vocab:hiroi"
+              ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "tanggal 1"
+                "jp": "やまださんはしんせつで、おもしろいです。",
+                "audioText": "やまださんはしんせつで おもしろいです"
               },
-              "choices": ["一日", "八日", "五日", "今年"],
-              "answer": "一日",
-              "items": ["vocab:tsuitachi", "kanji:一", "kanji:日"],
+              "choices": [
+                "Bu Yamada ramah dan lucu.",
+                "Bu Yamada ramah.",
+                "Bu Yamada adalah guru."
+              ],
+              "answer": "Bu Yamada ramah dan lucu.",
+              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "二十日",
-                "audioText": "はつか"
+                "id": "Kota ini tenang dan indah."
               },
-              "choices": ["tanggal 20", "minggu depan", "tahun depan", "minggu ini"],
-              "answer": "tanggal 20",
-              "items": ["vocab:hatsuka", "kanji:二", "kanji:十", "kanji:日"],
+              "choices": [
+                "このまちはしずかで、きれいです。",
+                "このまちはとてもきれいです。",
+                "この花はきれいです。"
+              ],
+              "answer": "このまちはしずかで、きれいです。",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:shizuka",
+                "vocab:kirei"
+              ],
               "bare": true
             }
           ]
@@ -1483,351 +1832,212 @@
       "id": "u10-l4",
       "sessions": [
         {
+          "cards": [
+            {
+              "kind": "pattern",
+              "title": "どうやってVますか・N1はN2が〜です",
+              "body": "どうやって untuk menanyakan cara. Untuk sifat bagian dari sesuatu, pakai N1はN2が: キムさんはせが高いです Mas Kim tinggi.",
+              "examples": [
+                {
+                  "jp": "どうやっておかねをおろしますか。",
+                  "meaning": "Bagaimana cara menarik uang?",
+                  "audioText": "どうやっておかねをおろしますか"
+                },
+                {
+                  "jp": "キムさんはせが高いです。",
+                  "meaning": "Mas Kim tinggi.",
+                  "audioText": "キムさんはせがたかいです"
+                }
+              ]
+            }
+          ],
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "type": "L03",
               "prompt": {
-                "id": "Kamu mau tahu kapan ulang tahun temanmu."
+                "jp": "どうやって",
+                "audioText": "どうやって"
               },
-              "choices": [
-                "たんじょうびはいつですか。",
-                "やすみはいつですか。",
-                "きょうは四月一日です。"
-              ],
-              "answer": "たんじょうびはいつですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": ["bagaimana caranya", "jam berapa", "berapa lama, seberapa"],
+              "answer": "bagaimana caranya",
+              "items": ["vocab:douyatte"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "きょうは四月一日です。",
-                "audioText": "きょうはしがつついたちです"
+                "id": "uang"
               },
-              "tokens": ["Hari", "ini", "tanggal", "1", "April"],
-              "distractors": ["kemarin", "10", "ulang"],
-              "items": [
-                "pattern:gappi",
-                "vocab:kyou",
-                "vocab:tsuitachi",
-                "kanji:四",
-                "kanji:月",
-                "kanji:一",
-                "kanji:日"
-              ]
+              "choices": ["おかね", "すみます", "だめ", "ぎんこう"],
+              "answer": "おかね",
+              "items": ["vocab:okane"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "たんじょうびはいつですか",
-              "choices": [
-                "たんじょうびはいつですか。",
-                "あしたは二十日です。",
-                "たんじょうびは五月五日です。"
-              ],
-              "answer": "たんじょうびはいつですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "menarik (uang)"
+              },
+              "choices": ["おろします", "けっこんします", "あさ", "すみます"],
+              "answer": "おろします",
+              "items": ["vocab:oroshimasu"]
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "before": "たんじょうびは五月",
-                "after": "です。"
+                "jp": "どうやっておかねをおろしますか。",
+                "audioText": "どうやっておかねをおろしますか"
               },
-              "choices": ["五日", "を", "と"],
-              "answer": "五日",
+              "choices": [
+                "Bagaimana cara menarik uang?",
+                "Bagaimana cara pergi ke stasiun?",
+                "Saya menarik uang di bank."
+              ],
+              "answer": "Bagaimana cara menarik uang?",
               "items": [
-                "pattern:gappi",
-                "vocab:tanjoubi",
-                "vocab:go",
-                "vocab:itsuka",
-                "kanji:五",
-                "kanji:月",
-                "kanji:日"
+                "pattern:douyatte",
+                "pattern:wo-tabemasu",
+                "vocab:douyatte",
+                "vocab:okane",
+                "vocab:oroshimasu"
               ]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Kemarin tanggal 10."
+                "id": "Saya menarik uang di bank."
               },
-              "tokens": ["きのう", "は", "十日", "でした"],
-              "distractors": ["たんじょうび", "です"],
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"]
+              "tokens": ["ぎんこう", "で", "おかね", "を", "おろしました"],
+              "distractors": ["おろします", "から"],
+              "items": [
+                "pattern:de-basho",
+                "pattern:mashita",
+                "vocab:ginkou",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "instruction": "Ulang tahunmu 5 Mei. Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Temanmu bertanya:",
-                "jp": "たんじょうびはいつですか。"
-              },
-              "choices": [
-                "たんじょうびは五月五日です。",
-                "きのうは十日でした。",
-                "あしたは二十日です。"
-              ],
-              "answer": "たんじょうびは五月五日です。",
-              "items": [
-                "pattern:gappi",
-                "vocab:tanjoubi",
-                "vocab:go",
-                "vocab:itsuka",
-                "kanji:五",
-                "kanji:月",
-                "kanji:日"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "あしたは二十日です。",
-                "audioText": "あしたははつかです"
-              },
-              "tokens": ["Besok", "tanggal", "20"],
-              "distractors": ["Minggu", "ini", "libur"],
-              "items": [
-                "pattern:wa-desu",
-                "vocab:ashita",
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["一日", "tanggal 1"],
-                ["二日", "tanggal 2"],
-                ["三日", "tanggal 3"],
-                ["四日", "tanggal 4"]
-              ],
-              "items": [
-                "vocab:tsuitachi",
-                "kanji:一",
-                "kanji:日",
-                "vocab:futsuka",
-                "kanji:二",
-                "vocab:mikka",
-                "kanji:三",
-                "vocab:yokka",
-                "kanji:四"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
-              "prompt": {
-                "jp": "年",
-                "audioText": "ことし"
-              },
-              "choices": ["tahun", "sebelumnya; ujung", "setiap"],
-              "answer": "tahun",
-              "items": ["kanji:年"]
-            },
-            {
-              "id": "q10",
-              "type": "L04",
-              "prompt": {
-                "id": "tanggal 5"
-              },
-              "choices": ["五日", "七日", "三日"],
-              "answer": "五日",
-              "items": ["vocab:itsuka", "kanji:五", "kanji:日"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "たんじょうび",
-                "audioText": "たんじょうび"
-              },
-              "choices": ["ulang tahun", "setiap hari", "tanggal 2", "minggu ini"],
-              "answer": "ulang tahun",
-              "items": ["vocab:tanjoubi"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "四日",
-                "audioText": "よっか"
-              },
-              "choices": ["tanggal 4", "tanggal 2", "tahun ini", "ulang tahun"],
-              "answer": "tanggal 4",
-              "items": ["vocab:yokka", "kanji:四", "kanji:日"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "instruction": "Besok tanggal 6. Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Temanmu bertanya:",
-                "jp": "あしたは四日ですか。"
-              },
-              "choices": ["いいえ、六日です。", "はい、そうです。", "きょうは四月一日です。"],
-              "answer": "いいえ、六日です。",
-              "items": ["vocab:iie", "vocab:muika", "kanji:六", "kanji:日"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "jp": "今年は二千二十六年です。",
-                "audioText": "ことしはにせんにじゅうろくねんです"
-              },
-              "tokens": ["Tahun", "ini", "tahun", "2026"],
-              "distractors": ["apakah", "besok", "tanggal"],
-              "items": [
-                "pattern:wa-desu",
-                "vocab:kotoshi",
-                "vocab:ni",
-                "vocab:sen-1000",
-                "vocab:juu",
-                "vocab:roku",
-                "kanji:今",
-                "kanji:年",
-                "kanji:二",
-                "kanji:千",
-                "kanji:十",
-                "kanji:六"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L02",
-              "audioText": "しちがつなのかです",
-              "choices": ["七月七日です。", "たんじょうびはいつですか。", "あしたは二十日です。"],
-              "answer": "七月七日です。",
-              "items": ["pattern:gappi", "vocab:nanoka", "kanji:七", "kanji:月", "kanji:日"]
-            },
-            {
-              "id": "q4",
               "type": "L09",
               "prompt": {
-                "before": "きょねんはがくせい",
+                "id": "Setelah makan, saya mengerjakan PR.",
+                "before": "ごはんを食べてから、しゅくだいを",
                 "after": "。"
               },
-              "choices": ["でした", "を", "と"],
-              "answer": "でした",
-              "items": ["pattern:deshita", "vocab:kyonen", "vocab:gakusei"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Bukan, tanggal 6."
-              },
-              "tokens": ["いいえ", "六日", "です"],
-              "distractors": ["一日", "を"],
-              "items": ["vocab:iie", "vocab:muika", "kanji:六", "kanji:日"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Minggu lalu sekolah libur."
-              },
-              "choices": [
-                "先週はやすみでした。",
-                "今週はやすみです。",
-                "きょねんはがくせいでした。"
-              ],
-              "answer": "先週はやすみでした。",
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "やすみはいつですか。",
-                "audioText": "やすみはいつですか"
-              },
-              "tokens": ["Liburnya", "kapan"],
-              "distractors": ["besok", "tanggal", "20"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:yasumi", "vocab:itsu"]
-            },
-            {
-              "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["六日", "tanggal 6"],
-                ["七日", "tanggal 7"],
-                ["八日", "tanggal 8"],
-                ["九日", "tanggal 9"]
-              ],
+              "choices": ["します", "しります", "入ります"],
+              "answer": "します",
               "items": [
-                "vocab:muika",
-                "kanji:六",
-                "kanji:日",
-                "vocab:nanoka",
-                "kanji:七",
-                "vocab:youka",
-                "kanji:八",
-                "vocab:kokonoka",
-                "kanji:九"
+                "pattern:te-kara",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:shukudai",
+                "vocab:shimasu"
               ]
             },
             {
-              "id": "q9",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
-                "jp": "毎",
-                "audioText": "まいにち"
+                "id": "Bagaimana cara pergi ke stasiun?"
               },
-              "choices": ["setiap", "tahun", "sebelumnya; ujung"],
-              "answer": "setiap",
-              "items": ["kanji:毎"]
+              "choices": [
+                "駅までどうやって行きますか。",
+                "うちから駅までどのくらいかかりますか。",
+                "どうやっておかねをおろしますか。"
+              ],
+              "answer": "駅までどうやって行きますか。",
+              "items": [
+                "pattern:douyatte",
+                "pattern:kara-made",
+                "vocab:eki",
+                "vocab:douyatte",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "バスで行ってください。",
+                "audioText": "バスでいってください"
+              },
+              "tokens": ["Tolong", "naik", "bus"],
+              "distractors": ["perpustakaan", "pagi", "masuk"],
+              "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "バスでいってください",
+              "choices": [
+                "バスで行ってください。",
+                "いいえ、バスで来ました。",
+                "にほんごで話してください。"
+              ],
+              "answer": "バスで行ってください。",
+              "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"]
             },
             {
               "id": "q10",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
+              "type": "L06",
               "prompt": {
-                "jp": "週",
-                "audioText": "せんしゅう"
+                "id": "Bagaimana cara pergi ke stasiun?"
               },
-              "choices": ["minggu", "sebelumnya; ujung", "setiap"],
-              "answer": "minggu",
-              "items": ["kanji:週"]
+              "tokens": ["駅", "まで", "どうやって", "行きます", "か"],
+              "distractors": ["入ります", "ね"],
+              "items": [
+                "pattern:douyatte",
+                "pattern:kara-made",
+                "vocab:eki",
+                "vocab:douyatte",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "tanggal 10"
+                "id": "Bagaimana cara menarik uang?",
+                "before": "どうやって",
+                "after": "をおろしますか。"
               },
-              "choices": ["十日", "今週", "今年"],
-              "answer": "十日",
-              "items": ["vocab:tooka", "kanji:十", "kanji:日"],
+              "choices": ["おかね", "としょかん", "手"],
+              "answer": "おかね",
+              "items": [
+                "pattern:douyatte",
+                "pattern:wo-tabemasu",
+                "vocab:douyatte",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "tanggal 2"
+                "jp": "ぎんこうでおかねをおろしました。",
+                "audioText": "ぎんこうでおかねをおろしました"
               },
-              "choices": ["二日", "二十日", "今年", "今週"],
-              "answer": "二日",
-              "items": ["vocab:futsuka", "kanji:二", "kanji:日"],
+              "choices": [
+                "Saya menarik uang di bank.",
+                "Bolehkah saya memotret di sini?",
+                "Tidak boleh memotret di perpustakaan."
+              ],
+              "answer": "Saya menarik uang di bank.",
+              "items": [
+                "pattern:de-basho",
+                "pattern:mashita",
+                "vocab:ginkou",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ],
               "bare": true
             }
           ]
@@ -1837,173 +2047,392 @@
             {
               "id": "q1",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "layout": "picture",
               "prompt": {
-                "id": "Musim panas, setiap hari panas sekali."
+                "id": "kartu"
               },
-              "choices": ["毎日あついですね。", "あついですね。", "先週はやすみでした。"],
-              "answer": "毎日あついですね。",
-              "items": ["pattern:ne", "vocab:mainichi", "vocab:atsui", "kanji:毎", "kanji:日"]
+              "choices": ["カード", "あさ", "入ります", "でんわばんごう"],
+              "answer": "カード",
+              "items": ["vocab:kaado"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "毎日あついですね。",
-                "audioText": "まいにちあついですね"
+                "jp": "入れます",
+                "audioText": "いれます"
               },
-              "tokens": ["Setiap", "hari", "panas", "ya"],
-              "distractors": ["tanggal", "7", "Juli"],
-              "items": ["pattern:ne", "vocab:mainichi", "vocab:atsui", "kanji:毎", "kanji:日"]
+              "choices": ["memasukkan", "tinggal", "duduk"],
+              "answer": "memasukkan",
+              "items": ["vocab:iremasu"]
             },
             {
               "id": "q3",
-              "type": "L02",
-              "audioText": "せんしゅうはやすみでした",
-              "choices": [
-                "先週はやすみでした。",
-                "たんじょうびは五月五日です。",
-                "たんじょうびはいつですか。"
-              ],
-              "answer": "先週はやすみでした。",
-              "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "before": "たんじょうびはらいしゅう",
-                "after": "月曜日です。"
+                "id": "Temanmu bertanya cara menarik uang di ATM:",
+                "jp": "どうやっておかねをおろしますか。"
               },
-              "choices": ["の", "を", "と"],
-              "answer": "の",
+              "choices": [
+                "カードを入れて、おかねをおろします。",
+                "ぎんこうでおかねをおろしました。",
+                "ここにカードを入れてください。"
+              ],
+              "answer": "カードを入れて、おかねをおろします。",
               "items": [
-                "pattern:no",
-                "vocab:tanjoubi",
-                "vocab:raishuu",
-                "vocab:getsuyoubi",
-                "kanji:月",
-                "kanji:曜",
-                "kanji:日"
+                "pattern:te-renzoku",
+                "vocab:kaado",
+                "vocab:iremasu",
+                "vocab:okane",
+                "vocab:oroshimasu"
               ]
             },
             {
-              "id": "q5",
+              "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Minggu ini libur."
+                "id": "Tolong masukkan kartu di sini."
               },
-              "tokens": ["今週", "は", "やすみ", "です"],
-              "distractors": ["たんじょうび", "よ"],
-              "items": ["pattern:wa-desu", "vocab:konshuu", "vocab:yasumi", "kanji:今", "kanji:週"]
+              "tokens": ["ここ", "に", "カード", "を", "入れて", "ください"],
+              "distractors": ["けっこんします", "の"],
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:kaado", "vocab:iremasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Masukkan kartu, lalu tarik uangnya.",
+                "before": "",
+                "after": "を入れて、おかねをおろします。"
+              },
+              "choices": ["カード", "としょかん", "ぎんこう"],
+              "answer": "カード",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:kaado",
+                "vocab:iremasu",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Ulang tahunmu hari Senin minggu depan."
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
               "choices": [
-                "たんじょうびはらいしゅうの月曜日です。",
-                "たんじょうびは五月五日です。",
-                "きょうは月曜日です。"
+                "あさおきて、シャワーをあびて、学校へ行きます。",
+                "スーパーへ何を買いに行きますか。",
+                "あした学校へ行きますか。"
               ],
-              "answer": "たんじょうびはらいしゅうの月曜日です。",
+              "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
               "items": [
-                "pattern:no",
-                "vocab:tanjoubi",
-                "vocab:raishuu",
-                "vocab:getsuyoubi",
-                "kanji:月",
-                "kanji:曜",
-                "kanji:日"
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
               ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "たんじょうびはらいしゅうの月曜日です。",
-                "audioText": "たんじょうびはらいしゅうのげつようびです"
+                "jp": "どうやっておかねをおろしますか。",
+                "audioText": "どうやっておかねをおろしますか"
               },
-              "tokens": ["Ulang", "tahun", "saya", "hari", "Senin", "minggu", "depan"],
-              "distractors": ["bukan", "tanggal", "6"],
+              "tokens": ["Bagaimana", "cara", "menarik", "uang"],
+              "distractors": ["perpustakaan", "duduk", "tangan"],
               "items": [
-                "pattern:no",
-                "vocab:tanjoubi",
-                "vocab:raishuu",
-                "vocab:getsuyoubi",
-                "kanji:月",
-                "kanji:曜",
-                "kanji:日"
+                "pattern:douyatte",
+                "pattern:wo-tabemasu",
+                "vocab:douyatte",
+                "vocab:okane",
+                "vocab:oroshimasu"
               ]
             },
             {
               "id": "q8",
-              "type": "L05",
-              "pairs": [
-                ["二十日", "tanggal 20"],
-                ["たんじょうび", "ulang tahun"],
-                ["今年", "tahun ini"],
-                ["毎日", "setiap hari"]
+              "type": "L02",
+              "audioText": "ぎんこうでおかねをおろしました",
+              "choices": [
+                "ぎんこうでおかねをおろしました。",
+                "としょかんでしゃしんをとってはいけません。",
+                "ここでしゃしんをとってもいいですか。"
               ],
+              "answer": "ぎんこうでおかねをおろしました。",
               "items": [
-                "vocab:hatsuka",
-                "kanji:二",
-                "kanji:十",
-                "kanji:日",
-                "vocab:tanjoubi",
-                "vocab:kotoshi",
-                "kanji:今",
-                "kanji:年",
-                "vocab:mainichi",
-                "kanji:毎"
+                "pattern:de-basho",
+                "pattern:mashita",
+                "vocab:ginkou",
+                "vocab:okane",
+                "vocab:oroshimasu"
               ]
             },
             {
               "id": "q9",
-              "type": "L03",
-              "instruction": "Apa arti kanji ini?",
+              "type": "L09",
               "prompt": {
-                "jp": "先",
-                "audioText": "せんしゅう"
+                "id": "Tokyo ramai dan seru.",
+                "before": "",
+                "after": "はにぎやかで、おもしろいです。"
               },
-              "choices": ["sebelumnya; ujung", "setiap", "tahun"],
-              "answer": "sebelumnya; ujung",
-              "items": ["kanji:先"]
+              "choices": ["とうきょう", "ぎんこう", "おかね"],
+              "answer": "とうきょう",
+              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
             },
             {
               "id": "q10",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "minggu lalu"
+                "id": "Masukkan kartu, lalu tarik uangnya."
               },
-              "choices": ["先週", "今年", "九日"],
-              "answer": "先週",
-              "items": ["vocab:senshuu", "kanji:先", "kanji:週"]
+              "tokens": ["カード", "を", "入れて", "おかね", "を", "おろします"],
+              "distractors": ["つかいます", "います"],
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:kaado",
+                "vocab:iremasu",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "tanggal 8"
+                "jp": "あさおきて、シャワーをあびて、学校へ行きます。",
+                "audioText": "あさおきて シャワーをあびて がっこうへいきます"
               },
-              "choices": ["八日", "四日", "六日", "二十日"],
-              "answer": "八日",
-              "items": ["vocab:youka", "kanji:八", "kanji:日"],
+              "choices": [
+                "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+                "Akhir pekan saya pergi ke bioskop untuk menonton film.",
+                "Anda pergi ke supermarket untuk membeli apa?"
+              ],
+              "answer": "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya menarik uang di bank."
+              },
+              "choices": [
+                "ぎんこうでおかねをおろしました。",
+                "カードを入れて、おかねをおろします。",
+                "としょかんでほんを読んでもいいですか。"
+              ],
+              "answer": "ぎんこうでおかねをおろしました。",
+              "items": [
+                "pattern:de-basho",
+                "pattern:mashita",
+                "vocab:ginkou",
+                "vocab:okane",
+                "vocab:oroshimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "mata"
+              },
+              "choices": ["目", "ぎんこう", "としょかん", "カード"],
+              "answer": "目",
+              "items": ["vocab:me"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "tinggi badan"
+              },
+              "choices": ["せ", "とうきょう", "でんわばんごう", "とります"],
+              "answer": "せ",
+              "items": ["vocab:se"]
+            },
+            {
+              "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "きょねん",
-                "audioText": "きょねん"
+                "jp": "キムさんはせが高いです。",
+                "audioText": "キムさんはせがたかいです"
               },
-              "choices": ["tahun lalu", "tanggal 4", "minggu ini", "tanggal 3"],
-              "answer": "tahun lalu",
-              "items": ["vocab:kyonen"],
+              "choices": [
+                "Mas Kim tinggi.",
+                "Mas Kim jago sepak bola, ya.",
+                "Mata Mbak Rina besar."
+              ],
+              "answer": "Mas Kim tinggi.",
+              "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:se", "vocab:takai"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Kamu petugas museum. Pengunjung mau memotret, dan kamu mengizinkan:",
+                "jp": "ここでしゃしんをとってもいいですか。"
+              },
+              "choices": [
+                "はい、いいですよ。",
+                "いいえ、だめです。",
+                "このへやに入ってはいけません。"
+              ],
+              "answer": "はい、いいですよ。",
+              "items": ["pattern:yo", "vocab:hai"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Teman barumu bertanya. Kamu tinggal di Tokyo:",
+                "jp": "どこにすんでいますか。"
+              },
+              "choices": [
+                "とうきょうにすんでいます。",
+                "はい、しっています。",
+                "父はぎんこうではたらいています。"
+              ],
+              "answer": "とうきょうにすんでいます。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Tokyo ramai dan seru."
+              },
+              "tokens": ["とうきょう", "は", "にぎやか", "で", "おもしろい", "です"],
+              "distractors": ["電話します", "まで"],
+              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamar ini luas dan terang.",
+                "before": "このへやはひろくて、",
+                "after": "です。"
+              },
+              "choices": ["あかるい", "ひろい", "はやい"],
+              "answer": "あかるい",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:heya",
+                "vocab:hiroi",
+                "vocab:akarui"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Bolehkah saya memotret di sini?"
+              },
+              "choices": [
+                "ここでしゃしんをとってもいいですか。",
+                "としょかんでほんを読んでもいいですか。",
+                "ここにすわってもいいですか。"
+              ],
+              "answer": "ここでしゃしんをとってもいいですか。",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:shashin",
+                "vocab:torimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "このねこはめがきれいですね",
+              "choices": [
+                "このねこは目がきれいですね。",
+                "このまちはしずかで、きれいです。",
+                "リナさんは目が大きいです。"
+              ],
+              "answer": "このねこは目がきれいですね。",
+              "items": [
+                "pattern:kono",
+                "pattern:n-wa-n-ga",
+                "pattern:ne",
+                "vocab:kono",
+                "vocab:neko",
+                "vocab:me",
+                "vocab:kirei"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Mata kucing ini indah, ya."
+              },
+              "tokens": ["この", "ねこ", "は", "目", "が", "きれい", "です", "ね"],
+              "distractors": ["しります", "と"],
+              "items": [
+                "pattern:kono",
+                "pattern:n-wa-n-ga",
+                "pattern:ne",
+                "vocab:kono",
+                "vocab:neko",
+                "vocab:me",
+                "vocab:kirei"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんは目が大きいです。",
+                "audioText": "リナさんはめがおおきいです"
+              },
+              "tokens": ["Mata", "Mbak", "Rina", "besar"],
+              "distractors": ["perpustakaan", "bank", "uang"],
+              "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:me", "vocab:ookii"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Mata Mbak Rina besar.",
+                "before": "リナさんは",
+                "after": "が大きいです。"
+              },
+              "choices": ["目", "ぎんこう", "カード"],
+              "answer": "目",
+              "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:me", "vocab:ookii"],
               "bare": true
             }
           ]
@@ -2016,211 +2445,256 @@
     "passScore": 0.8,
     "questions": [
       {
-        "type": "L03",
-        "prompt": {
-          "jp": "今週",
-          "audioText": "こんしゅう"
-        },
-        "choices": ["minggu ini", "setiap hari", "tanggal 20", "tanggal 3"],
-        "answer": "minggu ini",
-        "items": ["vocab:konshuu", "kanji:今", "kanji:週"],
-        "id": "t1"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "三日",
-          "audioText": "みっか"
-        },
-        "choices": ["tanggal 3", "tanggal 8", "tanggal 9", "tanggal 7"],
-        "answer": "tanggal 3",
-        "items": ["vocab:mikka", "kanji:三", "kanji:日"],
-        "id": "t2"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "二十日",
-          "audioText": "はつか"
-        },
-        "choices": ["tanggal 20", "tanggal 4", "tahun ini", "tanggal 7"],
-        "answer": "tanggal 20",
-        "items": ["vocab:hatsuka", "kanji:二", "kanji:十", "kanji:日"],
-        "id": "t3"
-      },
-      {
+        "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "ulang tahun"
+          "id": "mata"
         },
-        "choices": ["たんじょうび", "きょねん", "いつ"],
-        "answer": "たんじょうび",
-        "items": ["vocab:tanjoubi"],
-        "id": "t4"
+        "choices": ["目", "せ", "シャワー"],
+        "answer": "目",
+        "items": ["vocab:me"]
       },
       {
-        "type": "L04",
-        "prompt": {
-          "id": "tahun depan"
-        },
-        "choices": ["らいねん", "いつ", "きょねん"],
-        "answer": "らいねん",
-        "items": ["vocab:rainen"],
-        "id": "t5"
-      },
-      {
-        "type": "L05",
-        "pairs": [
-          ["きょねん", "tahun lalu"],
-          ["らいしゅう", "minggu depan"],
-          ["毎日", "setiap hari"],
-          ["二日", "tanggal 2"]
-        ],
-        "items": [
-          "vocab:kyonen",
-          "vocab:raishuu",
-          "vocab:mainichi",
-          "kanji:毎",
-          "kanji:日",
-          "vocab:futsuka",
-          "kanji:二"
-        ],
-        "id": "t6"
-      },
-      {
-        "type": "L04",
-        "instruction": "Pilih cara bacanya",
-        "reading": true,
-        "prompt": {
-          "id": "tanggal 7",
-          "jp": "七日"
-        },
-        "choices": ["なのか", "こんしゅう", "ようか"],
-        "answer": "なのか",
-        "items": ["vocab:nanoka", "kanji:七", "kanji:日"],
-        "id": "t7"
-      },
-      {
+        "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "先週はやすみでした。",
-          "audioText": "せんしゅうはやすみでした"
+          "jp": "おろします",
+          "audioText": "おろします"
         },
-        "choices": ["Minggu lalu libur.", "Ulang tahun saya tanggal 5 Mei.", "Minggu ini libur."],
-        "answer": "Minggu lalu libur.",
-        "items": ["pattern:deshita", "vocab:senshuu", "vocab:yasumi", "kanji:先", "kanji:週"],
-        "id": "t8"
+        "choices": ["menarik (uang)", "mengambil; memotret", "memasukkan", "memakai, menggunakan"],
+        "answer": "menarik (uang)",
+        "items": ["vocab:oroshimasu"]
       },
       {
-        "type": "L06",
-        "prompt": {
-          "jp": "たんじょうびはいつですか。",
-          "audioText": "たんじょうびはいつですか"
-        },
-        "tokens": ["Ulang", "tahunnya", "kapan"],
-        "distractors": ["tahun", "lalu", "saya"],
-        "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"],
-        "id": "t9"
-      },
-      {
-        "type": "L02",
-        "audioText": "ことしはにせんにじゅうろくねんです",
-        "choices": ["今年は二千二十六年です。", "きょうは四月一日です。", "あしたは四日ですか。"],
-        "answer": "今年は二千二十六年です。",
-        "items": [
-          "pattern:wa-desu",
-          "vocab:kotoshi",
-          "vocab:ni",
-          "vocab:sen-1000",
-          "vocab:juu",
-          "vocab:roku",
-          "kanji:今",
-          "kanji:年",
-          "kanji:二",
-          "kanji:千",
-          "kanji:十",
-          "kanji:六"
-        ],
-        "id": "t10"
-      },
-      {
-        "type": "L06",
-        "prompt": {
-          "id": "Setiap hari panas, ya."
-        },
-        "tokens": ["毎日", "あつい", "です", "ね"],
-        "distractors": ["八日", "よ"],
-        "items": ["pattern:ne", "vocab:mainichi", "vocab:atsui", "kanji:毎", "kanji:日"],
-        "id": "t11"
-      },
-      {
+        "id": "t3",
         "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Ulang tahun saya tanggal 5 Mei."
+          "id": "Kamu petugas museum. Pengunjung mau memotret, dan kamu mengizinkan:",
+          "jp": "ここでしゃしんをとってもいいですか。"
         },
-        "choices": ["たんじょうびは五月五日です。", "あしたは四日ですか。", "きのうは十日でした。"],
-        "answer": "たんじょうびは五月五日です。",
-        "items": [
-          "pattern:gappi",
-          "vocab:tanjoubi",
-          "vocab:go",
-          "vocab:itsuka",
-          "kanji:五",
-          "kanji:月",
-          "kanji:日"
-        ],
-        "id": "t12"
+        "choices": ["はい、いいですよ。", "いいえ、だめです。", "このへやに入ってはいけません。"],
+        "answer": "はい、いいですよ。",
+        "items": ["pattern:yo", "vocab:hai"]
       },
       {
-        "type": "L02",
-        "audioText": "ここのか",
-        "choices": ["九日", "毎日", "八日"],
-        "answer": "九日",
-        "items": ["vocab:kokonoka", "kanji:九", "kanji:日"],
-        "id": "t13"
-      },
-      {
+        "id": "t4",
         "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "tanggal 1"
+          "id": "Teman barumu bertanya. Kamu tinggal di Tokyo:",
+          "jp": "どこにすんでいますか。"
         },
-        "choices": ["一日", "九日", "二十日"],
-        "answer": "一日",
-        "items": ["vocab:tsuitachi", "kanji:一", "kanji:日"],
-        "bare": true,
-        "id": "t14"
-      },
-      {
-        "type": "L03",
-        "prompt": {
-          "jp": "きょうは四月一日です。",
-          "audioText": "きょうはしがつついたちです"
-        },
-        "choices": ["Hari ini tanggal 1 April.", "Apakah besok tanggal 4?", "Liburnya kapan?"],
-        "answer": "Hari ini tanggal 1 April.",
-        "items": [
-          "pattern:gappi",
-          "vocab:kyou",
-          "vocab:tsuitachi",
-          "kanji:四",
-          "kanji:月",
-          "kanji:一",
-          "kanji:日"
+        "choices": [
+          "とうきょうにすんでいます。",
+          "はい、しっています。",
+          "父はぎんこうではたらいています。"
         ],
-        "bare": true,
-        "id": "t15"
+        "answer": "とうきょうにすんでいます。",
+        "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"]
       },
       {
+        "id": "t5",
         "type": "L09",
         "prompt": {
-          "before": "きのうは十日",
-          "after": "。"
+          "id": "Saya menarik uang di bank.",
+          "before": "ぎんこうで",
+          "after": "をおろしました。"
         },
-        "choices": ["でした", "を", "と"],
-        "answer": "でした",
-        "items": ["pattern:deshita", "vocab:kinou", "vocab:tooka", "kanji:十", "kanji:日"],
-        "bare": true,
-        "id": "t16"
+        "choices": ["おかね", "としょかん", "あさ"],
+        "answer": "おかね",
+        "items": [
+          "pattern:de-basho",
+          "pattern:mashita",
+          "vocab:ginkou",
+          "vocab:okane",
+          "vocab:oroshimasu"
+        ]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Masukkan kartu, lalu tarik uangnya."
+        },
+        "tokens": ["カード", "を", "入れて", "おかね", "を", "おろします"],
+        "distractors": ["入れます", "へ"],
+        "items": [
+          "pattern:te-renzoku",
+          "vocab:kaado",
+          "vocab:iremasu",
+          "vocab:okane",
+          "vocab:oroshimasu"
+        ]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Maaf, agak susah."
+        },
+        "choices": [
+          "すみません、ちょっと…。",
+          "すみませんが、しゃしんをみせてください。",
+          "あしたはちょっと…。"
+        ],
+        "answer": "すみません、ちょっと…。",
+        "items": ["vocab:sumimasen", "vocab:chotto"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "けっこんしていますか",
+        "choices": [
+          "けっこんしていますか。",
+          "どこではたらいていますか。",
+          "やまださんはけっこんしています。"
+        ],
+        "answer": "けっこんしていますか。",
+        "items": [
+          "pattern:te-imasu-keadaan",
+          "pattern:desu-ka",
+          "vocab:kekkonshimasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "としょかんでしゃしんをとってはいけません。",
+          "audioText": "としょかんでしゃしんをとってはいけません"
+        },
+        "tokens": ["Tidak", "boleh", "memotret", "di", "perpustakaan"],
+        "distractors": ["mencuci", "bank", "duduk"],
+        "items": [
+          "pattern:te-wa-ikemasen",
+          "pattern:de-basho",
+          "vocab:toshokan",
+          "vocab:shashin",
+          "vocab:torimasu"
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "このまちはしずかで、きれいです。",
+          "audioText": "このまちはしずかで きれいです"
+        },
+        "choices": [
+          "Kota ini tenang dan indah.",
+          "Kota ini sangat indah.",
+          "Mata kucing ini indah, ya."
+        ],
+        "answer": "Kota ini tenang dan indah.",
+        "items": ["pattern:kute-de", "vocab:kono", "vocab:machi", "vocab:shizuka", "vocab:kirei"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Bu Yamada ramah dan lucu."
+        },
+        "tokens": ["やまだ", "さん", "は", "しんせつ", "で", "おもしろい", "です"],
+        "distractors": ["目", "が"],
+        "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Setelah pekerjaan selesai, saya pulang ke rumah.",
+          "before": "",
+          "after": "がおわってから、うちへ帰ります。"
+        },
+        "choices": ["しごと", "目", "せ"],
+        "answer": "しごと",
+        "items": [
+          "pattern:te-kara",
+          "vocab:shigoto",
+          "vocab:owarimasu",
+          "vocab:uchi",
+          "vocab:kaerimasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "でんわしてもいいですか",
+        "choices": [
+          "電話してもいいですか。",
+          "としょかんでほんを読んでもいいですか。",
+          "ここにすわってもいいですか。"
+        ],
+        "answer": "電話してもいいですか。",
+        "items": ["pattern:te-mo-ii", "vocab:denwashimasu"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Bolehkah saya memakai komputer ini?"
+        },
+        "choices": [
+          "このパソコンをつかってもいいですか。",
+          "としょかんでほんを読んでもいいですか。",
+          "ここでしゃしんをとってもいいですか。"
+        ],
+        "answer": "このパソコンをつかってもいいですか。",
+        "items": [
+          "pattern:te-mo-ii",
+          "pattern:kono",
+          "vocab:kono",
+          "vocab:pasokon",
+          "vocab:tsukaimasu"
+        ]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Mata Mbak Rina besar.",
+          "before": "リナさんは",
+          "after": "が大きいです。"
+        },
+        "choices": ["目", "あさ", "とうきょう"],
+        "answer": "目",
+        "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:me", "vocab:ookii"],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya tinggal di Tokyo."
+        },
+        "choices": [
+          "とうきょうにすんでいます。",
+          "リナさんはとうきょうにすんでいます。",
+          "どこにすんでいますか。"
+        ],
+        "answer": "とうきょうにすんでいます。",
+        "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"],
+        "bare": true
+      },
+      {
+        "id": "t17",
+        "type": "L06",
+        "prompt": {
+          "jp": "としょかんでしゃしんをとってはいけません。",
+          "audioText": "としょかんでしゃしんをとってはいけません"
+        },
+        "tokens": ["Tidak", "boleh", "memotret", "di", "perpustakaan"],
+        "distractors": ["mencuci", "masuk", "bank"],
+        "items": [
+          "pattern:te-wa-ikemasen",
+          "pattern:de-basho",
+          "vocab:toshokan",
+          "vocab:shashin",
+          "vocab:torimasu"
+        ],
+        "bare": true
       }
     ]
   }

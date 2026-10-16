@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 180px;
+  min-height: 156px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -28,7 +28,7 @@
 }
 
 .kanaCardSmall {
-  min-height: 132px;
+  min-height: 120px;
   font-size: 80px;
 }
 
@@ -44,12 +44,16 @@
 }
 
 /*
- * Pilihan jawaban diberi jarak dari kalimat soal, supaya arti kata baru yang terbuka di bawah kalimat
- * tidak menimpa pilihan pertama.
+ * Pilihan jawaban hanya diberi jarak lebar dari kalimat soal saat arti kata baru terbuka di bawah kalimat,
+ * supaya artinya tidak menimpa pilihan pertama. Selain itu pilihan dibuat rapat supaya soal muat satu layar.
  */
 .grid,
 .list,
 .pictureGrid {
+  margin-top: var(--space-1);
+}
+
+.roomy {
   margin-top: clamp(calc(var(--space-8) + var(--space-2)), 7vh, calc(var(--space-8) * 2));
 }
 
@@ -62,7 +66,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
 }
 
 .romaji {
@@ -79,8 +83,8 @@
 }
 
 .list .rowChoice {
-  min-height: 56px;
-  padding-block: 6px;
+  min-height: 52px;
+  padding: 6px var(--space-3);
 }
 
 /* Pilihan dan ubin masuk satu per satu dari kanan, setelah judul dan kalimat soal. */
@@ -112,7 +116,7 @@
 }
 
 .pictureGrid .pictureCard {
-  min-height: 136px;
+  min-height: 120px;
   padding: var(--space-3) var(--space-2);
 }
 
@@ -133,7 +137,7 @@
 }
 
 .fillSentence {
-  margin: var(--space-2) 0 var(--space-4);
+  margin: var(--space-1) 0;
   font-size: 22px;
   line-height: 1.6;
 }
@@ -143,17 +147,16 @@
   align-items: flex-end;
   justify-content: center;
   gap: var(--space-3);
-  padding: var(--space-2) 0;
 }
 
 .speaker {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 128px;
-  height: 116px;
+  width: 112px;
+  height: 96px;
   margin-bottom: 6px;
-  border-radius: 28px;
+  border-radius: 26px;
   background: linear-gradient(var(--color-primary-light), var(--color-primary) 60%);
   box-shadow: 0 6px 0 var(--color-primary-dark);
   color: var(--color-on-color);
@@ -171,8 +174,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 68px;
+  width: 64px;
+  height: 58px;
   margin-bottom: 5px;
   border: 2px solid var(--color-border);
   border-radius: 20px;
@@ -192,6 +195,19 @@
   gap: 6px;
 }
 
+/* Kucing pembicara di HP dibuat lebih kecil supaya gelembung kalimat cukup lebar dan tidak terbungkus. */
+.speech,
+.audioRow {
+  --speaker-cat: 84px;
+}
+
+@media (max-width: 480px) {
+  .speech,
+  .audioRow {
+    --speaker-cat: 66px;
+  }
+}
+
 .bubble {
   position: relative;
   display: flex;
@@ -199,9 +215,9 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
-  min-height: 64px;
-  margin-bottom: 20px;
-  padding: 12px 14px;
+  min-height: 60px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -537,6 +553,23 @@
   }
 }
 
+/* Pilihan di desktop selebar kolom, jadi pantulannya dikecilkan supaya tidak terlihat menggoyang halaman. */
+@media (min-width: 1024px) {
+  @keyframes win-bounce {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+
+    40% {
+      transform: translateY(-4px) scale(1.012);
+    }
+
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
 /* Kilau digeser lewat posisi latar, bukan overflow: hidden, supaya furigana tidak ikut terpotong. */
 @keyframes sweep {
   to {
@@ -700,5 +733,165 @@
   from {
     opacity: 0;
     transform: translateX(60px);
+  }
+}
+
+/* Kartu kata (tab Kata): dua muka bertumpuk di sel grid yang sama, berbalik pada sumbu Y. */
+.wordWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  perspective: 900px;
+}
+
+.wordCard {
+  display: grid;
+  width: min(100%, 300px);
+  transform-style: preserve-3d;
+  transition: transform 460ms var(--ease-spring);
+}
+
+.wordFlipped {
+  transform: rotateY(180deg);
+}
+
+.wordFront {
+  position: relative;
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 168px;
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 5px 0 var(--color-border);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.wordBack {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  box-shadow: 0 5px 0 var(--color-primary-border);
+  transform: rotateY(180deg);
+}
+
+.wordNew {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+}
+
+.wordSay {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.wordEmoji {
+  font-size: 60px;
+  line-height: 1.1;
+}
+
+.wordEmojiSmall {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.wordJp {
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.wordRomaji {
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+}
+
+.wordMeaning {
+  font-size: 22px;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.wordFlip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordCard {
+    transition: none;
+  }
+}
+
+/* HP pendek (misalnya iPhone mini di Safari): soal dirapatkan lagi supaya tetap muat satu layar. */
+@media (max-height: 720px) {
+  .title {
+    font-size: 21px;
+  }
+
+  .list .rowChoice {
+    min-height: 48px;
+  }
+
+  .kanaCard {
+    min-height: 132px;
+  }
+
+  .speaker {
+    width: 100px;
+    height: 84px;
+  }
+
+  .wordFront {
+    min-height: 140px;
+    padding-top: var(--space-4);
+  }
+
+  .wordEmoji {
+    font-size: 50px;
+  }
+
+  .wordJp {
+    font-size: 26px;
+  }
+
+  .bubbleJp {
+    font-size: 19px;
+  }
+
+  .bubble {
+    min-height: 52px;
+    margin-bottom: 10px;
+  }
+
+  .token {
+    min-height: 46px;
+  }
+
+  .answerArea {
+    min-height: 116px;
+    background-position:
+      0 56px,
+      0 114px;
   }
 }

@@ -13,3 +13,14 @@ export function voiceKey(text: string, slow = false): string {
 export function isOneMora(text: string): boolean {
   return ONE_MORA.test(text.replace(/[。、？！?!\s]/g, ''))
 }
+
+/** Kanji tunggal yang tidak punya bacaan kana, misalnya kanji di tab Huruf: bisa dibaca ひ atau にち. */
+const LONE_KANJI = /^[一-鿿]$/
+
+/**
+ * Teks yang sengaja tanpa suara, dinilai dari bacaan kananya: satu suku kata (berdesah kalau dibacakan
+ * sendirian) dan kanji tunggal tanpa bacaan (mesin suara menebak bacaannya dan sering salah).
+ */
+export function isSilent(reading: string): boolean {
+  return isOneMora(reading) || LONE_KANJI.test(reading.replace(/[。、？！?!\s]/g, ''))
+}

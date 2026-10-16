@@ -3,7 +3,7 @@ import { furiganaParts, hasKanji, tokenize, type Segment } from '@/domain/hints'
 import { wordMora } from '@/domain/ruby'
 import { useAid, useFurigana, useReadingAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
-import { glossary } from '@/services/local/contentService'
+import { displayGlossary } from '@/services/local/contentService'
 import styles from './Hint.module.css'
 
 interface HintTextProps {
@@ -69,7 +69,7 @@ export function HintText({
 }: HintTextProps) {
   const { taps } = useAid()
   const hints = hintsProp && taps
-  const segments = useMemo(() => tokenize(text, glossary), [text])
+  const segments = useMemo(() => tokenize(text, displayGlossary), [text])
   const needsRomaji = useReadingAid()
   const needsFurigana = useFurigana()
   const withFurigana = (segment: Segment) =>

@@ -6,11 +6,12 @@ import { shuffle } from '@/domain/shuffle'
 import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { kanaTexts, pictureOf, readingOf } from '@/services/local/contentService'
+import { itemsById, kanaTexts, pictureOf, readingOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
 import { ListenButton } from './ListenButton'
 import { SpeakerCat, Speech } from './Speech'
+import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
 
 interface ChoiceExerciseProps {
@@ -35,6 +36,10 @@ const isKanaPick = (question: ChoiceQuestion) =>
 
 function questionTitle(question: ChoiceQuestion): string {
   if (question.instruction) return question.instruction
+  if (question.type === 'L10') {
+    if (question.face === 'emoji') return t.questions.L10Emoji
+    return question.fresh ? t.questions.L10New : t.questions.L10
+  }
   if (question.items.length > 0 && question.items.every(isKanjiId)) {
     if (question.type === 'L03') return t.questions.kanjiMeaning
     if (question.type === 'L04') {
@@ -73,7 +78,7 @@ export function ChoiceExercise({
   const picture = question.type === 'L04' && question.layout === 'picture'
   // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
-  // Soal huruf di tab Huruf tidak diberi suara: rekaman satu suku kata dari VOICEVOX selalu berdesah.
+  // Soal huruf di tab Huruf tidak diberi suara: satu suku kata yang dibacakan sendirian selalu terdengar berdesah.
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
   const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
@@ -84,7 +89,11 @@ export function ChoiceExercise({
       )) ||
     (kanjiDrill && choices.every((choice) => [...choice].length === 1))
   const introducing = hintIds.length > 0
-  const speaksChoices = question.type === 'L04' || question.type === 'L09'
+  // Arti kata baru terbuka di bawah kalimat soal, jadi pilihan perlu diberi jarak supaya tidak tertimpa.
+  const roomy = question.type === 'L03' && openIds.length > 0
+  const speaksChoices =
+    question.type === 'L04' || question.type === 'L09' || question.type === 'L10'
+  const word = question.type === 'L10' ? itemsById[question.items[0] ?? ''] : undefined
 
   useEffect(() => {
     if (question.type === 'L01' && sound && introducing && !kanaDrill)
@@ -92,8 +101,11 @@ export function ChoiceExercise({
     if (question.type === 'L02' && sound) audioService.play(question.audioText)
     if (question.type === 'L03' && sound)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
+    // Kartu emoji tidak bersuara: suaranya akan membocorkan jawaban.
+    if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
+      audioService.play(word.audioText)
     return () => audioService.stop()
-  }, [question, sound, introducing, kanaDrill])
+  }, [question, sound, introducing, kanaDrill, word])
 
   const choose = (choice: string) => {
     if (checked) return
@@ -157,7 +169,7 @@ export function ChoiceExercise({
             aria-label={t.questions.playAudio}
             onClick={() => audioService.play(question.audioText)}
           >
-            <Icon name="volume" size={56} strokeWidth={2.2} />
+            <Icon name="volume" size={48} strokeWidth={2.2} />
           </button>
           <button
             type="button"
@@ -165,7 +177,7 @@ export function ChoiceExercise({
             aria-label={t.common.listenSlow}
             onClick={() => audioService.play(question.audioText, { slow: true })}
           >
-            <Icon name="turtle" size={36} />
+            <Icon name="turtle" size={32} />
           </button>
         </div>
       )}
@@ -209,6 +221,24 @@ export function ChoiceExercise({
         </Speech>
       )}
 
+      {question.type === 'L10' && word && (
+        <WordCard
+          key={question.id}
+          item={word}
+          face={question.face}
+          fresh={question.fresh === true}
+          revealed={checked}
+        />
+      )}
+
+      {question.type === 'L09' && question.prompt.id && (
+        <Speech stage={stage}>
+          <span className={styles.bubbleStack}>
+            <span className={styles.bubbleText}>{question.prompt.id}</span>
+          </span>
+        </Speech>
+      )}
+
       {question.type === 'L09' && (
         <p className={styles.fillSentence}>
           <HintText text={question.prompt.before} newIds={newIds} />
@@ -229,7 +259,11 @@ export function ChoiceExercise({
       {intro}
 
       {picture ? (
-        <div className={styles.pictureGrid} role="group" aria-label={t.questions.yourAnswer}>
+        <div
+          className={cx(styles.pictureGrid, roomy && styles.roomy)}
+          role="group"
+          aria-label={t.questions.yourAnswer}
+        >
           {choices.map((choice, index) => (
             <ChoiceButton
               key={choice}
@@ -252,7 +286,7 @@ export function ChoiceExercise({
         </div>
       ) : (
         <div
-          className={grid ? styles.grid : styles.list}
+          className={cx(grid ? styles.grid : styles.list, roomy && styles.roomy)}
           role="group"
           aria-label={t.questions.yourAnswer}
         >

@@ -3,6 +3,7 @@ import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -28,6 +29,8 @@ interface MapHandlers {
   onPad: (unit: UnitView) => void
   onGuide: (unit: UnitView) => void
   onExam: (stage: StageView) => void
+  /** Lompat ke tahap yang masih terkunci lewat tes berisi materi tahap yang dilewati. */
+  onSkipStage: (stage: StageView) => void
 }
 
 interface PawMapProps extends MapHandlers {
@@ -56,7 +59,7 @@ export function PawMap({
     <div className={styles.map}>
       {stages.map((stage, stageIndex) => (
         <section key={stage.meta.id} className={styles.stage} data-tahap={stage.meta.id}>
-          <StageBanner stage={stage} />
+          <StageBanner stage={stage} onSkip={handlers.onSkipStage} />
           {stage.units.map((unit, unitIndex) => {
             const step = (offsets[stageIndex] ?? 0) + unitIndex + 1
             return (
@@ -97,7 +100,7 @@ export function PawMap({
   )
 }
 
-function StageBanner({ stage }: { stage: StageView }) {
+function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: StageView) => void }) {
   if (!stage.meta.available) {
     return (
       <div className={cx(styles.stageBanner, styles.stageLocked)}>
@@ -147,6 +150,12 @@ function StageBanner({ stage }: { stage: StageView }) {
           )}
         </span>
         <span className={styles.stageTitle}>{stage.meta.title}</span>
+        {canSkipTo(stage) && (
+          <button type="button" className={styles.skipStage} onClick={() => onSkip(stage)}>
+            {t.skipStage.button(stage.meta.id)}
+            <Icon name="chevronRight" size={16} strokeWidth={2.6} />
+          </button>
+        )}
       </span>
     </div>
   )

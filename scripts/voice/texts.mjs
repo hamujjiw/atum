@@ -1,6 +1,6 @@
 // Mengumpulkan semua teks Jepang yang bisa diputar aplikasi, beserta versi pelannya.
 // Tiap teks masuk satu paket kecil supaya satu sesi tidak perlu mengunduh banyak: paket 0 untuk tes penempatan,
-// paket 1 sampai 56 untuk unit tempat teks itu pertama kali dipakai, 100 + tahap untuk kalimat yang hanya ada
+// paket 1 sampai 16 untuk unit tempat teks itu pertama kali dipakai, 100 + tahap untuk kalimat yang hanya ada
 // di ujian tahap, dan 200 ke atas untuk paket fokus. Keluaran: scripts/voice/texts.json, dipakai
 // scripts/voice/synth.mjs.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -14,11 +14,28 @@ const server = await createServer({
   logLevel: 'error',
 })
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
-const { voiceKey, isOneMora } = await server.ssrLoadModule('/src/domain/voice.ts')
+const { voiceKey, isSilent } = await server.ssrLoadModule('/src/domain/voice.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
+const { tokenize } = await server.ssrLoadModule('/src/domain/hints.ts')
 await server.close()
+
+/**
+ * Teks yang sama dengan batas kata dari glosarium, dipisah spasi. Kokoro hanya memakainya kalau MeCab memotong
+ * kata tepat sebelum huruf kecil (じし + ょ). Huruf yang tidak ada di glosarium tetap disambung.
+ */
+function spaced(text) {
+  const words = []
+  let loose = false
+  for (const segment of tokenize(text, speechGlossary)) {
+    if (!segment.gloss && loose && words.length) words[words.length - 1] += segment.text
+    else words.push(segment.text)
+    loose = !segment.gloss
+  }
+  const result = words.join(' ').replace(/ +/g, ' ').trim()
+  return result.replace(/ /g, '') === text.replace(/ /g, '') ? result : text
+}
 
 const files = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -41,29 +58,16 @@ const add = (text, slow, pack, fallback) => {
     if (!fallback) known.pack = Math.min(known.pack, pack)
     return
   }
-  // Kanji dibacakan dari bacaan kananya supaya VOICEVOX tidak salah baca (日 bisa ひ atau にち).
+  // Kata satu suku kata (partikel, 二, 五) dan kanji tunggal tanpa bacaan tidak dibuatkan klip: dibacakan
+  // sendirian, yang pertama selalu berdesah dan yang kedua sering salah baca.
+  if (isSilent(kanaOf(clean))) return
+  // Kanji dibacakan dari bacaan kananya supaya mesin suara tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
-  const oneMora = isOneMora(kanaOf(clean))
-  texts.set(key, {
-    key,
-    text: oneMora ? particle(kanaOf(paced)) : kanaOf(paced),
-    slow,
-    oneMora,
-    pack,
-  })
+  const reading = kanaOf(paced)
+  texts.set(key, { key, text: reading, words: slow ? reading : spaced(reading), slow, pack })
 }
-
-/**
- * Kata satu suku kata di pelajaran hampir selalu partikel, jadi は, へ, を dibaca wa, e, o. Ditulis katakana
- * supaya VOICEVOX membacanya sebagai satu bunyi utuh.
- */
-const PARTICLE = { は: 'わ', へ: 'え', を: 'お' }
-const particle = (text) =>
-  text
-    .replace(/[はへを]/g, (char) => PARTICLE[char])
-    .replace(/[ぁ-ゖ]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 0x60))
 
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
 const SILENT = new Set(['on', 'kun'])
@@ -99,6 +103,8 @@ for (const file of files('content/units'))
   walk(read(file), undefined, unitPack.get(file.replace(/^.*\/|\.json$/g, '')) ?? 1)
 for (const file of files('content/exams'))
   walk(read(file), undefined, EXAM_PACK + Number(/tahap-(\d+)/.exec(file)?.[1] ?? 1))
+for (const chat of read('content/chats.json').chats)
+  walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1)
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
 walk(read('content/glossary.json'), undefined, 1, true)

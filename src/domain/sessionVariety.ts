@@ -2,7 +2,10 @@ import type { ChoiceQuestionL02, ChoiceQuestionL03, ChoiceQuestionL04, Question 
 import { shuffle } from './shuffle'
 import { isOneMora } from './voice'
 
-/** Peluang soal latihan diganti bentuknya. Soal kembar (bentuk dan butir sama) selalu diganti. */
+/**
+ * Peluang soal latihan diganti bentuknya. Soal kembar (bentuk dan butir sama) selalu diganti. Soal susun kalimat
+ * tidak diganti selain kembar, karena latihan menyusun kalimat sengaja diperbanyak.
+ */
 const RESHAPE_CHANCE = 0.4
 
 interface Entry {
@@ -135,7 +138,7 @@ function introLength(main: Question[], known: ReadonlySet<string>): number {
 
 /**
  * Supaya sesi tidak mengulang satu kata dan satu konteks terus-menerus: soal yang pertama kali mengenalkan
- * kata tetap di tempatnya, sedangkan soal lain yang katanya sudah muncul cukup sering diganti soal kalimat
+ * kata tetap di tempatnya, sedangkan soal kata lain yang katanya sudah muncul cukup sering diganti soal kalimat
  * lain dari unit ini atau unit sebelumnya, lalu soal kata ditukar dengan soal kalimat sampai porsi kalimat cukup. Kalimat
  * pengganti hanya memakai butir yang sudah dikenal sebelum posisinya, dan soal dengar hanya kalau ada
  * rekamannya. Pasangkan tidak dihitung karena memang memuat banyak kata sekaligus.
@@ -149,8 +152,8 @@ export function diversifyLesson(
   const main = questions.filter((question) => !question.bare)
   const ending = questions.filter((question) => question.bare)
   const counts = new Map<string, number>()
-  // Kanji ikut menempel pada katanya, jadi yang dibatasi hanya kata dan pola.
-  const capped = (question: Question) => question.items.filter((id) => !id.startsWith('kanji:'))
+  // Yang dibatasi hanya kata. Pola memang muncul di hampir setiap kalimat sesi itu.
+  const capped = (question: Question) => question.items.filter((id) => id.startsWith('vocab:'))
   const count = (question: Question, step = 1) => {
     if (question.type === 'L05') return
     capped(question).forEach((id) => counts.set(id, (counts.get(id) ?? 0) + step))
@@ -200,7 +203,7 @@ export function diversifyLesson(
     question.items.forEach((id) => seen.add(id))
     usableAt.push(new Set(seen))
     fixed.push(introduces || question.type === 'L05')
-    if (!introduces && question.type !== 'L05') {
+    if (!introduces && question.type !== 'L05' && !isSentence(question)) {
       const over = capped(question).some((id) => (counts.get(id) ?? 0) >= MAX_REPEAT)
       const swap = over ? replacement(question.items, seen) : undefined
       if (swap) return take(swap)
@@ -251,7 +254,7 @@ export function varyLesson(
     const twin = [...intro, ...practice.slice(0, index)].some(
       (other) => other.type === question.type && sameItems(other.items, question.items),
     )
-    if (!twin && Math.random() >= RESHAPE_CHANCE) return question
+    if (!twin && (question.type === 'L06' || Math.random() >= RESHAPE_CHANCE)) return question
     return reshape(question, entry, bank) ?? question
   })
   return [...intro, ...spread(varied), ...ending]

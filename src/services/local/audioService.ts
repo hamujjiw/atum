@@ -1,7 +1,8 @@
 import { slowSpeechText } from '@/domain/slowSpeech'
-import { isOneMora } from '@/domain/voice'
+import { isSilent } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
 import { kanaOf, speechGlossary } from './contentService'
+import { createMusic, type Music } from './music'
 import { store } from './store'
 import { clipBuffer, hasClip, preloadVoice, voiceSpeaker } from './voicePack'
 
@@ -46,10 +47,12 @@ let currentSource: AudioBufferSourceNode | null = null
 let playToken = 0
 let speaking = false
 const speakingListeners = new Set<() => void>()
+let music: Music | null = null
 
 function setSpeaking(value: boolean) {
   if (speaking === value) return
   speaking = value
+  music?.duck(value)
   for (const listener of speakingListeners) listener()
 }
 
@@ -71,9 +74,22 @@ function japaneseVoice() {
   return cachedVoice
 }
 
+const voicesListeners = new Set<() => void>()
+
 synth?.addEventListener?.('voiceschanged', () => {
   cachedVoice = null
+  for (const listener of voicesListeners) listener()
 })
+
+/** Suara Jepang perangkat yang cukup baik untuk jadi suara utama. */
+function deviceVoice() {
+  const voice = synth ? japaneseVoice() : null
+  return voice && !LOW_QUALITY.test(voice.name) ? voice : null
+}
+
+/** Rekaman jadi suara utama; suara perangkat hanya kalau pengguna memilihnya dan perangkat punya suara Jepang. */
+const preferDevice = () =>
+  store.getState().user?.settings.voice === 'device' && deviceVoice() !== null
 
 let sfxOut: GainNode | null = null
 let voiceOut: AudioNode | null = null
@@ -177,6 +193,7 @@ function silence() {
 }
 
 const webAudio = typeof window !== 'undefined' && 'AudioContext' in window
+if (webAudio) music = createMusic(audioContext)
 
 // iPhone baru mengizinkan suara setelah ketukan pertama.
 if (webAudio) {
@@ -201,22 +218,31 @@ export const audioService: AudioService = {
   hapticsSupported,
   voiceCredit: voiceSpeaker,
 
-  hasVoice: (text) => hasClip(text),
+  // Kata satu suku kata dan kanji tunggal tanpa bacaan selalu tanpa suara (isSilent).
+  hasVoice: (text) =>
+    !isSilent(kanaOf(text)) && (hasClip(text) || hasClip(kanaOf(text)) || deviceVoice() !== null),
+
+  deviceVoiceName: () => deviceVoice()?.name ?? null,
+
+  onVoicesChange(listener) {
+    voicesListeners.add(listener)
+    return () => voicesListeners.delete(listener)
+  },
 
   preload(texts) {
-    if (webAudio) preloadVoice(texts)
+    if (webAudio && !preferDevice()) preloadVoice(texts)
   },
 
   play(original, options) {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
+    silence()
+    if (isSilent(kanaOf(original))) return
     // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
     const text = hasClip(original, slow) ? original : kanaOf(original)
-    silence()
-    // Satu suku kata tanpa rekaman (huruf tunggal) tidak dibacakan suara browser yang berdesah.
-    if (!hasClip(text, slow) && isOneMora(kanaOf(text))) return
-    if (!webAudio || !hasClip(text, slow)) {
-      speak(text, slow, busy)
+    // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat.
+    if (!webAudio || !hasClip(text, slow) || preferDevice()) {
+      speak(kanaOf(original), slow, busy)
       return
     }
     // Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan.
@@ -250,6 +276,19 @@ export const audioService: AudioService = {
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
     if (settings?.haptics && hapticsSupported && pattern) navigator.vibrate(pattern)
     if (settings?.sfx) tone(sound)
+  },
+
+  startMusic() {
+    if (store.getState().user?.settings.music === false) return
+    try {
+      music?.start()
+    } catch {
+      // Browser tanpa Web Audio lengkap: obrolan tetap jalan tanpa musik.
+    }
+  },
+
+  stopMusic() {
+    music?.stop()
   },
 
   isSpeaking: () => speaking,

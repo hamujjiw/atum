@@ -1,3 +1,4 @@
+import { CURRICULUM_VERSION } from '@/domain/progressModel'
 import type { UserDoc } from '../types'
 
 export function newUser(now: number): UserDoc {
@@ -6,9 +7,9 @@ export function newUser(now: number): UserDoc {
     provider: null,
     email: null,
     createdAt: now,
-    contentVersion: 1,
+    contentVersion: CURRICULUM_VERSION,
     onboarding: null,
-    settings: { autoAudio: true, sfx: true, haptics: true, furigana: 'auto' },
+    settings: { autoAudio: true, sfx: true, music: true, haptics: true, furigana: 'always' },
     stats: {
       xpTotal: 0,
       lessonsCompleted: 0,

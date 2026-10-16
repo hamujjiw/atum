@@ -1,4 +1,5 @@
 import type { CostumeId } from '@/domain/costume'
+import type { WearableOutfit } from '@/domain/outfit'
 import { PAW_PAD, PAW_TOES } from './pawShape'
 
 /*
@@ -993,6 +994,108 @@ function raja(): Art {
   }
 }
 
+/*
+ * Pakaian obrolan: hanya badan dan lengan, tanpa tudung atau topi, supaya kucing tetap terlihat seperti
+ * dirinya. Detail dibuat tebal karena badan rig pendek (y 178 sampai 220).
+ */
+function jas(): Art {
+  const suit = '#454B57'
+  const lapel = '#363B45'
+  const tie = '#C8423F'
+  return {
+    sleeve: suit,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${suit}"/>` +
+      `<path d="M100 178 L120 214 L140 178 Z" fill="#FFFFFF" ${line(ink, w * 0.4)}/>` +
+      `<path d="M100 178 L113 205 L103 199 L94 181 Z M140 178 L127 205 L137 199 L146 181 Z" fill="${lapel}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M115 179 H125 L123 187 H117 Z" fill="${tie}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M117 187 L113 207 L120 215 L127 207 L123 187 Z" fill="${tie}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M116 196 L124 191 M115 203 L125 197" stroke="#9E2F2D" stroke-width="${n(w * 0.45)}" stroke-linecap="round"/>` +
+      `<path d="M141 197 H153 L150 191 L147 195 L144 191 Z" fill="#FFFFFF" ${line(ink, w * 0.3)}/>` +
+      dots([[120, 219, 2.2]], '#2A2E36'),
+  }
+}
+
+function seragam(): Art {
+  const navy = '#2E4374'
+  const gold = '#F2C14E'
+  return {
+    sleeve: navy,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${navy}"/>` +
+      `<path d="M102 178 L120 208 L138 178 Z" fill="#FFFFFF" ${line(ink, w * 0.4)}/>` +
+      `<path d="M102 178 L114 202 M138 178 L126 202" stroke="#22335A" stroke-width="${n(w * 0.8)}" stroke-linecap="round"/>` +
+      `<path d="M115 179 H125 L123 186 H117 Z" fill="#D9534F" ${line(ink, w * 0.35)}/>` +
+      `<path d="M117 186 L114 202 L120 209 L126 202 L123 186 Z" fill="#D9534F" ${line(ink, w * 0.35)}/>` +
+      `<path d="M115 194 L125 189 M114 201 L125 195" stroke="${gold}" stroke-width="${n(w * 0.55)}" stroke-linecap="round"/>` +
+      `<path d="M140 190 H154 V199 Q154 206 147 209 Q140 206 140 199 Z" fill="${gold}" ${line(ink, w * 0.35)}/>` +
+      pawMon(147, 198, 9, navy),
+  }
+}
+
+function kemeja(): Art {
+  const shirt = '#D6E6F5'
+  const tie = '#2C3E66'
+  return {
+    sleeve: shirt,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${shirt}"/>` +
+      `<path d="M120 192 V240" stroke="#AFC6DD" stroke-width="${n(w * 0.6)}"/>` +
+      `<path d="M117 186 L113 208 L120 216 L127 208 L123 186 Z" fill="${tie}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M116 180 H124 L123 187 H117 Z" fill="${tie}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M100 178 L120 186 L110 197 Z M140 178 L120 186 L130 197 Z" fill="#EEF5FC" ${line(ink, w * 0.4)}/>` +
+      `<rect x="138" y="198" width="14" height="11" rx="1.5" fill="none" stroke="#9FB8D2" stroke-width="${n(w * 0.45)}"/>` +
+      `<path d="M142 201 V193 M147 201 V195" stroke-width="${n(w * 0.7)}" stroke-linecap="round" stroke="#3E73C8"/>` +
+      `<path d="M147 201 V195" stroke-width="${n(w * 0.7)}" stroke-linecap="round" stroke="#D9534F"/>`,
+  }
+}
+
+function celemek(): Art {
+  const green = '#3FA066'
+  const dark = '#2F7F4F'
+  const stripes = Array.from({ length: 12 }, (_, i) => `M${30 + i * 16} 140 V240`).join(' ')
+  return {
+    sleeve: '#EAF2FB',
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#EAF2FB"/>` +
+      `<path d="${stripes}" stroke="#A9CBEA" stroke-width="${n(w * 0.9)}"/>` +
+      `<path d="M100 181 L94 170 M140 181 L146 170" stroke="${green}" stroke-width="${n(w * 1.6)}" stroke-linecap="round"/>` +
+      `<path d="M98 180 H142 V194 Q152 196 158 198 V240 H82 V198 Q88 196 98 194 Z" fill="${green}" ${line(ink, w * 0.4)}/>` +
+      `<rect x="106" y="204" width="28" height="12" rx="2" fill="${dark}" ${line(ink, w * 0.3)}/>` +
+      `<rect x="124" y="185" width="14" height="7" rx="1.5" fill="#FFFFFF" ${line(ink, w * 0.3)}/>` +
+      `<path d="M127 188.5 H135" stroke="#7E8999" stroke-width="${n(w * 0.4)}" stroke-linecap="round"/>`,
+  }
+}
+
+function jasPutih(): Art {
+  return { sleeve: '#FFFFFF', body: dokter().body }
+}
+
+function petugas(): Art {
+  const vest = '#7A2E3B'
+  return {
+    sleeve: '#FFFFFF',
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#FFFFFF"/>` +
+      `<path d="M20 140 H104 L120 206 L136 140 H220 V240 H20 Z" fill="${vest}"/>` +
+      `<path d="M104 178 L120 206 L136 178" fill="none" ${line(ink, w * 0.4)}/>` +
+      `<path d="M112 181 L120 185 L112 189 Z M128 181 L120 185 L128 189 Z" fill="#2B2F38" ${line(ink, w * 0.3)}/>` +
+      `<path d="M106 179 Q110 200 117 206 M134 179 Q130 200 123 206" fill="none" stroke="#3E73C8" stroke-width="${n(w * 0.7)}"/>` +
+      `<rect x="112" y="204" width="16" height="13" rx="2" fill="#FFFFFF" ${line(ink, w * 0.35)}/>` +
+      `<rect x="112" y="204" width="16" height="4" rx="1.5" fill="#3E73C8"/>` +
+      `<rect x="140" y="192" width="13" height="4" rx="1" fill="#E3B33D"/>`,
+  }
+}
+
+const OUTFIT_ART: Record<WearableOutfit, () => Art> = {
+  jas,
+  seragam,
+  kemeja,
+  celemek,
+  'jas-putih': jasPutih,
+  petugas,
+}
+
 const ART: Record<CostumeId, () => Art> = {
   onigiri,
   maneki,
@@ -1021,7 +1124,7 @@ const ART: Record<CostumeId, () => Art> = {
   raja,
 }
 
-const cache = new Map<CostumeId, Art>()
+const cache = new Map<string, Art>()
 const artOf = (id: CostumeId) => {
   let art = cache.get(id)
   if (!art) {
@@ -1030,9 +1133,25 @@ const artOf = (id: CostumeId) => {
   }
   return art
 }
+const outfitArtOf = (id: WearableOutfit) => {
+  let art = cache.get(`pakaian:${id}`)
+  if (!art) {
+    art = OUTFIT_ART[id]()
+    cache.set(`pakaian:${id}`, art)
+  }
+  return art
+}
 
 const numbers = (d: string) => (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
 const byClass = (root: Element, name: string) => [...root.querySelectorAll(`[class~="${name}"]`)]
+/** Bagian isian rig. Lapisan garis tepi (kelas ol) memakai kelas bagian yang sama supaya ikut bergerak. */
+const part = (root: Element, name: string) =>
+  byClass(root, name).find((el) => !el.closest('[class~="ol"]'))
+/** Garis tepi sebuah bagian di lapisan ol, digambar dua kali tebal garis yang terlihat. */
+const outlineOf = (root: Element, d: string) =>
+  [...(byClass(root, 'ol')[0]?.querySelectorAll('path') ?? [])].find(
+    (el) => el.getAttribute('d') === d,
+  )
 
 function fragment(doc: Document, markup: string) {
   const parsed = new DOMParser().parseFromString(
@@ -1044,10 +1163,19 @@ function fragment(doc: Document, markup: string) {
 
 /** Menambahkan kostum ke SVG rig. Dipanggil sebelum id diberi awalan per instans. */
 export function applyCostume(svg: string, costume: CostumeId, face = false): string {
+  return applyArt(svg, artOf(costume), CROWN_TOP[costume] ?? 56, face)
+}
+
+/** Pakaian obrolan sesuai tempat dan peran, digambar seperti kostum tanpa tudung atau topi. */
+export function applyOutfit(svg: string, outfit: WearableOutfit, face = false): string {
+  return applyArt(svg, outfitArtOf(outfit), 56, face)
+}
+
+function applyArt(svg: string, art: Art, crownTop: number, face: boolean): string {
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
   const root = doc.documentElement
-  const headMove = byClass(root, 'head-move')[0]
-  const body = byClass(root, 'body')[0]
+  const headMove = part(root, 'head-move')
+  const body = part(root, 'body')
   if (!headMove || !body) return svg
   const headPath = [...headMove.children].find(
     (el) => el.tagName === 'path' && (el.getAttribute('fill') ?? 'none') !== 'none',
@@ -1063,15 +1191,12 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
   const b = numbers(bodyD)
   const xs = b.filter((_, i) => i % 2 === 0)
   const ys = b.filter((_, i) => i % 2 === 1)
-  const outline = (group: Element, d: string) =>
-    [...group.children].find((el) => el.getAttribute('d') === d && el.getAttribute('stroke'))
-  const headLine = outline(headMove, headD)
+  const headLine = outlineOf(root, headD)
   const ink = headLine?.getAttribute('stroke') ?? '#4B4146'
-  const headSw = Number(headLine?.getAttribute('stroke-width') ?? 4.6)
-  const bodySw = Number(outline(body, bodyD)?.getAttribute('stroke-width') ?? headSw)
+  const headSw = Number(headLine?.getAttribute('stroke-width') ?? 9.2) / 2
+  const bodySw = Number(outlineOf(root, bodyD)?.getAttribute('stroke-width') ?? headSw * 2) / 2
   if ([left, cx, top, right, bottom].some((v) => v === undefined || Number.isNaN(v))) return svg
 
-  const art = artOf(costume)
   const sx = (right! - left!) / REF_HEAD_W
   const sy = (bottom! - top!) / REF_HEAD_H
   const bodyLeft = Math.min(...xs)
@@ -1085,7 +1210,8 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
   root.insertBefore(defs, root.firstChild)
 
   if (art.hood || art.hideEars)
-    for (const ear of [...byClass(root, 'ear-l'), ...byClass(root, 'ear-r')]) ear.remove()
+    for (const ear of ['ear-l', 'ear-r', 'ear-base'].flatMap((name) => byClass(root, name)))
+      ear.remove()
   if (art.hood) {
     const transform = `translate(${n(cx!)} ${n(top!)}) scale(${n(sx)} ${n(sy)}) translate(-120 -56)`
     headMove.append(
@@ -1112,7 +1238,7 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
       ),
     )
     const box = root.getAttribute('data-face-box')?.split(' ').map(Number)
-    const hatTop = top! + ((CROWN_TOP[costume] ?? 56) - 6 - 56) * sy
+    const hatTop = top! + (crownTop - 6 - 56) * sy
     if (face && box?.length === 4 && hatTop < box[1]!) {
       // Kotak wajah dipertinggi supaya topi di atas kepala tidak terpotong.
       const [x, y, w, h] = box as [number, number, number, number]
@@ -1121,20 +1247,34 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
   }
 
   const armAt = [...body.children].find((el) => el.getAttribute('class') === 'arm-l') ?? null
+  // Ekor dewasa melingkar di depan kaki dan digambar setelah badan; baju harus di bawahnya supaya ekor
+  // tidak tertutup. Garis ekor tebal, berbeda dari garis tipis bulu dada.
+  const children = [...body.children]
+  const frontTail = children.filter(
+    (el, index) =>
+      bodyPath !== undefined &&
+      index > children.indexOf(bodyPath) &&
+      el.tagName === 'path' &&
+      el.getAttribute('fill') === 'none' &&
+      Number(el.getAttribute('stroke-width') ?? 0) >= 8,
+  )
   const transform = `translate(${n(cx!)} ${n(bottom!)}) scale(${n(bsx)} ${n(bsy)}) translate(-120 -178)`
   for (const node of fragment(
     doc,
     `<g clip-path="url(#cos-body)"><g transform="${transform}">${art.body(ink, bodySw / ((bsx + bsy) / 2))}</g></g>` +
       `<path d="${bodyD}" fill="none" stroke="${ink}" stroke-width="${bodySw}" stroke-linecap="round" stroke-linejoin="round"/>`,
   ))
-    body.insertBefore(node, armAt)
+    body.insertBefore(node, frontTail[0] ?? armAt)
 
   for (const arm of [...byClass(root, 'arm-l'), ...byClass(root, 'arm-r')])
     for (const path of arm.querySelectorAll('path'))
       if ((path.getAttribute('fill') ?? 'none') !== 'none') path.setAttribute('fill', art.sleeve)
 
   if (art.tail) {
-    const tails = byClass(root, 'tail').flatMap((tail) => [...tail.querySelectorAll('path')])
+    const tails = [
+      ...byClass(root, 'tail').flatMap((tail) => [...tail.querySelectorAll('path')]),
+      ...frontTail,
+    ]
     for (const el of body.children) {
       if (el === bodyPath) break
       if (el.tagName === 'path' && el.getAttribute('fill') === 'none')
@@ -1147,12 +1287,13 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
   }
 
   if (art.plate && !face) {
-    const whole = byClass(root, 'whole')[0]
+    const whole = part(root, 'whole')
     if (whole) {
       const rx = (bodyRight - bodyLeft) * 0.66
       const [plate] = fragment(
         doc,
-        `<ellipse cx="${n(cx!)}" cy="${n(bodyBottom)}" rx="${n(rx)}" ry="${n(rx * 0.13)}" fill="#FFFFFF" stroke="${ink}" stroke-width="${n(bodySw * 0.8)}"/>`,
+        // Telapak kaki rig selalu di y 220; tepi bawah badan sedikit di atasnya karena kaki menonjol.
+        `<ellipse cx="${n(cx!)}" cy="${n(Math.max(bodyBottom, 220))}" rx="${n(rx)}" ry="${n(rx * 0.13)}" fill="#FFFFFF" stroke="${ink}" stroke-width="${n(bodySw * 0.8)}"/>`,
       )
       if (plate) whole.insertBefore(plate, body)
     }
@@ -1165,17 +1306,14 @@ export function applyCostume(svg: string, costume: CostumeId, face = false): str
 export function applyHeadband(svg: string): string {
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
   const root = doc.documentElement
-  const headMove = byClass(root, 'head-move')[0]
+  const headMove = part(root, 'head-move')
   if (!headMove) return svg
   const headPath = [...headMove.children].find(
     (el) => el.tagName === 'path' && (el.getAttribute('fill') ?? 'none') !== 'none',
   )
   const headD = headPath?.getAttribute('d')
   if (!headPath || !headD) return svg
-  const headLine = [...headMove.children].find(
-    (el) => el.getAttribute('d') === headD && el.getAttribute('stroke'),
-  )
-  const ink = headLine?.getAttribute('stroke') ?? '#4B4146'
+  const ink = outlineOf(root, headD)?.getAttribute('stroke') ?? '#4B4146'
   const [left, , , , , , cx, top, , , , , right, , , , , , , bottom] = numbers(headD)
   if ([left, cx, top, right, bottom].some((v) => v === undefined || Number.isNaN(v))) return svg
   const sx = (right! - left!) / REF_HEAD_W
@@ -1206,8 +1344,8 @@ export function applyHeadband(svg: string): string {
     doc,
     place(`<ellipse cx="189" cy="90" rx="7" ry="8" fill="#FFFFFF" ${edge} stroke-width="3.4"/>`),
   )
-  const after = headLine?.nextSibling ?? null
-  if (headLine) for (const node of band) headMove.insertBefore(node, headLine)
-  for (const node of headLine ? knot : [...band, ...knot]) headMove.insertBefore(node, after)
+  // Di atas isian dan corak kepala, di bawah pipi dan wajah.
+  const face = part(root, 'blush') ?? null
+  for (const node of [...band, ...knot]) headMove.insertBefore(node, face)
   return new XMLSerializer().serializeToString(root)
 }

@@ -11,6 +11,7 @@ import type {
 } from '@/domain/content'
 import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
+import type { ChatScript } from '@/domain/chat'
 import type { MascotId } from '@/domain/mascot'
 import type { CostumeId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
@@ -26,12 +27,19 @@ export type Provider = 'google' | 'email'
 export type RomajiAid = 'auto' | 'always' | 'never'
 export type ThemeMode = 'system' | 'light' | 'dark'
 
+/** Sumber suara bahasa Jepang: rekaman atum (Kokoro, bawaan) atau suara bawaan perangkat. */
+export type VoiceSource = 'device' | 'recorded'
+
 export interface Settings {
   romaji?: RomajiAid
   theme?: ThemeMode
+  /** Bawaan: suara perangkat, rekaman hanya dipakai kalau perangkat tidak punya suara Jepang. */
+  voice?: VoiceSource
   autoAudio: boolean
   sfx: boolean
   haptics: boolean
+  /** Musik latar di obrolan kucing. Kosong berarti menyala. */
+  music?: boolean
   /** Dulu boolean; nilai lama dibaca lewat furiganaMode(). */
   furigana?: RomajiAid
 }
@@ -63,6 +71,8 @@ export interface UserDoc {
 
 export interface SrsDoc {
   items: Record<string, SrsItem>
+  /** Progres tab Kata, terpisah dari butir pelajaran (id butir kata `vocab:...`). */
+  words?: Record<string, SrsItem>
 }
 
 export type AuthStatus = 'signedOut' | 'guest' | 'linked'
@@ -164,6 +174,23 @@ export interface ExamResult {
   answers: { itemIds: string[]; correct: boolean }[]
 }
 
+/** Tes lompat tahap: lulus berarti semua unit dan ujian tahap yang dilewati dianggap selesai. */
+export interface StageSkipResult {
+  unitIds: string[]
+  examIds: string[]
+  badges: BadgeId[]
+  score: number
+  passScore: number
+  answers: { itemIds: string[]; correct: boolean }[]
+}
+
+/** Obrolan dengan kucing lain (`/ngobrol`): jawabannya dicatat ke SRS seperti sesi pelajaran. */
+export interface ChatResult {
+  answers: { itemIds: string[]; correct: boolean }[]
+  accuracy: number
+  perfect: boolean
+}
+
 export interface ReviewOutcome extends Outcome {
   correct: number
   total: number
@@ -214,7 +241,12 @@ export interface ProgressService {
   completeUnitTest(result: TestResult): Promise<TestOutcome>
   completeReview(result: ReviewResult): Promise<ReviewOutcome>
   completeKanaSession(result: KanaSessionResult): Promise<Outcome>
+  /** Sesi tab Kata: jawabannya dicatat di `srs.words`, terpisah dari butir pelajaran. */
+  completeWordSession(result: KanaSessionResult): Promise<Outcome>
   completeStageExam(result: ExamResult): Promise<TestOutcome>
+  completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
+  /** Menambah hitungan obrolan selesai di `progress.lessons.ngobrol`. */
+  completeChat(result: ChatResult): Promise<Outcome>
   updateSettings(settings: Partial<Settings>): Promise<void>
   setDailyGoal(goal: DailyGoal): Promise<void>
   setReason(reason: Reason): Promise<void>
@@ -229,15 +261,22 @@ export interface AudioService {
   readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */
   readonly hapticsSupported: boolean
-  /** Nama suara rekaman untuk kredit, misalnya "VOICEVOX:No.7". Null kalau belum ada rekaman. */
+  /** Nama suara rekaman, misalnya "Kokoro:jf_alpha". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
-  /** Ada rekaman suara untuk teks ini (bukan suara bawaan browser). */
+  /** Teks ini bisa dibacakan dengan baik: lewat suara perangkat yang dipilih atau rekaman. */
   hasVoice(text: string): boolean
+  /** Nama suara Jepang perangkat yang layak dipakai, atau null kalau tidak ada. */
+  deviceVoiceName(): string | null
+  /** Daftar suara perangkat dimuat belakangan oleh browser; dipanggil setiap daftarnya berubah. */
+  onVoicesChange(listener: () => void): () => void
   /** Mulai mengunduh rekaman untuk teks-teks ini, misalnya semua teks di satu sesi. */
   preload(texts: Iterable<string>): void
   play(text: string, options?: { slow?: boolean }): void
   stop(): void
   cue(kind: CueKind): void
+  /** Musik jazz pelan di obrolan kucing, kecuali dimatikan di pengaturan. Mengecil saat suara dibacakan. */
+  startMusic(): void
+  stopMusic(): void
   /** Sedang membacakan teks Jepang, untuk kucing yang ikut berbicara. */
   isSpeaking(): boolean
   onSpeakingChange(listener: () => void): () => void
@@ -251,4 +290,6 @@ export interface ContentService {
   getPlacement(): Promise<PlacementContent>
   getExam(examId: string): Promise<ExamContent | null>
   getStrokes(): Promise<StrokeData>
+  /** Naskah obrolan kucing, satu per unit. */
+  getChats(): Promise<ChatScript[]>
 }

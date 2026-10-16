@@ -246,43 +246,46 @@ export function Summary({
         )}
         <div className={cx(styles.listCard, styles.rise)} style={delay(900 + offset)}>
           {items && <div className={styles.listRow}>{items}</div>}
-          <div className={styles.listRow}>
-            <ProgressRing
-              value={outcome.goal.done / outcome.goal.target}
-              size={36}
-              strokeWidth={6}
-              tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
-            />
-            <span className={styles.flex}>
-              {outcome.goal.reachedNow
-                ? t.summary.goalReached
-                : t.summary.goal(outcome.goal.done, outcome.goal.target)}
-              {outcome.streak.increased && (
-                <span className={styles.streakLine}>
-                  <Paw size={18} className={cx(styles.pawStreak, styles.streakPop)} />
-                  {t.summary.streakUp(outcome.streak.current)}
-                </span>
-              )}
-            </span>
-          </div>
-          <div className={styles.listRow}>
-            <Cat stage={outcome.cat.before} face size={38} animated={false} label="" />
-            <span className={styles.flex}>
-              <span className={styles.rowTop}>
-                <span>
-                  {grew
-                    ? t.summary.catReady
-                    : leveled
-                      ? t.summary.levelUp(growth.level)
-                      : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
-                </span>
-              </span>
-              <ProgressBar
-                value={bar}
-                label={t.cat.levelLabel(growth.level)}
-                tone="primary"
-                className={styles.thinBar}
+          {/* Target harian dan level kucing berdampingan supaya ringkasan muat satu layar. */}
+          <div className={cx(styles.listRow, styles.listPair)}>
+            <span className={styles.pairCell}>
+              <ProgressRing
+                value={outcome.goal.done / outcome.goal.target}
+                size={30}
+                strokeWidth={5}
+                tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
               />
+              <span className={styles.flex}>
+                {outcome.goal.reachedNow
+                  ? t.summary.goalReached
+                  : t.summary.goal(outcome.goal.done, outcome.goal.target)}
+                {outcome.streak.increased && (
+                  <span className={styles.streakLine}>
+                    <Paw size={18} className={cx(styles.pawStreak, styles.streakPop)} />
+                    {t.summary.streakUp(outcome.streak.current)}
+                  </span>
+                )}
+              </span>
+            </span>
+            <span className={styles.pairCell}>
+              <Cat stage={outcome.cat.before} face size={30} animated={false} label="" />
+              <span className={styles.flex}>
+                <span className={styles.rowTop}>
+                  <span>
+                    {grew
+                      ? t.summary.catReady
+                      : leveled
+                        ? t.summary.levelUp(growth.level)
+                        : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
+                  </span>
+                </span>
+                <ProgressBar
+                  value={bar}
+                  label={t.cat.levelLabel(growth.level)}
+                  tone="primary"
+                  className={styles.thinBar}
+                />
+              </span>
             </span>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
-import { Button, Cat, IconButton, Jp, Logo, Paw } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, Jp, Logo, Paw } from '@/components/ui'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
@@ -176,6 +176,12 @@ export function Intro() {
         <section key={index} className={styles.slide}>
           <Scene index={slideOf(index)} />
           <div className={styles.text}>
+            {t.intro.slides[slideOf(index)]?.badge && (
+              <span className={styles.badge}>
+                <Icon name="book" size={16} />
+                {t.intro.slides[slideOf(index)]?.badge}
+              </span>
+            )}
             <h1 ref={title} tabIndex={-1} className={styles.title}>
               {t.intro.slides[slideOf(index)]?.title}
             </h1>
@@ -207,7 +213,7 @@ export function Intro() {
                     mascot={mascot}
                     stage="remaja"
                     mood={selected ? 'happy' : 'idle'}
-                    size={96}
+                    size={84}
                     label=""
                   />
                   <span className={styles.cardText}>

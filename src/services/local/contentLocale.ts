@@ -9,6 +9,7 @@ import type {
   UnitContent,
   UnitMeta,
 } from '@/domain/content'
+import type { ChatScript } from '@/domain/chat'
 import type { FocusMeta } from '@/domain/focus'
 
 /** Kamus terjemahan isi pelajaran: teks bahasa Indonesia ke teks bahasa lain (content/i18n/*.json). */
@@ -70,6 +71,13 @@ export function contentTranslator(dictionary: Dictionary) {
         return {
           ...q,
           prompt: { ...q.prompt, id: tr(q.prompt.id) },
+          choices: q.choices.map(choice),
+          answer: choice(q.answer),
+        }
+      case 'L09':
+        return {
+          ...q,
+          prompt: { ...q.prompt, ...(q.prompt.id ? { id: tr(q.prompt.id) } : {}) },
           choices: q.choices.map(choice),
           answer: choice(q.answer),
         }
@@ -167,6 +175,15 @@ export function contentTranslator(dictionary: Dictionary) {
     },
     exam(source: ExamContent): ExamContent {
       return { ...source, questions: source.questions.map(question) }
+    },
+    chat(source: ChatScript): ChatScript {
+      return {
+        ...source,
+        turns: source.turns.map((turn) => ({
+          ...turn,
+          prompt: { ...turn.prompt, id: tr(turn.prompt.id) },
+        })),
+      }
     },
     placement(source: PlacementContent): PlacementContent {
       return {

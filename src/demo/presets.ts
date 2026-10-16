@@ -33,7 +33,8 @@ const U1_ITEMS = unitItems('u1')
 const U2_ITEMS = unitItems('u2')
 const U3_ITEMS = unitItems('u3')
 const U3_START = U3_ITEMS.slice(0, 6)
-const ALL_UNIT_ITEMS = ['u1', 'u2', 'u3', 'u4', 'u5'].flatMap(unitItems)
+const STAGE_1_UNITS = ['u1', 'u2']
+const ALL_UNIT_ITEMS = STAGE_1_UNITS.flatMap(unitItems)
 
 function srsItem(level: number, due: number, now: number): SrsItem {
   return { lvl: level, due, ok: level + 2, ng: 1, last: now - DAY }
@@ -105,7 +106,7 @@ function activeLearner(
   name = 'Qiyala',
   provider: Provider = 'google',
 ): AppState {
-  const user = linkedUser(now, name, provider, 420)
+  const user = linkedUser(now, name, provider, 300)
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,
@@ -140,11 +141,11 @@ function activeLearner(
       'vocab:hon',
       'vocab:pen',
       'vocab:kasa',
-      'vocab:mizu',
-      'vocab:ocha',
-      'vocab:gohan',
-      'vocab:oishii',
-      'vocab:atsui',
+      'vocab:gakusei',
+      'vocab:sensei',
+      'vocab:kaishain',
+      'vocab:tokei',
+      'vocab:koko',
       'pattern:wa-desu',
       'kana:hira:nu',
       'kana:hira:me',
@@ -201,7 +202,7 @@ function guestAfterFirstSession(now: number): AppState {
 }
 
 function almostGrowing(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 115)
+  const user = linkedUser(now, 'Qiyala', 'google', 60)
   user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
   user.badges = { 'langkah-pertama': now - 20 * DAY }
   const lessons: Record<string, LessonProgress> = {}
@@ -227,14 +228,14 @@ function almostGrowing(now: number): AppState {
 }
 
 function readyForExam(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 960)
+  const user = linkedUser(now, 'Qiyala', 'google', 360)
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,
     'anak-kucing': now - 12 * DAY,
     'penakluk-kana': now - 2 * DAY,
   }
-  const unitIds = ['u1', 'u2', 'u3', 'u4', 'u5']
+  const unitIds = STAGE_1_UNITS
   const units: ProgressDoc['units'] = Object.fromEntries(
     unitIds.map((id) => [id, { status: 'completed' as const, testScore: 0.9 }]),
   )
@@ -255,7 +256,7 @@ function readyForExam(now: number): AppState {
   }
 }
 
-/** Tahap 1 dan ujiannya selesai, siap mulai Unit 6 dengan kanji pertama. */
+/** Tahap 1 dan ujiannya selesai, siap mulai Unit 3 dengan kanji pertama. */
 function startingKanji(now: number): AppState {
   const state = readyForExam(now)
   if (!state.user) return state
@@ -307,9 +308,9 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
     case 'mulaiKanji':
       return withMascot(startingKanji(now), 'atum')
     case 'mulaiTahap3':
-      return withMascot(stagesDone(now, 2, 2350), 'mochi')
+      return withMascot(stagesDone(now, 2, 720), 'mochi')
     case 'mulaiTahap8':
-      return withMascot(stagesDone(now, 7, 8600), 'ace')
+      return withMascot(stagesDone(now, 7, 2450), 'ace')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }
