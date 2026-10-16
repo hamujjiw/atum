@@ -212,6 +212,8 @@ for (const chat of read('chats.json').chats) {
   if (chatUnits.has(chat.unit)) problems.push(`${at}: naskah ganda`)
   chatUnits.add(chat.unit)
   if (!SCENES.has(chat.scene)) problems.push(`${at}: latar ${chat.scene} tidak dikenal`)
+  if (typeof chat.intro !== 'string' || !chat.intro)
+    problems.push(`${at}: pembuka situasi wajib ada`)
   for (const [who, outfit] of Object.entries(chat.outfits ?? {}))
     if (!['me', 'them'].includes(who) || !OUTFITS.has(outfit))
       problems.push(`${at}: pakaian ${who}=${outfit} tidak dikenal`)

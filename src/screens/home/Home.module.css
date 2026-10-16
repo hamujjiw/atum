@@ -394,28 +394,25 @@
   font-size: var(--text-small);
 }
 
-/* Tawaran ngobrol: kartu besar di peta dengan adegan dua kucing di sebuah tempat, supaya menonjol. */
-.chatCard {
+/* Pop-up tawaran ngobrol: adegan dua kucing di sebuah tempat di atas jendela. */
+dialog.chatPop {
   --offer-cat: 104px;
-
-  overflow: hidden;
-  border: 3px solid var(--color-success-light);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 4px 0 var(--color-success-light);
-  animation: offer-in var(--duration-slow) var(--ease-spring);
 }
 
-@keyframes offer-in {
+dialog.chatPop[open] {
+  animation: offer-pop var(--duration-slow) var(--ease-spring);
+}
+
+@keyframes offer-pop {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(24px) scale(0.86);
   }
 }
 
 .chatScene {
   position: relative;
-  height: 150px;
+  height: 168px;
   overflow: hidden;
 }
 
@@ -431,8 +428,8 @@
 
 .chatChip {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -453,34 +450,18 @@
   gap: 18%;
 }
 
-.chatBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: 14px 16px 12px;
-  text-align: center;
-}
-
-.chatTitle {
-  margin: 0;
-  font-size: var(--text-card-title);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
 @media (min-width: 1024px) {
-  .chatCard {
+  dialog.chatPop {
     --offer-cat: 120px;
   }
 
   .chatScene {
-    height: 170px;
+    height: 188px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chatCard {
+  dialog.chatPop[open] {
     animation: none;
   }
 }

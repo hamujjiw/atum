@@ -317,24 +317,38 @@
   padding: 12px 16px;
 }
 
+/* Situasi menentukan balasan yang pas, jadi tampil sebagai catatan kuning yang menonjol. */
 .situation {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
   margin: 0;
-  color: var(--color-text-2);
+  padding: 8px 12px;
+  border: 2px solid var(--color-done-border);
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  color: var(--color-text);
   font-size: var(--text-small);
   line-height: 1.4;
+  animation: situation-in var(--duration-slow) var(--ease-spring);
+}
+
+@keyframes situation-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
 }
 
 .situationLabel {
-  flex-shrink: 0;
-  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  padding: 1px 8px 1px 4px;
   border-radius: var(--radius-pill);
-  background: var(--color-accent-soft);
-  color: var(--color-accent-strong);
+  background: var(--color-done);
+  color: var(--color-done-ink);
   font-size: var(--text-micro);
-  font-weight: var(--font-weight-strong);
+  font-weight: var(--font-weight-heavy);
+  vertical-align: 1px;
 }
 
 .choices {
@@ -391,17 +405,34 @@
     --chat-cat: clamp(96px, 31vw, 124px);
   }
 
+  /* Panggung boleh mengecil saat situasi dan pilihannya panjang, supaya semua pilihan tetap terlihat. */
   .stage {
-    min-height: 276px;
+    min-height: 224px;
   }
 
   .panel {
-    gap: 8px;
-    padding-block: 10px;
+    gap: 6px;
+    padding-block: 8px;
+  }
+
+  .situation {
+    padding: 6px 10px;
+    line-height: 1.35;
+  }
+
+  .choices {
+    gap: 6px;
   }
 
   .choice {
-    min-height: 48px;
+    min-height: 46px;
+    padding-block: 2px;
+    font-size: 16px;
+  }
+
+  /* Di layar pendek balasanmu cukup terlihat dari pilihan yang menyala, jadi tempatnya dipakai kucing. */
+  .bubbleMe {
+    display: none;
   }
 }
 
@@ -436,6 +467,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene,
+  .situation,
   .bubble,
   .bubbleWrong,
   .cat[data-enter],

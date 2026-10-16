@@ -5,7 +5,6 @@ import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Paw, Skeleton } from '@/components/ui'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
-import { chatAnchor } from '@/domain/chat'
 import { focusFor } from '@/domain/focus'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
@@ -17,6 +16,7 @@ import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { ChatOffer } from './ChatOffer'
+import { offerChatAgain } from './chatOfferState'
 import { FocusCard } from './FocusCard'
 import { LessonPopover } from './LessonPopover'
 import { nextSessionIndex } from './mapLayout'
@@ -49,13 +49,14 @@ export function Home() {
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
   )
   const currentRef = useRef<HTMLButtonElement>(null)
-  const offerRef = useRef<HTMLElement>(null)
 
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
-    if ((location.state as { rewards?: Reward[] } | null)?.rewards)
-      navigate(location.pathname, { replace: true, state: null })
+    if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
+    // Baru selesai satu sesi: obrolan yang tadi ditunda boleh ditawarkan lagi.
+    offerChatAgain()
+    navigate(location.pathname, { replace: true, state: null })
   }, [location, navigate])
 
   useEffect(() => {
@@ -66,8 +67,7 @@ export function Home() {
 
   useEffect(() => {
     if (status !== 'ready') return
-    // Tawaran ngobrol didahulukan supaya kartunya langsung terlihat; selain itu simpul yang sedang berjalan.
-    const target = offerRef.current ?? currentRef.current
+    const target = currentRef.current
     if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
       target.scrollIntoView({ block: 'center' })
     }
@@ -162,7 +162,6 @@ export function Home() {
   }
 
   const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
-  const chatAt = view.currentUnitId ?? chatAnchor(course, state.progress)
   const slots: Partial<Record<string, ReactNode>> = {}
   if (focusRequires)
     slots[focusRequires] = (
@@ -173,14 +172,6 @@ export function Home() {
           else navigate(path)
         }}
       />
-    )
-  // Tawaran ngobrol menyusul unit yang sedang berjalan, dekat posisi belajar.
-  if (chatAt)
-    slots[chatAt] = (
-      <>
-        <ChatOffer ref={offerRef} onStart={() => navigate('/ngobrol')} />
-        {slots[chatAt]}
-      </>
     )
 
   return (
@@ -245,6 +236,17 @@ export function Home() {
         required
         returnTo={loginFor ?? '/belajar'}
         onClose={() => setLoginFor(null)}
+      />
+      <ChatOffer
+        ready={
+          rewards === null &&
+          open === null &&
+          sheetUnit === null &&
+          skipTarget === null &&
+          !streakOpen &&
+          loginFor === null
+        }
+        onStart={() => navigate('/ngobrol')}
       />
       {toast}
       {rewards && <RewardFly rewards={rewards} onDone={() => setRewards(null)} />}

@@ -10,6 +10,8 @@ interface ModalProps {
   onClose?: () => void
   showClose?: boolean
   title: ReactNode
+  /** Gambar selebar jendela di paling atas, sampai ke tepinya. */
+  banner?: ReactNode
   illustration?: ReactNode
   children?: ReactNode
   actions?: ReactNode
@@ -22,6 +24,7 @@ export function Modal({
   onClose,
   showClose = Boolean(onClose),
   title,
+  banner,
   illustration,
   children,
   actions,
@@ -48,6 +51,7 @@ export function Modal({
           className={styles.close}
         />
       )}
+      {banner && <div className={styles.banner}>{banner}</div>}
       {illustration && <div className={styles.illustration}>{illustration}</div>}
       <h2 id={titleId} className={styles.title}>
         {title}

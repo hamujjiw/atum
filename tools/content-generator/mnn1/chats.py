@@ -175,8 +175,8 @@ chat('u11', 'klinik',
      ], them='jas-putih')
 
 chat('u12', 'sekolah',
-     'Jam istirahat di sekolah. {nama} teman sekelas yang baru kamu kenal.',
-     'Break time at school. {nama} is a classmate you just met.', [
+     'Istirahat di sekolah. {nama} teman sekelas barumu.',
+     'Break time at school. {nama} is your new classmate.', [
          turn('休みの日は何をしますか。', 'ゲームをしたり、えいがを見たりします。',
               ['きょうはへやをそうじしなければなりません。', 'せんせいになりたいです。'],
               'Di hari libur kamu biasanya main gim dan nonton film.', 'On days off you usually play games and watch movies.'),
@@ -208,7 +208,7 @@ chat('u14', 'jalan',
      '{nama} baru pindah ke kotamu. Kamu menemaninya jalan-jalan.',
      '{nama} just moved to your town. You are showing them around.', [
          turn('駅はどこですか。', '右へまがると、駅があります。', ['まっすぐ行くと、こうえんがあります。', 'どこできっぷを買いますか。'],
-              'Kalau belok kanan, ada stasiun.', 'Turn right and there is the station.'),
+              'Kalau belok kanan, ada stasiun.', "Turn right and you'll find the station."),
          turn('めがねをかけている人はだれですか。', 'めがねをかけている人はたなかさんです。',
               ['あかいぼうしをかぶっている人はリナさんです。', 'くろいかばんをもっている人はせんせいです。'],
               'Orang berkacamata itu Pak Tanaka, tetanggamu.', 'The man with glasses is Mr. Tanaka, your neighbor.'),

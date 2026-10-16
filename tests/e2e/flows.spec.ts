@@ -351,7 +351,7 @@ test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk 
 test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async ({ page }) => {
   // Pelajar aktif sudah menyelesaikan Unit 1 dan 2, jadi dua obrolan terbuka.
   await applyPreset(page, /^Pelajar aktif/)
-  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toBeVisible()
+  await expect(page.getByRole('dialog', { name: /^Mau coba ngobrol dengan/ })).toBeVisible()
   await button(page, 'Mulai ngobrol').click()
   await expect(page).toHaveURL(/\/ngobrol/)
   const replies = page.getByRole('group', { name: 'Pilih balasanmu' })
@@ -383,10 +383,15 @@ test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async
       ).progress.lessons.ngobrol?.timesCompleted,
   )
   expect(chats).toBe(1)
-  // Obrolan kedua (Unit 2) langsung ditawarkan, dan bisa ditutup sampai aplikasi dibuka ulang.
-  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toBeVisible()
-  await button(page, 'Nanti saja').click()
-  await expect(page.getByText(/^Mau coba ngobrol dengan/)).toHaveCount(0)
+  // Obrolan kedua (Unit 2) muncul sebagai pop-up setelah hadiah mendarat, dan hilang dengan Lain kali.
+  const offer = page.getByRole('dialog', { name: /^Mau coba ngobrol dengan/ })
+  await expect(offer).toBeVisible({ timeout: 10_000 })
+  await button(page, 'Lain kali').click()
+  await expect(offer).toBeHidden()
+  await tab(page, 'Profil').click()
+  await tab(page, 'Belajar').click()
+  await page.waitForTimeout(1000)
+  await expect(offer).toBeHidden()
 })
 
 test('ujian tahap 1 bisa dimainkan setelah semua unit lulus', async ({ page }) => {

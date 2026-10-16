@@ -7,7 +7,7 @@ import { chatPartner, type SceneId } from './scene'
 /** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah obrolan yang selesai. */
 export const CHAT_KEY = 'ngobrol'
 
-/** Giliran naskah: lawan bicara mengucapkan `prompt.jp`, `prompt.id` catatan situasi (boleh kosong). */
+/** Giliran naskah: lawan bicara mengucapkan `prompt.jp`, `prompt.id` catatan situasi giliran ini (boleh kosong). */
 export type ChatScriptTurn = ChoiceQuestionL04 & {
   prompt: { id: string; jp: string }
   /** Balasan diketik sendiri, lalu dikoreksi tanpa benar atau salah. */
@@ -20,6 +20,8 @@ export type ChatScriptTurn = ChoiceQuestionL04 & {
 export interface ChatScript {
   unit: string
   scene: SceneId
+  /** Tempat dan peranmu di obrolan ini. */
+  intro: string
   outfits?: { me?: OutfitId; them?: OutfitId }
   turns: ChatScriptTurn[]
 }
@@ -42,11 +44,6 @@ export function chatUnits(course: Course, progress: ProgressDoc): UnitMeta[] {
   return units(course).filter((unit) => talked(progress, unit))
 }
 
-/** Unit terakhir yang pelajaran percakapannya selesai, tempat kartu tawaran kalau semua unit sudah selesai. */
-export function chatAnchor(course: Course, progress: ProgressDoc): string | null {
-  return chatUnits(course, progress).at(-1)?.id ?? null
-}
-
 export function chatsDone(progress: ProgressDoc): number {
   return progress.lessons[CHAT_KEY]?.timesCompleted ?? 0
 }
@@ -66,14 +63,23 @@ export function nextChat(course: Course, progress: ProgressDoc, own: MascotId): 
   return { number: done + 1, unit, partner: chatPartner(own, `${CHAT_KEY}-${done + 1}`) }
 }
 
-/** Giliran obrolan unit ini, dengan `{nama}` di catatan situasi diganti nama kucing lawan bicara. */
+/**
+ * Giliran obrolan unit ini. `prompt.id` jadi situasi yang ditampilkan: giliran pertama memuat pembuka dan
+ * catatannya, giliran berikutnya catatannya sendiri, atau pembukanya lagi kalau tidak punya catatan, supaya
+ * konteks seperti "kamu pelajar dari Indonesia" tidak hilang. `{nama}` diganti nama kucing lawan bicara.
+ */
 export function chatTurns(scripts: ChatScript[], unitId: string, partnerName: string): ChatTurn[] {
   const script = scripts.find((entry) => entry.unit === unitId)
   if (!script) return []
-  return script.turns.map((turn) => ({
-    ...turn,
-    prompt: { ...turn.prompt, id: turn.prompt.id.replaceAll('{nama}', partnerName) },
-    scene: script.scene,
-    outfits: script.outfits,
-  }))
+  return script.turns.map((turn, index) => {
+    const note = turn.prompt.id
+    const situation =
+      index === 0 ? [script.intro, note].filter(Boolean).join(' ') : note || script.intro
+    return {
+      ...turn,
+      prompt: { ...turn.prompt, id: situation.replaceAll('{nama}', partnerName) },
+      scene: script.scene,
+      outfits: script.outfits,
+    }
+  })
 }

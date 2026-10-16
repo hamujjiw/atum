@@ -347,8 +347,11 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
 
         <div className={styles.panel}>
           {turn.prompt.id && (
-            <p className={styles.situation}>
-              <span className={styles.situationLabel}>{t.chat.situation}</span>
+            <p key={turn.id} className={styles.situation}>
+              <span className={styles.situationLabel}>
+                <Icon name="info" size={16} strokeWidth={2.6} />
+                {t.chat.situation}
+              </span>
               {turn.prompt.id}
             </p>
           )}

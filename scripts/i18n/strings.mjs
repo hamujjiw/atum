@@ -109,9 +109,11 @@ export function collectContentStrings(root = 'content') {
   for (const file of readdirSync(join(root, 'exams')))
     read(join('exams', file)).questions.forEach(question)
   for (const group of read('placement.json').kosakata) group.questions.forEach(question)
-  // Giliran obrolan hanya menerjemahkan catatan situasi; pilihannya selalu kalimat Jepang.
-  for (const chat of read('chats.json').chats)
+  // Obrolan hanya menerjemahkan pembuka dan catatan situasi; pilihannya selalu kalimat Jepang.
+  for (const chat of read('chats.json').chats) {
+    add(chat.intro, 'prompt')
     for (const turn of chat.turns) add(turn.prompt.id, 'prompt')
+  }
 
   return strings
 }

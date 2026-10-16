@@ -811,7 +811,8 @@ def turn(line, answer, wrong, note=None, english=None, typed=False, also=()):
 
 def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
     """Naskah obrolan unit `uid`: satu tempat, satu peran lawan bicara, dan giliran yang saling menyambung.
-    `{nama}` di teks diganti nama kucing lawan bicara. Kalimatnya hanya boleh memakai butir unit ini dan
+    `intro` menjelaskan tempat dan peranmu; catatan tiap giliran (`note`) hanya fakta yang perlu untuk menjawab
+    giliran itu. `{nama}` di teks diganti nama kucing lawan bicara. Kalimatnya hanya boleh memakai butir unit ini dan
     sebelumnya, karena obrolan baru terbuka setelah pelajaran percakapan unit ini selesai."""
     if scene not in SCENES:
         raise SystemExit(f'{uid}: latar {scene} tidak dikenal')
@@ -829,11 +830,9 @@ def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
                 raise SystemExit(f'{uid}: obrolan memakai butir unit sesudahnya {bad}: {sent.jp}')
         if t['answer'].jp in [w.jp for w in t['wrong']] or len(t['wrong']) != 2:
             raise SystemExit(f'{uid}: pengecoh obrolan harus dua dan berbeda dari jawaban: {t["answer"].jp}')
-        note, english = t['note'] or '', t['english'] or ''
-        if n == 0:
-            note, english = f'{intro} {note}'.strip(), f'{english_intro} {english}'.strip()
+        note = t['note'] or ''
         if note:
-            en(note, english)
+            en(note, t['english'] or '')
         q = {'id': f't{n + 1}', 'type': 'L04', 'prompt': {'id': note, 'jp': t['line'].jp},
              'choices': [t['answer'].jp] + [w.jp for w in t['wrong']], 'answer': t['answer'].jp,
              'items': t['answer'].items}
@@ -842,8 +841,10 @@ def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
         if t['also']:
             q['accept'] = [a.jp for a in t['also']]
         out.append(q)
+    en(intro, english_intro)
     outfits = {k: v for k, v in (('me', me), ('them', them)) if v}
-    CHATS.append({'unit': uid, 'scene': scene, **({'outfits': outfits} if outfits else {}), 'turns': out})
+    CHATS.append({'unit': uid, 'scene': scene, 'intro': intro, **({'outfits': outfits} if outfits else {}),
+                  'turns': out})
 
 def reply(s, who, english, line, answer, wrong):
     """Soal balasan: seseorang mengucapkan `line`, pengguna memilih balasan kalimat utuh."""

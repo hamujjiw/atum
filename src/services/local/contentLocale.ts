@@ -179,9 +179,10 @@ export function contentTranslator(dictionary: Dictionary) {
     chat(source: ChatScript): ChatScript {
       return {
         ...source,
+        intro: tr(source.intro),
         turns: source.turns.map((turn) => ({
           ...turn,
-          prompt: { ...turn.prompt, id: tr(turn.prompt.id) },
+          prompt: { ...turn.prompt, ...(turn.prompt.id ? { id: tr(turn.prompt.id) } : {}) },
         })),
       }
     },
