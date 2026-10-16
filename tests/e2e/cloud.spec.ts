@@ -134,6 +134,31 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   await expect(
     page.getByRole('group', { name: 'Pilih balasanmu' }).or(page.getByLabel('Ketik balasanmu')),
   ).toBeVisible({ timeout: 10_000 })
+
+  // Preset demo dari akun admin: menu admin tetap ada, datanya tidak dikirim, dan akun bisa dipulihkan.
+  await page.goto('/pengaturan')
+  const writes = server.writes.length
+  await button(page, /^Pelajar aktif/).click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByText(/Kamu sedang memakai data demo/)).toBeVisible()
+  // Simpul terkunci tetap bisa dibuka di data demo.
+  await page
+    .getByRole('button', { name: /^Pelajaran \d, .*, terkunci$/ })
+    .first()
+    .click()
+  await expect(page.getByRole('group', { name: 'Pilih sesi' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(2000)
+  expect(server.writes.length).toBe(writes)
+  expect(server.tables.profiles.get(RINA.id)?.display_name).toBe('Rina')
+  // Pelajar aktif punya obrolan yang menunggu: pop-up tawarannya ditutup dulu.
+  await button(page, 'Lain kali').click()
+  await page.getByRole('button', { name: 'Kembali ke akunku' }).click()
+  await expect(page.getByText(/Kamu sedang memakai data demo/)).toHaveCount(0)
+  await expect
+    .poll(async () => (await localState(page)).auth)
+    .toMatchObject({ uid: RINA.id, admin: true })
+  expect((await localState(page)).user.displayName).toBe('Rina')
 })
 
 test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu admin', async ({
@@ -152,6 +177,18 @@ test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu
   await expect(page.getByText('Selesaikan pelajaran sebelumnya dulu')).toBeVisible()
   await page.goto('/pengaturan')
   await expect(page.getByRole('heading', { name: 'Admin' })).toHaveCount(0)
+})
+
+test('akun: penolakan sesaat tepat setelah masuk dicoba lagi, jadi masuk tetap berhasil', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.rejectNextRead('srs')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  expect((await localState(page)).auth).toMatchObject({ status: 'linked', uid: RINA.id })
 })
 
 test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', async ({ page }) => {

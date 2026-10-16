@@ -7,6 +7,7 @@ import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
 import { applyPreset, demoEnabled } from '@/demo/applyPreset'
 import { course } from '@/services/local/contentService'
 import { DemoPresets } from '@/demo/DemoPresets'
+import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
@@ -280,22 +281,25 @@ export function Settings() {
           <>
             <h2 className={page.section}>{t.settings.demo}</h2>
             <section className={styles.demo}>
+              <DemoReturn />
               <span className={page.small}>{t.settings.demoBody}</span>
               <DemoPresets />
               <div className={styles.demoLinks}>
                 <Button variant="secondary" onClick={() => navigate('/gerak-kucing')}>
                   {t.settings.catLab}
                 </Button>
-                <Button
-                  variant="ghost"
-                  className={styles.dangerText}
-                  onClick={() => {
-                    applyPreset('baru')
-                    navigate('/', { replace: true })
-                  }}
-                >
-                  {t.settings.reset}
-                </Button>
+                {demoEnabled && (
+                  <Button
+                    variant="ghost"
+                    className={styles.dangerText}
+                    onClick={() => {
+                      applyPreset('baru')
+                      navigate('/', { replace: true })
+                    }}
+                  >
+                    {t.settings.reset}
+                  </Button>
+                )}
               </div>
               <span className={page.micro}>
                 {demoEnabled ? t.settings.demoNote : t.settings.adminDemoNote}

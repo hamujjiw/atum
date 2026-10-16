@@ -63,6 +63,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     admins: new Map(),
   }
   const writes: { table: string; row: Row }[] = []
+  const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
   const keyOf = (table: string) => (table === 'profiles' ? 'id' : 'user_id')
   const json = (route: Route, status: number, body?: unknown) =>
@@ -140,6 +141,9 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     const rows = tables[table]
     if (!rows) return json(route, 404, {})
     if (request.method() === 'GET') {
+      // Penolakan sesaat seperti PGRST303 dari server data tepat setelah token dibuat.
+      if (rejectOnce.delete(table))
+        return json(route, 401, { code: 'PGRST303', message: 'JWT issued at future' })
       const id = url.searchParams.get(keyOf(table))?.replace('eq.', '')
       const row = id ? rows.get(id) : undefined
       return json(route, 200, row ? [row] : [])
@@ -188,6 +192,10 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     tables,
     writes,
     google,
+    /** Permintaan baca berikutnya ke tabel ini ditolak sekali. */
+    rejectNextRead(table: string) {
+      rejectOnce.add(table)
+    },
     seed(table: 'profiles' | 'progress' | 'srs' | 'admins', row: Row) {
       tables[table].set(row[keyOf(table)] as string, row)
     },

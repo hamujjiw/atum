@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { BottomSheet, Button, Cat, Icon, Jp, Paw } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
+import { DemoReturn } from '@/demo/DemoReturn'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
@@ -200,6 +201,7 @@ export function Welcome() {
             {t.welcome.demo}
           </Button>
         )}
+        <DemoReturn />
         <Link to="/tentang" className={styles.aboutLink} style={delay(2000)}>
           {t.welcome.aboutLink}
         </Link>

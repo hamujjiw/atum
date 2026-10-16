@@ -64,6 +64,21 @@ function isBlank(remote: Remote) {
   )
 }
 
+/**
+ * Token yang baru dibuat kadang ditolak sesaat oleh salah satu server data (PGRST303, jamnya sedikit berbeda),
+ * jadi permintaan pertama setelah masuk dicoba lagi sebentar sebelum dianggap gagal.
+ */
+async function retried<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await task()
+    } catch (error) {
+      if (attempt >= attempts || !navigator.onLine) throw error
+      await new Promise((resolve) => window.setTimeout(resolve, 600 * attempt))
+    }
+  }
+}
+
 export function createSync(supabase: SupabaseClient) {
   let connectedUid: string | null = null
   let connecting: Promise<void> | null = null
@@ -207,10 +222,12 @@ export function createSync(supabase: SupabaseClient) {
     const meta = readMeta()
     const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
     let remote: Remote | null = null
-    const admin = isAdmin(uid).catch(() => local.auth.uid === uid && local.auth.admin === true)
+    const admin = retried(() => isAdmin(uid)).catch(
+      () => local.auth.uid === uid && local.auth.admin === true,
+    )
     if (!unsent) {
       try {
-        remote = await pull(uid)
+        remote = await retried(() => pull(uid))
       } catch (error) {
         // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
         if (local.auth.uid !== uid) throw error
@@ -222,7 +239,7 @@ export function createSync(supabase: SupabaseClient) {
     if (remote && !isBlank(remote)) {
       const next = migrate({
         ...initialState(),
-        demo: local.demo,
+        demo: { homeStatus: local.demo.homeStatus },
         ...remote,
         auth,
         user: {
@@ -240,9 +257,13 @@ export function createSync(supabase: SupabaseClient) {
       if (reset) await flush()
       return
     }
-    const user = local.user ?? newUser(Date.now())
+    // Data demo dari akun admin tidak pernah dikirim ke akun: akun kosong mulai dari awal.
+    const own = local.demo.admin
+      ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
+      : local
+    const user = own.user ?? newUser(Date.now())
     apply({
-      ...local,
+      ...own,
       auth,
       user: {
         ...user,

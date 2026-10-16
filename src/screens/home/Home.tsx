@@ -8,6 +8,7 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
+import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -181,6 +182,7 @@ export function Home() {
     <div className={styles.screen}>
       <StatsBar onStreak={() => setStreakOpen(true)} />
       <main className={styles.main}>
+        <DemoReturn className={styles.demoReturn} />
         <PawMap
           stages={view.stages}
           slots={slots}

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Icon } from '@/components/ui'
+import { useAdmin } from '@/hooks/useAdmin'
 import { t } from '@/strings'
 import { applyPreset } from './applyPreset'
 import { PRESETS } from './presets'
@@ -7,6 +8,7 @@ import styles from './Demo.module.css'
 
 export function DemoPresets({ onApplied }: { onApplied?: () => void }) {
   const navigate = useNavigate()
+  const admin = useAdmin()
   return (
     <ul className={styles.list}>
       {PRESETS.map((preset) => (
@@ -15,7 +17,7 @@ export function DemoPresets({ onApplied }: { onApplied?: () => void }) {
             type="button"
             className={styles.item}
             onClick={() => {
-              applyPreset(preset)
+              applyPreset(preset, admin)
               onApplied?.()
               navigate('/', { replace: true })
             }}

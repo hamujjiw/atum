@@ -1,8 +1,10 @@
 import { store } from '@/services/local/store'
 import { presetState, type Preset } from './presets'
 
-export function applyPreset(preset: Preset) {
-  store.replace(presetState(preset))
+/** Preset mengganti data di perangkat. Dari akun admin, statusnya dicatat supaya menu admin tetap tampil. */
+export function applyPreset(preset: Preset, admin = false) {
+  const state = presetState(preset)
+  store.replace(admin ? { ...state, demo: { ...state.demo, admin: true } } : state)
 }
 
 export function clearDemoStatus() {

@@ -876,6 +876,8 @@ export const t: Strings = {
     adminBody:
       'This account can open every lesson, review, exam, and chat. On a lesson card you can pick the session.',
     adminChats: 'Chats by unit',
+    demoActive: (name: string) => `You're using demo data (${name}). Your account is safe.`,
+    backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminDemoNote:
       'Demo presets only replace the data on this device. Reload the page to get back to your account.',

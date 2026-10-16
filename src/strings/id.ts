@@ -890,6 +890,8 @@ export const t = {
     adminBody:
       'Akun ini bisa membuka semua pelajaran, ulangan, ujian, dan obrolan. Di kartu pelajaran kamu bisa memilih sesinya.',
     adminChats: 'Obrolan per unit',
+    demoActive: (name: string) => `Kamu sedang memakai data demo (${name}). Akunmu tetap aman.`,
+    backToAccount: 'Kembali ke akunku',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminDemoNote:
       'Preset demo hanya mengganti data di perangkat ini. Muat ulang halaman untuk kembali ke akunmu.',

@@ -88,6 +88,8 @@ export interface AuthState {
 
 export interface DemoState {
   homeStatus: 'normal' | 'test'
+  /** Preset dipasang admin: menu admin tetap tampil dan ada tombol kembali ke akun. Datanya tidak pernah dikirim. */
+  admin?: boolean
 }
 
 export interface AppState {
