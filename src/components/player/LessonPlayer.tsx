@@ -62,6 +62,8 @@ interface LessonPlayerProps {
   onFinish: (result: PlayerResult) => void
   /** Rentang bilah kemajuan untuk rangkaian yang dibagi beberapa sesi, misalnya tes penempatan. */
   progressRange?: [number, number]
+  /** Tes penempatan: jumlah benar yang dibutuhkan. Kalau sudah mustahil tercapai, putaran berhenti dini. */
+  passMark?: number
 }
 
 type Phase = 'cards' | 'answering' | 'checked' | 'marker'
@@ -95,6 +97,7 @@ export function LessonPlayer({
   onExit,
   onFinish,
   progressRange,
+  passMark,
 }: LessonPlayerProps) {
   const { user, srs } = useAppState()
   const { cat } = useStats()
@@ -208,7 +211,11 @@ export function LessonPlayer({
     setLastCorrect(correct)
     setCombo((value) => (correct ? value + 1 : 0))
     if (silent) {
-      advance(recordAnswer(run, correct, false))
+      const after = recordAnswer(run, correct, false)
+      const right = answers.current.filter((answer) => answer.correct).length
+      const left = questions.length - answers.current.length
+      if (passMark !== undefined && right + left < passMark) finish(after)
+      else advance(after)
       return
     }
     audioService.cue(correct ? 'correct' : 'wrong')

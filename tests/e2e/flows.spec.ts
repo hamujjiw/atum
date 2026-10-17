@@ -216,7 +216,8 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
 
 test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
   await onboard(page, /Sudah bisa hiragana Tes/)
-  for (let i = 0; i < 4; i += 1) await button(page, 'Aku belum tahu').click()
+  // Dua salah sudah membuat 3 dari 4 mustahil, jadi putaran berhenti dini tanpa menunggu soal sisanya.
+  for (let i = 0; i < 2; i += 1) await button(page, 'Aku belum tahu').click()
   await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
   await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
 })

@@ -19,8 +19,11 @@ import {
   tierPassed,
   tiersPassed,
   MAX_SKIP_STAGE,
+  STAGE_PASS,
   STAGE_SIZE,
+  TIER_PASS,
   TIER_SIZE,
+  UNIT_PASS,
   UNIT_PROBE_SIZE,
   unitPassed,
   unitProbeQuestions,
@@ -157,6 +160,10 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         questions={step.questions}
         items={itemsById}
         mode="placement"
+        passMark={Math.min(
+          step.part === 'kana' ? TIER_PASS : step.part === 'vocab' ? STAGE_PASS : UNIT_PASS,
+          step.questions.length,
+        )}
         label={label}
         progressRange={[answered / total, (answered + step.questions.length) / total]}
         onExit={beginner}
