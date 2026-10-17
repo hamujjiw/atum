@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(HERE, 'mnn1'))
 import core  # noqa: E402
 
 TAHAP = [f't{n}' for n in range(1, 9)]
-CONTENT_VERSION = 6
+CONTENT_VERSION = 7
 
 
 def run_specs():

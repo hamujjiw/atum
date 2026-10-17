@@ -196,13 +196,17 @@ test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', asy
   seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION - 1)
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  // Versi lama diulang total: onboarding diisi lagi, lalu tes penempatan yang baru.
+  await expect(page).toHaveURL(/\/onboarding/)
   const pulled = await localState(page)
   expect(pulled.user).toMatchObject({
     displayName: 'Rina',
     costume: null,
+    onboarding: null,
     contentVersion: CURRICULUM_VERSION,
   })
+  expect(pulled.progress.lessons).toEqual({})
+  expect(pulled.srs.items).toEqual({})
   await expect
     .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
     .toBe(CURRICULUM_VERSION)

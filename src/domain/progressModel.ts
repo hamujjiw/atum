@@ -40,9 +40,10 @@ export type BadgeId = (typeof BADGE_IDS)[number]
 
 /**
  * Versi kurikulum, sama dengan `contentVersion` di content/stages.json. Versi 6 mengikuti urutan Minna no Nihongo 1
- * (16 unit), jadi progres unit dari versi sebelumnya tidak berlaku lagi dan di-reset saat dimuat.
+ * (16 unit). Versi 7 mengulang semua progres belajar dan tes penempatan (tes awal lama bisa menembus ke Unit 16),
+ * jadi data dari versi sebelumnya di-reset saat dimuat.
  */
-export const CURRICULUM_VERSION = 6
+export const CURRICULUM_VERSION = 7
 
 export function emptyProgress(): ProgressDoc {
   return { lessons: {}, units: {}, placement: null, guestLessonUsed: false }
