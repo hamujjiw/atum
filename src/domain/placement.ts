@@ -11,7 +11,9 @@ export type KanaTier = (typeof KANA_TIERS)[number]
 
 export const TIER_SIZE = 4
 export const TIER_PASS = 3
-export const STAGE_PASS = 3
+/** Pos tahap: 6 soal, lulus kalau 5 benar. Tahap terakhir tidak diuji, selalu dijalani dari unit pertamanya. */
+export const STAGE_SIZE = 6
+export const STAGE_PASS = 5
 /** Putaran hiragana yang harus lulus sebelum tes kosakata. */
 export const VOCAB_GATE_TIERS = 1
 
@@ -121,7 +123,8 @@ export interface StageUnits {
  */
 export function placementStage(scores: PlacementScores, stages: StageUnits[]): StageUnits | null {
   if (!canTakeVocab(scores) || scores.stages.length === 0) return null
-  const highest = highestPassedStage(scores.stages)
+  const last = stages.at(-1)?.id ?? 0
+  const highest = Math.min(highestPassedStage(scores.stages), last - 1)
   return stages.find((stage) => stage.id > highest && stage.units.length > 0) ?? null
 }
 
@@ -132,6 +135,7 @@ export function placementStage(scores: PlacementScores, stages: StageUnits[]): S
 export function probeUnits(scores: PlacementScores, stages: StageUnits[]): string[] {
   const stage = placementStage(scores, stages)
   if (!stage) return []
+  if (stage.id === stages.at(-1)?.id) return []
   const post = scores.stages.find((score) => score.stage === stage.id)
   return post && post.correct === 0 ? [] : stage.units
 }

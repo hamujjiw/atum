@@ -18,6 +18,7 @@ import {
   stagePassed,
   tierPassed,
   tiersPassed,
+  STAGE_SIZE,
   TIER_SIZE,
   UNIT_PROBE_SIZE,
   unitPassed,
@@ -48,7 +49,7 @@ type Step =
   | { part: 'celebrate'; costume: CostumeId }
 
 /** Perkiraan soal kosakata untuk bilah kemajuan: biasanya tiga pos tahap, lalu dua atau tiga unit. */
-const VOCAB_ESTIMATE = 12
+const VOCAB_ESTIMATE = 3 * STAGE_SIZE
 const UNIT_ESTIMATE = 3 * UNIT_PROBE_SIZE
 
 const correctCount = (result: PlayerResult) =>
@@ -71,7 +72,10 @@ const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'sta
 
 function PlacementTest({ content }: { content: PlacementContent }) {
   // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
-  const checkpoints = content.kosakata.map((group) => group.stage)
+  const lastStage = course.stages.at(-1)?.id
+  const checkpoints = content.kosakata
+    .map((group) => group.stage)
+    .filter((stage) => stage !== lastStage)
   const navigate = useNavigate()
   const { user, progress } = useAppState()
   const withKatakana = user?.onboarding?.kana === 'both'
@@ -108,7 +112,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       kanaLeft(scores.hiragana) +
       kanaLeft(scores.katakana) +
-      Math.max(4, VOCAB_ESTIMATE - scores.stages.length * 4) +
+      Math.max(STAGE_SIZE, VOCAB_ESTIMATE - scores.stages.length * STAGE_SIZE) +
       Math.max(UNIT_PROBE_SIZE, UNIT_ESTIMATE - (scores.units?.length ?? 0) * UNIT_PROBE_SIZE)
     )
   }

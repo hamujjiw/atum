@@ -189,8 +189,8 @@ test('kucing tidak mengecil walau XP-nya di bawah batas bentuk yang sudah dicapa
 
 test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gagal', () => {
   const all = [1, 2, 3, 4, 5, 6, 7, 8]
-  const pass = (stage: number): StageScore => ({ stage, correct: 4, total: 4 })
-  const fail = (stage: number): StageScore => ({ stage, correct: 1, total: 4 })
+  const pass = (stage: number): StageScore => ({ stage, correct: 6, total: 6 })
+  const fail = (stage: number): StageScore => ({ stage, correct: 4, total: 6 })
   expect(nextCheckpoint([], all)).toBe(1)
   expect(nextCheckpoint([pass(1)], all)).toBe(3)
   expect(nextCheckpoint([pass(1), pass(3)], all)).toBe(5)
@@ -214,7 +214,9 @@ test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gaga
     placementStartUnit({ hiragana, katakana: null, stages: scores }, stages)
   expect(start([fail(1)])).toBe('u1')
   expect(start([pass(1), fail(3), pass(2)])).toBe('u4')
-  expect(start([pass(1), pass(3)])).toBe('u5')
+  // Tahap terakhir selalu dijalani dari unit pertamanya, sebaik apa pun nilainya.
+  expect(start([pass(1), pass(3)])).toBe('u4')
+  expect(start([pass(1), pass(2), pass(3)])).toBe('u4')
   expect(placementStartUnit({ hiragana: [], katakana: null, stages: [pass(1)] }, stages)).toBe('u1')
 })
 

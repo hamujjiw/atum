@@ -1062,8 +1062,11 @@ def stage_exam(sid):
                              'questions': [strip(q, 'e', n) for n, q in enumerate(s.qs)]}
 
 
+CHECKPOINT_SIZE = 6
+
+
 def checkpoint(sid, word_id, meaning_sent, fill_sent, listen_sent):
-    """Pos tes penempatan untuk satu tahap: empat soal yang mewakili akhir tahap."""
+    """Pos tes penempatan untuk satu tahap: enam soal yang mewakili akhir tahap."""
     uid = STAGES[sid][-1]
     CUR['unit'] = uid
     random.seed(f'atum-penempatan-{sid}')
@@ -1073,6 +1076,11 @@ def checkpoint(sid, word_id, meaning_sent, fill_sent, listen_sent):
     if not s_fill(s, fill_sent):
         raise SystemExit(f'pos {sid}: kalimat isi kosong tidak punya kata yang bisa dikosongkan')
     s_l02(s, listen_sent, 3)
+    used = {meaning_sent.jp, fill_sent.jp, listen_sent.jp}
+    sents = [x for u in STAGES[sid] for x in UNIT_SENTS[u] if known(x.items) and x.jp not in used]
+    _mixed(s, sents, ['pick', 'meaning'])
+    if len(s.qs) != CHECKPOINT_SIZE:
+        raise SystemExit(f'pos {sid}: harus {CHECKPOINT_SIZE} soal, ada {len(s.qs)}')
     OUT['checkpoints'].append({'stage': sid, 'unit': uid,
                                'questions': [strip(q, f't{sid}-k', i) for i, q in enumerate(s.qs)]})
 
