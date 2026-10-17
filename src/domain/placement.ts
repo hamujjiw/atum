@@ -18,7 +18,7 @@ export const TIER_PASS = 3
 export const MAX_SKIP_STAGE = 4
 export const STAGE_SIZE = 6
 export const STAGE_PASS = 5
-/** Putaran hiragana yang harus lulus sebelum tes kosakata. */
+/** Putaran hiragana dan katakana yang harus lulus sebelum tes kosakata. */
 export const VOCAB_GATE_TIERS = 1
 
 export type KanaLevel = 'fluent' | 'partial' | 'none'
@@ -74,8 +74,12 @@ export function kanaLevel(scores: TierScore[] | null): KanaLevel {
   return passed === KANA_TIERS.length ? 'fluent' : passed > 0 ? 'partial' : 'none'
 }
 
+/** Kosakata memakai kata katakana, jadi katakana yang diuji juga harus lulus putaran dasarnya. */
 export function canTakeVocab(scores: PlacementScores): boolean {
-  return tiersPassed(scores.hiragana) >= VOCAB_GATE_TIERS
+  return (
+    tiersPassed(scores.hiragana) >= VOCAB_GATE_TIERS &&
+    (scores.katakana === null || tiersPassed(scores.katakana) >= VOCAB_GATE_TIERS)
+  )
 }
 
 export function knownScripts(scores: PlacementScores): KanaScript[] {

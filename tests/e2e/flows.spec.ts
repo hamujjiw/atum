@@ -155,6 +155,8 @@ test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
   await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
+  // Katakana ikut diuji walau di onboarding hanya memilih hiragana.
+  await expect(page.getByText(/Katakana: lulus 2 dari 2 tingkat/)).toBeVisible()
   // Lulus melompat dua tahap: 1, 3, lalu 4. Tahap sesudah Tahap 4 tidak diuji dan selalu dijalani.
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 6 dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 6 dari 6/)).toBeVisible()

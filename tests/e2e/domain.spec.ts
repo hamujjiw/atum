@@ -15,6 +15,7 @@ import {
 } from '../../src/domain/costume.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
 import {
+  canTakeVocab,
   nextCheckpoint,
   nextUnitProbe,
   placementStartUnit,
@@ -228,6 +229,14 @@ test('tes penempatan: paling jauh melewati Tahap 4, sisanya selalu dijalani', ()
   const scores = { hiragana, katakana: null, stages: [1, 3, 5, 7, 8].map(pass) }
   expect(placementStartUnit(scores, stages)).toBe('u9')
   expect(probeUnits(scores, stages)).toEqual([])
+})
+
+test('tes penempatan: kosakata hanya diuji kalau hiragana dan katakana sama-sama lulus', () => {
+  const pass = [{ tier: 'dasar' as const, correct: 4, total: 4 }]
+  const fail = [{ tier: 'dasar' as const, correct: 1, total: 4 }]
+  expect(canTakeVocab({ hiragana: pass, katakana: pass, stages: [] })).toBe(true)
+  expect(canTakeVocab({ hiragana: pass, katakana: fail, stages: [] })).toBe(false)
+  expect(canTakeVocab({ hiragana: fail, katakana: pass, stages: [] })).toBe(false)
 })
 
 test('tes penempatan: unit di tahap awal dicari dengan pencarian biner', () => {

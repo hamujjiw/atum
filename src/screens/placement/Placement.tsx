@@ -78,7 +78,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     .filter((stage) => stage <= MAX_SKIP_STAGE)
   const navigate = useNavigate()
   const { user, progress } = useAppState()
-  const withKatakana = user?.onboarding?.kana === 'both'
   const kanaStep = (script: KanaScript, tier: KanaTier, round: number): Step => ({
     part: 'kana',
     script,
@@ -95,7 +94,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   const [step, setStep] = useState<Step>(() => kanaStep('hira', 'dasar', 0))
   const [scores, setScores] = useState<PlacementScores>({
     hiragana: [],
-    katakana: withKatakana ? [] : null,
+    katakana: [],
     stages: [],
     units: [],
   })
@@ -177,9 +176,14 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             setKnownKana([...knownKana, ...correctItems(result), ...passedCells])
             const tier = nextTier(list)
             if (tier) setStep(kanaStep(step.script, tier, round))
-            else if (step.script === 'hira' && next.katakana)
+            else if (step.script === 'hira' && next.katakana && tiersPassed(list) > 0)
               setStep(kanaStep('kata', 'dasar', round))
-            else setStep(canTakeVocab(next) ? { part: 'bridge' } : { part: 'result' })
+            else {
+              // Hiragana dasar gagal: katakana tidak diuji, mulai dari awal.
+              if (step.script === 'hira' && tiersPassed(list) === 0)
+                setScores({ ...next, katakana: null })
+              setStep(canTakeVocab(next) ? { part: 'bridge' } : { part: 'result' })
+            }
             return
           }
           if (step.part === 'unit') {
