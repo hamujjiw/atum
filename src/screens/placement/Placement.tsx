@@ -18,6 +18,7 @@ import {
   stagePassed,
   tierPassed,
   tiersPassed,
+  MAX_SKIP_STAGE,
   STAGE_SIZE,
   TIER_SIZE,
   UNIT_PROBE_SIZE,
@@ -72,10 +73,9 @@ const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'sta
 
 function PlacementTest({ content }: { content: PlacementContent }) {
   // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
-  const lastStage = course.stages.at(-1)?.id
   const checkpoints = content.kosakata
     .map((group) => group.stage)
-    .filter((stage) => stage !== lastStage)
+    .filter((stage) => stage <= MAX_SKIP_STAGE)
   const navigate = useNavigate()
   const { user, progress } = useAppState()
   const withKatakana = user?.onboarding?.kana === 'both'

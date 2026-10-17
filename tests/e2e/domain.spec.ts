@@ -214,10 +214,20 @@ test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gaga
     placementStartUnit({ hiragana, katakana: null, stages: scores }, stages)
   expect(start([fail(1)])).toBe('u1')
   expect(start([pass(1), fail(3), pass(2)])).toBe('u4')
-  // Tahap terakhir selalu dijalani dari unit pertamanya, sebaik apa pun nilainya.
-  expect(start([pass(1), pass(3)])).toBe('u4')
-  expect(start([pass(1), pass(2), pass(3)])).toBe('u4')
+  expect(start([pass(1), pass(3)])).toBe('u5')
   expect(placementStartUnit({ hiragana: [], katakana: null, stages: [pass(1)] }, stages)).toBe('u1')
+})
+
+test('tes penempatan: paling jauh melewati Tahap 4, sisanya selalu dijalani', () => {
+  const stages = Array.from({ length: 8 }, (_, index) => ({
+    id: index + 1,
+    units: [`u${index * 2 + 1}`, `u${index * 2 + 2}`],
+  }))
+  const hiragana = [{ tier: 'dasar' as const, correct: 4, total: 4 }]
+  const pass = (stage: number) => ({ stage, correct: 6, total: 6 })
+  const scores = { hiragana, katakana: null, stages: [1, 3, 5, 7, 8].map(pass) }
+  expect(placementStartUnit(scores, stages)).toBe('u9')
+  expect(probeUnits(scores, stages)).toEqual([])
 })
 
 test('tes penempatan: unit di tahap awal dicari dengan pencarian biner', () => {

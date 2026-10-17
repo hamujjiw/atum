@@ -147,7 +147,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Salam kenal/ })).toBeVisible()
 })
 
-test('tes penempatan: semua tahap dikuasai, tetap mulai di tahap terakhir', async ({ page }) => {
+test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async ({ page }) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
   await expect(page).toHaveURL(/\/tes/)
@@ -155,21 +155,21 @@ test('tes penempatan: semua tahap dikuasai, tetap mulai di tahap terakhir', asyn
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
   await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
-  // Lulus melompat dua tahap: 1, 3, 5, 7. Tahap terakhir tidak diuji dan selalu dijalani.
+  // Lulus melompat dua tahap: 1, 3, lalu 4. Tahap sesudah Tahap 4 tidak diuji dan selalu dijalani.
   await expect(page.getByText(/Tahap 1 Langkah Pertama: 6 dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 7 Pendapat dan Cerita: 6 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 4 Di Sekitar Kita: [56] dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 2 Waktu/)).toHaveCount(0)
-  await expect(page.getByText(/Tahap 8 Saling/)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Unit 15:/ })).toBeVisible()
+  await expect(page.getByText(/Tahap 5 /)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /Unit 9:/ })).toBeVisible()
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum yang ikut lengkap
-  // (Tahap 1 sampai 7 penuh).
-  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 15!' })).toBeVisible()
-  await expect(page.getByText('+21 kostum lain juga masuk lemari')).toBeVisible()
-  await expect(page.getByText('+13 lagi')).toBeVisible()
+  // (Tahap 1 sampai 4 penuh).
+  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 9!' })).toBeVisible()
+  await expect(page.getByText('+12 kostum lain juga masuk lemari')).toBeVisible()
+  await expect(page.getByText('+4 lagi')).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u15-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u9-l1/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
