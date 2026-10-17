@@ -503,4 +503,4 @@ lesson(
 end_unit()
 
 stage_exam(4)
-checkpoint(4, 'vocab:ue', EKI_MAE, KINOU_SAMUI, DENSHA_YORI)
+checkpoint(4)

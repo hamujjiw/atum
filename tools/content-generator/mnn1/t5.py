@@ -507,4 +507,4 @@ lesson(
 end_unit()
 
 stage_exam(5)
-checkpoint(5, 'vocab:kamera', RAAMEN_TAI, CHOTTO_MATTE, SHASHIN_TEMOII)
+checkpoint(5)

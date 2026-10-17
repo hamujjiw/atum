@@ -1065,23 +1065,59 @@ def stage_exam(sid):
 CHECKPOINT_SIZE = 6
 
 
-def checkpoint(sid, word_id, meaning_sent, fill_sent, listen_sent):
-    """Pos tes penempatan untuk satu tahap: enam soal yang mewakili akhir tahap."""
-    uid = STAGES[sid][-1]
-    CUR['unit'] = uid
+def checkpoint(sid):
+    """Pos tes penempatan satu tahap: 6 soal, separuhnya dari tiap unit tahap itu.
+
+    Tiap soal menguji satu pola yang pertama kali diajarkan di unit itu (pola awal, tengah, dan akhir unit),
+    memakai kalimat dari pelajaran unit itu sendiri, jadi isinya sesuai konteks pelajarannya.
+    """
+    uids = STAGES[sid]
+    CUR['unit'] = uids[-1]
     random.seed(f'atum-penempatan-{sid}')
     s = Sess()
-    w_l04(s, word_id, 3)
-    s_l03(s, meaning_sent, 3)
-    if not s_fill(s, fill_sent):
-        raise SystemExit(f'pos {sid}: kalimat isi kosong tidak punya kata yang bisa dikosongkan')
-    s_l02(s, listen_sent, 3)
-    used = {meaning_sent.jp, fill_sent.jp, listen_sent.jp}
-    sents = [x for u in STAGES[sid] for x in UNIT_SENTS[u] if known(x.items) and x.jp not in used]
-    _mixed(s, sents, ['pick', 'meaning'])
+    per = CHECKPOINT_SIZE // len(uids)
+    used = set()
+    plans = []
+    for uid in uids:
+        pats = [i for i in UNIT_ITEMS[uid] if i.startswith('pattern:')]
+        if not pats:
+            raise SystemExit(f'pos {sid}: {uid} tidak punya pola baru')
+        chosen = []
+        for k in range(per):
+            pat = pats[round(k * (len(pats) - 1) / max(1, per - 1))]
+            pool = [x for x in UNIT_SENTS[uid] if known(x.items) and x.jp not in used]
+            cands = [x for x in pool if pat in x.items] or pool
+            cands.sort(key=lambda x: (len(x.items), random.random()))
+            if not cands:
+                raise SystemExit(f'pos {sid}: {uid} kehabisan kalimat')
+            used.add(cands[0].jp)
+            chosen.append(cands[0])
+        plans.append(chosen)
+    kinds = ['meaning', 'fill', 'listen', 'pick', 'fill', 'meaning']
+    for r in range(per):
+        for k, chosen in enumerate(plans):
+            sent = chosen[r]
+            order = kinds[(r + per * k) % len(kinds):] + kinds[:(r + per * k) % len(kinds)]
+            for kind in dict.fromkeys(order):
+                if not _can(kind, sent):
+                    continue
+                if kind == 'fill':
+                    if s_fill(s, sent):
+                        break
+                elif kind == 'listen':
+                    s_l02(s, sent, 3)
+                    break
+                elif kind == 'pick':
+                    s_l04(s, sent, 3)
+                    break
+                else:
+                    s_l03(s, sent, 3)
+                    break
+            else:
+                raise SystemExit(f'pos {sid}: tidak ada bentuk soal untuk "{sent.jp}"')
     if len(s.qs) != CHECKPOINT_SIZE:
         raise SystemExit(f'pos {sid}: harus {CHECKPOINT_SIZE} soal, ada {len(s.qs)}')
-    OUT['checkpoints'].append({'stage': sid, 'unit': uid,
+    OUT['checkpoints'].append({'stage': sid, 'unit': uids[-1],
                                'questions': [strip(q, f't{sid}-k', i) for i, q in enumerate(s.qs)]})
 
 

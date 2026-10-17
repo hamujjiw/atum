@@ -510,4 +510,4 @@ lesson(
 end_unit()
 
 stage_exam(3)
-checkpoint(3, 'vocab:hashi', TANAKA_PURE, ONGAKU_SUKI, MUZUKASHII_GA)
+checkpoint(3)

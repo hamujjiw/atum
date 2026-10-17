@@ -435,4 +435,4 @@ lesson(
 end_unit()
 
 stage_exam(7)
-checkpoint(7, 'vocab:megane', NIHONGO_OMOU, MEGANE_TANAKA, HIMA_TOKI)
+checkpoint(7)

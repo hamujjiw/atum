@@ -455,4 +455,4 @@ lesson(
 end_unit()
 
 stage_exam(6)
-checkpoint(6, 'vocab:kusuri', REPOOTO_DASU, PIANO_DEKIRU, SUMOU_MITA)
+checkpoint(6)

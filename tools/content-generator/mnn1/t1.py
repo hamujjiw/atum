@@ -525,4 +525,4 @@ lesson(
 end_unit()
 
 stage_exam(1)
-checkpoint(1, kaban, KONO_KABAN, TOIRE_ASOKO, R_SAKURA)
+checkpoint(1)

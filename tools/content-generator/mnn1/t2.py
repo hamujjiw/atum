@@ -595,4 +595,4 @@ lesson(
 end_unit()
 
 stage_exam(2)
-checkpoint(2, 'vocab:getsuyoubi', KUJI_GOJI, DENSHA_GAKKOU, ISSHO_EIGA)
+checkpoint(2)

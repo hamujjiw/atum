@@ -387,4 +387,4 @@ lesson(
 end_unit()
 
 stage_exam(8)
-checkpoint(8, 'vocab:okashi', TOMO_TETSUDATTE, AME_FUTTARA, AME_FUTTEMO)
+checkpoint(8)

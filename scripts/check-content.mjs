@@ -202,6 +202,25 @@ for (const group of placement.kosakata) {
   }
 }
 
+// Pos tahap harus mewakili tiap unit di tahapnya: separuh soal menguji pola yang pertama diajarkan di unit itu.
+for (const group of placement.kosakata) {
+  const stage = stagesJson.stages.find((item) => item.id === group.stage)
+  if (!stage) continue
+  if (group.questions.length !== 6)
+    problems.push(`penempatan tahap ${group.stage}: harus 6 soal, ada ${group.questions.length}`)
+  for (const unit of stage.units) {
+    const own = new Set((unit.items ?? []).filter((id) => id.startsWith('pattern:')))
+    const covered = group.questions.filter((question) =>
+      (question.items ?? []).some((id) => own.has(id)),
+    ).length
+    const need = group.questions.length / stage.units.length
+    if (covered < need)
+      problems.push(
+        `penempatan tahap ${group.stage}: ${unit.id} hanya diwakili ${covered} soal, butuh ${need}`,
+      )
+  }
+}
+
 // Naskah obrolan: satu per unit, hanya memakai butir yang sudah diajarkan sampai unit itu.
 const chatUnits = new Set()
 for (const chat of read('chats.json').chats) {
