@@ -239,6 +239,42 @@ test('tes penempatan: kosakata hanya diuji kalau hiragana dan katakana sama-sama
   expect(canTakeVocab({ hiragana: fail, katakana: pass, stages: [] })).toBe(false)
 })
 
+test('tes penempatan: aturan yang tidak boleh dilanggar untuk semua kombinasi skor', () => {
+  const stages = Array.from({ length: 8 }, (_, index) => ({
+    id: index + 1,
+    units: [`u${index * 2 + 1}`, `u${index * 2 + 2}`],
+  }))
+  const unitNumber = (unit: string) => Number(unit.slice(1))
+  const tiers = (passed: number) =>
+    (['dasar', 'lanjut'] as const).map((tier, index) => ({
+      tier,
+      correct: index < passed ? 4 : 0,
+      total: 4,
+    }))
+  const stageScores = (correct: number[]) =>
+    correct.map((value, index) => ({ stage: index + 1, correct: value, total: 6 }))
+  const levels = [0, 1, 2]
+  const grades = [0, 4, 5, 6]
+  for (const hira of levels)
+    for (const kata of [...levels, null])
+      for (const a of grades)
+        for (const b of grades)
+          for (const c of grades)
+            for (const d of grades) {
+              const scores = {
+                hiragana: tiers(hira),
+                katakana: kata === null ? null : tiers(kata),
+                stages: stageScores([a, b, c, d, 6, 6, 6, 6]),
+              }
+              const start = unitNumber(placementStartUnit(scores, stages))
+              const label = JSON.stringify({ hira, kata, a, b, c, d })
+              // Tidak pernah melewati Tahap 4: paling jauh mulai di Unit 9.
+              expect(start, label).toBeLessThanOrEqual(9)
+              // Tanpa hiragana dan katakana dasar yang lulus, tidak ada unit yang dilewati.
+              if (hira === 0 || kata === 0) expect(start, label).toBe(1)
+            }
+})
+
 test('tes penempatan: unit di tahap awal dicari dengan pencarian biner', () => {
   const stages = [
     { id: 1, units: ['u1', 'u2', 'u3', 'u4', 'u5'] },
