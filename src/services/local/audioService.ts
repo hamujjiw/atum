@@ -96,6 +96,9 @@ let voiceOut: AudioNode | null = null
 
 function audioContext() {
   if (!context || context.state === 'closed') {
+    // Safari iPhone membisukan Web Audio saat tombol senyap aktif, kecuali sesinya ditandai pemutaran.
+    const session = (navigator as { audioSession?: { type: string } }).audioSession
+    if (session) session.type = 'playback'
     context = new AudioContext()
     sfxOut = null
     voiceOut = null
