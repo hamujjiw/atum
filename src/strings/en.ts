@@ -130,6 +130,14 @@ export const t: Strings = {
       studi: 'Studying',
       penasaran: 'Just curious',
     },
+    anime: {
+      name: 'Becoming an anime character',
+      detail: 'Move to a 2D world and star in your own show',
+      nopeTitle: 'Seriously…',
+      nopeBody:
+        "Even the cats can't move into an anime yet, so you can't either. Pick a more realistic reason first.",
+      back: 'Go back',
+    },
     reasonDetails: {
       budaya: 'Bonus pack of anime, manga, and pet words',
       kerja: 'Polite phrases for the workplace',

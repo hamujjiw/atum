@@ -442,6 +442,31 @@ test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   expect(saved?.mascot).toBe('ace')
 })
 
+test('onboarding: alasan menjadi anime ditolak lalu kembali ke pilihan', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await freshStart(page)
+  await button(page, 'Mulai belajar').click()
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lewati').click()
+  await page.getByRole('radio', { name: /Atum/ }).click()
+  await button(page, 'Adopsi Atum').click()
+  // Lima pilihan alasan tetap muat satu layar di HP kecil.
+  await page.getByRole('radio', { name: /Budaya/ }).waitFor()
+  await settled(page)
+  expect(
+    await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight),
+  ).toBe(true)
+  await page.getByRole('radio', { name: /Menjadi anime sepenuhnya/ }).click()
+  const nope = page.getByRole('dialog', { name: /Yang bener aja/ })
+  await expect(nope).toBeVisible()
+  await expect(nope.getByRole('button')).toHaveCount(1)
+  await nope.getByRole('button', { name: 'Kembali' }).click()
+  await expect(nope).toBeHidden()
+  await expect(page.getByRole('radio', { name: /Budaya/ })).toBeVisible()
+  await expect(button(page, 'Lanjut')).toBeDisabled()
+})
+
 test('tentang, sumber, dan privasi punya halaman sendiri', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await applyPreset(page, /^Pelajar aktif/)

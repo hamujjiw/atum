@@ -147,6 +147,14 @@ export const t = {
       studi: 'Studi',
       penasaran: 'Cuma penasaran',
     },
+    anime: {
+      name: 'Menjadi anime sepenuhnya',
+      detail: 'Pindah ke dunia 2D dan jadi tokoh utama',
+      nopeTitle: 'Yang bener aja…',
+      nopeBody:
+        'Kucing aja belum bisa pindah ke dunia anime, apalagi kamu. Coba pilih alasan yang lebih masuk akal dulu.',
+      back: 'Kembali',
+    },
     reasonDetails: {
       budaya: 'Paket bonus kata anime, manga, dan hewan kesayangan',
       kerja: 'Ungkapan sopan buat di tempat kerja',
