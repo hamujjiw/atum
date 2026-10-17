@@ -131,6 +131,13 @@ export const t = {
     goal: 'できた！',
   },
 
+  notice: {
+    resetTitle: 'Ada pembaruan besar!',
+    resetBody:
+      'Tes penempatan sudah kami perbaiki supaya lebih pas dengan materi tiap unit. Untuk penyesuaian itu, progres belajarmu direset, jadi kamu perlu mengisi pengaturan awal dan ikut tes penempatan lagi. XP, streak, kucing, dan lencanamu tetap aman.',
+    resetButton: 'Oke, mengerti',
+  },
+
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',

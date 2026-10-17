@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Icon, IconButton, Jp, type IconName } from '@/components/ui'
+import { Button, Icon, IconButton, Jp, Modal, type IconName } from '@/components/ui'
 import { monthsToN5, SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
+import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import type { KanaKnowledge, Reason } from '@/services/types'
@@ -57,6 +58,7 @@ function Option({
 
 export function Onboarding() {
   const navigate = useNavigate()
+  const { user } = useAppState()
   const [step, setStep] = useState(0)
   const [reason, setReason] = useState<Reason | null>(null)
   const [goal, setGoal] = useState<DailyGoal | null>(2)
@@ -76,6 +78,18 @@ export function Onboarding() {
 
   return (
     <main className={styles.screen}>
+      <Modal
+        open={user?.notice === 'reset'}
+        title={t.notice.resetTitle}
+        role="alertdialog"
+        actions={
+          <Button block onClick={() => void progressService.dismissNotice()}>
+            {t.notice.resetButton}
+          </Button>
+        }
+      >
+        <p>{t.notice.resetBody}</p>
+      </Modal>
       <div className={styles.top}>
         <IconButton
           icon="chevronLeft"

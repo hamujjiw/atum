@@ -198,6 +198,10 @@ test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', asy
   await signInWithEmail(page, RINA.email, RINA.password)
   // Versi lama diulang total: onboarding diisi lagi, lalu tes penempatan yang baru.
   await expect(page).toHaveURL(/\/onboarding/)
+  // Pengumuman reset muncul di awal dan hilang setelah dibaca.
+  await expect(page.getByRole('alertdialog', { name: 'Ada pembaruan besar!' })).toBeVisible()
+  await button(page, 'Oke, mengerti').click()
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
   const pulled = await localState(page)
   expect(pulled.user).toMatchObject({
     displayName: 'Rina',

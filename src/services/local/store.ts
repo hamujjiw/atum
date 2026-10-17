@@ -29,7 +29,13 @@ function resetCurriculum(state: AppState): AppState {
   if (!user || (user.contentVersion ?? 1) >= CURRICULUM_VERSION) return state
   return {
     ...state,
-    user: { ...user, contentVersion: CURRICULUM_VERSION, costume: null, onboarding: null },
+    user: {
+      ...user,
+      contentVersion: CURRICULUM_VERSION,
+      costume: null,
+      onboarding: null,
+      notice: 'reset',
+    },
     progress: { ...emptyProgress(), guestLessonUsed: state.progress.guestLessonUsed },
     srs: { items: {}, words: {} },
   }

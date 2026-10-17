@@ -114,6 +114,13 @@ export const t: Strings = {
     goal: 'できた！',
   },
 
+  notice: {
+    resetTitle: 'Big update!',
+    resetBody:
+      'We improved the placement test so it matches each unit better. To make that work, your learning progress was reset, so you will set things up again and take the new placement test. Your XP, streak, cat, and badges are safe.',
+    resetButton: 'Got it',
+  },
+
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',

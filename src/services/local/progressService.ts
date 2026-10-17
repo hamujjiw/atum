@@ -134,6 +134,15 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
 }
 
 export const progressService: ProgressService = {
+  async dismissNotice() {
+    store.setState((state) => {
+      if (!state.user?.notice) return state
+      const user = { ...state.user }
+      delete user.notice
+      return { ...state, user }
+    })
+  },
+
   async completeOnboarding({ reason, dailyGoal, kana }) {
     const now = Date.now()
     store.setState((state) => {

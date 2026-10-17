@@ -63,6 +63,8 @@ export interface UserDoc {
   mascot?: MascotId
   /** Kostum yang sedang dipakai. Kosong berarti tanpa kostum. */
   costume?: CostumeId | null
+  /** Pengumuman yang menunggu dibaca. `reset`: progres belajar diulang untuk penyesuaian. */
+  notice?: 'reset'
   settings: Settings
   stats: Stats & { timezone: string }
   history: Record<string, DayHistory>
@@ -235,6 +237,7 @@ export interface AuthService {
 }
 
 export interface ProgressService {
+  dismissNotice(): Promise<void>
   completeOnboarding(data: {
     reason: Reason
     dailyGoal: DailyGoal
