@@ -13,11 +13,13 @@ from misaki import en
 
 LINES = {
     'meet': 'Meet atum.',
-    'learn': 'Learn Japanese from zero, five minutes a day.',
-    'streak': 'Keep your streak going, one paw at a time.',
-    'chat': 'Then practice real conversations with Miko.',
-    'grow': 'Your cat grows as you learn.',
-    'path': 'Hiragana, katakana, kanji. All on one path.',
+    'buddy': 'Learn Japanese from zero, with your own study buddy.',
+    'journey': 'Your journey, one paw at a time.',
+    'sentences': 'Build real sentences.',
+    'kana': 'Master kana and kanji.',
+    'words': 'Collect new words.',
+    'chat': 'Then chat with Miko.',
+    'grow': 'Your cat grows and dresses up as you learn.',
     'daily': 'Every day, a little at a time.',
     'free': 'atum. Free, with no subscription.',
 }
