@@ -1,14 +1,17 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Cat, Logo, Paw } from '@/components/ui'
+import { Button, Cat, ChoiceButton, Icon, PAW_PAD, PAW_TOES, Paw } from '@/components/ui'
 import type { CatMood, CatStage } from '@/domain/catGrowth'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
+import chat from '@/screens/chat/Chat.module.css'
 import { sceneUrl } from '@/screens/chat/scenes'
+import map from '@/screens/home/PawMap.module.css'
 
 /** [nama keyframes, mulai (detik), lama (detik), easing, fill, ulang] */
 type Step = [string, number, number, string?, string?, (number | 'infinite')?]
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const SPRING = 'cubic-bezier(0.34, 1.4, 0.64, 1)'
 
 function play(...steps: Step[]): CSSProperties {
   return {
@@ -21,29 +24,16 @@ function play(...steps: Step[]): CSSProperties {
   }
 }
 
-/** Satu shot: muncul dari fokus kabur, kamera mendorong pelan, lalu kabur lagi saat keluar. */
-function Shot({
-  start,
-  end,
-  children,
-  className,
-}: {
-  start: number
-  end: number
-  children: ReactNode
-  className?: string
-}) {
+/** Satu shot: masuk dari fokus kabur, kamera mendorong pelan, lalu memudar saat keluar. */
+function Shot({ start, end, children }: { start: number; end: number; children: ReactNode }) {
   return (
-    <section
-      className={`shot ${className ?? ''}`}
-      style={play(['on', start, end - start, 'linear', 'none'])}
-    >
+    <section className="shot" style={play(['on', start, end - start, 'linear', 'none'])}>
       <div
         className="camera"
         style={play(
-          ['focusIn', start, 0.7],
+          ['focusIn', start, 0.6],
           ['push', start, end - start, 'linear', 'none'],
-          ['focusOut', end - 0.4, 0.4, 'ease-in', 'forwards'],
+          ['focusOut', end - 0.35, 0.35, 'ease-in', 'forwards'],
         )}
       >
         {children}
@@ -52,52 +42,72 @@ function Shot({
   )
 }
 
-/**
- * Pita cahaya biru, motif penyambung antar shot. `travel` melesat lewat lalu hilang, `draw` menggambar garis dan
- * menetap. Panjang lintasan dinormalkan (pathLength 1).
- */
-function Ribbon({
-  d,
-  at,
-  length,
-  mode = 'travel',
-  tone = 'blue',
-  head = 0.3,
+/** Tampil hanya selama [from, to). */
+function During({
+  from,
+  to,
+  steps = [],
+  className,
+  style,
+  children,
 }: {
-  d: string
-  at: number
-  length: number
-  mode?: 'travel' | 'draw'
-  tone?: 'blue' | 'gold'
-  head?: number
+  from: number
+  to: number
+  steps?: Step[]
+  className?: string
+  style?: CSSProperties
+  children: ReactNode
 }) {
-  const style =
-    mode === 'travel'
-      ? ({
-          '--from': head,
-          '--to': -1,
-          strokeDasharray: `${head} 2`,
-          ...play(['dash', at, length, 'cubic-bezier(0.5, 0, 0.3, 1)']),
-        } as CSSProperties)
-      : ({
-          '--from': 1,
-          '--to': 0,
-          strokeDasharray: '1 1',
-          ...play(['dash', at, length]),
-        } as CSSProperties)
   return (
-    <svg className={`ribbon ${tone}`} viewBox="0 0 540 960" aria-hidden>
-      <path className="ribbonGlow" d={d} pathLength={1} style={style} />
-      <path className="ribbonCore" d={d} pathLength={1} style={style} />
-    </svg>
+    <div
+      className={`during ${className ?? ''}`}
+      style={{ ...style, ...play(['on', from, to - from, 'linear', 'none'], ...steps) }}
+    >
+      {children}
+    </div>
   )
 }
 
-function Label({ at, text }: { at: number; text: string }) {
+/** Tampilan yang berganti di detik tertentu: [mulai, isi], yang terakhir bertahan sampai `end`. */
+function Swap({
+  end,
+  phases,
+  className = 'swap',
+  style,
+}: {
+  end: number
+  phases: [number, ReactNode][]
+  className?: string
+  style?: CSSProperties
+}) {
   return (
-    <p className="label" style={play(['labelIn', at, 0.8])}>
-      {text}
-    </p>
+    <div className={className} style={style}>
+      {phases.map(([from, node], index) => (
+        <During key={index} from={from} to={phases[index + 1]?.[0] ?? end}>
+          {node}
+        </During>
+      ))}
+    </div>
+  )
+}
+
+/** Jari yang mengetuk layar: muncul, menekan, lalu riak. */
+function Tap({ x, y, at }: { x: number; y: number; at: number }) {
+  return (
+    <span
+      className="tap"
+      style={{
+        left: x,
+        top: y,
+        ...play(
+          ['tapIn', at - 0.2, 0.18],
+          ['tapPress', at, 0.18, 'ease-out', 'none'],
+          ['tapOut', at + 0.14, 0.18, 'ease-in', 'forwards'],
+        ),
+      }}
+    >
+      <i style={play(['ripple', at, 0.5, 'ease-out'])} />
+    </span>
   )
 }
 
@@ -134,12 +144,134 @@ function TalkCat({
 
 const say = (at: number, length: number): [number, number] => [at, at + length]
 
-/* ---------- 1. jejak paw menjadi Atum ---------- */
+/** Bilah progres pemutar pelajaran: isian naik dan berkilau di setiap jawaban benar. */
+function Progress({ steps }: { steps: [number, number][] }) {
+  const [first, ...rest] = steps
+  return (
+    <div className="pBar">
+      <span className="pClose">
+        <Icon name="close" size={24} strokeWidth={2.6} />
+      </span>
+      <span className="pTrack">
+        <span
+          className="pFill"
+          style={
+            {
+              width: `${first![1]}%`,
+              ...play(
+                ...rest.map(([at], index): Step => [`grow${index}`, at, 0.45, SPRING, 'forwards']),
+              ),
+              ...Object.fromEntries(rest.map(([, value], index) => [`--w${index}`, `${value}%`])),
+              '--w-1': `${first![1]}%`,
+            } as CSSProperties
+          }
+        >
+          {rest.map(([at], index) => (
+            <i key={index} style={play(['shine', at + 0.1, 0.6, 'ease-out', 'none'])} />
+          ))}
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/** Lembar umpan balik hijau dengan tombol Continue. */
+function Sheet({ at, title, line, go }: { at: number; title: string; line: string; go: number }) {
+  return (
+    <div
+      className="sheet"
+      style={play(
+        ['sheetUp', at, 0.4, SPRING],
+        ['sheetDown', go + 0.15, 0.25, 'ease-in', 'forwards'],
+      )}
+    >
+      <div className="sheetHead">
+        <span className="tick">
+          <Icon name="check" size={22} strokeWidth={3.2} />
+        </span>
+        <b>{title}</b>
+        <span className="xp" style={play(['pop', at + 0.35, 0.35, SPRING])}>
+          +10 XP
+        </span>
+      </div>
+      <p lang="ja">{line}</p>
+      <Button variant="success" block>
+        Continue
+      </Button>
+    </div>
+  )
+}
+
+/** Isi layar soal: masuk dari kanan, keluar ke kiri. */
+function Screen({ from, to, children }: { from: number; to: number; children: ReactNode }) {
+  return (
+    <div
+      className="qScreen"
+      style={play(
+        ['on', from, to - from, 'linear', 'none'],
+        ['slideIn', from, 0.35],
+        ['slideOut', to - 0.25, 0.25, 'ease-in', 'forwards'],
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+function Phone({ children }: { children: ReactNode }) {
+  return (
+    <div className="phone">
+      <div className="screen">{children}</div>
+    </div>
+  )
+}
+
+/* ---------- 0. bar jalur belajar, tetap di atas selama simulasi ---------- */
+const SECTIONS = [
+  { label: 'Learn', at: 11.6 },
+  { label: 'Kana', at: 18.4 },
+  { label: 'Words', at: 21.6 },
+  { label: 'Chat', at: 24.8 },
+]
+const SECTIONS_END = 31.6
+
+function SectionBar() {
+  return (
+    <nav
+      className="sections"
+      style={play(
+        ['on', 11.6, SECTIONS_END - 11.6, 'linear', 'none'],
+        ['labelIn', 11.6, 0.5],
+        ['fadeOut', SECTIONS_END - 0.35, 0.35, 'ease-in', 'forwards'],
+      )}
+    >
+      {SECTIONS.map((section, index) => {
+        const end = SECTIONS[index + 1]?.at ?? SECTIONS_END
+        return (
+          <span key={section.label} className="chip">
+            {section.label}
+            <span
+              className="chipOn"
+              style={play(
+                ['on', section.at, end - section.at, 'linear', 'none'],
+                ['chipIn', section.at, 0.35, SPRING],
+              )}
+            >
+              {section.label}
+            </span>
+          </span>
+        )
+      })}
+    </nav>
+  )
+}
+
+/* ---------- 1. jejak paw menjadi atum ---------- */
 const PRINTS = [
-  [120, 820, -20],
-  [190, 735, 15],
-  [150, 640, -15],
-  [225, 560, 18],
+  [232, 880, -12],
+  [292, 800, 12],
+  [228, 720, -12],
+  [290, 640, 12],
 ] as const
 
 function Intro() {
@@ -153,40 +285,209 @@ function Intro() {
             left: x,
             top: y,
             rotate: `${r}deg`,
-            ...play(['printOn', 0.25 + index * 0.2, 0.9]),
+            ...play(['printOn', 0.2 + index * 0.15, 0.8]),
           }}
         >
-          <Paw size={44} />
+          <Paw size={38} />
         </span>
       ))}
-      <Ribbon d="M 150 900 C 200 760, 140 640, 240 560 S 300 420, 270 400" at={0.35} length={0.9} />
-      <div className="burst" style={play(['burst', 1.15, 0.9, 'ease-out'])}>
-        {Array.from({ length: 14 }, (_, index) => (
-          <i key={index} style={{ rotate: `${index * (360 / 14)}deg` }} />
-        ))}
+      <div className="introPaw" style={play(['stamp', 0.95, 0.6, SPRING])}>
+        <Paw size={170} />
       </div>
-      <div className="hero" style={play(['reveal', 1.15, 0.9])}>
-        <Cat mascot="atum" stage="remaja" mood="happy" size={300} label="" />
+      <span className="ring" style={play(['ringOut', 1.05, 0.7, 'ease-out'])} />
+      <div className="wordmark introWord" style={play(['wordIn', 1.3, 0.6])}>
+        atum
       </div>
-      <div className="introLogo" style={play(['labelIn', 1.6, 0.8])}>
-        <Logo size="lg" tone="white" />
+      <div className="introCat" style={play(['hopIn', 1.7, 0.7, SPRING])}>
+        <Cat mascot="atum" stage="remaja" mood="happy" size={230} label="" />
       </div>
-      <Ribbon d="M 150 690 L 390 690" at={1.9} length={0.6} mode="draw" head={1} />
     </Shot>
   )
 }
 
-/* ---------- 2. HP 3D dengan soal susun kalimat ---------- */
+/* ---------- 2. empat kucing, gaya masing-masing ---------- */
+// Jam tiap kucing digeser supaya gerak khasnya (kepalan Atum, kantuk Miko, loncat Ace, gosok kepala Mochi) jatuh di shot ini.
+const CREW: { mascot: MascotId; name: string; trait: string; clock: number; tone: string }[] = [
+  { mascot: 'atum', name: 'Atum', trait: 'Hardworking', clock: 0.58, tone: 'ai' },
+  { mascot: 'miko', name: 'Miko', trait: 'Lazy', clock: -0.05, tone: 'kaki' },
+  { mascot: 'ace', name: 'Ace', trait: 'Energetic', clock: 0.6, tone: 'koke' },
+  { mascot: 'mochi', name: 'Mochi', trait: 'Clingy', clock: 1.0, tone: 'momo' },
+]
+
+function Crew() {
+  return (
+    <Shot start={3.0} end={6.9}>
+      <h2 className="title" style={play(['labelIn', 3.05, 0.6])}>
+        Pick your <em>study buddy</em>
+      </h2>
+      {CREW.map((cat, index) => (
+        <div
+          key={cat.mascot}
+          className={`crewCard ${cat.tone}`}
+          style={{
+            left: index % 2 ? 282 : 34,
+            top: index < 2 ? 210 : 560,
+            ...play(['dropIn', 3.15 + index * 0.12, 0.6, SPRING]),
+          }}
+        >
+          <div className="crewCat" data-clock={cat.clock}>
+            <Cat mascot={cat.mascot} stage="remaja" mood="idle" size={200} label="" />
+          </div>
+          <b>{cat.name}</b>
+          <span className="trait">{cat.trait}</span>
+        </div>
+      ))}
+    </Shot>
+  )
+}
+
+/* ---------- 3. perjalanan paw ---------- */
+type ToeState = 'done' | 'current' | 'locked'
+const TOE_CLASS: Record<ToeState, string | undefined> = {
+  done: map.toeDone,
+  current: map.toeCurrent,
+  locked: map.toeLocked,
+}
+
+function Toe({ index, state }: { index: number; state: ToeState }) {
+  return (
+    <span className={`${map.toe} ${map[`j${index + 1}`]} ${TOE_CLASS[state]}`}>
+      {state === 'current' && <Icon name="book" size={24} />}
+      {state === 'locked' && <Icon name="lock" size={22} />}
+    </span>
+  )
+}
+
+function Pad({ state }: { state: ToeState }) {
+  const cls = state === 'done' ? map.padDone : state === 'locked' ? map.padLocked : ''
+  return (
+    <span className={`${map.pad} ${cls}`}>
+      <svg
+        className={map.padShape}
+        viewBox="12.5 30 39 27.8"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path d={PAW_PAD} />
+      </svg>
+      <Icon name={state === 'done' ? 'crown' : state === 'locked' ? 'lock' : 'review'} size={26} />
+      <span className={map.padName}>{state === 'done' ? 'Passed!' : 'Unit test'}</span>
+    </span>
+  )
+}
+
+const JOURNEY_END = 11.6
+// [detik ketuk, jari] — tiap jari menyala emas setelah diketuk, lalu bantalan ulangan unit.
+const TOE_TAPS = [7.9, 8.3, 8.7]
+const PAD_TAP = 9.2
+const TOE_POINTS = [
+  { x: 82, y: 94 },
+  { x: 141, y: 40 },
+  { x: 217, y: 40 },
+  { x: 276, y: 94 },
+]
+
+function Journey() {
+  const toePhases = (index: number): [number, ReactNode][] => {
+    if (index === 0) return [[6.9, <Toe index={0} state="done" />]]
+    const tap = TOE_TAPS[index - 1]!
+    const opens = index === 1 ? 6.9 : TOE_TAPS[index - 2]! + 0.15
+    const phases: [number, ReactNode][] = []
+    if (opens > 6.9) phases.push([6.9, <Toe index={index} state="locked" />])
+    phases.push([opens, <Toe index={index} state="current" />])
+    phases.push([tap + 0.15, <Toe index={index} state="done" />])
+    return phases
+  }
+  return (
+    <Shot start={6.9} end={JOURNEY_END}>
+      <h2 className="title" style={play(['labelIn', 6.95, 0.6])}>
+        Your journey, <em>one paw</em> at a time
+      </h2>
+      <div className="mapWrap" data-tahap="1">
+        <Swap
+          end={JOURNEY_END}
+          phases={[
+            [
+              6.9,
+              <div className={map.banner}>
+                <span className={map.bannerNum}>2</span>
+                <span className={map.bannerText}>
+                  <span className={map.bannerSub}>Unit 2 · 1 of 4 lessons</span>
+                  <span className={map.bannerTitle}>Things and Places</span>
+                </span>
+                <span className={map.bannerEnd}>
+                  <Icon name="book" size={22} />
+                </span>
+              </div>,
+            ],
+            [
+              PAD_TAP + 0.2,
+              <div className={`${map.banner} ${map.bannerDone}`}>
+                <span className={map.bannerNum}>2</span>
+                <span className={map.bannerText}>
+                  <span className={map.bannerSub}>Unit 2 · 4 of 4 lessons</span>
+                  <span className={map.bannerTitle}>Things and Places</span>
+                </span>
+                <span className={map.bannerEnd}>
+                  <Icon name="crown" size={20} />
+                  Passed
+                </span>
+              </div>,
+            ],
+          ]}
+        />
+        <section className={`${map.paw} mapPaw`}>
+          {[0, 1, 2, 3].map((index) => (
+            <Swap key={index} end={JOURNEY_END} phases={toePhases(index)} className="contents" />
+          ))}
+          <Swap
+            end={JOURNEY_END}
+            className="contents"
+            phases={[
+              [6.9, <Pad state="locked" />],
+              [TOE_TAPS[2]! + 0.15, <Pad state="current" />],
+              [PAD_TAP + 0.15, <Pad state="done" />],
+            ]}
+          />
+          <div className={map.mapCat}>
+            <Cat mascot="atum" stage="anak" mood="happy" size="100%" label="" />
+          </div>
+          {TOE_TAPS.map((at, index) => (
+            <Tap key={at} x={TOE_POINTS[index + 1]!.x} y={TOE_POINTS[index + 1]!.y} at={at} />
+          ))}
+          <Tap x={180} y={175} at={PAD_TAP} />
+          <span className="padBurst" style={play(['ringOut', PAD_TAP + 0.15, 0.7, 'ease-out'])} />
+        </section>
+      </div>
+      <div className="callouts">
+        <span style={play(['pop', 8.0, 0.4, SPRING])}>
+          <Icon name="book" size={18} /> 4 lessons
+        </span>
+        <span style={play(['pop', 9.35, 0.4, SPRING])}>
+          <Icon name="crown" size={18} /> 1 unit test
+        </span>
+      </div>
+      <p className="mnn" style={play(['labelIn', 9.8, 0.6])}>
+        16 units in the <em>Minna no Nihongo 1</em> chapter order
+      </p>
+      <p className="tm" style={play(['labelIn', 10.0, 0.6])}>
+        Minna no Nihongo is a trademark of 3A Corporation. atum is not affiliated with it.
+      </p>
+    </Shot>
+  )
+}
+
+/* ---------- 4. Learn: arti kalimat, lalu susun kalimat ---------- */
 const TILES = [
-  { jp: 'これ', w: 60, from: [138, 432], to: [20, 262], at: 4.6 },
-  { jp: 'は', w: 44, from: [112, 372], to: [86, 262], at: 4.9 },
-  { jp: '一', ruby: 'いち', w: 44, from: [60, 372], to: [136, 262], at: 5.2 },
-  { jp: 'です', w: 60, from: [70, 432], to: [186, 262], at: 5.5 },
-  { jp: 'か', w: 44, from: [216, 372], to: [252, 262], at: 5.8 },
+  { jp: 'これ', w: 66, from: [150, 452], to: [22, 238], at: 15.0 },
+  { jp: 'は', w: 48, from: [120, 392], to: [94, 238], at: 15.3 },
+  { jp: '一', ruby: 'いち', w: 48, from: [60, 392], to: [148, 238], at: 15.6 },
+  { jp: 'です', w: 66, from: [76, 452], to: [202, 238], at: 15.9 },
+  { jp: 'か', w: 48, from: [240, 392], to: [274, 238], at: 16.2 },
 ] as const
 const DECOYS = [
-  { jp: '三', ruby: 'さん', w: 44, at: [164, 372] },
-  { jp: 'と', w: 44, at: [206, 432] },
+  { jp: '三', ruby: 'さん', w: 48, at: [180, 392] },
+  { jp: 'と', w: 48, at: [228, 452] },
 ] as const
 
 function Tile({
@@ -208,115 +509,607 @@ function Tile({
   )
 }
 
-function Lesson() {
+function Speaker({ text, ja, cat }: { text: string; ja?: boolean; cat: ReactNode }) {
   return (
-    <Shot start={3.0} end={8.2}>
-      <Label at={3.3} text="5 minutes a day" />
-      <div className="rig3d">
-        <div className="phone" style={play(['orbit', 3.0, 5.2, 'cubic-bezier(0.45, 0, 0.25, 1)'])}>
-          <div className="screen">
-            <div className="bar">
-              <span className="close">×</span>
-              <span className="track">
-                <span className="fill" style={play(['fill', 6.3, 0.5])} />
-              </span>
-            </div>
-            <h3 className="qTitle">Translate this sentence</h3>
-            <div className="prompt">
-              <TalkCat mascot="atum" stage="anak" size={62} spans={[say(6.55, 1.24)]} />
-              <span className="promptBubble">Is this one?</span>
-            </div>
-            <span className="line" style={{ top: 252 }} />
-            <span className="line" style={{ top: 312 }} />
-            {TILES.map((tile) => (
-              <span
-                key={`ghost-${tile.jp}`}
-                className="ghost"
-                style={{ left: tile.from[0], top: tile.from[1], width: tile.w }}
+    <div className="speaker">
+      {cat}
+      <span className="speech" lang={ja ? 'ja' : undefined}>
+        {text}
+      </span>
+    </div>
+  )
+}
+
+const CHOICES_Q1 = ['That is a book.', 'This is a book.', 'This is a bag.']
+
+function Learn() {
+  const end = 18.4
+  return (
+    <Shot start={11.6} end={end}>
+      <Phone>
+        <Progress
+          steps={[
+            [11.6, 25],
+            [13.55, 33],
+            [16.65, 42],
+          ]}
+        />
+        <span className="combo" style={play(['pop', 16.75, 0.4, SPRING])}>
+          Combo x2
+        </span>
+
+        <Screen from={11.75} to={14.45}>
+          <h3 className="qTitle">What does it mean?</h3>
+          <Speaker
+            ja
+            text="これは ほんです。"
+            cat={<Cat mascot="atum" stage="anak" size={78} label="" />}
+          />
+          <div className="choices">
+            {CHOICES_Q1.map((choice, index) => (
+              <Swap
+                key={choice}
+                end={14.45}
+                className="swap"
+                phases={[
+                  [11.75, <ChoiceButton shortcut={index + 1}>{choice}</ChoiceButton>],
+                  ...(index === 1
+                    ? ([
+                        [
+                          13.0,
+                          <ChoiceButton shortcut={2} state="selected">
+                            {choice}
+                          </ChoiceButton>,
+                        ],
+                        [13.5, <ChoiceButton state="correct">{choice}</ChoiceButton>],
+                      ] as [number, ReactNode][])
+                    : ([[13.5, <ChoiceButton state="disabled">{choice}</ChoiceButton>]] as [
+                        number,
+                        ReactNode,
+                      ][])),
+                ]}
               />
             ))}
-            {DECOYS.map((tile) => (
-              <Tile
-                key={tile.jp}
-                jp={tile.jp}
-                ruby={'ruby' in tile ? tile.ruby : undefined}
-                w={tile.w}
-                style={{ left: tile.at[0], top: tile.at[1] }}
-              />
-            ))}
-            {TILES.map((tile, index) => (
-              <Tile
-                key={tile.jp}
-                jp={tile.jp}
-                ruby={'ruby' in tile ? tile.ruby : undefined}
-                w={tile.w}
-                style={
-                  {
-                    left: 0,
-                    top: 0,
-                    '--fx': `${tile.from[0]}px`,
-                    '--fy': `${tile.from[1]}px`,
-                    '--tx': `${tile.to[0]}px`,
-                    '--ty': `${tile.to[1]}px`,
-                    ...play(
-                      ['fly', tile.at, 0.34],
-                      ['tileWin', 6.35 + index * 0.06, 0.45, 'ease-out', 'forwards'],
-                    ),
-                  } as CSSProperties
-                }
-              />
-            ))}
-            <span
-              className="check"
-              style={play(['ready', 5.85, 0.2], ['press', 6.15, 0.15, 'ease-out', 'none'])}
-            >
-              Check
-            </span>
-            <div className="sheet" style={play(['sheetUp', 6.3, 0.35])}>
-              <div className="sheetHead">
-                <span className="tick">✓</span>
-                <b>Nice!</b>
-                <span className="xp" style={play(['pop', 6.7, 0.3])}>
-                  +10 XP
-                </span>
-              </div>
-              <p lang="ja">これは一ですか。</p>
-              <span className="go">Continue</span>
-            </div>
           </div>
-          <svg className="phoneEdge" viewBox="0 0 340 680" aria-hidden>
-            <rect
-              x="2"
-              y="2"
-              width="336"
-              height="676"
-              rx="46"
-              pathLength={1}
-              style={{ '--from': 1, '--to': 0, ...play(['dash', 3.35, 1.0]) } as CSSProperties}
+          <div className="foot">
+            <Swap
+              end={14.45}
+              phases={[
+                [
+                  11.75,
+                  <Button block disabled>
+                    Check
+                  </Button>,
+                ],
+                [13.0, <Button block>Check</Button>],
+              ]}
             />
-          </svg>
-        </div>
+          </div>
+          <Tap x={180} y={372} at={13.0} />
+          <Tap x={180} y={653} at={13.4} />
+          <Sheet at={13.5} title="Nice!" line="これは ほんです。" go={14.25} />
+          <Tap x={180} y={653} at={14.2} />
+        </Screen>
+
+        <Screen from={14.45} to={end + 0.4}>
+          <h3 className="qTitle">Translate this sentence</h3>
+          <Speaker
+            text="Is this one?"
+            cat={<TalkCat mascot="atum" stage="anak" size={78} spans={[say(16.85, 1.24)]} />}
+          />
+          <span className="line" style={{ top: 292 }} />
+          <span className="line" style={{ top: 354 }} />
+          {TILES.map((tile) => (
+            <span
+              key={`g-${tile.jp}`}
+              className="ghost"
+              style={{ left: tile.from[0], top: tile.from[1], width: tile.w }}
+            />
+          ))}
+          {DECOYS.map((tile) => (
+            <Tile
+              key={tile.jp}
+              jp={tile.jp}
+              ruby={'ruby' in tile ? tile.ruby : undefined}
+              w={tile.w}
+              style={{ left: tile.at[0], top: tile.at[1] }}
+            />
+          ))}
+          {TILES.map((tile, index) => (
+            <Tile
+              key={tile.jp}
+              jp={tile.jp}
+              ruby={'ruby' in tile ? tile.ruby : undefined}
+              w={tile.w}
+              style={
+                {
+                  left: 0,
+                  top: 0,
+                  '--fx': `${tile.from[0]}px`,
+                  '--fy': `${tile.from[1]}px`,
+                  '--tx': `${tile.to[0]}px`,
+                  '--ty': `${tile.to[1]}px`,
+                  ...play(
+                    ['fly', tile.at + 0.05, 0.32],
+                    ['tileWin', 16.6 + index * 0.06, 0.45, 'ease-out', 'forwards'],
+                  ),
+                } as CSSProperties
+              }
+            />
+          ))}
+          {TILES.map((tile) => (
+            <Tap
+              key={`t-${tile.jp}`}
+              x={tile.from[0] + tile.w / 2}
+              y={tile.from[1] + 24}
+              at={tile.at}
+            />
+          ))}
+          <div className="foot">
+            <Swap
+              end={end + 0.4}
+              phases={[
+                [
+                  14.45,
+                  <Button block disabled>
+                    Check
+                  </Button>,
+                ],
+                [16.25, <Button block>Check</Button>],
+              ]}
+            />
+          </div>
+          <Tap x={180} y={653} at={16.5} />
+          <Sheet at={16.6} title="Awesome!" line="これは 一ですか。" go={30} />
+        </Screen>
+      </Phone>
+    </Shot>
+  )
+}
+
+/* ---------- 5. Kana: menulis あ mengikuti urutan goresan ---------- */
+// Goresan あ dari KanjiVG (CC BY-SA 3.0), viewBox 109.
+const STROKES_A = [
+  'M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.5-4.25c1.51-0.34,4.62-0.88,6.62-0.5',
+  'M49.76,17.62c0.88,1,1.82,3.26,1.38,5.25c-3.75,16.75-6.25,38.13-5.13,53.63c0.41,5.7,1.88,10.88,3.38,13.62',
+  'M65.63,44.12c0.75,1.12,1.16,4.39,0.5,6.12c-4.62,12.26-11.24,23.76-25.37,35.76c-6.86,5.83-15.88,3.75-16.25-8.38c-0.34-10.87,13.38-23.12,32.38-26.74c12.42-2.37,27,1.38,30.5,12.75c4.05,13.18-3.76,26.37-20.88,30.49',
+]
+const STROKE_TIMES: [number, number][] = [
+  [18.95, 0.4],
+  [19.45, 0.45],
+  [20.0, 0.75],
+]
+const BOARD = 290
+const scalePath = (d: string, k: number) =>
+  d.replace(/-?\d+(\.\d+)?/g, (n) => (Number(n) * k).toFixed(2))
+
+function Kana() {
+  const k = BOARD / 109
+  return (
+    <Shot start={18.4} end={21.6}>
+      <Phone>
+        <Progress
+          steps={[
+            [18.4, 58],
+            [20.85, 67],
+          ]}
+        />
+        <Screen from={18.5} to={22}>
+          <h3 className="qTitle">Write this character</h3>
+          <p className="hint">Start at the blue dot and follow the dashed line.</p>
+          <div className="board">
+            <svg viewBox="0 0 109 109" aria-hidden>
+              <path className="cross" d="M54.5 4V105M4 54.5H105" />
+              {STROKES_A.map((d) => (
+                <path key={`g-${d}`} className="guide" d={d} />
+              ))}
+              {STROKES_A.map((d, index) => (
+                <path
+                  key={d}
+                  className="ink"
+                  d={d}
+                  pathLength={1}
+                  style={
+                    {
+                      '--from': 1,
+                      '--to': 0,
+                      ...play(
+                        ['dash', STROKE_TIMES[index]![0], STROKE_TIMES[index]![1], 'linear'],
+                        ['inkOk', 20.8, 0.3],
+                      ),
+                    } as CSSProperties
+                  }
+                />
+              ))}
+            </svg>
+            {STROKES_A.map((d, index) => {
+              const [at, length] = STROKE_TIMES[index]!
+              return (
+                <span
+                  key={`f-${d}`}
+                  className="pen"
+                  style={
+                    {
+                      offsetPath: `path('${scalePath(d, k)}')`,
+                      ...play(
+                        ['penOn', at - 0.15, length + 0.3, 'linear', 'none'],
+                        ['penMove', at, length, 'linear'],
+                      ),
+                    } as CSSProperties
+                  }
+                />
+              )
+            })}
+          </div>
+          <Sheet at={20.85} title="Neat!" line="あ · a" go={30} />
+        </Screen>
+      </Phone>
+      <div className="stickers">
+        {[
+          ['あ', 'Hiragana', 'ai'],
+          ['ア', 'Katakana', 'fuji'],
+          ['漢', 'Kanji', 'beni'],
+        ].map(([glyph, label, tone], index) => (
+          <span
+            key={glyph}
+            className={`sticker ${tone}`}
+            style={play(['dropIn', 19.0 + index * 0.25, 0.5, SPRING])}
+          >
+            <b lang="ja">{glyph}</b>
+            {label}
+          </span>
+        ))}
       </div>
     </Shot>
   )
 }
 
-/* ---------- 3. streak ---------- */
+/* ---------- 6. Words: kartu bergambar ---------- */
+const WORD_CHOICES = ['いぬ', 'ねこ', 'すし']
+
+function Words() {
+  return (
+    <Shot start={21.6} end={24.8}>
+      <Phone>
+        <Progress
+          steps={[
+            [21.6, 40],
+            [23.05, 50],
+          ]}
+        />
+        <Screen from={21.7} to={25.2}>
+          <h3 className="qTitle">Which Japanese word is it?</h3>
+          <div className="flip">
+            <div className="flipInner" style={play(['flip', 23.05, 0.6, SPRING])}>
+              <div className="face front">
+                <span className="emoji">🐱</span>
+              </div>
+              <div className="face back">
+                <small>neko</small>
+                <b lang="ja">ねこ</b>
+                <span>cat</span>
+              </div>
+            </div>
+          </div>
+          <div className="choices words">
+            {WORD_CHOICES.map((choice, index) => (
+              <Swap
+                key={choice}
+                end={25.2}
+                className="swap"
+                phases={[
+                  [
+                    21.7,
+                    <ChoiceButton align="center" lang="ja" shortcut={index + 1}>
+                      {choice}
+                    </ChoiceButton>,
+                  ],
+                  ...(index === 1
+                    ? ([
+                        [
+                          22.5,
+                          <ChoiceButton align="center" lang="ja" shortcut={2} state="selected">
+                            {choice}
+                          </ChoiceButton>,
+                        ],
+                        [
+                          23.0,
+                          <ChoiceButton align="center" lang="ja" state="correct">
+                            {choice}
+                          </ChoiceButton>,
+                        ],
+                      ] as [number, ReactNode][])
+                    : ([
+                        [
+                          23.0,
+                          <ChoiceButton align="center" lang="ja" state="disabled">
+                            {choice}
+                          </ChoiceButton>,
+                        ],
+                      ] as [number, ReactNode][])),
+                ]}
+              />
+            ))}
+          </div>
+          <div className="foot">
+            <Swap
+              end={25.2}
+              phases={[
+                [
+                  21.7,
+                  <Button block disabled>
+                    Check
+                  </Button>,
+                ],
+                [22.5, <Button block>Check</Button>],
+              ]}
+            />
+          </div>
+          <Tap x={180} y={463} at={22.5} />
+          <Tap x={180} y={653} at={22.9} />
+          <Sheet at={23.1} title="Correct!" line="ねこ · neko · cat" go={30} />
+        </Screen>
+      </Phone>
+    </Shot>
+  )
+}
+
+/* ---------- 7. Chat: ngobrol dengan Miko ---------- */
+const REPLIES = ['いいえ、ちがいます。', 'ええ、いいですね！', 'はい、そうです。']
+const MIKO_LINE = say(26.4, 2.25)
+const ATUM_LINE = say(29.5, 1.09)
+
+function ChatSim() {
+  const end = SECTIONS_END
+  return (
+    <Shot start={24.8} end={end}>
+      <Phone>
+        <div className="chatStage">
+          <img className="chatBg" src={sceneUrl('jalan')} alt="" />
+          <div className="chatTop">
+            <span className={chat.round}>
+              <Icon name="close" size={22} strokeWidth={2.6} />
+            </span>
+            <Swap
+              end={end}
+              className="swap dotsSlot"
+              phases={[0, 1].map((done): [number, ReactNode] => [
+                done ? 30.3 : 24.8,
+                <ol className={chat.dots}>
+                  {[0, 1, 2, 3, 4].map((position) => (
+                    <li
+                      key={position}
+                      data-state={position < done ? 'done' : position === done ? 'now' : 'next'}
+                    />
+                  ))}
+                </ol>,
+              ])}
+            />
+            <span className={chat.round}>
+              <Icon name="music" size={20} strokeWidth={2.2} />
+            </span>
+          </div>
+          <div className="thread">
+            <div className={chat.bubbleThem} style={play(['pop', 26.2, 0.4, SPRING])}>
+              <span className="say">
+                <Icon name="volume" size={20} />
+              </span>
+              <span className={chat.line} lang="ja">
+                いっしょに えいがを 見ませんか？
+              </span>
+            </div>
+            <div
+              className={`${chat.bubbleMe} ${chat.bubbleRight}`}
+              style={play(['pop', 29.4, 0.4, SPRING])}
+            >
+              <span className={chat.line} lang="ja">
+                ええ、いいですね！
+              </span>
+            </div>
+          </div>
+          <div className="chatCat them">
+            <TalkCat mascot="miko" stage="remaja" size={150} mood="happy" spans={[MIKO_LINE]} />
+            <span className={chat.nameplate}>Miko</span>
+          </div>
+          <div className="chatCat me" style={play(['walkIn', 25.1, 0.9])}>
+            <TalkCat mascot="atum" stage="remaja" size={150} spans={[ATUM_LINE]} />
+          </div>
+        </div>
+        <div className="chatPanel">
+          <p className={chat.situation} style={play(['labelIn', 25.3, 0.4])}>
+            <span className={chat.situationLabel}>
+              <Icon name="info" size={16} strokeWidth={2.6} />
+              Situation
+            </span>
+            Miko asks you to see a movie together. Say yes!
+          </p>
+          <div className="replies">
+            {REPLIES.map((reply, index) => (
+              <Swap
+                key={reply}
+                end={end}
+                className="swap"
+                phases={[
+                  [
+                    24.8,
+                    <ChoiceButton
+                      align="center"
+                      lang="ja"
+                      shortcut={index + 1}
+                      className={chat.choice}
+                    >
+                      {reply}
+                    </ChoiceButton>,
+                  ],
+                  ...(index === 1
+                    ? ([
+                        [
+                          28.9,
+                          <ChoiceButton
+                            align="center"
+                            lang="ja"
+                            shortcut={2}
+                            state="selected"
+                            className={chat.choice}
+                          >
+                            {reply}
+                          </ChoiceButton>,
+                        ],
+                        [
+                          29.35,
+                          <ChoiceButton
+                            align="center"
+                            lang="ja"
+                            state="correct"
+                            className={chat.choice}
+                          >
+                            {reply}
+                          </ChoiceButton>,
+                        ],
+                      ] as [number, ReactNode][])
+                    : ([
+                        [
+                          29.35,
+                          <ChoiceButton
+                            align="center"
+                            lang="ja"
+                            state="disabled"
+                            className={chat.choice}
+                          >
+                            {reply}
+                          </ChoiceButton>,
+                        ],
+                      ] as [number, ReactNode][])),
+                ]}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="foot">
+          <Swap
+            end={end}
+            phases={[
+              [
+                24.8,
+                <Button block disabled>
+                  Check
+                </Button>,
+              ],
+              [28.9, <Button block>Check</Button>],
+            ]}
+          />
+        </div>
+        <Tap x={180} y={516} at={28.9} />
+        <Tap x={180} y={653} at={29.3} />
+        <Sheet at={29.55} title="Spot on!" line="ええ、いいですね！" go={40} />
+      </Phone>
+    </Shot>
+  )
+}
+
+/* ---------- 8. kucing tumbuh dan berkostum ---------- */
+const STAGES: { stage: CatStage; at: number }[] = [
+  { stage: 'bayi', at: 31.85 },
+  { stage: 'anak', at: 32.25 },
+  { stage: 'remaja', at: 32.65 },
+  { stage: 'muda', at: 33.05 },
+  { stage: 'dewasa', at: 33.45 },
+]
+const OUTFITS: { costume: CostumeId; at: number; name: string }[] = [
+  { costume: 'onigiri', at: 33.95, name: 'Onigiri' },
+  { costume: 'katak', at: 34.3, name: 'Frog' },
+  { costume: 'maneki', at: 34.65, name: 'Maneki-neko' },
+]
+const GROW_END = 35.0
+
+function Grow() {
+  const looks = [
+    ...STAGES.map((item) => ({
+      at: item.at,
+      stage: item.stage,
+      costume: null as CostumeId | null,
+    })),
+    ...OUTFITS.map((item) => ({ at: item.at, stage: 'dewasa' as CatStage, costume: item.costume })),
+  ]
+  return (
+    <Shot start={31.6} end={GROW_END}>
+      <h2 className="title" style={play(['labelIn', 31.65, 0.6])}>
+        Your cat <em>grows</em> as you learn
+      </h2>
+      <svg className="growRing" viewBox="0 0 400 400" aria-hidden>
+        <circle className="ringTrack" cx="200" cy="200" r="184" />
+        <circle
+          className="ringFill"
+          cx="200"
+          cy="200"
+          r="184"
+          pathLength={1}
+          style={
+            {
+              '--from': 1,
+              '--to': 0.02,
+              ...play(['dash', 31.8, 1.8, 'cubic-bezier(0.4, 0, 0.2, 1)']),
+            } as CSSProperties
+          }
+        />
+      </svg>
+      {looks.map((look, index) => {
+        const next = looks[index + 1]
+        return (
+          <During
+            key={look.at}
+            from={look.at}
+            to={next?.at ?? GROW_END}
+            className="growCat"
+            steps={[['morph', look.at, 0.35, SPRING]]}
+          >
+            <Cat
+              mascot="atum"
+              stage={look.stage}
+              costume={look.costume}
+              mood={look.costume ? 'cheer' : 'happy'}
+              size={290}
+              label=""
+            />
+          </During>
+        )
+      })}
+      <div className="level" style={play(['labelIn', 31.85, 0.4])}>
+        Lv{' '}
+        <span
+          className="count lv"
+          style={play(['countLv', 31.85, 1.7, 'cubic-bezier(0.4, 0, 0.2, 1)'])}
+        />
+      </div>
+      <Swap
+        end={GROW_END}
+        className="swap costumeTag"
+        phases={OUTFITS.map((item): [number, ReactNode] => [
+          item.at,
+          <span style={play(['pop', item.at, 0.3, SPRING])}>
+            <Icon name="hanger" size={18} /> {item.name}
+          </span>,
+        ])}
+      />
+    </Shot>
+  )
+}
+
+/* ---------- 9. setiap hari ---------- */
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
-function Streak() {
+function Daily() {
   return (
-    <Shot start={8.2} end={11.2}>
-      <Label at={8.4} text="One paw at a time" />
-      <div className="streakPaw" style={play(['reveal', 8.3, 0.9])}>
-        <Paw size={190} />
+    <Shot start={GROW_END} end={37.6}>
+      <div className="streakPaw" style={play(['stamp', 35.1, 0.6, SPRING])}>
+        <Paw size={140} />
       </div>
       <div className="streakNum">
         <span
           className="count"
           style={play(
-            ['count', 8.5, 1.55, 'cubic-bezier(0.3, 0, 0.2, 1)'],
-            ['thump', 10.05, 0.35, 'ease-out', 'none'],
+            ['count', 35.2, 1.3, 'cubic-bezier(0.3, 0, 0.2, 1)'],
+            ['thump', 36.5, 0.35, 'ease-out', 'none'],
           )}
         />
         <small>day streak</small>
@@ -324,230 +1117,110 @@ function Streak() {
       <div className="days">
         {DAYS.map((day, index) => (
           <span key={index} className="day">
-            <i style={play(['dayOn', 9.55 + index * 0.08, 0.3])} />
+            <i style={play(['dayOn', 35.9 + index * 0.08, 0.3, SPRING])}>
+              <Icon name="check" size={18} strokeWidth={3.2} />
+            </i>
             {day}
           </span>
         ))}
       </div>
-      <Ribbon
-        d="M -20 820 C 120 760, 200 820, 300 780 S 470 700, 560 740"
-        at={8.3}
-        length={1.2}
-        tone="gold"
-      />
-    </Shot>
-  )
-}
-
-/* ---------- 4. ngobrol dengan Miko ---------- */
-const BARS = 46
-
-function Chat() {
-  const windows: [number, number][] = [say(14.3, 2.25), say(16.75, 1.09)]
-  return (
-    <Shot start={11.2} end={18.0}>
-      <Label at={11.4} text="Real conversations" />
-      <div className="call" style={play(['cardIn', 11.25, 0.9])}>
-        <div className="callHead">
-          <span className="live" />
-          Chat with Miko
-          <span className="time">0:12</span>
-        </div>
-        <div className="callStage">
-          <img className="callBg" src={sceneUrl('jalan')} alt="" />
-          <div className="callMiko">
-            <TalkCat mascot="miko" stage="remaja" size={220} spans={[windows[0]!]} />
-          </div>
-          <div className="callAtum" style={play(['walkIn', 11.6, 1.0])}>
-            <TalkCat mascot="atum" stage="remaja" size={220} spans={[windows[1]!]} />
-          </div>
-          <div className="bubble left" style={play(['pop', 14.2, 0.4])}>
-            <p lang="ja">いっしょに えいがを 見ませんか？</p>
-            <span>Want to watch a movie together?</span>
-          </div>
-          <div className="bubble right" style={play(['pop', 16.65, 0.4])}>
-            <p lang="ja">ええ、いいですね！</p>
-            <span>Sure, sounds great!</span>
-          </div>
-        </div>
-      </div>
-      <div className="wave">
-        {Array.from({ length: BARS }, (_, index) => {
-          const speed = 0.16 + ((index * 37) % 11) / 60
-          return (
-            <i
-              key={index}
-              style={play(
-                ...windows.map(([s, e]): Step => [
-                  'bar',
-                  s + (index % 5) * 0.02,
-                  speed,
-                  'ease-in-out',
-                  'none',
-                  Math.max(1, Math.floor((e - s) / speed)),
-                ]),
-              )}
-            />
-          )
-        })}
-      </div>
-      <Ribbon d="M 20 840 L 520 840" at={11.6} length={0.9} mode="draw" />
-    </Shot>
-  )
-}
-
-/* ---------- 5. kucing tumbuh ---------- */
-const STAGES: { stage: CatStage; at: number }[] = [
-  { stage: 'bayi', at: 18.15 },
-  { stage: 'anak', at: 18.65 },
-  { stage: 'remaja', at: 19.15 },
-  { stage: 'muda', at: 19.65 },
-  { stage: 'dewasa', at: 20.15 },
-]
-
-function Grow() {
-  return (
-    <Shot start={18.0} end={21.0}>
-      <Label at={18.2} text="Your cat grows with you" />
-      <svg className="ring" viewBox="0 0 400 400" aria-hidden>
-        <circle className="ringTrack" cx="200" cy="200" r="180" />
-        <circle
-          className="ringFill"
-          cx="200"
-          cy="200"
-          r="180"
-          pathLength={1}
-          style={
-            {
-              '--from': 1,
-              '--to': 0.02,
-              ...play(['dash', 18.2, 2.1, 'cubic-bezier(0.4, 0, 0.2, 1)']),
-            } as CSSProperties
-          }
-        />
-      </svg>
-      {STAGES.map((item, index) => {
-        const next = STAGES[index + 1]
-        return (
-          <div
-            key={item.stage}
-            className="growCat"
-            style={play(
-              ['morph', item.at, 0.4],
-              ...(next ? [['vanish', next.at, 0.01, 'linear', 'forwards'] as Step] : []),
-            )}
-          >
-            <Cat
-              mascot="atum"
-              stage={item.stage}
-              mood={next ? 'happy' : 'cheer'}
-              size={300}
-              label=""
-            />
-          </div>
-        )
-      })}
-      <div className="level">
-        Lv{' '}
-        <span
-          className="count lv"
-          style={play(['countLv', 18.15, 2.1, 'cubic-bezier(0.4, 0, 0.2, 1)'])}
-        />
-      </div>
-    </Shot>
-  )
-}
-
-/* ---------- 6. semua jalur ---------- */
-const NODES = [
-  { glyph: 'あ', label: 'Hiragana', x: 80, y: 360, at: 21.4, tone: 'ai' },
-  { glyph: 'ア', label: 'Katakana', x: 175, y: 260, at: 21.95, tone: 'fuji' },
-  { glyph: '漢', label: 'Kanji', x: 270, y: 220, at: 22.45, tone: 'beni' },
-  { glyph: '語', label: 'Words', x: 365, y: 260, at: 22.75, tone: 'koke' },
-  { glyph: '話', label: 'Chat', x: 460, y: 360, at: 23.0, tone: 'yama' },
-]
-
-function Paths() {
-  return (
-    <Shot start={21.0} end={24.6}>
-      <Ribbon d="M 270 980 L 270 700" at={21.0} length={0.4} head={0.6} />
-      {NODES.map((node) => (
-        <Ribbon
-          key={node.label}
-          d={`M 270 700 C 270 560, ${node.x} 560, ${node.x} ${node.y + 46}`}
-          at={node.at - 0.35}
-          length={0.4}
-          mode="draw"
-        />
-      ))}
-      {NODES.map((node) => (
-        <div
-          key={node.glyph}
-          className={`node ${node.tone}`}
-          style={{ left: node.x - 46, top: node.y - 46, ...play(['nodeOn', node.at, 0.5]) }}
-        >
-          <b lang="ja">{node.glyph}</b>
-          <span>{node.label}</span>
-        </div>
-      ))}
-      <p className="pathText" style={play(['labelIn', 23.1, 0.8])}>
-        All on one path
-      </p>
-      <div className="pathCat" style={play(['reveal', 22.2, 0.8])}>
-        <Cat mascot="atum" stage="remaja" mood="cheer" size={210} label="" />
-      </div>
-    </Shot>
-  )
-}
-
-/* ---------- 7. tagline ---------- */
-function Daily() {
-  return (
-    <Shot start={24.6} end={27.0}>
-      <h2
-        className="big"
-        style={play(['bigIn', 24.8, 0.8], ['bigOut', 25.5, 0.35, 'ease-in', 'forwards'])}
-      >
-        Every day.
+      <h2 className="title daily" style={play(['labelIn', 35.3, 0.6])}>
+        Every day, <em>a little at a time</em>
       </h2>
-      <h2 className="big" style={play(['bigIn', 25.7, 0.8])}>
-        A little at a time.
-      </h2>
-      <Ribbon d="M 70 540 L 470 540" at={25.8} length={0.7} mode="draw" />
-      <p className="jpLine" lang="ja" style={play(['labelIn', 26.2, 0.7])}>
+      <p className="jpLine" lang="ja" style={play(['labelIn', 35.9, 0.6])}>
         まいにち、すこしずつ
       </p>
     </Shot>
   )
 }
 
-/* ---------- 8. logo ---------- */
+/* ---------- 10. empat jalur bergabung menjadi paw atum ---------- */
+const PAW_BOX = { x: 140, y: 190, size: 260 }
+const PAW_K = PAW_BOX.size / 64
+const MERGE = 38.9
+const PIECES = [
+  {
+    label: 'Learn',
+    at: 37.75,
+    x: 92,
+    y: 330,
+    art: (
+      <span className="miniTiles" lang="ja">
+        <i>これ</i>
+        <i>は</i>
+      </span>
+    ),
+  },
+  { label: 'Kana', at: 38.0, x: 205, y: 225, art: <b lang="ja">あ</b> },
+  { label: 'Words', at: 38.25, x: 335, y: 225, art: <span className="miniEmoji">🐱</span> },
+  { label: 'Chat', at: 38.5, x: 448, y: 330, art: <Icon name="chat" size={44} /> },
+]
+
 function Finale() {
   return (
-    <Shot start={27.0} end={32.5} className="finale">
-      <div className="burst big" style={play(['burst', 27.0, 1.1, 'ease-out'])}>
-        {Array.from({ length: 18 }, (_, index) => (
-          <i key={index} style={{ rotate: `${index * 20}deg` }} />
+    <Shot start={37.6} end={43.0}>
+      {PIECES.map((piece, index) => {
+        const toe = PAW_TOES[index]!
+        const tx = PAW_BOX.x + toe.cx * PAW_K - piece.x
+        const ty = PAW_BOX.y + toe.cy * PAW_K - piece.y
+        return (
+          <div
+            key={piece.label}
+            className="piece"
+            style={
+              {
+                left: piece.x - 60,
+                top: piece.y - 70,
+                '--tx': `${tx}px`,
+                '--ty': `${ty}px`,
+                ...play(
+                  ['dropIn', piece.at, 0.45, SPRING],
+                  ['merge', MERGE + index * 0.04, 0.42, 'cubic-bezier(0.6, 0, 0.4, 1)', 'forwards'],
+                ),
+              } as CSSProperties
+            }
+          >
+            <div className="pieceArt">{piece.art}</div>
+            <span>{piece.label}</span>
+          </div>
+        )
+      })}
+      <svg
+        className="bigPaw"
+        viewBox="0 0 64 64"
+        style={{ left: PAW_BOX.x, top: PAW_BOX.y, width: PAW_BOX.size, height: PAW_BOX.size }}
+        aria-hidden
+      >
+        {PAW_TOES.map((toe, index) => (
+          <g key={index} transform={`rotate(${toe.rotate} ${toe.cx} ${toe.cy})`}>
+            <ellipse
+              cx={toe.cx}
+              cy={toe.cy}
+              rx={toe.rx}
+              ry={toe.ry}
+              style={play(['toeIn', MERGE + 0.32 + index * 0.04, 0.4, SPRING])}
+            />
+          </g>
+        ))}
+        <path d={PAW_PAD} style={play(['padIn', MERGE + 0.45, 0.45, SPRING])} />
+      </svg>
+      <span className="ring finaleRing" style={play(['ringOut', MERGE + 0.5, 0.8, 'ease-out'])} />
+      <div className="wordmark finaleWord" style={play(['wordIn', 39.55, 0.6])}>
+        atum
+      </div>
+      <div className="finaleCrew">
+        {CREW.map((cat, index) => (
+          <span key={cat.mascot} style={play(['hopIn', 39.95 + index * 0.1, 0.6, SPRING])}>
+            <Cat mascot={cat.mascot} stage="remaja" mood="happy" size={124} label="" />
+          </span>
         ))}
       </div>
-      <div
-        className="collapse"
-        style={play(['collapse', 31.2, 0.6, 'cubic-bezier(0.6, 0, 0.8, 0.2)', 'forwards'])}
-      >
-        <div className="finaleCat" style={play(['reveal', 27.05, 1.0])}>
-          <TalkCat mascot="atum" stage="remaja" size={260} spans={[say(27.4, 1.45)]} />
-        </div>
-        <div className="finaleLogo" style={play(['labelIn', 27.5, 0.9])}>
-          <Logo size="lg" tone="white" />
-        </div>
-        <p className="free" style={play(['labelIn', 29.1, 0.8])}>
-          Free. No subscription.
-        </p>
-        <span className="url" style={play(['labelIn', 29.6, 0.8])}>
-          atumu.vercel.app
-        </span>
-      </div>
-      <span className="dot" style={play(['dotOn', 31.6, 0.9, 'ease-out', 'forwards'])} />
+      <p className="free" style={play(['labelIn', 40.55, 0.6])}>
+        Free. No subscription.
+      </p>
+      <span className="url" style={play(['labelIn', 40.9, 0.6])}>
+        atumu.vercel.app
+      </span>
     </Shot>
   )
 }
@@ -555,16 +1228,18 @@ function Finale() {
 export function Promo() {
   return (
     <main className="stage">
-      <div className="sky" style={play(['drift', 0, 32.5, 'linear', 'both'])} />
+      <div className="sky" style={play(['drift', 0, 43, 'linear', 'both'])} />
       <Intro />
-      <Lesson />
-      <Streak />
-      <Chat />
+      <Crew />
+      <Journey />
+      <Learn />
+      <Kana />
+      <Words />
+      <ChatSim />
       <Grow />
-      <Paths />
       <Daily />
       <Finale />
-      <div className="vignette" />
+      <SectionBar />
     </main>
   )
 }

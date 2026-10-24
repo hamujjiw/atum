@@ -155,15 +155,21 @@ def reverb(x, seconds=2.0, mix=0.2, seed=3):
     return x + out * mix
 
 
+# Bagian lagu dalam detik video. Groove tetap sama; yang berubah hanya drumnya, supaya tidak terasa melompat-lompat.
+CHAT = (25, 31)
+LIFT = 37
+DROP = 39
+END = 41
+
+
 def part(at):
-    """Bagian lagu. Groove tetap sama; yang berubah hanya drumnya, supaya tidak terasa melompat-lompat."""
     if at < 3:
         return 'intro'
-    if 11 <= at < 17:
+    if CHAT[0] <= at < CHAT[1]:
         return 'chat'
-    if 25 <= at < 27:
+    if LIFT <= at < DROP:
         return 'lift'
-    if at >= 31:
+    if at >= END:
         return 'end'
     return 'groove'
 
@@ -181,7 +187,7 @@ def music(length):
         bells.add(1.15 + i * 0.18, glock(note(name)), 0.22)
 
     bar = 0
-    while GRID + bar * BAR < 31:
+    while GRID + bar * BAR < END:
         start = GRID + bar * BAR
         name = part(start)
         root, voicing = CHORDS[bar % 4]
@@ -211,11 +217,11 @@ def music(length):
                 drums.add(at, hat(bar * 8 + beat), 0.05, pan=0.25)
             elif name == 'lift':
                 # Hi-hat makin rapat dan makin keras menjelang logo.
-                steps = 2 if at < 26 else 4
+                steps = 2 if at < LIFT + 1 else 4
                 for k in range(steps):
                     t = at + k * BEAT / steps
-                    drums.add(t, hat(bar * 16 + beat * 4 + k), 0.04 + 0.05 * (t - 25))
-        if start >= 27 and name == 'groove':
+                    drums.add(t, hat(bar * 16 + beat * 4 + k), 0.04 + 0.05 * (t - LIFT))
+        if start >= DROP and name == 'groove':
             for pitch, beat in MELODY:
                 at = start + (beat - 4 * (bar % 2)) * BEAT
                 if start <= at < start + BAR:
@@ -223,11 +229,11 @@ def music(length):
         bar += 1
 
     # Penutup: akor F panjang dan glockenspiel turun.
-    low.add(31.0, bass(note('F2'), 1.4), 0.5)
+    low.add(END, bass(note('F2'), 1.4), 0.5)
     for name in CHORDS[0][1] + ['A4']:
-        keys.add(31.0, epiano(note(name), 2.5, 1.2), 0.38)
+        keys.add(END, epiano(note(name), 2.5, 1.2), 0.38)
     for i, name in enumerate(['A5', 'F5', 'C5']):
-        bells.add(31.2 + i * 0.2, glock(note(name), 1.6, 0.6), 0.18)
+        bells.add(END + 0.2 + i * 0.2, glock(note(name), 1.6, 0.6), 0.18)
 
     keys.buf = reverb(keys.buf, 1.8, 0.22)
     bells.buf = reverb(bells.buf, 2.2, 0.35, seed=7)
@@ -243,6 +249,8 @@ def sfx(kind, seed, n=0):
         return np.sin(phase_of(1400, 0.04)) * env(int(0.04 * SR), 0.0005, 0.01) * 0.3
     if kind == 'correct':
         return layer(glock(note('A5')), delayed(glock(note('C6'), 1.2, 0.5), 0.09)) * 0.35
+    if kind == 'pop':
+        return glock(note('C6'), 0.5, 0.12) * 0.18
     if kind in ('sparkle', 'shimmer'):
         return glock(note('F6'), 0.8, 0.3) * 0.12
     if kind in ('swoosh', 'comet'):

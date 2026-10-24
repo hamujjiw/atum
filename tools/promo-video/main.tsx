@@ -22,7 +22,10 @@ declare global {
 }
 window.seek = (t) => {
   for (const animation of document.getAnimations()) {
+    // Elemen di dalam [data-clock] memakai jam yang digeser, supaya gerak diam kucing jatuh di detik yang diinginkan.
+    const target = (animation.effect as KeyframeEffect | null)?.target
+    const clock = target?.closest<HTMLElement>('[data-clock]')
     animation.pause()
-    animation.currentTime = t * 1000
+    animation.currentTime = (t - Number(clock?.dataset.clock ?? 0)) * 1000
   }
 }
