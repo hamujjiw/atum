@@ -23,6 +23,11 @@ atum diseriusi, bukan lagi proyek portofolio:
 | Pemasukan pertama | **Feed Atum** (dukungan berbayar dengan balasan kosmetik) dan kostum eksklusif. Pelajaran tidak dikunci. |
 | Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Langganan hanya kalau nanti ada nilai yang terus berjalan. |
 | Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
+| Hosting | **Cloudflare Pages** untuk situs dan **R2** untuk paket suara. Supabase tetap untuk akun dan progres (D1 baru dipertimbangkan kalau Supabase sesak). |
+| Domain | **atum.pet** dibeli di Cloudflare Registrar (US$20,20 per tahun, perpanjangan otomatis). Pengguna dipindah sekali, langsung dari `atumu.vercel.app` ke atum.pet, tanpa singgah di `.pages.dev`. |
+| Biaya rutin web | Hanya domain, selama inti belajar gratis. |
+| Email | Tiga alamat: `noreply@` (sistem), `dukungan@` (pengguna), `halo@` (umum). Satu kotak masuk dulu. |
+| Akun konten otomatis | Dijalankan setelah atum matang (sekitar rilis mobile), bukan sekarang. |
 
 ## Keputusan yang masih terbuka
 
@@ -31,8 +36,7 @@ atum diseriusi, bukan lagi proyek portofolio:
 3. **Ukuran unit:** tetap pola sekarang (25 bab jadi 16 paw) atau **1 bab = 1 paw** supaya cocok dengan bab di kelas? Kalau 1 bab = 1 paw, apakah Kota 1 ikut disusun ulang (progres direset) atau mulai dari Kota 2 saja?
 4. **Kucing setelah Lv 33** (bentuk dewasa mentok): bentuk keenam, aksesori, atau "prestise"?
 5. **Tes penempatan:** boleh langsung menempatkan pengguna di Kota 2?
-6. **Hosting:** pindah ke Cloudflare Pages (disarankan) atau tetap Vercel?
-7. **Harga** Feed Atum dan tiket kota (angka di bawah masih contoh).
+6. **Harga** Feed Atum dan tiket kota (angka di bawah masih contoh).
 
 ## Perkiraan isi sampai tamat
 
@@ -52,20 +56,53 @@ Di materi promosi, tonjolkan jumlah pelajaran atau sesi (mis. "670+ sesi"), buka
 
 ---
 
-## Fase 0: Infrastruktur
+## Fase 0: Infrastruktur, identitas, dan keamanan
 
-- [ ] Pindah hosting ke **Cloudflare Pages** (gratis, boleh komersial, bandwidth statis tidak dibatasi), atau tetap di Vercel lalu Pro begitu ada pemasukan.
-- [ ] Beli dan pasang **atum.pet** (tersedia di Vercel: US$19,99 tahun pertama, US$16,12 per tahun; cek juga harga Cloudflare).
+**Hosting dan domain**
+
+- [ ] Beli **atum.pet** di Cloudflare Registrar dengan data pemilik asli (WHOIS privacy otomatis), perpanjangan otomatis menyala.
+- [ ] Sambungkan repo ke **Cloudflare Pages**, isi variabel `VITE_SUPABASE_*` dan `VITE_GOOGLE_CLIENT_ID`, tes dulu di alamat `.pages.dev` (login Google, sinkron, suara). Selama tes, alamat `.pages.dev` ditambahkan sementara ke Supabase dan Google OAuth.
+- [ ] Pasang atum.pet di Pages.
 - [ ] Supabase: Site URL `https://atum.pet`, tambah `https://atum.pet/**` di Redirect URLs (alamat lama tetap selama peralihan).
-- [ ] Google Cloud OAuth: origin `https://atum.pet`, redirect `https://atum.pet/masuk/lanjut`, authorized domain dan tautan privasi di consent screen.
-- [ ] Ganti Vercel Web Analytics dengan Cloudflare Web Analytics (kalau pindah), perbarui halaman Privasi.
+- [ ] Ganti Vercel Web Analytics dengan Cloudflare Web Analytics, perbarui halaman Privasi.
 - [ ] Cache permanen untuk berkas `/assets/` (nama berkas sudah memuat sidik isi).
+- [ ] Pindahkan paket suara ke **R2** di `suara.atum.pet` (bandwidth keluar gratis). Sebelum itu, paket tetap ikut di Pages (tiap berkas di bawah 25 MB).
 - [ ] Kompres ulang paket suara dengan bitrate lebih rendah (`npm run voice`), cek dengan telinga.
 - [ ] Backup terjadwal tabel Supabase (mis. GitHub Actions), karena paket gratis tanpa backup otomatis.
-- [ ] Alihkan `atumu.vercel.app` ke atum.pet setelah semuanya jalan.
+- [ ] Alihkan `atumu.vercel.app` ke atum.pet setelah semuanya jalan, lalu hapus alamat lama dari Supabase dan Google OAuth setelah masa peralihan.
 - [ ] Perbarui `CLAUDE.md` (deploy, analytics, Supabase) dan alamat di video promo.
 
-Catatan: progres tamu tersimpan per alamat, jadi tamu mulai dari nol di atum.pet. Pengguna berakun aman (cukup login ulang).
+Catatan: tamu hanya bisa sampai tes penempatan dan satu pelajaran gratis, jadi yang hilang saat pindah alamat sedikit. Pengguna berakun cukup login ulang; pengaturan per perangkat (bahasa, tema, suara, furigana) kembali ke bawaan.
+
+**Login Google atas nama atum** (sekarang halaman Google masih menampilkan `izppmdbtoqopmocrkvfv.supabase.co`)
+
+- [ ] Google Cloud OAuth client: JavaScript origin `https://atum.pet`, redirect `https://atum.pet/masuk/lanjut`.
+- [ ] Consent screen: nama **atum**, logo paw, tautan beranda dan Privasi, authorized domain `atum.pet`, email dukungan `dukungan@atum.pet`. Ajukan verifikasi brand supaya logo tampil.
+- [ ] Supabase › Authentication › Providers › Google: Client ID terdaftar (dan di Authorized Client IDs kalau ada), supaya token langsung dari Google diterima.
+- [ ] Isi `VITE_GOOGLE_CLIENT_ID` di Cloudflare Pages. Jalur langsungnya sudah ada di `src/services/supabase/google.ts`.
+
+**Email**
+
+- [ ] **Cloudflare Email Routing**: `halo@`, `dukungan@` diteruskan ke Gmail (gratis).
+- [ ] Mengirim sebagai @atum.pet: Zoho Mail gratis, atau Gmail "Kirim sebagai" lewat SMTP gratis (Brevo atau Resend). Google Workspace (sekitar US$7 per bulan) belum perlu.
+- [ ] **SMTP sendiri di Supabase** (mis. Resend) dengan pengirim `noreply@atum.pet`. Pengirim bawaan Supabase dibatasi beberapa email per jam dan tidak atas nama atum. Sekalian tulis ulang isi email dengan gaya atum.
+
+Kegunaan email:
+
+- Otomatis (`noreply@`): konfirmasi akun (sudah ada), **lupa kata sandi (belum ada, penting sebelum ramai)**, ganti alamat email, konfirmasi hapus akun, bukti pembayaran di web, pengingat belajar (bisa dimatikan), pengumuman penting (promosi wajib bisa berhenti langganan).
+- Bisnis (`dukungan@`, `halo@`): bantuan pengguna (wajib dicantumkan di App Store, Play Store, Google OAuth, dan Privasi); akun layanan (Apple, Google Play, Cloudflare, Supabase, RevenueCat, payment gateway, media sosial); kerja sama (LPK, kursus, kampus, kreator, media); legal dan administrasi (PSE, merek, pajak); masukan pengguna dan laporan kesalahan konten.
+
+**Media sosial**
+
+- [ ] Amankan satu nama yang sama di Instagram, TikTok, YouTube, X atau Threads, dan halaman Facebook (perlu untuk iklan Meta), mis. `@atum.pet`, `@atumapp`, atau `@atum.nihongo`. Akun boleh kosong dulu.
+- [ ] Daftar memakai `halo@atum.pet`, bukan email pribadi. 2FA menyala di semua akun.
+- [ ] Profil seragam: logo paw di atas biru, bio singkat gaya atum, tautan ke atum.pet.
+
+**Keamanan**
+
+- [x] RLS per pengguna di `profiles`, `progress`, `srs`; tabel `admins` tanpa izin tulis; tidak ada kunci rahasia di repo (dicek 25 Oktober 2026).
+- [ ] Aktifkan perlindungan kata sandi bocor (HaveIBeenPwned) di Supabase › Authentication, kalau tersedia di paketnya; kalau tidak, pastikan panjang minimal kata sandi wajar.
+- [ ] Peringatan `delete_account` dari pemeriksa Supabase memang disengaja (hanya menghapus akun pemanggil).
 
 ## Fase 1: Kanji keluar dari beta
 
@@ -118,7 +155,7 @@ Catatan: progres tamu tersimpan per alamat, jadi tamu mulai dari nol di atum.pet
   - 🍱 Bento (Rp75 ribu): + bingkai emas kartu kucing, nama di halaman Terima kasih (opsional).
   - Kucing tidak pernah sedih atau kelaparan kalau tidak diberi makan.
 - [ ] Sistem pembelian: RevenueCat (Apple dan Google), payment gateway web (Midtrans atau Xendit, QRIS dan e-wallet).
-- [ ] Hosting komersial: Cloudflare Pages tetap gratis; kalau masih Vercel, wajib Pro.
+- [ ] Status pembelian dicatat di server (mis. webhook RevenueCat ke tabel tanpa izin tulis untuk pengguna). Data di `progress` bisa diubah pemiliknya sendiri, jadi tidak boleh dipakai untuk hak beli atau papan peringkat.
 - [ ] Legal: perbarui Privasi, tambah Syarat Layanan, cek kewajiban PSE (Komdigi), konsultasi soal pemakaian nama Minna no Nihongo.
 - [ ] Ubah teks "Gratis sepenuhnya, tanpa langganan" (aplikasi dan video promo) dan beri tahu pengguna lama.
 
@@ -147,21 +184,30 @@ Catatan: progres tamu tersimpan per alamat, jadi tamu mulai dari nol di atum.pet
 - Ajak teman: dua-duanya dapat kostum eksklusif.
 - Toko aplikasi (ASO) dan halaman atum.pet yang bisa ditemukan di Google.
 
+**Akun konten otomatis** (setelah atum matang, sekitar rilis mobile):
+
+- Format "1 menit bareng Atum": berita, sejarah, budaya, dan musim di Jepang, dengan 1–3 kata atau kalimat Jepang beserta suara dan furigana, ditutup kuis kecil dan ajakan ke atum.pet.
+- Rubrik per kucing: Atum kata hari ini, Miko budaya santai, Ace berita dan fakta cepat, Mochi makanan dan musim.
+- Produksi otomatis dengan alat video promo dan suara Kokoro; naskah disiapkan otomatis tapi **selalu ditinjau manusia** sebelum diunggah (akurasi, label konten AI, hak cipta).
+- Unggah terjadwal lewat Instagram Graph API dan TikTok Content Posting API, atau manual dulu. Satu video sehari di awal.
+- Sambil menunggu: kumpulkan ide topik di satu catatan.
+
 **Pesan utama:** teman belajar yang mengikuti urutan buku di kelasmu, ditemani kucing yang tumbuh bersamamu.
 
 ## Biaya rutin
 
 | Pos | Sekarang | Setelah rilis mobile |
 | --- | --- | --- |
-| Domain atum.pet | sekitar US$16–20 per tahun | sama |
-| Hosting | Cloudflare Pages gratis (atau Vercel Pro sekitar US$20 per bulan kalau komersial) | sama |
+| Domain atum.pet (Cloudflare) | US$20,20 per tahun | sama |
+| Cloudflare Pages, R2, Web Analytics, Email Routing | gratis (R2 gratis sampai 10 GB) | sama |
 | Supabase | gratis | gratis; Pro sekitar US$25 per bulan kalau butuh backup otomatis atau sudah ramai |
+| SMTP (Resend atau Brevo) | gratis dalam kuota bulanan | sama |
 | Apple Developer | – | US$99 per tahun |
 | Google Play | – | US$25 sekali |
 
 ## Usulan minggu depan
 
-1. Putuskan keputusan terbuka nomor 1, 3, dan 6.
-2. Fase 0: hosting, domain, cache.
+1. Putuskan keputusan terbuka nomor 1 dan 3.
+2. Fase 0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email, amankan nama media sosial.
 3. Fase 1: K1 sampai K5.
 4. Mulai Fase 2 dan dokumen pemetaan Kota 2.
