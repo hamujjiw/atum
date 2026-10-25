@@ -29,13 +29,14 @@ Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, back
 | Topik | Keputusan |
 | --- | --- |
 | Pengganti kata "dunia" | **Kota**. Setiap kota adalah satu tingkat atau tema yang dijelajahi kucingmu. |
+| Nama kota | **9 kota sungguhan mengikuti jalur Shinkansen** dari barat ke Tokyo: Fukuoka, Hiroshima, Okayama, Kobe, Osaka, Kyoto, Nagoya, Yokohama, Tokyo. Kota besar baru di pertengahan, Tokyo jadi tujuan akhir. Tiap tiket membawa kucingmu ke stasiun berikutnya. |
 | Pindah kota | Lewat tes yang **tidak mudah** ("tiket kereta"), atau dengan menamatkan kota sebelumnya. |
 | Kanji dan kata | Ikut terbagi per kota (tab Huruf dan tab Kata punya bagian per kota). |
 | Urutan kerja | Kanji keluar dari beta dulu, baru Kota 2 (Kota 2 butuh jauh lebih banyak kanji). |
 | Inti belajar | Tetap **gratis** sampai nilainya terbukti, termasuk saat rilis mobile. |
 | Pemasukan pertama | **Feed Atum** (dukungan berbayar dengan balasan kosmetik) dan kostum eksklusif. Pelajaran tidak dikunci. |
 | Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Langganan hanya kalau nanti ada nilai yang terus berjalan. |
-| Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 130–150 paw. |
+| Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 145–175 paw di 9 kota. |
 | Kesinambungan antarkota | Bentuk sesi, jenis soal, kartu pola, peta, dan obrolan sama di semua kota. Setiap unit punya satu *can-do*, termasuk Kota 1–2. |
 | Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
 | Hosting | **Cloudflare Pages** untuk situs dan **R2** untuk paket suara. Supabase tetap untuk akun dan progres (D1 baru dipertimbangkan kalau Supabase sesak). |
@@ -46,12 +47,11 @@ Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, back
 
 ## Keputusan yang masih terbuka
 
-1. **Nama kota:** kota sungguhan (Tokyo, Osaka, ...) atau kota fiksi khas atum (mis. Hajime-machi, Tsuzuki-machi)?
-2. **Tampilan kota di peta:** peta terpisah dengan tombol pindah kota, atau bersambung?
-3. **Ukuran unit:** tetap pola sekarang (25 bab jadi 16 paw) atau **1 bab = 1 paw** supaya cocok dengan bab di kelas? Kalau 1 bab = 1 paw, apakah Kota 1 ikut disusun ulang (progres direset) atau mulai dari Kota 2 saja?
-4. **Kucing setelah Lv 33** (bentuk dewasa mentok): bentuk keenam, aksesori, atau "prestise"?
-5. **Tes penempatan:** boleh langsung menempatkan pengguna di Kota 2?
-6. **Harga** Feed Atum dan tiket kota (angka di bawah masih contoh).
+1. **Tampilan kota di peta:** peta terpisah dengan tombol pindah kota, atau bersambung?
+2. **Ukuran unit:** tetap pola sekarang (25 bab jadi 16 paw) atau **1 bab = 1 paw** supaya cocok dengan bab di kelas? Kalau 1 bab = 1 paw, apakah Kota 1 ikut disusun ulang (progres direset) atau mulai dari Kota 2 saja?
+3. **Kucing setelah Lv 33** (bentuk dewasa mentok): bentuk keenam, aksesori, atau "prestise"?
+4. **Tes penempatan:** boleh langsung menempatkan pengguna di Kota 2?
+5. **Harga** Feed Atum dan tiket kota (angka di bawah masih contoh).
 
 ## Mengukur nilai atum
 
@@ -71,14 +71,18 @@ Jumlah yang sedang online tidak cukup untuk menilai nilai, karena sangat bergant
 
 ## Perkiraan isi sampai tamat
 
-| Kota | Sumber | Tingkat (perkiraan) | Paw |
+| Kota | Isi | Tingkat (perkiraan) | Paw |
 | --- | --- | --- | --- |
-| 1 | Minna no Nihongo Shokyu I (bab 1–25) | A1 | 16 (sudah jadi) |
-| 2 | Minna no Nihongo Shokyu II (bab 26–50) | A2 | 16–20 |
-| 3–4 | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari | B1 | sekitar 16–20 per kota |
-| 5–6 | Kurikulum atum: dunia kerja dan formal (wawancara, rapat, telepon, keigo bisnis) | B1–B2 | sekitar 16–20 per kota |
-| 7+ | Kurikulum atum: opini dan topik luas (berita, budaya, bercerita) | B2 | sekitar 16–20 per kota |
-| **Total** |  |  | **sekitar 130–150 paw, 1.600–1.800 sesi** |
+| 1 · Fukuoka | Minna no Nihongo Shokyu I (bab 1–25): perkenalan, langkah pertama, tiba di Jepang | A1 | 16 (sudah jadi) |
+| 2 · Hiroshima | Minna no Nihongo Shokyu II (bab 26–50): menamatkan tingkat dasar | A2 | 16–20 |
+| 3 · Okayama | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari I | B1 | sekitar 16–20 |
+| 4 · Kobe | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari II | B1 | sekitar 16–20 |
+| 5 · Osaka | Dunia kerja I: toko, pelanggan, dagang | B1–B2 | sekitar 16–20 |
+| 6 · Kyoto | Dunia kerja II: formal dan keigo | B2 | sekitar 16–20 |
+| 7 · Nagoya | Kerja profesional dan industri | B2 | sekitar 16–20 |
+| 8 · Yokohama | Opini dan topik luas: berita dan budaya | B2 | sekitar 16–20 |
+| 9 · Tokyo | Kota terakhir, semua topik | B2 | sekitar 16–20 |
+| **Total** |  |  | **sekitar 145–175 paw, 1.750–2.100 sesi** |
 
 Ditambah jalur sampingan yang bisa dimainkan terus: latihan harian tanpa batas (seperti *Daily Refresh*), Kanji dan Kata per kota, cerita atau bacaan per kota, dan lebih banyak obrolan kucing.
 
@@ -156,11 +160,12 @@ Kegunaan email:
   - Kota 1: muncul setelah tes penempatan selesai, sebelum masuk peta.
   - Kota 2: muncul setelah tiket berhasil didapat (lulus tes tiket atau menamatkan Kota 1).
   - Kota berikutnya: polanya sama, setelah tiket kota itu didapat.
-  - Isinya: kucingmu menarik koper, naik kereta, lalu tiba di kota baru, disusul nama kota dan suasana khasnya.
+  - Isinya: kucingmu menarik koper, naik Shinkansen, lalu tiba di stasiun kota baru, disusul nama kota dan suasana khasnya.
   - Kalau tes penempatan langsung menempatkan pengguna di kota yang lebih tinggi, yang diputar animasi kota tujuan.
   - Pengguna lama yang sudah melewati tes penempatan melihat animasi Kota 1 sekali saat pertama membuka aplikasi setelah fitur ini rilis.
   - Bisa diputar ulang dari layar pilih kota, dan bisa dilewati. Mati di `prefers-reduced-motion` (langsung ke kartu kota).
 - [ ] Tab Huruf dan tab Kata dibagi per kota.
+- [ ] Ciri khas tiap kota untuk latar obrolan, kostum, dan animasi pembuka (mis. yatai di Fukuoka, Momotaro di Okayama, takoyaki di Osaka, geta di Kyoto).
 
 ## P1: Kurikulum yang terarah
 
@@ -275,7 +280,7 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 
 ## Usulan minggu depan
 
-1. Putuskan keputusan terbuka nomor 1 dan 3.
+1. Putuskan keputusan terbuka nomor 2 (ukuran unit).
 2. P0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email dan SMTP, lupa kata sandi, amankan nama media sosial.
 3. P0: kueri retensi dari Supabase.
 4. P1: kanji K1 sampai K5, lalu struktur Kota.
