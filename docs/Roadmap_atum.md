@@ -7,21 +7,36 @@ Disusun 25 Oktober 2026 dari diskusi perencanaan. Dokumen hidup: coret, ubah, da
 atum diseriusi, bukan lagi proyek portofolio:
 
 - Domain dan hosting yang proper.
-- Kurikulum sampai **seluruh** seri Minna no Nihongo (tingkat dasar dan menengah).
+- Kurikulum yang jelas dan berkualitas: tingkat dasar mengikuti Minna no Nihongo, lalu kurikulum tematik atum sampai tingkat lanjut.
 - Rilis di App Store dan Play Store.
 - Pemasukan bertahap yang adil: nilai dulu, baru bayar.
+
+## Urutan prioritas
+
+Prinsip pengurutan: (1) yang melindungi pengguna sekarang dan murah dikerjakan duluan, (2) **ukur nilai** sebelum membangun besar, (3) kualitas kurikulum sebelum jumlah, (4) uang paling akhir.
+
+| Prioritas | Kapan | Isi | Alasan |
+| --- | --- | --- | --- |
+| **P0** | Minggu ini dan depan | Domain dan Cloudflare, login Google atas nama atum, email dan SMTP, **lupa kata sandi**, amankan nama media sosial, **ukur retensi** | Pengguna sudah berdatangan; login dan email harus andal, dan angka nilai harus mulai terkumpul sekarang. |
+| **P1** | Sekitar 1 bulan | Kanji keluar dari beta, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
+| **P2** | Sekitar 1–3 bulan | Kota 2 (Shokyu II) tahap demi tahap, kerangka kurikulum Kota 3+, aplikasi mobile | Menamatkan tingkat dasar adalah janji besar pertama; mobile membuka jalur pengguna baru. |
+| **P3** | Setelah sinyal nilai kuat | Feed Atum dan kostum eksklusif, tiket kota, akun konten otomatis, Kota 3+ | Uang dan konten besar hanya setelah terbukti orang bertahan dan terbantu. |
+
+Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, backup terjadwal, furigana terpotong di tombol pilihan.
 
 ## Keputusan yang sudah diambil
 
 | Topik | Keputusan |
 | --- | --- |
-| Pengganti kata "dunia" | **Kota**. Setiap buku jadi satu kota yang dijelajahi kucingmu. |
+| Pengganti kata "dunia" | **Kota**. Setiap kota adalah satu tingkat atau tema yang dijelajahi kucingmu. |
 | Pindah kota | Lewat tes yang **tidak mudah** ("tiket kereta"), atau dengan menamatkan kota sebelumnya. |
 | Kanji dan kata | Ikut terbagi per kota (tab Huruf dan tab Kata punya bagian per kota). |
 | Urutan kerja | Kanji keluar dari beta dulu, baru Kota 2 (Kota 2 butuh jauh lebih banyak kanji). |
 | Inti belajar | Tetap **gratis** sampai nilainya terbukti, termasuk saat rilis mobile. |
 | Pemasukan pertama | **Feed Atum** (dukungan berbayar dengan balasan kosmetik) dan kostum eksklusif. Pelajaran tidak dikunci. |
 | Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Langganan hanya kalau nanti ada nilai yang terus berjalan. |
+| Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 130–150 paw. |
+| Kesinambungan antarkota | Bentuk sesi, jenis soal, kartu pola, peta, dan obrolan sama di semua kota. Setiap unit punya satu *can-do*, termasuk Kota 1–2. |
 | Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
 | Hosting | **Cloudflare Pages** untuk situs dan **R2** untuk paket suara. Supabase tetap untuk akun dan progres (D1 baru dipertimbangkan kalau Supabase sesak). |
 | Domain | **atum.pet** dibeli di Cloudflare Registrar (US$20,20 per tahun, perpanjangan otomatis). Pengguna dipindah sekali, langsung dari `atumu.vercel.app` ke atum.pet, tanpa singgah di `.pages.dev`. |
@@ -38,25 +53,40 @@ atum diseriusi, bukan lagi proyek portofolio:
 5. **Tes penempatan:** boleh langsung menempatkan pengguna di Kota 2?
 6. **Harga** Feed Atum dan tiket kota (angka di bawah masih contoh).
 
+## Mengukur nilai atum
+
+Jumlah yang sedang online tidak cukup untuk menilai nilai, karena sangat bergantung pada jumlah pengguna dan jam. Yang dipakai:
+
+| Angka | Arti | Sinyal kuat (perkiraan kasar untuk aplikasi belajar) |
+| --- | --- | --- |
+| Retensi hari ke-1 | Dari yang membuat akun, berapa yang belajar lagi besoknya | 30–40% atau lebih |
+| Retensi hari ke-7 | Berapa yang masih belajar seminggu kemudian | 15–20% atau lebih |
+| Retensi hari ke-30 | Berapa yang masih belajar sebulan kemudian | 8–10% atau lebih |
+| Pengguna harian dibagi bulanan | Seberapa jadi kebiasaan | 20% atau lebih |
+| Pengunjung dari luar lingkaranmu | Rujukan, pencarian, atau tautan yang bukan dari kamu | Terus naik tanpa kamu promosikan |
+| Tes "kecewa" | "Seberapa kecewa kalau atum tidak ada?" | 40% atau lebih menjawab "sangat kecewa" |
+
+- [ ] Halaman atau kueri admin dari data Supabase: akun baru per hari, retensi hari ke-1/7/30, unit tempat orang berhenti (Vercel atau Cloudflare Analytics tidak bisa menghitung retensi).
+- [ ] Survei singkat ke pengguna (termasuk tes "kecewa" dan "mau bayar berapa").
+
 ## Perkiraan isi sampai tamat
 
-Perkiraan dari pola sekarang; angka pasti setelah pemetaan tiap buku dibuat.
+| Kota | Sumber | Tingkat (perkiraan) | Paw |
+| --- | --- | --- | --- |
+| 1 | Minna no Nihongo Shokyu I (bab 1–25) | A1 | 16 (sudah jadi) |
+| 2 | Minna no Nihongo Shokyu II (bab 26–50) | A2 | 16–20 |
+| 3–4 | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari | B1 | sekitar 16–20 per kota |
+| 5–6 | Kurikulum atum: dunia kerja dan formal (wawancara, rapat, telepon, keigo bisnis) | B1–B2 | sekitar 16–20 per kota |
+| 7+ | Kurikulum atum: opini dan topik luas (berita, budaya, bercerita) | B2 | sekitar 16–20 per kota |
+| **Total** |  |  | **sekitar 130–150 paw, 1.600–1.800 sesi** |
 
-| Kota | Buku | Bab | Paw | Sesi |
-| --- | --- | --- | --- | --- |
-| 1 | Shokyu I | 1–25 | 16 (sudah jadi) | 192 |
-| 2 | Shokyu II | 26–50 | 16–20 | 192–240 |
-| 3 | Chukyu I | 1–12 | sekitar 12 | sekitar 144 |
-| 4 | Chukyu II | 13–24 | sekitar 12 | sekitar 144 |
-| **Total** |  |  | **sekitar 56–60** | **sekitar 670–720** |
+Ditambah jalur sampingan yang bisa dimainkan terus: latihan harian tanpa batas (seperti *Daily Refresh*), Kanji dan Kata per kota, cerita atau bacaan per kota, dan lebih banyak obrolan kucing.
 
-Sekitar 3.000 kata, 650 kanji, dan 8.000 soal. Dengan satu sesi sehari, kira-kira 2 tahun sampai tamat. Kalau 1 bab = 1 paw, totalnya sekitar 74 paw.
-
-Di materi promosi, tonjolkan jumlah pelajaran atau sesi (mis. "670+ sesi"), bukan jumlah paw.
+Di materi promosi, tonjolkan jumlah pelajaran atau sesi, bukan jumlah paw. Satu paw atum (12 sesi) jauh lebih besar dari satu unit Duolingo, tapi isi Duolingo tetap jauh lebih banyak; jangan membandingkan dengan satuan aplikasi lain.
 
 ---
 
-## Fase 0: Infrastruktur, identitas, dan keamanan
+## P0: Infrastruktur, identitas, dan keamanan
 
 **Hosting dan domain**
 
@@ -104,7 +134,11 @@ Kegunaan email:
 - [ ] Aktifkan perlindungan kata sandi bocor (HaveIBeenPwned) di Supabase › Authentication, kalau tersedia di paketnya; kalau tidak, pastikan panjang minimal kata sandi wajar.
 - [ ] Peringatan `delete_account` dari pemeriksa Supabase memang disengaja (hanya menghapus akun pemanggil).
 
-## Fase 1: Kanji keluar dari beta
+**Akun**
+
+- [ ] **Lupa kata sandi**: tautan atur ulang lewat email (belum ada di aplikasi).
+
+## P1: Kanji keluar dari beta
 
 - [ ] K1. Data goresan KanjiVG untuk 75 kanji yang ada.
 - [ ] K2. Menulis kanji (L08): penilaian lebih longgar untuk goresan banyak, mode dipandu dan dari ingatan.
@@ -113,7 +147,7 @@ Kegunaan email:
 - [ ] K5. Furigana disembunyikan untuk kanji yang sudah dikuasai (seperti romaji).
 - [ ] K6. Lepas label BETA setelah dites.
 
-## Fase 2: Struktur Kota
+## P1: Struktur Kota
 
 - [ ] Layar pilih atau pindah kota (kartu per kota, progres, kota terkunci dengan gambar tiket).
 - [ ] Id unit per kota yang tidak bentrok (mis. `k2-u1`). Menambah kota **tidak boleh** mereset progres (jangan menaikkan `CURRICULUM_VERSION`).
@@ -121,7 +155,35 @@ Kegunaan email:
 - [ ] Animasi pindah kota (kucing menarik koper, naik kereta, tiba).
 - [ ] Tab Huruf dan tab Kata dibagi per kota.
 
-## Fase 3: Kota 2 (Shokyu II, bab 26–50)
+## P1: Kurikulum yang terarah
+
+Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua kota setelah Minna no Nihongo diturunkan dari kerangka yang jelas.
+
+- [ ] Tambah *can-do* untuk setiap unit Kota 1 (mis. "bisa memperkenalkan diri dan menanyakan pekerjaan orang").
+- [ ] Dokumen **Kerangka kurikulum atum**: semua kota sampai B2 dengan *can-do*-nya, sebelum Kota 3 dikerjakan.
+- [ ] Acuan peta tingkat: **JF Standard** (Japan Foundation, mengikuti CEFR), dengan **Marugoto** dan **Irodori** sebagai acuan struktur dan topik (Irodori untuk hidup dan kerja di Jepang). Hanya acuan, isinya tidak disalin; cek ketentuan pemakaiannya.
+- [ ] Urutan penurunan, selalu: tingkat → kota (tema) → unit (satu *can-do*) → pola → kosakata → soal. Contoh: Kota 3 "Hidup sehari-hari" → "Ke dokter" → menjelaskan gejala dan memahami petunjuk obat → ～んです, ～たほうがいい, ～てください → 熱, せき, 薬, 食後 → soal dan obrolan di klinik.
+- [ ] Setiap kota punya dokumen spesifikasi (unit, *can-do*, pola baru per unit, batas kosakata dan kanji) yang disetujui sebelum generator membuat konten.
+
+**Kesinambungan antarkota** (supaya tidak terasa tiba-tiba beda):
+
+- Bentuk sesi, jenis soal, kartu pola, peta, obrolan, ulangan unit, dan ujian tahap sama di semua kota. Jenis soal baru (mis. bacaan panjang) dikenalkan pelan-pelan dengan contoh.
+- Kota 3–4 tetap memakai urutan pola Chukyu sebagai acuan (lanjutan langsung Shokyu); yang berubah hanya tema dan situasinya.
+- Unit pertama Kota 3 adalah jembatan: ulangan campuran tingkat dasar dalam situasi sehari-hari. Tes tiket ke Kota 3 juga memeriksa kesiapan.
+- Unit awal Kota 3 dicoba dulu oleh pengguna yang sudah menamatkan Kota 2 sebelum dirilis.
+
+## P1: Kualitas dan gerbang kualitas
+
+- [ ] Tinjauan konten Kota 1 oleh guru atau penutur asli (penting sebelum berbayar).
+- [ ] Variasi soal dan pengulangan yang lebih pintar di dalam sesi.
+- [ ] Tanya pengguna langsung: apa yang membantu, mau bayar berapa.
+- [ ] Sisa kecil: furigana terpotong di tombol pilihan.
+
+**Gerbang kualitas setiap kota:** (1) dokumen spesifikasi disetujui, (2) konten dibuat dan `check:content` lolos, (3) ditinjau guru atau penutur asli, minimal sampel tiap unit, (4) diuji pengguna sungguhan, (5) baru dirilis.
+
+- [ ] Cari satu atau dua peninjau (guru bahasa Jepang atau penutur asli), dibayar per unit atau barter kredit dan akses.
+
+## P2: Kota 2 (Shokyu II, bab 26–50)
 
 - [ ] `docs/Pemetaan_MNN2_atum.md`: bab ke tahap dan unit, pola sebagai pusat.
 - [ ] Generator `tools/content-generator/mnn2/` meniru `mnn1/`.
@@ -130,16 +192,9 @@ Kegunaan email:
 - [ ] 24 kostum baru (3 per tahap).
 - [ ] Pertumbuhan kucing setelah Lv 33.
 - [ ] Pos tes penempatan untuk Kota 2 (kalau diputuskan boleh).
+- [ ] Tambah *can-do* untuk setiap unit Kota 2.
 
-## Fase 4: Kualitas
-
-- [ ] Tinjauan konten Kota 1 oleh guru atau penutur asli (penting sebelum berbayar).
-- [ ] Variasi soal dan pengulangan yang lebih pintar di dalam sesi.
-- [ ] Pantau angka: retensi hari ke-1, ke-7, ke-30; berapa yang menamatkan Unit 1; unit tempat orang berhenti.
-- [ ] Tanya pengguna langsung: apa yang membantu, mau bayar berapa.
-- [ ] Sisa kecil: furigana terpotong di tombol pilihan.
-
-## Fase 5: Aplikasi mobile
+## P2: Aplikasi mobile
 
 - [ ] Bungkus dengan **Capacitor** (kode React tetap).
 - [ ] Fitur native supaya lolos review Apple: notifikasi pengingat streak, suara offline, getar di iPhone.
@@ -147,7 +202,15 @@ Kegunaan email:
 - [ ] TestFlight dan tes internal Play Store, lalu rilis publik.
 - [ ] Judul, kata kunci, dan screenshot toko aplikasi.
 
-## Fase 6: Pemasukan pertama
+## P2: Kerangka Kota 3 dan seterusnya
+
+- [ ] Selesaikan dokumen Kerangka kurikulum atum dan spesifikasi Kota 3.
+- [ ] Jenis soal baru: bacaan panjang, pemahaman teks, dengar percakapan panjang.
+- [ ] Kanji sampai sekitar 650, furigana bertahap.
+- [ ] Perencanaan suara (klip jauh lebih banyak, ukuran paket).
+- [ ] Latihan harian tanpa batas, cerita per kota.
+
+## P3: Pemasukan pertama
 
 - [ ] **Feed Atum** (contoh tingkat):
   - 🐟 Ikan kering (Rp15 ribu): animasi makan sesuai kepribadian, ごちそうさまでした！, lencana Pendukung.
@@ -159,17 +222,15 @@ Kegunaan email:
 - [ ] Legal: perbarui Privasi, tambah Syarat Layanan, cek kewajiban PSE (Komdigi), konsultasi soal pemakaian nama Minna no Nihongo.
 - [ ] Ubah teks "Gratis sepenuhnya, tanpa langganan" (aplikasi dan video promo) dan beri tahu pengguna lama.
 
-## Fase 7: Tiket kota
+## P3: Tiket kota
 
 - [ ] Mulai setelah Kota 2 selesai dan sinyal nilai terlihat (retensi bagus, pengguna merasa terbantu, ada yang mau bayar).
 - [ ] Kota 1 gratis. Kota berikutnya: lulus tes tiket (gratis) atau beli tiket sekali bayar (contoh Rp49–99 ribu), akses selamanya.
 - [ ] Langganan hanya kalau ada nilai yang terus berjalan (kota baru rutin, obrolan lebih bebas, latihan tanpa batas, statistik mendalam).
 
-## Fase 8: Kota 3 dan 4 (Chukyu I dan II)
+## P3: Kota 3 dan seterusnya
 
-- [ ] Jenis soal baru: bacaan panjang, pemahaman teks, dengar percakapan panjang.
-- [ ] Kanji sampai sekitar 650, furigana bertahap.
-- [ ] Perencanaan suara (klip jauh lebih banyak, ukuran paket).
+- [ ] Konten kota demi kota, melewati gerbang kualitas yang sama.
 
 ---
 
@@ -208,6 +269,6 @@ Kegunaan email:
 ## Usulan minggu depan
 
 1. Putuskan keputusan terbuka nomor 1 dan 3.
-2. Fase 0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email, amankan nama media sosial.
-3. Fase 1: K1 sampai K5.
-4. Mulai Fase 2 dan dokumen pemetaan Kota 2.
+2. P0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email dan SMTP, lupa kata sandi, amankan nama media sosial.
+3. P0: kueri retensi dari Supabase.
+4. P1: kanji K1 sampai K5, lalu struktur Kota.
