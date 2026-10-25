@@ -152,7 +152,14 @@ Kegunaan email:
 - [ ] Layar pilih atau pindah kota (kartu per kota, progres, kota terkunci dengan gambar tiket).
 - [ ] Id unit per kota yang tidak bentrok (mis. `k2-u1`). Menambah kota **tidak boleh** mereset progres (jangan menaikkan `CURRICULUM_VERSION`).
 - [ ] Tes tiket ke kota berikutnya: sekitar 40 soal dari semua tahap, banyak soal tanpa bantuan, ada mengetik dan cara baca kanji, lulus 85%, jeda 24 jam kalau gagal.
-- [ ] Animasi pindah kota (kucing menarik koper, naik kereta, tiba).
+- [ ] **Animasi pembuka setiap kota**, diputar sekali saat kota itu pertama kali terbuka:
+  - Kota 1: muncul setelah tes penempatan selesai, sebelum masuk peta.
+  - Kota 2: muncul setelah tiket berhasil didapat (lulus tes tiket atau menamatkan Kota 1).
+  - Kota berikutnya: polanya sama, setelah tiket kota itu didapat.
+  - Isinya: kucingmu menarik koper, naik kereta, lalu tiba di kota baru, disusul nama kota dan suasana khasnya.
+  - Kalau tes penempatan langsung menempatkan pengguna di kota yang lebih tinggi, yang diputar animasi kota tujuan.
+  - Pengguna lama yang sudah melewati tes penempatan melihat animasi Kota 1 sekali saat pertama membuka aplikasi setelah fitur ini rilis.
+  - Bisa diputar ulang dari layar pilih kota, dan bisa dilewati. Mati di `prefers-reduced-motion` (langsung ke kartu kota).
 - [ ] Tab Huruf dan tab Kata dibagi per kota.
 
 ## P1: Kurikulum yang terarah
