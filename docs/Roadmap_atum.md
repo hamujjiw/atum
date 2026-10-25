@@ -18,7 +18,7 @@ Prinsip pengurutan: (1) yang melindungi pengguna sekarang dan murah dikerjakan d
 | Prioritas | Kapan | Isi | Alasan |
 | --- | --- | --- | --- |
 | **P0** | Minggu ini dan depan | Domain dan Cloudflare, login Google atas nama atum, email dan SMTP, **lupa kata sandi**, amankan nama media sosial, **ukur retensi** | Pengguna sudah berdatangan; login dan email harus andal, dan angka nilai harus mulai terkumpul sekarang. |
-| **P1** | Sekitar 1 bulan | Kanji keluar dari beta, desain kota, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
+| **P1** | Sekitar 1 bulan | Konteks sehari-hari Kota 1, kanji keluar dari beta, desain kota, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
 | **P2** | Sekitar 1–3 bulan | Kota 2 (Shokyu II) tahap demi tahap, kerangka kurikulum Kota 3+, aplikasi mobile | Menamatkan tingkat dasar adalah janji besar pertama; mobile membuka jalur pengguna baru. |
 | **P3** | Setelah sinyal nilai kuat | Feed Atum dan kostum eksklusif, tiket kota, atum Pass, akun konten otomatis, Kota 3+ | Uang dan konten besar hanya setelah terbukti orang bertahan dan terbantu. |
 
@@ -38,6 +38,8 @@ Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, back
 | Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Lalu **atum Pass** (semua kota terbuka selama pass aktif, plus fasilitas) setelah ada beberapa kota dan nilainya terbukti. |
 | Desain kota | Satu sistem untuk semua kota: papan nama stasiun, siluet kota, cap stasiun, tiket Shinkansen, ciri khas kota. Identitas kota lewat ilustrasi, bukan warna; warna tahap tetap. |
 | Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 145–175 paw di 9 kota. |
+| Konteks kalimat | Pola tetap mengikuti urutan MNN, tapi kosakata dan situasinya dari **kehidupan sehari-hari manusia di mana pun** (salam, makan dan minum, barang, tempat umum, harga, waktu, keluarga, perasaan), bukan khas tinggal di Jepang (sekolah, kantor, profesi) dan bukan khas turis. Kata seperti 学生 dan 先生 tetap ada tapi tidak jadi pusat pelajaran awal. |
+| Tujuan pengguna | Kota tidak dipecah per tujuan. Tujuan hanya mengubah saran, target harian, dan urutan kartu; tidak ada migrasi progres saat tujuan diganti. Paket fokus (termasuk Siap Liburan dan Kosakata Kelas) terbuka sejak awal untuk semua orang. |
 | Kesinambungan antarkota | Bentuk sesi, jenis soal, kartu pola, peta, dan obrolan sama di semua kota. Setiap unit punya satu *can-do*, termasuk Kota 1–2. |
 | Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
 | Hosting | **Cloudflare Pages** untuk situs dan **R2** untuk paket suara. Supabase tetap untuk akun dan progres (D1 baru dipertimbangkan kalau Supabase sesak). |
@@ -151,6 +153,27 @@ Kegunaan email:
 - [ ] K4. Soal baru: pilih bacaan dalam kalimat, susun kata dari kanji, pasangkan kanji dan bacaan.
 - [ ] K5. Furigana disembunyikan untuk kanji yang sudah dikuasai (seperti romaji).
 - [ ] K6. Lepas label BETA setelah dites.
+
+## P1: Konteks sehari-hari di Kota 1
+
+Pelajaran awal sekarang terlalu "lokal Jepang" (pelajar, guru, karyawan, bank, universitas): berat untuk yang belajar demi liburan atau budaya. Seperti orang asing belajar bahasa Indonesia mulai dari "halo", "ini berapa?", "toilet di mana?", bukan "murid" dan "karyawan".
+
+| Bab MNN | Pola | Sekarang | Konteks sehari-hari |
+| --- | --- | --- | --- |
+| 1 | N は N です | Saya karyawan | Saya Rina. Saya orang Indonesia. Ini teman saya. |
+| 2 | これ・それ・あれ | Ini buku, itu kamus | Ini air. Itu HP saya. Payung ini punya siapa? |
+| 3 | ここ・どこ・いくら | Kantor di mana? | Toilet di mana? Pintu keluar di sana. Kopi ini berapa? |
+| 4 | 何時・〜ます | Jam kerja bank | Sekarang jam berapa? Saya bangun jam 6. Toko tutup jam 9. |
+| 5 | 〜へ行きます | Pergi ke perusahaan | Pergi ke pasar, ke rumah teman, naik bus |
+| 6 | 〜を食べます | – | Makan nasi, minum teh, nonton film |
+
+- [ ] Dokumen **revisi konteks Kota 1**: per unit, pola tetap, kosakata dan contoh sehari-hari. Disetujui dulu sebelum konten diubah.
+- [ ] Kosakata awal: salam, makanan dan minuman, barang sehari-hari (HP, dompet, kunci, tas), tempat umum (rumah, toko, toilet, stasiun), angka dan harga, waktu, keluarga, perasaan.
+- [ ] Pekerjaan (bank, insinyur, pegawai, dan lain-lain) digeser ke unit lebih lanjut atau ke paket fokus **Kosakata Kelas** untuk pelajar kursus.
+- [ ] Perbarui spesifikasi generator (`mnn1/`), terjemahan Inggris, obrolan kucing, lalu `check:content` dan `npm run voice`.
+- [ ] **Migrasi aman**: id pelajaran dan unit dipertahankan semampunya; kata yang sudah dihafal tetap tersimpan, kata baru masuk sebagai butir baru. Kalau reset tidak terhindarkan, cukup sekali, dengan pemberitahuan, dan dirilis **bersamaan** dengan struktur Kota (Kota 1 resmi jadi Fukuoka) supaya pengguna hanya mengalami satu perubahan besar.
+- [ ] Kota 2 dan seterusnya langsung ditulis dengan gaya konteks ini.
+- [ ] Paket fokus terbuka sejak awal: **Siap Liburan** (frasa siap pakai di bandara, hotel, konbini, kereta, restoran, tanya jalan, darurat), **Kenal Budaya** (salam, ungkapan anime, makanan, etika), **Kosakata Kelas**, Di Tempat Kerja, Di Sekolah. Tujuan di onboarding hanya menentukan mana yang disarankan.
 
 ## P1: Desain kota
 
@@ -312,5 +335,5 @@ Nama "pass" terinspirasi pass kereta wisata, tapi **bukan** nama atau logo JR Pa
 1. Putuskan keputusan terbuka nomor 2 (ukuran unit).
 2. P0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email dan SMTP, lupa kata sandi, amankan nama media sosial.
 3. P0: kueri retensi dari Supabase.
-4. P1: kanvas desain kota (Fukuoka dan Hiroshima), struktur Kota (Kota 1 resmi jadi Fukuoka, layar kota, animasi pembuka Kota 1), lalu dokumen pemetaan Kota 2.
+4. P1: dokumen revisi konteks Kota 1 (sehari-hari), kanvas desain kota (Fukuoka dan Hiroshima), struktur Kota (Kota 1 resmi jadi Fukuoka, layar kota, animasi pembuka Kota 1), lalu dokumen pemetaan Kota 2.
 5. Kalau masih ada waktu: kanji K1 sampai K5 atau tahap pertama Kota 2.
