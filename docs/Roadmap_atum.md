@@ -18,9 +18,9 @@ Prinsip pengurutan: (1) yang melindungi pengguna sekarang dan murah dikerjakan d
 | Prioritas | Kapan | Isi | Alasan |
 | --- | --- | --- | --- |
 | **P0** | Minggu ini dan depan | Domain dan Cloudflare, login Google atas nama atum, email dan SMTP, **lupa kata sandi**, amankan nama media sosial, **ukur retensi** | Pengguna sudah berdatangan; login dan email harus andal, dan angka nilai harus mulai terkumpul sekarang. |
-| **P1** | Sekitar 1 bulan | Kanji keluar dari beta, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
+| **P1** | Sekitar 1 bulan | Kanji keluar dari beta, desain kota, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
 | **P2** | Sekitar 1–3 bulan | Kota 2 (Shokyu II) tahap demi tahap, kerangka kurikulum Kota 3+, aplikasi mobile | Menamatkan tingkat dasar adalah janji besar pertama; mobile membuka jalur pengguna baru. |
-| **P3** | Setelah sinyal nilai kuat | Feed Atum dan kostum eksklusif, tiket kota, akun konten otomatis, Kota 3+ | Uang dan konten besar hanya setelah terbukti orang bertahan dan terbantu. |
+| **P3** | Setelah sinyal nilai kuat | Feed Atum dan kostum eksklusif, tiket kota, atum Pass, akun konten otomatis, Kota 3+ | Uang dan konten besar hanya setelah terbukti orang bertahan dan terbantu. |
 
 Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, backup terjadwal, furigana terpotong di tombol pilihan.
 
@@ -35,7 +35,8 @@ Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, back
 | Urutan kerja | Kanji keluar dari beta dulu, baru Kota 2 (Kota 2 butuh jauh lebih banyak kanji). |
 | Inti belajar | Tetap **gratis** sampai nilainya terbukti, termasuk saat rilis mobile. |
 | Pemasukan pertama | **Feed Atum** (dukungan berbayar dengan balasan kosmetik) dan kostum eksklusif. Pelajaran tidak dikunci. |
-| Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Langganan hanya kalau nanti ada nilai yang terus berjalan. |
+| Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Lalu **atum Pass** (semua kota terbuka selama pass aktif, plus fasilitas) setelah ada beberapa kota dan nilainya terbukti. |
+| Desain kota | Satu sistem untuk semua kota: papan nama stasiun, siluet kota, cap stasiun, tiket Shinkansen, ciri khas kota. Identitas kota lewat ilustrasi, bukan warna; warna tahap tetap. |
 | Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 145–175 paw di 9 kota. |
 | Kesinambungan antarkota | Bentuk sesi, jenis soal, kartu pola, peta, dan obrolan sama di semua kota. Setiap unit punya satu *can-do*, termasuk Kota 1–2. |
 | Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
@@ -151,6 +152,19 @@ Kegunaan email:
 - [ ] K5. Furigana disembunyikan untuk kanji yang sudah dikuasai (seperti romaji).
 - [ ] K6. Lepas label BETA setelah dites.
 
+## P1: Desain kota
+
+Satu sistem yang sama untuk semua kota; yang berbeda hanya isinya.
+
+- [ ] **Papan nama stasiun** (ekimeihyō): nama kota dalam kanji besar, hiragana dan romaji, stasiun sebelum dan sesudahnya. Dipakai di kartu pilih kota, kepala peta, dan akhir animasi pembuka; sekaligus pelajaran membaca nama kota.
+- [ ] **Siluet kota**: garis cakrawala dengan ikon khas (menara Fukuoka dan yatai, torii Miyajima, Kastel Okayama, pelabuhan Kobe, Dotonbori, pagoda Kyoto, Kastel Nagoya, kincir Yokohama, menara Tokyo), gaya sama dengan latar obrolan. Di kepala peta dan latar animasi pembuka.
+- [ ] **Cap stasiun** (eki stamp): satu cap per kota, didapat saat tiba dan saat tamat, dikumpulkan di "buku cap" di Profil.
+- [ ] **Tiket Shinkansen** dari kota asal ke kota tujuan, muncul saat lulus tes tiket.
+- [ ] **Ciri khas kota** di kostum, makanan Feed Atum, dan latar obrolan (mis. yatai dan mentaiko di Fukuoka, momiji manju di Hiroshima, Momotaro dan kibi dango di Okayama, takoyaki di Osaka).
+- [ ] **Warna**: identitas kota lewat ilustrasi, papan stasiun, dan cap; warna tahap (`data-tahap`) tetap. Kota cukup satu aksen tipis dari token yang ada.
+- [ ] Muncul di: layar pilih kota (kartu papan stasiun), kepala peta (siluet tipis), animasi pembuka (kereta tiba, papan stasiun, cap tercetak), Profil (buku cap).
+- [ ] Mulai dari **kanvas eksplorasi** untuk Fukuoka dan Hiroshima (papan stasiun, siluet, cap, tiket). Setelah gayanya disetujui, kota lain mengikuti template yang sama.
+
 ## P1: Struktur Kota
 
 - [ ] Layar pilih atau pindah kota (kartu per kota, progres, kota terkunci dengan gambar tiket).
@@ -238,7 +252,22 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 
 - [ ] Mulai setelah Kota 2 selesai dan sinyal nilai terlihat (retensi bagus, pengguna merasa terbantu, ada yang mau bayar).
 - [ ] Kota 1 gratis. Kota berikutnya: lulus tes tiket (gratis) atau beli tiket sekali bayar (contoh Rp49–99 ribu), akses selamanya.
-- [ ] Langganan hanya kalau ada nilai yang terus berjalan (kota baru rutin, obrolan lebih bebas, latihan tanpa batas, statistik mendalam).
+
+## P3: atum Pass
+
+Nama "pass" terinspirasi pass kereta wisata, tapi **bukan** nama atau logo JR Pass atau Japan Rail Pass (milik grup JR).
+
+| | Tiket kota | atum Pass |
+| --- | --- | --- |
+| Analogi | Tiket Shinkansen satu jurusan | Kartu pas untuk naik kereta sepuasnya |
+| Bayar | Sekali, per kota | Per periode |
+| Isi | Membuka satu kota selamanya | Semua kota terbuka selama pass aktif, plus fasilitas |
+| Cocok untuk | Yang belajar pelan, kota demi kota | Yang ingin belajar cepat dan lengkap |
+
+- [ ] Pass berbatas waktu, bukan hanya langganan otomatis: **7 hari**, **30 hari**, **1 tahun** (paling hemat). Cocok dengan kebiasaan beli paket di Indonesia; langganan otomatis tetap ditawarkan bagi yang mau.
+- [ ] Fasilitas selain semua kota: latihan dan ulangan pintar tanpa batas, obrolan kucing tambahan, cap stasiun dan kostum khusus pemegang pass, statistik belajar yang lebih dalam.
+- [ ] Dijual setelah ada beberapa kota dan nilainya terbukti. Status pass dicatat di server, sama seperti pembelian lain.
+- [ ] Alternatif nama: Paw Pass, Neko Pass (ねこパス).
 
 ## P3: Kota 3 dan seterusnya
 
@@ -283,4 +312,5 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 1. Putuskan keputusan terbuka nomor 2 (ukuran unit).
 2. P0: beli atum.pet, Cloudflare Pages, login Google atas nama atum, email dan SMTP, lupa kata sandi, amankan nama media sosial.
 3. P0: kueri retensi dari Supabase.
-4. P1: kanji K1 sampai K5, lalu struktur Kota.
+4. P1: kanvas desain kota (Fukuoka dan Hiroshima), struktur Kota (Kota 1 resmi jadi Fukuoka, layar kota, animasi pembuka Kota 1), lalu dokumen pemetaan Kota 2.
+5. Kalau masih ada waktu: kanji K1 sampai K5 atau tahap pertama Kota 2.
