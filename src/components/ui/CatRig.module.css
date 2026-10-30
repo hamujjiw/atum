@@ -1121,6 +1121,168 @@
   }
 }
 
+/* Berjalan: bergoyang kiri kanan sambil melangkah kecil, tangan mengayun bergantian, ekor ikut menyapu. */
+.rig[data-mood='walk'] :global(.face-idle) {
+  opacity: 1;
+}
+
+.rig[data-mood='walk'] :global(.whole) {
+  animation: stride 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.shadow) {
+  animation: stride-shadow 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.body) {
+  animation: none;
+}
+
+.rig[data-mood='walk'] :global(.head-move) {
+  animation: stride-head 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.arm-l-move) {
+  animation: swing-l 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.arm-r-move) {
+  animation: swing-r 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.tail-move) {
+  animation: sway-walk 0.56s ease-in-out infinite;
+}
+
+.rig[data-mood='walk'] :global(.ear-l-move),
+.rig[data-mood='walk'] :global(.ear-r-move) {
+  animation: ear-flap 0.56s ease-in-out infinite;
+}
+
+/* Melambai: tangan kanan terangkat dan melambai, wajah senang, badan sedikit memantul. */
+.rig[data-mood='wave'] :global(.face-happy) {
+  opacity: 1;
+}
+
+.rig[data-mood='wave'] :global(.blush) {
+  opacity: 0.75;
+}
+
+.rig[data-mood='wave'] :global(.whole) {
+  animation: hop 1.2s ease-in-out infinite;
+}
+
+.rig[data-mood='wave'] :global(.shadow) {
+  animation: hop-shadow 1.2s ease-in-out infinite;
+}
+
+.rig[data-mood='wave'] :global(.head) {
+  transform: rotate(-5deg);
+}
+
+.rig[data-mood='wave'] :global(.arm-r) {
+  transform: var(--arm-up-r);
+}
+
+.rig[data-mood='wave'] :global(.arm-r rect) {
+  opacity: 1;
+}
+
+.rig[data-mood='wave'] :global(.arm-r-move) {
+  animation: wave-r 0.34s ease-in-out infinite alternate;
+}
+
+.rig[data-mood='wave'] :global(.tail-move) {
+  animation: wag 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes stride {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  25% {
+    transform: translateY(-5px) rotate(-3.5deg);
+  }
+
+  75% {
+    transform: translateY(-5px) rotate(3.5deg);
+  }
+}
+
+@keyframes stride-shadow {
+  0%,
+  50%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+
+  25%,
+  75% {
+    opacity: 0.08;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes stride-head {
+  0%,
+  100% {
+    transform: rotate(1.5deg);
+  }
+
+  50% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes swing-l {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes swing-r {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes sway-walk {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes ear-flap {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25%,
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rig :global(*) {
     animation: none !important;

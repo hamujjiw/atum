@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { catGrowth } from '@/domain/catGrowth'
 import { localDate } from '@/domain/dates'
 import { displayStreak } from '@/domain/goals'
+import { inCourse } from '@/domain/practice'
 import { dueItemIds, MASTERED_LEVEL } from '@/domain/srs'
+import { itemsById } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 import { useNow } from './useNow'
 
@@ -14,6 +16,7 @@ export function useStats() {
     const stats = user?.stats
     const xp = stats?.xpTotal ?? 0
     const goal = user?.onboarding?.dailyGoal ?? 2
+    const items = inCourse(srs.items, itemsById)
     return {
       today,
       xp,
@@ -23,8 +26,8 @@ export function useStats() {
       goal,
       goalDone: user?.history[today]?.lessons ?? 0,
       cat: catGrowth(xp, stats?.catStage),
-      due: dueItemIds(srs.items, now),
-      mastered: Object.values(srs.items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
+      due: dueItemIds(items, now),
+      mastered: Object.values(items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,
     }
   }, [user, srs, now])

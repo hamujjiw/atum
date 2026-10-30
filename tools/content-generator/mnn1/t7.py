@@ -53,7 +53,7 @@ TABUN_SHIZUKA = S('あのまちはしずかだと思います。', 'Menurut saya
 HONTOU_Q = S('それはほんとうですか。', 'Apakah itu benar?', 'Is that true?', [KA])
 NYUUSU_HONTOU = S('そのニュースはほんとうだと思います。', 'Menurut saya berita itu benar.', 'I think that news is true.',
                   [TO_OMOU])
-IKEN_Q = S('あなたのいけんはどうですか。', 'Bagaimana pendapat Anda?', "What's your opinion?", [DOU])
+IKEN_Q = S('リナさんのいけんはどうですか。', 'Bagaimana pendapat Mbak Rina?', "What do you think, Rina?", [DOU])
 NIHON_TAKAI = S('とうきょうはにぎやかだと思います。',
                 'Menurut saya Tokyo ramai.', 'I think Tokyo is lively.', [TO_OMOU])
 ONAJI_IKEN = S('わたしもおなじいけんです。', 'Pendapat saya juga sama.', 'I have the same opinion.')
@@ -87,8 +87,8 @@ def _r_omou(s):
 katsu = verb('kachimasu', 'かつ', 'かつ', 'u', 'menang', 'win', '🏆')
 makeru = verb('makemasu', 'まける', 'まける', 'ru', 'kalah', 'lose', '😞')
 arubaito = word('arubaito', 'アルバイト', meaning='kerja paruh waktu', english='part-time job', emoji='🧑‍🍳')
-kaigi = word('kaigi', 'かいぎ', meaning='rapat', english='meeting', emoji='📋')
-bucho = word('buchou', 'ぶちょう', meaning='kepala bagian', english='department head', emoji='🧑‍💼')
+kaigi = word('konsaato', 'コンサート', meaning='konser', english='concert', emoji='🎤')
+bucho = word('ekiin', 'えきいん', meaning='petugas stasiun', english='station staff', emoji='🧑‍✈️')
 
 gloss('いただきます', 'いただきます', 'selamat makan', "let's eat (said before meals)")
 SENSEI_YASUMI = S('せんせいはあした休みだと言いました。', 'Guru bilang besok libur.', 'The teacher said tomorrow is a day off.',
@@ -97,9 +97,9 @@ TANAKA_IKU = S('たなかさんはパーティーに行くと言いました。'
                'Mr. Tanaka said he will go to the party.', [SAN, TO_IU])
 NAN_TO_ITTA = S('リナさんは何と言いましたか。', 'Mbak Rina bilang apa?', 'What did Rina say?', [SAN, TO_IU, KA])
 RINA_ISOGASHII = S('いそがしいと言いました。', 'Dia bilang sibuk.', 'She said she was busy.', [TO_IU])
-BUCHO_KAIGI = S('ぶちょうはかいぎは三時からだと言いました。', 'Kepala bagian bilang rapatnya mulai jam tiga.',
-                'The department head said the meeting starts at three.', [TO_IU, KARA])
-KAIGI_NANJI = S('かいぎは何時からですか。', 'Rapatnya mulai jam berapa?', 'What time does the meeting start?', [KA])
+BUCHO_KAIGI = S('えきいんさんはでぐちはあそこだと言いました。', 'Petugas stasiun bilang pintu keluarnya di sana.',
+                'The station staff said the exit is over there.', [SAN, TO_IU])
+KAIGI_NANJI = S('コンサートは何時からですか。', 'Konsernya mulai jam berapa?', 'What time does the concert start?', [KA])
 ITADAKIMASU_IU = S('食べるまえに「いただきます」と言います。', 'Sebelum makan, kita bilang "itadakimasu".',
                    'Before eating, you say "itadakimasu".', [TO_IU])
 KIM_WAKARANAI = S('キムさんはわからないと言いました。', 'Mas Kim bilang dia tidak mengerti.', "Kim said he didn't understand.",
@@ -137,6 +137,8 @@ def _r_itta(s):
 
 # ---------- Pelajaran 3: ..., kan? ----------
 nagai = adj_i('nagai', 'ながい', meaning='panjang, lama', english='long')
+kanji_form('nagai', '長い')
+kanji('長', 'panjang; kepala', 'long; head', 'チョウ', 'なが（い）')
 kitto = word('kitto', 'きっと', meaning='pasti', english='surely', pos='adv')
 saikin = word('saikin', 'さいきん', meaning='akhir-akhir ini', english='lately', pos='time')
 tsukareru = verb('tsukaremasu', 'つかれる', 'つかれる', 'ru', 'lelah', 'get tired', '😮‍💨')
@@ -146,7 +148,7 @@ PAATII_IKU_DESHOU = S('パーティーに行くでしょう？', 'Kamu ikut ke p
 EE_IKIMASU = S('ええ、行きます。', 'Iya, saya ikut.', "Yeah, I'll go.")
 TSUKARETA_DESHOU = S('つかれたでしょう？', 'Capek, kan?', 'You must be tired, right?', [DESHOU])
 TSUKAREMASHITA = S('ええ、とてもつかれました。', 'Iya, capek sekali.', "Yeah, I'm really tired.", [TOTEMO, MASHITA])
-KAIGI_NAGAI = S('かいぎはながかったでしょう？', 'Rapatnya lama, kan?', 'The meeting was long, right?', [DESHOU])
+KAIGI_NAGAI = S('コンサートはながかったでしょう？', 'Konsernya lama, kan?', 'The concert was long, right?', [DESHOU])
 NIHONGO_MUZUKASHII_DESHOU = S('にほんごはむずかしいでしょう？', 'Bahasa Jepang sulit, kan?', 'Japanese is hard, right?', [DESHOU])
 IIE_OMOSHIROI = S('いいえ、おもしろいですよ。', 'Nggak, seru kok.', "No, it's fun!", [YO])
 TSUKARETA_KARA = S('つかれましたから、うちで休みます。',
@@ -184,6 +186,7 @@ def _r_deshou(s):
 omatsuri = word('omatsuri', 'おまつり', meaning='festival', english='festival', emoji='🏮')
 shiai = word('shiai', 'しあい', meaning='pertandingan', english='match, game', emoji='🏟️')
 hanabi = word('hanabi', 'はなび', meaning='kembang api', english='fireworks', emoji='🎆')
+kanji_form('hanabi', '花火')
 
 KOUEN_MATSURI = S('こうえんでおまつりがあります。', 'Di taman ada festival.', "There's a festival in the park.", [DE_ARU])
 DOKO_SHIAI = S('どこでサッカーのしあいがありますか。', 'Pertandingan sepak bola diadakan di mana?', 'Where is the soccer match?',
@@ -196,7 +199,7 @@ HANABI_ITSU = S('はなびはいつですか。', 'Kembang apinya kapan?', 'When
 DOYOUBI_HANABI = S('土曜日です。', 'Hari Sabtu.', "It's on Saturday.")
 ISSHO_MATSURI = S('いっしょにおまつりに行きませんか。', 'Maukah pergi ke festival bersama?', 'Want to go to the festival together?',
                   [WO])
-KAIGI_ARU = S('あしたかいぎがあります。', 'Besok ada rapat.', "There's a meeting tomorrow.", [GA_ARU])
+KAIGI_ARU = S('あしたコンサートがあります。', 'Besok ada konser.', "There's a concert tomorrow.", [GA_ARU])
 
 
 @exam_extra
@@ -213,8 +216,8 @@ def _s_matsuri(s):
 
 lesson(
     lambda: sesi(new=[omatsuri, shiai], card=card('N(tempat)でN(acara)があります',
-                                                   'Untuk acara seperti festival atau rapat, tempatnya ditandai で, bukan に: こうえんでおまつりがあります.',
-                                                   'For events like festivals or meetings, the place takes で, not に: こうえんでおまつりがあります.',
+                                                   'Untuk acara seperti festival atau konser, tempatnya ditandai で, bukan に: こうえんでおまつりがあります.',
+                                                   'For events like festivals or concerts, the place takes で, not に: こうえんでおまつりがあります.',
                                                    [KOUEN_MATSURI, GAKKOU_SHIAI]),
                  sents=[KOUEN_MATSURI, DOKO_SHIAI, GAKKOU_SHIAI, ISSHO_MATSURI, KAIGI_ARU]),
     lambda: sesi(new=[hanabi],
@@ -382,7 +385,6 @@ wataru = verb('watarimasu', 'わたる', 'わたる', 'u', 'menyeberang', 'cross
 deru = verb('demasu', '出る', 'でる', 'ru', 'keluar', 'go out', '🚪')
 botan = word('botan', 'ボタン', meaning='tombol', english='button', emoji='🔘')
 osu = verb('oshimasu', 'おす', 'おす', 'u', 'menekan', 'press, push')
-kippu = word('kippu', 'きっぷ', meaning='tiket', english='ticket', emoji='🎫')
 
 MICHI_MASSUGU = S('この道をまっすぐ行ってください。', 'Tolong jalan lurus di jalan ini.', 'Please go straight along this road.',
                   [WO_MOVE, TE_KUDASAI])
@@ -428,7 +430,7 @@ lesson(
     lambda: sesi(new=[shingou, wataru, deru],
                  sents=[SHINGOU_WATATTE, EKI_DETE, MICHI_WATARU_TOKI, MICHI_MASSUGU, MIGI_MAGATTE, MASSUGU_IKU_TO],
                  extra=[_r_michi]),
-    lambda: sesi(new=[botan, osu, kippu],
+    lambda: sesi(new=[botan, osu],
                  sents=[BOTAN_OSU, KIPPU_KAU, MIGI_MAGARU_TO, EKI_DETE, MICHI_WATARU_TOKI, HIMA_TOKI],
                  extra=[_s_kippu, _r_hima]),
 )

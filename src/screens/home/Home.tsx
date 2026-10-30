@@ -5,19 +5,25 @@ import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Paw, Skeleton } from '@/components/ui'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { arrivalPath, FIRST_CITY } from '@/domain/city'
+import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useArrivalSeen } from '@/hooks/useArrival'
 import { useAppState } from '@/hooks/useAppState'
+import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
 import { course } from '@/services/local/contentService'
+import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { ChatOffer } from './ChatOffer'
+import { CityGate, CityHeader } from './CityBoard'
 import { offerChatAgain } from './chatOfferState'
 import { FocusCard } from './FocusCard'
 import { LessonPopover } from './LessonPopover'
@@ -25,6 +31,7 @@ import { nextSessionIndex } from './mapLayout'
 import { PawMap } from './PawMap'
 import { SkipStageSheet } from './SkipStageSheet'
 import { StreakSheet } from './StreakSheet'
+import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
 import styles from './Home.module.css'
 
@@ -37,6 +44,18 @@ export function Home() {
   const navigate = useNavigate()
   const location = useLocation()
   const [toast, showToast] = useToast()
+  const arrivalSeen = useArrivalSeen(FIRST_CITY)
+  const signedUp = state.user?.onboarding != null
+  const { city, select } = useCity(view)
+  const arrivals = state.user?.settings.arrivals
+  const cityArrived = city.meta.id === FIRST_CITY || (arrivals?.includes(city.meta.id) ?? false)
+  // Pengguna lama melihat animasi tiba di Fukuoka sekali setelah fitur ini rilis, dan kota berikutnya
+  // menyambut dengan animasinya sendiri saat pertama dibuka.
+  useEffect(() => {
+    if (!signedUp) return
+    if (!arrivalSeen) navigate(arrivalPath(), { replace: true })
+    else if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
+  }, [signedUp, arrivalSeen, cityArrived, city.meta.id, navigate])
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards
@@ -46,6 +65,7 @@ export function Home() {
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
   const [skipTarget, setSkipTarget] = useState<StageView | null>(null)
   const [streakOpen, setStreakOpen] = useState(false)
+  const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>(
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
@@ -178,13 +198,47 @@ export function Home() {
       />
     )
 
+  const cityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  // Atum menyapa tepat di bawah unit yang sedang berjalan, karena peta langsung digulir ke sana.
+  // Kalau semua unit di kota ini sudah selesai, ia menunggu di bawah peta.
+  const currentUnit = cityStages
+    .flatMap((stage) => stage.units)
+    .find((unit) => unit.status === 'current')
+  const host = (
+    <TabHost tab="belajar" lines={stats.streak > 0 ? [t.hosts.streak(stats.streak)] : []} />
+  )
+  if (currentUnit) {
+    const id = currentUnit.meta.id
+    slots[id] = (
+      <>
+        {host}
+        {slots[id]}
+      </>
+    )
+  }
+
+  const cityIndex = view.cities.findIndex((entry) => entry.meta.id === city.meta.id)
+  const nextCity = view.cities[cityIndex + 1]
+  const goToCity = (target: CityView) => {
+    void select(target.meta.id)
+    window.scrollTo({ top: 0 })
+  }
+
   return (
     <div className={styles.screen}>
       <StatsBar onStreak={() => setStreakOpen(true)} />
       <main className={styles.main}>
         <DemoReturn className={styles.demoReturn} />
+        <div className={styles.cityHead}>
+          <CityHeader
+            city={city}
+            index={cityIndex}
+            total={view.cities.length}
+            onChange={() => navigate('/kota')}
+          />
+        </div>
         <PawMap
-          stages={view.stages}
+          stages={cityStages}
           slots={slots}
           catStage={stats.cat.stage}
           openLessonId={open?.lesson.meta.id ?? null}
@@ -206,6 +260,19 @@ export function Home() {
             )
           }
         />
+        {!currentUnit && <div className={styles.hostFoot}>{host}</div>}
+        {nextCity && (
+          <div className={styles.cityGate}>
+            <CityGate
+              from={city}
+              to={nextCity}
+              failedAt={state.user?.settings.ticketFailedAt?.[nextCity.meta.id]}
+              now={stats.now}
+              onGo={() => goToCity(nextCity)}
+              onTicket={() => setTicketTo(nextCity)}
+            />
+          </div>
+        )}
       </main>
 
       <UnitSheet
@@ -237,6 +304,17 @@ export function Home() {
         }}
       />
       <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
+      <TicketSheet
+        to={ticketTo}
+        from={city}
+        onClose={() => setTicketTo(null)}
+        onStart={(target) => {
+          setTicketTo(null)
+          const path = `/tiket/${target.meta.id}`
+          if (guestBlocked) setLoginFor(path)
+          else navigate(path)
+        }}
+      />
       <LoginPrompt
         open={loginFor !== null}
         required
@@ -249,6 +327,7 @@ export function Home() {
           open === null &&
           sheetUnit === null &&
           skipTarget === null &&
+          ticketTo === null &&
           !streakOpen &&
           loginFor === null
         }

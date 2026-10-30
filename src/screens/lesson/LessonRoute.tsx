@@ -16,6 +16,8 @@ import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { LessonOutcome } from '@/services/types'
+import { InviteCard } from '@/components/app/TabHost'
+import { pickInvite } from '@/domain/hosts'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { CatGrew } from './CatGrew'
@@ -180,6 +182,20 @@ export function LessonRoute() {
   const owned = (costume: string) => puzzles.some((item) => item.costume === costume && item.owned)
   const piece = fresh.findLast((slot) => owned(slot.costume)) ?? fresh.at(-1)
   const puzzle = piece ? puzzles.find((item) => item.costume === piece.costume) : undefined
+  const mistakes = new Set(
+    result.answers.filter((answer) => !answer.correct).map((answer) => answer.questionId),
+  ).size
+  // Ajakan santai hanya tampil kalau tidak ada kartu keping (supaya ringkasan tetap muat satu layar) dan
+  // sesudah ringkasan langsung kembali ke peta, supaya layar kucing tumbuh, jari selesai, dan ajakan masuk
+  // tidak terlewat.
+  const quiet =
+    outcome.cat.before === outcome.cat.after && !outcome.lessonCompleted && !outcome.askToSignIn
+  const invite =
+    piece && puzzle
+      ? null
+      : quiet
+        ? pickInvite({ mistakes, unit: found.unit, items: srs.items, words: srs.words })
+        : null
 
   return (
     <>
@@ -210,17 +226,21 @@ export function LessonRoute() {
           </span>
         }
         extra={
-          piece &&
-          puzzle && (
-            <PuzzleCard
-              costume={piece.costume}
-              total={puzzle.total}
-              pieces={puzzle.pieces}
-              fresh={piece.piece}
-              stage={found.unit.stage}
-              count={fresh.length}
-              wait={1100}
-            />
+          invite ? (
+            <InviteCard invite={invite} onGo={() => navigate(invite.path, { replace: true })} />
+          ) : (
+            piece &&
+            puzzle && (
+              <PuzzleCard
+                costume={piece.costume}
+                total={puzzle.total}
+                pieces={puzzle.pieces}
+                fresh={piece.piece}
+                stage={found.unit.stage}
+                count={fresh.length}
+                wait={1100}
+              />
+            )
           )
         }
         actions={<SummaryButton onClick={afterSummary} />}

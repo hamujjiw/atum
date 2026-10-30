@@ -28,7 +28,7 @@ interface ChoiceExerciseProps {
 }
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
-const isKanjiId = (id: string) => id.startsWith('kanji:')
+const isKanjiId = (id: string) => id.startsWith('kanji:') || id.startsWith('kanjiword:')
 const isKanaId = (id: string) => id.startsWith('kana:')
 /** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
 const isKanaPick = (question: ChoiceQuestion) =>
@@ -40,8 +40,10 @@ function questionTitle(question: ChoiceQuestion): string {
     if (question.face === 'emoji') return t.questions.L10Emoji
     return question.fresh ? t.questions.L10New : t.questions.L10
   }
+  if (question.type === 'L03' && question.sign) return t.questions.sign
   if (question.items.length > 0 && question.items.every(isKanjiId)) {
-    if (question.type === 'L03') return t.questions.kanjiMeaning
+    if (question.type === 'L03')
+      return [...question.prompt.jp].length > 1 ? t.questions.kanjiWord : t.questions.kanjiMeaning
     if (question.type === 'L04') {
       return question.reading ? t.questions.kanjiReading : t.questions.kanjiPick
     }
@@ -99,7 +101,8 @@ export function ChoiceExercise({
     if (question.type === 'L01' && sound && introducing && !kanaDrill)
       audioService.play(question.prompt.jp)
     if (question.type === 'L02' && sound) audioService.play(question.audioText)
-    if (question.type === 'L03' && sound)
+    // Papan kota tidak dibacakan, seperti papan sungguhan.
+    if (question.type === 'L03' && sound && !question.sign)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
     // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
     if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
@@ -185,7 +188,14 @@ export function ChoiceExercise({
         </div>
       )}
 
-      {question.type === 'L03' && (
+      {question.type === 'L03' && question.sign && (
+        <figure className={styles.sign}>
+          <figcaption className={styles.signPlace}>{question.sign}</figcaption>
+          <Jp className={styles.signText}>{question.prompt.jp}</Jp>
+        </figure>
+      )}
+
+      {question.type === 'L03' && !question.sign && (
         <Speech stage={stage}>
           <ListenButton text={question.prompt.audioText ?? question.prompt.jp} />
           <span className={styles.bubbleStack}>

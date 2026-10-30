@@ -16,6 +16,30 @@ export interface Item {
   on?: string
   kun?: string
   example?: string
+  /** Kata yang dikenalkan dalam kana: bentuk kanjinya dan unit mulai dipakai di soal (tugas 19). */
+  kanji?: string
+  kanjiFrom?: string
+  /** Kanji: kata-kata yang memakainya, urut sesuai waktu muncul (paling banyak 6). */
+  words?: KanjiWord[]
+}
+
+export interface KanjiWord {
+  jp: string
+  kana: string
+  meaning: string
+  /** Id butir kosakata, kalau kata itu kosakata (bukan gabungan seperti 四時). */
+  id?: string
+}
+
+/** Tulisan di kota untuk soal baca papan (Kanji di Jalan). */
+export interface CitySign {
+  jp: string
+  kana: string
+  romaji: string
+  meaning: string
+  /** Tempat papan itu ditemui, misalnya "Papan di stasiun". */
+  place: string
+  kanji: string[]
 }
 
 export type RomajiMode = 'always' | 'tap' | 'never'
@@ -47,6 +71,8 @@ export interface ChoiceQuestionL03 extends QuestionBase {
   prompt: { jp: string; audioText?: string }
   choices: string[]
   answer: string
+  /** Soal baca papan (Kanji di Jalan): tempat papan itu, tulisannya tampil sebagai papan tanpa furigana. */
+  sign?: string
 }
 
 export interface ChoiceQuestionL04 extends QuestionBase {
@@ -114,6 +140,8 @@ export interface TraceQuestion extends QuestionBase {
   type: 'L08'
   kana: string
   guided: boolean
+  /** Keterangan di bawah huruf. Kanji: artinya. Kosong untuk kana, yang menampilkan romajinya. */
+  label?: string
 }
 
 export interface StrokeData {
@@ -183,7 +211,11 @@ export interface UnitMeta {
 }
 
 export interface StageMeta {
+  /** Id global (Kota 2 mulai dari 9); nomor yang tampil ada di `number`. */
   id: number
+  /** Kota tempat tahap ini, dan nomornya di dalam kota itu. */
+  city?: string
+  number?: number
   /** Tingkat JLPT, supaya N4 dan N3 nanti bisa ditambahkan sebagai bagian baru. */
   level?: string
   title: string
@@ -195,8 +227,20 @@ export interface StageMeta {
   exam?: { id: string; title: string; badge: string }
 }
 
+export interface CityMeta {
+  id: string
+  name: string
+  /** Nama kota dalam kanji dan kana, untuk papan nama stasiun. */
+  kanji: string
+  kana: string
+  summary: string
+  /** Id tahap kota ini, berurutan. */
+  stages: number[]
+}
+
 export interface Course {
   contentVersion: number
+  cities?: CityMeta[]
   stages: StageMeta[]
   focus?: FocusMeta[]
 }

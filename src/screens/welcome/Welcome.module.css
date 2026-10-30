@@ -395,6 +395,40 @@
   }
 }
 
+/* HP pendek (360 x 640 dan lebih kecil): jarak atas dan antartombol dirapatkan supaya sambutan muat tanpa gulir. */
+@media (max-width: 1023px) and (max-height: 680px) {
+  .brand {
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+  }
+
+  .actions {
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+  }
+
+  .art {
+    margin-top: var(--space-5);
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 600px) {
+  .art {
+    --cat-size: 100px;
+
+    margin-top: var(--space-3);
+  }
+
+  .lockup {
+    --logo-size: 48px;
+    --paw-size: 72px;
+  }
+
+  .brand {
+    padding-top: var(--space-3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .print {
     opacity: 0.2;

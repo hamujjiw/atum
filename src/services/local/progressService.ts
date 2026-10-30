@@ -1,5 +1,10 @@
+import { cleanCatName } from '@/domain/catLook'
 import { catStageOf } from '@/domain/catGrowth'
 import { CHAT_KEY } from '@/domain/chat'
+import { FLASH_KEY } from '@/domain/flash'
+import { isKanjiWordId } from '@/domain/kanjiSession'
+import { storyKey } from '@/domain/story'
+import { ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
 import {
   applyGoalMet,
@@ -134,12 +139,11 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
 }
 
 export const progressService: ProgressService = {
-  async dismissNotice() {
+  async markArrival(city) {
     store.setState((state) => {
-      if (!state.user?.notice) return state
-      const user = { ...state.user }
-      delete user.notice
-      return { ...state, user }
+      if (!state.user || state.user.settings.arrivals?.includes(city)) return state
+      const arrivals = [...(state.user.settings.arrivals ?? []), city]
+      return { ...state, user: { ...state.user, settings: { ...state.user.settings, arrivals } } }
     })
   },
 
@@ -334,13 +338,71 @@ export const progressService: ProgressService = {
     return { ...outcome, correct, total, leveledUp }
   },
 
+  async completeStory(result) {
+    const state = store.getState()
+    const key = storyKey(result.unitId)
+    const previous = state.progress.lessons[key]
+    store.replace({
+      ...state,
+      progress: {
+        ...state.progress,
+        lessons: {
+          ...state.progress.lessons,
+          [key]: {
+            completedAt: Date.now(),
+            bestAccuracy: Math.max(
+              previous?.bestAccuracy ?? 0,
+              result.correct / Math.max(1, result.total),
+            ),
+            timesCompleted: (previous?.timesCompleted ?? 0) + 1,
+            sessionsDone: 0,
+          },
+        },
+      },
+    })
+  },
+
+  async completeFlash(result) {
+    const before = store.getState().progress.lessons[FLASH_KEY]
+    const previousBest = before?.bestAccuracy ?? 0
+    const outcome = await this.completeReview({ answers: result.answers, durationMs: 0 })
+    const state = store.getState()
+    store.replace({
+      ...state,
+      progress: {
+        ...state.progress,
+        lessons: {
+          ...state.progress.lessons,
+          [FLASH_KEY]: {
+            completedAt: Date.now(),
+            bestAccuracy: Math.max(previousBest, result.score),
+            timesCompleted: (before?.timesCompleted ?? 0) + 1,
+            sessionsDone: 0,
+          },
+        },
+      },
+    })
+    return { ...outcome, previousBest, record: result.score > previousBest }
+  },
+
   async completeKanaSession(result) {
     const now = Date.now()
     const state = store.getState()
-    const { items } = applyAnswers(state.srs.items, result.answers, now)
+    // Jawaban kata berkanji (kanjiword:学校) dicatat di srs.kanji; kata yang baru pertama kali dijawab mulai level 1.
+    const only = (keep: (id: string) => boolean) =>
+      result.answers.map((answer) => ({ ...answer, itemIds: answer.itemIds.filter(keep) }))
+    const { items } = applyAnswers(
+      state.srs.items,
+      only((id) => !isKanjiWordId(id)),
+      now,
+    )
     for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
+    const wordAnswers = only(isKanjiWordId)
+    const seeded = { ...(state.srs.kanji ?? {}) }
+    for (const id of wordAnswers.flatMap((answer) => answer.itemIds)) seeded[id] ??= newSrsItem(now)
+    const kanji = applyAnswers(seeded, wordAnswers, now).items
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items } },
+      { ...state, srs: { ...state.srs, items, kanji } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -463,6 +525,41 @@ export const progressService: ProgressService = {
     return { ...outcome, passed, score: result.score }
   },
 
+  async completeTicket(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const passed = result.score >= result.passScore
+    const items = applyAnswers(state.srs.items, result.answers, now).items
+    const { nextState, outcome } = applyActivity(
+      { ...state, srs: { ...state.srs, items } },
+      { xp: passed ? XP.stageExam : 0, lessons: 1, reviews: 0, newItemIds: [] },
+      now,
+    )
+    const id = ticketId(result.city)
+    const before = nextState.progress.units[id]
+    const units = {
+      ...nextState.progress.units,
+      [id]: {
+        status:
+          passed || before?.status === 'completed'
+            ? ('completed' as const)
+            : ('inProgress' as const),
+        testScore: Math.max(result.score, before?.testScore ?? 0),
+      },
+    }
+    const user = nextState.user && {
+      ...nextState.user,
+      settings: {
+        ...nextState.user.settings,
+        ticketFailedAt: passed
+          ? nextState.user.settings.ticketFailedAt
+          : { ...nextState.user.settings.ticketFailedAt, [result.city]: now },
+      },
+    }
+    store.replace({ ...nextState, user, progress: { ...nextState.progress, units } })
+    return { ...outcome, passed, score: result.score }
+  },
+
   async updateSettings(settings) {
     store.setState((state) =>
       state.user
@@ -484,6 +581,17 @@ export const progressService: ProgressService = {
 
   async setMascot(mascot) {
     store.setState((state) => (state.user ? { ...state, user: { ...state.user, mascot } } : state))
+  },
+
+  async setCatLook(look, name) {
+    const catName = cleanCatName(name)
+    store.setState((state) => {
+      if (!state.user) return state
+      const settings = { ...state.user.settings, look }
+      if (catName) settings.catName = catName
+      else delete settings.catName
+      return { ...state, user: { ...state.user, settings } }
+    })
   },
 
   async setCostume(costume) {

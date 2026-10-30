@@ -1,0 +1,125 @@
+.host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.cat {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cat:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+}
+
+/* Gelembung dengan ekor ke arah kucing di kiri. */
+.bubble {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid var(--color-border);
+  border-left: 2px solid var(--color-border);
+  background: var(--color-surface);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.plate {
+  color: var(--color-primary-ink);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+}
+
+.line {
+  animation: line-in var(--duration-base) var(--ease-out);
+}
+
+.invite {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.inviteText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.inviteName {
+  color: var(--color-primary-ink);
+  font-size: var(--text-micro);
+}
+
+.go {
+  flex: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  cursor: pointer;
+}
+
+.go:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+}

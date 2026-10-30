@@ -46,7 +46,8 @@ export function CardView({
     return (
       <>
         <span className={styles.micro}>
-          {t.lesson.newKana} · {position}
+          {t.lesson.newKana}
+          {position && ` · ${position}`}
         </span>
         <section className={styles.card}>
           <div className={styles.cardHero}>
@@ -78,7 +79,8 @@ export function CardView({
     return (
       <>
         <span className={styles.micro}>
-          {t.lesson.newPattern} · {position}
+          {t.lesson.newPattern}
+          {position && ` · ${position}`}
         </span>
         <section className={styles.card}>
           <div className={styles.patternCard}>
@@ -142,7 +144,11 @@ export function CardDeck({ cards, index, romajiMode, stage, items, onNext }: Car
           romajiMode={romajiMode}
           stage={stage}
           items={items}
-          position={t.lesson.cardProgress(index + 1, cards.length).replace('Kartu ', '')}
+          position={
+            cards.length > 1
+              ? t.lesson.cardProgress(index + 1, cards.length).replace('Kartu ', '')
+              : ''
+          }
         />
         <CardDots total={cards.length} index={index} />
       </div>

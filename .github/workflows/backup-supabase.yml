@@ -1,0 +1,60 @@
+# Backup harian tabel atum di Supabase (paket gratis tidak punya backup otomatis).
+# Hanya data tabel public (profiles, progress, srs, admins) yang diekspor, dienkripsi dengan kata sandi simetris
+# sebelum diunggah sebagai artefak, supaya aman walaupun artefak bisa dibuka orang lain. Kata sandi akun tidak ikut
+# karena tabel auth tidak diekspor: pengguna tetap bisa masuk dengan Google atau atur ulang sandinya.
+#
+# Secrets yang harus diisi di repo (Settings > Secrets and variables > Actions):
+#   SUPABASE_DB_URL     alamat database dari dasbor Supabase (Connect > Session pooler), runner GitHub hanya IPv4
+#   BACKUP_PASSPHRASE   kata sandi panjang untuk mengenkripsi backup; simpan juga di pengelola kata sandi
+# Cara memulihkan: docs/Backup_Supabase.md
+name: Backup Supabase
+
+on:
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Pasang pg_dump 17 (sama dengan server Supabase)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Ekspor tabel
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL"
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+            --no-owner --no-privileges --data-only --column-inserts \
+            --table=public.profiles --table=public.progress --table=public.srs --table=public.admins \
+            | gzip -9 > atum-backup.sql.gz
+          test "$(gzip -dc atum-backup.sql.gz | grep -c '^INSERT INTO')" -gt 0
+
+      - name: Enkripsi
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$BACKUP_PASSPHRASE"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSPHRASE" \
+            --symmetric --cipher-algo AES256 -o "atum-backup-$(date -u +%F).sql.gz.gpg" atum-backup.sql.gz
+          rm atum-backup.sql.gz
+
+      - name: Unggah artefak
+        uses: actions/upload-artifact@v4
+        with:
+          name: atum-backup-terenkripsi
+          path: atum-backup-*.sql.gz.gpg
+          retention-days: 14
+          if-no-files-found: error

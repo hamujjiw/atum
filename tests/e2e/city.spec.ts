@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test'
+import { applyPreset } from './helpers'
+
+const button = (page: import('@playwright/test').Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' })
+
+test('kota: gerbang Shinkansen membuka tes tiket ke Hiroshima', async ({ page }) => {
+  await applyPreset(page, /^Siap tes tiket/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()
+  const later = button(page, 'Lain kali')
+  if (await later.isVisible({ timeout: 4000 }).catch(() => false)) await later.click()
+  await button(page, 'Ambil tes tiket').click()
+  await expect(page.getByRole('dialog', { name: 'Tes tiket ke Hiroshima' })).toBeVisible()
+  await button(page, 'Mulai tes').click()
+  await expect(page).toHaveURL(/\/tiket\/hiroshima/)
+  await expect(page.getByText('Tes tiket ke Hiroshima')).toBeVisible()
+})
+
+test('kota: layar pilih kota menampilkan Fukuoka dan Hiroshima yang masih terkunci', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap tes tiket/)
+  await page.goto('/kota')
+  await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
+  await expect(page.getByText('Terkunci')).toBeVisible()
+  await expect(page.getByText(/Tamatkan semua unit Fukuoka, atau lulus tes tiket/)).toBeVisible()
+})
+
+test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Hiroshima/)
+  await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
+  await button(page, 'Lewati').click()
+  await expect(page.getByRole('heading', { name: 'Selamat datang di Hiroshima!' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Cap stasiun didapat/ })).toBeVisible()
+  await button(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Panduan unit 1' })).toBeVisible()
+  // Animasinya hanya sekali: membuka Belajar lagi tidak kembali ke layar tiba.
+  await page.goto('/belajar')
+  await expect(page).toHaveURL(/\/belajar/)
+})

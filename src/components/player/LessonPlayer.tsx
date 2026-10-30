@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
@@ -12,6 +13,7 @@ import { isChoiceCorrect, isOrderCorrect, isTypedCorrect, orderAnswerText } from
 import { comboPageFor, type ComboPage } from '@/domain/combo'
 import type { Card, Item, Question, RomajiMode } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
+import { describeQuestion } from '@/domain/questionReport'
 import {
   createRun,
   currentEntry,
@@ -32,6 +34,7 @@ import { randomPraise, t } from '@/strings'
 import { CardDeck } from './CardDeck'
 import { ComboPop } from './ComboPop'
 import { FeedbackPanel } from './FeedbackPanel'
+import { ReportSheet } from './ReportSheet'
 import { MarkerScene } from './MarkerScene'
 import { TeachCard } from './TeachCard'
 import styles from './Player.module.css'
@@ -130,6 +133,8 @@ export function LessonPlayer({
   const [leaving, setLeaving] = useState(false)
   const leaveTimer = useRef(0)
   const [exitOpen, setExitOpen] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
+  const location = useLocation()
   const [praise, setPraise] = useState(randomPraise)
   const answers = useRef<PlayerAnswer[]>([])
   const [startedAt] = useState(() => Date.now())
@@ -380,6 +385,9 @@ export function LessonPlayer({
             )}
           </div>
           {label && <span className={styles.topLabel}>{label}</span>}
+          {question && !silent && (phase === 'answering' || phase === 'checked') && (
+            <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
+          )}
           {burst > 0 && (
             <span key={burst} className={styles.burst} role="status">
               <span className={styles.burstSparks} aria-hidden="true">
@@ -548,6 +556,18 @@ export function LessonPlayer({
           )}
 
         {pop && <ComboPop page={pop} stage={cat.stage} onDone={closePop} />}
+
+        {question && (
+          <ReportSheet
+            open={reportOpen}
+            onClose={() => setReportOpen(false)}
+            report={{
+              questionId: question.id,
+              questionText: describeQuestion(question),
+              context: `${location.pathname}${location.search}`,
+            }}
+          />
+        )}
 
         <Modal
           open={exitOpen}

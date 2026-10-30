@@ -115,7 +115,13 @@ export function OrderExercise({
 
   return (
     <>
-      <h1 className={styles.title}>{question.kana ? t.questions.L06Kana : t.questions.L06}</h1>
+      <h1 className={styles.title}>
+        {question.kana
+          ? question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
+            ? t.questions.kanjiBuild
+            : t.questions.L06Kana
+          : t.questions.L06}
+      </h1>
       <Speech stage={stage}>
         {'jp' in prompt ? (
           <>

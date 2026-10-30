@@ -13,6 +13,11 @@
   gap: 40px;
 }
 
+/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke banner tahap berikutnya. */
+.stage + .stage {
+  margin-top: 40px;
+}
+
 .stageBanner {
   position: relative;
   display: flex;
@@ -59,12 +64,6 @@
   font-size: var(--text-micro);
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  opacity: 0.9;
-}
-
-.stageSummary {
-  font-size: var(--text-small);
-  line-height: 1.35;
   opacity: 0.9;
 }
 
@@ -179,101 +178,232 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 58px;
+  gap: 52px;
   width: 100%;
 }
 
-.banner {
+.divider {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  min-height: 66px;
-  padding: 10px 8px 10px 10px;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 3px 0 var(--color-border);
-}
-
-.bannerNum {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: linear-gradient(
-    color-mix(in srgb, var(--tahap), var(--color-on-color) 10%),
-    var(--tahap) 60%
-  );
-  box-shadow: 0 3px 0 var(--tahap-edge);
-  color: var(--color-on-color);
-  font-size: 17px;
-}
-
-.bannerText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.bannerSub {
-  color: var(--color-text-muted);
-  font-size: var(--text-micro);
-}
-
-.bannerTitle {
-  font-size: 17px;
-  line-height: 1.25;
-}
-
-.bannerEnd {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: var(--tap-min);
   min-height: var(--tap-min);
-  padding: 0 6px;
-  border-radius: var(--radius-small);
-  color: var(--tahap-ink);
-  font-size: var(--text-micro);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
 }
 
-.bannerDone {
-  border-color: var(--color-done-soft);
-  background: var(--color-done-soft);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--color-done) 45%, var(--color-done-soft));
+.divider::before,
+.divider::after {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-border);
+  content: '';
 }
 
-.bannerDone .bannerNum {
-  background: linear-gradient(var(--color-done-light), var(--color-done) 60%);
-  box-shadow: 0 3px 0 var(--color-done-edge);
-  color: var(--color-done-ink);
+.dividerText {
+  max-width: 70%;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.bannerDone .bannerSub,
-.bannerDone .bannerEnd {
+.dividerDone {
   color: var(--color-done-text);
 }
 
-.bannerLocked {
-  background: var(--color-background-2);
-}
-
-.bannerLocked .bannerNum {
-  background: var(--color-locked);
-  box-shadow: 0 3px 0 var(--color-locked-dark);
+.dividerLocked {
   color: var(--color-text-2);
 }
 
-.bannerLocked .bannerEnd {
-  color: var(--color-text-muted);
+/* Kartu unit yang menempel di bawah bar atas dan berganti saat peta digulir. Pita latar di atasnya
+   menutup peta yang lewat di celah antara bar atas dan kartu. */
+.barWrap {
+  position: sticky;
+  top: 64px;
+  z-index: 4;
+  height: 0;
+  margin: 0 calc(-1 * var(--space-4)) -40px;
+}
+
+.barWrap[data-hidden] {
+  visibility: hidden;
+}
+
+/* Pita latar di atas kartu menutup peta yang lewat di celah antara bar atas dan kartu. */
+.barInner {
+  padding: var(--space-2) var(--space-4) 0;
+  background: linear-gradient(var(--color-background) 60%, transparent);
+  animation: bar-drop var(--duration-slow) var(--ease-out);
+}
+
+.barWrap[data-hidden] .barInner {
+  animation: none;
+}
+
+.unitBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 68px;
+  padding: 8px 8px 8px 16px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--tahap);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-on-color) 12%, transparent),
+    transparent 65%
+  );
+  box-shadow: 0 4px 0 var(--tahap-edge);
+  color: var(--color-on-color);
+  transition:
+    background-color var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.unitBar::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--color-on-color) 0 5px, transparent 5.5px),
+    radial-gradient(circle, var(--color-on-color) 0 2.5px, transparent 3px);
+  background-position:
+    0 0,
+    22px 22px;
+  background-size:
+    44px 44px,
+    44px 44px;
+  opacity: 0.14;
+  mask-image: linear-gradient(90deg, transparent 40%, var(--color-text));
+  content: '';
+}
+
+.unitBar > * {
+  position: relative;
+}
+
+.barText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  animation: bar-in var(--duration-base) var(--ease-out);
+}
+
+.barKicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-micro);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.barTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.barGuide {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-on-color) 20%, transparent);
+  color: inherit;
+}
+
+.barGuide:active {
+  background: color-mix(in srgb, var(--color-on-color) 30%, transparent);
+}
+
+@keyframes bar-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Tombol kembali ke pelajaran yang sedang berjalan, menempel di pojok kanan bawah peta. */
+.jumpWrap {
+  position: sticky;
+  bottom: calc(78px + env(safe-area-inset-bottom) + var(--space-3));
+  z-index: 4;
+  align-self: flex-end;
+  width: 52px;
+  height: 0;
+  margin-top: -40px;
+}
+
+.jump {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border);
+  color: var(--color-primary-ink);
+  animation: bar-in var(--duration-base) var(--ease-out);
+}
+
+.jump:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-border);
+}
+
+.jump[data-dir='up'] svg {
+  transform: rotate(-90deg);
+}
+
+.jump[data-dir='down'] svg {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unitBar {
+    transition: none;
+  }
+
+  .barInner,
+  .barText,
+  .jump {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .barWrap {
+    top: 0;
+  }
+
+  .barInner {
+    padding-top: var(--space-3);
+  }
+
+  .jumpWrap {
+    bottom: var(--space-5);
+  }
 }
 
 .paw {
@@ -477,11 +607,6 @@
 .padName {
   font-size: 16px;
   line-height: 1.2;
-}
-
-.padSub {
-  font-size: var(--text-micro);
-  opacity: 0.92;
 }
 
 .padDone {

@@ -129,6 +129,7 @@ export function createSync(supabase: SupabaseClient) {
       srs: {
         items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}),
         words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}),
+        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}),
       },
     }
   }
@@ -170,9 +171,12 @@ export function createSync(supabase: SupabaseClient) {
         guest_lesson_used: progress.guestLessonUsed,
         last_accuracy: progress.lastAccuracy ?? null,
       }),
-      supabase
-        .from('srs')
-        .upsert({ user_id: uid, items: json(srs.items), words: json(srs.words ?? {}) }),
+      supabase.from('srs').upsert({
+        user_id: uid,
+        items: json(srs.items),
+        words: json(srs.words ?? {}),
+        kanji: json(srs.kanji ?? {}),
+      }),
     ])
     const failed = results.find((result) => result.error)
     if (failed?.error) throw failed.error

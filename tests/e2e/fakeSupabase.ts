@@ -63,6 +63,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     admins: new Map(),
   }
   const writes: { table: string; row: Row }[] = []
+  const reports: Row[] = []
   const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
   const keyOf = (table: string) => (table === 'profiles' ? 'id' : 'user_id')
@@ -133,9 +134,35 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
       return route.fulfill({ status: 204, headers: CORS })
     }
 
+    if (path === '/rest/v1/rpc/admin_retention') {
+      // Seperti fungsi di server: hanya admin yang dijawab, dan isinya angka agregat tanpa data pribadi.
+      if (!current || !tables.admins.has(current.id))
+        return json(route, 403, { code: '42501', message: 'not authorized' })
+      return json(route, 200, {
+        generated: '2026-10-29T00:00:00Z',
+        accounts: 50,
+        signups: [{ day: '2026-10-28', count: 5 }],
+        retention: {
+          d1: { eligible: 49, returned: 16 },
+          d7: { eligible: 11, returned: 0 },
+          d30: { eligible: 0, returned: 0 },
+        },
+        dau: 12,
+        wau: 39,
+        mau: 45,
+        stopped: 3,
+        stoppedAt: [{ lesson: 'u1-l2', count: 2 }],
+      })
+    }
     if (path === '/rest/v1/rpc/delete_account') {
       if (current) for (const table of Object.values(tables)) table.delete(current.id)
       return route.fulfill({ status: 204, headers: CORS })
+    }
+    if (path === '/rest/v1/content_reports' && request.method() === 'POST') {
+      // Seperti RLS di server: hanya pengguna yang masuk, dan user_id diisi dari sesinya.
+      if (!current) return json(route, 401, { code: '42501', message: 'not authorized' })
+      reports.push({ ...(request.postDataJSON() as Row), user_id: current.id })
+      return route.fulfill({ status: 201, headers: CORS })
     }
     const table = path.replace('/rest/v1/', '')
     const rows = tables[table]
@@ -191,6 +218,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
   return {
     tables,
     writes,
+    reports,
     google,
     /** Permintaan baca berikutnya ke tabel ini ditolak sekali. */
     rejectNextRead(table: string) {

@@ -1,27 +1,26 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
+import { CatLooks } from '@/components/app/CatLooks'
 import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
-import { STAGE_LEVEL } from '@/domain/catGrowth'
-import { ownedCostumes } from '@/domain/costume'
+import type { CatLook } from '@/domain/catLook'
 import { dayTime, lastDays, weekday } from '@/domain/dates'
+import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
-import { kanaOrder } from '@/domain/kanaSession'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
-import { useMascot } from '@/hooks/useMascot'
+import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { course, itemsById, kanaTable } from '@/services/local/contentService'
+import { progressService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
 import { formatMonth, formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { ProfileHero } from './ProfileHero'
-
-const KANA_TOTAL = kanaOrder(kanaTable, 'hira').length + kanaOrder(kanaTable, 'kata').length
 
 /** Lencana yang tampil di kartu; sisanya di lembar "Lihat semua lencana". */
 const BADGE_PREVIEW = 3
@@ -84,10 +83,15 @@ export function Profile() {
   const navigate = useNavigate()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
-  const [sheet, setSheet] = useState<'activity' | 'badges' | null>(null)
+  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | null>(null)
   const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
   const mascot = useMascot()
+  const catName = useCatName()
+  const savedLook = useCatLook()
+  const [draftLook, setDraftLook] = useState<CatLook>(savedLook)
+  const [draftName, setDraftName] = useState('')
+  const [draftMascot, setDraftMascot] = useState(mascot)
   const { cat } = stats
   const guest = auth.status !== 'linked'
   const stageName = t.cat.stageLong[cat.stage]
@@ -110,6 +114,7 @@ export function Profile() {
   const goalName = t.onboarding.goals[goal].name
   const reason = user?.onboarding?.reason
   const journey = journeyOf(course, progress, goal, stats.today)
+  const visited = user?.settings.arrivals ?? []
   const counts = learningCounts(srs.items, itemsById)
   const calendar = calendarDays(stats.today)
   const active = (day: string) =>
@@ -123,7 +128,7 @@ export function Profile() {
     <main className={styles.profile}>
       <ProfileHero
         stage={cat.stage}
-        catLabel={t.home.catLabel(t.mascots[mascot].name, stageName, age)}
+        catLabel={t.home.catLabel(catName, stageName, age)}
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
@@ -134,11 +139,7 @@ export function Profile() {
         <h1 className={page.title}>
           {guest ? t.profile.guest : (user?.displayName ?? t.profile.guest)}
         </h1>
-        <span className={page.small}>
-          {guest || !user?.provider
-            ? t.profile.guestNote
-            : t.profile.joined(formatMonth(user.createdAt), t.profile.provider[user.provider])}
-        </span>
+        {guest && <span className={page.small}>{t.profile.guestNote}</span>}
         <div className={styles.chips}>
           {reason && (
             <span className={styles.chip}>
@@ -186,7 +187,7 @@ export function Profile() {
               {t.profile.journeyTitle}
             </h2>
             <span className={styles.stageChip}>
-              {t.profile.journeyStage(journey.stageId, journey.stageCount)}
+              {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
             </span>
           </div>
           <ProgressBar
@@ -196,14 +197,43 @@ export function Profile() {
           <p className={page.small}>
             {[
               t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal),
-              t.profile.journeyKana(counts.kana, KANA_TOTAL),
+              t.profile.journeyKana(counts.kana),
               ...(counts.kanji > 0 ? [t.profile.journeyKanji(counts.kanji)] : []),
             ].join(' · ')}
             {'. '}
             {journey.finishDay
-              ? t.profile.journeyFinish(goalName, formatMonth(dayTime(journey.finishDay)))
+              ? t.profile.journeyFinish(formatMonth(dayTime(journey.finishDay)))
               : t.profile.journeyDone}
           </p>
+        </section>
+
+        <section className={page.card} aria-labelledby="cap-stasiun">
+          <div className={page.between}>
+            <h2 id="cap-stasiun" className={styles.cardTitle}>
+              {t.city.stampsTitle}
+            </h2>
+            <span className={styles.stageChip}>
+              {t.city.stampsCount(visited.length, ROUTE_KANA.length)}
+            </span>
+          </div>
+          <ul className={styles.stamps}>
+            {ROUTE_KANA.map((kana) => {
+              const city = citiesOf(course).find((entry) => entry.kana === kana)
+              const done = city !== undefined && visited.includes(city.id)
+              const name = city?.name ?? kana
+              return (
+                <li
+                  key={kana}
+                  className={cx(styles.stamp, done && styles.stampDone)}
+                  aria-label={done ? t.city.stampDone(name) : t.city.stampEmpty(name)}
+                >
+                  <span lang="ja" aria-hidden="true">
+                    {done && city ? city.kanji : kana}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
         </section>
 
         <section className={page.card}>
@@ -211,9 +241,7 @@ export function Profile() {
             <Cat stage={cat.stage} size={64} animated={false} label="" />
             <div className={styles.catText}>
               <div className={page.between}>
-                <h2 className={styles.cardTitle}>
-                  {t.profile.catTitle(t.mascots[mascot].name, stageName, age)}
-                </h2>
+                <h2 className={styles.cardTitle}>{catName}</h2>
                 <span className={styles.stageChip}>{t.cat.level(cat.level)}</span>
               </div>
               <ProgressBar
@@ -223,22 +251,30 @@ export function Profile() {
               />
               <span className={page.micro}>
                 {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
-                {cat.next
-                  ? ` · ${t.cat.stageAt(t.cat.stageLong[cat.next], STAGE_LEVEL[cat.next])}`
-                  : ` ${t.cat.maxStage}`}
               </span>
             </div>
           </div>
+          <button
+            type="button"
+            className={styles.wardrobe}
+            onClick={() => {
+              setDraftLook(savedLook)
+              setDraftName(user?.settings.catName ?? '')
+              setDraftMascot(mascot)
+              setSheet('look')
+            }}
+          >
+            <span className={styles.wardrobeIcon}>
+              <Icon name="star" size={22} />
+            </span>
+            <span className={page.grow}>{t.look.edit}</span>
+            <Icon name="chevronRight" size={20} />
+          </button>
           <button type="button" className={styles.wardrobe} onClick={() => navigate('/lemari')}>
             <span className={styles.wardrobeIcon}>
               <Icon name="hanger" size={22} />
             </span>
-            <span className={page.grow}>
-              <span>{t.wardrobe.entry}</span>
-              <span className={page.small}>
-                {t.wardrobe.entryBody(ownedCostumes(course, progress, user?.createdAt ?? 0).length)}
-              </span>
-            </span>
+            <span className={page.grow}>{t.wardrobe.entry}</span>
             <Icon name="chevronRight" size={20} />
           </button>
         </section>
@@ -320,6 +356,29 @@ export function Profile() {
           ) : (
             <BarChart bars={bars} caption={t.profile.chartTitle} height={140} />
           )}
+        </div>
+      </BottomSheet>
+      <BottomSheet open={sheet === 'look'} onClose={() => setSheet(null)} title={t.look.title}>
+        <div className={styles.sheet}>
+          <CatLooks
+            mascot={draftMascot}
+            stage={cat.stage}
+            look={draftLook}
+            name={draftName}
+            onLook={setDraftLook}
+            onName={setDraftName}
+            onMascot={setDraftMascot}
+          />
+          <Button
+            block
+            onClick={async () => {
+              await progressService.setMascot(draftMascot)
+              await progressService.setCatLook(draftLook, draftName)
+              setSheet(null)
+            }}
+          >
+            {t.look.save}
+          </Button>
         </div>
       </BottomSheet>
       <BottomSheet

@@ -4,6 +4,7 @@ import { kanaOrder } from '@/domain/kanaSession'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import { course, kanaTable } from '@/services/local/contentService'
+import { FIRST_CITY } from '@/domain/city'
 import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
 import type { MascotId } from '@/domain/mascot'
@@ -19,6 +20,8 @@ export const PRESETS = [
   'mulaiKanji',
   'mulaiTahap3',
   'mulaiTahap8',
+  'siapTiket',
+  'mulaiHiroshima',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -71,6 +74,7 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
   const today = localDate(now)
   const user: UserDoc = {
     ...newUser(now - 24 * DAY),
+    settings: { ...newUser(now).settings, arrivals: [FIRST_CITY] },
     displayName: name,
     provider,
     email: provider === 'email' ? `${name.toLowerCase()}@contoh.com` : null,
@@ -170,6 +174,7 @@ function guestAfterFirstSession(now: number): AppState {
   const today = localDate(now)
   const user: UserDoc = {
     ...newUser(now - HOUR),
+    settings: { ...newUser(now).settings, arrivals: [FIRST_CITY] },
     onboarding: {
       reason: 'budaya',
       dailyGoal: 2,
@@ -311,6 +316,10 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
       return withMascot(stagesDone(now, 2, 720), 'mochi')
     case 'mulaiTahap8':
       return withMascot(stagesDone(now, 7, 2450), 'ace')
+    case 'siapTiket':
+      return withMascot(stagesDone(now, 4, 1500), 'miko')
+    case 'mulaiHiroshima':
+      return withMascot(stagesDone(now, 8, 3000), 'mochi')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

@@ -1,6 +1,7 @@
 import { CostumeUnlocked } from '@/components/app/CostumeReward'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
+import { tahapOf } from '@/domain/city'
 import type { CostumeId } from '@/domain/costume'
 import type { UnitMeta } from '@/domain/content'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -20,6 +21,8 @@ interface UnitPassedProps {
   outcome: TestOutcome
   stage: CatStage
   nextLabel: string
+  /** Tujuan unit yang baru dilewati, ditampilkan sebagai kemampuan baru. */
+  canDo?: string
   /** Kostum yang baru terbuka karena lulus kali ini. */
   costume?: { id: CostumeId; special: boolean }
   onNext: () => void
@@ -34,6 +37,7 @@ export function UnitPassed({
   outcome,
   stage,
   nextLabel,
+  canDo,
   costume,
   onNext,
   onMap,
@@ -62,6 +66,7 @@ export function UnitPassed({
         <div className={cx(styles.center, styles.rise)} style={delay(200)}>
           <span className={styles.microGold}>{label}</span>
           <h1 className={cx(styles.display, styles.shine)}>{title}</h1>
+          {canDo && <p className={styles.canDo}>{t.unitPassed.canDo(canDo)}</p>}
         </div>
         <div className={styles.awards}>
           <Award
@@ -91,7 +96,7 @@ export function UnitPassed({
           <div
             className={cx(styles.nextCard, styles.rise)}
             style={delay(900)}
-            data-tahap={next.stage}
+            data-tahap={tahapOf(next.stage)}
           >
             <span className={styles.nextNode}>
               {next.lessons[0]?.glyph ? <Jp>{next.lessons[0].glyph}</Jp> : <Icon name="star" />}

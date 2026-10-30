@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
+import { stageNumber } from '@/domain/city'
 import { completedBetween } from '@/domain/costume'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
@@ -59,6 +60,7 @@ export function StageSkipRoute() {
   )
 
   const goal = course.stages.find((stage) => stage.id === target)
+  const shown = goal ? stageNumber(goal) : target
   if (!goal || skipped.length === 0) return <NotReady />
   if (exams.status === 'loading') return <Loading />
   if (!loaded || loaded.length !== examIds.length) return <NotReady />
@@ -91,7 +93,7 @@ export function StageSkipRoute() {
         questions={questions}
         items={itemsById}
         mode="test"
-        label={t.skipStage.label(target)}
+        label={t.skipStage.label(shown)}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
       />
@@ -116,7 +118,7 @@ export function StageSkipRoute() {
       <UnitPassed
         costume={costume ? { id: costume, special: false } : undefined}
         label={t.skipStage.passedLabel}
-        title={t.skipStage.passedTitle(target)}
+        title={t.skipStage.passedTitle(shown)}
         count={{ label: t.unitPassed.units, value: units.length }}
         next={goal.units[0] ?? null}
         nextLabel={t.common.continue}

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Icon, type IconName } from '@/components/ui'
+import { FLASH_KEY, FLASH_MIN_WORDS, flashAvailable } from '@/domain/flash'
 import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -16,7 +17,9 @@ const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string 
 
 export function PracticeModes({ now }: { now: number }) {
   const navigate = useNavigate()
-  const { srs } = useAppState()
+  const { srs, progress } = useAppState()
+  const flash = flashAvailable(srs.items, itemsById)
+  const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
   return (
     <section className={styles.modes} aria-labelledby="practice-title">
@@ -39,13 +42,31 @@ export function PracticeModes({ now }: { now: number }) {
                 <Icon name={size === 0 ? 'lock' : mode.icon} size={22} />
               </span>
               <span className={styles.modeName}>{copy.name}</span>
-              <span className={styles.modeDetail}>
-                {size === 0 ? t.review.modeLocked(MIN_WORDS) : copy.detail}
-              </span>
+              {size === 0 && (
+                <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
+              )}
             </button>
           )
         })}
       </div>
+      <button
+        type="button"
+        className={cx(styles.mode, styles.modeWide)}
+        disabled={!flash}
+        onClick={() => navigate('/ulangan/kilat')}
+      >
+        <span className={cx(styles.modeIcon, styles.toneDone)}>
+          <Icon name={flash ? 'bolt' : 'lock'} size={22} />
+        </span>
+        <span className={styles.modeText}>
+          <span className={styles.modeName}>{t.review.flash.name}</span>
+          {(!flash || best > 0) && (
+            <span className={styles.modeDetail}>
+              {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
+            </span>
+          )}
+        </span>
+      </button>
     </section>
   )
 }

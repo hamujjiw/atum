@@ -26,10 +26,11 @@ import {
 } from '@/services'
 import type { RomajiAid, Settings as SettingsDoc, ThemeMode, VoiceSource } from '@/services/types'
 import { t } from '@/strings'
+import { AdminRetention } from './AdminRetention'
 import styles from './Settings.module.css'
 
 const ROMAJI_OPTIONS: RomajiAid[] = ['auto', 'always', 'never']
-const FURIGANA_OPTIONS: RomajiAid[] = ['always', 'never']
+const FURIGANA_OPTIONS: RomajiAid[] = ['always', 'auto', 'never']
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
 const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
 /** Contoh kalimat saat jenis suara diganti, supaya bedanya langsung terdengar. */
@@ -37,7 +38,18 @@ const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
 const VOICE_SAMPLE = 'はじめまして。リナです。'
 
 const TOGGLES: {
-  key: Exclude<keyof SettingsDoc, 'furigana' | 'romaji' | 'theme' | 'voice'>
+  key: Exclude<
+    keyof SettingsDoc,
+    | 'furigana'
+    | 'romaji'
+    | 'theme'
+    | 'voice'
+    | 'arrivals'
+    | 'look'
+    | 'catName'
+    | 'ticketFailedAt'
+    | 'city'
+  >
   icon: IconName
   tone: string
 }[] = [
@@ -86,10 +98,7 @@ export function Settings() {
           </div>
           {reason && (
             <div className={cx(page.row, page.stack)}>
-              <span className={page.grow}>
-                <span>{t.focus.settingTitle}</span>
-                <span className={page.small}>{t.focus.settingBody}</span>
-              </span>
+              <span className={page.grow}>{t.focus.settingTitle}</span>
               <Segmented<Reason>
                 label={t.focus.settingTitle}
                 value={reason}
@@ -99,10 +108,7 @@ export function Settings() {
             </div>
           )}
           <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>
-              <span>{t.settings.romaji}</span>
-              <span className={page.small}>{t.settings.romajiBody}</span>
-            </span>
+            <span className={page.grow}>{t.settings.romaji}</span>
             <Segmented<RomajiAid>
               label={t.settings.romaji}
               value={settings?.romaji ?? 'auto'}
@@ -120,15 +126,8 @@ export function Settings() {
               </span>
               <span className={page.grow}>
                 <span>{t.settings[toggle.key]}</span>
-                {toggle.key === 'music' && (
-                  <span className={page.small}>{t.settings.musicBody}</span>
-                )}
-                {toggle.key === 'haptics' && (
-                  <span className={page.small}>
-                    {audioService.hapticsSupported
-                      ? t.settings.hapticsBody
-                      : t.settings.hapticsUnsupported}
-                  </span>
+                {toggle.key === 'haptics' && !audioService.hapticsSupported && (
+                  <span className={page.small}>{t.settings.hapticsUnsupported}</span>
                 )}
               </span>
               <Switch
@@ -141,9 +140,7 @@ export function Settings() {
           <div className={cx(page.row, page.stack)}>
             <span className={page.grow}>
               <span>{t.settings.voice}</span>
-              <span className={page.small}>
-                {deviceVoice ? t.settings.voiceBody(deviceVoice) : t.settings.voiceNoDevice}
-              </span>
+              {!deviceVoice && <span className={page.small}>{t.settings.voiceNoDevice}</span>}
             </span>
             {deviceVoice && (
               <Segmented<VoiceSource>
@@ -162,10 +159,7 @@ export function Settings() {
             )}
           </div>
           <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>
-              <span>{t.settings.furigana}</span>
-              <span className={page.small}>{t.settings.furiganaBody}</span>
-            </span>
+            <span className={page.grow}>{t.settings.furigana}</span>
             <Segmented<RomajiAid>
               label={t.settings.furigana}
               value={furiganaMode(settings?.furigana)}
@@ -181,10 +175,7 @@ export function Settings() {
         <h2 className={page.section}>{t.settings.appearance}</h2>
         <div className={page.list}>
           <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>
-              <span>{t.language.label}</span>
-              <span className={page.small}>{t.language.body}</span>
-            </span>
+            <span className={page.grow}>{t.language.label}</span>
             <Segmented<Locale>
               label={t.language.label}
               value={localeService.locale}
@@ -193,10 +184,7 @@ export function Settings() {
             />
           </div>
           <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>
-              <span>{t.settings.theme}</span>
-              <span className={page.small}>{t.settings.themeBody}</span>
-            </span>
+            <span className={page.grow}>{t.settings.theme}</span>
             <Segmented<ThemeMode>
               label={t.settings.theme}
               value={settings?.theme ?? 'system'}
@@ -273,6 +261,7 @@ export function Settings() {
                     </button>
                   ))}
               </div>
+              <AdminRetention />
             </section>
           </>
         )}

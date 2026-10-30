@@ -1,4 +1,5 @@
 import { BottomSheet, Button } from '@/components/ui'
+import { stageNumber, tahapOf } from '@/domain/city'
 import type { StageView } from '@/domain/courseView'
 import { t } from '@/strings'
 import styles from './Home.module.css'
@@ -20,7 +21,7 @@ export function SkipStageSheet({ stage, skipped, onClose, onStart }: SkipStageSh
     <BottomSheet
       open={stage !== null}
       onClose={onClose}
-      title={stage ? t.skipStage.title(stage.meta.id) : ''}
+      title={stage ? t.skipStage.title(stageNumber(stage.meta)) : ''}
       footer={
         stage ? (
           <>
@@ -35,8 +36,8 @@ export function SkipStageSheet({ stage, skipped, onClose, onStart }: SkipStageSh
       }
     >
       {stage && first && last && (
-        <div className={styles.sheetBody} data-tahap={stage.meta.id}>
-          <p>{t.skipStage.body(first.meta.id, last.meta.id)}</p>
+        <div className={styles.sheetBody} data-tahap={tahapOf(stage.meta.id)}>
+          <p>{t.skipStage.body(stageNumber(first.meta), stageNumber(last.meta))}</p>
           <p className={styles.small}>{t.skipStage.rule}</p>
         </div>
       )}

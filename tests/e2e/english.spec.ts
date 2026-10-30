@@ -24,8 +24,8 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('radio', { name: /English/ })).toBeChecked()
   await button(page, 'Next').click()
   await button(page, 'Skip').click()
-  await page.getByRole('radio', { name: /Atum/ }).click()
-  await button(page, 'Adopt Atum').click()
+  await expect(page.getByRole('heading', { name: 'Make your cat' })).toBeVisible()
+  await button(page, /^Adopt /).click()
   await page.getByRole('radio', { name: /Culture/ }).click()
   await button(page, 'Continue').click()
   await page.getByRole('radio', { name: /Regular/ }).click()
@@ -33,11 +33,15 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await page.getByRole('radio', { name: /Not at all/ }).click()
   await button(page, 'Continue').click()
 
+  // Layar tiba di kota ikut berbahasa Inggris.
+  await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
+  await button(page, 'Skip').click()
+  await button(page, 'Start learning').click()
   await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
   // Kartu pola diterjemahkan, kalimat Jepangnya tetap.
   await expect(page.getByText(/^New pattern/)).toBeVisible()
   await expect(page.getByText(/^To say "N1 is N2"/)).toBeVisible()
-  await expect(page.getByText("I'm a student.")).toBeVisible()
+  await expect(page.getByText("I'm Kim.")).toBeVisible()
   await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')
   for (let card = 0; card < 4 && !(await choices.count()); card += 1) {

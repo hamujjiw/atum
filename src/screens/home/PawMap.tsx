@@ -1,11 +1,12 @@
-import { Fragment, type ReactNode, type Ref } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
+import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
-import { course } from '@/services/local/contentService'
+import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import { toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
@@ -55,10 +56,70 @@ export function PawMap({
   const offsets = stages.map((_, index) =>
     stages.slice(0, index).reduce((sum, stage) => sum + stage.units.length, 0),
   )
+  const mapRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const units = stages.flatMap((stage) => stage.units.map((unit) => ({ stage, unit })))
+  const unitKey = units.map(({ unit }) => unit.meta.id).join()
+  const [activeId, setActiveId] = useState<string | undefined>(undefined)
+  const [jump, setJump] = useState<'up' | 'down' | null>(null)
+
+  // Kartu unit di atas mengikuti unit yang sedang lewat di bawahnya, dan tombol panah muncul kalau
+  // pelajaran yang sedang berjalan keluar dari layar.
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const map = mapRef.current
+      const bar = barRef.current
+      if (!map || !bar) return
+      const line = bar.getBoundingClientRect().bottom + 12
+      let active: string | undefined
+      for (const block of map.querySelectorAll<HTMLElement>('[data-unit]')) {
+        if (block.getBoundingClientRect().top > line) break
+        active = block.dataset.unit
+      }
+      setActiveId(active)
+      const current = map.querySelector('[data-current]')?.getBoundingClientRect()
+      setJump(
+        !current
+          ? null
+          : current.bottom < line
+            ? 'up'
+            : current.top > window.innerHeight - JUMP_MARGIN
+              ? 'down'
+              : null,
+      )
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [unitKey])
+
+  // Di atas unit pertama kartu belum tampil, karena banner tahap di bawahnya sudah memberi tahu tempatnya.
+  const active = units.find(({ unit }) => unit.meta.id === activeId)
+  const shown = active ?? units[0]
+
   return (
-    <div className={styles.map}>
+    <div ref={mapRef} className={styles.map}>
+      {shown && (
+        <UnitBar
+          barRef={barRef}
+          stage={shown.stage}
+          unit={shown.unit}
+          hidden={!active}
+          onGuide={handlers.onGuide}
+        />
+      )}
       {stages.map((stage, stageIndex) => (
-        <section key={stage.meta.id} className={styles.stage} data-tahap={stage.meta.id}>
+        <section key={stage.meta.id} className={styles.stage} data-tahap={tahapOf(stage.meta.id)}>
           <StageBanner stage={stage} onSkip={handlers.onSkipStage} />
           {stage.units.map((unit, unitIndex) => {
             const step = (offsets[stageIndex] ?? 0) + unitIndex + 1
@@ -96,6 +157,67 @@ export function PawMap({
           )}
         </section>
       ))}
+      {jump && (
+        <div className={styles.jumpWrap}>
+          <button
+            type="button"
+            className={styles.jump}
+            data-dir={jump}
+            aria-label={t.home.jumpToCurrent}
+            onClick={() =>
+              mapRef.current
+                ?.querySelector('[data-current]')
+                ?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' })
+            }
+          >
+            <Icon name="chevronRight" size={26} strokeWidth={2.6} />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Jarak dari bawah layar (bar tab) yang dianggap sudah keluar dari pandangan. */
+const JUMP_MARGIN = 96
+
+function UnitBar({
+  barRef,
+  stage,
+  unit,
+  hidden,
+  onGuide,
+}: {
+  barRef: Ref<HTMLDivElement>
+  stage: StageView
+  unit: UnitView
+  hidden: boolean
+  onGuide: (unit: UnitView) => void
+}) {
+  const locked = unit.status === 'locked'
+  return (
+    <div className={styles.barWrap} data-hidden={hidden || undefined} aria-hidden={hidden}>
+      <div className={styles.barInner}>
+        <div ref={barRef} className={styles.unitBar} data-tahap={tahapOf(stage.meta.id)}>
+          <span key={unit.meta.id} className={styles.barText}>
+            <span className={styles.barKicker}>
+              {t.home.unitBarKicker(stageNumber(stage.meta), unit.meta.code)}
+              {unit.status === 'completed' && (
+                <Icon name="crown" size={16} label={t.home.unitPassed} />
+              )}
+            </span>
+            <span className={styles.barTitle}>{unit.meta.title}</span>
+          </span>
+          <button
+            type="button"
+            className={styles.barGuide}
+            aria-label={t.home.unitBarGuide(unit.meta.code)}
+            onClick={() => onGuide(unit)}
+          >
+            <Icon name={locked ? 'lock' : 'book'} size={22} />
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -105,15 +227,8 @@ function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: Stag
     return (
       <div className={cx(styles.stageBanner, styles.stageLocked)}>
         <span className={styles.stageText}>
-          <span className={styles.stageSub}>
-            {t.home.stageBannerLocked(
-              stage.meta.id,
-              course.stages.length,
-              stage.meta.unitCount ?? 0,
-            )}
-          </span>
+          <span className={styles.stageSub}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
           <span className={styles.stageTitle}>{stage.meta.title}</span>
-          {stage.meta.summary && <span className={styles.stageSummary}>{stage.meta.summary}</span>}
         </span>
         {stage.meta.plannedUnits && stage.meta.plannedUnits.length > 0 && (
           <details className={styles.planned}>
@@ -141,18 +256,11 @@ function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: Stag
   return (
     <div className={styles.stageBanner}>
       <span className={styles.stageText}>
-        <span className={styles.stageSub}>
-          {t.home.stageBanner(
-            stage.meta.id,
-            course.stages.length,
-            stage.unitsDone,
-            stage.units.length,
-          )}
-        </span>
+        <span className={styles.stageSub}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
         <span className={styles.stageTitle}>{stage.meta.title}</span>
         {canSkipTo(stage) && (
           <button type="button" className={styles.skipStage} onClick={() => onSkip(stage)}>
-            {t.skipStage.button(stage.meta.id)}
+            {t.skipStage.button(stageNumber(stage.meta))}
             <Icon name="chevronRight" size={16} strokeWidth={2.6} />
           </button>
         )}
@@ -184,38 +292,19 @@ function UnitBlock({
   const { meta } = unit
   const done = unit.status === 'completed'
   const locked = unit.status === 'locked'
-  const sub = done
-    ? t.home.unitSub(meta.code, meta.lessons.length, meta.lessons.length)
-    : locked
-      ? t.home.unitLockedSub(meta.code)
-      : t.home.unitSub(meta.code, unit.lessonsDone, meta.lessons.length)
   const current = unit.lessons.find((lesson) => lesson.status === 'current')
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
 
   return (
-    <div className={styles.unitBlock}>
-      <div className={cx(styles.banner, done && styles.bannerDone, locked && styles.bannerLocked)}>
-        <span className={styles.bannerNum}>{meta.code}</span>
-        <span className={styles.bannerText}>
-          <span className={styles.bannerSub}>{sub}</span>
-          <span className={styles.bannerTitle}>{meta.title}</span>
-        </span>
-        {done ? (
-          <span className={styles.bannerEnd}>
-            <Icon name="crown" size={20} />
-            {t.home.unitPassed}
-          </span>
-        ) : (
-          <button
-            type="button"
-            className={styles.bannerEnd}
-            aria-label={t.home.guide(meta.code)}
-            onClick={() => onGuide(unit)}
-          >
-            <Icon name={locked ? 'lock' : 'book'} size={22} />
-          </button>
-        )}
-      </div>
+    <div className={styles.unitBlock} data-unit={meta.id}>
+      <button
+        type="button"
+        className={cx(styles.divider, done && styles.dividerDone, locked && styles.dividerLocked)}
+        aria-label={t.home.guide(meta.code)}
+        onClick={() => onGuide(unit)}
+      >
+        <span className={styles.dividerText}>{meta.title}</span>
+      </button>
 
       <section
         className={cx(styles.paw, side === 'left' ? styles.left : styles.right)}
@@ -229,6 +318,7 @@ function UnitBlock({
             <button
               key={lesson.meta.id}
               ref={isCurrent ? currentRef : undefined}
+              data-current={isCurrent || undefined}
               type="button"
               className={cx(
                 styles.toe,
@@ -281,6 +371,7 @@ function UnitBlock({
             unit.test.status === 'locked' && styles.padLocked,
           )}
           aria-label={t.home.padLabel(meta.code, t.home.status[unit.test.status])}
+          data-current={(unit.test.status === 'current' && !current) || undefined}
           onClick={() => onPad(unit)}
         >
           <svg
@@ -300,13 +391,11 @@ function UnitBlock({
             <>
               <Icon name="review" size={26} strokeWidth={2.4} />
               <span className={styles.padName}>{t.home.padTitle}</span>
-              <span className={styles.padSub}>{t.home.padReady}</span>
             </>
           ) : (
             <>
               <Icon name="lock" size={24} />
               <span className={styles.padName}>{t.home.padTitle}</span>
-              <span className={styles.padSub}>{t.home.padLocked}</span>
             </>
           )}
         </button>

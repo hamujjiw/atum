@@ -1,6 +1,8 @@
 import { createContext, use, useCallback, useMemo } from 'react'
 import { hasKanji } from '@/domain/hints'
-import { kanaChars } from '@/services/local/contentService'
+import { kanjiWordId } from '@/domain/kanjiSession'
+import type { RomajiAid } from '@/services/types'
+import { kanaChars, kanjiChars } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 
 const READABLE_LEVEL = 2
@@ -48,14 +50,39 @@ export function useReadingAid() {
   )
 }
 
-/** Nilai lama pengaturan furigana berupa boolean atau 'auto'; semuanya dibaca sebagai selalu tampil. */
-export function furiganaMode(value: unknown): 'always' | 'never' {
-  return value === 'never' || value === false ? 'never' : 'always'
+/** Nilai lama pengaturan furigana berupa boolean; true dibaca sebagai selalu tampil. */
+export function furiganaMode(value: unknown): RomajiAid {
+  if (value === 'never' || value === false) return 'never'
+  return value === 'auto' ? 'auto' : 'always'
 }
 
-/** Furigana selalu tampil di atas kata berkanji, termasuk di bagian "Tanpa bantuan", kecuali dimatikan di Pengaturan. */
+/** Kanji yang sudah cukup dikuasai di tab Huruf sehingga furigananya boleh memudar (mode Otomatis). */
+const KNOWN_KANJI_LEVEL = 3
+
+/**
+ * Furigana tampil di atas kata berkanji, termasuk di bagian "Tanpa bantuan". Mode Otomatis menyembunyikannya
+ * per kata: kata yang bacaannya sudah level 3 di tab Huruf, atau semua kanjinya sudah level 3, tampil tanpa
+ * furigana (tugas 19).
+ */
 export function useFurigana() {
-  const { user } = useAppState()
+  const { user, srs } = useAppState()
   const mode = furiganaMode(user?.settings.furigana)
-  return useCallback((word: string): boolean => mode === 'always' && hasKanji(word), [mode])
+  const known = useMemo(() => {
+    const chars = new Set<string>()
+    if (mode !== 'auto') return chars
+    for (const [char, id] of kanjiChars) {
+      if ((srs.items[id]?.lvl ?? 0) >= KNOWN_KANJI_LEVEL) chars.add(char)
+    }
+    return chars
+  }, [mode, srs])
+  return useCallback(
+    (word: string): boolean => {
+      if (mode === 'never' || !hasKanji(word)) return false
+      if (mode === 'always') return true
+      // Kata yang bacaannya sudah dihafal di tab Huruf, atau semua kanjinya sudah dikuasai.
+      if ((srs.kanji?.[kanjiWordId(word)]?.lvl ?? 0) >= KNOWN_KANJI_LEVEL) return false
+      return [...word].some((char) => hasKanji(char) && !known.has(char))
+    },
+    [mode, known, srs],
+  )
 }

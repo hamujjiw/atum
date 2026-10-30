@@ -12,10 +12,12 @@ import type {
 import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { ChatScript } from '@/domain/chat'
+import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { CostumeId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
+import type { ReportKind } from '@/domain/questionReport'
 
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
@@ -42,6 +44,15 @@ export interface Settings {
   music?: boolean
   /** Dulu boolean; nilai lama dibaca lewat furiganaMode(). */
   furigana?: RomajiAid
+  /** Id kota yang animasi tibanya sudah diputar. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
+  arrivals?: string[]
+  /** Kota yang sedang dibuka di peta Belajar. */
+  city?: string
+  /** Waktu tes tiket terakhir gagal per kota tujuan, untuk jeda 24 jam. */
+  ticketFailedAt?: Record<string, number>
+  /** Warna bulu dan mata kucingmu, dan namanya. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
+  look?: CatLook
+  catName?: string
 }
 
 export interface Onboarding {
@@ -63,8 +74,6 @@ export interface UserDoc {
   mascot?: MascotId
   /** Kostum yang sedang dipakai. Kosong berarti tanpa kostum. */
   costume?: CostumeId | null
-  /** Pengumuman yang menunggu dibaca. `reset`: progres belajar diulang untuk penyesuaian. */
-  notice?: 'reset'
   settings: Settings
   stats: Stats & { timezone: string }
   history: Record<string, DayHistory>
@@ -75,6 +84,8 @@ export interface SrsDoc {
   items: Record<string, SrsItem>
   /** Progres tab Kata, terpisah dari butir pelajaran (id butir kata `vocab:...`). */
   words?: Record<string, SrsItem>
+  /** Hafalan per pasangan kanji dan kata di tab Huruf (`kanjiword:学校`), terpisah dari butir kanji. */
+  kanji?: Record<string, SrsItem>
 }
 
 export type AuthStatus = 'signedOut' | 'guest' | 'linked'
@@ -190,6 +201,14 @@ export interface StageSkipResult {
   answers: { itemIds: string[]; correct: boolean }[]
 }
 
+/** Tes tiket ke kota berikutnya: lulus membuka kota itu, gagal memulai jeda 24 jam. */
+export interface TicketResult {
+  city: string
+  score: number
+  passScore: number
+  answers: { itemIds: string[]; correct: boolean }[]
+}
+
 /** Obrolan dengan kucing lain (`/ngobrol`): jawabannya dicatat ke SRS seperti sesi pelajaran. */
 export interface ChatResult {
   answers: { itemIds: string[]; correct: boolean }[]
@@ -201,6 +220,17 @@ export interface ReviewOutcome extends Outcome {
   correct: number
   total: number
   leveledUp: number
+}
+
+export interface FlashResult {
+  answers: { itemId: string; correct: boolean }[]
+  score: number
+}
+
+export interface FlashOutcome extends ReviewOutcome {
+  /** Skor terbaik sebelum tantangan ini. */
+  previousBest: number
+  record: boolean
 }
 
 export type AuthError =
@@ -221,6 +251,19 @@ export type AuthResult =
   | { status: 'confirmEmail' }
   | { status: 'error'; error: AuthError }
 
+/** Angka agregat untuk admin dari fungsi `admin_retention` di server. Tanpa data pribadi. */
+export interface RetentionReport {
+  generated: string
+  accounts: number
+  signups: { day: string; count: number }[]
+  retention: Record<'d1' | 'd7' | 'd30', { eligible: number; returned: number }>
+  dau: number
+  wau: number
+  mau: number
+  stopped: number
+  stoppedAt: { lesson: string; count: number }[]
+}
+
 export interface AuthService {
   /** true kalau akun dan progres tersimpan di server; false untuk akun simulasi di perangkat. */
   readonly cloud: boolean
@@ -234,10 +277,30 @@ export interface AuthService {
   signOut(): Promise<void>
   /** Menghapus akun beserta semua progresnya di server, lalu keluar. */
   deleteAccount(): Promise<AuthResult>
+  /** Angka retensi untuk admin; null kalau tidak tersedia (akun simulasi, bukan admin, atau fungsi belum dipasang). */
+  adminReport(): Promise<RetentionReport | null>
+}
+
+export interface QuestionReport {
+  questionId: string
+  /** Teks pendek soal, lihat describeQuestion. */
+  questionText: string
+  /** Alamat halaman saat melapor, mis. /pelajaran/u1-l2?sesi=2. */
+  context: string
+  kind: ReportKind
+  note: string
+}
+
+export type ReportResult = 'ok' | 'needsAccount' | 'failed'
+
+export interface ReportService {
+  /** Mengirim laporan soal. Hanya pengguna yang masuk ke akun yang bisa melapor. */
+  send(report: QuestionReport): Promise<ReportResult>
 }
 
 export interface ProgressService {
-  dismissNotice(): Promise<void>
+  /** Mencatat bahwa animasi tiba di kota ini sudah diputar. */
+  markArrival(city: string): Promise<void>
   completeOnboarding(data: {
     reason: Reason
     dailyGoal: DailyGoal
@@ -247,22 +310,32 @@ export interface ProgressService {
   completeLesson(result: LessonResult): Promise<LessonOutcome>
   completeUnitTest(result: TestResult): Promise<TestOutcome>
   completeReview(result: ReviewResult): Promise<ReviewOutcome>
+  /** Cerita bergambar selesai dibaca: dicatat di `progress.lessons['cerita-<unit>']`, tanpa XP dan SRS. */
+  completeStory(result: { unitId: string; correct: number; total: number }): Promise<void>
+  /** Tantangan kilat: jawaban masuk SRS seperti latihan, skor terbaik di `progress.lessons.kilat`. */
+  completeFlash(result: FlashResult): Promise<FlashOutcome>
   completeKanaSession(result: KanaSessionResult): Promise<Outcome>
   /** Sesi tab Kata: jawabannya dicatat di `srs.words`, terpisah dari butir pelajaran. */
   completeWordSession(result: KanaSessionResult): Promise<Outcome>
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
+  completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Menambah hitungan obrolan selesai di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>
   updateSettings(settings: Partial<Settings>): Promise<void>
   setDailyGoal(goal: DailyGoal): Promise<void>
   setReason(reason: Reason): Promise<void>
   setMascot(mascot: MascotId): Promise<void>
+  /** Menyimpan warna bulu, warna mata, dan nama kucing. Nama kosong berarti memakai nama karakternya. */
+  setCatLook(look: CatLook, name: string): Promise<void>
   /** Memakai kostum yang sudah dimiliki, atau null untuk melepasnya. */
   setCostume(costume: CostumeId | null): Promise<void>
 }
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
+
+/** Efek dan tempat di layar tiba di kota, untuk suara latarnya. */
+export type ArrivalPlace = 'peron' | 'plaza' | 'yatai' | 'momochi'
 
 export interface AudioService {
   readonly supported: boolean
@@ -281,7 +354,10 @@ export interface AudioService {
   play(text: string, options?: { slow?: boolean }): void
   stop(): void
   cue(kind: CueKind): void
-  /** Musik jazz pelan di obrolan kucing, kecuali dimatikan di pengaturan. Mengecil saat suara dibacakan. */
+  /**
+   * Musik jazz pelan di obrolan kucing dan layar tiba di kota, kecuali dimatikan di pengaturan. Mengecil saat
+   * suara dibacakan.
+   */
   startMusic(): void
   stopMusic(): void
   /** Sedang membacakan teks Jepang, untuk kucing yang ikut berbicara. */
@@ -296,7 +372,8 @@ export interface ContentService {
   getKanaTable(): Promise<KanaTable>
   getPlacement(): Promise<PlacementContent>
   getExam(examId: string): Promise<ExamContent | null>
-  getStrokes(): Promise<StrokeData>
+  /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */
+  getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Naskah obrolan kucing, satu per unit. */
   getChats(): Promise<ChatScript[]>
 }

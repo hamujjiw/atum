@@ -1,0 +1,264 @@
+/* Papan nama stasiun: papan putih bertepi, kanji besar di tengah, dan lajur biru berisi stasiun tetangga. */
+.sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  color: var(--color-text);
+}
+
+/* Siluet kota: samar, menempel di atas lajur stasiun, di belakang tulisan. */
+.skyline {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 54px;
+  opacity: var(--skyline-opacity);
+  pointer-events: none;
+}
+
+/* Cahaya senja tipis di belakang siluet. */
+.skyline::before {
+  content: '';
+  position: absolute;
+  inset: -40% 0 0;
+  background: linear-gradient(to top, var(--skyline-glow), transparent);
+  opacity: 0.35;
+}
+
+.skyline svg {
+  display: block;
+  height: 100%;
+  fill: currentcolor;
+}
+
+.skyCity,
+.skyBack,
+.skySun,
+.skySea,
+.skyHill,
+.skyStone,
+.skyTorii {
+  fill: currentcolor;
+}
+
+.skyCity {
+  color: var(--skyline-city);
+}
+
+.skyBack {
+  color: var(--skyline-back);
+  opacity: 0.55;
+}
+
+.skySun {
+  color: var(--skyline-sun);
+  opacity: 0.8;
+}
+
+.skySea {
+  color: var(--skyline-sea);
+}
+
+.skyHill {
+  color: var(--skyline-hill);
+}
+
+.skyStone {
+  color: var(--skyline-stone);
+}
+
+.skyTorii {
+  color: var(--skyline-torii);
+}
+
+.skyLeft,
+.skyRight {
+  flex: none;
+  width: auto;
+}
+
+.skyLeft {
+  aspect-ratio: 140 / 64;
+}
+
+.skyRight {
+  aspect-ratio: 96 / 64;
+}
+
+.skyMiddle {
+  flex: 1;
+  min-width: 0;
+  height: 60%;
+}
+
+.signCompact .skyline {
+  height: 40px;
+}
+
+.signKana,
+.signKanji,
+.signRomaji,
+.signRail {
+  position: relative;
+}
+
+.signKana {
+  padding-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-jp);
+  font-size: var(--text-small);
+  letter-spacing: 0.3em;
+}
+
+.signKanji {
+  font-family: var(--font-jp);
+  font-size: 40px;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+}
+
+.signRomaji {
+  padding-bottom: var(--space-2);
+  font-size: var(--text-micro);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.signRail {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 26px;
+  padding: 3px var(--space-3);
+  background: var(--color-primary);
+  color: var(--color-on-color);
+  font-family: var(--font-jp);
+  font-size: var(--text-micro);
+}
+
+.signCompact .signKanji {
+  font-size: 30px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.headerSub {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary-ink);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  cursor: pointer;
+}
+
+.change:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Gerbang di ujung peta kota, berbentuk tiket Shinkansen. */
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-2);
+}
+
+.gateOpen {
+  border-style: solid;
+  border-color: var(--color-done-border);
+  background: var(--color-done-soft);
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  background:
+    radial-gradient(circle at 0 50%, var(--color-background-2) 0 9px, transparent 9.5px),
+    radial-gradient(circle at 100% 50%, var(--color-background-2) 0 9px, transparent 9.5px),
+    var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border-strong);
+}
+
+.gateOpen .ticket {
+  background:
+    radial-gradient(circle at 0 50%, var(--color-done-soft) 0 9px, transparent 9.5px),
+    radial-gradient(circle at 100% 50%, var(--color-done-soft) 0 9px, transparent 9.5px),
+    var(--color-surface);
+}
+
+.ticketLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary-ink);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ticketRoute {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-jp);
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-heavy);
+}
+
+.ticketNames {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+}
+
+.gateBody {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  text-align: center;
+}

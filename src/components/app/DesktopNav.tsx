@@ -1,8 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, Paw, ProgressBar, ProgressRing } from '@/components/ui'
-import { STAGE_LEVEL } from '@/domain/catGrowth'
 import { useAppState } from '@/hooks/useAppState'
-import { useMascot } from '@/hooks/useMascot'
+import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -17,17 +16,13 @@ function StatRow() {
   const { cat } = stats
   const streak = stats.streak - hold.streak
   const xp = stats.xp - hold.xp
-  const mascot = useMascot()
+  const catName = useCatName()
   return (
     <div className={styles.statRow}>
       <Link
         to="/profil"
         className={styles.stat}
-        aria-label={t.home.catLabel(
-          t.mascots[mascot].name,
-          t.cat.stageLong[cat.stage],
-          t.cat.age(cat.ageMonths),
-        )}
+        aria-label={t.home.catLabel(catName, t.cat.stageLong[cat.stage], t.cat.age(cat.ageMonths))}
       >
         <Cat stage={cat.stage} face size={30} animated={false} label="" />
         {t.home.catShort(cat.ageMonths)}
@@ -83,7 +78,7 @@ export function DesktopRail() {
   const { pathname } = useLocation()
   const { auth } = useAppState()
   const stats = useStats()
-  const mascot = useMascot()
+  const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
   const { cat } = stats
   const due = stats.due.length
@@ -117,13 +112,7 @@ export function DesktopRail() {
       {!onProfile && (
         <section className={cx(styles.card, styles.column, styles.catCard)}>
           <Cat stage={cat.stage} size={120} label={t.cat.stageLong[cat.stage]} />
-          <span className={styles.cardTitle}>
-            {t.profile.catTitle(
-              t.mascots[mascot].name,
-              t.cat.stageLong[cat.stage],
-              t.cat.age(cat.ageMonths),
-            )}
-          </span>
+          <span className={styles.cardTitle}>{catName}</span>
           <span className={styles.levelChip}>{t.cat.level(cat.level)}</span>
           <ProgressBar
             value={cat.progressToLevel}
@@ -132,9 +121,6 @@ export function DesktopRail() {
           />
           <span className={styles.muted}>
             {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
-            {cat.next
-              ? ` · ${t.cat.stageAt(t.cat.stageLong[cat.next], STAGE_LEVEL[cat.next])}`
-              : ` ${t.cat.maxStage}`}
           </span>
         </section>
       )}

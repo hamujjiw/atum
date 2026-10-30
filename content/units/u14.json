@@ -12,7 +12,7 @@
               "body": "Kalimat bentuk biasa bisa ditaruh di depan benda untuk menjelaskannya: わたしがとったしゃしん foto yang saya ambil. Pelakunya ditandai が.",
               "examples": [
                 {
-                  "jp": "これはわたしがとったしゃしんです。",
+                  "jp": "これは私がとったしゃしんです。",
                   "meaning": "Ini adalah foto yang saya ambil.",
                   "audioText": "これはわたしがとったしゃしんです"
                 },
@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "kacamata"
               },
-              "choices": ["めがね", "かさ", "さわります", "時間"],
+              "choices": ["めがね", "かさ", "下", "あらいます"],
               "answer": "めがね",
               "items": ["vocab:megane"]
             },
@@ -43,7 +43,7 @@
                 "jp": "かけます",
                 "audioText": "かけます"
               },
-              "choices": ["memakai (kacamata)", "melihat; menonton", "mencuci baju"],
+              "choices": ["memakai (kacamata)", "mencuci baju", "bersih-bersih"],
               "answer": "memakai (kacamata)",
               "items": ["vocab:kakemasu"]
             },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "topi"
               },
-              "choices": ["ぼうし", "めがね", "せ", "くるま"],
+              "choices": ["ぼうし", "めがね", "そうです", "下"],
               "answer": "ぼうし",
               "items": ["vocab:boushi"]
             },
@@ -68,7 +68,7 @@
               "choices": [
                 "Orang yang memakai kacamata itu siapa?",
                 "Orang yang memakai kacamata itu adalah Pak Tanaka.",
-                "Pena itu punya siapa?"
+                "Orang itu siapa?"
               ],
               "answer": "Orang yang memakai kacamata itu siapa?",
               "items": [
@@ -85,29 +85,10 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Film yang saya tonton kemarin seru."
+                "id": "Orang yang memakai kacamata itu adalah Pak Tanaka."
               },
-              "tokens": ["きのう", "見た", "えいが", "は", "おもしろかった", "です"],
-              "distractors": ["めがね", "で"],
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:katta",
-                "vocab:kinou",
-                "vocab:mimasu",
-                "vocab:eiga",
-                "vocab:omoshiroi"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Orang yang memakai kacamata itu adalah Pak Tanaka.",
-                "before": "",
-                "after": "をかけている人はたなかさんです。"
-              },
-              "choices": ["めがね", "ぼうし", "えいがかん"],
-              "answer": "めがね",
+              "tokens": ["めがね", "を", "かけて", "いる", "人", "は", "たなか", "さん", "です"],
+              "distractors": ["かけます", "いけません"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -118,6 +99,25 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Film yang saya tonton kemarin seru.",
+                "before": "きのう見たえいがは",
+                "after": "です。"
+              },
+              "choices": ["おもしろかった", "いそがしかった", "おいしかった"],
+              "answer": "おもしろかった",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:mimasu",
+                "vocab:eiga",
+                "vocab:omoshiroi"
+              ]
+            },
+            {
               "id": "q7",
               "type": "L04",
               "prompt": {
@@ -125,8 +125,8 @@
               },
               "choices": [
                 "これは母が買ったかばんです。",
-                "これはわたしがとったしゃしんです。",
-                "これはかばんです。"
+                "これは私がとったしゃしんです。",
+                "リナさんがすんでいる町はしずかです。"
               ],
               "answer": "これは母が買ったかばんです。",
               "items": [
@@ -141,11 +141,11 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "これはわたしがとったしゃしんです。",
+                "jp": "これは私がとったしゃしんです。",
                 "audioText": "これはわたしがとったしゃしんです"
               },
               "tokens": ["Ini", "adalah", "foto", "yang", "saya", "ambil"],
-              "distractors": ["topi", "kacamata", "meminjamkan"],
+              "distractors": ["topi", "kacamata", "berita"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "vocab:kore",
@@ -157,19 +157,20 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "これはははがかったかばんです",
+              "audioText": "きのうみたえいがはおもしろかったです",
               "choices": [
-                "これは母が買ったかばんです。",
-                "これはわたしがとったしゃしんです。",
-                "これはかばんです。"
+                "きのう見たえいがはおもしろかったです。",
+                "きのうはとてもあつかったです。",
+                "きのうはさむかったです。"
               ],
-              "answer": "これは母が買ったかばんです。",
+              "answer": "きのう見たえいがはおもしろかったです。",
               "items": [
                 "pattern:meishi-shuushoku",
-                "vocab:kore",
-                "vocab:haha",
-                "vocab:kaimasu",
-                "vocab:kaban"
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:mimasu",
+                "vocab:eiga",
+                "vocab:omoshiroi"
               ]
             },
             {
@@ -178,8 +179,8 @@
               "prompt": {
                 "id": "Ini adalah foto yang saya ambil."
               },
-              "tokens": ["これ", "は", "わたし", "が", "とった", "しゃしん", "です"],
-              "distractors": ["めがね", "を"],
+              "tokens": ["これ", "は", "私", "が", "とった", "しゃしん", "です"],
+              "distractors": ["かけます", "こと"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "vocab:kore",
@@ -192,20 +193,18 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Orang yang memakai kacamata itu siapa?",
-                "before": "",
-                "after": "をかけている人はだれですか。"
+                "id": "Ini adalah tas yang dibeli ibu.",
+                "before": "これは",
+                "after": "が買ったかばんです。"
               },
-              "choices": ["めがね", "ぼうし", "レポート"],
-              "answer": "めがね",
+              "choices": ["母", "めがね", "ぼうし"],
+              "answer": "母",
               "items": [
                 "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:desu-ka",
-                "vocab:megane",
-                "vocab:kakemasu",
-                "vocab:imasu",
-                "vocab:dare"
+                "vocab:kore",
+                "vocab:haha",
+                "vocab:kaimasu",
+                "vocab:kaban"
               ],
               "bare": true
             },
@@ -243,7 +242,7 @@
                 "jp": "かぶります",
                 "audioText": "かぶります"
               },
-              "choices": ["memakai (topi)", "memakai (kacamata)", "bisa, dapat"],
+              "choices": ["memakai (topi)", "memakai (kacamata)", "menjadi"],
               "answer": "memakai (topi)",
               "items": ["vocab:kaburimasu"]
             },
@@ -254,7 +253,7 @@
               "prompt": {
                 "id": "merah"
               },
-              "choices": ["あかい", "めがね", "ぼうし", "エレベーター"],
+              "choices": ["あかい", "ぼうし", "めがね", "山"],
               "answer": "あかい",
               "items": ["vocab:akai"]
             },
@@ -265,7 +264,7 @@
               "prompt": {
                 "id": "hitam"
               },
-              "choices": ["くろい", "あかい", "ぼうし", "めがね"],
+              "choices": ["くろい", "ぼうし", "あかい", "めがね"],
               "answer": "くろい",
               "items": ["vocab:kuroi"]
             },
@@ -273,10 +272,50 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
+                "id": "Ini adalah foto yang saya ambil."
+              },
+              "tokens": ["これ", "は", "私", "が", "とった", "しゃしん", "です"],
+              "distractors": ["かぶります", "ね"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "vocab:kore",
+                "vocab:watashi",
+                "vocab:torimasu",
+                "vocab:shashin"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "before": "あかいぼうしを",
+                "after": "いる人はリナさんです。"
+              },
+              "choices": ["かぶって", "かけて", "電話して"],
+              "answer": "かぶって",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:akai",
+                "vocab:boushi",
+                "vocab:kaburimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
                 "id": "Ini adalah tas yang dibeli ibu."
               },
-              "tokens": ["これ", "は", "母", "が", "買った", "かばん", "です"],
-              "distractors": ["ぼうし", "こと"],
+              "choices": [
+                "これは母が買ったかばんです。",
+                "これは私がとったしゃしんです。",
+                "くろいかばんをもっている人は先生です。"
+              ],
+              "answer": "これは母が買ったかばんです。",
               "items": [
                 "pattern:meishi-shuushoku",
                 "vocab:kore",
@@ -286,15 +325,26 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Orang yang memakai kacamata itu siapa?",
-                "before": "",
-                "after": "をかけている人はだれですか。"
+                "jp": "あかいくつがほしいです。",
+                "audioText": "あかいくつがほしいです"
               },
-              "choices": ["めがね", "ぼうし", "前"],
-              "answer": "めがね",
+              "tokens": ["Saya", "ingin", "sepatu", "merah"],
+              "distractors": ["hitam", "topi", "kacamata"],
+              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "めがねをかけているひとはだれですか",
+              "choices": [
+                "めがねをかけている人はだれですか。",
+                "めがねをかけている人はたなかさんです。",
+                "くろいかばんをもっている人は先生です。"
+              ],
+              "answer": "めがねをかけている人はだれですか。",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -306,24 +356,15 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "id": "Saya ingin sepatu merah."
+                "id": "Orang yang membawa tas hitam itu adalah guru.",
+                "before": "",
+                "after": "かばんをもっている人は先生です。"
               },
-              "choices": ["あかいくつがほしいです。", "何がほしいですか。", "カメラがほしいです。"],
-              "answer": "あかいくつがほしいです。",
-              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "くろいかばんをもっている人はせんせいです。",
-                "audioText": "くろいかばんをもっているひとはせんせいです"
-              },
-              "tokens": ["Orang", "yang", "membawa", "tas", "hitam", "itu", "adalah", "guru"],
-              "distractors": ["topi", "kacamata", "merah"],
+              "choices": ["くろい", "あかい", "かわいい"],
+              "answer": "くろい",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -335,15 +376,36 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "あかいぼうしをかぶっているひとはリナさんです",
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Orang yang memakai kacamata itu siapa?"
+              },
+              "tokens": ["めがね", "を", "かけて", "いる", "人", "は", "だれ", "です", "か"],
+              "distractors": ["ぼうし", "ください"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:megane",
+                "vocab:kakemasu",
+                "vocab:imasu",
+                "vocab:dare"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "あかいぼうしをかぶっている人はリナさんです。",
+                "audioText": "あかいぼうしをかぶっているひとはリナさんです"
+              },
               "choices": [
-                "あかいぼうしをかぶっている人はリナさんです。",
-                "めがねをかけている人はたなかさんです。",
-                "リナさんがすんでいるまちはしずかです。"
+                "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "Orang yang memakai kacamata itu adalah Pak Tanaka.",
+                "Kota tempat Mbak Rina tinggal tenang."
               ],
-              "answer": "あかいぼうしをかぶっている人はリナさんです。",
+              "answer": "Orang yang memakai topi merah itu adalah Mbak Rina.",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -352,55 +414,6 @@
                 "vocab:boushi",
                 "vocab:kaburimasu",
                 "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini adalah foto yang saya ambil.",
-                "before": "これは",
-                "after": "がとったしゃしんです。"
-              },
-              "choices": ["わたし", "こちら", "あなた"],
-              "answer": "わたし",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "vocab:kore",
-                "vocab:watashi",
-                "vocab:torimasu",
-                "vocab:shashin"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya ingin sepatu merah."
-              },
-              "tokens": ["あかい", "くつ", "が", "ほしい", "です"],
-              "distractors": ["ぼうし", "と"],
-              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはわたしがとったしゃしんです。",
-                "audioText": "これはわたしがとったしゃしんです"
-              },
-              "choices": [
-                "Ini adalah foto yang saya ambil.",
-                "Ini adalah tas yang dibeli ibu.",
-                "Ini adalah buku saya."
-              ],
-              "answer": "Ini adalah foto yang saya ambil.",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "vocab:kore",
-                "vocab:watashi",
-                "vocab:torimasu",
-                "vocab:shashin"
               ],
               "bare": true
             },
@@ -408,23 +421,11 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Orang yang memakai topi merah itu adalah Mbak Rina."
+                "id": "Saya ingin sepatu merah."
               },
-              "choices": [
-                "あかいぼうしをかぶっている人はリナさんです。",
-                "めがねをかけている人はたなかさんです。",
-                "めがねをかけている人はだれですか。"
-              ],
-              "answer": "あかいぼうしをかぶっている人はリナさんです。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:akai",
-                "vocab:boushi",
-                "vocab:kaburimasu",
-                "vocab:imasu"
-              ],
+              "choices": ["あかいくつがほしいです。", "何がほしいですか。", "カメラがほしいです。"],
+              "answer": "あかいくつがほしいです。",
+              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"],
               "bare": true
             }
           ]
@@ -438,37 +439,39 @@
               "prompt": {
                 "id": "rumah (bangunan)"
               },
-              "choices": ["いえ", "めがね", "くろい", "あかい"],
+              "choices": ["いえ", "ぼうし", "くろい", "めがね"],
               "answer": "いえ",
               "items": ["vocab:ie"]
             },
             {
               "id": "q2",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Film yang saya tonton kemarin seru."
+                "id": "Orang yang memakai kacamata itu adalah Pak Tanaka."
               },
-              "tokens": ["きのう", "見た", "えいが", "は", "おもしろかった", "です"],
-              "distractors": ["あかい", "の"],
+              "choices": [
+                "めがねをかけている人はたなかさんです。",
+                "めがねをかけている人はだれですか。",
+                "あかいぼうしをかぶっている人はリナさんです。"
+              ],
+              "answer": "めがねをかけている人はたなかさんです。",
               "items": [
                 "pattern:meishi-shuushoku",
-                "pattern:katta",
-                "vocab:kinou",
-                "vocab:mimasu",
-                "vocab:eiga",
-                "vocab:omoshiroi"
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:megane",
+                "vocab:kakemasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q3",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Rumah yang ingin saya tinggali adalah rumah yang luas.",
-                "before": "",
-                "after": "がすみたいいえは、ひろいいえです。"
+                "id": "Rumah yang ingin saya tinggali adalah rumah yang luas."
               },
-              "choices": ["わたし", "こちら", "あのひと"],
-              "answer": "わたし",
+              "tokens": ["私", "が", "すみたい", "いえ", "は", "広い", "いえ", "です"],
+              "distractors": ["くろい", "だけ"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:tai",
@@ -480,55 +483,14 @@
             },
             {
               "id": "q4",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Kota tempat Mbak Rina tinggal tenang."
+                "id": "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "before": "あかい",
+                "after": "をかぶっている人はリナさんです。"
               },
-              "choices": [
-                "リナさんがすんでいるまちはしずかです。",
-                "あかいぼうしをかぶっている人はリナさんです。",
-                "リナさんはりょうりがじょうずです。"
-              ],
-              "answer": "リナさんがすんでいるまちはしずかです。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:sumimasu",
-                "vocab:imasu",
-                "vocab:machi",
-                "vocab:shizuka"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "くろいかばんをもっている人はせんせいです。",
-                "audioText": "くろいかばんをもっているひとはせんせいです"
-              },
-              "tokens": ["Orang", "yang", "membawa", "tas", "hitam", "itu", "adalah", "guru"],
-              "distractors": ["topi", "kacamata", "merah"],
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "vocab:kuroi",
-                "vocab:kaban",
-                "vocab:mochimasu",
-                "vocab:imasu",
-                "vocab:sensei"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "あかいぼうしをかぶっているひとはリナさんです",
-              "choices": [
-                "あかいぼうしをかぶっている人はリナさんです。",
-                "めがねをかけている人はたなかさんです。",
-                "めがねをかけている人はだれですか。"
-              ],
-              "answer": "あかいぼうしをかぶっている人はリナさんです。",
+              "choices": ["ぼうし", "いえ", "めがね"],
+              "answer": "ぼうし",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -540,15 +502,75 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Film yang saya tonton kemarin seru."
+              },
+              "choices": [
+                "きのう見たえいがはおもしろかったです。",
+                "しゅみはえいがを見ることです。",
+                "このえいがはおもしろいです。"
+              ],
+              "answer": "きのう見たえいがはおもしろかったです。",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:mimasu",
+                "vocab:eiga",
+                "vocab:omoshiroi"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんがすんでいる町はしずかです。",
+                "audioText": "リナさんがすんでいるまちはしずかです"
+              },
+              "tokens": ["Kota", "tempat", "Mbak", "Rina", "tinggal", "tenang"],
+              "distractors": ["kacamata", "merah", "topi"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:sumimasu",
+                "vocab:imasu",
+                "vocab:machi",
+                "vocab:shizuka"
+              ]
+            },
+            {
               "id": "q7",
+              "type": "L02",
+              "audioText": "くろいかばんをもっているひとはせんせいです",
+              "choices": [
+                "くろいかばんをもっている人は先生です。",
+                "あかいぼうしをかぶっている人はリナさんです。",
+                "めがねをかけている人はだれですか。"
+              ],
+              "answer": "くろいかばんをもっている人は先生です。",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
+                "vocab:kaban",
+                "vocab:mochimasu",
+                "vocab:imasu",
+                "vocab:sensei"
+              ]
+            },
+            {
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Saya tidak punya waktu untuk makan.",
-                "before": "ごはんを",
-                "after": "時間がありません。"
+                "before": "",
+                "after": "を食べる時間がありません。"
               },
-              "choices": ["食べる", "かける", "かぶる"],
-              "answer": "食べる",
+              "choices": ["ごはん", "ぼうし", "いえ"],
+              "answer": "ごはん",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:ga-arimasu",
@@ -559,35 +581,13 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Rumah yang ingin saya tinggali adalah rumah yang luas."
+                "id": "Orang yang membawa tas hitam itu adalah guru."
               },
-              "tokens": ["わたし", "が", "すみたい", "いえ", "は", "ひろい", "いえ", "です"],
-              "distractors": ["ぼうし", "よ"],
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:tai",
-                "vocab:watashi",
-                "vocab:sumimasu",
-                "vocab:ie",
-                "vocab:hiroi"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "くろいかばんをもっている人はせんせいです。",
-                "audioText": "くろいかばんをもっているひとはせんせいです"
-              },
-              "choices": [
-                "Orang yang membawa tas hitam itu adalah guru.",
-                "Orang yang memakai kacamata itu adalah Pak Tanaka.",
-                "Orang yang memakai topi merah itu adalah Mbak Rina."
-              ],
-              "answer": "Orang yang membawa tas hitam itu adalah guru.",
+              "tokens": ["くろい", "かばん", "を", "もって", "いる", "人", "は", "先生", "です"],
+              "distractors": ["いえ", "でしょう"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -600,64 +600,17 @@
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "ごはんをたべるじかんがありません",
-              "choices": [
-                "ごはんを食べる時間がありません。",
-                "きょうは時間がありません。",
-                "時間がありませんでしたから。"
-              ],
-              "answer": "ごはんを食べる時間がありません。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:ga-arimasu",
-                "vocab:gohan",
-                "vocab:tabemasu",
-                "vocab:jikan",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Film yang saya tonton kemarin seru."
-              },
-              "choices": [
-                "きのう見たえいがはおもしろかったです。",
-                "このえいがはおもしろいです。",
-                "きのうはさむかったです。"
-              ],
-              "answer": "きのう見たえいがはおもしろかったです。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:katta",
-                "vocab:kinou",
-                "vocab:mimasu",
-                "vocab:eiga",
-                "vocab:omoshiroi"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
                 "jp": "あかいぼうしをかぶっている人はリナさんです。",
                 "audioText": "あかいぼうしをかぶっているひとはリナさんです"
               },
-              "tokens": [
-                "Orang",
-                "yang",
-                "memakai",
-                "topi",
-                "merah",
-                "itu",
-                "adalah",
-                "Mbak",
-                "Rina"
+              "choices": [
+                "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "Orang yang memakai kacamata itu adalah Pak Tanaka.",
+                "Kota tempat Mbak Rina tinggal tenang."
               ],
-              "distractors": ["hitam", "kacamata", "berkata"],
+              "answer": "Orang yang memakai topi merah itu adalah Mbak Rina.",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -666,6 +619,47 @@
                 "vocab:boushi",
                 "vocab:kaburimasu",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kota tempat Mbak Rina tinggal tenang."
+              },
+              "choices": [
+                "リナさんがすんでいる町はしずかです。",
+                "あかいぼうしをかぶっている人はリナさんです。",
+                "リナさんはりょうりが上手です。"
+              ],
+              "answer": "リナさんがすんでいる町はしずかです。",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:sumimasu",
+                "vocab:imasu",
+                "vocab:machi",
+                "vocab:shizuka"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "きのう見たえいがはおもしろかったです。",
+                "audioText": "きのうみたえいがはおもしろかったです"
+              },
+              "tokens": ["Film", "yang", "saya", "tonton", "kemarin", "seru"],
+              "distractors": ["topi", "merah", "kacamata"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:mimasu",
+                "vocab:eiga",
+                "vocab:omoshiroi"
               ],
               "bare": true
             }
@@ -685,7 +679,7 @@
               "prompt": {
                 "id": "kemeja"
               },
-              "choices": ["シャツ", "めがね", "あかい", "ぼうし"],
+              "choices": ["シャツ", "くろい", "ぼうし", "いえ"],
               "answer": "シャツ",
               "items": ["vocab:shatsu"]
             },
@@ -696,7 +690,7 @@
               "prompt": {
                 "id": "celana panjang"
               },
-              "choices": ["ズボン", "ぼうし", "めがね", "くろい"],
+              "choices": ["ズボン", "くろい", "めがね", "あかい"],
               "answer": "ズボン",
               "items": ["vocab:zubon"]
             },
@@ -707,18 +701,108 @@
                 "jp": "はきます",
                 "audioText": "はきます"
               },
-              "choices": ["memakai (celana, sepatu)", "memakai (topi)", "memakai (kacamata)"],
+              "choices": ["memakai (celana, sepatu)", "memakai (kacamata)", "memakai (topi)"],
               "answer": "memakai (celana, sepatu)",
               "items": ["vocab:hakimasu"]
             },
             {
               "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Rumah yang ingin saya tinggali adalah rumah yang luas."
+              },
+              "choices": [
+                "私がすみたいいえは、広いいえです。",
+                "これは私がとったしゃしんです。",
+                "私はりょうりが下手です。"
+              ],
+              "answer": "私がすみたいいえは、広いいえです。",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:tai",
+                "vocab:watashi",
+                "vocab:sumimasu",
+                "vocab:ie",
+                "vocab:hiroi"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "before": "あかいぼうしを",
+                "after": "いる人はリナさんです。"
+              },
+              "choices": ["かぶって", "かけて", "はいて"],
+              "answer": "かぶって",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:akai",
+                "vocab:boushi",
+                "vocab:kaburimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L03",
+              "prompt": {
+                "jp": "くろいかばんをもっている人は先生です。",
+                "audioText": "くろいかばんをもっているひとはせんせいです"
+              },
+              "choices": [
+                "Orang yang membawa tas hitam itu adalah guru.",
+                "Orang yang memakai kacamata itu adalah Pak Tanaka.",
+                "Orang yang memakai kacamata itu siapa?"
+              ],
+              "answer": "Orang yang membawa tas hitam itu adalah guru.",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
+                "vocab:kaban",
+                "vocab:mochimasu",
+                "vocab:imasu",
+                "vocab:sensei"
+              ]
+            },
+            {
+              "id": "q7",
               "type": "L06",
+              "prompt": {
+                "id": "Saya ingin sepatu merah."
+              },
+              "tokens": ["あかい", "くつ", "が", "ほしい", "です"],
+              "distractors": ["はきます", "と"],
+              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Anda memakai sepatu yang mana?",
+                "before": "どのくつを",
+                "after": "か。"
+              },
+              "choices": ["はきます", "かけます", "かぶります"],
+              "answer": "はきます",
+              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
               "prompt": {
                 "id": "Orang yang memakai celana panjang itu adalah Mas Kim."
               },
-              "tokens": ["ズボン", "を", "はいて", "いる", "人", "は", "キム", "さん", "です"],
-              "distractors": ["いえ", "な"],
+              "choices": [
+                "ズボンをはいている人はキムさんです。",
+                "あかいぼうしをかぶっている人はリナさんです。",
+                "めがねをかけている人はたなかさんです。"
+              ],
+              "answer": "ズボンをはいている人はキムさんです。",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -729,44 +813,7 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya ingin sepatu merah.",
-                "before": "",
-                "after": "くつがほしいです。"
-              },
-              "choices": ["あかい", "くろい", "すごい"],
-              "answer": "あかい",
-              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Anda memakai sepatu yang mana?"
-              },
-              "choices": [
-                "どのくつをはきますか。",
-                "めがねをかけている人はだれですか。",
-                "毎日くすりを飲まなければなりませんか。"
-              ],
-              "answer": "どのくつをはきますか。",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "新しいズボンがほしいです。",
-                "audioText": "あたらしいズボンがほしいです"
-              },
-              "tokens": ["Saya", "ingin", "celana", "panjang", "baru"],
-              "distractors": ["kemeja", "kacamata", "hitam"],
-              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:zubon", "vocab:hoshii"]
-            },
-            {
-              "id": "q8",
+              "id": "q10",
               "type": "L02",
               "audioText": "このシャツはははがかったシャツです",
               "choices": [
@@ -785,70 +832,28 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Anda memakai sepatu yang mana?",
-                "before": "どのくつを",
-                "after": "か。"
-              },
-              "choices": ["はきます", "かぶります", "かけます"],
-              "answer": "はきます",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
-            },
-            {
-              "id": "q10",
+              "id": "q11",
               "type": "L06",
               "prompt": {
-                "id": "Saya ingin celana panjang baru."
+                "jp": "新しいズボンがほしいです。",
+                "audioText": "あたらしいズボンがほしいです"
               },
-              "tokens": ["新しい", "ズボン", "が", "ほしい", "です"],
-              "distractors": ["めがね", "か"],
-              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:zubon", "vocab:hoshii"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "ズボンをはいている人はキムさんです。",
-                "audioText": "ズボンをはいているひとはキムさんです"
-              },
-              "choices": [
-                "Orang yang memakai celana panjang itu adalah Mas Kim.",
-                "Orang yang memakai topi merah itu adalah Mbak Rina.",
-                "Orang yang memakai kacamata itu adalah Pak Tanaka."
-              ],
-              "answer": "Orang yang memakai celana panjang itu adalah Mas Kim.",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:zubon",
-                "vocab:hakimasu",
-                "vocab:imasu"
-              ],
+              "tokens": ["Saya", "ingin", "celana", "panjang", "baru"],
+              "distractors": ["kemeja", "hitam", "merah"],
+              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:zubon", "vocab:hoshii"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Kemeja ini adalah kemeja yang dibeli ibu."
+                "id": "Saya ingin sepatu merah.",
+                "before": "",
+                "after": "くつがほしいです。"
               },
-              "choices": [
-                "このシャツは母が買ったシャツです。",
-                "これは母が買ったかばんです。",
-                "このねこは目がきれいですね。"
-              ],
-              "answer": "このシャツは母が買ったシャツです。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:kono",
-                "vocab:kono",
-                "vocab:shatsu",
-                "vocab:haha",
-                "vocab:kaimasu"
-              ],
+              "choices": ["あかい", "くろい", "すごい"],
+              "answer": "あかい",
+              "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"],
               "bare": true
             }
           ]
@@ -862,7 +867,7 @@
               "prompt": {
                 "id": "rok"
               },
-              "choices": ["スカート", "シャツ", "くろい", "あかい"],
+              "choices": ["スカート", "めがね", "ズボン", "くろい"],
               "answer": "スカート",
               "items": ["vocab:sukaato"]
             },
@@ -873,7 +878,7 @@
               "prompt": {
                 "id": "putih"
               },
-              "choices": ["白い", "ズボン", "スカート", "ぼうし"],
+              "choices": ["白い", "ズボン", "くろい", "いえ"],
               "answer": "白い",
               "items": ["vocab:shiroi"]
             },
@@ -884,38 +889,57 @@
               "prompt": {
                 "id": "sweter"
               },
-              "choices": ["セーター", "くろい", "ぼうし", "めがね"],
+              "choices": ["セーター", "ぼうし", "スカート", "あかい"],
               "answer": "セーター",
               "items": ["vocab:seetaa"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Orang yang memakai sweter hitam itu adalah ibu saya."
+                "id": "Rumah yang ingin saya tinggali adalah rumah yang luas."
               },
-              "tokens": ["くろい", "セーター", "を", "着て", "いる", "人", "は", "母", "です"],
-              "distractors": ["かぶります", "こと"],
+              "choices": [
+                "私がすみたいいえは、広いいえです。",
+                "これは私がとったしゃしんです。",
+                "私はりょうりが下手です。"
+              ],
+              "answer": "私がすみたいいえは、広いいえです。",
               "items": [
                 "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "vocab:kuroi",
-                "vocab:seetaa",
-                "vocab:kimasu-wear",
-                "vocab:imasu",
-                "vocab:haha"
+                "pattern:tai",
+                "vocab:watashi",
+                "vocab:sumimasu",
+                "vocab:ie",
+                "vocab:hiroi"
               ]
             },
             {
               "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Kemarin saya membeli sweter."
+              },
+              "tokens": ["きのう", "セーター", "を", "買いました"],
+              "distractors": ["白い", "は"],
+              "items": [
+                "pattern:wo-tabemasu",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:seetaa",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Orang yang memakai rok putih itu siapa?",
-                "before": "",
-                "after": "スカートをはいている人はだれですか。"
+                "before": "白い",
+                "after": "をはいている人はだれですか。"
               },
-              "choices": ["白い", "くろい", "あかい"],
-              "answer": "白い",
+              "choices": ["スカート", "シャツ", "めがね"],
+              "answer": "スカート",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -928,15 +952,15 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q7",
               "type": "L04",
               "prompt": {
                 "id": "Orang yang memakai celana panjang itu adalah Mas Kim."
               },
               "choices": [
                 "ズボンをはいている人はキムさんです。",
-                "めがねをかけている人はたなかさんです。",
-                "あかいぼうしをかぶっている人はリナさんです。"
+                "あかいぼうしをかぶっている人はリナさんです。",
+                "白いスカートをはいている人はだれですか。"
               ],
               "answer": "ズボンをはいている人はキムさんです。",
               "items": [
@@ -949,14 +973,14 @@
               ]
             },
             {
-              "id": "q7",
+              "id": "q8",
               "type": "L06",
               "prompt": {
                 "jp": "白いシャツを着ています。",
                 "audioText": "しろいシャツをきています"
               },
               "tokens": ["Saya", "memakai", "kemeja", "putih"],
-              "distractors": ["kacamata", "sweter", "topi"],
+              "distractors": ["topi", "merah", "rok"],
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:i-adj-noun",
@@ -967,33 +991,53 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q9",
               "type": "L02",
-              "audioText": "きのうセーターをかいました",
+              "audioText": "くろいセーターをきているひとはははです",
               "choices": [
-                "きのうセーターを買いました。",
-                "きのうはデパートへ行って、くつを買いました。",
-                "くろいセーターを着ている人は母です。"
+                "くろいセーターを着ている人は母です。",
+                "くろいかばんをもっている人は先生です。",
+                "白いスカートをはいている人はだれですか。"
               ],
-              "answer": "きのうセーターを買いました。",
+              "answer": "くろいセーターを着ている人は母です。",
               "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:kinou",
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
                 "vocab:seetaa",
-                "vocab:kaimasu"
+                "vocab:kimasu-wear",
+                "vocab:imasu",
+                "vocab:haha"
               ]
             },
             {
-              "id": "q9",
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Orang yang memakai sweter hitam itu adalah ibu saya."
+              },
+              "tokens": ["くろい", "セーター", "を", "着て", "いる", "人", "は", "母", "です"],
+              "distractors": ["かけます", "が"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
+                "vocab:seetaa",
+                "vocab:kimasu-wear",
+                "vocab:imasu",
+                "vocab:haha"
+              ]
+            },
+            {
+              "id": "q11",
               "type": "L09",
               "prompt": {
                 "id": "Orang yang memakai topi merah itu adalah Mbak Rina.",
-                "before": "あかい",
-                "after": "をかぶっている人はリナさんです。"
+                "before": "あかいぼうしを",
+                "after": "いる人はリナさんです。"
               },
-              "choices": ["ぼうし", "いえ", "シャツ"],
-              "answer": "ぼうし",
+              "choices": ["かぶって", "かけて", "はいて"],
+              "answer": "かぶって",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
@@ -1002,66 +1046,31 @@
                 "vocab:boushi",
                 "vocab:kaburimasu",
                 "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kemarin saya membeli sweter."
-              },
-              "tokens": ["きのう", "セーター", "を", "買いました"],
-              "distractors": ["めがね", "じゃありません"],
-              "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:kinou",
-                "vocab:seetaa",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "ズボンをはいている人はキムさんです。",
-                "audioText": "ズボンをはいているひとはキムさんです"
-              },
-              "choices": [
-                "Orang yang memakai celana panjang itu adalah Mas Kim.",
-                "Orang yang memakai topi merah itu adalah Mbak Rina.",
-                "Orang yang memakai rok putih itu siapa?"
-              ],
-              "answer": "Orang yang memakai celana panjang itu adalah Mas Kim.",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:zubon",
-                "vocab:hakimasu",
-                "vocab:imasu"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Saya memakai kemeja putih."
+                "jp": "白いスカートをはいている人はだれですか。",
+                "audioText": "しろいスカートをはいているひとはだれですか"
               },
               "choices": [
-                "白いシャツを着ています。",
-                "白いスカートをはいている人はだれですか。",
-                "くろいセーターを着ている人は母です。"
+                "Orang yang memakai rok putih itu siapa?",
+                "Orang yang memakai kacamata itu siapa?",
+                "Orang yang memakai celana panjang itu adalah Mas Kim."
               ],
-              "answer": "白いシャツを着ています。",
+              "answer": "Orang yang memakai rok putih itu siapa?",
               "items": [
+                "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
-                "pattern:i-adj-noun",
+                "pattern:desu-ka",
                 "vocab:shiroi",
-                "vocab:shatsu",
-                "vocab:kimasu-wear",
-                "vocab:imasu"
+                "vocab:sukaato",
+                "vocab:hakimasu",
+                "vocab:imasu",
+                "vocab:dare"
               ],
               "bare": true
             }
@@ -1080,7 +1089,7 @@
               "choices": [
                 "めがねをかけている人はたなかさんです。",
                 "あかいぼうしをかぶっている人はリナさんです。",
-                "これはわたしがとったしゃしんです。"
+                "これは私がとったしゃしんです。"
               ],
               "answer": "めがねをかけている人はたなかさんです。",
               "items": [
@@ -1094,47 +1103,91 @@
             },
             {
               "id": "q2",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya ingin celana panjang baru."
+              },
+              "choices": [
+                "新しいズボンがほしいです。",
+                "新しいじてんしゃがほしいです。",
+                "あかいくつがほしいです。"
+              ],
+              "answer": "新しいズボンがほしいです。",
+              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:zubon", "vocab:hoshii"]
+            },
+            {
+              "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kota tempat Mbak Rina tinggal tenang."
+                "id": "Orang yang memakai kacamata itu adalah Pak Tanaka."
               },
-              "tokens": ["リナ", "さん", "が", "すんで", "いる", "まち", "は", "しずか", "です"],
-              "distractors": ["かぶります", "います"],
+              "tokens": ["めがね", "を", "かけて", "いる", "人", "は", "たなか", "さん", "です"],
+              "distractors": ["セーター", "が"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
                 "pattern:san",
-                "vocab:sumimasu",
-                "vocab:imasu",
-                "vocab:machi",
-                "vocab:shizuka"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya tidak punya waktu untuk makan.",
-                "before": "ごはんを食べる",
-                "after": "がありません。"
-              },
-              "choices": ["時間", "ぼうし", "セーター"],
-              "answer": "時間",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:ga-arimasu",
-                "vocab:gohan",
-                "vocab:tabemasu",
-                "vocab:jikan",
-                "vocab:arimasu"
+                "vocab:megane",
+                "vocab:kakemasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Orang yang memakai sweter hitam itu adalah ibu saya.",
+                "before": "くろい",
+                "after": "を着ている人は母です。"
+              },
+              "choices": ["セーター", "めがね", "ズボン"],
+              "answer": "セーター",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
+                "vocab:seetaa",
+                "vocab:kimasu-wear",
+                "vocab:imasu",
+                "vocab:haha"
+              ]
+            },
+            {
+              "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Orang yang memakai rok putih itu siapa?"
+                "id": "Anda memakai sepatu yang mana?"
               },
+              "choices": [
+                "どのくつをはきますか。",
+                "めがねをかけている人はだれですか。",
+                "白いスカートをはいている人はだれですか。"
+              ],
+              "answer": "どのくつをはきますか。",
+              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "このシャツは母が買ったシャツです。",
+                "audioText": "このシャツはははがかったシャツです"
+              },
+              "tokens": ["Kemeja", "ini", "adalah", "kemeja", "yang", "dibeli", "ibu"],
+              "distractors": ["hitam", "rok", "sweter"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:shatsu",
+                "vocab:haha",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "しろいスカートをはいているひとはだれですか",
               "choices": [
                 "白いスカートをはいている人はだれですか。",
                 "めがねをかけている人はだれですか。",
@@ -1153,85 +1206,15 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "めがねをかけている人はたなかさんです。",
-                "audioText": "めがねをかけているひとはたなかさんです"
-              },
-              "tokens": ["Orang", "yang", "memakai", "kacamata", "itu", "adalah", "Pak", "Tanaka"],
-              "distractors": ["hitam", "kemeja", "rok"],
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:megane",
-                "vocab:kakemasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "くろいセーターをきているひとはははです",
-              "choices": [
-                "くろいセーターを着ている人は母です。",
-                "くろいかばんをもっている人はせんせいです。",
-                "めがねをかけている人はだれですか。"
-              ],
-              "answer": "くろいセーターを着ている人は母です。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "vocab:kuroi",
-                "vocab:seetaa",
-                "vocab:kimasu-wear",
-                "vocab:imasu",
-                "vocab:haha"
-              ]
-            },
-            {
-              "id": "q7",
+              "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Anda memakai sepatu yang mana?",
-                "before": "どのくつを",
-                "after": "か。"
+                "id": "Saya tidak punya waktu untuk makan.",
+                "before": "ごはんを",
+                "after": "時間がありません。"
               },
-              "choices": ["はきます", "かけます", "かぶります"],
-              "answer": "はきます",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Kemeja ini adalah kemeja yang dibeli ibu."
-              },
-              "tokens": ["この", "シャツ", "は", "母", "が", "買った", "シャツ", "です"],
-              "distractors": ["かぶります", "ください"],
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:kono",
-                "vocab:kono",
-                "vocab:shatsu",
-                "vocab:haha",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごはんを食べる時間がありません。",
-                "audioText": "ごはんをたべるじかんがありません"
-              },
-              "choices": [
-                "Saya tidak punya waktu untuk makan.",
-                "Hari ini saya tidak punya waktu.",
-                "Apakah Anda pernah makan sushi?"
-              ],
-              "answer": "Saya tidak punya waktu untuk makan.",
+              "choices": ["食べる", "かぶる", "はく"],
+              "answer": "食べる",
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:ga-arimasu",
@@ -1242,22 +1225,45 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "めがねをかけているひとはたなかさんです",
-              "choices": [
-                "めがねをかけている人はたなかさんです。",
-                "めがねをかけている人はだれですか。",
-                "ズボンをはいている人はキムさんです。"
-              ],
-              "answer": "めがねをかけている人はたなかさんです。",
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Kota tempat Mbak Rina tinggal tenang."
+              },
+              "tokens": ["リナ", "さん", "が", "すんで", "いる", "町", "は", "しずか", "です"],
+              "distractors": ["めがね", "から"],
               "items": [
                 "pattern:meishi-shuushoku",
                 "pattern:te-imasu-keadaan",
                 "pattern:san",
-                "vocab:megane",
-                "vocab:kakemasu",
-                "vocab:imasu"
+                "vocab:sumimasu",
+                "vocab:imasu",
+                "vocab:machi",
+                "vocab:shizuka"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "白いスカートをはいている人はだれですか。",
+                "audioText": "しろいスカートをはいているひとはだれですか"
+              },
+              "choices": [
+                "Orang yang memakai rok putih itu siapa?",
+                "Orang yang memakai kacamata itu siapa?",
+                "Orang yang memakai celana panjang itu adalah Mas Kim."
+              ],
+              "answer": "Orang yang memakai rok putih itu siapa?",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shiroi",
+                "vocab:sukaato",
+                "vocab:hakimasu",
+                "vocab:imasu",
+                "vocab:dare"
               ]
             },
             {
@@ -1286,12 +1292,30 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "どのくつをはきますか。",
-                "audioText": "どのくつをはきますか"
+                "jp": "くろいセーターを着ている人は母です。",
+                "audioText": "くろいセーターをきているひとはははです"
               },
-              "tokens": ["Anda", "memakai", "sepatu", "yang", "mana"],
-              "distractors": ["kacamata", "rok", "putih"],
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"],
+              "tokens": [
+                "Orang",
+                "yang",
+                "memakai",
+                "sweter",
+                "hitam",
+                "itu",
+                "adalah",
+                "ibu",
+                "saya"
+              ],
+              "distractors": ["kacamata", "merah", "putih"],
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "vocab:kuroi",
+                "vocab:seetaa",
+                "vocab:kimasu-wear",
+                "vocab:imasu",
+                "vocab:haha"
+              ],
               "bare": true
             }
           ]
@@ -1314,7 +1338,7 @@
                   "audioText": "ひまなとき ゲームをします"
                 },
                 {
-                  "jp": "子どものとき、とうきょうにすんでいました。",
+                  "jp": "子どものとき、東京にすんでいました。",
                   "meaning": "Waktu kecil, saya tinggal di Tokyo.",
                   "audioText": "こどものとき とうきょうにすんでいました"
                 }
@@ -1329,7 +1353,7 @@
                 "jp": "とき",
                 "audioText": "とき"
               },
-              "choices": ["waktu, ketika", "sweter", "kemeja"],
+              "choices": ["waktu, ketika", "rok", "celana panjang"],
               "answer": "waktu, ketika",
               "items": ["vocab:toki"]
             },
@@ -1350,12 +1374,53 @@
             },
             {
               "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Orang yang memakai rok putih itu siapa?"
+              },
+              "choices": [
+                "白いスカートをはいている人はだれですか。",
+                "めがねをかけている人はだれですか。",
+                "ズボンをはいている人はキムさんです。"
+              ],
+              "answer": "白いスカートをはいている人はだれですか。",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shiroi",
+                "vocab:sukaato",
+                "vocab:hakimasu",
+                "vocab:imasu",
+                "vocab:dare"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Kemarin saya membeli sweter.",
+                "before": "きのう",
+                "after": "を買いました。"
+              },
+              "choices": ["セーター", "シャツ", "ぼうし"],
+              "answer": "セーター",
+              "items": [
+                "pattern:wo-tabemasu",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:seetaa",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q5",
               "type": "L06",
               "prompt": {
                 "id": "Waktu kecil, saya tinggal di Tokyo."
               },
-              "tokens": ["子ども", "の", "とき", "とうきょう", "に", "すんで", "いました"],
-              "distractors": ["セーター", "も"],
+              "tokens": ["子ども", "の", "とき", "東京", "に", "すんで", "いました"],
+              "distractors": ["めがね", "が"],
               "items": [
                 "pattern:toki",
                 "pattern:te-imasu-keadaan",
@@ -1367,35 +1432,15 @@
               ]
             },
             {
-              "id": "q4",
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saat senggang, Anda melakukan apa?",
-                "before": "ひまな",
-                "after": "、何をしますか。"
+                "id": "Saat mau tidur, kita bilang \"oyasuminasai\".",
+                "before": "ねる",
+                "after": "、「おやすみなさい」と言います。"
               },
-              "choices": ["とき", "いえ", "シャツ"],
+              "choices": ["とき", "ズボン", "スカート"],
               "answer": "とき",
-              "items": [
-                "pattern:toki",
-                "pattern:desu-ka",
-                "vocab:hima",
-                "vocab:toki",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Saat mau tidur, kita bilang \"oyasuminasai\"."
-              },
-              "choices": [
-                "ねるとき、「おやすみなさい」と言います。",
-                "にほんごで何と言いますか。",
-                "食べるまえに「いただきます」と言います。"
-              ],
-              "answer": "ねるとき、「おやすみなさい」と言います。",
               "items": [
                 "pattern:toki",
                 "pattern:to-iimasu",
@@ -1405,32 +1450,15 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "さむいとき、あついおちゃを飲みます。",
-                "audioText": "さむいとき あついおちゃをのみます"
-              },
-              "tokens": ["Saat", "dingin", "saya", "minum", "teh", "panas"],
-              "distractors": ["putih", "kemeja", "merah"],
-              "items": [
-                "pattern:toki",
-                "pattern:i-adj-noun",
-                "vocab:samui",
-                "vocab:toki",
-                "vocab:atsui",
-                "vocab:ocha",
-                "vocab:nomimasu"
-              ]
-            },
-            {
               "id": "q7",
-              "type": "L02",
-              "audioText": "さむいとき あついおちゃをのみます",
+              "type": "L04",
+              "prompt": {
+                "id": "Saat dingin, saya minum teh panas."
+              },
               "choices": [
                 "さむいとき、あついおちゃを飲みます。",
-                "はい、おちゃを飲みます。",
-                "おちゃを飲みますか。"
+                "おちゃを飲みますか。",
+                "はい、おちゃを飲みます。"
               ],
               "answer": "さむいとき、あついおちゃを飲みます。",
               "items": [
@@ -1445,24 +1473,13 @@
             },
             {
               "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saat senggang, saya main gim.",
-                "before": "ひまな",
-                "after": "、ゲームをします。"
-              },
-              "choices": ["とき", "ズボン", "めがね"],
-              "answer": "とき",
-              "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Saat senggang, Anda melakukan apa?"
+                "jp": "ひまなとき、何をしますか。",
+                "audioText": "ひまなとき なにをしますか"
               },
-              "tokens": ["ひま", "な", "とき", "何", "を", "します", "か"],
-              "distractors": ["くろい", "は"],
+              "tokens": ["Saat", "senggang", "Anda", "melakukan", "apa"],
+              "distractors": ["kacamata", "topi", "kemeja"],
               "items": [
                 "pattern:toki",
                 "pattern:desu-ka",
@@ -1472,38 +1489,67 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "ねるとき、「おやすみなさい」と言います。",
-                "audioText": "ねるとき おやすみなさいといいます"
-              },
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ひまなとき ゲームをします",
               "choices": [
-                "Saat mau tidur, kita bilang \"oyasuminasai\".",
-                "Bahasa Jepangnya bilang apa?",
-                "Sebelum makan, kita bilang \"itadakimasu\"."
+                "ひまなとき、ゲームをします。",
+                "ひまなとき、何をしますか。",
+                "ゲームをしたり、えいがを見たりします。"
               ],
-              "answer": "Saat mau tidur, kita bilang \"oyasuminasai\".",
+              "answer": "ひまなとき、ゲームをします。",
+              "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saat dingin, saya minum teh panas."
+              },
+              "tokens": ["さむい", "とき", "あつい", "おちゃ", "を", "飲みます"],
+              "distractors": ["めがね", "ね"],
               "items": [
                 "pattern:toki",
-                "pattern:to-iimasu",
-                "vocab:nemasu",
+                "pattern:i-adj-noun",
+                "vocab:samui",
                 "vocab:toki",
-                "vocab:iimasu"
+                "vocab:atsui",
+                "vocab:ocha",
+                "vocab:nomimasu"
               ]
             },
             {
               "id": "q11",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Waktu kecil, saya tinggal di Tokyo."
+                "id": "Saat senggang, Anda melakukan apa?",
+                "before": "ひまな",
+                "after": "、何をしますか。"
+              },
+              "choices": ["とき", "セーター", "いえ"],
+              "answer": "とき",
+              "items": [
+                "pattern:toki",
+                "pattern:desu-ka",
+                "vocab:hima",
+                "vocab:toki",
+                "vocab:shimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "子どものとき、東京にすんでいました。",
+                "audioText": "こどものとき とうきょうにすんでいました"
               },
               "choices": [
-                "子どものとき、とうきょうにすんでいました。",
-                "とうきょうにすんでいます。",
-                "リナさんはとうきょうにすんでいます。"
+                "Waktu kecil, saya tinggal di Tokyo.",
+                "Mbak Rina tinggal di Tokyo.",
+                "Saya tinggal di Tokyo."
               ],
-              "answer": "子どものとき、とうきょうにすんでいました。",
+              "answer": "Waktu kecil, saya tinggal di Tokyo.",
               "items": [
                 "pattern:toki",
                 "pattern:te-imasu-keadaan",
@@ -1512,24 +1558,6 @@
                 "vocab:toukyou",
                 "vocab:sumimasu",
                 "vocab:imasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "ひまなとき、何をしますか。",
-                "audioText": "ひまなとき なにをしますか"
-              },
-              "tokens": ["Saat", "senggang", "Anda", "melakukan", "apa"],
-              "distractors": ["rok", "kemeja", "putih"],
-              "items": [
-                "pattern:toki",
-                "pattern:desu-ka",
-                "vocab:hima",
-                "vocab:toki",
-                "vocab:shimasu"
               ],
               "bare": true
             }
@@ -1544,7 +1572,7 @@
               "prompt": {
                 "id": "kesepian, sedih"
               },
-              "choices": ["さびしい", "いえ", "ズボン", "スカート"],
+              "choices": ["さびしい", "ぼうし", "スカート", "シャツ"],
               "answer": "さびしい",
               "items": ["vocab:sabishii"]
             },
@@ -1552,36 +1580,38 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Saat kesepian, saya menelepon keluarga."
+                "id": "Waktu ke Jepang, saya makan sushi."
               },
-              "tokens": ["さびしい", "とき", "かぞく", "に", "電話します"],
-              "distractors": ["くろい", "の"],
+              "tokens": ["日本", "へ", "行った", "とき", "すし", "を", "食べました"],
+              "distractors": ["ぼうし", "も"],
               "items": [
                 "pattern:toki",
-                "vocab:sabishii",
+                "pattern:mashita",
+                "vocab:nihon",
+                "vocab:ikimasu",
                 "vocab:toki",
-                "vocab:kazoku",
-                "vocab:denwashimasu"
+                "vocab:sushi",
+                "vocab:tabemasu"
               ]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Kota tempat Mbak Rina tinggal tenang.",
-                "before": "リナさんがすんで",
-                "after": "まちはしずかです。"
+                "id": "Saat dingin, saya minum teh panas.",
+                "before": "さむい",
+                "after": "、あついおちゃを飲みます。"
               },
-              "choices": ["いる", "かける", "かぶる"],
-              "answer": "いる",
+              "choices": ["とき", "いえ", "セーター"],
+              "answer": "とき",
               "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:sumimasu",
-                "vocab:imasu",
-                "vocab:machi",
-                "vocab:shizuka"
+                "pattern:toki",
+                "pattern:i-adj-noun",
+                "vocab:samui",
+                "vocab:toki",
+                "vocab:atsui",
+                "vocab:ocha",
+                "vocab:nomimasu"
               ]
             },
             {
@@ -1602,11 +1632,29 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "子どものとき、とうきょうにすんでいました。",
-                "audioText": "こどものとき とうきょうにすんでいました"
+                "jp": "さびしいとき、かぞくに電話します。",
+                "audioText": "さびしいとき かぞくにでんわします"
               },
-              "tokens": ["Waktu", "kecil", "saya", "tinggal", "di", "Tokyo"],
-              "distractors": ["rok", "hitam", "kemeja"],
+              "tokens": ["Saat", "kesepian", "saya", "menelepon", "keluarga"],
+              "distractors": ["kemeja", "rok", "merah"],
+              "items": [
+                "pattern:toki",
+                "vocab:sabishii",
+                "vocab:toki",
+                "vocab:kazoku",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "こどものとき とうきょうにすんでいました",
+              "choices": [
+                "子どものとき、東京にすんでいました。",
+                "リナさんは東京にすんでいます。",
+                "東京にすんでいます。"
+              ],
+              "answer": "子どものとき、東京にすんでいました。",
               "items": [
                 "pattern:toki",
                 "pattern:te-imasu-keadaan",
@@ -1618,35 +1666,76 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "にほんへいったとき すしをたべました",
-              "choices": [
-                "にほんへ行ったとき、すしを食べました。",
-                "にほんへ行ったことがありますか。",
-                "にほんへ行くまえに、にほんごをべんきょうしました。"
-              ],
-              "answer": "にほんへ行ったとき、すしを食べました。",
-              "items": [
-                "pattern:toki",
-                "pattern:mashita",
-                "vocab:nihon",
-                "vocab:ikimasu",
-                "vocab:toki",
-                "vocab:sushi",
-                "vocab:tabemasu"
-              ]
-            },
-            {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saat dingin, saya minum teh panas.",
-                "before": "さむい",
-                "after": "、あついおちゃを飲みます。"
+                "id": "Kota tempat Mbak Rina tinggal tenang.",
+                "before": "リナさんがすんで",
+                "after": "町はしずかです。"
               },
-              "choices": ["とき", "セーター", "ぼうし"],
-              "answer": "とき",
+              "choices": ["いる", "かける", "かぶる"],
+              "answer": "いる",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:sumimasu",
+                "vocab:imasu",
+                "vocab:machi",
+                "vocab:shizuka"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Waktu kecil, saya tinggal di Tokyo."
+              },
+              "tokens": ["子ども", "の", "とき", "東京", "に", "すんで", "いました"],
+              "distractors": ["セーター", "います"],
+              "items": [
+                "pattern:toki",
+                "pattern:te-imasu-keadaan",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "リナさんがすんでいる町はしずかです。",
+                "audioText": "リナさんがすんでいるまちはしずかです"
+              },
+              "choices": [
+                "Kota tempat Mbak Rina tinggal tenang.",
+                "Orang yang memakai topi merah itu adalah Mbak Rina.",
+                "Mbak Rina pandai bernyanyi."
+              ],
+              "answer": "Kota tempat Mbak Rina tinggal tenang.",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:te-imasu-keadaan",
+                "pattern:san",
+                "vocab:sumimasu",
+                "vocab:imasu",
+                "vocab:machi",
+                "vocab:shizuka"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "さむいとき あついおちゃをのみます",
+              "choices": [
+                "さむいとき、あついおちゃを飲みます。",
+                "おちゃを飲みますか。",
+                "はい、おちゃを飲みます。"
+              ],
+              "answer": "さむいとき、あついおちゃを飲みます。",
               "items": [
                 "pattern:toki",
                 "pattern:i-adj-noun",
@@ -1658,13 +1747,35 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saat kesepian, saya menelepon keluarga."
+              },
+              "choices": [
+                "さびしいとき、かぞくに電話します。",
+                "子どものとき、東京にすんでいました。",
+                "七月七日にかぞくと来ます。"
+              ],
+              "answer": "さびしいとき、かぞくに電話します。",
+              "items": [
+                "pattern:toki",
+                "vocab:sabishii",
+                "vocab:toki",
+                "vocab:kazoku",
+                "vocab:denwashimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L06",
               "prompt": {
-                "id": "Waktu ke Jepang, saya makan sushi."
+                "jp": "日本へ行ったとき、すしを食べました。",
+                "audioText": "にほんへいったとき すしをたべました"
               },
-              "tokens": ["にほん", "へ", "行った", "とき", "すし", "を", "食べました"],
-              "distractors": ["セーター", "います"],
+              "tokens": ["Waktu", "ke", "Jepang", "saya", "makan", "sushi"],
+              "distractors": ["sweter", "putih", "hitam"],
               "items": [
                 "pattern:toki",
                 "pattern:mashita",
@@ -1673,81 +1784,6 @@
                 "vocab:toki",
                 "vocab:sushi",
                 "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "子どものとき、とうきょうにすんでいました。",
-                "audioText": "こどものとき とうきょうにすんでいました"
-              },
-              "choices": [
-                "Waktu kecil, saya tinggal di Tokyo.",
-                "Saya tinggal di Tokyo.",
-                "Mbak Rina tinggal di Tokyo."
-              ],
-              "answer": "Waktu kecil, saya tinggal di Tokyo.",
-              "items": [
-                "pattern:toki",
-                "pattern:te-imasu-keadaan",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:toukyou",
-                "vocab:sumimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ひまなとき ゲームをします",
-              "choices": [
-                "ひまなとき、ゲームをします。",
-                "ひまなとき、何をしますか。",
-                "ゲームをしたり、えいがを見たりします。"
-              ],
-              "answer": "ひまなとき、ゲームをします。",
-              "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Kota tempat Mbak Rina tinggal tenang."
-              },
-              "choices": [
-                "リナさんがすんでいるまちはしずかです。",
-                "あかいぼうしをかぶっている人はリナさんです。",
-                "リナさんはうたがじょうずです。"
-              ],
-              "answer": "リナさんがすんでいるまちはしずかです。",
-              "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:te-imasu-keadaan",
-                "pattern:san",
-                "vocab:sumimasu",
-                "vocab:imasu",
-                "vocab:machi",
-                "vocab:shizuka"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "さびしいとき、かぞくに電話します。",
-                "audioText": "さびしいとき かぞくにでんわします"
-              },
-              "tokens": ["Saat", "kesepian", "saya", "menelepon", "keluarga"],
-              "distractors": ["putih", "kemeja", "topi"],
-              "items": [
-                "pattern:toki",
-                "vocab:sabishii",
-                "vocab:toki",
-                "vocab:kazoku",
-                "vocab:denwashimasu"
               ],
               "bare": true
             }
@@ -1785,7 +1821,7 @@
                 "id": "Saya memakai kemeja putih."
               },
               "tokens": ["白い", "シャツ", "を", "着て", "います"],
-              "distractors": ["いえ", "だけ"],
+              "distractors": ["いえ", "も"],
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:i-adj-noun",
@@ -1799,12 +1835,50 @@
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Saat senggang, Anda melakukan apa?",
-                "before": "ひまな",
-                "after": "、何をしますか。"
+                "id": "Saya tidak punya waktu untuk makan.",
+                "before": "",
+                "after": "を食べる時間がありません。"
               },
-              "choices": ["とき", "いえ", "セーター"],
-              "answer": "とき",
+              "choices": ["ごはん", "ズボン", "セーター"],
+              "answer": "ごはん",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:ga-arimasu",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:jikan",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saat kesepian, saya menelepon keluarga."
+              },
+              "choices": [
+                "さびしいとき、かぞくに電話します。",
+                "子どものとき、東京にすんでいました。",
+                "七月七日にかぞくと来ます。"
+              ],
+              "answer": "さびしいとき、かぞくに電話します。",
+              "items": [
+                "pattern:toki",
+                "vocab:sabishii",
+                "vocab:toki",
+                "vocab:kazoku",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "ひまなとき、何をしますか。",
+                "audioText": "ひまなとき なにをしますか"
+              },
+              "tokens": ["Saat", "senggang", "Anda", "melakukan", "apa"],
+              "distractors": ["putih", "rok", "hitam"],
               "items": [
                 "pattern:toki",
                 "pattern:desu-ka",
@@ -1814,15 +1888,13 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Film yang saya tonton kemarin seru."
-              },
+              "id": "q6",
+              "type": "L02",
+              "audioText": "きのうみたえいがはおもしろかったです",
               "choices": [
                 "きのう見たえいがはおもしろかったです。",
-                "きのうはさむかったです。",
-                "このえいがはおもしろいです。"
+                "このえいがはおもしろいです。",
+                "きのうはとてもあつかったです。"
               ],
               "answer": "きのう見たえいがはおもしろかったです。",
               "items": [
@@ -1835,30 +1907,71 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "jp": "さびしいとき、かぞくに電話します。",
-                "audioText": "さびしいとき かぞくにでんわします"
+                "id": "Waktu ke Jepang, saya makan sushi.",
+                "before": "日本へ行った",
+                "after": "、すしを食べました。"
               },
-              "tokens": ["Saat", "kesepian", "saya", "menelepon", "keluarga"],
-              "distractors": ["putih", "hitam", "sweter"],
+              "choices": ["とき", "セーター", "めがね"],
+              "answer": "とき",
               "items": [
                 "pattern:toki",
-                "vocab:sabishii",
+                "pattern:mashita",
+                "vocab:nihon",
+                "vocab:ikimasu",
                 "vocab:toki",
-                "vocab:kazoku",
-                "vocab:denwashimasu"
+                "vocab:sushi",
+                "vocab:tabemasu"
               ]
             },
             {
-              "id": "q6",
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Saat mau tidur, kita bilang \"oyasuminasai\"."
+              },
+              "tokens": ["ねる", "とき", "おやすみなさい", "と", "言います"],
+              "distractors": ["スカート", "で"],
+              "items": [
+                "pattern:toki",
+                "pattern:to-iimasu",
+                "vocab:nemasu",
+                "vocab:toki",
+                "vocab:iimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "きのう見たえいがはおもしろかったです。",
+                "audioText": "きのうみたえいがはおもしろかったです"
+              },
+              "choices": [
+                "Film yang saya tonton kemarin seru.",
+                "Hobi saya adalah menonton film.",
+                "Kemarin panas sekali."
+              ],
+              "answer": "Film yang saya tonton kemarin seru.",
+              "items": [
+                "pattern:meishi-shuushoku",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:mimasu",
+                "vocab:eiga",
+                "vocab:omoshiroi"
+              ]
+            },
+            {
+              "id": "q10",
               "type": "L02",
               "audioText": "ごはんをたべるじかんがありません",
               "choices": [
                 "ごはんを食べる時間がありません。",
-                "きょうは時間がありません。",
-                "時間がありませんでしたから。"
+                "今日は時間がありません。",
+                "ごはんを食べます。"
               ],
               "answer": "ごはんを食べる時間がありません。",
               "items": [
@@ -1871,31 +1984,17 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saat mau tidur, kita bilang \"oyasuminasai\".",
-                "before": "ねる",
-                "after": "、「おやすみなさい」と言います。"
-              },
-              "choices": ["とき", "セーター", "シャツ"],
-              "answer": "とき",
-              "items": [
-                "pattern:toki",
-                "pattern:to-iimasu",
-                "vocab:nemasu",
-                "vocab:toki",
-                "vocab:iimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
+              "id": "q11",
+              "type": "L04",
               "prompt": {
                 "id": "Waktu ke Jepang, saya makan sushi."
               },
-              "tokens": ["にほん", "へ", "行った", "とき", "すし", "を", "食べました"],
-              "distractors": ["かぶります", "と"],
+              "choices": [
+                "日本へ行ったとき、すしを食べました。",
+                "日本へ行ったことがありますか。",
+                "日本へ行くまえに、日本語をべんきょうしました。"
+              ],
+              "answer": "日本へ行ったとき、すしを食べました。",
               "items": [
                 "pattern:toki",
                 "pattern:mashita",
@@ -1904,66 +2003,6 @@
                 "vocab:toki",
                 "vocab:sushi",
                 "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "さびしいとき、かぞくに電話します。",
-                "audioText": "さびしいとき かぞくにでんわします"
-              },
-              "choices": [
-                "Saat kesepian, saya menelepon keluarga.",
-                "Waktu kecil, saya tinggal di Tokyo.",
-                "Tanggal 7 Juli saya datang dengan keluarga."
-              ],
-              "answer": "Saat kesepian, saya menelepon keluarga.",
-              "items": [
-                "pattern:toki",
-                "vocab:sabishii",
-                "vocab:toki",
-                "vocab:kazoku",
-                "vocab:denwashimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "しろいシャツをきています",
-              "choices": [
-                "白いシャツを着ています。",
-                "くろいセーターを着ている人は母です。",
-                "白いスカートをはいている人はだれですか。"
-              ],
-              "answer": "白いシャツを着ています。",
-              "items": [
-                "pattern:te-imasu-keadaan",
-                "pattern:i-adj-noun",
-                "vocab:shiroi",
-                "vocab:shatsu",
-                "vocab:kimasu-wear",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saat senggang, Anda melakukan apa?"
-              },
-              "choices": [
-                "ひまなとき、何をしますか。",
-                "ひまなとき、ゲームをします。",
-                "休みの日は何をしますか。"
-              ],
-              "answer": "ひまなとき、何をしますか。",
-              "items": [
-                "pattern:toki",
-                "pattern:desu-ka",
-                "vocab:hima",
-                "vocab:toki",
-                "vocab:shimasu"
               ],
               "bare": true
             },
@@ -1971,18 +2010,17 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "きのう見たえいがはおもしろかったです。",
-                "audioText": "きのうみたえいがはおもしろかったです"
+                "jp": "ねるとき、「おやすみなさい」と言います。",
+                "audioText": "ねるとき おやすみなさいといいます"
               },
-              "tokens": ["Film", "yang", "saya", "tonton", "kemarin", "seru"],
-              "distractors": ["hitam", "kacamata", "kemeja"],
+              "tokens": ["Saat", "mau", "tidur", "kita", "bilang", "\"oyasuminasai\""],
+              "distractors": ["kemeja", "topi", "sweter"],
               "items": [
-                "pattern:meishi-shuushoku",
-                "pattern:katta",
-                "vocab:kinou",
-                "vocab:mimasu",
-                "vocab:eiga",
-                "vocab:omoshiroi"
+                "pattern:toki",
+                "pattern:to-iimasu",
+                "vocab:nemasu",
+                "vocab:toki",
+                "vocab:iimasu"
               ],
               "bare": true
             }
@@ -2021,7 +2059,7 @@
               "prompt": {
                 "id": "jalan"
               },
-              "choices": ["道", "くろい", "白い", "スカート"],
+              "choices": ["道", "くろい", "ズボン", "ぼうし"],
               "answer": "道",
               "items": ["vocab:michi"]
             },
@@ -2032,7 +2070,7 @@
               "prompt": {
                 "id": "lurus"
               },
-              "choices": ["まっすぐ", "シャツ", "ズボン", "めがね"],
+              "choices": ["まっすぐ", "道", "めがね", "ぼうし"],
               "answer": "まっすぐ",
               "items": ["vocab:massugu"]
             },
@@ -2043,7 +2081,7 @@
               "prompt": {
                 "id": "belok"
               },
-              "choices": ["まがります", "スカート", "白い", "さびしい"],
+              "choices": ["まがります", "セーター", "シャツ", "さびしい"],
               "answer": "まがります",
               "items": ["vocab:magarimasu"]
             },
@@ -2057,7 +2095,7 @@
               "choices": [
                 "Tolong jalan lurus di jalan ini.",
                 "Tolong minum obat ini.",
-                "Tolong belok kanan di depan."
+                "Saya minta jam ini."
               ],
               "answer": "Tolong jalan lurus di jalan ini.",
               "items": [
@@ -2079,7 +2117,7 @@
               "choices": [
                 "Kalau jalan lurus, ada taman.",
                 "Kalau belok kanan, ada stasiun.",
-                "Di taman ada festival."
+                "Ada pohon dan bunga."
               ],
               "answer": "Kalau jalan lurus, ada taman.",
               "items": [
@@ -2092,24 +2130,58 @@
             },
             {
               "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saat kesepian, saya menelepon keluarga."
+              },
+              "choices": [
+                "さびしいとき、かぞくに電話します。",
+                "子どものとき、東京にすんでいました。",
+                "七月七日にかぞくと来ます。"
+              ],
+              "answer": "さびしいとき、かぞくに電話します。",
+              "items": [
+                "pattern:toki",
+                "vocab:sabishii",
+                "vocab:toki",
+                "vocab:kazoku",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Tolong belok kanan di depan."
               },
               "tokens": ["つぎ", "を", "右", "へ", "まがって", "ください"],
-              "distractors": ["くろい", "も"],
+              "distractors": ["かぶります", "や"],
               "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"]
             },
             {
-              "id": "q7",
+              "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kalau belok kanan, ada stasiun.",
-                "before": "右へ",
-                "after": "と、駅があります。"
+                "id": "Stasiunnya di mana?",
+                "before": "駅は",
+                "after": "ですか。"
               },
-              "choices": ["まがる", "はく", "かぶる"],
-              "answer": "まがる",
+              "choices": ["どこ", "いつ", "何時"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau belok kanan, ada stasiun."
+              },
+              "choices": [
+                "右へまがると、駅があります。",
+                "まっすぐ行くと、こうえんがあります。",
+                "木と花があります。"
+              ],
+              "answer": "右へまがると、駅があります。",
               "items": [
                 "pattern:to-jouken",
                 "vocab:migi",
@@ -2119,46 +2191,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Stasiunnya di mana?"
-              },
-              "choices": [
-                "駅はどこですか。",
-                "すみません、うけつけはどこですか。",
-                "しょくどうはどこですか。"
-              ],
-              "answer": "駅はどこですか。",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "このみちをまっすぐいってください",
-              "choices": [
-                "この道をまっすぐ行ってください。",
-                "このくすりを飲んでください。",
-                "つぎを右へまがってください。"
-              ],
-              "answer": "この道をまっすぐ行ってください。",
-              "items": [
-                "pattern:wo-idou",
-                "pattern:te-kudasai",
-                "vocab:kono",
-                "vocab:michi",
-                "vocab:massugu",
-                "vocab:ikimasu"
-              ]
-            },
-            {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau belok kanan, ada stasiun."
-              },
-              "tokens": ["右", "へ", "まがる", "と", "駅", "が", "あります"],
-              "distractors": ["さびしい", "は"],
+              "type": "L02",
+              "audioText": "みぎへまがると えきがあります",
+              "choices": [
+                "右へまがると、駅があります。",
+                "まっすぐ行くと、こうえんがあります。",
+                "日本へ行ったことがありますか。"
+              ],
+              "answer": "右へまがると、駅があります。",
               "items": [
                 "pattern:to-jouken",
                 "vocab:migi",
@@ -2175,7 +2216,7 @@
                 "audioText": "つぎをみぎへまがってください"
               },
               "tokens": ["Tolong", "belok", "kanan", "di", "depan"],
-              "distractors": ["hitam", "rok", "sweter"],
+              "distractors": ["rok", "sweter", "topi"],
               "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"],
               "bare": true
             },
@@ -2183,13 +2224,20 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Stasiunnya di mana?",
-                "before": "駅は",
-                "after": "ですか。"
+                "id": "Tolong jalan lurus di jalan ini.",
+                "before": "この",
+                "after": "をまっすぐ行ってください。"
               },
-              "choices": ["どこ", "どうやって", "なん"],
-              "answer": "どこ",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"],
+              "choices": ["道", "いえ", "とき"],
+              "answer": "道",
+              "items": [
+                "pattern:wo-idou",
+                "pattern:te-kudasai",
+                "vocab:kono",
+                "vocab:michi",
+                "vocab:massugu",
+                "vocab:ikimasu"
+              ],
               "bare": true
             }
           ]
@@ -2203,7 +2251,7 @@
               "prompt": {
                 "id": "lampu lalu lintas"
               },
-              "choices": ["しんごう", "シャツ", "ぼうし", "まっすぐ"],
+              "choices": ["しんごう", "シャツ", "道", "あかい"],
               "answer": "しんごう",
               "items": ["vocab:shingou"]
             },
@@ -2214,7 +2262,7 @@
                 "jp": "わたります",
                 "audioText": "わたります"
               },
-              "choices": ["menyeberang", "memakai (topi)", "belok"],
+              "choices": ["menyeberang", "memakai (celana, sepatu)", "memakai (topi)"],
               "answer": "menyeberang",
               "items": ["vocab:watarimasu"]
             },
@@ -2225,7 +2273,7 @@
               "prompt": {
                 "id": "keluar"
               },
-              "choices": ["出ます", "ぼうし", "あかい", "ズボン"],
+              "choices": ["出ます", "しんごう", "セーター", "まっすぐ"],
               "answer": "出ます",
               "items": ["vocab:demasu"]
             },
@@ -2255,28 +2303,10 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Kalau jalan lurus, ada taman."
+                "id": "Setelah menyeberang di lampu lalu lintas, tolong belok kiri."
               },
-              "tokens": ["まっすぐ", "行く", "と", "こうえん", "が", "あります"],
-              "distractors": ["とき", "でしょう"],
-              "items": [
-                "pattern:to-jouken",
-                "vocab:massugu",
-                "vocab:ikimasu",
-                "vocab:kouen",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Setelah menyeberang di lampu lalu lintas, tolong belok kiri.",
-                "before": "",
-                "after": "をわたってから、左へまがってください。"
-              },
-              "choices": ["しんごう", "めがね", "道"],
-              "answer": "しんごう",
+              "tokens": ["しんごう", "を", "わたって", "から", "左", "へ", "まがって", "ください"],
+              "distractors": ["まっすぐ", "じゃないです"],
               "items": [
                 "pattern:wo-idou",
                 "pattern:te-kudasai",
@@ -2287,11 +2317,58 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong belok kanan di depan.",
+                "before": "つぎを右へ",
+                "after": "ください。"
+              },
+              "choices": ["まがって", "出て", "はいて"],
+              "answer": "まがって",
+              "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"]
+            },
+            {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Tolong jalan lurus di jalan ini."
+                "id": "Kalau jalan lurus, ada taman."
               },
+              "choices": [
+                "まっすぐ行くと、こうえんがあります。",
+                "右へまがると、駅があります。",
+                "学校のちかくにこうえんがありますか。"
+              ],
+              "answer": "まっすぐ行くと、こうえんがあります。",
+              "items": [
+                "pattern:to-jouken",
+                "vocab:massugu",
+                "vocab:ikimasu",
+                "vocab:kouen",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "道をわたるとき、気をつけてください。",
+                "audioText": "みちをわたるとき きをつけてください"
+              },
+              "tokens": ["Saat", "menyeberang", "jalan", "hati-hati", "ya"],
+              "distractors": ["belok", "rok", "kacamata"],
+              "items": [
+                "pattern:toki",
+                "pattern:wo-idou",
+                "vocab:michi",
+                "vocab:watarimasu",
+                "vocab:toki"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "このみちをまっすぐいってください",
               "choices": [
                 "この道をまっすぐ行ってください。",
                 "道をわたるとき、気をつけてください。",
@@ -2308,14 +2385,13 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "道をわたるとき、気をつけてください。",
-                "audioText": "みちをわたるとき きをつけてください"
+                "id": "Saat menyeberang jalan, hati-hati, ya."
               },
-              "tokens": ["Saat", "menyeberang", "jalan", "hati-hati", "ya"],
-              "distractors": ["belok", "kemeja", "rok"],
+              "tokens": ["道", "を", "わたる", "とき", "気をつけて", "ください"],
+              "distractors": ["はきます", "へ"],
               "items": [
                 "pattern:toki",
                 "pattern:wo-idou",
@@ -2325,28 +2401,6 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "つぎをみぎへまがってください",
-              "choices": [
-                "つぎを右へまがってください。",
-                "しんごうをわたってから、左へまがってください。",
-                "駅を出て、右へまがります。"
-              ],
-              "answer": "つぎを右へまがってください。",
-              "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tolong belok kanan di depan."
-              },
-              "tokens": ["つぎ", "を", "右", "へ", "まがって", "ください"],
-              "distractors": ["めがね", "で"],
-              "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"]
-            },
-            {
               "id": "q11",
               "type": "L09",
               "prompt": {
@@ -2354,7 +2408,7 @@
                 "before": "駅を",
                 "after": "、右へまがります。"
               },
-              "choices": ["出て", "かぶって", "わたって"],
+              "choices": ["出て", "はいて", "かけて"],
               "answer": "出て",
               "items": [
                 "pattern:wo-idou",
@@ -2399,7 +2453,7 @@
               "prompt": {
                 "id": "tombol"
               },
-              "choices": ["ボタン", "めがね", "あかい", "まっすぐ"],
+              "choices": ["ボタン", "出ます", "道", "白い"],
               "answer": "ボタン",
               "items": ["vocab:botan"]
             },
@@ -2410,23 +2464,12 @@
                 "jp": "おします",
                 "audioText": "おします"
               },
-              "choices": ["menekan", "memakai (celana, sepatu)", "belok"],
+              "choices": ["menekan", "memakai (topi)", "keluar"],
               "answer": "menekan",
               "items": ["vocab:oshimasu"]
             },
             {
               "id": "q3",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "tiket"
-              },
-              "choices": ["きっぷ", "いえ", "まっすぐ", "めがね"],
-              "answer": "きっぷ",
-              "items": ["vocab:kippu"]
-            },
-            {
-              "id": "q4",
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
@@ -2449,7 +2492,7 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q4",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
@@ -2459,37 +2502,70 @@
               "choices": [
                 "ひまなとき、ゲームをします。",
                 "さびしいとき、かぞくに電話します。",
-                "子どものとき、とうきょうにすんでいました。"
+                "子どものとき、東京にすんでいました。"
               ],
               "answer": "ひまなとき、ゲームをします。",
               "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
             },
             {
-              "id": "q6",
-              "type": "L06",
+              "id": "q5",
+              "type": "L04",
               "prompt": {
-                "id": "Keluar dari stasiun, lalu belok kanan."
+                "id": "Setelah menyeberang di lampu lalu lintas, tolong belok kiri."
               },
-              "tokens": ["駅", "を", "出て", "右", "へ", "まがります"],
-              "distractors": ["セーター", "が"],
+              "choices": [
+                "しんごうをわたってから、左へまがってください。",
+                "つぎを右へまがってください。",
+                "道をわたるとき、気をつけてください。"
+              ],
+              "answer": "しんごうをわたってから、左へまがってください。",
               "items": [
                 "pattern:wo-idou",
-                "pattern:te-renzoku",
-                "vocab:eki",
-                "vocab:demasu",
-                "vocab:migi",
+                "pattern:te-kudasai",
+                "vocab:shingou",
+                "vocab:watarimasu",
+                "vocab:hidari",
                 "vocab:magarimasu"
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong jalan lurus di jalan ini.",
+                "before": "この道を",
+                "after": "行ってください。"
+              },
+              "choices": ["まっすぐ", "もう", "いちばん"],
+              "answer": "まっすぐ",
+              "items": [
+                "pattern:wo-idou",
+                "pattern:te-kudasai",
+                "vocab:kono",
+                "vocab:michi",
+                "vocab:massugu",
+                "vocab:ikimasu"
+              ]
+            },
+            {
               "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Saat senggang, saya main gim."
+              },
+              "tokens": ["ひま", "な", "とき", "ゲーム", "を", "します"],
+              "distractors": ["セーター", "に"],
+              "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Kalau belok kanan, ada stasiun.",
                 "before": "右へ",
                 "after": "と、駅があります。"
               },
-              "choices": ["まがる", "はく", "かぶる"],
+              "choices": ["まがる", "かける", "おす"],
               "answer": "まがる",
               "items": [
                 "pattern:to-jouken",
@@ -2500,52 +2576,44 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saat senggang, saya main gim."
+                "id": "Keluar dari stasiun, lalu belok kanan."
               },
               "choices": [
-                "ひまなとき、ゲームをします。",
-                "ひまなとき、何をしますか。",
-                "ゲームをしたり、えいがを見たりします。"
+                "駅を出て、右へまがります。",
+                "右へまがると、駅があります。",
+                "つぎを右へまがってください。"
               ],
-              "answer": "ひまなとき、ゲームをします。",
-              "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "どこできっぷをかいますか",
-              "choices": [
-                "どこできっぷを買いますか。",
-                "どこでごはんを食べますか。",
-                "みかんをいくつ買いますか。"
-              ],
-              "answer": "どこできっぷを買いますか。",
+              "answer": "駅を出て、右へまがります。",
               "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "pattern:desu-ka",
-                "vocab:doko",
-                "vocab:kippu",
-                "vocab:kaimasu"
+                "pattern:wo-idou",
+                "pattern:te-renzoku",
+                "vocab:eki",
+                "vocab:demasu",
+                "vocab:migi",
+                "vocab:magarimasu"
               ]
             },
             {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau belok kanan, ada stasiun."
-              },
-              "tokens": ["右", "へ", "まがる", "と", "駅", "が", "あります"],
-              "distractors": ["しんごう", "こと"],
+              "type": "L02",
+              "audioText": "このボタンをおすと きっぷがでます",
+              "choices": [
+                "このボタンをおすと、きっぷが出ます。",
+                "どこできっぷを買いますか。",
+                "まっすぐ行くと、こうえんがあります。"
+              ],
+              "answer": "このボタンをおすと、きっぷが出ます。",
               "items": [
                 "pattern:to-jouken",
-                "vocab:migi",
-                "vocab:magarimasu",
-                "vocab:eki",
-                "vocab:arimasu"
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:botan",
+                "vocab:oshimasu",
+                "vocab:kippu",
+                "vocab:demasu"
               ]
             },
             {
@@ -2556,7 +2624,7 @@
                 "audioText": "みちをわたるとき きをつけてください"
               },
               "tokens": ["Saat", "menyeberang", "jalan", "hati-hati", "ya"],
-              "distractors": ["rok", "kacamata", "putih"],
+              "distractors": ["merah", "belok", "sweter"],
               "items": [
                 "pattern:toki",
                 "pattern:wo-idou",
@@ -2570,20 +2638,19 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kalau tombol ini ditekan, tiketnya keluar.",
-                "before": "このボタンを",
-                "after": "と、きっぷが出ます。"
+                "id": "Di mana saya membeli tiket?",
+                "before": "",
+                "after": "できっぷを買いますか。"
               },
-              "choices": ["おす", "かぶる", "出る"],
-              "answer": "おす",
+              "choices": ["どこ", "何時", "いくつ"],
+              "answer": "どこ",
               "items": [
-                "pattern:to-jouken",
-                "pattern:kono",
-                "vocab:kono",
-                "vocab:botan",
-                "vocab:oshimasu",
+                "pattern:de-basho",
+                "pattern:wo-tabemasu",
+                "pattern:desu-ka",
+                "vocab:doko",
                 "vocab:kippu",
-                "vocab:demasu"
+                "vocab:kaimasu"
               ],
               "bare": true
             }
@@ -2600,22 +2667,22 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "lurus"
+          "id": "jalan"
         },
-        "choices": ["まっすぐ", "あまり", "すこし"],
-        "answer": "まっすぐ",
-        "items": ["vocab:massugu"]
+        "choices": ["道", "セーター", "しんごう"],
+        "answer": "道",
+        "items": ["vocab:michi"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "いえ",
-          "audioText": "いえ"
+          "jp": "おします",
+          "audioText": "おします"
         },
-        "choices": ["rumah (bangunan)", "kemeja", "tiket", "rok"],
-        "answer": "rumah (bangunan)",
-        "items": ["vocab:ie"]
+        "choices": ["menekan", "belok", "memakai (kacamata)", "memakai (celana, sepatu)"],
+        "answer": "menekan",
+        "items": ["vocab:oshimasu"]
       },
       {
         "id": "t3",
@@ -2643,122 +2710,29 @@
       {
         "id": "t4",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Kamu menjelaskan cara memakai mesin tiket."
+          "id": "Temanmu bertanya. Kalau senggang kamu main gim:",
+          "jp": "ひまなとき、何をしますか。"
         },
         "choices": [
-          "このボタンをおすと、きっぷが出ます。",
-          "どこできっぷを買いますか。",
-          "右へまがると、駅があります。"
+          "ひまなとき、ゲームをします。",
+          "さびしいとき、かぞくに電話します。",
+          "子どものとき、東京にすんでいました。"
         ],
-        "answer": "このボタンをおすと、きっぷが出ます。",
-        "items": [
-          "pattern:to-jouken",
-          "pattern:kono",
-          "vocab:kono",
-          "vocab:botan",
-          "vocab:oshimasu",
-          "vocab:kippu",
-          "vocab:demasu"
-        ]
+        "answer": "ひまなとき、ゲームをします。",
+        "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Anda memakai sepatu yang mana?",
-          "before": "どのくつを",
-          "after": "か。"
+          "id": "Saya memakai kemeja putih.",
+          "before": "白い",
+          "after": "を着ています。"
         },
-        "choices": ["はきます", "かぶります", "出ます"],
-        "answer": "はきます",
-        "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:kutsu", "vocab:hakimasu"]
-      },
-      {
-        "id": "t6",
-        "type": "L06",
-        "prompt": {
-          "id": "Waktu ke Jepang, saya makan sushi."
-        },
-        "tokens": ["にほん", "へ", "行った", "とき", "すし", "を", "食べました"],
-        "distractors": ["シャツ", "こと"],
-        "items": [
-          "pattern:toki",
-          "pattern:mashita",
-          "vocab:nihon",
-          "vocab:ikimasu",
-          "vocab:toki",
-          "vocab:sushi",
-          "vocab:tabemasu"
-        ]
-      },
-      {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Saat senggang, Anda melakukan apa?"
-        },
-        "choices": [
-          "ひまなとき、何をしますか。",
-          "ひまなとき、ゲームをします。",
-          "休みの日は何をしますか。"
-        ],
-        "answer": "ひまなとき、何をしますか。",
-        "items": ["pattern:toki", "pattern:desu-ka", "vocab:hima", "vocab:toki", "vocab:shimasu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "さむいとき あついおちゃをのみます",
-        "choices": [
-          "さむいとき、あついおちゃを飲みます。",
-          "おちゃを飲みますか。",
-          "はい、おちゃを飲みます。"
-        ],
-        "answer": "さむいとき、あついおちゃを飲みます。",
-        "items": [
-          "pattern:toki",
-          "pattern:i-adj-noun",
-          "vocab:samui",
-          "vocab:toki",
-          "vocab:atsui",
-          "vocab:ocha",
-          "vocab:nomimasu"
-        ]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "くろいセーターを着ている人は母です。",
-          "audioText": "くろいセーターをきているひとはははです"
-        },
-        "tokens": ["Orang", "yang", "memakai", "sweter", "hitam", "itu", "adalah", "ibu", "saya"],
-        "distractors": ["kemeja", "topi", "menyeberang"],
-        "items": [
-          "pattern:meishi-shuushoku",
-          "pattern:te-imasu-keadaan",
-          "vocab:kuroi",
-          "vocab:seetaa",
-          "vocab:kimasu-wear",
-          "vocab:imasu",
-          "vocab:haha"
-        ]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "白いシャツを着ています。",
-          "audioText": "しろいシャツをきています"
-        },
-        "choices": [
-          "Saya memakai kemeja putih.",
-          "Orang yang memakai sweter hitam itu adalah ibu saya.",
-          "Orang yang memakai rok putih itu siapa?"
-        ],
-        "answer": "Saya memakai kemeja putih.",
+        "choices": ["シャツ", "しんごう", "セーター"],
+        "answer": "シャツ",
         "items": [
           "pattern:te-imasu-keadaan",
           "pattern:i-adj-noun",
@@ -2769,97 +2743,139 @@
         ]
       },
       {
-        "id": "t11",
+        "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Keluar dari stasiun, lalu belok kanan."
+          "id": "Orang yang memakai kacamata itu siapa?"
         },
-        "tokens": ["駅", "を", "出て", "右", "へ", "まがります"],
-        "distractors": ["くろい", "から"],
-        "items": [
-          "pattern:wo-idou",
-          "pattern:te-renzoku",
-          "vocab:eki",
-          "vocab:demasu",
-          "vocab:migi",
-          "vocab:magarimasu"
-        ]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Saya ingin sepatu merah.",
-          "before": "",
-          "after": "くつがほしいです。"
-        },
-        "choices": ["あかい", "くろい", "白い"],
-        "answer": "あかい",
-        "items": ["pattern:i-adj-noun", "vocab:akai", "vocab:kutsu", "vocab:hoshii"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "リナさんがすんでいるまちはしずかです",
-        "choices": [
-          "リナさんがすんでいるまちはしずかです。",
-          "あかいぼうしをかぶっている人はリナさんです。",
-          "リナさんはうたがじょうずです。"
-        ],
-        "answer": "リナさんがすんでいるまちはしずかです。",
+        "tokens": ["めがね", "を", "かけて", "いる", "人", "は", "だれ", "です", "か"],
+        "distractors": ["かぶります", "へ"],
         "items": [
           "pattern:meishi-shuushoku",
           "pattern:te-imasu-keadaan",
-          "pattern:san",
-          "vocab:sumimasu",
+          "pattern:desu-ka",
+          "vocab:megane",
+          "vocab:kakemasu",
           "vocab:imasu",
-          "vocab:machi",
-          "vocab:shizuka"
+          "vocab:dare"
         ]
       },
       {
-        "id": "t14",
+        "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saat senggang, saya main gim."
+          "id": "Orang yang membawa tas hitam itu adalah guru."
         },
         "choices": [
-          "ひまなとき、ゲームをします。",
-          "ひまなとき、何をしますか。",
-          "ゲームをしたり、えいがを見たりします。"
+          "くろいかばんをもっている人は先生です。",
+          "くろいセーターを着ている人は母です。",
+          "めがねをかけている人はたなかさんです。"
         ],
-        "answer": "ひまなとき、ゲームをします。",
-        "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"]
+        "answer": "くろいかばんをもっている人は先生です。",
+        "items": [
+          "pattern:meishi-shuushoku",
+          "pattern:te-imasu-keadaan",
+          "vocab:kuroi",
+          "vocab:kaban",
+          "vocab:mochimasu",
+          "vocab:imasu",
+          "vocab:sensei"
+        ]
       },
       {
-        "id": "t15",
-        "type": "L09",
+        "id": "t8",
+        "type": "L02",
+        "audioText": "つぎをみぎへまがってください",
+        "choices": [
+          "つぎを右へまがってください。",
+          "しんごうをわたってから、左へまがってください。",
+          "駅を出て、右へまがります。"
+        ],
+        "answer": "つぎを右へまがってください。",
+        "items": ["pattern:wo-idou", "pattern:te-kudasai", "vocab:migi", "vocab:magarimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
         "prompt": {
-          "id": "Saat kesepian, saya menelepon keluarga.",
-          "before": "",
-          "after": "とき、かぞくに電話します。"
+          "jp": "さびしいとき、かぞくに電話します。",
+          "audioText": "さびしいとき かぞくにでんわします"
         },
-        "choices": ["さびしい", "あかい", "くろい"],
-        "answer": "さびしい",
+        "tokens": ["Saat", "kesepian", "saya", "menelepon", "keluarga"],
+        "distractors": ["rok", "topi", "putih"],
         "items": [
           "pattern:toki",
           "vocab:sabishii",
           "vocab:toki",
           "vocab:kazoku",
           "vocab:denwashimasu"
-        ],
-        "bare": true
+        ]
       },
       {
-        "id": "t16",
-        "type": "L04",
+        "id": "t10",
+        "type": "L03",
         "prompt": {
-          "id": "Orang yang memakai sweter hitam itu adalah ibu saya."
+          "jp": "道をわたるとき、気をつけてください。",
+          "audioText": "みちをわたるとき きをつけてください"
         },
         "choices": [
+          "Saat menyeberang jalan, hati-hati, ya.",
+          "Tolong jalan lurus di jalan ini.",
+          "Setelah menyeberang di lampu lalu lintas, tolong belok kiri."
+        ],
+        "answer": "Saat menyeberang jalan, hati-hati, ya.",
+        "items": [
+          "pattern:toki",
+          "pattern:wo-idou",
+          "vocab:michi",
+          "vocab:watarimasu",
+          "vocab:toki"
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Rumah yang ingin saya tinggali adalah rumah yang luas."
+        },
+        "tokens": ["私", "が", "すみたい", "いえ", "は", "広い", "いえ", "です"],
+        "distractors": ["道", "でしょう"],
+        "items": [
+          "pattern:meishi-shuushoku",
+          "pattern:tai",
+          "vocab:watashi",
+          "vocab:sumimasu",
+          "vocab:ie",
+          "vocab:hiroi"
+        ]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Orang yang memakai kacamata itu adalah Pak Tanaka.",
+          "before": "めがねを",
+          "after": "いる人はたなかさんです。"
+        },
+        "choices": ["かけて", "おして", "わたって"],
+        "answer": "かけて",
+        "items": [
+          "pattern:meishi-shuushoku",
+          "pattern:te-imasu-keadaan",
+          "pattern:san",
+          "vocab:megane",
+          "vocab:kakemasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "くろいセーターをきているひとはははです",
+        "choices": [
           "くろいセーターを着ている人は母です。",
-          "くろいかばんをもっている人はせんせいです。",
-          "白いスカートをはいている人はだれですか。"
+          "くろいかばんをもっている人は先生です。",
+          "めがねをかけている人はだれですか。"
         ],
         "answer": "くろいセーターを着ている人は母です。",
         "items": [
@@ -2870,6 +2886,54 @@
           "vocab:kimasu-wear",
           "vocab:imasu",
           "vocab:haha"
+        ]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Stasiunnya di mana?"
+        },
+        "choices": [
+          "駅はどこですか。",
+          "私のケータイはどこですか。",
+          "すみません、トイレはどこですか。"
+        ],
+        "answer": "駅はどこですか。",
+        "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Stasiunnya di mana?",
+          "before": "駅は",
+          "after": "ですか。"
+        },
+        "choices": ["どこ", "何まい", "どんな"],
+        "answer": "どこ",
+        "items": ["pattern:doko", "vocab:eki", "vocab:doko"],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Orang yang memakai celana panjang itu adalah Mas Kim."
+        },
+        "choices": [
+          "ズボンをはいている人はキムさんです。",
+          "白いスカートをはいている人はだれですか。",
+          "あかいぼうしをかぶっている人はリナさんです。"
+        ],
+        "answer": "ズボンをはいている人はキムさんです。",
+        "items": [
+          "pattern:meishi-shuushoku",
+          "pattern:te-imasu-keadaan",
+          "pattern:san",
+          "vocab:zubon",
+          "vocab:hakimasu",
+          "vocab:imasu"
         ],
         "bare": true
       },
@@ -2877,20 +2941,12 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "くろいかばんをもっている人はせんせいです。",
-          "audioText": "くろいかばんをもっているひとはせんせいです"
+          "jp": "ひまなとき、ゲームをします。",
+          "audioText": "ひまなとき ゲームをします"
         },
-        "tokens": ["Orang", "yang", "membawa", "tas", "hitam", "itu", "adalah", "guru"],
-        "distractors": ["topi", "belok", "rok"],
-        "items": [
-          "pattern:meishi-shuushoku",
-          "pattern:te-imasu-keadaan",
-          "vocab:kuroi",
-          "vocab:kaban",
-          "vocab:mochimasu",
-          "vocab:imasu",
-          "vocab:sensei"
-        ],
+        "tokens": ["Saat", "senggang", "saya", "main", "gim"],
+        "distractors": ["kemeja", "putih", "menyeberang"],
+        "items": ["pattern:toki", "vocab:hima", "vocab:toki", "vocab:geemu", "vocab:shimasu"],
         "bare": true
       }
     ]

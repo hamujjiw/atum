@@ -7,7 +7,7 @@ Disusun 25 Oktober 2026 dari diskusi perencanaan. Dokumen hidup: coret, ubah, da
 atum diseriusi, bukan lagi proyek portofolio:
 
 - Domain dan hosting yang proper.
-- Kurikulum yang jelas dan berkualitas: tingkat dasar mengikuti Minna no Nihongo, lalu kurikulum tematik atum sampai tingkat lanjut.
+- Kurikulum yang jelas dan berkualitas: kurikulum atum sendiri: tangga tata bahasa yang rapi dengan kalimat alami, dari dasar sampai tingkat lanjut.
 - Rilis di App Store dan Play Store.
 - Pemasukan bertahap yang adil: nilai dulu, baru bayar.
 
@@ -19,7 +19,7 @@ Prinsip pengurutan: (1) yang melindungi pengguna sekarang dan murah dikerjakan d
 | --- | --- | --- | --- |
 | **P0** | Minggu ini dan depan | Domain dan Cloudflare, login Google atas nama atum, email dan SMTP, **lupa kata sandi**, amankan nama media sosial, **ukur retensi** | Pengguna sudah berdatangan; login dan email harus andal, dan angka nilai harus mulai terkumpul sekarang. |
 | **P1** | Sekitar 1 bulan | Konteks sehari-hari Kota 1, kanji keluar dari beta, desain kota, struktur Kota, *can-do* untuk Kota 1, cari peninjau, tinjau Kota 1 | Fondasi untuk semua kota berikutnya; kualitas Kota 1 menentukan apakah orang bertahan. |
-| **P2** | Sekitar 1–3 bulan | Kota 2 (Shokyu II) tahap demi tahap, kerangka kurikulum Kota 3+, aplikasi mobile | Menamatkan tingkat dasar adalah janji besar pertama; mobile membuka jalur pengguna baru. |
+| **P2** | Sekitar 1–3 bulan | Kota 2 (Hiroshima) tahap demi tahap, kerangka kurikulum Kota 3+, aplikasi mobile | Menamatkan tingkat dasar adalah janji besar pertama; mobile membuka jalur pengguna baru. |
 | **P3** | Setelah sinyal nilai kuat | Feed Atum dan kostum eksklusif, tiket kota, atum Pass, akun konten otomatis, Kota 3+ | Uang dan konten besar hanya setelah terbukti orang bertahan dan terbantu. |
 
 Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, backup terjadwal, furigana terpotong di tombol pilihan.
@@ -37,11 +37,11 @@ Hal kecil yang bisa diselipkan kapan saja: cache `/assets/`, kompres suara, back
 | Pemasukan pertama | **Feed Atum** (dukungan berbayar dengan balasan kosmetik) dan kostum eksklusif. Pelajaran tidak dikunci. |
 | Model berikutnya | **Tiket kota** (bayar sekali per kota) setelah Kota 2 selesai dan angka retensi bagus. Lalu **atum Pass** (semua kota terbuka selama pass aktif, plus fasilitas) setelah ada beberapa kota dan nilainya terbukti. |
 | Desain kota | Satu sistem untuk semua kota: papan nama stasiun, siluet kota, cap stasiun, tiket Shinkansen, ciri khas kota. Identitas kota lewat ilustrasi, bukan warna; warna tahap tetap. |
-| Kurikulum | Kota 1–2 mengikuti **Minna no Nihongo Shokyu** (sekitar A1–A2). Kota 3 dan seterusnya memakai **kurikulum tematik atum** (sekitar B1–B2), dengan Chukyu sebagai acuan urutan pola Kota 3–4. Target total sekitar 145–175 paw di 9 kota. |
-| Konteks kalimat | Pola tetap mengikuti urutan MNN, tapi kosakata dan situasinya dari **kehidupan sehari-hari manusia di mana pun** (salam, makan dan minum, barang, tempat umum, harga, waktu, keluarga, perasaan), bukan khas tinggal di Jepang (sekolah, kantor, profesi) dan bukan khas turis. Kata seperti 学生 dan 先生 tetap ada tapi tidak jadi pusat pelajaran awal. |
+| Kurikulum | Semua kota memakai **kurikulum atum sendiri** (Kota 1–2 sekitar A1–A2, Kota 3 dan seterusnya sekitar B1–B2), tanpa buku acuan tertentu. Target total sekitar 145–175 paw di 9 kota. |
+| Konteks kalimat | Pola disusun sebagai tangga yang rapi, dan kosakata dan situasinya dari **kehidupan sehari-hari manusia di mana pun** (salam, makan dan minum, barang, tempat umum, harga, waktu, keluarga, perasaan), bukan khas tinggal di Jepang (sekolah, kantor, profesi) dan bukan khas turis. Kata seperti 学生 dan 先生 tetap ada tapi tidak jadi pusat pelajaran awal. |
 | Tujuan pengguna | Kota tidak dipecah per tujuan. Tujuan hanya mengubah saran, target harian, dan urutan kartu; tidak ada migrasi progres saat tujuan diganti. Paket fokus (termasuk Siap Liburan dan Kosakata Kelas) terbuka sejak awal untuk semua orang. |
 | Kesinambungan antarkota | Bentuk sesi, jenis soal, kartu pola, peta, dan obrolan sama di semua kota. Setiap unit punya satu *can-do*, termasuk Kota 1–2. |
-| Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Nama Minna no Nihongo bukan judul iklan. |
+| Klaim ke publik | Tidak menjanjikan lulus JLPT atau JFT. Tidak menyebut buku acuan atau merek pihak lain. |
 | Hosting | **Cloudflare Pages** untuk situs dan **R2** untuk paket suara. Supabase tetap untuk akun dan progres (D1 baru dipertimbangkan kalau Supabase sesak). |
 | Domain | **atum.pet** dibeli di Cloudflare Registrar (US$20,20 per tahun, perpanjangan otomatis). Pengguna dipindah sekali, langsung dari `atumu.vercel.app` ke atum.pet, tanpa singgah di `.pages.dev`. |
 | Biaya rutin web | Hanya domain, selama inti belajar gratis. |
@@ -76,10 +76,10 @@ Jumlah yang sedang online tidak cukup untuk menilai nilai, karena sangat bergant
 
 | Kota | Isi | Tingkat (perkiraan) | Paw |
 | --- | --- | --- | --- |
-| 1 · Fukuoka | Minna no Nihongo Shokyu I (bab 1–25): perkenalan, langkah pertama, tiba di Jepang | A1 | 16 (sudah jadi) |
-| 2 · Hiroshima | Minna no Nihongo Shokyu II (bab 26–50): menamatkan tingkat dasar | A2 | 16–20 |
-| 3 · Okayama | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari I | B1 | sekitar 16–20 |
-| 4 · Kobe | Kurikulum atum, urutan pola mengacu Chukyu: hidup sehari-hari II | B1 | sekitar 16–20 |
+| 1 · Fukuoka | Perkenalan, langkah pertama, tiba di Jepang | A1 | 16 (sudah jadi) |
+| 2 · Hiroshima | Menamatkan tingkat dasar | A2 | 16–20 |
+| 3 · Okayama | Kurikulum atum: hidup sehari-hari I | B1 | sekitar 16–20 |
+| 4 · Kobe | Kurikulum atum: hidup sehari-hari II | B1 | sekitar 16–20 |
 | 5 · Osaka | Dunia kerja I: toko, pelanggan, dagang | B1–B2 | sekitar 16–20 |
 | 6 · Kyoto | Dunia kerja II: formal dan keigo | B2 | sekitar 16–20 |
 | 7 · Nagoya | Kerja profesional dan industri | B2 | sekitar 16–20 |
@@ -158,7 +158,7 @@ Kegunaan email:
 
 Pelajaran awal sekarang terlalu "lokal Jepang" (pelajar, guru, karyawan, bank, universitas): berat untuk yang belajar demi liburan atau budaya. Seperti orang asing belajar bahasa Indonesia mulai dari "halo", "ini berapa?", "toilet di mana?", bukan "murid" dan "karyawan".
 
-| Bab MNN | Pola | Sekarang | Konteks sehari-hari |
+| Bab acuan | Pola | Sekarang | Konteks sehari-hari |
 | --- | --- | --- | --- |
 | 1 | N は N です | Saya karyawan | Saya Rina. Saya orang Indonesia. Ini teman saya. |
 | 2 | これ・それ・あれ | Ini buku, itu kamus | Ini air. Itu HP saya. Payung ini punya siapa? |
@@ -206,7 +206,7 @@ Satu sistem yang sama untuk semua kota; yang berbeda hanya isinya.
 
 ## P1: Kurikulum yang terarah
 
-Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua kota setelah Minna no Nihongo diturunkan dari kerangka yang jelas.
+Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua kota diturunkan dari kerangka yang jelas.
 
 - [ ] Tambah *can-do* untuk setiap unit Kota 1 (mis. "bisa memperkenalkan diri dan menanyakan pekerjaan orang").
 - [ ] Dokumen **Kerangka kurikulum atum**: semua kota sampai B2 dengan *can-do*-nya, sebelum Kota 3 dikerjakan.
@@ -217,7 +217,7 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 **Kesinambungan antarkota** (supaya tidak terasa tiba-tiba beda):
 
 - Bentuk sesi, jenis soal, kartu pola, peta, obrolan, ulangan unit, dan ujian tahap sama di semua kota. Jenis soal baru (mis. bacaan panjang) dikenalkan pelan-pelan dengan contoh.
-- Kota 3–4 tetap memakai urutan pola Chukyu sebagai acuan (lanjutan langsung Shokyu); yang berubah hanya tema dan situasinya.
+- Kota 3–4 melanjutkan tangga pola Kota 2; yang berubah hanya tema dan situasinya.
 - Unit pertama Kota 3 adalah jembatan: ulangan campuran tingkat dasar dalam situasi sehari-hari. Tes tiket ke Kota 3 juga memeriksa kesiapan.
 - Unit awal Kota 3 dicoba dulu oleh pengguna yang sudah menamatkan Kota 2 sebelum dirilis.
 
@@ -232,10 +232,10 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 
 - [ ] Cari satu atau dua peninjau (guru bahasa Jepang atau penutur asli), dibayar per unit atau barter kredit dan akses.
 
-## P2: Kota 2 (Shokyu II, bab 26–50)
+## P2: Kota 2 (Hiroshima)
 
-- [ ] `docs/Pemetaan_MNN2_atum.md`: bab ke tahap dan unit, pola sebagai pusat.
-- [ ] Generator `tools/content-generator/mnn2/` meniru `mnn1/`.
+- [ ] `docs/Kurikulum_Kota2_atum.md`: unit, *can-do*, pola baru per unit, batas kosakata dan kanji (tugas 12).
+- [ ] Spesifikasi generator Kota 2 di `tools/content-generator/` meniru Kota 1.
 - [ ] Konten tahap demi tahap: bentuk biasa, ～んです, potensial, ajakan (意向形), pasif, kausatif, keigo. Setiap tahap: obrolan kucing, terjemahan Inggris, suara, ujian tahap.
 - [ ] Kanji Kota 2 (total sampai sekitar 300).
 - [ ] 24 kostum baru (3 per tahap).
@@ -268,7 +268,7 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
   - Kucing tidak pernah sedih atau kelaparan kalau tidak diberi makan.
 - [ ] Sistem pembelian: RevenueCat (Apple dan Google), payment gateway web (Midtrans atau Xendit, QRIS dan e-wallet).
 - [ ] Status pembelian dicatat di server (mis. webhook RevenueCat ke tabel tanpa izin tulis untuk pengguna). Data di `progress` bisa diubah pemiliknya sendiri, jadi tidak boleh dipakai untuk hak beli atau papan peringkat.
-- [ ] Legal: perbarui Privasi, tambah Syarat Layanan, cek kewajiban PSE (Komdigi), konsultasi soal pemakaian nama Minna no Nihongo.
+- [ ] Legal: perbarui Privasi, tambah Syarat Layanan, cek kewajiban PSE (Komdigi).
 - [ ] Ubah teks "Gratis sepenuhnya, tanpa langganan" (aplikasi dan video promo) dan beri tahu pengguna lama.
 
 ## P3: Tiket kota

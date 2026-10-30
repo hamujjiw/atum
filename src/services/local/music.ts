@@ -1,5 +1,5 @@
 /**
- * Musik latar jazz pelan untuk obrolan kucing, dibuat langsung dengan Web Audio: piano elektrik yang
+ * Musik latar jazz pelan untuk obrolan kucing dan layar tiba di kota, dibuat langsung dengan Web Audio: piano elektrik yang
  * mengiringi pola ii-V-I di F mayor, bass berjalan, simbal ride bersapu, dan sesekali nada vibrafon.
  * Iramanya diayun (swing) dan dijadwalkan sedikit ke depan supaya tetap rapi walau timer browser meleset.
  */

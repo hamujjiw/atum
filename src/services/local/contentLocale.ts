@@ -1,5 +1,6 @@
 import type {
   Card,
+  CitySign,
   Course,
   ExamContent,
   Item,
@@ -10,6 +11,7 @@ import type {
   UnitMeta,
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
+import type { Story } from '@/domain/story'
 import type { FocusMeta } from '@/domain/focus'
 
 /** Kamus terjemahan isi pelajaran: teks bahasa Indonesia ke teks bahasa lain (content/i18n/*.json). */
@@ -136,6 +138,9 @@ export function contentTranslator(dictionary: Dictionary) {
         ...source,
         ...(source.meaning ? { meaning: tr(source.meaning) } : {}),
         ...(source.mnemonic ? { mnemonic: tr(source.mnemonic) } : {}),
+        ...(source.words
+          ? { words: source.words.map((word) => ({ ...word, meaning: tr(word.meaning) })) }
+          : {}),
         // Nama pola yang ditulis dengan huruf Latin (misalnya "bentuk te kelompok 1").
         ...(source.type === 'pattern' && /[a-z]/i.test(source.jp) ? { jp: tr(source.jp) } : {}),
       }
@@ -143,9 +148,31 @@ export function contentTranslator(dictionary: Dictionary) {
     gloss<T extends { meaning: string }>(source: T): T {
       return { ...source, meaning: tr(source.meaning) }
     },
+    story(source: Story): Story {
+      return {
+        ...source,
+        title: tr(source.title),
+        panels: source.panels.map((panel) => ({
+          ...panel,
+          caption: tr(panel.caption),
+          lines: panel.lines.map((entry) => ({ ...entry, meaning: tr(entry.meaning) })),
+        })),
+        questions: source.questions.map((question) => ({
+          prompt: tr(question.prompt),
+          choices: question.choices.map(tr),
+          answer: tr(question.answer),
+        })),
+      }
+    },
+    sign(source: CitySign): CitySign {
+      return { ...source, meaning: tr(source.meaning), place: tr(source.place) }
+    },
     course(source: Course): Course {
       return {
         ...source,
+        ...(source.cities
+          ? { cities: source.cities.map((city) => ({ ...city, summary: tr(city.summary) })) }
+          : {}),
         stages: source.stages.map(stage),
         ...(source.focus
           ? {

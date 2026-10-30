@@ -1,3 +1,4 @@
+import { cityOfStage } from './city'
 import type { ChoiceQuestionL10, Course, Item, MatchQuestion, Question } from './content'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -11,6 +12,8 @@ const nextId = () => `kt${(counter += 1)}`
 
 export interface WordSection {
   id: string
+  /** Kota tempat unit ini, untuk judul kota di papan kata. */
+  city: string
   code: string
   title: string
   words: Item[]
@@ -22,6 +25,7 @@ export function wordSections(course: Course, dictionary: Record<string, Item>): 
     stage.units
       .map((unit) => ({
         id: unit.id,
+        city: cityOfStage(course, stage),
         code: unit.code,
         title: unit.title,
         words: (unit.words ?? [])

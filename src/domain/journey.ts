@@ -1,3 +1,4 @@
+import { citiesOf, cityOfStage, cityStages, stageNumber } from './city'
 import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
@@ -6,33 +7,39 @@ import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
 export interface Journey {
-  stageId: number
+  city: string
+  stageNumber: number
   stageCount: number
   unitsDone: number
   unitsTotal: number
   finishDay: string | null
 }
 
-/** Posisi pengguna di jalur menuju N5 dan perkiraan selesai dengan target hariannya. */
+/** Posisi pengguna di kota yang sedang dijalani dan perkiraan kota itu selesai dengan target hariannya. */
 export function journeyOf(
   course: Course,
   progress: ProgressDoc,
   goal: DailyGoal,
   today: string,
 ): Journey {
-  const unitsTotal = course.stages.reduce(
+  const playable = course.stages.filter((stage) => stage.units.length > 0)
+  const current =
+    playable.find((stage) =>
+      stage.units.some((unit) => progress.units[unit.id]?.status !== 'completed'),
+    ) ?? playable.at(-1)
+  const city = current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? '')
+  const stages = cityStages(course, city)
+  const unitsTotal = stages.reduce(
     (sum, stage) => sum + (stage.units.length || (stage.unitCount ?? 0)),
     0,
   )
-  const units = course.stages.flatMap((stage) => stage.units)
+  const units = stages.flatMap((stage) => stage.units)
   const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
-  const current = course.stages.find((stage) =>
-    stage.units.some((unit) => progress.units[unit.id]?.status !== 'completed'),
-  )
   const remaining = unitsTotal - unitsDone
   return {
-    stageId: current?.id ?? course.stages.at(-1)?.id ?? 1,
-    stageCount: course.stages.length,
+    city: citiesOf(course).find((entry) => entry.id === city)?.name ?? city,
+    stageNumber: current ? stageNumber(current) : 1,
+    stageCount: stages.length,
     unitsDone,
     unitsTotal,
     finishDay: remaining > 0 ? addDays(today, Math.ceil(sessionsForUnits(remaining) / goal)) : null,

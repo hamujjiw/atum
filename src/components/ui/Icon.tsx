@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 const paths = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  flag: <path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7" />,
   lock: (
     <>
@@ -97,6 +98,7 @@ const paths = {
   heart: (
     <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z" />
   ),
+  bolt: <path d="M13.5 3 5 13.5h6.5L10.5 21 19 10.5h-6.5z" />,
   star: <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" />,
   mail: (
     <>
@@ -154,6 +156,24 @@ const paths = {
   ),
   hanger: (
     <path d="M12 7.5a2.2 2.2 0 1 1 2.2-2.2c0 1.2-2.2 1.6-2.2 3.2v.5l8.2 5.6a1.4 1.4 0 0 1-.8 2.6H4.6a1.4 1.4 0 0 1-.8-2.6L12 9" />
+  ),
+  train: (
+    <>
+      <path d="M7 3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" />
+      <path d="M4 10h16M8 13.5h.01M16 13.5h.01M8 21l1.5-4M16 21l-1.5-4" />
+    </>
+  ),
+  ticket: (
+    <>
+      <path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z" />
+      <path d="M14 6v12" strokeDasharray="2 2.2" />
+    </>
+  ),
+  map: (
+    <>
+      <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" />
+      <path d="M9 4v14M15 6v14" />
+    </>
   ),
 } satisfies Record<string, ReactNode>
 

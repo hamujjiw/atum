@@ -468,10 +468,7 @@ function Journey() {
         </span>
       </div>
       <p className="mnn" style={play(['labelIn', 9.8, 0.6])}>
-        16 units in the <em>Minna no Nihongo 1</em> chapter order
-      </p>
-      <p className="tm" style={play(['labelIn', 10.0, 0.6])}>
-        Minna no Nihongo is a trademark of 3A Corporation. atum is not affiliated with it.
+        16 units, step by step, in <em>8 stages</em>
       </p>
     </Shot>
   )

@@ -23,6 +23,14 @@ function learnedWords(srs: Record<string, SrsItem>, dictionary: Record<string, I
   })
 }
 
+/** Butir yang sudah tidak dipakai kurikulum tetap tersimpan di hafalan, tapi tidak bisa jadi soal. */
+export function inCourse(
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+): Record<string, SrsItem> {
+  return Object.fromEntries(Object.entries(srs).filter(([id]) => id in dictionary))
+}
+
 /** Kata satu suku kata tidak diputar, jadi tidak bisa jadi soal dengar. */
 const listenable = (words: Item[]) => words.filter((item) => !isOneMora(item.audioText))
 
@@ -40,6 +48,7 @@ export function practiceSize(
   dictionary: Record<string, Item>,
   now: number,
 ): number {
+  srs = inCourse(srs, dictionary)
   const words = learnedWords(srs, dictionary).length
   switch (kind) {
     case 'due':
@@ -64,6 +73,7 @@ export function buildPractice(
   now: number,
   voiced?: (text: string) => boolean,
 ): Question[] {
+  srs = inCourse(srs, dictionary)
   const all = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
   const words = learnedWords(srs, dictionary)

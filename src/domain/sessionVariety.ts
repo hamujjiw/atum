@@ -31,12 +31,36 @@ function entryOf(question: Question): Entry | null {
   return null
 }
 
+/** Kunci pembanding pilihan: tanda baca dan spasi diabaikan, jadi こんにちは dan こんにちは。 dianggap sama. */
+const choiceKey = (text: string) => text.replace(/[\s。、．.,!！?？「」]/g, '').toLowerCase()
+
+/** Teks unik menurut kuncinya, tanpa yang sama dengan jawaban. */
+function distinct(texts: string[], answer: string) {
+  const seen = new Set([choiceKey(answer)])
+  return texts.filter((text) => {
+    const key = choiceKey(text)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 function reshape(question: Question, entry: Entry, bank: Entry[]): Question | null {
   const others = shuffle(
-    bank.filter((other) => other.jp !== entry.jp && other.meaning !== entry.meaning),
+    bank.filter(
+      (other) =>
+        choiceKey(other.jp) !== choiceKey(entry.jp) &&
+        choiceKey(other.meaning) !== choiceKey(entry.meaning),
+    ),
   )
-  const jps = [...new Set(others.map((other) => other.jp))].slice(0, 3)
-  const meanings = [...new Set(others.map((other) => other.meaning))].slice(0, 3)
+  const jps = distinct(
+    others.map((other) => other.jp),
+    entry.jp,
+  ).slice(0, 3)
+  const meanings = distinct(
+    others.map((other) => other.meaning),
+    entry.meaning,
+  ).slice(0, 3)
   const formats: Format[] = []
   if (question.type !== 'L03' && meanings.length >= 2) formats.push('meaning')
   if (question.type !== 'L04' && jps.length >= 2) formats.push('pick')

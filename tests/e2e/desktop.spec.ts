@@ -3,7 +3,8 @@ import { applyPreset, expectNoHorizontalScroll, freshStart } from './helpers.ts'
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', typeof name === 'string' ? { name, exact: true } : { name })
 
 async function box(page: Page, selector: string) {
   const rect = await page.locator(selector).first().boundingBox()
@@ -28,14 +29,12 @@ test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ pa
   await button(page, 'Lanjut').click()
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
-  const cards = page.getByRole('radio')
-  const [first, second] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()]
-  expect(second?.y).toBe(first?.y)
-  await page.getByRole('radio', { name: /Atum/ }).click()
-  await button(page, 'Adopsi Atum').click()
-  // Tunggu onboarding tampil, supaya yang diukur bukan kartu adopsi yang sedang hilang.
+  await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await button(page, /^Adopsi /).click()
+  // Tunggu onboarding tampil, supaya yang diukur bukan pilihan sifat yang sedang hilang.
   await expect(page).toHaveURL(/\/onboarding/)
-  await expect(page.getByRole('radio', { name: /Atum/ })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: /^Rajin/ })).toHaveCount(0)
 
   const reasons = page.getByRole('radio')
   const [budaya, kerja] = [await reasons.nth(0).boundingBox(), await reasons.nth(1).boundingBox()]

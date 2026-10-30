@@ -1,4 +1,14 @@
-import type { ChoiceQuestionL03, ChoiceQuestionL04, Item, MatchQuestion, Question } from './content'
+import type {
+  ChoiceQuestionL03,
+  ChoiceQuestionL04,
+  CitySign,
+  Item,
+  KanjiWord,
+  MatchQuestion,
+  OrderQuestion,
+  Question,
+  TraceQuestion,
+} from './content'
 import { LEARN_BATCH } from './kanaSession'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -13,12 +23,17 @@ export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
   return Object.values(dictionary).filter((item) => item.type === 'kanji')
 }
 
+/**
+ * Dua kanji berikutnya sesuai urutan belajar. `reached`: kanji yang unitnya sudah tercapai di peta; kanji di rak
+ * yang masih terkunci belum bisa dipelajari. Tanpa `reached` semua kanji terbuka.
+ */
 export function nextKanjiToLearn(
   dictionary: Record<string, Item>,
   srs: Record<string, SrsItem>,
+  reached?: Set<string>,
 ): Item[] {
   return kanjiOrder(dictionary)
-    .filter((item) => !srs[item.id])
+    .filter((item) => !srs[item.id] && (!reached || reached.has(item.id)))
     .slice(0, LEARN_BATCH)
 }
 
@@ -33,7 +48,6 @@ function others(pool: Item[], answer: Item, count: number, key: (item: Item) => 
 }
 
 const meaningOf = (item: Item) => item.meaning ?? ''
-const readingOf = (item: Item) => item.audioText
 
 function meaning(kanji: Item, pool: Item[], count: number): ChoiceQuestionL03 {
   return {
@@ -57,17 +71,89 @@ function pickKanji(kanji: Item, pool: Item[], count: number): ChoiceQuestionL04 
   }
 }
 
-/** Cara baca contoh kata, tanpa furigana. */
-function reading(kanji: Item, pool: Item[], words: Record<string, Item>): ChoiceQuestionL04 | null {
-  const word = kanji.example ? words[kanji.example] : undefined
-  if (!word) return null
+/** Hafalan per pasangan kanji dan kata disimpan di srs.kanji dengan kunci ini (tugas 19). */
+export const kanjiWordId = (jp: string) => `kanjiword:${jp}`
+export const isKanjiWordId = (id: string) => id.startsWith('kanjiword:')
+
+const wordsOf = (kanji: Item): KanjiWord[] => kanji.words ?? []
+/** Pengecoh dari kata yang tidak memakai kanji yang sama (出ます dan 出します terlalu mirip untuk dibedakan). */
+const apart = (pool: KanjiWord[], kanji: Item) => pool.filter((word) => !word.jp.includes(kanji.jp))
+
+/** Cara baca satu kata yang memakai kanji ini, tanpa furigana. Pengecohnya bacaan kata lain. */
+function reading(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL04 {
+  const others = shuffle(apart(pool, kanji))
+    .map((other) => other.kana)
+    .filter((kana, index, list) => kana !== word.kana && list.indexOf(kana) === index)
   return {
     id: nextId(),
     type: 'L04',
     reading: true,
-    prompt: { id: word.meaning ?? '', jp: word.jp },
-    choices: [readingOf(word), ...others(pool, kanji, 2, readingOf)],
-    answer: readingOf(word),
+    prompt: { id: word.meaning, jp: word.jp },
+    choices: [word.kana, ...others.slice(0, 2)],
+    answer: word.kana,
+    items: [kanji.id, kanjiWordId(word.jp)],
+  }
+}
+
+/** Arti kata berkanji. Bacaannya dibacakan, tapi furigana tidak ditampilkan (soal kanji). */
+function wordMeaning(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL03 {
+  const others = shuffle(apart(pool, kanji))
+    .map((other) => other.meaning)
+    .filter((meaning, index, list) => meaning !== word.meaning && list.indexOf(meaning) === index)
+  return {
+    id: nextId(),
+    type: 'L03',
+    prompt: { jp: word.jp, audioText: word.kana },
+    choices: [word.meaning, ...others.slice(0, 2)],
+    answer: word.meaning,
+    items: [kanji.id, kanjiWordId(word.jp)],
+  }
+}
+
+const KANJI_ONLY = /^[\u4e00-\u9fff]{2,4}$/
+
+/** Susun kata dari ubin kanji (学 + 校), untuk kata yang semua hurufnya kanji yang sudah dikenal. */
+function build(word: KanjiWord, known: Map<string, Item>, spare: Item[]): OrderQuestion | null {
+  if (!KANJI_ONLY.test(word.jp)) return null
+  const chars = [...word.jp]
+  const ids = chars.map((char) => known.get(char)?.id)
+  if (ids.some((id) => !id)) return null
+  const distractors = shuffle(spare.map((item) => item.jp).filter((char) => !chars.includes(char)))
+  return {
+    id: nextId(),
+    type: 'L06',
+    prompt: { id: `${word.kana} · ${word.meaning}` },
+    tokens: chars,
+    distractors: distractors.slice(0, 2),
+    items: [...new Set(ids as string[]), kanjiWordId(word.jp)],
+    kana: true,
+  }
+}
+
+/** Baca papan di kota: arti tulisan yang ditemui di stasiun, toko, atau toilet. */
+function signQuestion(sign: CitySign, signs: CitySign[]): ChoiceQuestionL03 {
+  const others = shuffle(signs)
+    .map((other) => other.meaning)
+    .filter((meaning) => meaning !== sign.meaning)
+  return {
+    id: nextId(),
+    type: 'L03',
+    sign: sign.place,
+    prompt: { jp: sign.jp, audioText: sign.kana },
+    choices: [sign.meaning, ...others.slice(0, 2)],
+    answer: sign.meaning,
+    items: sign.kanji,
+  }
+}
+
+/** Menulis kanji mengikuti urutan goresan: dipandu untuk kanji baru, dari ingatan saat latihan. */
+function trace(kanji: Item, guided: boolean): TraceQuestion {
+  return {
+    id: nextId(),
+    type: 'L08',
+    kana: kanji.jp,
+    guided,
+    label: meaningOf(kanji),
     items: [kanji.id],
   }
 }
@@ -102,42 +188,69 @@ export interface KanjiPlan {
   freshIds: string[]
 }
 
-/** Sesi kanji di tab Huruf (beta): kenalan 2 kanji baru, atau latihan kanji yang paling lemah. */
+/**
+ * Sesi kanji di tab Huruf (beta): kenalan 2 kanji baru, atau latihan kanji yang paling lemah. Kanji selalu
+ * dilatih di dalam kata (tugas 19): cara baca dan arti kata yang memakainya, susun kata dari ubin kanji, dan
+ * papan di kota yang semua kanjinya sudah dipelajari.
+ */
 export function planKanjiSession(
   mode: 'learn' | 'practice',
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
+  signs: CitySign[] = [],
+  wordSrs: Record<string, SrsItem> = {},
+  reached?: Set<string>,
 ): KanjiPlan {
+  // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan.
+  const weakestWord = (kanji: Item): KanjiWord | undefined =>
+    shuffle(wordsOf(kanji)).sort((a, b) => {
+      const left = wordSrs[kanjiWordId(a.jp)]
+      const right = wordSrs[kanjiWordId(b.jp)]
+      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
+    })[0]
   const all = kanjiOrder(dictionary)
-  const words = Object.fromEntries(
-    Object.values(dictionary)
-      .filter((item) => item.type === 'vocab')
-      .map((item) => [item.jp, item]),
-  )
   const learned = all.filter((item) => srs[item.id])
-  const readingPool = all.map((item) => ({
-    ...item,
-    audioText: item.example ? (words[item.example]?.audioText ?? '') : '',
-  }))
   // Kalau kanji yang dikenal belum cukup, pengecoh diambil dari kanji terdekat di urutan belajar.
   const poolOf = (list: Item[]) =>
     list.length >= 4 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)
+  const wordPool = (list: Item[]) => poolOf(list).flatMap(wordsOf)
+  const readable = (known: Item[]) => {
+    const ids = new Set(known.map((item) => item.id))
+    return signs.filter((sign) => sign.kanji.every((id) => ids.has(id)))
+  }
+  const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
   if (mode === 'learn') {
-    const fresh = nextKanjiToLearn(dictionary, srs)
+    const fresh = nextKanjiToLearn(dictionary, srs, reached)
     const warm = sample(learned, 2)
-    const pool = poolOf([...fresh, ...learned])
+    const known = [...fresh, ...learned]
+    const pool = poolOf(known)
+    const words = wordPool(known)
     const questions: Question[] = []
     for (const kanji of fresh) {
-      questions.push(meaning(kanji, pool, 2))
-      const read = reading(kanji, readingPool, words)
-      if (read) questions.push(read)
+      const [first, second] = wordsOf(kanji)
+      questions.push(meaning(kanji, pool, 2), trace(kanji, true))
+      if (first) questions.push(reading(kanji, first, words))
+      if (second) questions.push(wordMeaning(kanji, second, words))
       questions.push(pickKanji(kanji, pool, 2))
     }
     for (const kanji of warm) questions.push(meaning(kanji, pool, 3))
     const matchSet = [...fresh, ...warm]
     if (matchSet.length >= 3) questions.push(match(matchSet))
-    for (const kanji of fresh) questions.push(pickKanji(kanji, pool, 3), meaning(kanji, pool, 3))
+    const built = fresh
+      .flatMap(wordsOf)
+      .map((word) => build(word, byChar(known), pool))
+      .find(Boolean)
+    if (built) questions.push(built)
+    const sign = shuffle(
+      readable(known).filter((entry) => fresh.some((kanji) => entry.kanji.includes(kanji.id))),
+    )[0]
+    if (sign) questions.push(signQuestion(sign, signs))
+    for (const kanji of fresh) {
+      const [first] = wordsOf(kanji)
+      questions.push(pickKanji(kanji, pool, 3))
+      questions.push(first ? wordMeaning(kanji, first, words) : meaning(kanji, pool, 3))
+    }
     return { questions: withBareEnding(questions), freshIds: fresh.map((item) => item.id) }
   }
 
@@ -149,13 +262,22 @@ export function planKanjiSession(
     })
     .slice(0, PRACTICE_SIZE)
   const pool = poolOf(learned)
+  const words = wordPool(learned)
   const questions: Question[] = []
   shuffle(weakest).forEach((kanji, index) => {
-    if (index % 3 === 0) questions.push(meaning(kanji, pool, 3))
+    const word = weakestWord(kanji)
+    if (index % 3 === 0)
+      questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
     else if (index % 3 === 1) questions.push(pickKanji(kanji, pool, 3))
-    else questions.push(reading(kanji, readingPool, words) ?? meaning(kanji, pool, 3))
+    else questions.push(word ? reading(kanji, word, words) : meaning(kanji, pool, 3))
   })
   if (weakest.length >= 3) questions.splice(3, 0, match(sample(weakest, 4)))
-  for (const kanji of weakest.slice(0, 2)) questions.push(pickKanji(kanji, pool, 3))
+  const built = shuffle(weakest.flatMap(wordsOf))
+    .map((word) => build(word, byChar(learned), pool))
+    .find(Boolean)
+  if (built) questions.push(built)
+  for (const sign of sample(readable(learned), 2)) questions.push(signQuestion(sign, signs))
+  for (const kanji of weakest.slice(0, 2))
+    questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
   return { questions: withBareEnding(questions), freshIds: [] }
 }

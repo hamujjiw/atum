@@ -8,14 +8,14 @@
       "instruction": "Pilih jawaban yang pas",
       "prompt": {
         "id": "Temanmu bertanya. Buah favoritmu apel:",
-        "jp": "くだもので何がいちばんすきですか。"
+        "jp": "くだもので何がいちばん好きですか。"
       },
       "choices": [
-        "りんごがいちばんすきです。",
+        "りんごがいちばん好きです。",
         "みかんはりんごより安いです。",
-        "りんごをひとつください。"
+        "りんごを一つください。"
       ],
-      "answer": "りんごがいちばんすきです。",
+      "answer": "りんごがいちばん好きです。",
       "items": ["pattern:ichiban", "pattern:ga-suki", "vocab:ringo", "vocab:ichiban", "vocab:suki"]
     },
     {
@@ -36,7 +36,7 @@
       "instruction": "Pilih jawaban yang pas",
       "prompt": {
         "id": "Ibumu mencari kuncinya. Kamu melihatnya di atas meja:",
-        "jp": "わたしのかぎはどこにありますか。"
+        "jp": "私のかぎはどこにありますか。"
       },
       "choices": [
         "かぎはつくえの上にありますよ。",
@@ -74,58 +74,71 @@
       "id": "e5",
       "type": "L04",
       "prompt": {
-        "id": "cepat"
+        "id": "hujan"
       },
-      "choices": ["はやい", "あつい", "さむい"],
-      "answer": "はやい",
-      "items": ["vocab:hayai"]
+      "choices": ["雨", "テニス", "ふゆ"],
+      "answer": "雨",
+      "items": ["vocab:ame"]
     },
     {
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Jeruk lebih murah daripada apel.",
-        "before": "みかんは",
-        "after": "より安いです。"
+        "id": "Di taman ada anak-anak.",
+        "before": "こうえんに子どもが",
+        "after": "。"
       },
-      "choices": ["りんご", "テニス", "天気"],
-      "answer": "りんご",
-      "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"]
+      "choices": ["います", "かかります", "買います"],
+      "answer": "います",
+      "items": ["pattern:ni-ga-arimasu", "vocab:kouen", "vocab:kodomo", "vocab:imasu"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Kereta lebih cepat daripada bus."
+        "id": "Ada di atas meja."
       },
-      "tokens": ["でんしゃ", "は", "バス", "より", "はやい", "です"],
-      "distractors": ["きょうだい", "に"],
-      "items": ["pattern:yori", "vocab:densha", "vocab:basu", "vocab:hayai"]
+      "tokens": ["テーブル", "の", "上", "に", "あります"],
+      "distractors": ["雨", "じゃないです"],
+      "items": [
+        "pattern:wa-ni-arimasu",
+        "pattern:ichi",
+        "vocab:teeburu",
+        "vocab:ue",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Musim panas sangat panas."
+        "id": "Di kamar tidak ada apa-apa."
       },
-      "choices": [
-        "なつはとてもあついです。",
-        "ふゆはなつよりさむいです。",
-        "きのうはとてもあつかったです。"
-      ],
-      "answer": "なつはとてもあついです。",
-      "items": ["pattern:totemo-amari", "vocab:natsu", "vocab:totemo", "vocab:atsui"]
+      "choices": ["へやに何もありません。", "へやに何人いますか。", "へやに一人だけいます。"],
+      "answer": "へやに何もありません。",
+      "items": ["pattern:masen", "vocab:heya", "vocab:nanimo", "vocab:arimasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "りんごはいくつありますか",
+      "audioText": "にわになにがありますか",
       "choices": [
-        "りんごはいくつありますか。",
-        "スーパーはどこにありますか。",
-        "しゃしんはどこにありますか。"
+        "にわに何がありますか。",
+        "れいぞうこに何がありますか。",
+        "つくえの下に何がありますか。"
       ],
-      "answer": "りんごはいくつありますか。",
+      "answer": "にわに何がありますか。",
+      "items": ["pattern:ni-ga-arimasu", "pattern:desu-ka", "vocab:niwa", "vocab:arimasu"]
+    },
+    {
+      "id": "e10",
+      "type": "L06",
+      "prompt": {
+        "jp": "りんごはいくつありますか。",
+        "audioText": "りんごはいくつありますか"
+      },
+      "tokens": ["Ada", "berapa", "apel"],
+      "distractors": ["ujian", "membeli", "panas"],
       "items": [
         "pattern:ga-arimasu",
         "pattern:desu-ka",
@@ -135,18 +148,78 @@
       ]
     },
     {
-      "id": "e10",
-      "type": "L06",
+      "id": "e11",
+      "type": "L03",
       "prompt": {
-        "jp": "なつのほうがすきです。",
-        "audioText": "なつのほうがすきです"
+        "jp": "みかんをいくつ買いますか。",
+        "audioText": "みかんをいくつかいますか"
       },
-      "tokens": ["Saya", "lebih", "suka", "musim", "panas"],
-      "distractors": ["tenis", "hujan", "membeli"],
-      "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"]
+      "choices": ["Anda beli berapa jeruk?", "Ada berapa apel?", "Saya minta tiga jeruk."],
+      "answer": "Anda beli berapa jeruk?",
+      "items": [
+        "pattern:wo-tabemasu",
+        "pattern:desu-ka",
+        "vocab:mikan",
+        "vocab:ikutsu",
+        "vocab:kaimasu"
+      ]
     },
     {
-      "id": "e11",
+      "id": "e12",
+      "type": "L06",
+      "prompt": {
+        "id": "Ada buku di atas meja."
+      },
+      "tokens": ["つくえ", "の", "上", "日本", "が", "あります"],
+      "distractors": ["何まい", "な"],
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:tsukue",
+        "vocab:ue",
+        "vocab:nihon",
+        "vocab:arimasu"
+      ]
+    },
+    {
+      "id": "e13",
+      "type": "L09",
+      "prompt": {
+        "id": "Di kamar ada berapa orang?",
+        "before": "へやに",
+        "after": "いますか。"
+      },
+      "choices": ["何人", "どのくらい", "どちら"],
+      "answer": "何人",
+      "items": [
+        "pattern:ninzu",
+        "pattern:ni-ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:heya",
+        "vocab:nannin",
+        "vocab:imasu"
+      ]
+    },
+    {
+      "id": "e14",
+      "type": "L02",
+      "audioText": "へやにおんなのこがいます",
+      "choices": ["へやに女の子がいます。", "へやにだれがいますか。", "へやに何人いますか。"],
+      "answer": "へやに女の子がいます。",
+      "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:onnanoko", "vocab:imasu"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Ada di halaman."
+      },
+      "choices": ["にわにいます。", "にわにねこがいます。", "へやに一人だけいます。"],
+      "answer": "にわにいます。",
+      "items": ["pattern:wa-ni-arimasu", "vocab:niwa", "vocab:imasu"]
+    },
+    {
+      "id": "e16",
       "type": "L03",
       "prompt": {
         "jp": "しゃしんはどこにありますか。",
@@ -163,114 +236,36 @@
       ]
     },
     {
-      "id": "e12",
-      "type": "L06",
-      "prompt": {
-        "id": "Apakah di situ ada anjing?"
-      },
-      "tokens": ["そこ", "に", "いぬ", "が", "います", "か"],
-      "distractors": ["買います", "の"],
-      "items": [
-        "pattern:ni-ga-arimasu",
-        "pattern:desu-ka",
-        "vocab:soko",
-        "vocab:inu",
-        "vocab:imasu"
-      ]
-    },
-    {
-      "id": "e13",
-      "type": "L09",
-      "prompt": {
-        "id": "Hari ini panas, ya.",
-        "before": "きょうは",
-        "after": "ですね。"
-      },
-      "choices": ["あつい", "たのしい", "はやい"],
-      "answer": "あつい",
-      "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
-    },
-    {
-      "id": "e14",
-      "type": "L02",
-      "audioText": "いちじかんだけべんきょうしました",
-      "choices": [
-        "一時間だけべんきょうしました。",
-        "きょうしつに一人だけいます。",
-        "きのうべんきょうしましたか。"
-      ],
-      "answer": "一時間だけべんきょうしました。",
-      "items": ["pattern:dake", "pattern:mashita", "vocab:benkyoushimasu"]
-    },
-    {
-      "id": "e15",
-      "type": "L04",
-      "prompt": {
-        "id": "Saya makan dua apel."
-      },
-      "choices": [
-        "りんごをふたつ食べました。",
-        "りんごをひとつください。",
-        "きのう何を食べましたか。"
-      ],
-      "answer": "りんごをふたつ食べました。",
-      "items": [
-        "pattern:wo-tabemasu",
-        "pattern:mashita",
-        "vocab:ringo",
-        "vocab:futatsu",
-        "vocab:tabemasu"
-      ]
-    },
-    {
-      "id": "e16",
-      "type": "L03",
-      "prompt": {
-        "jp": "きのうは雨でした。",
-        "audioText": "きのうはあめでした"
-      },
-      "choices": ["Kemarin hujan.", "Bagaimana cuaca kemarin?", "Kemarin tidak hujan."],
-      "answer": "Kemarin hujan.",
-      "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
-    },
-    {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Kemarin panas sekali.",
-        "before": "きのうはとても",
-        "after": "です。"
+        "id": "Saya main tenis setiap minggu.",
+        "before": "",
+        "after": "テニスをします。"
       },
-      "choices": ["あつかった", "たのしかった", "よかった"],
-      "answer": "あつかった",
-      "items": [
-        "pattern:totemo-amari",
-        "pattern:katta",
-        "vocab:kinou",
-        "vocab:totemo",
-        "vocab:atsui"
-      ],
+      "choices": ["毎週", "毎朝", "毎日"],
+      "answer": "毎週",
+      "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Ada supermarket di dekat rumah."
+        "id": "Mbak Rina ada di mana?"
       },
       "choices": [
-        "うちのちかくにスーパーがあります。",
-        "学校のちかくにこうえんがありますか。",
-        "かばんの中に何がありますか。"
+        "リナさんはどこにいますか。",
+        "男の子はどこにいますか。",
+        "それはリナさんのさいふですか。"
       ],
-      "answer": "うちのちかくにスーパーがあります。",
+      "answer": "リナさんはどこにいますか。",
       "items": [
-        "pattern:ichi",
-        "pattern:ni-ga-arimasu",
-        "vocab:uchi",
-        "vocab:chikaku",
-        "vocab:suupaa",
-        "vocab:arimasu"
+        "pattern:san",
+        "pattern:wa-ni-arimasu",
+        "pattern:desu-ka",
+        "vocab:doko",
+        "vocab:imasu"
       ],
       "bare": true
     },
@@ -278,35 +273,35 @@
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "かばんの中にペンがあります。",
-        "audioText": "かばんのなかにペンがあります"
+        "jp": "あそこにねこがいます。",
+        "audioText": "あそこにねこがいます"
       },
-      "tokens": ["Ada", "pena", "di", "dalam", "tas"],
-      "distractors": ["membeli", "buah", "perangko"],
-      "items": [
-        "pattern:ichi",
-        "pattern:ni-ga-arimasu",
-        "vocab:kaban",
-        "vocab:naka",
-        "vocab:pen",
-        "vocab:arimasu"
-      ],
+      "tokens": ["Di", "sana", "ada", "kucing"],
+      "distractors": ["menyenangkan", "apel", "buah"],
+      "items": ["pattern:ni-ga-arimasu", "vocab:asoko", "vocab:neko", "vocab:imasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "木と花があります。",
-        "audioText": "きとはながあります"
+        "jp": "なつとふゆとどちらが好きですか。",
+        "audioText": "なつとふゆとどちらがすきですか"
       },
       "choices": [
-        "Ada pohon dan bunga.",
-        "Di atas meja ada foto, bunga, dan lain-lain.",
-        "Di taman ada pohon."
+        "Anda lebih suka musim panas atau musim dingin?",
+        "Mana yang lebih cepat, kereta atau bus?",
+        "Saya lebih suka musim panas."
       ],
-      "answer": "Ada pohon dan bunga.",
-      "items": ["pattern:ni-ga-arimasu", "vocab:ki", "vocab:hana", "vocab:arimasu"],
+      "answer": "Anda lebih suka musim panas atau musim dingin?",
+      "items": [
+        "pattern:dochira",
+        "pattern:ga-suki",
+        "vocab:natsu",
+        "vocab:fuyu",
+        "vocab:dochira",
+        "vocab:suki"
+      ],
       "bare": true
     }
   ]

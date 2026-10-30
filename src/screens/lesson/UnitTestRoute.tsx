@@ -104,6 +104,7 @@ export function UnitTestRoute() {
         costume={costume ? { id: costume, special: false } : undefined}
         label={t.unitPassed.label}
         title={t.unitPassed.title(meta.code)}
+        canDo={meta.goal}
         count={{ label: t.unitPassed.lessons, value: meta.lessons.length }}
         nextLabel={nextUnit(course, unitId) ? t.unitPassed.nextUnit : t.common.continue}
         next={nextUnit(course, unitId)}

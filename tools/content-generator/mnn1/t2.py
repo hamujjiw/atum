@@ -1,6 +1,6 @@
 # Tahap 2: Unit 3 (bab 4, waktu dan kata kerja) dan Unit 4 (bab 5 dan 6, pergi dan kegiatan). Kanji mulai dipakai.
 from core import *
-from t1 import (KA, WD, JA, NO, MO, SAN, KOKO, DOKO, HAI_SOU, R_SAKURA)
+from t1 import (KA, WD, JA, NO, MO, SAN, KOKO, DOKO, HAI_SOU, R_TOMO)
 
 stage(2, 'Waktu dan Kegiatan', 'Time and Activities',
       'Angka, jam, hari, kata kerja sopan, pergi ke suatu tempat, dan mengajak teman.',
@@ -24,6 +24,14 @@ unit('u3', 2, 'Jam dan Hari', 'Time and Days',
          ('Bangun dan tidur', 'Waking up and sleeping', 'pola'),
          ('Jadwal seminggu', 'A week of plans', 'cerita'),
      ])
+
+# Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
+kanji_form('nihon', '日本')
+kanji_form('hon', '本')
+kanji_form('mizu', '水')
+kanji_form('watashi', '私')
+kanji('本', 'buku; asal', 'book; origin', 'ホン', 'もと')
+kanji('私', 'saya', None, 'シ', 'わたし、わたくし')
 
 TO = pattern('to', 'N1とN2', 'N1 dan N2', 'N1 and N2', 'さんとご')
 IMA = pattern('ima-nanji', '今〜時です', 'Sekarang jam ~', "It's ~ o'clock now", 'いまなんじですか')
@@ -70,12 +78,12 @@ N_SORE_NI = S('それは二です。', 'Itu dua.', "That's two.", [WD])
 N_YON_GO = S('四と五です。', 'Empat dan lima.', 'Four and five.', [TO])
 N_ROKU_Q = S('それは六ですか。', 'Apakah itu enam?', 'Is that six?', [WD, KA])
 N_HAI_ROKU = S('はい、六です。', 'Ya, enam.', "Yes, it's six.")
-N_YON_NEG = S('これは四じゃありません。', 'Ini bukan empat.', "This isn't four.", [JA])
+N_YON_NEG = S('これは四じゃないです。', 'Ini bukan empat.', "This isn't four.", [JA])
 N_GO = S('あれは五です。', 'Yang di sana itu lima.', 'That over there is five.', [WD])
 N_NANA_HACHI = S('七と八です。', 'Tujuh dan delapan.', 'Seven and eight.', [TO])
 N_KYUU_Q = S('あれは九ですか。', 'Apakah yang di sana itu sembilan?', 'Is that over there nine?', [WD, KA])
 N_IIE_NANA = S('いいえ、七です。', 'Bukan, tujuh.', "No, it's seven.")
-N_HACHI_NEG = S('それは八じゃありません。', 'Itu bukan delapan.', "That isn't eight.", [JA])
+N_HACHI_NEG = S('それは八じゃないです。', 'Itu bukan delapan.', "That isn't eight.", [JA])
 N_ROKU_TO_KYUU = S('六と九です。', 'Enam dan sembilan.', 'Six and nine.', [TO])
 
 CARD_TO = card('N1とN2',
@@ -102,8 +110,10 @@ han = word('han', '半', 'はん', emoji='🌓')
 gozen = word('gozen', '午前', 'ごぜん', pos='ampm')
 gogo = word('gogo', '午後', 'ごご', pos='ampm')
 kyou = word('kyou', 'きょう', 'きょう', pos='day')
+kanji_form('kyou', '今日')
 ashita = word('ashita', 'あした', 'あした', pos='day')
 yasumi = word('yasumi', 'やすみ', 'やすみ')
+kanji_form('yasumi', '休み')
 
 N_KYUU_JUU = S('九と十です。', 'Sembilan dan sepuluh.', 'Nine and ten.', [TO])
 IMA_NANJI = S('今何時ですか。', 'Jam berapa sekarang?', 'What time is it now?', [IMA])
@@ -119,7 +129,7 @@ GOZEN_Q = S('午前十一時ですか。', 'Apakah jam sebelas pagi?', 'Is it 11
 IIE_GOGO = S('いいえ、午後です。', 'Bukan, siang hari.', "No, it's p.m.")
 KYOU_YASUMI = S('きょうはやすみです。', 'Hari ini libur.', 'Today is a day off.', [WD])
 ASHITA_YASUMI_Q = S('あしたはやすみですか。', 'Apakah besok libur?', 'Is tomorrow a day off?', [WD, KA])
-ASHITA_NEG = S('いいえ、あしたはやすみじゃありません。', 'Tidak, besok tidak libur.', "No, tomorrow isn't a day off.",
+ASHITA_NEG = S('いいえ、あしたはやすみじゃないです。', 'Tidak, besok tidak libur.', "No, tomorrow isn't a day off.",
                [JA])
 JUUJI_JUPPUN = S('十時十分です。', 'Jam sepuluh lewat sepuluh.', "It's ten past ten.", [IMA])
 IMA_SANJI_GOFUN = S('今三時五分です。', 'Sekarang jam tiga lewat lima.', "It's 3:05 now.", [IMA])
@@ -303,6 +313,17 @@ unit('u4', 2, 'Pergi dan Kegiatan', 'Going Places and Doing Things',
          ('Ayo, bareng!', "Let's do it together!", 'cerita'),
      ])
 
+# Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
+kanji_form('gakusei', '学生')
+kanji_form('sensei', '先生')
+kanji_form('anohito', 'あの人')
+kanji_form('nihongo', '日本語')
+kanji_form('kuruma', '車')
+kanji('生', 'hidup; lahir', 'life; birth', 'セイ、ショウ', 'い（きる）、う（まれる）')
+kanji('先', 'depan; lebih dulu', 'ahead; earlier', 'セン', 'さき')
+kanji('語', 'bahasa; kata', 'language; word', 'ゴ', 'かた（る）')
+kanji('車', 'mobil', None, 'シャ', 'くるま')
+
 E = pattern('e-ikimasu', 'N(tempat)へ行きます', 'pergi ke N', 'go to N', 'がっこうへいきます')
 DOKOMO = pattern('dokomo', 'どこも行きません', 'tidak pergi ke mana pun', "don't go anywhere",
                  'どこもいきませんでした')
@@ -468,8 +489,6 @@ def _r_dare(s):
 taberu = verb('tabemasu', '食べる', 'たべる', 'ru', emoji='🍽️')
 nomu = verb('nomimasu', '飲む', 'のむ', 'u', emoji='🥤')
 gohan = word('gohan', 'ごはん')
-mizu = word('mizu', 'みず')
-ocha = word('ocha', 'おちゃ')
 nanimo = word('nanimo', '何も', 'なにも', pos='exp')
 miru = verb('mimasu', '見る', 'みる', 'ru')
 terebi = word('terebi', 'テレビ')
@@ -512,11 +531,17 @@ CARD_DE_BASHO = card('N(tempat)でVます',
 lesson(
     lambda: sesi(new=[taberu, nomu, gohan], card=CARD_WO,
                  sents=[GOHAN_TABE, NANI_TABE, ASA_GOHAN, NANI_NOMI, GOHAN_NEG]),
-    lambda: sesi(new=[mizu, ocha, nanimo], card=CARD_NANIMO,
+    lambda: sesi(new=[nanimo], card=CARD_NANIMO,
                  sents=[MIZU_NOMI, OCHA_Q, HAI_OCHA, NANIMO_TABE, ASA_NANIMO, KINOU_NANI_Q],
                  extra=[change(MIZU_NOMI, 'past')]),
     lambda: sesi(new=[miru, terebi, eiga], card=CARD_DE_BASHO,
-                 sents=[TEREBI_MI, UCHI_TEREBI, EIGA_Q, KINOU_EIGA, GAKKOU_GOHAN, DOKO_TABE, EKI_OCHA]),
+                 sents=[TEREBI_MI, UCHI_TEREBI, EIGA_Q, KINOU_EIGA, GAKKOU_GOHAN, DOKO_TABE, EKI_OCHA],
+                 extra=[particle(GAKKOU_GOHAN, 'で', ['へ', 'に'],
+                                 'で menandai tempat kegiatan: 学校で食べます makan di sekolah. へ menandai arah tujuan.',
+                                 'で marks where an action happens: 学校で食べます is eat at school. へ marks a direction.'),
+                        particle(EKI_IKI, 'へ', ['で', 'と'],
+                                 'へ menandai arah tujuan: 駅へ行きます pergi ke stasiun. で untuk tempat kegiatan.',
+                                 'へ marks a direction: 駅へ行きます is go to the station. で is for where an action happens.')]),
 )
 
 

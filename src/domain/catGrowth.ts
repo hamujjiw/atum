@@ -1,7 +1,7 @@
 export const CAT_STAGES = ['bayi', 'anak', 'remaja', 'muda', 'dewasa'] as const
 export type CatStage = (typeof CAT_STAGES)[number]
 
-export const CAT_MOODS = ['idle', 'happy', 'sad', 'sleep', 'cheer'] as const
+export const CAT_MOODS = ['idle', 'happy', 'sad', 'sleep', 'cheer', 'walk', 'wave'] as const
 export type CatMood = (typeof CAT_MOODS)[number]
 
 /**

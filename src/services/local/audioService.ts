@@ -1,7 +1,7 @@
 import { slowSpeechText } from '@/domain/slowSpeech'
 import { isSilent } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
-import { kanaOf, speechGlossary } from './contentService'
+import { kanaOf, plainOf, speechGlossary } from './contentService'
 import { createMusic, type Music } from './music'
 import { store } from './store'
 import { clipBuffer, hasClip, preloadVoice, voiceSpeaker } from './voicePack'
@@ -223,7 +223,8 @@ export const audioService: AudioService = {
 
   // Kata satu suku kata dan kanji tunggal tanpa bacaan selalu tanpa suara (isSilent).
   hasVoice: (text) =>
-    !isSilent(kanaOf(text)) && (hasClip(text) || hasClip(kanaOf(text)) || deviceVoice() !== null),
+    !isSilent(kanaOf(text)) &&
+    (hasClip(text) || hasClip(plainOf(text)) || hasClip(kanaOf(text)) || deviceVoice() !== null),
 
   deviceVoiceName: () => deviceVoice()?.name ?? null,
 
@@ -242,7 +243,13 @@ export const audioService: AudioService = {
     silence()
     if (isSilent(kanaOf(original))) return
     // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
-    const text = hasClip(original, slow) ? original : kanaOf(original)
+    // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.
+    const plain = plainOf(original)
+    const text = hasClip(original, slow)
+      ? original
+      : hasClip(plain, slow)
+        ? plain
+        : kanaOf(original)
     // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat.
     if (!webAudio || !hasClip(text, slow) || preferDevice()) {
       speak(kanaOf(original), slow, busy)

@@ -2,8 +2,8 @@
   "chats": [
     {
       "unit": "u1",
-      "scene": "restoran",
-      "intro": "Acara kenalan pelajar asing di sebuah kedai ramen. {nama} menghampirimu. Kamu pelajar dari Indonesia.",
+      "scene": "taman",
+      "intro": "Sore hari di taman kota. {nama} duduk di bangku sebelahmu lalu menyapa. Kamu pelajar dari Indonesia.",
       "turns": [
         {
           "id": "t1",
@@ -15,7 +15,7 @@
           "choices": [
             "よろしくおねがいします。",
             "あのひとはたなかさんです。",
-            "いいえ、がくせいじゃありません。"
+            "こんばんは、キムさん。"
           ],
           "answer": "よろしくおねがいします。",
           "items": ["vocab:yoroshiku"]
@@ -25,26 +25,11 @@
           "type": "L04",
           "prompt": {
             "id": "",
-            "jp": "あなたはがくせいですか。"
-          },
-          "choices": [
-            "はい、がくせいです。",
-            "いいえ、かいしゃいんです。",
-            "はい、かいしゃいんです。"
-          ],
-          "answer": "はい、がくせいです。",
-          "items": ["vocab:hai", "vocab:gakusei"]
-        },
-        {
-          "id": "t3",
-          "type": "L04",
-          "prompt": {
-            "id": "",
-            "jp": "あなたはインドネシアじんですか。"
+            "jp": "インドネシアじんですか。"
           },
           "choices": [
             "はい、インドネシアじんです。",
-            "いいえ、がくせいじゃありません。",
+            "いいえ、キムです。",
             "たなかさんはにほんじんです。"
           ],
           "answer": "はい、インドネシアじんです。",
@@ -53,16 +38,27 @@
           "accept": ["はい、そうです。"]
         },
         {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "がくせいですか。"
+          },
+          "choices": ["はい、がくせいです。", "いいえ、やまださんです。", "こちらはキムさんです。"],
+          "answer": "はい、がくせいです。",
+          "items": ["vocab:hai", "vocab:gakusei"]
+        },
+        {
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Dia menunjuk gurumu, Bu Yamada.",
+            "id": "Dia menunjuk temanmu, Bu Yamada.",
             "jp": "あのひとはだれですか。"
           },
           "choices": [
             "あのひとはやまださんです。",
-            "あのひとはたなかさんです。",
-            "あのひとはてんいんです。"
+            "あのひとはたなかさんじゃないです。",
+            "わたしもインドネシアじんです。"
           ],
           "answer": "あのひとはやまださんです。",
           "items": ["pattern:wa-desu", "pattern:san", "vocab:anohito"]
@@ -71,16 +67,16 @@
           "id": "t5",
           "type": "L04",
           "prompt": {
-            "id": "Mas John, temanmu, bekerja sebagai dokter.",
-            "jp": "ジョンさんはせんせいですか。"
+            "id": "Bu Yamada orang Jepang.",
+            "jp": "あのひともインドネシアじんですか。"
           },
           "choices": [
-            "いいえ、いしゃです。",
+            "いいえ、にほんじんです。",
             "はい、そうです。",
-            "わたしはせんせいじゃありません。"
+            "わたしもインドネシアじんです。"
           ],
-          "answer": "いいえ、いしゃです。",
-          "items": ["vocab:iie", "vocab:isha"],
+          "answer": "いいえ、にほんじんです。",
+          "items": ["pattern:jin", "vocab:iie", "vocab:nihon"],
           "typed": true
         }
       ]
@@ -88,7 +84,7 @@
     {
       "unit": "u2",
       "scene": "toko",
-      "intro": "Kamu masuk ke toko jam. {nama} pegawai tokonya.",
+      "intro": "Kamu mampir ke toko kecil dekat stasiun. {nama} pegawai tokonya.",
       "outfits": {
         "them": "celemek"
       },
@@ -97,78 +93,55 @@
           "id": "t1",
           "type": "L04",
           "prompt": {
-            "id": "Kamu tertarik pada sebuah jam dan ingin tahu buatan mana.",
+            "id": "Kamu mau ke toilet dulu.",
             "jp": "いらっしゃいませ。"
           },
-          "choices": [
-            "このとけいはどこのですか。",
-            "これはほんです。",
-            "あのくるまはだれのですか。"
-          ],
-          "answer": "このとけいはどこのですか。",
-          "items": [
-            "pattern:kono",
-            "pattern:no-mono",
-            "pattern:desu-ka",
-            "vocab:kono",
-            "vocab:tokei",
-            "vocab:doko"
-          ]
+          "choices": ["すみません、トイレはどこですか。", "これはかさです。", "わたしのです。"],
+          "answer": "すみません、トイレはどこですか。",
+          "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"]
         },
         {
           "id": "t2",
           "type": "L04",
           "prompt": {
-            "id": "Kamu memutuskan membelinya.",
-            "jp": "にほんのです。"
+            "id": "",
+            "jp": "トイレはあそこです。"
           },
-          "choices": [
-            "じゃ、これをください。",
-            "それはペンじゃありません。",
-            "しょくどうはそこです。"
-          ],
-          "answer": "じゃ、これをください。",
-          "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"],
-          "typed": true
+          "choices": ["どうも。", "いらっしゃいませ。", "ここはトイレですか。"],
+          "answer": "どうも。",
+          "items": ["vocab:doumo"]
         },
         {
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Payung di dekat kasir memang punyamu.",
-            "jp": "そのかさはあなたのですか。"
+            "id": "Kamu mau teh.",
+            "jp": "コーヒーですか、おちゃですか。"
           },
-          "choices": [
-            "はい、わたしのです。",
-            "いいえ、かばんです。",
-            "このじしょはキムさんのです。"
-          ],
-          "answer": "はい、わたしのです。",
-          "items": ["pattern:no-mono", "vocab:hai", "vocab:watashi"],
+          "choices": ["おちゃです。", "みずです。", "はい、わたしのです。"],
+          "answer": "おちゃです。",
+          "items": ["vocab:ocha"],
           "typed": true,
-          "accept": ["はい、そうです。"]
+          "accept": ["おちゃ、おねがいします。"]
         },
         {
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Tadi kamu sempat bertanya letak toilet.",
-            "jp": "トイレはあそこです。"
+            "id": "Payung di dekat pintu itu punyamu.",
+            "jp": "あのかさはだれのですか。"
           },
-          "choices": ["どうも。", "いらっしゃいませ。", "そこはしょくどうですか。"],
-          "answer": "どうも。",
-          "items": ["vocab:doumo"]
+          "choices": ["わたしのです。", "くつのみせです。", "あれはかばんです。"],
+          "answer": "わたしのです。",
+          "items": ["pattern:no-mono", "vocab:watashi"],
+          "typed": true
         }
       ]
     },
     {
       "unit": "u3",
-      "scene": "kantor",
-      "intro": "Jam istirahat di kantor. {nama} rekan kerjamu.",
-      "outfits": {
-        "me": "jas",
-        "them": "jas"
-      },
+      "scene": "rumah",
+      "intro": "Sore hari di rumah. {nama} teman serumahmu, dan kalian sedang mengatur jadwal minggu ini.",
       "turns": [
         {
           "id": "t1",
@@ -177,7 +150,7 @@
             "id": "Jam dinding menunjukkan jam tiga.",
             "jp": "今何時ですか。"
           },
-          "choices": ["三時です。", "きょうはやすみです。", "いいえ、五時です。"],
+          "choices": ["三時です。", "今日は休みです。", "いいえ、五時です。"],
           "answer": "三時です。",
           "items": ["pattern:ima-nanji"],
           "typed": true
@@ -191,7 +164,7 @@
           },
           "choices": [
             "しごとは五時までです。",
-            "いいえ、あしたはやすみじゃありません。",
+            "いいえ、あしたは休みじゃないです。",
             "七時半です。"
           ],
           "answer": "しごとは五時までです。",
@@ -235,8 +208,8 @@
     },
     {
       "unit": "u4",
-      "scene": "jalan",
-      "intro": "Kamu bertemu {nama} di jalan. Dia ingin mengajakmu nonton film.",
+      "scene": "stasiun",
+      "intro": "Kamu bertemu {nama} di stasiun. Dia ingin mengajakmu nonton film.",
       "turns": [
         {
           "id": "t1",
@@ -303,8 +276,8 @@
     },
     {
       "unit": "u5",
-      "scene": "rumah",
-      "intro": "{nama} main ke rumahmu sambil membawa oleh-oleh.",
+      "scene": "restoran",
+      "intro": "{nama} mengajakmu makan di warung tenda. Dia juga membawa oleh-oleh untukmu.",
       "turns": [
         {
           "id": "t1",
@@ -322,77 +295,79 @@
           "id": "t2",
           "type": "L04",
           "prompt": {
-            "id": "Dia menanyakan tas barumu. Tas itu dari ibumu.",
-            "jp": "だれにもらいましたか。"
-          },
-          "choices": [
-            "母にかばんをもらいました。",
-            "母に花をあげました。",
-            "ともだちにかさをかりました。"
-          ],
-          "answer": "母にかばんをもらいました。",
-          "items": [
-            "pattern:ni-moraimasu",
-            "pattern:mashita",
-            "vocab:haha",
-            "vocab:kaban",
-            "vocab:moraimasu"
-          ]
-        },
-        {
-          "id": "t3",
-          "type": "L04",
-          "prompt": {
             "id": "Kamu belum makan siang.",
             "jp": "もうひるごはんを食べましたか。"
           },
-          "choices": [
-            "いいえ、まだです。",
-            "はい、もう食べました。",
-            "もうひるごはんを食べました。"
-          ],
+          "choices": ["いいえ、まだです。", "はい、もう食べました。", "ごちそうさまでした。"],
           "answer": "いいえ、まだです。",
           "items": ["vocab:iie", "vocab:mada"],
           "typed": true
         },
         {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau makan ramen.",
+            "jp": "やたいで何を食べますか。"
+          },
+          "choices": ["やたいでラーメンを食べます。", "はしで食べます。", "友だちに花をあげます。"],
+          "answer": "やたいでラーメンを食べます。",
+          "items": [
+            "pattern:de-basho",
+            "pattern:wo-tabemasu",
+            "vocab:yatai",
+            "vocab:raamen",
+            "vocab:tabemasu"
+          ]
+        },
+        {
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Kamu mau makan bersama.",
-            "jp": "いっしょにごはんを食べませんか。"
+            "id": "Tehnya datang dan kamu mau langsung minum.",
+            "jp": "おちゃです。どうぞ。"
           },
-          "choices": ["ええ、いいですね。", "あしたはちょっと…。", "はい、もう食べました。"],
-          "answer": "ええ、いいですね。",
-          "items": ["vocab:ee", "vocab:iidesune"]
+          "choices": ["いただきます。", "ごちそうさまでした。", "いいえ、まだです。"],
+          "answer": "いただきます。",
+          "items": ["vocab:itadakimasu"]
         },
         {
           "id": "t5",
           "type": "L04",
           "prompt": {
-            "id": "Kamu biasa makan pakai sumpit.",
-            "jp": "何で食べますか。"
+            "id": "Kamu makan ramen pakai sumpit.",
+            "jp": "ラーメンは何で食べますか。"
           },
-          "choices": ["はしで食べます。", "スプーンでごはんを食べます。", "えいごで書きます。"],
-          "answer": "はしで食べます。",
-          "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"]
+          "choices": [
+            "ラーメンをはしで食べます。",
+            "スプーンでごはんを食べます。",
+            "えいごで書きます。"
+          ],
+          "answer": "ラーメンをはしで食べます。",
+          "items": [
+            "pattern:de-shudan",
+            "pattern:wo-tabemasu",
+            "vocab:raamen",
+            "vocab:hashi",
+            "vocab:tabemasu"
+          ]
         }
       ]
     },
     {
       "unit": "u6",
-      "scene": "taman",
-      "intro": "Kamu dan {nama} duduk-duduk di taman sambil mengobrol.",
+      "scene": "jalan",
+      "intro": "Kamu dan {nama} jalan-jalan keliling kota sambil mengobrol.",
       "turns": [
         {
           "id": "t1",
           "type": "L04",
           "prompt": {
             "id": "Kota asalmu tenang.",
-            "jp": "あなたのまちはどうですか。"
+            "jp": "町はどうですか。"
           },
-          "choices": ["しずかなまちです。", "駅はにぎやかです。", "このくるまは高いです。"],
-          "answer": "しずかなまちです。",
+          "choices": ["しずかな町です。", "駅はにぎやかです。", "この車は高いです。"],
+          "answer": "しずかな町です。",
           "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:machi"]
         },
         {
@@ -400,14 +375,14 @@
           "type": "L04",
           "prompt": {
             "id": "Menurutmu bahasa Jepang sulit, tapi menarik.",
-            "jp": "にほんごはどうですか。"
+            "jp": "日本語はどうですか。"
           },
           "choices": [
-            "にほんごはむずかしいですが、おもしろいです。",
-            "このほんはおもしろくないです。",
+            "日本語はむずかしいですが、おもしろいです。",
+            "この本はおもしろくないです。",
             "つまらないえいがでした。"
           ],
-          "answer": "にほんごはむずかしいですが、おもしろいです。",
+          "answer": "日本語はむずかしいですが、おもしろいです。",
           "items": [
             "pattern:ga-shikashi",
             "pattern:i-desu",
@@ -423,8 +398,8 @@
             "id": "Kamu baru mengerti sedikit kanji.",
             "jp": "かんじがわかりますか。"
           },
-          "choices": ["すこしわかります。", "かんじがぜんぜんわかりません。", "よくわかります。"],
-          "answer": "すこしわかります。",
+          "choices": ["少しわかります。", "かんじがぜんぜんわかりません。", "よくわかります。"],
+          "answer": "少しわかります。",
           "items": ["vocab:sukoshi", "vocab:wakarimasu"],
           "typed": true
         },
@@ -433,14 +408,14 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu suka sekali sepak bola.",
-            "jp": "サッカーがすきですか。"
+            "jp": "サッカーが好きですか。"
           },
           "choices": [
-            "はい、とてもすきです。",
+            "はい、とても好きです。",
             "しゅくだいがきらいです。",
-            "おんがくはきらいじゃありません。"
+            "おんがくはきらいじゃないです。"
           ],
-          "answer": "はい、とてもすきです。",
+          "answer": "はい、とても好きです。",
           "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"],
           "typed": true
         },
@@ -451,8 +426,8 @@
             "id": "Dia mengajak main bola sekarang, tapi hari ini kamu sibuk.",
             "jp": "時間がありますか。"
           },
-          "choices": ["きょうは時間がありません。", "よくえいがを見ます。", "りょうりがすきです。"],
-          "answer": "きょうは時間がありません。",
+          "choices": ["今日は時間がありません。", "よくえいがを見ます。", "りょうりが好きです。"],
+          "answer": "今日は時間がありません。",
           "items": [
             "pattern:ga-arimasu",
             "pattern:masen",
@@ -473,7 +448,7 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu melihat kuncinya di atas meja.",
-            "jp": "わたしのかぎはどこにありますか。"
+            "jp": "私のかぎはどこにありますか。"
           },
           "choices": [
             "かぎはつくえの上にありますよ。",
@@ -522,11 +497,11 @@
             "jp": "れいぞうこに何がありますか。"
           },
           "choices": [
-            "れいぞうこの中にみずがあります。",
+            "れいぞうこの中に水があります。",
             "へやに何もありません。",
-            "かばんの中にペンがあります。"
+            "かばんの中にさいふがあります。"
           ],
-          "answer": "れいぞうこの中にみずがあります。",
+          "answer": "れいぞうこの中に水があります。",
           "items": [
             "pattern:ichi",
             "pattern:ni-ga-arimasu",
@@ -546,7 +521,7 @@
           "choices": [
             "びょういんのとなりにあります。",
             "駅の左にこうえんがあります。",
-            "きょうしつの中にいます。"
+            "店の中にいます。"
           ],
           "answer": "びょういんのとなりにあります。",
           "items": [
@@ -575,12 +550,8 @@
             "id": "Kamu mau beli satu apel.",
             "jp": "いらっしゃいませ。"
           },
-          "choices": [
-            "りんごをひとつください。",
-            "みかんはりんごより安いです。",
-            "ふたつあります。"
-          ],
-          "answer": "りんごをひとつください。",
+          "choices": ["りんごを一つください。", "みかんはりんごより安いです。", "二つあります。"],
+          "answer": "りんごを一つください。",
           "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
         },
         {
@@ -590,8 +561,8 @@
             "id": "Kamu juga mau tiga jeruk.",
             "jp": "みかんをいくつ買いますか。"
           },
-          "choices": ["みっつ買います。", "ふたつあります。", "週に一回です。"],
-          "answer": "みっつ買います。",
+          "choices": ["三つ買います。", "二つあります。", "週に一回です。"],
+          "answer": "三つ買います。",
           "items": ["vocab:mittsu", "vocab:kaimasu"],
           "typed": true
         },
@@ -600,14 +571,14 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu paling suka apel.",
-            "jp": "くだもので何がいちばんすきですか。"
+            "jp": "くだもので何がいちばん好きですか。"
           },
           "choices": [
-            "りんごがいちばんすきです。",
+            "りんごがいちばん好きです。",
             "みかんはりんごより安いです。",
-            "なつのほうがすきです。"
+            "なつのほうが好きです。"
           ],
-          "answer": "りんごがいちばんすきです。",
+          "answer": "りんごがいちばん好きです。",
           "items": [
             "pattern:ichiban",
             "pattern:ga-suki",
@@ -621,14 +592,14 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu lebih suka musim panas.",
-            "jp": "なつとふゆとどちらがすきですか。"
+            "jp": "なつとふゆとどちらが好きですか。"
           },
           "choices": [
-            "なつのほうがすきです。",
+            "なつのほうが好きです。",
             "ふゆはなつよりさむいです。",
             "きのうはさむかったです。"
           ],
-          "answer": "なつのほうがすきです。",
+          "answer": "なつのほうが好きです。",
           "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"],
           "typed": true
         }
@@ -652,7 +623,7 @@
           "choices": [
             "ええ、おねがいします。",
             "カメラがほしいです。",
-            "きょうは何もしたくないです。"
+            "今日は何もしたくないです。"
           ],
           "answer": "ええ、おねがいします。",
           "items": ["vocab:ee", "vocab:onegaishimasu"],
@@ -698,11 +669,7 @@
             "id": "Akhir pekan kamu ingin ke pantai.",
             "jp": "しゅうまつは何をしたいですか。"
           },
-          "choices": [
-            "うみへ行きたいです。",
-            "きょうは何もしたくないです。",
-            "山にのぼりたいです。"
-          ],
+          "choices": ["うみへ行きたいです。", "今日は何もしたくないです。", "山にのぼりたいです。"],
           "answer": "うみへ行きたいです。",
           "items": ["pattern:tai", "pattern:e-ikimasu", "vocab:umi", "vocab:ikimasu"]
         },
@@ -771,11 +738,11 @@
             "jp": "どこにすんでいますか。"
           },
           "choices": [
-            "とうきょうにすんでいます。",
-            "リナさんはとうきょうにすんでいます。",
+            "東京にすんでいます。",
+            "リナさんは東京にすんでいます。",
             "父はぎんこうではたらいています。"
           ],
-          "answer": "とうきょうにすんでいます。",
+          "answer": "東京にすんでいます。",
           "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"],
           "typed": true
         },
@@ -815,7 +782,7 @@
           "choices": [
             "のどがいたいです。",
             "ピアノをひくことができます。",
-            "わたしのしゅみはうたをうたうことです。"
+            "私のしゅみはうたをうたうことです。"
           ],
           "answer": "のどがいたいです。",
           "items": ["pattern:i-desu", "vocab:nodo", "vocab:itai"],
@@ -831,7 +798,7 @@
           "choices": [
             "毎日くすりを飲まなければなりませんか。",
             "くすりをわすれないでください。",
-            "おかねをはらわなければなりませんか。"
+            "お金をはらわなければなりませんか。"
           ],
           "answer": "毎日くすりを飲まなければなりませんか。",
           "items": [
@@ -849,7 +816,7 @@
             "id": "Kamu masih agak cemas.",
             "jp": "三日飲んでください。"
           },
-          "choices": ["だいじょうぶですか。", "にほんごができます。", "ぜひ行きたいです。"],
+          "choices": ["だいじょうぶですか。", "日本語ができます。", "ぜひ行きたいです。"],
           "answer": "だいじょうぶですか。",
           "items": ["pattern:desu-ka", "vocab:daijoubu"]
         },
@@ -878,7 +845,7 @@
           "choices": [
             "ありがとうございます。",
             "いいえ、できません。",
-            "おかねをはらわなければなりませんか。"
+            "お金をはらわなければなりませんか。"
           ],
           "answer": "ありがとうございます。",
           "items": ["vocab:arigatou"],
@@ -888,12 +855,8 @@
     },
     {
       "unit": "u12",
-      "scene": "sekolah",
-      "intro": "Istirahat di sekolah. {nama} teman sekelas barumu.",
-      "outfits": {
-        "me": "seragam",
-        "them": "seragam"
-      },
+      "scene": "taman",
+      "intro": "Sore hari di taman. {nama} teman barumu dari kelas bahasa.",
       "turns": [
         {
           "id": "t1",
@@ -904,8 +867,8 @@
           },
           "choices": [
             "ゲームをしたり、えいがを見たりします。",
-            "きょうはへやをそうじしなければなりません。",
-            "せんせいになりたいです。"
+            "今日はへやをそうじしなければなりません。",
+            "先生になりたいです。"
           ],
           "answer": "ゲームをしたり、えいがを見たりします。",
           "items": [
@@ -978,10 +941,10 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu ingin tahu kapan kembang apinya.",
-            "jp": "はなびが見たいです。"
+            "jp": "花火が見たいです。"
           },
-          "choices": ["はなびはいつですか。", "土曜日です。", "にほんがかつと思います。"],
-          "answer": "はなびはいつですか。",
+          "choices": ["花火はいつですか。", "土曜日です。", "日本がかつと思います。"],
+          "answer": "花火はいつですか。",
           "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"]
         },
         {
@@ -1023,11 +986,11 @@
             "jp": "おまつりはたのしいと思います。"
           },
           "choices": [
-            "わたしもおなじいけんです。",
+            "私もおなじいけんです。",
             "いいえ、おもしろいですよ。",
             "ええ、とてもつかれました。"
           ],
-          "answer": "わたしもおなじいけんです。",
+          "answer": "私もおなじいけんです。",
           "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"],
           "typed": true
         }
@@ -1069,7 +1032,7 @@
           "choices": [
             "めがねをかけている人はたなかさんです。",
             "あかいぼうしをかぶっている人はリナさんです。",
-            "くろいかばんをもっている人はせんせいです。"
+            "くろいかばんをもっている人は先生です。"
           ],
           "answer": "めがねをかけている人はたなかさんです。",
           "items": [
@@ -1106,7 +1069,7 @@
           },
           "choices": [
             "ありがとうございます。",
-            "子どものとき、とうきょうにすんでいました。",
+            "子どものとき、東京にすんでいました。",
             "あかいくつがほしいです。"
           ],
           "answer": "ありがとうございます。",
@@ -1125,12 +1088,12 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu ingin memberi hadiah.",
-            "jp": "きょうはおばあさんのたんじょうびです。"
+            "jp": "今日はおばあさんのたんじょうびです。"
           },
           "choices": [
             "おいわいに何をあげましょうか。",
             "おかしをぜんぶ食べました。",
-            "じぶんでなおします。"
+            "自分でなおします。"
           ],
           "answer": "おいわいに何をあげましょうか。",
           "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
@@ -1142,7 +1105,7 @@
             "id": "Kamu setuju.",
             "jp": "花をあげましょう。"
           },
-          "choices": ["ええ、いいですね。", "ともだちは何をくれましたか。", "だれがくれましたか。"],
+          "choices": ["ええ、いいですね。", "友だちは何をくれましたか。", "だれがくれましたか。"],
           "answer": "ええ、いいですね。",
           "items": ["vocab:ee", "vocab:iidesune"],
           "typed": true
@@ -1156,7 +1119,7 @@
           },
           "choices": [
             "おばあさんがくれました。",
-            "ともだちがおかしをくれました。",
+            "友だちがおかしをくれました。",
             "おじいさんがとけいをくれました。"
           ],
           "answer": "おばあさんがくれました。",
@@ -1172,7 +1135,7 @@
           },
           "choices": [
             "母がパーティーのじゅんびをしてくれました。",
-            "ともだちにしゅくだいをてつだってもらいました。",
+            "友だちにしゅくだいをてつだってもらいました。",
             "たなかさんがせつめいしてくれました。"
           ],
           "answer": "母がパーティーのじゅんびをしてくれました。",
@@ -1202,14 +1165,14 @@
           "type": "L04",
           "prompt": {
             "id": "Kamu ingin jadi guru bahasa Jepang.",
-            "jp": "あなたのゆめは何ですか。"
+            "jp": "ゆめは何ですか。"
           },
           "choices": [
-            "にほんごのせんせいになることです。",
+            "日本語の先生になることです。",
             "せかいりょこうをしたいです。",
             "しょうらい、いなかにすみたいです。"
           ],
-          "answer": "にほんごのせんせいになることです。",
+          "answer": "日本語の先生になることです。",
           "items": ["pattern:ni-narimasu", "vocab:nihongo", "vocab:sensei", "vocab:narimasu"]
         },
         {
@@ -1257,6 +1220,162 @@
           ],
           "answer": "ありがとうございます。",
           "items": ["vocab:arigatou"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "k2-u1",
+      "scene": "stasiun",
+      "intro": "Kamu baru tiba di Hiroshima dan bingung mencari trem. {nama} petugas di halte.",
+      "outfits": {
+        "them": "petugas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu tersesat.",
+            "jp": "どうしたんですか。"
+          },
+          "choices": ["道にまよったんです。", "ちょっとつかれたんです。", "おなかがすいたんです。"],
+          "answer": "道にまよったんです。",
+          "items": ["pattern:ndesu", "vocab:michi", "vocab:mayoimasu"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau ke pulau.",
+            "jp": "どこへ行くんですか。"
+          },
+          "choices": ["島へ行くんです。", "十時に出るんです。", "ろめんでんしゃは安いんです。"],
+          "answer": "島へ行くんです。",
+          "items": ["pattern:ndesu", "vocab:shima", "vocab:ikimasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Ini pertama kalinya kamu ke Hiroshima.",
+            "jp": "広島ははじめてなんですか。"
+          },
+          "choices": ["はい、はじめてなんです。", "アニメが好きなんです。", "ええ、近いですよ。"],
+          "answer": "はい、はじめてなんです。",
+          "items": ["pattern:nandesu", "vocab:hai", "vocab:hajimete"],
+          "typed": true,
+          "accept": ["はい、そうなんです。"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu perlu naik trem dulu ke dermaga.",
+            "jp": "ふねで島へ行くんです。"
+          },
+          "choices": [
+            "ろめんでんしゃに乗りたいんですが、のりばはどこですか。",
+            "ケータイをなくしたんです。",
+            "つぎの駅で降ります。"
+          ],
+          "answer": "ろめんでんしゃに乗りたいんですが、のりばはどこですか。",
+          "items": [
+            "pattern:ndesuga",
+            "vocab:romendensha",
+            "vocab:norimasu",
+            "vocab:noriba",
+            "vocab:doko"
+          ]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "",
+            "jp": "のりばはこちらです。"
+          },
+          "choices": [
+            "ありがとうございます。たすかります。",
+            "道にまよったんですか。",
+            "ちずがほしいんですが…。"
+          ],
+          "answer": "ありがとうございます。たすかります。",
+          "items": ["vocab:arigatou", "vocab:tasukarimasu"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "k2-u2",
+      "scene": "restoran",
+      "intro": "Kamu dan {nama} mampir ke kedai okonomiyaki dekat stasiun.",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu lapar dan mau ikut.",
+            "jp": "よかったら、いっしょに食べませんか。"
+          },
+          "choices": [
+            "ええ、いいですね。",
+            "すみません、あしたは来られません。",
+            "もう食べられません。"
+          ],
+          "answer": "ええ、いいですね。",
+          "items": ["vocab:ee", "vocab:iidesune"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu suka sushi.",
+            "jp": "すしが食べられますか。"
+          },
+          "choices": [
+            "はい、食べられます。",
+            "からいものは食べられません。",
+            "いいえ、つくれません。"
+          ],
+          "answer": "はい、食べられます。",
+          "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu belum pernah membuatnya.",
+            "jp": "おこのみやきがつくれますか。"
+          },
+          "choices": ["いいえ、つくれません。", "はい、食べられます。", "ひらがなが書けます。"],
+          "answer": "いいえ、つくれません。",
+          "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu setuju, rasanya enak sekali.",
+            "jp": "このおこのみやきはおいしいですね。"
+          },
+          "choices": ["ええ、とてもおいしいです。", "これはぶたにくですか。", "どこで買えますか。"],
+          "answer": "ええ、とてもおいしいです。",
+          "items": ["vocab:ee", "vocab:totemo", "vocab:oishii"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu sudah kenyang sekali.",
+            "jp": "よかったら、どうぞ。"
+          },
+          "choices": ["もう食べられません。", "すしが食べられますか。", "どこで買えますか。"],
+          "answer": "もう食べられません。",
+          "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"],
           "typed": true
         }
       ]

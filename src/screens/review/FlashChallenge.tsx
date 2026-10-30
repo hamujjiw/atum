@@ -1,0 +1,213 @@
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import player from '@/components/player/Player.module.css'
+import { Segmented } from '@/components/app/Segmented'
+import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
+import {
+  buildFlashDeck,
+  FLASH_BONUS_SECONDS,
+  FLASH_KEY,
+  FLASH_SECONDS,
+  flashBonus,
+  type FlashScope,
+} from '@/domain/flash'
+import type { ChoiceQuestion } from '@/domain/content'
+import { useAppState } from '@/hooks/useAppState'
+import { useStats } from '@/hooks/useStats'
+import { cx } from '@/lib/cx'
+import { audioService, progressService } from '@/services'
+import { itemsById } from '@/services/local/contentService'
+import type { FlashOutcome } from '@/services/types'
+import { t } from '@/strings'
+import styles from './Flash.module.css'
+
+/** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
+const REVEAL_MS = 320
+
+interface Run {
+  deck: ChoiceQuestion[]
+  index: number
+  score: number
+  combo: number
+  endAt: number
+  answers: { itemId: string; correct: boolean }[]
+}
+
+/** Tantangan kilat (tugas 23): 60 detik, soal datang terus, jawaban langsung dinilai tanpa lembar umpan balik. */
+export function FlashChallenge() {
+  const navigate = useNavigate()
+  const { srs, progress } = useAppState()
+  const { cat } = useStats()
+  const [scope, setScope] = useState<FlashScope>('recent')
+  const [run, setRun] = useState<Run | null>(null)
+  const [now, setNow] = useState(() => Date.now())
+  const [picked, setPicked] = useState<string | null>(null)
+  const [bonus, setBonus] = useState(0)
+  const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
+  const finishing = useRef(false)
+  const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
+
+  const playing = run !== null && outcome === null
+  const left = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
+
+  useEffect(() => {
+    if (!playing) return
+    const timer = window.setInterval(() => setNow(Date.now()), 100)
+    return () => window.clearInterval(timer)
+  }, [playing])
+
+  useEffect(() => {
+    if (!run || outcome || left > 0 || finishing.current) return
+    finishing.current = true
+    audioService.cue('done')
+    void progressService
+      .completeFlash({ answers: run.answers, score: run.score })
+      .then((next) => setOutcome(next))
+  }, [run, outcome, left])
+
+  const start = () => {
+    const deck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
+    finishing.current = false
+    setOutcome(null)
+    setPicked(null)
+    setNow(Date.now())
+    setRun({
+      deck,
+      index: 0,
+      score: 0,
+      combo: 0,
+      endAt: Date.now() + FLASH_SECONDS * 1000,
+      answers: [],
+    })
+  }
+
+  const question = run ? run.deck[run.index % run.deck.length] : undefined
+
+  const answer = (choice: string) => {
+    if (!run || !question || picked !== null || left <= 0) return
+    const correct = choice === question.answer
+    const combo = correct ? run.combo + 1 : 0
+    const extra = correct ? flashBonus(combo) : 0
+    audioService.cue(correct ? 'correct' : 'wrong')
+    setPicked(choice)
+    if (extra) setBonus((count) => count + 1)
+    setRun({
+      ...run,
+      score: run.score + (correct ? 1 : 0),
+      combo,
+      endAt: run.endAt + extra * 1000,
+      answers: [...run.answers, ...question.items.map((itemId) => ({ itemId, correct }))],
+    })
+    window.setTimeout(() => {
+      setPicked(null)
+      setRun((current) => (current ? { ...current, index: current.index + 1 } : current))
+    }, REVEAL_MS)
+  }
+
+  if (outcome && run) {
+    return (
+      <div className={cx(player.screen, styles.result)}>
+        <div className={styles.resultBody}>
+          <Cat stage={cat.stage} mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
+          <span className={styles.kicker}>
+            {outcome.record ? t.review.flash.recordTitle : t.review.flash.doneTitle}
+          </span>
+          <span className={styles.bigScore}>{run.score}</span>
+          <span className={styles.muted}>{t.review.flash.result(run.score)}</span>
+          <span className={styles.muted}>
+            {outcome.record && outcome.previousBest > 0
+              ? t.review.flash.previous(outcome.previousBest)
+              : t.review.flash.best(Math.max(outcome.previousBest, run.score))}
+            {' · '}+{outcome.xpGained} XP
+          </span>
+        </div>
+        <div className={player.foot}>
+          <Button block onClick={start} autoFocus>
+            {t.review.flash.again}
+          </Button>
+          <Button block variant="ghost" onClick={() => navigate('/ulangan')}>
+            {t.review.flash.back}
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!run || !question) {
+    return (
+      <div className={player.screen}>
+        <div className={player.top}>
+          <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
+        </div>
+        <div className={styles.intro}>
+          <span className={styles.introIcon}>
+            <Icon name="bolt" size={40} />
+          </span>
+          <h1 className={styles.title}>{t.review.flash.name}</h1>
+          <p className={styles.muted}>{t.review.flash.body}</p>
+          <Segmented<FlashScope>
+            label={t.review.flash.scopeLabel}
+            value={scope}
+            options={(['recent', 'all'] as const).map((value) => ({
+              value,
+              label: t.review.flash.scopes[value],
+            }))}
+            onChange={setScope}
+          />
+          <span className={styles.best}>
+            {best > 0 ? t.review.flash.best(best) : t.review.flash.noBest}
+          </span>
+        </div>
+        <div className={player.foot}>
+          <Button block onClick={start}>
+            {t.review.flash.start}
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  const seconds = Math.ceil(left / 1000)
+  return (
+    <div className={player.screen}>
+      <div className={player.top}>
+        <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
+        <div className={styles.timer}>
+          <ProgressBar
+            value={Math.min(1, left / (FLASH_SECONDS * 1000))}
+            label={t.review.flash.timeLabel}
+            tone={run.combo >= 5 ? 'gold' : 'primary'}
+          />
+          {bonus > 0 && (
+            <span key={bonus} className={styles.bonus} role="status">
+              {t.review.flash.bonus(FLASH_BONUS_SECONDS)}
+            </span>
+          )}
+        </div>
+        <span
+          className={cx(styles.clock, seconds <= 10 && styles.clockLow)}
+          aria-label={`${t.review.flash.timeLabel}: ${t.review.flash.seconds(seconds)}`}
+        >
+          {seconds}
+        </span>
+      </div>
+      <div className={styles.scoreRow}>
+        <span>
+          {t.review.flash.score} <b className={styles.score}>{run.score}</b>
+        </span>
+        {run.combo >= 2 && <span className={styles.combo}>{t.lesson.comboLabel(run.combo)}</span>}
+      </div>
+      <div key={run.index} className={cx(player.body, styles.fast)}>
+        <ChoiceExercise
+          question={question}
+          checked={picked !== null}
+          selected={picked}
+          onSelect={answer}
+          stage={cat.stage}
+          autoAudio={question.type === 'L02'}
+        />
+      </div>
+    </div>
+  )
+}

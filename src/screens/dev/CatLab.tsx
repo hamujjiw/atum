@@ -5,6 +5,9 @@ import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
 import { ComboPop } from '@/components/player/ComboPop'
 import { Button, Cat, IconButton } from '@/components/ui'
+import { CatLooks } from '@/components/app/CatLooks'
+import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
+import { colorOptions, DEFAULT_LOOK, PATTERN_IDS, type CatLook } from '@/domain/catLook'
 import { CAT_STAGES, type CatMood, type CatStage } from '@/domain/catGrowth'
 import type { ComboPage } from '@/domain/combo'
 import { COSTUMES, PIECES_PER_COSTUME, STAGE_COSTUMES, type CostumeId } from '@/domain/costume'
@@ -14,7 +17,7 @@ import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './CatLab.module.css'
 
-const MOODS: CatMood[] = ['idle', 'happy', 'cheer', 'sad', 'sleep']
+const MOODS: CatMood[] = ['idle', 'happy', 'cheer', 'sad', 'sleep', 'walk', 'wave']
 const PET_MS = 1400
 const AUTOPLAY_MS = 3200
 
@@ -25,6 +28,7 @@ export function CatLab() {
   const [stage, setStage] = useState<CatStage>(cat.stage)
   const [mood, setMood] = useState<CatMood>('idle')
   const [costume, setCostume] = useState<CostumeId | null>(null)
+  const [look, setLook] = useState<CatLook>(DEFAULT_LOOK)
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
   const [still] = useState(reducedMotion)
@@ -93,10 +97,57 @@ export function CatLab() {
       <div className={styles.compare}>
         {MASCOTS.map((mascot) => (
           <figure key={mascot}>
-            <Cat mascot={mascot} stage={stage} mood={shown} size={104} costume={costume} label="" />
+            <Cat
+              mascot={mascot}
+              stage={stage}
+              mood={shown}
+              size={104}
+              costume={costume}
+              look={look}
+              label=""
+            />
             <figcaption>{t.mascots[mascot].name}</figcaption>
           </figure>
         ))}
+      </div>
+
+      <h2 className={page.section}>{t.look.title}</h2>
+      <CatLooks
+        mascot={MASCOTS[0]!}
+        stage={stage}
+        look={look}
+        name=""
+        onLook={setLook}
+        onName={() => undefined}
+      />
+      <h2 className={page.section}>{t.catLab.patterns}</h2>
+      <div className={styles.compare}>
+        {PATTERN_IDS.flatMap((pattern) =>
+          (pattern === 'asli' ? MASCOTS : colorOptions(pattern)).map((value) => {
+            const mascot = pattern === 'asli' ? (value as (typeof MASCOTS)[number]) : MASCOTS[0]!
+            const shown =
+              pattern === 'asli' ? look : { ...look, pattern, color: value as CatLook['color'] }
+            return (
+              <figure key={`${pattern}-${value}`} data-pattern={`${pattern}-${value}`}>
+                <Cat
+                  mascot={mascot}
+                  stage={stage}
+                  mood="idle"
+                  animated={false}
+                  size={104}
+                  costume={costume}
+                  look={shown}
+                  label=""
+                />
+                <figcaption>
+                  {pattern === 'asli'
+                    ? patternLabel(mascot, pattern)
+                    : `${patternLabel(mascot, pattern)} · ${colorLabel(pattern, value as CatLook['color'])}`}
+                </figcaption>
+              </figure>
+            )
+          }),
+        )}
       </div>
 
       <h2 className={page.section}>{t.catLab.costume}</h2>

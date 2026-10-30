@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { arrivalPath } from '@/domain/city'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
@@ -106,7 +107,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   const [busy, setBusy] = useState(false)
 
   const beginner = () =>
-    navigate(`/pelajaran/${firstLessonOf(unitOrder[0] ?? 'u1')}`, { replace: true })
+    navigate(arrivalPath(`/pelajaran/${firstLessonOf(unitOrder[0] ?? 'u1')}`), { replace: true })
 
   const remaining = () => {
     const kanaLeft = (list: TierScore[] | null) =>
@@ -259,7 +260,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     })
     const [rare] = placementCostumes(course, startUnitId)
     if (rare) setStep({ part: 'celebrate', costume: rare })
-    else navigate(`/pelajaran/${firstLessonOf(startUnitId)}`, { replace: true })
+    else navigate(arrivalPath(`/pelajaran/${firstLessonOf(startUnitId)}`), { replace: true })
   }
 
   if (step.part === 'celebrate') {
@@ -272,7 +273,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         unit={startUnit}
         onStart={async (wear) => {
           if (wear) await progressService.setCostume(step.costume)
-          navigate(`/pelajaran/${firstLessonOf(startUnitId)}`, { replace: true })
+          navigate(arrivalPath(`/pelajaran/${firstLessonOf(startUnitId)}`), { replace: true })
         }}
       />
     )

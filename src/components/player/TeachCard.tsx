@@ -4,7 +4,8 @@ import type { Item } from '@/domain/content'
 import { furiganaParts } from '@/domain/hints'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { audioService } from '@/services'
-import { itemList, romajiOf } from '@/services/local/contentService'
+import { cx } from '@/lib/cx'
+import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Teach.module.css'
 
@@ -102,9 +103,11 @@ function Relation({ item }: { item: Item }) {
   )
 }
 
-/** Arti, bacaan on dan kun, serta satu contoh kata untuk kanji baru. */
+const KANJI_CARD_WORDS = 3
+
+/** Arti, bacaan on dan kun, serta kata-kata yang memakai kanji baru ini (tugas 19). */
 function KanjiFacts({ item }: { item: Item }) {
-  const word = itemList.find((entry) => entry.type === 'vocab' && entry.jp === item.example)
+  const words = (item.words ?? []).slice(0, KANJI_CARD_WORDS)
   return (
     <>
       <span className={styles.meaning}>= {item.meaning}</span>
@@ -122,24 +125,28 @@ function KanjiFacts({ item }: { item: Item }) {
           </div>
         )}
       </dl>
-      {word && (
+      {words.length > 0 && (
         <div className={styles.kanjiExample}>
-          <span className={styles.readingLabel}>{t.teach.example}</span>
-          <Jp className={styles.exampleWord}>
-            {furiganaParts(word.jp, word.audioText).map((part, index) =>
-              part.reading ? (
-                <ruby key={index}>
-                  {part.text}
-                  <rt>{part.reading}</rt>
-                </ruby>
-              ) : (
-                <span key={index}>{part.text}</span>
-              ),
-            )}
-          </Jp>
-          <span className={styles.exampleMeaning}>
-            {word.romaji} · {word.meaning}
-          </span>
+          <span className={styles.readingLabel}>{t.teach.usedIn}</span>
+          <ul className={styles.kanjiWords}>
+            {words.map((word) => (
+              <li key={word.jp} className={styles.kanjiWord}>
+                <Jp className={cx(styles.exampleWord, words.length > 1 && styles.exampleWordSmall)}>
+                  {furiganaParts(word.jp, word.kana).map((part, index) =>
+                    part.reading ? (
+                      <ruby key={index}>
+                        {part.text}
+                        <rt>{part.reading}</rt>
+                      </ruby>
+                    ) : (
+                      <span key={index}>{part.text}</span>
+                    ),
+                  )}
+                </Jp>
+                <span className={styles.exampleMeaning}>{word.meaning}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </>

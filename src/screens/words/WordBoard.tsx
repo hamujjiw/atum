@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
+import { citiesOf } from '@/domain/city'
 import type { Item } from '@/domain/content'
 import { furiganaParts } from '@/domain/hints'
 import { MASTERED_LEVEL } from '@/domain/srs'
@@ -9,11 +10,14 @@ import { nextWordsToLearn } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
+import { course } from '@/services/local/contentService'
+import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { sections, wordOrder } from './words'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
+const cityOf = (id: string) => citiesOf(course).find((city) => city.id === id)
 
 function levelText(level: number) {
   return level === 0 ? t.words.notLearned : t.words.level(level)
@@ -60,7 +64,6 @@ export function WordBoard() {
   const level = (id: string) => progress[id]?.lvl ?? 0
   const upcoming = nextWordsToLearn(wordOrder, progress)
   const learned = wordOrder.filter((item) => level(item.id) > 0).length
-  const mastered = wordOrder.filter((item) => level(item.id) >= MASTERED_LEVEL).length
   const openLevel = open ? level(open.id) : 0
   // Unit yang masih jauh di depan disembunyikan dulu: sampai unit kata berikutnya yang akan dipelajari.
   const [showAll, setShowAll] = useState(false)
@@ -83,47 +86,40 @@ export function WordBoard() {
     <main className={page.page}>
       <section className={styles.hero}>
         <h1 className={page.title}>{t.words.heading}</h1>
-        <p className={page.small}>{t.words.subtitle}</p>
         <div className={styles.heroProgress}>
           <ProgressBar
             value={learned / Math.max(1, wordOrder.length)}
             tone="primary"
             label={t.words.count(learned, wordOrder.length)}
           />
-          <span className={page.micro}>
-            {t.words.count(learned, wordOrder.length)} · {t.words.mastered(mastered)}
-          </span>
+          <span className={page.micro}>{t.words.count(learned, wordOrder.length)}</span>
         </div>
-        <Button block disabled={upcoming.length === 0} onClick={() => navigate('/pelajari-kata')}>
-          {upcoming.length > 0 ? (
-            <>
-              {t.words.learn}
-              <span className={styles.upcoming} aria-hidden="true">
-                {upcoming.map((item) => item.emoji).join(' ')}
-              </span>
-            </>
-          ) : (
-            t.words.allLearned
-          )}
-        </Button>
-        <Button
-          block
-          variant="secondary"
-          disabled={learned === 0}
-          onClick={() => navigate('/latihan-kata')}
-        >
-          {learned === 0 ? t.words.practiceEmpty : t.words.practice}
-        </Button>
+        {upcoming.length > 0 && (
+          <Button block onClick={() => navigate('/pelajari-kata')}>
+            {t.words.learn}
+          </Button>
+        )}
+        {learned > 0 && (
+          <Button
+            block
+            variant={upcoming.length > 0 ? 'secondary' : 'primary'}
+            onClick={() => navigate('/latihan-kata')}
+          >
+            {t.words.practice}
+          </Button>
+        )}
       </section>
+      <TabHost tab="kata" lines={learned > 0 ? [t.hosts.words(learned)] : []} />
 
-      <p className={styles.legend}>
-        <Level level={2} />
-        {t.words.legend}
-      </p>
-
-      {sections.slice(0, shownCount).map((section) => (
+      {sections.slice(0, shownCount).map((section, index) => (
         <section key={section.id} className={styles.section}>
-          <h2 className={page.micro}>{t.words.section(section.code, section.title)}</h2>
+          {sections[index - 1]?.city !== section.city && cityOf(section.city) && (
+            <h2 className={styles.cityHeading}>
+              <Jp>{cityOf(section.city)?.kanji}</Jp>
+              {cityOf(section.city)?.name}
+            </h2>
+          )}
+          <h3 className={page.micro}>{t.words.section(section.code, section.title)}</h3>
           <div className={styles.grid}>
             {section.words.map((item) => (
               <button

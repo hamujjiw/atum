@@ -44,7 +44,7 @@ function seedProfile(
     mascot: 'miko',
     costume: 'katak',
     onboarding: ONBOARDED,
-    settings: { autoAudio: true, sfx: true, haptics: true },
+    settings: { autoAudio: true, sfx: true, haptics: true, arrivals: ['fukuoka'] },
     stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 2, streakLongest: 2 },
     history: {},
     badges: {},
@@ -161,6 +161,64 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   expect((await localState(page)).user.displayName).toBe('Rina')
 })
 
+test('akun: admin melihat angka retensi di Pengaturan', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('admins', { user_id: RINA.id })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+
+  await page.goto('/pengaturan')
+  await button(page, 'Lihat angka retensi').click()
+  const table = page.getByRole('table', { name: '50 akun' })
+  await expect(table.getByRole('row', { name: /Hari ke-1 16 \/ 49 33%/ })).toBeVisible()
+  await expect(table.getByRole('row', { name: /Hari ke-30 0 \/ 0 –/ })).toBeVisible()
+  await expect(
+    page.getByText('Aktif: 12 hari ini, 39 dalam 7 hari, 45 dalam 30 hari.'),
+  ).toBeVisible()
+})
+
+test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+
+  await page.goto('/pelajaran/u1-l1')
+  // Sesi dibuka dengan kartu pola; tombol lapor baru ada di soal.
+  await expect(page.getByText(/^Pola baru/)).toBeVisible()
+  await expect(button(page, 'Laporkan soal')).toHaveCount(0)
+  await button(page, 'Lanjut').click()
+  const flag = button(page, 'Laporkan soal')
+  await expect(flag).toBeVisible()
+  const progress = page.getByRole('progressbar')
+  const before = await progress.getAttribute('aria-valuenow')
+
+  await flag.click()
+  const sheet = page.getByRole('dialog', { name: 'Ada yang salah di soal ini?' })
+  await expect(sheet.getByRole('button', { name: 'Kirim laporan' })).toBeDisabled()
+  await sheet.getByRole('button', { name: 'Terjemahan aneh' }).click()
+  await sheet.getByLabel('Catatan (boleh kosong)').fill('Kalimatnya kaku')
+  await sheet.getByRole('button', { name: 'Kirim laporan' }).click()
+  await expect(sheet.getByRole('status')).toContainText('laporanmu sudah masuk')
+
+  expect(server.reports).toHaveLength(1)
+  expect(server.reports[0]).toMatchObject({
+    user_id: RINA.id,
+    kind: 'translation',
+    note: 'Kalimatnya kaku',
+    locale: 'id',
+    context: '/pelajaran/u1-l1',
+  })
+  expect(String(server.reports[0]?.question_id).length).toBeGreaterThan(0)
+
+  // Soal dan bilah kemajuan tetap seperti semula.
+  await sheet.getByRole('button', { name: 'Tutup' }).first().click()
+  await expect(progress).toHaveAttribute('aria-valuenow', before ?? '0')
+})
+
 test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu admin', async ({
   page,
 }) => {
@@ -198,9 +256,7 @@ test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', asy
   await signInWithEmail(page, RINA.email, RINA.password)
   // Versi lama diulang total: onboarding diisi lagi, lalu tes penempatan yang baru.
   await expect(page).toHaveURL(/\/onboarding/)
-  // Pengumuman reset muncul di awal dan hilang setelah dibaca.
-  await expect(page.getByRole('alertdialog', { name: 'Ada pembaruan besar!' })).toBeVisible()
-  await button(page, 'Oke, mengerti').click()
+  // Tanpa pengumuman reset: pengguna langsung mengisi onboarding lagi.
   await expect(page.getByRole('alertdialog')).toHaveCount(0)
   const pulled = await localState(page)
   expect(pulled.user).toMatchObject({
@@ -225,8 +281,8 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   await button(page, 'Lanjut').click()
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
-  await page.getByRole('radio', { name: /Ace/ }).click()
-  await button(page, 'Adopsi Ace').click()
+  await page.getByRole('radio', { name: /^Lincah/ }).click()
+  await button(page, /^Adopsi /).click()
   await page.goto('/masuk?mode=masuk&dari=%2Fpengaturan')
   await expect(page.getByText(/Progresmu disimpan di akun/)).toBeVisible()
   await button(page, 'Lanjut dengan Google').click()
@@ -248,6 +304,8 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   expect(linked.user).toMatchObject({ displayName: 'Bayu', mascot: 'ace' })
   await expect.poll(() => server.tables.profiles.get(BAYU.id)?.mascot).toBe('ace')
   expect(server.tables.srs.has(BAYU.id)).toBe(true)
+  // Hafalan kata berkanji ikut dikirim di kolom kanji.
+  await expect.poll(() => server.tables.srs.get(BAYU.id)?.kanji).toEqual({})
 })
 
 test('akun: batal di Google atau hasil yang bukan milik sesi ini tidak masuk', async ({ page }) => {

@@ -79,6 +79,8 @@ def _r_kureta(s):
 # ---------- Pelajaran 2: aku bantu, ya ----------
 naosu = verb('naoshimasu', 'なおす', 'なおす', 'u', 'memperbaiki', 'fix, repair', '🔧')
 jibunde = word('jibunde', 'じぶんで', meaning='sendiri', english='by oneself', pos='adv')
+kanji_form('jibunde', '自分で')
+kanji('自', 'diri sendiri', 'oneself', 'ジ、シ', 'みずか（ら）')
 otouto = word('otouto', 'おとうと')
 imouto = word('imouto', 'いもうと')
 annai = verb('annaishimasu', 'あんないする', 'あんないする', 'suru', 'memandu, mengantar keliling', 'show around', '🗺️')
@@ -361,7 +363,7 @@ DEKITARA = S('もしりゅうがくできたら、毎日にほんごを話した
              'If I could study abroad, I would speak Japanese every day.', [MOSHI, TARA, TAI])
 GANBATTARA = S('がんばったら、きっとできると思います。', 'Kalau berusaha, saya yakin pasti bisa.', 'If you work hard, I think you can do it.',
                [TARA, TO_OMOU])
-YUME_Q = S('あなたのゆめは何ですか。', 'Apa mimpi Anda?', "What's your dream?", [NO, KA])
+YUME_Q = S('ゆめは何ですか。', 'Apa mimpi Anda?', "What's your dream?", [KA])
 NIHONGO_SENSEI = S('にほんごのせんせいになることです。', 'Menjadi guru bahasa Jepang.', 'To become a Japanese teacher.', [NARU])
 RYUUGAKU_MAE = S('りゅうがくするまえに、たくさんべんきょうしなければなりません。', 'Sebelum kuliah di luar negeri, saya harus banyak belajar.',
                  'Before studying abroad, I have to study a lot.', [NAKEREBA])

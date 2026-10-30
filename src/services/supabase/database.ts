@@ -7,6 +7,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      content_reports: {
+        Row: {
+          app_version: string
+          context: string
+          created_at: string
+          id: string
+          kind: string
+          locale: string
+          note: string
+          question_id: string
+          question_text: string
+          user_id: string
+        }
+        Insert: {
+          app_version?: string
+          context?: string
+          created_at?: string
+          id?: string
+          kind: string
+          locale?: string
+          note?: string
+          question_id: string
+          question_text?: string
+          user_id?: string
+        }
+        Update: Partial<Database['public']['Tables']['content_reports']['Insert']>
+        Relationships: []
+      }
       admins: {
         Row: {
           created_at: string
@@ -78,12 +106,14 @@ export type Database = {
       srs: {
         Row: {
           items: Json
+          kanji: Json
           updated_at: string
           user_id: string
           words: Json
         }
         Insert: {
           items?: Json
+          kanji?: Json
           updated_at?: string
           user_id: string
           words?: Json
@@ -94,6 +124,7 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      admin_retention: { Args: never; Returns: Json }
       delete_account: { Args: never; Returns: undefined }
     }
     Enums: { [_ in never]: never }

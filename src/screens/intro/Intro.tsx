@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
+import { CatLooks } from '@/components/app/CatLooks'
 import { CatPile } from '@/components/app/CatPile'
 import { Button, Cat, Icon, IconButton, Jp, Logo, Paw } from '@/components/ui'
-import { MASCOTS, type MascotId } from '@/domain/mascot'
+import { cleanCatName, STARTER_LOOK, type CatLook } from '@/domain/catLook'
+import { DEFAULT_MASCOT, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import { LOCALES, localeService, progressService, type Locale } from '@/services'
@@ -96,8 +98,12 @@ export function Intro() {
   const navigate = useNavigate()
   const [index, setIndex] = useState(() => (localeService.resume === RESUME ? LANGUAGE + 1 : 0))
   const [locale, setLocale] = useState<Locale>(localeService.locale)
-  const [chosen, setChosen] = useState<MascotId | null>(null)
+  const [mascot, setMascot] = useState<MascotId>(DEFAULT_MASCOT)
   const [busy, setBusy] = useState(false)
+  const [look, setLook] = useState<CatLook>(STARTER_LOOK)
+  const [catName, setCatName] = useState(
+    () => t.look.names[Math.floor(Math.random() * t.look.names.length)] ?? '',
+  )
   const title = useRef<HTMLHeadingElement>(null)
   const adopting = index === ADOPT
   const choosing = index === LANGUAGE
@@ -106,10 +112,12 @@ export function Intro() {
     title.current?.focus({ preventScroll: true })
   }, [index])
 
+  const named = cleanCatName(catName)
   const adopt = async () => {
-    if (!chosen) return
+    if (!named) return
     setBusy(true)
-    await progressService.setMascot(chosen)
+    await progressService.setMascot(mascot)
+    await progressService.setCatLook(look, catName)
     navigate('/onboarding', { replace: true })
   }
 
@@ -164,10 +172,7 @@ export function Intro() {
                 <span className={styles.languageCode} aria-hidden="true">
                   {t.language.short[option]}
                 </span>
-                <span className={styles.languageText}>
-                  <span className={styles.languageName}>{t.language.names[option]}</span>
-                  <span className={styles.languageDetail}>{t.language.details[option]}</span>
-                </span>
+                <span className={styles.languageName}>{t.language.names[option]}</span>
               </button>
             ))}
           </div>
@@ -189,55 +194,29 @@ export function Intro() {
           </div>
         </section>
       ) : (
-        <section className={styles.adopt}>
+        <section className={cx(styles.adopt, styles.styling)}>
           <div className={styles.text}>
             <h1 ref={title} tabIndex={-1} className={styles.title}>
-              {t.intro.adoptTitle}
+              {t.look.title}
             </h1>
-            <p className={styles.body}>{t.intro.adoptBody}</p>
+            <p className={styles.body}>{t.look.body}</p>
           </div>
-          <div className={styles.cards} role="radiogroup" aria-label={t.intro.adoptGroup}>
-            {MASCOTS.map((mascot) => {
-              const info = t.mascots[mascot]
-              const selected = chosen === mascot
-              return (
-                <button
-                  key={mascot}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  className={cx(styles.card, selected && styles.cardOn)}
-                  onClick={() => setChosen(mascot)}
-                >
-                  <Cat
-                    mascot={mascot}
-                    stage="remaja"
-                    mood={selected ? 'happy' : 'idle'}
-                    size={84}
-                    label=""
-                  />
-                  <span className={styles.cardText}>
-                    <span className={styles.cardName}>
-                      {info.name}
-                      <span className={styles.trait}>{info.trait}</span>
-                    </span>
-                    <span className={styles.cardBody}>{info.body}</span>
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          <p className={styles.detail} aria-hidden="true">
-            {chosen ? t.mascots[chosen].body : t.intro.adoptHint}
-          </p>
-          <p className={styles.note}>{t.intro.adoptNote}</p>
+          <CatLooks
+            mascot={mascot}
+            stage="remaja"
+            look={look}
+            name={catName}
+            onLook={setLook}
+            onName={setCatName}
+            onMascot={setMascot}
+          />
         </section>
       )}
 
       <footer className={styles.foot}>
         {adopting ? (
-          <Button block disabled={!chosen} loading={busy} onClick={adopt}>
-            {chosen ? t.intro.adopt(t.mascots[chosen].name) : t.intro.adoptTitle}
+          <Button block disabled={!named} loading={busy} onClick={() => void adopt()}>
+            {named ? t.intro.adopt(named) : t.look.nameFirst}
           </Button>
         ) : (
           <Button

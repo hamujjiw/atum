@@ -13,7 +13,7 @@
               "prompt": {
                 "id": "kucing"
               },
-              "choices": ["ねこ", "くるま", "くつ", "うけつけ"],
+              "choices": ["ねこ", "ありがとうございます", "トイレ", "かばん"],
               "answer": "ねこ",
               "items": ["vocab:neko"]
             },
@@ -24,8 +24,8 @@
               "prompt": {
                 "id": "anjing"
               },
-              "choices": ["いぬ", "うけつけ", "トイレ", "エレベーター"],
-              "answer": "いぬ",
+              "choices": ["犬", "みせ", "トイレ", "どうも"],
+              "answer": "犬",
               "items": ["vocab:inu"]
             },
             {
@@ -35,7 +35,7 @@
               "prompt": {
                 "id": "imut, lucu"
               },
-              "choices": ["かわいい", "かばん", "ペン", "くるま"],
+              "choices": ["かわいい", "すみません", "かぎ", "みず"],
               "answer": "かわいい",
               "items": ["vocab:kawaii"]
             },
@@ -43,44 +43,48 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kucingnya imut."
+                "id": "Apakah anjingnya imut?"
               },
-              "tokens": ["ねこ", "は", "かわいい", "です"],
-              "distractors": ["しょくどう", "か"],
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+              "tokens": ["いぬ", "は", "かわいい", "です", "か"],
+              "distractors": ["にほんご", "じゃないです"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Apakah anjingnya imut?",
+                "id": "Kucingnya imut.",
                 "before": "",
-                "after": "はかわいいですか。"
+                "after": "はかわいいです。"
               },
-              "choices": ["いぬ", "きょうしつ", "しょくどう"],
-              "answer": "いぬ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+              "choices": ["ねこ", "さいふ", "みせ"],
+              "answer": "ねこ",
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Apakah anjingnya imut?"
+                "id": "Kucingnya imut."
               },
-              "choices": ["いぬはかわいいですか。", "あそこはトイレですか。", "これはなんですか。"],
-              "answer": "いぬはかわいいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+              "choices": [
+                "ねこはかわいいです。",
+                "あのねこはわたしのねこです。",
+                "いぬはかわいいですか。"
+              ],
+              "answer": "ねこはかわいいです。",
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "ねこはかわいいです。",
-                "audioText": "ねこはかわいいです"
+                "jp": "いぬはかわいいですか。",
+                "audioText": "いぬはかわいいですか"
               },
-              "tokens": ["Kucingnya", "imut"],
-              "distractors": ["payung", "kamus", "ini"],
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+              "tokens": ["Apakah", "anjingnya", "imut"],
+              "distractors": ["itu", "tas", "mobil"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q8",
@@ -98,23 +102,23 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Kucingnya imut.",
+                "id": "Apakah anjingnya imut?",
                 "before": "",
-                "after": "はかわいいです。"
+                "after": "はかわいいですか。"
               },
-              "choices": ["ねこ", "かさ", "ほん"],
-              "answer": "ねこ",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+              "choices": ["いぬ", "かぎ", "くるま"],
+              "answer": "いぬ",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Apakah anjingnya imut?"
+                "id": "Kucingnya imut."
               },
-              "tokens": ["いぬ", "は", "かわいい", "です", "か"],
-              "distractors": ["すみません", "の"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+              "tokens": ["ねこ", "は", "かわいい", "です"],
+              "distractors": ["どうも", "か"],
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q11",
@@ -123,7 +127,7 @@
                 "jp": "いぬはかわいいですか。",
                 "audioText": "いぬはかわいいですか"
               },
-              "choices": ["Apakah anjingnya imut?", "Toiletnya di mana?", "Ini kamus atau buku?"],
+              "choices": ["Apakah anjingnya imut?", "Liftnya di mana?", "Mobil saya di mana?"],
               "answer": "Apakah anjingnya imut?",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"],
               "bare": true
@@ -132,15 +136,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kucingnya imut."
+                "id": "Apakah anjingnya imut?"
               },
               "choices": [
-                "ねこはかわいいです。",
                 "いぬはかわいいですか。",
-                "あのねこはわたしのねこです。"
+                "それはみずですか、おちゃですか。",
+                "そのケータイはだれのですか。"
               ],
-              "answer": "ねこはかわいいです。",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"],
+              "answer": "いぬはかわいいですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"],
               "bare": true
             }
           ]
@@ -154,7 +158,7 @@
               "prompt": {
                 "id": "anime"
               },
-              "choices": ["アニメ", "くるま", "うけつけ", "かばん"],
+              "choices": ["アニメ", "くつ", "いらっしゃいませ", "さいふ"],
               "answer": "アニメ",
               "items": ["vocab:anime"]
             },
@@ -165,7 +169,7 @@
               "prompt": {
                 "id": "manga, komik"
               },
-              "choices": ["まんが", "うけつけ", "ほん", "くつ"],
+              "choices": ["まんが", "コーヒー", "びょういん", "ありがとうございます"],
               "answer": "まんが",
               "items": ["vocab:manga"]
             },
@@ -176,7 +180,7 @@
               "prompt": {
                 "id": "keren, hebat"
               },
-              "choices": ["すごい", "かばん", "ペン", "じしょ"],
+              "choices": ["すごい", "かぎ", "いらっしゃいませ", "さいふ"],
               "answer": "すごい",
               "items": ["vocab:sugoi"]
             },
@@ -184,17 +188,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Anime ini keren."
+                "id": "Apakah ini manga?"
               },
-              "tokens": ["この", "アニメ", "は", "すごい", "です"],
-              "distractors": ["とけい", "も"],
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "vocab:kono",
-                "vocab:anime",
-                "vocab:sugoi"
-              ]
+              "tokens": ["これ", "は", "まんが", "です", "か"],
+              "distractors": ["なん", "じゃないです"],
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
             },
             {
               "id": "q5",
@@ -204,7 +202,7 @@
                 "before": "",
                 "after": "はかわいいです。"
               },
-              "choices": ["ねこ", "とけい", "かさ"],
+              "choices": ["ねこ", "びょういん", "くるま"],
               "answer": "ねこ",
               "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
@@ -217,7 +215,7 @@
               "choices": [
                 "これはアニメのほんです。",
                 "これはにほんごのほんです。",
-                "これはわたしのほんです。"
+                "このほんはえいごのほんですか。"
               ],
               "answer": "これはアニメのほんです。",
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
@@ -226,35 +224,11 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "これはまんがですか。",
-                "audioText": "これはまんがですか"
+                "jp": "このアニメはすごいです。",
+                "audioText": "このアニメはすごいです"
               },
-              "tokens": ["Apakah", "ini", "manga"],
-              "distractors": ["kantin", "mobil", "pena"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ねこはかわいいです",
-              "choices": [
-                "ねこはかわいいです。",
-                "あのねこはわたしのねこです。",
-                "いぬはかわいいですか。"
-              ],
-              "answer": "ねこはかわいいです。",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Anime ini keren.",
-                "before": "この",
-                "after": "はすごいです。"
-              },
-              "choices": ["アニメ", "うけつけ", "とけい"],
-              "answer": "アニメ",
+              "tokens": ["Anime", "ini", "keren"],
+              "distractors": ["dompet", "toilet", "kunci"],
               "items": [
                 "pattern:kono",
                 "pattern:wa-desu",
@@ -264,14 +238,44 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "このアニメはすごいです",
+              "choices": [
+                "このアニメはすごいです。",
+                "このケータイはわたしのです。",
+                "このかさはリナさんのです。"
+              ],
+              "answer": "このアニメはすごいです。",
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ini adalah buku anime.",
+                "before": "これは",
+                "after": "のほんです。"
+              },
+              "choices": ["アニメ", "みせ", "エレベーター"],
+              "answer": "アニメ",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ini adalah buku anime."
+                "id": "Kucingnya imut."
               },
-              "tokens": ["これ", "は", "アニメ", "の", "ほん", "です"],
-              "distractors": ["くるま", "も"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+              "tokens": ["ねこ", "は", "かわいい", "です"],
+              "distractors": ["えいご", "の"],
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q11",
@@ -280,7 +284,7 @@
                 "jp": "これはまんがですか。",
                 "audioText": "これはまんがですか"
               },
-              "choices": ["Apakah ini manga?", "Apakah manga itu keren?", "Ini apa?"],
+              "choices": ["Apakah ini manga?", "Ini apa?", "Apakah ini air?"],
               "answer": "Apakah ini manga?",
               "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"],
               "bare": true
@@ -289,15 +293,21 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kucingnya imut."
+                "id": "Anime ini keren."
               },
               "choices": [
-                "ねこはかわいいです。",
-                "あのねこはわたしのねこです。",
-                "いぬはかわいいですか。"
+                "このアニメはすごいです。",
+                "このコーヒーはだれのですか。",
+                "これはアニメのほんです。"
               ],
-              "answer": "ねこはかわいいです。",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"],
+              "answer": "このアニメはすごいです。",
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ],
               "bare": true
             }
           ]
@@ -308,23 +318,23 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Ini adalah buku anime."
+                "id": "Apakah anjingnya imut?"
               },
-              "tokens": ["これ", "は", "アニメ", "の", "ほん", "です"],
-              "distractors": ["どこ", "か"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+              "tokens": ["いぬ", "は", "かわいい", "です", "か"],
+              "distractors": ["ほん", "じゃないです"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Kucing yang di sana itu adalah kucing saya.",
+                "id": "Ini adalah buku anime.",
                 "before": "",
-                "after": "ねこはわたしのねこです。"
+                "after": "はアニメのほんです。"
               },
-              "choices": ["あの", "この", "その"],
-              "answer": "あの",
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+              "choices": ["これ", "それ", "あれ"],
+              "answer": "これ",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
             },
             {
               "id": "q3",
@@ -333,22 +343,34 @@
                 "id": "Itu bukan manga."
               },
               "choices": [
-                "それはまんがじゃありません。",
-                "それはペンじゃありません。",
-                "これはほんじゃありません。"
+                "それはまんがじゃないです。",
+                "それはわたしのかぎじゃないです。",
+                "それはかさですか。"
               ],
-              "answer": "それはまんがじゃありません。",
+              "answer": "それはまんがじゃないです。",
               "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "そのまんがはすごいですか。",
-                "audioText": "そのまんがはすごいですか"
+                "jp": "あのねこはわたしのねこです。",
+                "audioText": "あのねこはわたしのねこです"
               },
-              "tokens": ["Apakah", "manga", "itu", "keren"],
-              "distractors": ["kamus", "buku", "lift"],
+              "tokens": ["Kucing", "yang", "di", "sana", "itu", "adalah", "kucing", "saya"],
+              "distractors": ["dompet", "toko", "payung"],
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "そのまんがはすごいですか",
+              "choices": [
+                "そのまんがはすごいですか。",
+                "そのケータイはだれのですか。",
+                "これはまんがですか。"
+              ],
+              "answer": "そのまんがはすごいですか。",
               "items": [
                 "pattern:kono",
                 "pattern:wa-desu",
@@ -359,38 +381,26 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "いぬはかわいいですか",
-              "choices": [
-                "いぬはかわいいですか。",
-                "そこはしょくどうですか。",
-                "すみません、トイレはどこですか。"
-              ],
-              "answer": "いぬはかわいいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
-            },
-            {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Apakah anjingnya imut?",
+                "id": "Itu bukan manga.",
                 "before": "",
-                "after": "はかわいいですか。"
+                "after": "はまんがじゃないです。"
               },
-              "choices": ["いぬ", "エレベーター", "とけい"],
-              "answer": "いぬ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+              "choices": ["それ", "あれ", "これ"],
+              "answer": "それ",
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Itu bukan manga."
+                "id": "Ini adalah buku anime."
               },
-              "tokens": ["それ", "は", "まんが", "じゃありません"],
-              "distractors": ["きょうしつ", "も"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
+              "tokens": ["これ", "は", "アニメ", "の", "ほん", "です"],
+              "distractors": ["じゃ", "か"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
             },
             {
               "id": "q8",
@@ -399,11 +409,7 @@
                 "jp": "そのまんがはすごいですか。",
                 "audioText": "そのまんがはすごいですか"
               },
-              "choices": [
-                "Apakah manga itu keren?",
-                "Apakah ini manga?",
-                "Apakah payung itu punya Anda?"
-              ],
+              "choices": ["Apakah manga itu keren?", "Apakah ini manga?", "HP itu punya siapa?"],
               "answer": "Apakah manga itu keren?",
               "items": [
                 "pattern:kono",
@@ -418,26 +424,37 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Ini adalah buku anime."
+                "id": "Apakah anjingnya imut?"
               },
               "choices": [
-                "これはアニメのほんです。",
-                "これはにほんごのほんです。",
-                "これはわたしのほんです。"
+                "いぬはかわいいですか。",
+                "そのまんがはすごいですか。",
+                "それはリナさんのさいふですか。"
               ],
-              "answer": "これはアニメのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+              "answer": "いぬはかわいいですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "そのまんがはすごいですか",
+              "audioText": "あのねこはわたしのねこです",
               "choices": [
-                "そのまんがはすごいですか。",
-                "そのかさはあなたのですか。",
-                "これはまんがですか。"
+                "あのねこはわたしのねこです。",
+                "これはわたしのかさです。",
+                "わたしのくるまはどこですか。"
               ],
-              "answer": "そのまんがはすごいですか。",
+              "answer": "あのねこはわたしのねこです。",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "そのまんがはすごいですか。",
+                "audioText": "そのまんがはすごいですか"
+              },
+              "tokens": ["Apakah", "manga", "itu", "keren"],
+              "distractors": ["payung", "air", "buku"],
               "items": [
                 "pattern:kono",
                 "pattern:wa-desu",
@@ -445,182 +462,7 @@
                 "vocab:sono",
                 "vocab:manga",
                 "vocab:sugoi"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "あのねこはわたしのねこです。",
-                "audioText": "あのねこはわたしのねこです"
-              },
-              "tokens": ["Kucing", "yang", "di", "sana", "itu", "adalah", "kucing", "saya"],
-              "distractors": ["lift", "kamus", "sepatu"],
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Itu bukan manga.",
-                "before": "",
-                "after": "はまんがじゃありません。"
-              },
-              "choices": ["それ", "あれ", "これ"],
-              "answer": "それ",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"],
-              "bare": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fokus-budaya-l2",
-      "sessions": [
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah ini manga?"
-              },
-              "tokens": ["これ", "は", "まんが", "です", "か"],
-              "distractors": ["どこ", "じゃありません"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Kucingnya imut.",
-                "before": "",
-                "after": "はかわいいです。"
-              },
-              "choices": ["ねこ", "くつ", "かばん"],
-              "answer": "ねこ",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kucing yang di sana itu adalah kucing saya."
-              },
-              "choices": [
-                "あのねこはわたしのねこです。",
-                "あのくるまはだれのですか。",
-                "あのくるまはやまださんのです。"
               ],
-              "answer": "あのねこはわたしのねこです。",
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "このアニメはすごいです。",
-                "audioText": "このアニメはすごいです"
-              },
-              "tokens": ["Anime", "ini", "keren"],
-              "distractors": ["tas", "toilet", "buku"],
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "vocab:kono",
-                "vocab:anime",
-                "vocab:sugoi"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "それはまんがじゃありません",
-              "choices": [
-                "それはまんがじゃありません。",
-                "それはペンじゃありません。",
-                "それはにほんごのほんですか。"
-              ],
-              "answer": "それはまんがじゃありません。",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Itu bukan manga.",
-                "before": "",
-                "after": "はまんがじゃありません。"
-              },
-              "choices": ["それ", "あれ", "これ"],
-              "answer": "それ",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Anime ini keren."
-              },
-              "tokens": ["この", "アニメ", "は", "すごい", "です"],
-              "distractors": ["きょうしつ", "も"],
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "vocab:kono",
-                "vocab:anime",
-                "vocab:sugoi"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはまんがですか。",
-                "audioText": "これはまんがですか"
-              },
-              "choices": ["Apakah ini manga?", "Ini apa?", "Apakah manga itu keren?"],
-              "answer": "Apakah ini manga?",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kucingnya imut."
-              },
-              "choices": [
-                "ねこはかわいいです。",
-                "いぬはかわいいですか。",
-                "あのねこはわたしのねこです。"
-              ],
-              "answer": "ねこはかわいいです。",
-              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "これはまんがですか",
-              "choices": [
-                "これはまんがですか。",
-                "これはじしょですか、ほんですか。",
-                "これはほんですか。"
-              ],
-              "answer": "これはまんがですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "あのねこはわたしのねこです。",
-                "audioText": "あのねこはわたしのねこです"
-              },
-              "tokens": ["Kucing", "yang", "di", "sana", "itu", "adalah", "kucing", "saya"],
-              "distractors": ["apa", "pena", "kamus"],
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"],
               "bare": true
             },
             {
@@ -637,6 +479,170 @@
               "bare": true
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "fokus-budaya-l2",
+      "sessions": [
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Itu bukan manga."
+              },
+              "tokens": ["それ", "は", "まんが", "じゃないです"],
+              "distractors": ["ここ", "も"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Anime ini keren.",
+                "before": "この",
+                "after": "はすごいです。"
+              },
+              "choices": ["アニメ", "びょういん", "ケータイ"],
+              "answer": "アニメ",
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah ini manga?"
+              },
+              "choices": [
+                "これはまんがですか。",
+                "これはなんですか。",
+                "そのまんがはすごいですか。"
+              ],
+              "answer": "これはまんがですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "ねこはかわいいです。",
+                "audioText": "ねこはかわいいです"
+              },
+              "tokens": ["Kucingnya", "imut"],
+              "distractors": ["toilet", "dompet", "itu"],
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "あのねこはわたしのねこです",
+              "choices": [
+                "あのねこはわたしのねこです。",
+                "あのかさはやまださんのです。",
+                "これはわたしのかさです。"
+              ],
+              "answer": "あのねこはわたしのねこです。",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Kucingnya imut.",
+                "before": "",
+                "after": "はかわいいです。"
+              },
+              "choices": ["ねこ", "かぎ", "かばん"],
+              "answer": "ねこ",
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Anime ini keren."
+              },
+              "tokens": ["この", "アニメ", "は", "すごい", "です"],
+              "distractors": ["どこ", "か"],
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "これはまんがですか。",
+                "audioText": "これはまんがですか"
+              },
+              "choices": ["Apakah ini manga?", "Apakah manga itu keren?", "Ini apa?"],
+              "answer": "Apakah ini manga?",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kucing yang di sana itu adalah kucing saya."
+              },
+              "choices": [
+                "あのねこはわたしのねこです。",
+                "それはわたしのかばんです。",
+                "あのみせはなんのみせですか。"
+              ],
+              "answer": "あのねこはわたしのねこです。",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "それはまんがじゃないです",
+              "choices": [
+                "それはまんがじゃないです。",
+                "それはわたしのかぎじゃないです。",
+                "それはみずですか、おちゃですか。"
+              ],
+              "answer": "それはまんがじゃないです。",
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "それはまんがじゃないです。",
+                "audioText": "それはまんがじゃないです"
+              },
+              "tokens": ["Itu", "bukan", "manga"],
+              "distractors": ["toilet", "dompet", "mobil"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kucing yang di sana itu adalah kucing saya.",
+                "before": "",
+                "after": "ねこはわたしのねこです。"
+              },
+              "choices": ["あの", "この", "その"],
+              "answer": "あの",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"],
+              "bare": true
+            }
+          ]
         },
         {
           "questions": [
@@ -647,67 +653,11 @@
                 "id": "Kucingnya imut."
               },
               "tokens": ["ねこ", "は", "かわいい", "です"],
-              "distractors": ["そこ", "も"],
+              "distractors": ["エレベーター", "の"],
               "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah anjingnya imut?",
-                "before": "",
-                "after": "はかわいいですか。"
-              },
-              "choices": ["いぬ", "じしょ", "くるま"],
-              "answer": "いぬ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kucing yang di sana itu adalah kucing saya."
-              },
-              "choices": [
-                "あのねこはわたしのねこです。",
-                "あのくるまはやまださんのです。",
-                "あのくるまはだれのですか。"
-              ],
-              "answer": "あのねこはわたしのねこです。",
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "これはアニメのほんです。",
-                "audioText": "これはアニメのほんです"
-              },
-              "tokens": ["Ini", "adalah", "buku", "anime"],
-              "distractors": ["kamus", "sepatu", "tas"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "そのまんがはすごいですか",
-              "choices": [
-                "そのまんがはすごいですか。",
-                "そのペンはだれのですか。",
-                "これはまんがですか。"
-              ],
-              "answer": "そのまんがはすごいですか。",
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:sono",
-                "vocab:manga",
-                "vocab:sugoi"
-              ]
-            },
-            {
-              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Apakah manga itu keren?",
@@ -726,14 +676,63 @@
               ]
             },
             {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Ini adalah buku anime."
+              },
+              "choices": [
+                "これはアニメのほんです。",
+                "これはにほんごのほんです。",
+                "これはわたしのかさです。"
+              ],
+              "answer": "これはアニメのほんです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "あのねこはわたしのねこです。",
+                "audioText": "あのねこはわたしのねこです"
+              },
+              "tokens": ["Kucing", "yang", "di", "sana", "itu", "adalah", "kucing", "saya"],
+              "distractors": ["kunci", "buku", "payung"],
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "いぬはかわいいですか",
+              "choices": [
+                "いぬはかわいいですか。",
+                "びょういんはどこですか。",
+                "あそこはでぐちですか。"
+              ],
+              "answer": "いぬはかわいいですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Ini adalah buku anime.",
+                "before": "これはアニメの",
+                "after": "です。"
+              },
+              "choices": ["ほん", "ケータイ", "さいふ"],
+              "answer": "ほん",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+            },
+            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Kucing yang di sana itu adalah kucing saya."
+                "id": "Apakah anjingnya imut?"
               },
-              "tokens": ["あの", "ねこ", "は", "わたし", "の", "ねこ", "です"],
-              "distractors": ["かさ", "か"],
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+              "tokens": ["いぬ", "は", "かわいい", "です", "か"],
+              "distractors": ["どこ", "じゃないです"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
             },
             {
               "id": "q8",
@@ -754,112 +753,18 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Ini adalah buku anime."
+                "id": "Kucing yang di sana itu adalah kucing saya."
               },
               "choices": [
-                "これはアニメのほんです。",
-                "これはにほんごのほんです。",
-                "これはわたしのほんです。"
+                "あのねこはわたしのねこです。",
+                "それはわたしのかばんです。",
+                "わたしのケータイはどこですか。"
               ],
-              "answer": "これはアニメのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+              "answer": "あのねこはわたしのねこです。",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "いぬはかわいいですか",
-              "choices": [
-                "いぬはかわいいですか。",
-                "それはかさですか。",
-                "そのかさはあなたのですか。"
-              ],
-              "answer": "いぬはかわいいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "いぬはかわいいですか。",
-                "audioText": "いぬはかわいいですか"
-              },
-              "tokens": ["Apakah", "anjingnya", "imut"],
-              "distractors": ["anime", "pena", "buku"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini adalah buku anime.",
-                "before": "",
-                "after": "はアニメのほんです。"
-              },
-              "choices": ["これ", "あれ", "それ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah ini manga?"
-              },
-              "tokens": ["これ", "は", "まんが", "です", "か"],
-              "distractors": ["うけつけ", "も"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Anime ini keren.",
-                "before": "",
-                "after": "アニメはすごいです。"
-              },
-              "choices": ["この", "あの", "その"],
-              "answer": "この",
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "vocab:kono",
-                "vocab:anime",
-                "vocab:sugoi"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini adalah buku anime."
-              },
-              "choices": [
-                "これはアニメのほんです。",
-                "これはにほんごのほんです。",
-                "これはわたしのほんです。"
-              ],
-              "answer": "これはアニメのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "いぬはかわいいですか。",
-                "audioText": "いぬはかわいいですか"
-              },
-              "tokens": ["Apakah", "anjingnya", "imut"],
-              "distractors": ["pena", "itu", "mobil"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
-            },
-            {
-              "id": "q5",
               "type": "L02",
               "audioText": "ねこはかわいいです",
               "choices": [
@@ -871,16 +776,117 @@
               "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
             },
             {
-              "id": "q6",
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "そのまんがはすごいですか。",
+                "audioText": "そのまんがはすごいですか"
+              },
+              "tokens": ["Apakah", "manga", "itu", "keren"],
+              "distractors": ["apa", "air", "toilet"],
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:sono",
+                "vocab:manga",
+                "vocab:sugoi"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L09",
               "prompt": {
                 "id": "Kucing yang di sana itu adalah kucing saya.",
                 "before": "",
                 "after": "ねこはわたしのねこです。"
               },
-              "choices": ["あの", "その", "この"],
+              "choices": ["あの", "この", "その"],
               "answer": "あの",
+              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini adalah buku anime."
+              },
+              "tokens": ["これ", "は", "アニメ", "の", "ほん", "です"],
+              "distractors": ["さいふ", "じゃないです"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Kucingnya imut.",
+                "before": "",
+                "after": "はかわいいです。"
+              },
+              "choices": ["ねこ", "くつ", "ケータイ"],
+              "answer": "ねこ",
+              "items": ["pattern:wa-desu", "vocab:neko", "vocab:kawaii"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah anjingnya imut?"
+              },
+              "choices": [
+                "いぬはかわいいですか。",
+                "すみません、トイレはどこですか。",
+                "それはみずですか、おちゃですか。"
+              ],
+              "answer": "いぬはかわいいですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "このアニメはすごいです。",
+                "audioText": "このアニメはすごいです"
+              },
+              "tokens": ["Anime", "ini", "keren"],
+              "distractors": ["kunci", "air", "mobil"],
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "あのねこはわたしのねこです",
+              "choices": [
+                "あのねこはわたしのねこです。",
+                "これはわたしのかさです。",
+                "わたしのくるまはどこですか。"
+              ],
+              "answer": "あのねこはわたしのねこです。",
               "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah ini manga?",
+                "before": "",
+                "after": "はまんがですか。"
+              },
+              "choices": ["これ", "あれ", "それ"],
+              "answer": "これ",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
             },
             {
               "id": "q7",
@@ -888,8 +894,8 @@
               "prompt": {
                 "id": "Itu bukan manga."
               },
-              "tokens": ["それ", "は", "まんが", "じゃありません"],
-              "distractors": ["エレベーター", "か"],
+              "tokens": ["それ", "は", "まんが", "じゃないです"],
+              "distractors": ["これ", "か"],
               "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"]
             },
             {
@@ -911,57 +917,57 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Anime ini keren."
+                "id": "Apakah ini manga?"
               },
               "choices": [
-                "このアニメはすごいです。",
-                "このとけいはどこのですか。",
-                "このじしょはキムさんのです。"
+                "これはまんがですか。",
+                "そのまんがはすごいですか。",
+                "これはなんですか。"
               ],
-              "answer": "このアニメはすごいです。",
-              "items": [
-                "pattern:kono",
-                "pattern:wa-desu",
-                "vocab:kono",
-                "vocab:anime",
-                "vocab:sugoi"
-              ]
+              "answer": "これはまんがですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "いぬはかわいいですか",
+              "audioText": "これはアニメのほんです",
               "choices": [
-                "いぬはかわいいですか。",
-                "ねこはかわいいです。",
-                "そこはしょくどうですか。"
+                "これはアニメのほんです。",
+                "これはにほんごのほんです。",
+                "これはほんです。"
               ],
-              "answer": "いぬはかわいいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:inu", "vocab:kawaii"]
+              "answer": "これはアニメのほんです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:anime", "vocab:hon"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "あのねこはわたしのねこです。",
-                "audioText": "あのねこはわたしのねこです"
+                "jp": "それはまんがじゃないです。",
+                "audioText": "それはまんがじゃないです"
               },
-              "tokens": ["Kucing", "yang", "di", "sana", "itu", "adalah", "kucing", "saya"],
-              "distractors": ["toilet", "ini", "pena"],
-              "items": ["pattern:kono", "pattern:no", "vocab:ano", "vocab:neko", "vocab:watashi"],
+              "tokens": ["Itu", "bukan", "manga"],
+              "distractors": ["sepatu", "lift", "toko"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:manga"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Apakah ini manga?",
-                "before": "",
-                "after": "はまんがですか。"
+                "id": "Anime ini keren.",
+                "before": "この",
+                "after": "はすごいです。"
               },
-              "choices": ["これ", "それ", "あれ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:manga"],
+              "choices": ["アニメ", "くるま", "ケータイ"],
+              "answer": "アニメ",
+              "items": [
+                "pattern:kono",
+                "pattern:wa-desu",
+                "vocab:kono",
+                "vocab:anime",
+                "vocab:sugoi"
+              ],
               "bare": true
             }
           ]

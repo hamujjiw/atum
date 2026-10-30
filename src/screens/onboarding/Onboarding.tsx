@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Cat, Icon, IconButton, Jp, Modal, type IconName } from '@/components/ui'
+import { arrivalPath } from '@/domain/city'
 import { monthsToN5, SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
-import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
@@ -59,7 +59,6 @@ function Option({
 
 export function Onboarding() {
   const navigate = useNavigate()
-  const { user } = useAppState()
   const { cat } = useStats()
   const [nope, setNope] = useState(false)
   const [step, setStep] = useState(0)
@@ -76,23 +75,11 @@ export function Onboarding() {
     }
     if (!reason || !goal || !kana) return
     await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
-    navigate(kana === 'none' ? '/pelajaran/u1-l1' : '/tes', { replace: true })
+    navigate(kana === 'none' ? arrivalPath('/pelajaran/u1-l1') : '/tes', { replace: true })
   }
 
   return (
     <main className={styles.screen}>
-      <Modal
-        open={user?.notice === 'reset'}
-        title={t.notice.resetTitle}
-        role="alertdialog"
-        actions={
-          <Button block onClick={() => void progressService.dismissNotice()}>
-            {t.notice.resetButton}
-          </Button>
-        }
-      >
-        <p>{t.notice.resetBody}</p>
-      </Modal>
       <Modal
         open={nope}
         onClose={() => setNope(false)}

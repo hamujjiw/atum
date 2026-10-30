@@ -13,7 +13,7 @@
               "prompt": {
                 "id": "stasiun"
               },
-              "choices": ["駅", "じしょ", "くるま", "しょくどう"],
+              "choices": ["駅", "かぎ", "くつ", "コーヒー"],
               "answer": "駅",
               "items": ["vocab:eki"]
             },
@@ -24,7 +24,7 @@
               "prompt": {
                 "id": "hotel"
               },
-              "choices": ["ホテル", "ほん", "ペン", "かばん"],
+              "choices": ["ホテル", "みせ", "ケータイ", "とけい"],
               "answer": "ホテル",
               "items": ["vocab:hoteru"]
             },
@@ -35,7 +35,7 @@
               "prompt": {
                 "id": "minimarket"
               },
-              "choices": ["コンビニ", "エレベーター", "かさ", "かばん"],
+              "choices": ["コンビニ", "くるま", "どうも", "かぎ"],
               "answer": "コンビニ",
               "items": ["vocab:konbini"]
             },
@@ -43,23 +43,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Apakah minimarketnya di sini?"
+                "id": "Stasiunnya di mana?"
               },
-              "tokens": ["コンビニ", "は", "ここ", "です", "か"],
-              "distractors": ["うけつけ", "も"],
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
+              "tokens": ["駅", "は", "どこ", "です", "か"],
+              "distractors": ["ホテル", "の"],
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Stasiunnya di mana?",
+                "id": "Hotelnya di mana?",
                 "before": "",
                 "after": "はどこですか。"
               },
-              "choices": ["駅", "トイレ", "かばん"],
-              "answer": "駅",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+              "choices": ["ホテル", "くるま", "おちゃ"],
+              "answer": "ホテル",
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
             },
             {
               "id": "q6",
@@ -67,11 +67,7 @@
               "prompt": {
                 "id": "Hotelnya di sana."
               },
-              "choices": [
-                "ホテルはあそこです。",
-                "エレベーターはあそこです。",
-                "トイレはあそこです。"
-              ],
+              "choices": ["ホテルはあそこです。", "でぐちはあそこです。", "トイレはあそこです。"],
               "answer": "ホテルはあそこです。",
               "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
             },
@@ -79,61 +75,57 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "ホテルはどこですか。",
-                "audioText": "ホテルはどこですか"
+                "jp": "コンビニはここですか。",
+                "audioText": "コンビニはここですか"
               },
-              "tokens": ["Hotelnya", "di", "mana"],
-              "distractors": ["pena", "sepatu", "tas"],
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
+              "tokens": ["Apakah", "minimarketnya", "di", "sini"],
+              "distractors": ["air", "toilet", "lift"],
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "えきはどこですか",
+              "audioText": "コンビニはここですか",
               "choices": [
-                "駅はどこですか。",
-                "うけつけはどこですか。",
-                "すみません、トイレはどこですか。"
+                "コンビニはここですか。",
+                "わたしのかいしゃはここです。",
+                "ここはトイレですか。"
               ],
-              "answer": "駅はどこですか。",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+              "answer": "コンビニはここですか。",
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Hotelnya di mana?",
+                "id": "Stasiunnya di mana?",
                 "before": "",
                 "after": "はどこですか。"
               },
-              "choices": ["ホテル", "ほん", "くるま"],
-              "answer": "ホテル",
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
+              "choices": ["駅", "ケータイ", "くつ"],
+              "answer": "駅",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Hotelnya di sana."
+                "id": "Hotelnya di mana?"
               },
-              "tokens": ["ホテル", "は", "あそこ", "です"],
-              "distractors": ["ここ", "の"],
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
+              "tokens": ["ホテル", "は", "どこ", "です", "か"],
+              "distractors": ["どうも", "じゃないです"],
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "コンビニはここですか。",
-                "audioText": "コンビニはここですか"
+                "jp": "ホテルはあそこです。",
+                "audioText": "ホテルはあそこです"
               },
-              "choices": [
-                "Apakah minimarketnya di sini?",
-                "Apakah payung itu punya Anda?",
-                "Jam ini buatan mana?"
-              ],
-              "answer": "Apakah minimarketnya di sini?",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"],
+              "choices": ["Hotelnya di sana.", "Pintu keluarnya di sana.", "Toiletnya di sana."],
+              "answer": "Hotelnya di sana.",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"],
               "bare": true
             },
             {
@@ -142,7 +134,11 @@
               "prompt": {
                 "id": "Stasiunnya di mana?"
               },
-              "choices": ["駅はどこですか。", "ホテルはどこですか。", "このとけいはどこのですか。"],
+              "choices": [
+                "駅はどこですか。",
+                "わたしのケータイはどこですか。",
+                "でぐちはどこですか。"
+              ],
               "answer": "駅はどこですか。",
               "items": ["pattern:doko", "vocab:eki", "vocab:doko"],
               "bare": true
@@ -158,7 +154,7 @@
               "prompt": {
                 "id": "kereta"
               },
-              "choices": ["でんしゃ", "コンビニ", "かばん", "じしょ"],
+              "choices": ["でんしゃ", "かぎ", "トイレ", "みせ"],
               "answer": "でんしゃ",
               "items": ["vocab:densha"]
             },
@@ -169,7 +165,7 @@
               "prompt": {
                 "id": "tiket"
               },
-              "choices": ["きっぷ", "じしょ", "ペン", "コンビニ"],
+              "choices": ["きっぷ", "くつ", "びょういん", "ありがとうございます"],
               "answer": "きっぷ",
               "items": ["vocab:kippu"]
             },
@@ -180,80 +176,78 @@
               "prompt": {
                 "id": "peta"
               },
-              "choices": ["ちず", "エレベーター", "とけい", "かばん"],
+              "choices": ["ちず", "かばん", "いらっしゃいませ", "くつ"],
               "answer": "ちず",
               "items": ["vocab:chizu"]
             },
             {
               "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Hotelnya di sana."
+              },
+              "choices": [
+                "ホテルはあそこです。",
+                "でぐちはあそこです。",
+                "やまださんはあそこです。"
+              ],
+              "answer": "ホテルはあそこです。",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
+            },
+            {
+              "id": "q5",
               "type": "L06",
               "prompt": {
                 "id": "Minimarketnya di situ."
               },
               "tokens": ["コンビニ", "は", "そこ", "です"],
-              "distractors": ["うけつけ", "の"],
+              "distractors": ["かさ", "も"],
               "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
             },
             {
-              "id": "q5",
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Apakah yang di sana itu kereta?",
-                "before": "あれは",
-                "after": "ですか。"
+                "id": "Permisi, saya minta peta.",
+                "before": "すみません、",
+                "after": "をください。"
               },
-              "choices": ["でんしゃ", "じしょ", "くつ"],
-              "answer": "でんしゃ",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Permisi, saya minta peta."
-              },
-              "choices": [
-                "すみません、ちずをください。",
-                "これをください。",
-                "じゃ、これをください。"
-              ],
-              "answer": "すみません、ちずをください。",
+              "choices": ["ちず", "コンビニ", "でぐち"],
+              "answer": "ちず",
               "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "これはでんしゃのきっぷです。",
-                "audioText": "これはでんしゃのきっぷです"
+                "id": "Ini adalah tiket kereta."
               },
-              "tokens": ["Ini", "adalah", "tiket", "kereta"],
-              "distractors": ["mobil", "buku", "toilet"],
+              "choices": [
+                "これはでんしゃのきっぷです。",
+                "これはわたしのかさです。",
+                "これはにほんごのほんです。"
+              ],
+              "answer": "これはでんしゃのきっぷです。",
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "すみません ちずをください",
-              "choices": [
-                "すみません、ちずをください。",
-                "そのくつをください。",
-                "これをください。"
-              ],
-              "answer": "すみません、ちずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+              "type": "L06",
+              "prompt": {
+                "jp": "あれはでんしゃですか。",
+                "audioText": "あれはでんしゃですか"
+              },
+              "tokens": ["Apakah", "yang", "di", "sana", "itu", "kereta"],
+              "distractors": ["teh", "sepatu", "kunci"],
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
             },
             {
               "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Minimarketnya di situ.",
-                "before": "",
-                "after": "はそこです。"
-              },
-              "choices": ["コンビニ", "じしょ", "ホテル"],
-              "answer": "コンビニ",
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
+              "type": "L02",
+              "audioText": "あれはでんしゃですか",
+              "choices": ["あれはでんしゃですか。", "あれはかばんですか。", "あれはなんですか。"],
+              "answer": "あれはでんしゃですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
             },
             {
               "id": "q10",
@@ -262,34 +256,36 @@
                 "id": "Ini adalah tiket kereta."
               },
               "tokens": ["これ", "は", "でんしゃ", "の", "きっぷ", "です"],
-              "distractors": ["ここ", "か"],
+              "distractors": ["ほん", "か"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "あれはでんしゃですか。",
-                "audioText": "あれはでんしゃですか"
+                "id": "Minimarketnya di situ.",
+                "before": "コンビニは",
+                "after": "です。"
               },
-              "choices": [
-                "Apakah yang di sana itu kereta?",
-                "Yang di sana itu apa?",
-                "Apakah yang di sana itu tas?"
-              ],
-              "answer": "Apakah yang di sana itu kereta?",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"],
+              "choices": ["そこ", "あそこ", "ここ"],
+              "answer": "そこ",
+              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Apakah yang di sana itu kereta?"
+                "jp": "すみません、ちずをください。",
+                "audioText": "すみません ちずをください"
               },
-              "choices": ["あれはでんしゃですか。", "あれはなんですか。", "あれはかばんですか。"],
-              "answer": "あれはでんしゃですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"],
+              "choices": [
+                "Permisi, saya minta peta.",
+                "Permisi, saya minta air.",
+                "Saya minta ini."
+              ],
+              "answer": "Permisi, saya minta peta.",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"],
               "bare": true
             }
           ]
@@ -300,37 +296,37 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Stasiunnya di mana?"
+                "id": "Minimarketnya di situ."
               },
-              "tokens": ["駅", "は", "どこ", "です", "か"],
-              "distractors": ["ホテル", "も"],
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+              "tokens": ["コンビニ", "は", "そこ", "です"],
+              "distractors": ["でぐち", "の"],
+              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Permisi, saya minta peta.",
-                "before": "すみません、",
-                "after": "をください。"
+                "id": "Stasiunnya di mana?",
+                "before": "駅は",
+                "after": "ですか。"
               },
-              "choices": ["ちず", "かばん", "トイレ"],
-              "answer": "ちず",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+              "choices": ["どこ", "なん", "だれ"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Minimarketnya di situ."
+                "id": "Permisi, saya minta peta."
               },
               "choices": [
-                "コンビニはそこです。",
-                "うけつけはそこです。",
-                "そこはしょくどうですか。"
+                "すみません、ちずをください。",
+                "すみません、みずをください。",
+                "そのくつをください。"
               ],
-              "answer": "コンビニはそこです。",
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
+              "answer": "すみません、ちずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
             },
             {
               "id": "q4",
@@ -340,23 +336,94 @@
                 "audioText": "これはでんしゃのきっぷです"
               },
               "tokens": ["Ini", "adalah", "tiket", "kereta"],
-              "distractors": ["buku", "pena", "payung"],
+              "distractors": ["tas", "hotel", "mobil"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
             },
             {
               "id": "q5",
               "type": "L02",
               "audioText": "ホテルはどこですか",
-              "choices": [
-                "ホテルはどこですか。",
-                "トイレはどこですか。",
-                "すみません、トイレはどこですか。"
-              ],
+              "choices": ["ホテルはどこですか。", "駅はどこですか。", "エレベーターはどこですか。"],
               "answer": "ホテルはどこですか。",
               "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
             },
             {
               "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Permisi, saya minta peta.",
+                "before": "",
+                "after": "、ちずをください。"
+              },
+              "choices": ["すみません", "ありがとうございます", "じゃ"],
+              "answer": "すみません",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Hotelnya di mana?"
+              },
+              "tokens": ["ホテル", "は", "どこ", "です", "か"],
+              "distractors": ["エレベーター", "の"],
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "コンビニはそこです。",
+                "audioText": "コンビニはそこです"
+              },
+              "choices": [
+                "Minimarketnya di situ.",
+                "Apakah minimarketnya di sini?",
+                "Toiletnya di situ."
+              ],
+              "answer": "Minimarketnya di situ.",
+              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Stasiunnya di mana?"
+              },
+              "choices": [
+                "駅はどこですか。",
+                "でぐちはどこですか。",
+                "わたしのケータイはどこですか。"
+              ],
+              "answer": "駅はどこですか。",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "これはでんしゃのきっぷです",
+              "choices": [
+                "これはでんしゃのきっぷです。",
+                "これはわたしのかさです。",
+                "これはにほんごのほんです。"
+              ],
+              "answer": "これはでんしゃのきっぷです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "駅はどこですか。",
+                "audioText": "えきはどこですか"
+              },
+              "tokens": ["Stasiunnya", "di", "mana"],
+              "distractors": ["buku", "kopi", "tas"],
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L09",
               "prompt": {
                 "id": "Hotelnya di mana?",
@@ -365,74 +432,7 @@
               },
               "choices": ["どこ", "なん", "だれ"],
               "answer": "どこ",
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini adalah tiket kereta."
-              },
-              "tokens": ["これ", "は", "でんしゃ", "の", "きっぷ", "です"],
-              "distractors": ["えいご", "じゃありません"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "駅はどこですか。",
-                "audioText": "えきはどこですか"
-              },
-              "choices": [
-                "Stasiunnya di mana?",
-                "Resepsionisnya di mana?",
-                "Permisi, toiletnya di mana?"
-              ],
-              "answer": "Stasiunnya di mana?",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Permisi, saya minta peta."
-              },
-              "choices": ["すみません、ちずをください。", "それをください。", "これをください。"],
-              "answer": "すみません、ちずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "えきはどこですか",
-              "choices": ["駅はどこですか。", "このとけいはどこのですか。", "ホテルはどこですか。"],
-              "answer": "駅はどこですか。",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "コンビニはそこです。",
-                "audioText": "コンビニはそこです"
-              },
-              "tokens": ["Minimarketnya", "di", "situ"],
-              "distractors": ["lift", "toilet", "buku"],
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Minimarketnya di situ.",
-                "before": "コンビニは",
-                "after": "です。"
-              },
-              "choices": ["そこ", "ここ", "あそこ"],
-              "answer": "そこ",
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"],
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"],
               "bare": true
             }
           ]
@@ -446,13 +446,301 @@
           "questions": [
             {
               "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Permisi, saya minta peta."
+              },
+              "choices": [
+                "すみません、ちずをください。",
+                "すみません、みずをください。",
+                "あのかさをください。"
+              ],
+              "answer": "すみません、ちずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+            },
+            {
+              "id": "q2",
               "type": "L06",
               "prompt": {
                 "id": "Stasiunnya di mana?"
               },
               "tokens": ["駅", "は", "どこ", "です", "か"],
-              "distractors": ["しょくどう", "の"],
+              "distractors": ["えいご", "も"],
               "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Hotelnya di sana.",
+                "before": "ホテルは",
+                "after": "です。"
+              },
+              "choices": ["あそこ", "ここ", "そこ"],
+              "answer": "あそこ",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Ini adalah tiket kereta."
+              },
+              "choices": [
+                "これはでんしゃのきっぷです。",
+                "これはにほんごのほんです。",
+                "これはわたしのかさです。"
+              ],
+              "answer": "これはでんしゃのきっぷです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "あれはでんしゃですか。",
+                "audioText": "あれはでんしゃですか"
+              },
+              "tokens": ["Apakah", "yang", "di", "sana", "itu", "kereta"],
+              "distractors": ["mobil", "toko", "dompet"],
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "コンビニはここですか",
+              "choices": [
+                "コンビニはここですか。",
+                "わたしのかいしゃはここです。",
+                "ここはトイレですか。"
+              ],
+              "answer": "コンビニはここですか。",
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Stasiunnya di mana?",
+                "before": "駅は",
+                "after": "ですか。"
+              },
+              "choices": ["どこ", "なん", "だれ"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini adalah tiket kereta."
+              },
+              "tokens": ["これ", "は", "でんしゃ", "の", "きっぷ", "です"],
+              "distractors": ["なん", "か"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "コンビニはここですか。",
+                "audioText": "コンビニはここですか"
+              },
+              "choices": [
+                "Apakah minimarketnya di sini?",
+                "Kantor saya di sini.",
+                "Apakah di sini toilet?"
+              ],
+              "answer": "Apakah minimarketnya di sini?",
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "あれはでんしゃですか",
+              "choices": ["あれはでんしゃですか。", "あれはかばんですか。", "あれはなんですか。"],
+              "answer": "あれはでんしゃですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Hotelnya di sana."
+              },
+              "choices": [
+                "ホテルはあそこです。",
+                "あそこはでぐちですか。",
+                "びょういんはあそこです。"
+              ],
+              "answer": "ホテルはあそこです。",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "コンビニはここですか。",
+                "audioText": "コンビニはここですか"
+              },
+              "tokens": ["Apakah", "minimarketnya", "di", "sini"],
+              "distractors": ["kopi", "apa", "toko"],
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Minimarketnya di situ."
+              },
+              "tokens": ["コンビニ", "は", "そこ", "です"],
+              "distractors": ["トイレ", "の"],
+              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah yang di sana itu kereta?",
+                "before": "",
+                "after": "はでんしゃですか。"
+              },
+              "choices": ["あれ", "それ", "これ"],
+              "answer": "あれ",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Permisi, saya minta peta."
+              },
+              "choices": [
+                "すみません、ちずをください。",
+                "すみません、みずをください。",
+                "このとけいをください。"
+              ],
+              "answer": "すみません、ちずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "ホテルはあそこです。",
+                "audioText": "ホテルはあそこです"
+              },
+              "tokens": ["Hotelnya", "di", "sana"],
+              "distractors": ["buku", "apa", "payung"],
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "ホテルはどこですか",
+              "choices": ["ホテルはどこですか。", "駅はどこですか。", "びょういんはどこですか。"],
+              "answer": "ホテルはどこですか。",
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Hotelnya di sana.",
+                "before": "ホテルは",
+                "after": "です。"
+              },
+              "choices": ["あそこ", "ここ", "そこ"],
+              "answer": "あそこ",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Permisi, saya minta peta."
+              },
+              "tokens": ["すみません", "ちず", "を", "ください"],
+              "distractors": ["コンビニ", "は"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "コンビニはそこです。",
+                "audioText": "コンビニはそこです"
+              },
+              "choices": [
+                "Minimarketnya di situ.",
+                "Bukan, toiletnya di situ.",
+                "Dompetnya di situ."
+              ],
+              "answer": "Minimarketnya di situ.",
+              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah yang di sana itu kereta?"
+              },
+              "choices": ["あれはでんしゃですか。", "あれはなんですか。", "あれはかばんですか。"],
+              "answer": "あれはでんしゃですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "あれはでんしゃですか",
+              "choices": ["あれはでんしゃですか。", "あれはなんですか。", "あれはかばんですか。"],
+              "answer": "あれはでんしゃですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "ホテルはどこですか。",
+                "audioText": "ホテルはどこですか"
+              },
+              "tokens": ["Hotelnya", "di", "mana"],
+              "distractors": ["itu", "mobil", "peta"],
+              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Permisi, saya minta peta.",
+                "before": "すみません、",
+                "after": "をください。"
+              },
+              "choices": ["ちず", "ケータイ", "みせ"],
+              "answer": "ちず",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Permisi, saya minta peta."
+              },
+              "tokens": ["すみません", "ちず", "を", "ください"],
+              "distractors": ["さいふ", "か"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
             },
             {
               "id": "q2",
@@ -470,301 +758,11 @@
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Hotelnya di sana."
-              },
-              "choices": [
-                "ホテルはあそこです。",
-                "しょくどうはあそこです。",
-                "トイレはあそこです。"
-              ],
-              "answer": "ホテルはあそこです。",
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "あれはでんしゃですか。",
-                "audioText": "あれはでんしゃですか"
-              },
-              "tokens": ["Apakah", "yang", "di", "sana", "itu", "kereta"],
-              "distractors": ["kantin", "tas", "mobil"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "コンビニはここですか",
-              "choices": [
-                "コンビニはここですか。",
-                "それはかさですか。",
-                "これはじしょですか、ほんですか。"
-              ],
-              "answer": "コンビニはここですか。",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah minimarketnya di sini?",
-                "before": "コンビニは",
-                "after": "ですか。"
-              },
-              "choices": ["ここ", "あそこ", "そこ"],
-              "answer": "ここ",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
                 "id": "Apakah yang di sana itu kereta?"
               },
-              "tokens": ["あれ", "は", "でんしゃ", "です", "か"],
-              "distractors": ["トイレ", "じゃありません"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはでんしゃのきっぷです。",
-                "audioText": "これはでんしゃのきっぷです"
-              },
-              "choices": [
-                "Ini adalah tiket kereta.",
-                "Ini adalah buku saya.",
-                "Ini adalah buku bahasa Jepang."
-              ],
-              "answer": "Ini adalah tiket kereta.",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Stasiunnya di mana?"
-              },
-              "choices": ["駅はどこですか。", "うけつけはどこですか。", "トイレはどこですか。"],
-              "answer": "駅はどこですか。",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ホテルはあそこです",
-              "choices": [
-                "ホテルはあそこです。",
-                "エレベーターはあそこです。",
-                "あそこはトイレですか。"
-              ],
-              "answer": "ホテルはあそこです。",
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "ホテルはあそこです。",
-                "audioText": "ホテルはあそこです"
-              },
-              "tokens": ["Hotelnya", "di", "sana"],
-              "distractors": ["payung", "tas", "ini"],
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Stasiunnya di mana?",
-                "before": "駅は",
-                "after": "ですか。"
-              },
-              "choices": ["どこ", "なん", "だれ"],
-              "answer": "どこ",
-              "items": ["pattern:doko", "vocab:eki", "vocab:doko"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah yang di sana itu kereta?"
-              },
-              "tokens": ["あれ", "は", "でんしゃ", "です", "か"],
-              "distractors": ["くつ", "じゃありません"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Hotelnya di mana?",
-                "before": "",
-                "after": "はどこですか。"
-              },
-              "choices": ["ホテル", "きょうしつ", "ちず"],
-              "answer": "ホテル",
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Minimarketnya di situ."
-              },
-              "choices": ["コンビニはそこです。", "コンビニはここですか。", "うけつけはそこです。"],
-              "answer": "コンビニはそこです。",
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "すみません、ちずをください。",
-                "audioText": "すみません ちずをください"
-              },
-              "tokens": ["Permisi", "saya", "minta", "peta"],
-              "distractors": ["pena", "tas", "toilet"],
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ホテルはあそこです",
-              "choices": [
-                "ホテルはあそこです。",
-                "エレベーターはあそこです。",
-                "あそこはトイレですか。"
-              ],
-              "answer": "ホテルはあそこです。",
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah yang di sana itu kereta?",
-                "before": "",
-                "after": "はでんしゃですか。"
-              },
-              "choices": ["あれ", "それ", "これ"],
-              "answer": "あれ",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Hotelnya di mana?"
-              },
-              "tokens": ["ホテル", "は", "どこ", "です", "か"],
-              "distractors": ["それ", "の"],
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "ホテルはあそこです。",
-                "audioText": "ホテルはあそこです"
-              },
-              "choices": ["Hotelnya di sana.", "Liftnya di sana.", "Apakah di sana toilet?"],
-              "answer": "Hotelnya di sana.",
-              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Permisi, saya minta peta."
-              },
-              "choices": [
-                "すみません、ちずをください。",
-                "あのかばんをください。",
-                "それをください。"
-              ],
-              "answer": "すみません、ちずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あれはでんしゃですか",
-              "choices": ["あれはでんしゃですか。", "あれはかばんですか。", "あれはなんですか。"],
+              "choices": ["あれはでんしゃですか。", "あれはなんですか。", "あれはかばんですか。"],
               "answer": "あれはでんしゃですか。",
               "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "コンビニはそこです。",
-                "audioText": "コンビニはそこです"
-              },
-              "tokens": ["Minimarketnya", "di", "situ"],
-              "distractors": ["kantin", "itu", "lift"],
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Minimarketnya di situ.",
-                "before": "",
-                "after": "はそこです。"
-              },
-              "choices": ["コンビニ", "うけつけ", "ペン"],
-              "answer": "コンビニ",
-              "items": ["pattern:koko", "vocab:konbini", "vocab:soko"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini adalah tiket kereta."
-              },
-              "tokens": ["これ", "は", "でんしゃ", "の", "きっぷ", "です"],
-              "distractors": ["ほん", "も"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah yang di sana itu kereta?",
-                "before": "",
-                "after": "はでんしゃですか。"
-              },
-              "choices": ["あれ", "それ", "これ"],
-              "answer": "あれ",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Permisi, saya minta peta."
-              },
-              "choices": [
-                "すみません、ちずをください。",
-                "そのくつをください。",
-                "それをください。"
-              ],
-              "answer": "すみません、ちずをください。",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"]
             },
             {
               "id": "q4",
@@ -774,7 +772,7 @@
                 "audioText": "ホテルはどこですか"
               },
               "tokens": ["Hotelnya", "di", "mana"],
-              "distractors": ["mobil", "tas", "pena"],
+              "distractors": ["teh", "air", "sepatu"],
               "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
             },
             {
@@ -783,8 +781,8 @@
               "audioText": "コンビニはここですか",
               "choices": [
                 "コンビニはここですか。",
-                "わたしのかいしゃはここです。",
-                "コンビニはそこです。"
+                "ここはトイレですか。",
+                "わたしのかいしゃはここです。"
               ],
               "answer": "コンビニはここですか。",
               "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"]
@@ -808,65 +806,69 @@
                 "id": "Hotelnya di sana."
               },
               "tokens": ["ホテル", "は", "あそこ", "です"],
-              "distractors": ["じしょ", "の"],
+              "distractors": ["みせ", "じゃないです"],
               "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "これはでんしゃのきっぷです。",
-                "audioText": "これはでんしゃのきっぷです"
+                "jp": "ホテルはあそこです。",
+                "audioText": "ホテルはあそこです"
               },
-              "choices": [
-                "Ini adalah tiket kereta.",
-                "Ini adalah buku bahasa Jepang.",
-                "Ini adalah buku saya."
-              ],
-              "answer": "Ini adalah tiket kereta.",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
+              "choices": ["Hotelnya di sana.", "Toiletnya di sana.", "Pintu keluarnya di sana."],
+              "answer": "Hotelnya di sana.",
+              "items": ["pattern:koko", "vocab:hoteru", "vocab:asoko"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Hotelnya di mana?"
+                "id": "Stasiunnya di mana?"
               },
-              "choices": ["ホテルはどこですか。", "駅はどこですか。", "トイレはどこですか。"],
-              "answer": "ホテルはどこですか。",
-              "items": ["pattern:doko", "vocab:hoteru", "vocab:doko"]
+              "choices": [
+                "駅はどこですか。",
+                "わたしのケータイはどこですか。",
+                "トイレはどこですか。"
+              ],
+              "answer": "駅はどこですか。",
+              "items": ["pattern:doko", "vocab:eki", "vocab:doko"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "あれはでんしゃですか",
-              "choices": ["あれはでんしゃですか。", "あれはなんですか。", "あれはかばんですか。"],
-              "answer": "あれはでんしゃですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:densha"]
+              "audioText": "これはでんしゃのきっぷです",
+              "choices": [
+                "これはでんしゃのきっぷです。",
+                "これはわたしのかさです。",
+                "これはにほんごのほんです。"
+              ],
+              "answer": "これはでんしゃのきっぷです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:densha", "vocab:kippu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "コンビニはここですか。",
-                "audioText": "コンビニはここですか"
+                "jp": "すみません、ちずをください。",
+                "audioText": "すみません ちずをください"
               },
-              "tokens": ["Apakah", "minimarketnya", "di", "sini"],
-              "distractors": ["mobil", "ini", "apa"],
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"],
+              "tokens": ["Permisi", "saya", "minta", "peta"],
+              "distractors": ["dompet", "itu", "hotel"],
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Permisi, saya minta peta.",
+                "id": "Apakah minimarketnya di sini?",
                 "before": "",
-                "after": "、ちずをください。"
+                "after": "はここですか。"
               },
-              "choices": ["すみません", "どうも", "いらっしゃいませ"],
-              "answer": "すみません",
-              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:chizu"],
+              "choices": ["コンビニ", "かばん", "ホテル"],
+              "answer": "コンビニ",
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:konbini", "vocab:koko"],
               "bare": true
             }
           ]

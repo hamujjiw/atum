@@ -9,28 +9,21 @@
       "prompt": {
         "id": "Kamu mengenalkan Pak Tanaka ke temanmu."
       },
-      "choices": [
-        "こちらはたなかさんです。",
-        "あのひとはたなかさんです。",
-        "たなかさんはかいしゃいんです。"
-      ],
+      "choices": ["こちらはたなかさんです。", "あのひとはたなかさんです。", "たなかさんですか。"],
       "answer": "こちらはたなかさんです。",
       "items": ["pattern:wa-desu", "pattern:san", "vocab:kochira"]
     },
     {
       "id": "e2",
       "type": "L04",
-      "instruction": "Pilih kalimat yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Kamu mau bilang kamu orang Indonesia."
+        "id": "Kamu pelajar. Seseorang di kafe bertanya:",
+        "jp": "がくせいですか。"
       },
-      "choices": [
-        "わたしはインドネシアじんです。",
-        "たなかさんはにほんじんです。",
-        "わたしもがくせいです。"
-      ],
-      "answer": "わたしはインドネシアじんです。",
-      "items": ["pattern:wa-desu", "pattern:jin", "vocab:watashi", "vocab:indoneshia"]
+      "choices": ["はい、がくせいです。", "いいえ、やまださんです。", "あのひとはたなかさんです。"],
+      "answer": "はい、がくせいです。",
+      "items": ["vocab:hai", "vocab:gakusei"]
     },
     {
       "id": "e3",
@@ -40,7 +33,7 @@
         "id": "Temanmu bertanya. Toiletnya ada jauh di sana:",
         "jp": "トイレはどこですか。"
       },
-      "choices": ["トイレはあそこです。", "しょくどうはここです。", "これはほんです。"],
+      "choices": ["トイレはあそこです。", "かぎはここです。", "これはほんです。"],
       "answer": "トイレはあそこです。",
       "items": ["pattern:koko", "vocab:toire", "vocab:asoko"]
     },
@@ -49,197 +42,211 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Di toko, kamu mau tahu letak toilet."
+        "id": "Pagi hari, kamu bertemu Pak Tanaka di stasiun."
       },
-      "choices": ["すみません、トイレはどこですか。", "トイレはあそこです。", "これをください。"],
-      "answer": "すみません、トイレはどこですか。",
-      "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"]
+      "choices": [
+        "おはようございます、たなかさん。",
+        "こんばんは、キムさん。",
+        "こちらはたなかさんです。"
+      ],
+      "answer": "おはようございます、たなかさん。",
+      "items": ["pattern:san", "vocab:ohayou"]
     },
     {
       "id": "e5",
       "type": "L04",
       "prompt": {
-        "id": "itu"
+        "id": "yang di sana itu (+ benda)"
       },
-      "choices": ["それ", "あれ", "これ"],
-      "answer": "それ",
-      "items": ["vocab:sore"]
+      "choices": ["あの", "この", "その"],
+      "answer": "あの",
+      "items": ["vocab:ano"]
     },
     {
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Mas Kim adalah orang Korea.",
-        "before": "キムさんは",
-        "after": "じんです。"
+        "id": "Ya, punya saya.",
+        "before": "",
+        "after": "、わたしのです。"
       },
-      "choices": ["かんこく", "アメリカ", "インドネシア"],
-      "answer": "かんこく",
-      "items": ["pattern:san", "pattern:wa-desu", "pattern:jin", "vocab:kankoku"]
+      "choices": ["はい", "ありがとうございます", "いらっしゃいませ"],
+      "answer": "はい",
+      "items": ["pattern:no-mono", "vocab:hai", "vocab:watashi"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Apakah orang itu juga orang Indonesia?"
+        "id": "HP ini punya saya."
       },
-      "tokens": ["あのひと", "も", "インドネシア", "じん", "です", "か"],
-      "distractors": ["いらっしゃいませ", "を"],
-      "items": ["pattern:mo", "pattern:desu-ka", "pattern:jin", "vocab:anohito", "vocab:indoneshia"]
+      "tokens": ["この", "ケータイ", "は", "わたし", "の", "です"],
+      "distractors": ["えいご", "じゃないです"],
+      "items": ["pattern:kono", "pattern:no-mono", "vocab:kono", "vocab:keitai", "vocab:watashi"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Apakah Anda adalah guru?"
+        "id": "Bukan, toiletnya di situ."
       },
-      "choices": [
-        "あなたはせんせいですか。",
-        "そのかさはあなたのですか。",
-        "ジョンさんはせんせいですか。"
-      ],
-      "answer": "あなたはせんせいですか。",
-      "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:anata", "vocab:sensei"]
+      "choices": ["いいえ、トイレはそこです。", "トイレはそこです。", "トイレはここです。"],
+      "answer": "いいえ、トイレはそこです。",
+      "items": ["pattern:koko", "vocab:iie", "vocab:toire", "vocab:soko"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "じゃ これをください",
-      "choices": ["じゃ、これをください。", "これをください。", "そのくつをください。"],
-      "answer": "じゃ、これをください。",
-      "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"]
+      "audioText": "わたしはリナじゃないです",
+      "choices": [
+        "わたしはリナじゃないです。",
+        "それはわたしのかぎじゃないです。",
+        "リナさんはわたしのともだちです。"
+      ],
+      "answer": "わたしはリナじゃないです。",
+      "items": ["pattern:ja-arimasen", "vocab:watashi"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "これをください。",
-        "audioText": "これをください"
+        "jp": "はじめまして。よろしくおねがいします。",
+        "audioText": "はじめましてよろしくおねがいします"
       },
-      "tokens": ["Saya", "minta", "ini"],
-      "distractors": ["itu", "buku", "payung"],
-      "items": ["pattern:wo-kudasai", "vocab:kore"]
+      "tokens": ["Salam", "kenal", "Mohon", "bantuannya"],
+      "distractors": ["toko", "sepatu", "payung"],
+      "items": ["vocab:hajimemashite", "vocab:yoroshiku"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "あそこはトイレですか。",
-        "audioText": "あそこはトイレですか"
+        "jp": "あれはなんですか。",
+        "audioText": "あれはなんですか"
       },
-      "choices": ["Apakah di sana toilet?", "Toiletnya di sana.", "Permisi, toiletnya di mana?"],
-      "answer": "Apakah di sana toilet?",
-      "items": ["pattern:koko", "pattern:desu-ka", "vocab:asoko", "vocab:toire"]
+      "choices": ["Yang di sana itu apa?", "Ini apa?", "Toko yang di sana itu toko apa?"],
+      "answer": "Yang di sana itu apa?",
+      "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:nan"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Resepsionisnya di situ."
+        "id": "Ini teman saya, Mas Kim."
       },
-      "tokens": ["うけつけ", "は", "そこ", "です"],
-      "distractors": ["かさ", "も"],
-      "items": ["pattern:koko", "vocab:uketsuke", "vocab:soko"]
+      "tokens": ["こちら", "は", "ともだち", "の", "キム", "さん", "です"],
+      "distractors": ["くるま", "を"],
+      "items": ["pattern:wa-desu", "pattern:no", "pattern:san", "vocab:kochira", "vocab:tomodachi"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Ya, saya pelajar.",
-        "before": "はい、",
+        "id": "Itu adalah payung.",
+        "before": "それは",
         "after": "です。"
       },
-      "choices": ["がくせい", "てんいん", "せんせい"],
-      "answer": "がくせい",
-      "items": ["vocab:hai", "vocab:gakusei"]
+      "choices": ["かさ", "かばん", "ケータイ"],
+      "answer": "かさ",
+      "items": ["pattern:kore", "vocab:sore", "vocab:kasa"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "じしょです",
-      "choices": ["じしょです。", "それはえいごのじしょです。", "これはじしょですか、ほんですか。"],
-      "answer": "じしょです。",
-      "items": ["vocab:jisho"]
+      "audioText": "エレベーターはどこですか",
+      "choices": [
+        "エレベーターはどこですか。",
+        "すみません、トイレはどこですか。",
+        "やまださんはどこですか。"
+      ],
+      "answer": "エレベーターはどこですか。",
+      "items": ["pattern:doko", "vocab:erebeetaa", "vocab:doko"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Tas ini punya Mbak Rina."
+        "id": "Apakah ini air?"
       },
-      "choices": [
-        "このかばんはリナさんのです。",
-        "このかばんはかんこくのかばんです。",
-        "このじしょはキムさんのです。"
-      ],
-      "answer": "このかばんはリナさんのです。",
-      "items": ["pattern:kono", "pattern:san", "pattern:no-mono", "vocab:kono", "vocab:kaban"]
+      "choices": ["これはみずですか。", "それはみずですか、おちゃですか。", "これはかさですか。"],
+      "answer": "これはみずですか。",
+      "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:mizu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "ジョンさんはみどりびょういんのいしゃです。",
-        "audioText": "ジョンさんはみどりびょういんのいしゃです"
+        "jp": "ジョンさんはいしゃです。",
+        "audioText": "ジョンさんはいしゃです"
       },
       "choices": [
-        "Mas John adalah dokter di Rumah Sakit Midori.",
-        "Mas Kim adalah insinyur di Perusahaan Midori.",
-        "Mas John adalah dokter."
+        "Mas John adalah dokter.",
+        "Mas John adalah orang Amerika.",
+        "Bu Yamada di mana?"
       ],
-      "answer": "Mas John adalah dokter di Rumah Sakit Midori.",
-      "items": ["pattern:san", "pattern:wa-desu", "pattern:no", "vocab:byouin", "vocab:isha"]
+      "answer": "Mas John adalah dokter.",
+      "items": ["pattern:san", "pattern:wa-desu", "vocab:isha"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Apakah Mas John adalah guru?",
-        "before": "ジョンさんは",
-        "after": "ですか。"
+        "id": "Ini payung dari toko ini.",
+        "before": "この",
+        "after": "のかさです。"
       },
-      "choices": ["せんせい", "いしゃ", "ぎんこういん"],
-      "answer": "せんせい",
-      "items": ["pattern:san", "pattern:wa-desu", "pattern:desu-ka", "vocab:sensei"],
+      "choices": ["みせ", "かぎ", "トイレ"],
+      "answer": "みせ",
+      "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:mise", "vocab:kasa"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Kantinnya di sini."
+        "id": "Saya Rina."
       },
-      "choices": ["しょくどうはここです。", "ここはしょくどうです。", "しょくどうはあそこです。"],
-      "answer": "しょくどうはここです。",
-      "items": ["pattern:koko", "vocab:shokudou", "vocab:koko"],
+      "choices": [
+        "わたしはリナです。",
+        "わたしのなまえはリナです。",
+        "リナさんはわたしのともだちです。"
+      ],
+      "answer": "わたしはリナです。",
+      "items": ["pattern:wa-desu", "vocab:watashi"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "しょくどうはあそこです。",
-        "audioText": "しょくどうはあそこです"
+        "jp": "いいえ、かさです。",
+        "audioText": "いいえ かさです"
       },
-      "tokens": ["Kantinnya", "di", "sana"],
-      "distractors": ["lift", "apa", "tas"],
-      "items": ["pattern:koko", "vocab:shokudou", "vocab:asoko"],
+      "tokens": ["Bukan", "itu", "payung"],
+      "distractors": ["tas", "ini", "kunci"],
+      "items": ["vocab:iie", "vocab:kasa"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "キムさんはエンジニアです。",
-        "audioText": "キムさんはエンジニアです"
+        "jp": "あのひともインドネシアじんですか。",
+        "audioText": "あのひともインドネシアじんですか"
       },
       "choices": [
-        "Mas Kim adalah insinyur.",
-        "Mas Kim adalah insinyur di Perusahaan Midori.",
-        "Kamus ini punya Mas Kim."
+        "Apakah orang itu juga orang Indonesia?",
+        "Saya juga orang Indonesia.",
+        "Apakah kamu adalah orang Indonesia?"
       ],
-      "answer": "Mas Kim adalah insinyur.",
-      "items": ["pattern:san", "pattern:wa-desu", "vocab:enjinia"],
+      "answer": "Apakah orang itu juga orang Indonesia?",
+      "items": [
+        "pattern:mo",
+        "pattern:desu-ka",
+        "pattern:jin",
+        "vocab:anohito",
+        "vocab:indoneshia"
+      ],
       "bare": true
     }
   ]

@@ -1,4 +1,4 @@
-"""Inti generator konten atum (kurikulum mengikuti urutan pola Minna no Nihongo 1, 16 unit dalam 8 tahap).
+"""Inti generator konten atum (kurikulum Kota 1: 16 unit dalam 8 tahap).
 
 Berkas spesifikasi tiap tahap (mnn1/t1.py sampai t8.py) memakai fungsi di sini lewat `from core import *`.
 Semua teks Indonesia ditulis bersama terjemahan Inggrisnya; build.py menulis kamus content/i18n/en.json.
@@ -271,11 +271,41 @@ def verb(key, dj, dk, group, meaning=None, english=None, emoji=None):
         item['emoji'] = emoji
     _register(id_, item, 'v', english, form='masu')
     VERBS[id_] = forms
+    VERB_GROUP[id_] = group
     m, me = _sense(meaning), _sense(english)
     for form, (fj, fk) in forms.items():
         if form != 'masu':
             add_entry(fj, fk, _FORM_ID[form].format(m=m), _FORM_EN[form].format(m=me), item=id_, pos='v', form=form)
     return id_
+
+
+VERB_GROUP = {}
+_GE = dict(zip('うくぐすつぬぶむる', 'えけげせてねべめれ'))
+_POT = {'pot': ('ます', 'bisa {m}', 'can {m}'), 'potmasen': ('ません', 'tidak bisa {m}', "can't {m}"),
+        'potmashita': ('ました', 'bisa {m} (lampau)', 'could {m}'),
+        'potdict': ('る', 'bisa {m} (bentuk kamus)', 'can {m} (plain)'),
+        'potnai': ('ない', 'tidak bisa {m} (bentuk biasa)', "can't {m} (plain)")}
+
+
+def potential(vid):
+    """Bentuk potensial kata kerja (読めます, 食べられます, 来られます). Dipanggil hanya untuk kata kerja yang dipakai
+    dalam bentuk ini, supaya pemotongan kalimat di unit lain tidak berubah."""
+    dj, dk = VERBS[vid]['dict']
+    group = VERB_GROUP[vid]
+    if group == 'suru':
+        pj, pk = dj[:-2] + 'でき', dk[:-2] + 'でき'
+    elif group == 'kuru':
+        pj, pk = (dj[:-2] + '来られ', dk[:-2] + 'こられ') if dj.endswith('来る') else (dj[:-2] + 'こられ', dk[:-2] + 'こられ')
+    elif group == 'ru':
+        pj, pk = dj[:-1] + 'られ', dk[:-1] + 'られ'
+    else:
+        pj, pk = dj[:-1] + _GE[dk[-1]], dk[:-1] + _GE[dk[-1]]
+    m, me = _sense(ITEMS[vid]['meaning']), _sense(EN[ITEMS[vid]['meaning']])
+    for form, (suffix, mi, mie) in _POT.items():
+        fj, fk = pj + suffix, pk + suffix
+        VERBS[vid][form] = (fj, fk)
+        add_entry(fj, fk, mi.format(m=m), mie.format(m=me), item=vid, pos='v', form=form)
+    return vid
 
 
 ADJ = {}
@@ -305,6 +335,8 @@ def adj_na(key, jp, kana=None, meaning=None, english=None, emoji=None):
 
 def kanji(char, meaning=None, english=None, on=None, kun=None):
     """Kanji dipelajari di tab Huruf. Dicatat per unit tempat kanji itu pertama kali dipakai."""
+    if f'kanji:{char}' in ITEMS:
+        return
     old = OLD_ITEMS.get(f'kanji:{char}', {})
     meaning = meaning or old.get('meaning')
     english = english or EN.get(meaning) or OLD_EN.get(meaning)
@@ -312,8 +344,11 @@ def kanji(char, meaning=None, english=None, on=None, kun=None):
         raise SystemExit(f'kanji {char} butuh arti dan terjemahan')
     on = on if on is not None else old.get('on', '')
     kun = kun if kun is not None else old.get('kun', '')
-    example = next((ITEMS[w] for w in UNIT_WORDS.get(CUR['unit'], []) if char in ITEMS[w]['jp']), None) \
-        or next((i for i in ITEMS.values() if i['type'] == 'vocab' and char in i['jp']), None)
+    shown = lambda i: i.get('kanji') or i['jp']  # noqa: E731
+    example = next((ITEMS[w] for w in UNIT_WORDS.get(CUR['unit'], []) if char in shown(ITEMS[w])), None) \
+        or next((i for i in ITEMS.values() if i['type'] == 'vocab' and char in shown(i)), None)
+    if example is not None and example.get('kanji'):
+        example = {'jp': example['kanji'], 'kana': example['kana']}
     if example is None:
         surface = next((t for t in USED_TOKENS if char in t), None)
         if surface is None:
@@ -327,6 +362,91 @@ def kanji(char, meaning=None, english=None, on=None, kun=None):
     UNIT_OF[id_] = CUR['unit']
     UNIT_KANJI.setdefault(CUR['unit'], []).append(id_)
     en(meaning, english)
+
+
+# Bentuk kanji untuk kata yang dikenalkan dalam kana (tugas 19, Kanji di Jalan): mulai unit `kanji_form`
+# dipanggil, kata itu ditulis dengan kanji di semua soal unit itu dan sesudahnya. Unit sebelumnya tetap kana,
+# jadi Tahap 1 tetap tanpa kanji. Kuncinya tulisan kana (termasuk bentuk ubahannya), isinya (kanji, unit).
+KANJI_FORMS = {}
+JP_RE = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+
+
+def kanji_form(key, surface):
+    """Mulai unit ini, `vocab:key` ditulis `surface`. Okurigana yang sama di ujung ikut ke bentuk ubahannya."""
+    id_ = f'vocab:{key}'
+    kana = ITEMS[id_]['jp']
+    n = 0
+    while n < min(len(kana), len(surface)) - 1 and kana[-1 - n] == surface[-1 - n]:
+        n += 1
+    k_stem, s_stem = kana[:len(kana) - n], surface[:len(surface) - n]
+    if not KANJI_RE.search(s_stem):
+        raise SystemExit(f'bentuk kanji {surface} untuk {kana} tidak berkanji')
+    for jp, entry in list(DICT.items()):
+        if entry.get('item') == id_ and jp.startswith(k_stem):
+            form = s_stem + jp[len(k_stem):]
+            KANJI_FORMS[jp] = (form, CUR['unit'])
+            add_entry(form, entry['kana'], entry['meaning'], entry['en'], item=id_, pos=entry['pos'],
+                      form=entry['form'], romaji=entry['romaji'], gloss=entry['gloss'])
+            DICT[form]['kanji_form'] = True
+    if UNIT_OF.get(id_) == CUR['unit']:
+        ITEMS[id_]['jp'] = surface  # langsung dikenalkan dengan kanji
+    else:
+        ITEMS[id_]['kanji'] = surface
+    ITEMS[id_]['kanjiFrom'] = CUR['unit']
+
+
+def render_text(text, uid):
+    if not KANJI_FORMS or not JP_RE.search(text) or re.search(r'[A-Za-z]', text):
+        return text
+    at = unit_index(uid)
+    out = ''
+    for tok, kind in segment(text):
+        form = KANJI_FORMS.get(tok) if kind == 'w' else None
+        if form and unit_index(form[1]) <= at:
+            tok = form[0]
+            USED_TOKENS.add(tok)
+        out += tok
+    return out
+
+
+_KEEP = {'audioText', 'romaji', 'id', 'meaning', 'items', 'itemId'}
+
+
+def render(obj, uid, key=None):
+    """Tulis ulang teks Jepang di soal sesuai bentuk kanji yang sudah berlaku di unit `uid`."""
+    if isinstance(obj, str):
+        return obj if key in _KEEP else render_text(obj, uid)
+    if isinstance(obj, list):
+        return [render(x, uid, key) for x in obj]
+    if isinstance(obj, dict):
+        if obj.get('reading'):
+            return obj  # soal cara baca: pilihannya bacaan kana
+        return {k: render(v, uid, k) for k, v in obj.items()}
+    return obj
+
+
+SIGNS = []
+SIGN_PLACES = {
+    'stasiun': ('Papan di stasiun', 'Sign at the station'),
+    'toko': ('Papan di toko', 'Sign at a shop'),
+    'toilet': ('Papan di toilet', 'Restroom sign'),
+    'lift': ('Tombol lift', 'Elevator button'),
+    'tiket': ('Mesin tiket', 'Ticket machine'),
+    'jalan': ('Papan di jalan', 'Street sign'),
+    'restoran': ('Menu restoran', 'Restaurant menu'),
+    'cuaca': ('Papan cuaca', 'Weather board'),
+}
+for _p, (_i, _e) in SIGN_PLACES.items():
+    en(_i, _e)
+
+
+def sign(jp, kana, meaning, english, place):
+    """Tulisan di kota untuk soal baca papan. Semua kanjinya harus butir kanji."""
+    if place not in SIGN_PLACES:
+        raise SystemExit(f'tempat papan tidak dikenal: {place}')
+    en(meaning, english)
+    SIGNS.append({'jp': jp, 'kana': kana, 'romaji': romaji_of(kana), 'meaning': meaning,
+                  'place': SIGN_PLACES[place][0]})
 
 
 def pattern(key, jp, meaning, english, audio):
@@ -538,6 +658,34 @@ def intro(s, w):
     (pic if ITEMS[w].get('emoji') else w_l03)(s, w)
 
 
+SMALL_KANA = 'ゃゅょぁぃぅぇぉャュョァィゥェォ'
+
+
+def w_l02(s, w, n=2):
+    """Dengar satu kata lalu pilih tulisannya. Kata satu suku kata tidak pernah diberi suara."""
+    if len([c for c in ITEMS[w]['audioText'] if c not in SMALL_KANA]) <= 1:
+        return False
+    ds = other_words(w, n, 'jp')
+    s.add({'type': 'L02', 'audioText': ITEMS[w]['audioText'],
+           'choices': [ITEMS[w]['jp']] + [ITEMS[d]['jp'] for d in ds], 'answer': ITEMS[w]['jp'], 'items': [w]})
+    return True
+
+
+def w_pairs(s, words):
+    s.add({'type': 'L05', 'pairs': [[ITEMS[w]['jp'], ITEMS[w]['meaning']] for w in words], 'items': list(words)})
+
+
+def warmup(s, new):
+    """Latihan kata sebelum kalimat untuk pemula: kata baru diulang lewat dengar dan pasangkan bersama kata
+    lama, supaya pengguna yang belum tahu bahasa Jepang punya kata dulu sebelum menyusun kalimat."""
+    for w in new:
+        w_l02(s, w)
+    olds = [w for w in other_words(new[0], 4, 'meaning', same_pos=False) if w in TAUGHT and w not in new]
+    pairs = list(new) + olds[: max(0, 4 - len(new))]
+    if len(pairs) >= 3:
+        w_pairs(s, pairs)
+
+
 def pool_sents(sent, same_unit_first=True):
     """Kalimat lain yang semua butirnya sudah dikenal, untuk pengecoh."""
     allowed = TAUGHT | set(sent.items)
@@ -740,6 +888,33 @@ def s_fill(s, sent, blank=None, wrong=None, prefer=()):
     return True
 
 
+PARTICLE_INSTR = 'Pilih partikel yang pas'
+en(PARTICLE_INSTR, 'Pick the right particle')
+
+
+def particle(sent, part, wrong, why, english_why):
+    """Soal pilih partikel untuk `extra`: satu partikel di kalimat dikosongkan, pengecohnya partikel yang sering
+    tertukar oleh penutur bahasa Indonesia (landasan kurikulum bagian 4). `why` tampil di lembar salah."""
+    en(why, english_why)
+
+    def make(s):
+        if sent.tokens.count(part) != 1:
+            raise SystemExit(f'partikel "{part}" harus muncul tepat sekali di {sent.jp}')
+        for w in wrong:
+            if w == part or not _usable_token(w):
+                raise SystemExit(f'pengecoh partikel "{w}" belum diajarkan ({sent.jp})')
+        pos, start = 0, None
+        for tok in sent.tokens:
+            i = sent.jp.index(tok, pos)
+            if tok == part:
+                start = i
+            pos = i + len(tok)
+        s.add({'type': 'L09', 'instruction': PARTICLE_INSTR, 'explanation': why,
+               'prompt': {'id': sent.id, 'before': sent.jp[:start], 'after': sent.jp[start + 1:]},
+               'choices': [part] + list(wrong), 'answer': part, 'items': sent.items})
+    return make
+
+
 FORM_INSTR = {
     'neg': ('Ubah jadi bentuk negatif', 'Make it negative'),
     'past': ('Ubah jadi bentuk lampau', 'Make it past tense'),
@@ -846,6 +1021,73 @@ def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
     CHATS.append({'unit': uid, 'scene': scene, 'intro': intro, **({'outfits': outfits} if outfits else {}),
                   'turns': out})
 
+# ---------- cerita bergambar (tugas 22) ----------
+STORIES = []
+STORY_CATS = {'me', 'atum', 'miko', 'ace', 'mochi'}
+STORY_MOODS = {'idle', 'happy', 'sad', 'sleep', 'cheer'}
+
+
+def line(who, jp, meaning=None, english=None):
+    """Satu gelembung cerita. Kalimatnya diambil dari pelajaran (`said`) supaya ada rekamannya; kalimat baru boleh
+    ditulis dengan arti, tapi tetap hanya memakai butir yang sudah diajarkan."""
+    if who not in STORY_CATS:
+        raise SystemExit(f'pembicara cerita tidak dikenal: {who}')
+    sent = jp if isinstance(jp, S) else next((x for x in ALL_SENTS if x.jp == jp), None)
+    if sent is None:
+        if not meaning:
+            raise SystemExit(f'kalimat cerita baru butuh arti: {jp}')
+        sent = S(jp, meaning, english)
+    return {'who': who, 'sent': sent}
+
+
+def panel(scene, caption, english_caption, cats, lines, outfits=None):
+    """Satu panel: latar, narasi singkat, kucing yang tampil {nama: suasana hati}, dan gelembungnya."""
+    if scene not in SCENES:
+        raise SystemExit(f'latar cerita tidak dikenal: {scene}')
+    for who, mood in cats.items():
+        if who not in STORY_CATS or mood not in STORY_MOODS:
+            raise SystemExit(f'kucing atau suasana hati cerita tidak dikenal: {who} {mood}')
+    for outfit in (outfits or {}).values():
+        if outfit not in OUTFITS:
+            raise SystemExit(f'pakaian cerita tidak dikenal: {outfit}')
+    en(caption, english_caption)
+    return {'scene': scene, 'caption': caption, 'cats': cats, 'lines': lines, 'outfits': outfits or {}}
+
+
+def ask(prompt, english, answer, english_answer, wrong):
+    """Pertanyaan pemahaman dalam bahasa Indonesia; `wrong` berisi (teks, terjemahan)."""
+    en(prompt, english)
+    en(answer, english_answer)
+    for text, eng in wrong:
+        en(text, eng)
+    choices = [answer] + [text for text, _ in wrong]
+    if len(set(choices)) != len(choices):
+        raise SystemExit(f'pilihan pertanyaan cerita kembar: {choices}')
+    return {'prompt': prompt, 'choices': choices, 'answer': answer}
+
+
+def story(uid, title, english_title, panels, questions):
+    """Cerita unit `uid`: 4 sampai 6 panel dan 2 sampai 3 pertanyaan. Hanya memakai butir unit ini dan
+    sebelumnya, karena cerita terbuka setelah ulangan unitnya lulus."""
+    if not 4 <= len(panels) <= 6 or not 2 <= len(questions) <= 3:
+        raise SystemExit(f'{uid}: cerita harus 4-6 panel dan 2-3 pertanyaan')
+    known = {i for u in UNITS[:UNITS.index(uid) + 1] for i in UNIT_ITEMS.get(u, [])}
+    en(title, english_title)
+    out = []
+    for p in panels:
+        lines_out = []
+        for ln in p['lines']:
+            bad = [i for i in ln['sent'].items if i not in known]
+            if bad:
+                raise SystemExit(f'{uid}: cerita memakai butir yang belum diajarkan {bad}: {ln["sent"].jp}')
+            lines_out.append({'who': ln['who'], 'jp': ln['sent'].jp, 'audioText': ln['sent'].audio,
+                              'meaning': ln['sent'].id, 'items': ln['sent'].items})
+        cats = [{'who': who, 'mood': mood, **({'outfit': p['outfits'][who]} if who in p['outfits'] else {})}
+                for who, mood in p['cats'].items()]
+        out.append({'scene': p['scene'], 'caption': p['caption'], 'cats': cats, 'lines': lines_out})
+    STORIES.append({'unit': uid, 'title': title, 'panels': out, 'questions': questions})
+
+
 def reply(s, who, english, line, answer, wrong):
     """Soal balasan: seseorang mengucapkan `line`, pengguna memilih balasan kalimat utuh."""
     en(who, english)
@@ -891,17 +1133,66 @@ def _ask(s, kind, sent, prefer):
     return True
 
 
-def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGET):
+# Pertemuan kata (landasan kurikulum bagian 7): tiap kata baru dipakai di minimal 3 sesi dalam 12 sesi
+# sejak dikenalkan. SEEN mencatat nomor sesi tempat kata muncul; sesi berikutnya memakai lagi kata yang
+# masih jarang lewat kalimat yang semua butirnya sudah dikenal.
+SEEN = {}
+CLOCK = [0]
+RECYCLE_MAX = 3
+RECYCLE_WINDOW = 12
+RECYCLE_KINDS = ['pick', 'fill', 'meaning']
+
+
+def _record(qs):
+    for q in qs:
+        for i in q['items']:
+            if i.startswith('vocab:'):
+                seen = SEEN.setdefault(i, [])
+                if not seen or seen[-1] != CLOCK[0]:
+                    seen.append(CLOCK[0])
+    CLOCK[0] += 1
+
+
+def _recycle(s, new, sents, used, asked):
+    now = CLOCK[0]
+    mine = {i for x in sents for i in x.items}
+    thin = [w for w, seen in SEEN.items()
+            if len(seen) < 3 and now - seen[0] <= RECYCLE_WINDOW and w not in new and w not in mine]
+    thin.sort(key=lambda w: (len(SEEN[w]), SEEN[w][0]))
+    added = 0
+    for w in thin:
+        if added >= RECYCLE_MAX:
+            break
+        if any(w in q['items'] for q in s.qs):
+            continue
+        pool = [x for x in ALL_SENTS if w in x.items and known(x.items) and 0 <= unit_index(x.unit) <= cur()]
+        random.shuffle(pool)
+        pool.sort(key=lambda x: (used[x.jp], len(x.tokens)))
+        kind = RECYCLE_KINDS[added % len(RECYCLE_KINDS)]
+        for sent in pool:
+            k = next((k for k in [kind] + RECYCLE_KINDS if _can(k, sent) and (k, sent.jp) not in asked), None)
+            if k and _ask(s, k, sent, [w]):
+                used[sent.jp] += 1
+                asked.add((k, sent.jp))
+                added += 1
+                break
+
+
+def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGET, gentle=False):
     """Satu sesi: kenalkan kata baru (maksimal 3), kenalkan pola lewat arti kalimat, lalu latihan kalimat.
 
     `fills`: (kalimat, kata kosong, [pengecoh]) yang ditentukan sendiri. `forms`: (asal, hasil, [pengecoh], jenis).
     `extra`: fungsi soal situasi atau balasan, misalnya lambda s: reply(s, ...).
+    Di Tahap 1, kata baru diulang dulu (`warmup`) sebelum kalimat. `gentle`: tanpa susun kalimat dan terjemahan,
+    untuk sesi paling awal.
     """
     if len(new) > INTRO_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {INTRO_MAX} kata baru per sesi: {new}')
     s = Sess(card)
     for w in new:
         intro(s, w)
+    if new and CUR['stage'] == 1:
+        warmup(s, list(new))
     sents = list(sents)
     for sent in sents:
         if any(i not in TAUGHT for i in sent.items):
@@ -917,12 +1208,15 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
         e(s)
     used = Counter(q['prompt']['jp'] for q in s.qs if q['type'] == 'L03')
     asked = {('meaning', q['prompt']['jp']) for q in s.qs if q['type'] == 'L03'}
+    _recycle(s, new, sents, used, asked)
     i = 0
     guard = 0
     while len(s.qs) < target and guard < 200:
         guard += 1
         kind = KINDS[i % len(KINDS)]
         i += 1
+        if gentle and kind in ('build', 'trans'):
+            kind = 'pick' if i % 2 else 'meaning'
         ready = [x for x in sents if known(x.items) and _can(kind, x) and (kind, x.jp) not in asked]
         ready.sort(key=lambda x: (used[x.jp], random.random()))
         for sent in ready:
@@ -932,6 +1226,7 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
                 break
     if len(s.qs) < target:
         raise SystemExit(f'{CUR["unit"]}: sesi kurang soal ({len(s.qs)})')
+    _record(s.qs)
     return s.out()
 
 
@@ -943,6 +1238,7 @@ def unit(uid, stage, title, english_title, goal, english_goal, lessons):
     CUR['lesson'] = 0
     UNITS.append(uid)
     STAGES.setdefault(stage, []).append(uid)
+    UNIT_CITY[uid] = STAGE_CITY[stage]
     en(title, english_title)
     en(goal, english_goal)
     for lt, le, _ in lessons:
@@ -992,6 +1288,10 @@ def _mixed(s, sents, plan, prefer=()):
                 break
 
 
+KANJI_PER_UNIT = 8
+KANJI_CARRY = []
+
+
 def end_unit():
     """Tutup unit: semua kata unit harus sudah diajarkan, lalu buat ulangan unit (16 soal)."""
     uid = CUR['unit']
@@ -1002,10 +1302,22 @@ def end_unit():
         raise SystemExit(f'{uid}: harus 4 pelajaran')
     # Kanji daftar N5 (butir kanji lama) yang muncul di kalimat unit ini masuk papan kanji unit ini.
     # Kanji lain tetap tampil dengan furigana tapi tidak dipelajari di tab Huruf.
-    for sent in UNIT_SENTS.get(uid, []):
-        for ch in KANJI_RE.findall(sent.jp):
+    forms = [f for f, u in KANJI_FORMS.values() if u == uid]
+    texts = [render_text(x.jp, uid) for x in UNIT_SENTS.get(uid, [])] + forms
+    for text in texts:
+        for ch in KANJI_RE.findall(text):
             if f'kanji:{ch}' in OLD_ITEMS or f'kanji:{ch}' in ITEMS:
                 kanji(ch)
+    # Urutan belajar di tab Huruf mengikuti kemunculan pertama di kalimat unit (一 dulu, baru 本).
+    seen = ''.join(texts)
+    fresh = sorted(UNIT_KANJI.get(uid, []), key=lambda k: (seen.find(k[6:]) % (len(seen) + 1)))
+    # Paling banyak KANJI_PER_UNIT kanji baru per unit di tab Huruf (landasan dan tugas 19). Kelebihannya, misalnya
+    # angka dan nama hari yang muncul bersamaan di Unit 3, dipelajari di unit berikutnya; kalimatnya tetap
+    # memakai kanji itu dengan furigana.
+    queue = KANJI_CARRY + fresh
+    UNIT_KANJI[uid], KANJI_CARRY[:] = queue[:KANJI_PER_UNIT], queue[KANJI_PER_UNIT:]
+    for k in UNIT_KANJI[uid]:
+        UNIT_OF[k] = uid
     UNIT_ITEMS[uid] = list(dict.fromkeys(UNIT_ITEMS[uid] + UNIT_KANJI.get(uid, [])))
     random.seed(f'atum-{uid}-ulangan')
     s = Sess()
@@ -1023,18 +1335,64 @@ def end_unit():
     _mixed(s, sents, ['fill', 'pick', 'trans'])
     for q in s.qs[bare_from:]:
         q['bare'] = True
+    _record(s.qs)
     OUT['units'][uid]['test'] = {'id': f'{uid}-test', 'passScore': 0.8,
                                  'questions': [strip(q, 't', n) for n, q in enumerate(s.qs)]}
 
 
 STAGE_META = {}
+# Kota: tiap tahap milik satu kota. Nomor tahap dan unit yang tampil dihitung per kota, id tahapnya tetap global.
+CITIES = {}
+CITY_STAGES = {}
+STAGE_CITY = {}
+UNIT_CITY = {}
+PLANNED = {}
+
+
+def city(cid, name, kanji, kana, summary, english_summary):
+    """Mulai kota baru. Tahap yang ditulis sesudahnya masuk kota ini."""
+    CUR['city'] = cid
+    CITIES[cid] = {'id': cid, 'name': name, 'kanji': kanji, 'kana': kana, 'summary': summary}
+    CITY_STAGES.setdefault(cid, [])
+    en(summary, english_summary)
+
+
+def stage_number(sid):
+    """Nomor tahap di dalam kotanya (tahap pertama Hiroshima adalah Tahap 1)."""
+    return CITY_STAGES[STAGE_CITY[sid]].index(sid) + 1
+
+
+def unit_number(uid):
+    cid = UNIT_CITY[uid]
+    return [u for u in UNITS if UNIT_CITY[u] == cid].index(uid) + 1
+
+
+def _stage_city(sid):
+    cid = CUR.get('city') or 'fukuoka'
+    if cid not in CITIES:
+        raise SystemExit(f'tahap {sid}: kota belum ditulis lewat city()')
+    STAGE_CITY[sid] = cid
+    if sid not in CITY_STAGES[cid]:
+        CITY_STAGES[cid].append(sid)
+
+
+def planned_stage(sid, title, english_title, summary, english_summary, units):
+    """Tahap yang sudah dirancang tapi isinya belum ditulis: tampil terkunci dengan daftar unitnya."""
+    _stage_city(sid)
+    PLANNED[sid] = (title, summary, [t for t, _ in units])
+    en(title, english_title)
+    en(summary, english_summary)
+    for t, e in units:
+        en(t, e)
 
 
 def stage(sid, title, english_title, summary, english_summary, badge):
+    _stage_city(sid)
     STAGE_META[sid] = (title, summary, badge)
     en(title, english_title)
     en(summary, english_summary)
-    en(f'Ujian Tahap {sid}', f'Stage {sid} exam')
+    n = stage_number(sid)
+    en(f'Ujian Tahap {n}', f'Stage {n} exam')
 
 
 def stage_exam(sid):
@@ -1167,7 +1525,7 @@ en('Fokus', 'Focus')
 
 
 # ---------- ubah bentuk otomatis ----------
-COPULA = {'pos': 'です', 'neg': 'じゃありません', 'past': 'でした', 'pastneg': 'じゃありませんでした'}
+COPULA = {'pos': 'です', 'neg': 'じゃないです', 'past': 'でした', 'pastneg': 'じゃなかったです'}
 VERB_FORM = {'pos': 'masu', 'neg': 'masen', 'past': 'mashita', 'pastneg': 'masendeshita'}
 ADJ_FORM = {'pos': 'base', 'neg': 'kunai', 'past': 'katta', 'pastneg': 'kunakatta'}
 FORM_PAT = {}

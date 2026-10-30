@@ -1,17 +1,17 @@
-# Pemetaan Minna no Nihongo 1 ke atum
+# Pemetaan kurikulum Kota 1 atum
 
-Acuan kerja untuk menyusun ulang kurikulum atum mengikuti urutan Minna no Nihongo (MNN) 1, bab 1 sampai 25. MNN 2 dikerjakan belakangan sebagai dunia terpisah.
+Acuan kerja kurikulum Kota 1 atum (16 unit, 8 tahap). Isinya akan ditulis ulang di `docs/Kurikulum_Kota1_atum.md` (tugas 09). Kota 2 dikerjakan belakangan sebagai dunia terpisah.
 
 Yang diambil dari buku hanya **urutan pola kalimat dan jenis tema kosakata** (dari daftar isi). Kalimat contoh, dialog, dan daftar kata ditulis sendiri; jangan disalin dari buku. Judul unit di aplikasi memakai nama sendiri, bukan judul bab buku.
 
 ## Keputusan yang sudah diambil
 
-1. **Ikut urutan MNN.** Tiap bab berpusat pada pola kalimat; kotoba hanya pengisi slot pola dengan konteks yang bervariasi sesuai bab.
+1. **Tangga pola yang rapi.** Tiap bab berpusat pada pola kalimat; kotoba hanya pengisi slot pola dengan konteks yang bervariasi sesuai bab.
 2. **Porsi soal:** 75% pola kalimat, 25% pengenalan kotoba. Kotoba dikenalkan di awal pelajaran, sesudahnya dipakai dalam kalimat, bukan kartu arti yang berulang.
 3. **Bentuk soal:** susun kalimat dua arah (ubin kata) untuk melatih kotoba dalam kalimat; porsi pola kalimat lewat isi bagian kosong dengan **satu kata utuh** (bukan satu huruf), pilih kalimat yang tepat, dan ubah bentuk. Soal isi bagian kosong diberi terjemahan di atas kalimat supaya jawabannya tidak ambigu. 
 4. **Furigana selalu tampil**, termasuk di bagian "Tanpa bantuan" dan untuk kanji tunggal. Pengecualian: soal yang menguji cara baca kanji. (Sudah dikerjakan.)
-5. **MNN 1 dan MNN 2 dunia terpisah.** Data dan rute disusun supaya dunia kedua bisa ditambah tanpa mengubah dunia pertama.
-6. **Batas kotoba per unit** mengikuti kepadatan bab MNN, bukan angka atum lama (15 sampai 26 butir).
+5. **Kota 1 dan Kota 2 terpisah.** Data dan rute disusun supaya dunia kedua bisa ditambah tanpa mengubah dunia pertama.
+6. **Batas kotoba per unit** mengikuti kepadatan bab, bukan angka atum lama (15 sampai 26 butir).
 7. **Progres pengguna lama di-reset** (tidak ada migrasi). Id butir SRS dipertahankan bila katanya sama, tapi penyelesaian unit dimulai dari awal.
 8. **Bentuk soal porsi pola** (isi bagian kosong satu kata utuh, pilih kalimat yang tepat, ubah bentuk) disetujui.
 
@@ -21,7 +21,7 @@ Yang diambil dari buku hanya **urutan pola kalimat dan jenis tema kosakata** (da
 - **Kotoba:** tiap bab tetap membawa kotoba baru bertema sesuai kebutuhan bab, dikenalkan di awal pelajaran bab itu.
 - **8 tahap tetap** (kostum, lencana, dan ujian tahap tidak berubah):
 
-| Tahap | Unit | Bab MNN | Gambaran isi |
+| Tahap | Unit | Bab acuan | Gambaran isi |
 |---|---|---|---|
 | 1 | 1 | 1 | Perkenalan |
 | 1 | 2 | 2, 3 | Benda dan tempat |
@@ -96,4 +96,4 @@ Ringkasnya: bab 1 sampai 15 sebagian besar susun ulang dari konten yang ada; bab
 
 ## Pertanyaan terbuka
 
-- Cara pindah dunia (MNN 1 ke MNN 2) di peta, dan apakah dunia 2 terkunci sampai dunia 1 selesai.
+- Cara pindah dunia (Kota 1 ke Kota 2) di peta, dan apakah dunia 2 terkunci sampai dunia 1 selesai.

@@ -16,7 +16,8 @@ export function skippedStages(view: CourseView, target: number): StageView[] {
   const index = view.stages.findIndex((stage) => stage.meta.id === target)
   const stage = view.stages[index]
   if (!stage || index <= 0 || !canSkipTo(stage)) return []
-  const before = view.stages.slice(0, index)
+  // Lompat tahap hanya di dalam satu kota; kota berikutnya dibuka lewat tes tiket.
+  const before = view.stages.slice(0, index).filter((entry) => entry.city === stage.city)
   const first = before.findIndex((entry) => entry.units.some((unit) => unit.status !== 'completed'))
   return first < 0 ? [] : before.slice(first)
 }

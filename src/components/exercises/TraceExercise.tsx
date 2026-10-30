@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
+import { matchesSamples, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
@@ -8,62 +9,21 @@ import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
-interface Point {
-  x: number
-  y: number
-}
-
 const SAMPLES = 24
-const START_TOLERANCE = 18
-const END_TOLERANCE = 22
-const COVER_TOLERANCE = 11
-const MIN_LENGTH_RATIO = 0.5
 const HINT_AFTER_MISSES = 2
 const MISTAKE_LIMIT = 2
 
-const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
-
-function distanceToSegment(p: Point, a: Point, b: Point) {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  const length = dx * dx + dy * dy
-  const ratio =
-    length === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / length))
-  return distance(p, { x: a.x + ratio * dx, y: a.y + ratio * dy })
-}
-
-function distanceToLine(p: Point, line: Point[]) {
-  if (line.length === 1 && line[0]) return distance(p, line[0])
-  let best = Infinity
-  for (let i = 1; i < line.length; i += 1) {
-    const a = line[i - 1]
-    const b = line[i]
-    if (a && b) best = Math.min(best, distanceToSegment(p, a, b))
-  }
-  return best
-}
-
-const lineLength = (line: Point[]) =>
-  line.reduce((sum, point, i) => (i === 0 ? 0 : sum + distance(line[i - 1] ?? point, point)), 0)
-
-/** Goresan diterima kalau mulai dan berakhir di tempat yang benar, dan mengikuti jalurnya. */
-function matchesStroke(path: SVGPathElement, drawn: Point[]) {
+/** Titik-titik di sepanjang jalur contoh, dari awal ke akhir. */
+function sampleOf(path: SVGPathElement) {
   const total = path.getTotalLength()
   const samples = Array.from({ length: SAMPLES + 1 }, (_, i) => {
     const point = path.getPointAtLength((total * i) / SAMPLES)
     return { x: point.x, y: point.y }
   })
-  const first = drawn[0]
-  const last = drawn.at(-1)
-  const start = samples[0]
-  const end = samples.at(-1)
-  if (!first || !last || !start || !end) return false
-  if (distance(first, start) > START_TOLERANCE || distance(last, end) > END_TOLERANCE) return false
-  if (lineLength(drawn) < total * MIN_LENGTH_RATIO) return false
-  const cover =
-    samples.reduce((sum, point) => sum + distanceToLine(point, drawn), 0) / samples.length
-  return cover <= COVER_TOLERANCE
+  return { samples, total }
 }
+
+const KANJI = /[一-鿿]/
 
 interface TracerProps {
   kana: string
@@ -115,7 +75,8 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
     const path = refs.current[done]
     if (!drawn || !path) return
     setDrawn(null)
-    if (matchesStroke(path, drawn)) {
+    const { samples, total } = sampleOf(path)
+    if (matchesSamples(samples, total, drawn, paths.length)) {
       const next = done + 1
       setDone(next)
       setMisses(0)
@@ -182,7 +143,8 @@ interface TraceExerciseProps {
 }
 
 export function TraceExercise({ question, onDone }: TraceExerciseProps) {
-  const data = useAsync(() => contentService.getStrokes(), [])
+  const kanji = KANJI.test(question.kana)
+  const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
   const paths = data.data?.strokes[question.kana]
 
   return (
@@ -190,7 +152,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
       <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
       <div className={styles.traceHead}>
         <Jp className={styles.traceKana}>{question.kana}</Jp>
-        <span className={styles.traceRomaji}>{romajiOf(question.kana)}</span>
+        <span className={styles.traceRomaji}>{question.label ?? romajiOf(question.kana)}</span>
       </div>
       <p className={styles.traceHelp}>
         {question.guided ? t.questions.traceGuided : t.questions.traceFree}

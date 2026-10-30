@@ -498,3 +498,33 @@
   background: var(--color-done-soft);
   color: var(--color-done-text);
 }
+
+/* Buku cap stasiun: satu lingkaran per stasiun di jalur Shinkansen, tercap merah setelah dikunjungi. */
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-family: var(--font-jp);
+  font-size: var(--text-micro);
+  text-align: center;
+}
+
+.stampDone {
+  border: 3px double var(--color-streak-text);
+  color: var(--color-streak-text);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-heavy);
+  transform: rotate(-8deg);
+}

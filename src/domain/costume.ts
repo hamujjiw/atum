@@ -28,6 +28,9 @@ export const COSTUMES = [
   'penyihir',
   'raja',
   'samurai',
+  'okonomiyaki',
+  'rusa',
+  'momiji',
 ] as const
 export type CostumeId = (typeof COSTUMES)[number]
 
@@ -44,6 +47,7 @@ export const STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, Cost
   6: ['dokter', 'koki', 'naga'],
   7: ['kado', 'unicorn', 'kitsune'],
   8: ['wisuda', 'penyihir', 'raja'],
+  9: ['okonomiyaki', 'rusa', 'momiji'],
 }
 
 /** Kostum khusus untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */

@@ -1,7 +1,7 @@
 import { authService as deviceAuth } from '../local/authService'
 import { initialState, store } from '../local/store'
 import type { Session } from '@supabase/supabase-js'
-import type { AuthError, AuthResult, AuthService } from '../types'
+import type { AuthError, AuthResult, AuthService, RetentionReport } from '../types'
 import type { SupabaseClient } from './client'
 import { googleClientId, redirectToGoogle, takeGoogleReturn, type GoogleReturn } from './google'
 import { createSync } from './sync'
@@ -147,6 +147,12 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       await supabase.auth.signOut({ scope: 'local' })
       store.replace(initialState())
       return OK
+    },
+
+    async adminReport() {
+      const { data, error } = await supabase.rpc('admin_retention')
+      if (error || !data) return null
+      return data as unknown as RetentionReport
     },
   }
 }

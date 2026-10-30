@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "sekolah"
               },
-              "choices": ["学校", "だいがく", "てんいん", "にほん"],
+              "choices": ["学校", "ケータイ", "アメリカ", "日本"],
               "answer": "学校",
               "items": ["vocab:gakkou"]
             },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "stasiun"
               },
-              "choices": ["駅", "学校", "ともだち", "十"],
+              "choices": ["駅", "学校", "車", "私"],
               "answer": "駅",
               "items": ["vocab:eki"]
             },
@@ -68,37 +68,76 @@
               "choices": [
                 "Saya pergi ke sekolah.",
                 "Apakah besok Anda pergi ke sekolah?",
-                "Saya pergi ke stasiun."
+                "Anda pergi ke mana?"
               ],
               "answer": "Saya pergi ke sekolah.",
               "items": ["pattern:e-ikimasu", "vocab:gakkou", "vocab:ikimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apakah besok Anda pergi ke sekolah?"
+                "id": "Berat, ya."
               },
-              "tokens": ["あした", "学校", "へ", "行きます", "か"],
-              "distractors": ["駅", "じゃありません"],
-              "items": [
-                "pattern:e-ikimasu",
-                "pattern:desu-ka",
-                "vocab:ashita",
-                "vocab:gakkou",
-                "vocab:ikimasu"
-              ]
+              "choices": ["たいへんですね。", "しごとはたいへんですね。", "水曜日は休みです。"],
+              "answer": "たいへんですね。",
+              "items": ["pattern:ne", "vocab:taihen"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya pergi ke stasiun.",
-                "before": "きのう",
-                "after": "へ行きました。"
+                "id": "Sembilan dan sepuluh.",
+                "before": "九と",
+                "after": "です。"
               },
-              "choices": ["駅", "学校", "びょういん"],
-              "answer": "駅",
+              "choices": ["十", "六", "三"],
+              "answer": "十",
+              "items": ["pattern:to", "vocab:kyuu", "vocab:juu"]
+            },
+            {
+              "id": "q7",
+              "type": "L03",
+              "prompt": {
+                "jp": "七時半です。",
+                "audioText": "しちじはんです"
+              },
+              "choices": [
+                "Jam tujuh lewat tiga puluh.",
+                "Sekarang jam enam lewat tiga puluh sore.",
+                "HP saya di mana?"
+              ],
+              "answer": "Jam tujuh lewat tiga puluh.",
+              "items": ["pattern:ima-nanji", "vocab:han"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya pergi ke stasiun."
+              },
+              "tokens": ["駅", "へ", "行きます"],
+              "distractors": ["学校", "は"],
+              "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Anda pergi ke mana?",
+                "before": "どこへ",
+                "after": "か。"
+              },
+              "choices": ["行きます", "はたらきます", "おきます"],
+              "answer": "行きます",
+              "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "きのうえきへいきました",
+              "choices": ["きのう駅へ行きました。", "きのうどこへ行きましたか。", "駅へ行きます。"],
+              "answer": "きのう駅へ行きました。",
               "items": [
                 "pattern:e-ikimasu",
                 "pattern:mashita",
@@ -108,75 +147,32 @@
               ]
             },
             {
-              "id": "q7",
+              "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya pergi ke stasiun."
+                "id": "Apakah besok Anda pergi ke sekolah?"
               },
-              "choices": ["駅へ行きます。", "学校へ行きます。", "どこへ行きますか。"],
-              "answer": "駅へ行きます。",
-              "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
+              "choices": ["あした学校へ行きますか。", "学校へ行きます。", "どこへ行きますか。"],
+              "answer": "あした学校へ行きますか。",
+              "items": [
+                "pattern:e-ikimasu",
+                "pattern:desu-ka",
+                "vocab:ashita",
+                "vocab:gakkou",
+                "vocab:ikimasu"
+              ],
+              "bare": true
             },
             {
-              "id": "q8",
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "いいえ、行きません。",
                 "audioText": "いいえ いきません"
               },
               "tokens": ["Tidak", "saya", "tidak", "pergi"],
-              "distractors": ["stasiun", "sekolah", "satu"],
-              "items": ["pattern:masen", "vocab:iie", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "どこへいきますか",
-              "choices": [
-                "どこへ行きますか。",
-                "きのうどこへ行きましたか。",
-                "あした学校へ行きますか。"
-              ],
-              "answer": "どこへ行きますか。",
-              "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya pergi ke sekolah."
-              },
-              "tokens": ["学校", "へ", "行きます"],
-              "distractors": ["駅", "じゃありません"],
-              "items": ["pattern:e-ikimasu", "vocab:gakkou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Tidak, saya tidak pergi.",
-                "before": "いいえ、",
-                "after": "。"
-              },
-              "choices": ["行きません", "おきません", "おわりません"],
-              "answer": "行きません",
+              "distractors": ["stasiun", "sekolah", "air"],
               "items": ["pattern:masen", "vocab:iie", "vocab:ikimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "どこへ行きますか。",
-                "audioText": "どこへいきますか"
-              },
-              "choices": [
-                "Anda pergi ke mana?",
-                "Apakah besok Anda pergi ke sekolah?",
-                "Kemarin Anda pergi ke mana?"
-              ],
-              "answer": "Anda pergi ke mana?",
-              "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -190,7 +186,7 @@
                 "jp": "来ます",
                 "audioText": "きます"
               },
-              "choices": ["datang", "pergi", "bekerja"],
+              "choices": ["datang", "pergi", "tidur"],
               "answer": "datang",
               "items": ["vocab:kimasu"]
             },
@@ -212,7 +208,7 @@
               "prompt": {
                 "id": "rumah"
               },
-              "choices": ["うち", "学校", "駅", "うけつけ"],
+              "choices": ["うち", "学校", "駅", "かさ"],
               "answer": "うち",
               "items": ["vocab:uchi"]
             },
@@ -230,71 +226,77 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Jam berapa Anda pulang ke rumah?"
+                "id": "Tidak, saya tidak pergi."
               },
-              "tokens": ["何時", "に", "うち", "へ", "帰ります", "か"],
-              "distractors": ["行きます", "まで"],
-              "items": [
-                "pattern:e-ikimasu",
-                "pattern:ji-ni",
-                "pattern:desu-ka",
-                "vocab:nanji",
-                "vocab:uchi",
-                "vocab:kaerimasu"
-              ]
+              "choices": [
+                "いいえ、行きません。",
+                "いいえ、五時です。",
+                "いいえ、あしたは休みじゃないです。"
+              ],
+              "answer": "いいえ、行きません。",
+              "items": ["pattern:masen", "vocab:iie", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin Mas Kim datang ke sekolah.",
-                "before": "キムさんはきのう学校へ",
-                "after": "。"
+                "id": "Saya pergi ke stasiun.",
+                "before": "",
+                "after": "へ行きます。"
               },
-              "choices": ["来ました", "行きました", "帰りました"],
-              "answer": "来ました",
-              "items": [
-                "pattern:san",
-                "pattern:e-ikimasu",
-                "pattern:mashita",
-                "vocab:kinou",
-                "vocab:gakkou",
-                "vocab:kimasu"
-              ]
+              "choices": ["駅", "びょういん", "学校"],
+              "answer": "駅",
+              "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Saya pulang ke rumah."
+                "jp": "午前九時です。",
+                "audioText": "ごぜんくじです"
               },
-              "choices": ["うちへ帰ります。", "何時にうちへ帰りますか。", "六時に帰ります。"],
-              "answer": "うちへ帰ります。",
-              "items": ["pattern:e-ikimasu", "vocab:uchi", "vocab:kaerimasu"]
+              "choices": [
+                "Jam sembilan pagi.",
+                "Apakah jam sebelas pagi?",
+                "Yang di sana itu adalah tas."
+              ],
+              "answer": "Jam sembilan pagi.",
+              "items": ["pattern:ima-nanji", "vocab:gozen"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "たなかさんはあした来ます。",
-                "audioText": "たなかさんはあしたきます"
+                "id": "Pak Tanaka datang besok."
               },
-              "tokens": ["Pak", "Tanaka", "datang", "besok"],
-              "distractors": ["sekolah", "pergi", "stasiun"],
+              "tokens": ["たなか", "さん", "は", "あした", "来ます"],
+              "distractors": ["学校", "から"],
               "items": ["pattern:san", "pattern:wa-desu", "vocab:ashita", "vocab:kimasu"]
             },
             {
               "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya pulang ke rumah.",
+                "before": "うちへ",
+                "after": "。"
+              },
+              "choices": ["帰ります", "行きます", "来ます"],
+              "answer": "帰ります",
+              "items": ["pattern:e-ikimasu", "vocab:uchi", "vocab:kaerimasu"]
+            },
+            {
+              "id": "q10",
               "type": "L02",
               "audioText": "リナさんはしがつににほんへきました",
               "choices": [
-                "リナさんは四月ににほんへ来ました。",
+                "リナさんは四月に日本へ来ました。",
                 "キムさんはきのう学校へ来ました。",
-                "リナさんはがくせいです。"
+                "リナさんは私のともだちです。"
               ],
-              "answer": "リナさんは四月ににほんへ来ました。",
+              "answer": "リナさんは四月に日本へ来ました。",
               "items": [
                 "pattern:san",
                 "pattern:e-ikimasu",
@@ -304,13 +306,32 @@
               ]
             },
             {
-              "id": "q10",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Jam berapa Anda pulang ke rumah?"
+              },
+              "choices": ["何時にうちへ帰りますか。", "うちへ帰ります。", "何時にねますか。"],
+              "answer": "何時にうちへ帰りますか。",
+              "items": [
+                "pattern:e-ikimasu",
+                "pattern:ji-ni",
+                "pattern:desu-ka",
+                "vocab:nanji",
+                "vocab:uchi",
+                "vocab:kaerimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L06",
               "prompt": {
-                "id": "Kemarin Mas Kim datang ke sekolah."
+                "jp": "キムさんはきのう学校へ来ました。",
+                "audioText": "キムさんはきのうがっこうへきました"
               },
-              "tokens": ["キム", "さん", "は", "きのう", "学校", "へ", "来ました"],
-              "distractors": ["駅", "も"],
+              "tokens": ["Kemarin", "Mas", "Kim", "datang", "ke", "sekolah"],
+              "distractors": ["stasiun", "pergi", "rumah"],
               "items": [
                 "pattern:san",
                 "pattern:e-ikimasu",
@@ -318,35 +339,7 @@
                 "vocab:kinou",
                 "vocab:gakkou",
                 "vocab:kimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya pulang jam enam.",
-                "before": "六時に",
-                "after": "。"
-              },
-              "choices": ["帰ります", "行きます", "来ます"],
-              "answer": "帰ります",
-              "items": ["pattern:ji-ni", "vocab:kaerimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "うちへ帰ります。",
-                "audioText": "うちへかえります"
-              },
-              "choices": [
-                "Saya pulang ke rumah.",
-                "Jam berapa Anda pulang ke rumah?",
-                "Saya pulang jam enam."
               ],
-              "answer": "Saya pulang ke rumah.",
-              "items": ["pattern:e-ikimasu", "vocab:uchi", "vocab:kaerimasu"],
               "bare": true
             }
           ]
@@ -379,7 +372,7 @@
               "prompt": {
                 "id": "supermarket"
               },
-              "choices": ["スーパー", "うち", "学校", "駅"],
+              "choices": ["スーパー", "学校", "うち", "駅"],
               "answer": "スーパー",
               "items": ["vocab:suupaa"]
             },
@@ -390,7 +383,7 @@
                 "jp": "どこも",
                 "audioText": "どこも"
               },
-              "choices": ["(tidak) ke mana pun", "salam kenal", "kalau begitu"],
+              "choices": ["(tidak) ke mana pun", "selamat malam", "permisi, maaf"],
               "answer": "(tidak) ke mana pun",
               "items": ["vocab:dokomo"]
             },
@@ -401,7 +394,7 @@
                 "jp": "らいしゅう",
                 "audioText": "らいしゅう"
               },
-              "choices": ["minggu depan", "hari Selasa", "kemarin"],
+              "choices": ["minggu depan", "hari Minggu", "hari Senin"],
               "answer": "minggu depan",
               "items": ["vocab:raishuu"]
             },
@@ -414,8 +407,8 @@
               },
               "choices": [
                 "Kemarin saya tidak pergi ke mana-mana.",
-                "Kemarin Mas Kim datang ke sekolah.",
-                "Kemarin saya pergi ke stasiun."
+                "Kemarin Anda pergi ke mana?",
+                "Kemarin Mas Kim datang ke sekolah."
               ],
               "answer": "Kemarin saya tidak pergi ke mana-mana.",
               "items": [
@@ -434,18 +427,67 @@
                 "id": "Saya pergi ke sekolah.",
                 "jp": "学校へ行きます。"
               },
-              "choices": ["学校へ行きません。", "学校へ行きました。", "駅へ行きません。"],
+              "choices": ["学校へ行きません。", "学校へ行きました。", "びょういんへ行きません。"],
               "answer": "学校へ行きません。",
               "items": ["pattern:e-ikimasu", "pattern:masen", "vocab:gakkou", "vocab:ikimasu"]
             },
             {
               "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Pak Tanaka datang besok."
+              },
+              "choices": [
+                "たなかさんはあした来ます。",
+                "こちらはたなかさんですか。",
+                "あの人はたなかさんじゃないです。"
+              ],
+              "answer": "たなかさんはあした来ます。",
+              "items": ["pattern:san", "pattern:wa-desu", "vocab:ashita", "vocab:kimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya pulang ke rumah.",
+                "before": "うちへ",
+                "after": "。"
+              },
+              "choices": ["帰ります", "来ます", "行きます"],
+              "answer": "帰ります",
+              "items": ["pattern:e-ikimasu", "vocab:uchi", "vocab:kaerimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "午後二時です。",
+                "audioText": "ごごにじです"
+              },
+              "choices": ["Jam dua siang.", "Siang ini libur.", "Bukan, siang hari."],
+              "answer": "Jam dua siang.",
+              "items": ["pattern:ima-nanji", "vocab:gogo"]
+            },
+            {
+              "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Hari Minggu saya pergi ke supermarket."
+                "id": "Minggu depan saya pergi ke Jepang."
               },
-              "tokens": ["日曜日", "に", "スーパー", "へ", "行きます"],
-              "distractors": ["らいしゅう", "じゃありません"],
+              "tokens": ["らいしゅう", "日本", "へ", "行きます"],
+              "distractors": ["学校", "に"],
+              "items": ["pattern:e-ikimasu", "vocab:raishuu", "vocab:nihon", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L09",
+              "prompt": {
+                "id": "Hari Minggu saya pergi ke supermarket.",
+                "before": "日曜日に",
+                "after": "へ行きます。"
+              },
+              "choices": ["スーパー", "駅", "学校"],
+              "answer": "スーパー",
               "items": [
                 "pattern:e-ikimasu",
                 "pattern:ji-ni",
@@ -455,19 +497,7 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Minggu depan saya pergi ke Jepang.",
-                "before": "",
-                "after": "にほんへ行きます。"
-              },
-              "choices": ["らいしゅう", "木曜日", "金曜日"],
-              "answer": "らいしゅう",
-              "items": ["pattern:e-ikimasu", "vocab:raishuu", "vocab:nihon", "vocab:ikimasu"]
-            },
-            {
-              "id": "q8",
+              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Anda pergi ke mana?"
@@ -478,66 +508,19 @@
                 "きのうどこへ行きましたか。"
               ],
               "answer": "どこへ行きますか。",
-              "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"]
+              "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"],
+              "bare": true
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "きのうどこへいきましたか",
-              "choices": [
-                "きのうどこへ行きましたか。",
-                "きのう駅へ行きました。",
-                "どこへ行きますか。"
-              ],
-              "answer": "きのうどこへ行きましたか。",
-              "items": [
-                "pattern:e-ikimasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:kinou",
-                "vocab:doko",
-                "vocab:ikimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Minggu depan saya pergi ke Jepang."
-              },
-              "tokens": ["らいしゅう", "にほん", "へ", "行きます"],
-              "distractors": ["スーパー", "も"],
-              "items": ["pattern:e-ikimasu", "vocab:raishuu", "vocab:nihon", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "あしたスーパーへ行きます。",
                 "audioText": "あしたスーパーへいきます"
               },
               "tokens": ["Besok", "saya", "pergi", "ke", "supermarket"],
-              "distractors": ["sekolah", "datang", "stasiun"],
+              "distractors": ["datang", "rumah", "sekolah"],
               "items": ["pattern:e-ikimasu", "vocab:ashita", "vocab:suupaa", "vocab:ikimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kemarin saya tidak pergi ke mana-mana.",
-                "before": "きのう",
-                "after": "行きませんでした。"
-              },
-              "choices": ["どこも", "どうも", "じゃ"],
-              "answer": "どこも",
-              "items": [
-                "pattern:dokomo",
-                "pattern:masendeshita",
-                "vocab:kinou",
-                "vocab:dokomo",
-                "vocab:ikimasu"
-              ],
               "bare": true
             }
           ]
@@ -586,7 +569,7 @@
               "prompt": {
                 "id": "bus"
               },
-              "choices": ["バス", "うち", "学校", "でんしゃ"],
+              "choices": ["バス", "スーパー", "学校", "うち"],
               "answer": "バス",
               "items": ["vocab:basu"]
             },
@@ -597,7 +580,7 @@
               "prompt": {
                 "id": "jalan kaki"
               },
-              "choices": ["あるいて", "スーパー", "バス", "でんしゃ"],
+              "choices": ["あるいて", "でんしゃ", "駅", "スーパー"],
               "answer": "あるいて",
               "items": ["vocab:aruite"]
             },
@@ -610,8 +593,8 @@
               },
               "choices": [
                 "Saya pergi ke sekolah naik kereta.",
-                "Saya pergi ke sekolah.",
-                "Apakah besok Anda pergi ke sekolah?"
+                "Apakah besok Anda pergi ke sekolah?",
+                "Saya pergi ke sekolah."
               ],
               "answer": "Saya pergi ke sekolah naik kereta.",
               "items": [
@@ -624,38 +607,77 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Bukan, saya datang naik bus."
+                "id": "Besok saya pergi ke supermarket."
               },
-              "tokens": ["いいえ", "バス", "で", "来ました"],
-              "distractors": ["あるいて", "か"],
-              "items": [
-                "pattern:de-ikimasu",
-                "pattern:mashita",
-                "vocab:iie",
-                "vocab:basu",
-                "vocab:kimasu"
-              ]
+              "choices": [
+                "あしたスーパーへ行きます。",
+                "日曜日にスーパーへ行きます。",
+                "あした学校へ行きますか。"
+              ],
+              "answer": "あしたスーパーへ行きます。",
+              "items": ["pattern:e-ikimasu", "vocab:ashita", "vocab:suupaa", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya jalan kaki ke stasiun.",
-                "before": "",
-                "after": "駅へ行きます。"
+                "id": "Kemarin saya tidak pergi ke mana-mana.",
+                "before": "きのう",
+                "after": "行きませんでした。"
               },
-              "choices": ["あるいて", "どこも", "いいえ"],
-              "answer": "あるいて",
-              "items": ["pattern:e-ikimasu", "vocab:aruite", "vocab:eki", "vocab:ikimasu"]
+              "choices": ["どこも", "あるいて", "こんにちは"],
+              "answer": "どこも",
+              "items": [
+                "pattern:dokomo",
+                "pattern:masendeshita",
+                "vocab:kinou",
+                "vocab:dokomo",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Apakah Anda datang naik kereta?"
+                "jp": "らいしゅう行きます。",
+                "audioText": "らいしゅういきます"
               },
+              "choices": [
+                "Saya pergi minggu depan.",
+                "Minggu depan saya pergi ke Jepang.",
+                "Besok saya pergi ke supermarket."
+              ],
+              "answer": "Saya pergi minggu depan.",
+              "items": ["vocab:raishuu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya naik bus."
+              },
+              "tokens": ["バス", "で", "行きます"],
+              "distractors": ["来ます", "と"],
+              "items": ["pattern:de-ikimasu", "vocab:basu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Anda pergi naik apa?",
+                "before": "何で",
+                "after": "か。"
+              },
+              "choices": ["行きます", "来ます", "帰ります"],
+              "answer": "行きます",
+              "items": ["pattern:de-ikimasu", "pattern:desu-ka", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "でんしゃできましたか",
               "choices": [
                 "でんしゃで来ましたか。",
                 "いいえ、バスで来ました。",
@@ -671,20 +693,11 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
+              "id": "q11",
+              "type": "L04",
               "prompt": {
-                "jp": "バスで行きます。",
-                "audioText": "バスでいきます"
+                "id": "Saya pulang ke rumah naik bus."
               },
-              "tokens": ["Saya", "naik", "bus"],
-              "distractors": ["rumah", "supermarket", "sekolah"],
-              "items": ["pattern:de-ikimasu", "vocab:basu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "バスでうちへかえります",
               "choices": ["バスでうちへ帰ります。", "何時にうちへ帰りますか。", "うちへ帰ります。"],
               "answer": "バスでうちへ帰ります。",
               "items": [
@@ -693,51 +706,19 @@
                 "vocab:basu",
                 "vocab:uchi",
                 "vocab:kaerimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya jalan kaki ke stasiun."
-              },
-              "tokens": ["あるいて", "駅", "へ", "行きます"],
-              "distractors": ["帰ります", "じゃありません"],
-              "items": ["pattern:e-ikimasu", "vocab:aruite", "vocab:eki", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Anda pergi naik apa?",
-                "before": "何で",
-                "after": "か。"
-              },
-              "choices": ["行きます", "来ます", "帰ります"],
-              "answer": "行きます",
-              "items": ["pattern:de-ikimasu", "pattern:desu-ka", "vocab:ikimasu"],
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "でんしゃで来ましたか。",
-                "audioText": "でんしゃできましたか"
+                "jp": "あるいて駅へ行きます。",
+                "audioText": "あるいてえきへいきます"
               },
-              "choices": [
-                "Apakah Anda datang naik kereta?",
-                "Saya pergi ke sekolah naik kereta.",
-                "Bukan, saya datang naik bus."
-              ],
-              "answer": "Apakah Anda datang naik kereta?",
-              "items": [
-                "pattern:de-ikimasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:densha",
-                "vocab:kimasu"
-              ],
+              "tokens": ["Saya", "jalan", "kaki", "ke", "stasiun"],
+              "distractors": ["pergi", "sekolah", "rumah"],
+              "items": ["pattern:e-ikimasu", "vocab:aruite", "vocab:eki", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -770,7 +751,7 @@
               "prompt": {
                 "id": "keluarga"
               },
-              "choices": ["かぞく", "うち", "あるいて", "スーパー"],
+              "choices": ["かぞく", "うち", "学校", "駅"],
               "answer": "かぞく",
               "items": ["vocab:kazoku"]
             },
@@ -792,7 +773,7 @@
                 "jp": "いつ",
                 "audioText": "いつ"
               },
-              "choices": ["kapan", "jam berapa", "apa"],
+              "choices": ["kapan", "apa", "di mana"],
               "answer": "kapan",
               "items": ["vocab:itsu"]
             },
@@ -813,121 +794,115 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Kapan Anda pergi ke Jepang?"
+                "id": "Apakah Anda datang naik kereta?"
               },
-              "tokens": ["いつ", "にほん", "へ", "行きます", "か"],
-              "distractors": ["学校", "から"],
+              "choices": [
+                "でんしゃで来ましたか。",
+                "でんしゃで学校へ行きます。",
+                "いいえ、バスで来ました。"
+              ],
+              "answer": "でんしゃで来ましたか。",
               "items": [
-                "pattern:e-ikimasu",
+                "pattern:de-ikimasu",
+                "pattern:mashita",
                 "pattern:desu-ka",
-                "vocab:itsu",
-                "vocab:nihon",
-                "vocab:ikimasu"
+                "vocab:densha",
+                "vocab:kimasu"
               ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Anda pergi dengan siapa?",
-                "before": "だれと",
-                "after": "か。"
+                "id": "Saya naik bus.",
+                "before": "",
+                "after": "で行きます。"
               },
-              "choices": ["行きます", "帰ります", "来ます"],
-              "answer": "行きます",
-              "items": ["pattern:to-ikimasu", "pattern:desu-ka", "vocab:dare", "vocab:ikimasu"]
+              "choices": ["バス", "かぞく", "うち"],
+              "answer": "バス",
+              "items": ["pattern:de-ikimasu", "vocab:basu", "vocab:ikimasu"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Saya pergi ke Jepang dengan keluarga."
+                "jp": "あるいて駅へ行きます。",
+                "audioText": "あるいてえきへいきます"
               },
               "choices": [
-                "かぞくとにほんへ行きます。",
-                "らいしゅうにほんへ行きます。",
-                "いつにほんへ行きますか。"
+                "Saya jalan kaki ke stasiun.",
+                "Saya pergi ke stasiun.",
+                "Anda pergi ke mana?"
               ],
-              "answer": "かぞくとにほんへ行きます。",
-              "items": [
-                "pattern:to-ikimasu",
-                "pattern:e-ikimasu",
-                "vocab:kazoku",
-                "vocab:nihon",
-                "vocab:ikimasu"
-              ]
+              "answer": "Saya jalan kaki ke stasiun.",
+              "items": ["pattern:e-ikimasu", "vocab:aruite", "vocab:eki", "vocab:ikimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "一人で行きます。",
-                "audioText": "ひとりでいきます"
+                "id": "Saya pergi minggu depan."
               },
-              "tokens": ["Saya", "pergi", "sendirian"],
-              "distractors": ["sekolah", "kereta", "rumah"],
-              "items": ["vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "らいしゅういきます",
-              "choices": [
-                "らいしゅう行きます。",
-                "らいしゅうにほんへ行きます。",
-                "何で行きますか。"
-              ],
-              "answer": "らいしゅう行きます。",
+              "tokens": ["らいしゅう", "行きます"],
+              "distractors": ["どこも", "じゃないです"],
               "items": ["vocab:raishuu", "vocab:ikimasu"]
             },
             {
-              "id": "q10",
-              "type": "L06",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "id": "Saya pergi ke Jepang dengan keluarga."
+                "id": "Saya pergi sendirian.",
+                "before": "",
+                "after": "行きます。"
               },
-              "tokens": ["かぞく", "と", "にほん", "へ", "行きます"],
-              "distractors": ["来ます", "ね"],
+              "choices": ["一人で", "あるいて", "どこも"],
+              "answer": "一人で",
+              "items": ["vocab:hitoride", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "いつにほんへいきますか",
+              "choices": [
+                "いつ日本へ行きますか。",
+                "あした学校へ行きますか。",
+                "かぞくと日本へ行きます。"
+              ],
+              "answer": "いつ日本へ行きますか。",
               "items": [
-                "pattern:to-ikimasu",
                 "pattern:e-ikimasu",
-                "vocab:kazoku",
+                "pattern:desu-ka",
+                "vocab:itsu",
                 "vocab:nihon",
                 "vocab:ikimasu"
               ]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya pergi minggu depan.",
-                "before": "らいしゅう",
-                "after": "。"
+                "id": "Anda pergi dengan siapa?"
               },
-              "choices": ["行きます", "来ます", "帰ります"],
-              "answer": "行きます",
-              "items": ["vocab:raishuu", "vocab:ikimasu"],
+              "choices": ["だれと行きますか。", "あした学校へ行きますか。", "どこへ行きますか。"],
+              "answer": "だれと行きますか。",
+              "items": ["pattern:to-ikimasu", "pattern:desu-ka", "vocab:dare", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "いつにほんへ行きますか。",
-                "audioText": "いつにほんへいきますか"
+                "jp": "かぞくと日本へ行きます。",
+                "audioText": "かぞくとにほんへいきます"
               },
-              "choices": [
-                "Kapan Anda pergi ke Jepang?",
-                "Saya pergi ke Jepang dengan keluarga.",
-                "Minggu depan saya pergi ke Jepang."
-              ],
-              "answer": "Kapan Anda pergi ke Jepang?",
+              "tokens": ["Saya", "pergi", "ke", "Jepang", "dengan", "keluarga"],
+              "distractors": ["kereta", "sekolah", "datang"],
               "items": [
+                "pattern:to-ikimasu",
                 "pattern:e-ikimasu",
-                "pattern:desu-ka",
-                "vocab:itsu",
+                "vocab:kazoku",
                 "vocab:nihon",
                 "vocab:ikimasu"
               ],
@@ -963,7 +938,7 @@
               "prompt": {
                 "id": "ulang tahun"
               },
-              "choices": ["たんじょうび", "バス", "あるいて", "でんしゃ"],
+              "choices": ["たんじょうび", "学校", "かぞく", "うち"],
               "answer": "たんじょうび",
               "items": ["vocab:tanjoubi"]
             },
@@ -974,7 +949,7 @@
               "prompt": {
                 "id": "pesawat"
               },
-              "choices": ["ひこうき", "たんじょうび", "あるいて", "学校"],
+              "choices": ["ひこうき", "たんじょうび", "駅", "スーパー"],
               "answer": "ひこうき",
               "items": ["vocab:hikouki"]
             },
@@ -988,7 +963,7 @@
               "choices": [
                 "Saya pergi naik pesawat lho.",
                 "Saya pergi naik pesawat.",
-                "Saya naik bus."
+                "Saya pergi ke sekolah naik kereta."
               ],
               "answer": "Saya pergi naik pesawat lho.",
               "items": ["pattern:de-ikimasu", "pattern:yo", "vocab:hikouki", "vocab:ikimasu"]
@@ -1018,112 +993,100 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ulang tahun Anda kapan?"
+                "id": "Saya pergi sendirian."
               },
-              "tokens": ["たんじょうび", "は", "いつ", "です", "か"],
-              "distractors": ["どこも", "と"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
+              "choices": ["一人で行きます。", "ひこうきで行きます。", "何で行きますか。"],
+              "answer": "一人で行きます。",
+              "items": ["vocab:hitoride", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya pergi naik pesawat.",
+                "id": "Setiap pagi saya bangun jam enam.",
                 "before": "",
-                "after": "で行きます。"
+                "after": "六時におきます。"
               },
-              "choices": ["ひこうき", "うち", "たんじょうび"],
-              "answer": "ひこうき",
-              "items": ["pattern:de-ikimasu", "vocab:hikouki", "vocab:ikimasu"]
+              "choices": ["毎朝", "今", "毎日"],
+              "answer": "毎朝",
+              "items": ["pattern:masu", "pattern:ji-ni", "vocab:maiasa", "vocab:okimasu"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Besok ulang tahun saya lho."
+                "jp": "あしたは火曜日ですか。",
+                "audioText": "あしたはかようびですか"
               },
               "choices": [
-                "あしたはたんじょうびですよ。",
-                "たんじょうびはいつですか。",
-                "あしたはやすみですか。"
+                "Apakah besok hari Selasa?",
+                "Apakah besok libur?",
+                "Ulang tahun Anda kapan?"
               ],
-              "answer": "あしたはたんじょうびですよ。",
-              "items": ["pattern:yo", "vocab:ashita", "vocab:tanjoubi"]
+              "answer": "Apakah besok hari Selasa?",
+              "items": ["pattern:youbi", "pattern:desu-ka", "vocab:ashita", "vocab:kayoubi"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "でんしゃで学校へ行きます。",
-                "audioText": "でんしゃでがっこうへいきます"
+                "id": "Besok ulang tahun saya lho."
               },
-              "tokens": ["Saya", "pergi", "ke", "sekolah", "naik", "kereta"],
-              "distractors": ["pesawat", "sendirian", "stasiun"],
-              "items": [
-                "pattern:de-ikimasu",
-                "pattern:e-ikimasu",
-                "vocab:densha",
-                "vocab:gakkou",
-                "vocab:ikimasu"
-              ]
+              "tokens": ["あした", "は", "たんじょうび", "です", "よ"],
+              "distractors": ["一人で", "へ"],
+              "items": ["pattern:yo", "vocab:ashita", "vocab:tanjoubi"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "しちがつなのかにかぞくときます",
-              "choices": [
-                "七月七日にかぞくと来ます。",
-                "かぞくとにほんへ行きます。",
-                "ともだちと行きます。"
-              ],
-              "answer": "七月七日にかぞくと来ます。",
-              "items": ["pattern:ji-ni", "pattern:to-ikimasu", "vocab:kazoku", "vocab:kimasu"]
+              "type": "L09",
+              "prompt": {
+                "id": "Ulang tahun Anda kapan?",
+                "before": "",
+                "after": "はいつですか。"
+              },
+              "choices": ["たんじょうび", "かぞく", "ひこうき"],
+              "answer": "たんじょうび",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
             },
             {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tanggal lima Mei."
-              },
-              "tokens": ["五月", "五日", "です"],
-              "distractors": ["らいしゅう", "と"],
+              "type": "L02",
+              "audioText": "ごがついつかです",
+              "choices": [
+                "五月五日です。",
+                "あしたはたんじょうびですよ。",
+                "たんじょうびはいつですか。"
+              ],
+              "answer": "五月五日です。",
               "items": []
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya pergi ke sekolah naik kereta.",
-                "before": "",
-                "after": "で学校へ行きます。"
+                "id": "Tanggal 7 Juli saya datang dengan keluarga."
               },
-              "choices": ["でんしゃ", "うち", "たんじょうび"],
-              "answer": "でんしゃ",
-              "items": [
-                "pattern:de-ikimasu",
-                "pattern:e-ikimasu",
-                "vocab:densha",
-                "vocab:gakkou",
-                "vocab:ikimasu"
+              "choices": [
+                "七月七日にかぞくと来ます。",
+                "かぞくと日本へ行きます。",
+                "だれと行きますか。"
               ],
+              "answer": "七月七日にかぞくと来ます。",
+              "items": ["pattern:ji-ni", "pattern:to-ikimasu", "vocab:kazoku", "vocab:kimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "たんじょうびはいつですか。",
-                "audioText": "たんじょうびはいつですか"
+                "jp": "ひこうきで行きます。",
+                "audioText": "ひこうきでいきます"
               },
-              "choices": [
-                "Ulang tahun Anda kapan?",
-                "Besok ulang tahun saya lho.",
-                "Yang di sana itu apa?"
-              ],
-              "answer": "Ulang tahun Anda kapan?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"],
+              "tokens": ["Saya", "pergi", "naik", "pesawat"],
+              "distractors": ["bus", "supermarket", "keluarga"],
+              "items": ["pattern:de-ikimasu", "vocab:hikouki", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -1146,7 +1109,7 @@
                   "audioText": "ごはんをたべます"
                 },
                 {
-                  "jp": "みずを飲みます。",
+                  "jp": "水を飲みます。",
                   "meaning": "Saya minum air.",
                   "audioText": "みずをのみます"
                 }
@@ -1161,7 +1124,7 @@
               "prompt": {
                 "id": "makan"
               },
-              "choices": ["食べます", "うち", "かぞく", "学校"],
+              "choices": ["食べます", "学校", "かぞく", "たんじょうび"],
               "answer": "食べます",
               "items": ["vocab:tabemasu"]
             },
@@ -1172,7 +1135,7 @@
               "prompt": {
                 "id": "minum"
               },
-              "choices": ["飲みます", "ひこうき", "学校", "スーパー"],
+              "choices": ["飲みます", "うち", "でんしゃ", "たんじょうび"],
               "answer": "飲みます",
               "items": ["vocab:nomimasu"]
             },
@@ -1183,7 +1146,7 @@
               "prompt": {
                 "id": "nasi"
               },
-              "choices": ["ごはん", "食べます", "スーパー", "でんしゃ"],
+              "choices": ["ごはん", "でんしゃ", "食べます", "たんじょうび"],
               "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
@@ -1200,24 +1163,53 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Anda minum apa?"
+                "id": "Ulang tahun Anda kapan?"
               },
-              "tokens": ["何", "を", "飲みます", "か"],
-              "distractors": ["学校", "で"],
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:nomimasu"]
+              "choices": [
+                "たんじょうびはいつですか。",
+                "あしたはたんじょうびですよ。",
+                "私のケータイはどこですか。"
+              ],
+              "answer": "たんじょうびはいつですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:tanjoubi", "vocab:itsu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya tidak makan nasi.",
-                "before": "きのうは",
-                "after": "を食べませんでした。"
+                "id": "Saya pergi naik pesawat.",
+                "before": "",
+                "after": "で行きます。"
               },
-              "choices": ["ごはん", "かぞく", "スーパー"],
-              "answer": "ごはん",
+              "choices": ["ひこうき", "スーパー", "ごはん"],
+              "answer": "ひこうき",
+              "items": ["pattern:de-ikimasu", "vocab:hikouki", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L03",
+              "prompt": {
+                "jp": "木曜日にべんきょうします。",
+                "audioText": "もくようびにべんきょうします"
+              },
+              "choices": [
+                "Saya belajar hari Kamis.",
+                "Hari Minggu saya pergi ke supermarket.",
+                "Saya pulang jam enam."
+              ],
+              "answer": "Saya belajar hari Kamis.",
+              "items": ["pattern:ji-ni", "vocab:mokuyoubi", "vocab:benkyoushimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Kemarin saya tidak makan nasi."
+              },
+              "tokens": ["きのう", "は", "ごはん", "を", "食べませんでした"],
+              "distractors": ["帰ります", "じゃないです"],
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:masendeshita",
@@ -1227,74 +1219,45 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Setiap pagi saya makan nasi."
-              },
-              "choices": [
-                "毎朝ごはんを食べます。",
-                "ごはんを食べます。",
-                "きのうはごはんを食べませんでした。"
-              ],
-              "answer": "毎朝ごはんを食べます。",
-              "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:gohan", "vocab:tabemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "何を食べますか。",
-                "audioText": "なにをたべますか"
-              },
-              "tokens": ["Anda", "makan", "apa"],
-              "distractors": ["sendirian", "datang", "rumah"],
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:tabemasu"]
-            },
-            {
               "id": "q9",
-              "type": "L02",
-              "audioText": "ごはんをたべます",
-              "choices": [
-                "ごはんを食べます。",
-                "毎朝ごはんを食べます。",
-                "きのうはごはんを食べませんでした。"
-              ],
-              "answer": "ごはんを食べます。",
-              "items": ["pattern:wo-tabemasu", "vocab:gohan", "vocab:tabemasu"]
+              "type": "L09",
+              "prompt": {
+                "id": "Setiap pagi saya makan nasi.",
+                "before": "毎朝",
+                "after": "を食べます。"
+              },
+              "choices": ["ごはん", "ひこうき", "かぞく"],
+              "answer": "ごはん",
+              "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:gohan", "vocab:tabemasu"]
             },
             {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Setiap pagi saya makan nasi."
-              },
-              "tokens": ["毎朝", "ごはん", "を", "食べます"],
-              "distractors": ["たんじょうび", "は"],
-              "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:gohan", "vocab:tabemasu"]
+              "type": "L02",
+              "audioText": "なにをたべますか",
+              "choices": ["何を食べますか。", "きのう何を食べましたか。", "何を飲みますか。"],
+              "answer": "何を食べますか。",
+              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:tabemasu"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Anda makan apa?",
-                "before": "何を",
-                "after": "か。"
+                "id": "Anda makan apa?"
               },
-              "choices": ["食べます", "飲みます", "帰ります"],
-              "answer": "食べます",
+              "choices": ["何を食べますか。", "きのう何を食べましたか。", "何を飲みますか。"],
+              "answer": "何を食べますか。",
               "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
                 "jp": "何を飲みますか。",
                 "audioText": "なにをのみますか"
               },
-              "choices": ["Anda minum apa?", "Anda makan apa?", "Kemarin Anda makan apa?"],
-              "answer": "Anda minum apa?",
+              "tokens": ["Anda", "minum", "apa"],
+              "distractors": ["keluarga", "pesawat", "kapan"],
               "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:nomimasu"],
               "bare": true
             }
@@ -1323,39 +1286,17 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "air"
-              },
-              "choices": ["みず", "かぞく", "バス", "食べます"],
-              "answer": "みず",
-              "items": ["vocab:mizu"]
-            },
-            {
-              "id": "q2",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "teh"
-              },
-              "choices": ["おちゃ", "でんしゃ", "スーパー", "うち"],
-              "answer": "おちゃ",
-              "items": ["vocab:ocha"]
-            },
-            {
-              "id": "q3",
               "type": "L03",
               "prompt": {
                 "jp": "何も",
                 "audioText": "なにも"
               },
-              "choices": ["(tidak) apa pun", "jalan kaki", "(tidak) ke mana pun"],
+              "choices": ["(tidak) apa pun", "sendirian", "(tidak) ke mana pun"],
               "answer": "(tidak) apa pun",
               "items": ["vocab:nanimo"]
             },
             {
-              "id": "q4",
+              "id": "q2",
               "type": "L03",
               "prompt": {
                 "jp": "何も食べません。",
@@ -1364,77 +1305,73 @@
               "choices": [
                 "Saya tidak makan apa pun.",
                 "Setiap pagi saya tidak makan apa pun.",
-                "Mbak Rina datang ke Jepang bulan April."
+                "Ulang tahun Anda kapan?"
               ],
               "answer": "Saya tidak makan apa pun.",
               "items": ["pattern:nanimo-masen", "vocab:nanimo", "vocab:tabemasu"]
             },
             {
-              "id": "q5",
+              "id": "q3",
               "type": "L04",
               "instruction": "Ubah jadi bentuk lampau",
               "prompt": {
                 "id": "Saya minum air.",
-                "jp": "みずを飲みます。"
+                "jp": "水を飲みます。"
               },
-              "choices": ["みずを飲みました。", "みずを飲みません。", "みずを飲みますか。"],
-              "answer": "みずを飲みました。",
+              "choices": ["水を飲みました。", "水を飲みません。", "おちゃを飲みました。"],
+              "answer": "水を飲みました。",
               "items": ["pattern:wo-tabemasu", "pattern:mashita", "vocab:mizu", "vocab:nomimasu"]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Setiap pagi saya tidak makan apa pun."
-              },
-              "tokens": ["毎朝", "何も", "食べません"],
-              "distractors": ["バス", "で"],
-              "items": ["pattern:nanimo-masen", "vocab:maiasa", "vocab:nanimo", "vocab:tabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Ya, saya minum teh.",
-                "before": "はい、",
-                "after": "を飲みます。"
-              },
-              "choices": ["おちゃ", "ひこうき", "駅"],
-              "answer": "おちゃ",
-              "items": ["pattern:wo-tabemasu", "vocab:hai", "vocab:ocha", "vocab:nomimasu"]
-            },
-            {
-              "id": "q8",
+              "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Apakah Anda minum teh?"
+                "id": "Saya makan nasi."
               },
-              "choices": ["おちゃを飲みますか。", "何を飲みますか。", "はい、おちゃを飲みます。"],
-              "answer": "おちゃを飲みますか。",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:ocha", "vocab:nomimasu"]
+              "choices": [
+                "ごはんを食べます。",
+                "毎朝ごはんを食べます。",
+                "きのうはごはんを食べませんでした。"
+              ],
+              "answer": "ごはんを食べます。",
+              "items": ["pattern:wo-tabemasu", "vocab:gohan", "vocab:tabemasu"]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "きのうなにをたべましたか",
-              "choices": ["きのう何を食べましたか。", "何を食べますか。", "何を飲みますか。"],
-              "answer": "きのう何を食べましたか。",
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya bekerja dari hari Senin sampai Jumat.",
+                "before": "月曜日から",
+                "after": "まではたらきます。"
+              },
+              "choices": ["金曜日", "らいしゅう", "木曜日"],
+              "answer": "金曜日",
               "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:kinou",
-                "vocab:tabemasu"
+                "pattern:kara-made",
+                "vocab:getsuyoubi",
+                "vocab:kinyoubi",
+                "vocab:hatarakimasu"
               ]
             },
             {
-              "id": "q10",
+              "id": "q6",
+              "type": "L03",
+              "prompt": {
+                "jp": "土曜日は休みです。",
+                "audioText": "どようびはやすみです"
+              },
+              "choices": ["Hari Sabtu libur.", "Siang ini libur.", "Hari ini libur."],
+              "answer": "Hari Sabtu libur.",
+              "items": ["pattern:wa-desu", "vocab:doyoubi", "vocab:yasumi"]
+            },
+            {
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Kemarin Anda makan apa?"
               },
               "tokens": ["きのう", "何", "を", "食べました", "か"],
-              "distractors": ["学校", "へ"],
+              "distractors": ["帰ります", "は"],
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:mashita",
@@ -1444,28 +1381,58 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah Anda minum teh?",
+                "before": "おちゃを",
+                "after": "か。"
+              },
+              "choices": ["飲みます", "帰ります", "食べます"],
+              "answer": "飲みます",
+              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:ocha", "vocab:nomimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Ya, saya minum teh."
+              },
+              "choices": ["はい、おちゃを飲みます。", "おちゃを飲みますか。", "何を飲みますか。"],
+              "answer": "はい、おちゃを飲みます。",
+              "items": ["pattern:wo-tabemasu", "vocab:hai", "vocab:ocha", "vocab:nomimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "みずをのみます",
+              "choices": ["水を飲みます。", "何を飲みますか。", "おちゃを飲みますか。"],
+              "answer": "水を飲みます。",
+              "items": ["pattern:wo-tabemasu", "vocab:mizu", "vocab:nomimasu"]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "みずを飲みます。",
-                "audioText": "みずをのみます"
+                "jp": "毎朝何も食べません。",
+                "audioText": "まいあさなにもたべません"
               },
-              "tokens": ["Saya", "minum", "air"],
-              "distractors": ["keluarga", "pergi", "pesawat"],
-              "items": ["pattern:wo-tabemasu", "vocab:mizu", "vocab:nomimasu"],
+              "tokens": ["Setiap", "pagi", "saya", "tidak", "makan", "apa", "pun"],
+              "distractors": ["sekolah", "pergi", "kapan"],
+              "items": ["pattern:nanimo-masen", "vocab:maiasa", "vocab:nanimo", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda minum teh?",
-                "before": "",
-                "after": "を飲みますか。"
+                "id": "Saya minum air.",
+                "before": "水を",
+                "after": "。"
               },
-              "choices": ["おちゃ", "かぞく", "スーパー"],
-              "answer": "おちゃ",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:ocha", "vocab:nomimasu"],
+              "choices": ["飲みます", "行きます", "食べます"],
+              "answer": "飲みます",
+              "items": ["pattern:wo-tabemasu", "vocab:mizu", "vocab:nomimasu"],
               "bare": true
             }
           ]
@@ -1498,7 +1465,7 @@
               "prompt": {
                 "id": "melihat; menonton"
               },
-              "choices": ["見ます", "でんしゃ", "うち", "スーパー"],
+              "choices": ["見ます", "スーパー", "うち", "ひこうき"],
               "answer": "見ます",
               "items": ["vocab:mimasu"]
             },
@@ -1509,7 +1476,7 @@
               "prompt": {
                 "id": "televisi"
               },
-              "choices": ["テレビ", "学校", "うち", "たんじょうび"],
+              "choices": ["テレビ", "飲みます", "たんじょうび", "見ます"],
               "answer": "テレビ",
               "items": ["vocab:terebi"]
             },
@@ -1520,7 +1487,7 @@
               "prompt": {
                 "id": "film"
               },
-              "choices": ["えいが", "駅", "テレビ", "でんしゃ"],
+              "choices": ["えいが", "学校", "ごはん", "うち"],
               "answer": "えいが",
               "items": ["vocab:eiga"]
             },
@@ -1534,7 +1501,7 @@
               "choices": [
                 "Saya menonton TV di rumah.",
                 "Saya menonton TV.",
-                "Saya pulang ke rumah naik bus."
+                "Saya makan di sekolah."
               ],
               "answer": "Saya menonton TV di rumah.",
               "items": [
@@ -1547,52 +1514,16 @@
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya menonton TV."
-              },
-              "tokens": ["テレビ", "を", "見ます"],
-              "distractors": ["一人で", "よ"],
-              "items": ["pattern:wo-tabemasu", "vocab:terebi", "vocab:mimasu"]
-            },
-            {
-              "id": "q6",
               "type": "L09",
+              "instruction": "Pilih partikel yang pas",
+              "explanation": "で menandai tempat kegiatan: 学校で食べます makan di sekolah. へ menandai arah tujuan.",
               "prompt": {
-                "id": "Anda makan di mana?",
-                "before": "どこでごはんを",
-                "after": "か。"
+                "id": "Saya makan di sekolah.",
+                "before": "学校",
+                "after": "ごはんを食べます。"
               },
-              "choices": ["食べます", "飲みます", "来ます"],
-              "answer": "食べます",
-              "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "pattern:desu-ka",
-                "vocab:doko",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah Anda menonton film?"
-              },
-              "choices": ["えいがを見ますか。", "どこでごはんを食べますか。", "テレビを見ます。"],
-              "answer": "えいがを見ますか。",
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:eiga", "vocab:mimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "学校でごはんを食べます。",
-                "audioText": "がっこうでごはんをたべます"
-              },
-              "tokens": ["Saya", "makan", "di", "sekolah"],
-              "distractors": ["kapan", "kereta", "stasiun"],
+              "choices": ["で", "へ", "に"],
+              "answer": "で",
               "items": [
                 "pattern:de-basho",
                 "pattern:wo-tabemasu",
@@ -1602,80 +1533,99 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "instruction": "Pilih partikel yang pas",
+              "explanation": "へ menandai arah tujuan: 駅へ行きます pergi ke stasiun. で untuk tempat kegiatan.",
+              "prompt": {
+                "id": "Saya pergi ke stasiun.",
+                "before": "駅",
+                "after": "行きます。"
+              },
+              "choices": ["へ", "で", "と"],
+              "answer": "へ",
+              "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya tidak makan apa pun."
+              },
+              "choices": ["何も食べません。", "毎朝何も食べません。", "らいしゅう行きます。"],
+              "answer": "何も食べません。",
+              "items": ["pattern:nanimo-masen", "vocab:nanimo", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Kerjanya sampai jam lima.",
+                "before": "",
+                "after": "は五時までです。"
+              },
+              "choices": ["しごと", "駅", "ひこうき"],
+              "answer": "しごと",
+              "items": ["pattern:kara-made", "vocab:shigoto"]
+            },
+            {
               "id": "q9",
-              "type": "L02",
-              "audioText": "えきでおちゃをのみました",
-              "choices": [
-                "駅でおちゃを飲みました。",
-                "おちゃを飲みますか。",
-                "はい、おちゃを飲みます。"
-              ],
-              "answer": "駅でおちゃを飲みました。",
-              "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:eki",
-                "vocab:ocha",
-                "vocab:nomimasu"
-              ]
+              "type": "L03",
+              "prompt": {
+                "jp": "たいへんですね。",
+                "audioText": "たいへんですね"
+              },
+              "choices": ["Berat, ya.", "Pekerjaannya berat, ya.", "Ulang tahun Anda kapan?"],
+              "answer": "Berat, ya.",
+              "items": ["pattern:ne", "vocab:taihen"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya minum teh di stasiun."
+                "id": "Saya menonton TV."
               },
-              "tokens": ["駅", "で", "おちゃ", "を", "飲みました"],
-              "distractors": ["でんしゃ", "へ"],
-              "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:eki",
-                "vocab:ocha",
-                "vocab:nomimasu"
-              ]
+              "tokens": ["テレビ", "を", "見ます"],
+              "distractors": ["来ます", "まで"],
+              "items": ["pattern:wo-tabemasu", "vocab:terebi", "vocab:mimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya menonton film.",
-                "before": "きのうえいがを",
-                "after": "。"
+                "id": "Saya makan di sekolah.",
+                "before": "",
+                "after": "でごはんを食べます。"
               },
-              "choices": ["見ました", "帰りました", "来ました"],
-              "answer": "見ました",
+              "choices": ["学校", "駅", "びょういん"],
+              "answer": "学校",
+              "items": [
+                "pattern:de-basho",
+                "pattern:wo-tabemasu",
+                "vocab:gakkou",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Kemarin saya menonton film."
+              },
+              "choices": [
+                "きのうえいがを見ました。",
+                "きのう何を食べましたか。",
+                "えいがを見ますか。"
+              ],
+              "answer": "きのうえいがを見ました。",
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:mashita",
                 "vocab:kinou",
                 "vocab:eiga",
                 "vocab:mimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "どこでごはんを食べますか。",
-                "audioText": "どこでごはんをたべますか"
-              },
-              "choices": [
-                "Anda makan di mana?",
-                "Saya makan di sekolah.",
-                "Setiap pagi saya makan nasi."
-              ],
-              "answer": "Anda makan di mana?",
-              "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "pattern:desu-ka",
-                "vocab:doko",
-                "vocab:gohan",
-                "vocab:tabemasu"
               ],
               "bare": true
             }
@@ -1714,7 +1664,7 @@
                 "jp": "いっしょに",
                 "audioText": "いっしょに"
               },
-              "choices": ["bersama", "(tidak) ke mana pun", "(tidak) apa pun"],
+              "choices": ["bersama", "(tidak) apa pun", "(tidak) ke mana pun"],
               "answer": "bersama",
               "items": ["vocab:issho"]
             },
@@ -1725,7 +1675,7 @@
               "prompt": {
                 "id": "sepak bola"
               },
-              "choices": ["サッカー", "スーパー", "バス", "学校"],
+              "choices": ["サッカー", "テレビ", "食べます", "見ます"],
               "answer": "サッカー",
               "items": ["vocab:sakkaa"]
             },
@@ -1736,7 +1686,7 @@
                 "jp": "します",
                 "audioText": "します"
               },
-              "choices": ["melakukan", "melihat; menonton", "minum"],
+              "choices": ["melakukan", "melihat; menonton", "datang"],
               "answer": "melakukan",
               "items": ["vocab:shimasu"]
             },
@@ -1750,7 +1700,7 @@
               "choices": [
                 "Saya main sepak bola.",
                 "Hari Minggu saya main sepak bola.",
-                "Saya minum teh di stasiun."
+                "Saya makan di sekolah."
               ],
               "answer": "Saya main sepak bola.",
               "items": ["pattern:wo-shimasu", "vocab:sakkaa", "vocab:shimasu"]
@@ -1765,7 +1715,7 @@
               "choices": [
                 "Maukah main sepak bola bersama?",
                 "Hari Minggu saya main sepak bola.",
-                "Maukah makan bersama?"
+                "Maukah menonton film bersama?"
               ],
               "answer": "Maukah main sepak bola bersama?",
               "items": [
@@ -1778,69 +1728,55 @@
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Maukah makan bersama?"
+                "id": "Saya menonton TV."
               },
-              "tokens": ["いっしょに", "ごはん", "を", "食べませんか"],
-              "distractors": ["みず", "よ"],
-              "items": [
-                "pattern:masenka",
-                "pattern:wo-tabemasu",
-                "vocab:issho",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ]
+              "choices": ["テレビを見ます。", "うちでテレビを見ます。", "えいがを見ますか。"],
+              "answer": "テレビを見ます。",
+              "items": ["pattern:wo-tabemasu", "vocab:terebi", "vocab:mimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Maukah menonton film bersama?",
-                "before": "",
-                "after": "えいがを見ませんか。"
+                "id": "Besok saya pergi ke supermarket.",
+                "before": "あした",
+                "after": "へ行きます。"
               },
-              "choices": ["いっしょに", "何も", "どこも"],
-              "answer": "いっしょに",
-              "items": [
-                "pattern:masenka",
-                "pattern:wo-tabemasu",
-                "vocab:issho",
-                "vocab:eiga",
-                "vocab:mimasu"
-              ]
+              "choices": ["スーパー", "学校", "びょういん"],
+              "answer": "スーパー",
+              "items": ["pattern:e-ikimasu", "vocab:ashita", "vocab:suupaa", "vocab:ikimasu"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Hari Minggu saya main sepak bola."
+                "jp": "きのうどこも行きませんでした。",
+                "audioText": "きのうどこもいきませんでした"
               },
               "choices": [
-                "日曜日にサッカーをしました。",
-                "日曜日にスーパーへ行きます。",
-                "いっしょにサッカーをしませんか。"
+                "Kemarin saya tidak pergi ke mana-mana.",
+                "Kemarin saya pergi ke stasiun.",
+                "Kemarin Mas Kim datang ke sekolah."
               ],
-              "answer": "日曜日にサッカーをしました。",
+              "answer": "Kemarin saya tidak pergi ke mana-mana.",
               "items": [
-                "pattern:wo-shimasu",
-                "pattern:mashita",
-                "pattern:ji-ni",
-                "vocab:nichiyoubi",
-                "vocab:sakkaa",
-                "vocab:shimasu"
+                "pattern:dokomo",
+                "pattern:masendeshita",
+                "vocab:kinou",
+                "vocab:dokomo",
+                "vocab:ikimasu"
               ]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "いっしょにごはんをたべませんか",
-              "choices": [
-                "いっしょにごはんを食べませんか。",
-                "毎朝ごはんを食べます。",
-                "きのうはごはんを食べませんでした。"
-              ],
-              "answer": "いっしょにごはんを食べませんか。",
+              "type": "L06",
+              "prompt": {
+                "id": "Maukah makan bersama?"
+              },
+              "tokens": ["いっしょに", "ごはん", "を", "食べませんか"],
+              "distractors": ["たんじょうび", "よ"],
               "items": [
                 "pattern:masenka",
                 "pattern:wo-tabemasu",
@@ -1851,12 +1787,34 @@
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L09",
+              "prompt": {
+                "id": "Maukah menonton film bersama?",
+                "before": "",
+                "after": "えいがを見ませんか。"
+              },
+              "choices": ["いっしょに", "あるいて", "何も"],
+              "answer": "いっしょに",
+              "items": [
+                "pattern:masenka",
+                "pattern:wo-tabemasu",
+                "vocab:issho",
+                "vocab:eiga",
+                "vocab:mimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
               "prompt": {
                 "id": "Hari Minggu saya main sepak bola."
               },
-              "tokens": ["日曜日", "に", "サッカー", "を", "しました"],
-              "distractors": ["えいが", "ね"],
+              "choices": [
+                "日曜日にサッカーをしました。",
+                "いっしょにサッカーをしませんか。",
+                "日曜日にスーパーへ行きます。"
+              ],
+              "answer": "日曜日にサッカーをしました。",
               "items": [
                 "pattern:wo-shimasu",
                 "pattern:mashita",
@@ -1864,34 +1822,23 @@
                 "vocab:nichiyoubi",
                 "vocab:sakkaa",
                 "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "サッカーをします。",
-                "audioText": "サッカーをします"
-              },
-              "tokens": ["Saya", "main", "sepak", "bola"],
-              "distractors": ["makan", "sendirian", "melakukan"],
-              "items": ["pattern:wo-shimasu", "vocab:sakkaa", "vocab:shimasu"],
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Maukah main sepak bola bersama?",
-                "before": "",
-                "after": "サッカーをしませんか。"
+                "jp": "日曜日にサッカーをしました。",
+                "audioText": "にちようびにサッカーをしました"
               },
-              "choices": ["いっしょに", "一人で", "何も"],
-              "answer": "いっしょに",
+              "tokens": ["Hari", "Minggu", "saya", "main", "sepak", "bola"],
+              "distractors": ["supermarket", "bersama", "bus"],
               "items": [
-                "pattern:masenka",
                 "pattern:wo-shimasu",
-                "vocab:issho",
+                "pattern:mashita",
+                "pattern:ji-ni",
+                "vocab:nichiyoubi",
                 "vocab:sakkaa",
                 "vocab:shimasu"
               ],
@@ -1908,7 +1855,7 @@
                 "jp": "ええ",
                 "audioText": "ええ"
               },
-              "choices": ["ya (lembut)", "bersama", "(tidak) ke mana pun"],
+              "choices": ["ya (lembut)", "(tidak) apa pun", "sendirian"],
               "answer": "ya (lembut)",
               "items": ["vocab:ee"]
             },
@@ -1919,7 +1866,7 @@
                 "jp": "いいですね",
                 "audioText": "いいですね"
               },
-              "choices": ["boleh juga, asyik", "ya (lembut)", "(tidak) apa pun"],
+              "choices": ["boleh juga, asyik", "jalan kaki", "(tidak) ke mana pun"],
               "answer": "boleh juga, asyik",
               "items": ["vocab:iidesune"]
             },
@@ -1930,7 +1877,7 @@
                 "jp": "ちょっと",
                 "audioText": "ちょっと"
               },
-              "choices": ["agak (menolak halus)", "jalan kaki", "(tidak) apa pun"],
+              "choices": ["agak (menolak halus)", "(tidak) ke mana pun", "ya (lembut)"],
               "answer": "agak (menolak halus)",
               "items": ["vocab:chotto"]
             },
@@ -1941,11 +1888,7 @@
                 "jp": "行きましょう。",
                 "audioText": "いきましょう"
               },
-              "choices": [
-                "Ayo pergi.",
-                "Saya pergi dengan teman.",
-                "Mbak Rina datang ke Jepang bulan April."
-              ],
+              "choices": ["Ayo pergi.", "Apakah Anda menonton film?", "Saya minum teh di stasiun."],
               "answer": "Ayo pergi.",
               "items": ["pattern:mashou", "vocab:ikimasu"]
             },
@@ -1975,44 +1918,90 @@
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ayo makan bersama."
+                "id": "Apakah Anda datang naik kereta?"
               },
-              "tokens": ["いっしょに", "食べましょう"],
-              "distractors": ["駅", "よ"],
-              "items": ["pattern:mashou", "vocab:issho", "vocab:tabemasu"]
+              "choices": [
+                "でんしゃで来ましたか。",
+                "でんしゃで学校へ行きます。",
+                "いいえ、バスで来ました。"
+              ],
+              "answer": "でんしゃで来ましたか。",
+              "items": [
+                "pattern:de-ikimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:densha",
+                "vocab:kimasu"
+              ]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Besok agak susah.",
-                "before": "あしたは",
-                "after": "…。"
+                "id": "Saya jalan kaki ke stasiun.",
+                "before": "",
+                "after": "駅へ行きます。"
               },
-              "choices": ["ちょっと", "一人で", "どこも"],
-              "answer": "ちょっと",
-              "items": ["vocab:ashita", "vocab:chotto"]
+              "choices": ["あるいて", "いっしょに", "ええ"],
+              "answer": "あるいて",
+              "items": ["pattern:e-ikimasu", "vocab:aruite", "vocab:eki", "vocab:ikimasu"]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Ya, boleh juga."
+                "jp": "かぞくと日本へ行きます。",
+                "audioText": "かぞくとにほんへいきます"
               },
-              "choices": ["ええ、いいですね。", "何も食べません。", "あしたスーパーへ行きます。"],
-              "answer": "ええ、いいですね。",
-              "items": ["vocab:ee", "vocab:iidesune"]
+              "choices": [
+                "Saya pergi ke Jepang dengan keluarga.",
+                "Minggu depan saya pergi ke Jepang.",
+                "Kapan Anda pergi ke Jepang?"
+              ],
+              "answer": "Saya pergi ke Jepang dengan keluarga.",
+              "items": [
+                "pattern:to-ikimasu",
+                "pattern:e-ikimasu",
+                "vocab:kazoku",
+                "vocab:nihon",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "いっしょにえいがをみませんか",
+              "type": "L06",
+              "prompt": {
+                "id": "Ayo makan bersama."
+              },
+              "tokens": ["いっしょに", "食べましょう"],
+              "distractors": ["たんじょうび", "に"],
+              "items": ["pattern:mashou", "vocab:issho", "vocab:tabemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Ya, boleh juga.",
+                "before": "",
+                "after": "、いいですね。"
+              },
+              "choices": ["ええ", "いっしょに", "あるいて"],
+              "answer": "ええ",
+              "items": ["vocab:ee", "vocab:iidesune"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Maukah menonton film bersama?"
+              },
               "choices": [
                 "いっしょにえいがを見ませんか。",
-                "いっしょにサッカーをしませんか。",
-                "きのうえいがを見ました。"
+                "えいがを見ますか。",
+                "いっしょにサッカーをしませんか。"
               ],
               "answer": "いっしょにえいがを見ませんか。",
               "items": [
@@ -2021,31 +2010,7 @@
                 "vocab:issho",
                 "vocab:eiga",
                 "vocab:mimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "サッカーをしましょう。",
-                "audioText": "サッカーをしましょう"
-              },
-              "tokens": ["Ayo", "main", "sepak", "bola"],
-              "distractors": ["stasiun", "pesawat", "melakukan"],
-              "items": ["pattern:mashou", "pattern:wo-shimasu", "vocab:sakkaa", "vocab:shimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Ya, boleh juga.",
-                "before": "",
-                "after": "、いいですね。"
-              },
-              "choices": ["ええ", "どこも", "あるいて"],
-              "answer": "ええ",
-              "items": ["vocab:ee", "vocab:iidesune"],
+              ],
               "bare": true
             }
           ]
@@ -2078,7 +2043,7 @@
                 "jp": "会います",
                 "audioText": "あいます"
               },
-              "choices": ["bertemu", "minum", "pulang"],
+              "choices": ["bertemu", "minum", "melihat; menonton"],
               "answer": "bertemu",
               "items": ["vocab:aimasu"]
             },
@@ -2092,7 +2057,7 @@
               "choices": [
                 "Kita bertemu di mana?",
                 "Anda makan di mana?",
-                "Saya pergi naik pesawat lho."
+                "Ayo bertemu di stasiun."
               ],
               "answer": "Kita bertemu di mana?",
               "items": ["pattern:mashouka", "pattern:de-basho", "vocab:doko", "vocab:aimasu"]
@@ -2122,49 +2087,53 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Kemarin saya bertemu teman."
+                "id": "Saya main sepak bola."
               },
-              "tokens": ["きのう", "ともだち", "に", "会いました"],
-              "distractors": ["何も", "から"],
-              "items": ["pattern:mashita", "vocab:kinou", "vocab:tomodachi", "vocab:aimasu"]
+              "choices": [
+                "サッカーをします。",
+                "サッカーをしましょう。",
+                "日曜日にサッカーをしました。"
+              ],
+              "answer": "サッカーをします。",
+              "items": ["pattern:wo-shimasu", "vocab:sakkaa", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Ayo makan bersama.",
+                "id": "Ya, boleh juga.",
                 "before": "",
-                "after": "食べましょう。"
+                "after": "、いいですね。"
               },
-              "choices": ["いっしょに", "いいですね", "何も"],
-              "answer": "いっしょに",
-              "items": ["pattern:mashou", "vocab:issho", "vocab:tabemasu"]
+              "choices": ["ええ", "あるいて", "いっしょに"],
+              "answer": "ええ",
+              "items": ["vocab:ee", "vocab:iidesune"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Ayo bertemu di stasiun."
+                "jp": "あしたはちょっと…。",
+                "audioText": "あしたはちょっと"
               },
               "choices": [
-                "駅で会いましょう。",
-                "駅でおちゃを飲みました。",
-                "あるいて駅へ行きます。"
+                "Besok agak susah.",
+                "Besok ulang tahun saya lho.",
+                "Pak Tanaka datang besok."
               ],
-              "answer": "駅で会いましょう。",
-              "items": ["pattern:mashou", "pattern:de-basho", "vocab:eki", "vocab:aimasu"]
+              "answer": "Besok agak susah.",
+              "items": ["vocab:ashita", "vocab:chotto"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "いっしょにごはんを食べませんか。",
-                "audioText": "いっしょにごはんをたべませんか"
+                "id": "Maukah makan bersama?"
               },
-              "tokens": ["Maukah", "makan", "bersama"],
-              "distractors": ["bertemu", "air", "kapan"],
+              "tokens": ["いっしょに", "ごはん", "を", "食べませんか"],
+              "distractors": ["どこも", "と"],
               "items": [
                 "pattern:masenka",
                 "pattern:wo-tabemasu",
@@ -2175,53 +2144,49 @@
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "なんじにあいましょうか",
-              "choices": [
-                "何時に会いましょうか。",
-                "何時にうちへ帰りますか。",
-                "何時におきますか。"
-              ],
-              "answer": "何時に会いましょうか。",
-              "items": ["pattern:mashouka", "pattern:ji-ni", "vocab:nanji", "vocab:aimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Ayo bertemu jam enam."
-              },
-              "tokens": ["六時", "に", "会いましょう"],
-              "distractors": ["あるいて", "の"],
-              "items": ["pattern:mashou", "pattern:ji-ni", "vocab:aimasu"]
-            },
-            {
-              "id": "q11",
               "type": "L09",
               "prompt": {
                 "id": "Ayo bertemu jam enam.",
                 "before": "六時に",
                 "after": "。"
               },
-              "choices": ["会いましょう", "行きましょう", "飲みましょう"],
+              "choices": ["会いましょう", "行きましょう", "来ましょう"],
               "answer": "会いましょう",
-              "items": ["pattern:mashou", "pattern:ji-ni", "vocab:aimasu"],
+              "items": ["pattern:mashou", "pattern:ji-ni", "vocab:aimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "なんじにあいましょうか",
+              "choices": ["何時に会いましょうか。", "何時にうちへ帰りますか。", "何時にねますか。"],
+              "answer": "何時に会いましょうか。",
+              "items": ["pattern:mashouka", "pattern:ji-ni", "vocab:nanji", "vocab:aimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kemarin saya bertemu teman."
+              },
+              "choices": [
+                "きのうともだちに会いました。",
+                "きのう何時におきましたか。",
+                "きのう十時にねました。"
+              ],
+              "answer": "きのうともだちに会いました。",
+              "items": ["pattern:mashita", "vocab:kinou", "vocab:tomodachi", "vocab:aimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "何時に会いましょうか。",
-                "audioText": "なんじにあいましょうか"
+                "jp": "いっしょに食べましょう。",
+                "audioText": "いっしょにたべましょう"
               },
-              "choices": [
-                "Kita bertemu jam berapa?",
-                "Jam berapa Anda pulang ke rumah?",
-                "Selesainya jam berapa?"
-              ],
-              "answer": "Kita bertemu jam berapa?",
-              "items": ["pattern:mashouka", "pattern:ji-ni", "vocab:nanji", "vocab:aimasu"],
+              "tokens": ["Ayo", "makan", "bersama"],
+              "distractors": ["kapan", "keluarga", "bertemu"],
+              "items": ["pattern:mashou", "vocab:issho", "vocab:tabemasu"],
               "bare": true
             }
           ]
@@ -2237,219 +2202,221 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "minggu depan"
+          "id": "(tidak) ke mana pun"
         },
-        "choices": ["らいしゅう", "日曜日", "あした"],
-        "answer": "らいしゅう",
-        "items": ["vocab:raishuu"]
+        "choices": ["どこも", "一人で", "いっしょに"],
+        "answer": "どこも",
+        "items": ["vocab:dokomo"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "学校",
-          "audioText": "がっこう"
+          "jp": "らいしゅう",
+          "audioText": "らいしゅう"
         },
-        "choices": ["sekolah", "rumah", "sepak bola", "televisi"],
-        "answer": "sekolah",
-        "items": ["vocab:gakkou"]
+        "choices": ["minggu depan", "kemarin", "hari ini", "hari Rabu"],
+        "answer": "minggu depan",
+        "items": ["vocab:raishuu"]
       },
       {
         "id": "t3",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu bertanya. Kamu mau naik bus:",
-          "jp": "何で行きますか。"
+          "id": "Temanmu bertanya. Kamu mau ke stasiun:",
+          "jp": "どこへ行きますか。"
         },
-        "choices": ["バスで行きます。", "ともだちと行きます。", "一人で行きます。"],
-        "answer": "バスで行きます。",
-        "items": ["pattern:de-ikimasu", "vocab:basu", "vocab:ikimasu"]
+        "choices": ["駅へ行きます。", "うちへ帰ります。", "いいえ、行きません。"],
+        "answer": "駅へ行きます。",
+        "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
       },
       {
         "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu mengajak. Kamu mau ikut:",
-          "jp": "いっしょにえいがを見ませんか。"
+          "id": "Temanmu bertanya. Kamu pergi tanpa teman:",
+          "jp": "だれと行きますか。"
         },
-        "choices": ["ええ、いいですね。", "あしたはちょっと…。", "きのうえいがを見ました。"],
-        "answer": "ええ、いいですね。",
-        "items": ["vocab:ee", "vocab:iidesune"]
+        "choices": ["一人で行きます。", "ともだちと行きます。", "バスで行きます。"],
+        "answer": "一人で行きます。",
+        "items": ["vocab:hitoride", "vocab:ikimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Maukah main sepak bola bersama?",
+          "id": "Apakah Anda datang naik kereta?",
           "before": "",
-          "after": "サッカーをしませんか。"
+          "after": "で来ましたか。"
         },
-        "choices": ["いっしょに", "ええ", "一人で"],
-        "answer": "いっしょに",
+        "choices": ["でんしゃ", "ひこうき", "えいが"],
+        "answer": "でんしゃ",
         "items": [
-          "pattern:masenka",
-          "pattern:wo-shimasu",
-          "vocab:issho",
-          "vocab:sakkaa",
-          "vocab:shimasu"
+          "pattern:de-ikimasu",
+          "pattern:mashita",
+          "pattern:desu-ka",
+          "vocab:densha",
+          "vocab:kimasu"
         ]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Besok agak susah."
+          "id": "Kapan Anda pergi ke Jepang?"
         },
-        "tokens": ["あした", "は", "ちょっと"],
-        "distractors": ["会います", "と"],
-        "items": ["vocab:ashita", "vocab:chotto"]
+        "tokens": ["いつ", "日本", "へ", "行きます", "か"],
+        "distractors": ["見ます", "ね"],
+        "items": [
+          "pattern:e-ikimasu",
+          "pattern:desu-ka",
+          "vocab:itsu",
+          "vocab:nihon",
+          "vocab:ikimasu"
+        ]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saya pergi ke sekolah."
+          "id": "Saya main sepak bola."
         },
-        "choices": ["学校へ行きます。", "でんしゃで学校へ行きます。", "あした学校へ行きますか。"],
-        "answer": "学校へ行きます。",
-        "items": ["pattern:e-ikimasu", "vocab:gakkou", "vocab:ikimasu"]
+        "choices": ["サッカーをします。", "サッカーをしましょう。", "日曜日にサッカーをしました。"],
+        "answer": "サッカーをします。",
+        "items": ["pattern:wo-shimasu", "vocab:sakkaa", "vocab:shimasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "どこであいましょうか",
-        "choices": [
-          "どこで会いましょうか。",
-          "どこでごはんを食べますか。",
-          "バスでうちへ帰ります。"
-        ],
-        "answer": "どこで会いましょうか。",
-        "items": ["pattern:mashouka", "pattern:de-basho", "vocab:doko", "vocab:aimasu"]
+        "audioText": "はい おちゃをのみます",
+        "choices": ["はい、おちゃを飲みます。", "おちゃを飲みますか。", "水を飲みます。"],
+        "answer": "はい、おちゃを飲みます。",
+        "items": ["pattern:wo-tabemasu", "vocab:hai", "vocab:ocha", "vocab:nomimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "いいえ、バスで来ました。",
-          "audioText": "いいえ バスできました"
+          "jp": "でんしゃで学校へ行きます。",
+          "audioText": "でんしゃでがっこうへいきます"
         },
-        "tokens": ["Bukan", "saya", "datang", "naik", "bus"],
-        "distractors": ["bersama", "pergi", "melakukan"],
+        "tokens": ["Saya", "pergi", "ke", "sekolah", "naik", "kereta"],
+        "distractors": ["melakukan", "makan", "sendirian"],
         "items": [
           "pattern:de-ikimasu",
-          "pattern:mashita",
-          "vocab:iie",
-          "vocab:basu",
-          "vocab:kimasu"
+          "pattern:e-ikimasu",
+          "vocab:densha",
+          "vocab:gakkou",
+          "vocab:ikimasu"
         ]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "何時に会いましょうか。",
-          "audioText": "なんじにあいましょうか"
+          "jp": "きのうえいがを見ました。",
+          "audioText": "きのうえいがをみました"
         },
         "choices": [
-          "Kita bertemu jam berapa?",
-          "Jam berapa Anda pulang ke rumah?",
-          "Jam berapa Anda tidur?"
+          "Kemarin saya menonton film.",
+          "Maukah menonton film bersama?",
+          "Apakah Anda menonton film?"
         ],
-        "answer": "Kita bertemu jam berapa?",
-        "items": ["pattern:mashouka", "pattern:ji-ni", "vocab:nanji", "vocab:aimasu"]
+        "answer": "Kemarin saya menonton film.",
+        "items": [
+          "pattern:wo-tabemasu",
+          "pattern:mashita",
+          "vocab:kinou",
+          "vocab:eiga",
+          "vocab:mimasu"
+        ]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Anda pergi naik apa?"
+          "id": "Saya pergi naik pesawat."
         },
-        "tokens": ["何で", "行きます", "か"],
+        "tokens": ["ひこうき", "で", "行きます"],
         "distractors": ["サッカー", "は"],
-        "items": ["pattern:de-ikimasu", "pattern:desu-ka", "vocab:ikimasu"]
+        "items": ["pattern:de-ikimasu", "vocab:hikouki", "vocab:ikimasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Anda pergi ke mana?",
-          "before": "どこへ",
-          "after": "か。"
+          "id": "Saya makan nasi.",
+          "before": "ごはんを",
+          "after": "。"
         },
-        "choices": ["行きます", "来ます", "帰ります"],
-        "answer": "行きます",
-        "items": ["pattern:e-ikimasu", "pattern:desu-ka", "vocab:doko", "vocab:ikimasu"]
+        "choices": ["食べます", "会います", "帰ります"],
+        "answer": "食べます",
+        "items": ["pattern:wo-tabemasu", "vocab:gohan", "vocab:tabemasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "らいしゅういきます",
-        "choices": ["らいしゅう行きます。", "らいしゅうにほんへ行きます。", "ともだちと行きます。"],
-        "answer": "らいしゅう行きます。",
-        "items": ["vocab:raishuu", "vocab:ikimasu"]
+        "audioText": "みずをのみます",
+        "choices": ["水を飲みます。", "はい、おちゃを飲みます。", "何を飲みますか。"],
+        "answer": "水を飲みます。",
+        "items": ["pattern:wo-tabemasu", "vocab:mizu", "vocab:nomimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Apakah Anda menonton film?"
+          "id": "Saya pulang ke rumah naik bus."
         },
-        "choices": ["えいがを見ますか。", "おちゃを飲みますか。", "何を食べますか。"],
-        "answer": "えいがを見ますか。",
-        "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:eiga", "vocab:mimasu"]
+        "choices": ["バスでうちへ帰ります。", "うちへ帰ります。", "何時にうちへ帰りますか。"],
+        "answer": "バスでうちへ帰ります。",
+        "items": [
+          "pattern:de-ikimasu",
+          "pattern:e-ikimasu",
+          "vocab:basu",
+          "vocab:uchi",
+          "vocab:kaerimasu"
+        ]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Maukah makan bersama?",
-          "before": "いっしょに",
-          "after": "を食べませんか。"
+          "id": "Tanggal 7 Juli saya datang dengan keluarga.",
+          "before": "七月七日に",
+          "after": "と来ます。"
         },
-        "choices": ["ごはん", "えいが", "学校"],
-        "answer": "ごはん",
-        "items": [
-          "pattern:masenka",
-          "pattern:wo-tabemasu",
-          "vocab:issho",
-          "vocab:gohan",
-          "vocab:tabemasu"
-        ],
+        "choices": ["かぞく", "ごはん", "たんじょうび"],
+        "answer": "かぞく",
+        "items": ["pattern:ji-ni", "pattern:to-ikimasu", "vocab:kazoku", "vocab:kimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Mbak Rina datang ke Jepang bulan April."
+          "id": "Kemarin saya bertemu teman."
         },
         "choices": [
-          "リナさんは四月ににほんへ来ました。",
-          "キムさんはきのう学校へ来ました。",
-          "リナさんはがくせいです。"
+          "きのうともだちに会いました。",
+          "きのう何時におきましたか。",
+          "きのう十時にねました。"
         ],
-        "answer": "リナさんは四月ににほんへ来ました。",
-        "items": [
-          "pattern:san",
-          "pattern:e-ikimasu",
-          "pattern:mashita",
-          "vocab:nihon",
-          "vocab:kimasu"
-        ],
+        "answer": "きのうともだちに会いました。",
+        "items": ["pattern:mashita", "vocab:kinou", "vocab:tomodachi", "vocab:aimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "行きましょう。",
-          "audioText": "いきましょう"
+          "jp": "らいしゅう日本へ行きます。",
+          "audioText": "らいしゅうにほんへいきます"
         },
-        "tokens": ["Ayo", "pergi"],
-        "distractors": ["kereta", "film", "bersama"],
-        "items": ["pattern:mashou", "vocab:ikimasu"],
+        "tokens": ["Minggu", "depan", "saya", "pergi", "ke", "Jepang"],
+        "distractors": ["datang", "melakukan", "kereta"],
+        "items": ["pattern:e-ikimasu", "vocab:raishuu", "vocab:nihon", "vocab:ikimasu"],
         "bare": true
       }
     ]

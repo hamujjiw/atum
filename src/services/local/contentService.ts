@@ -1,4 +1,5 @@
 import type {
+  CitySign,
   Course,
   ExamContent,
   Item,
@@ -8,6 +9,7 @@ import type {
   UnitContent,
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
+import type { Story } from '@/domain/story'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import glossaryJson from '../../../content/glossary.json'
@@ -15,6 +17,8 @@ import courseJson from '../../../content/stages.json'
 import itemsJson from '../../../content/items.json'
 import kanaJson from '../../../content/kana.json'
 import placementJson from '../../../content/placement.json'
+import signsJson from '../../../content/signs.json'
+import storiesJson from '../../../content/stories.json'
 import type { ContentService } from '../types'
 import { contentTranslator, type ContentTranslator, type Dictionary } from './contentLocale'
 import { localeService } from './localeService'
@@ -37,6 +41,20 @@ export const itemList = (itemsJson as unknown as Item[]).map((item) =>
   translator ? translator.item(item) : item,
 )
 export const kanaTable = kanaJson as unknown as KanaTable
+/** Cerita bergambar per unit (tugas 22). */
+export const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
+  translator ? translator.story(story) : story,
+)
+
+export function storyOf(unitId: string): Story | undefined {
+  return stories.find((story) => story.unit === unitId)
+}
+
+/** Papan kota untuk soal baca papan di tab Huruf (Kanji di Jalan). */
+export const citySigns: CitySign[] = signsJson.signs.map((sign) =>
+  translator ? translator.sign(sign) : sign,
+)
+
 export const itemsById: Record<string, Item> = Object.fromEntries(
   itemList.map((item) => [item.id, item]),
 )
@@ -48,16 +66,40 @@ export const glossary = new Map<string, Gloss>([
   ]),
   ...itemList
     .filter((item) => item.type === 'vocab')
-    .map((item): [string, Gloss] => [
-      item.jp,
-      {
-        romaji: item.romaji ?? '',
-        meaning: item.meaning ?? '',
-        id: item.id,
-        ...(item.kana && item.kana !== item.jp ? { kana: item.kana } : {}),
-      },
-    ]),
+    .flatMap((item): [string, Gloss][] =>
+      [item.jp, ...(item.kanji ? [item.kanji] : [])].map((jp) => [
+        jp,
+        {
+          romaji: item.romaji ?? '',
+          meaning: item.meaning ?? '',
+          id: item.id,
+          ...(item.kana && item.kana !== jp ? { kana: item.kana } : {}),
+        },
+      ]),
+    ),
 ])
+
+/**
+ * Bentuk kanji dari kata yang dikenalkan dalam kana (今日 dari きょう, 好きです dari すきです), panjang dulu.
+ * Rekaman suara dibuat dari teks aslinya, jadi teks berkanji dicari lagi lewat bentuk kananya.
+ */
+const kanaForms = [
+  ...itemList
+    .filter((item) => item.kanjiFrom && item.kana)
+    .map((item) => [item.kanji ?? item.jp, item.kana ?? ''] as const),
+  ...(glossaryJson as { jp: string; kana?: string; form?: boolean }[])
+    .filter((entry) => entry.form && entry.kana)
+    .map((entry) => [entry.jp, entry.kana ?? ''] as const),
+].sort((a, b) => b[0].length - a[0].length)
+
+/** Teks dengan bentuk kanji dikembalikan ke kana aslinya (今日は休みです jadi きょうはやすみです). */
+export function plainOf(text: string): string {
+  if (!hasKanji(text)) return text
+  return kanaForms.reduce(
+    (out, [jp, kana]) => (out.includes(jp) ? out.split(jp).join(kana) : out),
+    text,
+  )
+}
 
 /**
  * Kamus untuk teks yang ditampilkan: kanji tunggal ikut masuk (dengan bacaan untuk suaranya sebagai furigana)
@@ -138,6 +180,7 @@ const pictureByJp = new Map([
       : [],
   ),
   ...pictured.map((item) => [item.jp, item.emoji ?? ''] as const),
+  ...pictured.flatMap((item) => (item.kanji ? [[item.kanji, item.emoji ?? ''] as const] : [])),
 ])
 
 export function pictureOf(jp: string): string | undefined {
@@ -164,8 +207,12 @@ export const contentService: ContentService = {
     const placement = placementJson as unknown as PlacementContent
     return translator ? translator.placement(placement) : placement
   },
-  async getStrokes() {
-    return (await import('../../../content/strokes.json')).default as StrokeData
+  async getStrokes(kind = 'kana') {
+    const data =
+      kind === 'kanji'
+        ? await import('../../../content/strokes-kanji.json')
+        : await import('../../../content/strokes.json')
+    return data.default as StrokeData
   },
   async getExam(examId) {
     const loader = examFiles[`../../../content/exams/${examId}.json`]

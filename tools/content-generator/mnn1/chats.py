@@ -7,41 +7,37 @@ from core import *
 # Sapaan tanpa nama orang, supaya kucing lawan bicara tidak memperkenalkan diri dengan nama manusia.
 HAJIME = sentence('u1', 'はじめまして。', 'Salam kenal.', 'Nice to meet you.')
 
-chat('u1', 'restoran',
-     'Acara kenalan pelajar asing di sebuah kedai ramen. {nama} menghampirimu. Kamu pelajar dari Indonesia.',
-     "A meetup for international students at a ramen shop. {nama} comes over. You're a student from Indonesia.", [
-         turn(HAJIME, 'よろしくおねがいします。', ['あのひとはたなかさんです。', 'いいえ、がくせいじゃありません。']),
-         turn('あなたはがくせいですか。', 'はい、がくせいです。', ['いいえ、かいしゃいんです。', 'はい、かいしゃいんです。']),
-         turn('あなたはインドネシアじんですか。', 'はい、インドネシアじんです。',
-              ['いいえ、がくせいじゃありません。', 'たなかさんはにほんじんです。'], typed=True,
-              also=['はい、そうです。']),
-         turn('あのひとはだれですか。', 'あのひとはやまださんです。', ['あのひとはたなかさんです。', 'あのひとはてんいんです。'],
-              'Dia menunjuk gurumu, Bu Yamada.', 'They point at your teacher, Ms. Yamada.'),
-         turn('ジョンさんはせんせいですか。', 'いいえ、いしゃです。', ['はい、そうです。', 'わたしはせんせいじゃありません。'],
-              'Mas John, temanmu, bekerja sebagai dokter.', 'Your friend John works as a doctor.', typed=True),
+chat('u1', 'taman',
+     'Sore hari di taman kota. {nama} duduk di bangku sebelahmu lalu menyapa. Kamu pelajar dari Indonesia.',
+     "A late afternoon in the city park. {nama} sits on the bench next to you and says hi. You're a student from Indonesia.", [
+         turn(HAJIME, 'よろしくおねがいします。', ['あのひとはたなかさんです。', 'こんばんは、キムさん。']),
+         turn('インドネシアじんですか。', 'はい、インドネシアじんです。',
+              ['いいえ、キムです。', 'たなかさんはにほんじんです。'], typed=True, also=['はい、そうです。']),
+         turn('がくせいですか。', 'はい、がくせいです。', ['いいえ、やまださんです。', 'こちらはキムさんです。']),
+         turn('あのひとはだれですか。', 'あのひとはやまださんです。', ['あのひとはたなかさんじゃないです。', 'わたしもインドネシアじんです。'],
+              'Dia menunjuk temanmu, Bu Yamada.', 'They point at your friend, Ms. Yamada.'),
+         turn('あのひともインドネシアじんですか。', 'いいえ、にほんじんです。', ['はい、そうです。', 'わたしもインドネシアじんです。'],
+              'Bu Yamada orang Jepang.', 'Ms. Yamada is Japanese.', typed=True),
      ])
 
 chat('u2', 'toko',
-     'Kamu masuk ke toko jam. {nama} pegawai tokonya.',
-     'You walk into a watch shop. {nama} works there.', [
-         turn('いらっしゃいませ。', 'このとけいはどこのですか。', ['これはほんです。', 'あのくるまはだれのですか。'],
-              'Kamu tertarik pada sebuah jam dan ingin tahu buatan mana.',
-              'A watch catches your eye, and you want to know where it is from.'),
-         turn('にほんのです。', 'じゃ、これをください。', ['それはペンじゃありません。', 'しょくどうはそこです。'],
-              'Kamu memutuskan membelinya.', 'You decide to buy it.', typed=True),
-         turn('そのかさはあなたのですか。', 'はい、わたしのです。', ['いいえ、かばんです。', 'このじしょはキムさんのです。'],
-              'Payung di dekat kasir memang punyamu.', 'The umbrella by the register is yours.', typed=True,
-              also=['はい、そうです。']),
-         turn('トイレはあそこです。', 'どうも。', ['いらっしゃいませ。', 'そこはしょくどうですか。'],
-              'Tadi kamu sempat bertanya letak toilet.', 'Earlier you asked where the restroom is.'),
+     'Kamu mampir ke toko kecil dekat stasiun. {nama} pegawai tokonya.',
+     'You drop by a small shop near the station. {nama} works there.', [
+         turn('いらっしゃいませ。', 'すみません、トイレはどこですか。', ['これはかさです。', 'わたしのです。'],
+              'Kamu mau ke toilet dulu.', 'You want to use the restroom first.'),
+         turn('トイレはあそこです。', 'どうも。', ['いらっしゃいませ。', 'ここはトイレですか。']),
+         turn('コーヒーですか、おちゃですか。', 'おちゃです。', ['みずです。', 'はい、わたしのです。'],
+              'Kamu mau teh.', 'You want tea.', typed=True, also=['おちゃ、おねがいします。']),
+         turn('あのかさはだれのですか。', 'わたしのです。', ['くつのみせです。', 'あれはかばんです。'],
+              'Payung di dekat pintu itu punyamu.', 'The umbrella by the door is yours.', typed=True),
      ], them='celemek')
 
-chat('u3', 'kantor',
-     'Jam istirahat di kantor. {nama} rekan kerjamu.',
-     'Break time at the office. {nama} is your coworker.', [
+chat('u3', 'rumah',
+     'Sore hari di rumah. {nama} teman serumahmu, dan kalian sedang mengatur jadwal minggu ini.',
+     "An afternoon at home. {nama} is your housemate, and you're sorting out this week's plans.", [
          turn('今何時ですか。', '三時です。', ['きょうはやすみです。', 'いいえ、五時です。'],
               'Jam dinding menunjukkan jam tiga.', 'The wall clock says three.', typed=True),
-         turn('何時までですか。', 'しごとは五時までです。', ['いいえ、あしたはやすみじゃありません。', '七時半です。'],
+         turn('何時までですか。', 'しごとは五時までです。', ['いいえ、あしたはやすみじゃないです。', '七時半です。'],
               'Dia bertanya kerjamu sampai jam berapa. Kerjamu selesai jam lima.',
               "They ask until when you work. You finish at five."),
          turn('あしたはたらきますか。', 'あしたははたらきません。', ['毎日はたらきます。', '月曜日にはたらきます。'],
@@ -50,11 +46,11 @@ chat('u3', 'kantor',
               'Kamu biasanya bangun jam enam.', 'You usually get up at six.', typed=True),
          turn('何時にねますか。', '十一時にねます。', ['六時におきます。', 'きのう十時にねました。'],
               'Kamu biasanya tidur jam sebelas.', 'You usually go to bed at eleven.'),
-     ], me='jas', them='jas')
+     ])
 
-chat('u4', 'jalan',
-     'Kamu bertemu {nama} di jalan. Dia ingin mengajakmu nonton film.',
-     'You run into {nama} on the street. They want to invite you to a movie.', [
+chat('u4', 'stasiun',
+     'Kamu bertemu {nama} di stasiun. Dia ingin mengajakmu nonton film.',
+     'You run into {nama} at the station. They want to invite you to a movie.', [
          turn('いっしょにえいがを見ませんか。', 'ええ、いいですね。', ['あしたはちょっと…。', '何も食べません。'],
               'Kamu mau ikut.', 'You want to go.'),
          turn('どこで会いましょうか。', '駅で会いましょう。', ['学校でごはんを食べます。', 'うちへ帰ります。'],
@@ -68,31 +64,31 @@ chat('u4', 'jalan',
               typed=True),
      ])
 
-chat('u5', 'rumah',
-     '{nama} main ke rumahmu sambil membawa oleh-oleh.',
-     '{nama} comes over to your place with a souvenir.', [
+chat('u5', 'restoran',
+     '{nama} mengajakmu makan di warung tenda. Dia juga membawa oleh-oleh untukmu.',
+     '{nama} takes you to eat at a food stall. They also brought you a souvenir.', [
          turn('おみやげです。どうぞ。', 'ありがとうございます。', ['いいえ、まだです。', 'キムさんにもらいました。'], typed=True),
-         turn('だれにもらいましたか。', '母にかばんをもらいました。', ['母に花をあげました。', 'ともだちにかさをかりました。'],
-              'Dia menanyakan tas barumu. Tas itu dari ibumu.', 'They ask about your new bag. It was from your mom.'),
-         turn('もうひるごはんを食べましたか。', 'いいえ、まだです。', ['はい、もう食べました。', 'もうひるごはんを食べました。'],
+         turn('もうひるごはんを食べましたか。', 'いいえ、まだです。', ['はい、もう食べました。', 'ごちそうさまでした。'],
               'Kamu belum makan siang.', "You haven't had lunch yet.", typed=True),
-         turn('いっしょにごはんを食べませんか。', 'ええ、いいですね。', ['あしたはちょっと…。', 'はい、もう食べました。'],
-              'Kamu mau makan bersama.', 'You want to eat together.'),
-         turn('何で食べますか。', 'はしで食べます。', ['スプーンでごはんを食べます。', 'えいごで書きます。'],
-              'Kamu biasa makan pakai sumpit.', 'You usually eat with chopsticks.'),
+         turn('やたいで何を食べますか。', 'やたいでラーメンを食べます。', ['はしで食べます。', 'ともだちに花をあげます。'],
+              'Kamu mau makan ramen.', 'You want ramen.'),
+         turn('おちゃです。どうぞ。', 'いただきます。', ['ごちそうさまでした。', 'いいえ、まだです。'],
+              'Tehnya datang dan kamu mau langsung minum.', 'The tea arrives and you are about to drink it.'),
+         turn('ラーメンは何で食べますか。', 'ラーメンをはしで食べます。', ['スプーンでごはんを食べます。', 'えいごで書きます。'],
+              'Kamu makan ramen pakai sumpit.', 'You eat ramen with chopsticks.'),
      ])
 
-chat('u6', 'taman',
-     'Kamu dan {nama} duduk-duduk di taman sambil mengobrol.',
-     'You and {nama} hang out in the park and chat.', [
-         turn('あなたのまちはどうですか。', 'しずかなまちです。', ['駅はにぎやかです。', 'このくるまは高いです。'],
+chat('u6', 'jalan',
+     'Kamu dan {nama} jalan-jalan keliling kota sambil mengobrol.',
+     'You and {nama} stroll around town and chat.', [
+         turn('まちはどうですか。', 'しずかなまちです。', ['駅はにぎやかです。', 'このくるまは高いです。'],
               'Kota asalmu tenang.', 'Your hometown is quiet.'),
          turn('にほんごはどうですか。', 'にほんごはむずかしいですが、おもしろいです。',
               ['このほんはおもしろくないです。', 'つまらないえいがでした。'],
               'Menurutmu bahasa Jepang sulit, tapi menarik.', 'You find Japanese hard, but fun.'),
          turn('かんじがわかりますか。', 'すこしわかります。', ['かんじがぜんぜんわかりません。', 'よくわかります。'],
               'Kamu baru mengerti sedikit kanji.', 'You understand a little kanji so far.', typed=True),
-         turn('サッカーがすきですか。', 'はい、とてもすきです。', ['しゅくだいがきらいです。', 'おんがくはきらいじゃありません。'],
+         turn('サッカーがすきですか。', 'はい、とてもすきです。', ['しゅくだいがきらいです。', 'おんがくはきらいじゃないです。'],
               'Kamu suka sekali sepak bola.', 'You really love soccer.', typed=True),
          turn('時間がありますか。', 'きょうは時間がありません。', ['よくえいがを見ます。', 'りょうりがすきです。'],
               'Dia mengajak main bola sekarang, tapi hari ini kamu sibuk.',
@@ -107,9 +103,9 @@ chat('u7', 'rumah',
               'Kamu melihat kuncinya di atas meja.', 'You saw their keys on the desk.'),
          turn('さいふはどこですか。', 'さいふはかばんの中にあります。', ['かぎはつくえの上にありますよ。', 'テーブルの上にあります。'],
               'Dompetnya ada di dalam tasnya.', 'Their wallet is in their bag.', typed=True),
-         turn('れいぞうこに何がありますか。', 'れいぞうこの中にみずがあります。', ['へやに何もありません。', 'かばんの中にペンがあります。'],
+         turn('れいぞうこに何がありますか。', 'れいぞうこの中にみずがあります。', ['へやに何もありません。', 'かばんの中にさいふがあります。'],
               'Sebelum pulang dia haus. Di kulkas cuma ada air.', 'They are thirsty before leaving. There is only water in the fridge.'),
-         turn('スーパーはどこにありますか。', 'びょういんのとなりにあります。', ['駅の左にこうえんがあります。', 'きょうしつの中にいます。'],
+         turn('スーパーはどこにありますか。', 'びょういんのとなりにあります。', ['駅の左にこうえんがあります。', 'みせの中にいます。'],
               'Dia mau belanja di jalan pulang. Supermarketnya di sebelah rumah sakit.',
               'They want to shop on the way home. The supermarket is next to the hospital.', typed=True),
      ])
@@ -174,9 +170,9 @@ chat('u11', 'klinik',
               typed=True),
      ], them='jas-putih')
 
-chat('u12', 'sekolah',
-     'Istirahat di sekolah. {nama} teman sekelas barumu.',
-     'Break time at school. {nama} is your new classmate.', [
+chat('u12', 'taman',
+     'Sore hari di taman. {nama} teman barumu dari kelas bahasa.',
+     'An afternoon in the park. {nama} is a new friend from your language class.', [
          turn('休みの日は何をしますか。', 'ゲームをしたり、えいがを見たりします。',
               ['きょうはへやをそうじしなければなりません。', 'せんせいになりたいです。'],
               'Di hari libur kamu biasanya main gim dan nonton film.', 'On days off you usually play games and watch movies.'),
@@ -187,7 +183,7 @@ chat('u12', 'sekolah',
               "You're getting close, so they switch to casual talk. You're free tomorrow."),
          turn('いっしょにえいが見ない？', 'うん、見る。', ['ううん、行かない。', 'えいがを見た。'],
               'Kamu mau ikut.', 'You want to go.', typed=True),
-     ], me='seragam', them='seragam')
+     ])
 
 chat('u13', 'taman',
      'Minggu ini ada festival di taman. {nama} mengajakmu.',
@@ -237,7 +233,7 @@ chat('u15', 'rumah',
 chat('u16', 'bandara',
      'Kamu akan berangkat kuliah ke Jepang. {nama} mengantarmu ke bandara.',
      "You're leaving to study in Japan. {nama} sees you off at the airport.", [
-         turn('あなたのゆめは何ですか。', 'にほんごのせんせいになることです。', ['せかいりょこうをしたいです。', 'しょうらい、いなかにすみたいです。'],
+         turn('ゆめは何ですか。', 'にほんごのせんせいになることです。', ['せかいりょこうをしたいです。', 'しょうらい、いなかにすみたいです。'],
               'Kamu ingin jadi guru bahasa Jepang.', 'You want to become a Japanese teacher.'),
          turn('がんばったら、きっとできると思います。', 'はい、がんばります。', ['いくらねても、ねむいです。', 'いくらべんきょうしても、かんじはむずかしいです。'],
               typed=True),

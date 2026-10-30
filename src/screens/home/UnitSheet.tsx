@@ -1,10 +1,12 @@
 import { StageCostumeCard } from '@/components/app/CostumeReward'
 import { BottomSheet, Button, Icon } from '@/components/ui'
+import { tahapOf } from '@/domain/city'
 import { stagePuzzles } from '@/domain/costume'
 import type { UnitView } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
 import { usePuzzleSeed } from '@/hooks/useMascot'
-import { course } from '@/services/local/contentService'
+import { useNavigate } from 'react-router'
+import { course, storyOf } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Home.module.css'
@@ -23,6 +25,8 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
   // Kostum yang sedang dikumpulkan: yang pertama belum lengkap, atau yang terakhir kalau semua lengkap.
   const puzzles = stage ? stagePuzzles(stage, progress, seed) : []
   const costume = puzzles.find((puzzle) => !puzzle.owned) ?? puzzles.at(-1)
+  const navigate = useNavigate()
+  const story = unit ? storyOf(unit.meta.id) : undefined
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
   const canSkip =
     unit?.status === 'current' && unit.test.status === 'locked' && unit.meta.test.playable
@@ -47,8 +51,14 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
       }
     >
       {unit && (
-        <div className={styles.sheetBody} data-tahap={unit.meta.stage}>
-          <p className={styles.muted}>{unit.meta.goal}</p>
+        <div className={styles.sheetBody} data-tahap={tahapOf(unit.meta.stage)}>
+          <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+          {story && unit.status === 'completed' && (
+            <Button block variant="secondary" onClick={() => navigate(`/cerita/${unit.meta.id}`)}>
+              <Icon name="book" size={20} />
+              {t.story.open}
+            </Button>
+          )}
           {costume && (
             <StageCostumeCard
               costume={costume.costume}

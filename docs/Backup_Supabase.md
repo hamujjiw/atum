@@ -1,0 +1,24 @@
+# Backup dan pemulihan Supabase
+
+Paket gratis Supabase tidak punya backup otomatis. Workflow `.github/workflows/backup-supabase.yml` mengekspor data tabel `profiles`, `progress`, `srs`, dan `admins` setiap hari, mengenkripsinya, dan menyimpannya sebagai artefak GitHub Actions selama 14 hari.
+
+## Menyalakan
+
+1. Di dasbor Supabase buka Connect, pilih **Session pooler**, salin alamatnya (berisi kata sandi database). Di GitHub: Settings > Secrets and variables > Actions > New repository secret, nama `SUPABASE_DB_URL`.
+2. Buat kata sandi panjang acak, simpan di pengelola kata sandi, lalu isi sebagai secret `BACKUP_PASSPHRASE`. Tanpa kata sandi ini backup tidak bisa dibuka.
+3. Buka tab Actions > Backup Supabase > Run workflow untuk mencoba sekali. Pastikan ada artefak `atum-backup-terenkripsi`.
+
+## Apa yang termasuk
+
+- Isi tabel public saja. Akun (tabel `auth`, termasuk hash kata sandi) **tidak** diekspor, supaya data paling sensitif tidak ikut tersimpan di GitHub. Setelah pemulihan, pengguna masuk lagi dengan Google atau atur ulang kata sandi.
+- Skema tabel tidak ikut; skemanya ada di `supabase/migrations/`.
+
+## Memulihkan
+
+1. Unduh artefak dari tab Actions, ekstrak zip-nya, lalu dekripsi:
+   `gpg --output backup.sql.gz --decrypt atum-backup-TANGGAL.sql.gz.gpg`
+2. Pastikan proyek tujuan sudah punya tabel (jalankan migrasi di `supabase/migrations/`) dan akun pengguna dengan id yang sama sudah ada di `auth.users` (profil memakai kunci asing ke akun itu).
+3. Muat data: `gzip -dc backup.sql.gz | psql "ALAMAT_DATABASE"`.
+4. Periksa jumlah baris tiap tabel.
+
+Untuk proyek baru yang akunnya kosong, pemulihan hanya berguna kalau akun dibuat ulang dengan id lama. Backup ini terutama melindungi dari data yang terhapus atau rusak di proyek yang sama, bukan dari proyek yang hilang seluruhnya. Kalau itu juga ingin dicakup, pakai paket Supabase Pro yang punya backup penuh.

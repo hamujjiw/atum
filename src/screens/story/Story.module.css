@@ -1,0 +1,257 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 56px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.dots li[data-state='done'] {
+  background: var(--color-primary-border);
+}
+
+.dots li[data-state='now'] {
+  width: 18px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+
+/* Panel komik: latar obrolan dan kucing ber-rig yang berdiri di tanahnya. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  height: clamp(180px, 34dvh, 280px);
+  margin: 0 var(--space-4);
+  overflow: hidden;
+  border: 3px solid var(--color-text);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-faint);
+  animation: panel-in var(--duration-slow) var(--ease-out);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: var(--scene-dim);
+}
+
+.cats {
+  position: absolute;
+  inset: auto var(--space-3) 4% var(--space-3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 70%;
+  container-type: size;
+}
+
+.cat {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(40%, 92cqh);
+  height: 100%;
+}
+
+.cats[data-count='3'] .cat {
+  width: min(31%, 80cqh);
+}
+
+.caption {
+  margin: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+}
+
+.bubble {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  animation: panel-in var(--duration-slow) var(--ease-out) backwards;
+}
+
+.bubble + .bubble {
+  animation-delay: 120ms;
+}
+
+.bubbleMe {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-faint);
+}
+
+.bubbleText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.who {
+  color: var(--color-primary-ink);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+}
+
+.jp {
+  font-size: var(--text-body);
+}
+
+.meaning {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.question,
+.done {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+}
+
+.done {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.kicker {
+  color: var(--color-done-text);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prompt {
+  margin: 0;
+  font-size: var(--text-heading);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding: var(--space-2) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.meaningToggle {
+  align-self: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  color: var(--color-primary-ink);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+}
+
+/* Arti terbuka di bawah tiap gelembung: panel dikecilkan supaya semuanya tetap muat satu layar. */
+.screen[data-meaning] .panel {
+  height: clamp(130px, 22dvh, 240px);
+}
+
+@media (max-height: 720px) {
+  .panel {
+    height: clamp(150px, 30dvh, 280px);
+  }
+
+  .caption {
+    font-size: var(--text-micro);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .bubble {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .screen {
+    width: min(100%, 680px);
+    margin: 0 auto;
+  }
+}

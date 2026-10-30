@@ -1,0 +1,807 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  html,
+  body {
+    margin: 0;
+    background: transparent;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module">
+  // Model Shinkansen 3D untuk klip tiba di kota. Dirender ke PNG transparan oleh render.mjs.
+  import * as THREE from 'three'
+
+  const params = new URLSearchParams(location.search)
+  const OPEN = params.get('open') === '1'
+  const W = 1200
+  const H = 1848
+  const VANISH = { x: 30, y: 700 } // titik hilang di gambar (piksel), cocok dengan latar 2D
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    preserveDrawingBuffer: true,
+  })
+  renderer.setSize(W, H)
+  renderer.setPixelRatio(1)
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.05
+  document.body.appendChild(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 800)
+  // train: hanya kereta (PNG transparan); back: latar sudut pembuka tanpa kereta;
+  // wide dan close: kereta berhenti dilihat dari samping, jauh dan dekat.
+  const MODE = params.get('mode') || 'train'
+  const OPAQUE = MODE !== 'train'
+  const SHOW_TRAIN = MODE !== 'back'
+  const DOOR_Z = -45.2
+  if (MODE === 'train' || MODE === 'back') {
+    camera.position.set(0, 4.2, 4)
+    camera.lookAt(0, 4.2, 3)
+    camera.setViewOffset(W, H, W / 2 - VANISH.x, H / 2 - VANISH.y, W, H)
+  } else if (MODE === 'wide') {
+    camera.fov = 62
+    camera.updateProjectionMatrix()
+    camera.position.set(-17, 1.75, DOOR_Z + 0.4)
+    camera.lookAt(0, 1.75, DOOR_Z + 0.4)
+  } else {
+    camera.fov = 62
+    camera.updateProjectionMatrix()
+    camera.position.set(-5.4, 1.65, DOOR_Z + 0.5)
+    camera.lookAt(0, 1.65, DOOR_Z + 0.5)
+  }
+  renderer.setClearColor(0xcfe3f2, OPAQUE ? 1 : 0)
+
+  // ---------- Ukuran kereta (meter) ----------
+  const X0 = 2.6
+  const HALF = 1.7
+  const Y_BOTTOM = 0.42
+  const BODY_H = 3.65
+  const Y_TOP = Y_BOTTOM + BODY_H
+  // Bidikan samping hanya melihat sebagian kereta; kereta yang lebih pendek membuat teksturnya lebih tajam.
+  const Z_TAIL = MODE === 'wide' || MODE === 'close' ? -95 : -260
+  const Z_BODY_END = -23
+  const Z_TIP = -10
+  const CAR = 25
+
+  function ringParams(t) {
+    // t = 0 di ujung badan lurus, 1 di ujung hidung.
+    const taper = Math.pow(Math.max(0, 1 - Math.pow(t, 2.3)), 0.52)
+    const a = Math.hypot(HALF * taper, 0.24)
+    const yt = Y_TOP - (Y_TOP - 2.05) * Math.pow(t, 1.65)
+    const yb = Y_BOTTOM + (1.2 - Y_BOTTOM) * Math.pow(t, 2.2)
+    const n = 4.4 - 2.1 * t
+    return { a, yt, yb, n }
+  }
+
+  const U_SPAN = Z_TIP - Z_TAIL
+  const uOfZ = (z) => (z - Z_TAIL) / U_SPAN
+  const zOfT = (t) => Z_BODY_END + t * (Z_TIP - Z_BODY_END)
+
+  // ---------- Tekstur badan (u sepanjang kereta, v mengelilingi penampang) ----------
+  const TEX_W = 8192
+  const TEX_H = 1024
+  const canvas = document.createElement('canvas')
+  canvas.width = TEX_W
+  canvas.height = TEX_H
+  const g = canvas.getContext('2d')
+
+  const N_BODY = 4.4
+  // v (sisi kiri, -x) untuk fraksi tinggi f di penampang badan.
+  function vOf(f) {
+    const ey = 2 * f - 1
+    const s = Math.sign(ey) * Math.pow(Math.abs(ey), N_BODY / 2)
+    return (Math.PI - Math.asin(s)) / (2 * Math.PI)
+  }
+  const px = (z) => uOfZ(z) * TEX_W
+  // v (sisi kanan, +x): sama, tapi menelusuri keliling berlawanan arah.
+  function vOfRight(f) {
+    const ey = 2 * f - 1
+    const s = Math.sign(ey) * Math.pow(Math.abs(ey), N_BODY / 2)
+    const v = Math.asin(s) / (2 * Math.PI)
+    return v < 0 ? v + 1 : v
+  }
+  const band = (f1, f2, z1, z2, fill, r = 0, both = false) => {
+    const y1 = vOf(f2) * TEX_H
+    const y2 = vOf(f1) * TEX_H
+    g.fillStyle = fill
+    g.beginPath()
+    g.roundRect(px(z1), y1, px(z2) - px(z1), y2 - y1, r)
+    g.fill()
+    if (both) {
+      g.beginPath()
+      g.rect(px(z1), vOfRight(f1) * TEX_H, px(z2) - px(z1), (vOfRight(f2) - vOfRight(f1)) * TEX_H)
+      g.fill()
+    }
+  }
+
+  g.fillStyle = '#F2F6FA'
+  g.fillRect(0, 0, TEX_W, TEX_H)
+  // Atap sedikit lebih gelap, rok bawah gelap.
+  band(0.9, 1.0, Z_TAIL, Z_TIP, '#D9E1EA')
+  band(0.0, 0.1, Z_TAIL, Z_BODY_END, '#38404C', 0, true)
+  // Pita biru dan garis tipis.
+  band(0.3, 0.4, Z_TAIL, zOfT(0.86), '#1D4FA8', 0, true)
+  band(0.25, 0.28, Z_TAIL, zOfT(0.82), '#6D9AE0', 0, true)
+  // Pintu dan jendela.
+  const doorZs = []
+  for (let k = 0; k < 8; k++) {
+    doorZs.push(Z_BODY_END - 2.8 - CAR * k, Z_BODY_END - 22.2 - CAR * k)
+  }
+  doorZs.sort((x, y) => y - x)
+  const glassGrad = (z1, z2) => {
+    const gr = g.createLinearGradient(0, vOf(0.78) * TEX_H, 0, vOf(0.5) * TEX_H)
+    gr.addColorStop(0, '#2B3F5E')
+    gr.addColorStop(1, '#16233A')
+    return gr
+  }
+  for (const dz of doorZs) {
+    if (dz < Z_TAIL + 4) continue
+    const open = OPEN && Math.abs(dz - DOOR_Z) < 0.01
+    band(0.2, 0.83, dz - 0.75, dz + 0.75, open ? '#2A3140' : '#E9EEF4', 6)
+    if (open) {
+      // Isi lorong digambar di bidang tersendiri (lihat doorway di bawah); di sini cukup karet pintunya.
+      band(0.22, 0.8, dz - 0.62, dz + 0.62, '#1F2530', 4)
+    } else {
+      g.strokeStyle = '#8795A5'
+      g.lineWidth = 3
+      g.strokeRect(
+        px(dz - 0.75),
+        vOf(0.83) * TEX_H,
+        px(dz + 0.75) - px(dz - 0.75),
+        (vOf(0.2) - vOf(0.83)) * TEX_H,
+      )
+      band(0.52, 0.76, dz - 0.6, dz - 0.06, glassGrad(), 4)
+      band(0.52, 0.76, dz + 0.06, dz + 0.6, glassGrad(), 4)
+      g.strokeStyle = '#8795A5'
+      g.beginPath()
+      g.moveTo(px(dz), vOf(0.83) * TEX_H)
+      g.lineTo(px(dz), vOf(0.2) * TEX_H)
+      g.stroke()
+      band(0.3, 0.4, dz - 0.75, dz + 0.75, '#1D4FA8')
+    }
+  }
+  for (let i = 0; i < doorZs.length - 1; i += 1) {
+    const a = doorZs[i]
+    const b = doorZs[i + 1]
+    if (a - b > 20) continue // antargerbong
+    for (let z = a - 2.4; z > b + 2.0; z -= 1.75) {
+      band(0.52, 0.77, z - 0.55, z + 0.55, glassGrad(), 6)
+      band(0.52, 0.535, z - 0.55, z + 0.55, 'rgba(255,255,255,0.35)', 0)
+    }
+  }
+  // Sambungan antar gerbong.
+  for (let k = 1; k < 9; k++) {
+    const z = Z_BODY_END - CAR * k + 12.5 - 12.5
+    band(0.0, 1.0, z - 0.12, z + 0.12, 'rgba(60,70,84,0.55)')
+  }
+  // ---------- Hidung: dagu abu-abu, kaca depan, lampu, garis panel ----------
+  {
+    const NX = (t) => px(zOfT(t))
+    const NY = (v) => v * TEX_H
+    const paintChin = (v0, v1) => {
+      const gr = g.createLinearGradient(NX(0.3), 0, NX(1), 0)
+      gr.addColorStop(0, 'rgba(150,160,174,0)')
+      gr.addColorStop(0.35, '#B4BCC8')
+      gr.addColorStop(1, '#8D96A4')
+      g.fillStyle = gr
+      g.beginPath()
+      g.moveTo(NX(0.32), NY(v0))
+      g.bezierCurveTo(NX(0.55), NY(v0 - 0.01), NX(0.8), NY(v0 + 0.02), NX(1.0), NY(v0 + 0.05))
+      g.lineTo(NX(1.0), NY(v1))
+      g.lineTo(NX(0.32), NY(v1))
+      g.closePath()
+      g.fill()
+    }
+    paintChin(0.43, 0.75) // sisi kiri hingga bawah
+    g.save()
+    g.translate(0, NY(1))
+    g.scale(1, -1)
+    paintChin(0.43, 0.75) // cermin untuk sisi kanan
+    g.restore()
+    // Garis panel yang menyapu dari pipi ke atas.
+    g.strokeStyle = 'rgba(70,86,110,0.45)'
+    g.lineWidth = 3
+    for (const [v0, v1] of [
+      [0.4, 0.46],
+      [0.385, 0.405],
+    ]) {
+      g.beginPath()
+      g.moveTo(NX(0.1), NY(v0 - 0.02))
+      g.bezierCurveTo(NX(0.35), NY(v0), NX(0.65), NY(v1 - 0.02), NX(0.95), NY(v1))
+      g.stroke()
+    }
+    // Kaca depan: pandangan lebar membungkus puncak hidung, berbingkai gelap.
+    const wind = () => {
+      g.beginPath()
+      g.moveTo(NX(0.04), NY(0.355))
+      g.bezierCurveTo(NX(0.08), NY(0.2), NX(0.14), NY(0.145), NX(0.3), NY(0.15))
+      g.bezierCurveTo(NX(0.55), NY(0.155), NX(0.66), NY(0.2), NX(0.68), NY(0.25))
+      g.bezierCurveTo(NX(0.66), NY(0.3), NX(0.55), NY(0.345), NX(0.3), NY(0.35))
+      g.bezierCurveTo(NX(0.14), NY(0.355), NX(0.08), NY(0.33), NX(0.04), NY(0.355))
+      g.closePath()
+    }
+    wind()
+    g.fillStyle = '#0A0F18'
+    g.fill()
+    g.lineWidth = 16
+    g.strokeStyle = '#0A0F18'
+    g.stroke()
+    g.save()
+    wind()
+    g.clip()
+    const gl = g.createLinearGradient(0, NY(0.15), 0, NY(0.35))
+    gl.addColorStop(0, '#7FA2C8')
+    gl.addColorStop(0.45, '#2F4F73')
+    gl.addColorStop(1, '#0E1A2A')
+    g.fillStyle = gl
+    g.fillRect(NX(0.0), NY(0.1), NX(0.8) - NX(0.0), NY(0.3))
+    // Kabin: dasbor dan bayangan kursi masinis.
+    g.fillStyle = 'rgba(8,14,24,0.7)'
+    g.fillRect(NX(0.04), NY(0.285), NX(0.64) - NX(0.04), NY(0.07))
+    // Pantulan langit berupa goresan diagonal.
+    g.fillStyle = 'rgba(255,255,255,0.22)'
+    g.beginPath()
+    g.moveTo(NX(0.1), NY(0.15))
+    g.lineTo(NX(0.27), NY(0.15))
+    g.lineTo(NX(0.17), NY(0.36))
+    g.lineTo(NX(0.07), NY(0.36))
+    g.fill()
+    // Tiang tengah dan wiper.
+    g.strokeStyle = '#0A0F18'
+    g.lineWidth = 10
+    g.beginPath()
+    g.moveTo(NX(0.36), NY(0.15))
+    g.lineTo(NX(0.36), NY(0.35))
+    g.stroke()
+    g.lineWidth = 4
+    g.strokeStyle = '#05080D'
+    g.beginPath()
+    g.moveTo(NX(0.31), NY(0.34))
+    g.lineTo(NX(0.15), NY(0.2))
+    g.moveTo(NX(0.45), NY(0.34))
+    g.lineTo(NX(0.58), NY(0.21))
+    g.stroke()
+    g.restore()
+    // Lampu depan: lensa miring berbingkai krom, kiri dan kanan.
+    const lamp = (cv) => {
+      const cx = NX(0.8)
+      const cy = NY(cv)
+      g.save()
+      g.translate(cx, cy)
+      g.rotate(-0.28)
+      g.fillStyle = '#C9D0DA'
+      g.beginPath()
+      g.ellipse(0, 0, 70, 26, 0, 0, Math.PI * 2)
+      g.fill()
+      g.fillStyle = '#313A48'
+      g.beginPath()
+      g.ellipse(0, 0, 60, 19, 0, 0, Math.PI * 2)
+      g.fill()
+      const lg = g.createRadialGradient(10, 0, 2, 10, 0, 46)
+      lg.addColorStop(0, '#FFFFFF')
+      lg.addColorStop(0.35, '#FFF1B8')
+      lg.addColorStop(1, 'rgba(255,230,150,0)')
+      g.fillStyle = lg
+      g.beginPath()
+      g.ellipse(6, 0, 52, 15, 0, 0, Math.PI * 2)
+      g.fill()
+      g.restore()
+    }
+    lamp(0.47)
+    lamp(0.03)
+  }
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 8
+  texture.flipY = false
+  texture.wrapS = THREE.ClampToEdgeWrapping
+  texture.wrapT = THREE.RepeatWrapping
+
+  // ---------- Geometri: loft penampang superelips ----------
+  const NP = 96
+  const rings = []
+  rings.push({ z: Z_TAIL, ...ringParams(0) })
+  rings.push({ z: Z_BODY_END, ...ringParams(0) })
+  const NOSE_STEPS = 80
+  for (let i = 1; i <= NOSE_STEPS; i++) {
+    const t = Math.pow(i / NOSE_STEPS, 0.85)
+    rings.push({ z: zOfT(t), ...ringParams(t) })
+  }
+  {
+    // Tutup ujung hidung dengan kubah kecil yang membulat ke depan.
+    const last = rings[rings.length - 1]
+    const mid = (last.yt + last.yb) / 2
+    const half = (last.yt - last.yb) / 2
+    for (const [dz, k] of [
+      [0.12, 0.93],
+      [0.24, 0.78],
+      [0.34, 0.55],
+      [0.41, 0.3],
+      [0.44, 0],
+    ]) {
+      rings.push({
+        z: last.z + dz,
+        a: last.a * k,
+        yt: mid + half * k,
+        yb: mid - half * k,
+        n: last.n,
+      })
+    }
+  }
+  const positions = []
+  const uvs = []
+  const indices = []
+  const sgn = (x) => (x < 0 ? -1 : 1)
+  rings.forEach((r, ri) => {
+    const yc = (r.yt + r.yb) / 2
+    const hh = (r.yt - r.yb) / 2
+    for (let k = 0; k <= NP; k++) {
+      const th = (2 * Math.PI * k) / NP
+      const c = Math.cos(th)
+      const s = Math.sin(th)
+      const ex = sgn(c) * Math.pow(Math.abs(c), 2 / r.n)
+      const ey = sgn(s) * Math.pow(Math.abs(s), 2 / r.n)
+      const a = r.a * (1 - 0.14 * Math.pow(Math.max(0, -ey), 2))
+      positions.push(X0 + a * ex, yc + hh * ey, r.z)
+      uvs.push(uOfZ(r.z), k / NP)
+    }
+  })
+  for (let ri = 0; ri < rings.length - 1; ri++) {
+    for (let k = 0; k < NP; k++) {
+      const a = ri * (NP + 1) + k
+      const b = a + 1
+      const c = (ri + 1) * (NP + 1) + k
+      const d = c + 1
+      indices.push(a, c, b, b, c, d)
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+  geo.setIndex(indices)
+  geo.computeVertexNormals()
+  const mat = new THREE.MeshStandardMaterial({
+    map: texture,
+    roughness: 0.32,
+    metalness: 0.12,
+    side: THREE.DoubleSide,
+  })
+  if (SHOW_TRAIN) scene.add(new THREE.Mesh(geo, mat))
+
+  // ---------- Cahaya ----------
+  scene.add(new THREE.HemisphereLight(0xeef3fa, 0xd5dce6, MODE === 'train' ? 2.1 : 1.7))
+  const sun = new THREE.DirectionalLight(0xfff0d8, MODE === 'train' ? 2.6 : 2.2)
+  sun.position.set(MODE === 'wide' || MODE === 'close' ? -10 : 14, 14, MODE === 'train' ? 10 : -4)
+  scene.add(sun)
+  const fill = new THREE.DirectionalLight(0xbcd2ee, 0.9)
+  fill.position.set(-8, 0.5, 6)
+  scene.add(fill)
+
+  // ---------- Lingkungan stasiun ----------
+  const canvasTexture = (w, h, draw, repeat) => {
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    draw(c.getContext('2d'), w, h)
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    if (repeat) t.repeat.set(repeat[0], repeat[1])
+    return t
+  }
+  const rand = (() => {
+    let seed = 7
+    return () => {
+      seed = (seed * 16807) % 2147483647
+      return seed / 2147483647
+    }
+  })()
+  const PLATFORM_Y = 0.55
+  const EDGE_X = X0 - HALF - 0.08
+
+  if (OPAQUE) {
+    scene.fog = new THREE.Fog(0xd3e3ef, 55, 340)
+    scene.background = new THREE.Color(0xd3e3ef)
+
+    // Lantai peron: ubin abu-abu berbayang halus.
+    const tiles = canvasTexture(512, 512, (c, w, h) => {
+      c.fillStyle = '#C3C9D1'
+      c.fillRect(0, 0, w, h)
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          const l = 188 + Math.floor(rand() * 14)
+          c.fillStyle = `rgb(${l},${l + 5},${l + 12})`
+          c.fillRect(i * 128 + 3, j * 128 + 3, 122, 122)
+        }
+      }
+      c.strokeStyle = 'rgba(70,82,100,0.5)'
+      c.lineWidth = 3
+      for (let i = 0; i <= 4; i++) {
+        c.beginPath()
+        c.moveTo(i * 128, 0)
+        c.lineTo(i * 128, h)
+        c.moveTo(0, i * 128)
+        c.lineTo(w, i * 128)
+        c.stroke()
+      }
+    })
+    const PLAT_W = 48
+    const PLAT_L = 520
+    tiles.repeat.set(PLAT_W / 2.4, PLAT_L / 2.4)
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(PLAT_W, PLAT_L),
+      new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.9 }),
+    )
+    floor.rotation.x = -Math.PI / 2
+    floor.position.set(EDGE_X - PLAT_W / 2, PLATFORM_Y, -200)
+    scene.add(floor)
+    // Jalur pemandu kuning dan garis tepi putih.
+    const dots = canvasTexture(64, 64, (c, w, h) => {
+      c.fillStyle = '#E3B21E'
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = '#B98A0A'
+      for (let i = 0; i < 4; i++)
+        for (let j = 0; j < 4; j++) {
+          c.beginPath()
+          c.arc(8 + i * 16, 8 + j * 16, 3.4, 0, Math.PI * 2)
+          c.fill()
+        }
+    })
+    dots.repeat.set(0.55 / 0.28, PLAT_L / 0.28)
+    const strip = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.55, PLAT_L),
+      new THREE.MeshStandardMaterial({ map: dots, roughness: 0.8 }),
+    )
+    strip.rotation.x = -Math.PI / 2
+    strip.position.set(EDGE_X - 0.62, PLATFORM_Y + 0.004, -200)
+    scene.add(strip)
+    const line = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.1, PLAT_L),
+      new THREE.MeshBasicMaterial({ color: 0xeef1f4 }),
+    )
+    line.rotation.x = -Math.PI / 2
+    line.position.set(EDGE_X - 0.1, PLATFORM_Y + 0.006, -200)
+    scene.add(line)
+    // Bayangan gelap kereta di tepi peron.
+    const aoTexture = canvasTexture(8, 64, (c, w, h) => {
+      const gr = c.createLinearGradient(0, 0, 0, h)
+      gr.addColorStop(0, 'rgba(20,26,38,0)')
+      gr.addColorStop(1, 'rgba(20,26,38,0.55)')
+      c.fillStyle = gr
+      c.fillRect(0, 0, w, h)
+    })
+    aoTexture.repeat.set(1, 1)
+    const ao = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.6, PLAT_L),
+      new THREE.MeshBasicMaterial({ map: aoTexture, transparent: true }),
+    )
+    ao.rotation.set(-Math.PI / 2, 0, Math.PI / 2)
+    ao.position.set(EDGE_X - 0.7, PLATFORM_Y + 0.008, -200)
+    scene.add(ao)
+    // Dinding tepi peron dan kolong gelap di bawah kereta.
+    const wall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, PLATFORM_Y, PLAT_L),
+      new THREE.MeshStandardMaterial({ color: 0x7e8794, roughness: 1 }),
+    )
+    wall.position.set(EDGE_X + 0.05, PLATFORM_Y / 2, -200)
+    scene.add(wall)
+
+    // Rel, bantalan, dan kerikil untuk dua jalur.
+    const gravel = canvasTexture(256, 256, (c, w, h) => {
+      c.fillStyle = '#6C7380'
+      c.fillRect(0, 0, w, h)
+      for (let i = 0; i < 1800; i++) {
+        const l = 70 + Math.floor(rand() * 70)
+        c.fillStyle = `rgb(${l},${l + 3},${l + 8})`
+        c.fillRect(rand() * w, rand() * h, 2 + rand() * 3, 2 + rand() * 3)
+      }
+    })
+    gravel.repeat.set(20, 130)
+    const bed = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, PLAT_L),
+      new THREE.MeshStandardMaterial({ map: gravel, roughness: 1 }),
+    )
+    bed.rotation.x = -Math.PI / 2
+    bed.position.set(EDGE_X + 7, 0, -200)
+    scene.add(bed)
+    const railMat = new THREE.MeshStandardMaterial({
+      color: 0xb4bac3,
+      metalness: 0.7,
+      roughness: 0.4,
+    })
+    const sleeperMat = new THREE.MeshStandardMaterial({ color: 0x9a968f, roughness: 1 })
+    for (const cx of [X0, X0 + 4.5]) {
+      for (const dx of [-0.72, 0.72]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.17, PLAT_L), railMat)
+        rail.position.set(cx + dx, 0.2, -200)
+        scene.add(rail)
+      }
+      const sleepers = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(2.5, 0.16, 0.26),
+        sleeperMat,
+        520,
+      )
+      const m = new THREE.Matrix4()
+      for (let i = 0; i < 520; i++) {
+        m.setPosition(cx, 0.1, 40 - i * 0.62)
+        sleepers.setMatrixAt(i, m)
+      }
+      scene.add(sleepers)
+    }
+
+    // Dinding kaca stasiun dengan kota di baliknya.
+    const glass = canvasTexture(
+      1024,
+      512,
+      (c, w, h) => {
+        const sky = c.createLinearGradient(0, 0, 0, h)
+        sky.addColorStop(0, '#7FB7E3')
+        sky.addColorStop(0.55, '#BCDCF0')
+        sky.addColorStop(1, '#E3EFF6')
+        c.fillStyle = sky
+        c.fillRect(0, 0, w, h)
+        for (let layer = 0; layer < 2; layer++) {
+          c.fillStyle = layer ? '#8FA9C4' : '#A9BFD4'
+          let x = 0
+          while (x < w) {
+            const bw = 24 + rand() * 50
+            const bh = 70 + rand() * (layer ? 110 : 150)
+            c.fillRect(x, h * 0.72 - bh, bw, bh + h)
+            x += bw + 2
+          }
+        }
+        c.fillStyle = 'rgba(255,255,255,0.8)'
+        for (let x = 0; x < w; x += 128) c.fillRect(x, 0, 6, h)
+        c.fillRect(0, h * 0.34, w, 5)
+        c.fillRect(0, h * 0.62, w, 5)
+        c.fillStyle = '#9AA3AF'
+        c.fillRect(0, h * 0.86, w, h * 0.14)
+      },
+      [PLAT_L / 22, 1],
+    )
+    const wallGlass = new THREE.Mesh(
+      new THREE.PlaneGeometry(PLAT_L, 10),
+      new THREE.MeshBasicMaterial({ map: glass }),
+    )
+    wallGlass.rotation.y = -Math.PI / 2
+    wallGlass.position.set(EDGE_X + 15, 5, -200)
+    scene.add(wallGlass)
+
+    // Atap peron: rangka baja dan lampu memanjang.
+    const roof = new THREE.Mesh(
+      new THREE.PlaneGeometry(PLAT_W + 18, PLAT_L),
+      new THREE.MeshStandardMaterial({ color: 0x8591a6, roughness: 0.85, side: THREE.DoubleSide }),
+    )
+    roof.rotation.x = Math.PI / 2
+    roof.position.set(EDGE_X - PLAT_W / 2 + 9, 9.3, -200)
+    scene.add(roof)
+    const beamMat = new THREE.MeshStandardMaterial({ color: 0x4a5468, roughness: 0.7 })
+    const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff3d4 })
+    for (let i = 0; i < 52; i++) {
+      const z = 14 - i * 10
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(PLAT_W + 18, 0.55, 0.5), beamMat)
+      beam.position.set(EDGE_X - PLAT_W / 2 + 9, 8.9, z)
+      scene.add(beam)
+      for (const lx of [EDGE_X - 4, EDGE_X + 3]) {
+        const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 6), lampMat)
+        lamp.position.set(lx, 9.2, z - 5)
+        scene.add(lamp)
+      }
+    }
+    // Tiang peron.
+    const pillarMat = new THREE.MeshStandardMaterial({
+      color: 0xb9c1cc,
+      roughness: 0.6,
+      metalness: 0.2,
+    })
+    for (let i = 0; i < 26; i++) {
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 9, 0.42), pillarMat)
+      pillar.position.set(EDGE_X - 4.2, PLATFORM_Y + 4.5, 8 - i * 20)
+      scene.add(pillar)
+    }
+  }
+
+  if (MODE === 'train') {
+    // Kolong gelap di bawah badan kereta, ikut di gambar kereta saja.
+    const under = new THREE.Mesh(
+      new THREE.BoxGeometry(2.8, 0.44, zOfT(0.3) - Z_TAIL),
+      new THREE.MeshBasicMaterial({ color: 0x1b2029 }),
+    )
+    // Berhenti sebelum hidung, supaya tidak menjulur di depan kereta.
+    under.position.set(X0 + 0.2, 0.24, (zOfT(0.3) + Z_TAIL) / 2)
+    scene.add(under)
+  }
+
+  if (OPEN && SHOW_TRAIN) {
+    // Lorong pintu yang terbuka: bidang tipis tepat di luar badan kereta dengan gambar lorong berperspektif,
+    // dilihat dari kamera close (setinggi 1,65 m, sedikit di kanan pintu).
+    const DW = 1.24
+    const DH = (0.8 - 0.22) * BODY_H
+    const c = document.createElement('canvas')
+    c.width = 620
+    c.height = Math.round((620 * DH) / DW)
+    const x = c.getContext('2d')
+    const w = c.width
+    const h = c.height
+    const back = { l: 0.15 * w, r: 0.74 * w, t: 0.31 * h, b: 0.9 * h }
+    const poly = (pts, fill) => {
+      x.fillStyle = fill
+      x.beginPath()
+      pts.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py)))
+      x.closePath()
+      x.fill()
+    }
+    const lin = (x1, y1, x2, y2, stops) => {
+      const gr = x.createLinearGradient(x1, y1, x2, y2)
+      stops.forEach(([o, col]) => gr.addColorStop(o, col))
+      return gr
+    }
+    // Langit-langit dengan panel lampu.
+    poly(
+      [
+        [0, 0],
+        [w, 0],
+        [back.r, back.t],
+        [back.l, back.t],
+      ],
+      lin(0, 0, 0, back.t, [
+        [0, '#E9E4D8'],
+        [1, '#D6D0C2'],
+      ]),
+    )
+    poly(
+      [
+        [w * 0.3, h * 0.03],
+        [w * 0.7, h * 0.03],
+        [back.l + (back.r - back.l) * 0.62, back.t - 6],
+        [back.l + (back.r - back.l) * 0.38, back.t - 6],
+      ],
+      lin(0, 0, 0, back.t, [
+        [0, '#FFFDF4'],
+        [1, '#FFF6DC'],
+      ]),
+    )
+    // Dinding kiri dan kanan.
+    poly(
+      [
+        [0, 0],
+        [back.l, back.t],
+        [back.l, back.b],
+        [0, h],
+      ],
+      lin(0, 0, back.l, 0, [
+        [0, '#B9B5AC'],
+        [1, '#D9D5CB'],
+      ]),
+    )
+    poly(
+      [
+        [w, 0],
+        [back.r, back.t],
+        [back.r, back.b],
+        [w, h],
+      ],
+      lin(w, 0, back.r, 0, [
+        [0, '#C9C5BB'],
+        [1, '#E3DFD5'],
+      ]),
+    )
+    // Lantai.
+    poly(
+      [
+        [0, h],
+        [back.l, back.b],
+        [back.r, back.b],
+        [w, h],
+      ],
+      lin(0, back.b, 0, h, [
+        [0, '#6F7581'],
+        [1, '#4E545F'],
+      ]),
+    )
+    // Pintu seberang (tertutup) dengan jendela yang memperlihatkan langit dan atap peron seberang.
+    x.fillStyle = '#DCD8CE'
+    x.fillRect(back.l, back.t, back.r - back.l, back.b - back.t)
+    const dl = back.l + (back.r - back.l) * 0.12
+    const dr = back.r - (back.r - back.l) * 0.12
+    x.fillStyle = '#C3C7CE'
+    x.fillRect(dl, back.t + 8, dr - dl, back.b - back.t - 8)
+    x.fillStyle = '#9EA6B2'
+    x.fillRect((dl + dr) / 2 - 1.5, back.t + 8, 3, back.b - back.t - 8)
+    for (const [a, b] of [
+      [dl + 10, (dl + dr) / 2 - 10],
+      [(dl + dr) / 2 + 10, dr - 10],
+    ]) {
+      x.fillStyle = lin(0, back.t + 30, 0, back.t + 150, [
+        [0, '#9CC7EC'],
+        [0.7, '#CFE3F2'],
+        [1, '#B8C2CC'],
+      ])
+      x.beginPath()
+      x.roundRect(a, back.t + 30, b - a, 120, 10)
+      x.fill()
+      x.fillStyle = 'rgba(255,255,255,0.35)'
+      x.beginPath()
+      x.moveTo(a + 8, back.t + 140)
+      x.lineTo(a + (b - a) * 0.55, back.t + 36)
+      x.lineTo(a + (b - a) * 0.75, back.t + 36)
+      x.lineTo(a + 22, back.t + 140)
+      x.fill()
+    }
+    // Pegangan perak di dinding kiri.
+    x.strokeStyle = lin(0, 0, 18, 0, [
+      [0, '#8E959F'],
+      [0.5, '#F2F4F7'],
+      [1, '#7B828C'],
+    ])
+    x.lineWidth = 14
+    x.lineCap = 'round'
+    x.beginPath()
+    x.moveTo(back.l * 0.55, h * 0.3)
+    x.lineTo(back.l * 0.55, h * 0.74)
+    x.stroke()
+    // Bayangan di tepi bukaan supaya terasa dalam.
+    const edge = (x1, y1, x2, y2) => {
+      x.fillStyle = lin(x1, y1, x2, y2, [
+        [0, 'rgba(20,24,32,0.55)'],
+        [1, 'rgba(20,24,32,0)'],
+      ])
+      x.fillRect(0, 0, w, h)
+    }
+    edge(0, 0, 0, h * 0.12)
+    edge(0, 0, w * 0.14, 0)
+    edge(w, 0, w * 0.9, 0)
+    // Ambang pintu: pelat aluminium.
+    x.fillStyle = lin(0, h - 26, 0, h, [
+      [0, '#D5D9DF'],
+      [1, '#8E959F'],
+    ])
+    x.fillRect(0, h - 26, w, 26)
+    const tex = new THREE.CanvasTexture(c)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    const doorway = new THREE.Mesh(
+      new THREE.PlaneGeometry(DW, DH),
+      new THREE.MeshBasicMaterial({ map: tex }),
+    )
+    doorway.rotation.y = -Math.PI / 2
+    doorway.position.set(
+      X0 - Math.hypot(HALF, 0.24) - 0.012,
+      Y_BOTTOM + 0.22 * BODY_H + DH / 2,
+      DOOR_Z,
+    )
+    scene.add(doorway)
+  }
+
+  renderer.render(scene, camera)
+
+  const project = (x, y, z) => {
+    const v = new THREE.Vector3(x, y, z).project(camera)
+    return { x: (((v.x + 1) / 2) * W) / 3, y: (((1 - v.y) / 2) * H) / 3 }
+  }
+  const sill = project(X0 - HALF, Y_BOTTOM + 0.2 * BODY_H, DOOR_Z)
+  const catFloor = project(EDGE_X - 0.5, PLATFORM_Y, DOOR_Z)
+  const catHead = project(EDGE_X - 0.5, PLATFORM_Y + 0.55, DOOR_Z)
+  const exitFloor = project(EDGE_X - 0.5, PLATFORM_Y, DOOR_Z + 20)
+  window.__info = {
+    mode: MODE,
+    sill,
+    catFloor,
+    catHeight: catFloor.y - catHead.y,
+    exitFloor,
+    doorTop: project(X0 - HALF, Y_BOTTOM + 0.83 * BODY_H, DOOR_Z),
+    vanish: project(0, 4.2, -1e6),
+  }
+  window.__done = true
+</script>

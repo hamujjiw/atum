@@ -8,6 +8,12 @@ const itemList = read('items.json')
 const items = new Set(itemList.map((item) => item.id))
 const byId = new Map(itemList.map((item) => [item.id, item]))
 const problems = []
+
+// Setiap kanji di items.json harus punya urutan goresan (content/strokes-kanji.json, dibuat scripts/kanji/build-strokes.mjs).
+const kanjiStrokes = read('strokes-kanji.json').strokes
+for (const item of itemList.filter((entry) => entry.type === 'kanji'))
+  if (!Array.isArray(kanjiStrokes[item.jp]) || kanjiStrokes[item.jp].length === 0)
+    problems.push(`kanji ${item.jp} (${item.id}): tidak ada data goresan di strokes-kanji.json`)
 const JAPANESE = /[぀-ヿ一-龯]/
 const LESSON_BARE = 2
 // Sama dengan isOneMora dan isSilent di src/domain/voice.ts; kata berkanji dinilai dari bacaannya. Satu suku
@@ -46,6 +52,16 @@ function checkQuestion(question, where) {
     if (!Array.isArray(question.choices)) problems.push(`${at}: choices harus array`)
     else if (!question.choices.includes(question.answer))
       problems.push(`${at}: answer tidak ada di choices`)
+    else {
+      // Pilihan yang hanya beda tanda baca atau spasi terlihat kembar bagi pengguna.
+      const keys = question.choices.map((choice) =>
+        String(choice)
+          .replace(/[\s。、．.,!！?？「」]/g, '')
+          .toLowerCase(),
+      )
+      if (new Set(keys).size !== keys.length)
+        problems.push(`${at}: pilihan kembar ${question.choices.join(' / ')}`)
+    }
   }
   if (question.type === 'L05' && !Array.isArray(question.pairs))
     problems.push(`${at}: pairs harus array`)
@@ -96,7 +112,9 @@ for (const file of readdirSync(new URL('../content/units/', import.meta.url))) {
 
 // Sama dengan pictureOf di contentService: gambar juga dicari lewat bacaan kana kata berkanji.
 const pictures = new Set(
-  itemList.filter((item) => item.emoji).flatMap((item) => [item.jp, item.kana].filter(Boolean)),
+  itemList
+    .filter((item) => item.emoji)
+    .flatMap((item) => [item.jp, item.kana, item.kanji].filter(Boolean)),
 )
 const isPicture = (question) =>
   question.layout === 'picture' && question.choices.every((choice) => pictures.has(choice))
@@ -251,6 +269,34 @@ for (const chat of read('chats.json').chats) {
 for (const unit of mainUnits)
   if (!chatUnits.has(unit.id)) problems.push(`obrolan: unit ${unit.id} belum punya naskah`)
 
+// Cerita bergambar (tugas 22): 4-6 panel, 2-3 pertanyaan dengan tepat satu jawaban, butirnya sudah diajarkan.
+const STORY_CATS = new Set(['me', 'atum', 'miko', 'ace', 'mochi'])
+for (const story of read('stories.json').stories) {
+  const at = `cerita ${story.unit}`
+  const index = mainUnits.findIndex((unit) => unit.id === story.unit)
+  if (index < 0) {
+    problems.push(`${at}: unit tidak dikenal`)
+    continue
+  }
+  const allowed = new Set(mainUnits.slice(0, index + 1).flatMap((unit) => unit.items ?? []))
+  if (story.panels.length < 4 || story.panels.length > 6) problems.push(`${at}: harus 4-6 panel`)
+  if (story.questions.length < 2 || story.questions.length > 3)
+    problems.push(`${at}: harus 2-3 pertanyaan`)
+  story.panels.forEach((panel, n) => {
+    if (!SCENES.has(panel.scene))
+      problems.push(`${at} panel ${n + 1}: latar ${panel.scene} tidak dikenal`)
+    for (const cat of panel.cats)
+      if (!STORY_CATS.has(cat.who))
+        problems.push(`${at} panel ${n + 1}: kucing ${cat.who} tidak dikenal`)
+    for (const entry of panel.lines)
+      for (const id of entry.items)
+        if (!allowed.has(id)) problems.push(`${at} panel ${n + 1}: ${id} belum diajarkan`)
+  })
+  for (const question of story.questions)
+    if (question.choices.filter((choice) => choice === question.answer).length !== 1)
+      problems.push(`${at}: pertanyaan "${question.prompt}" harus punya tepat satu jawaban benar`)
+}
+
 const english = checkLocale('en', fileURLToPath(new URL('../content', import.meta.url)))
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
@@ -269,14 +315,63 @@ if (english.missing.length)
       .join(', ')}).`,
   )
 
+// Pertemuan kata (landasan kurikulum bagian 7): kata baru dipakai di minimal 3 sesi (pelajaran atau ulangan
+// unit) dalam 12 sesi sejak dikenalkan, sama dengan RECYCLE_WINDOW di generator. Masih peringatan.
+const seenAt = new Map()
+let clock = 0
+for (const meta of mainUnits) {
+  const unit = read(`units/${meta.id}.json`)
+  const sessions = [...unit.lessons.flatMap((lesson) => lesson.sessions), unit.test]
+  for (const session of sessions) {
+    for (const question of session?.questions ?? [])
+      for (const id of question.items ?? []) {
+        if (!id.startsWith('vocab:')) continue
+        const seen = seenAt.get(id) ?? []
+        if (seen.at(-1) !== clock) seen.push(clock)
+        seenAt.set(id, seen)
+      }
+    clock += 1
+  }
+}
+const thinWords = [...seenAt]
+  .filter(([, seen]) => seen.filter((at) => at - seen[0] <= 12).length < 3)
+  .map(([id]) => id.slice(6))
+if (thinWords.length)
+  console.warn(
+    `Peringatan: ${thinWords.length} kata muncul di kurang dari 3 sesi dalam 12 sesi sejak dikenalkan (${thinWords.slice(0, 6).join(', ')}).`,
+  )
+
 // Klip suara: hanya peringatan, karena membuat klip butuh Python dan model Kokoro (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
 if (existsSync(voiceIndex)) {
   const clips = JSON.parse(readFileSync(voiceIndex, 'utf8')).clips
+  // Teks berkanji tanpa klip sendiri diputar dari klip teks kana aslinya (plainOf) atau bacaannya (kanaOf),
+  // sama dengan contentService.
+  const pairs = (list) =>
+    list.filter(([jp, kana]) => kana && jp !== kana).sort((a, b) => b[0].length - a[0].length)
+  const swap = (list) => (text) => list.reduce((out, [jp, kana]) => out.split(jp).join(kana), text)
+  const plainOf = swap(
+    pairs([
+      ...itemList
+        .filter((item) => item.kanjiFrom)
+        .map((item) => [item.kanji ?? item.jp, item.kana]),
+      ...read('glossary.json')
+        .filter((entry) => entry.form)
+        .map((entry) => [entry.jp, entry.kana]),
+    ]),
+  )
+  const kanaOf = swap(
+    pairs([
+      ...read('glossary.json').map((entry) => [entry.jp, entry.kana]),
+      ...itemList.map((item) => [item.kanji ?? item.jp, item.kana]),
+    ]),
+  )
+  const hasClip = (key) => Boolean(clips[key] || clips[plainOf(key)] || clips[kanaOf(key)])
   const missing = new Set()
   const walk = (value, field) => {
-    if (field === 'on' || field === 'kun') return
+    // Nama kota hanya untuk papan stasiun, tidak dibacakan.
+    if (field === 'on' || field === 'kun' || field === 'cities') return
     // Huruf di tab Huruf tidak diberi suara (sama dengan scripts/voice/texts.mjs).
     if (value && typeof value === 'object' && !Array.isArray(value) && value.type === 'kana') return
     if (typeof value === 'string') {
@@ -285,7 +380,7 @@ if (existsSync(voiceIndex)) {
       // Kata satu suku kata dan kanji tunggal tanpa bacaan sengaja tanpa suara (sama dengan scripts/voice/texts.mjs).
       if (/^[っッー]+$/.test(text) || isSilent(text)) return
       const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
-      if (!clips[key]) missing.add(text)
+      if (!hasClip(key)) missing.add(text)
     } else if (Array.isArray(value)) value.forEach((item) => walk(item, field))
     else if (value && typeof value === 'object')
       Object.entries(value).forEach(([key, item]) => walk(item, key))
@@ -296,7 +391,10 @@ if (existsSync(voiceIndex)) {
         ? entry.name === 'i18n'
           ? []
           : files(`${dir}/${entry.name}`)
-        : entry.name.endsWith('.json') && entry.name !== 'strokes.json'
+        : // Papan kota sengaja tidak dibacakan, seperti papan sungguhan.
+          entry.name.endsWith('.json') &&
+            !entry.name.startsWith('strokes') &&
+            entry.name !== 'signs.json'
           ? [`${dir}/${entry.name}`]
           : [],
     )

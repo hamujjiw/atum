@@ -1,31 +1,11 @@
 import { NavLink, useLocation } from 'react-router'
-import { Cat, Jp } from '@/components/ui'
+import { Cat } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './App.module.css'
-
-function ToriiIcon() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={styles.tabIcon}>
-      <path d="M3 8c7 2 19 2 26 0l-1.5 4.5h-23z" className={styles.toriiTop} />
-      <rect x="5" y="14" width="22" height="3" rx="1.2" className={styles.toriiTop} />
-      <rect x="8" y="11" width="3.6" height="18" rx="1.2" className={styles.toriiLeg} />
-      <rect x="20.4" y="11" width="3.6" height="18" rx="1.2" className={styles.toriiLeg} />
-    </svg>
-  )
-}
-
-function ReviewIcon() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={styles.tabIcon}>
-      <rect x="8" y="3" width="19" height="23" rx="5" className={styles.cardBack} />
-      <rect x="4" y="7" width="19" height="23" rx="5" className={styles.cardFront} />
-      <path d="M9 19l3.5 3.5L18 15" className={styles.cardCheck} />
-    </svg>
-  )
-}
+import { KanaIcon, LearnIcon, ReviewIcon, WordsIcon } from './TabIcons'
 
 /** Lima tujuan utama, dipakai bar tab HP dan menu desktop. */
 export function NavItems({
@@ -45,8 +25,11 @@ export function NavItems({
   const link = ({ isActive }: { isActive: boolean }) => cx(itemClass, isActive && activeClass)
   return (
     <>
-      <NavLink to="/belajar" className={link}>
-        <ToriiIcon />
+      <NavLink
+        to="/belajar"
+        className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
+      >
+        <LearnIcon />
         {t.nav.learn}
       </NavLink>
       <NavLink to="/ulangan" className={link}>
@@ -63,20 +46,14 @@ export function NavItems({
       </NavLink>
       <NavLink to="/kana" className={link}>
         <span className={styles.iconWrap}>
-          <span className={styles.kanaIcon} aria-hidden="true">
-            <Jp>あ</Jp>
-          </span>
+          <KanaIcon />
           {!kanaStarted && <span className={styles.dot} aria-hidden="true" />}
         </span>
         {t.nav.kana}
         {!kanaStarted && <span className="sr-only">, {t.nav.kanaBadge.toLowerCase()}</span>}
       </NavLink>
       <NavLink to="/kata" className={link}>
-        <span className={styles.iconWrap}>
-          <span className={styles.wordIcon} aria-hidden="true">
-            <Jp>語</Jp>
-          </span>
-        </span>
+        <WordsIcon />
         {t.nav.words}
       </NavLink>
       <NavLink

@@ -83,4 +83,8 @@ export const authService: AuthService = {
     store.replace(initialState())
     return OK
   },
+
+  async adminReport() {
+    return null
+  },
 }

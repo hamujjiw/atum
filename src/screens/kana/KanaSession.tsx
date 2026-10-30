@@ -4,9 +4,10 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { planKanaSession } from '@/domain/kanaSession'
 import { planKanjiSession } from '@/domain/kanjiSession'
 import { useAppState } from '@/hooks/useAppState'
+import { useReachedKanji } from '@/hooks/useReachedKanji'
 import { useStats } from '@/hooks/useStats'
 import { progressService } from '@/services'
-import { itemsById, kanaTable } from '@/services/local/contentService'
+import { citySigns, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { CatGrew } from '../lesson/CatGrew'
@@ -22,8 +23,10 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const { srs } = useAppState()
   const { cat } = useStats()
   const kanaScript = scriptOf(script)
+  const reached = useReachedKanji()
   const [plan] = useState(() => {
-    if (kanaScript === 'kanji') return planKanjiSession(mode, srs.items, itemsById)
+    if (kanaScript === 'kanji')
+      return planKanjiSession(mode, srs.items, itemsById, citySigns, srs.kanji, reached)
     return kanaScript ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById) : null
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)

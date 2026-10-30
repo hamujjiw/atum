@@ -80,10 +80,27 @@ export function collectContentStrings(root = 'content') {
     add(item.meaning, 'meaning')
     add(item.mnemonic, 'meaning')
     if (item.type === 'pattern') add(item.jp, 'meaning')
+    for (const word of item.words ?? []) add(word.meaning, 'meaning')
+  }
+  for (const story of read('stories.json').stories) {
+    add(story.title, 'title')
+    for (const panel of story.panels) {
+      add(panel.caption, 'prompt')
+      for (const entry of panel.lines) add(entry.meaning, 'example')
+    }
+    for (const question of story.questions) {
+      add(question.prompt, 'prompt')
+      question.choices.forEach(choice)
+    }
+  }
+  for (const sign of read('signs.json').signs) {
+    add(sign.meaning, 'meaning')
+    add(sign.place, 'title')
   }
   for (const entry of read('glossary.json')) add(entry.meaning, 'meaning')
 
   const course = read('stages.json')
+  for (const city of course.cities ?? []) add(city.summary, 'title')
   for (const stage of course.stages) {
     add(stage.title, 'title')
     add(stage.summary, 'title')

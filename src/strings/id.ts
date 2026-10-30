@@ -3,8 +3,10 @@ import type { ComboPage } from '@/domain/combo'
 import type { LessonKind } from '@/domain/content'
 import type { CostumeId } from '@/domain/costume'
 import type { DayPart } from '@/domain/dates'
+import type { CoatId, ColorId, EarId, EyeId, PatternId, TailId } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { BadgeId } from '@/domain/progressModel'
+import type { ArrivalPlace } from '@/services/types'
 
 const number = new Intl.NumberFormat('id-ID')
 export const formatNumber = (value: number) => number.format(value)
@@ -31,6 +33,24 @@ export const t = {
     description: 'Belajar bahasa Jepang dari nol, 10 menit sehari.',
   },
 
+  report: {
+    open: 'Laporkan soal',
+    title: 'Ada yang salah di soal ini?',
+    kindLabel: 'Jenis masalah',
+    kinds: {
+      translation: 'Terjemahan aneh',
+      furigana: 'Furigana salah',
+      audio: 'Suara bermasalah',
+      answer: 'Jawabanku benar tapi ditolak',
+      other: 'Lainnya',
+    },
+    noteLabel: 'Catatan (boleh kosong)',
+    notePlaceholder: 'Ceritakan singkat, misalnya bagian mana yang janggal',
+    send: 'Kirim laporan',
+    thanks: 'Makasih, laporanmu sudah masuk. Soal ini tetap bisa kamu lanjutkan.',
+    needsAccount: 'Masuk ke akunmu dulu untuk mengirim laporan.',
+    failed: 'Laporan belum terkirim. Coba lagi sebentar.',
+  },
   common: {
     continue: 'Lanjut',
     check: 'Periksa',
@@ -71,17 +91,12 @@ export const t = {
 
   language: {
     label: 'Bahasa',
-    body: 'Bahasa untuk tampilan dan isi pelajaran.',
     /** Nama, pertanyaan, dan keterangan tiap bahasa ditulis dalam bahasanya sendiri, sama di semua versi. */
     names: { id: 'Bahasa Indonesia', en: 'English' },
     short: { id: 'ID', en: 'EN' },
     question: {
       id: 'Mau belajar pakai bahasa apa?',
       en: 'Which language do you want to learn in?',
-    },
-    details: {
-      id: 'Penjelasan dan arti kata dalam bahasa Indonesia',
-      en: 'Explanations and word meanings in English',
     },
   },
 
@@ -112,30 +127,16 @@ export const t = {
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Satu unit, satu jejak kaki kucing. Urutan babnya mengikuti Minna no Nihongo 1, dengan kalimat dan latihan khas atum.',
-        badge: 'Mengikuti Minna no Nihongo 1',
+        body: 'Satu unit, satu jejak kaki kucing. Pola kalimatnya naik pelan-pelan, dengan kalimat dan latihan khas atum.',
       },
       {
         title: 'Temanmu ikut tumbuh',
         body: 'Setiap kamu belajar, kucingmu ikut besar. Jangan lupa dielus juga.',
       },
     ] as IntroSlide[],
-    adoptTitle: 'Pilih teman belajarmu',
-    adoptBody: 'Dia bakal nemenin kamu dari huruf pertama sampai unit terakhir.',
-    adoptGroup: 'Kucing yang bisa diadopsi',
-    adoptHint: 'Ketuk salah satu buat kenalan dulu.',
-    adoptNote:
-      'Keempatnya sama-sama gampang nangis kalau kamu salah jawab. Tenang, cukup coba lagi.',
     adopt: (name: string) => `Adopsi ${name}`,
     wordMeaning: 'air',
     goal: 'できた！',
-  },
-
-  notice: {
-    resetTitle: 'Ada pembaruan besar!',
-    resetBody:
-      'Tes penempatan sudah kami perbaiki supaya lebih pas dengan materi tiap unit. Untuk penyesuaian itu, progres belajarmu direset, jadi kamu perlu mengisi pengaturan awal dan ikut tes penempatan lagi. XP, streak, kucing, dan lencanamu tetap aman.',
-    resetButton: 'Oke, mengerti',
   },
 
   onboarding: {
@@ -197,7 +198,6 @@ export const t = {
     continue: 'Lanjutkan paket',
     done: 'Paket fokus beres!',
     settingTitle: 'Tujuan belajar',
-    settingBody: 'Ini menentukan paket fokus dan saran target harianmu.',
   },
 
   placement: {
@@ -307,6 +307,9 @@ export const t = {
     kanjiMeaning: 'Apa arti kanji ini?',
     kanjiPick: 'Pilih kanjinya',
     kanjiReading: 'Pilih cara bacanya',
+    kanjiWord: 'Apa arti kata ini?',
+    kanjiBuild: 'Susun katanya dari kanji',
+    sign: 'Papan ini artinya apa?',
     L05: 'Pasangkan yang cocok',
     L05Hint: 'Ketuk satu di kiri, lalu pasangannya di kanan.',
     L06: 'Terjemahkan kalimat ini',
@@ -342,6 +345,7 @@ export const t = {
   },
 
   teach: {
+    usedIn: 'Dipakai di',
     newKana: 'Huruf baru',
     newKanji: 'Kanji baru',
     newWord: 'Kata baru',
@@ -431,6 +435,80 @@ export const t = {
       `Skormu ${score}%, minimal 80% untuk melompat. Belajar dari tahap sekarang dulu, nanti coba lagi.`,
   },
 
+  city: {
+    sign: (kanji: string, name: string) => `Papan stasiun ${name} (${kanji})`,
+    change: 'Ganti kota',
+    pickerTitle: 'Kota',
+    pickerBody:
+      'Kucingmu naik Shinkansen dari kota ke kota. Tiap kota punya tahap, kanji, dan kata sendiri.',
+    number: (n: number, total: number) => `Kota ${n} dari ${total}`,
+    units: (done: number, total: number) => `${done} dari ${total} unit`,
+    here: 'Kamu di sini',
+    enter: (name: string) => `Masuk ke ${name}`,
+    locked: 'Terkunci',
+    partial: 'Tahap 1 sudah bisa dimainkan, tahap lainnya segera hadir.',
+    unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
+    ticketTake: 'Ambil tes tiket',
+    ticketWait: (hours: number) => `Tes tiket bisa diambil lagi dalam ${hours} jam`,
+    replay: 'Putar lagi animasi tiba',
+    gateTitle: (from: string, to: string) => `${from} → ${to}`,
+    gateLabel: 'Shinkansen',
+    gateOpen: (to: string) => `Lanjut ke ${to}`,
+    gateOpenBody: (to: string) => `Tiketmu sudah ada. ${to} menunggu.`,
+    gateLockedBody: (from: string) =>
+      `Tamatkan semua unit ${from}, atau ambil tes tiket kalau kamu merasa sudah siap.`,
+    stampsTitle: 'Cap stasiun',
+    stampsCount: (done: number, total: number) => `${done} dari ${total} kota`,
+    stampDone: (name: string) => `Cap ${name}, sudah dikunjungi`,
+    stampEmpty: (name: string) => `Cap ${name}, belum dikunjungi`,
+  },
+  ticket: {
+    title: (to: string) => `Tes tiket ke ${to}`,
+    body: (from: string) =>
+      `Sekitar 40 soal dari semua tahap ${from}. Separuhnya tanpa bantuan, termasuk mengetik dan cara baca kanji.`,
+    rule: 'Lulus 85%: kota berikutnya terbuka, unit yang belum selesai tetap bisa kamu kerjakan. Belum lulus: coba lagi setelah 24 jam.',
+    start: 'Mulai tes',
+    later: 'Nanti saja',
+    label: (to: string) => `Tes tiket ke ${to}`,
+    passedLabel: 'Tiket didapat',
+    passedTitle: (to: string) => `Tiket ke ${to} sudah di tangan!`,
+    board: 'Naik Shinkansen',
+    failedBody: (score: number) =>
+      `Skormu ${score}%, minimal 85%. Ulangi materi yang masih goyah, lalu coba lagi besok.`,
+    waitTitle: 'Tes tiket sedang jeda',
+  },
+  cityArrival: {
+    title: (name: string) => `Selamat datang di ${name}!`,
+    stamp: 'Cap stasiun didapat',
+    body: (name: string) => `Kucingmu sudah tiba di ${name}. Pelajaran baru menunggu.`,
+    start: 'Mulai belajar',
+    skip: 'Lewati',
+    waiting: (name: string) => `Kereta tiba di ${name}...`,
+    factLabel: 'Tahukah kamu?',
+    nextFact: 'Fakta lain',
+    facts: {
+      hiroshima: [
+        'Torii raksasa di Miyajima tidak ditanam ke dasar laut. Ia berdiri dengan beratnya sendiri, dan saat air pasang tampak mengapung.',
+        'Okonomiyaki Hiroshima dibuat bertumpuk: adonan tipis, kol, mi, lalu telur. Bahannya tidak diaduk jadi satu.',
+        'Kubah Genbaku dan Kuil Itsukushima sama-sama jadi Warisan Dunia UNESCO sejak 1996.',
+        'Momiji manju, kue berbentuk daun maple berisi pasta kacang merah, berasal dari Miyajima.',
+      ],
+    } as Partial<Record<string, string[]>>,
+  },
+
+  story: {
+    open: 'Baca cerita unit ini',
+    openDetail: (title: string) => `Cerita bergambar: ${title}`,
+    progress: (now: number, total: number) => `Bagian ${now} dari ${total}`,
+    panel: (n: number) => `Panel ${n}`,
+    you: 'Kamu',
+    question: 'Paham ceritanya?',
+    showMeaning: 'Lihat artinya',
+    hideMeaning: 'Sembunyikan arti',
+    doneTitle: 'Cerita selesai!',
+    score: (correct: number, total: number) => `${correct} dari ${total} pertanyaan benar.`,
+    back: 'Kembali ke peta',
+  },
   chat: {
     offerChip: 'Ngobrol',
     offerTitle: (name: string) => `Mau coba ngobrol dengan ${name}?`,
@@ -474,6 +552,9 @@ export const t = {
     examLabel: 'Ujian tahap lulus',
     examTitle: (stage: number) => `Tahap ${stage} selesai!`,
     units: 'Unit',
+    canDo: (goal: string) => `Sekarang kamu bisa ${goal.charAt(0).toLowerCase() + goal.slice(1)}.`,
+    willCanDo: (goal: string) =>
+      `Selesai unit ini, kamu bisa ${goal.charAt(0).toLowerCase() + goal.slice(1)}.`,
   },
 
   fingerDone: {
@@ -574,22 +655,17 @@ export const t = {
     catLabel: (name: string, stage: string, age: string) =>
       `${name}, ${stage.toLowerCase()} umur ${age}`,
     catShort: (months: number) => (months < 12 ? `${months} bln` : `${Math.floor(months / 12)} th`),
-    stageBanner: (id: number, stages: number, done: number, total: number) =>
-      `Tahap ${id} dari ${stages} · ${done} dari ${total} unit`,
-    stageBannerLocked: (id: number, stages: number, total: number) =>
-      `Tahap ${id} dari ${stages} · ${total} unit`,
+    stageBanner: (id: number) => `Tahap ${id}`,
     comingSoon: 'Segera hadir',
     plannedUnits: (count: number) => `Lihat ${count} unit yang disiapkan`,
+    unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
+    unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
+    jumpToCurrent: 'Kembali ke pelajaranmu',
     guide: (code: string) => `Panduan unit ${code}`,
-    unitSub: (code: string, done: number, total: number) =>
-      `Unit ${code} · ${done} dari ${total} pelajaran`,
-    unitLockedSub: (code: string) => `Unit ${code} · terkunci`,
     unitPassed: 'Lulus',
     locked: 'Terkunci',
     tipStart: 'Mulai',
     tipContinue: 'Lanjut',
-    padLocked: 'Setelah 4 pelajaran',
-    padReady: 'Mulai',
     padTitle: 'Ulangan unit',
     padPassed: 'Lulus',
     lessonLabel: (index: number, title: string, status: string) =>
@@ -651,35 +727,45 @@ export const t = {
 
   review: {
     title: 'Ulangan',
-    body: 'Yang sudah kamu pelajari muncul lagi di waktu yang pas, supaya tidak lupa.',
     readyNow: 'Siap diulang sekarang',
     count: (count: number) => `${count} item`,
-    estimate: (minutes: number, xp: number) => `Sekitar ${minutes} menit · +${xp} XP`,
     doneTitle: 'Semua beres',
     startLearning: 'Mulai belajar',
     levelShort: (level: number) => `Lv ${level}`,
     levelBar: (level: number, count: number) => `Level ${level}: ${count} item`,
-    ready: (count: number) => `${count} item siap diulang`,
-    groups: { kana: 'Huruf', vocab: 'Kosakata', pattern: 'Pola kalimat', kanji: 'Kanji' },
     start: 'Mulai ulangan',
-    sessionSize: (count: number) => `Satu sesi berisi ${count} item`,
-    empty: 'Semua ulangan beres. Cek lagi nanti ya.',
     next: (count: number, when: string) => `Ulangan berikutnya: ${count} item ${when}`,
     inHours: (hours: number) => (hours <= 1 ? 'dalam 1 jam' : `dalam ${hours} jam`),
     inDays: (days: number) => `dalam ${days} hari`,
     nothingYet: 'Belum ada yang bisa diulang. Selesaikan satu pelajaran dulu.',
     levels: 'Tingkat hafalan',
-    levelName: (level: number) => (level >= 6 ? 'Dikuasai' : `Level ${level}`),
-    itemCount: (count: number) => `${count} item`,
     practiceTitle: 'Latihan pilihan',
     practiceDone: 'Latihan selesai!',
+    flash: {
+      name: 'Tantangan kilat',
+      body: 'Jawab sebanyak mungkin dalam 60 detik. Setiap kombo 5 menambah 2 detik.',
+      scopeLabel: 'Soalnya dari',
+      scopes: { recent: 'Yang baru dipelajari', all: 'Semua kata' },
+      best: (score: number) => `Skor terbaik: ${score}`,
+      noBest: 'Belum ada skor terbaik. Ayo pecahkan!',
+      start: 'Mulai',
+      seconds: (count: number) => `${count} detik`,
+      timeLabel: 'Sisa waktu',
+      score: 'Skor',
+      bonus: (seconds: number) => `+${seconds} detik`,
+      doneTitle: 'Waktu habis!',
+      recordTitle: 'Rekor baru!',
+      result: (score: number) => `${score} jawaban benar`,
+      previous: (score: number) => `Rekor sebelumnya ${score}`,
+      again: 'Main lagi',
+      back: 'Selesai',
+    },
     modes: {
       weak: { name: 'Kata lemah', detail: 'Yang paling sering salah' },
       listen: { name: 'Latihan dengar', detail: 'Dengar, lalu pilih katanya' },
       bare: { name: 'Tanpa bantuan', detail: 'Tanpa romaji dan suara' },
       pairs: { name: 'Pasangkan cepat', detail: '3 ronde mencocokkan kata' },
     },
-    modeCount: (count: number) => `${count} soal`,
     modeLocked: (count: number) => `Buka setelah ${count} kata dipelajari`,
     wordsTitle: 'Kosakatamu',
     wordsCount: (count: number) => `${count} dipelajari`,
@@ -696,11 +782,8 @@ export const t = {
     guest: 'Tamu',
     guestBody: 'Buat akun supaya progres dan kucingmu aman.',
     createAccount: 'Buat akun',
-    joined: (month: string, provider: string) => `Bergabung ${month} · ${provider}`,
     provider: { google: 'Google', email: 'Email' },
     settings: 'Pengaturan',
-    catTitle: (name: string, stage: string, age: string) =>
-      `${name}, ${stage.toLowerCase()} · ${age}`,
     stats: {
       streak: 'Hari streak',
       xp: 'Total XP',
@@ -715,12 +798,12 @@ export const t = {
     guestNote: 'Progres belum tersimpan',
     goalChip: (name: string) => `Target ${name.toLowerCase()}`,
     journeyTitle: 'Perjalanan belajar',
-    journeyStage: (id: number, count: number) => `Tahap ${id} dari ${count}`,
+    journeyStage: (city: string, id: number, count: number) =>
+      `${city} · Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
-    journeyKana: (count: number, total: number) => `${count} dari ${total} huruf`,
+    journeyKana: (count: number) => `${count} huruf`,
     journeyKanji: (count: number) => `${count} kanji`,
-    journeyFinish: (goal: string, month: string) =>
-      `Dengan target ${goal.toLowerCase()}, semua unit selesai sekitar ${month}.`,
+    journeyFinish: (month: string) => `Semua unit selesai sekitar ${month}.`,
     journeyDone: 'Semua unit sudah selesai. Terus ulangi biar makin nempel!',
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
@@ -787,6 +870,7 @@ export const t = {
     'ahli-bentuk-te': { name: 'Ahli Bentuk Te', requirement: 'Lulus Ujian Tahap 6' },
     pemimpi: { name: 'Pemimpi Besar', requirement: 'Lulus Ujian Tahap 7' },
     'siap-n5': { name: 'Tamat Semua Tahap', requirement: 'Lulus Ujian Tahap 8' },
+    'warga-hiroshima': { name: 'Warga Hiroshima', requirement: 'Lulus Ujian Tahap 1 Hiroshima' },
   } satisfies Record<BadgeId, { name: string; requirement: string }>,
 
   words: {
@@ -814,6 +898,7 @@ export const t = {
   },
 
   kana: {
+    inTown: 'Ada di kota',
     title: 'Huruf',
     body: 'Ketuk huruf untuk mendengar dan melihat contoh kata.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
@@ -843,17 +928,29 @@ export const t = {
     learnDone: 'Huruf baru dipelajari!',
     practiceDone: 'Latihan selesai!',
     practiceCount: (count: number) => `${count} soal latihan`,
-    beta: 'BETA',
-    betaNote:
-      'Kanji masih versi beta. Kanji dikelompokkan per unit, mulai dari Tahap 2, sesuai kata berkanji yang muncul di pelajaran.',
-    kanjiHeading: 'Ayo kenalan sama kanji!',
-    kanjiSubtitle: 'Arti, cara baca, dan contoh katanya. Dua kanji tiap sesi.',
-    kanjiCount: (count: number, total: number) => `${count} dari ${total} kanji dipelajari`,
-    kanjiSection: (code: string, title: string) => `Unit ${code} · ${title}`,
-    learnKanji: 'Pelajari kanji',
-    allKanjiLearned: 'Semua kanji yang ada sudah kamu pelajari',
-    practiceKanjiEmpty: 'Latihan terbuka setelah kamu belajar beberapa kanji',
     learnKanjiDone: 'Kanji baru dipelajari!',
+    kanjiStart: (code: string) =>
+      `Kanji terbuka sambil kamu belajar. Yang pertama setelah Unit ${code}.`,
+    kanjiStartButton: 'Ke peta',
+    kanjiTitle: 'Kanji',
+    stamped: (count: number, total: number) => `${count} / ${total} tercap`,
+    shelves: {
+      angka: 'Angka dan harga',
+      waktu: 'Waktu dan hari',
+      orang: 'Orang dan sekolah',
+      benda: 'Benda dan bahasa',
+      sifat: 'Ukuran dan sifat',
+      arah: 'Arah',
+      kota: 'Tanda di kota',
+      kegiatan: 'Kegiatan sehari-hari',
+      alam: 'Alam dan hewan',
+      jalan: 'Jalan-jalan',
+      lainnya: 'Lainnya',
+    },
+    shelfLocked: (code: string) => `dibuka setelah Unit ${code}`,
+    learnNextKanji: (count: number) => `Pelajari ${count} kanji`,
+    cityTab: (number: number, name: string) => `${number} · ${name}`,
+    cityLocked: (name: string) => `${name}, masih terkunci`,
   },
 
   settings: {
@@ -863,28 +960,20 @@ export const t = {
     goalNames: { 1: 'Santai', 2: 'Normal', 4: 'Serius' },
     learning: 'Belajar',
     romaji: 'Bantuan romaji',
-    romajiBody: 'Otomatis: romaji hilang untuk huruf yang sudah kamu kuasai di tab Huruf.',
     romajiModes: { auto: 'Otomatis', always: 'Selalu', never: 'Sembunyikan' },
     appearance: 'Tampilan',
     theme: 'Mode gelap',
-    themeBody: 'Ikuti HP: berganti sendiri sesuai mode gelap di perangkatmu.',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
     autoAudio: 'Putar audio otomatis',
     voice: 'Jenis suara',
-    voiceBody: (name: string) =>
-      `Rekaman: suara atum yang sama di semua perangkat. Perangkat: suara bawaan HP atau browser (${name}).`,
     voiceNoDevice: 'Rekaman suara atum, sama di semua perangkat.',
     voiceModes: { recorded: 'Rekaman', device: 'Perangkat' },
     sfx: 'Efek suara',
-    music: 'Musik obrolan',
-    musicBody: 'Jazz pelan saat kamu ngobrol dengan kucing lain.',
+    music: 'Musik latar',
     haptics: 'Getaran',
-    hapticsBody: 'Getar singkat saat selesai belajar, lulus unit, dan saat kucingmu tumbuh.',
     hapticsUnsupported:
       'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
     furigana: 'Furigana',
-    furiganaBody:
-      'Cara baca di atas kanji selalu tampil, kecuali di soal yang menguji cara bacanya.',
     account: 'Akun',
     accountGuest: 'Tamu, belum terhubung',
     accountLinked: (provider: string, name: string) => `Terhubung dengan ${provider} · ${name}`,
@@ -908,6 +997,24 @@ export const t = {
     demoActive: (name: string) => `Kamu sedang memakai data demo (${name}). Akunmu tetap aman.`,
     backToAccount: 'Kembali ke akunku',
     adminChatUnit: (code: string) => `Unit ${code}`,
+    retention: {
+      title: 'Retensi',
+      load: 'Lihat angka retensi',
+      unavailable:
+        'Angkanya belum tersedia. Fungsi di server belum dipasang atau akun ini bukan admin.',
+      caption: (accounts: number) => `${accounts} akun`,
+      day: 'Hari',
+      returned: 'Kembali',
+      rate: 'Persen',
+      d1: 'Hari ke-1',
+      d7: 'Hari ke-7',
+      d30: 'Hari ke-30',
+      active: (dau: number, wau: number, mau: number) =>
+        `Aktif: ${dau} hari ini, ${wau} dalam 7 hari, ${mau} dalam 30 hari.`,
+      stopped: (count: number) =>
+        `${count} akun tidak aktif lebih dari 7 hari. Pelajaran terakhir mereka:`,
+      note: 'Hari aktif diambil dari riwayat 30 hari di profil, jadi pengguna yang sangat rajin bisa kehilangan hari-hari awalnya.',
+    },
     adminDemoNote:
       'Preset demo hanya mengganti data di perangkat ini. Muat ulang halaman untuk kembali ke akunmu.',
     demo: 'Mode demo',
@@ -948,6 +1055,14 @@ export const t = {
         name: 'Mulai Tahap 8',
         detail: 'Tahap 1 sampai 7 selesai, tinggal satu tahap terakhir',
       },
+      siapTiket: {
+        name: 'Siap tes tiket',
+        detail: 'Tahap 1 sampai 4 Fukuoka selesai, coba tes tiket ke Hiroshima',
+      },
+      mulaiHiroshima: {
+        name: 'Mulai Hiroshima',
+        detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
+      },
       ujiStatus: { name: 'Uji status', detail: 'Beranda memuat lalu gagal' },
     },
     reset: 'Reset semua data',
@@ -982,7 +1097,7 @@ export const t = {
       },
       {
         title: 'Huruf punya jalurnya sendiri',
-        body: 'Hiragana dan katakana, lengkap dengan latihan menulis, serta kanji (beta) dipelajari di tab Huruf.',
+        body: 'Hiragana dan katakana, lengkap dengan latihan menulis, serta kanji, dipelajari di tab Huruf.',
       },
       {
         title: 'Teman yang ikut tumbuh',
@@ -991,20 +1106,18 @@ export const t = {
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Urutan pola kalimat di atum mengikuti 25 bab buku Minna no Nihongo Shokyu I, buku pelajaran bahasa Jepang dasar yang banyak dipakai di kelas dan lembaga kursus. Satu atau dua bab dirangkum jadi satu unit, sehingga ada 16 unit dalam 8 tahap.',
+      'Materi atum disusun sebagai tangga tata bahasa yang rapi: tiap unit mengenalkan beberapa pola kalimat baru dan kosakata yang dipakai orang sehari-hari. Ada 16 unit dalam 8 tahap, dan tiap tahap ditutup dengan ujian.',
       'Kalimat contoh, kosakata, penjelasan pola, dan soal latihannya ditulis sendiri oleh tim atum, lalu dipadukan dengan cara belajar atum: sesi singkat, ulangan tepat waktu, dan latihan tanpa bantuan di akhir sesi.',
-      'Minna no Nihongo adalah merek dagang 3A Corporation. atum tidak berafiliasi dengan 3A Corporation dan tidak memuat teks, gambar, atau audio dari buku itu.',
     ],
     freeTitle: 'Gratis sepenuhnya',
     freeBody:
       'Semua materi di atum bisa kamu pakai secara gratis. Tidak ada langganan dan tidak ada biaya tersembunyi.',
     releaseTitle: 'Isi versi ini',
     release: [
-      'Tahap 1 sampai 8 sudah lengkap: 16 unit yang mengikuti bab 1 sampai 25, ulangan tiap unit, dan ujian tiap tahap.',
-      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula 75 kanji dasar (beta).',
+      'Tahap 1 sampai 8 sudah lengkap: 16 unit, ulangan tiap unit, dan ujian tiap tahap.',
+      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula 100 kanji dasar beserta kata-kata yang memakainya.',
     ],
-    releaseNext:
-      'Lanjutan materi dari Minna no Nihongo Shokyu II akan menyusul sebagai dunia baru, terpisah dari peta yang sekarang.',
+    releaseNext: 'Materi lanjutan akan menyusul sebagai kota baru di peta.',
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:
@@ -1021,13 +1134,6 @@ export const t = {
         use: 'Kosakata, kalimat contoh, penjelasan pola kalimat, dan soal latihan.',
         by: 'Tim atum',
         license: 'Hak cipta atum',
-      },
-      {
-        title: 'Acuan urutan materi',
-        use: 'Urutan pola kalimat dan tema kosakata tiap bab, sebagai acuan menyusun unit.',
-        by: 'Minna no Nihongo Shokyu I, 3A Corporation',
-        license:
-          'Hanya urutan babnya yang diacu. Tidak ada teks, gambar, atau audio dari buku yang dipakai.',
       },
       {
         title: 'Maskot dan ilustrasi',
@@ -1122,6 +1228,157 @@ export const t = {
     loadFailed: 'Ada yang tidak beres. Coba lagi ya.',
   },
 
+  arrival: {
+    title: 'Kamu sudah tiba!',
+    waiting: 'Kereta tiba di Fukuoka...',
+    walking: 'Jalan-jalan dulu di Fukuoka. Ketuk kucing yang kamu temui.',
+    found: (found: number, total: number) => `Kucing tuan rumah ketemu: ${found} dari ${total}`,
+    allFound: 'Semua kucing tuan rumah sudah ketemu. Siap belajar?',
+    start: 'Mulai belajar',
+    walkOn: 'Lanjut jalan',
+    skip: 'Lewati',
+    soundOn: 'Nyalakan suara',
+    soundOff: 'Matikan suara',
+    factLabel: 'Tahukah kamu?',
+    facts: {
+      peron:
+        'Stasiun Hakata adalah ujung Sanyō Shinkansen. Dari sini ada kereta langsung ke Tokyo, sekitar 5 jam.',
+      plaza:
+        'Dulu Hakata kota pedagang dan Fukuoka kota kastel. Tahun 1889 keduanya digabung, tapi nama stasiunnya tetap Hakata.',
+      yatai:
+        'Fukuoka punya sekitar 100 yatai, terbanyak di Jepang. Warung tenda ini dipasang tiap sore dan dibongkar lagi sebelum pagi.',
+      momochi:
+        'Fukuoka Tower tingginya 234 meter dan berselimut 8.000 cermin. Ini menara tepi laut tertinggi di Jepang.',
+    } satisfies Record<ArrivalPlace, string>,
+    host: {
+      atum: 'Selamat datang di Fukuoka! Aku Atum, tuan rumahmu.',
+      miko: 'Hoam... capek, ya? Duduk dulu sini, jangan buru-buru.',
+      ace: 'Ramen Hakata paling juara! Kuahnya, slurp!',
+      mochi: 'Anginnya adem. Nanti gendong aku, ya? Capek jalan.',
+    } satisfies Record<MascotId, string>,
+  },
+  look: {
+    preview: 'Kucingmu',
+    nameLabel: 'Nama kucingmu',
+    title: 'Buat kucingmu',
+    body: 'Bikin mirip kucingmu sendiri, atau kucing impianmu. Nanti bisa diubah di Profil.',
+    nameFirst: 'Kasih nama dulu',
+    edit: 'Ubah penampilan',
+    save: 'Simpan',
+    parts: 'Bagian yang diatur',
+    tab: { trait: 'Sifat', pattern: 'Corak', color: 'Warna', eyes: 'Mata', shape: 'Bentuk' },
+    namePlaceholder: 'Misalnya Tama',
+    names: [
+      'Tama',
+      'Kuro',
+      'Shiro',
+      'Mike',
+      'Sora',
+      'Momo',
+      'Hana',
+      'Kiki',
+      'Mimi',
+      'Koko',
+      'Nori',
+      'Leo',
+    ],
+    trait: 'Sifat kucingmu',
+    traitBody: {
+      atum: 'Semangat, suka mengangguk',
+      miko: 'Santai, sering ngantuk',
+      ace: 'Nggak bisa diam, suka loncat',
+      mochi: 'Suka nempel dan minta dielus',
+    } satisfies Record<MascotId, string>,
+    pattern: 'Corak bulu',
+    color: 'Warna bulu',
+    eyes: 'Warna mata',
+    original: (name: string) => `Seperti ${name}`,
+    originalColor: (name: string) =>
+      `Ini warna asli ${name}. Pilih corak lain di tab Corak untuk mengganti warnanya.`,
+    patternName: {
+      polos: 'Polos',
+      tabby: 'Belang macan',
+      tutul: 'Tutul',
+      bicolor: 'Dua warna',
+      tuxedo: 'Tuksedo',
+      telon: 'Telon',
+      kembang: 'Kembang asem',
+      siam: 'Siam',
+    } satisfies Record<Exclude<PatternId, 'asli'>, string>,
+    colorName: {
+      putih: 'Putih',
+      krem: 'Krem',
+      oranye: 'Oranye',
+      cokelat: 'Cokelat',
+      abu: 'Abu',
+      hitam: 'Hitam',
+      perak: 'Perak',
+      emas: 'Emas',
+    } satisfies Record<ColorId, string>,
+    pairName: {
+      telon: { oranye: 'Oranye dan hitam', krem: 'Krem dan abu' },
+      kembang: { hitam: 'Hitam dan oranye', abu: 'Abu dan krem' },
+      siam: { cokelat: 'Cokelat tua', abu: 'Abu kebiruan', oranye: 'Oranye' },
+    } as Partial<Record<PatternId, Partial<Record<ColorId, string>>>>,
+    eyeName: {
+      asli: 'Bawaan',
+      tembaga: 'Tembaga',
+      emas: 'Emas',
+      hijau: 'Hijau',
+      biru: 'Biru',
+    } satisfies Record<EyeId, string>,
+    coat: 'Bulu',
+    coatName: { pendek: 'Pendek', panjang: 'Panjang' } satisfies Record<CoatId, string>,
+    ears: 'Telinga',
+    earName: { tegak: 'Tegak', lipat: 'Lipat' } satisfies Record<EarId, string>,
+    tail: 'Ekor',
+    tailName: { panjang: 'Panjang', pendek: 'Pendek' } satisfies Record<TailId, string>,
+  },
+  hosts: {
+    role: {
+      atum: 'Kondektur',
+      miko: 'Sensei huruf',
+      ace: 'Teman latihan',
+      mochi: 'Penjaga kedai kata',
+    } satisfies Record<MascotId, string>,
+    tap: (name: string) => `${name}, ketuk untuk sapaan lain`,
+    lines: {
+      atum: [
+        'Tiket sudah siap. Naik ke pelajaran berikutnya?',
+        'Kereta berangkat tiap kamu buka pelajaran. Jangan ketinggalan!',
+        'Sedikit tiap hari, nanti sampai juga ke stasiun berikutnya.',
+      ],
+      miko: [
+        'Hoam... dua huruf dulu, habis itu istirahat.',
+        'Pelan-pelan. Tiap goresan ada urutannya.',
+        'Huruf yang mirip itu jebakan. Lihat baik-baik.',
+      ],
+      ace: [
+        'Ayo latihan! Aku siap heboh kalau kamu benar.',
+        'Kalau salah, aku ikut nangis... tapi coba lagi!',
+        'Ulang sebentar tiap hari, kata-katanya bakal nempel.',
+      ],
+      mochi: [
+        'Selamat datang di kedai kata bergambar!',
+        'Elus aku dulu, baru belajar kata.',
+        'Tiap kata punya gambar. Lihat gambarnya, ingat katanya.',
+      ],
+    } satisfies Record<MascotId, string[]>,
+    streak: (days: number) => `Sudah ${days} hari berturut-turut. Lanjutkan!`,
+    kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
+    due: (count: number) => `${count} kata nunggu diulang. Gas!`,
+    nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',
+    words: (count: number) => `${count} kata sudah kamu kumpulkan.`,
+  },
+  invite: {
+    mistakes: (count: number) =>
+      count === 1
+        ? 'Tadi ada 1 jawaban yang keliru. Mau benerin sekarang?'
+        : `Tadi ada ${count} jawaban yang keliru. Mau benerin sekarang?`,
+    kanji: 'Ada kanji baru di unit ini. Mau coba goresannya?',
+    words: (count: number) => `Lagi santai? Yuk lihat ${count} kata bergambar.`,
+    go: 'Ayo',
+  },
   catLab: {
     title: 'Gerak kucing',
     chip: 'Prototipe',
@@ -1137,12 +1394,15 @@ export const t = {
       cheer: 'Bersorak',
       sad: 'Sedih',
       sleep: 'Tidur',
+      walk: 'Berjalan',
+      wave: 'Melambai',
     } satisfies Record<CatMood, string>,
     compare: 'Empat kucing',
     stage: 'Bentuk',
     costume: 'Kostum',
     noCostume: 'Tanpa kostum',
     stages: 'Semua bentuk',
+    patterns: 'Semua corak dan warna',
     combo: 'Pop kombo',
     comboBody: 'Putar pop kombo dengan kucingmu, kostum, dan bentuk yang dipilih di atas.',
     comboPlay: (count: number) => `Putar kombo x${count}`,
@@ -1204,6 +1464,9 @@ export const t = {
     naga: { name: 'Naga', line: 'Penguasa semua bentuk te.' },
     kitsune: { name: 'Kitsune', line: 'Rubah penjaga kuil yang suka mengabulkan keinginan.' },
     raja: { name: 'Raja', line: 'Mahkota buat yang menamatkan semua tahap.' },
+    okonomiyaki: { name: 'Okonomiyaki', line: 'Berlapis kol dan mi, saus manis di atasnya.' },
+    rusa: { name: 'Rusa', line: 'Rusa pulau yang sopan, suka membungkuk.' },
+    momiji: { name: 'Momiji', line: 'Daun merah musim gugur, juga isi kue kesukaan.' },
   } satisfies Record<CostumeId, { name: string; line: string }>,
 
   wardrobe: {
@@ -1223,8 +1486,6 @@ export const t = {
     wearing: (name: string) => `Kostum ${name}, sedang dipakai`,
     lockedLabel: (where: string) => `Kostum rahasia, ${where}`,
     entry: 'Lemari kostum',
-    entryBody: (count: number) =>
-      count > 0 ? `${count} kostum terkumpul` : 'Kumpulkan kostum dari tiap tahap',
   },
 
   puzzle: {
@@ -1268,6 +1529,8 @@ export const t = {
       sad: 'Kucingmu sedih',
       sleep: 'Kucingmu tidur',
       cheer: 'Kucingmu bersorak',
+      walk: 'Kucingmu berjalan',
+      wave: 'Kucingmu melambai',
     } satisfies Record<CatMood, string>,
     age: (months: number) => {
       if (months < 12) return `${months} bulan`

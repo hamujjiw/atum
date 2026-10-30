@@ -1,4 +1,5 @@
 import type { CostumeId } from '@/domain/costume'
+import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import { PAW_PAD, PAW_TOES } from './pawShape'
 
@@ -619,6 +620,167 @@ function teruTeru(): Art {
   }
 }
 
+/** Daun momiji: lima cuping bergerigi (tengah paling panjang) dan tangkai, berpusat di (cx, cy). */
+function momijiLeaf(cx: number, cy: number, r: number, fill: string, rotate = 0) {
+  const at = (deg: number, length: number) => {
+    const a = (deg * Math.PI) / 180
+    return `${n(cx + length * Math.cos(a))} ${n(cy + length * Math.sin(a))}`
+  }
+  const lobes = [
+    [-90, 1],
+    [-38, 0.92],
+    [-142, 0.92],
+    [14, 0.62],
+    [166, 0.62],
+  ] as const
+  const shapes = lobes
+    .map(
+      ([deg, length]) =>
+        `<path d="M${cx} ${cy} L${at(deg - 24, r * length * 0.5)} L${at(deg - 10, r * length * 0.76)} L${at(deg - 6, r * length * 0.7)} L${at(deg, r * length)} L${at(deg + 6, r * length * 0.7)} L${at(deg + 10, r * length * 0.76)} L${at(deg + 24, r * length * 0.5)} Z" fill="${fill}"/>`,
+    )
+    .join('')
+  return (
+    `<g transform="rotate(${rotate} ${cx} ${cy})">${shapes}` +
+    `<circle cx="${cx}" cy="${cy}" r="${n(r * 0.28)}" fill="${fill}"/>` +
+    `<path d="M${cx} ${cy} L${cx} ${n(cy + r * 0.85)}" stroke="${fill}" stroke-width="${n(r * 0.11)}" stroke-linecap="round"/>` +
+    `</g>`
+  )
+}
+
+function okonomiyaki(): Art {
+  const cake = '#D69A55'
+  const crust = '#B57635'
+  const sauce = '#6B3A1F'
+  const mayo = '#FFF8E7'
+  const nori = '#3E7A31'
+  const ginger = '#F28BA8'
+  const flakes = '#EED7B0'
+  const zigzag = (y: number, from: number, to: number) => {
+    const steps = Math.round((to - from) / 14)
+    const path = Array.from(
+      { length: steps + 1 },
+      (_, i) => `${i === 0 ? 'M' : 'L'}${from + i * 14} ${y + (i % 2 === 0 ? -5 : 5)}`,
+    ).join(' ')
+    return `<path d="${path}" fill="none" stroke="${mayo}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`
+  }
+  return {
+    sleeve: cake,
+    hood: (ink, w) =>
+      hood(ink, w, cake, {
+        inside:
+          `<path d="M24 120 C30 70 72 34 120 32 C168 34 210 70 216 120 C196 104 170 96 120 96 C70 96 44 104 24 120 Z" fill="${sauce}"/>` +
+          zigzag(58, 66, 176) +
+          zigzag(80, 44, 196) +
+          dots(
+            [
+              [86, 46, 2.6],
+              [150, 50, 2.6],
+              [64, 70, 2.4],
+              [184, 76, 2.4],
+              [116, 68, 2.4],
+            ],
+            nori,
+          ) +
+          `<path d="M98 40 l10 -6 l3 8 Z M136 70 l10 -5 l2 8 Z" fill="${ginger}"/>` +
+          `<path d="M108 48 q6 -8 13 -1 q-6 1 -13 1 Z M128 44 q7 -7 12 2 q-6 0 -12 -2 Z M82 62 q6 -6 11 1 q-5 1 -11 -1 Z" fill="${flakes}"/>` +
+          `<path d="M50 150 Q60 166 78 176 M190 150 Q180 166 162 176" fill="none" stroke="${crust}" stroke-width="${n(w * 1.4)}" stroke-linecap="round"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${cake}"/>` +
+      `<path d="M20 176 Q120 196 220 176 V194 Q120 210 20 194 Z" fill="${sauce}"/>` +
+      zigzag(188, 34, 206) +
+      dots(
+        [
+          [72, 214, 2.4],
+          [168, 218, 2.4],
+          [120, 226, 2.4],
+        ],
+        nori,
+      ) +
+      `<path d="M136 206 l22 -16 l6 6 l-20 18 Z" fill="#C9D2DC" ${line(ink, w * 0.5)}/>` +
+      `<path d="M134 210 l-12 10" stroke="#3B3B3B" stroke-width="${n(w * 1.3)}" stroke-linecap="round"/>`,
+  }
+}
+
+function rusa(): Art {
+  const fawn = '#C8915A'
+  const dark = '#8E5F33'
+  const cream = '#F4E2C6'
+  const antler = '#7A5434'
+  const spots: [number, number, number][] = [
+    [62, 104, 4.2],
+    [80, 84, 3.4],
+    [178, 104, 4.2],
+    [160, 84, 3.4],
+    [100, 60, 3],
+    [140, 60, 3],
+    [120, 46, 3.4],
+  ]
+  return {
+    sleeve: fawn,
+    tail: dark,
+    hood: (ink, w) =>
+      hood(ink, w, fawn, {
+        back:
+          mirror(
+            `<path d="M86 52 C80 34 74 22 64 12 M78 34 C70 32 62 26 58 18 M82 42 C74 44 66 42 60 38" fill="none" stroke="${antler}" stroke-width="${n(w * 2.2)}" stroke-linecap="round"/>`,
+          ) + pointEars(fawn, '#F2B9A6', ink, w),
+        inside:
+          dots(spots, '#FFF7EC') +
+          `<ellipse cx="120" cy="190" rx="78" ry="26" fill="${cream}"/>` +
+          shine('M66 76 Q80 60 102 54', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${fawn}"/>` +
+      `<ellipse cx="120" cy="210" rx="32" ry="26" fill="${cream}" ${line(ink, w * 0.35)}/>` +
+      dots(
+        [
+          [62, 194, 4],
+          [80, 214, 3.4],
+          [178, 196, 4],
+          [160, 216, 3.4],
+        ],
+        '#FFF7EC',
+      ),
+  }
+}
+
+function momiji(): Art {
+  const red = '#E0563A'
+  const orange = '#F28A3C'
+  const gold = '#F6C453'
+  const deep = '#A8321F'
+  const ring = Array.from({ length: 6 }, (_, i) => {
+    const a = 200 - i * 44
+    return [
+      n(120 + 84 * Math.cos((a * Math.PI) / 180)),
+      n(118 - 78 * Math.sin((a * Math.PI) / 180)),
+      a,
+    ] as const
+  })
+  return {
+    sleeve: red,
+    hood: (ink, w) =>
+      hood(ink, w, red, {
+        back: ring
+          .map(([x, y, a], i) => momijiLeaf(x, y, 21, i % 2 === 0 ? orange : gold, 90 - a))
+          .join(''),
+        inside:
+          momijiLeaf(78, 66, 14, orange, -18) +
+          momijiLeaf(162, 66, 14, gold, 18) +
+          momijiLeaf(120, 46, 11, '#FFD8A8') +
+          `<path d="M40 150 Q62 176 84 184 M200 150 Q178 176 156 184" fill="none" stroke="${deep}" stroke-width="${n(w * 1.2)}" stroke-linecap="round"/>` +
+          shine('M58 96 Q66 74 86 62', w),
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${red}"/>` +
+      momijiLeaf(96, 204, 13, gold, -14) +
+      momijiLeaf(146, 210, 13, orange, 16) +
+      momijiLeaf(122, 224, 9, '#FFD8A8') +
+      `<path d="M20 182 Q120 192 220 182" fill="none" stroke="${deep}" stroke-width="${n(w * 0.8)}"/>`,
+  }
+}
+
 function pinguin(): Art {
   const black = '#2E3140'
   const white = '#FFFFFF'
@@ -1122,6 +1284,154 @@ const ART: Record<CostumeId, () => Art> = {
   unicorn,
   wisuda,
   raja,
+  okonomiyaki,
+  rusa,
+  momiji,
+}
+
+/*
+ * Penampilan khas kucing tuan rumah di layar tiba. Sengaja tidak memakai kostum puzzle atau pakaian obrolan,
+ * supaya keempatnya punya ciri sendiri yang tidak bisa dimiliki kucing pengguna.
+ */
+function kepalaStasiun(): Art {
+  const navy = '#24345E'
+  const gold = '#E9B949'
+  const black = '#1E222B'
+  return {
+    sleeve: navy,
+    crown: (ink, w) =>
+      `<g transform="translate(120 70) scale(1.32) translate(-120 -58)">` +
+      `<path d="M84 52 C78 34 92 20 120 18 C148 20 162 34 156 52 Z" fill="${navy}" ${line(ink, w * 0.9)}/>` +
+      `<path d="M96 30 Q108 22 122 22" fill="none" stroke="#3B4F86" stroke-width="${n(w * 1.2)}" stroke-linecap="round"/>` +
+      `<rect x="90" y="44" width="60" height="12" rx="2" fill="${black}" ${line(ink, w * 0.7)}/>` +
+      `<path d="M92 50 H148" stroke="${gold}" stroke-width="${n(w * 0.9)}" stroke-dasharray="4 3"/>` +
+      pawMon(120, 33, 13, gold) +
+      `<path d="M86 56 Q120 72 154 56 Q120 63 86 56 Z" fill="${black}" ${line(ink, w * 0.7)}/>` +
+      `<path d="M100 60 Q112 64 124 64" fill="none" stroke="#5A6272" stroke-width="${n(w * 0.7)}" stroke-linecap="round"/></g>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${navy}"/>` +
+      `<path d="M104 178 L120 200 L136 178 Z" fill="#FFFFFF" ${line(ink, w * 0.4)}/>` +
+      `<path d="M117 180 H123 L122 186 H118 Z M118 186 L116 198 L120 202 L124 198 L122 186 Z" fill="#B33A3A" ${line(ink, w * 0.3)}/>` +
+      `<path d="M104 178 L114 206 L108 240 M136 178 L126 206 L132 240" fill="none" stroke="#1A2748" stroke-width="${n(w * 0.7)}" stroke-linejoin="round"/>` +
+      dots(
+        [
+          [110, 214, 2.8],
+          [130, 214, 2.8],
+          [110, 228, 2.8],
+          [130, 228, 2.8],
+        ],
+        gold,
+      ) +
+      `<path d="M138 186 Q146 198 142 210" fill="none" stroke="#C9CED6" stroke-width="${n(w * 0.45)}"/>` +
+      `<rect x="137" y="208" width="11" height="6" rx="3" fill="#D8DDE4" ${line(ink, w * 0.3)}/>` +
+      `<path d="M74 184 H96 M144 184 H166" stroke="${gold}" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>`,
+  }
+}
+
+function kafeSantai(): Art {
+  const beret = '#A4454E'
+  const knit = '#ECE0CB'
+  const rib = '#D3C3A6'
+  const stripes = Array.from({ length: 8 }, (_, i) => `M20 ${182 + i * 8} H220`).join(' ')
+  return {
+    sleeve: knit,
+    crown: (ink, w) =>
+      `<g transform="translate(0 14) rotate(-9 124 44) translate(124 46) scale(1.15) translate(-124 -46)">` +
+      `<ellipse cx="124" cy="46" rx="46" ry="15" fill="${beret}" ${line(ink, w * 0.9)}/>` +
+      `<path d="M86 44 Q120 30 160 40" fill="none" stroke="#C25E66" stroke-width="${n(w * 1.1)}" stroke-linecap="round"/>` +
+      `<path d="M80 50 Q124 62 168 50" fill="none" stroke="#7E3139" stroke-width="${n(w * 0.8)}" stroke-linecap="round"/>` +
+      `<path d="M124 31 V24" stroke="${ink}" stroke-width="${n(w * 1.6)}" stroke-linecap="round"/>` +
+      `<path d="M124 31 V24" stroke="${beret}" stroke-width="${n(w * 0.8)}" stroke-linecap="round"/></g>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#F7F4EE"/>` +
+      `<path d="${stripes}" stroke="#3F5A8A" stroke-width="${n(w * 0.9)}"/>` +
+      `<path d="M20 140 H108 L114 240 H20 Z M220 140 H132 L126 240 H220 Z" fill="${knit}"/>` +
+      `<path d="M108 178 L114 240 M132 178 L126 240" fill="none" stroke="${rib}" stroke-width="${n(w * 2.2)}"/>` +
+      `<path d="M108 178 L114 240 M132 178 L126 240" fill="none" ${line(ink, w * 0.35)}/>` +
+      dots(
+        [
+          [104, 200, 3],
+          [106, 218, 3],
+        ],
+        '#8C6B4A',
+      ) +
+      `<path d="M30 190 Q40 196 50 190 M30 206 Q40 212 50 206 M190 190 Q200 196 210 190 M190 206 Q200 212 210 206" fill="none" stroke="${rib}" stroke-width="${n(w * 0.5)}"/>` +
+      `<rect x="84" y="222" width="18" height="12" rx="2" fill="${rib}" ${line(ink, w * 0.3)}/>`,
+  }
+}
+
+function jurumasakYatai(): Art {
+  const indigo = '#2A447C'
+  const knot = 'M46 96 Q120 58 194 96'
+  const spots: [number, number, number][] = [
+    [64, 86, 2.2],
+    [84, 77, 2.2],
+    [104, 72, 2.2],
+    [124, 71, 2.2],
+    [144, 73, 2.2],
+    [164, 79, 2.2],
+    [182, 88, 2.2],
+  ]
+  return {
+    sleeve: '#FFFFFF',
+    crown: (ink, w) =>
+      `<path d="${knot}" fill="none" stroke="${ink}" stroke-width="${n(w * 5.2)}" stroke-linecap="round"/>` +
+      `<path d="${knot}" fill="none" stroke="${indigo}" stroke-width="${n(w * 3.6)}" stroke-linecap="round"/>` +
+      dots(spots, '#FFFFFF') +
+      `<path d="M52 92 C38 92 30 100 32 110 C40 106 46 104 54 104 Z" fill="${indigo}" ${line(ink, w * 0.6)}/>` +
+      `<path d="M54 96 C44 104 42 118 48 126 C52 116 56 110 62 104 Z" fill="${indigo}" ${line(ink, w * 0.6)}/>` +
+      `<circle cx="54" cy="96" r="6" fill="${indigo}" ${line(ink, w * 0.6)}/>` +
+      dots(
+        [
+          [38, 104, 1.6],
+          [50, 116, 1.6],
+        ],
+        '#FFFFFF',
+      ),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#FFFFFF"/>` +
+      `<path d="M106 178 Q120 188 134 178" fill="none" stroke="#D9DEE5" stroke-width="${n(w * 0.7)}"/>` +
+      `<path d="M98 182 L104 196 M142 182 L136 196" stroke="${indigo}" stroke-width="${n(w * 1.5)}" stroke-linecap="round"/>` +
+      `<path d="M74 196 H166 V240 H74 Z" fill="${indigo}" ${line(ink, w * 0.45)}/>` +
+      `<path d="M74 202 H166" stroke="#1F3462" stroke-width="${n(w * 0.8)}"/>` +
+      `<circle cx="120" cy="210" r="8.5" fill="#FFFFFF" ${line(ink, w * 0.35)}/>` +
+      pawMon(120, 210.5, 10, indigo),
+  }
+}
+
+function pelautPantai(): Art {
+  const straw = '#EFCB82'
+  const strawDark = '#D3A85A'
+  const pink = '#F08BA8'
+  const navy = '#2B3F78'
+  return {
+    sleeve: '#FFFFFF',
+    hideEars: true,
+    crown: (ink, w) =>
+      `<g transform="translate(0 16)">` +
+      `<ellipse cx="120" cy="58" rx="94" ry="19" fill="${straw}" ${line(ink, w * 0.9)}/>` +
+      `<ellipse cx="120" cy="58" rx="80" ry="13" fill="none" stroke="${strawDark}" stroke-width="${n(w * 0.5)}" stroke-dasharray="3 4"/>` +
+      `<path d="M80 60 C78 30 96 16 120 16 C144 16 162 30 160 60 Q120 66 80 60 Z" fill="${straw}" ${line(ink, w * 0.9)}/>` +
+      `<path d="M88 34 Q120 26 152 34 M84 44 Q120 36 156 44" fill="none" stroke="${strawDark}" stroke-width="${n(w * 0.5)}" stroke-dasharray="3 4"/>` +
+      `<path d="M81 50 Q120 44 159 50 L160 60 Q120 66 80 60 Z" fill="${pink}" ${line(ink, w * 0.6)}/>` +
+      `<path d="M150 52 C162 42 176 46 172 56 C166 58 160 58 154 56 Z M154 56 C164 62 170 74 160 76 C156 70 154 64 152 58 Z" fill="${pink}" ${line(ink, w * 0.6)}/>` +
+      `<circle cx="153" cy="55" r="4.5" fill="#E2668A" ${line(ink, w * 0.5)}/>` +
+      `<path d="M100 22 Q112 18 124 18" fill="none" stroke="#FFF3D2" stroke-width="${n(w * 1.1)}" stroke-linecap="round"/></g>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#FFFFFF"/>` +
+      `<path d="M80 178 H100 L120 204 L140 178 H160 L120 214 Z" fill="${navy}" ${line(ink, w * 0.4)}/>` +
+      `<path d="M88 181 L120 209 L152 181" fill="none" stroke="#FFFFFF" stroke-width="${n(w * 0.55)}"/>` +
+      `<path d="M120 204 L109 214 L114 219 L120 212 L126 219 L131 214 Z" fill="#D9475B" ${line(ink, w * 0.35)}/>` +
+      `<circle cx="120" cy="205" r="3.2" fill="#D9475B" ${line(ink, w * 0.35)}/>` +
+      `<path d="M20 234 H220" stroke="${navy}" stroke-width="${n(w * 0.9)}"/>`,
+  }
+}
+
+const HOST_ART: Record<MascotId, () => Art> = {
+  atum: kepalaStasiun,
+  miko: kafeSantai,
+  ace: jurumasakYatai,
+  mochi: pelautPantai,
 }
 
 const cache = new Map<string, Art>()
@@ -1159,6 +1469,16 @@ function fragment(doc: Document, markup: string) {
     'image/svg+xml',
   )
   return [...parsed.documentElement.childNodes].map((node) => doc.importNode(node, true))
+}
+
+/** Penampilan khas kucing tuan rumah di layar tiba. */
+export function applyHostLook(svg: string, mascot: MascotId, face = false): string {
+  let art = cache.get(`tuan-rumah:${mascot}`)
+  if (!art) {
+    art = HOST_ART[mascot]()
+    cache.set(`tuan-rumah:${mascot}`, art)
+  }
+  return applyArt(svg, art, 14, face)
 }
 
 /** Menambahkan kostum ke SVG rig. Dipanggil sebelum id diberi awalan per instans. */

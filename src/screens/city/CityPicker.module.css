@@ -1,0 +1,145 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  padding: 0 var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.title {
+  font-size: var(--text-heading);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.card {
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border);
+}
+
+.here {
+  border-color: var(--color-primary-border);
+  box-shadow: 0 4px 0 var(--color-primary-border);
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 400 / 190;
+  overflow: hidden;
+  background: var(--color-primary-soft);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.locked .art img {
+  filter: grayscale(0.85) brightness(0.92);
+}
+
+.number,
+.chip,
+.lockBadge {
+  position: absolute;
+  top: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: var(--font-weight-strong);
+}
+
+.number {
+  left: var(--space-3);
+  background: var(--color-scrim-blue);
+  color: var(--color-on-color);
+}
+
+.chip {
+  right: var(--space-3);
+  background: var(--color-done);
+  color: var(--color-done-ink);
+}
+
+.lockBadge {
+  right: var(--space-3);
+  background: var(--color-locked);
+  color: var(--color-locked-ink);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.summary {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.micro {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.how {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.replay {
+  align-self: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-ink);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  text-decoration: underline;
+  cursor: pointer;
+}

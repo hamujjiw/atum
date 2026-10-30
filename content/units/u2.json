@@ -12,14 +12,14 @@
               "body": "これ untuk benda di dekatmu, それ untuk benda di dekat lawan bicara, あれ untuk benda yang jauh dari kalian berdua.",
               "examples": [
                 {
-                  "jp": "これはほんです。",
-                  "meaning": "Ini adalah buku.",
-                  "audioText": "これはほんです"
+                  "jp": "これはかさです。",
+                  "meaning": "Ini adalah payung.",
+                  "audioText": "これはかさです"
                 },
                 {
-                  "jp": "それはほんです。",
-                  "meaning": "Itu adalah buku.",
-                  "audioText": "それはほんです"
+                  "jp": "それはかさです。",
+                  "meaning": "Itu adalah payung.",
+                  "audioText": "それはかさです"
                 }
               ]
             }
@@ -52,107 +52,101 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "buku"
+                "id": "payung"
               },
-              "choices": ["ほん", "ぎんこういん", "いしゃ", "がくせい"],
-              "answer": "ほん",
-              "items": ["vocab:hon"]
+              "choices": ["かさ", "おはようございます", "いしゃ", "ともだち"],
+              "answer": "かさ",
+              "items": ["vocab:kasa"]
             },
             {
               "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはほんです。",
-                "audioText": "これはほんです"
-              },
-              "choices": ["Ini adalah buku.", "Apakah ini buku?", "Apakah itu buku?"],
-              "answer": "Ini adalah buku.",
-              "items": ["pattern:kore", "vocab:kore", "vocab:hon"]
+              "type": "L02",
+              "audioText": "これ",
+              "choices": ["これ", "それ", "あれ"],
+              "answer": "これ",
+              "items": ["vocab:kore"]
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah itu buku?"
-              },
-              "tokens": ["それ", "は", "ほん", "です", "か"],
-              "distractors": ["これ", "も"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:hon"]
+              "type": "L02",
+              "audioText": "それ",
+              "choices": ["それ", "これ", "あれ"],
+              "answer": "それ",
+              "items": ["vocab:sore"]
             },
             {
               "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Ya, betul.",
-                "before": "はい、",
-                "after": "。"
-              },
-              "choices": ["そうです", "よろしくおねがいします", "いいえ"],
-              "answer": "そうです",
-              "items": ["vocab:hai", "vocab:soudesu"]
+              "type": "L02",
+              "audioText": "かさ",
+              "choices": ["かさ", "かんこく", "せんせい"],
+              "answer": "かさ",
+              "items": ["vocab:kasa"]
             },
             {
               "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini bukan buku."
-              },
-              "choices": ["これはほんじゃありません。", "これはほんです。", "これはほんですか。"],
-              "answer": "これはほんじゃありません。",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:hon"]
+              "type": "L05",
+              "pairs": [
+                ["これ", "ini"],
+                ["それ", "itu"],
+                ["かさ", "payung"],
+                ["こんばんは", "selamat malam"]
+              ],
+              "items": ["vocab:kore", "vocab:sore", "vocab:kasa", "vocab:konbanwa"]
             },
             {
               "id": "q8",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "それはほんです。",
-                "audioText": "それはほんです"
+                "jp": "これはかさです。",
+                "audioText": "これはかさです"
               },
-              "tokens": ["Itu", "adalah", "buku"],
-              "distractors": ["ini", "teman", "dokter"],
-              "items": ["pattern:kore", "vocab:sore", "vocab:hon"]
+              "choices": ["Ini adalah payung.", "Ini adalah payung saya.", "Apakah ini payung?"],
+              "answer": "Ini adalah payung.",
+              "items": ["pattern:kore", "vocab:kore", "vocab:kasa"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "これはほんですか",
-              "choices": ["これはほんですか。", "これはほんです。", "それはほんですか。"],
-              "answer": "これはほんですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:hon"]
+              "type": "L06",
+              "prompt": {
+                "id": "Ini bukan payung."
+              },
+              "tokens": ["これ", "は", "かさ", "じゃないです"],
+              "distractors": ["それ", "の"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:kasa"]
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Ini bukan buku."
+                "id": "Apakah ini payung?",
+                "before": "これは",
+                "after": "ですか。"
               },
-              "tokens": ["これ", "は", "ほん", "じゃありません"],
-              "distractors": ["それ", "か"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:hon"]
+              "choices": ["かさ", "なまえ", "インドネシア"],
+              "answer": "かさ",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:kasa"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Apakah itu buku?",
-                "before": "それは",
-                "after": "ですか。"
+                "id": "Ya, betul."
               },
-              "choices": ["ほん", "かいしゃいん", "ともだち"],
-              "answer": "ほん",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:hon"],
+              "choices": ["はい、そうです。", "はい、がくせいです。", "はい、リナです。"],
+              "answer": "はい、そうです。",
+              "items": ["vocab:hai", "vocab:soudesu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "これはほんですか。",
-                "audioText": "これはほんですか"
+                "jp": "それはかさです。",
+                "audioText": "それはかさです"
               },
-              "choices": ["Apakah ini buku?", "Ini adalah buku.", "Apakah itu buku?"],
-              "answer": "Apakah ini buku?",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:hon"],
+              "tokens": ["Itu", "adalah", "payung"],
+              "distractors": ["ini", "nama", "pelajar"],
+              "items": ["pattern:kore", "vocab:sore", "vocab:kasa"],
               "bare": true
             }
           ]
@@ -166,7 +160,7 @@
                 "jp": "あれ",
                 "audioText": "あれ"
               },
-              "choices": ["yang di sana itu", "itu", "ini"],
+              "choices": ["yang di sana itu", "ini", "itu"],
               "answer": "yang di sana itu",
               "items": ["vocab:are"]
             },
@@ -177,7 +171,7 @@
               "prompt": {
                 "id": "tas"
               },
-              "choices": ["かばん", "ほん", "なまえ", "かいしゃ"],
+              "choices": ["かばん", "かさ", "インドネシア", "がくせい"],
               "answer": "かばん",
               "items": ["vocab:kaban"]
             },
@@ -186,116 +180,106 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "payung"
+                "id": "buku"
               },
-              "choices": ["かさ", "ほん", "かばん", "エンジニア"],
-              "answer": "かさ",
-              "items": ["vocab:kasa"]
+              "choices": ["ほん", "かばん", "かさ", "こんばんは"],
+              "answer": "ほん",
+              "items": ["vocab:hon"]
             },
             {
               "id": "q4",
-              "type": "L04",
-              "instruction": "Ubah jadi bentuk negatif",
-              "prompt": {
-                "id": "Ini adalah tas.",
-                "jp": "これはかばんです。"
-              },
-              "choices": [
-                "これはかばんじゃありません。",
-                "それはかばんじゃありません。",
-                "あれはかばんじゃありません。"
-              ],
-              "answer": "これはかばんじゃありません。",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:kaban"]
+              "type": "L02",
+              "audioText": "あれ",
+              "choices": ["あれ", "これ", "それ"],
+              "answer": "あれ",
+              "items": ["vocab:are"]
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Bukan, ini tas."
-              },
-              "tokens": ["いいえ", "かばん", "です"],
-              "distractors": ["あれ", "か"],
-              "items": ["vocab:iie", "vocab:kaban"]
+              "type": "L02",
+              "audioText": "かばん",
+              "choices": ["かばん", "ほん", "かさ"],
+              "answer": "かばん",
+              "items": ["vocab:kaban"]
             },
             {
               "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini adalah tas.",
-                "before": "これは",
-                "after": "です。"
-              },
-              "choices": ["かばん", "かさ", "ほん"],
-              "answer": "かばん",
-              "items": ["pattern:kore", "vocab:kore", "vocab:kaban"]
+              "type": "L02",
+              "audioText": "ほん",
+              "choices": ["ほん", "かさ", "かばん"],
+              "answer": "ほん",
+              "items": ["vocab:hon"]
             },
             {
               "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah itu payung?"
-              },
-              "choices": ["それはかさですか。", "それはほんですか。", "あれはかさです。"],
-              "answer": "それはかさですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:kasa"]
+              "type": "L05",
+              "pairs": [
+                ["あれ", "yang di sana itu"],
+                ["かばん", "tas"],
+                ["ほん", "buku"],
+                ["これ", "ini"]
+              ],
+              "items": ["vocab:are", "vocab:kaban", "vocab:hon", "vocab:kore"]
             },
             {
               "id": "q8",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "jp": "あれはかばんですか。",
-                "audioText": "あれはかばんですか"
+                "id": "Ini adalah buku.",
+                "jp": "これはほんです。"
               },
-              "tokens": ["Apakah", "yang", "di", "sana", "itu", "tas"],
-              "distractors": ["payung", "ini", "buku"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:kaban"]
+              "choices": [
+                "これはほんじゃないです。",
+                "あれはほんじゃないです。",
+                "それはほんじゃないです。"
+              ],
+              "answer": "これはほんじゃないです。",
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:hon"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "あれはかさです",
-              "choices": ["あれはかさです。", "それはかさですか。", "あれはかばんですか。"],
-              "answer": "あれはかさです。",
-              "items": ["pattern:kore", "vocab:are", "vocab:kasa"]
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah itu buku?"
+              },
+              "tokens": ["それ", "は", "ほん", "です", "か"],
+              "distractors": ["かばん", "の"],
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:hon"]
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Itu adalah buku."
+                "id": "Itu adalah tas saya.",
+                "before": "それはわたしの",
+                "after": "です。"
               },
-              "tokens": ["それ", "は", "ほん", "です"],
-              "distractors": ["あれ", "か"],
-              "items": ["pattern:kore", "vocab:sore", "vocab:hon"]
+              "choices": ["かばん", "ほん", "かさ"],
+              "answer": "かばん",
+              "items": ["pattern:kore", "pattern:no", "vocab:sore", "vocab:watashi", "vocab:kaban"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Itu adalah buku.",
-                "before": "",
-                "after": "はほんです。"
+                "id": "Apakah yang di sana itu tas?"
               },
-              "choices": ["それ", "あれ", "これ"],
-              "answer": "それ",
-              "items": ["pattern:kore", "vocab:sore", "vocab:hon"],
+              "choices": ["あれはかばんですか。", "あれはかばんです。", "これはかさですか。"],
+              "answer": "あれはかばんですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:kaban"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "あれはかばんですか。",
-                "audioText": "あれはかばんですか"
+                "jp": "いいえ、かさです。",
+                "audioText": "いいえ かさです"
               },
-              "choices": [
-                "Apakah yang di sana itu tas?",
-                "Yang di sana itu adalah payung.",
-                "Apakah itu payung?"
-              ],
-              "answer": "Apakah yang di sana itu tas?",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:kaban"],
+              "tokens": ["Bukan", "itu", "payung"],
+              "distractors": ["buku", "tas", "ini"],
+              "items": ["vocab:iie", "vocab:kasa"],
               "bare": true
             }
           ]
@@ -313,9 +297,9 @@
                   "audioText": "これはなんですか"
                 },
                 {
-                  "jp": "それはとけいです。",
-                  "meaning": "Itu adalah jam.",
-                  "audioText": "それはとけいです"
+                  "jp": "これはかぎです。",
+                  "meaning": "Ini adalah kunci.",
+                  "audioText": "これはかぎです"
                 }
               ]
             }
@@ -328,7 +312,7 @@
                 "jp": "なん",
                 "audioText": "なん"
               },
-              "choices": ["apa", "tas", "ini"],
+              "choices": ["apa", "tas", "itu"],
               "answer": "apa",
               "items": ["vocab:nan"]
             },
@@ -337,117 +321,124 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "jam"
+                "id": "kunci"
               },
-              "choices": ["とけい", "かばん", "ほん", "かさ"],
-              "answer": "とけい",
-              "items": ["vocab:tokei"]
+              "choices": ["かぎ", "かさ", "ほん", "かばん"],
+              "answer": "かぎ",
+              "items": ["vocab:kagi"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "pena"
+                "id": "dompet"
               },
-              "choices": ["ペン", "かさ", "とけい", "かばん"],
-              "answer": "ペン",
-              "items": ["vocab:pen"]
+              "choices": ["さいふ", "かぎ", "かばん", "かさ"],
+              "answer": "さいふ",
+              "items": ["vocab:saifu"]
             },
             {
               "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Yang di sana itu apa?"
-              },
-              "tokens": ["あれ", "は", "なん", "です", "か"],
-              "distractors": ["これ", "の"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:nan"]
+              "type": "L02",
+              "audioText": "なん",
+              "choices": ["なん", "かばん", "これ"],
+              "answer": "なん",
+              "items": ["vocab:nan"]
             },
             {
               "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini adalah pena.",
-                "before": "これは",
-                "after": "です。"
-              },
-              "choices": ["ペン", "かさ", "ほん"],
-              "answer": "ペン",
-              "items": ["pattern:kore", "vocab:kore", "vocab:pen"]
+              "type": "L02",
+              "audioText": "かぎ",
+              "choices": ["かぎ", "ほん", "さいふ"],
+              "answer": "かぎ",
+              "items": ["vocab:kagi"]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Itu bukan pena."
-              },
-              "choices": ["それはペンじゃありません。", "それはかさですか。", "それはほんです。"],
-              "answer": "それはペンじゃありません。",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:sore", "vocab:pen"]
+              "type": "L02",
+              "audioText": "さいふ",
+              "choices": ["さいふ", "かさ", "ほん"],
+              "answer": "さいふ",
+              "items": ["vocab:saifu"]
             },
             {
               "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "あれはとけいです。",
-                "audioText": "あれはとけいです"
-              },
-              "tokens": ["Yang", "di", "sana", "itu", "adalah", "jam"],
-              "distractors": ["pena", "tas", "ini"],
-              "items": ["pattern:kore", "vocab:are", "vocab:tokei"]
+              "type": "L05",
+              "pairs": [
+                ["なん", "apa"],
+                ["かぎ", "kunci"],
+                ["さいふ", "dompet"],
+                ["あれ", "yang di sana itu"]
+              ],
+              "items": ["vocab:nan", "vocab:kagi", "vocab:saifu", "vocab:are"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "これはなんですか",
-              "choices": ["これはなんですか。", "これはほんですか。", "それはなんですか。"],
-              "answer": "これはなんですか。",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
+              "type": "L04",
+              "prompt": {
+                "id": "Yang di sana itu adalah tas."
+              },
+              "choices": [
+                "あれはかばんです。",
+                "あれはかばんですか。",
+                "それはわたしのかばんです。"
+              ],
+              "answer": "あれはかばんです。",
+              "items": ["pattern:kore", "vocab:are", "vocab:kaban"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Itu adalah jam.",
-                "before": "それは",
+                "id": "Ini adalah buku.",
+                "before": "これは",
                 "after": "です。"
               },
-              "choices": ["とけい", "かばん", "ペン"],
-              "answer": "とけい",
-              "items": ["pattern:kore", "vocab:sore", "vocab:tokei"]
+              "choices": ["ほん", "かばん", "かさ"],
+              "answer": "ほん",
+              "items": ["pattern:kore", "vocab:kore", "vocab:hon"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Itu apa?"
+                "id": "Yang di sana itu apa?"
               },
-              "tokens": ["それ", "は", "なん", "です", "か"],
-              "distractors": ["ほん", "じゃありません"],
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:nan"]
+              "tokens": ["あれ", "は", "なん", "です", "か"],
+              "distractors": ["それ", "も"],
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:are", "vocab:nan"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "それはとけいです。",
-                "audioText": "それはとけいです"
+                "jp": "いいえ、かさです。",
+                "audioText": "いいえ かさです"
               },
-              "choices": ["Itu adalah jam.", "Apakah itu buku?", "Itu apa?"],
-              "answer": "Itu adalah jam.",
-              "items": ["pattern:kore", "vocab:sore", "vocab:tokei"],
+              "choices": ["Bukan, itu payung.", "Apakah ini payung?", "Ini adalah payung."],
+              "answer": "Bukan, itu payung.",
+              "items": ["vocab:iie", "vocab:kasa"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Ini adalah pena."
+                "id": "Itu bukan kunci saya.",
+                "before": "それはわたしの",
+                "after": "じゃないです。"
               },
-              "choices": ["これはペンです。", "これはかばんです。", "これはなんですか。"],
-              "answer": "これはペンです。",
-              "items": ["pattern:kore", "vocab:kore", "vocab:pen"],
+              "choices": ["かぎ", "さいふ", "ほん"],
+              "answer": "かぎ",
+              "items": [
+                "pattern:kore",
+                "pattern:no",
+                "pattern:ja-arimasen",
+                "vocab:sore",
+                "vocab:watashi",
+                "vocab:kagi"
+              ],
               "bare": true
             }
           ]
@@ -462,17 +453,17 @@
             {
               "kind": "pattern",
               "title": "この・その・あの + N",
-              "body": "この, その, dan あの selalu diikuti benda: このかばん tas ini, そのかさ payung itu. Untuk bilang milik siapa, pakai の: わたしの artinya punya saya.",
+              "body": "この, その, dan あの selalu diikuti benda: このかさ payung ini, そのケータイ HP itu. Untuk bilang milik siapa, pakai の: わたしの artinya punya saya.",
               "examples": [
                 {
-                  "jp": "このかばんはリナさんのです。",
-                  "meaning": "Tas ini punya Mbak Rina.",
-                  "audioText": "このかばんはリナさんのです"
+                  "jp": "このかさはリナさんのです。",
+                  "meaning": "Payung ini punya Mbak Rina.",
+                  "audioText": "このかさはリナさんのです"
                 },
                 {
-                  "jp": "そのかさはあなたのですか。",
-                  "meaning": "Apakah payung itu punya Anda?",
-                  "audioText": "そのかさはあなたのですか"
+                  "jp": "そのケータイはだれのですか。",
+                  "meaning": "HP itu punya siapa?",
+                  "audioText": "そのケータイはだれのですか"
                 }
               ]
             }
@@ -502,171 +493,121 @@
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "このかばんはリナさんのです。",
-                "audioText": "このかばんはリナさんのです"
+                "id": "HP, ponsel"
               },
-              "choices": [
-                "Tas ini punya Mbak Rina.",
-                "Jam ini punya Pak Tanaka.",
-                "Mbak Rina adalah pelajar di Universitas Sakura."
-              ],
-              "answer": "Tas ini punya Mbak Rina.",
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
-                "vocab:kono",
-                "vocab:kaban"
-              ]
+              "choices": ["ケータイ", "かばん", "かぎ", "さいふ"],
+              "answer": "ケータイ",
+              "items": ["vocab:keitai"]
             },
             {
               "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Pena itu punya siapa?"
-              },
-              "tokens": ["その", "ペン", "は", "だれ", "の", "です", "か"],
-              "distractors": ["とけい", "も"],
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:sono",
-                "vocab:pen",
-                "vocab:dare"
-              ]
+              "type": "L02",
+              "audioText": "この",
+              "choices": ["この", "その", "あの"],
+              "answer": "この",
+              "items": ["vocab:kono"]
             },
             {
               "id": "q5",
-              "type": "L09",
+              "type": "L02",
+              "audioText": "その",
+              "choices": ["その", "この", "あの"],
+              "answer": "その",
+              "items": ["vocab:sono"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "ケータイ",
+              "choices": ["ケータイ", "かばん", "かさ"],
+              "answer": "ケータイ",
+              "items": ["vocab:keitai"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["この", "ini (+ benda)"],
+                ["その", "itu (+ benda)"],
+                ["ケータイ", "HP, ponsel"],
+                ["かぎ", "kunci"]
+              ],
+              "items": ["vocab:kono", "vocab:sono", "vocab:keitai", "vocab:kagi"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
               "prompt": {
-                "id": "Jam ini punya Pak Tanaka.",
-                "before": "この",
-                "after": "はたなかさんのです。"
+                "jp": "このかさはリナさんのです。",
+                "audioText": "このかさはリナさんのです"
               },
-              "choices": ["とけい", "ほん", "ペン"],
-              "answer": "とけい",
+              "choices": [
+                "Payung ini punya Mbak Rina.",
+                "Apakah tas ini punya Mas Kim?",
+                "Apakah itu dompet Mbak Rina?"
+              ],
+              "answer": "Payung ini punya Mbak Rina.",
               "items": [
                 "pattern:kono",
                 "pattern:san",
                 "pattern:no-mono",
                 "vocab:kono",
-                "vocab:tokei"
+                "vocab:kasa"
               ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Ya, punya saya."
-              },
-              "choices": [
-                "はい、わたしのです。",
-                "これはわたしのほんです。",
-                "わたしはさくらだいがくのがくせいです。"
-              ],
-              "answer": "はい、わたしのです。",
-              "items": ["pattern:no-mono", "vocab:hai", "vocab:watashi"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "そのかさはあなたのですか。",
-                "audioText": "そのかさはあなたのですか"
-              },
-              "tokens": ["Apakah", "payung", "itu", "punya", "Anda"],
-              "distractors": ["pena", "tas", "buku"],
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:sono",
-                "vocab:kasa",
-                "vocab:anata"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "これはわたしのほんです",
-              "choices": ["これはわたしのほんです。", "これはほんです。", "これはほんですか。"],
-              "answer": "これはわたしのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:hon"]
             },
             {
               "id": "q9",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Ini adalah buku saya.",
-                "before": "",
-                "after": "はわたしのほんです。"
+                "id": "Ini apa?"
               },
-              "choices": ["これ", "それ", "あれ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:hon"]
+              "choices": ["これはなんですか。", "それはなんですか。", "あれはなんですか。"],
+              "answer": "これはなんですか。",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Tas ini punya Mbak Rina."
+                "id": "Apakah tas ini punya Mas Kim?"
               },
-              "tokens": ["この", "かばん", "は", "リナ", "さん", "の", "です"],
-              "distractors": ["かさ", "も"],
+              "tokens": ["この", "かばん", "は", "キム", "さん", "の", "です", "か"],
+              "distractors": ["ケータイ", "じゃないです"],
               "items": [
                 "pattern:kono",
                 "pattern:san",
                 "pattern:no-mono",
+                "pattern:desu-ka",
                 "vocab:kono",
                 "vocab:kaban"
               ]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "そのペンはだれのですか。",
-                "audioText": "そのペンはだれのですか"
+                "id": "Yang di sana itu adalah tas.",
+                "before": "",
+                "after": "はかばんです。"
               },
-              "choices": [
-                "Pena itu punya siapa?",
-                "Apakah payung itu punya Anda?",
-                "Orang itu siapa?"
-              ],
-              "answer": "Pena itu punya siapa?",
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:sono",
-                "vocab:pen",
-                "vocab:dare"
-              ],
+              "choices": ["あれ", "それ", "これ"],
+              "answer": "あれ",
+              "items": ["pattern:kore", "vocab:are", "vocab:kaban"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Apakah payung itu punya Anda?"
+                "jp": "これはほんです。",
+                "audioText": "これはほんです"
               },
-              "choices": [
-                "そのかさはあなたのですか。",
-                "そのペンはだれのですか。",
-                "それはかさですか。"
-              ],
-              "answer": "そのかさはあなたのですか。",
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:sono",
-                "vocab:kasa",
-                "vocab:anata"
-              ],
+              "choices": ["Ini adalah buku.", "Ini adalah kunci.", "Apakah itu buku?"],
+              "answer": "Ini adalah buku.",
+              "items": ["pattern:kore", "vocab:kore", "vocab:hon"],
               "bare": true
             }
           ]
@@ -680,190 +621,144 @@
                 "jp": "あの",
                 "audioText": "あの"
               },
-              "choices": ["yang di sana itu (+ benda)", "ini (+ benda)", "itu (+ benda)"],
+              "choices": ["yang di sana itu (+ benda)", "itu (+ benda)", "ini (+ benda)"],
               "answer": "yang di sana itu (+ benda)",
               "items": ["vocab:ano"]
             },
             {
               "id": "q2",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "mobil"
-              },
-              "choices": ["くるま", "とけい", "かさ", "かばん"],
-              "answer": "くるま",
-              "items": ["vocab:kuruma"]
-            },
-            {
-              "id": "q3",
               "type": "L03",
               "prompt": {
                 "jp": "にほんご",
                 "audioText": "にほんご"
               },
-              "choices": ["bahasa Jepang", "itu", "yang di sana itu (+ benda)"],
+              "choices": ["bahasa Jepang", "ini", "yang di sana itu (+ benda)"],
               "answer": "bahasa Jepang",
               "items": ["vocab:nihongo"]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "instruction": "Ubah jadi kalimat tanya",
+              "id": "q3",
+              "type": "L03",
               "prompt": {
-                "id": "Mobil ini adalah mobil Jepang.",
-                "jp": "このくるまはにほんのくるまです。"
+                "jp": "えいご",
+                "audioText": "えいご"
               },
-              "choices": [
-                "このくるまはにほんのくるまですか。",
-                "このくるまはにほんのくるまじゃありません。",
-                "そのくるまはにほんのくるまですか。"
-              ],
-              "answer": "このくるまはにほんのくるまですか。",
-              "items": [
-                "pattern:kono",
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:kono",
-                "vocab:kuruma",
-                "vocab:nihon"
-              ]
+              "choices": ["bahasa Inggris", "yang di sana itu (+ benda)", "HP, ponsel"],
+              "answer": "bahasa Inggris",
+              "items": ["vocab:eigo"]
+            },
+            {
+              "id": "q4",
+              "type": "L02",
+              "audioText": "あの",
+              "choices": ["あの", "この", "その"],
+              "answer": "あの",
+              "items": ["vocab:ano"]
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Mobil ini adalah mobil Jepang."
-              },
-              "tokens": ["この", "くるま", "は", "にほん", "の", "くるま", "です"],
-              "distractors": ["かばん", "か"],
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kuruma", "vocab:nihon"]
+              "type": "L02",
+              "audioText": "にほんご",
+              "choices": ["にほんご", "その", "あの"],
+              "answer": "にほんご",
+              "items": ["vocab:nihongo"]
             },
             {
               "id": "q6",
-              "type": "L09",
+              "type": "L02",
+              "audioText": "えいご",
+              "choices": ["えいご", "かさ", "それ"],
+              "answer": "えいご",
+              "items": ["vocab:eigo"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["あの", "yang di sana itu (+ benda)"],
+                ["にほんご", "bahasa Jepang"],
+                ["えいご", "bahasa Inggris"],
+                ["この", "ini (+ benda)"]
+              ],
+              "items": ["vocab:ano", "vocab:nihongo", "vocab:eigo", "vocab:kono"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "instruction": "Ubah jadi kalimat tanya",
               "prompt": {
-                "id": "Mobil yang di sana itu punya siapa?",
-                "before": "あの",
-                "after": "はだれのですか。"
+                "id": "HP ini punya saya.",
+                "jp": "このケータイはわたしのです。"
               },
-              "choices": ["くるま", "ペン", "かばん"],
-              "answer": "くるま",
+              "choices": [
+                "このケータイはわたしのですか。",
+                "このケータイはわたしのじゃないです。",
+                "このかばんはわたしのですか。"
+              ],
+              "answer": "このケータイはわたしのですか。",
               "items": [
                 "pattern:kono",
                 "pattern:no-mono",
                 "pattern:desu-ka",
-                "vocab:ano",
-                "vocab:kuruma",
-                "vocab:dare"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini adalah buku bahasa Jepang."
-              },
-              "choices": [
-                "これはにほんごのほんです。",
-                "それはにほんごのほんですか。",
-                "これはわたしのほんです。"
-              ],
-              "answer": "これはにほんごのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:nihongo", "vocab:hon"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "このとけいはたなかさんのです。",
-                "audioText": "このとけいはたなかさんのです"
-              },
-              "tokens": ["Jam", "ini", "punya", "Pak", "Tanaka"],
-              "distractors": ["itu", "apa", "tas"],
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
                 "vocab:kono",
-                "vocab:tokei"
+                "vocab:keitai",
+                "vocab:watashi"
               ]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "それはにほんごのほんですか",
+              "type": "L04",
+              "prompt": {
+                "id": "Itu adalah dompet."
+              },
               "choices": [
-                "それはにほんごのほんですか。",
-                "これはにほんごのほんです。",
-                "それはほんですか。"
+                "それはさいふです。",
+                "それはリナさんのさいふですか。",
+                "それはなんですか。"
               ],
-              "answer": "それはにほんごのほんですか。",
-              "items": [
-                "pattern:kore",
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:sore",
-                "vocab:nihongo",
-                "vocab:hon"
-              ]
+              "answer": "それはさいふです。",
+              "items": ["pattern:kore", "vocab:sore", "vocab:saifu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Apakah itu buku bahasa Jepang?"
+                "id": "Apakah buku ini buku bahasa Inggris?"
               },
-              "tokens": ["それ", "は", "にほんご", "の", "ほん", "です", "か"],
-              "distractors": ["あれ", "じゃありません"],
+              "tokens": ["この", "ほん", "は", "えいご", "の", "ほん", "です", "か"],
+              "distractors": ["なん", "も"],
               "items": [
-                "pattern:kore",
+                "pattern:kono",
                 "pattern:no",
                 "pattern:desu-ka",
-                "vocab:sore",
-                "vocab:nihongo",
-                "vocab:hon"
+                "vocab:kono",
+                "vocab:hon",
+                "vocab:eigo"
               ]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Mobil yang di sana itu punya Bu Yamada.",
-                "before": "あの",
-                "after": "はやまださんのです。"
+                "id": "Itu apa?",
+                "before": "",
+                "after": "はなんですか。"
               },
-              "choices": ["くるま", "ほん", "かさ"],
-              "answer": "くるま",
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
-                "vocab:ano",
-                "vocab:kuruma"
-              ],
+              "choices": ["それ", "あれ", "これ"],
+              "answer": "それ",
+              "items": ["pattern:kore", "pattern:desu-ka", "vocab:sore", "vocab:nan"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "このとけいはたなかさんのです。",
-                "audioText": "このとけいはたなかさんのです"
+                "jp": "これはかぎです。",
+                "audioText": "これはかぎです"
               },
-              "choices": [
-                "Jam ini punya Pak Tanaka.",
-                "Tas ini punya Mbak Rina.",
-                "Mobil yang di sana itu punya Bu Yamada."
-              ],
-              "answer": "Jam ini punya Pak Tanaka.",
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
-                "vocab:kono",
-                "vocab:tokei"
-              ],
+              "choices": ["Ini adalah kunci.", "Apakah ini payung?", "Ini adalah payung saya."],
+              "answer": "Ini adalah kunci.",
+              "items": ["pattern:kore", "vocab:kore", "vocab:kagi"],
               "bare": true
             }
           ]
@@ -876,14 +771,14 @@
               "body": "Dua pertanyaan berurutan artinya \"N1 atau N2?\". Jawabnya langsung dengan salah satunya, tanpa はい atau いいえ.",
               "examples": [
                 {
-                  "jp": "これはじしょですか、ほんですか。",
-                  "meaning": "Ini kamus atau buku?",
-                  "audioText": "これはじしょですか ほんですか"
+                  "jp": "コーヒーですか、おちゃですか。",
+                  "meaning": "Kopi atau teh?",
+                  "audioText": "コーヒーですか おちゃですか"
                 },
                 {
-                  "jp": "じしょです。",
-                  "meaning": "Kamus.",
-                  "audioText": "じしょです"
+                  "jp": "おちゃです。",
+                  "meaning": "Teh.",
+                  "audioText": "おちゃです"
                 }
               ]
             }
@@ -891,170 +786,161 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "えいご",
-                "audioText": "えいご"
+                "id": "air"
               },
-              "choices": ["bahasa Inggris", "tas", "yang di sana itu (+ benda)"],
-              "answer": "bahasa Inggris",
-              "items": ["vocab:eigo"]
+              "choices": ["みず", "さいふ", "ケータイ", "かばん"],
+              "answer": "みず",
+              "items": ["vocab:mizu"]
             },
             {
               "id": "q2",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kamus"
+                "id": "teh"
               },
-              "choices": ["じしょ", "かさ", "ペン", "くるま"],
-              "answer": "じしょ",
-              "items": ["vocab:jisho"]
+              "choices": ["おちゃ", "かさ", "ケータイ", "かぎ"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"]
             },
             {
               "id": "q3",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "これはじしょですか、ほんですか。",
-                "audioText": "これはじしょですか ほんですか"
+                "id": "kopi"
               },
-              "choices": [
-                "Ini kamus atau buku?",
-                "Apakah ini buku?",
-                "Itu buku bahasa Inggris atau buku bahasa Jepang?"
-              ],
-              "answer": "Ini kamus atau buku?",
-              "items": ["pattern:kore", "pattern:ka-ka", "vocab:kore", "vocab:jisho", "vocab:hon"]
+              "choices": ["コーヒー", "ケータイ", "みず", "ほん"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii"]
             },
             {
               "id": "q4",
+              "type": "L02",
+              "audioText": "みず",
+              "choices": ["みず", "ほん", "おちゃ"],
+              "answer": "みず",
+              "items": ["vocab:mizu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "おちゃ",
+              "choices": ["おちゃ", "かぎ", "かばん"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "コーヒー",
+              "choices": ["コーヒー", "おちゃ", "ほん"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["みず", "air"],
+                ["おちゃ", "teh"],
+                ["コーヒー", "kopi"],
+                ["えいご", "bahasa Inggris"]
+              ],
+              "items": ["vocab:mizu", "vocab:ocha", "vocab:koohii", "vocab:eigo"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "コーヒーですか、おちゃですか。",
+                "audioText": "コーヒーですか おちゃですか"
+              },
+              "choices": ["Kopi atau teh?", "Kopi ini punya siapa?", "Itu air atau teh?"],
+              "answer": "Kopi atau teh?",
+              "items": ["pattern:ka-ka", "vocab:koohii", "vocab:ocha"]
+            },
+            {
+              "id": "q9",
               "type": "L04",
               "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
-                "id": "Itu adalah kamus bahasa Inggris.",
-                "jp": "それはえいごのじしょです。"
+                "id": "Ini adalah buku bahasa Jepang.",
+                "jp": "これはにほんごのほんです。"
               },
               "choices": [
-                "それはえいごのじしょじゃありません。",
-                "あれはえいごのじしょじゃありません。",
-                "これはえいごのじしょじゃありません。"
+                "これはにほんごのほんじゃないです。",
+                "あれはにほんごのほんじゃないです。",
+                "それはにほんごのほんじゃないです。"
               ],
-              "answer": "それはえいごのじしょじゃありません。",
+              "answer": "これはにほんごのほんじゃないです。",
               "items": [
                 "pattern:kore",
                 "pattern:no",
                 "pattern:ja-arimasen",
-                "vocab:sore",
-                "vocab:eigo",
-                "vocab:jisho"
+                "vocab:kore",
+                "vocab:nihongo",
+                "vocab:hon"
               ]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Itu adalah kamus bahasa Inggris."
-              },
-              "tokens": ["それ", "は", "えいご", "の", "じしょ", "です"],
-              "distractors": ["くるま", "も"],
-              "items": ["pattern:kore", "pattern:no", "vocab:sore", "vocab:eigo", "vocab:jisho"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Itu buku bahasa Inggris atau buku bahasa Jepang?",
-                "before": "",
-                "after": "はえいごのほんですか、にほんごのほんですか。"
-              },
-              "choices": ["それ", "これ", "あれ"],
-              "answer": "それ",
-              "items": [
-                "pattern:kore",
-                "pattern:no",
-                "pattern:ka-ka",
-                "vocab:sore",
-                "vocab:eigo",
-                "vocab:hon",
-                "vocab:nihongo"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Ini adalah buku bahasa Jepang."
-              },
-              "choices": [
-                "これはにほんごのほんです。",
-                "それはにほんごのほんですか。",
-                "それはえいごのほんですか、にほんごのほんですか。"
-              ],
-              "answer": "これはにほんごのほんです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:nihongo", "vocab:hon"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "このじしょはキムさんのです。",
-                "audioText": "このじしょはキムさんのです"
-              },
-              "tokens": ["Kamus", "ini", "punya", "Mas", "Kim"],
-              "distractors": ["tas", "buku", "apa"],
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
-                "vocab:kono",
-                "vocab:jisho"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "じしょです",
-              "choices": [
-                "じしょです。",
-                "これはじしょですか、ほんですか。",
-                "このじしょはキムさんのです。"
-              ],
-              "answer": "じしょです。",
-              "items": ["vocab:jisho"]
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Buku bahasa Jepang."
+                "id": "HP itu punya siapa?"
               },
-              "tokens": ["にほんご", "の", "ほん", "です"],
-              "distractors": ["これ", "か"],
-              "items": ["pattern:no", "vocab:nihongo", "vocab:hon"]
+              "choices": [
+                "そのケータイはだれのですか。",
+                "あのかさはだれのですか。",
+                "このコーヒーはだれのですか。"
+              ],
+              "answer": "そのケータイはだれのですか。",
+              "items": [
+                "pattern:kono",
+                "pattern:no-mono",
+                "pattern:desu-ka",
+                "vocab:sono",
+                "vocab:keitai",
+                "vocab:dare"
+              ]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Buku bahasa Jepang.",
-                "before": "にほんごの",
-                "after": "です。"
+                "id": "Payung yang di sana itu punya siapa?",
+                "before": "",
+                "after": "かさはだれのですか。"
               },
-              "choices": ["ほん", "くるま", "かさ"],
-              "answer": "ほん",
-              "items": ["pattern:no", "vocab:nihongo", "vocab:hon"],
+              "choices": ["あの", "その", "この"],
+              "answer": "あの",
+              "items": [
+                "pattern:kono",
+                "pattern:no-mono",
+                "pattern:desu-ka",
+                "vocab:ano",
+                "vocab:kasa",
+                "vocab:dare"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "じしょです。",
-                "audioText": "じしょです"
+                "jp": "それはさいふです。",
+                "audioText": "それはさいふです"
               },
-              "choices": ["Kamus.", "Kamus ini punya Mas Kim.", "Ini kamus atau buku?"],
-              "answer": "Kamus.",
-              "items": ["vocab:jisho"],
+              "choices": [
+                "Itu adalah dompet.",
+                "Apakah itu dompet Mbak Rina?",
+                "Itu adalah payung."
+              ],
+              "answer": "Itu adalah dompet.",
+              "items": ["pattern:kore", "vocab:sore", "vocab:saifu"],
               "bare": true
             }
           ]
@@ -1072,14 +958,14 @@
               "body": "Sama seperti これ, それ, あれ, tapi untuk tempat: ここ di sini, そこ di situ, あそこ di sana. Nはここです artinya N ada di sini.",
               "examples": [
                 {
-                  "jp": "しょくどうはここです。",
-                  "meaning": "Kantinnya di sini.",
-                  "audioText": "しょくどうはここです"
+                  "jp": "トイレはここです。",
+                  "meaning": "Toiletnya di sini.",
+                  "audioText": "トイレはここです"
                 },
                 {
-                  "jp": "ここはしょくどうです。",
-                  "meaning": "Di sini kantin.",
-                  "audioText": "ここはしょくどうです"
+                  "jp": "ここはトイレですか。",
+                  "meaning": "Apakah di sini toilet?",
+                  "audioText": "ここはトイレですか"
                 }
               ]
             }
@@ -1112,115 +998,101 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "kantin"
+                "id": "toilet"
               },
-              "choices": ["しょくどう", "ペン", "じしょ", "かさ"],
-              "answer": "しょくどう",
-              "items": ["vocab:shokudou"]
+              "choices": ["トイレ", "かばん", "ほん", "かさ"],
+              "answer": "トイレ",
+              "items": ["vocab:toire"]
             },
             {
               "id": "q4",
-              "type": "L03",
-              "prompt": {
-                "jp": "ここはしょくどうです。",
-                "audioText": "ここはしょくどうです"
-              },
-              "choices": ["Di sini kantin.", "Kantinnya di sini.", "Di sini Universitas Sakura."],
-              "answer": "Di sini kantin.",
-              "items": ["pattern:koko", "vocab:koko", "vocab:shokudou"]
+              "type": "L02",
+              "audioText": "ここ",
+              "choices": ["ここ", "そこ", "あそこ"],
+              "answer": "ここ",
+              "items": ["vocab:koko"]
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Di sini Universitas Sakura."
-              },
-              "tokens": ["ここ", "は", "さくら", "だいがく", "です"],
-              "distractors": ["あれ", "じゃありません"],
-              "items": ["pattern:koko", "vocab:koko", "vocab:daigaku"]
+              "type": "L02",
+              "audioText": "そこ",
+              "choices": ["そこ", "ここ", "あそこ"],
+              "answer": "そこ",
+              "items": ["vocab:soko"]
             },
             {
               "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Kantinnya di situ.",
-                "before": "",
-                "after": "はそこです。"
-              },
-              "choices": ["しょくどう", "ほん", "くるま"],
-              "answer": "しょくどう",
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:soko"]
+              "type": "L02",
+              "audioText": "トイレ",
+              "choices": ["トイレ", "かばん", "ほん"],
+              "answer": "トイレ",
+              "items": ["vocab:toire"]
             },
             {
               "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah di situ kantin?"
-              },
-              "choices": [
-                "そこはしょくどうですか。",
-                "しょくどうはそこです。",
-                "しょくどうはここです。"
+              "type": "L05",
+              "pairs": [
+                ["ここ", "di sini"],
+                ["そこ", "di situ"],
+                ["トイレ", "toilet"],
+                ["あの", "yang di sana itu (+ benda)"]
               ],
-              "answer": "そこはしょくどうですか。",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:soko", "vocab:shokudou"]
+              "items": ["vocab:koko", "vocab:soko", "vocab:toire", "vocab:ano"]
             },
             {
               "id": "q8",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "しょくどうはここです。",
-                "audioText": "しょくどうはここです"
+                "jp": "トイレはここです。",
+                "audioText": "トイレはここです"
               },
-              "tokens": ["Kantinnya", "di", "sini"],
-              "distractors": ["buku", "ini", "payung"],
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:koko"]
+              "choices": ["Toiletnya di sini.", "Apakah di sini toilet?", "Toiletnya di situ."],
+              "answer": "Toiletnya di sini.",
+              "items": ["pattern:koko", "vocab:toire", "vocab:koko"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "ここはさくらだいがくです",
-              "choices": [
-                "ここはさくらだいがくです。",
-                "リナさんはさくらだいがくのがくせいです。",
-                "やまださんはさくらだいがくのせんせいです。"
-              ],
-              "answer": "ここはさくらだいがくです。",
-              "items": ["pattern:koko", "vocab:koko", "vocab:daigaku"]
+              "type": "L04",
+              "prompt": {
+                "id": "Air."
+              },
+              "choices": ["みずです。", "それはみずですか、おちゃですか。", "これはみずですか。"],
+              "answer": "みずです。",
+              "items": ["vocab:mizu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kantinnya di sini."
+                "id": "Kuncinya di sini."
               },
-              "tokens": ["しょくどう", "は", "ここ", "です"],
-              "distractors": ["ペン", "の"],
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:koko"]
+              "tokens": ["かぎ", "は", "ここ", "です"],
+              "distractors": ["かばん", "か"],
+              "items": ["pattern:koko", "vocab:kagi", "vocab:koko"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Apakah di situ kantin?",
-                "before": "そこは",
-                "after": "ですか。"
+                "id": "Teh.",
+                "before": "",
+                "after": "です。"
               },
-              "choices": ["しょくどう", "かさ", "とけい"],
-              "answer": "しょくどう",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:soko", "vocab:shokudou"],
+              "choices": ["おちゃ", "コーヒー", "みず"],
+              "answer": "おちゃ",
+              "items": ["vocab:ocha"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "しょくどうはそこです。",
-                "audioText": "しょくどうはそこです"
+                "jp": "コーヒーですか、おちゃですか。",
+                "audioText": "コーヒーですか おちゃですか"
               },
-              "choices": ["Kantinnya di situ.", "Apakah di situ kantin?", "Kantinnya di sini."],
-              "answer": "Kantinnya di situ.",
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:soko"],
+              "choices": ["Kopi atau teh?", "Itu air atau teh?", "Kopi ini punya siapa?"],
+              "answer": "Kopi atau teh?",
+              "items": ["pattern:ka-ka", "vocab:koohii", "vocab:ocha"],
               "bare": true
             }
           ]
@@ -1253,7 +1125,7 @@
                 "jp": "あそこ",
                 "audioText": "あそこ"
               },
-              "choices": ["di sana", "di sini", "di situ"],
+              "choices": ["di sana", "di situ", "di sini"],
               "answer": "di sana",
               "items": ["vocab:asoko"]
             },
@@ -1270,118 +1142,117 @@
             },
             {
               "id": "q3",
-              "type": "L04",
-              "layout": "picture",
+              "type": "L03",
               "prompt": {
-                "id": "toilet"
+                "jp": "でぐち",
+                "audioText": "でぐち"
               },
-              "choices": ["トイレ", "ほん", "じしょ", "かさ"],
-              "answer": "トイレ",
-              "items": ["vocab:toire"]
+              "choices": ["pintu keluar", "kunci", "payung"],
+              "answer": "pintu keluar",
+              "items": ["vocab:deguchi"]
             },
             {
               "id": "q4",
+              "type": "L02",
+              "audioText": "あそこ",
+              "choices": ["あそこ", "そこ", "ここ"],
+              "answer": "あそこ",
+              "items": ["vocab:asoko"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "どこ",
+              "choices": ["どこ", "なん", "だれ"],
+              "answer": "どこ",
+              "items": ["vocab:doko"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "でぐち",
+              "choices": ["でぐち", "コーヒー", "さいふ"],
+              "answer": "でぐち",
+              "items": ["vocab:deguchi"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["あそこ", "di sana"],
+                ["どこ", "di mana"],
+                ["でぐち", "pintu keluar"],
+                ["かさ", "payung"]
+              ],
+              "items": ["vocab:asoko", "vocab:doko", "vocab:deguchi", "vocab:kasa"]
+            },
+            {
+              "id": "q8",
               "type": "L03",
               "prompt": {
                 "jp": "トイレはどこですか。",
                 "audioText": "トイレはどこですか"
               },
-              "choices": ["Toiletnya di mana?", "Bu Yamada di mana?", "Kantinnya di mana?"],
+              "choices": ["Toiletnya di mana?", "Bu Yamada di mana?", "Apakah di sini toilet?"],
               "answer": "Toiletnya di mana?",
               "items": ["pattern:doko", "vocab:toire", "vocab:doko"]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Toiletnya di sana."
-              },
-              "tokens": ["トイレ", "は", "あそこ", "です"],
-              "distractors": ["あれ", "じゃありません"],
-              "items": ["pattern:koko", "vocab:toire", "vocab:asoko"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah di sana toilet?",
-                "before": "あそこは",
-                "after": "ですか。"
-              },
-              "choices": ["トイレ", "くるま", "ほん"],
-              "answer": "トイレ",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:asoko", "vocab:toire"]
-            },
-            {
-              "id": "q7",
+              "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kantinnya di mana?"
+                "id": "Toiletnya di sini."
               },
-              "choices": [
-                "しょくどうはどこですか。",
-                "そこはしょくどうですか。",
-                "トイレはどこですか。"
-              ],
-              "answer": "しょくどうはどこですか。",
-              "items": ["pattern:doko", "vocab:shokudou", "vocab:doko"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "しょくどうはあそこです。",
-                "audioText": "しょくどうはあそこです"
-              },
-              "tokens": ["Kantinnya", "di", "sana"],
-              "distractors": ["buku", "ini", "mobil"],
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:asoko"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "しょくどうはここです",
-              "choices": [
-                "しょくどうはここです。",
-                "ここはしょくどうです。",
-                "ここはさくらだいがくです。"
-              ],
-              "answer": "しょくどうはここです。",
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:koko"]
+              "choices": ["トイレはここです。", "ここはトイレですか。", "トイレはそこです。"],
+              "answer": "トイレはここです。",
+              "items": ["pattern:koko", "vocab:toire", "vocab:koko"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Toiletnya di mana?"
+                "id": "Apakah di sana pintu keluar?"
               },
-              "tokens": ["トイレ", "は", "どこ", "です", "か"],
-              "distractors": ["ここ", "じゃありません"],
-              "items": ["pattern:doko", "vocab:toire", "vocab:doko"]
+              "tokens": ["あそこ", "は", "でぐち", "です", "か"],
+              "distractors": ["この", "の"],
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:asoko", "vocab:deguchi"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Toiletnya di sana.",
-                "before": "トイレは",
-                "after": "です。"
+                "id": "HP ini punya saya.",
+                "before": "",
+                "after": "ケータイはわたしのです。"
               },
-              "choices": ["あそこ", "ここ", "そこ"],
-              "answer": "あそこ",
-              "items": ["pattern:koko", "vocab:toire", "vocab:asoko"],
+              "choices": ["この", "あの", "その"],
+              "answer": "この",
+              "items": [
+                "pattern:kono",
+                "pattern:no-mono",
+                "vocab:kono",
+                "vocab:keitai",
+                "vocab:watashi"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "しょくどうはここです。",
-                "audioText": "しょくどうはここです"
+                "jp": "そのケータイはだれのですか。",
+                "audioText": "そのケータイはだれのですか"
               },
-              "choices": ["Kantinnya di sini.", "Di sini kantin.", "Kantinnya di sana."],
-              "answer": "Kantinnya di sini.",
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:koko"],
+              "choices": ["HP itu punya siapa?", "HP saya di mana?", "Kopi ini punya siapa?"],
+              "answer": "HP itu punya siapa?",
+              "items": [
+                "pattern:kono",
+                "pattern:no-mono",
+                "pattern:desu-ka",
+                "vocab:sono",
+                "vocab:keitai",
+                "vocab:dare"
+              ],
               "bare": true
             }
           ]
@@ -1393,142 +1264,135 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "resepsionis"
+                "id": "rumah sakit"
               },
-              "choices": ["うけつけ", "かばん", "ほん", "トイレ"],
-              "answer": "うけつけ",
-              "items": ["vocab:uketsuke"]
+              "choices": ["びょういん", "おちゃ", "かばん", "ほん"],
+              "answer": "びょういん",
+              "items": ["vocab:byouin"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "きょうしつ",
-                "audioText": "きょうしつ"
+                "id": "lift"
               },
-              "choices": ["ruang kelas", "toilet", "tas"],
-              "answer": "ruang kelas",
-              "items": ["vocab:kyoushitsu"]
+              "choices": ["エレベーター", "びょういん", "ケータイ", "おちゃ"],
+              "answer": "エレベーター",
+              "items": ["vocab:erebeetaa"]
             },
             {
               "id": "q3",
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "lift"
+                "id": "mobil"
               },
-              "choices": ["エレベーター", "かさ", "かばん", "じしょ"],
+              "choices": ["くるま", "さいふ", "コーヒー", "みず"],
+              "answer": "くるま",
+              "items": ["vocab:kuruma"]
+            },
+            {
+              "id": "q4",
+              "type": "L02",
+              "audioText": "びょういん",
+              "choices": ["びょういん", "かぎ", "ほん"],
+              "answer": "びょういん",
+              "items": ["vocab:byouin"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "エレベーター",
+              "choices": ["エレベーター", "おちゃ", "びょういん"],
               "answer": "エレベーター",
               "items": ["vocab:erebeetaa"]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "instruction": "Ubah jadi kalimat tanya",
-              "prompt": {
-                "id": "Ruang kelasnya di sini.",
-                "jp": "きょうしつはここです。"
-              },
-              "choices": [
-                "きょうしつはここですか。",
-                "きょうしつはここじゃありません。",
-                "きょうしつはあそこですか。"
-              ],
-              "answer": "きょうしつはここですか。",
-              "items": ["pattern:koko", "pattern:desu-ka", "vocab:kyoushitsu", "vocab:koko"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Bu Yamada di ruang kelas."
-              },
-              "tokens": ["やまだ", "さん", "は", "きょうしつ", "です"],
-              "distractors": ["そこ", "じゃありません"],
-              "items": ["pattern:san", "pattern:koko", "vocab:kyoushitsu"]
-            },
-            {
               "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Liftnya di sana.",
-                "before": "",
-                "after": "はあそこです。"
-              },
-              "choices": ["エレベーター", "くるま", "きょうしつ"],
-              "answer": "エレベーター",
-              "items": ["pattern:koko", "vocab:erebeetaa", "vocab:asoko"]
+              "type": "L02",
+              "audioText": "くるま",
+              "choices": ["くるま", "トイレ", "みず"],
+              "answer": "くるま",
+              "items": ["vocab:kuruma"]
             },
             {
               "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Bu Yamada di mana?"
-              },
-              "choices": [
-                "やまださんはどこですか。",
-                "トイレはどこですか。",
-                "しょくどうはどこですか。"
+              "type": "L05",
+              "pairs": [
+                ["びょういん", "rumah sakit"],
+                ["エレベーター", "lift"],
+                ["くるま", "mobil"],
+                ["にほんご", "bahasa Jepang"]
               ],
-              "answer": "やまださんはどこですか。",
-              "items": ["pattern:san", "pattern:doko", "vocab:doko"]
+              "items": ["vocab:byouin", "vocab:erebeetaa", "vocab:kuruma", "vocab:nihongo"]
             },
             {
               "id": "q8",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Ubah jadi kalimat tanya",
               "prompt": {
-                "jp": "きょうしつはここです。",
-                "audioText": "きょうしつはここです"
+                "id": "Liftnya di situ.",
+                "jp": "エレベーターはそこです。"
               },
-              "tokens": ["Ruang", "kelasnya", "di", "sini"],
-              "distractors": ["payung", "tas", "kantin"],
-              "items": ["pattern:koko", "vocab:kyoushitsu", "vocab:koko"]
+              "choices": [
+                "エレベーターはそこですか。",
+                "エレベーターはそこじゃないです。",
+                "エレベーターはあそこですか。"
+              ],
+              "answer": "エレベーターはそこですか。",
+              "items": ["pattern:koko", "pattern:desu-ka", "vocab:erebeetaa", "vocab:soko"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "うけつけはどこですか",
-              "choices": [
-                "うけつけはどこですか。",
-                "やまださんはどこですか。",
-                "トイレはどこですか。"
-              ],
-              "answer": "うけつけはどこですか。",
-              "items": ["pattern:doko", "vocab:uketsuke", "vocab:doko"]
+              "type": "L04",
+              "prompt": {
+                "id": "Pintu keluarnya di sana."
+              },
+              "choices": ["でぐちはあそこです。", "あそこはでぐちですか。", "でぐちはどこですか。"],
+              "answer": "でぐちはあそこです。",
+              "items": ["pattern:koko", "vocab:deguchi", "vocab:asoko"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ruang kelasnya di sini."
+                "id": "Mobilnya di situ."
               },
-              "tokens": ["きょうしつ", "は", "ここ", "です"],
-              "distractors": ["にほんご", "も"],
-              "items": ["pattern:koko", "vocab:kyoushitsu", "vocab:koko"]
+              "tokens": ["くるま", "は", "そこ", "です"],
+              "distractors": ["かぎ", "か"],
+              "items": ["pattern:koko", "vocab:kuruma", "vocab:soko"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Resepsionisnya di situ.",
+                "id": "Apakah buku ini buku bahasa Inggris?",
                 "before": "",
-                "after": "はそこです。"
+                "after": "ほんはえいごのほんですか。"
               },
-              "choices": ["うけつけ", "とけい", "しょくどう"],
-              "answer": "うけつけ",
-              "items": ["pattern:koko", "vocab:uketsuke", "vocab:soko"],
+              "choices": ["この", "その", "あの"],
+              "answer": "この",
+              "items": [
+                "pattern:kono",
+                "pattern:no",
+                "pattern:desu-ka",
+                "vocab:kono",
+                "vocab:hon",
+                "vocab:eigo"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "うけつけはどこですか。",
-                "audioText": "うけつけはどこですか"
+                "jp": "みずです。",
+                "audioText": "みずです"
               },
-              "choices": ["Resepsionisnya di mana?", "Toiletnya di mana?", "Kantinnya di mana?"],
-              "answer": "Resepsionisnya di mana?",
-              "items": ["pattern:doko", "vocab:uketsuke", "vocab:doko"],
+              "choices": ["Air.", "Itu air atau teh?", "Apakah ini air?"],
+              "answer": "Air.",
+              "items": ["vocab:mizu"],
               "bare": true
             }
           ]
@@ -1543,7 +1407,7 @@
             {
               "kind": "pattern",
               "title": "Nをください",
-              "body": "Untuk minta barang dengan sopan, sebut barangnya lalu tambahkan をください. を di sini dibaca \"o\".",
+              "body": "Untuk minta barang dengan sopan, sebut barangnya lalu tambahkan をください. を di sini dibaca \"o\". Yang lebih santai: これ、おねがいします.",
               "examples": [
                 {
                   "jp": "これをください。",
@@ -1561,24 +1425,24 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "すみません",
-                "audioText": "すみません"
+                "id": "permisi, maaf"
               },
-              "choices": ["permisi, maaf", "betul, iya", "ya"],
-              "answer": "permisi, maaf",
+              "choices": ["すみません", "びょういん", "ほん", "エレベーター"],
+              "answer": "すみません",
               "items": ["vocab:sumimasen"]
             },
             {
               "id": "q2",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "いらっしゃいませ",
-                "audioText": "いらっしゃいませ"
+                "id": "selamat datang"
               },
-              "choices": ["selamat datang", "permisi, maaf", "ya"],
-              "answer": "selamat datang",
+              "choices": ["いらっしゃいませ", "トイレ", "びょういん", "くるま"],
+              "answer": "いらっしゃいませ",
               "items": ["vocab:irasshaimase"]
             },
             {
@@ -1588,23 +1452,58 @@
               "prompt": {
                 "id": "sepatu"
               },
-              "choices": ["くつ", "かばん", "しょくどう", "ほん"],
+              "choices": ["くつ", "びょういん", "かさ", "いらっしゃいませ"],
               "answer": "くつ",
               "items": ["vocab:kutsu"]
             },
             {
               "id": "q4",
+              "type": "L02",
+              "audioText": "すみません",
+              "choices": ["すみません", "いらっしゃいませ", "はじめまして"],
+              "answer": "すみません",
+              "items": ["vocab:sumimasen"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "いらっしゃいませ",
+              "choices": ["いらっしゃいませ", "すみません", "こんにちは"],
+              "answer": "いらっしゃいませ",
+              "items": ["vocab:irasshaimase"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "くつ",
+              "choices": ["くつ", "でぐち", "さいふ"],
+              "answer": "くつ",
+              "items": ["vocab:kutsu"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["すみません", "permisi, maaf"],
+                ["いらっしゃいませ", "selamat datang"],
+                ["くつ", "sepatu"],
+                ["びょういん", "rumah sakit"]
+              ],
+              "items": ["vocab:sumimasen", "vocab:irasshaimase", "vocab:kutsu", "vocab:byouin"]
+            },
+            {
+              "id": "q8",
               "type": "L03",
               "prompt": {
                 "jp": "これをください。",
                 "audioText": "これをください"
               },
-              "choices": ["Saya minta ini.", "Saya minta tas yang di sana itu.", "Saya minta itu."],
+              "choices": ["Saya minta ini.", "Saya minta sepatu itu.", "Permisi, saya minta air."],
               "answer": "Saya minta ini.",
               "items": ["pattern:wo-kudasai", "vocab:kore"]
             },
             {
-              "id": "q5",
+              "id": "q9",
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
@@ -1619,82 +1518,42 @@
               "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Permisi, toiletnya di mana?"
-              },
-              "tokens": ["すみません", "トイレ", "は", "どこ", "です", "か"],
-              "distractors": ["そこ", "の"],
-              "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya minta sepatu itu.",
-                "before": "その",
-                "after": "をください。"
-              },
-              "choices": ["くつ", "くるま", "かさ"],
-              "answer": "くつ",
-              "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:sono", "vocab:kutsu"]
-            },
-            {
-              "id": "q8",
+              "id": "q10",
               "type": "L04",
               "prompt": {
-                "id": "Sepatu ini adalah sepatu Jepang."
+                "id": "Liftnya di situ."
               },
               "choices": [
-                "このくつはにほんのくつです。",
-                "このくるまはにほんのくるまです。",
-                "このかばんはかんこくのかばんです。"
+                "エレベーターはそこです。",
+                "いいえ、トイレはそこです。",
+                "トイレはそこです。"
               ],
-              "answer": "このくつはにほんのくつです。",
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kutsu", "vocab:nihon"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "いらっしゃいませ",
-              "choices": ["いらっしゃいませ。", "それはほんです。", "それはなんですか。"],
-              "answer": "いらっしゃいませ。",
-              "items": ["vocab:irasshaimase"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Sepatu ini adalah sepatu Jepang."
-              },
-              "tokens": ["この", "くつ", "は", "にほん", "の", "くつ", "です"],
-              "distractors": ["なん", "か"],
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kutsu", "vocab:nihon"]
+              "answer": "エレベーターはそこです。",
+              "items": ["pattern:koko", "vocab:erebeetaa", "vocab:soko"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "それをください。",
-                "audioText": "それをください"
+                "id": "Mobilnya di situ.",
+                "before": "",
+                "after": "はそこです。"
               },
-              "tokens": ["Saya", "minta", "itu"],
-              "distractors": ["mobil", "pena", "payung"],
-              "items": ["pattern:wo-kudasai", "vocab:sore"],
+              "choices": ["くるま", "かばん", "おちゃ"],
+              "answer": "くるま",
+              "items": ["pattern:koko", "vocab:kuruma", "vocab:soko"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "Permisi, toiletnya di mana?",
-                "before": "",
-                "after": "、トイレはどこですか。"
+                "jp": "おちゃです。",
+                "audioText": "おちゃです"
               },
-              "choices": ["すみません", "いらっしゃいませ", "よろしくおねがいします"],
-              "answer": "すみません",
-              "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"],
+              "choices": ["Teh.", "Kopi atau teh?", "Itu air atau teh?"],
+              "answer": "Teh.",
+              "items": ["vocab:ocha"],
               "bare": true
             }
           ]
@@ -1703,13 +1562,13 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "jp": "どうも",
-                "audioText": "どうも"
+                "id": "terima kasih"
               },
-              "choices": ["terima kasih", "selamat datang", "permisi, maaf"],
-              "answer": "terima kasih",
+              "choices": ["どうも", "みず", "さいふ", "エレベーター"],
+              "answer": "どうも",
               "items": ["vocab:doumo"]
             },
             {
@@ -1719,131 +1578,118 @@
                 "jp": "じゃ",
                 "audioText": "じゃ"
               },
-              "choices": ["kalau begitu", "terima kasih", "permisi, maaf"],
+              "choices": ["kalau begitu", "permisi, maaf", "terima kasih"],
               "answer": "kalau begitu",
               "items": ["vocab:ja"]
             },
             {
               "id": "q3",
-              "type": "L04",
-              "instruction": "Pilih jawaban yang pas",
+              "type": "L03",
               "prompt": {
-                "id": "Kamu pegawai toko. Pembeli bertanya soal jam buatan Jepang:",
-                "jp": "このとけいはどこのですか。"
+                "jp": "おねがいします",
+                "audioText": "おねがいします"
               },
-              "choices": ["にほんのです。", "はい、わたしのです。", "これをください。"],
-              "answer": "にほんのです。",
-              "items": ["pattern:no-mono", "vocab:nihon"]
+              "choices": ["tolong, minta", "permisi, maaf", "selamat datang"],
+              "answer": "tolong, minta",
+              "items": ["vocab:onegaishimasu"]
             },
             {
               "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Jam ini buatan mana?"
-              },
-              "tokens": ["この", "とけい", "は", "どこ", "の", "です", "か"],
-              "distractors": ["きょうしつ", "じゃありません"],
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:kono",
-                "vocab:tokei",
-                "vocab:doko"
-              ]
+              "type": "L02",
+              "audioText": "どうも",
+              "choices": ["どうも", "いらっしゃいませ", "すみません"],
+              "answer": "どうも",
+              "items": ["vocab:doumo"]
             },
             {
               "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Tas ini adalah tas Korea.",
-                "before": "",
-                "after": "かばんはかんこくのかばんです。"
-              },
-              "choices": ["この", "その", "あの"],
-              "answer": "この",
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kaban", "vocab:kankoku"]
+              "type": "L02",
+              "audioText": "おねがいします",
+              "choices": ["おねがいします", "いらっしゃいませ", "どうも"],
+              "answer": "おねがいします",
+              "items": ["vocab:onegaishimasu"]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Buatan Jepang."
-              },
-              "choices": [
-                "にほんのです。",
-                "このくるまはにほんのくるまです。",
-                "このくつはにほんのくつです。"
+              "type": "L05",
+              "pairs": [
+                ["どうも", "terima kasih"],
+                ["じゃ", "kalau begitu"],
+                ["おねがいします", "tolong, minta"],
+                ["さいふ", "dompet"]
               ],
-              "answer": "にほんのです。",
-              "items": ["pattern:no-mono", "vocab:nihon"]
+              "items": ["vocab:doumo", "vocab:ja", "vocab:onegaishimasu", "vocab:saifu"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
+              "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "jp": "あのかばんをください。",
-                "audioText": "あのかばんをください"
+                "id": "Di restoran, kamu haus dan mau minta air."
               },
-              "tokens": ["Saya", "minta", "tas", "yang", "di", "sana", "itu"],
-              "distractors": ["ini", "lift", "toilet"],
-              "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:ano", "vocab:kaban"]
+              "choices": ["すみません、みずをください。", "みずです。", "これはみずですか。"],
+              "answer": "すみません、みずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:mizu"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "じゃ これをください",
-              "choices": ["じゃ、これをください。", "これをください。", "そのくつをください。"],
-              "answer": "じゃ、これをください。",
-              "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"]
+              "type": "L04",
+              "prompt": {
+                "id": "Selamat datang."
+              },
+              "choices": ["いらっしゃいませ。", "あのかさはやまださんのです。", "これをください。"],
+              "answer": "いらっしゃいませ。",
+              "items": ["vocab:irasshaimase"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Terima kasih.",
-                "before": "",
-                "after": "。"
+                "id": "Sepatu yang ini?",
+                "before": "この",
+                "after": "ですか。"
               },
-              "choices": ["どうも", "すみません", "じゃ"],
-              "answer": "どうも",
-              "items": ["vocab:doumo"]
+              "choices": ["くつ", "かばん", "かぎ"],
+              "answer": "くつ",
+              "items": ["pattern:kono", "pattern:desu-ka", "vocab:kono", "vocab:kutsu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kalau begitu, saya minta ini."
+                "id": "Tolong tehnya."
               },
-              "tokens": ["じゃ", "これ", "を", "ください"],
-              "distractors": ["トイレ", "か"],
-              "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"]
+              "tokens": ["おちゃ", "おねがいします"],
+              "distractors": ["エレベーター", "は"],
+              "items": ["vocab:ocha", "vocab:onegaishimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "にほんのです。",
-                "audioText": "にほんのです"
+                "jp": "トイレはここです。",
+                "audioText": "トイレはここです"
               },
               "choices": [
-                "Buatan Jepang.",
-                "Mobil ini adalah mobil Jepang.",
-                "Sepatu ini adalah sepatu Jepang."
+                "Toiletnya di sini.",
+                "Apakah di sini toilet?",
+                "Bukan, toiletnya di situ."
               ],
-              "answer": "Buatan Jepang.",
-              "items": ["pattern:no-mono", "vocab:nihon"],
+              "answer": "Toiletnya di sini.",
+              "items": ["pattern:koko", "vocab:toire", "vocab:koko"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Saya minta tas yang di sana itu."
+                "id": "Saya minta air.",
+                "before": "",
+                "after": "をください。"
               },
-              "choices": ["あのかばんをください。", "それをください。", "そのくつをください。"],
-              "answer": "あのかばんをください。",
-              "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:ano", "vocab:kaban"],
+              "choices": ["みず", "おちゃ", "コーヒー"],
+              "answer": "みず",
+              "items": ["pattern:wo-kudasai", "vocab:mizu"],
               "bare": true
             }
           ]
@@ -1853,161 +1699,139 @@
             {
               "id": "q1",
               "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "toko"
+              },
+              "choices": ["みせ", "さいふ", "トイレ", "コーヒー"],
+              "answer": "みせ",
+              "items": ["vocab:mise"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "jam"
+              },
+              "choices": ["とけい", "みせ", "トイレ", "くるま"],
+              "answer": "とけい",
+              "items": ["vocab:tokei"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "terima kasih (sopan)"
+              },
+              "choices": ["ありがとうございます", "かさ", "みず", "くるま"],
+              "answer": "ありがとうございます",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q4",
+              "type": "L02",
+              "audioText": "みせ",
+              "choices": ["みせ", "コーヒー", "びょういん"],
+              "answer": "みせ",
+              "items": ["vocab:mise"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "とけい",
+              "choices": ["とけい", "かばん", "コーヒー"],
+              "answer": "とけい",
+              "items": ["vocab:tokei"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "ありがとうございます",
+              "choices": ["ありがとうございます", "おねがいします", "どうも"],
+              "answer": "ありがとうございます",
+              "items": ["vocab:arigatou"]
+            },
+            {
+              "id": "q7",
+              "type": "L05",
+              "pairs": [
+                ["みせ", "toko"],
+                ["とけい", "jam"],
+                ["ありがとうございます", "terima kasih (sopan)"],
+                ["そこ", "di situ"]
+              ],
+              "items": ["vocab:mise", "vocab:tokei", "vocab:arigatou", "vocab:soko"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
                 "id": "Kamu mau membeli sepatu yang dipegang pegawai toko."
               },
-              "choices": [
-                "そのくつをください。",
-                "このくつはにほんのくつです。",
-                "これをください。"
-              ],
+              "choices": ["そのくつをください。", "このくつですか。", "みせはどこですか。"],
               "answer": "そのくつをください。",
               "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:sono", "vocab:kutsu"]
             },
             {
-              "id": "q2",
+              "id": "q9",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
                 "id": "Temanmu bertanya. Toiletnya ada jauh di sana:",
                 "jp": "トイレはどこですか。"
               },
-              "choices": ["トイレはあそこです。", "しょくどうはここです。", "これはほんです。"],
+              "choices": ["トイレはあそこです。", "かぎはここです。", "これはほんです。"],
               "answer": "トイレはあそこです。",
               "items": ["pattern:koko", "vocab:toire", "vocab:asoko"]
             },
             {
-              "id": "q3",
+              "id": "q10",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "id": "Temanmu bertanya. Payung itu memang milikmu:",
-                "jp": "そのかさはあなたのですか。"
+                "id": "Pelayan kafe bertanya. Kamu mau teh:",
+                "jp": "コーヒーですか、おちゃですか。"
               },
-              "choices": ["はい、わたしのです。", "いいえ、かばんです。", "これはなんですか。"],
-              "answer": "はい、わたしのです。",
-              "items": ["pattern:no-mono", "vocab:hai", "vocab:watashi"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Sepatu ini adalah sepatu Jepang."
-              },
-              "tokens": ["この", "くつ", "は", "にほん", "の", "くつ", "です"],
-              "distractors": ["エレベーター", "を"],
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kutsu", "vocab:nihon"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini apa?",
-                "before": "",
-                "after": "はなんですか。"
-              },
-              "choices": ["これ", "それ", "あれ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:desu-ka", "vocab:kore", "vocab:nan"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Kamus ini punya Mas Kim."
-              },
-              "choices": [
-                "このじしょはキムさんのです。",
-                "このかばんはリナさんのです。",
-                "このとけいはたなかさんのです。"
-              ],
-              "answer": "このじしょはキムさんのです。",
-              "items": [
-                "pattern:kono",
-                "pattern:san",
-                "pattern:no-mono",
-                "vocab:kono",
-                "vocab:jisho"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "しょくどうはあそこです。",
-                "audioText": "しょくどうはあそこです"
-              },
-              "tokens": ["Kantinnya", "di", "sana"],
-              "distractors": ["payung", "tas", "buku"],
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:asoko"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "すみません うけつけはどこですか",
-              "choices": [
-                "すみません、うけつけはどこですか。",
-                "うけつけはどこですか。",
-                "すみません、トイレはどこですか。"
-              ],
-              "answer": "すみません、うけつけはどこですか。",
-              "items": ["pattern:doko", "vocab:sumimasen", "vocab:uketsuke", "vocab:doko"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya minta tas yang di sana itu.",
-                "before": "あの",
-                "after": "をください。"
-              },
-              "choices": ["かばん", "トイレ", "しょくどう"],
-              "answer": "かばん",
-              "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:ano", "vocab:kaban"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Mobil yang di sana itu punya siapa?"
-              },
-              "tokens": ["あの", "くるま", "は", "だれ", "の", "です", "か"],
-              "distractors": ["そこ", "じゃありません"],
-              "items": [
-                "pattern:kono",
-                "pattern:no-mono",
-                "pattern:desu-ka",
-                "vocab:ano",
-                "vocab:kuruma",
-                "vocab:dare"
-              ]
+              "choices": ["おちゃです。", "みずです。", "はい、わたしのです。"],
+              "answer": "おちゃです。",
+              "items": ["vocab:ocha"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "しょくどうはあそこです。",
-                "audioText": "しょくどうはあそこです"
+                "id": "Kalau begitu, saya minta ini."
               },
-              "choices": ["Kantinnya di sana.", "Liftnya di sana.", "Di sini kantin."],
-              "answer": "Kantinnya di sana.",
-              "items": ["pattern:koko", "vocab:shokudou", "vocab:asoko"],
-              "bare": true
+              "choices": ["じゃ、これをください。", "これをください。", "それをください。"],
+              "answer": "じゃ、これをください。",
+              "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"]
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Sepatu ini adalah sepatu Jepang."
+                "id": "Tolong tehnya.",
+                "before": "おちゃ、",
+                "after": "。"
               },
-              "choices": [
-                "このくつはにほんのくつです。",
-                "このくるまはにほんのくるまです。",
-                "このかばんはかんこくのかばんです。"
-              ],
-              "answer": "このくつはにほんのくつです。",
-              "items": ["pattern:kono", "pattern:no", "vocab:kono", "vocab:kutsu", "vocab:nihon"],
+              "choices": ["おねがいします", "ありがとうございます", "すみません"],
+              "answer": "おねがいします",
+              "items": ["vocab:ocha", "vocab:onegaishimasu"],
+              "bare": true
+            },
+            {
+              "id": "q13",
+              "type": "L03",
+              "prompt": {
+                "jp": "コーヒーをください。",
+                "audioText": "コーヒーをください"
+              },
+              "choices": ["Saya minta kopi.", "Saya minta itu.", "Saya minta air."],
+              "answer": "Saya minta kopi.",
+              "items": ["pattern:wo-kudasai", "vocab:koohii"],
               "bare": true
             }
           ]
@@ -2023,193 +1847,216 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "kamus"
+          "id": "pintu keluar"
         },
-        "choices": ["じしょ", "ほん", "くるま"],
-        "answer": "じしょ",
-        "items": ["vocab:jisho"]
+        "choices": ["でぐち", "くつ", "とけい"],
+        "answer": "でぐち",
+        "items": ["vocab:deguchi"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "これ",
-          "audioText": "これ"
+          "jp": "あそこ",
+          "audioText": "あそこ"
         },
-        "choices": ["ini", "yang di sana itu", "jam", "kalau begitu"],
-        "answer": "ini",
-        "items": ["vocab:kore"]
+        "choices": ["di sana", "permisi, maaf", "kopi", "yang di sana itu"],
+        "answer": "di sana",
+        "items": ["vocab:asoko"]
       },
       {
         "id": "t3",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Di toko, kamu mau tahu letak toilet."
+          "id": "Seseorang di stasiun bertanya. Pintu keluarnya jauh di sana:",
+          "jp": "でぐちはどこですか。"
         },
-        "choices": ["すみません、トイレはどこですか。", "トイレはあそこです。", "これをください。"],
-        "answer": "すみません、トイレはどこですか。",
-        "items": ["pattern:doko", "vocab:sumimasen", "vocab:toire", "vocab:doko"]
+        "choices": ["でぐちはあそこです。", "エレベーターはそこです。", "これはかぎです。"],
+        "answer": "でぐちはあそこです。",
+        "items": ["pattern:koko", "vocab:deguchi", "vocab:asoko"]
       },
       {
         "id": "t4",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Kamu mau membeli sepatu yang dipegang pegawai toko."
+          "id": "Pelayan kafe bertanya. Kamu mau teh:",
+          "jp": "コーヒーですか、おちゃですか。"
         },
-        "choices": ["そのくつをください。", "このくつはにほんのくつです。", "これをください。"],
-        "answer": "そのくつをください。",
-        "items": ["pattern:kono", "pattern:wo-kudasai", "vocab:sono", "vocab:kutsu"]
+        "choices": ["おちゃです。", "みずです。", "はい、わたしのです。"],
+        "answer": "おちゃです。",
+        "items": ["vocab:ocha"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Ini adalah pena.",
-          "before": "これは",
+          "id": "Bukan, toiletnya di situ.",
+          "before": "いいえ、トイレは",
           "after": "です。"
         },
-        "choices": ["ペン", "じしょ", "ほん"],
-        "answer": "ペン",
-        "items": ["pattern:kore", "vocab:kore", "vocab:pen"]
+        "choices": ["そこ", "ここ", "あそこ"],
+        "answer": "そこ",
+        "items": ["pattern:koko", "vocab:iie", "vocab:toire", "vocab:soko"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Kalau begitu, saya minta ini."
+          "id": "Ini adalah buku bahasa Jepang."
         },
-        "tokens": ["じゃ", "これ", "を", "ください"],
-        "distractors": ["にほんご", "じゃありません"],
-        "items": ["pattern:wo-kudasai", "vocab:ja", "vocab:kore"]
+        "tokens": ["これ", "は", "にほんご", "の", "ほん", "です"],
+        "distractors": ["あの", "じゃないです"],
+        "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:nihongo", "vocab:hon"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Di sini Universitas Sakura."
+          "id": "Toiletnya di sini."
         },
-        "choices": [
-          "ここはさくらだいがくです。",
-          "やまださんはさくらだいがくのせんせいです。",
-          "リナさんはさくらだいがくのがくせいです。"
-        ],
-        "answer": "ここはさくらだいがくです。",
-        "items": ["pattern:koko", "vocab:koko", "vocab:daigaku"]
+        "choices": ["トイレはここです。", "ここはトイレですか。", "トイレはあそこです。"],
+        "answer": "トイレはここです。",
+        "items": ["pattern:koko", "vocab:toire", "vocab:koko"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "これはわたしのほんです",
-        "choices": ["これはわたしのほんです。", "これはにほんごのほんです。", "これはほんですか。"],
-        "answer": "これはわたしのほんです。",
-        "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:hon"]
+        "audioText": "そのケータイはだれのですか",
+        "choices": [
+          "そのケータイはだれのですか。",
+          "このコーヒーはだれのですか。",
+          "あのかさはだれのですか。"
+        ],
+        "answer": "そのケータイはだれのですか。",
+        "items": [
+          "pattern:kono",
+          "pattern:no-mono",
+          "pattern:desu-ka",
+          "vocab:sono",
+          "vocab:keitai",
+          "vocab:dare"
+        ]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "それをください。",
-          "audioText": "それをください"
+          "jp": "これはわたしのかさです。",
+          "audioText": "これはわたしのかさです"
         },
-        "tokens": ["Saya", "minta", "itu"],
-        "distractors": ["buku", "pena", "apa"],
-        "items": ["pattern:wo-kudasai", "vocab:sore"]
+        "tokens": ["Ini", "adalah", "payung", "saya"],
+        "distractors": ["tas", "buku", "kopi"],
+        "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:kasa"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "これはかばんです。",
-          "audioText": "これはかばんです"
+          "jp": "そのさいふはたなかさんのです。",
+          "audioText": "そのさいふはたなかさんのです"
         },
-        "choices": ["Ini adalah tas.", "Ini kamus atau buku?", "Ini adalah buku bahasa Jepang."],
-        "answer": "Ini adalah tas.",
-        "items": ["pattern:kore", "vocab:kore", "vocab:kaban"]
+        "choices": [
+          "Dompet itu punya Pak Tanaka.",
+          "Apakah itu dompet Mbak Rina?",
+          "Payung yang di sana itu punya Bu Yamada."
+        ],
+        "answer": "Dompet itu punya Pak Tanaka.",
+        "items": ["pattern:kono", "pattern:san", "pattern:no-mono", "vocab:sono", "vocab:saifu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Apakah di sana toilet?"
+          "id": "Tolong yang ini."
         },
-        "tokens": ["あそこ", "は", "トイレ", "です", "か"],
-        "distractors": ["その", "を"],
-        "items": ["pattern:koko", "pattern:desu-ka", "vocab:asoko", "vocab:toire"]
+        "tokens": ["これ", "おねがいします"],
+        "distractors": ["くつ", "を"],
+        "items": ["vocab:kore", "vocab:onegaishimasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Toiletnya di sana.",
-          "before": "トイレは",
+          "id": "Bukan, itu payung.",
+          "before": "いいえ、",
           "after": "です。"
         },
-        "choices": ["あそこ", "そこ", "ここ"],
-        "answer": "あそこ",
-        "items": ["pattern:koko", "vocab:toire", "vocab:asoko"]
+        "choices": ["かさ", "くつ", "さいふ"],
+        "answer": "かさ",
+        "items": ["vocab:iie", "vocab:kasa"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "じしょです",
-        "choices": [
-          "じしょです。",
-          "これはじしょですか、ほんですか。",
-          "それはえいごのじしょです。"
-        ],
-        "answer": "じしょです。",
-        "items": ["vocab:jisho"]
+        "audioText": "くるまはそこです",
+        "choices": ["くるまはそこです。", "エレベーターはそこです。", "トイレはそこです。"],
+        "answer": "くるまはそこです。",
+        "items": ["pattern:koko", "vocab:kuruma", "vocab:soko"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Kantinnya di sana."
+          "id": "Itu bukan kunci saya."
         },
         "choices": [
-          "しょくどうはあそこです。",
-          "エレベーターはあそこです。",
-          "しょくどうはそこです。"
+          "それはわたしのかぎじゃないです。",
+          "それはわたしのかばんです。",
+          "それはリナさんのさいふですか。"
         ],
-        "answer": "しょくどうはあそこです。",
-        "items": ["pattern:koko", "vocab:shokudou", "vocab:asoko"]
+        "answer": "それはわたしのかぎじゃないです。",
+        "items": [
+          "pattern:kore",
+          "pattern:no",
+          "pattern:ja-arimasen",
+          "vocab:sore",
+          "vocab:watashi",
+          "vocab:kagi"
+        ]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Toiletnya di sana.",
-          "before": "トイレは",
-          "after": "です。"
+          "id": "Apakah tas ini punya Mas Kim?",
+          "before": "",
+          "after": "かばんはキムさんのですか。"
         },
-        "choices": ["あそこ", "そこ", "ここ"],
-        "answer": "あそこ",
-        "items": ["pattern:koko", "vocab:toire", "vocab:asoko"],
+        "choices": ["この", "その", "あの"],
+        "answer": "この",
+        "items": [
+          "pattern:kono",
+          "pattern:san",
+          "pattern:no-mono",
+          "pattern:desu-ka",
+          "vocab:kono",
+          "vocab:kaban"
+        ],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Ini adalah buku saya."
+          "id": "Ini bukan payung."
         },
-        "choices": ["これはわたしのほんです。", "これはにほんごのほんです。", "これはほんですか。"],
-        "answer": "これはわたしのほんです。",
-        "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:hon"],
+        "choices": ["これはかさじゃないです。", "これはかさですか。", "これはわたしのかさです。"],
+        "answer": "これはかさじゃないです。",
+        "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:kasa"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "それはとけいです。",
-          "audioText": "それはとけいです"
+          "jp": "コーヒーをください。",
+          "audioText": "コーヒーをください"
         },
-        "tokens": ["Itu", "adalah", "jam"],
-        "distractors": ["mobil", "toilet", "pena"],
-        "items": ["pattern:kore", "vocab:sore", "vocab:tokei"],
+        "tokens": ["Saya", "minta", "kopi"],
+        "distractors": ["payung", "buku", "lift"],
+        "items": ["pattern:wo-kudasai", "vocab:koohii"],
         "bare": true
       }
     ]

@@ -12,7 +12,7 @@
               "body": "Kata sifat -i berakhiran い: 高い mahal. Bisa di akhir kalimat (このくるまは高いです) atau langsung di depan benda (高いくるま).",
               "examples": [
                 {
-                  "jp": "このくるまは高いです。",
+                  "jp": "この車は高いです。",
                   "meaning": "Mobil ini mahal.",
                   "audioText": "このくるまはたかいです"
                 },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "baru"
               },
-              "choices": ["新しい", "テレビ", "おきます", "みず"],
+              "choices": ["新しい", "アメリカ", "店", "ねます"],
               "answer": "新しい",
               "items": ["vocab:atarashii"]
             },
@@ -62,10 +62,10 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "このくるまは高いです。",
+                "jp": "この車は高いです。",
                 "audioText": "このくるまはたかいです"
               },
-              "choices": ["Mobil ini mahal.", "Mobil ini adalah mobil Jepang.", "Pena ini murah."],
+              "choices": ["Mobil ini mahal.", "Payung ini murah.", "Apakah tas ini punya Mas Kim?"],
               "answer": "Mobil ini mahal.",
               "items": [
                 "pattern:kono",
@@ -82,11 +82,7 @@
                 "jp": "それは新しいパソコンですか。",
                 "audioText": "それはあたらしいパソコンですか"
               },
-              "choices": [
-                "Apakah itu komputer baru?",
-                "Apakah itu buku bahasa Jepang?",
-                "Apakah itu enam?"
-              ],
+              "choices": ["Apakah itu komputer baru?", "Itu apa?", "Apakah itu buku?"],
               "answer": "Apakah itu komputer baru?",
               "items": [
                 "pattern:i-adj-noun",
@@ -98,69 +94,103 @@
             },
             {
               "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Ini oleh-oleh dari perjalanan."
+              },
+              "choices": [
+                "りょこうのおみやげです。",
+                "いいえ、日本語の本です。",
+                "今日の午後は休みです。"
+              ],
+              "answer": "りょこうのおみやげです。",
+              "items": ["pattern:no", "vocab:ryokou", "vocab:omiyage"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya mau makan sekarang.",
+                "before": "",
+                "after": "食べます。"
+              },
+              "choices": ["これから", "まだ", "もう"],
+              "answer": "これから",
+              "items": ["vocab:korekara", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "もうにもつをおくりました。",
+                "audioText": "もうにもつをおくりました"
+              },
+              "choices": [
+                "Saya sudah mengirim paketnya.",
+                "Apakah Anda sudah mengirim paketnya?",
+                "Kemarin saya mengirim surel ke Pak Tanaka."
+              ],
+              "answer": "Saya sudah mengirim paketnya.",
+              "items": [
+                "pattern:mou-mashita",
+                "pattern:wo-tabemasu",
+                "vocab:mou",
+                "vocab:nimotsu",
+                "vocab:okurimasu"
+              ]
+            },
+            {
+              "id": "q9",
               "type": "L06",
               "prompt": {
                 "id": "Jamnya mahal, ya."
               },
               "tokens": ["高い", "とけい", "です", "ね"],
-              "distractors": ["新しい", "を"],
+              "distractors": ["新しい", "も"],
               "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:takai", "vocab:tokei"]
             },
             {
-              "id": "q7",
+              "id": "q10",
               "type": "L09",
               "prompt": {
                 "id": "Ini tas baru.",
                 "before": "",
                 "after": "かばんです。"
               },
-              "choices": ["新しい", "高い", "安い"],
+              "choices": ["新しい", "安い", "高い"],
               "answer": "新しい",
               "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:kaban"]
             },
             {
-              "id": "q8",
+              "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Pena ini murah."
+                "id": "Payung ini murah."
               },
-              "choices": ["このペンは安いです。", "このくるまは高いです。", "これはペンです。"],
-              "answer": "このペンは安いです。",
-              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:pen", "vocab:yasui"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "それはあたらしいパソコンですか",
-              "choices": ["それは新しいパソコンですか。", "それは六ですか。", "それはほんですか。"],
-              "answer": "それは新しいパソコンですか。",
+              "choices": [
+                "このかさは安いです。",
+                "このかさはリナさんのです。",
+                "この車は高いです。"
+              ],
+              "answer": "このかさは安いです。",
               "items": [
-                "pattern:i-adj-noun",
-                "pattern:desu-ka",
-                "vocab:sore",
-                "vocab:atarashii",
-                "vocab:pasokon"
-              ]
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:kasa",
+                "vocab:yasui"
+              ],
+              "bare": true
             },
             {
-              "id": "q10",
+              "id": "q12",
               "type": "L06",
               "prompt": {
-                "id": "Ini tas baru."
-              },
-              "tokens": ["新しい", "かばん", "です"],
-              "distractors": ["高い", "の"],
-              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:kaban"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このくるまは高いです。",
+                "jp": "この車は高いです。",
                 "audioText": "このくるまはたかいです"
               },
               "tokens": ["Mobil", "ini", "mahal"],
-              "distractors": ["baru", "murah", "sembilan"],
+              "distractors": ["murah", "baru", "delapan"],
               "items": [
                 "pattern:kono",
                 "pattern:i-desu",
@@ -168,19 +198,6 @@
                 "vocab:kuruma",
                 "vocab:takai"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Pena ini murah.",
-                "before": "このペンは",
-                "after": "です。"
-              },
-              "choices": ["安い", "高い", "新しい"],
-              "answer": "安い",
-              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:pen", "vocab:yasui"],
               "bare": true
             }
           ]
@@ -194,7 +211,7 @@
                 "jp": "大きい",
                 "audioText": "おおきい"
               },
-              "choices": ["besar", "mahal; tinggi", "murah"],
+              "choices": ["besar", "baru", "murah"],
               "answer": "besar",
               "items": ["vocab:ookii"]
             },
@@ -205,7 +222,7 @@
                 "jp": "小さい",
                 "audioText": "ちいさい"
               },
-              "choices": ["kecil", "besar", "murah"],
+              "choices": ["kecil", "mahal; tinggi", "besar"],
               "answer": "kecil",
               "items": ["vocab:chiisai"]
             },
@@ -216,86 +233,66 @@
                 "jp": "古い",
                 "audioText": "ふるい"
               },
-              "choices": ["lama, tua (benda)", "murah", "besar"],
+              "choices": ["lama, tua (benda)", "besar", "baru"],
               "answer": "lama, tua (benda)",
               "items": ["vocab:furui"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Stasiunnya besar, ya."
+                "id": "Jamnya mahal, ya."
               },
-              "tokens": ["大きい", "駅", "です", "ね"],
-              "distractors": ["小さい", "へ"],
-              "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:ookii", "vocab:eki"]
+              "choices": ["高いとけいですね。", "大きい駅ですね。", "この車は高いです。"],
+              "answer": "高いとけいですね。",
+              "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:takai", "vocab:tokei"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Komputer saya sudah lama.",
-                "before": "わたしのパソコンは",
-                "after": "です。"
+                "id": "Ini tas baru.",
+                "before": "",
+                "after": "かばんです。"
               },
-              "choices": ["古い", "小さい", "大きい"],
-              "answer": "古い",
-              "items": [
-                "pattern:no",
-                "pattern:i-desu",
-                "vocab:watashi",
-                "vocab:pasokon",
-                "vocab:furui"
-              ]
+              "choices": ["新しい", "小さい", "高い"],
+              "answer": "新しい",
+              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:kaban"]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Sekolah ini tua."
+                "jp": "りょこうのおみやげです。",
+                "audioText": "りょこうのおみやげです"
               },
               "choices": [
-                "この学校は古いです。",
-                "わたしのパソコンは古いです。",
-                "このかばんは大きいです。"
+                "Ini oleh-oleh dari perjalanan.",
+                "Komputer saya sudah lama.",
+                "Ini oleh-oleh. Silakan."
               ],
-              "answer": "この学校は古いです。",
-              "items": [
-                "pattern:kono",
-                "pattern:i-desu",
-                "vocab:kono",
-                "vocab:gakkou",
-                "vocab:furui"
-              ]
+              "answer": "Ini oleh-oleh dari perjalanan.",
+              "items": ["pattern:no", "vocab:ryokou", "vocab:omiyage"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "小さいくるまです。",
-                "audioText": "ちいさいくるまです"
+                "id": "Stasiunnya besar, ya."
               },
-              "tokens": ["Ini", "mobil", "kecil"],
-              "distractors": ["murah", "besar", "baru"],
-              "items": ["pattern:i-adj-noun", "vocab:chiisai", "vocab:kuruma"]
+              "tokens": ["大きい", "駅", "です", "ね"],
+              "distractors": ["古い", "じゃないです"],
+              "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:ookii", "vocab:eki"]
             },
             {
               "id": "q8",
-              "type": "L02",
-              "audioText": "このペンはやすいです",
-              "choices": ["このペンは安いです。", "この学校は古いです。", "このくるまは高いです。"],
-              "answer": "このペンは安いです。",
-              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:pen", "vocab:yasui"]
-            },
-            {
-              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Tas ini besar.",
                 "before": "このかばんは",
                 "after": "です。"
               },
-              "choices": ["大きい", "高い", "安い"],
+              "choices": ["大きい", "古い", "高い"],
               "answer": "大きい",
               "items": [
                 "pattern:kono",
@@ -306,50 +303,64 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Sekolah ini tua."
-              },
-              "tokens": ["この", "学校", "は", "古い", "です"],
-              "distractors": ["安い", "よ"],
-              "items": [
-                "pattern:kono",
-                "pattern:i-desu",
-                "vocab:kono",
-                "vocab:gakkou",
-                "vocab:furui"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "このペンは安いです。",
-                "audioText": "このペンはやすいです"
-              },
-              "choices": ["Pena ini murah.", "Mobil ini mahal.", "Tas ini besar."],
-              "answer": "Pena ini murah.",
-              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:pen", "vocab:yasui"],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Komputer saya sudah lama."
               },
               "choices": [
-                "わたしのパソコンは古いです。",
-                "これはわたしのほんです。",
-                "わたしのなまえはリナです。"
+                "私のパソコンは古いです。",
+                "キムさんは私の友だちです。",
+                "これは私のかさです。"
               ],
-              "answer": "わたしのパソコンは古いです。",
+              "answer": "私のパソコンは古いです。",
               "items": [
                 "pattern:no",
                 "pattern:i-desu",
                 "vocab:watashi",
                 "vocab:pasokon",
+                "vocab:furui"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "このかさはやすいです",
+              "choices": [
+                "このかさは安いです。",
+                "このかさはリナさんのです。",
+                "この学校は古いです。"
+              ],
+              "answer": "このかさは安いです。",
+              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:kasa", "vocab:yasui"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "小さい車です。",
+                "audioText": "ちいさいくるまです"
+              },
+              "tokens": ["Ini", "mobil", "kecil"],
+              "distractors": ["besar", "murah", "baru"],
+              "items": ["pattern:i-adj-noun", "vocab:chiisai", "vocab:kuruma"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekolah ini tua.",
+                "before": "この学校は",
+                "after": "です。"
+              },
+              "choices": ["古い", "安い", "高い"],
+              "answer": "古い",
+              "items": [
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:gakkou",
                 "vocab:furui"
               ],
               "bare": true
@@ -364,7 +375,7 @@
               "body": "Untuk bilang \"tidak\", ganti い terakhir dengan くない: 高い jadi 高くない.",
               "examples": [
                 {
-                  "jp": "このほんはおもしろくないです。",
+                  "jp": "この本はおもしろくないです。",
                   "meaning": "Buku ini tidak menarik.",
                   "audioText": "このほんはおもしろくないです"
                 },
@@ -384,7 +395,7 @@
               "prompt": {
                 "id": "enak"
               },
-              "choices": ["おいしい", "新しい", "九", "がくせい"],
+              "choices": ["おいしい", "新しい", "スプーン", "コーヒー"],
               "answer": "おいしい",
               "items": ["vocab:oishii"]
             },
@@ -395,7 +406,7 @@
               "prompt": {
                 "id": "menarik, lucu"
               },
-              "choices": ["おもしろい", "おいしい", "新しい", "七"],
+              "choices": ["おもしろい", "新しい", "おいしい", "ありがとうございます"],
               "answer": "おもしろい",
               "items": ["vocab:omoshiroi"]
             },
@@ -406,7 +417,7 @@
               "prompt": {
                 "id": "membosankan"
               },
-              "choices": ["つまらない", "おいしい", "おもしろい", "新しい"],
+              "choices": ["つまらない", "おいしい", "新しい", "おもしろい"],
               "answer": "つまらない",
               "items": ["vocab:tsumaranai"]
             },
@@ -414,10 +425,14 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "このほんはおもしろくないです。",
+                "jp": "この本はおもしろくないです。",
                 "audioText": "このほんはおもしろくないです"
               },
-              "choices": ["Buku ini tidak menarik.", "Film ini seru.", "Jam ini tidak mahal."],
+              "choices": [
+                "Buku ini tidak menarik.",
+                "Apakah buku ini buku bahasa Inggris?",
+                "Mobil ini mahal."
+              ],
               "answer": "Buku ini tidak menarik.",
               "items": [
                 "pattern:kono",
@@ -433,14 +448,14 @@
               "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
                 "id": "Mobil ini mahal.",
-                "jp": "このくるまは高いです。"
+                "jp": "この車は高いです。"
               },
               "choices": [
-                "このくるまは高くないです。",
-                "そのくるまは高くないです。",
-                "あのくるまは高くないです。"
+                "この車は高くないです。",
+                "その車は高くないです。",
+                "あの車は高くないです。"
               ],
-              "answer": "このくるまは高くないです。",
+              "answer": "この車は高くないです。",
               "items": [
                 "pattern:kono",
                 "pattern:i-desu",
@@ -452,38 +467,61 @@
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Filmnya membosankan."
+                "id": "Ini mobil kecil."
               },
-              "tokens": ["つまらない", "えいが", "でした"],
-              "distractors": ["古い", "に"],
-              "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"]
+              "choices": ["小さい車です。", "この車は高いです。", "車はそこです。"],
+              "answer": "小さい車です。",
+              "items": ["pattern:i-adj-noun", "vocab:chiisai", "vocab:kuruma"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Jam ini tidak mahal.",
-                "before": "このとけいは",
+                "id": "Sekolah ini tua.",
+                "before": "この学校は",
                 "after": "です。"
               },
-              "choices": ["高くない", "安くない", "小さくない"],
-              "answer": "高くない",
-              "items": ["pattern:kono", "pattern:kunai", "vocab:kono", "vocab:tokei", "vocab:takai"]
+              "choices": ["古い", "おもしろい", "大きい"],
+              "answer": "古い",
+              "items": [
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:gakkou",
+                "vocab:furui"
+              ]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L03",
+              "prompt": {
+                "jp": "お父さんに何をもらいましたか。",
+                "audioText": "おとうさんになにをもらいましたか"
+              },
+              "choices": [
+                "Anda menerima apa dari ayah Anda?",
+                "Anda menerimanya dari siapa?",
+                "Anda memberi bunga kepada siapa?"
+              ],
+              "answer": "Anda menerima apa dari ayah Anda?",
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:otousan",
+                "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
               "prompt": {
                 "id": "Nasi ini enak."
               },
-              "choices": [
-                "このごはんはおいしいです。",
-                "このとけいは高くないです。",
-                "このペンは安いです。"
-              ],
-              "answer": "このごはんはおいしいです。",
+              "tokens": ["この", "ごはん", "は", "おいしい", "です"],
+              "distractors": ["つまらない", "で"],
               "items": [
                 "pattern:kono",
                 "pattern:i-desu",
@@ -493,13 +531,27 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "このかばんはおおきいです",
+              "id": "q10",
+              "type": "L09",
+              "prompt": {
+                "id": "Filmnya membosankan.",
+                "before": "",
+                "after": "えいがでした。"
+              },
+              "choices": ["つまらない", "新しい", "大きい"],
+              "answer": "つまらない",
+              "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Tas ini besar."
+              },
               "choices": [
                 "このかばんは大きいです。",
-                "このかばんはリナさんのです。",
-                "このかばんはかんこくのかばんです。"
+                "このかばんはキムさんのですか。",
+                "このかさは安いです。"
               ],
               "answer": "このかばんは大きいです。",
               "items": [
@@ -508,58 +560,24 @@
                 "vocab:kono",
                 "vocab:kaban",
                 "vocab:ookii"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Nasi ini enak."
-              },
-              "tokens": ["この", "ごはん", "は", "おいしい", "です"],
-              "distractors": ["おもしろい", "で"],
-              "items": [
-                "pattern:kono",
-                "pattern:i-desu",
-                "vocab:kono",
-                "vocab:gohan",
-                "vocab:oishii"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このえいがはおもしろいです。",
-                "audioText": "このえいがはおもしろいです"
-              },
-              "tokens": ["Film", "ini", "seru"],
-              "distractors": ["kecil", "murah", "enak"],
-              "items": [
-                "pattern:kono",
-                "pattern:i-desu",
-                "vocab:kono",
-                "vocab:eiga",
-                "vocab:omoshiroi"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Buku ini tidak menarik.",
-                "before": "このほんは",
-                "after": "です。"
+                "jp": "このとけいは高くないです。",
+                "audioText": "このとけいはたかくないです"
               },
-              "choices": ["おもしろくない", "大きくない", "つまらなくない"],
-              "answer": "おもしろくない",
+              "tokens": ["Jam", "ini", "tidak", "mahal"],
+              "distractors": ["kecil", "enak", "besar"],
               "items": [
                 "pattern:kono",
                 "pattern:kunai",
                 "vocab:kono",
-                "vocab:hon",
-                "vocab:omoshiroi"
+                "vocab:tokei",
+                "vocab:takai"
               ],
               "bare": true
             }
@@ -598,7 +616,7 @@
                 "jp": "きれい",
                 "audioText": "きれい"
               },
-              "choices": ["indah; bersih", "berat, repot", "tenang, sepi"],
+              "choices": ["indah; bersih", "berat, repot", "tidak apa-apa"],
               "answer": "indah; bersih",
               "items": ["vocab:kirei"]
             },
@@ -609,7 +627,7 @@
               "prompt": {
                 "id": "tenang, sepi"
               },
-              "choices": ["しずか", "おもしろい", "おいしい", "つまらない"],
+              "choices": ["しずか", "おいしい", "新しい", "つまらない"],
               "answer": "しずか",
               "items": ["vocab:shizuka"]
             },
@@ -620,7 +638,7 @@
               "prompt": {
                 "id": "ramai"
               },
-              "choices": ["にぎやか", "つまらない", "新しい", "おいしい"],
+              "choices": ["にぎやか", "おもしろい", "しずか", "おいしい"],
               "answer": "にぎやか",
               "items": ["vocab:nigiyaka"]
             },
@@ -631,7 +649,7 @@
                 "jp": "この花はきれいです。",
                 "audioText": "このはなはきれいです"
               },
-              "choices": ["Bunga ini indah.", "Sekolah ini tua.", "Buku ini tidak menarik."],
+              "choices": ["Bunga ini indah.", "Tas ini besar.", "Buku ini tidak menarik."],
               "answer": "Bunga ini indah.",
               "items": [
                 "pattern:kono",
@@ -648,97 +666,108 @@
                 "jp": "きれいな花ですね。",
                 "audioText": "きれいなはなですね"
               },
-              "choices": [
-                "Bunganya indah, ya.",
-                "Bunga ini indah.",
-                "Ini ruang kelas yang tenang."
-              ],
+              "choices": ["Bunganya indah, ya.", "Bunga ini indah.", "Jamnya mahal, ya."],
               "answer": "Bunganya indah, ya.",
               "items": ["pattern:na-adj-noun", "pattern:ne", "vocab:kirei", "vocab:hana"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apakah ruang kelasnya tenang?"
+                "id": "Nasi ini enak."
               },
-              "tokens": ["きょうしつ", "は", "しずか", "です", "か"],
-              "distractors": ["大きい", "で"],
-              "items": ["pattern:na-desu", "pattern:desu-ka", "vocab:kyoushitsu", "vocab:shizuka"]
+              "choices": [
+                "このごはんはおいしいです。",
+                "このえいがはおもしろいです。",
+                "このとけいは高くないです。"
+              ],
+              "answer": "このごはんはおいしいです。",
+              "items": [
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:gohan",
+                "vocab:oishii"
+              ]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Stasiunnya ramai.",
-                "before": "駅は",
+                "id": "Buku ini tidak menarik.",
+                "before": "この本は",
                 "after": "です。"
               },
-              "choices": ["にぎやか", "きれい", "しずか"],
-              "answer": "にぎやか",
-              "items": ["pattern:na-desu", "vocab:eki", "vocab:nigiyaka"]
+              "choices": ["おもしろくない", "小さくない", "高くない"],
+              "answer": "おもしろくない",
+              "items": [
+                "pattern:kono",
+                "pattern:kunai",
+                "vocab:kono",
+                "vocab:hon",
+                "vocab:omoshiroi"
+              ]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Ini ruang kelas yang tenang."
+                "jp": "つまらないえいがでした。",
+                "audioText": "つまらないえいがでした"
               },
-              "choices": [
-                "しずかなきょうしつです。",
-                "きょうしつはしずかですか。",
-                "きれいな花ですね。"
-              ],
-              "answer": "しずかなきょうしつです。",
-              "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:kyoushitsu"]
+              "choices": ["Filmnya membosankan.", "Film ini seru.", "Apakah Anda menonton film?"],
+              "answer": "Filmnya membosankan.",
+              "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "きれいなはなですね",
-              "choices": ["きれいな花ですね。", "この花はきれいです。", "しずかなきょうしつです。"],
-              "answer": "きれいな花ですね。",
-              "items": ["pattern:na-adj-noun", "pattern:ne", "vocab:kirei", "vocab:hana"]
+              "type": "L06",
+              "prompt": {
+                "id": "Ini toko yang tenang."
+              },
+              "tokens": ["しずか", "な", "店", "です"],
+              "distractors": ["高い", "を"],
+              "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:mise"]
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Bunga ini indah."
+                "id": "Apakah toko itu tenang?",
+                "before": "その店は",
+                "after": "ですか。"
               },
-              "tokens": ["この", "花", "は", "きれい", "です"],
-              "distractors": ["古い", "ね"],
+              "choices": ["しずか", "にぎやか", "きれい"],
+              "answer": "しずか",
               "items": [
-                "pattern:kono",
                 "pattern:na-desu",
-                "vocab:kono",
-                "vocab:hana",
-                "vocab:kirei"
+                "pattern:desu-ka",
+                "vocab:sono",
+                "vocab:mise",
+                "vocab:shizuka"
               ]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "きょうしつはしずかですか。",
-                "audioText": "きょうしつはしずかですか"
+                "id": "Stasiunnya ramai."
               },
-              "tokens": ["Apakah", "ruang", "kelasnya", "tenang"],
-              "distractors": ["murah", "baru", "kecil"],
-              "items": ["pattern:na-desu", "pattern:desu-ka", "vocab:kyoushitsu", "vocab:shizuka"],
+              "choices": ["駅はにぎやかです。", "この車は高いです。", "この学校は古いです。"],
+              "answer": "駅はにぎやかです。",
+              "items": ["pattern:na-desu", "vocab:eki", "vocab:nigiyaka"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Ini ruang kelas yang tenang.",
-                "before": "",
-                "after": "なきょうしつです。"
+                "jp": "きれいな花ですね。",
+                "audioText": "きれいなはなですね"
               },
-              "choices": ["しずか", "にぎやか", "きれい"],
-              "answer": "しずか",
-              "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:kyoushitsu"],
+              "tokens": ["Bunganya", "indah", "ya"],
+              "distractors": ["baru", "besar", "kecil"],
+              "items": ["pattern:na-adj-noun", "pattern:ne", "vocab:kirei", "vocab:hana"],
               "bare": true
             }
           ]
@@ -752,8 +781,8 @@
               "prompt": {
                 "id": "kota"
               },
-              "choices": ["まち", "新しい", "おもしろい", "しずか"],
-              "answer": "まち",
+              "choices": ["町", "おもしろい", "つまらない", "しずか"],
+              "answer": "町",
               "items": ["vocab:machi"]
             },
             {
@@ -763,7 +792,7 @@
                 "jp": "有名",
                 "audioText": "ゆうめい"
               },
-              "choices": ["terkenal", "tenang, sepi", "ramai"],
+              "choices": ["terkenal", "tenang, sepi", "indah; bersih"],
               "answer": "terkenal",
               "items": ["vocab:yuumei"]
             },
@@ -774,7 +803,7 @@
                 "jp": "しんせつ",
                 "audioText": "しんせつ"
               },
-              "choices": ["ramah, baik hati", "ramai", "tenang, sepi"],
+              "choices": ["ramah, baik hati", "ramai", "indah; bersih"],
               "answer": "ramah, baik hati",
               "items": ["vocab:shinsetsu"]
             },
@@ -787,82 +816,66 @@
                 "jp": "駅はにぎやかです。"
               },
               "choices": [
-                "駅はにぎやかじゃありません。",
+                "駅はにぎやかじゃないです。",
                 "駅はにぎやかでした。",
-                "びょういんはにぎやかじゃありません。"
+                "びょういんはにぎやかじゃないです。"
               ],
-              "answer": "駅はにぎやかじゃありません。",
+              "answer": "駅はにぎやかじゃないです。",
               "items": ["pattern:na-desu", "pattern:ja-arimasen", "vocab:eki", "vocab:nigiyaka"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apakah ini kota terkenal?"
+                "id": "Selamat makan."
               },
-              "tokens": ["有名", "な", "まち", "です", "か"],
-              "distractors": ["きれい", "と"],
-              "items": ["pattern:na-adj-noun", "pattern:desu-ka", "vocab:yuumei", "vocab:machi"]
+              "choices": ["いただきます。", "その店はしずかですか。", "この花はきれいです。"],
+              "answer": "いただきます。",
+              "items": ["vocab:itadakimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kota saya tenang.",
-                "before": "わたしの",
-                "after": "はしずかです。"
+                "id": "Terima kasih atas makanannya.",
+                "before": "",
+                "after": "。"
               },
-              "choices": ["まち", "ぎんこういん", "かばん"],
-              "answer": "まち",
-              "items": [
-                "pattern:no",
-                "pattern:na-desu",
-                "vocab:watashi",
-                "vocab:machi",
-                "vocab:shizuka"
-              ]
+              "choices": ["ごちそうさまでした", "はじめまして", "あるいて"],
+              "answer": "ごちそうさまでした",
+              "items": ["vocab:gochisousama"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Bu Yamada ramah."
+                "jp": "だいじょうぶです。",
+                "audioText": "だいじょうぶです"
               },
-              "choices": [
-                "やまださんはしんせつです。",
-                "やまださんはどこですか。",
-                "やまださんはさくらだいがくのせんせいです。"
-              ],
-              "answer": "やまださんはしんせつです。",
-              "items": ["pattern:san", "pattern:na-desu", "vocab:shinsetsu"]
+              "choices": ["Tidak apa-apa.", "Airnya tidak usah.", "Tas ini besar."],
+              "answer": "Tidak apa-apa.",
+              "items": ["vocab:daijoubu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "きれいな花ですね。",
-                "audioText": "きれいなはなですね"
+                "id": "Gurunya baik hati."
               },
-              "tokens": ["Bunganya", "indah", "ya"],
-              "distractors": ["baru", "murah", "besar"],
-              "items": ["pattern:na-adj-noun", "pattern:ne", "vocab:kirei", "vocab:hana"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "しんせつなせんせいです",
-              "choices": ["しんせつなせんせいです。", "有名なまちですか。", "きれいな花ですね。"],
-              "answer": "しんせつなせんせいです。",
+              "tokens": ["しんせつ", "な", "先生", "です"],
+              "distractors": ["大きい", "に"],
               "items": ["pattern:na-adj-noun", "vocab:shinsetsu", "vocab:sensei"]
             },
             {
-              "id": "q10",
-              "type": "L06",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "id": "Kota saya tenang."
+                "id": "Kota saya tenang.",
+                "before": "私の",
+                "after": "はしずかです。"
               },
-              "tokens": ["わたし", "の", "まち", "は", "しずか", "です"],
-              "distractors": ["つまらない", "と"],
+              "choices": ["町", "休み", "ごはん"],
+              "answer": "町",
               "items": [
                 "pattern:no",
                 "pattern:na-desu",
@@ -872,15 +885,33 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "きれいなはなですね",
+              "choices": ["きれいな花ですね。", "この花はきれいです。", "大きい駅ですね。"],
+              "answer": "きれいな花ですね。",
+              "items": ["pattern:na-adj-noun", "pattern:ne", "vocab:kirei", "vocab:hana"]
+            },
+            {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Kota ini tidak tenang.",
-                "before": "この",
-                "after": "はしずかじゃありません。"
+                "id": "Apakah ini kota terkenal?"
               },
-              "choices": ["まち", "スーパー", "かさ"],
-              "answer": "まち",
+              "choices": ["有名な町ですか。", "しずかな店です。", "きれいな花ですね。"],
+              "answer": "有名な町ですか。",
+              "items": ["pattern:na-adj-noun", "pattern:desu-ka", "vocab:yuumei", "vocab:machi"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "この町はしずかじゃないです。",
+                "audioText": "このまちはしずかじゃないです"
+              },
+              "tokens": ["Kota", "ini", "tidak", "tenang"],
+              "distractors": ["enak", "ramai", "terkenal"],
               "items": [
                 "pattern:kono",
                 "pattern:ja-arimasen",
@@ -888,22 +919,6 @@
                 "vocab:machi",
                 "vocab:shizuka"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "やまださんはしんせつです。",
-                "audioText": "やまださんはしんせつです"
-              },
-              "choices": [
-                "Bu Yamada ramah.",
-                "Bu Yamada adalah guru.",
-                "Bu Yamada di ruang kelas."
-              ],
-              "answer": "Bu Yamada ramah.",
-              "items": ["pattern:san", "pattern:na-desu", "vocab:shinsetsu"],
               "bare": true
             }
           ]
@@ -916,7 +931,7 @@
               "body": "とても artinya sangat. あまり dipakai dengan bentuk negatif, artinya tidak begitu. どうですか untuk bertanya bagaimana.",
               "examples": [
                 {
-                  "jp": "にほんごはどうですか。",
+                  "jp": "日本語はどうですか。",
                   "meaning": "Bagaimana bahasa Jepang?",
                   "audioText": "にほんごはどうですか"
                 },
@@ -936,7 +951,7 @@
                 "jp": "とても",
                 "audioText": "とても"
               },
-              "choices": ["sangat", "sebentar lagi, mulai sekarang", "belum, masih"],
+              "choices": ["sangat", "sudah", "belum, masih"],
               "answer": "sangat",
               "items": ["vocab:totemo"]
             },
@@ -947,7 +962,7 @@
                 "jp": "あまり",
                 "audioText": "あまり"
               },
-              "choices": ["tidak begitu", "sangat", "belum, masih"],
+              "choices": ["tidak begitu", "sangat", "sebentar lagi, mulai sekarang"],
               "answer": "tidak begitu",
               "items": ["vocab:amari"]
             },
@@ -958,7 +973,7 @@
                 "jp": "どう",
                 "audioText": "どう"
               },
-              "choices": ["bagaimana", "siapa", "kapan"],
+              "choices": ["bagaimana", "siapa", "di mana"],
               "answer": "bagaimana",
               "items": ["vocab:dou"]
             },
@@ -966,13 +981,13 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "にほんごはどうですか。",
+                "jp": "日本語はどうですか。",
                 "audioText": "にほんごはどうですか"
               },
               "choices": [
                 "Bagaimana bahasa Jepang?",
-                "Bagaimana kota Anda?",
-                "Apakah itu buku bahasa Jepang?"
+                "Bagaimana kotanya?",
+                "Ini bahasa Jepangnya apa?"
               ],
               "answer": "Bagaimana bahasa Jepang?",
               "items": ["pattern:dou-desuka", "vocab:nihongo", "vocab:dou"]
@@ -984,121 +999,102 @@
                 "jp": "とてもおもしろいです。",
                 "audioText": "とてもおもしろいです"
               },
-              "choices": ["Sangat menarik.", "Film ini seru.", "Kota ini sangat indah."],
+              "choices": ["Sangat menarik.", "Kota ini sangat indah.", "Film ini seru."],
               "answer": "Sangat menarik.",
               "items": ["pattern:totemo-amari", "vocab:totemo", "vocab:omoshiroi"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Bagaimana kota Anda?"
+                "id": "Apakah ini kota terkenal?"
               },
-              "tokens": ["あなた", "の", "まち", "は", "どう", "です", "か"],
-              "distractors": ["にぎやか", "な"],
-              "items": [
-                "pattern:no",
-                "pattern:dou-desuka",
-                "vocab:anata",
-                "vocab:machi",
-                "vocab:dou"
-              ]
+              "choices": ["有名な町ですか。", "町はどうですか。", "しんせつな先生です。"],
+              "answer": "有名な町ですか。",
+              "items": ["pattern:na-adj-noun", "pattern:desu-ka", "vocab:yuumei", "vocab:machi"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kota ini sangat indah.",
-                "before": "このまちは",
-                "after": "きれいです。"
+                "id": "Gurunya baik hati.",
+                "before": "",
+                "after": "な先生です。"
               },
-              "choices": ["とても", "あまり", "もう"],
-              "answer": "とても",
-              "items": [
-                "pattern:kono",
-                "pattern:totemo-amari",
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:totemo",
-                "vocab:kirei"
-              ]
+              "choices": ["しんせつ", "有名", "にぎやか"],
+              "answer": "しんせつ",
+              "items": ["pattern:na-adj-noun", "vocab:shinsetsu", "vocab:sensei"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Tidak begitu mahal."
+                "jp": "このかさは安いです。",
+                "audioText": "このかさはやすいです"
               },
-              "choices": [
-                "あまり高くないです。",
-                "このとけいは高くないです。",
-                "やまださんはしんせつです。"
-              ],
-              "answer": "あまり高くないです。",
-              "items": ["pattern:totemo-amari", "pattern:kunai", "vocab:amari", "vocab:takai"]
+              "choices": ["Payung ini murah.", "Payung ini punya Mbak Rina.", "Film ini seru."],
+              "answer": "Payung ini murah.",
+              "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:kasa", "vocab:yasui"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "にほんごはどうですか",
-              "choices": [
-                "にほんごはどうですか。",
-                "あなたのまちはどうですか。",
-                "これはにほんごで何ですか。"
-              ],
-              "answer": "にほんごはどうですか。",
-              "items": ["pattern:dou-desuka", "vocab:nihongo", "vocab:dou"]
-            },
-            {
-              "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kota ini sangat indah."
+                "id": "Tidak begitu tenang."
               },
-              "tokens": ["この", "まち", "は", "とても", "きれい", "です"],
-              "distractors": ["あまり", "か"],
-              "items": [
-                "pattern:kono",
-                "pattern:totemo-amari",
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:totemo",
-                "vocab:kirei"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "あまりしずかじゃありません。",
-                "audioText": "あまりしずかじゃありません"
-              },
-              "tokens": ["Tidak", "begitu", "tenang"],
-              "distractors": ["kota", "besar", "bagaimana"],
+              "tokens": ["あまり", "しずか", "じゃないです"],
+              "distractors": ["安い", "は"],
               "items": [
                 "pattern:totemo-amari",
                 "pattern:ja-arimasen",
                 "vocab:amari",
                 "vocab:shizuka"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L09",
+              "prompt": {
+                "id": "Bagaimana kotanya?",
+                "before": "町は",
+                "after": "ですか。"
+              },
+              "choices": ["どう", "なん", "何時"],
+              "answer": "どう",
+              "items": ["pattern:dou-desuka", "vocab:machi", "vocab:dou"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kota ini sangat indah."
+              },
+              "choices": [
+                "この町はとてもきれいです。",
+                "この花はきれいです。",
+                "私の町はしずかです。"
+              ],
+              "answer": "この町はとてもきれいです。",
+              "items": [
+                "pattern:kono",
+                "pattern:totemo-amari",
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:totemo",
+                "vocab:kirei"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Tidak begitu tenang.",
-                "before": "",
-                "after": "しずかじゃありません。"
+                "jp": "あまり高くないです。",
+                "audioText": "あまりたかくないです"
               },
-              "choices": ["あまり", "とても", "まだ"],
-              "answer": "あまり",
-              "items": [
-                "pattern:totemo-amari",
-                "pattern:ja-arimasen",
-                "vocab:amari",
-                "vocab:shizuka"
-              ],
+              "tokens": ["Tidak", "begitu", "mahal"],
+              "distractors": ["murah", "ramai", "bagaimana"],
+              "items": ["pattern:totemo-amari", "pattern:kunai", "vocab:amari", "vocab:takai"],
               "bare": true
             }
           ]
@@ -1116,12 +1112,12 @@
               "body": "Benda yang disukai atau dikuasai ditandai が, bukan を: おんがくがすきです saya suka musik.",
               "examples": [
                 {
-                  "jp": "おんがくがすきです。",
+                  "jp": "おんがくが好きです。",
                   "meaning": "Saya suka musik.",
                   "audioText": "おんがくがすきです"
                 },
                 {
-                  "jp": "リナさんはりょうりがじょうずです。",
+                  "jp": "リナさんはりょうりが上手です。",
                   "meaning": "Mbak Rina pandai memasak.",
                   "audioText": "リナさんはりょうりがじょうずです"
                 }
@@ -1136,8 +1132,8 @@
               "prompt": {
                 "id": "suka"
               },
-              "choices": ["すき", "新しい", "おいしい", "しずか"],
-              "answer": "すき",
+              "choices": ["好き", "しずか", "おいしい", "おもしろい"],
+              "answer": "好き",
               "items": ["vocab:suki"]
             },
             {
@@ -1147,7 +1143,7 @@
                 "jp": "きらい",
                 "audioText": "きらい"
               },
-              "choices": ["benci, tidak suka", "tenang, sepi", "terkenal"],
+              "choices": ["benci, tidak suka", "terkenal", "tenang, sepi"],
               "answer": "benci, tidak suka",
               "items": ["vocab:kirai"]
             },
@@ -1158,7 +1154,7 @@
               "prompt": {
                 "id": "musik"
               },
-              "choices": ["おんがく", "すき", "しずか", "新しい"],
+              "choices": ["おんがく", "おもしろい", "にぎやか", "町"],
               "answer": "おんがく",
               "items": ["vocab:ongaku"]
             },
@@ -1166,7 +1162,7 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "おんがくがすきです。",
+                "jp": "おんがくが好きです。",
                 "audioText": "おんがくがすきです"
               },
               "choices": [
@@ -1179,96 +1175,92 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Apakah Anda suka film?"
+                "id": "Tidak begitu mahal."
               },
-              "tokens": ["えいが", "が", "すき", "です", "か"],
-              "distractors": ["しんせつ", "も"],
-              "items": ["pattern:ga-suki", "pattern:desu-ka", "vocab:eiga", "vocab:suki"]
+              "choices": ["あまり高くないです。", "このとけいは高くないです。", "町はどうですか。"],
+              "answer": "あまり高くないです。",
+              "items": ["pattern:totemo-amari", "pattern:kunai", "vocab:amari", "vocab:takai"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya tidak benci musik.",
-                "before": "",
-                "after": "はきらいじゃありません。"
+                "id": "Bagaimana kotanya?",
+                "before": "町は",
+                "after": "ですか。"
               },
-              "choices": ["おんがく", "まち", "はし"],
-              "answer": "おんがく",
-              "items": ["pattern:ja-arimasen", "vocab:ongaku", "vocab:kirai"]
+              "choices": ["どう", "どこ", "なん"],
+              "answer": "どう",
+              "items": ["pattern:dou-desuka", "vocab:machi", "vocab:dou"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Ya, saya sangat suka."
+                "jp": "新しいかばんです。",
+                "audioText": "あたらしいかばんです"
               },
-              "choices": [
-                "はい、とてもすきです。",
-                "えいががすきですか。",
-                "とてもおもしろいです。"
-              ],
-              "answer": "はい、とてもすきです。",
-              "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"]
+              "choices": ["Ini tas baru.", "Apakah itu komputer baru?", "Tas ini besar."],
+              "answer": "Ini tas baru.",
+              "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:kaban"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "サッカーがすきですか。",
-                "audioText": "サッカーがすきですか"
+                "id": "Ya, saya sangat suka."
               },
-              "tokens": ["Apakah", "Anda", "suka", "sepak", "bola"],
-              "distractors": ["baru", "kecil", "sangat"],
-              "items": ["pattern:ga-suki", "pattern:desu-ka", "vocab:sakkaa", "vocab:suki"]
+              "tokens": ["はい", "とても", "好き", "です"],
+              "distractors": ["きらい", "が"],
+              "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "しゅくだいがきらいです",
-              "choices": [
-                "しゅくだいがきらいです。",
-                "おんがくがすきです。",
-                "サッカーがすきですか。"
-              ],
-              "answer": "しゅくだいがきらいです。",
-              "items": ["pattern:ga-suki", "vocab:shukudai", "vocab:kirai"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya benci PR."
-              },
-              "tokens": ["しゅくだい", "が", "きらい", "です"],
-              "distractors": ["きれい", "に"],
-              "items": ["pattern:ga-suki", "vocab:shukudai", "vocab:kirai"]
-            },
-            {
-              "id": "q11",
               "type": "L09",
               "prompt": {
                 "id": "Apakah Anda suka sepak bola?",
                 "before": "サッカーが",
                 "after": "ですか。"
               },
-              "choices": ["すき", "しずか", "にぎやか"],
-              "answer": "すき",
-              "items": ["pattern:ga-suki", "pattern:desu-ka", "vocab:sakkaa", "vocab:suki"],
+              "choices": ["好き", "しずか", "にぎやか"],
+              "answer": "好き",
+              "items": ["pattern:ga-suki", "pattern:desu-ka", "vocab:sakkaa", "vocab:suki"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "えいががすきですか",
+              "choices": ["えいがが好きですか。", "サッカーが好きですか。", "おんがくが好きです。"],
+              "answer": "えいがが好きですか。",
+              "items": ["pattern:ga-suki", "pattern:desu-ka", "vocab:eiga", "vocab:suki"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya tidak benci musik."
+              },
+              "choices": [
+                "おんがくはきらいじゃないです。",
+                "この町はしずかじゃないです。",
+                "それは八じゃないです。"
+              ],
+              "answer": "おんがくはきらいじゃないです。",
+              "items": ["pattern:ja-arimasen", "vocab:ongaku", "vocab:kirai"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "はい、とてもすきです。",
-                "audioText": "はい とてもすきです"
+                "jp": "しゅくだいがきらいです。",
+                "audioText": "しゅくだいがきらいです"
               },
-              "choices": ["Ya, saya sangat suka.", "Saya suka musik.", "Sangat menarik."],
-              "answer": "Ya, saya sangat suka.",
-              "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"],
+              "tokens": ["Saya", "benci", "PR"],
+              "distractors": ["terkenal", "kecil", "ramai"],
+              "items": ["pattern:ga-suki", "vocab:shukudai", "vocab:kirai"],
               "bare": true
             }
           ]
@@ -1279,10 +1271,10 @@
               "id": "q1",
               "type": "L03",
               "prompt": {
-                "jp": "じょうず",
+                "jp": "上手",
                 "audioText": "じょうず"
               },
-              "choices": ["pandai, jago", "ramah, baik hati", "suka"],
+              "choices": ["pandai, jago", "tenang, sepi", "benci, tidak suka"],
               "answer": "pandai, jago",
               "items": ["vocab:jouzu"]
             },
@@ -1290,10 +1282,10 @@
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "へた",
+                "jp": "下手",
                 "audioText": "へた"
               },
-              "choices": ["payah, tidak pandai", "tenang, sepi", "ramah, baik hati"],
+              "choices": ["payah, tidak pandai", "ramai", "ramah, baik hati"],
               "answer": "payah, tidak pandai",
               "items": ["vocab:heta"]
             },
@@ -1304,7 +1296,7 @@
               "prompt": {
                 "id": "masakan"
               },
-              "choices": ["りょうり", "つまらない", "おいしい", "新しい"],
+              "choices": ["りょうり", "好き", "おもしろい", "にぎやか"],
               "answer": "りょうり",
               "items": ["vocab:ryouri"]
             },
@@ -1312,7 +1304,7 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "リナさんはりょうりがじょうずです。",
+                "jp": "リナさんはりょうりが上手です。",
                 "audioText": "リナさんはりょうりがじょうずです"
               },
               "choices": [
@@ -1329,99 +1321,99 @@
               "instruction": "Ubah jadi bentuk negatif",
               "prompt": {
                 "id": "Saya suka memasak.",
-                "jp": "りょうりがすきです。"
+                "jp": "りょうりが好きです。"
               },
               "choices": [
-                "りょうりがすきじゃありません。",
-                "りょうりがすきでした。",
-                "りょうりがすきですか。"
+                "りょうりが好きじゃないです。",
+                "りょうりが好きでした。",
+                "りょうりが好きですか。"
               ],
-              "answer": "りょうりがすきじゃありません。",
+              "answer": "りょうりが好きじゃないです。",
               "items": ["pattern:ga-suki", "pattern:ja-arimasen", "vocab:ryouri", "vocab:suki"]
             },
             {
               "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya suka memasak."
-              },
-              "tokens": ["りょうり", "が", "すき", "です"],
-              "distractors": ["しずか", "まで"],
-              "items": ["pattern:ga-suki", "vocab:ryouri", "vocab:suki"]
-            },
-            {
-              "id": "q7",
               "type": "L09",
+              "instruction": "Pilih partikel yang pas",
+              "explanation": "すき memakai が, bukan を: おんがくがすきです. を untuk benda yang dikenai kegiatan, seperti ごはんを食べます.",
               "prompt": {
-                "id": "Bahasa Jepang Anda bagus, ya.",
-                "before": "にほんごが",
-                "after": "ですね。"
+                "id": "Saya suka musik.",
+                "before": "おんがく",
+                "after": "好きです。"
               },
-              "choices": ["じょうず", "すき", "しんせつ"],
-              "answer": "じょうず",
-              "items": ["pattern:ga-jouzu", "pattern:ne", "vocab:nihongo", "vocab:jouzu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya suka musik."
-              },
-              "choices": ["おんがくがすきです。", "えいががすきですか。", "サッカーがすきですか。"],
-              "answer": "おんがくがすきです。",
+              "choices": ["が", "を", "で"],
+              "answer": "が",
               "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "わたしはりょうりがへたです",
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya tidak benci musik."
+              },
               "choices": [
-                "わたしはりょうりがへたです。",
-                "リナさんはりょうりがじょうずです。",
-                "りょうりがすきです。"
+                "おんがくはきらいじゃないです。",
+                "この町はしずかじゃないです。",
+                "それは私のかぎじゃないです。"
               ],
-              "answer": "わたしはりょうりがへたです。",
-              "items": ["pattern:ga-jouzu", "vocab:watashi", "vocab:ryouri", "vocab:heta"]
+              "answer": "おんがくはきらいじゃないです。",
+              "items": ["pattern:ja-arimasen", "vocab:ongaku", "vocab:kirai"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Stasiunnya besar, ya.",
+                "before": "",
+                "after": "駅ですね。"
+              },
+              "choices": ["大きい", "高い", "安い"],
+              "answer": "大きい",
+              "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:ookii", "vocab:eki"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "小さい車です。",
+                "audioText": "ちいさいくるまです"
+              },
+              "choices": ["Ini mobil kecil.", "Mobil ini mahal.", "Mobilnya di situ."],
+              "answer": "Ini mobil kecil.",
+              "items": ["pattern:i-adj-noun", "vocab:chiisai", "vocab:kuruma"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya suka musik."
+                "id": "Saya payah dalam memasak."
               },
-              "tokens": ["おんがく", "が", "すき", "です"],
-              "distractors": ["とても", "ね"],
-              "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"]
+              "tokens": ["私", "は", "りょうり", "が", "下手", "です"],
+              "distractors": ["高い", "よ"],
+              "items": ["pattern:ga-jouzu", "vocab:watashi", "vocab:ryouri", "vocab:heta"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "キムさんはサッカーがじょうずですね。",
-                "audioText": "キムさんはサッカーがじょうずですね"
+                "id": "Bahasa Jepang Anda bagus, ya.",
+                "before": "日本語が",
+                "after": "ですね。"
               },
-              "tokens": ["Mas", "Kim", "jago", "sepak", "bola", "ya"],
-              "distractors": ["musik", "suka", "besar"],
-              "items": [
-                "pattern:san",
-                "pattern:ga-jouzu",
-                "pattern:ne",
-                "vocab:sakkaa",
-                "vocab:jouzu"
-              ],
+              "choices": ["上手", "きらい", "好き"],
+              "answer": "上手",
+              "items": ["pattern:ga-jouzu", "pattern:ne", "vocab:nihongo", "vocab:jouzu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya payah dalam memasak.",
-                "before": "わたしはりょうりが",
-                "after": "です。"
+                "id": "Saya suka musik."
               },
-              "choices": ["へた", "有名", "にぎやか"],
-              "answer": "へた",
-              "items": ["pattern:ga-jouzu", "vocab:watashi", "vocab:ryouri", "vocab:heta"],
+              "choices": ["おんがくが好きです。", "りょうりが好きです。", "サッカーが好きですか。"],
+              "answer": "おんがくが好きです。",
+              "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"],
               "bare": true
             }
           ]
@@ -1439,7 +1431,7 @@
                   "audioText": "かんじがわかりますか"
                 },
                 {
-                  "jp": "すこしわかります。",
+                  "jp": "少しわかります。",
                   "meaning": "Saya sedikit mengerti.",
                   "audioText": "すこしわかります"
                 }
@@ -1454,7 +1446,7 @@
                 "jp": "わかります",
                 "audioText": "わかります"
               },
-              "choices": ["mengerti", "pulang", "minum"],
+              "choices": ["mengerti", "meminjamkan", "makan"],
               "answer": "mengerti",
               "items": ["vocab:wakarimasu"]
             },
@@ -1465,7 +1457,7 @@
                 "jp": "かんじ",
                 "audioText": "かんじ"
               },
-              "choices": ["kanji", "masakan", "kota"],
+              "choices": ["kanji", "musik", "masakan"],
               "answer": "kanji",
               "items": ["vocab:kanji"]
             },
@@ -1473,7 +1465,7 @@
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "すこし",
+                "jp": "少し",
                 "audioText": "すこし"
               },
               "choices": ["sedikit", "sangat", "tidak begitu"],
@@ -1490,7 +1482,7 @@
               "choices": [
                 "Apakah Anda mengerti kanji?",
                 "Apakah Anda suka film?",
-                "Apakah Anda suka sepak bola?"
+                "Saya sedikit mengerti bahasa Jepang."
               ],
               "answer": "Apakah Anda mengerti kanji?",
               "items": [
@@ -1502,110 +1494,110 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
+              "instruction": "Pilih partikel yang pas",
+              "explanation": "わかります memakai が: えいごがわかります. Dalam bahasa Indonesia \"mengerti bahasa Inggris\" tanpa kata depan, tapi bahasa Jepang tetap memakai が.",
               "prompt": {
-                "id": "Saya tidak mengerti kanji."
+                "id": "Saya mengerti bahasa Inggris.",
+                "before": "えいご",
+                "after": "わかります。"
               },
-              "tokens": ["かんじ", "は", "わかりません"],
-              "distractors": ["小さい", "と"],
-              "items": ["pattern:masen", "vocab:kanji", "vocab:wakarimasu"]
+              "choices": ["が", "を", "へ"],
+              "answer": "が",
+              "items": ["pattern:ga-wakarimasu", "vocab:eigo", "vocab:wakarimasu"]
             },
             {
               "id": "q6",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya sedikit mengerti.",
-                "before": "すこし",
-                "after": "。"
+                "id": "Saya payah dalam memasak."
               },
-              "choices": ["わかります", "食べます", "はたらきます"],
-              "answer": "わかります",
-              "items": ["vocab:sukoshi", "vocab:wakarimasu"]
+              "choices": [
+                "私はりょうりが下手です。",
+                "リナさんはりょうりが上手です。",
+                "私の町はしずかです。"
+              ],
+              "answer": "私はりょうりが下手です。",
+              "items": ["pattern:ga-jouzu", "vocab:watashi", "vocab:ryouri", "vocab:heta"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Saya sedikit mengerti bahasa Jepang."
+                "id": "Sekolah ini tua.",
+                "before": "この学校は",
+                "after": "です。"
               },
-              "choices": [
-                "にほんごがすこしわかります。",
-                "かんじがわかりますか。",
-                "にほんごがじょうずですね。"
-              ],
-              "answer": "にほんごがすこしわかります。",
+              "choices": ["古い", "安い", "小さい"],
+              "answer": "古い",
               "items": [
-                "pattern:ga-wakarimasu",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:wakarimasu"
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:gakkou",
+                "vocab:furui"
               ]
             },
             {
               "id": "q8",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "リナさんはりょうりがじょうずです。",
-                "audioText": "リナさんはりょうりがじょうずです"
+                "jp": "このごはんはおいしいです。",
+                "audioText": "このごはんはおいしいです"
               },
-              "tokens": ["Mbak", "Rina", "pandai", "memasak"],
-              "distractors": ["besar", "kanji", "bagaimana"],
-              "items": ["pattern:san", "pattern:ga-jouzu", "vocab:ryouri", "vocab:jouzu"]
+              "choices": ["Nasi ini enak.", "Buku ini tidak menarik.", "Jam ini tidak mahal."],
+              "answer": "Nasi ini enak.",
+              "items": [
+                "pattern:kono",
+                "pattern:i-desu",
+                "vocab:kono",
+                "vocab:gohan",
+                "vocab:oishii"
+              ]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "えいごがわかります",
-              "choices": [
-                "えいごがわかります。",
-                "にほんごがすこしわかります。",
-                "かんじがわかりますか。"
-              ],
-              "answer": "えいごがわかります。",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya mengerti bahasa Inggris."
+              },
+              "tokens": ["えいご", "が", "わかります"],
+              "distractors": ["りょうり", "に"],
               "items": ["pattern:ga-wakarimasu", "vocab:eigo", "vocab:wakarimasu"]
             },
             {
               "id": "q10",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Saya sedikit mengerti."
+                "id": "Mbak Rina pandai memasak.",
+                "before": "リナさんはりょうりが",
+                "after": "です。"
               },
-              "tokens": ["すこし", "わかります"],
-              "distractors": ["まち", "に"],
-              "items": ["vocab:sukoshi", "vocab:wakarimasu"]
+              "choices": ["上手", "きらい", "きれい"],
+              "answer": "上手",
+              "items": ["pattern:san", "pattern:ga-jouzu", "vocab:ryouri", "vocab:jouzu"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya tidak mengerti kanji.",
-                "before": "かんじは",
-                "after": "。"
+                "id": "Saya sedikit mengerti."
               },
-              "choices": ["わかりません", "飲みません", "かりません"],
-              "answer": "わかりません",
-              "items": ["pattern:masen", "vocab:kanji", "vocab:wakarimasu"],
+              "choices": ["少しわかります。", "日本語が少しわかります。", "えいごがわかります。"],
+              "answer": "少しわかります。",
+              "items": ["vocab:sukoshi", "vocab:wakarimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "にほんごがすこしわかります。",
-                "audioText": "にほんごがすこしわかります"
+                "jp": "かんじはわかりません。",
+                "audioText": "かんじはわかりません"
               },
-              "choices": [
-                "Saya sedikit mengerti bahasa Jepang.",
-                "Apakah Anda mengerti kanji?",
-                "Bahasa Jepang Anda bagus, ya."
-              ],
-              "answer": "Saya sedikit mengerti bahasa Jepang.",
-              "items": [
-                "pattern:ga-wakarimasu",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:wakarimasu"
-              ],
+              "tokens": ["Saya", "tidak", "mengerti", "kanji"],
+              "distractors": ["baru", "musik", "membosankan"],
+              "items": ["pattern:masen", "vocab:kanji", "vocab:wakarimasu"],
               "bare": true
             }
           ]
@@ -1643,7 +1635,7 @@
                 "jp": "どうして",
                 "audioText": "どうして"
               },
-              "choices": ["kenapa", "bagaimana", "apa"],
+              "choices": ["kenapa", "bagaimana", "di mana"],
               "answer": "kenapa",
               "items": ["vocab:doushite"]
             },
@@ -1654,7 +1646,7 @@
               "prompt": {
                 "id": "waktu"
               },
-              "choices": ["時間", "りょうり", "おいしい", "すき"],
+              "choices": ["時間", "おんがく", "好き", "つまらない"],
               "answer": "時間",
               "items": ["vocab:jikan"]
             },
@@ -1665,7 +1657,7 @@
                 "jp": "あります",
                 "audioText": "あります"
               },
-              "choices": ["ada, punya (benda)", "mengerti", "meminjamkan"],
+              "choices": ["ada, punya (benda)", "mengerti", "belajar (dari seseorang)"],
               "answer": "ada, punya (benda)",
               "items": ["vocab:arimasu"]
             },
@@ -1679,7 +1671,7 @@
               "choices": [
                 "Apakah Anda punya waktu?",
                 "Besok saya punya waktu.",
-                "Apakah Anda suka film?"
+                "Apakah Anda suka sepak bola?"
               ],
               "answer": "Apakah Anda punya waktu?",
               "items": ["pattern:ga-arimasu", "pattern:desu-ka", "vocab:jikan", "vocab:arimasu"]
@@ -1693,86 +1685,57 @@
               },
               "choices": [
                 "Karena saya tidak punya waktu.",
-                "Apakah Anda punya waktu?",
-                "Besok saya punya waktu."
+                "Besok saya punya waktu.",
+                "Hari ini saya tidak punya waktu."
               ],
               "answer": "Karena saya tidak punya waktu.",
               "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:jikan", "vocab:arimasu"]
             },
             {
               "id": "q6",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Besok saya punya waktu."
+                "id": "Saya sedikit mengerti."
               },
-              "tokens": ["あした", "は", "時間", "が", "あります"],
-              "distractors": ["どうして", "で"],
-              "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:jikan", "vocab:arimasu"]
+              "choices": ["少しわかります。", "日本語が少しわかります。", "かんじがわかりますか。"],
+              "answer": "少しわかります。",
+              "items": ["vocab:sukoshi", "vocab:wakarimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kenapa kemarin Anda tidak datang?",
+                "id": "Saya tidak mengerti kanji.",
                 "before": "",
-                "after": "きのう来ませんでしたか。"
+                "after": "はわかりません。"
               },
-              "choices": ["どうして", "どう", "何時"],
-              "answer": "どうして",
-              "items": [
-                "pattern:masendeshita",
-                "pattern:desu-ka",
-                "vocab:doushite",
-                "vocab:kinou",
-                "vocab:kimasu"
-              ]
+              "choices": ["かんじ", "りょうり", "時間"],
+              "answer": "かんじ",
+              "items": ["pattern:masen", "vocab:kanji", "vocab:wakarimasu"]
             },
             {
               "id": "q8",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Hari ini saya tidak punya waktu."
+                "jp": "つまらないえいがでした。",
+                "audioText": "つまらないえいがでした"
               },
               "choices": [
-                "きょうは時間がありません。",
-                "あしたは時間があります。",
-                "時間がありますか。"
+                "Filmnya membosankan.",
+                "Apakah Anda suka film?",
+                "Saya suka film yang lucu."
               ],
-              "answer": "きょうは時間がありません。",
-              "items": [
-                "pattern:ga-arimasu",
-                "pattern:masen",
-                "vocab:kyou",
-                "vocab:jikan",
-                "vocab:arimasu"
-              ]
+              "answer": "Filmnya membosankan.",
+              "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"]
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "きょうはじかんがありません",
-              "choices": [
-                "きょうは時間がありません。",
-                "あしたは時間があります。",
-                "リナさんはりょうりがじょうずです。"
-              ],
-              "answer": "きょうは時間がありません。",
-              "items": [
-                "pattern:ga-arimasu",
-                "pattern:masen",
-                "vocab:kyou",
-                "vocab:jikan",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Kenapa kemarin Anda tidak datang?"
               },
               "tokens": ["どうして", "きのう", "来ませんでした", "か"],
-              "distractors": ["しんせつ", "に"],
+              "distractors": ["有名", "の"],
               "items": [
                 "pattern:masendeshita",
                 "pattern:desu-ka",
@@ -1782,36 +1745,51 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "しごとがありますから。",
-                "audioText": "しごとがありますから"
-              },
-              "tokens": ["Karena", "ada", "pekerjaan"],
-              "distractors": ["baru", "musik", "kota"],
-              "items": [
-                "pattern:ga-arimasu",
-                "pattern:kara-alasan",
-                "vocab:shigoto",
-                "vocab:arimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q10",
               "type": "L09",
               "prompt": {
                 "id": "Karena ada pekerjaan.",
                 "before": "しごとが",
                 "after": "から。"
               },
-              "choices": ["あります", "わかります", "します"],
+              "choices": ["あります", "わかります", "会います"],
               "answer": "あります",
               "items": [
                 "pattern:ga-arimasu",
                 "pattern:kara-alasan",
                 "vocab:shigoto",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok saya punya waktu."
+              },
+              "choices": [
+                "あしたは時間があります。",
+                "今日は時間がありません。",
+                "時間がありますか。"
+              ],
+              "answer": "あしたは時間があります。",
+              "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:jikan", "vocab:arimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "今日は時間がありません。",
+                "audioText": "きょうはじかんがありません"
+              },
+              "tokens": ["Hari", "ini", "saya", "tidak", "punya", "waktu"],
+              "distractors": ["kanji", "besar", "murah"],
+              "items": [
+                "pattern:ga-arimasu",
+                "pattern:masen",
+                "vocab:kyou",
+                "vocab:jikan",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -1827,7 +1805,7 @@
               "prompt": {
                 "id": "sibuk"
               },
-              "choices": ["いそがしい", "新しい", "おもしろい", "時間"],
+              "choices": ["いそがしい", "おんがく", "にぎやか", "好き"],
               "answer": "いそがしい",
               "items": ["vocab:isogashii"]
             },
@@ -1838,7 +1816,7 @@
                 "jp": "ぜんぜん",
                 "audioText": "ぜんぜん"
               },
-              "choices": ["sama sekali (tidak)", "tidak begitu", "sedikit"],
+              "choices": ["sama sekali (tidak)", "sangat", "tidak begitu"],
               "answer": "sama sekali (tidak)",
               "items": ["vocab:zenzen"]
             },
@@ -1849,7 +1827,7 @@
                 "jp": "よく",
                 "audioText": "よく"
               },
-              "choices": ["sering; dengan baik", "sangat", "sedikit"],
+              "choices": ["sering; dengan baik", "tidak begitu", "sangat"],
               "answer": "sering; dengan baik",
               "items": ["vocab:yoku"]
             },
@@ -1871,49 +1849,61 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Karena saya tidak punya waktu."
+                "id": "Stasiunnya ramai."
               },
-              "tokens": ["時間", "が", "ありませんでした", "から"],
-              "distractors": ["かんじ", "で"],
-              "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:jikan", "vocab:arimasu"]
+              "choices": ["駅はにぎやかです。", "町はどうですか。", "この学校は古いです。"],
+              "answer": "駅はにぎやかです。",
+              "items": ["pattern:na-desu", "vocab:eki", "vocab:nigiyaka"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kenapa Anda sibuk?",
-                "before": "どうして",
-                "after": "ですか。"
+                "id": "Apakah ini kota terkenal?",
+                "before": "",
+                "after": "な町ですか。"
               },
-              "choices": ["いそがしい", "おいしい", "小さい"],
-              "answer": "いそがしい",
-              "items": ["pattern:desu-ka", "vocab:doushite", "vocab:isogashii"]
+              "choices": ["有名", "しずか", "にぎやか"],
+              "answer": "有名",
+              "items": ["pattern:na-adj-noun", "pattern:desu-ka", "vocab:yuumei", "vocab:machi"]
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Karena sibuk, saya tidak pergi."
+                "jp": "しんせつな先生です。",
+                "audioText": "しんせつなせんせいです"
               },
               "choices": [
-                "いそがしいですから、行きません。",
-                "どうしていそがしいですか。",
-                "あなたのまちはどうですか。"
+                "Gurunya baik hati.",
+                "Ini toko yang tenang.",
+                "Apakah ini kota terkenal?"
               ],
-              "answer": "いそがしいですから、行きません。",
-              "items": ["pattern:kara-alasan", "pattern:masen", "vocab:isogashii", "vocab:ikimasu"]
+              "answer": "Gurunya baik hati.",
+              "items": ["pattern:na-adj-noun", "vocab:shinsetsu", "vocab:sensei"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "かんじがぜんぜんわかりません。",
-                "audioText": "かんじがぜんぜんわかりません"
+                "id": "Kenapa Anda sibuk?"
               },
-              "tokens": ["Saya", "sama", "sekali", "tidak", "mengerti", "kanji"],
-              "distractors": ["waktu", "besar", "sangat"],
+              "tokens": ["どうして", "いそがしい", "です", "か"],
+              "distractors": ["有名", "まで"],
+              "items": ["pattern:desu-ka", "vocab:doushite", "vocab:isogashii"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya sama sekali tidak mengerti kanji.",
+                "before": "かんじが",
+                "after": "わかりません。"
+              },
+              "choices": ["ぜんぜん", "少し", "とても"],
+              "answer": "ぜんぜん",
               "items": [
                 "pattern:ga-wakarimasu",
                 "pattern:masen",
@@ -1923,7 +1913,7 @@
               ]
             },
             {
-              "id": "q9",
+              "id": "q10",
               "type": "L02",
               "audioText": "よくえいがをみます",
               "choices": [
@@ -1935,41 +1925,29 @@
               "items": ["pattern:wo-tabemasu", "vocab:yoku", "vocab:eiga", "vocab:mimasu"]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kenapa Anda sibuk?"
-              },
-              "tokens": ["どうして", "いそがしい", "です", "か"],
-              "distractors": ["おんがく", "は"],
-              "items": ["pattern:desu-ka", "vocab:doushite", "vocab:isogashii"]
-            },
-            {
               "id": "q11",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya mengerti dengan baik.",
-                "before": "",
-                "after": "わかります。"
+                "id": "Karena sibuk, saya tidak pergi."
               },
-              "choices": ["よく", "とても", "すこし"],
-              "answer": "よく",
-              "items": ["vocab:yoku", "vocab:wakarimasu"],
+              "choices": [
+                "いそがしいですから、行きません。",
+                "どうしていそがしいですか。",
+                "私のパソコンは古いです。"
+              ],
+              "answer": "いそがしいですから、行きません。",
+              "items": ["pattern:kara-alasan", "pattern:masen", "vocab:isogashii", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
                 "jp": "よくわかります。",
                 "audioText": "よくわかります"
               },
-              "choices": [
-                "Saya mengerti dengan baik.",
-                "Saya sedikit mengerti bahasa Jepang.",
-                "Saya sedikit mengerti."
-              ],
-              "answer": "Saya mengerti dengan baik.",
+              "tokens": ["Saya", "mengerti", "dengan", "baik"],
+              "distractors": ["musik", "besar", "enak"],
               "items": ["vocab:yoku", "vocab:wakarimasu"],
               "bare": true
             }
@@ -1983,12 +1961,12 @@
               "body": "どんな + benda untuk bertanya \"seperti apa\". が di tengah kalimat artinya \"tetapi\".",
               "examples": [
                 {
-                  "jp": "どんなえいががすきですか。",
+                  "jp": "どんなえいがが好きですか。",
                   "meaning": "Anda suka film seperti apa?",
                   "audioText": "どんなえいががすきですか"
                 },
                 {
-                  "jp": "にほんごはむずかしいですが、おもしろいです。",
+                  "jp": "日本語はむずかしいですが、おもしろいです。",
                   "meaning": "Bahasa Jepang sulit, tetapi menarik.",
                   "audioText": "にほんごはむずかしいですが おもしろいです"
                 }
@@ -2003,7 +1981,7 @@
                 "jp": "どんな",
                 "audioText": "どんな"
               },
-              "choices": ["seperti apa", "bagaimana", "kenapa"],
+              "choices": ["seperti apa", "kenapa", "bagaimana"],
               "answer": "seperti apa",
               "items": ["vocab:donna"]
             },
@@ -2014,7 +1992,7 @@
               "prompt": {
                 "id": "sulit"
               },
-              "choices": ["むずかしい", "いそがしい", "すき", "にぎやか"],
+              "choices": ["むずかしい", "町", "おいしい", "りょうり"],
               "answer": "むずかしい",
               "items": ["vocab:muzukashii"]
             },
@@ -2022,7 +2000,7 @@
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "どんなえいががすきですか。",
+                "jp": "どんなえいがが好きですか。",
                 "audioText": "どんなえいががすきですか"
               },
               "choices": [
@@ -2043,13 +2021,13 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "にほんごはむずかしいですが、おもしろいです。",
+                "jp": "日本語はむずかしいですが、おもしろいです。",
                 "audioText": "にほんごはむずかしいですが おもしろいです"
               },
               "choices": [
                 "Bahasa Jepang sulit, tetapi menarik.",
-                "Saya payah dalam memasak.",
-                "Saya suka film yang lucu."
+                "Mas Kim jago sepak bola, ya.",
+                "Mbak Rina pandai memasak."
               ],
               "answer": "Bahasa Jepang sulit, tetapi menarik.",
               "items": [
@@ -2066,14 +2044,14 @@
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
                 "id": "Temanmu bertanya soal kotamu. Kotamu tenang:",
-                "jp": "どんなまちですか。"
+                "jp": "どんな町ですか。"
               },
               "choices": [
-                "しずかなまちです。",
-                "このまちはしずかじゃありません。",
-                "にほんごはどうですか。"
+                "しずかな町です。",
+                "この町はしずかじゃないです。",
+                "日本語はどうですか。"
               ],
-              "answer": "しずかなまちです。",
+              "answer": "しずかな町です。",
               "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:machi"]
             },
             {
@@ -2082,36 +2060,67 @@
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
                 "id": "Temanmu bertanya. Kamu suka sekali sepak bola:",
-                "jp": "サッカーがすきですか。"
+                "jp": "サッカーが好きですか。"
               },
-              "choices": [
-                "はい、とてもすきです。",
-                "しゅくだいがきらいです。",
-                "すこしわかります。"
-              ],
-              "answer": "はい、とてもすきです。",
+              "choices": ["はい、とても好きです。", "しゅくだいがきらいです。", "少しわかります。"],
+              "answer": "はい、とても好きです。",
               "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Saya suka musik."
+                "id": "Karena sibuk, saya tidak pergi."
               },
-              "tokens": ["おんがく", "が", "すき", "です"],
-              "distractors": ["高い", "で"],
-              "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"]
+              "choices": [
+                "いそがしいですから、行きません。",
+                "どうしていそがしいですか。",
+                "おんがくが好きです。"
+              ],
+              "answer": "いそがしいですから、行きません。",
+              "items": ["pattern:kara-alasan", "pattern:masen", "vocab:isogashii", "vocab:ikimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya suka film yang lucu.",
-                "before": "おもしろいえいがが",
-                "after": "です。"
+                "id": "Saya sama sekali tidak mengerti kanji.",
+                "before": "かんじが",
+                "after": "わかりません。"
               },
-              "choices": ["すき", "じょうず", "にぎやか"],
-              "answer": "すき",
+              "choices": ["ぜんぜん", "よく", "あまり"],
+              "answer": "ぜんぜん",
+              "items": [
+                "pattern:ga-wakarimasu",
+                "pattern:masen",
+                "vocab:kanji",
+                "vocab:zenzen",
+                "vocab:wakarimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "よくわかります。",
+                "audioText": "よくわかります"
+              },
+              "choices": [
+                "Saya mengerti dengan baik.",
+                "Apakah Anda mengerti kanji?",
+                "Saya sedikit mengerti bahasa Jepang."
+              ],
+              "answer": "Saya mengerti dengan baik.",
+              "items": ["vocab:yoku", "vocab:wakarimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya suka film yang lucu."
+              },
+              "tokens": ["おもしろい", "えいが", "が", "好き", "です"],
+              "distractors": ["あまり", "を"],
               "items": [
                 "pattern:i-adj-noun",
                 "pattern:ga-suki",
@@ -2121,56 +2130,27 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kotanya tenang."
-              },
-              "choices": ["しずかなまちです。", "わたしのまちはしずかです。", "有名なまちですか。"],
-              "answer": "しずかなまちです。",
-              "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:machi"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "おんがくがすきです",
-              "choices": [
-                "おんがくがすきです。",
-                "サッカーがすきですか。",
-                "どんなえいががすきですか。"
-              ],
-              "answer": "おんがくがすきです。",
-              "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"]
-            },
-            {
               "id": "q11",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "どんなまちですか。",
-                "audioText": "どんなまちですか"
+                "id": "Saya suka musik.",
+                "before": "おんがくが",
+                "after": "です。"
               },
-              "tokens": ["Kotanya", "seperti", "apa"],
-              "distractors": ["kenapa", "sibuk", "kecil"],
-              "items": ["pattern:donna", "vocab:donna", "vocab:machi"],
+              "choices": ["好き", "有名", "上手"],
+              "answer": "好き",
+              "items": ["pattern:ga-suki", "vocab:ongaku", "vocab:suki"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Bahasa Jepang sulit, tetapi menarik.",
-                "before": "にほんごは",
-                "after": "ですが、おもしろいです。"
+                "id": "Kotanya seperti apa?"
               },
-              "choices": ["むずかしい", "新しい", "いそがしい"],
-              "answer": "むずかしい",
-              "items": [
-                "pattern:ga-shikashi",
-                "pattern:i-desu",
-                "vocab:nihongo",
-                "vocab:muzukashii",
-                "vocab:omoshiroi"
-              ],
+              "choices": ["どんな町ですか。", "町はどうですか。", "有名な町ですか。"],
+              "answer": "どんな町ですか。",
+              "items": ["pattern:donna", "vocab:donna", "vocab:machi"],
               "bare": true
             }
           ]
@@ -2188,7 +2168,7 @@
         "prompt": {
           "id": "tenang, sepi"
         },
-        "choices": ["しずか", "きれい", "きらい"],
+        "choices": ["しずか", "にぎやか", "きれい"],
         "answer": "しずか",
         "items": ["vocab:shizuka"]
       },
@@ -2199,7 +2179,7 @@
           "jp": "小さい",
           "audioText": "ちいさい"
         },
-        "choices": ["kecil", "sulit", "besar", "baru"],
+        "choices": ["kecil", "membosankan", "sibuk", "murah"],
         "answer": "kecil",
         "items": ["vocab:chiisai"]
       },
@@ -2208,12 +2188,12 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu bertanya. Kamu suka sekali sepak bola:",
-          "jp": "サッカーがすきですか。"
+          "id": "Gurumu bertanya. Kamu baru sedikit mengerti kanji:",
+          "jp": "かんじがわかりますか。"
         },
-        "choices": ["はい、とてもすきです。", "しゅくだいがきらいです。", "すこしわかります。"],
-        "answer": "はい、とてもすきです。",
-        "items": ["pattern:totemo-amari", "vocab:hai", "vocab:totemo", "vocab:suki"]
+        "choices": ["少しわかります。", "はい、とても好きです。", "えいごがわかります。"],
+        "answer": "少しわかります。",
+        "items": ["vocab:sukoshi", "vocab:wakarimasu"]
       },
       {
         "id": "t4",
@@ -2231,160 +2211,169 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Stasiunnya besar, ya.",
-          "before": "",
-          "after": "駅ですね。"
+          "id": "Karena ada pekerjaan.",
+          "before": "しごとが",
+          "after": "から。"
         },
-        "choices": ["大きい", "古い", "小さい"],
-        "answer": "大きい",
-        "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:ookii", "vocab:eki"]
+        "choices": ["あります", "わかります", "行きます"],
+        "answer": "あります",
+        "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:shigoto", "vocab:arimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Apakah Anda punya waktu?"
+          "id": "Hari ini saya tidak punya waktu."
         },
-        "tokens": ["時間", "が", "あります", "か"],
-        "distractors": ["きれい", "から"],
-        "items": ["pattern:ga-arimasu", "pattern:desu-ka", "vocab:jikan", "vocab:arimasu"]
+        "tokens": ["今日", "は", "時間", "が", "ありません"],
+        "distractors": ["むずかしい", "よ"],
+        "items": [
+          "pattern:ga-arimasu",
+          "pattern:masen",
+          "vocab:kyou",
+          "vocab:jikan",
+          "vocab:arimasu"
+        ]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Ini tas baru."
+          "id": "Ini mobil kecil."
         },
-        "choices": [
-          "新しいかばんです。",
-          "それは新しいパソコンですか。",
-          "このかばんは大きいです。"
-        ],
-        "answer": "新しいかばんです。",
-        "items": ["pattern:i-adj-noun", "vocab:atarashii", "vocab:kaban"]
+        "choices": ["小さい車です。", "この車は高いです。", "私の車はどこですか。"],
+        "answer": "小さい車です。",
+        "items": ["pattern:i-adj-noun", "vocab:chiisai", "vocab:kuruma"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "このはなはきれいです",
-        "choices": [
-          "この花はきれいです。",
-          "このまちはとてもきれいです。",
-          "このえいがはおもしろいです。"
-        ],
-        "answer": "この花はきれいです。",
-        "items": ["pattern:kono", "pattern:na-desu", "vocab:kono", "vocab:hana", "vocab:kirei"]
+        "audioText": "わたしのまちはしずかです",
+        "choices": ["私の町はしずかです。", "私のパソコンは古いです。", "これは私のかさです。"],
+        "answer": "私の町はしずかです。",
+        "items": ["pattern:no", "pattern:na-desu", "vocab:watashi", "vocab:machi", "vocab:shizuka"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "にほんごがじょうずですね。",
-          "audioText": "にほんごがじょうずですね"
+          "jp": "この本はおもしろくないです。",
+          "audioText": "このほんはおもしろくないです"
         },
-        "tokens": ["Bahasa", "Jepang", "Anda", "bagus", "ya"],
-        "distractors": ["sulit", "baru", "waktu"],
-        "items": ["pattern:ga-jouzu", "pattern:ne", "vocab:nihongo", "vocab:jouzu"]
+        "tokens": ["Buku", "ini", "tidak", "menarik"],
+        "distractors": ["kanji", "terkenal", "membosankan"],
+        "items": ["pattern:kono", "pattern:kunai", "vocab:kono", "vocab:hon", "vocab:omoshiroi"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "つまらないえいがでした。",
-          "audioText": "つまらないえいがでした"
+          "jp": "あしたは時間があります。",
+          "audioText": "あしたはじかんがあります"
         },
-        "choices": ["Filmnya membosankan.", "Saya sering menonton film.", "Apakah Anda suka film?"],
-        "answer": "Filmnya membosankan.",
-        "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"]
+        "choices": [
+          "Besok saya punya waktu.",
+          "Hari ini saya tidak punya waktu.",
+          "Apakah Anda punya waktu?"
+        ],
+        "answer": "Besok saya punya waktu.",
+        "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:jikan", "vocab:arimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Bagaimana kota Anda?"
+          "id": "Bagaimana bahasa Jepang?"
         },
-        "tokens": ["あなた", "の", "まち", "は", "どう", "です", "か"],
-        "distractors": ["きらい", "ね"],
-        "items": ["pattern:no", "pattern:dou-desuka", "vocab:anata", "vocab:machi", "vocab:dou"]
+        "tokens": ["日本語", "は", "どう", "です", "か"],
+        "distractors": ["とても", "が"],
+        "items": ["pattern:dou-desuka", "vocab:nihongo", "vocab:dou"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Bahasa Jepang sulit, tetapi menarik.",
-          "before": "にほんごはむずかしいですが、",
+          "id": "Saya suka memasak.",
+          "before": "りょうりが",
           "after": "です。"
         },
-        "choices": ["おもしろい", "大きい", "おいしい"],
-        "answer": "おもしろい",
-        "items": [
-          "pattern:ga-shikashi",
-          "pattern:i-desu",
-          "vocab:nihongo",
-          "vocab:muzukashii",
-          "vocab:omoshiroi"
-        ]
+        "choices": ["好き", "しんせつ", "きらい"],
+        "answer": "好き",
+        "items": ["pattern:ga-suki", "vocab:ryouri", "vocab:suki"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "このくるまはたかいです",
+        "audioText": "このまちはとてもきれいです",
         "choices": [
-          "このくるまは高いです。",
-          "このくるまはにほんのくるまです。",
-          "このペンは安いです。"
+          "この町はとてもきれいです。",
+          "この花はきれいです。",
+          "このごはんはおいしいです。"
         ],
-        "answer": "このくるまは高いです。",
-        "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:kuruma", "vocab:takai"]
+        "answer": "この町はとてもきれいです。",
+        "items": [
+          "pattern:kono",
+          "pattern:totemo-amari",
+          "vocab:kono",
+          "vocab:machi",
+          "vocab:totemo",
+          "vocab:kirei"
+        ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Anda suka film seperti apa?"
+          "id": "Bunga ini indah."
         },
         "choices": [
-          "どんなえいががすきですか。",
-          "えいががすきですか。",
-          "おもしろいえいががすきです。"
+          "この花はきれいです。",
+          "この町はとてもきれいです。",
+          "この本はおもしろくないです。"
         ],
-        "answer": "どんなえいががすきですか。",
-        "items": ["pattern:donna", "pattern:ga-suki", "vocab:donna", "vocab:eiga", "vocab:suki"]
+        "answer": "この花はきれいです。",
+        "items": ["pattern:kono", "pattern:na-desu", "vocab:kono", "vocab:hana", "vocab:kirei"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Filmnya membosankan.",
+          "id": "Ini toko yang tenang.",
           "before": "",
-          "after": "えいがでした。"
+          "after": "な店です。"
         },
-        "choices": ["つまらない", "古い", "むずかしい"],
-        "answer": "つまらない",
-        "items": ["pattern:i-adj-noun", "vocab:tsumaranai", "vocab:eiga"],
+        "choices": ["しずか", "しんせつ", "下手"],
+        "answer": "しずか",
+        "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:mise"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Apakah ini kota terkenal?"
+          "id": "Kotanya tenang."
         },
-        "choices": ["有名なまちですか。", "あなたのまちはどうですか。", "しずかなまちです。"],
-        "answer": "有名なまちですか。",
-        "items": ["pattern:na-adj-noun", "pattern:desu-ka", "vocab:yuumei", "vocab:machi"],
+        "choices": ["しずかな町です。", "私の町はしずかです。", "しずかな店です。"],
+        "answer": "しずかな町です。",
+        "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:machi"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "高いとけいですね。",
-          "audioText": "たかいとけいですね"
+          "jp": "それは新しいパソコンですか。",
+          "audioText": "それはあたらしいパソコンですか"
         },
-        "tokens": ["Jamnya", "mahal", "ya"],
-        "distractors": ["kenapa", "suka", "sulit"],
-        "items": ["pattern:i-adj-noun", "pattern:ne", "vocab:takai", "vocab:tokei"],
+        "tokens": ["Apakah", "itu", "komputer", "baru"],
+        "distractors": ["kota", "sibuk", "murah"],
+        "items": [
+          "pattern:i-adj-noun",
+          "pattern:desu-ka",
+          "vocab:sore",
+          "vocab:atarashii",
+          "vocab:pasokon"
+        ],
         "bare": true
       }
     ]

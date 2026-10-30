@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
+import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import {
@@ -13,7 +14,9 @@ import {
   stagePieces,
   stagePuzzles,
 } from '../../src/domain/costume.ts'
+import { pickInvite } from '../../src/domain/hosts.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
+import { matchesSamples, toleranceScale } from '../../src/domain/strokeMatch.ts'
 import {
   canTakeVocab,
   nextCheckpoint,
@@ -23,7 +26,7 @@ import {
   unitProbeQuestions,
   type StageScore,
 } from '../../src/domain/placement.ts'
-import type { Question } from '../../src/domain/content.ts'
+import type { CitySign, Item, Question } from '../../src/domain/content.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
 
 const upcoming = (run: ReturnType<typeof createRun>) =>
@@ -359,4 +362,149 @@ test('sesi: satu kata tidak diulang terus, sisanya diganti soal kalimat', () => 
 
 test('kombo: pop hanya di 5 dan 10', () => {
   expect([1, 4, 5, 6, 10, 15].map(comboPageFor)).toEqual([null, null, 5, null, 10, null])
+})
+
+test.describe('menulis goresan', () => {
+  // Jalur lurus dari (10, 50) ke (90, 50), diambil di 25 titik seperti pemutar.
+  const line = (length: number) =>
+    Array.from({ length: 25 }, (_, i) => ({ x: 10 + (length * i) / 24, y: 50 }))
+  const along = (from: number, to: number, y = 50, count = 12) =>
+    Array.from({ length: count }, (_, i) => ({ x: from + ((to - from) * i) / (count - 1), y }))
+
+  test('goresan yang mengikuti jalur diterima, arah terbalik atau menyimpang ditolak', () => {
+    const samples = line(80)
+    expect(matchesSamples(samples, 80, along(10, 90))).toBe(true)
+    expect(matchesSamples(samples, 80, along(90, 10))).toBe(false)
+    expect(matchesSamples(samples, 80, along(10, 90, 75))).toBe(false)
+    expect(matchesSamples(samples, 80, along(10, 30))).toBe(false)
+  })
+
+  test('goresan pendek dan kanji yang ramai dinilai lebih longgar, huruf biasa tidak', () => {
+    expect(toleranceScale(60, 3)).toBe(1)
+    expect(toleranceScale(60, 12)).toBeGreaterThan(1)
+    expect(toleranceScale(10, 3)).toBeGreaterThan(toleranceScale(60, 12))
+    // Titik kecil yang mulainya meleset 16 satuan masih diterima, tapi 40 satuan tidak.
+    const dot = Array.from({ length: 25 }, (_, i) => ({
+      x: 50 + (6 * i) / 24,
+      y: 50 + (6 * i) / 24,
+    }))
+    const drift = [
+      { x: 62, y: 61 },
+      { x: 59, y: 58 },
+      { x: 56, y: 56 },
+    ]
+    expect(matchesSamples(dot, 8.5, drift, 3)).toBe(true)
+    const far = [
+      { x: 90, y: 90 },
+      { x: 70, y: 70 },
+      { x: 56, y: 56 },
+    ]
+    expect(matchesSamples(dot, 8.5, far, 3)).toBe(false)
+    // Goresan panjang tidak dilonggarkan: awal yang meleset 20 satuan ditolak.
+    expect(matchesSamples(line(80), 80, along(30, 90))).toBe(false)
+  })
+})
+
+test('ajakan santai: Ace untuk jawaban keliru, lalu Miko untuk kanji, lalu Mochi untuk kata', () => {
+  const unit = { items: ['vocab:hon', 'kanji:日'], words: ['vocab:hon', 'vocab:kasa'] }
+  const done = { lvl: 1, due: 0, seen: 1, wrong: 0 } as never
+  expect(pickInvite({ mistakes: 2, unit, items: {}, words: {} })).toMatchObject({
+    host: 'ace',
+    count: 2,
+    path: '/ulangan/sesi?jenis=weak',
+  })
+  expect(pickInvite({ mistakes: 0, unit, items: {}, words: {} })).toMatchObject({ host: 'miko' })
+  expect(pickInvite({ mistakes: 0, unit, items: { 'kanji:日': done }, words: {} })).toMatchObject({
+    host: 'mochi',
+    count: 2,
+  })
+  // Tidak ada yang relevan: tidak ada ajakan.
+  expect(
+    pickInvite({
+      mistakes: 0,
+      unit,
+      items: { 'kanji:日': done },
+      words: { 'vocab:hon': done, 'vocab:kasa': done },
+    }),
+  ).toBeNull()
+})
+
+test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', async () => {
+  const { planKanjiSession } = await import('../../src/domain/kanjiSession.ts')
+  const { readFileSync } = await import('node:fs')
+  const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
+  const signs = JSON.parse(readFileSync('content/signs.json', 'utf8')).signs as CitySign[]
+  const dictionary = Object.fromEntries(items.map((item) => [item.id, item]))
+  const kanji = items.filter((item) => item.type === 'kanji')
+  // Setiap kanji punya daftar kata dengan bacaannya, paling banyak 6.
+  for (const item of kanji) expect(item.words?.length ?? 0).toBeLessThanOrEqual(6)
+  expect(dictionary['kanji:日']?.words?.map((word) => word.jp)).toContain('日本')
+  // Semua kanji sudah dipelajari: latihan memakai cara baca kata dan papan kota.
+  const done = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  const srs = Object.fromEntries(kanji.map((item) => [item.id, done]))
+  const practice = planKanjiSession('practice', srs, dictionary, signs)
+  expect(practice.questions.some((q) => q.type === 'L03' && q.sign)).toBe(true)
+  const reading = practice.questions.find((q) => q.type === 'L04' && q.reading)
+  if (reading?.type === 'L04')
+    expect(reading.choices.every((choice) => !/[一-龯]/.test(choice))).toBe(true)
+  // Kenalan 学 dan 校: soal susun kata dari ubin kanji 学 + 校.
+  const before = Object.fromEntries(
+    kanji
+      .slice(
+        0,
+        kanji.findIndex((item) => item.jp === '学'),
+      )
+      .map((item) => [item.id, done]),
+  )
+  const learn = planKanjiSession('learn', before, dictionary, signs)
+  expect(learn.freshIds).toEqual(['kanji:学', 'kanji:校'])
+  const build = learn.questions.find((q) => q.type === 'L06')
+  expect(build?.type === 'L06' && build.tokens).toEqual(['学', '校'])
+})
+
+test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya', async () => {
+  const { readFileSync } = await import('node:fs')
+  const unit = (id: string) => readFileSync(`content/units/${id}.json`, 'utf8')
+  // Tahap 1 tanpa kanji sama sekali.
+  expect(/[一-龯]/.test(unit('u1') + unit('u2'))).toBe(false)
+  // にほん dikenalkan dalam kana di Unit 1, lalu ditulis 日本 mulai Unit 3.
+  expect(unit('u1')).toContain('にほん')
+  expect(unit('u4')).toContain('日本')
+  expect(unit('u4')).not.toMatch(/"にほんじん/)
+  const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
+  expect(items.find((item) => item.id === 'vocab:nihon')).toMatchObject({
+    jp: 'にほん',
+    kanji: '日本',
+    kanjiFrom: 'u3',
+  })
+})
+
+test('tantangan kilat: deret soal dari kata yang dipelajari dan bonus waktu tiap kombo 5', async () => {
+  const { buildFlashDeck, flashBonus, FLASH_MIN_WORDS } = await import('../../src/domain/flash.ts')
+  const { readFileSync } = await import('node:fs')
+  const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
+  const dictionary = Object.fromEntries(items.map((item) => [item.id, item]))
+  const vocab = items.filter((item) => item.type === 'vocab' && item.meaning).slice(0, 30)
+  const srs = Object.fromEntries(
+    vocab.map((item, index) => [item.id, { lvl: 1, due: 0, ok: 0, ng: 0, last: index }]),
+  )
+  // Terlalu sedikit kata: belum bisa dimainkan.
+  const few = Object.fromEntries(Object.entries(srs).slice(0, FLASH_MIN_WORDS - 1))
+  expect(buildFlashDeck(few, dictionary, 'all')).toEqual([])
+  const recent = buildFlashDeck(srs, dictionary, 'recent')
+  expect(recent.length).toBeGreaterThanOrEqual(40)
+  // Cakupan "Yang baru": hanya 20 kata yang paling baru dipelajari.
+  const newest = new Set(vocab.slice(-20).map((item) => item.id))
+  expect(recent.every((q) => q.items.every((id) => newest.has(id)))).toBe(true)
+  expect(new Set(recent.map((q) => q.type))).toEqual(new Set(['L03', 'L04']))
+  expect(recent.every((q) => q.choices.includes(q.answer))).toBe(true)
+  expect([1, 4, 5, 6, 10].map(flashBonus)).toEqual([0, 0, 2, 0, 2])
+})
+
+test('ganti corak: warna tetap kalau ada, kalau tidak pakai warna terdekat', () => {
+  const abu = { ...STARTER_LOOK, pattern: 'tabby' as const, color: 'abu' as const }
+  expect(withPattern(abu, 'polos').color).toBe('abu')
+  expect(withPattern(abu, 'tutul').color).toBe('perak')
+  expect(withPattern({ ...abu, color: 'oranye' }, 'tuxedo').color).toBe('hitam')
+  expect(withPattern({ ...abu, color: 'hitam' }, 'telon').color).toBe('oranye')
 })

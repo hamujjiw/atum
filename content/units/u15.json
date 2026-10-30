@@ -12,7 +12,7 @@
               "body": "くれます dipakai kalau orang lain memberi kepada saya atau keluarga saya. Untuk saya memberi orang lain, tetap pakai あげます.",
               "examples": [
                 {
-                  "jp": "ともだちがおかしをくれました。",
+                  "jp": "友だちがおかしをくれました。",
                   "meaning": "Teman memberi saya camilan.",
                   "audioText": "ともだちがおかしをくれました"
                 },
@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "memberi (kepada saya)"
               },
-              "choices": ["くれます", "にもつ", "いい", "新しい"],
+              "choices": ["くれます", "パソコン", "新聞", "花"],
               "answer": "くれます",
               "items": ["vocab:kuremasu"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "camilan"
               },
-              "choices": ["おかし", "くれます", "あかい", "ふゆ"],
+              "choices": ["おかし", "くれます", "しゃしん", "いたい"],
               "answer": "おかし",
               "items": ["vocab:okashi"]
             },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "nenek"
               },
-              "choices": ["おばあさん", "くれます", "おかし", "ペン"],
+              "choices": ["おばあさん", "おかし", "くれます", "六"],
               "answer": "おばあさん",
               "items": ["vocab:obaasan"]
             },
@@ -62,13 +62,13 @@
               "id": "q4",
               "type": "L03",
               "prompt": {
-                "jp": "ともだちがおかしをくれました。",
+                "jp": "友だちがおかしをくれました。",
                 "audioText": "ともだちがおかしをくれました"
               },
               "choices": [
                 "Teman memberi saya camilan.",
-                "Teman memberi Anda apa?",
-                "Ibu memberi saya sweter."
+                "Ibu memberi saya sweter.",
+                "Teman memberi Anda apa?"
               ],
               "answer": "Teman memberi saya camilan.",
               "items": [
@@ -81,61 +81,65 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Saya memberi bunga kepada nenek."
+                "id": "Kalau tombol ini ditekan, tiketnya keluar."
               },
-              "tokens": ["おばあさん", "に", "花", "を", "あげました"],
-              "distractors": ["おかし", "よ"],
+              "choices": [
+                "このボタンをおすと、きっぷが出ます。",
+                "友だちがおかしをくれました。",
+                "母がセーターをくれました。"
+              ],
+              "answer": "このボタンをおすと、きっぷが出ます。",
               "items": [
-                "pattern:ni-agemasu",
-                "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:hana",
-                "vocab:agemasu"
+                "pattern:to-jouken",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:botan",
+                "vocab:oshimasu",
+                "vocab:kippu",
+                "vocab:demasu"
               ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Nenek yang memberikannya.",
+                "id": "Setelah menyeberang di lampu lalu lintas, tolong belok kiri.",
                 "before": "",
-                "after": "がくれました。"
+                "after": "をわたってから、左へまがってください。"
               },
-              "choices": ["おばあさん", "おかし", "かいもの"],
-              "answer": "おばあさん",
-              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Ibu memberi saya sweter."
-              },
-              "choices": [
-                "母がセーターをくれました。",
-                "ともだちがおかしをくれました。",
-                "くろいセーターを着ている人は母です。"
-              ],
-              "answer": "母がセーターをくれました。",
+              "choices": ["しんごう", "おばあさん", "おかし"],
+              "answer": "しんごう",
               "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:seetaa",
-                "vocab:kuremasu"
+                "pattern:wo-idou",
+                "pattern:te-kudasai",
+                "vocab:shingou",
+                "vocab:watarimasu",
+                "vocab:hidari",
+                "vocab:magarimasu"
               ]
             },
             {
-              "id": "q8",
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "だれがくれましたか。",
-                "audioText": "だれがくれましたか"
+                "id": "Nenek yang memberikannya."
               },
-              "tokens": ["Siapa", "yang", "memberikannya"],
-              "distractors": ["nenek", "kemarin", "membosankan"],
+              "tokens": ["おばあさん", "が", "くれました"],
+              "distractors": ["おかし", "や"],
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Siapa yang memberikannya?",
+                "before": "だれが",
+                "after": "か。"
+              },
+              "choices": ["くれました", "話しました", "さわりました"],
+              "answer": "くれました",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
@@ -146,11 +150,13 @@
             },
             {
               "id": "q9",
-              "type": "L02",
-              "audioText": "ははがセーターをくれました",
+              "type": "L04",
+              "prompt": {
+                "id": "Ibu memberi saya sweter."
+              },
               "choices": [
                 "母がセーターをくれました。",
-                "ともだちがおかしをくれました。",
+                "友だちがおかしをくれました。",
                 "くろいセーターを着ている人は母です。"
               ],
               "answer": "母がセーターをくれました。",
@@ -164,52 +170,44 @@
             },
             {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Teman memberi saya camilan."
-              },
-              "tokens": ["ともだち", "が", "おかし", "を", "くれました"],
-              "distractors": ["くれます", "まで"],
-              "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:okashi",
-                "vocab:kuremasu"
-              ]
+              "type": "L02",
+              "audioText": "おばあさんがくれました",
+              "choices": [
+                "おばあさんがくれました。",
+                "母がセーターをくれました。",
+                "だれがくれましたか。"
+              ],
+              "answer": "おばあさんがくれました。",
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Siapa yang memberikannya?",
-                "before": "だれが",
-                "after": "か。"
+                "jp": "おばあさんに花をあげました。",
+                "audioText": "おばあさんにはなをあげました"
               },
-              "choices": ["くれました", "わかりました", "あげました"],
-              "answer": "くれました",
+              "tokens": ["Saya", "memberi", "bunga", "kepada", "nenek"],
+              "distractors": ["keluarga", "oleh-oleh", "meja"],
               "items": [
-                "pattern:kuremasu",
+                "pattern:ni-agemasu",
                 "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:dare",
-                "vocab:kuremasu"
+                "vocab:obaasan",
+                "vocab:hana",
+                "vocab:agemasu"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "おばあさんに花をあげました。",
-                "audioText": "おばあさんにはなをあげました"
+                "id": "Saya memberi bunga kepada nenek.",
+                "before": "",
+                "after": "に花をあげました。"
               },
-              "choices": [
-                "Saya memberi bunga kepada nenek.",
-                "Saya memberi bunga kepada ibu.",
-                "Saya memberi hadiah kepada Bu Yamada."
-              ],
-              "answer": "Saya memberi bunga kepada nenek.",
+              "choices": ["おばあさん", "おかし", "バス"],
+              "answer": "おばあさん",
               "items": [
                 "pattern:ni-agemasu",
                 "pattern:mashita",
@@ -230,7 +228,7 @@
               "prompt": {
                 "id": "kakek"
               },
-              "choices": ["おじいさん", "おかし", "くれます", "おばあさん"],
+              "choices": ["おじいさん", "くれます", "おばあさん", "おかし"],
               "answer": "おじいさん",
               "items": ["vocab:ojiisan"]
             },
@@ -241,7 +239,7 @@
                 "jp": "ぜんぶ",
                 "audioText": "ぜんぶ"
               },
-              "choices": ["semua", "tidak begitu", "sama sekali (tidak)"],
+              "choices": ["semua", "paling", "tentu, pasti mau"],
               "answer": "semua",
               "items": ["vocab:zenbu"]
             },
@@ -252,56 +250,70 @@
               "prompt": {
                 "id": "boneka"
               },
-              "choices": ["ぬいぐるみ", "おじいさん", "くれます", "おかし"],
+              "choices": ["ぬいぐるみ", "おじいさん", "おばあさん", "おかし"],
               "answer": "ぬいぐるみ",
               "items": ["vocab:nuigurumi"]
             },
             {
               "id": "q4",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Teman memberi Anda apa?"
+                "id": "Nenek yang memberikannya."
               },
-              "tokens": ["ともだち", "は", "何", "を", "くれました", "か"],
-              "distractors": ["くれます", "より"],
-              "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:tomodachi",
-                "vocab:kuremasu"
-              ]
+              "choices": [
+                "おばあさんがくれました。",
+                "おじいさんがとけいをくれました。",
+                "だれがくれましたか。"
+              ],
+              "answer": "おばあさんがくれました。",
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kakek memberi saya jam.",
-                "before": "",
-                "after": "がとけいをくれました。"
+                "id": "Kalau tombol ini ditekan, tiketnya keluar.",
+                "before": "この",
+                "after": "をおすと、きっぷが出ます。"
               },
-              "choices": ["おじいさん", "ぬいぐるみ", "おかし"],
-              "answer": "おじいさん",
+              "choices": ["ボタン", "おじいさん", "ぬいぐるみ"],
+              "answer": "ボタン",
               "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:ojiisan",
-                "vocab:tokei",
-                "vocab:kuremasu"
+                "pattern:to-jouken",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:botan",
+                "vocab:oshimasu",
+                "vocab:kippu",
+                "vocab:demasu"
               ]
             },
             {
               "id": "q6",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Saat ulang tahun, teman memberi saya boneka."
+                "id": "Siapa yang memberikannya?"
               },
-              "choices": [
-                "たんじょうびにともだちがぬいぐるみをくれました。",
-                "ともだちがおかしをくれました。",
-                "おじいさんがとけいをくれました。"
-              ],
-              "answer": "たんじょうびにともだちがぬいぐるみをくれました。",
+              "tokens": ["だれ", "が", "くれました", "か"],
+              "distractors": ["ぬいぐるみ", "と"],
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saat ulang tahun, teman memberi saya boneka.",
+                "before": "たんじょうびに友だちが",
+                "after": "をくれました。"
+              },
+              "choices": ["ぬいぐるみ", "おばあさん", "おじいさん"],
+              "answer": "ぬいぐるみ",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
@@ -313,49 +325,40 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "おかしをぜんぶ食べました。",
-                "audioText": "おかしをぜんぶたべました"
-              },
-              "tokens": ["Saya", "makan", "semua", "camilannya"],
-              "distractors": ["nenek", "kakek", "foto"],
-              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"]
-            },
-            {
               "id": "q8",
-              "type": "L02",
-              "audioText": "だれがくれましたか",
-              "choices": [
-                "だれがくれましたか。",
-                "こうえんにだれがいますか。",
-                "へやにだれがいますか。"
-              ],
-              "answer": "だれがくれましたか。",
-              "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:dare",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Teman memberi saya camilan.",
-                "before": "ともだちが",
-                "after": "をくれました。"
+                "id": "Teman memberi saya camilan."
               },
-              "choices": ["おかし", "おじいさん", "ぬいぐるみ"],
-              "answer": "おかし",
+              "choices": [
+                "友だちがおかしをくれました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "おじいさんがとけいをくれました。"
+              ],
+              "answer": "友だちがおかしをくれました。",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
                 "vocab:tomodachi",
                 "vocab:okashi",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ともだちはなにをくれましたか",
+              "choices": [
+                "友だちは何をくれましたか。",
+                "休みの日は何をしますか。",
+                "しゅうまつは何をしたいですか。"
+              ],
+              "answer": "友だちは何をくれましたか。",
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:tomodachi",
                 "vocab:kuremasu"
               ]
             },
@@ -363,53 +366,47 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kakek memberi saya jam."
+                "id": "Teman memberi Anda apa?"
               },
-              "tokens": ["おじいさん", "が", "とけい", "を", "くれました"],
-              "distractors": ["ぜんぶ", "いけません"],
+              "tokens": ["友だち", "は", "何", "を", "くれました", "か"],
+              "distractors": ["くれます", "へ"],
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:tomodachi",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "おかしをぜんぶ食べました。",
+                "audioText": "おかしをぜんぶたべました"
+              },
+              "tokens": ["Saya", "makan", "semua", "camilannya"],
+              "distractors": ["kakek", "nenek", "kemarin"],
+              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kakek memberi saya jam.",
+                "before": "",
+                "after": "がとけいをくれました。"
+              },
+              "choices": ["おじいさん", "おかし", "おばあさん"],
+              "answer": "おじいさん",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
                 "vocab:ojiisan",
                 "vocab:tokei",
                 "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "ともだちがおかしをくれました。",
-                "audioText": "ともだちがおかしをくれました"
-              },
-              "choices": [
-                "Teman memberi saya camilan.",
-                "Saat ulang tahun, teman memberi saya boneka.",
-                "Ibu memberi saya sweter."
               ],
-              "answer": "Teman memberi saya camilan.",
-              "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:okashi",
-                "vocab:kuremasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya makan semua camilannya."
-              },
-              "choices": [
-                "おかしをぜんぶ食べました。",
-                "ともだちがおかしをくれました。",
-                "もうひるごはんを食べました。"
-              ],
-              "answer": "おかしをぜんぶ食べました。",
-              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"],
               "bare": true
             }
           ]
@@ -422,8 +419,8 @@
               "prompt": {
                 "id": "Teman memberi Anda apa?"
               },
-              "tokens": ["ともだち", "は", "何", "を", "くれました", "か"],
-              "distractors": ["おかし", "ください"],
+              "tokens": ["友だち", "は", "何", "を", "くれました", "か"],
+              "distractors": ["おじいさん", "まで"],
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
@@ -436,20 +433,18 @@
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Saat ulang tahun, teman memberi saya boneka.",
-                "before": "たんじょうびにともだちが",
-                "after": "をくれました。"
+                "id": "Saya memberi bunga kepada nenek.",
+                "before": "",
+                "after": "に花をあげました。"
               },
-              "choices": ["ぬいぐるみ", "おかし", "おばあさん"],
-              "answer": "ぬいぐるみ",
+              "choices": ["おばあさん", "おじいさん", "ぬいぐるみ"],
+              "answer": "おばあさん",
               "items": [
-                "pattern:kuremasu",
+                "pattern:ni-agemasu",
                 "pattern:mashita",
-                "pattern:ji-ni",
-                "vocab:tanjoubi",
-                "vocab:tomodachi",
-                "vocab:nuigurumi",
-                "vocab:kuremasu"
+                "vocab:obaasan",
+                "vocab:hana",
+                "vocab:agemasu"
               ]
             },
             {
@@ -461,7 +456,7 @@
               "choices": [
                 "おばあさんがくれました。",
                 "だれがくれましたか。",
-                "母がセーターをくれました。"
+                "友だちがおかしをくれました。"
               ],
               "answer": "おばあさんがくれました。",
               "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
@@ -470,62 +465,64 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "おじいさんがとけいをくれました。",
-                "audioText": "おじいさんがとけいをくれました"
+                "jp": "おかしをぜんぶ食べました。",
+                "audioText": "おかしをぜんぶたべました"
               },
-              "tokens": ["Kakek", "memberi", "saya", "jam"],
-              "distractors": ["nenek", "sushi", "pelajar"],
-              "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:ojiisan",
-                "vocab:tokei",
-                "vocab:kuremasu"
-              ]
+              "tokens": ["Saya", "makan", "semua", "camilannya"],
+              "distractors": ["kakek", "nenek", "kanan"],
+              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "おばあさんにはなをあげました",
+              "audioText": "たんじょうびにともだちがぬいぐるみをくれました",
               "choices": [
-                "おばあさんに花をあげました。",
-                "母に花をあげました。",
-                "だれに花をあげますか。"
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "友だちがおかしをくれました。",
+                "友だちは何をくれましたか。"
               ],
-              "answer": "おばあさんに花をあげました。",
+              "answer": "たんじょうびに友だちがぬいぐるみをくれました。",
               "items": [
-                "pattern:ni-agemasu",
+                "pattern:kuremasu",
                 "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:hana",
-                "vocab:agemasu"
+                "pattern:ji-ni",
+                "vocab:tanjoubi",
+                "vocab:tomodachi",
+                "vocab:nuigurumi",
+                "vocab:kuremasu"
               ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya makan semua camilannya.",
-                "before": "",
-                "after": "をぜんぶ食べました。"
+                "id": "Ibu memberi saya sweter.",
+                "before": "母がセーターを",
+                "after": "。"
               },
-              "choices": ["おかし", "ぬいぐるみ", "おばあさん"],
-              "answer": "おかし",
-              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Ibu memberi saya sweter."
-              },
-              "tokens": ["母", "が", "セーター", "を", "くれました"],
-              "distractors": ["くれます", "だけ"],
+              "choices": ["くれました", "おしえました", "ならいました"],
+              "answer": "くれました",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
                 "vocab:haha",
                 "vocab:seetaa",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kakek memberi saya jam."
+              },
+              "tokens": ["おじいさん", "が", "とけい", "を", "くれました"],
+              "distractors": ["くれます", "から"],
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "vocab:ojiisan",
+                "vocab:tokei",
                 "vocab:kuremasu"
               ]
             },
@@ -554,33 +551,41 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kakek memberi saya jam."
+                "id": "Saat ulang tahun, teman memberi saya boneka."
               },
               "choices": [
-                "おじいさんがとけいをくれました。",
-                "母がセーターをくれました。",
-                "ともだちがおかしをくれました。"
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "友だちがおかしをくれました。",
+                "おじいさんがとけいをくれました。"
               ],
-              "answer": "おじいさんがとけいをくれました。",
+              "answer": "たんじょうびに友だちがぬいぐるみをくれました。",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
-                "vocab:ojiisan",
-                "vocab:tokei",
+                "pattern:ji-ni",
+                "vocab:tanjoubi",
+                "vocab:tomodachi",
+                "vocab:nuigurumi",
                 "vocab:kuremasu"
               ]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "おかしをぜんぶたべました",
+              "audioText": "ははがセーターをくれました",
               "choices": [
-                "おかしをぜんぶ食べました。",
-                "ともだちがおかしをくれました。",
-                "りんごをふたつ食べました。"
+                "母がセーターをくれました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "おじいさんがとけいをくれました。"
               ],
-              "answer": "おかしをぜんぶ食べました。",
-              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"]
+              "answer": "母がセーターをくれました。",
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:seetaa",
+                "vocab:kuremasu"
+              ]
             },
             {
               "id": "q11",
@@ -590,7 +595,7 @@
                 "audioText": "おばあさんがくれました"
               },
               "tokens": ["Nenek", "yang", "memberikannya"],
-              "distractors": ["kakek", "pasti", "universitas"],
+              "distractors": ["kakek", "melakukan", "kecil"],
               "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"],
               "bare": true
             },
@@ -598,17 +603,17 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Ibu memberi saya sweter.",
-                "before": "母がセーターを",
-                "after": "。"
+                "id": "Teman memberi Anda apa?",
+                "before": "友だちは何を",
+                "after": "か。"
               },
-              "choices": ["くれました", "会いました", "できました"],
+              "choices": ["くれました", "あらいました", "てつだいました"],
               "answer": "くれました",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
-                "vocab:haha",
-                "vocab:seetaa",
+                "pattern:desu-ka",
+                "vocab:tomodachi",
                 "vocab:kuremasu"
               ],
               "bare": true
@@ -633,7 +638,7 @@
                   "audioText": "おとうとのじてんしゃをなおしてあげました"
                 },
                 {
-                  "jp": "いもうとにほんを読んであげます。",
+                  "jp": "いもうと日本を読んであげます。",
                   "meaning": "Saya membacakan buku untuk adik perempuan saya.",
                   "audioText": "いもうとにほんをよんであげます"
                 }
@@ -648,7 +653,7 @@
               "prompt": {
                 "id": "memperbaiki"
               },
-              "choices": ["なおします", "おばあさん", "くれます", "おじいさん"],
+              "choices": ["なおします", "くれます", "ぬいぐるみ", "おばあさん"],
               "answer": "なおします",
               "items": ["vocab:naoshimasu"]
             },
@@ -656,10 +661,10 @@
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "じぶんで",
+                "jp": "自分で",
                 "audioText": "じぶんで"
               },
-              "choices": ["sendiri", "semua", "sekali lagi"],
+              "choices": ["sendiri", "semua", "tentu, pasti mau"],
               "answer": "sendiri",
               "items": ["vocab:jibunde"]
             },
@@ -670,7 +675,7 @@
                 "jp": "おとうと",
                 "audioText": "おとうと"
               },
-              "choices": ["adik laki-laki", "boneka", "nenek"],
+              "choices": ["adik laki-laki", "camilan", "boneka"],
               "answer": "adik laki-laki",
               "items": ["vocab:otouto"]
             },
@@ -683,8 +688,8 @@
               },
               "choices": [
                 "Saya memperbaiki sepeda adik laki-laki saya.",
-                "Saya memberi bunga kepada nenek.",
-                "Saya meminjamkan payung kepada teman."
+                "Saya meminjamkan payung kepada teman.",
+                "Saya memberi bunga kepada nenek."
               ],
               "answer": "Saya memperbaiki sepeda adik laki-laki saya.",
               "items": [
@@ -699,12 +704,67 @@
             },
             {
               "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Kakek memberi saya jam."
+              },
+              "choices": [
+                "おじいさんがとけいをくれました。",
+                "母がセーターをくれました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。"
+              ],
+              "answer": "おじいさんがとけいをくれました。",
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "vocab:ojiisan",
+                "vocab:tokei",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya makan semua camilannya.",
+                "before": "おかしを",
+                "after": "食べました。"
+              },
+              "choices": ["ぜんぶ", "自分で", "これから"],
+              "answer": "ぜんぶ",
+              "items": ["pattern:mashita", "vocab:okashi", "vocab:zenbu", "vocab:tabemasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L03",
+              "prompt": {
+                "jp": "たんじょうびに友だちがぬいぐるみをくれました。",
+                "audioText": "たんじょうびにともだちがぬいぐるみをくれました"
+              },
+              "choices": [
+                "Saat ulang tahun, teman memberi saya boneka.",
+                "Teman memberi saya camilan.",
+                "Saya meminjamkan payung kepada teman."
+              ],
+              "answer": "Saat ulang tahun, teman memberi saya boneka.",
+              "items": [
+                "pattern:kuremasu",
+                "pattern:mashita",
+                "pattern:ji-ni",
+                "vocab:tanjoubi",
+                "vocab:tomodachi",
+                "vocab:nuigurumi",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q8",
               "type": "L06",
               "prompt": {
                 "id": "Saya meminjamkan payung kepada teman."
               },
-              "tokens": ["ともだち", "に", "かさ", "を", "かして", "あげました"],
-              "distractors": ["おじいさん", "くれました"],
+              "tokens": ["友だち", "に", "かさ", "を", "かして", "あげました"],
+              "distractors": ["くれます", "ください"],
               "items": [
                 "pattern:te-agemasu",
                 "pattern:mashita",
@@ -715,100 +775,262 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Teman memberi saya camilan.",
-                "before": "ともだちがおかしを",
-                "after": "。"
+                "id": "Saya perbaiki sendiri.",
+                "before": "",
+                "after": "なおします。"
               },
-              "choices": ["くれました", "なおしました", "読みました"],
-              "answer": "くれました",
+              "choices": ["自分で", "ぜんぶ", "ぜひ"],
+              "answer": "自分で",
+              "items": ["vocab:jibunde", "vocab:naoshimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "ともだちにかさをかしてあげました",
+              "choices": [
+                "友だちにかさをかしてあげました。",
+                "友だちにかさをかりました。",
+                "おばあさんに花をあげました。"
+              ],
+              "answer": "友だちにかさをかしてあげました。",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:kasa",
+                "vocab:kashimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Teman memberi saya camilan."
+              },
+              "choices": [
+                "友だちがおかしをくれました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "友だちは何をくれましたか。"
+              ],
+              "answer": "友だちがおかしをくれました。",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
                 "vocab:tomodachi",
                 "vocab:okashi",
                 "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya perbaiki sendiri."
-              },
-              "choices": [
-                "じぶんでなおします。",
-                "母がセーターをくれました。",
-                "だれがくれましたか。"
               ],
-              "answer": "じぶんでなおします。",
-              "items": ["vocab:jibunde", "vocab:naoshimasu"]
+              "bare": true
             },
             {
-              "id": "q8",
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "なおしましょうか。",
                 "audioText": "なおしましょうか"
               },
               "tokens": ["Mau", "saya", "perbaiki"],
-              "distractors": ["nenek", "kakek", "komputer"],
-              "items": ["vocab:naoshimasu"]
+              "distractors": ["nenek", "kakek", "putih"],
+              "items": ["vocab:naoshimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "いもうと",
+                "audioText": "いもうと"
+              },
+              "choices": ["adik perempuan", "nenek", "adik laki-laki"],
+              "answer": "adik perempuan",
+              "items": ["vocab:imouto"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "memandu, mengantar keliling"
+              },
+              "choices": ["あんないします", "なおします", "くれます", "ぬいぐるみ"],
+              "answer": "あんないします",
+              "items": ["vocab:annaishimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "しょうかいします",
+                "audioText": "しょうかいします"
+              },
+              "choices": ["memperkenalkan", "memandu, mengantar keliling", "memperbaiki"],
+              "answer": "memperkenalkan",
+              "items": ["vocab:shoukaishimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya perbaiki sendiri."
+              },
+              "choices": [
+                "自分でなおします。",
+                "おばあさんに花をあげました。",
+                "友だちは何をくれましたか。"
+              ],
+              "answer": "自分でなおします。",
+              "items": ["vocab:jibunde", "vocab:naoshimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya memperkenalkan Mas Kim kepada Mbak Rina."
+              },
+              "tokens": ["リナ", "さん", "に", "キム", "さん", "を", "しょうかいして", "あげます"],
+              "distractors": ["ぜんぶ", "も"],
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:san",
+                "vocab:shoukaishimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya memotret adik perempuan saya.",
+                "before": "",
+                "after": "のしゃしんをとってあげました。"
+              },
+              "choices": ["いもうと", "おとうと", "おじいさん"],
+              "answer": "いもうと",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:imouto",
+                "vocab:shashin",
+                "vocab:torimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya meminjamkan payung kepada teman."
+              },
+              "choices": [
+                "友だちにかさをかしてあげました。",
+                "友だちに町をあんないしてあげました。",
+                "友だちにかさをかりました。"
+              ],
+              "answer": "友だちにかさをかしてあげました。",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:kasa",
+                "vocab:kashimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "おとうとのじてんしゃをなおしてあげました。",
+                "audioText": "おとうとのじてんしゃをなおしてあげました"
+              },
+              "tokens": ["Saya", "memperbaiki", "sepeda", "adik", "laki-laki", "saya"],
+              "distractors": ["kakek", "memperkenalkan", "nenek"],
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:otouto",
+                "vocab:jitensha",
+                "vocab:naoshimasu",
+                "vocab:agemasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "ともだちがおかしをくれました",
+              "audioText": "いもうとにほんをよんであげます",
               "choices": [
-                "ともだちがおかしをくれました。",
-                "たんじょうびにともだちがぬいぐるみをくれました。",
-                "ともだちは何をくれましたか。"
+                "いもうと日本を読んであげます。",
+                "リナさんにキムさんをしょうかいしてあげます。",
+                "いもうとのしゃしんをとってあげました。"
               ],
-              "answer": "ともだちがおかしをくれました。",
+              "answer": "いもうと日本を読んであげます。",
               "items": [
-                "pattern:kuremasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:okashi",
-                "vocab:kuremasu"
+                "pattern:te-agemasu",
+                "vocab:imouto",
+                "vocab:nihon",
+                "vocab:yomimasu",
+                "vocab:agemasu"
               ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya perbaiki sendiri."
+                "id": "Saya memperbaiki sepeda adik laki-laki saya."
               },
-              "tokens": ["じぶんで", "なおします"],
-              "distractors": ["ぜんぶ", "な"],
-              "items": ["vocab:jibunde", "vocab:naoshimasu"]
+              "tokens": ["おとうと", "の", "じてんしゃ", "を", "なおして", "あげました"],
+              "distractors": ["あんないします", "ね"],
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:otouto",
+                "vocab:jitensha",
+                "vocab:naoshimasu",
+                "vocab:agemasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Mau saya perbaiki?",
-                "before": "",
-                "after": "。"
+                "id": "Saya mengantar teman keliling kota.",
+                "before": "友だちに町を",
+                "after": "あげました。"
               },
-              "choices": ["なおしましょうか", "くれましょうか", "入れましょうか"],
-              "answer": "なおしましょうか",
-              "items": ["vocab:naoshimasu"],
+              "choices": ["あんないして", "しょうかいして", "なおして"],
+              "answer": "あんないして",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:machi",
+                "vocab:annaishimasu",
+                "vocab:agemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "ともだちにかさをかしてあげました。",
+                "jp": "友だちにかさをかしてあげました。",
                 "audioText": "ともだちにかさをかしてあげました"
               },
               "choices": [
                 "Saya meminjamkan payung kepada teman.",
-                "Saya meminjam payung dari teman.",
-                "Saya memberi bunga kepada nenek."
+                "Saya mengantar teman keliling kota.",
+                "Saya meminjam payung dari teman."
               ],
               "answer": "Saya meminjamkan payung kepada teman.",
               "items": [
@@ -827,45 +1049,32 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L03",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "jp": "いもうと",
-                "audioText": "いもうと"
+                "id": "Temanmu bertanya siapa yang memberimu camilan. Itu dari nenek:",
+                "jp": "だれがくれましたか。"
               },
-              "choices": ["adik perempuan", "kakek", "nenek"],
-              "answer": "adik perempuan",
-              "items": ["vocab:imouto"]
+              "choices": [
+                "おばあさんがくれました。",
+                "友だちがおかしをくれました。",
+                "おかしをぜんぶ食べました。"
+              ],
+              "answer": "おばあさんがくれました。",
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
             },
             {
               "id": "q2",
               "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "memandu, mengantar keliling"
-              },
-              "choices": ["あんないします", "おかし", "おばあさん", "くれます"],
-              "answer": "あんないします",
-              "items": ["vocab:annaishimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L03",
-              "prompt": {
-                "jp": "しょうかいします",
-                "audioText": "しょうかいします"
-              },
-              "choices": ["memperkenalkan", "memandu, mengantar keliling", "memperbaiki"],
-              "answer": "memperkenalkan",
-              "items": ["vocab:shoukaishimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
               "prompt": {
                 "id": "Saya memperbaiki sepeda adik laki-laki saya."
               },
-              "tokens": ["おとうと", "の", "じてんしゃ", "を", "なおして", "あげました"],
-              "distractors": ["じぶんで", "だけ"],
+              "choices": [
+                "おとうとのじてんしゃをなおしてあげました。",
+                "いもうとのしゃしんをとってあげました。",
+                "友だちにかさをかしてあげました。"
+              ],
+              "answer": "おとうとのじてんしゃをなおしてあげました。",
               "items": [
                 "pattern:te-agemasu",
                 "pattern:no",
@@ -877,52 +1086,13 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya memperkenalkan Mas Kim kepada Mbak Rina.",
-                "before": "リナさんにキムさんを",
-                "after": "あげます。"
-              },
-              "choices": ["しょうかいして", "あんないして", "くれて"],
-              "answer": "しょうかいして",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:san",
-                "vocab:shoukaishimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya meminjamkan payung kepada teman."
-              },
-              "choices": [
-                "ともだちにかさをかしてあげました。",
-                "ともだちにまちをあんないしてあげました。",
-                "ともだちにかさをかりました。"
-              ],
-              "answer": "ともだちにかさをかしてあげました。",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:kasa",
-                "vocab:kashimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q7",
+              "id": "q3",
               "type": "L06",
               "prompt": {
-                "jp": "いもうとのしゃしんをとってあげました。",
-                "audioText": "いもうとのしゃしんをとってあげました"
+                "id": "Saya memotret adik perempuan saya."
               },
-              "tokens": ["Saya", "memotret", "adik", "perempuan", "saya"],
-              "distractors": ["kakek", "memperkenalkan", "nenek"],
+              "tokens": ["いもうと", "の", "しゃしん", "を", "とって", "あげました"],
+              "distractors": ["おばあさん", "も"],
               "items": [
                 "pattern:te-agemasu",
                 "pattern:no",
@@ -934,32 +1104,14 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "いもうとにほんをよんであげます",
-              "choices": [
-                "いもうとにほんを読んであげます。",
-                "リナさんにキムさんをしょうかいしてあげます。",
-                "いもうとのしゃしんをとってあげました。"
-              ],
-              "answer": "いもうとにほんを読んであげます。",
-              "items": [
-                "pattern:te-agemasu",
-                "vocab:imouto",
-                "vocab:nihon",
-                "vocab:yomimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q9",
+              "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Saya mengantar teman keliling kota.",
-                "before": "ともだちにまちを",
+                "before": "友だちに町を",
                 "after": "あげました。"
               },
-              "choices": ["あんないして", "なおして", "しょうかいして"],
+              "choices": ["あんないして", "くれて", "しょうかいして"],
               "answer": "あんないして",
               "items": [
                 "pattern:te-agemasu",
@@ -971,13 +1123,28 @@
               ]
             },
             {
-              "id": "q10",
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya perbaiki sendiri."
+              },
+              "choices": [
+                "自分でなおします。",
+                "リナさんにキムさんをしょうかいしてあげます。",
+                "いもうとのしゃしんをとってあげました。"
+              ],
+              "answer": "自分でなおします。",
+              "items": ["vocab:jibunde", "vocab:naoshimasu"]
+            },
+            {
+              "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya memperkenalkan Mas Kim kepada Mbak Rina."
+                "jp": "リナさんにキムさんをしょうかいしてあげます。",
+                "audioText": "リナさんにキムさんをしょうかいしてあげます"
               },
-              "tokens": ["リナ", "さん", "に", "キム", "さん", "を", "しょうかいして", "あげます"],
-              "distractors": ["おとうと", "ね"],
+              "tokens": ["Saya", "memperkenalkan", "Mas", "Kim", "kepada", "Mbak", "Rina"],
+              "distractors": ["nenek", "kakek", "konser"],
               "items": [
                 "pattern:te-agemasu",
                 "pattern:san",
@@ -986,79 +1153,27 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "おとうとのじてんしゃをなおしてあげました。",
-                "audioText": "おとうとのじてんしゃをなおしてあげました"
-              },
+              "id": "q7",
+              "type": "L02",
+              "audioText": "なおしましょうか",
               "choices": [
-                "Saya memperbaiki sepeda adik laki-laki saya.",
-                "Saya memotret adik perempuan saya.",
-                "Saya memberi bunga kepada nenek."
-              ],
-              "answer": "Saya memperbaiki sepeda adik laki-laki saya.",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:otouto",
-                "vocab:jitensha",
-                "vocab:naoshimasu",
-                "vocab:agemasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya mengantar teman keliling kota."
-              },
-              "choices": [
-                "ともだちにまちをあんないしてあげました。",
-                "ともだちにかさをかしてあげました。",
-                "おばあさんに花をあげました。"
-              ],
-              "answer": "ともだちにまちをあんないしてあげました。",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:machi",
-                "vocab:annaishimasu",
-                "vocab:agemasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "instruction": "Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Temanmu bertanya siapa yang memberimu camilan. Itu dari nenek:",
-                "jp": "だれがくれましたか。"
-              },
-              "choices": [
-                "おばあさんがくれました。",
-                "ともだちがおかしをくれました。",
+                "なおしましょうか。",
+                "母がセーターをくれました。",
                 "おかしをぜんぶ食べました。"
               ],
-              "answer": "おばあさんがくれました。",
-              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
+              "answer": "なおしましょうか。",
+              "items": ["vocab:naoshimasu"]
             },
             {
-              "id": "q2",
-              "type": "L06",
+              "id": "q8",
+              "type": "L09",
               "prompt": {
-                "id": "Saat ulang tahun, teman memberi saya boneka."
+                "id": "Saat ulang tahun, teman memberi saya boneka.",
+                "before": "たんじょうびに友だちがぬいぐるみを",
+                "after": "。"
               },
-              "tokens": ["たんじょうび", "に", "ともだち", "が", "ぬいぐるみ", "を", "くれました"],
-              "distractors": ["いもうと", "や"],
+              "choices": ["くれました", "しょうかいしました", "なおしました"],
+              "answer": "くれました",
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
@@ -1070,45 +1185,13 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya perbaiki sendiri.",
-                "before": "じぶんで",
-                "after": "。"
-              },
-              "choices": ["なおします", "しょうかいします", "くれます"],
-              "answer": "なおします",
-              "items": ["vocab:jibunde", "vocab:naoshimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya memperkenalkan Mas Kim kepada Mbak Rina."
-              },
-              "choices": [
-                "リナさんにキムさんをしょうかいしてあげます。",
-                "リナさんにえいごをおしえます。",
-                "リナさんにあげます。"
-              ],
-              "answer": "リナさんにキムさんをしょうかいしてあげます。",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:san",
-                "vocab:shoukaishimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q5",
+              "id": "q9",
               "type": "L06",
               "prompt": {
-                "jp": "いもうとにほんを読んであげます。",
-                "audioText": "いもうとにほんをよんであげます"
+                "id": "Saya membacakan buku untuk adik perempuan saya."
               },
-              "tokens": ["Saya", "membacakan", "buku", "untuk", "adik", "perempuan", "saya"],
-              "distractors": ["memperkenalkan", "nenek", "kakek"],
+              "tokens": ["いもうと", "日本", "を", "読んで", "あげます"],
+              "distractors": ["おとうと", "います"],
               "items": [
                 "pattern:te-agemasu",
                 "vocab:imouto",
@@ -1118,91 +1201,25 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "いもうとのしゃしんをとってあげました",
-              "choices": [
-                "いもうとのしゃしんをとってあげました。",
-                "おとうとのじてんしゃをなおしてあげました。",
-                "としょかんでしゃしんをとってはいけません。"
-              ],
-              "answer": "いもうとのしゃしんをとってあげました。",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:imouto",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya mengantar teman keliling kota.",
-                "before": "ともだちにまちを",
-                "after": "あげました。"
-              },
-              "choices": ["あんないして", "なおして", "くれて"],
-              "answer": "あんないして",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:machi",
-                "vocab:annaishimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memotret adik perempuan saya."
-              },
-              "tokens": ["いもうと", "の", "しゃしん", "を", "とって", "あげました"],
-              "distractors": ["じぶんで", "より"],
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:imouto",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q9",
+              "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "なおしましょうか。",
-                "audioText": "なおしましょうか"
+                "jp": "いもうとのしゃしんをとってあげました。",
+                "audioText": "いもうとのしゃしんをとってあげました"
               },
               "choices": [
-                "Mau saya perbaiki?",
-                "Kakek memberi saya jam.",
-                "Saya meminjamkan payung kepada teman."
+                "Saya memotret adik perempuan saya.",
+                "Saya memperbaiki sepeda adik laki-laki saya.",
+                "Tidak boleh memotret di perpustakaan."
               ],
-              "answer": "Mau saya perbaiki?",
-              "items": ["vocab:naoshimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "リナさんにキムさんをしょうかいしてあげます",
-              "choices": [
-                "リナさんにキムさんをしょうかいしてあげます。",
-                "キムさんにペンをかしました。",
-                "リナさんにえいごをおしえます。"
-              ],
-              "answer": "リナさんにキムさんをしょうかいしてあげます。",
+              "answer": "Saya memotret adik perempuan saya.",
               "items": [
                 "pattern:te-agemasu",
-                "pattern:san",
-                "vocab:shoukaishimasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:imouto",
+                "vocab:shashin",
+                "vocab:torimasu",
                 "vocab:agemasu"
               ]
             },
@@ -1210,32 +1227,31 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya perbaiki sendiri."
+                "id": "Mau saya perbaiki?"
               },
               "choices": [
-                "じぶんでなおします。",
-                "ともだちは何をくれましたか。",
-                "おばあさんに花をあげました。"
+                "なおしましょうか。",
+                "リナさんにキムさんをしょうかいしてあげます。",
+                "いもうと日本を読んであげます。"
               ],
-              "answer": "じぶんでなおします。",
-              "items": ["vocab:jibunde", "vocab:naoshimasu"],
+              "answer": "なおしましょうか。",
+              "items": ["vocab:naoshimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ともだちにまちをあんないしてあげました。",
-                "audioText": "ともだちにまちをあんないしてあげました"
+                "jp": "いもうと日本を読んであげます。",
+                "audioText": "いもうとにほんをよんであげます"
               },
-              "tokens": ["Saya", "mengantar", "teman", "keliling", "kota"],
-              "distractors": ["memperkenalkan", "kakek", "nenek"],
+              "tokens": ["Saya", "membacakan", "buku", "untuk", "adik", "perempuan", "saya"],
+              "distractors": ["kakek", "nenek", "memperkenalkan"],
               "items": [
                 "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:machi",
-                "vocab:annaishimasu",
+                "vocab:imouto",
+                "vocab:nihon",
+                "vocab:yomimasu",
                 "vocab:agemasu"
               ],
               "bare": true
@@ -1255,12 +1271,12 @@
               "body": "てもらいます: saya menerima bantuan, orangnya ditandai に. てくれます: orang lain membantu saya, orangnya ditandai が.",
               "examples": [
                 {
-                  "jp": "ともだちにしゅくだいをてつだってもらいました。",
+                  "jp": "友だちにしゅくだいをてつだってもらいました。",
                   "meaning": "Saya dibantu teman mengerjakan PR.",
                   "audioText": "ともだちにしゅくだいをてつだってもらいました"
                 },
                 {
-                  "jp": "せんせいがかんじをおしえてくれました。",
+                  "jp": "先生がかんじをおしえてくれました。",
                   "meaning": "Guru mengajari saya kanji.",
                   "audioText": "せんせいがかんじをおしえてくれました"
                 }
@@ -1275,7 +1291,7 @@
               "prompt": {
                 "id": "menjelaskan"
               },
-              "choices": ["せつめいします", "なおします", "くれます", "ぬいぐるみ"],
+              "choices": ["せつめいします", "なおします", "おばあさん", "おかし"],
               "answer": "せつめいします",
               "items": ["vocab:setsumeishimasu"]
             },
@@ -1283,13 +1299,13 @@
               "id": "q2",
               "type": "L03",
               "prompt": {
-                "jp": "ともだちにしゅくだいをてつだってもらいました。",
+                "jp": "友だちにしゅくだいをてつだってもらいました。",
                 "audioText": "ともだちにしゅくだいをてつだってもらいました"
               },
               "choices": [
                 "Saya dibantu teman mengerjakan PR.",
-                "Saat ulang tahun, teman memberi saya boneka.",
-                "Anda dibantu siapa?"
+                "Anda dibantu siapa?",
+                "Saya mengantar teman keliling kota."
               ],
               "answer": "Saya dibantu teman mengerjakan PR.",
               "items": [
@@ -1305,12 +1321,12 @@
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "せんせいがかんじをおしえてくれました。",
+                "jp": "先生がかんじをおしえてくれました。",
                 "audioText": "せんせいがかんじをおしえてくれました"
               },
               "choices": [
                 "Guru mengajari saya kanji.",
-                "Saat ulang tahun, teman memberi saya boneka.",
+                "Teman memberi saya camilan.",
                 "Ibu memberi saya sweter."
               ],
               "answer": "Guru mengajari saya kanji.",
@@ -1325,12 +1341,71 @@
             },
             {
               "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membacakan buku untuk adik perempuan saya."
+              },
+              "choices": [
+                "いもうと日本を読んであげます。",
+                "リナさんにキムさんをしょうかいしてあげます。",
+                "いもうとのしゃしんをとってあげました。"
+              ],
+              "answer": "いもうと日本を読んであげます。",
+              "items": [
+                "pattern:te-agemasu",
+                "vocab:imouto",
+                "vocab:nihon",
+                "vocab:yomimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya mengantar teman keliling kota.",
+                "before": "友だちに町を",
+                "after": "あげました。"
+              },
+              "choices": ["あんないして", "くれて", "なおして"],
+              "answer": "あんないして",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:machi",
+                "vocab:annaishimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L03",
+              "prompt": {
+                "jp": "リナさんにキムさんをしょうかいしてあげます。",
+                "audioText": "リナさんにキムさんをしょうかいしてあげます"
+              },
+              "choices": [
+                "Saya memperkenalkan Mas Kim kepada Mbak Rina.",
+                "Saya memberikannya kepada Mbak Rina.",
+                "Saya meminjamkan payung kepada Mas Kim."
+              ],
+              "answer": "Saya memperkenalkan Mas Kim kepada Mbak Rina.",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:san",
+                "vocab:shoukaishimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Pak Tanaka menjelaskannya kepada saya."
               },
               "tokens": ["たなか", "さん", "が", "せつめいして", "くれました"],
-              "distractors": ["いもうと", "ください"],
+              "distractors": ["ぬいぐるみ", "も"],
               "items": [
                 "pattern:san",
                 "pattern:te-kuremasu",
@@ -1340,36 +1415,15 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Anda dibantu siapa?",
-                "before": "",
-                "after": "にてつだってもらいましたか。"
+                "id": "Mbak Rina meminjami saya payung.",
+                "before": "リナさんがかさをかして",
+                "after": "。"
               },
-              "choices": ["だれ", "どちら", "何時"],
-              "answer": "だれ",
-              "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:dare",
-                "vocab:tetsudaimasu",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Mbak Rina meminjami saya payung."
-              },
-              "choices": [
-                "リナさんがかさをかしてくれました。",
-                "母がセーターをくれました。",
-                "せんせいがかんじをおしえてくれました。"
-              ],
-              "answer": "リナさんがかさをかしてくれました。",
+              "choices": ["くれました", "せつめいしました", "あんないしました"],
+              "answer": "くれました",
               "items": [
                 "pattern:san",
                 "pattern:te-kuremasu",
@@ -1380,31 +1434,15 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q9",
+              "type": "L04",
               "prompt": {
-                "jp": "せんせいがかんじをおしえてくれました。",
-                "audioText": "せんせいがかんじをおしえてくれました"
+                "id": "Anda dibantu siapa?"
               },
-              "tokens": ["Guru", "mengajari", "saya", "kanji"],
-              "distractors": ["kakek", "memperkenalkan", "nenek"],
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:sensei",
-                "vocab:kanji",
-                "vocab:oshiemasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "だれにてつだってもらいましたか",
               "choices": [
                 "だれにてつだってもらいましたか。",
                 "だれにもらいましたか。",
-                "ともだちにしゅくだいをてつだってもらいました。"
+                "友だちにしゅくだいをてつだってもらいました。"
               ],
               "answer": "だれにてつだってもらいましたか。",
               "items": [
@@ -1417,53 +1455,15 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Pak Tanaka menjelaskannya kepada saya.",
-                "before": "たなかさんが",
-                "after": "くれました。"
-              },
-              "choices": ["せつめいして", "しょうかいして", "くれて"],
-              "answer": "せつめいして",
-              "items": [
-                "pattern:san",
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:setsumeishimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Mbak Rina meminjami saya payung."
-              },
-              "tokens": ["リナ", "さん", "が", "かさ", "を", "かして", "くれました"],
-              "distractors": ["しょうかいします", "よ"],
-              "items": [
-                "pattern:san",
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:kasa",
-                "vocab:kashimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "だれにてつだってもらいましたか。",
-                "audioText": "だれにてつだってもらいましたか"
-              },
+              "type": "L02",
+              "audioText": "だれにてつだってもらいましたか",
               "choices": [
-                "Anda dibantu siapa?",
-                "Anda menerimanya dari siapa?",
-                "Saya dibantu teman mengerjakan PR."
+                "だれにてつだってもらいましたか。",
+                "だれにもらいましたか。",
+                "友だちにしゅくだいをてつだってもらいました。"
               ],
-              "answer": "Anda dibantu siapa?",
+              "answer": "だれにてつだってもらいましたか。",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -1471,28 +1471,43 @@
                 "vocab:dare",
                 "vocab:tetsudaimasu",
                 "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんがかさをかしてくれました。",
+                "audioText": "リナさんがかさをかしてくれました"
+              },
+              "tokens": ["Mbak", "Rina", "meminjami", "saya", "payung"],
+              "distractors": ["nenek", "menjelaskan", "kakek"],
+              "items": [
+                "pattern:san",
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:kasa",
+                "vocab:kashimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Saya dibantu teman mengerjakan PR."
+                "id": "Pak Tanaka menjelaskannya kepada saya.",
+                "before": "たなかさんが",
+                "after": "くれました。"
               },
-              "choices": [
-                "ともだちにしゅくだいをてつだってもらいました。",
-                "ともだちにかさをかしてあげました。",
-                "ともだちにまちをあんないしてあげました。"
-              ],
-              "answer": "ともだちにしゅくだいをてつだってもらいました。",
+              "choices": ["せつめいして", "あんないして", "なおして"],
+              "answer": "せつめいして",
               "items": [
-                "pattern:te-moraimasu",
+                "pattern:san",
+                "pattern:te-kuremasu",
                 "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:shukudai",
-                "vocab:tetsudaimasu",
-                "vocab:moraimasu"
+                "vocab:setsumeishimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             }
@@ -1507,7 +1522,7 @@
               "prompt": {
                 "id": "persiapan"
               },
-              "choices": ["じゅんび", "なおします", "せつめいします", "おかし"],
+              "choices": ["じゅんび", "ぬいぐるみ", "なおします", "せつめいします"],
               "answer": "じゅんび",
               "items": ["vocab:junbi"]
             },
@@ -1518,49 +1533,67 @@
                 "jp": "つれて行きます",
                 "audioText": "つれていきます"
               },
-              "choices": ["membawa (orang) pergi", "menjelaskan", "memperbaiki"],
+              "choices": ["membawa (orang) pergi", "memberi (kepada saya)", "menjelaskan"],
               "answer": "membawa (orang) pergi",
               "items": ["vocab:tsureteikimasu"]
             },
             {
               "id": "q3",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ayah mengajak saya ke taman."
+                "id": "Pak Tanaka menjelaskannya kepada saya."
               },
-              "tokens": ["父", "が", "こうえん", "へ", "つれて行って", "くれました"],
-              "distractors": ["じゅんび", "ね"],
+              "choices": [
+                "たなかさんがせつめいしてくれました。",
+                "リナさんがかさをかしてくれました。",
+                "母がセーターをくれました。"
+              ],
+              "answer": "たなかさんがせつめいしてくれました。",
               "items": [
+                "pattern:san",
                 "pattern:te-kuremasu",
-                "pattern:e-ikimasu",
                 "pattern:mashita",
-                "vocab:chichi",
-                "vocab:kouen",
-                "vocab:tsureteikimasu",
+                "vocab:setsumeishimasu",
                 "vocab:kuremasu"
               ]
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Guru mengajari saya kanji.",
-                "before": "せんせいがかんじをおしえて",
-                "after": "。"
+                "id": "Saya minta difotokan."
               },
-              "choices": ["くれました", "しょうかいしました", "せつめいしました"],
-              "answer": "くれました",
+              "tokens": ["しゃしん", "を", "とって", "もらいました"],
+              "distractors": ["ぜんぶ", "な"],
               "items": [
-                "pattern:te-kuremasu",
+                "pattern:te-moraimasu",
                 "pattern:mashita",
-                "vocab:sensei",
-                "vocab:kanji",
-                "vocab:oshiemasu",
-                "vocab:kuremasu"
+                "vocab:shashin",
+                "vocab:torimasu",
+                "vocab:moraimasu"
               ]
             },
             {
               "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya harus menyiapkan untuk besok.",
+                "before": "あしたの",
+                "after": "をしなければなりません。"
+              },
+              "choices": ["じゅんび", "おじいさん", "おばあさん"],
+              "answer": "じゅんび",
+              "items": [
+                "pattern:nakereba",
+                "pattern:no",
+                "vocab:ashita",
+                "vocab:junbi",
+                "vocab:shimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q6",
               "type": "L04",
               "prompt": {
                 "id": "Ibu menyiapkan pesta untuk saya."
@@ -1568,7 +1601,7 @@
               "choices": [
                 "母がパーティーのじゅんびをしてくれました。",
                 "母がセーターをくれました。",
-                "おじいさんがとけいをくれました。"
+                "リナさんがかさをかしてくれました。"
               ],
               "answer": "母がパーティーのじゅんびをしてくれました。",
               "items": [
@@ -1583,14 +1616,34 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "ともだちにしゅくだいをてつだってもらいました。",
-                "audioText": "ともだちにしゅくだいをてつだってもらいました"
+                "jp": "父がこうえんへつれて行ってくれました。",
+                "audioText": "ちちがこうえんへつれていってくれました"
               },
-              "tokens": ["Saya", "dibantu", "teman", "mengerjakan", "PR"],
-              "distractors": ["menjelaskan", "memperkenalkan", "kakek"],
+              "tokens": ["Ayah", "mengajak", "saya", "ke", "taman"],
+              "distractors": ["kakek", "memperkenalkan", "nenek"],
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:e-ikimasu",
+                "pattern:mashita",
+                "vocab:chichi",
+                "vocab:kouen",
+                "vocab:tsureteikimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "ともだちにしゅくだいをてつだってもらいました",
+              "choices": [
+                "友だちにしゅくだいをてつだってもらいました。",
+                "友だちにかさをかしてあげました。",
+                "友だちに町をあんないしてあげました。"
+              ],
+              "answer": "友だちにしゅくだいをてつだってもらいました。",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -1601,9 +1654,70 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "あしたのじゅんびをしなければなりません",
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Guru mengajari saya kanji.",
+                "before": "先生がかんじをおしえて",
+                "after": "。"
+              },
+              "choices": ["くれました", "しょうかいしました", "なおしました"],
+              "answer": "くれました",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:sensei",
+                "vocab:kanji",
+                "vocab:oshiemasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Guru mengajari saya kanji."
+              },
+              "tokens": ["先生", "が", "かんじ", "を", "おしえて", "くれました"],
+              "distractors": ["しょうかいします", "か"],
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:sensei",
+                "vocab:kanji",
+                "vocab:oshiemasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "友だちにしゅくだいをてつだってもらいました。",
+                "audioText": "ともだちにしゅくだいをてつだってもらいました"
+              },
+              "choices": [
+                "Saya dibantu teman mengerjakan PR.",
+                "Saat ulang tahun, teman memberi saya boneka.",
+                "Anda dibantu siapa?"
+              ],
+              "answer": "Saya dibantu teman mengerjakan PR.",
+              "items": [
+                "pattern:te-moraimasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:shukudai",
+                "vocab:tetsudaimasu",
+                "vocab:moraimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya harus menyiapkan untuk besok."
+              },
               "choices": [
                 "あしたのじゅんびをしなければなりません。",
                 "母がパーティーのじゅんびをしてくれました。",
@@ -1617,105 +1731,6 @@
                 "vocab:junbi",
                 "vocab:shimasu",
                 "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya minta difotokan.",
-                "before": "しゃしんをとって",
-                "after": "。"
-              },
-              "choices": ["もらいました", "つれて行きました", "しょうかいしました"],
-              "answer": "もらいました",
-              "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Ibu menyiapkan pesta untuk saya."
-              },
-              "tokens": ["母", "が", "パーティー", "の", "じゅんび", "を", "して", "くれました"],
-              "distractors": ["おばあさん", "は"],
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:paatii",
-                "vocab:junbi",
-                "vocab:shimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "父がこうえんへつれて行ってくれました。",
-                "audioText": "ちちがこうえんへつれていってくれました"
-              },
-              "choices": [
-                "Ayah mengajak saya ke taman.",
-                "Ibu memberi saya sweter.",
-                "Mbak Rina meminjami saya payung."
-              ],
-              "answer": "Ayah mengajak saya ke taman.",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:e-ikimasu",
-                "pattern:mashita",
-                "vocab:chichi",
-                "vocab:kouen",
-                "vocab:tsureteikimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Guru mengajari saya kanji."
-              },
-              "choices": [
-                "せんせいがかんじをおしえてくれました。",
-                "母がセーターをくれました。",
-                "リナさんがかさをかしてくれました。"
-              ],
-              "answer": "せんせいがかんじをおしえてくれました。",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:sensei",
-                "vocab:kanji",
-                "vocab:oshiemasu",
-                "vocab:kuremasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "しゃしんをとってもらいました。",
-                "audioText": "しゃしんをとってもらいました"
-              },
-              "tokens": ["Saya", "minta", "difotokan"],
-              "distractors": ["kakek", "nenek", "persiapan"],
-              "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:moraimasu"
               ],
               "bare": true
             }
@@ -1732,11 +1747,11 @@
                 "jp": "だれにてつだってもらいましたか。"
               },
               "choices": [
-                "ともだちにしゅくだいをてつだってもらいました。",
-                "せんせいがかんじをおしえてくれました。",
+                "友だちにしゅくだいをてつだってもらいました。",
+                "先生がかんじをおしえてくれました。",
                 "リナさんがかさをかしてくれました。"
               ],
-              "answer": "ともだちにしゅくだいをてつだってもらいました。",
+              "answer": "友だちにしゅくだいをてつだってもらいました。",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -1755,8 +1770,8 @@
               },
               "choices": [
                 "リナさんがかさをかしてくれました。",
-                "ともだちにかさをかしてあげました。",
-                "ともだちがおかしをくれました。"
+                "友だちにかさをかしてあげました。",
+                "友だちがおかしをくれました。"
               ],
               "answer": "リナさんがかさをかしてくれました。",
               "items": [
@@ -1775,7 +1790,7 @@
                 "id": "Ayah mengajak saya ke taman."
               },
               "tokens": ["父", "が", "こうえん", "へ", "つれて行って", "くれました"],
-              "distractors": ["しょうかいします", "ね"],
+              "distractors": ["くれます", "じゃないです"],
               "items": [
                 "pattern:te-kuremasu",
                 "pattern:e-ikimasu",
@@ -1790,71 +1805,12 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Pak Tanaka menjelaskannya kepada saya.",
-                "before": "たなかさんがせつめいして",
-                "after": "。"
+                "id": "Anda dibantu siapa?",
+                "before": "",
+                "after": "にてつだってもらいましたか。"
               },
-              "choices": ["くれました", "せつめいしました", "あんないしました"],
-              "answer": "くれました",
-              "items": [
-                "pattern:san",
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:setsumeishimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Ibu menyiapkan pesta untuk saya."
-              },
-              "choices": [
-                "母がパーティーのじゅんびをしてくれました。",
-                "母がセーターをくれました。",
-                "たんじょうびにともだちがぬいぐるみをくれました。"
-              ],
-              "answer": "母がパーティーのじゅんびをしてくれました。",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:paatii",
-                "vocab:junbi",
-                "vocab:shimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "ともだちにまちをあんないしてあげました。",
-                "audioText": "ともだちにまちをあんないしてあげました"
-              },
-              "tokens": ["Saya", "mengantar", "teman", "keliling", "kota"],
-              "distractors": ["nenek", "memperkenalkan", "persiapan"],
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:machi",
-                "vocab:annaishimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "だれにてつだってもらいましたか",
-              "choices": [
-                "だれにてつだってもらいましたか。",
-                "だれにもらいましたか。",
-                "ともだちにしゅくだいをてつだってもらいました。"
-              ],
-              "answer": "だれにてつだってもらいましたか。",
+              "choices": ["だれ", "どうして", "何時"],
+              "answer": "だれ",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -1865,53 +1821,35 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
+              "id": "q5",
+              "type": "L04",
               "prompt": {
-                "id": "Mbak Rina meminjami saya payung.",
-                "before": "リナさんがかさをかして",
-                "after": "。"
+                "id": "Saya mengantar teman keliling kota."
               },
-              "choices": ["くれました", "なおしました", "あんないしました"],
-              "answer": "くれました",
+              "choices": [
+                "友だちに町をあんないしてあげました。",
+                "友だちにかさをかしてあげました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。"
+              ],
+              "answer": "友だちに町をあんないしてあげました。",
               "items": [
-                "pattern:san",
-                "pattern:te-kuremasu",
+                "pattern:te-agemasu",
                 "pattern:mashita",
-                "vocab:kasa",
-                "vocab:kashimasu",
-                "vocab:kuremasu"
+                "vocab:tomodachi",
+                "vocab:machi",
+                "vocab:annaishimasu",
+                "vocab:agemasu"
               ]
             },
             {
-              "id": "q9",
+              "id": "q6",
               "type": "L06",
-              "prompt": {
-                "id": "Saya minta difotokan."
-              },
-              "tokens": ["しゃしん", "を", "とって", "もらいました"],
-              "distractors": ["ぬいぐるみ", "の"],
-              "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
               "prompt": {
                 "jp": "たなかさんがせつめいしてくれました。",
                 "audioText": "たなかさんがせつめいしてくれました"
               },
-              "choices": [
-                "Pak Tanaka menjelaskannya kepada saya.",
-                "Mbak Rina meminjami saya payung.",
-                "Ibu memberi saya sweter."
-              ],
-              "answer": "Pak Tanaka menjelaskannya kepada saya.",
+              "tokens": ["Pak", "Tanaka", "menjelaskannya", "kepada", "saya"],
+              "distractors": ["memperkenalkan", "nenek", "menjelaskan"],
               "items": [
                 "pattern:san",
                 "pattern:te-kuremasu",
@@ -1921,11 +1859,9 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya minta difotokan."
-              },
+              "id": "q7",
+              "type": "L02",
+              "audioText": "しゃしんをとってもらいました",
               "choices": [
                 "しゃしんをとってもらいました。",
                 "いもうとのしゃしんをとってあげました。",
@@ -1938,6 +1874,87 @@
                 "vocab:shashin",
                 "vocab:torimasu",
                 "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Ibu menyiapkan pesta untuk saya.",
+                "before": "母がパーティーの",
+                "after": "をしてくれました。"
+              },
+              "choices": ["じゅんび", "おとうと", "ぬいぐるみ"],
+              "answer": "じゅんび",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:paatii",
+                "vocab:junbi",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Mbak Rina meminjami saya payung."
+              },
+              "tokens": ["リナ", "さん", "が", "かさ", "を", "かして", "くれました"],
+              "distractors": ["いもうと", "ね"],
+              "items": [
+                "pattern:san",
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:kasa",
+                "vocab:kashimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "だれにてつだってもらいましたか。",
+                "audioText": "だれにてつだってもらいましたか"
+              },
+              "choices": [
+                "Anda dibantu siapa?",
+                "Anda menerimanya dari siapa?",
+                "Saya dibantu teman mengerjakan PR."
+              ],
+              "answer": "Anda dibantu siapa?",
+              "items": [
+                "pattern:te-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:tetsudaimasu",
+                "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Mbak Rina meminjami saya payung."
+              },
+              "choices": [
+                "リナさんがかさをかしてくれました。",
+                "母がパーティーのじゅんびをしてくれました。",
+                "友だちがおかしをくれました。"
+              ],
+              "answer": "リナさんがかさをかしてくれました。",
+              "items": [
+                "pattern:san",
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:kasa",
+                "vocab:kashimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             },
@@ -1945,18 +1962,19 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "父がこうえんへつれて行ってくれました。",
-                "audioText": "ちちがこうえんへつれていってくれました"
+                "jp": "母がパーティーのじゅんびをしてくれました。",
+                "audioText": "ははがパーティーのじゅんびをしてくれました"
               },
-              "tokens": ["Ayah", "mengajak", "saya", "ke", "taman"],
-              "distractors": ["memperkenalkan", "kakek", "nenek"],
+              "tokens": ["Ibu", "menyiapkan", "pesta", "untuk", "saya"],
+              "distractors": ["menjelaskan", "nenek", "kakek"],
               "items": [
                 "pattern:te-kuremasu",
-                "pattern:e-ikimasu",
+                "pattern:no",
                 "pattern:mashita",
-                "vocab:chichi",
-                "vocab:kouen",
-                "vocab:tsureteikimasu",
+                "vocab:haha",
+                "vocab:paatii",
+                "vocab:junbi",
+                "vocab:shimasu",
                 "vocab:kuremasu"
               ],
               "bare": true
@@ -1977,7 +1995,7 @@
               "prompt": {
                 "id": "perayaan, hadiah ucapan selamat"
               },
-              "choices": ["おいわい", "ぬいぐるみ", "なおします", "じゅんび"],
+              "choices": ["おいわい", "じゅんび", "あんないします", "ぬいぐるみ"],
               "answer": "おいわい",
               "items": ["vocab:oiwai"]
             },
@@ -1988,7 +2006,7 @@
               "prompt": {
                 "id": "surat"
               },
-              "choices": ["てがみ", "ぬいぐるみ", "おかし", "くれます"],
+              "choices": ["てがみ", "おじいさん", "おばあさん", "おかし"],
               "answer": "てがみ",
               "items": ["vocab:tegami"]
             },
@@ -1999,7 +2017,7 @@
               "prompt": {
                 "id": "senang, gembira"
               },
-              "choices": ["よろこびます", "なおします", "くれます", "おばあさん"],
+              "choices": ["よろこびます", "おいわい", "なおします", "おばあさん"],
               "answer": "よろこびます",
               "items": ["vocab:yorokobimasu"]
             },
@@ -2021,30 +2039,64 @@
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "id": "Ibu membelikan kue untuk saya."
+                "id": "Saya harus menyiapkan untuk besok."
               },
-              "tokens": ["母", "が", "ケーキ", "を", "買って", "くれました"],
-              "distractors": ["おとうと", "ね"],
+              "choices": [
+                "あしたのじゅんびをしなければなりません。",
+                "母がパーティーのじゅんびをしてくれました。",
+                "あしたまでにレポートを出さなければなりません。"
+              ],
+              "answer": "あしたのじゅんびをしなければなりません。",
               "items": [
-                "pattern:te-kuremasu",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:keeki",
-                "vocab:kaimasu",
-                "vocab:kuremasu"
+                "pattern:nakereba",
+                "pattern:no",
+                "vocab:ashita",
+                "vocab:junbi",
+                "vocab:shimasu",
+                "vocab:narimasu"
               ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
+                "id": "Ayah mengajak saya ke taman.",
+                "before": "父がこうえんへ",
+                "after": "くれました。"
+              },
+              "choices": ["つれて行って", "くれて", "しょうかいして"],
+              "answer": "つれて行って",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:e-ikimasu",
+                "pattern:mashita",
+                "vocab:chichi",
+                "vocab:kouen",
+                "vocab:tsureteikimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kita memberi hadiah apa, ya?"
+              },
+              "tokens": ["おいわい", "に", "何", "を", "あげましょうか"],
+              "distractors": ["せつめいします", "まで"],
+              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
                 "id": "Hari ini adalah ulang tahun nenek.",
-                "before": "きょうは",
+                "before": "今日は",
                 "after": "のたんじょうびです。"
               },
-              "choices": ["おばあさん", "じゅんび", "ぬいぐるみ"],
+              "choices": ["おばあさん", "おいわい", "いもうと"],
               "answer": "おばあさん",
               "items": [
                 "pattern:no",
@@ -2055,15 +2107,27 @@
               ]
             },
             {
-              "id": "q7",
+              "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya menuliskan surat untuk nenek."
+                "id": "Ayo kita beri bunga."
               },
+              "choices": [
+                "花をあげましょう。",
+                "おばあさんに花をあげました。",
+                "母に花をあげました。"
+              ],
+              "answer": "花をあげましょう。",
+              "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "おばあさんにてがみをかいてあげました",
               "choices": [
                 "おばあさんにてがみを書いてあげました。",
                 "おばあさんに花をあげました。",
-                "ともだちにかさをかしてあげました。"
+                "友だちに町をあんないしてあげました。"
               ],
               "answer": "おばあさんにてがみを書いてあげました。",
               "items": [
@@ -2076,71 +2140,41 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "花をあげましょう。",
-                "audioText": "はなをあげましょう"
-              },
-              "tokens": ["Ayo", "kita", "beri", "bunga"],
-              "distractors": ["nenek", "memperkenalkan", "surat"],
-              "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "おいわいになにをあげましょうか",
-              "choices": [
-                "おいわいに何をあげましょうか。",
-                "スーパーへ何を買いに行きますか。",
-                "お父さんに何をもらいましたか。"
-              ],
-              "answer": "おいわいに何をあげましょうか。",
-              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Ayo kita beri bunga."
-              },
-              "tokens": ["花", "を", "あげましょう"],
-              "distractors": ["おばあさん", "は"],
-              "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
-            },
-            {
               "id": "q11",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Kita memberi hadiah apa, ya?",
-                "before": "",
-                "after": "に何をあげましょうか。"
+                "jp": "母がケーキを買ってくれました。",
+                "audioText": "ははがケーキをかってくれました"
               },
-              "choices": ["おいわい", "いもうと", "てがみ"],
-              "answer": "おいわい",
-              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"],
+              "tokens": ["Ibu", "membelikan", "kue", "untuk", "saya"],
+              "distractors": ["memperkenalkan", "nenek", "surat"],
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:keeki",
+                "vocab:kaimasu",
+                "vocab:kuremasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "おばあさんにてがみを書いてあげました。",
-                "audioText": "おばあさんにてがみをかいてあげました"
+                "id": "Ibu membelikan kue untuk saya.",
+                "before": "母がケーキを買って",
+                "after": "。"
               },
-              "choices": [
-                "Saya menuliskan surat untuk nenek.",
-                "Saya memberi bunga kepada nenek.",
-                "Saya mengantar teman keliling kota."
-              ],
-              "answer": "Saya menuliskan surat untuk nenek.",
+              "choices": ["くれました", "つれて行きました", "なおしました"],
+              "answer": "くれました",
               "items": [
-                "pattern:te-agemasu",
+                "pattern:te-kuremasu",
                 "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:tegami",
-                "vocab:kakimasu",
-                "vocab:agemasu"
+                "vocab:haha",
+                "vocab:keeki",
+                "vocab:kaimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             }
@@ -2152,45 +2186,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Ibu menyiapkan pesta untuk saya."
-              },
-              "tokens": ["母", "が", "パーティー", "の", "じゅんび", "を", "して", "くれました"],
-              "distractors": ["おじいさん", "な"],
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:paatii",
-                "vocab:junbi",
-                "vocab:shimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Kita memberi hadiah apa, ya?",
-                "before": "",
-                "after": "に何をあげましょうか。"
-              },
-              "choices": ["おいわい", "いもうと", "おばあさん"],
-              "answer": "おいわい",
-              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
                 "id": "Ibu membelikan kue untuk saya."
               },
-              "choices": [
-                "母がケーキを買ってくれました。",
-                "母がパーティーのじゅんびをしてくれました。",
-                "母がセーターをくれました。"
-              ],
-              "answer": "母がケーキを買ってくれました。",
+              "tokens": ["母", "が", "ケーキ", "を", "買って", "くれました"],
+              "distractors": ["くれます", "よ"],
               "items": [
                 "pattern:te-kuremasu",
                 "pattern:mashita",
@@ -2201,14 +2200,15 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L06",
+              "id": "q2",
+              "type": "L09",
               "prompt": {
-                "jp": "おばあさんはとてもよろこんでくれました。",
-                "audioText": "おばあさんはとてもよろこんでくれました"
+                "id": "Nenek senang sekali.",
+                "before": "",
+                "after": "はとてもよろこんでくれました。"
               },
-              "tokens": ["Nenek", "senang", "sekali"],
-              "distractors": ["kakek", "surat", "memperkenalkan"],
+              "choices": ["おばあさん", "じゅんび", "てがみ"],
+              "answer": "おばあさん",
               "items": [
                 "pattern:te-kuremasu",
                 "pattern:totemo-amari",
@@ -2220,78 +2220,7 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "おばあさんにてがみをかいてあげました",
-              "choices": [
-                "おばあさんにてがみを書いてあげました。",
-                "おばあさんに花をあげました。",
-                "ともだちにかさをかしてあげました。"
-              ],
-              "answer": "おばあさんにてがみを書いてあげました。",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:tegami",
-                "vocab:kakimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Nenek yang memberikannya.",
-                "before": "おばあさんが",
-                "after": "。"
-              },
-              "choices": ["くれました", "つれて行きました", "せつめいしました"],
-              "answer": "くれました",
-              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memotret adik perempuan saya."
-              },
-              "tokens": ["いもうと", "の", "しゃしん", "を", "とって", "あげました"],
-              "distractors": ["よろこびます", "よ"],
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:no",
-                "pattern:mashita",
-                "vocab:imouto",
-                "vocab:shashin",
-                "vocab:torimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "おばあさんにてがみを書いてあげました。",
-                "audioText": "おばあさんにてがみをかいてあげました"
-              },
-              "choices": [
-                "Saya menuliskan surat untuk nenek.",
-                "Saya memberi bunga kepada nenek.",
-                "Saya meminjamkan payung kepada teman."
-              ],
-              "answer": "Saya menuliskan surat untuk nenek.",
-              "items": [
-                "pattern:te-agemasu",
-                "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:tegami",
-                "vocab:kakimasu",
-                "vocab:agemasu"
-              ]
-            },
-            {
-              "id": "q9",
+              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Ibu menyiapkan pesta untuk saya."
@@ -2314,47 +2243,55 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "おばあさんはとてもよろこんでくれました",
-              "choices": [
-                "おばあさんはとてもよろこんでくれました。",
-                "おばあさんがくれました。",
-                "きょうはおばあさんのたんじょうびです。"
-              ],
-              "answer": "おばあさんはとてもよろこんでくれました。",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:totemo-amari",
-                "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:totemo",
-                "vocab:yorokobimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q11",
+              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "おいわいに何をあげましょうか。",
                 "audioText": "おいわいになにをあげましょうか"
               },
               "tokens": ["Kita", "memberi", "hadiah", "apa", "ya"],
-              "distractors": ["kakek", "nenek", "menjelaskan"],
-              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"],
-              "bare": true
+              "distractors": ["kakek", "memperkenalkan", "nenek"],
+              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
             },
             {
-              "id": "q12",
+              "id": "q5",
+              "type": "L02",
+              "audioText": "おばあさんがくれました",
+              "choices": [
+                "おばあさんがくれました。",
+                "たんじょうびに友だちがぬいぐるみをくれました。",
+                "リナさんがかさをかしてくれました。"
+              ],
+              "answer": "おばあさんがくれました。",
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya memotret adik perempuan saya.",
+                "id": "Saya menuliskan surat untuk nenek.",
                 "before": "",
-                "after": "のしゃしんをとってあげました。"
+                "after": "にてがみを書いてあげました。"
               },
-              "choices": ["いもうと", "おいわい", "おとうと"],
-              "answer": "いもうと",
+              "choices": ["おばあさん", "おかし", "いもうと"],
+              "answer": "おばあさん",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:obaasan",
+                "vocab:tegami",
+                "vocab:kakimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya memotret adik perempuan saya."
+              },
+              "tokens": ["いもうと", "の", "しゃしん", "を", "とって", "あげました"],
+              "distractors": ["よろこびます", "か"],
               "items": [
                 "pattern:te-agemasu",
                 "pattern:no",
@@ -2363,6 +2300,94 @@
                 "vocab:shashin",
                 "vocab:torimasu",
                 "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "母がパーティーのじゅんびをしてくれました。",
+                "audioText": "ははがパーティーのじゅんびをしてくれました"
+              },
+              "choices": [
+                "Ibu menyiapkan pesta untuk saya.",
+                "Ibu memberi saya sweter.",
+                "Ibu membelikan kue untuk saya."
+              ],
+              "answer": "Ibu menyiapkan pesta untuk saya.",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:no",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:paatii",
+                "vocab:junbi",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya menuliskan surat untuk nenek."
+              },
+              "choices": [
+                "おばあさんにてがみを書いてあげました。",
+                "おばあさんに花をあげました。",
+                "友だちに町をあんないしてあげました。"
+              ],
+              "answer": "おばあさんにてがみを書いてあげました。",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:obaasan",
+                "vocab:tegami",
+                "vocab:kakimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "おいわいになにをあげましょうか",
+              "choices": [
+                "おいわいに何をあげましょうか。",
+                "スーパーへ何を買いに行きますか。",
+                "お父さんに何をもらいましたか。"
+              ],
+              "answer": "おいわいに何をあげましょうか。",
+              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "おばあさんがくれました。",
+                "audioText": "おばあさんがくれました"
+              },
+              "tokens": ["Nenek", "yang", "memberikannya"],
+              "distractors": ["menjelaskan", "surat", "kakek"],
+              "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Ibu membelikan kue untuk saya.",
+                "before": "母がケーキを買って",
+                "after": "。"
+              },
+              "choices": ["くれました", "あんないしました", "よろこびました"],
+              "answer": "くれました",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:keeki",
+                "vocab:kaimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             }
@@ -2379,11 +2404,11 @@
                 "jp": "だれにてつだってもらいましたか。"
               },
               "choices": [
-                "ともだちにしゅくだいをてつだってもらいました。",
-                "せんせいがかんじをおしえてくれました。",
+                "友だちにしゅくだいをてつだってもらいました。",
+                "先生がかんじをおしえてくれました。",
                 "リナさんがかさをかしてくれました。"
               ],
-              "answer": "ともだちにしゅくだいをてつだってもらいました。",
+              "answer": "友だちにしゅくだいをてつだってもらいました。",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -2395,12 +2420,45 @@
             },
             {
               "id": "q2",
+              "type": "L04",
+              "prompt": {
+                "id": "Kita memberi hadiah apa, ya?"
+              },
+              "choices": [
+                "おいわいに何をあげましょうか。",
+                "お父さんに何をもらいましたか。",
+                "スーパーへ何を買いに行きますか。"
+              ],
+              "answer": "おいわいに何をあげましょうか。",
+              "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya menuliskan surat untuk nenek.",
+                "before": "おばあさんに",
+                "after": "を書いてあげました。"
+              },
+              "choices": ["てがみ", "じゅんび", "おいわい"],
+              "answer": "てがみ",
+              "items": [
+                "pattern:te-agemasu",
+                "pattern:mashita",
+                "vocab:obaasan",
+                "vocab:tegami",
+                "vocab:kakimasu",
+                "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q4",
               "type": "L06",
               "prompt": {
                 "id": "Teman memberi Anda apa?"
               },
-              "tokens": ["ともだち", "は", "何", "を", "くれました", "か"],
-              "distractors": ["おじいさん", "だけ"],
+              "tokens": ["友だち", "は", "何", "を", "くれました", "か"],
+              "distractors": ["くれます", "よ"],
               "items": [
                 "pattern:kuremasu",
                 "pattern:mashita",
@@ -2410,54 +2468,15 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Ayah mengajak saya ke taman.",
-                "before": "父がこうえんへつれて行って",
-                "after": "。"
+                "id": "Nenek senang sekali.",
+                "before": "おばあさんはとても",
+                "after": "くれました。"
               },
-              "choices": ["くれました", "なおしました", "しょうかいしました"],
-              "answer": "くれました",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:e-ikimasu",
-                "pattern:mashita",
-                "vocab:chichi",
-                "vocab:kouen",
-                "vocab:tsureteikimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Hari ini adalah ulang tahun nenek."
-              },
-              "choices": [
-                "きょうはおばあさんのたんじょうびです。",
-                "きょうの午後はやすみです。",
-                "わたしのまちはしずかです。"
-              ],
-              "answer": "きょうはおばあさんのたんじょうびです。",
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "vocab:kyou",
-                "vocab:obaasan",
-                "vocab:tanjoubi"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "おばあさんはとてもよろこんでくれました。",
-                "audioText": "おばあさんはとてもよろこんでくれました"
-              },
-              "tokens": ["Nenek", "senang", "sekali"],
-              "distractors": ["persiapan", "memperkenalkan", "kakek"],
+              "choices": ["よろこんで", "なおして", "あんないして"],
+              "answer": "よろこんで",
               "items": [
                 "pattern:te-kuremasu",
                 "pattern:totemo-amari",
@@ -2470,14 +2489,34 @@
             },
             {
               "id": "q6",
-              "type": "L02",
-              "audioText": "おとうとのじてんしゃをなおしてあげました",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya dibantu teman mengerjakan PR."
+              },
               "choices": [
-                "おとうとのじてんしゃをなおしてあげました。",
-                "いもうとのしゃしんをとってあげました。",
-                "あしたのじゅんびをしなければなりません。"
+                "友だちにしゅくだいをてつだってもらいました。",
+                "友だちに町をあんないしてあげました。",
+                "友だちにかさをかしてあげました。"
               ],
-              "answer": "おとうとのじてんしゃをなおしてあげました。",
+              "answer": "友だちにしゅくだいをてつだってもらいました。",
+              "items": [
+                "pattern:te-moraimasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:shukudai",
+                "vocab:tetsudaimasu",
+                "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "おとうとのじてんしゃをなおしてあげました。",
+                "audioText": "おとうとのじてんしゃをなおしてあげました"
+              },
+              "tokens": ["Saya", "memperbaiki", "sepeda", "adik", "laki-laki", "saya"],
+              "distractors": ["persiapan", "nenek", "memperkenalkan"],
               "items": [
                 "pattern:te-agemasu",
                 "pattern:no",
@@ -2489,36 +2528,55 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya dibantu teman mengerjakan PR.",
-                "before": "ともだちに",
-                "after": "をてつだってもらいました。"
-              },
-              "choices": ["しゅくだい", "おじいさん", "いもうと"],
-              "answer": "しゅくだい",
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きょうはおばあさんのたんじょうびです",
+              "choices": [
+                "今日はおばあさんのたんじょうびです。",
+                "今日の午後は休みです。",
+                "これは日本語の本です。"
+              ],
+              "answer": "今日はおばあさんのたんじょうびです。",
               "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:shukudai",
-                "vocab:tetsudaimasu",
-                "vocab:moraimasu"
+                "pattern:no",
+                "pattern:wa-desu",
+                "vocab:kyou",
+                "vocab:obaasan",
+                "vocab:tanjoubi"
               ]
             },
             {
-              "id": "q8",
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ayah mengajak saya ke taman.",
+                "before": "父がこうえんへつれて行って",
+                "after": "。"
+              },
+              "choices": ["くれました", "せつめいしました", "なおしました"],
+              "answer": "くれました",
+              "items": [
+                "pattern:te-kuremasu",
+                "pattern:e-ikimasu",
+                "pattern:mashita",
+                "vocab:chichi",
+                "vocab:kouen",
+                "vocab:tsureteikimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Ayo kita beri bunga."
               },
               "tokens": ["花", "を", "あげましょう"],
-              "distractors": ["いもうと", "へ"],
+              "distractors": ["くれます", "が"],
               "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
             },
             {
-              "id": "q9",
+              "id": "q11",
               "type": "L03",
               "prompt": {
                 "jp": "花をあげましょう。",
@@ -2527,62 +2585,24 @@
               "choices": [
                 "Ayo kita beri bunga.",
                 "Saya memberi bunga kepada nenek.",
-                "Saya memberi bunga kepada ibu."
+                "Saya memberi bunga kepada teman."
               ],
               "answer": "Ayo kita beri bunga.",
-              "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ともだちにしゅくだいをてつだってもらいました",
-              "choices": [
-                "ともだちにしゅくだいをてつだってもらいました。",
-                "だれにてつだってもらいましたか。",
-                "ともだちにかさをかしてあげました。"
-              ],
-              "answer": "ともだちにしゅくだいをてつだってもらいました。",
-              "items": [
-                "pattern:te-moraimasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:shukudai",
-                "vocab:tetsudaimasu",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Nenek senang sekali."
-              },
-              "choices": [
-                "おばあさんはとてもよろこんでくれました。",
-                "ともだちは何をくれましたか。",
-                "おばあさんがくれました。"
-              ],
-              "answer": "おばあさんはとてもよろこんでくれました。",
-              "items": [
-                "pattern:te-kuremasu",
-                "pattern:totemo-amari",
-                "pattern:mashita",
-                "vocab:obaasan",
-                "vocab:totemo",
-                "vocab:yorokobimasu",
-                "vocab:kuremasu"
-              ],
+              "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "おとうとのじてんしゃをなおしてあげました。",
-                "audioText": "おとうとのじてんしゃをなおしてあげました"
+                "id": "Saya memperbaiki sepeda adik laki-laki saya."
               },
-              "tokens": ["Saya", "memperbaiki", "sepeda", "adik", "laki-laki", "saya"],
-              "distractors": ["kakek", "surat", "nenek"],
+              "choices": [
+                "おとうとのじてんしゃをなおしてあげました。",
+                "いもうとのしゃしんをとってあげました。",
+                "母がパーティーのじゅんびをしてくれました。"
+              ],
+              "answer": "おとうとのじてんしゃをなおしてあげました。",
               "items": [
                 "pattern:te-agemasu",
                 "pattern:no",
@@ -2609,7 +2629,7 @@
         "prompt": {
           "id": "camilan"
         },
-        "choices": ["おかし", "てがみ", "おいわい"],
+        "choices": ["おかし", "おばあさん", "おいわい"],
         "answer": "おかし",
         "items": ["vocab:okashi"]
       },
@@ -2620,7 +2640,7 @@
           "jp": "てがみ",
           "audioText": "てがみ"
         },
-        "choices": ["surat", "boneka", "adik laki-laki", "perayaan, hadiah ucapan selamat"],
+        "choices": ["surat", "adik laki-laki", "boneka", "adik perempuan"],
         "answer": "surat",
         "items": ["vocab:tegami"]
       },
@@ -2633,8 +2653,8 @@
         },
         "choices": [
           "リナさんがかさをかしてくれました。",
-          "ともだちにかさをかしてあげました。",
-          "ともだちがおかしをくれました。"
+          "友だちにかさをかしてあげました。",
+          "友だちがおかしをくれました。"
         ],
         "answer": "リナさんがかさをかしてくれました。",
         "items": [
@@ -2651,32 +2671,34 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Ibumu bertanya hadiah untuk nenek. Kamu usul bunga:",
-          "jp": "おいわいに何をあげましょうか。"
+          "id": "Temanmu bertanya siapa yang memberimu camilan. Itu dari nenek:",
+          "jp": "だれがくれましたか。"
         },
         "choices": [
-          "花をあげましょう。",
-          "おばあさんにてがみを書いてあげました。",
+          "おばあさんがくれました。",
+          "友だちがおかしをくれました。",
           "おかしをぜんぶ食べました。"
         ],
-        "answer": "花をあげましょう。",
-        "items": ["pattern:ni-agemasu", "vocab:hana", "vocab:agemasu"]
+        "answer": "おばあさんがくれました。",
+        "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Kakek memberi saya jam.",
-          "before": "おじいさんがとけいを",
-          "after": "。"
+          "id": "Nenek senang sekali.",
+          "before": "おばあさんはとても",
+          "after": "くれました。"
         },
-        "choices": ["くれました", "しょうかいしました", "なおしました"],
-        "answer": "くれました",
+        "choices": ["よろこんで", "せつめいして", "つれて行って"],
+        "answer": "よろこんで",
         "items": [
-          "pattern:kuremasu",
+          "pattern:te-kuremasu",
+          "pattern:totemo-amari",
           "pattern:mashita",
-          "vocab:ojiisan",
-          "vocab:tokei",
+          "vocab:obaasan",
+          "vocab:totemo",
+          "vocab:yorokobimasu",
           "vocab:kuremasu"
         ]
       },
@@ -2684,24 +2706,119 @@
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Nenek yang memberikannya."
+          "id": "Saya minta difotokan."
         },
-        "tokens": ["おばあさん", "が", "くれました"],
-        "distractors": ["なおします", "ね"],
-        "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
+        "tokens": ["しゃしん", "を", "とって", "もらいました"],
+        "distractors": ["くれます", "こと"],
+        "items": [
+          "pattern:te-moraimasu",
+          "pattern:mashita",
+          "vocab:shashin",
+          "vocab:torimasu",
+          "vocab:moraimasu"
+        ]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Ibu membelikan kue untuk saya."
+          "id": "Saya perbaiki sendiri."
         },
         "choices": [
-          "母がケーキを買ってくれました。",
-          "母がセーターをくれました。",
-          "母がパーティーのじゅんびをしてくれました。"
+          "自分でなおします。",
+          "たんじょうびに友だちがぬいぐるみをくれました。",
+          "おかしをぜんぶ食べました。"
         ],
-        "answer": "母がケーキを買ってくれました。",
+        "answer": "自分でなおします。",
+        "items": ["vocab:jibunde", "vocab:naoshimasu"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "いもうとのしゃしんをとってあげました",
+        "choices": [
+          "いもうとのしゃしんをとってあげました。",
+          "おとうとのじてんしゃをなおしてあげました。",
+          "しゃしんをとってもらいました。"
+        ],
+        "answer": "いもうとのしゃしんをとってあげました。",
+        "items": [
+          "pattern:te-agemasu",
+          "pattern:no",
+          "pattern:mashita",
+          "vocab:imouto",
+          "vocab:shashin",
+          "vocab:torimasu",
+          "vocab:agemasu"
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "友だちにしゅくだいをてつだってもらいました。",
+          "audioText": "ともだちにしゅくだいをてつだってもらいました"
+        },
+        "tokens": ["Saya", "dibantu", "teman", "mengerjakan", "PR"],
+        "distractors": ["nenek", "menjelaskan", "persiapan"],
+        "items": [
+          "pattern:te-moraimasu",
+          "pattern:mashita",
+          "vocab:tomodachi",
+          "vocab:shukudai",
+          "vocab:tetsudaimasu",
+          "vocab:moraimasu"
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "父がこうえんへつれて行ってくれました。",
+          "audioText": "ちちがこうえんへつれていってくれました"
+        },
+        "choices": [
+          "Ayah mengajak saya ke taman.",
+          "Ibu memberi saya sweter.",
+          "Saat ulang tahun, teman memberi saya boneka."
+        ],
+        "answer": "Ayah mengajak saya ke taman.",
+        "items": [
+          "pattern:te-kuremasu",
+          "pattern:e-ikimasu",
+          "pattern:mashita",
+          "vocab:chichi",
+          "vocab:kouen",
+          "vocab:tsureteikimasu",
+          "vocab:kuremasu"
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Teman memberi Anda apa?"
+        },
+        "tokens": ["友だち", "は", "何", "を", "くれました", "か"],
+        "distractors": ["しょうかいします", "へ"],
+        "items": [
+          "pattern:kuremasu",
+          "pattern:mashita",
+          "pattern:desu-ka",
+          "vocab:tomodachi",
+          "vocab:kuremasu"
+        ]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Ibu membelikan kue untuk saya.",
+          "before": "母がケーキを買って",
+          "after": "。"
+        },
+        "choices": ["くれました", "つれて行きました", "しょうかいしました"],
+        "answer": "くれました",
         "items": [
           "pattern:te-kuremasu",
           "pattern:mashita",
@@ -2712,152 +2829,63 @@
         ]
       },
       {
-        "id": "t8",
+        "id": "t13",
         "type": "L02",
-        "audioText": "だれがくれましたか",
+        "audioText": "だれにてつだってもらいましたか",
         "choices": [
-          "だれがくれましたか。",
-          "かぞくでだれがいちばんはやいですか。",
-          "へやにだれがいますか。"
+          "だれにてつだってもらいましたか。",
+          "だれにもらいましたか。",
+          "友だちにしゅくだいをてつだってもらいました。"
         ],
-        "answer": "だれがくれましたか。",
-        "items": [
-          "pattern:kuremasu",
-          "pattern:mashita",
-          "pattern:desu-ka",
-          "vocab:dare",
-          "vocab:kuremasu"
-        ]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "ともだちにかさをかしてあげました。",
-          "audioText": "ともだちにかさをかしてあげました"
-        },
-        "tokens": ["Saya", "meminjamkan", "payung", "kepada", "teman"],
-        "distractors": ["menjelaskan", "nenek", "kakek"],
-        "items": [
-          "pattern:te-agemasu",
-          "pattern:mashita",
-          "vocab:tomodachi",
-          "vocab:kasa",
-          "vocab:kashimasu",
-          "vocab:agemasu"
-        ]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "たなかさんがせつめいしてくれました。",
-          "audioText": "たなかさんがせつめいしてくれました"
-        },
-        "choices": [
-          "Pak Tanaka menjelaskannya kepada saya.",
-          "Mbak Rina meminjami saya payung.",
-          "Siapa yang memberikannya?"
-        ],
-        "answer": "Pak Tanaka menjelaskannya kepada saya.",
-        "items": [
-          "pattern:san",
-          "pattern:te-kuremasu",
-          "pattern:mashita",
-          "vocab:setsumeishimasu",
-          "vocab:kuremasu"
-        ]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Saya minta difotokan."
-        },
-        "tokens": ["しゃしん", "を", "とって", "もらいました"],
-        "distractors": ["なおします", "いけません"],
+        "answer": "だれにてつだってもらいましたか。",
         "items": [
           "pattern:te-moraimasu",
           "pattern:mashita",
-          "vocab:shashin",
-          "vocab:torimasu",
-          "vocab:moraimasu"
-        ]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Teman memberi Anda apa?",
-          "before": "ともだちは何を",
-          "after": "か。"
-        },
-        "choices": ["くれました", "よろこびました", "つれて行きました"],
-        "answer": "くれました",
-        "items": [
-          "pattern:kuremasu",
-          "pattern:mashita",
           "pattern:desu-ka",
-          "vocab:tomodachi",
-          "vocab:kuremasu"
-        ]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "せんせいがかんじをおしえてくれました",
-        "choices": [
-          "せんせいがかんじをおしえてくれました。",
-          "母がケーキを買ってくれました。",
-          "ともだちがおかしをくれました。"
-        ],
-        "answer": "せんせいがかんじをおしえてくれました。",
-        "items": [
-          "pattern:te-kuremasu",
-          "pattern:mashita",
-          "vocab:sensei",
-          "vocab:kanji",
-          "vocab:oshiemasu",
-          "vocab:kuremasu"
+          "vocab:dare",
+          "vocab:tetsudaimasu",
+          "vocab:moraimasu"
         ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya menuliskan surat untuk nenek."
+          "id": "Saya harus menyiapkan untuk besok."
         },
         "choices": [
-          "おばあさんにてがみを書いてあげました。",
-          "おばあさんに花をあげました。",
-          "ともだちにかさをかしてあげました。"
+          "あしたのじゅんびをしなければなりません。",
+          "母がパーティーのじゅんびをしてくれました。",
+          "あしたまでにレポートを出さなければなりません。"
         ],
-        "answer": "おばあさんにてがみを書いてあげました。",
+        "answer": "あしたのじゅんびをしなければなりません。",
         "items": [
-          "pattern:te-agemasu",
-          "pattern:mashita",
-          "vocab:obaasan",
-          "vocab:tegami",
-          "vocab:kakimasu",
-          "vocab:agemasu"
+          "pattern:nakereba",
+          "pattern:no",
+          "vocab:ashita",
+          "vocab:junbi",
+          "vocab:shimasu",
+          "vocab:narimasu"
         ]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Siapa yang memberikannya?",
-          "before": "だれが",
-          "after": "か。"
+          "id": "Saya memperbaiki sepeda adik laki-laki saya.",
+          "before": "おとうとのじてんしゃを",
+          "after": "あげました。"
         },
-        "choices": ["くれました", "あんないしました", "つれて行きました"],
-        "answer": "くれました",
+        "choices": ["なおして", "あんないして", "くれて"],
+        "answer": "なおして",
         "items": [
-          "pattern:kuremasu",
+          "pattern:te-agemasu",
+          "pattern:no",
           "pattern:mashita",
-          "pattern:desu-ka",
-          "vocab:dare",
-          "vocab:kuremasu"
+          "vocab:otouto",
+          "vocab:jitensha",
+          "vocab:naoshimasu",
+          "vocab:agemasu"
         ],
         "bare": true
       },
@@ -2865,21 +2893,21 @@
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Saat ulang tahun, teman memberi saya boneka."
+          "id": "Nenek senang sekali."
         },
         "choices": [
-          "たんじょうびにともだちがぬいぐるみをくれました。",
-          "ともだちがおかしをくれました。",
-          "せんせいがかんじをおしえてくれました。"
+          "おばあさんはとてもよろこんでくれました。",
+          "今日はおばあさんのたんじょうびです。",
+          "おばあさんがくれました。"
         ],
-        "answer": "たんじょうびにともだちがぬいぐるみをくれました。",
+        "answer": "おばあさんはとてもよろこんでくれました。",
         "items": [
-          "pattern:kuremasu",
+          "pattern:te-kuremasu",
+          "pattern:totemo-amari",
           "pattern:mashita",
-          "pattern:ji-ni",
-          "vocab:tanjoubi",
-          "vocab:tomodachi",
-          "vocab:nuigurumi",
+          "vocab:obaasan",
+          "vocab:totemo",
+          "vocab:yorokobimasu",
           "vocab:kuremasu"
         ],
         "bare": true
@@ -2888,12 +2916,18 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "リナさんにキムさんをしょうかいしてあげます。",
-          "audioText": "リナさんにキムさんをしょうかいしてあげます"
+          "jp": "いもうと日本を読んであげます。",
+          "audioText": "いもうとにほんをよんであげます"
         },
-        "tokens": ["Saya", "memperkenalkan", "Mas", "Kim", "kepada", "Mbak", "Rina"],
-        "distractors": ["persiapan", "nenek", "surat"],
-        "items": ["pattern:te-agemasu", "pattern:san", "vocab:shoukaishimasu", "vocab:agemasu"],
+        "tokens": ["Saya", "membacakan", "buku", "untuk", "adik", "perempuan", "saya"],
+        "distractors": ["persiapan", "menjelaskan", "surat"],
+        "items": [
+          "pattern:te-agemasu",
+          "vocab:imouto",
+          "vocab:nihon",
+          "vocab:yomimasu",
+          "vocab:agemasu"
+        ],
         "bare": true
       }
     ]

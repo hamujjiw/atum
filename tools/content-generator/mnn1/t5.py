@@ -35,10 +35,10 @@ gloss('に', 'に', 'di, ke, pada; untuk (tujuan)', 'at, to, on; in order to')
 hoshii = adj_i('hoshii', 'ほしい', meaning='ingin (punya)', english='want (to have)', emoji='🤩')
 kamera = word('kamera', 'カメラ', meaning='kamera', english='camera', emoji='📷')
 jitensha = word('jitensha', 'じてんしゃ')
-raamen = word('raamen', 'ラーメン', meaning='ramen', english='ramen', emoji='🍜')
 sushi = word('sushi', 'すし')
 umi = word('umi', 'うみ', meaning='laut, pantai', english='sea, beach', emoji='🌊')
 kaimono = word('kaimono', 'かいもの', emoji='🛍️')
+kanji_form('kaimono', '買いもの')
 depaato = word('depaato', 'デパート')
 oyogu = verb('oyogimasu', 'およぐ', 'およぐ', 'u', 'berenang', 'swim', '🏊')
 
@@ -78,7 +78,7 @@ CARD_NI_IKU = card('N(tempat)へVにいきます',
 lesson(
     lambda: sesi(new=[hoshii, kamera, jitensha], card=CARD_HOSHII,
                  sents=[KAMERA_HOSHII, NANI_HOSHII, JITENSHA_HOSHII, KURUMA_HOSHIKUNAI, KAMERA_Q]),
-    lambda: sesi(new=[raamen, sushi, umi], card=CARD_TAI,
+    lambda: sesi(new=[sushi, umi], card=CARD_TAI,
                  sents=[RAAMEN_TAI, NANI_TABETAI, SUSHI_TAI, UMI_IKITAI, NANIMO_SHITAKUNAI, NOMITAI_Q]),
     lambda: sesi(new=[kaimono, depaato, oyogu], card=CARD_NI_IKU,
                  sents=[DEPAATO_KAIMONO, UMI_OYOGI, SUUPAA_KAI, MIZU_KAI, OYOGITAI, UMI_IKITAI],
@@ -151,8 +151,7 @@ def _r_dokoka(s):
 # ---------- Pelajaran 3: tolong, ya ----------
 matsu = verb('machimasu', 'まつ', 'まつ', 'u', 'menunggu', 'wait')
 miseru = verb('misemasu', 'みせる', 'みせる', 'ru', 'memperlihatkan', 'show')
-onegai = word('onegaishimasu', 'おねがいします', meaning='tolong, mohon', english='please', pos='exp',
-              romaji='onegai shimasu')
+kanji_form('misemasu', '見せます')
 yukkuri = word('yukkuri', 'ゆっくり', meaning='pelan-pelan', english='slowly', pos='adv', emoji='🐢')
 hanasu = verb('hanashimasu', '話す', 'はなす', 'u')
 mouichido = word('mouichido', 'もういちど', meaning='sekali lagi', english='once more', pos='adv')
@@ -186,7 +185,7 @@ CARD_TE = card('Vてください',
                [CHOTTO_MATTE, NAMAE_KAITE])
 
 lesson(
-    lambda: sesi(new=[matsu, miseru, onegai], card=CARD_TE,
+    lambda: sesi(new=[matsu, miseru], card=CARD_TE,
                  sents=[CHOTTO_MATTE, SHASHIN_MISETE, NAMAE_KAITE, EKI_MATTE, ONEGAI, KORE_MISETE]),
     lambda: sesi(new=[yukkuri, hanasu, mouichido],
                  sents=[YUKKURI_HANASHITE, MOUICHIDO, NIHONGO_HANASHITE, NAMAE_OSHIETE, CHOTTO_MATTE, KORE_MISETE],
@@ -215,6 +214,7 @@ def _s_matte(s):
 furu = verb('furimasu', 'ふる', 'ふる', 'u', 'turun (hujan, salju)', 'fall (rain, snow)', '🌧️')
 yomu = verb('yomimasu', '読む', 'よむ', 'u', emoji='📖')
 shinbun = word('shinbun', 'しんぶん')
+kanji_form('shinbun', '新聞')
 tetsudau = verb('tetsudaimasu', 'てつだう', 'てつだう', 'u', 'membantu', 'help', '🤝')
 motsu = verb('mochimasu', 'もつ', 'もつ', 'u', 'membawa, memegang', 'carry, hold')
 
@@ -273,6 +273,9 @@ unit('u10', 5, 'Boleh dan Cara', 'Permission and How-To',
          ('Lalu...', 'And then...', 'pola'),
          ('Bagaimana caranya?', 'How do I do it?', 'cerita'),
      ])
+
+# Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
+kanji_form('densha', '電車')
 
 TEMOII = pattern('te-mo-ii', 'Vてもいいですか', 'bolehkah V?', 'may I V?', 'しゃしんをとってもいいですか')
 TEWA = pattern('te-wa-ikemasen', 'Vてはいけません', 'tidak boleh V', 'must not V', 'ここではいってはいけません')
@@ -352,6 +355,9 @@ def _s_haitte(s):
 # ---------- Pelajaran 2: tinggal di mana? ----------
 sumu = verb('sumimasu', 'すむ', 'すむ', 'u', 'tinggal', 'live (somewhere)', '🏠')
 toukyou = word('toukyou', 'とうきょう', meaning='Tokyo', english='Tokyo', emoji='🗼')
+kanji_form('toukyou', '東京')
+kanji('東', 'timur', 'east', 'トウ', 'ひがし')
+kanji('京', 'ibu kota', 'capital', 'キョウ、ケイ', '')
 shiru = verb('shirimasu', 'しる', 'しる', 'u')
 kekkon = verb('kekkonshimasu', 'けっこんする', 'けっこんする', 'suru', 'menikah', 'get married', '💍')
 ginkou = word('ginkou', 'ぎんこう', meaning='bank', english='bank', emoji='🏦')
@@ -409,6 +415,7 @@ abiru = verb('abimasu', 'あびる', 'あびる', 'ru')
 arau = verb('araimasu', 'あらう', 'あらう', 'u', 'mencuci', 'wash', '🧼')
 te_ = word('te', '手', 'て', 'tangan', 'hand', '✋')
 hiroi = adj_i('hiroi', 'ひろい')
+kanji_form('hiroi', '広い')
 akarui = adj_i('akarui', 'あかるい', meaning='terang, ceria', english='bright, cheerful', emoji='💡')
 
 ASA_CHAIN = S('あさおきて、シャワーをあびて、学校へ行きます。', 'Pagi saya bangun, mandi, lalu pergi ke sekolah.',
@@ -428,7 +435,7 @@ MACHI_SHIZUKA_DE = S('このまちはしずかで、きれいです。', 'Kota i
                      [KUTE])
 SENSEI_YASASHII = S('やまださんはしんせつで、おもしろいです。', 'Bu Yamada ramah dan lucu.', 'Ms. Yamada is kind and funny.',
                     [SAN, KUTE])
-HEYA_HIROI_Q = S('あなたのへやはひろいですか。', 'Apakah kamar Anda luas?', 'Is your room spacious?', [I_DESU, KA])
+HEYA_HIROI_Q = S('キムさんのへやはひろいですか。', 'Apakah kamar Mas Kim luas?', "Is Kim's room spacious?", [I_DESU, KA])
 
 CARD_TE_CHAIN = card('V1て、V2て、V3ます・V1てから',
                      'Beberapa kegiatan berurutan disambung dengan bentuk て, dan kata kerja terakhir menentukan waktunya. てから artinya setelah.',
@@ -459,19 +466,21 @@ def _s_chain(s):
 # ---------- Pelajaran 4: bagaimana caranya? ----------
 douyatte = word('douyatte', 'どうやって', meaning='bagaimana caranya', english='how (in what way)', pos='q')
 okane = word('okane', 'おかね')
-orosu = verb('oroshimasu', 'おろす', 'おろす', 'u', 'menarik (uang)', 'withdraw (money)', '🏧')
+kanji_form('okane', 'お金')
+kippu = word('kippu', 'きっぷ', meaning='tiket', english='ticket', emoji='🎫')
 kaado = word('kaado', 'カード', meaning='kartu', english='card', emoji='💳')
 ireru = verb('iremasu', '入れる', 'いれる', 'ru', 'memasukkan', 'put in')
 me = word('me', '目', 'め', 'mata', 'eye', '👁️')
 se = word('se', 'せ', meaning='tinggi badan', english='height (of a person)', emoji='📏')
 
-DOUYATTE_OROSU = S('どうやっておかねをおろしますか。', 'Bagaimana cara menarik uang?', 'How do I withdraw money?',
+DOUYATTE_OROSU = S('どうやってきっぷを買いますか。', 'Bagaimana cara membeli tiket kereta?', 'How do I buy a train ticket?',
                    [DOUYATTE, WO])
-KAADO_IRETE = S('カードを入れて、おかねをおろします。', 'Masukkan kartu, lalu tarik uangnya.',
-                'Put in your card, then withdraw the money.', [TE_CHAIN])
+KAADO_IRETE = S('おかねを入れて、きっぷを買います。', 'Masukkan uang, lalu beli tiketnya.',
+                'Put the money in, then buy the ticket.', [TE_CHAIN])
+KAADO_KAU = S('カードできっぷを買います。', 'Saya membeli tiket pakai kartu.', 'I buy tickets with my card.', [WO])
 KAADO_IRETE_KUDASAI = S('ここにカードを入れてください。', 'Tolong masukkan kartu di sini.', 'Please put your card in here.',
                         [TE_KUDASAI])
-GINKOU_OROSU = S('ぎんこうでおかねをおろしました。', 'Saya menarik uang di bank.', 'I withdrew money at the bank.',
+GINKOU_OROSU = S('駅できっぷを買いました。', 'Saya membeli tiket di stasiun.', 'I bought a ticket at the station.',
                  [DE_BASHO, MASHITA])
 DOUYATTE_IKU = S('駅までどうやって行きますか。', 'Bagaimana cara pergi ke stasiun?', 'How do I get to the station?',
                  [DOUYATTE, KARAMADE])
@@ -490,15 +499,15 @@ CARD_DOUYATTE = card('どうやってVますか・N1はN2が〜です',
 
 @exam_extra
 def _r_douyatte(s):
-    reply(s, 'Temanmu bertanya cara menarik uang di ATM:', 'Your friend asks how to withdraw money at the ATM:',
+    reply(s, 'Temanmu bertanya cara membeli tiket kereta:', 'Your friend asks how to buy a train ticket:',
           DOUYATTE_OROSU, KAADO_IRETE, [GINKOU_OROSU, KAADO_IRETE_KUDASAI])
 
 
 lesson(
-    lambda: sesi(new=[douyatte, okane, orosu], card=CARD_DOUYATTE,
+    lambda: sesi(new=[douyatte, okane, kippu], card=CARD_DOUYATTE,
                  sents=[DOUYATTE_OROSU, GINKOU_OROSU, DOUYATTE_IKU, BASU_NOTTE, TABETE_KARA]),
     lambda: sesi(new=[kaado, ireru],
-                 sents=[KAADO_IRETE, KAADO_IRETE_KUDASAI, DOUYATTE_OROSU, GINKOU_OROSU, ASA_CHAIN, TOUKYOU_HITO],
+                 sents=[KAADO_IRETE, KAADO_IRETE_KUDASAI, KAADO_KAU, DOUYATTE_OROSU, GINKOU_OROSU, ASA_CHAIN, TOUKYOU_HITO],
                  extra=[_r_douyatte]),
     lambda: sesi(new=[me, se],
                  sents=[KIM_SE, RINA_ME, NEKO_ME, TOUKYOU_HITO, HEYA_HIROKUTE, SHASHIN_TEMOII],

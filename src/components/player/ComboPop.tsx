@@ -3,7 +3,7 @@ import { Cat, Jp } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { ComboPage } from '@/domain/combo'
 import type { CostumeId } from '@/domain/costume'
-import { useCostume, useMascot } from '@/hooks/useMascot'
+import { useCostume } from '@/hooks/useMascot'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { t } from '@/strings'
@@ -35,7 +35,6 @@ interface ComboPopProps {
 export function ComboPop({ page, stage, costume: shown, onDone }: ComboPopProps) {
   const worn = useCostume()
   const costume = shown === undefined ? worn : shown
-  const mascot = useMascot()
   const [leaving, setLeaving] = useState(false)
   const done = useRef(onDone)
 
@@ -85,7 +84,6 @@ export function ComboPop({ page, stage, costume: shown, onDone }: ComboPopProps)
         <span className={styles.cat} data-stage={stage}>
           <span className={styles.jump}>
             <Cat
-              mascot={mascot}
               costume={costume}
               stage={stage}
               mood="cheer"

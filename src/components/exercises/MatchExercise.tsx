@@ -31,6 +31,10 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
   const [wrong, setWrong] = useState<{ left: number; right: number } | null>(null)
   const [mistake, setMistake] = useState(false)
   const [fresh, setFresh] = useState<number | null>(null)
+  // Pasangan kanji di tab Huruf: cara baca harus diingat, jadi tanpa furigana.
+  const kanjiDrill =
+    question.items.length > 0 &&
+    question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
 
   useEffect(() => {
     if (!wrong) return
@@ -96,7 +100,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
         onClick={() => pick(side, entry.index, entry.text)}
       >
         {side === 'left' && !kanaTexts.has(entry.text) ? (
-          <HintText text={entry.text} hints={false} />
+          <HintText text={entry.text} hints={false} furigana={!kanjiDrill} />
         ) : (
           entry.text
         )}

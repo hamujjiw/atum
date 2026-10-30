@@ -13,7 +13,7 @@ B_MANGA_Q = S('これはまんがですか。', 'Apakah ini manga?', 'Is this ma
 B_ANIME_SUGOI = S('このアニメはすごいです。', 'Anime ini keren.', 'This anime is amazing.', [KONO, WD])
 B_ANO_NEKO = S('あのねこはわたしのねこです。', 'Kucing yang di sana itu adalah kucing saya.', 'That cat over there is my cat.',
                [KONO, NO])
-B_MANGA_NEG = S('それはまんがじゃありません。', 'Itu bukan manga.', "That isn't manga.", [KORE, JA])
+B_MANGA_NEG = S('それはまんがじゃないです。', 'Itu bukan manga.', "That isn't manga.", [KORE, JA])
 B_MANGA_SUGOI_Q = S('そのまんがはすごいですか。', 'Apakah manga itu keren?', 'Is that manga good?', [KONO, WD, KA])
 
 focus('budaya', 'Budaya Pop', 'Pop Culture', 'Kata dari anime, manga, dan hewan kesayangan',
@@ -36,7 +36,7 @@ K_SHIGOTO = S('いいえ、しごとです。', 'Tidak, kerja.', "No, it's a wor
 K_DENWA = S('これはかいしゃのでんわです。', 'Ini adalah telepon kantor.', 'This is the office phone.', [KORE, NO])
 K_KAISHA_KOKO = S('わたしのかいしゃはここです。', 'Kantor saya di sini.', 'My office is here.', [NO, KOKO])
 K_DENWA_DOKO = S('でんわはどこですか。', 'Teleponnya di mana?', "Where's the phone?", [DOKO])
-K_SHIGOTO_NEG = S('あしたはしごとじゃありません。', 'Besok tidak kerja.', "I'm not working tomorrow.", [JA])
+K_SHIGOTO_NEG = S('あしたはしごとじゃないです。', 'Besok tidak kerja.', "I'm not working tomorrow.", [JA])
 
 focus('kerja', 'Di Tempat Kerja', 'At Work', 'Ungkapan sopan yang dipakai tiap hari di kantor atau pabrik',
       'Polite phrases used every day at an office or factory',
@@ -56,7 +56,7 @@ S_NOOTO_KU = S('ノートをください。', 'Saya minta buku tulis.', 'A noteb
 S_W_NOOTO = S('これはわたしのノートです。', 'Ini adalah buku tulis saya.', 'This is my notebook.', [KORE, NO])
 S_SHUKUDAI = S('しゅくだいはむずかしいです。', 'PR-nya sulit.', 'The homework is hard.', [WD])
 S_GAKKOU_DOKO = S('学校はどこですか。', 'Sekolahnya di mana?', "Where's the school?", [DOKO])
-S_SHIKEN_NEG = S('これはしけんじゃありません。', 'Ini bukan ujian.', "This isn't an exam.", [KORE, JA])
+S_SHIKEN_NEG = S('これはしけんじゃないです。', 'Ini bukan ujian.', "This isn't an exam.", [KORE, JA])
 S_BENKYOU = S('にほんごのべんきょうはむずかしいですか。', 'Apakah belajar bahasa Jepang sulit?', 'Is studying Japanese hard?',
               [NO, WD, KA])
 

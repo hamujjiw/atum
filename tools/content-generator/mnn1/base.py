@@ -17,9 +17,9 @@ gloss('や', 'や', 'dan (antara lain)', 'and (among others)')
 gloss('から', 'から', 'dari, karena', 'from, because')
 gloss('まで', 'まで', 'sampai', 'until, up to')
 gloss('です', 'です', 'adalah (sopan)', 'is (polite)')
-gloss('じゃありません', 'じゃありません', 'bukan (sopan)', 'is not (polite)', romaji='ja arimasen')
+gloss('じゃないです', 'じゃないです', 'bukan (sopan)', 'is not (polite)', romaji='ja nai desu')
 gloss('でした', 'でした', 'adalah (lampau, sopan)', 'was (polite)')
-gloss('じゃありませんでした', 'じゃありませんでした', 'bukan (lampau, sopan)', 'was not (polite)',
-      romaji='ja arimasen deshita')
+gloss('じゃなかったです', 'じゃなかったです', 'bukan (lampau, sopan)', 'was not (polite)',
+      romaji='ja nakatta desu')
 gloss('ください', 'ください', 'tolong, saya minta', 'please (give me)')
 gloss('さん', 'さん', 'Pak, Bu, Mbak, Mas', 'Mr., Ms.')

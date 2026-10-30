@@ -136,7 +136,7 @@ export function buildReviewQuestions(
         {
           id: qid,
           type: 'L07',
-          prompt: { id: `Ketik: ${meaning}` },
+          prompt: { id: meaning },
           // Kata berkanji diketik dengan bacaannya.
           accept: item.jp === item.audioText ? [item.jp] : [item.jp, item.audioText],
           items: [id],

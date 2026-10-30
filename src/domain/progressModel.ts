@@ -35,12 +35,13 @@ export const BADGE_IDS = [
   'ahli-bentuk-te',
   'pemimpi',
   'siap-n5',
+  'warga-hiroshima',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 
 /**
- * Versi kurikulum, sama dengan `contentVersion` di content/stages.json. Versi 6 mengikuti urutan Minna no Nihongo 1
- * (16 unit). Versi 7 mengulang semua progres belajar dan tes penempatan (tes awal lama bisa menembus ke Unit 16),
+ * Versi kurikulum, sama dengan `contentVersion` di content/stages.json. Versi 6 menyusun 16 unit dalam 8 tahap.
+ * Versi 7 mengulang semua progres belajar dan tes penempatan (tes awal lama bisa menembus ke Unit 16),
  * jadi data dari versi sebelumnya di-reset saat dimuat.
  */
 export const CURRICULUM_VERSION = 7

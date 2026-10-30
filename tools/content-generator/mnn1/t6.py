@@ -41,7 +41,6 @@ spare('こと', KOTO_DEKIRU)
 # ---------- Pelajaran 1: jangan, ya ----------
 kusuri = word('kusuri', 'くすり', meaning='obat', english='medicine', emoji='💊')
 shinpai = verb('shinpaishimasu', 'しんぱいする', 'しんぱいする', 'suru', 'khawatir', 'worry', '😟')
-daijoubu = adj_na('daijoubu', 'だいじょうぶ')
 wasureru = verb('wasuremasu', 'わすれる', 'わすれる', 'ru', 'lupa', 'forget', '🤔')
 pasupooto = word('pasupooto', 'パスポート', meaning='paspor', english='passport', emoji='🛂')
 sawaru = verb('sawarimasu', 'さわる', 'さわる', 'u', 'menyentuh', 'touch', '👆')
@@ -70,7 +69,7 @@ CARD_NAIDE = card('Vないでください',
                   [SHINPAI_NAIDE, SHASHIN_NAIDE])
 
 lesson(
-    lambda: sesi(new=[kusuri, shinpai, daijoubu], card=CARD_NAIDE,
+    lambda: sesi(new=[kusuri, shinpai], card=CARD_NAIDE,
                  sents=[SHINPAI_NAIDE, DAIJOUBU_YO, SHASHIN_NAIDE, MADO_NAIDE, DAIJOUBU_Q]),
     lambda: sesi(new=[wasureru, pasupooto],
                  sents=[PASU_NAIDE, KASA_WASURE, KUSURI_WASURE, SHINPAI_NAIDE, MADO_NAIDE, DAIJOUBU_YO]),
@@ -361,8 +360,11 @@ def _r_yasumi(s):
 # ---------- Pelajaran 3: jadi... ----------
 naru = verb('narimasu', 'なる', 'なる', 'u', 'menjadi', 'become', '🌱')
 genki = adj_na('genki', 'げんき')
+kanji_form('genki', '元気')
+kanji('元', 'asal; awal', 'origin; beginning', 'ゲン、ガン', 'もと')
 shourai = word('shourai', 'しょうらい', meaning='masa depan', english='the future', emoji='🔮')
 otona = word('otona', 'おとな', emoji='🧑')
+kanji_form('otona', '大人')
 pairotto = word('pairotto', 'パイロット', meaning='pilot', english='pilot', emoji='🧑‍✈️')
 
 GENKI_NARU = S('げんきになりました。', 'Saya sudah sehat lagi.', 'I got better.', [NARU])

@@ -1,7 +1,7 @@
 # Tahap 4: Unit 7 (bab 10, ada dan tidak ada) dan Unit 8 (bab 11 dan 12, menghitung, lampau, perbandingan).
 from core import *
 from t1 import KA, WD, JA, NO, SAN, KONO, DOKO, KU
-from t2 import (JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_BASHO, E, DESHITA, KARAMADE, WO_SHIMASU,
+from t2 import (UCHI_TEREBI, JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_BASHO, E, DESHITA, KARAMADE, WO_SHIMASU,
                 MASENKA)
 from t3 import (I_DESU, KUNAI, NA_DESU, DOU, GA_SUKI, GA_ARU, KARA, TOTEMO)
 
@@ -34,6 +34,8 @@ gloss('など', 'など', 'dan lain-lain', 'and so on')
 iru = verb('imasu', 'いる', 'いる', 'ru', 'ada (orang, hewan)', 'there is (people, animals)')
 neko = word('neko', 'ねこ')
 inu = word('inu', 'いぬ')
+kanji_form('inu', '犬')
+kanji('犬', 'anjing', None, 'ケン', 'いぬ')
 tsukue = word('tsukue', 'つくえ', emoji='🗄️')
 isu = word('isu', 'いす')
 niwa = word('niwa', 'にわ')
@@ -45,9 +47,9 @@ ASOKO_NEKO = S('あそこにねこがいます。', 'Di sana ada kucing.', "Ther
 KOKO_INU = S('ここにいぬがいます。', 'Di sini ada anjing.', "There's a dog here.", [NI_GA])
 NEKO_Q = S('ねこがいますか。', 'Apakah ada kucing?', 'Is there a cat?', [NI_GA, KA])
 IIE_IMASEN = S('いいえ、いません。', 'Tidak, tidak ada.', "No, there isn't.", [MASEN])
-KYOU_SENSEI = S('きょうしつにせんせいがいます。', 'Di ruang kelas ada guru.', "There's a teacher in the classroom.", [NI_GA])
+KYOU_SENSEI = S('学校にせんせいがいます。', 'Di sekolah ada guru.', "There's a teacher at the school.", [NI_GA])
 SOKO_INU_Q = S('そこにいぬがいますか。', 'Apakah di situ ada anjing?', 'Is there a dog there?', [NI_GA, KA])
-KYOU_TSUKUE = S('きょうしつにつくえがあります。', 'Di ruang kelas ada meja.', "There's a desk in the classroom.", [NI_GA])
+KYOU_TSUKUE = S('ここにつくえがあります。', 'Di sini ada meja.', "There's a desk here.", [NI_GA])
 NIWA_HANA = S('にわに花があります。', 'Di halaman ada bunga.', 'There are flowers in the garden.', [NI_GA])
 ISU_Q = S('いすがありますか。', 'Apakah ada kursi?', 'Is there a chair?', [NI_GA, KA])
 NIWA_NEKO = S('にわにねこがいます。', 'Di halaman ada kucing.', "There's a cat in the garden.", [NI_GA])
@@ -63,14 +65,25 @@ CARD_NI_GA = card('N(tempat)にNがあります・います',
                   'あります is for things and plants, います for people and animals. The place takes に and what is there takes が.',
                   [ASOKO_NEKO, KYOU_TSUKUE])
 
+CARD_NI_DE = card('に lawan で',
+                  'Dua-duanya sering diartikan "di". に untuk tempat sesuatu ada (あります・います), で untuk tempat kegiatan berlangsung.',
+                  'Both often mean "at". に is where something is (あります・います), で is where an action happens.',
+                  [NIWA_HANA, UCHI_TEREBI], english_title='に vs で')
+
 lesson(
     lambda: sesi(new=[iru, neko, inu], card=CARD_NI_GA,
                  sents=[ASOKO_NEKO, KOKO_INU, NEKO_Q, IIE_IMASEN, KYOU_SENSEI, SOKO_INU_Q]),
-    lambda: sesi(new=[tsukue, isu, niwa],
+    lambda: sesi(new=[tsukue, isu, niwa], card=CARD_NI_DE,
                  sents=[KYOU_TSUKUE, NIWA_HANA, ISU_Q, NIWA_NEKO, ISU_NEG, KOKO_INU],
-                 extra=[change(NIWA_HANA, 'neg')]),
+                 extra=[change(NIWA_HANA, 'neg'),
+                        particle(NIWA_HANA, 'に', ['で', 'を'],
+                                 'あります dan います memakai に untuk tempat: にわに花があります. で untuk tempat kegiatan, seperti うちでテレビを見ます.',
+                                 'あります and います take に for the place: にわに花があります. で is for where an action happens, as in うちでテレビを見ます.')]),
     lambda: sesi(new=[kouen, ki, otokonohito],
-                 sents=[KOUEN_OTOKO, KOUEN_KI, DARE_IMASU, NANI_ARIMASU, KI_TO_HANA, NIWA_NEKO]),
+                 sents=[KOUEN_OTOKO, KOUEN_KI, DARE_IMASU, NANI_ARIMASU, KI_TO_HANA, NIWA_NEKO],
+                 extra=[particle(KOUEN_KI, 'に', ['で', 'へ'],
+                                 'Tempat sesuatu ada ditandai に: こうえんに木があります. で dipakai kalau ada kegiatan di sana.',
+                                 'The place where something is takes に: こうえんに木があります. で is used when an action happens there.')]),
 )
 
 
@@ -86,6 +99,7 @@ shita = word('shita', '下', 'した')
 naka = word('naka', '中', 'なか', 'dalam', 'inside', pos='n')
 mae = word('mae', '前', 'まえ', 'depan; sebelum', 'front; before', pos='n')
 ushiro = word('ushiro', 'うしろ', meaning='belakang', english='behind')
+kanji_form('ushiro', '後ろ')
 tonari = word('tonari', 'となり', meaning='sebelah', english='next to')
 migi = word('migi', '右', 'みぎ', 'kanan', 'right', '➡️')
 hidari = word('hidari', '左', 'ひだり', 'kiri', 'left', '⬅️')
@@ -94,7 +108,7 @@ chikaku = word('chikaku', 'ちかく', meaning='dekat', english='near, nearby')
 TSUKUE_UE = S('つくえの上にほんがあります。', 'Ada buku di atas meja.', "There's a book on the desk.", [POS, NI_GA])
 ISU_SHITA = S('いすの下にねこがいます。', 'Ada kucing di bawah kursi.', "There's a cat under the chair.", [POS, NI_GA])
 KABAN_NAKA_Q = S('かばんの中に何がありますか。', 'Di dalam tas ada apa?', "What's in the bag?", [POS, NI_GA, KA])
-KABAN_PEN = S('かばんの中にペンがあります。', 'Ada pena di dalam tas.', "There's a pen in the bag.", [POS, NI_GA])
+KABAN_PEN = S('かばんの中にさいふがあります。', 'Ada dompet di dalam tas.', "There's a wallet in the bag.", [POS, NI_GA])
 TSUKUE_SHITA_Q = S('つくえの下に何がありますか。', 'Di bawah meja ada apa?', "What's under the desk?", [POS, NI_GA, KA])
 EKI_MAE = S('駅は学校の前にあります。', 'Stasiun ada di depan sekolah.', 'The station is in front of the school.',
             [WA_NI, POS])
@@ -102,7 +116,7 @@ NEKO_USHIRO = S('ねこはいすのうしろにいます。', 'Kucingnya ada di 
 SUUPAA_DOKO = S('スーパーはどこにありますか。', 'Supermarketnya ada di mana?', 'Where is the supermarket?', [WA_NI, KA])
 BYOUIN_TONARI = S('びょういんのとなりにあります。', 'Ada di sebelah rumah sakit.', "It's next to the hospital.", [WA_NI, POS])
 RINA_DOKO = S('リナさんはどこにいますか。', 'Mbak Rina ada di mana?', 'Where is Rina?', [SAN, WA_NI, KA])
-KYOU_NAKA = S('きょうしつの中にいます。', 'Ada di dalam ruang kelas.', "She's in the classroom.", [WA_NI, POS])
+KYOU_NAKA = S('みせの中にいます。', 'Ada di dalam toko.', "She's inside the shop.", [WA_NI, POS])
 TOIRE_MIGI = S('トイレはエレベーターの右にあります。', 'Toilet ada di sebelah kanan lift.', 'The restroom is to the right of the elevator.',
                [WA_NI, POS])
 UCHI_CHIKAKU = S('うちのちかくにスーパーがあります。', 'Ada supermarket di dekat rumah.', "There's a supermarket near my house.",
@@ -184,9 +198,6 @@ lesson(
 
 
 # ---------- Pelajaran 4: mencari barang ----------
-saifu = word('saifu', 'さいふ', meaning='dompet', english='wallet', emoji='👛')
-kagi = word('kagi', 'かぎ', emoji='🔑')
-keitai = word('keitai', 'ケータイ', meaning='HP, ponsel', english='cell phone', emoji='📱')
 
 KAGI_DOKO = S('わたしのかぎはどこにありますか。', 'Kunci saya ada di mana?', 'Where are my keys?', [NO, WA_NI, KA])
 KAGI_TSUKUE = S('かぎはつくえの上にありますよ。', 'Kuncinya ada di atas meja lho.', 'Your keys are on the desk.',
@@ -214,7 +225,7 @@ def _s_keitai(s):
 
 
 lesson(
-    lambda: sesi(new=[saifu, kagi, keitai],
+    lambda: sesi(
                  sents=[KAGI_DOKO, KAGI_TSUKUE, KEITAI_NAI, SAIFU_KABAN, SAIFU_Q, TEEBURU_KEITAI],
                  extra=[_r_kagi]),
     lambda: sesi(sents=[KEITAI_BEDDO, NEKO_BEDDO, SHASHIN_DOKO, TEEBURU_UE, KAGI_TSUKUE, UCHI_CHIKAKU, EKI_MAE],
@@ -234,6 +245,9 @@ unit('u8', 4, 'Hitung dan Bandingkan', 'Count and Compare',
          ('Mana yang lebih?', 'Which is more?', 'cerita'),
      ])
 
+# Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
+kanji_form('raishuu', '来週')
+
 KAZU = pattern('kazoeru', 'Nを(jumlah)ください', 'minta N sejumlah ~', 'N, (number) please', 'りんごをひとつください')
 NINZU = pattern('ninzu', '〜人', 'jumlah orang', 'number of people', 'ふたりいます')
 DAKE = pattern('dake', '〜だけ', 'hanya ~', 'only ~', 'いちじかんだけ')
@@ -242,8 +256,8 @@ KAI = pattern('kai', '〜に〜回', '~ kali dalam ~', '~ times per ~', 'しゅ�
 KATTA = pattern('katta', '(い)かったです', '~ (kata sifat -i, lampau)', 'was ~ (i-adjective)', 'さむかったです')
 KUNAKATTA = pattern('kunakatta', '(い)くなかったです', 'tidak ~ (kata sifat -i, lampau)', "wasn't ~ (i-adjective)",
                     'むずかしくなかったです')
-JADESHITA = pattern('ja-arimasen-deshita', 'Nじゃありませんでした', 'bukan N (lampau, sopan)', "wasn't N (polite)",
-                    'あめじゃありませんでした')
+JADESHITA = pattern('ja-arimasen-deshita', 'Nじゃなかったです', 'bukan N (lampau, sopan)', "wasn't N (polite)",
+                    'あめじゃなかったです')
 YORI = pattern('yori', 'N1はN2より〜です', 'N1 lebih ~ daripada N2', 'N1 is more ~ than N2', 'でんしゃはバスよりはやいです')
 DOCHIRA = pattern('dochira', 'N1とN2とどちらが〜ですか', 'mana yang lebih ~, N1 atau N2?', 'which is more ~, N1 or N2?',
                   'なつとふゆとどちらがすきですか')
@@ -257,7 +271,7 @@ gloss('のほう', 'のほう', 'yang (lebih)', 'the one (that is more)')
 gloss('だけ', 'だけ', 'hanya', 'only')
 spare('より', YORI)
 spare('だけ', DAKE)
-needs('じゃありませんでした', JADESHITA)
+needs('じゃなかったです', JADESHITA)
 for _jp, _kana, _id, _en in (
         ('一まい', 'いちまい', 'satu lembar', 'one sheet'), ('二まい', 'にまい', 'dua lembar', 'two sheets'),
         ('三まい', 'さんまい', 'tiga lembar', 'three sheets'), ('五まい', 'ごまい', 'lima lembar', 'five sheets'),
@@ -273,12 +287,15 @@ for _jp, _kana, _id, _en in (
 # ---------- Pelajaran 1: berapa banyak? ----------
 ringo = word('ringo', 'りんご', meaning='apel', english='apple', emoji='🍎')
 hitotsu = word('hitotsu', 'ひとつ', meaning='satu (buah)', english='one (thing)', pos='count')
+kanji_form('hitotsu', '一つ')
 futatsu = word('futatsu', 'ふたつ', meaning='dua (buah)', english='two (things)', pos='count')
+kanji_form('futatsu', '二つ')
 mittsu = word('mittsu', 'みっつ', meaning='tiga (buah)', english='three (things)', pos='count')
+kanji_form('mittsu', '三つ')
 ikutsu = word('ikutsu', 'いくつ', meaning='berapa (buah)', english='how many', pos='q')
 mikan = word('mikan', 'みかん', meaning='jeruk', english='mandarin orange', emoji='🍊')
 kau = verb('kaimasu', '買う', 'かう', 'u')
-kitte = word('kitte', 'きって')
+chiketto = word('chiketto', 'チケット', meaning='tiket (acara)', english='ticket (event)', emoji='🎟️')
 nanmai = word('nanmai', '何まい', 'なんまい', 'berapa lembar', 'how many (flat things)', pos='q')
 
 RINGO_HITOTSU = S('りんごをひとつください。', 'Saya minta satu apel.', 'One apple, please.', [KAZU])
@@ -288,15 +305,15 @@ RINGO_IKUTSU = S('りんごはいくつありますか。', 'Ada berapa apel?', 
 FUTATSU_ARU = S('ふたつあります。', 'Ada dua.', 'There are two.', [GA_ARU])
 IKUTSU_KAI = S('みかんをいくつ買いますか。', 'Anda beli berapa jeruk?', 'How many mandarins will you buy?', [WO, KA])
 MITTSU_KAI = S('みっつ買います。', 'Saya beli tiga.', "I'll buy three.")
-KITTE_SANMAI = S('きってを三まいください。', 'Saya minta tiga perangko.', 'Three stamps, please.', [KAZU])
-HAGAKI_NANMAI = S('きってを何まい買いましたか。', 'Anda membeli berapa lembar perangko?', 'How many stamps did you buy?',
+KITTE_SANMAI = S('チケットを三まいください。', 'Saya minta tiga tiket.', 'Three tickets, please.', [KAZU])
+HAGAKI_NANMAI = S('チケットを何まい買いましたか。', 'Anda membeli berapa lembar tiket?', 'How many tickets did you buy?',
                   [WO, MASHITA, KA])
 GOMAI = S('五まい買いました。', 'Saya membeli lima lembar.', 'I bought five.', [MASHITA])
-KITTE_NIMAI = S('きってを二まい買いました。', 'Saya membeli dua perangko.', 'I bought two stamps.', [WO, MASHITA])
+KITTE_NIMAI = S('チケットを二まい買いました。', 'Saya membeli dua tiket.', 'I bought two tickets.', [WO, MASHITA])
 
 CARD_KAZU = card('Nを(jumlah)ください',
-                 'Benda kecil dihitung ひとつ, ふたつ, みっつ. Benda tipis seperti perangko dihitung dengan まい. Jumlahnya ditaruh sebelum kata kerja.',
-                 'Small things are counted ひとつ, ふたつ, みっつ. Flat things like stamps take まい. The number goes right before the verb.',
+                 'Benda kecil dihitung ひとつ, ふたつ, みっつ. Benda tipis seperti tiket dihitung dengan まい. Jumlahnya ditaruh sebelum kata kerja.',
+                 'Small things are counted ひとつ, ふたつ, みっつ. Flat things like tickets take まい. The number goes right before the verb.',
                  [RINGO_HITOTSU, KITTE_SANMAI])
 
 lesson(
@@ -304,7 +321,7 @@ lesson(
                  sents=[RINGO_HITOTSU, RINGO_FUTATSU, FUTATSU_ARU, HEYA_BEDDO, TSUKUE_UE]),
     lambda: sesi(new=[mittsu, ikutsu, mikan],
                  sents=[MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, RINGO_HITOTSU, RINGO_FUTATSU]),
-    lambda: sesi(new=[kau, kitte, nanmai],
+    lambda: sesi(new=[kau, chiketto, nanmai],
                  sents=[KITTE_SANMAI, HAGAKI_NANMAI, GOMAI, KITTE_NIMAI, IKUTSU_KAI, MITTSU_KAI]),
 )
 
@@ -329,7 +346,7 @@ KAZOKU_NANNIN = S('かぞくは何人ですか。', 'Keluarga Anda berapa orang?
 YONIN = S('四人です。', 'Empat orang.', 'Four people.', [NINZU])
 KODOMO_HITORI = S('子どもが一人います。', 'Saya punya satu anak.', 'I have one child.', [NINZU, NI_GA])
 KYOUDAI_FUTARI = S('きょうだいが二人います。', 'Saya punya dua saudara.', 'I have two siblings.', [NINZU, NI_GA])
-KYOUSHITSU_NANNIN = S('きょうしつに何人いますか。', 'Di ruang kelas ada berapa orang?', 'How many people are in the classroom?',
+KYOUSHITSU_NANNIN = S('へやに何人いますか。', 'Di kamar ada berapa orang?', 'How many people are in the room?',
                       [NINZU, NI_GA, KA])
 SANNIN = S('三人います。', 'Ada tiga orang.', 'There are three people.', [NINZU])
 EKI_DONOKURAI = S('うちから駅までどのくらいかかりますか。', 'Dari rumah ke stasiun berapa lama?',
@@ -338,7 +355,7 @@ JUPPUN_KAKARU = S('あるいて十分かかります。', 'Jalan kaki sepuluh me
 ICHIJIKAN_DAKE = S('一時間だけべんきょうしました。', 'Saya hanya belajar satu jam.', 'I studied for only one hour.',
                    [DAKE, MASHITA])
 NIJIKAN_KAKARU = S('でんしゃで二時間かかります。', 'Naik kereta dua jam.', 'It takes two hours by train.', [KIKAN])
-HITORI_DAKE = S('きょうしつに一人だけいます。', 'Di ruang kelas hanya ada satu orang.', "There's only one person in the classroom.",
+HITORI_DAKE = S('へやに一人だけいます。', 'Di kamar hanya ada satu orang.', "There's only one person in the room.",
                 [DAKE, NI_GA])
 SHUU_NIKAI = S('週に二回テニスをします。', 'Saya main tenis dua kali seminggu.', 'I play tennis twice a week.',
                [KAI, WO_SHIMASU])
@@ -396,7 +413,7 @@ TENKI_DOU = S('きのうの天気はどうでしたか。', 'Bagaimana cuaca kem
 SAMUKUNAKATTA = S('あまりさむくなかったです。', 'Tidak begitu dingin.', "It wasn't very cold.", [TOTEMO, KUNAKATTA])
 KINOU_ATSUI = S('きのうはとてもあつかったです。', 'Kemarin panas sekali.', 'It was really hot yesterday.', [TOTEMO, KATTA])
 KINOU_AME = S('きのうは雨でした。', 'Kemarin hujan.', 'It rained yesterday.', [DESHITA])
-KINOU_AME_NEG = S('きのうは雨じゃありませんでした。', 'Kemarin tidak hujan.', "It didn't rain yesterday.", [JADESHITA])
+KINOU_AME_NEG = S('きのうは雨じゃなかったです。', 'Kemarin tidak hujan.', "It didn't rain yesterday.", [JADESHITA])
 PAATII_TANOSHII = S('パーティーはたのしかったです。', 'Pestanya menyenangkan.', 'The party was fun.', [KATTA])
 PAATII_DOU = S('パーティーはどうでしたか。', 'Bagaimana pestanya?', 'How was the party?', [DOU])
 AME_PAATII = S('雨でしたが、たのしかったです。', 'Hujan, tetapi menyenangkan.', 'It rained, but it was fun.', [DESHITA, KATTA])
@@ -410,9 +427,9 @@ CARD_KATTA = card('(い)かったです・(い)くなかったです',
                   'Kata sifat -i dalam bentuk lampau: い jadi かった (さむい → さむかった), くない jadi くなかった. です tetap di belakang.',
                   'Past i-adjectives: い becomes かった (さむい → さむかった), くない becomes くなかった. です stays at the end.',
                   [KINOU_SAMUI, SAMUKUNAKATTA])
-CARD_JADESHITA = card('Nでした・Nじゃありませんでした',
-                      'Benda dan kata sifat -na dalam bentuk lampau: でした, dan negatifnya じゃありませんでした.',
-                      'Past nouns and na-adjectives use でした, and the negative is じゃありませんでした.',
+CARD_JADESHITA = card('Nでした・Nじゃなかったです',
+                      'Benda dan kata sifat -na dalam bentuk lampau: でした, dan negatifnya じゃなかったです.',
+                      'Past nouns and na-adjectives use でした, and the negative is じゃなかったです.',
                       [KINOU_AME, KINOU_AME_NEG])
 
 lesson(

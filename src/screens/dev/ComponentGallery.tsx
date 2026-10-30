@@ -53,6 +53,8 @@ const moodNames: Record<CatMood, string> = {
   sad: 'Sedih',
   sleep: 'Tidur',
   cheer: 'Bersorak',
+  walk: 'Berjalan',
+  wave: 'Melambai',
 }
 
 const kanaChoices = ['a', 'i', 'u', 'o']

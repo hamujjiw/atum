@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
@@ -10,6 +10,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
+import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
@@ -38,6 +39,12 @@ export function KanaTable() {
   const location = useLocation()
   const back = location.state as { script?: unknown } | null
   const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
+  const { srs } = useAppState()
+  const known = Object.entries(srs.items).filter(
+    ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
+  ).length
+  // Miko menyapa di bawah tombol belajar dan latihan, bukan di atas, supaya isi tab tampil lebih dulu.
+  const host = <TabHost tab="huruf" lines={known > 0 ? [t.hosts.kana(known)] : []} />
 
   return (
     <main className={page.page}>
@@ -51,12 +58,16 @@ export function KanaTable() {
         ]}
         onChange={setScript}
       />
-      {script === 'kanji' ? <KanjiBoard /> : <KanaBoard key={script} script={script} />}
+      {script === 'kanji' ? (
+        <KanjiBoard host={host} />
+      ) : (
+        <KanaBoard key={script} script={script} host={host} />
+      )}
     </main>
   )
 }
 
-function KanaBoard({ script }: { script: KanaScript }) {
+function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
   const [open, setOpen] = useState<KanaCell | null>(null)
@@ -65,7 +76,6 @@ function KanaBoard({ script }: { script: KanaScript }) {
   const cells = kanaOrder(kanaTable, script)
   const upcoming = nextKanaToLearn(kanaTable, script, srs.items)
   const learned = cells.filter((cell) => level(cell.id) > 0).length
-  const mastered = cells.filter((cell) => level(cell.id) >= MASTERED_LEVEL).length
   const openLevel = open ? level(open.id) : 0
   const example = open && openLevel > 0 ? exampleFor(open.kana, srs.items) : undefined
 
@@ -75,45 +85,31 @@ function KanaBoard({ script }: { script: KanaScript }) {
     <>
       <section className={styles.hero}>
         <h1 className={page.title}>{t.kana.heading(t.kana.tabs[script])}</h1>
-        <p className={page.small}>{t.kana.subtitle}</p>
         <div className={styles.heroProgress}>
           <ProgressBar
             value={learned / cells.length}
             tone="primary"
             label={t.kana.learnedCount(learned, cells.length)}
           />
-          <span className={page.micro}>
-            {t.kana.learnedCount(learned, cells.length)} · {t.kana.masteredCount(mastered)}
-          </span>
+          <span className={page.micro}>{t.kana.learnedCount(learned, cells.length)}</span>
         </div>
-        <Button
-          block
-          disabled={upcoming.length === 0}
-          onClick={() => navigate(`/pelajari-kana/${script}`)}
-        >
-          {upcoming.length > 0 ? (
-            <>
-              {t.kana.learn}
-              <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
-            </>
-          ) : (
-            t.kana.allLearned
-          )}
-        </Button>
-        <Button
-          block
-          variant="secondary"
-          disabled={learned === 0}
-          onClick={() => navigate(`/latihan-kana/${script}`)}
-        >
-          {learned === 0 ? t.kana.practiceEmpty : t.kana.practiceTitle}
-        </Button>
+        {upcoming.length > 0 && (
+          <Button block onClick={() => navigate(`/pelajari-kana/${script}`)}>
+            {t.kana.learn}
+            <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
+          </Button>
+        )}
+        {learned > 0 && (
+          <Button
+            block
+            variant={upcoming.length > 0 ? 'secondary' : 'primary'}
+            onClick={() => navigate(`/latihan-kana/${script}`)}
+          >
+            {t.kana.practiceTitle}
+          </Button>
+        )}
       </section>
-
-      <p className={styles.legend}>
-        <Paw size={22} filled={2} className={styles.legendPaw} />
-        {t.kana.legend}
-      </p>
+      {host}
 
       {SECTIONS.map((section) => (
         <section key={section} className={styles.section}>

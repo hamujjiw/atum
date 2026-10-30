@@ -27,8 +27,7 @@ async function onboard(page: Page, kana: RegExp) {
   await button(page, 'Lanjut').click()
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
-  await page.getByRole('radio', { name: /Atum/ }).click()
-  await button(page, 'Adopsi Atum').click()
+  await button(page, /^Adopsi /).click()
   await page.getByRole('radio', { name: /Budaya/ }).click()
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: /Normal/ }).click()
@@ -132,6 +131,10 @@ function placementAnswers(failFrom?: number): Answerer {
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
+  // Sebelum pelajaran pertama, kucingmu tiba di Fukuoka; animasinya bisa dilewati.
+  await expect(page).toHaveURL(/\/tiba/)
+  await button(page, 'Lewati').click()
+  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
   // Sesi pertama dibuka dengan kartu pola kalimat.
   await expect(page.getByText(/^Pola baru/)).toBeVisible()
@@ -145,6 +148,41 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Nanti saja').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Salam kenal/ })).toBeVisible()
+})
+
+test('tiba di Fukuoka: kucing tuan rumah bisa diketuk, lalu lanjut ke peta', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.goto('/tiba')
+  // Selama animasi berjalan, tombol mulai belum bisa dipakai.
+  await expect(page.getByRole('heading', { name: 'Kamu sudah tiba!' })).toBeVisible()
+  await expect(button(page, 'Mulai belajar')).toBeDisabled()
+  await button(page, 'Lewati').click()
+  await expect(button(page, 'Mulai belajar')).toBeEnabled()
+  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 0 dari 4' })).toBeVisible()
+  await page.getByRole('button', { name: 'Mochi' }).click()
+  await expect(page.getByRole('status').getByText(/Anginnya adem/)).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 1 dari 4' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await button(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  // Sudah tercatat: membuka peta lagi tidak mengulang animasinya.
+  await page.reload()
+  await expect(page).toHaveURL(/\/belajar/)
+})
+
+test('pengguna lama yang belum melihat animasi tiba diarahkan ke sana dari peta', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('atum:v1')
+    if (!raw) throw new Error('state belum ada')
+    const state = JSON.parse(raw)
+    delete state.user.settings.arrivals
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/belajar')
+  await expect(page).toHaveURL(/\/tiba/)
 })
 
 test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async ({ page }) => {
@@ -171,6 +209,10 @@ test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async
   await expect(page.getByText('+12 kostum lain juga masuk lemari')).toBeVisible()
   await expect(page.getByText('+4 lagi')).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
+  // Kucingmu tiba di Fukuoka dulu, lalu lanjut ke Unit 9.
+  await expect(page).toHaveURL(/\/tiba\?lanjut=.*u9-l1/)
+  await button(page, 'Lewati').click()
+  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/u9-l1/)
   const saved = await page.evaluate(
     () =>
@@ -261,18 +303,25 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await expect(page.getByText(/2 dari 104 huruf dipelajari/)).toBeVisible()
 })
 
-test('huruf: kanji beta dikenalkan lewat kartu kenalan', async ({ page }) => {
+test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
   await tab(page, 'Huruf').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByText('BETA', { exact: true })).toBeVisible()
-  await button(page, /^Pelajari kanji/).click()
+  await expect(page.getByRole('heading', { name: 'Kanji', exact: true })).toBeVisible()
+  await expect(page.getByText('BETA', { exact: true })).toHaveCount(0)
+  await button(page, /^Pelajari 2 kanji/).click()
   await expect(page.getByText('Kanji baru').first()).toBeVisible()
   await expect(page.getByText('Bacaan on')).toBeVisible()
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByText(/2 dari 75 kanji dipelajari/)).toBeVisible()
+  await expect(page.getByText(/^2 \/ \d+ tercap$/)).toBeVisible()
+  // Rak yang unitnya belum tercapai masih terkunci.
+  await expect(page.getByText(/dibuka setelah Unit \d+/).first()).toBeVisible()
+  // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
+  const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
+  expect(Object.keys(srs.kanji ?? {}).some((id) => id.startsWith('kanjiword:'))).toBe(true)
+  expect(Object.keys(srs.items).some((id) => id.startsWith('kanjiword:'))).toBe(false)
 })
 
 test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
@@ -430,16 +479,96 @@ test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Mau belajar pakai bahasa apa?' })).toBeVisible()
   await expect(page.getByRole('radio', { name: /Bahasa Indonesia/ })).toBeChecked()
   for (let step = 0; step < 4; step += 1) await button(page, 'Lanjut').click()
-  await expect(page.getByRole('heading', { name: 'Pilih teman belajarmu' })).toBeVisible()
-  await expect(button(page, 'Pilih teman belajarmu')).toBeDisabled()
-  await page.getByRole('radio', { name: /Ace/ }).click()
-  await button(page, 'Adopsi Ace').click()
+  await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
+  // Empat kartu karakter sudah tidak ada: yang dipilih sifatnya, dan nama kucing wajib diisi.
+  await expect(page.getByRole('radio', { name: /^Ace/ })).toHaveCount(0)
+  await page.getByRole('radio', { name: /^Lincah/ }).click()
+  await page.getByLabel('Nama kucingmu').fill('')
+  await expect(button(page, 'Kasih nama dulu')).toBeDisabled()
+  await page.getByLabel('Nama kucingmu').fill('Kuro')
+  await button(page, 'Adopsi Kuro').click()
   await expect(page).toHaveURL(/\/onboarding/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { mascot?: string } }).user,
   )
   expect(saved?.mascot).toBe('ace')
+})
+
+test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await freshStart(page)
+  await button(page, 'Mulai belajar').click()
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lewati').click()
+  await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
+  await page.getByRole('tab', { name: 'Corak' }).click()
+  await page.getByRole('radio', { name: 'Telon', exact: true }).click()
+  await page.getByRole('tab', { name: 'Warna' }).click()
+  await page.getByRole('radio', { name: 'Krem dan abu' }).click()
+  await page.getByRole('tab', { name: 'Mata' }).click()
+  await page.getByRole('radio', { name: 'Hijau' }).click()
+  await page.getByRole('tab', { name: 'Bentuk' }).click()
+  await page
+    .getByRole('radiogroup', { name: 'Bulu' })
+    .getByRole('radio', { name: 'Panjang' })
+    .click()
+  await page
+    .getByRole('radiogroup', { name: 'Telinga' })
+    .getByRole('radio', { name: 'Lipat' })
+    .click()
+  await page
+    .getByRole('radiogroup', { name: 'Ekor' })
+    .getByRole('radio', { name: 'Pendek' })
+    .click()
+  await page.getByLabel('Nama kucingmu').fill('Tama')
+  await expectNoHorizontalScroll(page)
+  // Semua pilihan tetap muat satu layar di HP kecil.
+  await expect(button(page, 'Adopsi Tama')).toBeInViewport()
+  await button(page, 'Adopsi Tama').click()
+  await expect(page).toHaveURL(/\/onboarding/)
+  const saved = await page.evaluate(
+    () =>
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          user?: { mascot?: string; settings?: { look?: unknown; catName?: string } }
+        }
+      ).user,
+  )
+  expect(saved?.mascot).toBe('atum')
+  expect(saved?.settings?.look).toEqual({
+    pattern: 'telon',
+    color: 'krem',
+    eyes: 'hijau',
+    coat: 'panjang',
+    ears: 'lipat',
+    tail: 'pendek',
+  })
+  expect(saved?.settings?.catName).toBe('Tama')
+})
+
+test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  await button(page, /^Ubah penampilan/).click()
+  await page.getByRole('tab', { name: 'Corak' }).click()
+  await page.getByRole('radio', { name: 'Belang macan', exact: true }).click()
+  await page.getByRole('tab', { name: 'Warna' }).click()
+  await page.getByRole('radio', { name: 'Perak' }).click()
+  await page.getByLabel('Nama kucingmu').fill('Bubu')
+  await button(page, 'Simpan').click()
+  await expect(page.getByRole('heading', { name: /^Bubu/ })).toBeVisible()
+  const saved = await page.evaluate(
+    () =>
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          user?: { settings?: { look?: unknown; catName?: string } }
+        }
+      ).user,
+  )
+  expect(saved?.settings?.look).toMatchObject({ pattern: 'tabby', color: 'perak', eyes: 'asli' })
+  expect(saved?.settings?.catName).toBe('Bubu')
 })
 
 test('onboarding: alasan menjadi anime ditolak lalu kembali ke pilihan', async ({ page }) => {
@@ -449,8 +578,7 @@ test('onboarding: alasan menjadi anime ditolak lalu kembali ke pilihan', async (
   await button(page, 'Lanjut').click()
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
-  await page.getByRole('radio', { name: /Atum/ }).click()
-  await button(page, 'Adopsi Atum').click()
+  await button(page, /^Adopsi /).click()
   // Lima pilihan alasan tetap muat satu layar di HP kecil.
   await page.getByRole('radio', { name: /Budaya/ }).waitFor()
   await settled(page)
@@ -577,4 +705,88 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   for (const index of [0, 1, 2]) await drawStroke(page, index)
   await expect(page.getByText('Rapi!')).toBeVisible()
   await expect(page.getByText('Urutan goresannya sudah benar.')).toBeVisible()
+})
+
+test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await tab(page, 'Huruf').click()
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await button(page, /^Pelajari 2 kanji/).click()
+  for (let step = 0; step < 40; step += 1) {
+    await settled(page)
+    if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
+    if (await button(page, 'Oke, sudah kenal').isVisible())
+      await button(page, 'Oke, sudah kenal').click()
+    else if (await button(page, 'Lanjut').isVisible()) await button(page, 'Lanjut').click()
+    else if (await page.locator('[role="group"][aria-label="Jawabanmu"] button').count()) {
+      await page.locator('[role="group"][aria-label="Jawabanmu"] button').first().click()
+      await button(page, 'Periksa').click()
+    } else await page.waitForTimeout(200)
+  }
+  // Kanji pertama adalah 一 (satu goresan); artinya tampil di bawah hurufnya.
+  await expect(page.getByRole('heading', { name: 'Tulis huruf ini' })).toBeVisible()
+  await expect(page.getByText('Goresan 1 dari 1')).toBeVisible()
+  await expect(page.getByText('satu', { exact: true }).first()).toBeVisible()
+  await page.waitForTimeout(600) // soal masuk dengan gerak; menggores sebelum selesai meleset dari jalurnya
+  await drawStroke(page, 0)
+  await expect(page.getByText('Rapi!')).toBeVisible()
+})
+
+test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ page }) => {
+  await page.clock.install()
+  await applyPreset(page, /^Mulai Tahap 3/)
+  await page.goto('/ulangan')
+  await page.getByRole('button', { name: /Tantangan kilat/ }).click()
+  await expect(page.getByRole('heading', { name: 'Tantangan kilat' })).toBeVisible()
+  await page.getByRole('radio', { name: 'Semua kata' }).click()
+  await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+  await expect(page.getByText(/^Skor/)).toBeVisible()
+  await page.keyboard.press('1')
+  await page.clock.fastForward(1000)
+  await page.clock.fastForward(61_000)
+  await expect(page.getByText(/Waktu habis!|Rekor baru!/)).toBeVisible()
+  const kilat = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons.kilat,
+  )
+  expect(kilat.timesCompleted).toBe(1)
+  await page.getByRole('button', { name: 'Main lagi' }).click()
+  await expect(page.getByText(/^Skor/)).toBeVisible()
+})
+
+test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await page.goto('/cerita/u1')
+  await expect(page.getByText('Teman baru di taman')).toBeVisible()
+  await expect(page.getByText('おはようございます').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Lihat artinya' }).click()
+  await expect(page.getByText('Selamat pagi.').first()).toBeVisible()
+  // Satu panel, dengan artinya terbuka, muat di 375 x 660 tanpa gulir.
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.waitForTimeout(300)
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight,
+  )
+  expect(overflow).toBeLessThanOrEqual(1)
+  for (let panel = 0; panel < 5; panel += 1) {
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeEnabled()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  for (const answer of ['Pagi hari', 'Indonesia', 'Teman Atum']) {
+    await expect(page.getByText('Paham ceritanya?')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
+    await page.getByRole('button', { name: answer, exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
+  await expect(page.getByText('3 dari 3 pertanyaan benar.')).toBeVisible()
+  const kept = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-u1'],
+  )
+  expect(kept).toMatchObject({ timesCompleted: 1, bestAccuracy: 1 })
+  await page.getByRole('button', { name: 'Kembali ke peta' }).click()
+  await expect(page).toHaveURL(/\/belajar/)
 })

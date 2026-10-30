@@ -8,16 +8,19 @@ Setelah itu jalankan `npm run format` dan `npm run check:content`.
 import importlib
 import json
 import os
+import re
 import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'mnn1'))
+sys.path.insert(0, os.path.join(HERE, 'kota2'))
 
 import core  # noqa: E402
 
 TAHAP = [f't{n}' for n in range(1, 9)]
+KOTA2 = ['k1']
 CONTENT_VERSION = 7
 
 
@@ -27,9 +30,15 @@ def run_specs():
         if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
             importlib.import_module(name)
     importlib.import_module('chats')
+    importlib.import_module('signs')
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')
     if os.path.exists(focus_path):
         importlib.import_module('focus')
+    # Kota 2 (Hiroshima): spesifikasinya di kota2/, tahap 9 dan seterusnya.
+    for name in KOTA2:
+        importlib.import_module(name)
+    importlib.import_module('chats2')
+    importlib.import_module('stories')
 
 
 def dump(path, data):
@@ -40,7 +49,7 @@ def dump(path, data):
 
 def unit_meta(uid, order):
     stage, title, goal, lessons = core.UNIT_META[uid]
-    n = core.UNITS.index(uid) + 1
+    n = core.unit_number(uid)
     return {
         'id': uid, 'stage': stage, 'order': order, 'code': str(n), 'title': title, 'goal': goal,
         'romajiMode': 'always',
@@ -54,8 +63,87 @@ def unit_meta(uid, order):
     }
 
 
+WORDS_PER_KANJI = 6
+
+
+def _strings(obj):
+    if isinstance(obj, str):
+        if core.JP_RE.search(obj) and not re.search(r'[A-Za-z]', obj):
+            yield obj
+    elif isinstance(obj, list):
+        for x in obj:
+            yield from _strings(x)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if k not in ('audioText', 'items', 'id'):
+                yield from _strings(v)
+
+
+def kanji_words(units):
+    """Kata yang memakai tiap kanji (tugas 19): kosakata dan gabungan (四時, 三人) yang benar-benar muncul di soal,
+    urut sesuai unit pertama kali dipakai, paling banyak WORDS_PER_KANJI. Bentuk ubahan kata kerja dan kata
+    sifat diwakili bentuk dasarnya."""
+    words = {}
+    for uid in core.UNITS:
+        for text in _strings(units[uid]):
+            for tok, kind in core.segment(text):
+                entry = core.DICT.get(tok) if kind == 'w' else None
+                if not entry or not core.KANJI_RE.search(tok):
+                    continue
+                item = core.ITEMS.get(entry.get('item') or '')
+                if item and item['type'] == 'vocab':
+                    jp = item.get('kanji') or item['jp']
+                    if not core.KANJI_RE.search(jp):
+                        continue
+                    word = {'jp': jp, 'kana': item['kana'], 'meaning': item['meaning'], 'id': item['id']}
+                elif entry.get('item'):
+                    continue
+                else:
+                    word = {'jp': tok, 'kana': entry['kana'], 'meaning': entry['meaning']}
+                words.setdefault(word['jp'], word)
+    for k in core.ITEMS.values():
+        if k['type'] != 'kanji':
+            continue
+        found = [w for w in words.values() if k['jp'] in w['jp']]
+        # Kosakata berkanji yang belum muncul di soal sesudah unitnya (学生 hanya dipakai di Tahap 1) tetap dicantumkan.
+        for i in core.ITEMS.values():
+            jp = i.get('kanji') or i['jp']
+            if i['type'] == 'vocab' and k['jp'] in jp and all(w['jp'] != jp for w in found):
+                found.append({'jp': jp, 'kana': i['kana'], 'meaning': i['meaning'], 'id': i['id']})
+        # Tulisan di papan kota juga kata yang ditemui pengguna (出口, 入口, 大人).
+        for sg in core.SIGNS:
+            if k['jp'] in sg['jp'] and core.KANJI_RE.search(sg['jp']) and all(w['jp'] != sg['jp'] for w in found):
+                found.append({'jp': sg['jp'], 'kana': sg['kana'], 'meaning': sg['meaning']})
+        found.sort(key=lambda w: w['jp'] != k['jp'])
+        k['words'] = found[:WORDS_PER_KANJI]
+        if found:
+            k['example'], k['audioText'] = found[0]['jp'], found[0]['kana']
+
+
+def rendered():
+    """Soal dengan bentuk kanji yang berlaku di unitnya."""
+    exam_unit = {f'tahap-{sid}-ujian': uids[-1] for sid, uids in core.STAGES.items()}
+    units = {uid: core.render(data, uid) for uid, data in core.OUT['units'].items()}
+    focus = [(core.render(data, meta['requires']), meta) for data, meta in core.OUT['focus']]
+    exams = {eid: core.render(data, exam_unit[eid]) for eid, data in core.OUT['exams'].items()}
+    checkpoints = [core.render(c, c['unit']) for c in core.OUT['checkpoints']]
+    chats = [core.render(c, c['unit']) for c in core.CHATS]
+    stories = [core.render(c, c['unit']) for c in core.STORIES]
+    return units, focus, exams, checkpoints, chats, stories
+
+
 def write(root):
-    items = core.KANA_ITEMS + list(core.ITEMS.values())
+    units, focus, exams, checkpoints, chats, stories = rendered()
+    kanji_words(units)
+    if core.KANJI_CARRY:
+        last = core.UNITS[-1]
+        core.UNIT_KANJI[last] += core.KANJI_CARRY
+        core.UNIT_ITEMS[last] = list(dict.fromkeys(core.UNIT_ITEMS[last] + core.KANJI_CARRY))
+    # Kanji urut per unit sesuai urutan belajarnya (UNIT_KANJI), sisanya tetap urutan definisi.
+    kanji_order = [k for uid in core.UNITS for k in core.UNIT_KANJI.get(uid, [])]
+    kanji_order += [k for k, i in core.ITEMS.items() if i['type'] == 'kanji' and k not in kanji_order]
+    items = (core.KANA_ITEMS + [i for i in core.ITEMS.values() if i['type'] != 'kanji']
+             + [core.ITEMS[k] for k in kanji_order])
     dump(f'{root}/items.json', items)
 
     item_jp = {i['jp'] for i in core.ITEMS.values() if i['type'] == 'vocab'}
@@ -68,15 +156,17 @@ def write(root):
             entry['kana'] = e['kana']
         entry['romaji'] = e['romaji']
         entry['meaning'] = e['meaning']
+        if e.get('kanji_form'):
+            entry['form'] = True
         glossary.append(entry)
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'
     keep = set()
-    for uid, data in core.OUT['units'].items():
+    for uid, data in units.items():
         dump(f'{units_dir}/{uid}.json', data)
         keep.add(f'{uid}.json')
-    for data, _ in core.OUT['focus']:
+    for data, _ in focus:
         dump(f'{units_dir}/{data["id"]}.json', data)
         keep.add(f'{data["id"]}.json')
     for name in os.listdir(units_dir):
@@ -86,30 +176,54 @@ def write(root):
     exams_dir = f'{root}/exams'
     for name in os.listdir(exams_dir):
         os.remove(f'{exams_dir}/{name}')
-    for exam_id, data in core.OUT['exams'].items():
+    for exam_id, data in exams.items():
         dump(f'{exams_dir}/{exam_id}.json', data)
 
     placement = json.load(open(f'{root}/placement.json'))
-    placement['kosakata'] = core.OUT['checkpoints']
+    placement['kosakata'] = checkpoints
     dump(f'{root}/placement.json', placement)
 
     stages = []
-    for sid in sorted(core.STAGES):
+    for sid in sorted(set(core.STAGES) | set(core.PLANNED)):
+        cid, number = core.STAGE_CITY[sid], core.stage_number(sid)
+        if sid in core.PLANNED:
+            title, summary, planned = core.PLANNED[sid]
+            first = sum(len(core.STAGES.get(s, [])) or len(core.PLANNED.get(s, ('', '', []))[2])
+                        for s in core.CITY_STAGES[cid][:number - 1]) + 1
+            stages.append({'id': sid, 'city': cid, 'number': number, 'title': title, 'available': False,
+                           'summary': summary, 'unitCount': len(planned),
+                           'plannedUnits': [{'code': str(first + i), 'title': t} for i, t in enumerate(planned)],
+                           'units': []})
+            continue
         title, summary, badge = core.STAGE_META[sid]
-        entry = {'id': sid, 'level': 'N5', 'title': title, 'available': True}
+        entry = {'id': sid, 'city': cid, 'number': number, 'level': 'N5', 'title': title, 'available': True}
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
-            entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {sid}', 'badge': badge}
+            entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
         entry['summary'] = summary
         entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES[sid])]
         stages.append(entry)
-    dump(f'{root}/stages.json', {'contentVersion': CONTENT_VERSION, 'stages': stages,
+    cities = [{**meta, 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]
+    dump(f'{root}/stages.json', {'contentVersion': CONTENT_VERSION, 'cities': cities, 'stages': stages,
                                  'focus': [meta for _, meta in core.OUT['focus']]})
 
-    for n, uid in enumerate(core.UNITS, 1):
+    for uid in core.UNITS:
+        n = core.unit_number(uid)
         core.en(f'Ulangan unit {n}', f'Unit {n} review')
 
+    # Papan kota untuk soal baca papan di tab Huruf; kanjinya harus butir kanji.
+    for sg in core.SIGNS:
+        chars = core.KANJI_RE.findall(sg['jp'])
+        missing = [c for c in chars if f'kanji:{c}' not in core.ITEMS]
+        if missing:
+            raise SystemExit(f'papan {sg["jp"]}: kanji {missing} belum diajarkan')
+        sg['kanji'] = [f'kanji:{c}' for c in chars]
+    dump(f'{root}/signs.json', {'signs': core.SIGNS})
+
+    # Cerita bergambar, satu per unit (tugas 22).
+    dump(f'{root}/stories.json', {'stories': stories})
+
     # Naskah obrolan kucing, satu per unit.
-    dump(f'{root}/chats.json', {'chats': core.CHATS})
+    dump(f'{root}/chats.json', {'chats': chats})
 
     # Kamus Inggris: terjemahan dari spesifikasi, lalu kamus lama untuk teks yang sama.
     generated = f'{root}/i18n/.generated-en.json'

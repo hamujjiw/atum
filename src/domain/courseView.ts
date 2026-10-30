@@ -1,4 +1,5 @@
-import type { Course, LessonMeta, StageMeta, UnitMeta } from './content'
+import { citiesOf, cityOfStage, ticketPassed } from './city'
+import type { CityMeta, Course, LessonMeta, StageMeta, UnitMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 
 export type NodeStatus = 'done' | 'current' | 'locked'
@@ -20,13 +21,28 @@ export interface UnitView {
 
 export interface StageView {
   meta: StageMeta
+  city: string
   units: UnitView[]
   unitsDone: number
   exam: { id: string; title: string; status: NodeStatus } | null
 }
 
+export interface CityView {
+  meta: CityMeta
+  stages: StageView[]
+  /** Kota pertama, tiketnya sudah didapat, atau semua unit kota sebelumnya selesai. */
+  unlocked: boolean
+  ticket: boolean
+  unitsDone: number
+  /** Unit yang sudah ditulis ditambah unit yang baru direncanakan. */
+  unitsTotal: number
+  /** Ada unit yang bisa dimainkan. */
+  available: boolean
+}
+
 export interface CourseView {
   stages: StageView[]
+  cities: CityView[]
   currentUnitId: string | null
   currentLessonId: string | null
 }
@@ -70,7 +86,16 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
   let currentUnitId: string | null = null
   let currentLessonId: string | null = null
 
+  const firstStage = new Map(citiesOf(course).map((city) => [city.stages[0], city.id]))
+  let cityOpen = true
+
   const stages = course.stages.map((stage): StageView => {
+    const entering = firstStage.get(stage.id)
+    if (entering !== undefined && stage.id !== course.stages[0]?.id) {
+      // Kota berikutnya terbuka lewat tiket atau setelah semua unit kota sebelumnya selesai.
+      cityOpen = previousCompleted || ticketPassed(progress, entering)
+      previousCompleted = cityOpen
+    }
     const units = stage.units.map((unit): UnitView => {
       const completed = progress.units[unit.id]?.status === 'completed'
       const unlocked = previousCompleted
@@ -127,8 +152,30 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
         }
       : null
 
-    return { meta: stage, units, unitsDone, exam }
+    return { meta: stage, city: cityOfStage(course, stage), units, unitsDone, exam }
   })
 
-  return { stages, currentUnitId, currentLessonId }
+  let open = true
+  const cities = citiesOf(course).map((city, index): CityView => {
+    const own = stages.filter((stage) => stage.city === city.id)
+    const units = own.flatMap((stage) => stage.units)
+    const ticket = ticketPassed(progress, city.id)
+    // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan.
+    const unlocked = index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
+    open = unlocked
+    return {
+      meta: city,
+      stages: own,
+      unlocked,
+      ticket,
+      unitsDone: units.filter((unit) => unit.status === 'completed').length,
+      unitsTotal: own.reduce(
+        (sum, stage) => sum + (stage.units.length || (stage.meta.unitCount ?? 0)),
+        0,
+      ),
+      available: units.length > 0,
+    }
+  })
+
+  return { stages, cities, currentUnitId, currentLessonId }
 }
