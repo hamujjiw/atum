@@ -2,13 +2,11 @@ import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, Paw, ProgressBar } from '@/components/ui'
-import { citiesOf } from '@/domain/city'
 import type { Item, KanjiWord } from '@/domain/content'
 import { furiganaParts } from '@/domain/hints'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
-import { useCourseView } from '@/hooks/useCourseView'
 import { useReachedKanji } from '@/hooks/useReachedKanji'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
@@ -18,7 +16,6 @@ import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
-const cities = citiesOf(course)
 const shelves = kanjiShelves(course, kanji)
 
 /** Papan kota tempat kanji ini ditemui (Kanji di Jalan). */
@@ -49,22 +46,17 @@ function WithReading({ word }: { word: KanjiWord }) {
 export function KanjiBoard({ host }: { host: ReactNode }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const view = useCourseView()
   const reached = useReachedKanji()
   const [open, setOpen] = useState<Item | null>(null)
-  const [cityId, setCityId] = useState(
-    () => view.cities.find((city) => city.unlocked && city.available)?.meta.id ?? cities[0]?.id,
-  )
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
   const upcoming = nextKanjiToLearn(itemsById, srs.items, reached)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const cityShelves = shelves.filter((shelf) => shelf.city === cityId)
+  const cityShelves = shelves
   const cityKanji = cityShelves.flatMap((shelf) => shelf.kanji)
   const cityStamped = cityKanji.filter((item) => level(item.id) > 0).length
-  const cityOpen = cityKanji.some((item) => reached.has(item.id))
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? signsOf(open) : []
@@ -89,43 +81,6 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         <h1 className={page.title}>{t.kana.kanjiTitle}</h1>
         <span className={styles.stamped}>{t.kana.stamped(cityStamped, cityKanji.length)}</span>
       </div>
-
-      <div className={styles.cityTabs} role="group" aria-label={t.kana.kanjiTitle}>
-        {view.cities
-          .filter((city) => shelves.some((shelf) => shelf.city === city.meta.id))
-          .map((city, index) => {
-            const locked = !city.unlocked
-            return (
-              <button
-                key={city.meta.id}
-                type="button"
-                className={styles.cityTab}
-                aria-pressed={city.meta.id === cityId}
-                aria-label={locked ? t.kana.cityLocked(city.meta.name) : undefined}
-                disabled={locked}
-                onClick={() => setCityId(city.meta.id)}
-              >
-                {locked && <Icon name="lock" size={16} />}
-                {t.kana.cityTab(index + 1, city.meta.name)}
-              </button>
-            )
-          })}
-      </div>
-
-      {/* Belum ada kanji yang terbuka: beri tahu cara membukanya, karena semua petak masih abu-abu. */}
-      {!cityOpen && cityShelves[0] && (
-        <div className={styles.kanjiStart}>
-          <Icon name="lock" size={22} className={styles.kanjiStartIcon} />
-          <span className={page.grow}>{t.kana.kanjiStart(cityShelves[0].unitCode)}</span>
-          <Button
-            variant="secondary"
-            className={styles.kanjiStartButton}
-            onClick={() => navigate('/belajar')}
-          >
-            {t.kana.kanjiStartButton}
-          </Button>
-        </div>
-      )}
 
       {cityShelves.map((shelf, index) => {
         const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length

@@ -2,8 +2,8 @@ import { cityOfStage } from './city'
 import type { Course, Item } from './content'
 
 /**
- * Rak kanji per kota (tugas 19, opsi A): kanji dikelompokkan per tema, bukan per unit. Rak terbuka setelah unit
- * tempat kanji pertamanya dipakai tercapai. Kanji yang tidak ada di tema mana pun masuk rak "Lainnya" di kotanya.
+ * Rak kanji per konteks: kanji dikelompokkan per tema, bukan per unit atau kota, dan semuanya langsung terbuka
+ * seperti kana. Kanji yang tidak ada di tema mana pun masuk rak "Lainnya" di paling akhir.
  */
 export const SHELF_THEMES = [
   { id: 'angka', chars: '一二三四五六七八九十百千万円' },
@@ -53,7 +53,7 @@ export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
     const home = units.get(item.id)
     if (!home) continue
     const theme = SHELF_THEMES.find((entry) => entry.chars.includes(item.jp))?.id ?? 'lainnya'
-    const key = `${home.city}:${theme}`
+    const key = theme
     const shelf = shelves.get(key)
     if (shelf) shelf.kanji.push(item)
     else
@@ -65,6 +65,9 @@ export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
         unitCode: home.code,
       })
   }
-  // Urutan rak mengikuti kanji pertamanya di urutan belajar, jadi angka tampil lebih dulu.
-  return [...shelves.values()]
+  const order = (id: ShelfId) => {
+    const index = SHELF_THEMES.findIndex((theme) => theme.id === id)
+    return index < 0 ? SHELF_THEMES.length : index
+  }
+  return [...shelves.values()].sort((a, b) => order(a.id) - order(b.id))
 }

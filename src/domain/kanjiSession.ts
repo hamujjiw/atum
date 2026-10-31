@@ -10,6 +10,7 @@ import type {
   TraceQuestion,
 } from './content'
 import { LEARN_BATCH } from './kanaSession'
+import { SHELF_THEMES } from './kanjiShelves'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -19,8 +20,17 @@ const BARE_ENDING = 2
 let counter = 0
 const nextId = () => `kj${(counter += 1)}`
 
+/** Urutan belajar kanji per konteks (rak tema), lalu urutan kemunculannya di pelajaran. */
 export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
-  return Object.values(dictionary).filter((item) => item.type === 'kanji')
+  const all = Object.values(dictionary).filter((item) => item.type === 'kanji')
+  const rank = (item: Item) => {
+    const index = SHELF_THEMES.findIndex((theme) => theme.chars.includes(item.jp))
+    return index < 0 ? SHELF_THEMES.length : index
+  }
+  return all
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
+    .map(({ item }) => item)
 }
 
 /**

@@ -432,7 +432,7 @@ test('ajakan santai: Ace untuk jawaban keliru, lalu Miko untuk kanji, lalu Mochi
 })
 
 test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', async () => {
-  const { planKanjiSession } = await import('../../src/domain/kanjiSession.ts')
+  const { kanjiOrder, planKanjiSession } = await import('../../src/domain/kanjiSession.ts')
   const { readFileSync } = await import('node:fs')
   const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
   const signs = JSON.parse(readFileSync('content/signs.json', 'utf8')).signs as CitySign[]
@@ -450,11 +450,13 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
   if (reading?.type === 'L04')
     expect(reading.choices.every((choice) => !/[一-龯]/.test(choice))).toBe(true)
   // Kenalan 学 dan 校: soal susun kata dari ubin kanji 学 + 校.
+  // Urutan belajar mengikuti rak konteks, jadi kanji sebelum 学 diambil dari kanjiOrder.
+  const ordered = kanjiOrder(dictionary)
   const before = Object.fromEntries(
-    kanji
+    ordered
       .slice(
         0,
-        kanji.findIndex((item) => item.jp === '学'),
+        ordered.findIndex((item) => item.jp === '学'),
       )
       .map((item) => [item.id, done]),
   )

@@ -43,8 +43,9 @@ const romajiOfKana = new Map(
     .flatMap((cell) => (cell ? [[cell.kana, cell.romaji] as const] : [])),
 )
 
-const vocab = placement.kosakata.flatMap((group) =>
-  group.questions.map((question) => ({ ...question, stage: group.stage })),
+// Tes awal memakai urutan tahap di jalur (Kota 1 bertahap id 1, 17, 18, 19), sama dengan urutan pos.
+const vocab = placement.kosakata.flatMap((group, index) =>
+  group.questions.map((question) => ({ ...question, stage: index + 1 })),
 )
 
 /** Mencatat teks yang diucapkan supaya soal dengar bisa dijawab. */
@@ -313,8 +314,8 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByText(/^2 \/ \d+ tercap$/)).toBeVisible()
-  // Rak yang unitnya belum tercapai masih terkunci.
-  await expect(page.getByText(/dibuka setelah Unit \d+/).first()).toBeVisible()
+  // Seperti kana, semua rak kanji langsung terbuka tanpa menunggu unit di peta.
+  await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
   const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
   expect(Object.keys(srs.kanji ?? {}).some((id) => id.startsWith('kanjiword:'))).toBe(true)
@@ -346,10 +347,11 @@ test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => 
 
 test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 3').click()
+  // Unit 3 lama sekarang Unit 1 Hiroshima.
+  await button(page, 'Panduan unit 1').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
   await expect(page).toHaveURL(/\/ulangan-unit\/u3\?lompat=1/)
-  await playUntil(page, /Unit 3 selesai|Belum lulus/)
+  await playUntil(page, /Unit 1 selesai|Belum lulus/)
 })
 
 test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk tahap tujuan', async ({
@@ -375,14 +377,14 @@ test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk 
       }),
     )
   }
-  // Pelajar aktif sedang di Unit 3 (Tahap 2), jadi lompat ke Tahap 4 menguji Tahap 2 dan 3.
+  // Pelajar aktif sedang di Hiroshima Tahap 1 (id 2), jadi lompat ke Tahap 3 (id 4) menguji tahap id 2 dan 3.
   await applyPreset(page, /^Pelajar aktif/)
-  await expect(button(page, 'Lompat ke Tahap 2')).toHaveCount(0)
-  await button(page, 'Lompat ke Tahap 4').click()
-  await expect(page.getByText('Kerjakan tes berisi materi Tahap 2 sampai 3.')).toBeVisible()
+  await expect(button(page, 'Lompat ke Tahap 1')).toHaveCount(0)
+  await button(page, 'Lompat ke Tahap 3').click()
+  await expect(page.getByText('Kerjakan tes berisi materi Tahap 1 sampai 2.')).toBeVisible()
   await button(page, 'Mulai tes').click()
   await expect(page).toHaveURL(/\/lompat-tahap\/4/)
-  await playUntil(page, /Selamat datang di Tahap 4/)
+  await playUntil(page, /Selamat datang di Tahap 3/)
   const units = await page.evaluate(
     () =>
       (
@@ -444,8 +446,8 @@ test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async
 
 test('ujian tahap 1 bisa dimainkan setelah semua unit lulus', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
-  await page.getByRole('button', { name: /Ujian Tahap 1/ }).click()
-  await expect(page).toHaveURL(/\/ujian-tahap\/1/)
+  // Semua unit Kota 1 lulus, jadi peta sudah pindah ke Hiroshima; ujian tahapnya dibuka langsung.
+  await page.goto('/ujian-tahap/1')
   await playUntil(page, /Tahap 1 selesai|Belum lulus/)
 })
 
@@ -756,7 +758,7 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   page,
 }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await page.goto('/cerita/u1')
+  await page.goto('/cerita/k1-u6')
   await expect(page.getByText('Teman baru di taman')).toBeVisible()
   await expect(page.getByText('おはようございます').first()).toBeVisible()
   await page.getByRole('button', { name: 'Lihat artinya' }).click()
@@ -781,7 +783,7 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
   await expect(page.getByText('3 dari 3 pertanyaan benar.')).toBeVisible()
   const kept = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-u1'],
+    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-k1-u6'],
   )
   expect(kept).toMatchObject({ timesCompleted: 1, bestAccuracy: 1 })
   await page.getByRole('button', { name: 'Kembali ke peta' }).click()
