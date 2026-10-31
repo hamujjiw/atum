@@ -758,7 +758,7 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   page,
 }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await page.goto('/cerita/k1-u6')
+  await page.goto('/cerita/k1-u5')
   await expect(page.getByText('Teman baru di taman')).toBeVisible()
   await expect(page.getByText('おはようございます').first()).toBeVisible()
   await page.getByRole('button', { name: 'Lihat artinya' }).click()
@@ -774,16 +774,16 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
-  for (const answer of ['Pagi hari', 'Indonesia', 'Teman Atum']) {
+  for (const answer of ['Indonesia', 'Teman Atum']) {
     await expect(page.getByText('Paham ceritanya?')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     await page.getByRole('button', { name: answer, exact: true }).click()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
   await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
-  await expect(page.getByText('3 dari 3 pertanyaan benar.')).toBeVisible()
+  await expect(page.getByText('2 dari 2 pertanyaan benar.')).toBeVisible()
   const kept = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-k1-u6'],
+    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-k1-u5'],
   )
   expect(kept).toMatchObject({ timesCompleted: 1, bestAccuracy: 1 })
   await page.getByRole('button', { name: 'Kembali ke peta' }).click()

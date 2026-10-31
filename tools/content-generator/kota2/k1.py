@@ -17,7 +17,7 @@ gloss('そう', 'そう', 'begitu', 'so, like that')
 
 stage(9, 'Jalan-jalan di Kota', 'Around Town',
       'Menjelaskan keadaan, minta tolong dengan halus, dan bilang bisa atau tidak.',
-      'Explain what is going on, ask for help softly, and say what you can or cannot do.', 'warga-hiroshima')
+      'Explain what is going on, ask for help softly, and say what you can or cannot do.', 'warga-okayama')
 
 fill_group('おなか', 'あたま', 'のど')
 fill_group('島', '駅', 'うみ')

@@ -848,6 +848,7 @@ export const t: Strings = {
     pemimpi: { name: 'Big Dreamer', requirement: 'Pass the Stage 7 exam' },
     'siap-n5': { name: 'Every Stage Done', requirement: 'Pass the Stage 8 exam' },
     'warga-hiroshima': { name: 'Hiroshima Local', requirement: 'Pass the Hiroshima Stage 1 exam' },
+    'warga-okayama': { name: 'Okayama Local', requirement: 'Pass the Okayama Stage 1 exam' },
   },
 
   words: {

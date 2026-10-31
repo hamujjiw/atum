@@ -36,6 +36,7 @@ export const BADGE_IDS = [
   'pemimpi',
   'siap-n5',
   'warga-hiroshima',
+  'warga-okayama',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 

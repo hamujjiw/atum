@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { arrivalPath, FIRST_UNIT } from '@/domain/city'
+import { arrivalPath, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
@@ -73,6 +73,14 @@ const stageUnits = course.stages.map((stage, index) => ({
 }))
 const rankOf = (stageId: number) => course.stages.findIndex((stage) => stage.id === stageId) + 1
 const stageAt = (rank: number) => course.stages[rank - 1]
+/** Layar tiba kota tempat pengguna mulai, lalu pelajaran pertamanya. */
+const arriveAt = (unitId: string) => {
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  return arrivalPath(
+    `/pelajaran/${firstLessonOf(unitId)}`,
+    stage ? cityOfStage(course, stage) : FIRST_CITY,
+  )
+}
 const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? `${FIRST_UNIT}-l1`
@@ -113,7 +121,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   const [busy, setBusy] = useState(false)
 
   const beginner = () =>
-    navigate(arrivalPath(`/pelajaran/${firstLessonOf(unitOrder[0] ?? FIRST_UNIT)}`), {
+    navigate(arriveAt(unitOrder[0] ?? FIRST_UNIT), {
       replace: true,
     })
 
@@ -268,7 +276,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     })
     const [rare] = placementCostumes(course, startUnitId)
     if (rare) setStep({ part: 'celebrate', costume: rare })
-    else navigate(arrivalPath(`/pelajaran/${firstLessonOf(startUnitId)}`), { replace: true })
+    else navigate(arriveAt(startUnitId), { replace: true })
   }
 
   if (step.part === 'celebrate') {
@@ -281,7 +289,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         unit={startUnit}
         onStart={async (wear) => {
           if (wear) await progressService.setCostume(step.costume)
-          navigate(arrivalPath(`/pelajaran/${firstLessonOf(startUnitId)}`), { replace: true })
+          navigate(arriveAt(startUnitId), { replace: true })
         }}
       />
     )

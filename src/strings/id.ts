@@ -871,6 +871,7 @@ export const t = {
     pemimpi: { name: 'Pemimpi Besar', requirement: 'Lulus Ujian Tahap 7' },
     'siap-n5': { name: 'Tamat Semua Tahap', requirement: 'Lulus Ujian Tahap 8' },
     'warga-hiroshima': { name: 'Warga Hiroshima', requirement: 'Lulus Ujian Tahap 1 Hiroshima' },
+    'warga-okayama': { name: 'Warga Okayama', requirement: 'Lulus Ujian Tahap 1 Okayama' },
   } satisfies Record<BadgeId, { name: string; requirement: string }>,
 
   words: {

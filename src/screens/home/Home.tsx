@@ -49,12 +49,13 @@ export function Home() {
   const { city, select } = useCity(view)
   const arrivals = state.user?.settings.arrivals
   const cityArrived = city.meta.id === FIRST_CITY || (arrivals?.includes(city.meta.id) ?? false)
-  // Pengguna lama melihat animasi tiba di Fukuoka sekali setelah fitur ini rilis, dan kota berikutnya
-  // menyambut dengan animasinya sendiri saat pertama dibuka.
+  // Tiap kota menyambut sekali saat pertama dibuka: Fukuoka dengan animasi kereta, kota berikutnya dengan
+  // sambutannya sendiri. Yang mulai langsung di Hiroshima tidak dipaksa menonton animasi Fukuoka.
   useEffect(() => {
     if (!signedUp) return
-    if (!arrivalSeen) navigate(arrivalPath(), { replace: true })
-    else if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
+    if (city.meta.id === FIRST_CITY) {
+      if (!arrivalSeen) navigate(arrivalPath(), { replace: true })
+    } else if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
   }, [signedUp, arrivalSeen, cityArrived, city.meta.id, navigate])
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {

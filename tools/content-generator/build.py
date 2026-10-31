@@ -33,6 +33,7 @@ def run_specs():
     for name in KOTA1:
         importlib.import_module(name)
     importlib.import_module('chats1')
+    importlib.import_module('stories1')
     for name in TAHAP:
         if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
             importlib.import_module(name)
