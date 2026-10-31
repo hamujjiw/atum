@@ -62,6 +62,8 @@ function FukuokaArrival({ next }: { next: string }) {
   const lastPlace = PLACES.length - 1
   const [step, setStep] = useState<Step>(calm ? 'walk' : 'rush')
   const [place, setPlace] = useState(calm ? lastPlace : 0)
+  // Latar tempat sebelumnya tetap di bawah selama latar baru memudar masuk, supaya tidak ada kedipan gelap.
+  const [underArt, setUnderArt] = useState<string>(closeUpOpen)
   const [spot, setSpot] = useState<Spot>(
     calm
       ? {
@@ -182,6 +184,25 @@ function FukuokaArrival({ next }: { next: string }) {
     navigate(next, { replace: true })
   }
 
+  useEffect(() => {
+    // Semua gambar tempat dimuat dan didekode sejak awal, jadi pergantian latar tidak menunggu unduhan.
+    for (const entry of PLACES)
+      for (const src of [entry.art, entry.front, entry.over]) {
+        if (!src) continue
+        const image = new Image()
+        image.src = src
+        void image.decode().catch(() => undefined)
+      }
+  }, [])
+
+  const placeArt = PLACES[place]!.art
+  const onPlaces = step === 'walk'
+  useEffect(() => {
+    if (!onPlaces) return
+    const timer = window.setTimeout(() => setUnderArt(placeArt), 500)
+    return () => window.clearTimeout(timer)
+  }, [placeArt, onPlaces])
+
   const spec = PLACES[place]!
   const walking = step === 'walk'
   const finale = walking && place === lastPlace
@@ -292,6 +313,7 @@ function FukuokaArrival({ next }: { next: string }) {
               </div>
             </>
           )}
+          {walking && <img className={styles.fill} src={underArt} alt="" />}
           {walking && (
             <div className={styles.place} key={spec.id}>
               <img className={styles.fill} src={spec.art} alt="" />

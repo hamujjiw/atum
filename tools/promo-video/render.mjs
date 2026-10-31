@@ -49,7 +49,9 @@ const finished = new Promise((resolve, reject) =>
   ),
 )
 
-const browser = await chromium.launch()
+const browser = await chromium.launch(
+  process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {},
+)
 const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 })
 await page.goto(`${base}/tools/promo-video/index.html`)
 await page.waitForFunction(

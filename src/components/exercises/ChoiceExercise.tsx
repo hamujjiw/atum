@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { ChoiceQuestion } from '@/domain/content'
@@ -101,7 +101,14 @@ export function ChoiceExercise({
     question.type === 'L04' || question.type === 'L09' || question.type === 'L10'
   const word = question.type === 'L10' ? itemsById[question.items[0] ?? ''] : undefined
 
+  // Suara otomatis diputar saat soal tampil saja. `introducing` bisa berubah sesaat sesudahnya, jadi dibaca
+  // lewat ref supaya klip yang sama tidak terdengar dua kali.
+  const autoState = useRef({ introducing, kanaDrill, word, letterAudio })
   useEffect(() => {
+    autoState.current = { introducing, kanaDrill, word, letterAudio }
+  })
+  useEffect(() => {
+    const { introducing, kanaDrill, word, letterAudio } = autoState.current
     if (question.type === 'L01' && sound && introducing && !kanaDrill)
       audioService.play(question.prompt.jp)
     if (question.type === 'L02' && sound)
@@ -116,7 +123,7 @@ export function ChoiceExercise({
     if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
       audioService.play(word.audioText)
     return () => audioService.stop()
-  }, [question, sound, introducing, kanaDrill, word, letterAudio])
+  }, [question, sound])
 
   // Setelah soal huruf dijawab, huruf yang diuji dibacakan supaya bunyinya ikut diingat.
   useEffect(() => {

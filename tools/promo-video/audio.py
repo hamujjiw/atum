@@ -1,8 +1,8 @@
 """Musik latar, efek suara, narasi, dan suara kucing untuk video promosi, disusun mengikuti timeline.json.
 
 python audio.py <timeline.json> <folder suara> <keluaran.wav> [--musik-saja]
-Folder suara berisi narrator/<klip>.wav (narrate.py), jf_alpha/<klip>.wav (Atum), dan jf_gongitsune/<klip>.wav (Miko)
-dari scripts/voice/kokoro.py. Musiknya disintesis di sini: satu groove pop yang tenang di F mayor (120 BPM,
+Folder suara berisi narrator/<klip>.wav (Aoi, suara kucingmu di app), atum/<klip>.wav (Masaru), dan
+miko/<klip>.wav (Shiori), semuanya dari narrate.mjs (Azure, suara yang sama dengan di app). Musiknya disintesis di sini: satu groove pop yang tenang di F mayor (120 BPM,
 F - C - Dm - Bb) dengan electric piano, bass, drum lembut, dan glockenspiel, jadi tidak ada sampel berlisensi.
 """
 import json
@@ -17,10 +17,9 @@ BEAT = 0.5
 BAR = 4 * BEAT
 # Bar pertama mulai di detik 1, jadi potongan besar (3, 11, 27) jatuh di awal bar.
 GRID = 1.0
-VOICE_DIR = {'narrator': 'narrator', 'atum': 'jf_alpha', 'miko': 'jf_gongitsune'}
-# Miko sedikit lebih tinggi supaya kedua kucing terdengar beda.
-VOICE_RATE = {'narrator': 1.0, 'atum': 1.0, 'miko': 1.06}
-VOICE_GAIN = {'narrator': 1.25, 'atum': 0.95, 'miko': 0.95}
+VOICE_DIR = {'narrator': 'narrator', 'me': 'narrator', 'atum': 'atum', 'miko': 'miko'}
+VOICE_RATE = {'narrator': 1.0, 'me': 1.0, 'atum': 1.0, 'miko': 1.0}
+VOICE_GAIN = {'narrator': 1.2, 'me': 1.0, 'atum': 0.95, 'miko': 0.95}
 
 # Akor dengan perpindahan nada sedekat mungkin supaya terdengar mulus: (bass, nada piano).
 CHORDS = [('F2', ['A3', 'C4', 'E4']), ('C2', ['G3', 'C4', 'E4']), ('D2', ['A3', 'D4', 'F4']), ('A#1', ['A3', 'D4', 'F4'])]
@@ -278,6 +277,10 @@ def load_voice(path, rate):
     audio, sr = sf.read(path)
     if audio.ndim > 1:
         audio = audio.mean(axis=1)
+    # Rekaman Azure punya hening di awal dan akhir; dipangkas supaya klip jatuh tepat di detiknya.
+    loud = np.flatnonzero(np.abs(audio) > np.abs(audio).max() * 0.02)
+    if loud.size:
+        audio = audio[max(0, loud[0] - int(0.02 * sr)):loud[-1] + int(0.08 * sr)]
     step = sr * rate / SR
     positions = np.arange(0, len(audio) - 1, step)
     out = np.interp(positions, np.arange(len(audio)), audio)

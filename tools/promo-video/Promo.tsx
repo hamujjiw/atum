@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Button, Cat, ChoiceButton, Icon, PAW_PAD, PAW_TOES, Paw } from '@/components/ui'
 import type { CatMood, CatStage } from '@/domain/catGrowth'
+import { DEFAULT_LOOK, type CatLook } from '@/domain/catLook'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import chat from '@/screens/chat/Chat.module.css'
@@ -196,7 +197,7 @@ function Sheet({ at, title, line, go }: { at: number; title: string; line: strin
       </div>
       <p lang="ja">{line}</p>
       <Button variant="success" block>
-        Continue
+        Lanjut
       </Button>
     </div>
   )
@@ -221,17 +222,34 @@ function Screen({ from, to, children }: { from: number; to: number; children: Re
 function Phone({ children }: { children: ReactNode }) {
   return (
     <div className="phone">
-      <div className="screen">{children}</div>
+      <div className="screen">
+        {/* iPhone dengan Dynamic Island: bilah status di kiri dan kanan pulau, isi app mulai di bawahnya. */}
+        <div className="statusBar">
+          <span className="clock">9:41</span>
+          <span className="island" />
+          <span className="statusIcons" aria-hidden>
+            <span className="signal">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="battery" />
+          </span>
+        </div>
+        <div className="screenBody">{children}</div>
+        <span className="homeBar" />
+      </div>
     </div>
   )
 }
 
 /* ---------- 0. bar jalur belajar, tetap di atas selama simulasi ---------- */
 const SECTIONS = [
-  { label: 'Learn', at: 11.6 },
-  { label: 'Kana', at: 18.4 },
-  { label: 'Words', at: 21.6 },
-  { label: 'Chat', at: 24.8 },
+  { label: 'Belajar', at: 11.6 },
+  { label: 'Huruf', at: 18.4 },
+  { label: 'Kata', at: 21.6 },
+  { label: 'Ngobrol', at: 24.8 },
 ]
 const SECTIONS_END = 31.6
 
@@ -314,27 +332,54 @@ const CREW: { mascot: MascotId; name: string; trait: string; clock: number; tone
   { mascot: 'mochi', name: 'Mochi', trait: 'Clingy', clock: 1.0, tone: 'momo' },
 ]
 
+// Buat kucing sendiri: satu kucing berganti corak, warna, mata, dan bentuk di tiap kartu.
+const LOOKS: { look: CatLook; label: string; tone: string }[] = [
+  { look: { ...DEFAULT_LOOK, pattern: 'tabby', color: 'abu' }, label: 'Belang macan', tone: 'ai' },
+  {
+    look: { ...DEFAULT_LOOK, pattern: 'telon', color: 'oranye', eyes: 'hijau', ears: 'lipat' },
+    label: 'Telon',
+    tone: 'kaki',
+  },
+  {
+    look: { ...DEFAULT_LOOK, pattern: 'tuxedo', color: 'hitam', eyes: 'emas', coat: 'panjang' },
+    label: 'Tuksedo',
+    tone: 'koke',
+  },
+  {
+    look: { ...DEFAULT_LOOK, pattern: 'siam', color: 'cokelat', eyes: 'biru' },
+    label: 'Siam',
+    tone: 'momo',
+  },
+]
+
 function Crew() {
   return (
     <Shot start={3.0} end={6.9}>
       <h2 className="title" style={play(['labelIn', 3.05, 0.6])}>
-        Pick your <em>study buddy</em>
+        Bikin <em>kucingmu</em> sendiri
       </h2>
-      {CREW.map((cat, index) => (
+      {LOOKS.map((entry, index) => (
         <div
-          key={cat.mascot}
-          className={`crewCard ${cat.tone}`}
+          key={entry.label}
+          className={`crewCard ${entry.tone}`}
           style={{
             left: index % 2 ? 282 : 34,
             top: index < 2 ? 210 : 560,
             ...play(['dropIn', 3.15 + index * 0.12, 0.6, SPRING]),
           }}
         >
-          <div className="crewCat" data-clock={cat.clock}>
-            <Cat mascot={cat.mascot} stage="remaja" mood="idle" size={200} label="" />
+          <div className="crewCat" data-clock={CREW[index]?.clock ?? 0}>
+            <Cat
+              mascot={CREW[index]?.mascot}
+              look={entry.look}
+              stage="remaja"
+              mood="idle"
+              size={200}
+              label=""
+            />
           </div>
-          <b>{cat.name}</b>
-          <span className="trait">{cat.trait}</span>
+          <b>{entry.label}</b>
+          <span className="trait">{['Rajin', 'Mager', 'Lincah', 'Manja'][index]}</span>
         </div>
       ))}
     </Shot>
@@ -371,7 +416,7 @@ function Pad({ state }: { state: ToeState }) {
         <path d={PAW_PAD} />
       </svg>
       <Icon name={state === 'done' ? 'crown' : state === 'locked' ? 'lock' : 'review'} size={26} />
-      <span className={map.padName}>{state === 'done' ? 'Passed!' : 'Unit test'}</span>
+      <span className={map.padName}>{state === 'done' ? 'Lulus!' : 'Ulangan unit'}</span>
     </span>
   )
 }
@@ -401,7 +446,7 @@ function Journey() {
   return (
     <Shot start={6.9} end={JOURNEY_END}>
       <h2 className="title" style={play(['labelIn', 6.95, 0.6])}>
-        Your journey, <em>one paw</em> at a time
+        Selangkah demi <em>selangkah</em>
       </h2>
       <div className="mapWrap" data-tahap="1">
         <Swap
@@ -409,29 +454,22 @@ function Journey() {
           phases={[
             [
               6.9,
-              <div className={map.banner}>
-                <span className={map.bannerNum}>2</span>
-                <span className={map.bannerText}>
-                  <span className={map.bannerSub}>Unit 2 · 1 of 4 lessons</span>
-                  <span className={map.bannerTitle}>Things and Places</span>
+              <div className="unitCard">
+                <span>
+                  <small>Tahap 1 · Unit 1</small>
+                  <b>Makan dan Minum</b>
                 </span>
-                <span className={map.bannerEnd}>
-                  <Icon name="book" size={22} />
-                </span>
+                <Icon name="book" size={22} />
               </div>,
             ],
             [
               PAD_TAP + 0.2,
-              <div className={`${map.banner} ${map.bannerDone}`}>
-                <span className={map.bannerNum}>2</span>
-                <span className={map.bannerText}>
-                  <span className={map.bannerSub}>Unit 2 · 4 of 4 lessons</span>
-                  <span className={map.bannerTitle}>Things and Places</span>
+              <div className="unitCard unitDone">
+                <span>
+                  <small>Tahap 1 · Unit 1</small>
+                  <b>Makan dan Minum</b>
                 </span>
-                <span className={map.bannerEnd}>
-                  <Icon name="crown" size={20} />
-                  Passed
-                </span>
+                <Icon name="crown" size={22} />
               </div>,
             ],
           ]}
@@ -461,15 +499,29 @@ function Journey() {
       </div>
       <div className="callouts">
         <span style={play(['pop', 8.0, 0.4, SPRING])}>
-          <Icon name="book" size={18} /> 4 lessons
+          <Icon name="book" size={18} /> 4 pelajaran
         </span>
         <span style={play(['pop', 9.35, 0.4, SPRING])}>
-          <Icon name="crown" size={18} /> 1 unit test
+          <Icon name="crown" size={18} /> Ulangan unit
         </span>
       </div>
-      <p className="mnn" style={play(['labelIn', 9.8, 0.6])}>
-        16 units, step by step, in <em>8 stages</em>
-      </p>
+      <div className="cities">
+        {[
+          ['福岡', 'Fukuoka', 'Mulai dari nol'],
+          ['広島', 'Hiroshima', 'Dasar'],
+          ['岡山', 'Okayama', 'Dasar lanjut'],
+        ].map(([kanji, name, level], index) => (
+          <span
+            key={name}
+            className="city"
+            style={play(['dropIn', 10.0 + index * 0.18, 0.5, SPRING])}
+          >
+            <b lang="ja">{kanji}</b>
+            {name}
+            <small>{level}</small>
+          </span>
+        ))}
+      </div>
     </Shot>
   )
 }
@@ -517,7 +569,7 @@ function Speaker({ text, ja, cat }: { text: string; ja?: boolean; cat: ReactNode
   )
 }
 
-const CHOICES_Q1 = ['That is a book.', 'This is a book.', 'This is a bag.']
+const CHOICES_Q1 = ['Itu adalah buku.', 'Ini adalah buku.', 'Ini adalah tas.']
 
 function Learn() {
   const end = 18.4
@@ -536,7 +588,7 @@ function Learn() {
         </span>
 
         <Screen from={11.75} to={14.45}>
-          <h3 className="qTitle">What does it mean?</h3>
+          <h3 className="qTitle">Apa artinya?</h3>
           <Speaker
             ja
             text="これは ほんです。"
@@ -575,23 +627,23 @@ function Learn() {
                 [
                   11.75,
                   <Button block disabled>
-                    Check
+                    Periksa
                   </Button>,
                 ],
-                [13.0, <Button block>Check</Button>],
+                [13.0, <Button block>Periksa</Button>],
               ]}
             />
           </div>
           <Tap x={180} y={372} at={13.0} />
           <Tap x={180} y={653} at={13.4} />
-          <Sheet at={13.5} title="Nice!" line="これは ほんです。" go={14.25} />
+          <Sheet at={13.5} title="Mantap!" line="これは ほんです。" go={14.25} />
           <Tap x={180} y={653} at={14.2} />
         </Screen>
 
         <Screen from={14.45} to={end + 0.4}>
-          <h3 className="qTitle">Translate this sentence</h3>
+          <h3 className="qTitle">Terjemahkan kalimat ini</h3>
           <Speaker
-            text="Is this one?"
+            text="Apakah ini satu?"
             cat={<TalkCat mascot="atum" stage="anak" size={78} spans={[say(16.85, 1.24)]} />}
           />
           <span className="line" style={{ top: 292 }} />
@@ -649,15 +701,15 @@ function Learn() {
                 [
                   14.45,
                   <Button block disabled>
-                    Check
+                    Periksa
                   </Button>,
                 ],
-                [16.25, <Button block>Check</Button>],
+                [16.25, <Button block>Periksa</Button>],
               ]}
             />
           </div>
           <Tap x={180} y={653} at={16.5} />
-          <Sheet at={16.6} title="Awesome!" line="これは 一ですか。" go={30} />
+          <Sheet at={16.6} title="Keren!" line="これは 一ですか。" go={30} />
         </Screen>
       </Phone>
     </Shot>
@@ -692,8 +744,8 @@ function Kana() {
           ]}
         />
         <Screen from={18.5} to={22}>
-          <h3 className="qTitle">Write this character</h3>
-          <p className="hint">Start at the blue dot and follow the dashed line.</p>
+          <h3 className="qTitle">Tulis huruf ini</h3>
+          <p className="hint">Mulai dari titik biru, ikuti garis putus-putus.</p>
           <div className="board">
             <svg viewBox="0 0 109 109" aria-hidden>
               <path className="cross" d="M54.5 4V105M4 54.5H105" />
@@ -738,7 +790,7 @@ function Kana() {
               )
             })}
           </div>
-          <Sheet at={20.85} title="Neat!" line="あ · a" go={30} />
+          <Sheet at={20.85} title="Sip!" line="あ · a" go={30} />
         </Screen>
       </Phone>
       <div className="stickers">
@@ -835,16 +887,16 @@ function Words() {
                 [
                   21.7,
                   <Button block disabled>
-                    Check
+                    Periksa
                   </Button>,
                 ],
-                [22.5, <Button block>Check</Button>],
+                [22.5, <Button block>Periksa</Button>],
               ]}
             />
           </div>
           <Tap x={180} y={463} at={22.5} />
           <Tap x={180} y={653} at={22.9} />
-          <Sheet at={23.1} title="Correct!" line="ねこ · neko · cat" go={30} />
+          <Sheet at={23.1} title="Betul!" line="ねこ · neko · kucing" go={30} />
         </Screen>
       </Phone>
     </Shot>
@@ -916,9 +968,9 @@ function ChatSim() {
           <p className={chat.situation} style={play(['labelIn', 25.3, 0.4])}>
             <span className={chat.situationLabel}>
               <Icon name="info" size={16} strokeWidth={2.6} />
-              Situation
+              Situasi
             </span>
-            Miko asks you to see a movie together. Say yes!
+            Miko mengajakmu nonton film bareng. Bilang mau!
           </p>
           <div className="replies">
             {REPLIES.map((reply, index) => (
@@ -989,16 +1041,16 @@ function ChatSim() {
               [
                 24.8,
                 <Button block disabled>
-                  Check
+                  Periksa
                 </Button>,
               ],
-              [28.9, <Button block>Check</Button>],
+              [28.9, <Button block>Periksa</Button>],
             ]}
           />
         </div>
         <Tap x={180} y={516} at={28.9} />
         <Tap x={180} y={653} at={29.3} />
-        <Sheet at={29.55} title="Spot on!" line="ええ、いいですね！" go={40} />
+        <Sheet at={29.55} title="Pas!" line="ええ、いいですね！" go={40} />
       </Phone>
     </Shot>
   )
@@ -1014,7 +1066,7 @@ const STAGES: { stage: CatStage; at: number }[] = [
 ]
 const OUTFITS: { costume: CostumeId; at: number; name: string }[] = [
   { costume: 'onigiri', at: 33.95, name: 'Onigiri' },
-  { costume: 'katak', at: 34.3, name: 'Frog' },
+  { costume: 'katak', at: 34.3, name: 'Katak' },
   { costume: 'maneki', at: 34.65, name: 'Maneki-neko' },
 ]
 const GROW_END = 35.0
@@ -1031,7 +1083,7 @@ function Grow() {
   return (
     <Shot start={31.6} end={GROW_END}>
       <h2 className="title" style={play(['labelIn', 31.65, 0.6])}>
-        Your cat <em>grows</em> as you learn
+        Kucingmu <em>tumbuh</em> sambil belajar
       </h2>
       <svg className="growRing" viewBox="0 0 400 400" aria-hidden>
         <circle className="ringTrack" cx="200" cy="200" r="184" />
@@ -1122,7 +1174,7 @@ function Daily() {
         ))}
       </div>
       <h2 className="title daily" style={play(['labelIn', 35.3, 0.6])}>
-        Every day, <em>a little at a time</em>
+        Tiap hari, <em>sedikit demi sedikit</em>
       </h2>
       <p className="jpLine" lang="ja" style={play(['labelIn', 35.9, 0.6])}>
         まいにち、すこしずつ
@@ -1137,7 +1189,7 @@ const PAW_K = PAW_BOX.size / 64
 const MERGE = 38.9
 const PIECES = [
   {
-    label: 'Learn',
+    label: 'Belajar',
     at: 37.75,
     x: 92,
     y: 330,
@@ -1148,9 +1200,9 @@ const PIECES = [
       </span>
     ),
   },
-  { label: 'Kana', at: 38.0, x: 205, y: 225, art: <b lang="ja">あ</b> },
-  { label: 'Words', at: 38.25, x: 335, y: 225, art: <span className="miniEmoji">🐱</span> },
-  { label: 'Chat', at: 38.5, x: 448, y: 330, art: <Icon name="chat" size={44} /> },
+  { label: 'Huruf', at: 38.0, x: 205, y: 225, art: <b lang="ja">あ</b> },
+  { label: 'Kata', at: 38.25, x: 335, y: 225, art: <span className="miniEmoji">🐱</span> },
+  { label: 'Ngobrol', at: 38.5, x: 448, y: 330, art: <Icon name="chat" size={44} /> },
 ]
 
 function Finale() {
@@ -1213,12 +1265,56 @@ function Finale() {
         ))}
       </div>
       <p className="free" style={play(['labelIn', 40.55, 0.6])}>
-        Free. No subscription.
+        Gratis. Tanpa langganan.
       </p>
       <span className="url" style={play(['labelIn', 40.9, 0.6])}>
         atumu.vercel.app
       </span>
     </Shot>
+  )
+}
+
+/* ---------- teks untuk narasi Aoi (bahasa Jepang) ---------- */
+const SUBTITLES: { at: number; length: number; ja: string; text: string }[] = [
+  { at: 1.75, length: 1.4, ja: 'こんにちは！', text: 'Halo! Ini atum.' },
+  {
+    at: 3.3,
+    length: 3.4,
+    ja: 'わたしの ねこ、かわいい？',
+    text: 'Bikin kucingmu sendiri. Lucu, kan?',
+  },
+  { at: 7.1, length: 4.4, ja: 'いっぽずつ、いこう！', text: 'Pelan-pelan, dari kota ke kota.' },
+  {
+    at: 11.8,
+    length: 4.6,
+    ja: 'ひらがなから、はじめよう！',
+    text: 'Mulai dari nol, huruf demi huruf.',
+  },
+  { at: 18.6, length: 3.0, ja: 'かんじも、だいじょうぶ！', text: 'Kana dan kanji, santai aja.' },
+  { at: 21.8, length: 3.0, ja: 'ことば、あつめよう！', text: 'Kumpulkan kata baru.' },
+  { at: 25.0, length: 1.3, ja: 'はなそう！', text: 'Ngobrol bareng Miko.' },
+  { at: 31.8, length: 3.2, ja: 'ねこが そだつよ！', text: 'Kucingmu tumbuh dan berkostum.' },
+  { at: 35.2, length: 3.5, ja: 'まいにち、すこしずつ。', text: 'Tiap hari, sedikit demi sedikit.' },
+]
+
+function Subtitles() {
+  return (
+    <>
+      {SUBTITLES.map((line) => (
+        <p
+          key={line.at}
+          className="subtitle"
+          style={play(
+            ['on', line.at, line.length, 'linear', 'none'],
+            ['labelIn', line.at, 0.3],
+            ['fadeOut', line.at + line.length - 0.3, 0.3, 'ease-in', 'forwards'],
+          )}
+        >
+          <span lang="ja">{line.ja}</span>
+          {line.text}
+        </p>
+      ))}
+    </>
   )
 }
 
@@ -1237,6 +1333,7 @@ export function Promo() {
       <Daily />
       <Finale />
       <SectionBar />
+      <Subtitles />
     </main>
   )
 }

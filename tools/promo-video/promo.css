@@ -172,10 +172,10 @@ body {
   left: 80px;
   top: 120px;
   width: 380px;
-  height: 720px;
-  padding: 10px;
-  border-radius: 52px;
-  transform: scale(1.14);
+  height: 768px;
+  padding: 9px;
+  border-radius: 58px;
+  transform: scale(0.99);
   transform-origin: 50% 0;
   background: var(--sumi);
   box-shadow:
@@ -185,10 +185,10 @@ body {
 
 .screen {
   position: relative;
-  width: 360px;
-  height: 700px;
+  width: 362px;
+  height: 750px;
   overflow: hidden;
-  border-radius: 42px;
+  border-radius: 50px;
   background: var(--washi);
   font-size: 19px;
   font-weight: 600;
@@ -1541,4 +1541,198 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Tiga kota di adegan perjalanan */
+.cities {
+  position: absolute;
+  top: 776px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.city {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 132px;
+  padding: 8px 10px 10px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border);
+  font-size: 15px;
+}
+
+.city b {
+  font-size: 22px;
+  color: var(--color-primary);
+}
+
+.city small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Teks narasi Aoi: kalimat Jepangnya di atas, artinya di bawah */
+.subtitle {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: 480px;
+  margin: 0;
+  padding: 8px 18px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 18px;
+  text-align: center;
+  visibility: hidden;
+}
+
+.subtitle span {
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+/* Kartu unit di adegan perjalanan, mirip kartu unit di peta */
+.unitCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  background: var(--tahap1-strong, var(--color-primary));
+  box-shadow: 0 5px 0 var(--color-primary-dark);
+  color: var(--color-on-color);
+}
+
+.unitCard span {
+  display: grid;
+  gap: 2px;
+}
+
+.unitCard small {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.unitCard b {
+  font-size: 22px;
+}
+
+.unitDone {
+  background: var(--yama);
+  box-shadow: 0 5px 0 var(--yama-800);
+  color: var(--yama-900);
+}
+
+/* Bingkai iPhone: Dynamic Island, bilah status, dan garis beranda */
+.statusBar {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 30px 0 34px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sumi);
+}
+
+.island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 120px;
+  height: 35px;
+  border-radius: var(--radius-pill);
+  background: var(--sumi);
+}
+
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.signal i {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--sumi);
+}
+
+.signal i:nth-child(1) {
+  height: 4px;
+}
+
+.signal i:nth-child(2) {
+  height: 6px;
+}
+
+.signal i:nth-child(3) {
+  height: 9px;
+}
+
+.signal i:nth-child(4) {
+  height: 12px;
+}
+
+.battery {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  border: 1.5px solid var(--sumi);
+  border-radius: 4px;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px 4px 1.5px 1.5px;
+  border-radius: 2px;
+  background: var(--sumi);
+}
+
+.screenBody {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.homeBar {
+  position: absolute;
+  z-index: 30;
+  bottom: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: 128px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--sumi);
 }
