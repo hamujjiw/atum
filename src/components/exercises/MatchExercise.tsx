@@ -52,12 +52,14 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
     if (matched.length === question.pairs.length) onDone(mistake)
   }, [matched, question.pairs.length, mistake, onDone])
 
-  // Pasangan huruf di tab Huruf tidak diberi suara; hanya kata yang dibacakan.
-  const speaks = audio && !question.items.every((id) => id.startsWith('kana:'))
+  // Pasangan huruf: bunyinya sama dengan romaji di kanan, jadi huruf baru dibacakan setelah cocok.
+  const letters = question.items.every((id) => id.startsWith('kana:'))
+  const speaks = audio && !letters
 
   const pick = (side: Side, index: number, text: string) => {
     if (matched.includes(index) && selected?.index !== index) {
       if (side === 'left' && speaks) audioService.play(text)
+      if (side === 'left' && audio && letters) audioService.play(text, { speaker: 'kana' })
       return
     }
     if (side === 'left' && speaks) audioService.play(text)

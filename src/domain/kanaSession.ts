@@ -1,5 +1,6 @@
 import type {
   ChoiceQuestionL01,
+  ChoiceQuestionL02,
   ChoiceQuestionL04,
   Item,
   KanaCell,
@@ -48,7 +49,7 @@ function readKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL01 {
   }
 }
 
-/** Kebalikan readKana: bunyinya ditulis dalam romaji, pengguna memilih hurufnya. Huruf tunggal tidak diberi suara. */
+/** Kebalikan readKana: bunyinya ditulis dalam romaji, pengguna memilih hurufnya. */
 function pickKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL04 {
   const others = pool.filter((item) => item.romaji !== kana.romaji)
   return {
@@ -60,6 +61,22 @@ function pickKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL04 {
     items: [kana.id],
   }
 }
+
+/** Dengar bunyi hurufnya (klip huruf tunggal), lalu pilih hurufnya. */
+function listenKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL02 {
+  const others = pool.filter((item) => item.romaji !== kana.romaji)
+  return {
+    id: nextId(),
+    type: 'L02',
+    audioText: kana.jp,
+    choices: [kana.jp, ...distractors(others, kana, count, (item) => item.jp)],
+    answer: kana.jp,
+    items: [kana.id],
+  }
+}
+
+/** Huruf yang punya klip suara; tanpa pemeriksa, soal dengar tidak dibuat. */
+export type Voiced = (kana: string) => boolean
 
 function matchKana(kana: Item[]): MatchQuestion {
   return {
@@ -132,22 +149,26 @@ export function kanaLearnQuestions(
   fresh: Item[],
   known: Item[],
   words: ReadingWord[] = [],
+  voiced?: Voiced,
 ): Question[] {
   const [a, b] = fresh
   if (!a) return []
   const warm = sample(known, 2)
   const pair = b ? [a, b] : [a, ...warm.slice(0, 1)]
   const pool = [...fresh, ...warm]
+  const listen = (item: Item, from: Item[], count: number) =>
+    voiced?.(item.jp) ? [listenKana(item, from, count)] : []
   const questions: Question[] = [readKana(a, pair, 1), pickKana(a, pair, 1), ...trace(a, true)]
   if (b) {
     questions.push(readKana(b, pair, 1), pickKana(b, pair, 1), ...trace(b, true))
-    questions.push(readKana(a, pool, 2))
+    questions.push(...listen(a, pair, 1), readKana(a, pool, 2))
   }
   for (const item of warm) questions.push(pickKana(item, pool, 3))
   if (pool.length >= 3) questions.push(matchKana(pool.slice(0, 5)))
   if (b) questions.push(pickKana(b, pool, 3))
   questions.push(readKana(a, pool, 3))
-  if (b) questions.push(readKana(b, pool, 3), pickKana(a, pool, 3))
+  if (b) questions.push(readKana(b, pool, 3), ...listen(b, pool, 3), pickKana(a, pool, 3))
+  else questions.push(...listen(a, pool, 3))
   const [first, second] = sample(words, 2)
   if (first) {
     const question = readWord(first, words)
@@ -161,9 +182,15 @@ export function kanaPracticeQuestions(
   focus: Item[],
   pool: Item[],
   words: ReadingWord[] = [],
+  voiced?: Voiced,
 ): Question[] {
+  // Bergantian baca huruf, pilih huruf dari romaji, dan dengar lalu pilih hurufnya.
   const questions: Question[] = shuffle(focus).map((item, index) =>
-    index % 2 === 0 ? readKana(item, pool) : pickKana(item, pool),
+    index % 3 === 2 && voiced?.(item.jp)
+      ? listenKana(item, pool)
+      : index % 3 === 0
+        ? readKana(item, pool)
+        : pickKana(item, pool),
   )
   if (focus.length >= 3) {
     questions.splice(Math.min(4, questions.length), 0, matchKana(sample(focus, 5)))
@@ -206,6 +233,7 @@ export function planKanaSession(
   script: KanaScript,
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
+  voiced?: Voiced,
 ): KanaPlan {
   const cells = kanaOrder(table, script)
   const toItems = (list: KanaCell[]) => list.flatMap((cell) => dictionary[cell.id] ?? [])
@@ -228,7 +256,7 @@ export function planKanaSession(
   if (mode === 'learn') {
     const fresh = toItems(freshCells)
     return {
-      questions: kanaLearnQuestions(fresh, learned, words),
+      questions: kanaLearnQuestions(fresh, learned, words, voiced),
       freshIds: fresh.map((item) => item.id),
     }
   }
@@ -239,5 +267,5 @@ export function planKanaSession(
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
     })
     .slice(0, PRACTICE_SIZE)
-  return { questions: kanaPracticeQuestions(weakest, learned, words), freshIds: [] }
+  return { questions: kanaPracticeQuestions(weakest, learned, words, voiced), freshIds: [] }
 }

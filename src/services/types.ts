@@ -14,6 +14,7 @@ import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { ChatScript } from '@/domain/chat'
 import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
+import type { VoiceSpeaker } from '@/domain/voice'
 import type { CostumeId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
@@ -29,7 +30,7 @@ export type Provider = 'google' | 'email'
 export type RomajiAid = 'auto' | 'always' | 'never'
 export type ThemeMode = 'system' | 'light' | 'dark'
 
-/** Sumber suara bahasa Jepang: rekaman atum (Kokoro, bawaan) atau suara bawaan perangkat. */
+/** Sumber suara bahasa Jepang: rekaman atum (Azure, bawaan) atau suara bawaan perangkat. */
 export type VoiceSource = 'device' | 'recorded'
 
 export interface Settings {
@@ -341,8 +342,10 @@ export interface AudioService {
   readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */
   readonly hapticsSupported: boolean
-  /** Nama suara rekaman, misalnya "Kokoro:jf_alpha". Null kalau belum ada rekaman. */
+  /** Nama suara rekaman, misalnya "Azure:ja-JP-NanamiNeural". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
+  /** Huruf ini punya klip sendiri (diputar dengan `speaker: 'kana'`). */
+  hasLetter(kana: string): boolean
   /** Teks ini bisa dibacakan dengan baik: lewat suara perangkat yang dipilih atau rekaman. */
   hasVoice(text: string): boolean
   /** Nama suara Jepang perangkat yang layak dipakai, atau null kalau tidak ada. */
@@ -351,7 +354,8 @@ export interface AudioService {
   onVoicesChange(listener: () => void): () => void
   /** Mulai mengunduh rekaman untuk teks-teks ini, misalnya semua teks di satu sesi. */
   preload(texts: Iterable<string>): void
-  play(text: string, options?: { slow?: boolean }): void
+  /** `speaker` memilih suara kucing di obrolan dan cerita; tanpa rekamannya dipakai suara soal pelajaran. */
+  play(text: string, options?: { slow?: boolean; speaker?: VoiceSpeaker }): void
   stop(): void
   cue(kind: CueKind): void
   /**

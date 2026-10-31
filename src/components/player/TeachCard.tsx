@@ -153,13 +153,18 @@ function KanjiFacts({ item }: { item: Item }) {
   )
 }
 
+/** Huruf diputar dari klip hurufnya sendiri; kanji dan kata dari bacaannya. */
+const play = (item: Item) =>
+  item.type === 'kana'
+    ? audioService.play(item.jp, { speaker: 'kana' })
+    : audioService.play(item.audioText)
+
 export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
-    // Huruf tunggal tidak diberi suara: satu suku kata yang dibacakan sendirian selalu terdengar berdesah.
-    if (autoAudio && item.type !== 'kana') audioService.play(item.audioText)
+    if (autoAudio) play(item)
     return () => audioService.stop()
   }, [item, autoAudio])
 
@@ -202,23 +207,23 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}
-          {item.type !== 'kana' && (
-            <div className={styles.listen}>
-              <Button
-                variant="secondary"
-                icon={<Icon name="volume" size={20} />}
-                onClick={() => audioService.play(item.audioText)}
-              >
-                {t.common.listen}
-              </Button>
+          <div className={styles.listen}>
+            <Button
+              variant="secondary"
+              icon={<Icon name="volume" size={20} />}
+              onClick={() => play(item)}
+            >
+              {t.common.listen}
+            </Button>
+            {item.type !== 'kana' && (
               <Button
                 variant="secondary"
                 icon={<Icon name="turtle" size={20} />}
                 aria-label={t.common.listenSlow}
                 onClick={() => audioService.play(item.audioText, { slow: true })}
               />
-            </div>
-          )}
+            )}
+          </div>
         </section>
         {item.mnemonic && (
           <p className={styles.mnemonic}>

@@ -16,7 +16,7 @@ const savedCostume = (page: Page) =>
 
 test('sesi pertama tahap memberi satu keping, sesi lain paling banyak satu', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 3').click()
+  await button(page, 'Panduan unit 1').click()
   await expect(page.getByText('Kostum tahap ini')).toBeVisible()
   await expect(page.getByText('0 dari 6 keping')).toBeVisible()
 
@@ -67,7 +67,7 @@ test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipaka
   await applyPreset(page, /^Pelajar aktif/)
   // Lulus tes lompat Unit 4 menghitung 12 sesi lagi (18 keping): dua kostum jadi lengkap.
   await page.goto('/ulangan-unit/u4?lompat=1')
-  await playUntil(page, /Unit 4 selesai/)
+  await playUntil(page, /Unit 2 selesai/)
   await expect(page.getByText('Kostum baru!')).toBeVisible()
   await button(page, 'Pakai sekarang').click()
   await expect(button(page, 'Dipakai')).toBeDisabled()

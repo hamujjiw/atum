@@ -2,10 +2,12 @@ import type { CityMeta, Course, StageMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 
 /** Kota di peta, mengikuti jalur Shinkansen dari barat. */
-export const CITY_IDS = ['fukuoka', 'hiroshima'] as const
+export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama'] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 export const FIRST_CITY: CityId = 'fukuoka'
+/** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */
+export const FIRST_UNIT = 'k1-u1'
 
 /** Jalur Shinkansen sampai Tokyo, untuk papan stasiun (stasiun sebelum dan sesudahnya). */
 export const ROUTE_KANA = [

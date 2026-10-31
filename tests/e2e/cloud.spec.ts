@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
+import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -123,14 +123,14 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
     .getByRole('dialog')
     .getByRole('button', { name: /^Mulai/ })
     .click()
-  await expect(page).toHaveURL(/\/pelajaran\/u1-l3\?sesi=2/)
+  await expect(page).toHaveURL(/\/pelajaran\/k1-u1-l3\?sesi=2/)
 
   // Pengaturan punya bagian Admin dengan obrolan tiap unit dan menu demo.
   await page.goto('/pengaturan')
   await expect(page.getByRole('heading', { name: 'Admin' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Mode demo' })).toBeVisible()
-  await button(page, 'Unit 3').click()
-  await expect(page).toHaveURL(/\/ngobrol\?unit=u3/)
+  await button(page, 'Unit 3').first().click()
+  await expect(page).toHaveURL(/\/ngobrol\?unit=k1-u3/)
   await expect(
     page.getByRole('group', { name: 'Pilih balasanmu' }).or(page.getByLabel('Ketik balasanmu')),
   ).toBeVisible({ timeout: 10_000 })
@@ -186,7 +186,7 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
   await signInWithEmail(page, RINA.email, RINA.password)
   await expect(page).toHaveURL(/\/belajar/)
 
-  await page.goto('/pelajaran/u1-l1')
+  await page.goto('/pelajaran/k1-u1-l2')
   // Sesi dibuka dengan kartu pola; tombol lapor baru ada di soal.
   await expect(page.getByText(/^Pola baru/)).toBeVisible()
   await expect(button(page, 'Laporkan soal')).toHaveCount(0)
@@ -210,7 +210,7 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
     kind: 'translation',
     note: 'Kalimatnya kaku',
     locale: 'id',
-    context: '/pelajaran/u1-l1',
+    context: '/pelajaran/k1-u1-l2',
   })
   expect(String(server.reports[0]?.question_id).length).toBeGreaterThan(0)
 
@@ -251,7 +251,7 @@ test('akun: penolakan sesaat tepat setelah masuk dicoba lagi, jadi masuk tetap b
 
 test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
-  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION - 1)
+  seedProfile(server, RINA.id, 'Rina', RESET_BEFORE_VERSION - 1)
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
   // Versi lama diulang total: onboarding diisi lagi, lalu tes penempatan yang baru.

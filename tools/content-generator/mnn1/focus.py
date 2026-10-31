@@ -2,7 +2,7 @@
 from core import *
 from t1 import KA, WD, JA, NO, KORE, KONO, KOKO, DOKO, KU
 
-focus_begin('u2')
+focus_begin('k1-u8')
 
 # ---------- Budaya Pop ----------
 anime = word('anime', 'アニメ')

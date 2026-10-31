@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { applyPreset, expectNoHorizontalScroll, freshStart, LABELS, playUntil } from './helpers.ts'
 
+const NEW_LETTER = /New character/
+
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
 
@@ -37,15 +39,17 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
   await button(page, 'Skip').click()
   await button(page, 'Start learning').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
-  // Kartu pola diterjemahkan, kalimat Jepangnya tetap.
-  await expect(page.getByText(/^New pattern/)).toBeVisible()
-  await expect(page.getByText(/^To say "N1 is N2"/)).toBeVisible()
-  await expect(page.getByText("I'm Kim.")).toBeVisible()
+  await expect(page).toHaveURL(/\/pelajaran\/k1-u1-l1/)
+  // Sesi pertama dibuka dengan kartu huruf baru yang ikut berbahasa Inggris.
+  await expect(page.getByText(NEW_LETTER).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')
   for (let card = 0; card < 4 && !(await choices.count()); card += 1) {
-    await button(page, 'Continue').click()
+    await page
+      .getByRole('button')
+      .filter({ hasText: /Got it|Continue/ })
+      .first()
+      .click()
     await page.waitForTimeout(300)
   }
   // Pilihan arti diterjemahkan.
@@ -61,7 +65,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
   await button(page, 'Maybe later').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Lesson 1, Nice to meet you/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Lesson 1, Something to drink/ })).toBeVisible()
 })
 
 test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {

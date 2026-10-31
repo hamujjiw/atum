@@ -4,34 +4,6 @@
 # Giliran `typed` dibalas dengan mengetik dan hanya dikoreksi, tanpa benar atau salah.
 from core import *
 
-# Sapaan tanpa nama orang, supaya kucing lawan bicara tidak memperkenalkan diri dengan nama manusia.
-HAJIME = sentence('u1', 'はじめまして。', 'Salam kenal.', 'Nice to meet you.')
-
-chat('u1', 'taman',
-     'Sore hari di taman kota. {nama} duduk di bangku sebelahmu lalu menyapa. Kamu pelajar dari Indonesia.',
-     "A late afternoon in the city park. {nama} sits on the bench next to you and says hi. You're a student from Indonesia.", [
-         turn(HAJIME, 'よろしくおねがいします。', ['あのひとはたなかさんです。', 'こんばんは、キムさん。']),
-         turn('インドネシアじんですか。', 'はい、インドネシアじんです。',
-              ['いいえ、キムです。', 'たなかさんはにほんじんです。'], typed=True, also=['はい、そうです。']),
-         turn('がくせいですか。', 'はい、がくせいです。', ['いいえ、やまださんです。', 'こちらはキムさんです。']),
-         turn('あのひとはだれですか。', 'あのひとはやまださんです。', ['あのひとはたなかさんじゃないです。', 'わたしもインドネシアじんです。'],
-              'Dia menunjuk temanmu, Bu Yamada.', 'They point at your friend, Ms. Yamada.'),
-         turn('あのひともインドネシアじんですか。', 'いいえ、にほんじんです。', ['はい、そうです。', 'わたしもインドネシアじんです。'],
-              'Bu Yamada orang Jepang.', 'Ms. Yamada is Japanese.', typed=True),
-     ])
-
-chat('u2', 'toko',
-     'Kamu mampir ke toko kecil dekat stasiun. {nama} pegawai tokonya.',
-     'You drop by a small shop near the station. {nama} works there.', [
-         turn('いらっしゃいませ。', 'すみません、トイレはどこですか。', ['これはかさです。', 'わたしのです。'],
-              'Kamu mau ke toilet dulu.', 'You want to use the restroom first.'),
-         turn('トイレはあそこです。', 'どうも。', ['いらっしゃいませ。', 'ここはトイレですか。']),
-         turn('コーヒーですか、おちゃですか。', 'おちゃです。', ['みずです。', 'はい、わたしのです。'],
-              'Kamu mau teh.', 'You want tea.', typed=True, also=['おちゃ、おねがいします。']),
-         turn('あのかさはだれのですか。', 'わたしのです。', ['くつのみせです。', 'あれはかばんです。'],
-              'Payung di dekat pintu itu punyamu.', 'The umbrella by the door is yours.', typed=True),
-     ], them='celemek')
-
 chat('u3', 'rumah',
      'Sore hari di rumah. {nama} teman serumahmu, dan kalian sedang mengatur jadwal minggu ini.',
      "An afternoon at home. {nama} is your housemate, and you're sorting out this week's plans.", [

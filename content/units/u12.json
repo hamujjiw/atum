@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "sumo"
               },
-              "choices": ["すもう", "しゃしん", "くつ", "としょかん"],
+              "choices": ["すもう", "ぎんこう", "しゅくだい", "カード"],
               "answer": "すもう",
               "items": ["vocab:sumou"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "Gunung Fuji"
               },
-              "choices": ["ふじさん", "すもう", "パソコン", "としょかん"],
+              "choices": ["ふじさん", "すもう", "いい", "なつやすみ"],
               "answer": "ふじさん",
               "items": ["vocab:fujisan"]
             },
@@ -57,7 +57,7 @@
               "choices": [
                 "Saya pernah menonton sumo.",
                 "Apakah Anda pernah makan sushi?",
-                "Apakah Anda pernah mendaki Gunung Fuji?"
+                "Apakah Anda pernah pergi ke Jepang?"
               ],
               "answer": "Saya pernah menonton sumo.",
               "items": [
@@ -71,36 +71,63 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini jangan berendam dulu."
+                "id": "Hobi saya adalah bernyanyi."
               },
               "choices": [
-                "今日はおふろに入らないでください。",
-                "にもつはあそこにおいてください。",
-                "スーパーはどこにありますか。"
+                "私のしゅみはうたをうたうことです。",
+                "しゅみはえいがを見ることです。",
+                "このケータイは私のです。"
               ],
-              "answer": "今日はおふろに入らないでください。",
-              "items": ["pattern:naide-kudasai", "vocab:kyou", "vocab:ofuro", "vocab:hairimasu"]
+              "answer": "私のしゅみはうたをうたうことです。",
+              "items": [
+                "pattern:shumi-koto",
+                "pattern:no",
+                "vocab:watashi",
+                "vocab:shumi",
+                "vocab:uta",
+                "vocab:utaimasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Belum, belum pernah sama sekali."
+                "id": "Apakah Anda pernah mendaki Gunung Fuji?"
               },
-              "tokens": ["いいえ", "一度", "も", "ありません"],
-              "distractors": ["すもう", "に"],
-              "items": ["pattern:ta-koto-ga-arimasu", "vocab:iie", "vocab:arimasu"]
+              "tokens": ["ふじさん", "に", "のぼった", "こと", "が", "あります", "か"],
+              "distractors": ["すもう", "を"],
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:fujisan",
+                "vocab:noborimasu",
+                "vocab:arimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda pernah pergi ke Jepang?",
-                "before": "日本へ",
-                "after": "ことがありますか。"
+                "id": "Belum, belum pernah sama sekali.",
+                "before": "いいえ、一度も",
+                "after": "。"
               },
-              "choices": ["行った", "帰った", "しった"],
-              "answer": "行った",
+              "choices": ["ありません", "しんぱいしません", "あそびません"],
+              "answer": "ありません",
+              "items": ["pattern:ta-koto-ga-arimasu", "vocab:iie", "vocab:arimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah Anda pernah pergi ke Jepang?"
+              },
+              "choices": [
+                "日本へ行ったことがありますか。",
+                "ふじさんにのぼったことがありますか。",
+                "すしを食べたことがありますか。"
+              ],
+              "answer": "日本へ行ったことがありますか。",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "pattern:desu-ka",
@@ -110,97 +137,70 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya ingin melihat Gunung Fuji."
-              },
-              "choices": [
-                "ふじさんを見たいです。",
-                "しゅみはえいがを見ることです。",
-                "かぜですから、学校を休みます。"
-              ],
-              "answer": "ふじさんを見たいです。",
-              "items": ["pattern:tai", "vocab:fujisan", "vocab:mimasu"]
-            },
-            {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "はい、一度あります。",
-                "audioText": "はい いちどあります"
+                "jp": "ふじさんを見たいです。",
+                "audioText": "ふじさんをみたいです"
               },
-              "tokens": ["Ya", "sekali"],
-              "distractors": ["sumo", "enak", "guru"],
-              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"]
+              "tokens": ["Saya", "ingin", "melihat", "Gunung", "Fuji"],
+              "distractors": ["sumo", "tiket", "melakukan"],
+              "items": ["pattern:tai", "vocab:fujisan", "vocab:mimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "ふじさんにのぼったことがありますか",
+              "audioText": "はい いちどあります",
               "choices": [
-                "ふじさんにのぼったことがありますか。",
-                "日本へ行ったことがありますか。",
-                "すしを食べたことがありますか。"
+                "はい、一度あります。",
+                "すしを食べたことがありますか。",
+                "日本へ行ったことがありますか。"
               ],
-              "answer": "ふじさんにのぼったことがありますか。",
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:fujisan",
-                "vocab:noborimasu",
-                "vocab:arimasu"
-              ]
+              "answer": "はい、一度あります。",
+              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya ingin melihat Gunung Fuji."
+                "id": "Saya pernah menonton sumo."
               },
-              "tokens": ["ふじさん", "を", "見たい", "です"],
-              "distractors": ["すもう", "ください"],
-              "items": ["pattern:tai", "vocab:fujisan", "vocab:mimasu"]
+              "tokens": ["すもう", "を", "見た", "こと", "が", "あります"],
+              "distractors": ["ふじさん", "と"],
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:sumou",
+                "vocab:mimasu",
+                "vocab:arimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda pernah mendaki Gunung Fuji?",
-                "before": "",
-                "after": "にのぼったことがありますか。"
+                "id": "Ya, sekali.",
+                "before": "はい、一度",
+                "after": "。"
               },
-              "choices": ["ふじさん", "すもう", "町"],
-              "answer": "ふじさん",
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:fujisan",
-                "vocab:noborimasu",
-                "vocab:arimasu"
-              ],
+              "choices": ["あります", "ならいます", "飲みます"],
+              "answer": "あります",
+              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "日本へ行ったことがありますか。",
-                "audioText": "にほんへいったことがありますか"
+                "jp": "ふじさんを見たいです。",
+                "audioText": "ふじさんをみたいです"
               },
               "choices": [
-                "Apakah Anda pernah pergi ke Jepang?",
-                "Apakah Anda pernah mendaki Gunung Fuji?",
-                "Apakah Anda pernah makan sushi?"
+                "Saya ingin melihat Gunung Fuji.",
+                "Hobi saya adalah menonton film.",
+                "Karena flu, saya harus minum obat."
               ],
-              "answer": "Apakah Anda pernah pergi ke Jepang?",
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:nihon",
-                "vocab:ikimasu",
-                "vocab:arimasu"
-              ],
+              "answer": "Saya ingin melihat Gunung Fuji.",
+              "items": ["pattern:tai", "vocab:fujisan", "vocab:mimasu"],
               "bare": true
             }
           ]
@@ -214,7 +214,7 @@
               "prompt": {
                 "id": "kimono"
               },
-              "choices": ["きもの", "ふじさん", "すもう", "しゅくだい"],
+              "choices": ["きもの", "すもう", "ふじさん", "じてんしゃ"],
               "answer": "きもの",
               "items": ["vocab:kimono"]
             },
@@ -225,7 +225,7 @@
                 "jp": "着ます",
                 "audioText": "きます"
               },
-              "choices": ["memakai (baju)", "melihat; menonton", "menunggu"],
+              "choices": ["memakai (baju)", "mengirim", "mengambil; memotret"],
               "answer": "memakai (baju)",
               "items": ["vocab:kimasu-wear"]
             },
@@ -237,7 +237,7 @@
               },
               "choices": [
                 "ふじさんを見たいです。",
-                "かぜですから、くすりを飲まなければなりません。",
+                "しゅうまつは何をしたいですか。",
                 "私のしゅみはうたをうたうことです。"
               ],
               "answer": "ふじさんを見たいです。",
@@ -247,22 +247,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Belum, belum pernah sama sekali."
+                "id": "Saya pernah menonton sumo."
               },
-              "tokens": ["いいえ", "一度", "も", "ありません"],
-              "distractors": ["きもの", "います"],
-              "items": ["pattern:ta-koto-ga-arimasu", "vocab:iie", "vocab:arimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya pernah menonton sumo.",
-                "before": "",
-                "after": "を見たことがあります。"
-              },
-              "choices": ["すもう", "きもの", "ふじさん"],
-              "answer": "すもう",
+              "tokens": ["すもう", "を", "見た", "こと", "が", "あります"],
+              "distractors": ["きもの", "で"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "vocab:sumou",
@@ -271,21 +259,34 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Ya, sekali.",
+                "before": "はい、一度",
+                "after": "。"
+              },
+              "choices": ["あります", "着ます", "けっこんします"],
+              "answer": "あります",
+              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"]
+            },
+            {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya pernah memakai kimono."
+                "id": "Apakah Anda pernah makan sushi?"
               },
               "choices": [
-                "きものを着たことがあります。",
+                "すしを食べたことがありますか。",
                 "きものを着たことがありますか。",
-                "すもうを見たことがあります。"
+                "きものを着たことがあります。"
               ],
-              "answer": "きものを着たことがあります。",
+              "answer": "すしを食べたことがありますか。",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
-                "vocab:kimono",
-                "vocab:kimasu-wear",
+                "pattern:desu-ka",
+                "vocab:sushi",
+                "vocab:tabemasu",
                 "vocab:arimasu"
               ]
             },
@@ -293,14 +294,13 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "きものを着たことがありますか。",
-                "audioText": "きものをきたことがありますか"
+                "jp": "きものを着たことがあります。",
+                "audioText": "きものをきたことがあります"
               },
-              "tokens": ["Apakah", "Anda", "pernah", "memakai", "kimono"],
-              "distractors": ["sumo", "kursi", "cepat"],
+              "tokens": ["Saya", "pernah", "memakai", "kimono"],
+              "distractors": ["sumo", "menyanyi", "belakang"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
-                "pattern:desu-ka",
                 "vocab:kimono",
                 "vocab:kimasu-wear",
                 "vocab:arimasu"
@@ -309,30 +309,30 @@
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "はい いちどあります",
+              "audioText": "いいえ いちどもありません",
               "choices": [
-                "はい、一度あります。",
-                "すもうを見たことがあります。",
-                "きものを着たことがありますか。"
+                "いいえ、一度もありません。",
+                "いいえ、ありません。",
+                "はい、一度あります。"
               ],
-              "answer": "はい、一度あります。",
-              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"]
+              "answer": "いいえ、一度もありません。",
+              "items": ["pattern:ta-koto-ga-arimasu", "vocab:iie", "vocab:arimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda pernah makan sushi?",
-                "before": "すしを",
+                "id": "Apakah Anda pernah memakai kimono?",
+                "before": "きものを",
                 "after": "ことがありますか。"
               },
-              "choices": ["食べた", "着た", "帰った"],
-              "answer": "食べた",
+              "choices": ["着た", "ねた", "けっこんした"],
+              "answer": "着た",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "pattern:desu-ka",
-                "vocab:sushi",
-                "vocab:tabemasu",
+                "vocab:kimono",
+                "vocab:kimasu-wear",
                 "vocab:arimasu"
               ]
             },
@@ -343,7 +343,7 @@
                 "id": "Saya pernah memakai kimono."
               },
               "tokens": ["きもの", "を", "着た", "こと", "が", "あります"],
-              "distractors": ["すもう", "よ"],
+              "distractors": ["すもう", "に"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "vocab:kimono",
@@ -371,15 +371,20 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Ya, sekali."
+                "id": "Saya pernah menonton sumo."
               },
               "choices": [
-                "はい、一度あります。",
-                "ふじさんにのぼったことがありますか。",
-                "すもうを見たことがあります。"
+                "すもうを見たことがあります。",
+                "きものを着たことがあります。",
+                "きものを着たことがありますか。"
               ],
-              "answer": "はい、一度あります。",
-              "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"],
+              "answer": "すもうを見たことがあります。",
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:sumou",
+                "vocab:mimasu",
+                "vocab:arimasu"
+              ],
               "bare": true
             }
           ]
@@ -393,7 +398,7 @@
               "prompt": {
                 "id": "pemandian air panas"
               },
-              "choices": ["おんせん", "きもの", "すもう", "ふじさん"],
+              "choices": ["おんせん", "きもの", "ふじさん", "すもう"],
               "answer": "おんせん",
               "items": ["vocab:onsen"]
             },
@@ -404,7 +409,7 @@
               "prompt": {
                 "id": "kabuki"
               },
-              "choices": ["かぶき", "きもの", "すもう", "おんせん"],
+              "choices": ["かぶき", "きもの", "すもう", "ふじさん"],
               "answer": "かぶき",
               "items": ["vocab:kabuki"]
             },
@@ -415,7 +420,7 @@
               "prompt": {
                 "id": "manga, komik"
               },
-              "choices": ["まんが", "すもう", "おんせん", "かぶき"],
+              "choices": ["まんが", "かぶき", "すもう", "きもの"],
               "answer": "まんが",
               "items": ["vocab:manga"]
             },
@@ -448,7 +453,7 @@
                 "id": "Apakah Anda pernah pergi ke Jepang?"
               },
               "tokens": ["日本", "へ", "行った", "こと", "が", "あります", "か"],
-              "distractors": ["おんせん", "は"],
+              "distractors": ["ふじさん", "や"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "pattern:desu-ka",
@@ -461,12 +466,48 @@
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda pernah menonton kabuki?",
+                "id": "Saya pernah berendam di pemandian air panas.",
                 "before": "",
-                "after": "を見たことがありますか。"
+                "after": "に入ったことがあります。"
               },
-              "choices": ["かぶき", "ふじさん", "すもう"],
-              "answer": "かぶき",
+              "choices": ["おんせん", "ふじさん", "きもの"],
+              "answer": "おんせん",
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:onsen",
+                "vocab:hairimasu",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya pernah membaca manga dalam bahasa Jepang."
+              },
+              "choices": [
+                "日本語でまんがを読んだことがあります。",
+                "すもうを見たことがあります。",
+                "きものを着たことがあります。"
+              ],
+              "answer": "日本語でまんがを読んだことがあります。",
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:nihongo",
+                "vocab:manga",
+                "vocab:yomimasu",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "かぶきを見たことがありますか。",
+                "audioText": "かぶきをみたことがありますか"
+              },
+              "tokens": ["Apakah", "Anda", "pernah", "menonton", "kabuki"],
+              "distractors": ["sumo", "kimono", "sushi"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "pattern:desu-ka",
@@ -476,48 +517,12 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya pernah berendam di pemandian air panas."
-              },
-              "choices": [
-                "おんせんに入ったことがあります。",
-                "ふじさんにのぼったことがありますか。",
-                "日本語でまんがを読んだことがあります。"
-              ],
-              "answer": "おんせんに入ったことがあります。",
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "vocab:onsen",
-                "vocab:hairimasu",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "日本語でまんがを読んだことがあります。",
-                "audioText": "にほんごでまんがをよんだことがあります"
-              },
-              "tokens": ["Saya", "pernah", "membaca", "manga", "dalam", "bahasa", "Jepang"],
-              "distractors": ["kimono", "kabuki", "sumo"],
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "vocab:nihongo",
-                "vocab:manga",
-                "vocab:yomimasu",
-                "vocab:arimasu"
-              ]
-            },
-            {
               "id": "q9",
               "type": "L02",
               "audioText": "ふじさんをみたいです",
               "choices": [
                 "ふじさんを見たいです。",
-                "かぜですから、くすりを飲まなければなりません。",
+                "しゅみはえいがを見ることです。",
                 "しゅうまつは何をしたいですか。"
               ],
               "answer": "ふじさんを見たいです。",
@@ -527,15 +532,14 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya pernah membaca manga dalam bahasa Jepang."
+                "id": "Saya pernah memakai kimono."
               },
-              "tokens": ["日本語", "で", "まんが", "を", "読んだ", "こと", "が", "あります"],
-              "distractors": ["着ます", "も"],
+              "tokens": ["きもの", "を", "着た", "こと", "が", "あります"],
+              "distractors": ["まんが", "より"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
-                "vocab:nihongo",
-                "vocab:manga",
-                "vocab:yomimasu",
+                "vocab:kimono",
+                "vocab:kimasu-wear",
                 "vocab:arimasu"
               ]
             },
@@ -547,7 +551,7 @@
                 "before": "",
                 "after": "を着たことがあります。"
               },
-              "choices": ["きもの", "おんせん", "まんが"],
+              "choices": ["きもの", "ふじさん", "おんせん"],
               "answer": "きもの",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
@@ -561,19 +565,20 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "おんせんに入ったことがあります。",
-                "audioText": "おんせんにはいったことがあります"
+                "jp": "日本へ行ったことがありますか。",
+                "audioText": "にほんへいったことがありますか"
               },
               "choices": [
-                "Saya pernah berendam di pemandian air panas.",
-                "Apakah Anda pernah mendaki Gunung Fuji?",
-                "Apakah Anda pernah pergi ke Jepang?"
+                "Apakah Anda pernah pergi ke Jepang?",
+                "Apakah Anda pernah menonton kabuki?",
+                "Apakah Anda pernah mendaki Gunung Fuji?"
               ],
-              "answer": "Saya pernah berendam di pemandian air panas.",
+              "answer": "Apakah Anda pernah pergi ke Jepang?",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
-                "vocab:onsen",
-                "vocab:hairimasu",
+                "pattern:desu-ka",
+                "vocab:nihon",
+                "vocab:ikimasu",
                 "vocab:arimasu"
               ],
               "bare": true
@@ -613,7 +618,7 @@
               "prompt": {
                 "id": "bersih-bersih"
               },
-              "choices": ["そうじします", "おんせん", "きもの", "まんが"],
+              "choices": ["そうじします", "かぶき", "ふじさん", "おんせん"],
               "answer": "そうじします",
               "items": ["vocab:soujishimasu"]
             },
@@ -624,7 +629,7 @@
               "prompt": {
                 "id": "mencuci baju"
               },
-              "choices": ["せんたくします", "ふじさん", "まんが", "きもの"],
+              "choices": ["せんたくします", "そうじします", "きもの", "かぶき"],
               "answer": "せんたくします",
               "items": ["vocab:sentakushimasu"]
             },
@@ -676,7 +681,7 @@
                 "before": "",
                 "after": "を見たことがありますか。"
               },
-              "choices": ["かぶき", "ふじさん", "おんせん"],
+              "choices": ["かぶき", "おんせん", "きもの"],
               "answer": "かぶき",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
@@ -695,8 +700,8 @@
               },
               "choices": [
                 "Saya pernah membaca manga dalam bahasa Jepang.",
-                "Apakah Anda pernah memakai kimono?",
-                "Saya pernah memakai kimono."
+                "Apakah Anda pernah menonton kabuki?",
+                "Apakah Anda pernah makan sushi?"
               ],
               "answer": "Saya pernah membaca manga dalam bahasa Jepang.",
               "items": [
@@ -711,11 +716,11 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Hari ini saya harus membersihkan kamar."
+                "id": "Apakah Anda mencuci baju setiap hari?"
               },
-              "tokens": ["今日", "は", "へや", "を", "そうじしなければ", "なりません"],
-              "distractors": ["すもう", "の"],
-              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"]
+              "tokens": ["毎日", "せんたくします", "か"],
+              "distractors": ["まんが", "だけ"],
+              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
             },
             {
               "id": "q8",
@@ -741,44 +746,51 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Apakah Anda mencuci baju setiap hari?"
+                "id": "Hari ini saya harus membersihkan kamar."
               },
               "choices": [
-                "毎日せんたくしますか。",
-                "毎日べんきょうしますか。",
-                "毎日くすりを飲まなければなりませんか。"
+                "今日はへやをそうじしなければなりません。",
+                "今日はべんきょうしなければなりません。",
+                "きのうはそうじしたり、本を読んだりしました。"
               ],
-              "answer": "毎日せんたくしますか。",
-              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
+              "answer": "今日はへやをそうじしなければなりません。",
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "まいにちせんたくしますか",
+              "audioText": "きょうはへやをそうじしなければなりません",
               "choices": [
-                "毎日せんたくしますか。",
-                "毎日べんきょうしますか。",
-                "毎日くすりを飲まなければなりませんか。"
+                "今日はへやをそうじしなければなりません。",
+                "今日はべんきょうしなければなりません。",
+                "きのうはそうじしたり、本を読んだりしました。"
               ],
-              "answer": "毎日せんたくしますか。",
-              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
+              "answer": "今日はへやをそうじしなければなりません。",
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "きのうはそうじしたり、本を読んだりしました。",
-                "audioText": "きのうはそうじしたり ほんをよんだりしました"
+                "jp": "日曜日はそうじしたり、せんたくしたりします。",
+                "audioText": "にちようびはそうじしたり せんたくしたりします"
               },
-              "tokens": ["Kemarin", "saya", "bersih-bersih", "membaca", "buku", "dan", "lain-lain"],
-              "distractors": ["kimono", "sumo", "kabuki"],
+              "tokens": [
+                "Hari",
+                "Minggu",
+                "saya",
+                "bersih-bersih",
+                "mencuci",
+                "baju",
+                "dan",
+                "lain-lain"
+              ],
+              "distractors": ["sumo", "kimono", "kabuki"],
               "items": [
                 "pattern:tari-tari",
-                "pattern:mashita",
-                "vocab:kinou",
+                "vocab:nichiyoubi",
                 "vocab:soujishimasu",
-                "vocab:hon",
-                "vocab:yomimasu",
+                "vocab:sentakushimasu",
                 "vocab:shimasu"
               ],
               "bare": true
@@ -787,13 +799,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Hari ini saya harus membersihkan kamar.",
-                "before": "今日はへやを",
-                "after": "なりません。"
+                "id": "Apakah Anda mencuci baju setiap hari?",
+                "before": "毎日",
+                "after": "か。"
               },
-              "choices": ["そうじしなければ", "せんたくしなければ", "着なければ"],
-              "answer": "そうじしなければ",
-              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"],
+              "choices": ["せんたくします", "着ます", "そうじします"],
+              "answer": "せんたくします",
+              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"],
               "bare": true
             }
           ]
@@ -807,7 +819,7 @@
               "prompt": {
                 "id": "hari libur"
               },
-              "choices": ["休みの日", "ふじさん", "きもの", "せんたくします"],
+              "choices": ["休みの日", "おんせん", "そうじします", "ふじさん"],
               "answer": "休みの日",
               "items": ["vocab:yasuminohi"]
             },
@@ -818,7 +830,7 @@
               "prompt": {
                 "id": "gim"
               },
-              "choices": ["ゲーム", "そうじします", "せんたくします", "ふじさん"],
+              "choices": ["ゲーム", "せんたくします", "まんが", "ふじさん"],
               "answer": "ゲーム",
               "items": ["vocab:geemu"]
             },
@@ -831,7 +843,7 @@
               "choices": [
                 "きものを着たことがあります。",
                 "きものを着たことがありますか。",
-                "日本語でまんがを読んだことがあります。"
+                "すもうを見たことがあります。"
               ],
               "answer": "きものを着たことがあります。",
               "items": [
@@ -849,7 +861,7 @@
                 "before": "",
                 "after": "に入ったことがあります。"
               },
-              "choices": ["おんせん", "きもの", "ふじさん"],
+              "choices": ["おんせん", "かぶき", "休みの日"],
               "answer": "おんせん",
               "items": [
                 "pattern:ta-koto-ga-arimasu",
@@ -883,22 +895,59 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya suka gim."
+                "id": "Di hari libur Anda melakukan apa?"
               },
-              "tokens": ["ゲーム", "が", "好き", "です"],
-              "distractors": ["着ます", "の"],
-              "items": ["pattern:ga-suki", "vocab:geemu", "vocab:suki"]
+              "tokens": ["休みの日", "は", "何", "を", "します", "か"],
+              "distractors": ["かぶき", "いけません"],
+              "items": [
+                "pattern:wo-tabemasu",
+                "pattern:desu-ka",
+                "vocab:yasuminohi",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Di hari libur saya berenang di pantai, mendaki gunung, dan lain-lain.",
+                "id": "Saya suka gim.",
                 "before": "",
-                "after": "はうみでおよいだり、山にのぼったりします。"
+                "after": "が好きです。"
               },
-              "choices": ["休みの日", "すもう", "おんせん"],
-              "answer": "休みの日",
+              "choices": ["ゲーム", "かぶき", "すもう"],
+              "answer": "ゲーム",
+              "items": ["pattern:ga-suki", "vocab:geemu", "vocab:suki"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Hari Minggu saya bersih-bersih, mencuci baju, dan lain-lain."
+              },
+              "choices": [
+                "日曜日はそうじしたり、せんたくしたりします。",
+                "きのうはそうじしたり、本を読んだりしました。",
+                "休みの日はうみでおよいだり、山にのぼったりします。"
+              ],
+              "answer": "日曜日はそうじしたり、せんたくしたりします。",
+              "items": [
+                "pattern:tari-tari",
+                "vocab:nichiyoubi",
+                "vocab:soujishimasu",
+                "vocab:sentakushimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "やすみのひはうみでおよいだり やまにのぼったりします",
+              "choices": [
+                "休みの日はうみでおよいだり、山にのぼったりします。",
+                "休みの日は何をしますか。",
+                "日曜日はそうじしたり、せんたくしたりします。"
+              ],
+              "answer": "休みの日はうみでおよいだり、山にのぼったりします。",
               "items": [
                 "pattern:tari-tari",
                 "vocab:yasuminohi",
@@ -910,50 +959,24 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya main gim, menonton film, dan lain-lain."
-              },
-              "choices": [
-                "ゲームをしたり、えいがを見たりします。",
-                "休みの日は何をしますか。",
-                "週に何回テニスをしますか。"
-              ],
-              "answer": "ゲームをしたり、えいがを見たりします。",
-              "items": [
-                "pattern:tari-tari",
-                "vocab:geemu",
-                "vocab:shimasu",
-                "vocab:eiga",
-                "vocab:mimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "やすみのひはなにをしますか",
-              "choices": [
-                "休みの日は何をしますか。",
-                "しゅうまつは何をしたいですか。",
-                "たなかさんは何をしていますか。"
-              ],
-              "answer": "休みの日は何をしますか。",
-              "items": [
-                "pattern:wo-tabemasu",
-                "pattern:desu-ka",
-                "vocab:yasuminohi",
-                "vocab:shimasu"
-              ]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kemarin saya bersih-bersih, membaca buku, dan lain-lain."
+                "id": "Saya suka gim."
               },
-              "tokens": ["きのう", "は", "そうじしたり", "本", "を", "読んだり", "しました"],
-              "distractors": ["かぶき", "より"],
+              "tokens": ["ゲーム", "が", "好き", "です"],
+              "distractors": ["かぶき", "いけません"],
+              "items": ["pattern:ga-suki", "vocab:geemu", "vocab:suki"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "きのうはそうじしたり、本を読んだりしました。",
+                "audioText": "きのうはそうじしたり ほんをよんだりしました"
+              },
+              "tokens": ["Kemarin", "saya", "bersih-bersih", "membaca", "buku", "dan", "lain-lain"],
+              "distractors": ["sumo", "kabuki", "kimono"],
               "items": [
                 "pattern:tari-tari",
                 "pattern:mashita",
@@ -961,32 +984,6 @@
                 "vocab:soujishimasu",
                 "vocab:hon",
                 "vocab:yomimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "日曜日はそうじしたり、せんたくしたりします。",
-                "audioText": "にちようびはそうじしたり せんたくしたりします"
-              },
-              "tokens": [
-                "Hari",
-                "Minggu",
-                "saya",
-                "bersih-bersih",
-                "mencuci",
-                "baju",
-                "dan",
-                "lain-lain"
-              ],
-              "distractors": ["kabuki", "kimono", "sumo"],
-              "items": [
-                "pattern:tari-tari",
-                "vocab:nichiyoubi",
-                "vocab:soujishimasu",
-                "vocab:sentakushimasu",
                 "vocab:shimasu"
               ],
               "bare": true
@@ -995,20 +992,18 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya bersih-bersih, membaca buku, dan lain-lain.",
-                "before": "きのうは",
-                "after": "、本を読んだりしました。"
+                "id": "Saya main gim, menonton film, dan lain-lain.",
+                "before": "",
+                "after": "をしたり、えいがを見たりします。"
               },
-              "choices": ["そうじしたり", "せんたくしたり", "着たり"],
-              "answer": "そうじしたり",
+              "choices": ["ゲーム", "休みの日", "まんが"],
+              "answer": "ゲーム",
               "items": [
                 "pattern:tari-tari",
-                "pattern:mashita",
-                "vocab:kinou",
-                "vocab:soujishimasu",
-                "vocab:hon",
-                "vocab:yomimasu",
-                "vocab:shimasu"
+                "vocab:geemu",
+                "vocab:shimasu",
+                "vocab:eiga",
+                "vocab:mimasu"
               ],
               "bare": true
             }
@@ -1023,7 +1018,7 @@
               "prompt": {
                 "id": "gitar"
               },
-              "choices": ["ギター", "せんたくします", "まんが", "すもう"],
+              "choices": ["ギター", "休みの日", "おんせん", "せんたくします"],
               "answer": "ギター",
               "items": ["vocab:gitaa"]
             },
@@ -1051,8 +1046,8 @@
               },
               "choices": [
                 "日本語でまんがを読んだことがあります。",
-                "すもうを見たことがあります。",
-                "きものを着たことがあります。"
+                "きものを着たことがあります。",
+                "かぶきを見たことがありますか。"
               ],
               "answer": "日本語でまんがを読んだことがあります。",
               "items": [
@@ -1067,53 +1062,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Apakah Anda mencuci baju setiap hari?"
+                "id": "Saya pernah berendam di pemandian air panas."
               },
-              "tokens": ["毎日", "せんたくします", "か"],
-              "distractors": ["ギター", "へ"],
-              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya main gim, menonton film, dan lain-lain.",
-                "before": "",
-                "after": "をしたり、えいがを見たりします。"
-              },
-              "choices": ["ゲーム", "ふじさん", "きもの"],
-              "answer": "ゲーム",
-              "items": [
-                "pattern:tari-tari",
-                "vocab:geemu",
-                "vocab:shimasu",
-                "vocab:eiga",
-                "vocab:mimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Hari ini saya harus membersihkan kamar."
-              },
-              "choices": [
-                "今日はへやをそうじしなければなりません。",
-                "今日はべんきょうしなければなりません。",
-                "きのうはそうじしたり、本を読んだりしました。"
-              ],
-              "answer": "今日はへやをそうじしなければなりません。",
-              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "おんせんに入ったことがあります。",
-                "audioText": "おんせんにはいったことがあります"
-              },
-              "tokens": ["Saya", "pernah", "berendam", "di", "pemandian", "air", "panas"],
-              "distractors": ["gim", "sumo", "kimono"],
+              "tokens": ["おんせん", "に", "入った", "こと", "が", "あります"],
+              "distractors": ["そうじします", "ね"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "vocab:onsen",
@@ -1122,52 +1074,29 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "やすみのひはうみでおよいだり やまにのぼったりします",
-              "choices": [
-                "休みの日はうみでおよいだり、山にのぼったりします。",
-                "休みの日は何をしますか。",
-                "日曜日はそうじしたり、せんたくしたりします。"
-              ],
-              "answer": "休みの日はうみでおよいだり、山にのぼったりします。",
-              "items": [
-                "pattern:tari-tari",
-                "vocab:yasuminohi",
-                "vocab:umi",
-                "vocab:oyogimasu",
-                "vocab:yama",
-                "vocab:noborimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q9",
+              "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya main gitar, bernyanyi, dan lain-lain.",
-                "before": "",
-                "after": "をひいたり、うたをうたったりします。"
+                "id": "Apakah Anda mencuci baju setiap hari?",
+                "before": "毎日",
+                "after": "か。"
               },
-              "choices": ["ギター", "すもう", "ふじさん"],
-              "answer": "ギター",
-              "items": [
-                "pattern:tari-tari",
-                "vocab:gitaa",
-                "vocab:hikimasu",
-                "vocab:uta",
-                "vocab:utaimasu",
-                "vocab:shimasu"
-              ]
+              "choices": ["せんたくします", "着ます", "そうじします"],
+              "answer": "せんたくします",
+              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
             },
             {
-              "id": "q10",
-              "type": "L06",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
                 "id": "Kemarin saya bersih-bersih, membaca buku, dan lain-lain."
               },
-              "tokens": ["きのう", "は", "そうじしたり", "本", "を", "読んだり", "しました"],
-              "distractors": ["すもう", "から"],
+              "choices": [
+                "きのうはそうじしたり、本を読んだりしました。",
+                "きのうはごはんを食べませんでした。",
+                "リナさんは今本を読んでいます。"
+              ],
+              "answer": "きのうはそうじしたり、本を読んだりしました。",
               "items": [
                 "pattern:tari-tari",
                 "pattern:mashita",
@@ -1179,18 +1108,44 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L03",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "jp": "休みの日はうみでおよいだり、山にのぼったりします。",
-                "audioText": "やすみのひはうみでおよいだり やまにのぼったりします"
+                "jp": "ゲームをしたり、えいがを見たりします。",
+                "audioText": "ゲームをしたり えいがをみたりします"
               },
+              "tokens": ["Saya", "main", "gim", "menonton", "film", "dan", "lain-lain"],
+              "distractors": ["kimono", "sumo", "gitar"],
+              "items": [
+                "pattern:tari-tari",
+                "vocab:geemu",
+                "vocab:shimasu",
+                "vocab:eiga",
+                "vocab:mimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きょうはへやをそうじしなければなりません",
               "choices": [
-                "Di hari libur saya berenang di pantai, mendaki gunung, dan lain-lain.",
-                "Di hari libur Anda melakukan apa?",
-                "Hari Minggu saya bersih-bersih, mencuci baju, dan lain-lain."
+                "今日はへやをそうじしなければなりません。",
+                "今日はべんきょうしなければなりません。",
+                "休みの日は何をしますか。"
               ],
-              "answer": "Di hari libur saya berenang di pantai, mendaki gunung, dan lain-lain.",
+              "answer": "今日はへやをそうじしなければなりません。",
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:heya", "vocab:soujishimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Di hari libur saya berenang di pantai, mendaki gunung, dan lain-lain.",
+                "before": "",
+                "after": "はうみでおよいだり、山にのぼったりします。"
+              },
+              "choices": ["休みの日", "まんが", "すもう"],
+              "answer": "休みの日",
               "items": [
                 "pattern:tari-tari",
                 "vocab:yasuminohi",
@@ -1199,6 +1154,46 @@
                 "vocab:yama",
                 "vocab:noborimasu",
                 "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya main gitar, bernyanyi, dan lain-lain."
+              },
+              "tokens": ["ギター", "を", "ひいたり", "うた", "を", "うたったり", "します"],
+              "distractors": ["着ます", "じゃないです"],
+              "items": [
+                "pattern:tari-tari",
+                "vocab:gitaa",
+                "vocab:hikimasu",
+                "vocab:uta",
+                "vocab:utaimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "きのうはそうじしたり、本を読んだりしました。",
+                "audioText": "きのうはそうじしたり ほんをよんだりしました"
+              },
+              "choices": [
+                "Kemarin saya bersih-bersih, membaca buku, dan lain-lain.",
+                "Kemarin saya pergi ke mal, lalu membeli sepatu.",
+                "Mbak Rina sedang membaca buku."
+              ],
+              "answer": "Kemarin saya bersih-bersih, membaca buku, dan lain-lain.",
+              "items": [
+                "pattern:tari-tari",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:soujishimasu",
+                "vocab:hon",
+                "vocab:yomimasu",
+                "vocab:shimasu"
               ],
               "bare": true
             },
@@ -1206,15 +1201,20 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Apakah Anda mencuci baju setiap hari?"
+                "id": "Saya pernah berendam di pemandian air panas."
               },
               "choices": [
-                "毎日せんたくしますか。",
-                "毎日べんきょうしますか。",
-                "毎日くすりを飲まなければなりませんか。"
+                "おんせんに入ったことがあります。",
+                "ふじさんにのぼったことがありますか。",
+                "かぶきを見たことがありますか。"
               ],
-              "answer": "毎日せんたくしますか。",
-              "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"],
+              "answer": "おんせんに入ったことがあります。",
+              "items": [
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:onsen",
+                "vocab:hairimasu",
+                "vocab:arimasu"
+              ],
               "bare": true
             }
           ]
@@ -1252,7 +1252,7 @@
               "prompt": {
                 "id": "menjadi"
               },
-              "choices": ["なります", "おんせん", "せんたくします", "ふじさん"],
+              "choices": ["なります", "すもう", "まんが", "ふじさん"],
               "answer": "なります",
               "items": ["vocab:narimasu"]
             },
@@ -1263,7 +1263,7 @@
                 "jp": "元気",
                 "audioText": "げんき"
               },
-              "choices": ["sehat, baik", "suka", "mudah, gampang"],
+              "choices": ["sehat, baik", "tenang, sepi", "indah; bersih"],
               "answer": "sehat, baik",
               "items": ["vocab:genki"]
             },
@@ -1276,8 +1276,8 @@
               },
               "choices": [
                 "Saya sudah sehat lagi.",
-                "Mbak Rina sudah menjadi dokter.",
-                "Bahasa Jepang saya jadi lancar."
+                "Kamarnya jadi bersih.",
+                "Mbak Rina sudah menjadi dokter."
               ],
               "answer": "Saya sudah sehat lagi.",
               "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"]
@@ -1290,8 +1290,8 @@
               },
               "choices": [
                 "ギターをひいたり、うたをうたったりします。",
-                "ゲームをしたり、えいがを見たりします。",
-                "休みの日は何をしますか。"
+                "休みの日は何をしますか。",
+                "ゲームをしたり、えいがを見たりします。"
               ],
               "answer": "ギターをひいたり、うたをうたったりします。",
               "items": [
@@ -1311,7 +1311,7 @@
                 "before": "",
                 "after": "は何をしますか。"
               },
-              "choices": ["休みの日", "まんが", "ゲーム"],
+              "choices": ["休みの日", "きもの", "かぶき"],
               "answer": "休みの日",
               "items": [
                 "pattern:wo-tabemasu",
@@ -1322,39 +1322,28 @@
             },
             {
               "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "ゲームが好きです。",
-                "audioText": "ゲームがすきです"
-              },
-              "choices": ["Saya suka gim.", "Saya suka film yang lucu.", "Saya suka musik."],
-              "answer": "Saya suka gim.",
-              "items": ["pattern:ga-suki", "vocab:geemu", "vocab:suki"]
-            },
-            {
-              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Saya ingin menjadi guru."
               },
               "tokens": ["先生", "に", "なりたい", "です"],
-              "distractors": ["おんせん", "が"],
+              "distractors": ["休みの日", "いけません"],
               "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"]
             },
             {
-              "id": "q8",
+              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Sudah jadi panas, ya.",
                 "before": "あつく",
                 "after": "ね。"
               },
-              "choices": ["なりました", "そうじしました", "せんたくしました"],
+              "choices": ["なりました", "着ました", "せんたくしました"],
               "answer": "なりました",
               "items": ["pattern:ni-narimasu", "pattern:ne", "vocab:atsui", "vocab:narimasu"]
             },
             {
-              "id": "q9",
+              "id": "q8",
               "type": "L04",
               "prompt": {
                 "id": "Kamarnya jadi bersih."
@@ -1362,18 +1351,32 @@
               "choices": [
                 "へやがきれいになりました。",
                 "日本語が上手になりました。",
-                "へやにベッドやテーブルがあります。"
+                "へやにベッドがあります。"
               ],
               "answer": "へやがきれいになりました。",
               "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"]
             },
             {
-              "id": "q10",
+              "id": "q9",
               "type": "L02",
               "audioText": "せんせいになりたいです",
-              "choices": ["先生になりたいです。", "あの人は先生ですか。", "やまださんは先生です。"],
+              "choices": [
+                "先生になりたいです。",
+                "学校に先生がいます。",
+                "やまださんは日本語の先生です。"
+              ],
               "answer": "先生になりたいです。",
               "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamarnya jadi bersih."
+              },
+              "tokens": ["へや", "が", "きれい", "に", "なりました"],
+              "distractors": ["すもう", "も"],
+              "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"]
             },
             {
               "id": "q11",
@@ -1383,7 +1386,7 @@
                 "audioText": "さむくなりました"
               },
               "tokens": ["Sekarang", "jadi", "dingin"],
-              "distractors": ["gim", "kabuki", "sumo"],
+              "distractors": ["gitar", "kabuki", "sumo"],
               "items": ["pattern:ni-narimasu", "vocab:samui", "vocab:narimasu"],
               "bare": true
             },
@@ -1395,7 +1398,7 @@
                 "before": "さむく",
                 "after": "。"
               },
-              "choices": ["なりました", "そうじしました", "着ました"],
+              "choices": ["なりました", "せんたくしました", "そうじしました"],
               "answer": "なりました",
               "items": ["pattern:ni-narimasu", "vocab:samui", "vocab:narimasu"],
               "bare": true
@@ -1411,7 +1414,7 @@
               "prompt": {
                 "id": "masa depan"
               },
-              "choices": ["しょうらい", "すもう", "せんたくします", "なります"],
+              "choices": ["しょうらい", "すもう", "かぶき", "きもの"],
               "answer": "しょうらい",
               "items": ["vocab:shourai"]
             },
@@ -1422,7 +1425,7 @@
               "prompt": {
                 "id": "pilot"
               },
-              "choices": ["パイロット", "ゲーム", "まんが", "きもの"],
+              "choices": ["パイロット", "休みの日", "せんたくします", "かぶき"],
               "answer": "パイロット",
               "items": ["vocab:pairotto"]
             },
@@ -1434,8 +1437,8 @@
               },
               "choices": [
                 "ギターをひいたり、うたをうたったりします。",
-                "ゲームをしたり、えいがを見たりします。",
-                "休みの日は何をしますか。"
+                "休みの日は何をしますか。",
+                "ゲームをしたり、えいがを見たりします。"
               ],
               "answer": "ギターをひいたり、うたをうたったりします。",
               "items": [
@@ -1451,47 +1454,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya ingin menjadi pilot."
+                "id": "Kelak Anda ingin menjadi apa?"
               },
-              "tokens": ["パイロット", "に", "なりたい", "です"],
-              "distractors": ["しょうらい", "が"],
-              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sudah sehat lagi.",
-                "before": "",
-                "after": "になりました。"
-              },
-              "choices": ["元気", "だめ", "しんせつ"],
-              "answer": "元気",
-              "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya ingin menjadi guru."
-              },
-              "choices": [
-                "先生になりたいです。",
-                "しょうらい何になりたいですか。",
-                "パイロットになりたいです。"
-              ],
-              "answer": "先生になりたいです。",
-              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "しょうらい何になりたいですか。",
-                "audioText": "しょうらいなにになりたいですか"
-              },
-              "tokens": ["Kelak", "Anda", "ingin", "menjadi", "apa"],
-              "distractors": ["sumo", "kimono", "pilot"],
+              "tokens": ["しょうらい", "何", "に", "なりたい", "です", "か"],
+              "distractors": ["きもの", "こと"],
               "items": [
                 "pattern:ni-narimasu",
                 "pattern:tai",
@@ -1501,15 +1467,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "にほんごがじょうずになりました",
-              "choices": [
-                "日本語が上手になりました。",
-                "へやがきれいになりました。",
-                "日本語が上手ですね。"
-              ],
-              "answer": "日本語が上手になりました。",
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Bahasa Jepang saya jadi lancar.",
+                "before": "日本語が上手に",
+                "after": "。"
+              },
+              "choices": ["なりました", "着ました", "そうじしました"],
+              "answer": "なりました",
               "items": [
                 "pattern:ni-narimasu",
                 "pattern:ga-jouzu",
@@ -1519,56 +1485,99 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya ingin menjadi pilot."
+              },
+              "choices": [
+                "パイロットになりたいです。",
+                "しょうらい何になりたいですか。",
+                "先生になりたいです。"
+              ],
+              "answer": "パイロットになりたいです。",
+              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんはいしゃになりました。",
+                "audioText": "リナさんはいしゃになりました"
+              },
+              "tokens": ["Mbak", "Rina", "sudah", "menjadi", "dokter"],
+              "distractors": ["gitar", "sumo", "kimono"],
+              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "げんきになりました",
+              "choices": [
+                "元気になりました。",
+                "日本語が上手になりました。",
+                "リナさんはいしゃになりました。"
+              ],
+              "answer": "元気になりました。",
+              "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Mbak Rina sudah menjadi dokter.",
-                "before": "リナさんはいしゃに",
-                "after": "。"
+                "id": "Saya ingin menjadi guru.",
+                "before": "先生に",
+                "after": "です。"
               },
-              "choices": ["なりました", "着ました", "そうじしました"],
-              "answer": "なりました",
-              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"]
+              "choices": ["なりたい", "そうじしたい", "せんたくしたい"],
+              "answer": "なりたい",
+              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Mbak Rina sudah menjadi dokter."
+                "id": "Bahasa Jepang saya jadi lancar."
               },
-              "tokens": ["リナ", "さん", "は", "いしゃ", "に", "なりました"],
-              "distractors": ["パイロット", "から"],
-              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"]
+              "tokens": ["日本語", "が", "上手", "に", "なりました"],
+              "distractors": ["休みの日", "も"],
+              "items": [
+                "pattern:ni-narimasu",
+                "pattern:ga-jouzu",
+                "vocab:nihongo",
+                "vocab:jouzu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "パイロットになりたいです。",
-                "audioText": "パイロットになりたいです"
+                "jp": "リナさんはいしゃになりました。",
+                "audioText": "リナさんはいしゃになりました"
               },
               "choices": [
-                "Saya ingin menjadi pilot.",
-                "Kelak Anda ingin menjadi apa?",
-                "Saya ingin menjadi guru."
+                "Mbak Rina sudah menjadi dokter.",
+                "Mbak Rina datang ke Jepang bulan April.",
+                "Mbak Rina tinggal di Tokyo."
               ],
-              "answer": "Saya ingin menjadi pilot.",
-              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"],
+              "answer": "Mbak Rina sudah menjadi dokter.",
+              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya sudah sehat lagi."
+                "id": "Saya ingin menjadi guru."
               },
               "choices": [
-                "元気になりました。",
-                "リナさんはいしゃになりました。",
-                "日本語が上手になりました。"
+                "先生になりたいです。",
+                "パイロットになりたいです。",
+                "しょうらい何になりたいですか。"
               ],
-              "answer": "元気になりました。",
-              "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"],
+              "answer": "先生になりたいです。",
+              "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"],
               "bare": true
             }
           ]
@@ -1582,7 +1591,7 @@
               "prompt": {
                 "id": "orang dewasa"
               },
-              "choices": ["大人", "しょうらい", "まんが", "なります"],
+              "choices": ["大人", "しょうらい", "なります", "そうじします"],
               "answer": "大人",
               "items": ["vocab:otona"]
             },
@@ -1616,7 +1625,7 @@
               },
               "choices": [
                 "パイロットになりたいです。",
-                "しょうらい何になりたいですか。",
+                "はやく大人になりたいです。",
                 "先生になりたいです。"
               ],
               "answer": "パイロットになりたいです。",
@@ -1624,36 +1633,44 @@
             },
             {
               "id": "q4",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Saya sudah sehat lagi.",
-                "before": "",
-                "after": "になりました。"
+                "id": "Kamarnya jadi bersih."
               },
-              "choices": ["元気", "好き", "きらい"],
-              "answer": "元気",
-              "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"]
+              "tokens": ["へや", "が", "きれい", "に", "なりました"],
+              "distractors": ["かぶき", "から"],
+              "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Mbak Rina sudah menjadi dokter."
+                "id": "Bahasa Jepang saya jadi lancar.",
+                "before": "日本語が上手に",
+                "after": "。"
               },
-              "tokens": ["リナ", "さん", "は", "いしゃ", "に", "なりました"],
-              "distractors": ["ゲーム", "が"],
-              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"]
+              "choices": ["なりました", "着ました", "せんたくしました"],
+              "answer": "なりました",
+              "items": [
+                "pattern:ni-narimasu",
+                "pattern:ga-jouzu",
+                "vocab:nihongo",
+                "vocab:jouzu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q6",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Saya ingin cepat jadi dewasa.",
-                "before": "はやく",
-                "after": "になりたいです。"
+                "id": "Saya ingin cepat jadi dewasa."
               },
-              "choices": ["大人", "ギター", "おんせん"],
-              "answer": "大人",
+              "choices": [
+                "はやく大人になりたいです。",
+                "しょうらい何になりたいですか。",
+                "パイロットになりたいです。"
+              ],
+              "answer": "はやく大人になりたいです。",
               "items": [
                 "pattern:ni-narimasu",
                 "pattern:tai",
@@ -1664,14 +1681,23 @@
             },
             {
               "id": "q7",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Hari Minggu saya bersih-bersih, mencuci baju, dan lain-lain."
+                "jp": "リナさんはいしゃになりました。",
+                "audioText": "リナさんはいしゃになりました"
               },
+              "tokens": ["Mbak", "Rina", "sudah", "menjadi", "dokter"],
+              "distractors": ["sumo", "kabuki", "kimono"],
+              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "にちようびはそうじしたり せんたくしたりします",
               "choices": [
                 "日曜日はそうじしたり、せんたくしたりします。",
-                "休みの日はうみでおよいだり、山にのぼったりします。",
-                "休みの日は何をしますか。"
+                "きのうはそうじしたり、本を読んだりしました。",
+                "休みの日はうみでおよいだり、山にのぼったりします。"
               ],
               "answer": "日曜日はそうじしたり、せんたくしたりします。",
               "items": [
@@ -1683,14 +1709,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "jp": "しょうらい何になりたいですか。",
-                "audioText": "しょうらいなにになりたいですか"
+                "id": "Kelak Anda ingin menjadi apa?",
+                "before": "しょうらい何に",
+                "after": "ですか。"
               },
-              "tokens": ["Kelak", "Anda", "ingin", "menjadi", "apa"],
-              "distractors": ["kabuki", "sumo", "pilot"],
+              "choices": ["なりたい", "そうじしたい", "せんたくしたい"],
+              "answer": "なりたい",
               "items": [
                 "pattern:ni-narimasu",
                 "pattern:tai",
@@ -1700,60 +1727,44 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "あつくなりましたね",
-              "choices": [
-                "あつくなりましたね。",
-                "さむくなりました。",
-                "へやがきれいになりました。"
-              ],
-              "answer": "あつくなりましたね。",
-              "items": ["pattern:ni-narimasu", "pattern:ne", "vocab:atsui", "vocab:narimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Bahasa Jepang saya jadi lancar."
+                "id": "Sudah jadi panas, ya."
               },
-              "tokens": ["日本語", "が", "上手", "に", "なりました"],
-              "distractors": ["休みの日", "まで"],
-              "items": [
-                "pattern:ni-narimasu",
-                "pattern:ga-jouzu",
-                "vocab:nihongo",
-                "vocab:jouzu",
-                "vocab:narimasu"
-              ]
+              "tokens": ["あつく", "なりました", "ね"],
+              "distractors": ["休みの日", "から"],
+              "items": ["pattern:ni-narimasu", "pattern:ne", "vocab:atsui", "vocab:narimasu"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "Kamarnya jadi bersih.",
-                "before": "へやがきれいに",
-                "after": "。"
+                "jp": "あつくなりましたね。",
+                "audioText": "あつくなりましたね"
               },
-              "choices": ["なりました", "着ました", "そうじしました"],
-              "answer": "なりました",
-              "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"],
+              "choices": [
+                "Sudah jadi panas, ya.",
+                "Saya sudah sehat lagi.",
+                "Kamarnya jadi bersih."
+              ],
+              "answer": "Sudah jadi panas, ya.",
+              "items": ["pattern:ni-narimasu", "pattern:ne", "vocab:atsui", "vocab:narimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "リナさんはいしゃになりました。",
-                "audioText": "リナさんはいしゃになりました"
+                "id": "Kamarnya jadi bersih."
               },
               "choices": [
-                "Mbak Rina sudah menjadi dokter.",
-                "Mbak Rina tinggal di Tokyo.",
-                "Mbak Rina datang ke Jepang bulan April."
+                "へやがきれいになりました。",
+                "日本語が上手になりました。",
+                "へやにベッドやテーブルがあります。"
               ],
-              "answer": "Mbak Rina sudah menjadi dokter.",
-              "items": ["pattern:san", "pattern:ni-narimasu", "vocab:isha", "vocab:narimasu"],
+              "answer": "へやがきれいになりました。",
+              "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"],
               "bare": true
             }
           ]
@@ -1791,7 +1802,7 @@
                 "jp": "ひま",
                 "audioText": "ひま"
               },
-              "choices": ["senggang", "sehat, baik", "tidak apa-apa"],
+              "choices": ["senggang", "sehat, baik", "mudah, gampang"],
               "answer": "senggang",
               "items": ["vocab:hima"]
             },
@@ -1834,7 +1845,7 @@
                 "before": "",
                 "after": "何になりたいですか。"
               },
-              "choices": ["しょうらい", "ふじさん", "休みの日"],
+              "choices": ["しょうらい", "かぶき", "おんせん"],
               "answer": "しょうらい",
               "items": [
                 "pattern:ni-narimasu",
@@ -1853,8 +1864,8 @@
               },
               "choices": [
                 "Saya ingin menjadi pilot.",
-                "Saya ingin menjadi guru.",
-                "Kelak Anda ingin menjadi apa?"
+                "Saya ingin cepat jadi dewasa.",
+                "Saya ingin menjadi guru."
               ],
               "answer": "Saya ingin menjadi pilot.",
               "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
@@ -1866,7 +1877,7 @@
                 "id": "Iya, senggang kok."
               },
               "tokens": ["うん", "ひま", "だ", "よ"],
-              "distractors": ["着ます", "ね"],
+              "distractors": ["そうじします", "こと"],
               "items": ["pattern:futsuu", "pattern:yo", "vocab:hima"]
             },
             {
@@ -1877,7 +1888,7 @@
                 "before": "えいがを",
                 "after": "。"
               },
-              "choices": ["見た", "なった", "着た"],
+              "choices": ["見た", "せんたくした", "そうじした"],
               "answer": "見た",
               "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"]
             },
@@ -1885,33 +1896,33 @@
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Iya, mau."
+                "id": "Mau nonton film bareng?"
               },
-              "choices": ["うん、見る。", "うん、ひまだよ。", "しゅみはえいがを見ることです。"],
-              "answer": "うん、見る。",
-              "items": ["pattern:futsuu", "vocab:mimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "いっしょにえいがみない",
               "choices": [
                 "いっしょにえいが見ない？",
                 "いっしょにえいがを見ませんか。",
-                "きのうえいがを見ました。"
+                "えいがを見た。"
               ],
               "answer": "いっしょにえいが見ない？",
               "items": ["pattern:futsuu", "vocab:issho", "vocab:eiga", "vocab:mimasu"]
             },
             {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "うん みる",
+              "choices": ["うん、見る。", "うん、ひまだよ。", "しゅみはえいがを見ることです。"],
+              "answer": "うん、見る。",
+              "items": ["pattern:futsuu", "vocab:mimasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Iya, mau."
+                "id": "Kemarin ngapain?"
               },
-              "tokens": ["うん", "見る"],
-              "distractors": ["すもう", "じゃないです"],
-              "items": ["pattern:futsuu", "vocab:mimasu"]
+              "tokens": ["きのう", "何", "した"],
+              "distractors": ["まんが", "じゃないです"],
+              "items": ["pattern:futsuu", "vocab:kinou", "vocab:shimasu"]
             },
             {
               "id": "q11",
@@ -1921,7 +1932,7 @@
                 "audioText": "きのうなにした"
               },
               "tokens": ["Kemarin", "ngapain"],
-              "distractors": ["gitar", "gim", "menjadi"],
+              "distractors": ["gitar", "menjadi", "kabuki"],
               "items": ["pattern:futsuu", "vocab:kinou", "vocab:shimasu"],
               "bare": true
             },
@@ -1929,13 +1940,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin ngapain?",
-                "before": "きのう何",
-                "after": "？"
+                "id": "Mau nonton film bareng?",
+                "before": "いっしょに",
+                "after": "見ない？"
               },
-              "choices": ["した", "せんたくした", "着た"],
-              "answer": "した",
-              "items": ["pattern:futsuu", "vocab:kinou", "vocab:shimasu"],
+              "choices": ["えいが", "パイロット", "ギター"],
+              "answer": "えいが",
+              "items": ["pattern:futsuu", "vocab:issho", "vocab:eiga", "vocab:mimasu"],
               "bare": true
             }
           ]
@@ -1949,7 +1960,7 @@
               "prompt": {
                 "id": "kue"
               },
-              "choices": ["ケーキ", "まんが", "きもの", "せんたくします"],
+              "choices": ["ケーキ", "きもの", "ふじさん", "すもう"],
               "answer": "ケーキ",
               "items": ["vocab:keeki"]
             },
@@ -1973,8 +1984,8 @@
               },
               "choices": [
                 "はやく大人になりたいです。",
-                "パイロットになりたいです。",
-                "先生になりたいです。"
+                "先生になりたいです。",
+                "パイロットになりたいです。"
               ],
               "answer": "はやく大人になりたいです。",
               "items": [
@@ -1989,101 +2000,26 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Nggak, nggak pergi."
+                "id": "Besok ke sekolah?"
               },
-              "tokens": ["ううん", "行かない"],
-              "distractors": ["ケーキ", "に"],
-              "items": ["pattern:futsuu", "vocab:ikimasu"]
+              "tokens": ["あした", "学校", "へ", "行く"],
+              "distractors": ["おんせん", "で"],
+              "items": ["pattern:futsuu", "vocab:ashita", "vocab:gakkou", "vocab:ikimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Nggak, nggak begitu enak.",
-                "before": "ううん、あまり",
-                "after": "。"
+                "id": "Kue ini enak?",
+                "before": "この",
+                "after": "、おいしい？"
               },
-              "choices": ["おいしくない", "あつくない", "あかるくない"],
-              "answer": "おいしくない",
-              "items": ["pattern:futsuu", "pattern:totemo-amari", "vocab:amari", "vocab:oishii"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Kue ini enak?"
-              },
-              "choices": [
-                "このケーキ、おいしい？",
-                "このごはんはおいしいです。",
-                "このへやに入ってはいけません。"
-              ],
-              "answer": "このケーキ、おいしい？",
+              "choices": ["ケーキ", "おにぎり", "パン"],
+              "answer": "ケーキ",
               "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "今、いそがしい？",
-                "audioText": "いま いそがしい"
-              },
-              "tokens": ["Lagi", "sibuk"],
-              "distractors": ["kue", "gitar", "pilot"],
-              "items": ["pattern:futsuu", "vocab:ima", "vocab:isogashii"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "あしたがっこうへいく",
-              "choices": [
-                "あした学校へ行く？",
-                "あした学校へ行きますか。",
-                "キムさんはきのう学校へ来ました。"
-              ],
-              "answer": "あした学校へ行く？",
-              "items": ["pattern:futsuu", "vocab:ashita", "vocab:gakkou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Nggak, santai kok.",
-                "before": "ううん、",
-                "after": "。"
-              },
-              "choices": ["だいじょうぶ", "ひま", "元気"],
-              "answer": "だいじょうぶ",
-              "items": ["pattern:futsuu", "vocab:daijoubu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Besok ke sekolah?"
-              },
-              "tokens": ["あした", "学校", "へ", "行く"],
-              "distractors": ["着ます", "ください"],
-              "items": ["pattern:futsuu", "vocab:ashita", "vocab:gakkou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "今、いそがしい？",
-                "audioText": "いま いそがしい"
-              },
-              "choices": [
-                "Lagi sibuk?",
-                "Sekarang jam enam lewat tiga puluh sore.",
-                "Sekarang jam sepuluh."
-              ],
-              "answer": "Lagi sibuk?",
-              "items": ["pattern:futsuu", "vocab:ima", "vocab:isogashii"],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q6",
               "type": "L04",
               "prompt": {
                 "id": "Nggak, nggak begitu enak."
@@ -2094,7 +2030,78 @@
                 "ううん、行かない。"
               ],
               "answer": "ううん、あまりおいしくない。",
-              "items": ["pattern:futsuu", "pattern:totemo-amari", "vocab:amari", "vocab:oishii"],
+              "items": ["pattern:futsuu", "pattern:totemo-amari", "vocab:amari", "vocab:oishii"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "今、いそがしい？",
+                "audioText": "いま いそがしい"
+              },
+              "tokens": ["Lagi", "sibuk"],
+              "distractors": ["sumo", "gitar", "pilot"],
+              "items": ["pattern:futsuu", "vocab:ima", "vocab:isogashii"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "ううん だいじょうぶ",
+              "choices": [
+                "ううん、だいじょうぶ。",
+                "ううん、行かない。",
+                "ううん、あまりおいしくない。"
+              ],
+              "answer": "ううん、だいじょうぶ。",
+              "items": ["pattern:futsuu", "vocab:daijoubu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Nggak, nggak pergi.",
+                "before": "ううん、",
+                "after": "。"
+              },
+              "choices": ["行かない", "そうじしない", "ならない"],
+              "answer": "行かない",
+              "items": ["pattern:futsuu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Kue ini enak?"
+              },
+              "tokens": ["この", "ケーキ", "おいしい"],
+              "distractors": ["きもの", "ください"],
+              "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "ううん、だいじょうぶ。",
+                "audioText": "ううん だいじょうぶ"
+              },
+              "choices": ["Nggak, santai kok.", "Nggak, nggak pergi.", "Nggak, nggak begitu enak."],
+              "answer": "Nggak, santai kok.",
+              "items": ["pattern:futsuu", "vocab:daijoubu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Nggak, nggak pergi."
+              },
+              "choices": [
+                "ううん、行かない。",
+                "ううん、だいじょうぶ。",
+                "ううん、あまりおいしくない。"
+              ],
+              "answer": "ううん、行かない。",
+              "items": ["pattern:futsuu", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -2108,7 +2115,7 @@
               "prompt": {
                 "id": "keren, hebat"
               },
-              "choices": ["すごい", "大人", "せんたくします", "おんせん"],
+              "choices": ["すごい", "せんたくします", "まんが", "おんせん"],
               "answer": "すごい",
               "items": ["vocab:sugoi"]
             },
@@ -2119,7 +2126,7 @@
               "prompt": {
                 "id": "imut, lucu"
               },
-              "choices": ["かわいい", "きもの", "ケーキ", "パイロット"],
+              "choices": ["かわいい", "ふじさん", "すごい", "おんせん"],
               "answer": "かわいい",
               "items": ["vocab:kawaii"]
             },
@@ -2158,94 +2165,94 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Nonton film."
+                "id": "Nggak, nggak pergi."
               },
-              "tokens": ["えいが", "を", "見た"],
-              "distractors": ["なります", "から"],
-              "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"]
+              "tokens": ["ううん", "行かない"],
+              "distractors": ["かわいい", "な"],
+              "items": ["pattern:futsuu", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kue ini enak?",
-                "before": "この",
-                "after": "、おいしい？"
+                "id": "Besok ke sekolah?",
+                "before": "あした",
+                "after": "へ行く？"
               },
-              "choices": ["ケーキ", "ギター", "すもう"],
-              "answer": "ケーキ",
-              "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
+              "choices": ["学校", "ぎんこう", "こうえん"],
+              "answer": "学校",
+              "items": ["pattern:futsuu", "vocab:ashita", "vocab:gakkou", "vocab:ikimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Iya, senggang kok."
+                "id": "Nonton film."
               },
-              "choices": ["うん、ひまだよ。", "うん、見る。", "あした、ひま？"],
-              "answer": "うん、ひまだよ。",
-              "items": ["pattern:futsuu", "pattern:yo", "vocab:hima"]
+              "choices": [
+                "えいがを見た。",
+                "ゲームをしたり、えいがを見たりします。",
+                "すもうを見たことがあります。"
+              ],
+              "answer": "えいがを見た。",
+              "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "すごいね！",
-                "audioText": "すごいね"
+                "jp": "このケーキ、おいしい？",
+                "audioText": "このケーキ おいしい"
               },
-              "tokens": ["Keren", "ya"],
-              "distractors": ["gim", "sumo", "menjadi"],
-              "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"]
+              "tokens": ["Kue", "ini", "enak"],
+              "distractors": ["gitar", "pilot", "sumo"],
+              "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "あしたがっこうへいく",
+              "audioText": "このねこ かわいい",
               "choices": [
-                "あした学校へ行く？",
-                "あした学校へ行きますか。",
-                "電車で学校へ行きます。"
+                "このねこ、かわいい！",
+                "このねこは目がきれいですね。",
+                "このケーキ、おいしい？"
               ],
-              "answer": "あした学校へ行く？",
-              "items": ["pattern:futsuu", "vocab:ashita", "vocab:gakkou", "vocab:ikimasu"]
+              "answer": "このねこ、かわいい！",
+              "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Nggak, nggak pergi."
+                "id": "Iya, senggang kok."
               },
-              "tokens": ["ううん", "行かない"],
-              "distractors": ["せんたくします", "より"],
-              "items": ["pattern:futsuu", "vocab:ikimasu"]
+              "tokens": ["うん", "ひま", "だ", "よ"],
+              "distractors": ["ふじさん", "より"],
+              "items": ["pattern:futsuu", "pattern:yo", "vocab:hima"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Kucing ini lucu!",
-                "before": "このねこ、",
-                "after": "！"
+                "id": "Keren, ya!",
+                "before": "",
+                "after": "ね！"
               },
-              "choices": ["かわいい", "すごい", "広い"],
-              "answer": "かわいい",
-              "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"],
+              "choices": ["すごい", "かわいい", "いたい"],
+              "answer": "すごい",
+              "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "えいがを見た。",
-                "audioText": "えいがをみた"
+                "jp": "すごいね！",
+                "audioText": "すごいね"
               },
-              "choices": [
-                "Nonton film.",
-                "Kemarin saya menonton film.",
-                "Saya main gim, menonton film, dan lain-lain."
-              ],
-              "answer": "Nonton film.",
-              "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"],
+              "choices": ["Keren, ya!", "Sudah jadi panas, ya.", "Bunganya indah, ya."],
+              "answer": "Keren, ya!",
+              "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"],
               "bare": true
             }
           ]
@@ -2261,25 +2268,41 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "bersih-bersih"
+          "id": "manga, komik"
         },
-        "choices": ["そうじします", "せんたくします", "着ます"],
-        "answer": "そうじします",
-        "items": ["vocab:soujishimasu"]
+        "choices": ["まんが", "かぶき", "ふじさん"],
+        "answer": "まんが",
+        "items": ["vocab:manga"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "すもう",
-          "audioText": "すもう"
+          "jp": "すごい",
+          "audioText": "すごい"
         },
-        "choices": ["sumo", "gim", "masa depan", "kabuki"],
-        "answer": "sumo",
-        "items": ["vocab:sumou"]
+        "choices": ["keren, hebat", "imut, lucu", "dingin (cuaca)", "membosankan"],
+        "answer": "keren, hebat",
+        "items": ["vocab:sugoi"]
       },
       {
         "id": "t3",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Gurumu bertanya cita-citamu. Kamu ingin jadi pilot:",
+          "jp": "しょうらい何になりたいですか。"
+        },
+        "choices": [
+          "パイロットになりたいです。",
+          "元気になりました。",
+          "へやがきれいになりました。"
+        ],
+        "answer": "パイロットになりたいです。",
+        "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
+      },
+      {
+        "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
@@ -2291,55 +2314,15 @@
         "items": ["pattern:futsuu", "vocab:mimasu"]
       },
       {
-        "id": "t4",
-        "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
-        "prompt": {
-          "id": "Temanmu bertanya soal hari liburmu:",
-          "jp": "休みの日は何をしますか。"
-        },
-        "choices": [
-          "ゲームをしたり、えいがを見たりします。",
-          "今日はへやをそうじしなければなりません。",
-          "ゲームが好きです。"
-        ],
-        "answer": "ゲームをしたり、えいがを見たりします。",
-        "items": ["pattern:tari-tari", "vocab:geemu", "vocab:shimasu", "vocab:eiga", "vocab:mimasu"]
-      },
-      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Besok senggang?",
-          "before": "あした、",
-          "after": "？"
+          "id": "Apakah Anda pernah makan sushi?",
+          "before": "すしを食べたことが",
+          "after": "か。"
         },
-        "choices": ["ひま", "元気", "有名"],
-        "answer": "ひま",
-        "items": ["pattern:futsuu", "vocab:ashita", "vocab:hima"]
-      },
-      {
-        "id": "t6",
-        "type": "L06",
-        "prompt": {
-          "id": "Apakah Anda mencuci baju setiap hari?"
-        },
-        "tokens": ["毎日", "せんたくします", "か"],
-        "distractors": ["ゲーム", "や"],
-        "items": ["pattern:desu-ka", "vocab:mainichi", "vocab:sentakushimasu"]
-      },
-      {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Apakah Anda pernah makan sushi?"
-        },
-        "choices": [
-          "すしを食べたことがありますか。",
-          "きものを着たことがありますか。",
-          "かぶきを見たことがありますか。"
-        ],
-        "answer": "すしを食べたことがありますか。",
+        "choices": ["あります", "着ます", "そうじします"],
+        "answer": "あります",
         "items": [
           "pattern:ta-koto-ga-arimasu",
           "pattern:desu-ka",
@@ -2349,129 +2332,155 @@
         ]
       },
       {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Saya ingin menjadi guru."
+        },
+        "tokens": ["先生", "に", "なりたい", "です"],
+        "distractors": ["そうじします", "も"],
+        "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:sensei", "vocab:narimasu"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Apakah Anda pernah menonton kabuki?"
+        },
+        "choices": [
+          "かぶきを見たことがありますか。",
+          "すもうを見たことがあります。",
+          "すしを食べたことがありますか。"
+        ],
+        "answer": "かぶきを見たことがありますか。",
+        "items": [
+          "pattern:ta-koto-ga-arimasu",
+          "pattern:desu-ka",
+          "vocab:kabuki",
+          "vocab:mimasu",
+          "vocab:arimasu"
+        ]
+      },
+      {
         "id": "t8",
         "type": "L02",
-        "audioText": "すごいね",
-        "choices": ["すごいね！", "あつくなりましたね。", "このねこは目がきれいですね。"],
-        "answer": "すごいね！",
-        "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"]
+        "audioText": "げんきになりました",
+        "choices": [
+          "元気になりました。",
+          "日本語が上手になりました。",
+          "リナさんはいしゃになりました。"
+        ],
+        "answer": "元気になりました。",
+        "items": ["pattern:ni-narimasu", "vocab:genki", "vocab:narimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "えいがを見た。",
-          "audioText": "えいがをみた"
+          "jp": "はい、一度あります。",
+          "audioText": "はい いちどあります"
         },
-        "tokens": ["Nonton", "film"],
-        "distractors": ["gitar", "pilot", "menjadi"],
-        "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"]
+        "tokens": ["Ya", "sekali"],
+        "distractors": ["pilot", "sumo", "kimono"],
+        "items": ["pattern:ta-koto-ga-arimasu", "vocab:hai", "vocab:arimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "日本へ行ったことがありますか。",
-          "audioText": "にほんへいったことがありますか"
+          "jp": "パイロットになりたいです。",
+          "audioText": "パイロットになりたいです"
         },
         "choices": [
-          "Apakah Anda pernah pergi ke Jepang?",
-          "Apakah Anda pernah memakai kimono?",
-          "Apakah Anda pernah makan sushi?"
+          "Saya ingin menjadi pilot.",
+          "Saya ingin menjadi guru.",
+          "Kelak Anda ingin menjadi apa?"
         ],
-        "answer": "Apakah Anda pernah pergi ke Jepang?",
-        "items": [
-          "pattern:ta-koto-ga-arimasu",
-          "pattern:desu-ka",
-          "vocab:nihon",
-          "vocab:ikimasu",
-          "vocab:arimasu"
-        ]
+        "answer": "Saya ingin menjadi pilot.",
+        "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Apakah Anda pernah memakai kimono?"
+          "id": "Saya pernah berendam di pemandian air panas."
         },
-        "tokens": ["きもの", "を", "着た", "こと", "が", "あります", "か"],
-        "distractors": ["そうじします", "の"],
-        "items": [
-          "pattern:ta-koto-ga-arimasu",
-          "pattern:desu-ka",
-          "vocab:kimono",
-          "vocab:kimasu-wear",
-          "vocab:arimasu"
-        ]
+        "tokens": ["おんせん", "に", "入った", "こと", "が", "あります"],
+        "distractors": ["ギター", "か"],
+        "items": ["pattern:ta-koto-ga-arimasu", "vocab:onsen", "vocab:hairimasu", "vocab:arimasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Di hari libur Anda melakukan apa?",
-          "before": "",
-          "after": "は何をしますか。"
+          "id": "Kucing ini lucu!",
+          "before": "このねこ、",
+          "after": "！"
         },
-        "choices": ["休みの日", "すもう", "ゲーム"],
-        "answer": "休みの日",
-        "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:yasuminohi", "vocab:shimasu"]
+        "choices": ["かわいい", "すごい", "高い"],
+        "answer": "かわいい",
+        "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "パイロットになりたいです",
+        "audioText": "このケーキ おいしい",
         "choices": [
-          "パイロットになりたいです。",
-          "しょうらい何になりたいですか。",
-          "はやく大人になりたいです。"
+          "このケーキ、おいしい？",
+          "このすしはおいしいです。",
+          "このごはんはおいしいです。"
         ],
-        "answer": "パイロットになりたいです。",
-        "items": ["pattern:ni-narimasu", "pattern:tai", "vocab:pairotto", "vocab:narimasu"]
+        "answer": "このケーキ、おいしい？",
+        "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Iya, mau."
+          "id": "Saya main gim, menonton film, dan lain-lain."
         },
-        "choices": ["うん、見る。", "うん、ひまだよ。", "しゅみはえいがを見ることです。"],
-        "answer": "うん、見る。",
-        "items": ["pattern:futsuu", "vocab:mimasu"]
+        "choices": [
+          "ゲームをしたり、えいがを見たりします。",
+          "えいがを見た。",
+          "ギターをひいたり、うたをうたったりします。"
+        ],
+        "answer": "ゲームをしたり、えいがを見たりします。",
+        "items": ["pattern:tari-tari", "vocab:geemu", "vocab:shimasu", "vocab:eiga", "vocab:mimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Kamarnya jadi bersih.",
-          "before": "へやがきれいに",
-          "after": "。"
+          "id": "Saya pernah menonton sumo.",
+          "before": "",
+          "after": "を見たことがあります。"
         },
-        "choices": ["なりました", "着ました", "せんたくしました"],
-        "answer": "なりました",
-        "items": ["pattern:ni-narimasu", "vocab:heya", "vocab:kirei", "vocab:narimasu"],
+        "choices": ["すもう", "おんせん", "まんが"],
+        "answer": "すもう",
+        "items": ["pattern:ta-koto-ga-arimasu", "vocab:sumou", "vocab:mimasu", "vocab:arimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Lagi sibuk?"
+          "id": "Nggak, nggak begitu enak."
         },
-        "choices": ["今、いそがしい？", "今三時五分です。", "いそがしいですから、行きません。"],
-        "answer": "今、いそがしい？",
-        "items": ["pattern:futsuu", "vocab:ima", "vocab:isogashii"],
+        "choices": ["ううん、あまりおいしくない。", "ううん、行かない。", "ううん、だいじょうぶ。"],
+        "answer": "ううん、あまりおいしくない。",
+        "items": ["pattern:futsuu", "pattern:totemo-amari", "vocab:amari", "vocab:oishii"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "えいがを見た。",
-          "audioText": "えいがをみた"
+          "jp": "ううん、行かない。",
+          "audioText": "ううん いかない"
         },
-        "tokens": ["Nonton", "film"],
-        "distractors": ["kue", "gitar", "sumo"],
-        "items": ["pattern:futsuu", "vocab:eiga", "vocab:mimasu"],
+        "tokens": ["Nggak", "nggak", "pergi"],
+        "distractors": ["pilot", "kimono", "sumo"],
+        "items": ["pattern:futsuu", "vocab:ikimasu"],
         "bare": true
       }
     ]

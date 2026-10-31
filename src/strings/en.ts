@@ -1144,12 +1144,12 @@ export const t: Strings = {
     ],
     voicePack: {
       title: 'Voice',
-      use: 'Recorded pronunciation of every Japanese word and sentence.',
-      by: 'Kokoro-82M voice model (jf_alpha voice) by hexgrad',
-      license: 'Apache License 2.0',
+      use: 'Recorded pronunciation of every Japanese word and sentence, including each cat’s voice in chats and picture stories.',
+      by: 'Azure AI Speech neural voices by Microsoft (Nanami, Aoi, Mayu, Shiori, Masaru, and Naoki)',
+      license: 'Used under the Microsoft Azure service terms.',
       changes:
-        'Recordings were made from atum’s text with this model, then trimmed and leveled to the same loudness.',
-      links: ['kokoro', 'apache'],
+        'Recordings were made from atum’s text with this service, then trimmed and leveled to the same loudness.',
+      links: ['azureSpeech', 'azureTerms'],
     },
     voiceDevice: {
       title: 'Backup voice',
@@ -1161,8 +1161,8 @@ export const t: Strings = {
       kanjivg: 'KanjiVG website',
       ccBySa: 'CC BY-SA 3.0 license',
       ofl: 'SIL OFL 1.1 license',
-      kokoro: 'Kokoro model page',
-      apache: 'Apache 2.0 license',
+      azureSpeech: 'Azure AI Speech page',
+      azureTerms: 'Microsoft product terms',
     },
 
     privacyTitle: 'Privacy and data',

@@ -1,4 +1,4 @@
-import { voiceKey } from '@/domain/voice'
+import { voiceKey, type VoiceSpeaker } from '@/domain/voice'
 
 /** Indeks klip: kunci teks → [nomor paket, posisi byte, panjang byte]. Satu paket per tahap. */
 export interface VoiceIndex {
@@ -42,8 +42,8 @@ let ranges = true
 
 export const voiceSpeaker = index?.speaker ?? null
 
-export function hasClip(text: string, slow = false): boolean {
-  return Boolean(index?.clips[voiceKey(text, slow)])
+export function hasClip(text: string, slow = false, speaker?: VoiceSpeaker): boolean {
+  return Boolean(index?.clips[voiceKey(text, slow, speaker)])
 }
 
 function loadPack(pack: number): Promise<ArrayBuffer | null> {
@@ -122,8 +122,9 @@ export function clipBuffer(
   context: AudioContext,
   text: string,
   slow = false,
+  speaker?: VoiceSpeaker,
 ): Promise<AudioBuffer | null> {
-  const key = voiceKey(text, slow)
+  const key = voiceKey(text, slow, speaker)
   const range = index?.clips[key]
   if (!range) return Promise.resolve(null)
   let buffer = decoded.get(key)

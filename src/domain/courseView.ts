@@ -83,8 +83,8 @@ export function isLessonDone(progress: ProgressDoc, lesson: LessonMeta): boolean
 
 export function buildCourseView(course: Course, progress: ProgressDoc): CourseView {
   let previousCompleted = true
-  let currentUnitId: string | null = null
-  let currentLessonId: string | null = null
+  // Unit yang sedang berjalan per kota; yang dipakai adalah kota terbuka paling jauh (lewat tiket atau tamat).
+  const currentByCity = new Map<string, { unit: string; lesson: string | null }>()
 
   const firstStage = new Map(citiesOf(course).map((city) => [city.stages[0], city.id]))
   let cityOpen = true
@@ -125,9 +125,12 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
           ? 'current'
           : 'locked'
 
-      if (status === 'current' && currentUnitId === null) {
-        currentUnitId = unit.id
-        currentLessonId = lessons.find((lesson) => lesson.status === 'current')?.meta.id ?? null
+      const city = cityOfStage(course, stage)
+      if (status === 'current' && !currentByCity.has(city)) {
+        currentByCity.set(city, {
+          unit: unit.id,
+          lesson: lessons.find((lesson) => lesson.status === 'current')?.meta.id ?? null,
+        })
       }
 
       return {
@@ -177,5 +180,15 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
     }
   })
 
-  return { stages, cities, currentUnitId, currentLessonId }
+  const current = cities
+    .filter((city) => city.unlocked)
+    .map((city) => currentByCity.get(city.meta.id))
+    .filter((entry) => entry !== undefined)
+    .at(-1)
+  return {
+    stages,
+    cities,
+    currentUnitId: current?.unit ?? null,
+    currentLessonId: current?.lesson ?? null,
+  }
 }

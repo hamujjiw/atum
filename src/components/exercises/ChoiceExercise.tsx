@@ -80,8 +80,12 @@ export function ChoiceExercise({
   const picture = question.type === 'L04' && question.layout === 'picture'
   // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
-  // Soal huruf di tab Huruf tidak diberi suara: satu suku kata yang dibacakan sendirian selalu terdengar berdesah.
+  // Soal huruf di tab Huruf: suara hurufnya baru diputar setelah dijawab, supaya tidak membocorkan jawaban.
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
+  // Soal dengar huruf memutar klip huruf tunggal (pembicara `kana`), bukan klip kata.
+  const letterAudio = question.type === 'L02' && kanaTexts.has(question.audioText)
+  const playPrompt = (text: string) =>
+    audioService.play(text, letterAudio ? { speaker: 'kana' } : undefined)
   const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
     kanaPick ||
@@ -100,7 +104,8 @@ export function ChoiceExercise({
   useEffect(() => {
     if (question.type === 'L01' && sound && introducing && !kanaDrill)
       audioService.play(question.prompt.jp)
-    if (question.type === 'L02' && sound) audioService.play(question.audioText)
+    if (question.type === 'L02' && sound)
+      audioService.play(question.audioText, letterAudio ? { speaker: 'kana' } : undefined)
     // Papan kota tidak dibacakan, seperti papan sungguhan.
     if (question.type === 'L03' && sound && !question.sign)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
@@ -111,7 +116,21 @@ export function ChoiceExercise({
     if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
       audioService.play(word.audioText)
     return () => audioService.stop()
-  }, [question, sound, introducing, kanaDrill, word])
+  }, [question, sound, introducing, kanaDrill, word, letterAudio])
+
+  // Setelah soal huruf dijawab, huruf yang diuji dibacakan supaya bunyinya ikut diingat.
+  useEffect(() => {
+    if (!checked || !sound || !kanaDrill) return
+    const tested =
+      question.type === 'L01'
+        ? question.prompt.jp
+        : question.type === 'L04'
+          ? question.answer
+          : null
+    if (!tested) return
+    if (kanaTexts.has(tested)) audioService.play(tested, { speaker: 'kana' })
+    else if (question.type === 'L01') audioService.play(tested)
+  }, [checked, sound, kanaDrill, question])
 
   const choose = (choice: string) => {
     if (checked) return
@@ -173,18 +192,20 @@ export function ChoiceExercise({
             type="button"
             className={styles.speaker}
             aria-label={t.questions.playAudio}
-            onClick={() => audioService.play(question.audioText)}
+            onClick={() => playPrompt(question.audioText)}
           >
             <Icon name="volume" size={48} strokeWidth={2.2} />
           </button>
-          <button
-            type="button"
-            className={styles.speakerSlow}
-            aria-label={t.common.listenSlow}
-            onClick={() => audioService.play(question.audioText, { slow: true })}
-          >
-            <Icon name="turtle" size={32} />
-          </button>
+          {!letterAudio && (
+            <button
+              type="button"
+              className={styles.speakerSlow}
+              aria-label={t.common.listenSlow}
+              onClick={() => audioService.play(question.audioText, { slow: true })}
+            >
+              <Icon name="turtle" size={32} />
+            </button>
+          )}
         </div>
       )}
 

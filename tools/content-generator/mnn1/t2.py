@@ -2,6 +2,10 @@
 from core import *
 from t1 import (KA, WD, JA, NO, MO, SAN, KOKO, DOKO, HAI_SOU, R_TOMO)
 
+city('hiroshima', 'Hiroshima', '広島', 'ひろしま',
+     'Dasar: kegiatan sehari-hari, jam dan hari, suka dan bisa, minta tolong, dan kanji yang paling umum.',
+     'The basics: daily routines, times and days, likes and skills, asking for help, and the most common kanji.')
+
 stage(2, 'Waktu dan Kegiatan', 'Time and Activities',
       'Angka, jam, hari, kata kerja sopan, pergi ke suatu tempat, dan mengajak teman.',
       'Numbers, time, days, polite verbs, going places, and inviting friends.', 'jago-waktu')

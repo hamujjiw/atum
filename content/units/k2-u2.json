@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "hiragana"
               },
-              "choices": ["ひらがな", "こうえん", "飲みます", "はし"],
+              "choices": ["ひらがな", "でんわばんごう", "サンドイッチ", "シャワー"],
               "answer": "ひらがな",
               "items": ["vocab:hiragana"]
             },
@@ -55,89 +55,93 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya bisa menulis hiragana."
+                "id": "Ya, sedikit."
               },
-              "tokens": ["ひらがな", "が", "書けます"],
-              "distractors": ["あたま", "を"],
-              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
+              "tokens": ["はい", "少し", "話せます"],
+              "distractors": ["ひらがな", "に"],
+              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Ya, sedikit.",
+                "id": "Bisa sedikit.",
                 "before": "",
-                "after": "、少し話せます。"
+                "after": "読めます。"
               },
-              "choices": ["はい", "こんにちは", "いっしょに"],
-              "answer": "はい",
-              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
+              "choices": ["少し", "あまり", "これから"],
+              "answer": "少し",
+              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya bisa menulis nama dalam bahasa Jepang."
+                "id": "Kamu bisa bicara bahasa Jepang?"
               },
               "choices": [
-                "日本語で名前が書けます。",
-                "日本語でまんがを読んだことがあります。",
-                "日本語が話せますか。"
+                "日本語が話せますか。",
+                "かんじが読めますか。",
+                "日本語で名前が書けます。"
               ],
-              "answer": "日本語で名前が書けます。",
-              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"]
+              "answer": "日本語が話せますか。",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "日本語が話せますか。",
-                "audioText": "にほんごがはなせますか"
+                "jp": "ひらがなが書けます。",
+                "audioText": "ひらがながかけます"
               },
-              "tokens": ["Kamu", "bisa", "bicara", "bahasa", "Jepang"],
-              "distractors": ["hiragana", "sumpit", "mengirim"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
+              "tokens": ["Saya", "bisa", "menulis", "hiragana"],
+              "distractors": ["sibuk", "sumo", "tombol"],
+              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "すこしよめます",
-              "choices": ["少し読めます。", "かんじが読めますか。", "はい、少し話せます。"],
-              "answer": "少し読めます。",
-              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
+              "audioText": "にほんごでなまえがかけます",
+              "choices": [
+                "日本語で名前が書けます。",
+                "日本語でまんがを読んだことがあります。",
+                "ひらがなが書けます。"
+              ],
+              "answer": "日本語で名前が書けます。",
+              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kamu bisa baca kanji?",
-                "before": "",
-                "after": "が読めますか。"
+                "id": "Ya, sedikit.",
+                "before": "はい、少し",
+                "after": "。"
               },
-              "choices": ["かんじ", "ひらがな", "ズボン"],
-              "answer": "かんじ",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
+              "choices": ["話せます", "乗れます", "書けます"],
+              "answer": "話せます",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Saya bisa menulis nama dalam bahasa Jepang."
+                "id": "Kamu bisa baca kanji?"
               },
-              "tokens": ["日本語", "で", "名前", "が", "書けます"],
-              "distractors": ["ひらがな", "に"],
-              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"]
+              "tokens": ["かんじ", "が", "読めます", "か"],
+              "distractors": ["ひらがな", "な"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "はい、少し話せます。",
-                "audioText": "はい すこしはなせます"
+                "jp": "少し読めます。",
+                "audioText": "すこしよめます"
               },
-              "choices": ["Ya, sedikit.", "Bisa sedikit.", "Kamu bisa bicara bahasa Jepang?"],
-              "answer": "Ya, sedikit.",
-              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
+              "choices": ["Bisa sedikit.", "Ya, sedikit.", "Kamu bisa baca kanji?"],
+              "answer": "Bisa sedikit.",
+              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
             },
             {
               "id": "q11",
@@ -158,12 +162,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "少し読めます。",
-                "audioText": "すこしよめます"
+                "jp": "日本語で名前が書けます。",
+                "audioText": "にほんごでなまえがかけます"
               },
-              "tokens": ["Bisa", "sedikit"],
-              "distractors": ["hiragana", "tiga", "kue"],
-              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"],
+              "tokens": ["Saya", "bisa", "menulis", "nama", "dalam", "bahasa", "Jepang"],
+              "distractors": ["hiragana", "nenek", "khawatir"],
+              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"],
               "bare": true
             }
           ]
@@ -208,47 +212,241 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Saya bisa menulis hiragana."
+                "id": "Kamu bisa baca kanji?"
               },
-              "tokens": ["ひらがな", "が", "書けます"],
-              "distractors": ["月曜日", "ください"],
-              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
+              "tokens": ["かんじ", "が", "読めます", "か"],
+              "distractors": ["ひらがな", "より"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
             },
             {
               "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamu bisa bicara bahasa Jepang?",
+                "before": "日本語が",
+                "after": "か。"
+              },
+              "choices": ["話せます", "乗れます", "買えます"],
+              "answer": "話せます",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Kanji ini tidak bisa saya baca."
+              },
+              "choices": [
+                "このかんじは読めません。",
+                "かんじはまだ書けません。",
+                "このかさはいくらですか。"
+              ],
+              "answer": "このかんじは読めません。",
+              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "ひらがなが書けます。",
+                "audioText": "ひらがながかけます"
+              },
+              "tokens": ["Saya", "bisa", "menulis", "hiragana"],
+              "distractors": ["membuka", "duduk", "komputer"],
+              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "すこしよめます",
+              "choices": ["少し読めます。", "はい、少し話せます。", "かんじが読めますか。"],
+              "answer": "少し読めます。",
+              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya belum bisa menulis kanji.",
+                "before": "かんじは",
+                "after": "書けません。"
+              },
+              "choices": ["まだ", "もし", "これから"],
+              "answer": "まだ",
+              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Bisa sedikit."
+              },
+              "tokens": ["少し", "読めます"],
+              "distractors": ["ひらがな", "から"],
+              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "ひらがなが書けます。",
+                "audioText": "ひらがながかけます"
+              },
+              "choices": [
+                "Saya bisa menulis hiragana.",
+                "Saya bisa menulis nama dalam bahasa Jepang.",
+                "Kamu bisa bicara bahasa Jepang?"
+              ],
+              "answer": "Saya bisa menulis hiragana.",
+              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "このかんじはよめません",
+              "choices": [
+                "このかんじは読めません。",
+                "かんじはまだ書けません。",
+                "このケータイは私のです。"
+              ],
+              "answer": "このかんじは読めません。",
+              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kamu bisa bicara bahasa Jepang?"
+              },
+              "choices": [
+                "日本語が話せますか。",
+                "日本語で名前が書けます。",
+                "かんじが読めますか。"
+              ],
+              "answer": "日本語が話せますか。",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "かんじが読めますか。",
+                "audioText": "かんじがよめますか"
+              },
+              "tokens": ["Kamu", "bisa", "baca", "kanji"],
+              "distractors": ["hiragana", "membuka", "pohon"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kanji ini tidak bisa saya baca."
+              },
+              "tokens": ["この", "かんじ", "は", "読めません"],
+              "distractors": ["ひらがな", "か"],
+              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
+            },
+            {
+              "id": "q2",
               "type": "L09",
               "prompt": {
                 "id": "Bisa sedikit.",
                 "before": "",
                 "after": "読めます。"
               },
-              "choices": ["少し", "ゆっくり", "これから"],
+              "choices": ["少し", "自分で", "もし"],
               "answer": "少し",
               "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
             },
             {
-              "id": "q4",
+              "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Kamu bisa baca kanji?"
+                "id": "Saya bisa menulis hiragana."
               },
-              "choices": ["かんじが読めますか。", "かんじがわかりますか。", "日本語が話せますか。"],
-              "answer": "かんじが読めますか。",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
+              "choices": [
+                "ひらがなが書けます。",
+                "日本語で名前が書けます。",
+                "日本語が話せますか。"
+              ],
+              "answer": "ひらがなが書けます。",
+              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "日本語で名前が書けます。",
+                "audioText": "にほんごでなまえがかけます"
+              },
+              "tokens": ["Saya", "bisa", "menulis", "nama", "dalam", "bahasa", "Jepang"],
+              "distractors": ["hiragana", "pasti", "taman"],
+              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"]
             },
             {
               "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "このかんじは読めません。",
-                "audioText": "このかんじはよめません"
-              },
-              "tokens": ["Kanji", "ini", "tidak", "bisa", "saya", "baca"],
-              "distractors": ["hiragana", "bank", "menang"],
-              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
+              "type": "L02",
+              "audioText": "はい すこしはなせます",
+              "choices": ["はい、少し話せます。", "少し読めます。", "日本語が話せますか。"],
+              "answer": "はい、少し話せます。",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
             },
             {
               "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya belum bisa menulis kanji.",
+                "before": "かんじは",
+                "after": "書けません。"
+              },
+              "choices": ["まだ", "ぜんぜん", "少し"],
+              "answer": "まだ",
+              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamu bisa bicara bahasa Jepang?"
+              },
+              "tokens": ["日本語", "が", "話せます", "か"],
+              "distractors": ["ひらがな", "じゃないです"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "少し読めます。",
+                "audioText": "すこしよめます"
+              },
+              "choices": ["Bisa sedikit.", "Ya, sedikit.", "Kamu bisa baca kanji?"],
+              "answer": "Bisa sedikit.",
+              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kanji ini tidak bisa saya baca."
+              },
+              "choices": [
+                "このかんじは読めません。",
+                "かんじはまだ書けません。",
+                "いくらべんきょうしても、かんじはむずかしいです。"
+              ],
+              "answer": "このかんじは読めません。",
+              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
+            },
+            {
+              "id": "q10",
               "type": "L02",
               "audioText": "にほんごがはなせますか",
               "choices": [
@@ -260,222 +458,28 @@
               "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Kanji ini tidak bisa saya baca.",
-                "before": "",
-                "after": "かんじは読めません。"
-              },
-              "choices": ["この", "あの", "その"],
-              "answer": "この",
-              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu bisa bicara bahasa Jepang?"
-              },
-              "tokens": ["日本語", "が", "話せます", "か"],
-              "distractors": ["ひらがな", "でしょう"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "かんじが読めますか。",
-                "audioText": "かんじがよめますか"
-              },
-              "choices": [
-                "Kamu bisa baca kanji?",
-                "Apakah Anda mengerti kanji?",
-                "Kamu bisa bicara bahasa Jepang?"
-              ],
-              "answer": "Kamu bisa baca kanji?",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "すこしよめます",
-              "choices": ["少し読めます。", "はい、少し話せます。", "かんじが読めますか。"],
-              "answer": "少し読めます。",
-              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
-            },
-            {
               "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya belum bisa menulis kanji."
-              },
-              "choices": [
-                "かんじはまだ書けません。",
-                "このかんじは読めません。",
-                "かんじはわかりません。"
-              ],
-              "answer": "かんじはまだ書けません。",
-              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "ひらがなが書けます。",
                 "audioText": "ひらがながかけます"
               },
               "tokens": ["Saya", "bisa", "menulis", "hiragana"],
-              "distractors": ["setengah", "kalah", "dompet"],
+              "distractors": ["ikan", "berita", "menyenangkan"],
               "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Ya, sedikit."
-              },
-              "tokens": ["はい", "少し", "話せます"],
-              "distractors": ["ひらがな", "ね"],
-              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya bisa menulis nama dalam bahasa Jepang.",
-                "before": "日本語で",
-                "after": "が書けます。"
-              },
-              "choices": ["名前", "ひらがな", "道"],
-              "answer": "名前",
-              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya belum bisa menulis kanji."
-              },
-              "choices": [
-                "かんじはまだ書けません。",
-                "このかんじは読めません。",
-                "かんじはわかりません。"
-              ],
-              "answer": "かんじはまだ書けません。",
-              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "少し読めます。",
-                "audioText": "すこしよめます"
-              },
-              "tokens": ["Bisa", "sedikit"],
-              "distractors": ["hiragana", "kabuki", "air"],
-              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "このかんじはよめません",
-              "choices": [
-                "このかんじは読めません。",
-                "かんじはまだ書けません。",
-                "いくらべんきょうしても、かんじはむずかしいです。"
-              ],
-              "answer": "このかんじは読めません。",
-              "items": ["pattern:kanou-neg", "vocab:kono", "vocab:kanji", "vocab:yomimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya bisa menulis hiragana.",
-                "before": "",
-                "after": "が書けます。"
-              },
-              "choices": ["ひらがな", "あたま", "ふじさん"],
-              "answer": "ひらがな",
-              "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu bisa bicara bahasa Jepang?"
-              },
-              "tokens": ["日本語", "が", "話せます", "か"],
-              "distractors": ["ひらがな", "んです"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "はい、少し話せます。",
-                "audioText": "はい すこしはなせます"
-              },
-              "choices": ["Ya, sedikit.", "Kamu bisa bicara bahasa Jepang?", "Bisa sedikit."],
-              "answer": "Ya, sedikit.",
-              "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kamu bisa bicara bahasa Jepang?"
-              },
-              "choices": [
-                "日本語が話せますか。",
-                "かんじが読めますか。",
-                "日本語で名前が書けます。"
-              ],
-              "answer": "日本語が話せますか。",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "かんじはまだかけません",
-              "choices": [
-                "かんじはまだ書けません。",
-                "このかんじは読めません。",
-                "いくらべんきょうしても、かんじはむずかしいです。"
-              ],
-              "answer": "かんじはまだ書けません。",
-              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "日本語で名前が書けます。",
-                "audioText": "にほんごでなまえがかけます"
-              },
-              "tokens": ["Saya", "bisa", "menulis", "nama", "dalam", "bahasa", "Jepang"],
-              "distractors": ["hiragana", "ramen", "menutup"],
-              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Bisa sedikit.",
-                "before": "少し",
-                "after": "。"
+                "id": "Saya bisa menulis nama dalam bahasa Jepang.",
+                "before": "日本語で",
+                "after": "が書けます。"
               },
-              "choices": ["読めます", "話せます", "およげます"],
-              "answer": "読めます",
-              "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"],
+              "choices": ["名前", "ひらがな", "しゃしん"],
+              "answer": "名前",
+              "items": ["pattern:kanou", "vocab:nihongo", "vocab:namae", "vocab:kakimasu"],
               "bare": true
             }
           ]
@@ -494,7 +498,7 @@
               "prompt": {
                 "id": "pedas"
               },
-              "choices": ["からい", "ひらがな", "せ", "くだもの"],
+              "choices": ["からい", "ひらがな", "メニュー", "かさ"],
               "answer": "からい",
               "items": ["vocab:karai"]
             },
@@ -505,7 +509,7 @@
                 "jp": "もの",
                 "audioText": "もの"
               },
-              "choices": ["barang, sesuatu", "hiragana", "buah"],
+              "choices": ["barang, sesuatu", "hiragana", "berita"],
               "answer": "barang, sesuatu",
               "items": ["vocab:mono"]
             },
@@ -516,7 +520,7 @@
               "prompt": {
                 "id": "daging babi"
               },
-              "choices": ["ぶたにく", "からい", "ひらがな", "ぎんこう"],
+              "choices": ["ぶたにく", "からい", "ひらがな", "おばあさん"],
               "answer": "ぶたにく",
               "items": ["vocab:butaniku"]
             },
@@ -524,23 +528,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya tidak bisa makan makanan pedas."
+                "id": "Apakah ini daging babi?"
               },
-              "tokens": ["からい", "もの", "は", "食べられません"],
-              "distractors": ["ぶたにく", "いけません"],
-              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
+              "tokens": ["これ", "は", "ぶたにく", "です", "か"],
+              "distractors": ["からい", "で"],
+              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya tidak bisa makan daging babi.",
+                "id": "Saya tidak bisa makan makanan pedas.",
                 "before": "",
-                "after": "は食べられません。"
+                "after": "ものは食べられません。"
               },
-              "choices": ["ぶたにく", "ひらがな", "もの"],
-              "answer": "ぶたにく",
-              "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
+              "choices": ["からい", "高い", "くろい"],
+              "answer": "からい",
+              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
             },
             {
               "id": "q6",
@@ -550,8 +554,8 @@
               },
               "choices": [
                 "いいえ、ぶたにくじゃないですよ。",
-                "いいえ、おもしろいですよ。",
-                "いいえ、あしたは休みじゃないです。"
+                "いいえ、学生じゃないです。",
+                "いいえ、おもしろいですよ。"
               ],
               "answer": "いいえ、ぶたにくじゃないですよ。",
               "items": ["vocab:iie", "vocab:butaniku"]
@@ -560,72 +564,76 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "はい、食べられます。",
-                "audioText": "はい たべられます"
+                "jp": "すしが食べられますか。",
+                "audioText": "すしがたべられますか"
               },
-              "tokens": ["Ya", "bisa"],
-              "distractors": ["hiragana", "pedas", "kamar"],
-              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"]
+              "tokens": ["Kamu", "bisa", "makan", "sushi"],
+              "distractors": ["pedas", "hiragana", "sepeda"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:sushi", "vocab:tabemasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "すしがたべられますか",
+              "audioText": "ぶたにくはたべられません",
               "choices": [
-                "すしが食べられますか。",
-                "すしを食べたことがありますか。",
-                "日本語が話せますか。"
+                "ぶたにくは食べられません。",
+                "からいものは食べられません。",
+                "これはぶたにくですか。"
               ],
-              "answer": "すしが食べられますか。",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:sushi", "vocab:tabemasu"]
+              "answer": "ぶたにくは食べられません。",
+              "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Apakah ini daging babi?",
-                "before": "これは",
-                "after": "ですか。"
+                "id": "Ya, bisa.",
+                "before": "はい、",
+                "after": "。"
               },
-              "choices": ["ぶたにく", "ひらがな", "もの"],
-              "answer": "ぶたにく",
-              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
+              "choices": ["食べられます", "およげます", "来られます"],
+              "answer": "食べられます",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya tidak bisa makan daging babi."
+                "id": "Saya tidak bisa makan makanan pedas."
               },
-              "tokens": ["ぶたにく", "は", "食べられません"],
-              "distractors": ["からい", "よ"],
-              "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
+              "tokens": ["からい", "もの", "は", "食べられません"],
+              "distractors": ["ぶたにく", "へ"],
+              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "はい、食べられます。",
-                "audioText": "はい たべられます"
+                "jp": "いいえ、ぶたにくじゃないですよ。",
+                "audioText": "いいえ ぶたにくじゃないですよ"
               },
-              "choices": ["Ya, bisa.", "Ya, sedikit.", "Kamu bisa makan sushi?"],
-              "answer": "Ya, bisa.",
-              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"],
+              "choices": [
+                "Bukan, ini bukan daging babi.",
+                "Bukan, saya bukan pelajar.",
+                "Nggak, seru kok."
+              ],
+              "answer": "Bukan, ini bukan daging babi.",
+              "items": ["vocab:iie", "vocab:butaniku"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya tidak bisa makan makanan pedas."
+                "id": "Saya tidak bisa makan daging babi."
               },
               "choices": [
-                "からいものは食べられません。",
                 "ぶたにくは食べられません。",
-                "このかんじは読めません。"
+                "これはぶたにくですか。",
+                "からいものは食べられません。"
               ],
-              "answer": "からいものは食べられません。",
-              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"],
+              "answer": "ぶたにくは食べられません。",
+              "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"],
               "bare": true
             }
           ]
@@ -669,7 +677,7 @@
               "prompt": {
                 "id": "membuat"
               },
-              "choices": ["つくります", "からい", "ぶたにく", "ひらがな"],
+              "choices": ["つくります", "からい", "おこのみやき", "ぶたにく"],
               "answer": "つくります",
               "items": ["vocab:tsukurimasu"]
             },
@@ -696,8 +704,8 @@
               },
               "choices": [
                 "ぶたにくは食べられません。",
-                "からいものは食べられません。",
-                "これはぶたにくですか。"
+                "これはぶたにくですか。",
+                "からいものは食べられません。"
               ],
               "answer": "ぶたにくは食べられません。",
               "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
@@ -706,59 +714,10 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Kamu bisa makan sushi?"
+                "id": "Kamu bisa bikin okonomiyaki?"
               },
-              "tokens": ["すし", "が", "食べられます", "か"],
-              "distractors": ["もの", "んです"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:sushi", "vocab:tabemasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Iya, enak sekali.",
-                "before": "",
-                "after": "、とてもおいしいです。"
-              },
-              "choices": ["ええ", "たすかります", "いっしょに"],
-              "answer": "ええ",
-              "items": ["vocab:ee", "vocab:totemo", "vocab:oishii"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya tidak bisa makan makanan pedas."
-              },
-              "choices": [
-                "からいものは食べられません。",
-                "ぶたにくは食べられません。",
-                "このかんじは読めません。"
-              ],
-              "answer": "からいものは食べられません。",
-              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "いいえ、つくれません。",
-                "audioText": "いいえ つくれません"
-              },
-              "tokens": ["Tidak", "saya", "tidak", "bisa"],
-              "distractors": ["pedas", "okonomiyaki", "membuat"],
-              "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "おこのみやきがつくれますか",
-              "choices": [
-                "おこのみやきがつくれますか。",
-                "かんじが読めますか。",
-                "すしが食べられますか。"
-              ],
-              "answer": "おこのみやきがつくれますか。",
+              "tokens": ["おこのみやき", "が", "つくれます", "か"],
+              "distractors": ["ぶたにく", "で"],
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -767,26 +726,75 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Iya, enak sekali."
-              },
-              "tokens": ["ええ", "とても", "おいしい", "です"],
-              "distractors": ["ぶたにく", "から"],
-              "items": ["vocab:ee", "vocab:totemo", "vocab:oishii"]
-            },
-            {
-              "id": "q11",
+              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Okonomiyaki ini enak, ya.",
                 "before": "この",
                 "after": "はおいしいですね。"
               },
-              "choices": ["おこのみやき", "ひらがな", "もの"],
+              "choices": ["おこのみやき", "もの", "ぶたにく"],
               "answer": "おこのみやき",
-              "items": ["vocab:kono", "vocab:okonomiyaki", "vocab:oishii"],
+              "items": ["vocab:kono", "vocab:okonomiyaki", "vocab:oishii"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Kamu bisa makan sushi?"
+              },
+              "choices": [
+                "すしが食べられますか。",
+                "すしを食べたことがありますか。",
+                "おこのみやきがつくれますか。"
+              ],
+              "answer": "すしが食べられますか。",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:sushi", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "からいものは食べられません。",
+                "audioText": "からいものはたべられません"
+              },
+              "tokens": ["Saya", "tidak", "bisa", "makan", "makanan", "pedas"],
+              "distractors": ["membuat", "okonomiyaki", "hiragana"],
+              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ええ とてもおいしいです",
+              "choices": [
+                "ええ、とてもおいしいです。",
+                "このおこのみやきはおいしいですね。",
+                "なつはとてもあついです。"
+              ],
+              "answer": "ええ、とてもおいしいです。",
+              "items": ["vocab:ee", "vocab:totemo", "vocab:oishii"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamu bisa makan sushi?"
+              },
+              "tokens": ["すし", "が", "食べられます", "か"],
+              "distractors": ["ひらがな", "だけ"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:sushi", "vocab:tabemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Tidak, saya tidak bisa.",
+                "before": "いいえ、",
+                "after": "。"
+              },
+              "choices": ["つくれません", "行けません", "書けません"],
+              "answer": "つくれません",
+              "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"],
               "bare": true
             },
             {
@@ -796,11 +804,7 @@
                 "jp": "このおこのみやきはおいしいですね。",
                 "audioText": "このおこのみやきはおいしいですね"
               },
-              "choices": [
-                "Okonomiyaki ini enak, ya.",
-                "Nasi ini enak.",
-                "Mata kucing ini indah, ya."
-              ],
+              "choices": ["Okonomiyaki ini enak, ya.", "Salad ini enak.", "Nama kucingnya Mimi."],
               "answer": "Okonomiyaki ini enak, ya.",
               "items": ["vocab:kono", "vocab:okonomiyaki", "vocab:oishii"],
               "bare": true
@@ -818,7 +822,7 @@
               "choices": [
                 "からいものは食べられません。",
                 "ぶたにくは食べられません。",
-                "もう食べられません。"
+                "このおこのみやきはおいしいですね。"
               ],
               "answer": "からいものは食べられません。",
               "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
@@ -827,37 +831,37 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Bukan, ini bukan daging babi."
+                "id": "Saya sudah tidak sanggup makan lagi."
               },
-              "tokens": ["いいえ", "ぶたにく", "じゃないです", "よ"],
-              "distractors": ["つくります", "を"],
-              "items": ["vocab:iie", "vocab:butaniku"]
+              "tokens": ["もう", "食べられません"],
+              "distractors": ["つくります", "や"],
+              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Apakah ini daging babi?",
-                "before": "これは",
-                "after": "ですか。"
+                "id": "Ya, bisa.",
+                "before": "はい、",
+                "after": "。"
               },
-              "choices": ["ぶたにく", "ひらがな", "おこのみやき"],
-              "answer": "ぶたにく",
-              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
+              "choices": ["食べられます", "つくれます", "買えます"],
+              "answer": "食べられます",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Saya belum bisa menulis kanji."
+                "id": "Apakah ini daging babi?"
               },
               "choices": [
-                "かんじはまだ書けません。",
-                "このかんじは読めません。",
-                "本はまだかえさなくてもいいです。"
+                "これはぶたにくですか。",
+                "これは一ですか。",
+                "すみません、これはなんですか。"
               ],
-              "answer": "かんじはまだ書けません。",
-              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
+              "answer": "これはぶたにくですか。",
+              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
             },
             {
               "id": "q5",
@@ -867,19 +871,31 @@
                 "audioText": "ぶたにくはたべられません"
               },
               "tokens": ["Saya", "tidak", "bisa", "makan", "daging", "babi"],
-              "distractors": ["membuat", "okonomiyaki", "hiragana"],
+              "distractors": ["hiragana", "okonomiyaki", "membuat"],
               "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "おこのみやきがつくれますか",
+              "audioText": "いいえ ぶたにくじゃないですよ",
               "choices": [
-                "おこのみやきがつくれますか。",
-                "日本語が話せますか。",
-                "すしが食べられますか。"
+                "いいえ、ぶたにくじゃないですよ。",
+                "いいえ、あしたは休みじゃないです。",
+                "いいえ、かさじゃないです。"
               ],
-              "answer": "おこのみやきがつくれますか。",
+              "answer": "いいえ、ぶたにくじゃないですよ。",
+              "items": ["vocab:iie", "vocab:butaniku"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamu bisa bikin okonomiyaki?",
+                "before": "おこのみやきが",
+                "after": "か。"
+              },
+              "choices": ["つくれます", "乗れます", "見られます"],
+              "answer": "つくれます",
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -888,80 +904,63 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Ya, bisa.",
-                "before": "はい、",
-                "after": "。"
-              },
-              "choices": ["食べられます", "つくれます", "乗れます"],
-              "answer": "食べられます",
-              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"]
-            },
-            {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Saya sudah tidak sanggup makan lagi."
+                "id": "Saya belum bisa menulis kanji."
               },
-              "tokens": ["もう", "食べられません"],
-              "distractors": ["もの", "います"],
-              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"]
+              "tokens": ["かんじ", "は", "まだ", "書けません"],
+              "distractors": ["からい", "でしょう"],
+              "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "いいえ、ぶたにくじゃないですよ。",
-                "audioText": "いいえ ぶたにくじゃないですよ"
+                "jp": "はい、食べられます。",
+                "audioText": "はい たべられます"
               },
-              "choices": [
-                "Bukan, ini bukan daging babi.",
-                "Tidak, besok tidak libur.",
-                "Bukan, saya bukan pelajar."
-              ],
-              "answer": "Bukan, ini bukan daging babi.",
-              "items": ["vocab:iie", "vocab:butaniku"]
+              "choices": ["Ya, bisa.", "Kamu bisa makan sushi?", "Ya, sedikit."],
+              "answer": "Ya, bisa.",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "これはぶたにくですか",
-              "choices": ["これはぶたにくですか。", "これは水ですか。", "これはかさですか。"],
-              "answer": "これはぶたにくですか。",
-              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
+              "audioText": "ぶたにくはたべられません",
+              "choices": [
+                "ぶたにくは食べられません。",
+                "これはぶたにくですか。",
+                "からいものは食べられません。"
+              ],
+              "answer": "ぶたにくは食べられません。",
+              "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kamu bisa bikin okonomiyaki?"
+                "id": "Saya sudah tidak sanggup makan lagi."
               },
               "choices": [
-                "おこのみやきがつくれますか。",
-                "日本語が話せますか。",
-                "すしが食べられますか。"
+                "もう食べられません。",
+                "からいものは食べられません。",
+                "ぶたにくは食べられません。"
               ],
-              "answer": "おこのみやきがつくれますか。",
-              "items": [
-                "pattern:kanou",
-                "pattern:desu-ka",
-                "vocab:okonomiyaki",
-                "vocab:tsukurimasu"
-              ],
+              "answer": "もう食べられません。",
+              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "もう食べられません。",
-                "audioText": "もうたべられません"
+                "jp": "これはぶたにくですか。",
+                "audioText": "これはぶたにくですか"
               },
-              "tokens": ["Saya", "sudah", "tidak", "sanggup", "makan", "lagi"],
-              "distractors": ["okonomiyaki", "membuat", "hiragana"],
-              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"],
+              "tokens": ["Apakah", "ini", "daging", "babi"],
+              "distractors": ["okonomiyaki", "hiragana", "pedas"],
+              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"],
               "bare": true
             }
           ]
@@ -980,7 +979,7 @@
               "prompt": {
                 "id": "rusa"
               },
-              "choices": ["しか", "ぶたにく", "ひらがな", "おこのみやき"],
+              "choices": ["しか", "からい", "ひらがな", "つくります"],
               "answer": "しか",
               "items": ["vocab:shika"]
             },
@@ -991,7 +990,7 @@
                 "jp": "遠い",
                 "audioText": "とおい"
               },
-              "choices": ["jauh", "pedas", "murah"],
+              "choices": ["jauh", "pedas", "bagus, baik"],
               "answer": "jauh",
               "items": ["vocab:tooi"]
             },
@@ -1003,8 +1002,8 @@
               },
               "choices": [
                 "おこのみやきがつくれますか。",
-                "日本語が話せますか。",
-                "かんじが読めますか。"
+                "かんじが読めますか。",
+                "すしが食べられますか。"
               ],
               "answer": "おこのみやきがつくれますか。",
               "items": [
@@ -1018,11 +1017,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ya, bisa kok."
+                "id": "Tidak, di sini tidak bisa berenang."
               },
-              "tokens": ["はい", "乗れます", "よ"],
-              "distractors": ["ひらがな", "います"],
-              "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
+              "tokens": ["いいえ", "ここ", "で", "は", "およげません"],
+              "distractors": ["もの", "ね"],
+              "items": ["pattern:kanou-neg", "vocab:iie", "vocab:koko", "vocab:oyogimasu"]
             },
             {
               "id": "q5",
@@ -1032,7 +1031,7 @@
                 "before": "島は",
                 "after": "ですか。"
               },
-              "choices": ["遠い", "からい", "いたい"],
+              "choices": ["遠い", "からい", "長い"],
               "answer": "遠い",
               "items": ["vocab:shima", "vocab:tooi"]
             },
@@ -1040,14 +1039,59 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Apakah dengan tiket ini saya bisa naik kapal?"
+                "id": "Apakah di sini bisa berenang?"
               },
               "choices": [
-                "このきっぷでふねに乗れますか。",
-                "どこできっぷを買いますか。",
-                "ここでおよげますか。"
+                "ここでおよげますか。",
+                "ここでしゃしんをとってもいいですか。",
+                "このきっぷでふねに乗れますか。"
               ],
-              "answer": "このきっぷでふねに乗れますか。",
+              "answer": "ここでおよげますか。",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "いいえ、あまり遠くないです。",
+                "audioText": "いいえ あまりとおくないです"
+              },
+              "tokens": ["Tidak", "tidak", "begitu", "jauh"],
+              "distractors": ["membuat", "okonomiyaki", "hiragana"],
+              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "しまでしかがみられます",
+              "choices": [
+                "島でしかが見られます。",
+                "日本語で名前が書けます。",
+                "こうえんでおまつりがあります。"
+              ],
+              "answer": "島でしかが見られます。",
+              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ya, bisa kok.",
+                "before": "はい、",
+                "after": "よ。"
+              },
+              "choices": ["乗れます", "つくれます", "買えます"],
+              "answer": "乗れます",
+              "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah dengan tiket ini saya bisa naik kapal?"
+              },
+              "tokens": ["この", "きっぷ", "で", "ふね", "に", "乗れます", "か"],
+              "distractors": ["からい", "は"],
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -1058,75 +1102,34 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "ここでおよげますか。",
-                "audioText": "ここでおよげますか"
-              },
-              "tokens": ["Apakah", "di", "sini", "bisa", "berenang"],
-              "distractors": ["jauh", "rusa", "okonomiyaki"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "いいえ ここではおよげません",
-              "choices": [
-                "いいえ、ここではおよげません。",
-                "ここで食べてはいけません。",
-                "ここでおよげますか。"
-              ],
-              "answer": "いいえ、ここではおよげません。",
-              "items": ["pattern:kanou-neg", "vocab:iie", "vocab:koko", "vocab:oyogimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Di pulau itu kita bisa melihat rusa.",
-                "before": "島で",
-                "after": "が見られます。"
-              },
-              "choices": ["しか", "おこのみやき", "ひらがな"],
-              "answer": "しか",
-              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tidak, tidak begitu jauh."
-              },
-              "tokens": ["いいえ", "あまり", "遠くない", "です"],
-              "distractors": ["からい", "じゃないです"],
-              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "いいえ、あまり遠くないです。",
-                "audioText": "いいえ あまりとおくないです"
+                "jp": "島は遠いですか。",
+                "audioText": "しまはとおいですか"
               },
-              "choices": ["Tidak, tidak begitu jauh.", "Bukan, tiga.", "Bukan, ini teh."],
-              "answer": "Tidak, tidak begitu jauh.",
-              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"],
+              "choices": [
+                "Apakah pulaunya jauh?",
+                "Apakah ini daging babi?",
+                "Apakah di sini stasiun?"
+              ],
+              "answer": "Apakah pulaunya jauh?",
+              "items": ["vocab:shima", "vocab:tooi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Di pulau itu kita bisa melihat rusa."
+                "id": "Tidak, tidak begitu jauh."
               },
               "choices": [
-                "島でしかが見られます。",
-                "日本語で名前が書けます。",
-                "雨がふっていますから、うちでテレビを見ます。"
+                "いいえ、あまり遠くないです。",
+                "いいえ、キムです。",
+                "いいえ、トイレはそこです。"
               ],
-              "answer": "島でしかが見られます。",
-              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"],
+              "answer": "いいえ、あまり遠くないです。",
+              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"],
               "bare": true
             }
           ]
@@ -1140,7 +1143,7 @@
               "prompt": {
                 "id": "momiji manju (kue isi kacang merah)"
               },
-              "choices": ["もみじまんじゅう", "ひらがな", "つくります", "ぶたにく"],
+              "choices": ["もみじまんじゅう", "からい", "しか", "ぶたにく"],
               "answer": "もみじまんじゅう",
               "items": ["vocab:momijimanjuu"]
             },
@@ -1151,7 +1154,7 @@
               "prompt": {
                 "id": "bertanya, mendengar"
               },
-              "choices": ["聞きます", "もみじまんじゅう", "つくります", "しか"],
+              "choices": ["聞きます", "もみじまんじゅう", "ぶたにく", "からい"],
               "answer": "聞きます",
               "items": ["vocab:kikimasu"]
             },
@@ -1163,8 +1166,8 @@
               },
               "choices": [
                 "いいえ、あまり遠くないです。",
-                "いいえ、五時です。",
-                "いいえ、おちゃです。"
+                "いいえ、かさです。",
+                "いいえ、日本語の本です。"
               ],
               "answer": "いいえ、あまり遠くないです。",
               "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
@@ -1176,7 +1179,7 @@
                 "id": "Bisa dibeli di mana?"
               },
               "tokens": ["どこ", "で", "買えます", "か"],
-              "distractors": ["遠い", "は"],
+              "distractors": ["もみじまんじゅう", "んです"],
               "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"]
             },
             {
@@ -1187,7 +1190,7 @@
                 "before": "駅で",
                 "after": "が買えます。"
               },
-              "choices": ["もみじまんじゅう", "もの", "ひらがな"],
+              "choices": ["もみじまんじゅう", "もの", "ぶたにく"],
               "answer": "もみじまんじゅう",
               "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
             },
@@ -1199,8 +1202,8 @@
               },
               "choices": [
                 "えきいんさんに聞きます。",
-                "リナさんは四月に日本へ来ました。",
-                "リナさんにあげます。"
+                "リナさんにあげます。",
+                "キムさんにもらいました。"
               ],
               "answer": "えきいんさんに聞きます。",
               "items": ["vocab:ekiin", "vocab:kikimasu"]
@@ -1209,12 +1212,12 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "道を聞いてもいいですか。",
-                "audioText": "みちをきいてもいいですか"
+                "jp": "ここでおよげますか。",
+                "audioText": "ここでおよげますか"
               },
-              "tokens": ["Boleh", "saya", "tanya", "jalan"],
-              "distractors": ["okonomiyaki", "jauh", "membuat"],
-              "items": ["vocab:michi", "vocab:kikimasu"]
+              "tokens": ["Apakah", "di", "sini", "bisa", "berenang"],
+              "distractors": ["rusa", "okonomiyaki", "pedas"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
             },
             {
               "id": "q8",
@@ -1232,49 +1235,53 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Apakah di sini bisa berenang?",
-                "before": "ここで",
-                "after": "か。"
+                "id": "Boleh saya tanya jalan?",
+                "before": "道を",
+                "after": "いいですか。"
               },
-              "choices": ["およげます", "つくれます", "読めます"],
-              "answer": "およげます",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
+              "choices": ["聞いても", "つくっても", "書いても"],
+              "answer": "聞いても",
+              "items": ["vocab:michi", "vocab:kikimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Momiji manju bisa dibeli di stasiun."
+                "id": "Apakah di sini bisa berenang?"
               },
-              "tokens": ["駅", "で", "もみじまんじゅう", "が", "買えます"],
-              "distractors": ["聞きます", "だけ"],
-              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
+              "tokens": ["ここ", "で", "およげます", "か"],
+              "distractors": ["もみじまんじゅう", "よ"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "どこで買えますか。",
-                "audioText": "どこでかえますか"
+                "jp": "駅でもみじまんじゅうが買えます。",
+                "audioText": "えきでもみじまんじゅうがかえます"
               },
-              "choices": ["Bisa dibeli di mana?", "Anda makan di mana?", "Anda bekerja di mana?"],
-              "answer": "Bisa dibeli di mana?",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"],
+              "choices": [
+                "Momiji manju bisa dibeli di stasiun.",
+                "Saya bisa menulis nama dalam bahasa Jepang.",
+                "Di pulau itu kita bisa melihat rusa."
+              ],
+              "answer": "Momiji manju bisa dibeli di stasiun.",
+              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Boleh saya tanya jalan?"
+                "id": "Di pulau itu kita bisa melihat rusa."
               },
               "choices": [
-                "道を聞いてもいいですか。",
-                "としょかんで本を読んでもいいですか。",
-                "しゃしんをとりたいんですが、いいですか。"
+                "島でしかが見られます。",
+                "駅でもみじまんじゅうが買えます。",
+                "日本語で名前が書けます。"
               ],
-              "answer": "道を聞いてもいいですか。",
-              "items": ["vocab:michi", "vocab:kikimasu"],
+              "answer": "島でしかが見られます。",
+              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"],
               "bare": true
             }
           ]
@@ -1289,8 +1296,8 @@
               },
               "choices": [
                 "えきいんさんに聞きます。",
-                "キムさんにもらいました。",
-                "リナさんはどこにいますか。"
+                "やまださんに日本語をならいます。",
+                "キムさんにもらいました。"
               ],
               "answer": "えきいんさんに聞きます。",
               "items": ["vocab:ekiin", "vocab:kikimasu"]
@@ -1311,22 +1318,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Ya, bisa kok."
+                "id": "Besok kamu bisa datang?"
               },
-              "tokens": ["はい", "乗れます", "よ"],
-              "distractors": ["もみじまんじゅう", "ください"],
-              "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
+              "tokens": ["あした", "来られます", "か"],
+              "distractors": ["からい", "いけません"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:ashita", "vocab:kimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Apakah dengan tiket ini saya bisa naik kapal?",
-                "before": "このきっぷで",
-                "after": "に乗れますか。"
+                "before": "このきっぷでふねに",
+                "after": "か。"
               },
-              "choices": ["ふね", "バス", "ろめんでんしゃ"],
-              "answer": "ふね",
+              "choices": ["乗れます", "つくれます", "来られます"],
+              "answer": "乗れます",
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -1340,60 +1347,56 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Maaf, besok saya tidak bisa datang."
+                "id": "Hari Sabtu saya bisa."
               },
-              "choices": [
-                "すみません、あしたは来られません。",
-                "あしたは休みですか。",
-                "あしたは雨がふると思います。"
-              ],
-              "answer": "すみません、あしたは来られません。",
-              "items": ["pattern:kanou-neg", "vocab:sumimasen", "vocab:ashita", "vocab:kimasu"]
+              "choices": ["土曜日は行けます。", "土曜日は休みです。", "島は遠いですか。"],
+              "answer": "土曜日は行けます。",
+              "items": ["pattern:kanou", "vocab:doyoubi", "vocab:ikimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "土曜日は行けます。",
-                "audioText": "どようびはいけます"
+                "jp": "はい、乗れますよ。",
+                "audioText": "はい のれますよ"
               },
-              "tokens": ["Hari", "Sabtu", "saya", "bisa"],
-              "distractors": ["jauh", "rusa", "okonomiyaki"],
-              "items": ["pattern:kanou", "vocab:doyoubi", "vocab:ikimasu"]
+              "tokens": ["Ya", "bisa", "kok"],
+              "distractors": ["jauh", "rusa", "hiragana"],
+              "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "えきでもみじまんじゅうがかえます",
+              "audioText": "すみません あしたはこられません",
               "choices": [
-                "駅でもみじまんじゅうが買えます。",
-                "日本語で名前が書けます。",
-                "どこで買えますか。"
+                "すみません、あしたは来られません。",
+                "あしたは休みですか。",
+                "あしたは来なくてもいいです。"
               ],
-              "answer": "駅でもみじまんじゅうが買えます。",
-              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
+              "answer": "すみません、あしたは来られません。",
+              "items": ["pattern:kanou-neg", "vocab:sumimasen", "vocab:ashita", "vocab:kimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Tidak, tidak begitu jauh.",
-                "before": "いいえ、あまり",
-                "after": "です。"
+                "id": "Momiji manju bisa dibeli di stasiun.",
+                "before": "駅で",
+                "after": "が買えます。"
               },
-              "choices": ["遠くない", "からくない", "むずかしくない"],
-              "answer": "遠くない",
-              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
+              "choices": ["もみじまんじゅう", "ぶたにく", "もの"],
+              "answer": "もみじまんじゅう",
+              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Besok kamu bisa datang?"
+                "id": "Tidak, tidak begitu jauh."
               },
-              "tokens": ["あした", "来られます", "か"],
-              "distractors": ["もみじまんじゅう", "くれました"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:ashita", "vocab:kimasu"]
+              "tokens": ["いいえ", "あまり", "遠くない", "です"],
+              "distractors": ["聞きます", "な"],
+              "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
             },
             {
               "id": "q10",
@@ -1402,11 +1405,7 @@
                 "jp": "土曜日は行けます。",
                 "audioText": "どようびはいけます"
               },
-              "choices": [
-                "Hari Sabtu saya bisa.",
-                "Hari Sabtu libur.",
-                "Maaf, besok saya tidak bisa datang."
-              ],
+              "choices": ["Hari Sabtu saya bisa.", "Hari Sabtu libur.", "Apakah ini daging babi?"],
               "answer": "Hari Sabtu saya bisa.",
               "items": ["pattern:kanou", "vocab:doyoubi", "vocab:ikimasu"]
             },
@@ -1414,27 +1413,27 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Besok kamu bisa datang?"
+                "id": "Momiji manju bisa dibeli di stasiun."
               },
               "choices": [
-                "あした来られますか。",
-                "あしたは休みですか。",
-                "あしたどこか行きますか。"
+                "駅でもみじまんじゅうが買えます。",
+                "どこで買えますか。",
+                "島でしかが見られます。"
               ],
-              "answer": "あした来られますか。",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:ashita", "vocab:kimasu"],
+              "answer": "駅でもみじまんじゅうが買えます。",
+              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "駅でもみじまんじゅうが買えます。",
-                "audioText": "えきでもみじまんじゅうがかえます"
+                "jp": "あした来られますか。",
+                "audioText": "あしたこられますか"
               },
-              "tokens": ["Momiji", "manju", "bisa", "dibeli", "di", "stasiun"],
-              "distractors": ["okonomiyaki", "rusa", "hiragana"],
-              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"],
+              "tokens": ["Besok", "kamu", "bisa", "datang"],
+              "distractors": ["okonomiyaki", "hiragana", "rusa"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:ashita", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -1453,7 +1452,7 @@
                 "jp": "よかったら",
                 "audioText": "よかったら"
               },
-              "choices": ["kalau mau", "tolong, minta", "jalan kaki"],
+              "choices": ["kalau mau", "(tidak) apa pun", "sampai nanti"],
               "answer": "kalau mau",
               "items": ["vocab:yokattara"]
             },
@@ -1496,8 +1495,8 @@
               },
               "choices": [
                 "駅でもみじまんじゅうが買えます。",
-                "島でしかが見られます。",
-                "日本語で名前が書けます。"
+                "どこで買えますか。",
+                "島でしかが見られます。"
               ],
               "answer": "駅でもみじまんじゅうが買えます。",
               "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
@@ -1510,7 +1509,7 @@
                 "before": "えきいんさんに",
                 "after": "。"
               },
-              "choices": ["聞きます", "つくります", "しょうかいします"],
+              "choices": ["聞きます", "つくります", "あたります"],
               "answer": "聞きます",
               "items": ["vocab:ekiin", "vocab:kikimasu"]
             },
@@ -1518,83 +1517,79 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta dua okonomiyaki."
+                "id": "Saya sudah tidak sanggup makan lagi."
               },
-              "tokens": ["おこのみやき", "を", "二つ", "ください"],
-              "distractors": ["聞きます", "います"],
-              "items": ["vocab:okonomiyaki", "vocab:futatsu"]
+              "tokens": ["もう", "食べられません"],
+              "distractors": ["もの", "くれました"],
+              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kalau mau, silakan.",
+                "id": "Saya minta dua okonomiyaki.",
                 "before": "",
-                "after": "、どうぞ。"
+                "after": "を二つください。"
               },
-              "choices": ["よかったら", "たすかります", "じゃ"],
-              "answer": "よかったら",
-              "items": ["vocab:yokattara", "vocab:douzo"]
+              "choices": ["おこのみやき", "もの", "ひらがな"],
+              "answer": "おこのみやき",
+              "items": ["vocab:okonomiyaki", "vocab:futatsu"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Apakah ini daging babi?"
+                "id": "Bukan, ini bukan daging babi."
               },
               "choices": [
-                "これはぶたにくですか。",
-                "これはかさですか。",
-                "これはえいごで何ですか。"
+                "いいえ、ぶたにくじゃないですよ。",
+                "いいえ、おもしろいですよ。",
+                "いいえ、学生じゃないです。"
               ],
-              "answer": "これはぶたにくですか。",
-              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
+              "answer": "いいえ、ぶたにくじゃないですよ。",
+              "items": ["vocab:iie", "vocab:butaniku"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "よかったら いっしょにたべませんか",
-              "choices": [
-                "よかったら、いっしょに食べませんか。",
-                "いっしょにごはんを食べませんか。",
-                "よかったら、どうぞ。"
-              ],
-              "answer": "よかったら、いっしょに食べませんか。",
-              "items": ["vocab:yokattara", "vocab:issho", "vocab:tabemasu"]
+              "audioText": "これはぶたにくですか",
+              "choices": ["これはぶたにくですか。", "これはバスですか。", "これはトイレですか。"],
+              "answer": "これはぶたにくですか。",
+              "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kalau mau, silakan."
+                "id": "Bukan, ini bukan daging babi."
               },
-              "tokens": ["よかったら", "どうぞ"],
-              "distractors": ["遠い", "へ"],
-              "items": ["vocab:yokattara", "vocab:douzo"]
+              "tokens": ["いいえ", "ぶたにく", "じゃないです", "よ"],
+              "distractors": ["つくります", "います"],
+              "items": ["vocab:iie", "vocab:butaniku"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "もう食べられません。",
-                "audioText": "もうたべられません"
+                "jp": "よかったら、いっしょに食べませんか。",
+                "audioText": "よかったら いっしょにたべませんか"
               },
-              "tokens": ["Saya", "sudah", "tidak", "sanggup", "makan", "lagi"],
-              "distractors": ["hiragana", "jauh", "membuat"],
-              "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"],
+              "tokens": ["Kalau", "mau", "ayo", "makan", "bareng"],
+              "distractors": ["okonomiyaki", "pedas", "membuat"],
+              "items": ["vocab:yokattara", "vocab:issho", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Bukan, ini bukan daging babi.",
-                "before": "いいえ、",
-                "after": "じゃないですよ。"
+                "id": "Kalau mau, silakan.",
+                "before": "",
+                "after": "、どうぞ。"
               },
-              "choices": ["ぶたにく", "しか", "ひらがな"],
-              "answer": "ぶたにく",
-              "items": ["vocab:iie", "vocab:butaniku"],
+              "choices": ["よかったら", "どういたしまして", "ちょっと"],
+              "answer": "よかったら",
+              "items": ["vocab:yokattara", "vocab:douzo"],
               "bare": true
             }
           ]
@@ -1636,20 +1631,20 @@
                 "id": "Saya tidak bisa makan makanan pedas."
               },
               "tokens": ["からい", "もの", "は", "食べられません"],
-              "distractors": ["つくります", "んです"],
+              "distractors": ["しか", "んです"],
               "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Di pulau itu kita bisa melihat rusa.",
-                "before": "島で",
-                "after": "が見られます。"
+                "id": "Momiji manju bisa dibeli di stasiun.",
+                "before": "駅で",
+                "after": "が買えます。"
               },
-              "choices": ["しか", "もの", "もみじまんじゅう"],
-              "answer": "しか",
-              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
+              "choices": ["もみじまんじゅう", "おこのみやき", "ひらがな"],
+              "answer": "もみじまんじゅう",
+              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
             },
             {
               "id": "q5",
@@ -1659,8 +1654,8 @@
               },
               "choices": [
                 "いいえ、つくれません。",
-                "いいえ、ぶたにくじゃないですよ。",
-                "いいえ、ここではおよげません。"
+                "いいえ、あまり遠くないです。",
+                "いいえ、ぶたにくじゃないですよ。"
               ],
               "answer": "いいえ、つくれません。",
               "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"]
@@ -1669,35 +1664,35 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "よかったら、どうぞ。",
-                "audioText": "よかったら どうぞ"
+                "jp": "島でしかが見られます。",
+                "audioText": "しまでしかがみられます"
               },
-              "tokens": ["Kalau", "mau", "silakan"],
-              "distractors": ["jauh", "pedas", "rusa"],
-              "items": ["vocab:yokattara", "vocab:douzo"]
+              "tokens": ["Di", "pulau", "itu", "kita", "bisa", "melihat", "rusa"],
+              "distractors": ["hiragana", "jauh", "okonomiyaki"],
+              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "えきでもみじまんじゅうがかえます",
+              "audioText": "よかったら どうぞ",
               "choices": [
-                "駅でもみじまんじゅうが買えます。",
-                "日本語で名前が書けます。",
-                "島でしかが見られます。"
+                "よかったら、どうぞ。",
+                "よかったら、いっしょに食べませんか。",
+                "どうぞ。"
               ],
-              "answer": "駅でもみじまんじゅうが買えます。",
-              "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"]
+              "answer": "よかったら、どうぞ。",
+              "items": ["vocab:yokattara", "vocab:douzo"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Kamu bisa bikin okonomiyaki?",
-                "before": "",
-                "after": "がつくれますか。"
+                "before": "おこのみやきが",
+                "after": "か。"
               },
-              "choices": ["おこのみやき", "ぶたにく", "ひらがな"],
-              "answer": "おこのみやき",
+              "choices": ["つくれます", "読めます", "行けます"],
+              "answer": "つくれます",
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -1709,16 +1704,11 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kamu bisa bikin okonomiyaki?"
+                "id": "Di pulau itu kita bisa melihat rusa."
               },
-              "tokens": ["おこのみやき", "が", "つくれます", "か"],
-              "distractors": ["つくります", "だけ"],
-              "items": [
-                "pattern:kanou",
-                "pattern:desu-ka",
-                "vocab:okonomiyaki",
-                "vocab:tsukurimasu"
-              ]
+              "tokens": ["島", "で", "しか", "が", "見られます"],
+              "distractors": ["ひらがな", "ね"],
+              "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
             },
             {
               "id": "q10",
@@ -1729,7 +1719,7 @@
               },
               "choices": [
                 "Momiji manju bisa dibeli di stasiun.",
-                "Saya bisa menulis nama dalam bahasa Jepang.",
+                "Bisa dibeli di mana?",
                 "Di pulau itu kita bisa melihat rusa."
               ],
               "answer": "Momiji manju bisa dibeli di stasiun.",
@@ -1739,15 +1729,20 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya tidak bisa makan makanan pedas."
+                "id": "Kamu bisa bikin okonomiyaki?"
               },
               "choices": [
-                "からいものは食べられません。",
-                "ぶたにくは食べられません。",
-                "これはぶたにくですか。"
+                "おこのみやきがつくれますか。",
+                "かんじが読めますか。",
+                "日本語が話せますか。"
               ],
-              "answer": "からいものは食べられません。",
-              "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"],
+              "answer": "おこのみやきがつくれますか。",
+              "items": [
+                "pattern:kanou",
+                "pattern:desu-ka",
+                "vocab:okonomiyaki",
+                "vocab:tsukurimasu"
+              ],
               "bare": true
             },
             {
@@ -1758,7 +1753,7 @@
                 "audioText": "いいえ つくれません"
               },
               "tokens": ["Tidak", "saya", "tidak", "bisa"],
-              "distractors": ["okonomiyaki", "hiragana", "rusa"],
+              "distractors": ["hiragana", "pedas", "okonomiyaki"],
               "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"],
               "bare": true
             }
@@ -1809,7 +1804,7 @@
               "choices": [
                 "よかったら、どうぞ。",
                 "よかったら、いっしょに食べませんか。",
-                "おちゃです。どうぞ。"
+                "はい、どうぞ。"
               ],
               "answer": "よかったら、どうぞ。",
               "items": ["vocab:yokattara", "vocab:douzo"]
@@ -1818,67 +1813,43 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta dua okonomiyaki."
+                "id": "Bisa dibeli di mana?"
               },
-              "tokens": ["おこのみやき", "を", "二つ", "ください"],
-              "distractors": ["遠い", "だけ"],
-              "items": ["vocab:okonomiyaki", "vocab:futatsu"]
+              "tokens": ["どこ", "で", "買えます", "か"],
+              "distractors": ["ひらがな", "います"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Ya, bisa kok.",
-                "before": "",
-                "after": "、乗れますよ。"
+                "before": "はい、",
+                "after": "よ。"
               },
-              "choices": ["はい", "よかったら", "いただきます"],
-              "answer": "はい",
+              "choices": ["乗れます", "つくれます", "行けます"],
+              "answer": "乗れます",
               "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Kamu bisa baca kanji?"
+                "id": "Bisa sedikit."
               },
-              "choices": [
-                "かんじが読めますか。",
-                "かんじがわかりますか。",
-                "おこのみやきがつくれますか。"
-              ],
-              "answer": "かんじが読めますか。",
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "どこで買えますか。",
-                "audioText": "どこでかえますか"
-              },
-              "tokens": ["Bisa", "dibeli", "di", "mana"],
-              "distractors": ["hiragana", "membuat", "pedas"],
-              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "すこしよめます",
               "choices": ["少し読めます。", "はい、少し話せます。", "かんじが読めますか。"],
               "answer": "少し読めます。",
               "items": ["pattern:kanou", "vocab:sukoshi", "vocab:yomimasu"]
             },
             {
-              "id": "q9",
-              "type": "L09",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Apakah dengan tiket ini saya bisa naik kapal?",
-                "before": "この",
-                "after": "でふねに乗れますか。"
+                "jp": "このきっぷでふねに乗れますか。",
+                "audioText": "このきっぷでふねにのれますか"
               },
-              "choices": ["きっぷ", "しか", "もみじまんじゅう"],
-              "answer": "きっぷ",
+              "tokens": ["Apakah", "dengan", "tiket", "ini", "saya", "bisa", "naik", "kapal"],
+              "distractors": ["okonomiyaki", "jauh", "rusa"],
               "items": [
                 "pattern:kanou",
                 "pattern:desu-ka",
@@ -1889,36 +1860,53 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おこのみやきをふたつください",
+              "choices": [
+                "おこのみやきを二つください。",
+                "ケーキをください。",
+                "パスポートをわすれないでください。"
+              ],
+              "answer": "おこのみやきを二つください。",
+              "items": ["vocab:okonomiyaki", "vocab:futatsu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamu bisa baca kanji?",
+                "before": "かんじが",
+                "after": "か。"
+              },
+              "choices": ["読めます", "つくれます", "食べられます"],
+              "answer": "読めます",
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ya, bisa kok."
+                "id": "Kamu bisa baca kanji?"
               },
-              "tokens": ["はい", "乗れます", "よ"],
-              "distractors": ["つくります", "が"],
-              "items": ["pattern:kanou", "vocab:hai", "vocab:norimasu"]
+              "tokens": ["かんじ", "が", "読めます", "か"],
+              "distractors": ["聞きます", "へ"],
+              "items": ["pattern:kanou", "pattern:desu-ka", "vocab:kanji", "vocab:yomimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "このきっぷでふねに乗れますか。",
-                "audioText": "このきっぷでふねにのれますか"
+                "jp": "おこのみやきを二つください。",
+                "audioText": "おこのみやきをふたつください"
               },
               "choices": [
-                "Apakah dengan tiket ini saya bisa naik kapal?",
-                "Di mana saya membeli tiket?",
-                "Apakah di sini bisa berenang?"
+                "Saya minta dua okonomiyaki.",
+                "Permisi, saya minta air.",
+                "Tolong tulis nama di sini."
               ],
-              "answer": "Apakah dengan tiket ini saya bisa naik kapal?",
-              "items": [
-                "pattern:kanou",
-                "pattern:desu-ka",
-                "vocab:kono",
-                "vocab:kippu",
-                "vocab:fune",
-                "vocab:norimasu"
-              ],
+              "answer": "Saya minta dua okonomiyaki.",
+              "items": ["vocab:okonomiyaki", "vocab:futatsu"],
               "bare": true
             },
             {
@@ -1930,7 +1918,7 @@
               "choices": [
                 "どこで買えますか。",
                 "どこできっぷを買いますか。",
-                "どこでごはんを食べますか。"
+                "どこでサッカーのしあいがありますか。"
               ],
               "answer": "どこで買えますか。",
               "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"],
@@ -1962,190 +1950,204 @@
           "jp": "もみじまんじゅう",
           "audioText": "もみじまんじゅう"
         },
-        "choices": ["momiji manju (kue isi kacang merah)", "hiragana", "barang, sesuatu", "rusa"],
+        "choices": ["momiji manju (kue isi kacang merah)", "barang, sesuatu", "hiragana", "rusa"],
         "answer": "momiji manju (kue isi kacang merah)",
         "items": ["vocab:momijimanjuu"]
       },
       {
         "id": "t3",
         "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
+        "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Temanmu mengajak makan okonomiyaki. Kamu mau:",
-          "jp": "よかったら、いっしょに食べませんか。"
+          "id": "Di restoran, kamu mau bilang tidak bisa makan daging babi."
         },
         "choices": [
-          "ええ、いいですね。",
-          "すみません、あしたは来られません。",
-          "ぶたにくは食べられません。"
+          "ぶたにくは食べられません。",
+          "からいものは食べられません。",
+          "これはぶたにくですか。"
         ],
-        "answer": "ええ、いいですね。",
-        "items": ["vocab:ee", "vocab:iidesune"]
+        "answer": "ぶたにくは食べられません。",
+        "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
       },
       {
         "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu menawari okonomiyaki lagi. Kamu sudah kenyang sekali:",
-          "jp": "おこのみやきがつくれますか。"
+          "id": "Temanmu mengajak bertemu besok, tapi besok kamu sibuk:",
+          "jp": "あした来られますか。"
         },
-        "choices": ["もう食べられません。", "はい、食べられます。", "すしが食べられますか。"],
-        "answer": "もう食べられません。",
-        "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"]
+        "choices": [
+          "すみません、あしたは来られません。",
+          "土曜日は行けます。",
+          "はい、乗れますよ。"
+        ],
+        "answer": "すみません、あしたは来られません。",
+        "items": ["pattern:kanou-neg", "vocab:sumimasen", "vocab:ashita", "vocab:kimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Apakah pulaunya jauh?",
-          "before": "島は",
-          "after": "ですか。"
+          "id": "Saya belum bisa menulis kanji.",
+          "before": "かんじはまだ",
+          "after": "。"
         },
-        "choices": ["遠い", "からい", "ねむい"],
-        "answer": "遠い",
-        "items": ["vocab:shima", "vocab:tooi"]
+        "choices": ["書けません", "つくれません", "行けません"],
+        "answer": "書けません",
+        "items": ["pattern:kanou-neg", "vocab:kanji", "vocab:mada", "vocab:kakimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Saya tidak bisa makan makanan pedas."
+          "id": "Apakah dengan tiket ini saya bisa naik kapal?"
         },
-        "tokens": ["からい", "もの", "は", "食べられません"],
-        "distractors": ["もみじまんじゅう", "が"],
-        "items": ["pattern:kanou-neg", "vocab:karai", "vocab:mono", "vocab:tabemasu"]
+        "tokens": ["この", "きっぷ", "で", "ふね", "に", "乗れます", "か"],
+        "distractors": ["もの", "くれました"],
+        "items": [
+          "pattern:kanou",
+          "pattern:desu-ka",
+          "vocab:kono",
+          "vocab:kippu",
+          "vocab:fune",
+          "vocab:norimasu"
+        ]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Kamu bisa bicara bahasa Jepang?"
+          "id": "Tidak, tidak begitu jauh."
         },
-        "choices": ["日本語が話せますか。", "かんじが読めますか。", "すしが食べられますか。"],
-        "answer": "日本語が話せますか。",
-        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:nihongo", "vocab:hanashimasu"]
+        "choices": ["いいえ、あまり遠くないです。", "いいえ、キムです。", "いいえ、三です。"],
+        "answer": "いいえ、あまり遠くないです。",
+        "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "ここでおよげますか",
-        "choices": [
-          "ここでおよげますか。",
-          "ここでしゃしんをとってもいいですか。",
-          "いいえ、ここではおよげません。"
-        ],
-        "answer": "ここでおよげますか。",
-        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "いいえ、あまり遠くないです。",
-          "audioText": "いいえ あまりとおくないです"
-        },
-        "tokens": ["Tidak", "tidak", "begitu", "jauh"],
-        "distractors": ["rusa", "okonomiyaki", "pedas"],
-        "items": ["vocab:iie", "vocab:amari", "vocab:tooi"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "島でしかが見られます。",
-          "audioText": "しまでしかがみられます"
-        },
-        "choices": [
-          "Di pulau itu kita bisa melihat rusa.",
-          "Saya bisa menulis nama dalam bahasa Jepang.",
-          "Momiji manju bisa dibeli di stasiun."
-        ],
-        "answer": "Di pulau itu kita bisa melihat rusa.",
-        "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Kalau mau, ayo makan bareng?"
-        },
-        "tokens": ["よかったら", "いっしょに", "食べませんか"],
-        "distractors": ["もの", "と"],
-        "items": ["vocab:yokattara", "vocab:issho", "vocab:tabemasu"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Besok kamu bisa datang?",
-          "before": "",
-          "after": "来られますか。"
-        },
-        "choices": ["あした", "今日", "きのう"],
-        "answer": "あした",
-        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:ashita", "vocab:kimasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "いいえ ここではおよげません",
-        "choices": [
-          "いいえ、ここではおよげません。",
-          "ここで食べてはいけません。",
-          "ここでおよげますか。"
-        ],
-        "answer": "いいえ、ここではおよげません。",
-        "items": ["pattern:kanou-neg", "vocab:iie", "vocab:koko", "vocab:oyogimasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya tanya ke petugas stasiun."
-        },
+        "audioText": "えきいんさんにききます",
         "choices": [
           "えきいんさんに聞きます。",
-          "たなかさんにプレゼントをもらいました。",
-          "やまださんにプレゼントをあげました。"
+          "キムさんにかさをかしました。",
+          "たなかさんにプレゼントをもらいました。"
         ],
         "answer": "えきいんさんに聞きます。",
         "items": ["vocab:ekiin", "vocab:kikimasu"]
       },
       {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "島は遠いですか。",
+          "audioText": "しまはとおいですか"
+        },
+        "tokens": ["Apakah", "pulaunya", "jauh"],
+        "distractors": ["hiragana", "rusa", "membuat"],
+        "items": ["vocab:shima", "vocab:tooi"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "土曜日は行けます。",
+          "audioText": "どようびはいけます"
+        },
+        "choices": [
+          "Hari Sabtu saya bisa.",
+          "Hari Sabtu libur.",
+          "Maaf, besok saya tidak bisa datang."
+        ],
+        "answer": "Hari Sabtu saya bisa.",
+        "items": ["pattern:kanou", "vocab:doyoubi", "vocab:ikimasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Saya tidak bisa makan daging babi."
+        },
+        "tokens": ["ぶたにく", "は", "食べられません"],
+        "distractors": ["ひらがな", "な"],
+        "items": ["pattern:kanou-neg", "vocab:butaniku", "vocab:tabemasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Kalau mau, ayo makan bareng?",
+          "before": "",
+          "after": "、いっしょに食べませんか。"
+        },
+        "choices": ["よかったら", "すみません", "おやすみなさい"],
+        "answer": "よかったら",
+        "items": ["vocab:yokattara", "vocab:issho", "vocab:tabemasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "どこでかえますか",
+        "choices": [
+          "どこで買えますか。",
+          "どこできっぷを買いますか。",
+          "どこではたらいていますか。"
+        ],
+        "answer": "どこで買えますか。",
+        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Boleh saya tanya jalan?"
+        },
+        "choices": [
+          "道を聞いてもいいですか。",
+          "ここでしゃしんをとってもいいですか。",
+          "としょかんで本を読んでもいいですか。"
+        ],
+        "answer": "道を聞いてもいいですか。",
+        "items": ["vocab:michi", "vocab:kikimasu"]
+      },
+      {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Momiji manju bisa dibeli di stasiun.",
-          "before": "駅で",
-          "after": "が買えます。"
+          "id": "Kamu bisa bikin okonomiyaki?",
+          "before": "おこのみやきが",
+          "after": "か。"
         },
-        "choices": ["もみじまんじゅう", "しか", "ぶたにく"],
-        "answer": "もみじまんじゅう",
-        "items": ["pattern:kanou", "vocab:eki", "vocab:momijimanjuu", "vocab:kaimasu"],
+        "choices": ["つくれます", "買えます", "乗れます"],
+        "answer": "つくれます",
+        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:okonomiyaki", "vocab:tsukurimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Ya, bisa."
+          "id": "Iya, enak sekali."
         },
-        "choices": ["はい、食べられます。", "はい、乗れますよ。", "すしが食べられますか。"],
-        "answer": "はい、食べられます。",
-        "items": ["pattern:kanou", "vocab:hai", "vocab:tabemasu"],
+        "choices": [
+          "ええ、とてもおいしいです。",
+          "このおこのみやきはおいしいですね。",
+          "このごはんはおいしいです。"
+        ],
+        "answer": "ええ、とてもおいしいです。",
+        "items": ["vocab:ee", "vocab:totemo", "vocab:oishii"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "ここでおよげますか。",
-          "audioText": "ここでおよげますか"
+          "jp": "土曜日は行けます。",
+          "audioText": "どようびはいけます"
         },
-        "tokens": ["Apakah", "di", "sini", "bisa", "berenang"],
-        "distractors": ["hiragana", "rusa", "okonomiyaki"],
-        "items": ["pattern:kanou", "pattern:desu-ka", "vocab:koko", "vocab:oyogimasu"],
+        "tokens": ["Hari", "Sabtu", "saya", "bisa"],
+        "distractors": ["pedas", "membuat", "rusa"],
+        "items": ["pattern:kanou", "vocab:doyoubi", "vocab:ikimasu"],
         "bare": true
       }
     ]

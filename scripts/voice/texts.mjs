@@ -15,6 +15,7 @@ const server = await createServer({
 })
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
 const { voiceKey, isSilent } = await server.ssrLoadModule('/src/domain/voice.ts')
+const { MASCOTS } = await server.ssrLoadModule('/src/domain/mascot.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
@@ -69,6 +70,23 @@ const add = (text, slow, pack, fallback) => {
   texts.set(key, { key, text: reading, words: slow ? reading : spaced(reading), slow, pack })
 }
 
+/**
+ * Kalimat yang diucapkan kucing tertentu di obrolan dan cerita bergambar mendapat klip dengan suara kucing itu
+ * (`speaker`), di samping klip suara soal pelajaran. Versi pelannya tidak dibuat karena layar itu tanpa tombol pelan.
+ */
+const addSpoken = (text, speaker, pack) => {
+  const clean = text.trim()
+  if (!JP.test(clean) || isSilent(kanaOf(clean))) return
+  const key = voiceKey(clean, false, speaker)
+  const known = texts.get(key)
+  if (known) {
+    known.pack = Math.min(known.pack, pack)
+    return
+  }
+  const reading = kanaOf(clean)
+  texts.set(key, { key, text: reading, words: spaced(reading), slow: false, pack, speaker })
+}
+
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
 const SILENT = new Set(['on', 'kun'])
 
@@ -106,15 +124,46 @@ for (const file of files('content/exams'))
 for (const chat of read('content/chats.json').chats)
   walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1)
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
+// Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
+for (const chat of read('content/chats.json').chats) {
+  const pack = unitPack.get(chat.unit) ?? 1
+  for (const turn of chat.turns) {
+    if (turn.prompt?.jp) for (const mascot of MASCOTS) addSpoken(turn.prompt.jp, mascot, pack)
+    if (!turn.typed) for (const choice of turn.choices ?? []) addSpoken(choice, 'me', pack)
+  }
+}
+// Huruf di tab Huruf (dan kartu huruf di pelajaran) punya klip sendiri dengan suara guru. Kuncinya berawalan
+// `kana|` supaya partikel seperti は di pelajaran tetap tanpa suara.
+const LETTER_PACK = 300
+const kana = read('content/kana.json')
+for (const script of Object.values(kana))
+  for (const cell of Object.values(script).flat(2)) {
+    if (!cell?.kana) continue
+    const key = voiceKey(cell.kana, false, 'kana')
+    if (!texts.has(key))
+      texts.set(key, {
+        key,
+        text: cell.kana,
+        words: cell.kana,
+        slow: false,
+        pack: LETTER_PACK,
+        speaker: 'kana',
+      })
+  }
+for (const story of read('content/stories.json').stories)
+  for (const panel of story.panels)
+    for (const line of panel.lines ?? [])
+      addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1)
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
 walk(read('content/glossary.json'), undefined, 1, true)
 
 const list = [...texts.values()].sort((a, b) => a.key.localeCompare(b.key, 'ja'))
 writeFileSync('scripts/voice/texts.json', `${JSON.stringify(list, null, 1)}\n`)
 const slow = list.filter((entry) => entry.slow).length
+const spoken = list.filter((entry) => entry.speaker).length
 const perPack = Object.entries(Object.groupBy(list, (entry) => entry.pack))
   .map(([pack, entries]) => `${pack}:${entries.length}`)
   .join(' ')
 console.log(
-  `${list.length} teks (${slow} versi pelan, per paket ${perPack}) → scripts/voice/texts.json`,
+  `${list.length} teks (${slow} versi pelan, ${spoken} suara kucing, per paket ${perPack}) → scripts/voice/texts.json`,
 )

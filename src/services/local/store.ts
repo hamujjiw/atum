@@ -1,7 +1,7 @@
 import { legacyStageForXp } from '@/domain/catGrowth'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
-import { CURRICULUM_VERSION, emptyProgress } from '@/domain/progressModel'
+import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
 
 const KEY = 'atum:v1'
@@ -26,7 +26,7 @@ const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
  */
 function resetCurriculum(state: AppState): AppState {
   const user = state.user
-  if (!user || (user.contentVersion ?? 1) >= CURRICULUM_VERSION) return state
+  if (!user || (user.contentVersion ?? 1) >= RESET_BEFORE_VERSION) return state
   return {
     ...state,
     user: {
@@ -40,8 +40,32 @@ function resetCurriculum(state: AppState): AppState {
   }
 }
 
+/**
+ * Versi 8: tiap kota satu tingkat. Isi Kota 1 lama (`u1` sampai `u16`) kini Kota 2 Hiroshima dan rancangan
+ * Hiroshima lama kini Kota 3 Okayama. Yang sudah belajar di isi lama mendapat tiket Hiroshima supaya langsung lanjut
+ * di sana, dan yang dulu sudah punya tiket Hiroshima (menamatkan Kota 1 lama) ikut mendapat tiket Okayama.
+ */
+function shiftCities(state: AppState): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= CURRICULUM_VERSION) return state
+  const { progress } = state
+  const units = { ...progress.units }
+  const oldTicket = units['tiket-hiroshima']
+  const started =
+    Boolean(progress.placement?.result) ||
+    Object.keys(progress.lessons).some((id) => /^u\d+-/.test(id)) ||
+    Object.keys(units).some((id) => /^(u\d+|tahap-[1-8]-ujian)$/.test(id))
+  if (oldTicket?.status === 'completed') units['tiket-okayama'] = oldTicket
+  if (started) units['tiket-hiroshima'] = { status: 'completed' }
+  return {
+    ...state,
+    user: { ...user, contentVersion: CURRICULUM_VERSION },
+    progress: { ...progress, units },
+  }
+}
+
 export function migrate(input: AppState): AppState {
-  const state = resetCurriculum(input)
+  const state = shiftCities(resetCurriculum(input))
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

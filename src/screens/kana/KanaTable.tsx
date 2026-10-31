@@ -79,7 +79,10 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const openLevel = open ? level(open.id) : 0
   const example = open && openLevel > 0 ? exampleFor(open.kana, srs.items) : undefined
 
-  const tap = (cell: KanaCell) => setOpen(cell)
+  const tap = (cell: KanaCell) => {
+    audioService.play(cell.kana, { speaker: 'kana' })
+    setOpen(cell)
+  }
 
   return (
     <>
@@ -146,7 +149,14 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
-              <Jp className={styles.sheetKana}>{open.kana}</Jp>
+              <button
+                type="button"
+                className={styles.sheetPlay}
+                aria-label={`${t.common.listen} ${open.kana}`}
+                onClick={() => audioService.play(open.kana, { speaker: 'kana' })}
+              >
+                <Jp className={styles.sheetKana}>{open.kana}</Jp>
+              </button>
               <span className={styles.sheetText}>
                 <span className={styles.sheetRomaji}>{open.romaji}</span>
                 <span className={styles.sheetLevel}>

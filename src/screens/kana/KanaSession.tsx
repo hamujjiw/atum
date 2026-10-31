@@ -6,7 +6,7 @@ import { planKanjiSession } from '@/domain/kanjiSession'
 import { useAppState } from '@/hooks/useAppState'
 import { useReachedKanji } from '@/hooks/useReachedKanji'
 import { useStats } from '@/hooks/useStats'
-import { progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { citySigns, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
@@ -27,7 +27,9 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
       return planKanjiSession(mode, srs.items, itemsById, citySigns, srs.kanji, reached)
-    return kanaScript ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById) : null
+    return kanaScript
+      ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById, audioService.hasLetter)
+      : null
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
   const [grew, setGrew] = useState(false)

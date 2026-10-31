@@ -4,7 +4,7 @@ import { kanaOrder } from '@/domain/kanaSession'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import { course, kanaTable } from '@/services/local/contentService'
-import { FIRST_CITY } from '@/domain/city'
+import { CITY_IDS, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
 import type { MascotId } from '@/domain/mascot'
@@ -32,11 +32,14 @@ const KATAKANA = kanaOrder(kanaTable, 'kata').map((cell) => cell.id)
 
 const unitItems = (unitId: string) =>
   allUnits(course).find((unit) => unit.id === unitId)?.items ?? []
-const U1_ITEMS = unitItems('u1')
-const U2_ITEMS = unitItems('u2')
+const U1_ITEMS = unitItems('k1-u1')
+const U2_ITEMS = unitItems('k1-u2')
 const U3_ITEMS = unitItems('u3')
 const U3_START = U3_ITEMS.slice(0, 6)
-const STAGE_1_UNITS = ['u1', 'u2']
+// Seluruh Kota 1: preset di bawah ini mewakili pengguna yang sudah melewati tingkat pemula.
+const STAGE_1_UNITS = course.stages
+  .filter((stage) => cityOfStage(course, stage) === FIRST_CITY)
+  .flatMap((stage) => stage.units.map((unit) => unit.id))
 const ALL_UNIT_ITEMS = STAGE_1_UNITS.flatMap(unitItems)
 
 function srsItem(level: number, due: number, now: number): SrsItem {
@@ -74,7 +77,7 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
   const today = localDate(now)
   const user: UserDoc = {
     ...newUser(now - 24 * DAY),
-    settings: { ...newUser(now).settings, arrivals: [FIRST_CITY] },
+    settings: { ...newUser(now).settings, arrivals: [...CITY_IDS] },
     displayName: name,
     provider,
     email: provider === 'email' ? `${name.toLowerCase()}@contoh.com` : null,
@@ -82,7 +85,7 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
       reason: 'kerja',
       dailyGoal: 2,
       kana: 'none',
-      startUnit: 'u1',
+      startUnit: FIRST_UNIT,
       completedAt: now - 24 * DAY,
     },
   }
@@ -118,11 +121,12 @@ function activeLearner(
   }
 
   const units: ProgressDoc['units'] = {
-    u1: { status: 'completed', testScore: 0.92 },
-    u2: { status: 'completed', testScore: 0.85 },
+    ...Object.fromEntries(
+      STAGE_1_UNITS.map((id) => [id, { status: 'completed' as const, testScore: 0.9 }]),
+    ),
     u3: { status: 'inProgress' },
   }
-  const lessons = doneLessons(['u1', 'u2'], now)
+  const lessons = doneLessons(STAGE_1_UNITS, now)
   lessons['u3-l1'] = {
     completedAt: now - DAY,
     bestAccuracy: 0.85,
@@ -179,7 +183,7 @@ function guestAfterFirstSession(now: number): AppState {
       reason: 'budaya',
       dailyGoal: 2,
       kana: 'none',
-      startUnit: 'u1',
+      startUnit: FIRST_UNIT,
       completedAt: now - HOUR,
     },
     history: { [today]: { xp: 15, lessons: 1, reviews: 0 } },
@@ -195,9 +199,9 @@ function guestAfterFirstSession(now: number): AppState {
     user,
     progress: {
       lessons: {
-        'u1-l1': { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 },
+        'k1-u1-l1': { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 },
       },
-      units: { u1: { status: 'inProgress' } },
+      units: { 'k1-u1': { status: 'inProgress' } },
       placement: null,
       guestLessonUsed: true,
     },
@@ -211,10 +215,10 @@ function almostGrowing(now: number): AppState {
   user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
   user.badges = { 'langkah-pertama': now - 20 * DAY }
   const lessons: Record<string, LessonProgress> = {}
-  for (const id of ['u1-l1', 'u1-l2', 'u1-l3']) {
+  for (const id of ['k1-u1-l1', 'k1-u1-l2', 'k1-u1-l3']) {
     lessons[id] = { completedAt: now - DAY, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
   }
-  lessons['u1-l4'] = { completedAt: null, bestAccuracy: 0.9, timesCompleted: 0, sessionsDone: 2 }
+  lessons['k1-u1-l4'] = { completedAt: null, bestAccuracy: 0.9, timesCompleted: 0, sessionsDone: 2 }
   const items: Record<string, SrsItem> = {}
   learnItems(items, U1_ITEMS, now, () => 2)
   learnItems(items, HIRAGANA.slice(0, 10), now, () => 2)
@@ -223,7 +227,7 @@ function almostGrowing(now: number): AppState {
     user,
     progress: {
       lessons,
-      units: { u1: { status: 'inProgress' } },
+      units: { 'k1-u1': { status: 'inProgress' } },
       placement: null,
       guestLessonUsed: false,
     },
@@ -266,7 +270,9 @@ function startingKanji(now: number): AppState {
   const state = readyForExam(now)
   if (!state.user) return state
   state.user.badges = { ...state.user.badges, 'siap-ke-jepang': now - DAY }
-  state.progress.units['tahap-1-ujian'] = { status: 'completed', testScore: 0.9 }
+  for (const stage of course.stages)
+    if (stage.exam && cityOfStage(course, stage) === FIRST_CITY)
+      state.progress.units[stage.exam.id] = { status: 'completed', testScore: 0.9 }
   return state
 }
 
@@ -274,10 +280,8 @@ function startingKanji(now: number): AppState {
 function stagesDone(now: number, last: number, xp: number): AppState {
   const state = startingKanji(now)
   if (!state.user) return state
-  const stages = course.stages.filter((stage) => stage.id <= last)
-  const unitIds = allUnits(course)
-    .filter((unit) => unit.stage <= last)
-    .map((unit) => unit.id)
+  const stages = course.stages.slice(0, course.stages.findIndex((stage) => stage.id === last) + 1)
+  const unitIds = stages.flatMap((stage) => stage.units.map((unit) => unit.id))
   const examBadges = stages.flatMap((stage) => (stage.exam ? [[stage.exam.badge, now - DAY]] : []))
   state.user = {
     ...state.user,
@@ -291,6 +295,28 @@ function stagesDone(now: number, last: number, xp: number): AppState {
   state.progress.lessons = doneLessons(unitIds, now)
   learnItems(state.srs.items, unitIds.flatMap(unitItems), now, (index) => (index % 3) + 2)
   return state
+}
+
+const KOTA1_STAGES = course.stages.filter((stage) => cityOfStage(course, stage) === FIRST_CITY)
+const KOTA1_LAST = KOTA1_STAGES.at(-1)?.id ?? 1
+
+/** Belum pernah tiba di `city`, supaya layar tibanya diputar. */
+function arriving(state: AppState, city: string): AppState {
+  if (!state.user) return state
+  const arrivals = (state.user.settings.arrivals ?? []).filter((id) => id !== city)
+  return { ...state, user: { ...state.user, settings: { ...state.user.settings, arrivals } } }
+}
+
+/** Kota 1 selesai kecuali tahap terakhirnya, jadi tes tiket ke Hiroshima yang membukanya. */
+function ticketReady(now: number): AppState {
+  const state = stagesDone(now, KOTA1_STAGES.at(-2)?.id ?? KOTA1_LAST, 1100)
+  const last = KOTA1_STAGES.at(-1)
+  for (const unit of last?.units ?? []) {
+    delete state.progress.units[unit.id]
+    for (const lesson of unit.lessons) delete state.progress.lessons[lesson.id]
+  }
+  if (last?.exam) delete state.progress.units[last.exam.id]
+  return arriving(state, 'hiroshima')
 }
 
 const withMascot = (state: AppState, mascot: MascotId): AppState =>
@@ -317,9 +343,9 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
     case 'mulaiTahap8':
       return withMascot(stagesDone(now, 7, 2450), 'ace')
     case 'siapTiket':
-      return withMascot(stagesDone(now, 4, 1500), 'miko')
+      return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':
-      return withMascot(stagesDone(now, 8, 3000), 'mochi')
+      return withMascot(arriving(stagesDone(now, KOTA1_LAST, 1300), 'hiroshima'), 'mochi')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

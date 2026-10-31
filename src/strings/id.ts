@@ -1166,12 +1166,12 @@ export const t = {
     ],
     voicePack: {
       title: 'Suara',
-      use: 'Rekaman cara baca semua kata dan kalimat bahasa Jepang.',
-      by: 'Model suara Kokoro-82M (suara jf_alpha) oleh hexgrad',
-      license: 'Apache License 2.0',
+      use: 'Rekaman cara baca semua kata dan kalimat bahasa Jepang, termasuk suara tiap kucing di obrolan dan cerita bergambar.',
+      by: 'Suara neural Azure AI Speech dari Microsoft (Nanami, Aoi, Mayu, Shiori, Masaru, dan Naoki)',
+      license: 'Dipakai sesuai ketentuan layanan Microsoft Azure.',
       changes:
-        'Rekaman dibuat dari teks atum dengan model ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
-      links: ['kokoro', 'apache'] as const,
+        'Rekaman dibuat dari teks atum dengan layanan ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
+      links: ['azureSpeech', 'azureTerms'] as const,
     },
     voiceDevice: {
       title: 'Suara cadangan',
@@ -1183,8 +1183,8 @@ export const t = {
       kanjivg: 'Situs KanjiVG',
       ccBySa: 'Lisensi CC BY-SA 3.0',
       ofl: 'Lisensi SIL OFL 1.1',
-      kokoro: 'Halaman model Kokoro',
-      apache: 'Lisensi Apache 2.0',
+      azureSpeech: 'Halaman Azure AI Speech',
+      azureTerms: 'Ketentuan produk Microsoft',
     },
 
     privacyTitle: 'Privasi dan data',

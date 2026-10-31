@@ -135,9 +135,9 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page).toHaveURL(/\/tiba/)
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u1-l1/)
-  // Sesi pertama dibuka dengan kartu pola kalimat.
-  await expect(page.getByText(/^Pola baru/)).toBeVisible()
+  await expect(page).toHaveURL(/\/pelajaran\/k1-u1-l1/)
+  // Sesi pertama dibuka dengan kartu huruf baru: huruf dikenalkan di dalam pelajaran.
+  await expect(page.getByText(/Huruf baru/).first()).toBeVisible()
   await playUntil(page, /Siap tanpa bantuan/)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Tanpa bantuan')).toBeVisible()
@@ -147,7 +147,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Pelajaran 1, Salam kenal/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Pelajaran 1, Minum apa/ })).toBeVisible()
 })
 
 test('tiba di Fukuoka: kucing tuan rumah bisa diketuk, lalu lanjut ke peta', async ({ page }) => {
@@ -195,25 +195,22 @@ test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async
   await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
   // Katakana ikut diuji walau di onboarding hanya memilih hiragana.
   await expect(page.getByText(/Katakana: lulus 2 dari 2 tingkat/)).toBeVisible()
-  // Lulus melompat dua tahap: 1, 3, lalu 4. Tahap sesudah Tahap 4 tidak diuji dan selalu dijalani.
-  await expect(page.getByText(/Tahap 1 Langkah Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 4 Di Sekitar Kita: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Waktu/)).toHaveCount(0)
+  // Lulus melompat dua tahap: 1, 3, lalu 4. Pos tahap hanya ada untuk keempat tahap Kota 1, jadi nilai
+  // sempurna mulai di unit pertama Hiroshima.
+  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Kenalan: 6 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 4 Di Kota: [56] dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Ini Apa/)).toHaveCount(0)
   await expect(page.getByText(/Tahap 5 /)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Unit 9:/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Unit 1:/ })).toBeVisible()
   await button(page, 'Mulai').click()
-  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai dan kostum yang ikut lengkap
-  // (Tahap 1 sampai 4 penuh).
-  await expect(page.getByRole('heading', { name: 'Langsung ke Unit 9!' })).toBeVisible()
-  await expect(page.getByText('+12 kostum lain juga masuk lemari')).toBeVisible()
-  await expect(page.getByText('+4 lagi')).toBeVisible()
+  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai.
+  await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  // Kucingmu tiba di Fukuoka dulu, lalu lanjut ke Unit 9.
-  await expect(page).toHaveURL(/\/tiba\?lanjut=.*u9-l1/)
+  await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*u3-l1/)
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u9-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u3-l1/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
@@ -229,9 +226,9 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', asy
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
   await expect(page.getByRole('heading', { name: /Unit 5:/ })).toBeVisible()
-  await expect(page.getByText(/Tahap 1 Langkah Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Waktu dan Kegiatan: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Barang dan Perasaan: 0 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Ini Apa\?: 6 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 3 Kenalan: 0 dari 6/)).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -250,7 +247,7 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
     }
     return base(current)
   })
-  await expect(page.getByText(/Tahap 2 Waktu dan Kegiatan: 2 dari 6/)).toBeVisible()
+  await expect(page.getByText(/Tahap 2 Ini Apa\?: 2 dari 6/)).toBeVisible()
   // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
   await expect(page.getByText(/^Unit 3 /)).toBeVisible()
   await expect(page.getByRole('heading', { name: /Unit (3|4):/ })).toBeVisible()

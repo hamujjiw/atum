@@ -4,7 +4,7 @@
 # nama mereka hanya muncul di narasi.
 from core import ask, line, panel, story
 
-story('u1', 'Teman baru di taman', 'A new friend in the park', [
+story('k1-u6', 'Teman baru di taman', 'A new friend in the park', [
     panel('taman', 'Pagi pertama di Fukuoka. Kucingmu jalan-jalan ke taman, lalu kucing abu-abu bergaris menyapa.',
           'Your first morning in Fukuoka. Your cat takes a walk in the park, and a grey striped cat says hello.',
           {'atum': 'happy', 'me': 'idle'},
@@ -35,7 +35,7 @@ story('u1', 'Teman baru di taman', 'A new friend in the park', [
         'Teman Atum', "Atum's friend", [('Guru Atum', "Atum's teacher"), ('Adik Atum', "Atum's little sister")]),
 ])
 
-story('u2', 'Payung di toko', 'The umbrella at the shop', [
+story('k1-u8', 'Payung di toko', 'The umbrella at the shop', [
     panel('toko', 'Siang harinya, kucingmu mampir ke toko kecil dekat stasiun. Mochi pegawai tokonya.',
           'Later that day, your cat drops by a small shop near the station. Mochi works there.',
           {'mochi': 'happy', 'me': 'idle'},

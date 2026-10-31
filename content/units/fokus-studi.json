@@ -13,7 +13,7 @@
               "prompt": {
                 "id": "ujian"
               },
-              "choices": ["しけん", "どうも", "かばん", "みず"],
+              "choices": ["しけん", "えき", "びょういん", "くるま"],
               "answer": "しけん",
               "items": ["vocab:shiken"]
             },
@@ -24,7 +24,7 @@
               "prompt": {
                 "id": "sulit"
               },
-              "choices": ["むずかしい", "ありがとうございます", "ケータイ", "とけい"],
+              "choices": ["むずかしい", "えき", "くるま", "びょういん"],
               "answer": "むずかしい",
               "items": ["vocab:muzukashii"]
             },
@@ -33,9 +33,9 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "buku tulis"
+                "id": "buku catatan"
               },
-              "choices": ["ノート", "くつ", "すみません", "くるま"],
+              "choices": ["ノート", "えき", "くるま", "びょういん"],
               "answer": "ノート",
               "items": ["vocab:nooto"]
             },
@@ -43,50 +43,54 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ya, sulit."
+                "id": "Apakah ujiannya sulit?"
               },
-              "tokens": ["はい", "むずかしい", "です"],
-              "distractors": ["かさ", "か"],
-              "items": ["vocab:hai", "vocab:muzukashii"]
+              "tokens": ["しけん", "は", "むずかしい", "です", "か"],
+              "distractors": ["そこ", "も"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta buku tulis.",
-                "before": "",
-                "after": "をください。"
+                "id": "Ini adalah buku tulis saya.",
+                "before": "これはわたしの",
+                "after": "です。"
               },
-              "choices": ["ノート", "エレベーター", "さいふ"],
+              "choices": ["ノート", "えき", "くるま"],
               "answer": "ノート",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Apakah ujiannya sulit?"
+                "id": "Ya, sulit."
               },
-              "choices": ["しけんはむずかしいですか。", "これはかさですか。", "みせはどこですか。"],
-              "answer": "しけんはむずかしいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
+              "choices": [
+                "はい、むずかしいです。",
+                "しけんはむずかしいですか。",
+                "はい、うどんです。"
+              ],
+              "answer": "はい、むずかしいです。",
+              "items": ["vocab:hai", "vocab:muzukashii"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "これはわたしのノートです。",
-                "audioText": "これはわたしのノートです"
+                "jp": "ノートをください。",
+                "audioText": "ノートをください"
               },
-              "tokens": ["Ini", "adalah", "buku", "tulis", "saya"],
-              "distractors": ["mobil", "itu", "kunci"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
+              "tokens": ["Saya", "minta", "buku", "tulis"],
+              "distractors": ["stasiun", "mobil", "tujuh"],
+              "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
             {
               "id": "q8",
               "type": "L02",
               "audioText": "ノートをください",
-              "choices": ["ノートをください。", "それをください。", "コーヒーをください。"],
+              "choices": ["ノートをください。", "みそしるをください。", "パンをください。"],
               "answer": "ノートをください。",
               "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
@@ -95,11 +99,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Ya, sulit.",
-                "before": "",
-                "after": "、むずかしいです。"
+                "before": "はい、",
+                "after": "です。"
               },
-              "choices": ["はい", "どうも", "いらっしゃいませ"],
-              "answer": "はい",
+              "choices": ["むずかしい", "やすい", "いい"],
+              "answer": "むずかしい",
               "items": ["vocab:hai", "vocab:muzukashii"]
             },
             {
@@ -109,7 +113,7 @@
                 "id": "Ini adalah buku tulis saya."
               },
               "tokens": ["これ", "は", "わたし", "の", "ノート", "です"],
-              "distractors": ["どうも", "じゃないです"],
+              "distractors": ["えき", "じゃないです"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
             },
             {
@@ -121,8 +125,8 @@
               },
               "choices": [
                 "Apakah ujiannya sulit?",
-                "Apakah buku ini buku bahasa Inggris?",
-                "Ini apa?"
+                "Mobil saya di mana?",
+                "Apakah di sana pintu keluar?"
               ],
               "answer": "Apakah ujiannya sulit?",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"],
@@ -132,11 +136,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya minta buku tulis."
+                "id": "Ini adalah buku tulis saya."
               },
-              "choices": ["ノートをください。", "じゃ、これをください。", "あのかさをください。"],
-              "answer": "ノートをください。",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"],
+              "choices": [
+                "これはわたしのノートです。",
+                "これはわたしのかさです。",
+                "わたしのくるまはどこですか。"
+              ],
+              "answer": "これはわたしのノートです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"],
               "bare": true
             }
           ]
@@ -150,7 +158,7 @@
               "prompt": {
                 "id": "PR, tugas rumah"
               },
-              "choices": ["しゅくだい", "おちゃ", "いらっしゃいませ", "とけい"],
+              "choices": ["しゅくだい", "くるま", "えき", "びょういん"],
               "answer": "しゅくだい",
               "items": ["vocab:shukudai"]
             },
@@ -161,7 +169,7 @@
               "prompt": {
                 "id": "sekolah"
               },
-              "choices": ["学校", "さいふ", "ほん", "エレベーター"],
+              "choices": ["学校", "びょういん", "えき", "くるま"],
               "answer": "学校",
               "items": ["vocab:gakkou"]
             },
@@ -172,28 +180,18 @@
               "prompt": {
                 "id": "belajar"
               },
-              "choices": ["べんきょう", "エレベーター", "みず", "とけい"],
+              "choices": ["べんきょう", "びょういん", "くるま", "えき"],
               "answer": "べんきょう",
               "items": ["vocab:benkyou"]
             },
             {
               "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya minta buku tulis."
-              },
-              "choices": ["ノートをください。", "あのかさをください。", "そのくつをください。"],
-              "answer": "ノートをください。",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
-            },
-            {
-              "id": "q5",
               "type": "L06",
               "prompt": {
                 "id": "Apakah belajar bahasa Jepang sulit?"
               },
               "tokens": ["にほんご", "の", "べんきょう", "は", "むずかしい", "です", "か"],
-              "distractors": ["すみません", "じゃないです"],
+              "distractors": ["ここ", "じゃないです"],
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -204,19 +202,19 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Sekolahnya di mana?",
                 "before": "",
                 "after": "はどこですか。"
               },
-              "choices": ["学校", "さいふ", "びょういん"],
+              "choices": ["学校", "デパート", "駅"],
               "answer": "学校",
               "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
-              "id": "q7",
+              "id": "q6",
               "type": "L04",
               "prompt": {
                 "id": "PR-nya sulit."
@@ -230,26 +228,45 @@
               "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
-              "id": "q8",
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "学校はどこですか。",
-                "audioText": "がっこうはどこですか"
+                "jp": "しゅくだいはむずかしいです。",
+                "audioText": "しゅくだいはむずかしいです"
               },
-              "tokens": ["Sekolahnya", "di", "mana"],
-              "distractors": ["payung", "mobil", "ini"],
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+              "tokens": ["PR-nya", "sulit"],
+              "distractors": ["mobil", "belajar", "stasiun"],
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
-              "id": "q9",
+              "id": "q8",
               "type": "L02",
               "audioText": "にほんごのべんきょうはむずかしいですか",
               "choices": [
                 "にほんごのべんきょうはむずかしいですか。",
-                "しけんはむずかしいですか。",
-                "これはにほんごのほんです。"
+                "えきのトイレはどこですか。",
+                "わたしのかいしゃはここです。"
               ],
               "answer": "にほんごのべんきょうはむずかしいですか。",
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:nihongo",
+                "vocab:benkyou",
+                "vocab:muzukashii"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah belajar bahasa Jepang sulit?",
+                "before": "にほんごの",
+                "after": "はむずかしいですか。"
+              },
+              "choices": ["べんきょう", "くるま", "えき"],
+              "answer": "べんきょう",
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -263,38 +280,36 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "PR-nya sulit."
+                "id": "Sekolahnya di mana?"
               },
-              "tokens": ["しゅくだい", "は", "むずかしい", "です"],
-              "distractors": ["それ", "か"],
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+              "tokens": ["学校", "は", "どこ", "です", "か"],
+              "distractors": ["ここ", "も"],
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "PR-nya sulit.",
-                "before": "",
-                "after": "はむずかしいです。"
+                "jp": "学校はどこですか。",
+                "audioText": "がっこうはどこですか"
               },
-              "choices": ["しゅくだい", "くつ", "でぐち"],
-              "answer": "しゅくだい",
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"],
+              "choices": ["Sekolahnya di mana?", "Busnya di mana?", "Toserbanya di mana?"],
+              "answer": "Sekolahnya di mana?",
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "にほんごのべんきょうはむずかしいですか。",
-                "audioText": "にほんごのべんきょうはむずかしいですか"
+                "id": "Apakah belajar bahasa Jepang sulit?"
               },
               "choices": [
-                "Apakah belajar bahasa Jepang sulit?",
-                "Mobil saya di mana?",
-                "Payung yang di sana itu punya siapa?"
+                "にほんごのべんきょうはむずかしいですか。",
+                "えきのトイレはどこですか。",
+                "わたしのケータイはどこですか。"
               ],
-              "answer": "Apakah belajar bahasa Jepang sulit?",
+              "answer": "にほんごのべんきょうはむずかしいですか。",
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -317,8 +332,8 @@
               },
               "choices": [
                 "にほんごのべんきょうはむずかしいですか。",
-                "このかばんはキムさんのですか。",
-                "そのケータイはだれのですか。"
+                "わたしのケータイはどこですか。",
+                "えきのトイレはどこですか。"
               ],
               "answer": "にほんごのべんきょうはむずかしいですか。",
               "items": [
@@ -334,23 +349,23 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "PR-nya sulit."
+                "id": "Ini bukan ujian."
               },
-              "tokens": ["しゅくだい", "は", "むずかしい", "です"],
-              "distractors": ["ノート", "じゃないです"],
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+              "tokens": ["これ", "は", "しけん", "じゃないです"],
+              "distractors": ["えき", "か"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta buku tulis.",
-                "before": "",
-                "after": "をください。"
+                "id": "Sekolahnya di mana?",
+                "before": "学校は",
+                "after": "ですか。"
               },
-              "choices": ["ノート", "ほん", "おちゃ"],
-              "answer": "ノート",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+              "choices": ["どこ", "なん", "だれ"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
               "id": "q4",
@@ -361,7 +376,7 @@
               "choices": [
                 "しけんはむずかしいですか。",
                 "にほんごのべんきょうはむずかしいですか。",
-                "あれはなんですか。"
+                "わたしのくるまはどこですか。"
               ],
               "answer": "しけんはむずかしいですか。",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
@@ -370,95 +385,91 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "これはしけんじゃないです。",
-                "audioText": "これはしけんじゃないです"
+                "jp": "しゅくだいはむずかしいです。",
+                "audioText": "しゅくだいはむずかしいです"
               },
-              "tokens": ["Ini", "bukan", "ujian"],
-              "distractors": ["tas", "sepatu", "lift"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
+              "tokens": ["PR-nya", "sulit"],
+              "distractors": ["stasiun", "mobil", "belajar"],
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "がっこうはどこですか",
-              "choices": [
-                "学校はどこですか。",
-                "エレベーターはどこですか。",
-                "でぐちはどこですか。"
-              ],
-              "answer": "学校はどこですか。",
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+              "audioText": "ノートをください",
+              "choices": ["ノートをください。", "そのほんをください。", "うどんをください。"],
+              "answer": "ノートをください。",
+              "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "PR-nya sulit.",
-                "before": "",
-                "after": "はむずかしいです。"
+                "id": "Apakah ujiannya sulit?",
+                "before": "しけんは",
+                "after": "ですか。"
               },
-              "choices": ["しゅくだい", "くつ", "みず"],
-              "answer": "しゅくだい",
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+              "choices": ["むずかしい", "たかい", "おいしい"],
+              "answer": "むずかしい",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Ini bukan ujian."
+                "id": "Saya minta buku tulis."
               },
-              "tokens": ["これ", "は", "しけん", "じゃないです"],
-              "distractors": ["くるま", "か"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
+              "tokens": ["ノート", "を", "ください"],
+              "distractors": ["くるま", "じゃないです"],
+              "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "しけんはむずかしいですか。",
-                "audioText": "しけんはむずかしいですか"
+                "jp": "学校はどこですか。",
+                "audioText": "がっこうはどこですか"
               },
-              "choices": [
-                "Apakah ujiannya sulit?",
-                "Apakah belajar bahasa Jepang sulit?",
-                "Kantor saya di sini."
-              ],
-              "answer": "Apakah ujiannya sulit?",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
+              "choices": ["Sekolahnya di mana?", "Liftnya di mana?", "Pintu keluarnya di mana?"],
+              "answer": "Sekolahnya di mana?",
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "ノートをください",
-              "choices": ["ノートをください。", "それをください。", "あのかさをください。"],
-              "answer": "ノートをください。",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+              "audioText": "しゅくだいはむずかしいです",
+              "choices": [
+                "しゅくだいはむずかしいです。",
+                "にほんごのべんきょうはむずかしいですか。",
+                "しけんはむずかしいですか。"
+              ],
+              "answer": "しゅくだいはむずかしいです。",
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Sekolahnya di mana?"
+                "id": "PR-nya sulit."
               },
               "choices": [
-                "学校はどこですか。",
-                "びょういんはどこですか。",
-                "わたしのくるまはどこですか。"
+                "しゅくだいはむずかしいです。",
+                "にほんごのべんきょうはむずかしいですか。",
+                "しけんはむずかしいですか。"
               ],
-              "answer": "学校はどこですか。",
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"],
+              "answer": "しゅくだいはむずかしいです。",
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ノートをください。",
-                "audioText": "ノートをください"
+                "jp": "これはしけんじゃないです。",
+                "audioText": "これはしけんじゃないです"
               },
-              "tokens": ["Saya", "minta", "buku", "tulis"],
-              "distractors": ["belajar", "sepatu", "ini"],
-              "items": ["pattern:wo-kudasai", "vocab:nooto"],
+              "tokens": ["Ini", "bukan", "ujian"],
+              "distractors": ["belajar", "mobil", "stasiun"],
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"],
               "bare": true
             }
           ]
@@ -474,182 +485,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Ya, sulit."
-              },
-              "tokens": ["はい", "むずかしい", "です"],
-              "distractors": ["どうも", "か"],
-              "items": ["vocab:hai", "vocab:muzukashii"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "PR-nya sulit.",
-                "before": "",
-                "after": "はむずかしいです。"
-              },
-              "choices": ["しゅくだい", "みせ", "さいふ"],
-              "answer": "しゅくだい",
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah belajar bahasa Jepang sulit?"
-              },
-              "choices": [
-                "にほんごのべんきょうはむずかしいですか。",
-                "このほんはえいごのほんですか。",
-                "これはにほんごのほんです。"
-              ],
-              "answer": "にほんごのべんきょうはむずかしいですか。",
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:nihongo",
-                "vocab:benkyou",
-                "vocab:muzukashii"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "これはしけんじゃないです。",
-                "audioText": "これはしけんじゃないです"
-              },
-              "tokens": ["Ini", "bukan", "ujian"],
-              "distractors": ["lift", "apa", "kunci"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "これはわたしのノートです",
-              "choices": [
-                "これはわたしのノートです。",
-                "これはわたしのかさです。",
-                "これはにほんごのほんです。"
-              ],
-              "answer": "これはわたしのノートです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini bukan ujian.",
-                "before": "",
-                "after": "はしけんじゃないです。"
-              },
-              "choices": ["これ", "あれ", "それ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "PR-nya sulit."
-              },
-              "tokens": ["しゅくだい", "は", "むずかしい", "です"],
-              "distractors": ["ノート", "じゃないです"],
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはわたしのノートです。",
-                "audioText": "これはわたしのノートです"
-              },
-              "choices": [
-                "Ini adalah buku tulis saya.",
-                "Ini adalah payung saya.",
-                "HP ini punya saya."
-              ],
-              "answer": "Ini adalah buku tulis saya.",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Ya, sulit."
-              },
-              "choices": [
-                "はい、むずかしいです。",
-                "はい、わたしのです。",
-                "はい、キムさんのです。"
-              ],
-              "answer": "はい、むずかしいです。",
-              "items": ["vocab:hai", "vocab:muzukashii"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "はい むずかしいです",
-              "choices": [
-                "はい、むずかしいです。",
-                "はい、キムさんのです。",
-                "しゅくだいはむずかしいです。"
-              ],
-              "answer": "はい、むずかしいです。",
-              "items": ["vocab:hai", "vocab:muzukashii"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "にほんごのべんきょうはむずかしいですか。",
-                "audioText": "にほんごのべんきょうはむずかしいですか"
-              },
-              "tokens": ["Apakah", "belajar", "bahasa", "Jepang", "sulit"],
-              "distractors": ["itu", "air", "apa"],
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:nihongo",
-                "vocab:benkyou",
-                "vocab:muzukashii"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Apakah belajar bahasa Jepang sulit?",
-                "before": "にほんごの",
-                "after": "はむずかしいですか。"
-              },
-              "choices": ["べんきょう", "かばん", "エレベーター"],
-              "answer": "べんきょう",
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:nihongo",
-                "vocab:benkyou",
-                "vocab:muzukashii"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
                 "id": "Apakah belajar bahasa Jepang sulit?"
               },
               "tokens": ["にほんご", "の", "べんきょう", "は", "むずかしい", "です", "か"],
-              "distractors": ["かばん", "じゃないです"],
+              "distractors": ["びょういん", "も"],
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -663,23 +502,27 @@
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Sekolahnya di mana?",
-                "before": "学校は",
-                "after": "ですか。"
+                "id": "Ya, sulit.",
+                "before": "はい、",
+                "after": "です。"
               },
-              "choices": ["どこ", "なん", "だれ"],
-              "answer": "どこ",
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+              "choices": ["むずかしい", "いい", "たかい"],
+              "answer": "むずかしい",
+              "items": ["vocab:hai", "vocab:muzukashii"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Saya minta buku tulis."
+                "id": "PR-nya sulit."
               },
-              "choices": ["ノートをください。", "みずをください。", "コーヒーをください。"],
-              "answer": "ノートをください。",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+              "choices": [
+                "しゅくだいはむずかしいです。",
+                "しけんはむずかしいですか。",
+                "にほんごのべんきょうはむずかしいですか。"
+              ],
+              "answer": "しゅくだいはむずかしいです。",
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
               "id": "q4",
@@ -689,117 +532,110 @@
                 "audioText": "これはわたしのノートです"
               },
               "tokens": ["Ini", "adalah", "buku", "tulis", "saya"],
-              "distractors": ["lift", "air", "kopi"],
+              "distractors": ["belajar", "stasiun", "mobil"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "しけんはむずかしいですか",
+              "audioText": "これはしけんじゃないです",
               "choices": [
-                "しけんはむずかしいですか。",
-                "にほんごのべんきょうはむずかしいですか。",
-                "学校はどこですか。"
+                "これはしけんじゃないです。",
+                "これはきゅうじゃないです。",
+                "これはかさじゃないです。"
               ],
-              "answer": "しけんはむずかしいですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
+              "answer": "これはしけんじゃないです。",
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Ini adalah buku tulis saya.",
-                "before": "",
-                "after": "はわたしのノートです。"
+                "id": "Apakah belajar bahasa Jepang sulit?",
+                "before": "にほんごの",
+                "after": "はむずかしいですか。"
               },
-              "choices": ["これ", "あれ", "それ"],
-              "answer": "これ",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
+              "choices": ["べんきょう", "でぐち", "えき"],
+              "answer": "べんきょう",
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:nihongo",
+                "vocab:benkyou",
+                "vocab:muzukashii"
+              ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Sekolahnya di mana?"
+                "id": "PR-nya sulit."
               },
-              "tokens": ["学校", "は", "どこ", "です", "か"],
-              "distractors": ["そこ", "の"],
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+              "tokens": ["しゅくだい", "は", "むずかしい", "です"],
+              "distractors": ["えき", "じゃないです"],
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "ノートをください。",
-                "audioText": "ノートをください"
+                "jp": "はい、むずかしいです。",
+                "audioText": "はい むずかしいです"
               },
-              "choices": ["Saya minta buku tulis.", "Saya minta air.", "Saya minta sepatu itu."],
-              "answer": "Saya minta buku tulis.",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+              "choices": ["Ya, sulit.", "Apakah ujiannya sulit?", "PR-nya sulit."],
+              "answer": "Ya, sulit.",
+              "items": ["vocab:hai", "vocab:muzukashii"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Apakah belajar bahasa Jepang sulit?"
+                "id": "Ini bukan ujian."
               },
               "choices": [
-                "にほんごのべんきょうはむずかしいですか。",
-                "それはリナさんのさいふですか。",
-                "わたしのくるまはどこですか。"
+                "これはしけんじゃないです。",
+                "これはきゅうじゃないです。",
+                "これはかさじゃないです。"
               ],
-              "answer": "にほんごのべんきょうはむずかしいですか。",
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:nihongo",
-                "vocab:benkyou",
-                "vocab:muzukashii"
-              ]
+              "answer": "これはしけんじゃないです。",
+              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "にほんごのべんきょうはむずかしいですか",
+              "audioText": "これはわたしのノートです",
               "choices": [
-                "にほんごのべんきょうはむずかしいですか。",
-                "あのかさはだれのですか。",
-                "わたしのかいしゃはここです。"
+                "これはわたしのノートです。",
+                "これはわたしのかさです。",
+                "あのねこはわたしのねこです。"
               ],
-              "answer": "にほんごのべんきょうはむずかしいですか。",
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:nihongo",
-                "vocab:benkyou",
-                "vocab:muzukashii"
-              ]
+              "answer": "これはわたしのノートです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "しけんはむずかしいですか。",
-                "audioText": "しけんはむずかしいですか"
+                "jp": "しゅくだいはむずかしいです。",
+                "audioText": "しゅくだいはむずかしいです"
               },
-              "tokens": ["Apakah", "ujiannya", "sulit"],
-              "distractors": ["mobil", "toilet", "belajar"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"],
+              "tokens": ["PR-nya", "sulit"],
+              "distractors": ["belajar", "stasiun", "mobil"],
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta buku tulis.",
+                "id": "Ini adalah buku tulis saya.",
                 "before": "",
-                "after": "をください。"
+                "after": "はわたしのノートです。"
               },
-              "choices": ["ノート", "くつ", "みせ"],
-              "answer": "ノート",
-              "items": ["pattern:wo-kudasai", "vocab:nooto"],
+              "choices": ["これ", "それ", "あれ"],
+              "answer": "これ",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"],
               "bare": true
             }
           ]
@@ -810,60 +646,63 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Ini bukan ujian."
+                "id": "Ini adalah buku tulis saya."
               },
-              "tokens": ["これ", "は", "しけん", "じゃないです"],
-              "distractors": ["くるま", "の"],
-              "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
+              "tokens": ["これ", "は", "わたし", "の", "ノート", "です"],
+              "distractors": ["いりぐち", "も"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Sekolahnya di mana?",
-                "before": "学校は",
-                "after": "ですか。"
+                "id": "Apakah ujiannya sulit?",
+                "before": "",
+                "after": "はむずかしいですか。"
               },
-              "choices": ["どこ", "なん", "だれ"],
-              "answer": "どこ",
-              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+              "choices": ["しけん", "でぐち", "べんきょう"],
+              "answer": "しけん",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Ya, sulit."
+                "id": "Apakah belajar bahasa Jepang sulit?"
               },
               "choices": [
-                "はい、むずかしいです。",
                 "にほんごのべんきょうはむずかしいですか。",
-                "しゅくだいはむずかしいです。"
+                "わたしのくるまはどこですか。",
+                "わたしのケータイはどこですか。"
               ],
-              "answer": "はい、むずかしいです。",
-              "items": ["vocab:hai", "vocab:muzukashii"]
+              "answer": "にほんごのべんきょうはむずかしいですか。",
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:nihongo",
+                "vocab:benkyou",
+                "vocab:muzukashii"
+              ]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "しゅくだいはむずかしいです。",
-                "audioText": "しゅくだいはむずかしいです"
+                "jp": "学校はどこですか。",
+                "audioText": "がっこうはどこですか"
               },
-              "tokens": ["PR-nya", "sulit"],
-              "distractors": ["lift", "ini", "sepatu"],
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+              "tokens": ["Sekolahnya", "di", "mana"],
+              "distractors": ["belajar", "stasiun", "mobil"],
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "これはわたしのノートです",
-              "choices": [
-                "これはわたしのノートです。",
-                "これはわたしのかさです。",
-                "これはにほんごのほんです。"
-              ],
-              "answer": "これはわたしのノートです。",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
+              "audioText": "ノートをください",
+              "choices": ["ノートをください。", "おちゃをください。", "サンドイッチをください。"],
+              "answer": "ノートをください。",
+              "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
             {
               "id": "q6",
@@ -873,7 +712,7 @@
                 "before": "",
                 "after": "をください。"
               },
-              "choices": ["ノート", "かぎ", "でぐち"],
+              "choices": ["ノート", "でぐち", "びょういん"],
               "answer": "ノート",
               "items": ["pattern:wo-kudasai", "vocab:nooto"]
             },
@@ -881,11 +720,11 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Apakah ujiannya sulit?"
+                "id": "Sekolahnya di mana?"
               },
-              "tokens": ["しけん", "は", "むずかしい", "です", "か"],
-              "distractors": ["これ", "も"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
+              "tokens": ["学校", "は", "どこ", "です", "か"],
+              "distractors": ["いりぐち", "じゃないです"],
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
             },
             {
               "id": "q8",
@@ -897,7 +736,7 @@
               "choices": [
                 "Ini adalah buku tulis saya.",
                 "Ini adalah payung saya.",
-                "HP ini punya saya."
+                "Ini adalah buku anime."
               ],
               "answer": "Ini adalah buku tulis saya.",
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
@@ -911,7 +750,7 @@
               "choices": [
                 "しけんはむずかしいですか。",
                 "にほんごのべんきょうはむずかしいですか。",
-                "でぐちはどこですか。"
+                "いりぐちはどこですか。"
               ],
               "answer": "しけんはむずかしいですか。",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
@@ -919,14 +758,175 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "これはしけんじゃないです",
+              "audioText": "にほんごのべんきょうはむずかしいですか",
               "choices": [
-                "これはしけんじゃないです。",
-                "これはかさじゃないです。",
-                "それはわたしのかぎじゃないです。"
+                "にほんごのべんきょうはむずかしいですか。",
+                "えきのトイレはどこですか。",
+                "わたしのケータイはどこですか。"
               ],
-              "answer": "これはしけんじゃないです。",
+              "answer": "にほんごのべんきょうはむずかしいですか。",
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:nihongo",
+                "vocab:benkyou",
+                "vocab:muzukashii"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "にほんごのべんきょうはむずかしいですか。",
+                "audioText": "にほんごのべんきょうはむずかしいですか"
+              },
+              "tokens": ["Apakah", "belajar", "bahasa", "Jepang", "sulit"],
+              "distractors": ["stasiun", "mobil", "pelajar"],
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:nihongo",
+                "vocab:benkyou",
+                "vocab:muzukashii"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekolahnya di mana?",
+                "before": "学校は",
+                "after": "ですか。"
+              },
+              "choices": ["どこ", "だれ", "いくら"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Sekolahnya di mana?"
+              },
+              "tokens": ["学校", "は", "どこ", "です", "か"],
+              "distractors": ["びょういん", "じゃないです"],
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Ya, sulit.",
+                "before": "",
+                "after": "、むずかしいです。"
+              },
+              "choices": ["はい", "そうです", "はじめまして"],
+              "answer": "はい",
+              "items": ["vocab:hai", "vocab:muzukashii"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya minta buku tulis."
+              },
+              "choices": ["ノートをください。", "おちゃをください。", "サンドイッチをください。"],
+              "answer": "ノートをください。",
+              "items": ["pattern:wo-kudasai", "vocab:nooto"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "しけんはむずかしいですか。",
+                "audioText": "しけんはむずかしいですか"
+              },
+              "tokens": ["Apakah", "ujiannya", "sulit"],
+              "distractors": ["stasiun", "belajar", "mobil"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "しゅくだいはむずかしいです",
+              "choices": [
+                "しゅくだいはむずかしいです。",
+                "にほんごのべんきょうはむずかしいですか。",
+                "しけんはむずかしいですか。"
+              ],
+              "answer": "しゅくだいはむずかしいです。",
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Ini bukan ujian.",
+                "before": "これは",
+                "after": "じゃないです。"
+              },
+              "choices": ["しけん", "でぐち", "くるま"],
+              "answer": "しけん",
               "items": ["pattern:kore", "pattern:ja-arimasen", "vocab:kore", "vocab:shiken"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini adalah buku tulis saya."
+              },
+              "tokens": ["これ", "は", "わたし", "の", "ノート", "です"],
+              "distractors": ["びょういん", "も"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "しゅくだいはむずかしいです。",
+                "audioText": "しゅくだいはむずかしいです"
+              },
+              "choices": [
+                "PR-nya sulit.",
+                "Apakah ujiannya sulit?",
+                "Apakah belajar bahasa Jepang sulit?"
+              ],
+              "answer": "PR-nya sulit.",
+              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Ini adalah buku tulis saya."
+              },
+              "choices": [
+                "これはわたしのノートです。",
+                "これはわたしのかさです。",
+                "これはアニメのほんです。"
+              ],
+              "answer": "これはわたしのノートです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:watashi", "vocab:nooto"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "しけんはむずかしいですか",
+              "choices": [
+                "しけんはむずかしいですか。",
+                "にほんごのべんきょうはむずかしいですか。",
+                "わたしのくるまはどこですか。"
+              ],
+              "answer": "しけんはむずかしいですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:shiken", "vocab:muzukashii"]
             },
             {
               "id": "q11",
@@ -936,7 +936,7 @@
                 "audioText": "ノートをください"
               },
               "tokens": ["Saya", "minta", "buku", "tulis"],
-              "distractors": ["teh", "payung", "apa"],
+              "distractors": ["belajar", "stasiun", "mobil"],
               "items": ["pattern:wo-kudasai", "vocab:nooto"],
               "bare": true
             },
@@ -944,13 +944,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "PR-nya sulit.",
-                "before": "",
-                "after": "はむずかしいです。"
+                "id": "Sekolahnya di mana?",
+                "before": "学校は",
+                "after": "ですか。"
               },
-              "choices": ["しゅくだい", "ノート", "かさ"],
-              "answer": "しゅくだい",
-              "items": ["pattern:wa-desu", "vocab:shukudai", "vocab:muzukashii"],
+              "choices": ["どこ", "だれ", "いくら"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:gakkou", "vocab:doko"],
               "bare": true
             }
           ]

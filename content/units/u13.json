@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "berpikir, merasa"
               },
-              "choices": ["思います", "下", "子ども", "どうも"],
+              "choices": ["思います", "ピアノ", "おもしろい", "しゅくだい"],
               "answer": "思います",
               "items": ["vocab:omoimasu"]
             },
@@ -43,7 +43,7 @@
                 "jp": "たぶん",
                 "audioText": "たぶん"
               },
-              "choices": ["mungkin", "sama sekali (tidak)", "sekali lagi"],
+              "choices": ["mungkin", "sekali lagi", "sangat"],
               "answer": "mungkin",
               "items": ["vocab:tabun"]
             },
@@ -56,7 +56,7 @@
               },
               "choices": [
                 "Menurut saya besok akan hujan.",
-                "Mungkin Mbak Rina tidak datang.",
+                "Menurut saya bahasa Jepang menarik.",
                 "Menurut saya Tokyo ramai."
               ],
               "answer": "Menurut saya besok akan hujan.",
@@ -72,47 +72,70 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Kucing ini lucu!"
+                "id": "Keren, ya!"
               },
               "choices": [
-                "このねこ、かわいい！",
-                "このねこは目がきれいですね。",
-                "このパソコンをつかってもいいですか。"
+                "すごいね！",
+                "ねこの名前はミミです。",
+                "キムさんはサッカーが上手ですね。"
               ],
-              "answer": "このねこ、かわいい！",
-              "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"]
+              "answer": "すごいね！",
+              "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kue ini enak?",
-                "before": "この",
-                "after": "、おいしい？"
+                "id": "Kucing ini lucu!",
+                "before": "このねこ、",
+                "after": "！"
               },
-              "choices": ["ケーキ", "へや", "えいがかん"],
-              "answer": "ケーキ",
-              "items": ["pattern:futsuu", "vocab:kono", "vocab:keeki", "vocab:oishii"]
+              "choices": ["かわいい", "おもしろい", "新しい"],
+              "answer": "かわいい",
+              "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"]
             },
             {
               "id": "q6",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "すごいね！",
-                "audioText": "すごいね"
+                "id": "Mungkin Mbak Rina tidak datang."
               },
-              "choices": ["Keren, ya!", "Pekerjaannya berat, ya.", "Bunganya indah, ya."],
-              "answer": "Keren, ya!",
-              "items": ["pattern:futsuu", "pattern:ne", "vocab:sugoi"]
+              "tokens": ["たぶん", "リナ", "さん", "は", "来ない", "と", "思います"],
+              "distractors": ["上手", "が"],
+              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
             },
             {
               "id": "q7",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Menurut saya kota itu tenang."
+                "id": "Menurut saya bahasa Jepang menarik.",
+                "before": "日本語はおもしろいと",
+                "after": "。"
               },
-              "tokens": ["あの", "町", "は", "しずか", "だ", "と", "思います"],
-              "distractors": ["たぶん", "から"],
+              "choices": ["思います", "会います", "あびます"],
+              "answer": "思います",
+              "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Bagaimana menurut Anda?"
+              },
+              "choices": ["どう思いますか。", "日本語はどうですか。", "しけんはどうでしたか。"],
+              "answer": "どう思いますか。",
+              "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "あのまちはしずかだとおもいます",
+              "choices": [
+                "あの町はしずかだと思います。",
+                "東京はにぎやかだと思います。",
+                "しけんはかんたんだったと思います。"
+              ],
+              "answer": "あの町はしずかだと思います。",
               "items": [
                 "pattern:to-omoimasu",
                 "vocab:ano",
@@ -122,66 +145,44 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Menurut saya bahasa Jepang menarik.",
-                "before": "日本語はおもしろいと",
-                "after": "。"
-              },
-              "choices": ["思います", "もらいます", "あります"],
-              "answer": "思います",
-              "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Mungkin Mbak Rina tidak datang."
-              },
-              "choices": [
-                "たぶんリナさんは来ないと思います。",
-                "東京はにぎやかだと思います。",
-                "しけんはかんたんだったと思います。"
-              ],
-              "answer": "たぶんリナさんは来ないと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
-            },
-            {
               "id": "q10",
-              "type": "L02",
-              "audioText": "たぶんリナさんはこないとおもいます",
-              "choices": [
-                "たぶんリナさんは来ないと思います。",
-                "あの町はしずかだと思います。",
-                "東京はにぎやかだと思います。"
-              ],
-              "answer": "たぶんリナさんは来ないと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
+              "type": "L06",
+              "prompt": {
+                "id": "Menurut saya bahasa Jepang menarik."
+              },
+              "tokens": ["日本語", "は", "おもしろい", "と", "思います"],
+              "distractors": ["たぶん", "が"],
+              "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "どう思いますか。",
-                "audioText": "どうおもいますか"
+                "jp": "あの町はしずかだと思います。",
+                "audioText": "あのまちはしずかだとおもいます"
               },
-              "tokens": ["Bagaimana", "menurut", "Anda"],
-              "distractors": ["mungkin", "koran", "enam"],
-              "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"],
+              "tokens": ["Menurut", "saya", "kota", "itu", "tenang"],
+              "distractors": ["mungkin", "kereta", "satu"],
+              "items": [
+                "pattern:to-omoimasu",
+                "vocab:ano",
+                "vocab:machi",
+                "vocab:shizuka",
+                "vocab:omoimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana menurut Anda?",
-                "before": "どう",
-                "after": "か。"
+                "id": "Mungkin Mbak Rina tidak datang.",
+                "before": "たぶんリナさんは来ないと",
+                "after": "。"
               },
-              "choices": ["思います", "あります", "おきます"],
+              "choices": ["思います", "まちます", "ねます"],
               "answer": "思います",
-              "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"],
+              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"],
               "bare": true
             }
           ]
@@ -195,7 +196,7 @@
                 "jp": "ほんとう",
                 "audioText": "ほんとう"
               },
-              "choices": ["benar, sungguh", "ramai", "tidak apa-apa"],
+              "choices": ["benar, sungguh", "berat, repot", "pandai, jago"],
               "answer": "benar, sungguh",
               "items": ["vocab:hontou"]
             },
@@ -206,7 +207,7 @@
               "prompt": {
                 "id": "berita"
               },
-              "choices": ["ニュース", "思います", "にもつ", "半"],
+              "choices": ["ニュース", "思います", "きょうだい", "ご"],
               "answer": "ニュース",
               "items": ["vocab:nyuusu"]
             },
@@ -217,7 +218,7 @@
               "prompt": {
                 "id": "pendapat"
               },
-              "choices": ["いけん", "思います", "ニュース", "食べます"],
+              "choices": ["いけん", "思います", "ニュース", "スーパー"],
               "answer": "いけん",
               "items": ["vocab:iken"]
             },
@@ -229,77 +230,76 @@
               },
               "choices": [
                 "たぶんリナさんは来ないと思います。",
-                "リナさんのいけんはどうですか。",
-                "しけんはかんたんだったと思います。"
+                "東京はにぎやかだと思います。",
+                "日本語はおもしろいと思います。"
               ],
               "answer": "たぶんリナさんは来ないと思います。",
               "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
             },
             {
               "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Kucing ini lucu!",
-                "before": "このねこ、",
-                "after": "！"
-              },
-              "choices": ["かわいい", "つまらない", "安い"],
-              "answer": "かわいい",
-              "items": ["pattern:futsuu", "vocab:kono", "vocab:neko", "vocab:kawaii"]
-            },
-            {
-              "id": "q6",
               "type": "L06",
               "prompt": {
                 "id": "Bagaimana menurut Anda?"
               },
               "tokens": ["どう", "思います", "か"],
-              "distractors": ["いけん", "を"],
+              "distractors": ["たぶん", "ね"],
               "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"]
             },
             {
-              "id": "q7",
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Menurut saya besok akan hujan.",
-                "before": "あしたは雨がふると",
-                "after": "。"
+                "id": "Menurut saya berita itu benar.",
+                "before": "その",
+                "after": "はほんとうだと思います。"
               },
-              "choices": ["思います", "帰ります", "入れます"],
-              "answer": "思います",
+              "choices": ["ニュース", "いけん", "くすり"],
+              "answer": "ニュース",
               "items": [
                 "pattern:to-omoimasu",
-                "vocab:ashita",
-                "vocab:ame",
-                "vocab:furimasu",
+                "vocab:sono",
+                "vocab:nyuusu",
+                "vocab:hontou",
                 "vocab:omoimasu"
               ]
             },
             {
-              "id": "q8",
+              "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Bagaimana pendapat Mbak Rina?"
+                "id": "Menurut saya Tokyo ramai."
               },
               "choices": [
-                "リナさんのいけんはどうですか。",
-                "それはリナさんのさいふですか。",
-                "リナさんはインドネシアじんですか。"
+                "東京はにぎやかだと思います。",
+                "そのニュースはほんとうだと思います。",
+                "あの町はしずかだと思います。"
               ],
-              "answer": "リナさんのいけんはどうですか。",
+              "answer": "東京はにぎやかだと思います。",
+              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんのいけんはどうですか。",
+                "audioText": "リナさんのいけんはどうですか"
+              },
+              "tokens": ["Bagaimana", "pendapat", "Mbak", "Rina"],
+              "distractors": ["berita", "mungkin", "pohon"],
               "items": ["pattern:dou-desuka", "vocab:iken", "vocab:dou"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "とうきょうはにぎやかだとおもいます",
+              "audioText": "それはほんとうですか",
               "choices": [
-                "東京はにぎやかだと思います。",
-                "あの町はしずかだと思います。",
-                "そのニュースはほんとうだと思います。"
+                "それはほんとうですか。",
+                "それは新しいパソコンですか。",
+                "それはかさですか。"
               ],
-              "answer": "東京はにぎやかだと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
+              "answer": "それはほんとうですか。",
+              "items": ["pattern:desu-ka", "vocab:sore", "vocab:hontou"]
             },
             {
               "id": "q10",
@@ -308,38 +308,42 @@
                 "id": "Apakah itu benar?"
               },
               "tokens": ["それ", "は", "ほんとう", "です", "か"],
-              "distractors": ["思います", "ください"],
+              "distractors": ["ニュース", "より"],
               "items": ["pattern:desu-ka", "vocab:sore", "vocab:hontou"]
             },
             {
               "id": "q11",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "それはほんとうですか。",
-                "audioText": "それはほんとうですか"
+                "id": "Menurut saya besok akan hujan.",
+                "before": "あしたは雨がふると",
+                "after": "。"
               },
-              "tokens": ["Apakah", "itu", "benar"],
-              "distractors": ["pendapat", "mungkin", "berita"],
-              "items": ["pattern:desu-ka", "vocab:sore", "vocab:hontou"],
+              "choices": ["思います", "てつだいます", "おわります"],
+              "answer": "思います",
+              "items": [
+                "pattern:to-omoimasu",
+                "vocab:ashita",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:omoimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "Menurut saya berita itu benar.",
-                "before": "そのニュースは",
-                "after": "だと思います。"
+                "jp": "東京はにぎやかだと思います。",
+                "audioText": "とうきょうはにぎやかだとおもいます"
               },
-              "choices": ["ほんとう", "元気", "だいじょうぶ"],
-              "answer": "ほんとう",
-              "items": [
-                "pattern:to-omoimasu",
-                "vocab:sono",
-                "vocab:nyuusu",
-                "vocab:hontou",
-                "vocab:omoimasu"
+              "choices": [
+                "Menurut saya Tokyo ramai.",
+                "Menurut saya kota itu tenang.",
+                "Menurut saya berita itu benar."
               ],
+              "answer": "Menurut saya Tokyo ramai.",
+              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"],
               "bare": true
             }
           ]
@@ -353,7 +357,7 @@
                 "jp": "おなじ",
                 "audioText": "おなじ"
               },
-              "choices": ["sama", "benar, sungguh", "suka"],
+              "choices": ["sama", "benar, sungguh", "benci, tidak suka"],
               "answer": "sama",
               "items": ["vocab:onaji"]
             },
@@ -383,81 +387,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Pendapat saya juga sama."
+                "id": "Menurut saya Tokyo ramai."
               },
-              "tokens": ["私", "も", "おなじ", "いけん", "です"],
-              "distractors": ["思います", "と"],
-              "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"]
+              "tokens": ["東京", "は", "にぎやか", "だ", "と", "思います"],
+              "distractors": ["いけん", "も"],
+              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana pendapat Mbak Rina?",
-                "before": "リナさんの",
-                "after": "はどうですか。"
+                "id": "Menurut saya berita itu benar.",
+                "before": "そのニュースは",
+                "after": "だと思います。"
               },
-              "choices": ["いけん", "ニュース", "びょういん"],
-              "answer": "いけん",
-              "items": ["pattern:dou-desuka", "vocab:iken", "vocab:dou"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Menurut saya bahasa Jepang menarik."
-              },
-              "choices": [
-                "日本語はおもしろいと思います。",
-                "しけんはかんたんだったと思います。",
-                "東京はにぎやかだと思います。"
-              ],
-              "answer": "日本語はおもしろいと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "東京はにぎやかだと思います。",
-                "audioText": "とうきょうはにぎやかだとおもいます"
-              },
-              "tokens": ["Menurut", "saya", "Tokyo", "ramai"],
-              "distractors": ["berita", "mungkin", "pendapat"],
-              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "しけんはかんたんだったとおもいます",
-              "choices": [
-                "しけんはかんたんだったと思います。",
-                "あしたは雨がふると思います。",
-                "あの町はしずかだと思います。"
-              ],
-              "answer": "しけんはかんたんだったと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:shiken", "vocab:kantan", "vocab:omoimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Mungkin Mbak Rina tidak datang.",
-                "before": "",
-                "after": "リナさんは来ないと思います。"
-              },
-              "choices": ["たぶん", "もういちど", "ぜんぜん"],
-              "answer": "たぶん",
-              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Menurut saya berita itu benar."
-              },
-              "tokens": ["その", "ニュース", "は", "ほんとう", "だ", "と", "思います"],
-              "distractors": ["いけん", "で"],
+              "choices": ["ほんとう", "おなじ", "しんせつ"],
+              "answer": "ほんとう",
               "items": [
                 "pattern:to-omoimasu",
                 "vocab:sono",
@@ -467,33 +412,92 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Mungkin Mbak Rina tidak datang."
+              },
+              "choices": [
+                "たぶんリナさんは来ないと思います。",
+                "しけんはかんたんだったと思います。",
+                "あの町はしずかだと思います。"
+              ],
+              "answer": "たぶんリナさんは来ないと思います。",
+              "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "私もおなじいけんです。",
+                "audioText": "わたしもおなじいけんです"
+              },
+              "tokens": ["Pendapat", "saya", "juga", "sama"],
+              "distractors": ["berita", "mungkin", "meminjamkan"],
+              "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "にほんごはおもしろいとおもいます",
+              "choices": [
+                "日本語はおもしろいと思います。",
+                "しけんはかんたんだったと思います。",
+                "あしたは雨がふると思います。"
+              ],
+              "answer": "日本語はおもしろいと思います。",
+              "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Bagaimana pendapat Mbak Rina?",
+                "before": "リナさんの",
+                "after": "はどうですか。"
+              },
+              "choices": ["いけん", "ニュース", "ベッド"],
+              "answer": "いけん",
+              "items": ["pattern:dou-desuka", "vocab:iken", "vocab:dou"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Menurut saya ujiannya mudah."
+              },
+              "tokens": ["しけん", "は", "かんたん", "だった", "と", "思います"],
+              "distractors": ["たぶん", "の"],
+              "items": ["pattern:to-omoimasu", "vocab:shiken", "vocab:kantan", "vocab:omoimasu"]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "リナさんのいけんはどうですか。",
-                "audioText": "リナさんのいけんはどうですか"
+                "jp": "私もおなじいけんです。",
+                "audioText": "わたしもおなじいけんです"
               },
               "choices": [
-                "Bagaimana pendapat Mbak Rina?",
-                "Apakah itu dompet Mbak Rina?",
-                "Apakah tas ini punya Mas Kim?"
+                "Pendapat saya juga sama.",
+                "Saya juga orang Indonesia.",
+                "Ini juga punya saya."
               ],
-              "answer": "Bagaimana pendapat Mbak Rina?",
-              "items": ["pattern:dou-desuka", "vocab:iken", "vocab:dou"]
+              "answer": "Pendapat saya juga sama.",
+              "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Menurut saya Tokyo ramai."
+                "id": "Bagaimana pendapat Mbak Rina?"
               },
               "choices": [
-                "東京はにぎやかだと思います。",
-                "あの町はしずかだと思います。",
-                "そのニュースはほんとうだと思います。"
+                "リナさんのいけんはどうですか。",
+                "それはリナさんのさいふですか。",
+                "リナさんは私の友だちです。"
               ],
-              "answer": "東京はにぎやかだと思います。",
-              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"],
+              "answer": "リナさんのいけんはどうですか。",
+              "items": ["pattern:dou-desuka", "vocab:iken", "vocab:dou"],
               "bare": true
             },
             {
@@ -504,7 +508,7 @@
                 "audioText": "たぶんリナさんはこないとおもいます"
               },
               "tokens": ["Mungkin", "Mbak", "Rina", "tidak", "datang"],
-              "distractors": ["pendapat", "berita", "tenis"],
+              "distractors": ["pendapat", "berita", "berkata"],
               "items": ["pattern:to-omoimasu", "vocab:tabun", "vocab:kimasu", "vocab:omoimasu"],
               "bare": true
             }
@@ -543,7 +547,7 @@
               "prompt": {
                 "id": "menang"
               },
-              "choices": ["かちます", "いけん", "思います", "ニュース"],
+              "choices": ["かちます", "いけん", "ニュース", "思います"],
               "answer": "かちます",
               "items": ["vocab:kachimasu"]
             },
@@ -554,7 +558,7 @@
               "prompt": {
                 "id": "kalah"
               },
-              "choices": ["まけます", "ニュース", "いけん", "思います"],
+              "choices": ["まけます", "思います", "かちます", "ニュース"],
               "answer": "まけます",
               "items": ["vocab:makemasu"]
             },
@@ -567,8 +571,8 @@
               },
               "choices": [
                 "Guru bilang besok libur.",
-                "Menurut saya berita itu benar.",
-                "Mas Kim bilang dia tidak mengerti."
+                "Mas Kim bilang dia tidak mengerti.",
+                "Pak Tanaka bilang dia akan pergi ke pesta."
               ],
               "answer": "Guru bilang besok libur.",
               "items": [
@@ -587,8 +591,8 @@
               },
               "choices": [
                 "私もおなじいけんです。",
-                "たなかさんも私の友だちです。",
-                "私もインドネシアじんです。"
+                "私もインドネシアじんです。",
+                "たなかさんも私の友だちです。"
               ],
               "answer": "私もおなじいけんです。",
               "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"]
@@ -601,7 +605,7 @@
                 "before": "それは",
                 "after": "ですか。"
               },
-              "choices": ["ほんとう", "おなじ", "きれい"],
+              "choices": ["ほんとう", "おなじ", "しんせつ"],
               "answer": "ほんとう",
               "items": ["pattern:desu-ka", "vocab:sore", "vocab:hontou"]
             },
@@ -614,8 +618,8 @@
               },
               "choices": [
                 "Menurut saya berita itu benar.",
-                "Menurut saya Tokyo ramai.",
-                "Menurut saya kota itu tenang."
+                "Menurut saya kota itu tenang.",
+                "Menurut saya Tokyo ramai."
               ],
               "answer": "Menurut saya berita itu benar.",
               "items": [
@@ -630,36 +634,42 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Mbak Rina bilang apa?"
+                "id": "Kemarin kami kalah."
               },
-              "tokens": ["リナ", "さん", "は", "何", "と", "言いました", "か"],
-              "distractors": ["まけます", "や"],
-              "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"]
+              "tokens": ["きのう", "は", "まけました"],
+              "distractors": ["まけます", "こと"],
+              "items": ["pattern:mashita", "vocab:kinou", "vocab:makemasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Pak Tanaka bilang dia akan pergi ke pesta.",
-                "before": "たなかさんはパーティーに行くと",
-                "after": "。"
+                "id": "Menurut saya Jepang menang.",
+                "before": "日本が",
+                "after": "と思います。"
               },
-              "choices": ["言いました", "まけました", "思いました"],
-              "answer": "言いました",
-              "items": [
-                "pattern:san",
-                "pattern:to-iimasu",
-                "vocab:paatii",
-                "vocab:ikimasu",
-                "vocab:iimasu"
-              ]
+              "choices": ["かつ", "思う", "まける"],
+              "answer": "かつ",
+              "items": ["pattern:to-omoimasu", "vocab:nihon", "vocab:kachimasu", "vocab:omoimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Menurut Anda siapa yang menang?"
+                "id": "Mbak Rina bilang apa?"
               },
+              "choices": [
+                "リナさんは何と言いましたか。",
+                "リナさんのいけんはどうですか。",
+                "たなかさんはパーティーに行くと言いました。"
+              ],
+              "answer": "リナさんは何と言いましたか。",
+              "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "どちらがかつとおもいますか",
               "choices": [
                 "どちらがかつと思いますか。",
                 "日本がかつと思います。",
@@ -675,18 +685,6 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "きのうはまけました",
-              "choices": [
-                "きのうはまけました。",
-                "きのうははたらきませんでした。",
-                "いいえ、きのうはべんきょうしませんでした。"
-              ],
-              "answer": "きのうはまけました。",
-              "items": ["pattern:mashita", "vocab:kinou", "vocab:makemasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
@@ -694,7 +692,7 @@
                 "audioText": "いそがしいといいました"
               },
               "tokens": ["Dia", "bilang", "sibuk"],
-              "distractors": ["kalah", "menang", "pendapat"],
+              "distractors": ["menang", "berita", "mungkin"],
               "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"],
               "bare": true
             },
@@ -702,13 +700,19 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Menurut saya Jepang menang.",
-                "before": "日本が",
-                "after": "と思います。"
+                "id": "Pak Tanaka bilang dia akan pergi ke pesta.",
+                "before": "たなか",
+                "after": "はパーティーに行くと言いました。"
               },
-              "choices": ["かつ", "思う", "まける"],
-              "answer": "かつ",
-              "items": ["pattern:to-omoimasu", "vocab:nihon", "vocab:kachimasu", "vocab:omoimasu"],
+              "choices": ["さん", "四", "八"],
+              "answer": "さん",
+              "items": [
+                "pattern:san",
+                "pattern:to-iimasu",
+                "vocab:paatii",
+                "vocab:ikimasu",
+                "vocab:iimasu"
+              ],
               "bare": true
             }
           ]
@@ -733,7 +737,7 @@
               "prompt": {
                 "id": "petugas stasiun"
               },
-              "choices": ["えきいん", "ニュース", "思います", "かちます"],
+              "choices": ["えきいん", "いけん", "かちます", "思います"],
               "answer": "えきいん",
               "items": ["vocab:ekiin"]
             },
@@ -759,7 +763,7 @@
                 "before": "きのうは",
                 "after": "。"
               },
-              "choices": ["まけました", "かちました", "思いました"],
+              "choices": ["まけました", "思いました", "かちました"],
               "answer": "まけました",
               "items": ["pattern:mashita", "vocab:kinou", "vocab:makemasu"]
             },
@@ -772,8 +776,8 @@
               },
               "choices": [
                 "Pendapat saya juga sama.",
-                "Pak Tanaka juga teman saya.",
-                "Saya juga orang Indonesia."
+                "Saya juga orang Indonesia.",
+                "Saya juga pelajar."
               ],
               "answer": "Pendapat saya juga sama.",
               "items": ["vocab:watashi", "vocab:onaji", "vocab:iken"]
@@ -782,11 +786,11 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Sebelum makan, kita bilang \"itadakimasu\"."
+                "id": "Konsernya mulai jam berapa?"
               },
-              "tokens": ["食べる", "まえに", "いただきます", "と", "言います"],
-              "distractors": ["ニュース", "か"],
-              "items": ["pattern:to-iimasu", "vocab:tabemasu", "vocab:itadakimasu", "vocab:iimasu"]
+              "tokens": ["コンサート", "は", "何時", "から", "です", "か"],
+              "distractors": ["ほんとう", "な"],
+              "items": ["pattern:desu-ka", "vocab:konsaato", "vocab:nanji"]
             },
             {
               "id": "q7",
@@ -796,7 +800,7 @@
                 "before": "",
                 "after": "さんは出口はあそこだと言いました。"
               },
-              "choices": ["えきいん", "コンサート", "ニュース"],
+              "choices": ["えきいん", "ニュース", "コンサート"],
               "answer": "えきいん",
               "items": [
                 "pattern:san",
@@ -811,67 +815,67 @@
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Konsernya mulai jam berapa?"
+                "id": "Guru bilang besok libur."
               },
               "choices": [
-                "コンサートは何時からですか。",
-                "リナさんのいけんはどうですか。",
-                "それはほんとうですか。"
-              ],
-              "answer": "コンサートは何時からですか。",
-              "items": ["pattern:desu-ka", "vocab:konsaato", "vocab:nanji"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "リナさんはなにといいましたか",
-              "choices": [
-                "リナさんは何と言いましたか。",
+                "先生はあした休みだと言いました。",
                 "えきいんさんは出口はあそこだと言いました。",
-                "たなかさんはパーティーに行くと言いました。"
+                "東京はにぎやかだと思います。"
               ],
-              "answer": "リナさんは何と言いましたか。",
-              "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Mbak Rina bilang apa?"
-              },
-              "tokens": ["リナ", "さん", "は", "何", "と", "言いました", "か"],
-              "distractors": ["おなじ", "だけ"],
-              "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "先生はあした休みだと言いました。",
-                "audioText": "せんせいはあしたやすみだといいました"
-              },
-              "tokens": ["Guru", "bilang", "besok", "libur"],
-              "distractors": ["pendapat", "menang", "berita"],
+              "answer": "先生はあした休みだと言いました。",
               "items": [
                 "pattern:to-iimasu",
                 "vocab:sensei",
                 "vocab:ashita",
                 "vocab:yasumi",
                 "vocab:iimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "いそがしいといいました",
+              "choices": [
+                "いそがしいと言いました。",
+                "リナさんは何と言いましたか。",
+                "たなかさんはパーティーに行くと言いました。"
               ],
+              "answer": "いそがしいと言いました。",
+              "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Dia bilang sibuk."
+              },
+              "tokens": ["いそがしい", "と", "言いました"],
+              "distractors": ["おなじ", "から"],
+              "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "リナさんは何と言いましたか。",
+                "audioText": "リナさんはなにといいましたか"
+              },
+              "tokens": ["Mbak", "Rina", "bilang", "apa"],
+              "distractors": ["kalah", "mungkin", "pendapat"],
+              "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Dia bilang sibuk.",
-                "before": "いそがしいと",
-                "after": "。"
+                "id": "Sebelum makan, kita bilang \"itadakimasu\".",
+                "before": "食べるまえに「",
+                "after": "」と言います。"
               },
-              "choices": ["言いました", "まけました", "かちました"],
-              "answer": "言いました",
-              "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"],
+              "choices": ["いただきます", "どこか", "おかわり"],
+              "answer": "いただきます",
+              "items": ["pattern:to-iimasu", "vocab:tabemasu", "vocab:itadakimasu", "vocab:iimasu"],
               "bare": true
             }
           ]
@@ -885,7 +889,7 @@
               "prompt": {
                 "id": "kerja paruh waktu"
               },
-              "choices": ["アルバイト", "コンサート", "ニュース", "思います"],
+              "choices": ["アルバイト", "かちます", "いけん", "えきいん"],
               "answer": "アルバイト",
               "items": ["vocab:arubaito"]
             },
@@ -927,7 +931,7 @@
                 "before": "きのうは",
                 "after": "。"
               },
-              "choices": ["まけました", "思いました", "かちました"],
+              "choices": ["まけました", "かちました", "思いました"],
               "answer": "まけました",
               "items": ["pattern:mashita", "vocab:kinou", "vocab:makemasu"]
             },
@@ -935,10 +939,53 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
+                "id": "Petugas stasiun bilang pintu keluarnya di sana."
+              },
+              "tokens": [
+                "えきいん",
+                "さん",
+                "は",
+                "出口",
+                "は",
+                "あそこ",
+                "だ",
+                "と",
+                "言いました"
+              ],
+              "distractors": ["ニュース", "を"],
+              "items": [
+                "pattern:san",
+                "pattern:to-iimasu",
+                "vocab:ekiin",
+                "vocab:deguchi",
+                "vocab:asoko",
+                "vocab:iimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Konsernya mulai jam berapa?",
+                "before": "",
+                "after": "は何時からですか。"
+              },
+              "choices": ["コンサート", "えきいん", "いけん"],
+              "answer": "コンサート",
+              "items": ["pattern:desu-ka", "vocab:konsaato", "vocab:nanji"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
                 "id": "Menurut saya berita itu benar."
               },
-              "tokens": ["その", "ニュース", "は", "ほんとう", "だ", "と", "思います"],
-              "distractors": ["かちます", "こと"],
+              "choices": [
+                "そのニュースはほんとうだと思います。",
+                "東京はにぎやかだと思います。",
+                "あの町はしずかだと思います。"
+              ],
+              "answer": "そのニュースはほんとうだと思います。",
               "items": [
                 "pattern:to-omoimasu",
                 "vocab:sono",
@@ -948,15 +995,52 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
+              "id": "q8",
+              "type": "L06",
               "prompt": {
-                "id": "Mbak Rina bilang dia sedang kerja paruh waktu.",
-                "before": "リナさんは",
-                "after": "をしていると言いました。"
+                "jp": "キムさんはわからないと言いました。",
+                "audioText": "キムさんはわからないといいました"
               },
-              "choices": ["アルバイト", "コンサート", "えきいん"],
-              "answer": "アルバイト",
+              "tokens": ["Mas", "Kim", "bilang", "dia", "tidak", "mengerti"],
+              "distractors": ["berita", "pendapat", "mungkin"],
+              "items": ["pattern:san", "pattern:to-iimasu", "vocab:wakarimasu", "vocab:iimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "あしたはあめがふるとおもいます",
+              "choices": [
+                "あしたは雨がふると思います。",
+                "たぶんリナさんは来ないと思います。",
+                "東京はにぎやかだと思います。"
+              ],
+              "answer": "あしたは雨がふると思います。",
+              "items": [
+                "pattern:to-omoimasu",
+                "vocab:ashita",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:omoimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Mbak Rina bilang dia sedang kerja paruh waktu."
+              },
+              "tokens": [
+                "リナ",
+                "さん",
+                "は",
+                "アルバイト",
+                "を",
+                "して",
+                "いる",
+                "と",
+                "言いました"
+              ],
+              "distractors": ["ほんとう", "へ"],
               "items": [
                 "pattern:san",
                 "pattern:to-iimasu",
@@ -968,80 +1052,20 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
+              "id": "q11",
+              "type": "L09",
               "prompt": {
-                "id": "Konsernya mulai jam berapa?"
+                "id": "Pak Tanaka bilang dia akan pergi ke pesta.",
+                "before": "たなかさんはパーティーに行くと",
+                "after": "。"
               },
-              "choices": [
-                "コンサートは何時からですか。",
-                "それはほんとうですか。",
-                "リナさんのいけんはどうですか。"
-              ],
-              "answer": "コンサートは何時からですか。",
-              "items": ["pattern:desu-ka", "vocab:konsaato", "vocab:nanji"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "たなかさんはパーティーに行くと言いました。",
-                "audioText": "たなかさんはパーティーにいくといいました"
-              },
-              "tokens": ["Pak", "Tanaka", "bilang", "dia", "akan", "pergi", "ke", "pesta"],
-              "distractors": ["menang", "kalah", "pendapat"],
+              "choices": ["言いました", "かちました", "思いました"],
+              "answer": "言いました",
               "items": [
                 "pattern:san",
                 "pattern:to-iimasu",
                 "vocab:paatii",
                 "vocab:ikimasu",
-                "vocab:iimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "キムさんはわからないといいました",
-              "choices": [
-                "キムさんはわからないと言いました。",
-                "えきいんさんは出口はあそこだと言いました。",
-                "リナさんは何と言いましたか。"
-              ],
-              "answer": "キムさんはわからないと言いました。",
-              "items": ["pattern:san", "pattern:to-iimasu", "vocab:wakarimasu", "vocab:iimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Menurut saya besok akan hujan."
-              },
-              "tokens": ["あした", "は", "雨", "が", "ふる", "と", "思います"],
-              "distractors": ["いけん", "ね"],
-              "items": [
-                "pattern:to-omoimasu",
-                "vocab:ashita",
-                "vocab:ame",
-                "vocab:furimasu",
-                "vocab:omoimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Petugas stasiun bilang pintu keluarnya di sana.",
-                "before": "",
-                "after": "さんは出口はあそこだと言いました。"
-              },
-              "choices": ["えきいん", "いけん", "コンサート"],
-              "answer": "えきいん",
-              "items": [
-                "pattern:san",
-                "pattern:to-iimasu",
-                "vocab:ekiin",
-                "vocab:deguchi",
-                "vocab:asoko",
                 "vocab:iimasu"
               ],
               "bare": true
@@ -1050,16 +1074,22 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "キムさんはわからないと言いました。",
-                "audioText": "キムさんはわからないといいました"
+                "jp": "あしたは雨がふると思います。",
+                "audioText": "あしたはあめがふるとおもいます"
               },
               "choices": [
-                "Mas Kim bilang dia tidak mengerti.",
-                "Pak Tanaka bilang dia akan pergi ke pesta.",
-                "Mbak Rina bilang apa?"
+                "Menurut saya besok akan hujan.",
+                "Menurut saya ujiannya mudah.",
+                "Menurut Anda siapa yang menang?"
               ],
-              "answer": "Mas Kim bilang dia tidak mengerti.",
-              "items": ["pattern:san", "pattern:to-iimasu", "vocab:wakarimasu", "vocab:iimasu"],
+              "answer": "Menurut saya besok akan hujan.",
+              "items": [
+                "pattern:to-omoimasu",
+                "vocab:ashita",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:omoimasu"
+              ],
               "bare": true
             }
           ]
@@ -1097,7 +1127,7 @@
               "prompt": {
                 "id": "lelah"
               },
-              "choices": ["つかれます", "アルバイト", "かちます", "ニュース"],
+              "choices": ["つかれます", "いけん", "まけます", "かちます"],
               "answer": "つかれます",
               "items": ["vocab:tsukaremasu"]
             },
@@ -1111,7 +1141,7 @@
               "choices": [
                 "Besok juga dingin, kan?",
                 "Besok Anda tidak perlu datang.",
-                "Kamu ikut ke pesta, kan?"
+                "Menurut saya besok akan hujan."
               ],
               "answer": "Besok juga dingin, kan?",
               "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"]
@@ -1125,7 +1155,7 @@
               "choices": [
                 "リナさんはアルバイトをしていると言いました。",
                 "リナさんは何と言いましたか。",
-                "たぶんリナさんは来ないと思います。"
+                "たなかさんはパーティーに行くと言いました。"
               ],
               "answer": "リナさんはアルバイトをしていると言いました。",
               "items": [
@@ -1159,8 +1189,8 @@
               },
               "choices": [
                 "Petugas stasiun bilang pintu keluarnya di sana.",
-                "Mbak Rina bilang apa?",
-                "Mas Kim bilang dia tidak mengerti."
+                "Mas Kim bilang dia tidak mengerti.",
+                "Guru bilang besok libur."
               ],
               "answer": "Petugas stasiun bilang pintu keluarnya di sana.",
               "items": [
@@ -1176,11 +1206,11 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Kamu ikut ke pesta, kan?"
+                "id": "Iya, saya ikut."
               },
-              "tokens": ["パーティー", "に", "行く", "でしょう"],
-              "distractors": ["かちます", "な"],
-              "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"]
+              "tokens": ["ええ", "行きます"],
+              "distractors": ["コンサート", "が"],
+              "items": ["vocab:ee", "vocab:ikimasu"]
             },
             {
               "id": "q7",
@@ -1190,7 +1220,7 @@
                 "before": "ええ、とても",
                 "after": "。"
               },
-              "choices": ["つかれました", "思いました", "かちました"],
+              "choices": ["つかれました", "まけました", "かちました"],
               "answer": "つかれました",
               "items": [
                 "pattern:totemo-amari",
@@ -1208,7 +1238,7 @@
               },
               "choices": [
                 "つかれたでしょう？",
-                "日本語はむずかしいでしょう？",
+                "パーティーに行くでしょう？",
                 "あしたもさむいでしょう？"
               ],
               "answer": "つかれたでしょう？",
@@ -1217,35 +1247,35 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "あしたもさむいでしょう",
+              "audioText": "ええ いきます",
               "choices": [
-                "あしたもさむいでしょう？",
-                "あしたは来なくてもいいです。",
-                "つかれたでしょう？"
+                "ええ、行きます。",
+                "ええ、とてもつかれました。",
+                "あさおきて、シャワーをあびて、学校へ行きます。"
               ],
-              "answer": "あしたもさむいでしょう？",
-              "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"]
+              "answer": "ええ、行きます。",
+              "items": ["vocab:ee", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Iya, saya ikut."
+                "id": "Capek, kan?"
               },
-              "tokens": ["ええ", "行きます"],
-              "distractors": ["おなじ", "こと"],
-              "items": ["vocab:ee", "vocab:ikimasu"]
+              "tokens": ["つかれた", "でしょう"],
+              "distractors": ["おなじ", "に"],
+              "items": ["pattern:deshou", "vocab:tsukaremasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "ええ、行きます。",
-                "audioText": "ええ いきます"
+                "jp": "パーティーに行くでしょう？",
+                "audioText": "パーティーにいくでしょう"
               },
-              "tokens": ["Iya", "saya", "ikut"],
-              "distractors": ["pendapat", "mungkin", "menang"],
-              "items": ["vocab:ee", "vocab:ikimasu"],
+              "tokens": ["Kamu", "ikut", "ke", "pesta", "kan"],
+              "distractors": ["menang", "mungkin", "kalah"],
+              "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"],
               "bare": true
             },
             {
@@ -1256,7 +1286,7 @@
                 "before": "",
                 "after": "に行くでしょう？"
               },
-              "choices": ["パーティー", "えきいん", "アルバイト"],
+              "choices": ["パーティー", "ニュース", "えきいん"],
               "answer": "パーティー",
               "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"],
               "bare": true
@@ -1272,7 +1302,7 @@
                 "jp": "長い",
                 "audioText": "ながい"
               },
-              "choices": ["panjang, lama", "menyenangkan", "keren, hebat"],
+              "choices": ["panjang, lama", "lama, tua (benda)", "ingin (punya)"],
               "answer": "panjang, lama",
               "items": ["vocab:nagai"]
             },
@@ -1285,7 +1315,7 @@
               "choices": [
                 "リナさんはアルバイトをしていると言いました。",
                 "リナさんは何と言いましたか。",
-                "えきいんさんは出口はあそこだと言いました。"
+                "キムさんはわからないと言いました。"
               ],
               "answer": "リナさんはアルバイトをしていると言いました。",
               "items": [
@@ -1302,23 +1332,23 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Nggak, seru kok."
+                "id": "Besok juga dingin, kan?"
               },
-              "tokens": ["いいえ", "おもしろい", "です", "よ"],
-              "distractors": ["たぶん", "な"],
-              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
+              "tokens": ["あした", "も", "さむい", "でしょう"],
+              "distractors": ["おなじ", "じゃないです"],
+              "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Iya, saya ikut.",
-                "before": "ええ、",
-                "after": "。"
+                "id": "Nggak, seru kok.",
+                "before": "いいえ、",
+                "after": "ですよ。"
               },
-              "choices": ["行きます", "まけます", "つかれます"],
-              "answer": "行きます",
-              "items": ["vocab:ee", "vocab:ikimasu"]
+              "choices": ["おもしろい", "長い", "新しい"],
+              "answer": "おもしろい",
+              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
             },
             {
               "id": "q5",
@@ -1329,7 +1359,7 @@
               "choices": [
                 "つかれましたから、うちで休みます。",
                 "雨がふっていますから、うちでテレビを見ます。",
-                "うちから駅までどのくらいかかりますか。"
+                "ねつがありますから、しごとを休みます。"
               ],
               "answer": "つかれましたから、うちで休みます。",
               "items": [
@@ -1343,83 +1373,92 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "あしたもさむいでしょう？",
-                "audioText": "あしたもさむいでしょう"
+                "jp": "ええ、行きます。",
+                "audioText": "ええ いきます"
               },
-              "tokens": ["Besok", "juga", "dingin", "kan"],
-              "distractors": ["konser", "berita", "mungkin"],
-              "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"]
+              "tokens": ["Iya", "saya", "ikut"],
+              "distractors": ["konser", "berita", "menang"],
+              "items": ["vocab:ee", "vocab:ikimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "にほんごはむずかしいでしょう",
+              "audioText": "コンサートはながかったでしょう",
               "choices": [
+                "コンサートは長かったでしょう？",
                 "日本語はむずかしいでしょう？",
-                "日本語はむずかしいですが、おもしろいです。",
-                "日本語はおもしろいと思います。"
+                "コンサートは何時からですか。"
               ],
-              "answer": "日本語はむずかしいでしょう？",
-              "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
+              "answer": "コンサートは長かったでしょう？",
+              "items": ["pattern:deshou", "vocab:konsaato", "vocab:nagai"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Konsernya lama, kan?",
-                "before": "コンサートは",
+                "id": "Bahasa Jepang sulit, kan?",
+                "before": "日本語は",
                 "after": "でしょう？"
               },
-              "choices": ["長かった", "むずかしかった", "たのしかった"],
-              "answer": "長かった",
-              "items": ["pattern:deshou", "vocab:konsaato", "vocab:nagai"]
+              "choices": ["むずかしい", "長い", "小さい"],
+              "answer": "むずかしい",
+              "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Bahasa Jepang sulit, kan?"
+                "id": "Iya, saya ikut."
               },
-              "tokens": ["日本語", "は", "むずかしい", "でしょう"],
-              "distractors": ["長い", "と"],
-              "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
+              "tokens": ["ええ", "行きます"],
+              "distractors": ["ほんとう", "を"],
+              "items": ["vocab:ee", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "コンサートは長かったでしょう？",
-                "audioText": "コンサートはながかったでしょう"
+                "jp": "つかれましたから、うちで休みます。",
+                "audioText": "つかれましたから うちでやすみます"
               },
               "choices": [
-                "Konsernya lama, kan?",
-                "Bahasa Jepang sulit, kan?",
-                "Konsernya mulai jam berapa?"
+                "Karena capek, saya istirahat di rumah.",
+                "Karena sedang hujan, saya menonton TV di rumah.",
+                "Karena flu, saya libur sekolah."
               ],
-              "answer": "Konsernya lama, kan?",
-              "items": ["pattern:deshou", "vocab:konsaato", "vocab:nagai"]
+              "answer": "Karena capek, saya istirahat di rumah.",
+              "items": [
+                "pattern:kara-alasan",
+                "vocab:tsukaremasu",
+                "vocab:uchi",
+                "vocab:yasumimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Iya, saya ikut."
+                "id": "Konsernya lama, kan?"
               },
-              "choices": ["ええ、行きます。", "ええ、とてもつかれました。", "友だちと行きます。"],
-              "answer": "ええ、行きます。",
-              "items": ["vocab:ee", "vocab:ikimasu"],
+              "choices": [
+                "コンサートは長かったでしょう？",
+                "コンサートは何時からですか。",
+                "日本語はむずかしいでしょう？"
+              ],
+              "answer": "コンサートは長かったでしょう？",
+              "items": ["pattern:deshou", "vocab:konsaato", "vocab:nagai"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "いいえ、おもしろいですよ。",
-                "audioText": "いいえ おもしろいですよ"
+                "jp": "あしたもさむいでしょう？",
+                "audioText": "あしたもさむいでしょう"
               },
-              "tokens": ["Nggak", "seru", "kok"],
-              "distractors": ["kalah", "berita", "mungkin"],
-              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"],
+              "tokens": ["Besok", "juga", "dingin", "kan"],
+              "distractors": ["berita", "kalah", "menang"],
+              "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"],
               "bare": true
             }
           ]
@@ -1433,7 +1472,7 @@
                 "jp": "きっと",
                 "audioText": "きっと"
               },
-              "choices": ["pasti", "mungkin", "sebentar lagi, mulai sekarang"],
+              "choices": ["pasti", "mungkin", "paling"],
               "answer": "pasti",
               "items": ["vocab:kitto"]
             },
@@ -1472,8 +1511,8 @@
               },
               "choices": [
                 "コンサートは長かったでしょう？",
-                "日本語はむずかしいでしょう？",
-                "コンサートは何時からですか。"
+                "コンサートは何時からですか。",
+                "日本語はむずかしいでしょう？"
               ],
               "answer": "コンサートは長かったでしょう？",
               "items": ["pattern:deshou", "vocab:konsaato", "vocab:nagai"]
@@ -1482,59 +1521,10 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Bagaimana menurut Anda?"
+                "id": "Saya yakin Mbak Rina pasti datang."
               },
-              "tokens": ["どう", "思います", "か"],
-              "distractors": ["ほんとう", "が"],
-              "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Nggak, seru kok.",
-                "before": "",
-                "after": "、おもしろいですよ。"
-              },
-              "choices": ["いいえ", "こんにちは", "よろしくおねがいします"],
-              "answer": "いいえ",
-              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Bahasa Jepang sulit, kan?"
-              },
-              "choices": [
-                "日本語はむずかしいでしょう？",
-                "日本語はむずかしいですが、おもしろいです。",
-                "コンサートは長かったでしょう？"
-              ],
-              "answer": "日本語はむずかしいでしょう？",
-              "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "さいきんいそがしいでしょう？",
-                "audioText": "さいきんいそがしいでしょう"
-              },
-              "tokens": ["Akhir-akhir", "ini", "sibuk", "kan"],
-              "distractors": ["menang", "pasti", "pendapat"],
-              "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "リナさんはきっとくるとおもいます",
-              "choices": [
-                "リナさんはきっと来ると思います。",
-                "たぶんリナさんは来ないと思います。",
-                "リナさんは何と言いましたか。"
-              ],
-              "answer": "リナさんはきっと来ると思います。",
+              "tokens": ["リナ", "さん", "は", "きっと", "来る", "と", "思います"],
+              "distractors": ["つかれます", "で"],
               "items": [
                 "pattern:san",
                 "pattern:to-omoimasu",
@@ -1544,14 +1534,59 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Bagaimana menurut Anda?",
+                "before": "どう",
+                "after": "か。"
+              },
+              "choices": ["思います", "まけます", "かちます"],
+              "answer": "思います",
+              "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Nggak, seru kok."
+              },
+              "choices": ["いいえ、おもしろいですよ。", "だいじょうぶですよ。", "いいえ、水です。"],
+              "answer": "いいえ、おもしろいですよ。",
+              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "さいきんいそがしいでしょう？",
+                "audioText": "さいきんいそがしいでしょう"
+              },
+              "tokens": ["Akhir-akhir", "ini", "sibuk", "kan"],
+              "distractors": ["pasti", "mungkin", "konser"],
+              "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "にほんごはむずかしいでしょう",
+              "choices": [
+                "日本語はむずかしいでしょう？",
+                "日本語はむずかしいですが、おもしろいです。",
+                "日本語はおもしろいと思います。"
+              ],
+              "answer": "日本語はむずかしいでしょう？",
+              "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Akhir-akhir ini sibuk, kan?"
+                "id": "Nggak, seru kok."
               },
-              "tokens": ["さいきん", "いそがしい", "でしょう"],
-              "distractors": ["えきいん", "ください"],
-              "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
+              "tokens": ["いいえ", "おもしろい", "です", "よ"],
+              "distractors": ["さいきん", "も"],
+              "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
             },
             {
               "id": "q11",
@@ -1570,22 +1605,16 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "リナさんはきっと来ると思います。",
-                "audioText": "リナさんはきっとくるとおもいます"
+                "jp": "さいきんいそがしいでしょう？",
+                "audioText": "さいきんいそがしいでしょう"
               },
               "choices": [
-                "Saya yakin Mbak Rina pasti datang.",
-                "Mungkin Mbak Rina tidak datang.",
-                "Mbak Rina bilang dia sedang kerja paruh waktu."
+                "Akhir-akhir ini sibuk, kan?",
+                "Dia bilang sibuk.",
+                "Konsernya lama, kan?"
               ],
-              "answer": "Saya yakin Mbak Rina pasti datang.",
-              "items": [
-                "pattern:san",
-                "pattern:to-omoimasu",
-                "vocab:kitto",
-                "vocab:kimasu",
-                "vocab:omoimasu"
-              ],
+              "answer": "Akhir-akhir ini sibuk, kan?",
+              "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"],
               "bare": true
             }
           ]
@@ -1623,7 +1652,7 @@
               "prompt": {
                 "id": "festival"
               },
-              "choices": ["おまつり", "アルバイト", "ニュース", "コンサート"],
+              "choices": ["おまつり", "ニュース", "えきいん", "アルバイト"],
               "answer": "おまつり",
               "items": ["vocab:omatsuri"]
             },
@@ -1634,7 +1663,7 @@
               "prompt": {
                 "id": "pertandingan"
               },
-              "choices": ["しあい", "ニュース", "おまつり", "かちます"],
+              "choices": ["しあい", "おまつり", "かちます", "えきいん"],
               "answer": "しあい",
               "items": ["vocab:shiai"]
             },
@@ -1662,7 +1691,7 @@
               "choices": [
                 "リナさんはきっと来ると思います。",
                 "たぶんリナさんは来ないと思います。",
-                "リナさんは何と言いましたか。"
+                "リナさんはアルバイトをしていると言いました。"
               ],
               "answer": "リナさんはきっと来ると思います。",
               "items": [
@@ -1681,7 +1710,7 @@
                 "before": "",
                 "after": "いそがしいでしょう？"
               },
-              "choices": ["さいきん", "今", "毎週"],
+              "choices": ["さいきん", "毎朝", "今"],
               "answer": "さいきん",
               "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
             },
@@ -1704,22 +1733,10 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Maukah pergi ke festival bersama?"
+                "id": "Pertandingan sepak bola diadakan di mana?"
               },
-              "tokens": ["いっしょに", "おまつり", "に", "行きませんか"],
-              "distractors": ["長い", "を"],
-              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Pertandingan sepak bola diadakan di mana?",
-                "before": "どこでサッカーの",
-                "after": "がありますか。"
-              },
-              "choices": ["しあい", "いけん", "ニュース"],
-              "answer": "しあい",
+              "tokens": ["どこ", "で", "サッカー", "の", "しあい", "が", "あります", "か"],
+              "distractors": ["ほんとう", "から"],
               "items": [
                 "pattern:de-arimasu",
                 "pattern:no",
@@ -1731,18 +1748,30 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Besok ada konser.",
+                "before": "あした",
+                "after": "があります。"
+              },
+              "choices": ["コンサート", "ニュース", "アルバイト"],
+              "answer": "コンサート",
+              "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:konsaato", "vocab:arimasu"]
+            },
+            {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Besok ada konser."
+                "id": "Di sekolah ada pertandingan."
               },
               "choices": [
-                "あしたコンサートがあります。",
-                "あしたは時間があります。",
-                "どこでサッカーのしあいがありますか。"
+                "学校でしあいがあります。",
+                "どこでサッカーのしあいがありますか。",
+                "こうえんでおまつりがあります。"
               ],
-              "answer": "あしたコンサートがあります。",
-              "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:konsaato", "vocab:arimasu"]
+              "answer": "学校でしあいがあります。",
+              "items": ["pattern:de-arimasu", "vocab:gakkou", "vocab:shiai", "vocab:arimasu"]
             },
             {
               "id": "q10",
@@ -1768,25 +1797,25 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "学校でしあいがあります。",
-                "audioText": "がっこうでしあいがあります"
+                "jp": "いっしょにおまつりに行きませんか。",
+                "audioText": "いっしょにおまつりにいきませんか"
               },
-              "tokens": ["Di", "sekolah", "ada", "pertandingan"],
-              "distractors": ["berita", "pasti", "festival"],
-              "items": ["pattern:de-arimasu", "vocab:gakkou", "vocab:shiai", "vocab:arimasu"],
+              "tokens": ["Maukah", "pergi", "ke", "festival", "bersama"],
+              "distractors": ["mungkin", "konser", "berita"],
+              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Di sekolah ada pertandingan.",
-                "before": "学校で",
+                "id": "Di taman ada festival.",
+                "before": "こうえんで",
                 "after": "があります。"
               },
-              "choices": ["しあい", "おまつり", "いけん"],
-              "answer": "しあい",
-              "items": ["pattern:de-arimasu", "vocab:gakkou", "vocab:shiai", "vocab:arimasu"],
+              "choices": ["おまつり", "ニュース", "しあい"],
+              "answer": "おまつり",
+              "items": ["pattern:de-arimasu", "vocab:kouen", "vocab:omatsuri", "vocab:arimasu"],
               "bare": true
             }
           ]
@@ -1800,7 +1829,7 @@
               "prompt": {
                 "id": "kembang api"
               },
-              "choices": ["花火", "アルバイト", "つかれます", "いけん"],
+              "choices": ["花火", "思います", "いけん", "まけます"],
               "answer": "花火",
               "items": ["vocab:hanabi"]
             },
@@ -1838,7 +1867,7 @@
                 "before": "リナさんは",
                 "after": "来ると思います。"
               },
-              "choices": ["きっと", "たぶん", "これから"],
+              "choices": ["きっと", "たぶん", "とても"],
               "answer": "きっと",
               "items": [
                 "pattern:san",
@@ -1857,8 +1886,8 @@
               },
               "choices": [
                 "Akhir-akhir ini sibuk, kan?",
-                "Besok juga dingin, kan?",
-                "Dia bilang sibuk."
+                "Kamu ikut ke pesta, kan?",
+                "Konsernya lama, kan?"
               ],
               "answer": "Akhir-akhir ini sibuk, kan?",
               "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
@@ -1870,20 +1899,20 @@
                 "id": "Menurut saya festivalnya seru."
               },
               "tokens": ["おまつり", "は", "たのしい", "と", "思います"],
-              "distractors": ["しあい", "へ"],
+              "distractors": ["しあい", "な"],
               "items": ["pattern:to-omoimasu", "vocab:omatsuri", "vocab:tanoshii", "vocab:omoimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya ingin melihat kembang api.",
-                "before": "",
-                "after": "が見たいです。"
+                "id": "Di taman ada festival.",
+                "before": "こうえんで",
+                "after": "があります。"
               },
-              "choices": ["花火", "コンサート", "しあい"],
-              "answer": "花火",
-              "items": ["pattern:tai", "vocab:hanabi", "vocab:mimasu"]
+              "choices": ["おまつり", "アルバイト", "花火"],
+              "answer": "おまつり",
+              "items": ["pattern:de-arimasu", "vocab:kouen", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
               "id": "q8",
@@ -1891,55 +1920,55 @@
               "prompt": {
                 "id": "Hari Sabtu."
               },
-              "choices": ["土曜日です。", "土曜日は休みです。", "花火はいつですか。"],
+              "choices": ["土曜日です。", "土曜日は休みです。", "私もおなじいけんです。"],
               "answer": "土曜日です。",
               "items": ["vocab:doyoubi"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "こうえんでおまつりがあります",
+              "audioText": "パーティーにいくでしょう",
               "choices": [
-                "こうえんでおまつりがあります。",
-                "どこでサッカーのしあいがありますか。",
-                "学校でしあいがあります。"
+                "パーティーに行くでしょう？",
+                "たなかさんはパーティーに行くと言いました。",
+                "さいきんいそがしいでしょう？"
               ],
-              "answer": "こうえんでおまつりがあります。",
-              "items": ["pattern:de-arimasu", "vocab:kouen", "vocab:omatsuri", "vocab:arimasu"]
+              "answer": "パーティーに行くでしょう？",
+              "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kembang apinya kapan?"
+                "id": "Di taman ada festival."
               },
-              "tokens": ["花火", "は", "いつ", "です", "か"],
-              "distractors": ["さいきん", "で"],
-              "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"]
+              "tokens": ["こうえん", "で", "おまつり", "が", "あります"],
+              "distractors": ["コンサート", "と"],
+              "items": ["pattern:de-arimasu", "vocab:kouen", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "花火はいつですか。",
-                "audioText": "はなびはいつですか"
+                "jp": "花火が見たいです。",
+                "audioText": "はなびがみたいです"
               },
-              "tokens": ["Kembang", "apinya", "kapan"],
-              "distractors": ["berita", "pendapat", "kalah"],
-              "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"],
+              "tokens": ["Saya", "ingin", "melihat", "kembang", "api"],
+              "distractors": ["mungkin", "festival", "pendapat"],
+              "items": ["pattern:tai", "vocab:hanabi", "vocab:mimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kamu ikut ke pesta, kan?",
-                "before": "パーティーに",
-                "after": "でしょう？"
+                "id": "Kembang apinya kapan?",
+                "before": "",
+                "after": "はいつですか。"
               },
-              "choices": ["行く", "つかれる", "まける"],
-              "answer": "行く",
-              "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"],
+              "choices": ["花火", "アルバイト", "えきいん"],
+              "answer": "花火",
+              "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"],
               "bare": true
             }
           ]
@@ -1983,11 +2012,7 @@
               "prompt": {
                 "id": "Saya ingin melihat kembang api."
               },
-              "choices": [
-                "花火が見たいです。",
-                "花火はいつですか。",
-                "リナさんはりょうりが上手です。"
-              ],
+              "choices": ["花火が見たいです。", "花火はいつですか。", "ラーメンが食べたいです。"],
               "answer": "花火が見たいです。",
               "items": ["pattern:tai", "vocab:hanabi", "vocab:mimasu"]
             },
@@ -1995,10 +2020,64 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Pertandingan sepak bola diadakan di mana?"
+                "id": "Petugas stasiun bilang pintu keluarnya di sana."
               },
-              "tokens": ["どこ", "で", "サッカー", "の", "しあい", "が", "あります", "か"],
-              "distractors": ["おなじ", "じゃないです"],
+              "tokens": [
+                "えきいん",
+                "さん",
+                "は",
+                "出口",
+                "は",
+                "あそこ",
+                "だ",
+                "と",
+                "言いました"
+              ],
+              "distractors": ["つかれます", "より"],
+              "items": [
+                "pattern:san",
+                "pattern:to-iimasu",
+                "vocab:ekiin",
+                "vocab:deguchi",
+                "vocab:asoko",
+                "vocab:iimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Menurut saya Tokyo ramai.",
+                "before": "東京はにぎやかだと",
+                "after": "。"
+              },
+              "choices": ["思います", "つかれます", "まけます"],
+              "answer": "思います",
+              "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Maukah pergi ke festival bersama?"
+              },
+              "choices": [
+                "いっしょにおまつりに行きませんか。",
+                "おまつりはたのしいと思います。",
+                "パーティーに行くでしょう？"
+              ],
+              "answer": "いっしょにおまつりに行きませんか。",
+              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "どこでサッカーのしあいがありますか。",
+                "audioText": "どこでサッカーのしあいがありますか"
+              },
+              "tokens": ["Pertandingan", "sepak", "bola", "diadakan", "di", "mana"],
+              "distractors": ["festival", "konser", "berita"],
               "items": [
                 "pattern:de-arimasu",
                 "pattern:no",
@@ -2010,50 +2089,65 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おまつりはたのしいとおもいます",
+              "choices": [
+                "おまつりはたのしいと思います。",
+                "しけんはかんたんだったと思います。",
+                "リナさんはきっと来ると思います。"
+              ],
+              "answer": "おまつりはたのしいと思います。",
+              "items": ["pattern:to-omoimasu", "vocab:omatsuri", "vocab:tanoshii", "vocab:omoimasu"]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Capek, kan?",
                 "before": "",
                 "after": "でしょう？"
               },
-              "choices": ["つかれた", "かった", "まけた"],
+              "choices": ["つかれた", "思った", "かった"],
               "answer": "つかれた",
               "items": ["pattern:deshou", "vocab:tsukaremasu"]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q10",
+              "type": "L06",
               "prompt": {
                 "id": "Menurut saya Tokyo ramai."
               },
-              "choices": [
-                "東京はにぎやかだと思います。",
-                "そのニュースはほんとうだと思います。",
-                "あの町はしずかだと思います。"
-              ],
-              "answer": "東京はにぎやかだと思います。",
+              "tokens": ["東京", "は", "にぎやか", "だ", "と", "思います"],
+              "distractors": ["しあい", "でしょう"],
               "items": ["pattern:to-omoimasu", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoimasu"]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q11",
+              "type": "L03",
               "prompt": {
-                "jp": "おまつりはたのしいと思います。",
-                "audioText": "おまつりはたのしいとおもいます"
+                "jp": "いっしょにおまつりに行きませんか。",
+                "audioText": "いっしょにおまつりにいきませんか"
               },
-              "tokens": ["Menurut", "saya", "festivalnya", "seru"],
-              "distractors": ["menang", "berita", "pendapat"],
-              "items": ["pattern:to-omoimasu", "vocab:omatsuri", "vocab:tanoshii", "vocab:omoimasu"]
+              "choices": [
+                "Maukah pergi ke festival bersama?",
+                "Di taman ada festival.",
+                "Pak Tanaka bilang dia akan pergi ke pesta."
+              ],
+              "answer": "Maukah pergi ke festival bersama?",
+              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"],
+              "bare": true
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "えきいんさんはでぐちはあそこだといいました",
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Petugas stasiun bilang pintu keluarnya di sana."
+              },
               "choices": [
                 "えきいんさんは出口はあそこだと言いました。",
-                "リナさんは何と言いましたか。",
-                "リナさんはアルバイトをしていると言いました。"
+                "キムさんはわからないと言いました。",
+                "先生はあした休みだと言いました。"
               ],
               "answer": "えきいんさんは出口はあそこだと言いました。",
               "items": [
@@ -2063,66 +2157,7 @@
                 "vocab:deguchi",
                 "vocab:asoko",
                 "vocab:iimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Maukah pergi ke festival bersama?",
-                "before": "いっしょに",
-                "after": "に行きませんか。"
-              },
-              "choices": ["おまつり", "アルバイト", "えきいん"],
-              "answer": "おまつり",
-              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Maukah pergi ke festival bersama?"
-              },
-              "tokens": ["いっしょに", "おまつり", "に", "行きませんか"],
-              "distractors": ["かちます", "こと"],
-              "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "えきいんさんは出口はあそこだと言いました。",
-                "audioText": "えきいんさんはでぐちはあそこだといいました"
-              },
-              "choices": [
-                "Petugas stasiun bilang pintu keluarnya di sana.",
-                "Mbak Rina bilang apa?",
-                "Mbak Rina bilang dia sedang kerja paruh waktu."
               ],
-              "answer": "Petugas stasiun bilang pintu keluarnya di sana.",
-              "items": [
-                "pattern:san",
-                "pattern:to-iimasu",
-                "vocab:ekiin",
-                "vocab:deguchi",
-                "vocab:asoko",
-                "vocab:iimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Capek, kan?"
-              },
-              "choices": [
-                "つかれたでしょう？",
-                "あしたもさむいでしょう？",
-                "コンサートは長かったでしょう？"
-              ],
-              "answer": "つかれたでしょう？",
-              "items": ["pattern:deshou", "vocab:tsukaremasu"],
               "bare": true
             }
           ]
@@ -2140,7 +2175,7 @@
         "prompt": {
           "id": "petugas stasiun"
         },
-        "choices": ["えきいん", "ニュース", "花火"],
+        "choices": ["えきいん", "おまつり", "ニュース"],
         "answer": "えきいん",
         "items": ["vocab:ekiin"]
       },
@@ -2151,7 +2186,7 @@
           "jp": "長い",
           "audioText": "ながい"
         },
-        "choices": ["panjang, lama", "panas", "besar", "enak"],
+        "choices": ["panjang, lama", "besar", "luas, lebar", "dingin (cuaca)"],
         "answer": "panjang, lama",
         "items": ["vocab:nagai"]
       },
@@ -2160,46 +2195,54 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu bertanya. Kembang apinya hari Sabtu:",
-          "jp": "花火はいつですか。"
+          "id": "Temanmu bertanya soal bahasa Jepang. Menurutmu menarik:",
+          "jp": "どう思いますか。"
         },
-        "choices": ["土曜日です。", "花火が見たいです。", "こうえんでおまつりがあります。"],
-        "answer": "土曜日です。",
-        "items": ["vocab:doyoubi"]
+        "choices": [
+          "日本語はおもしろいと思います。",
+          "それはほんとうですか。",
+          "たぶんリナさんは来ないと思います。"
+        ],
+        "answer": "日本語はおもしろいと思います。",
+        "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
       },
       {
         "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu bertanya. Menurutmu bahasa Jepang malah seru:",
-          "jp": "日本語はむずかしいでしょう？"
+          "id": "Temanmu bertanya. Mbak Rina tadi bilang dia sibuk:",
+          "jp": "リナさんは何と言いましたか。"
         },
-        "choices": ["いいえ、おもしろいですよ。", "ええ、とてもつかれました。", "ええ、行きます。"],
-        "answer": "いいえ、おもしろいですよ。",
-        "items": ["pattern:yo", "vocab:iie", "vocab:omoshiroi"]
+        "choices": [
+          "いそがしいと言いました。",
+          "コンサートは何時からですか。",
+          "たなかさんはパーティーに行くと言いました。"
+        ],
+        "answer": "いそがしいと言いました。",
+        "items": ["pattern:to-iimasu", "vocab:isogashii", "vocab:iimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Besok ada konser.",
-          "before": "あした",
-          "after": "があります。"
+          "id": "Akhir-akhir ini sibuk, kan?",
+          "before": "",
+          "after": "いそがしいでしょう？"
         },
-        "choices": ["コンサート", "ニュース", "えきいん"],
-        "answer": "コンサート",
-        "items": ["pattern:ga-arimasu", "vocab:ashita", "vocab:konsaato", "vocab:arimasu"]
+        "choices": ["さいきん", "しゅうまつ", "今"],
+        "answer": "さいきん",
+        "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Saya ingin melihat kembang api."
+          "id": "Di taman ada festival."
         },
-        "tokens": ["花火", "が", "見たい", "です"],
-        "distractors": ["いけん", "ください"],
-        "items": ["pattern:tai", "vocab:hanabi", "vocab:mimasu"]
+        "tokens": ["こうえん", "で", "おまつり", "が", "あります"],
+        "distractors": ["きっと", "よ"],
+        "items": ["pattern:de-arimasu", "vocab:kouen", "vocab:omatsuri", "vocab:arimasu"]
       },
       {
         "id": "t7",
@@ -2218,49 +2261,30 @@
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "いっしょにおまつりにいきませんか",
+        "audioText": "どちらがかつとおもいますか",
         "choices": [
-          "いっしょにおまつりに行きませんか。",
-          "パーティーに行くでしょう？",
-          "おまつりはたのしいと思います。"
+          "どちらがかつと思いますか。",
+          "日本がかつと思います。",
+          "電車とバスとどちらがはやいですか。"
         ],
-        "answer": "いっしょにおまつりに行きませんか。",
-        "items": ["pattern:wo-tabemasu", "vocab:issho", "vocab:omatsuri", "vocab:ikimasu"]
+        "answer": "どちらがかつと思いますか。",
+        "items": [
+          "pattern:to-omoimasu",
+          "pattern:desu-ka",
+          "vocab:dochira",
+          "vocab:kachimasu",
+          "vocab:omoimasu"
+        ]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "あしたもさむいでしょう？",
-          "audioText": "あしたもさむいでしょう"
+          "jp": "あしたは雨がふると思います。",
+          "audioText": "あしたはあめがふるとおもいます"
         },
-        "tokens": ["Besok", "juga", "dingin", "kan"],
-        "distractors": ["menang", "pendapat", "berita"],
-        "items": ["pattern:deshou", "vocab:ashita", "vocab:samui"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "日本語はおもしろいと思います。",
-          "audioText": "にほんごはおもしろいとおもいます"
-        },
-        "choices": [
-          "Menurut saya bahasa Jepang menarik.",
-          "Menurut saya Tokyo ramai.",
-          "Menurut saya festivalnya seru."
-        ],
-        "answer": "Menurut saya bahasa Jepang menarik.",
-        "items": ["pattern:to-omoimasu", "vocab:nihongo", "vocab:omoshiroi", "vocab:omoimasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Menurut saya besok akan hujan."
-        },
-        "tokens": ["あした", "は", "雨", "が", "ふる", "と", "思います"],
-        "distractors": ["つかれます", "じゃないです"],
+        "tokens": ["Menurut", "saya", "besok", "akan", "hujan"],
+        "distractors": ["konser", "mungkin", "menang"],
         "items": [
           "pattern:to-omoimasu",
           "vocab:ashita",
@@ -2270,54 +2294,93 @@
         ]
       },
       {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "しけんはかんたんだったと思います。",
+          "audioText": "しけんはかんたんだったとおもいます"
+        },
+        "choices": [
+          "Menurut saya ujiannya mudah.",
+          "Menurut saya kota itu tenang.",
+          "Menurut saya berita itu benar."
+        ],
+        "answer": "Menurut saya ujiannya mudah.",
+        "items": ["pattern:to-omoimasu", "vocab:shiken", "vocab:kantan", "vocab:omoimasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Mbak Rina bilang dia sedang kerja paruh waktu."
+        },
+        "tokens": ["リナ", "さん", "は", "アルバイト", "を", "して", "いる", "と", "言いました"],
+        "distractors": ["おまつり", "が"],
+        "items": [
+          "pattern:san",
+          "pattern:to-iimasu",
+          "pattern:te-imasu",
+          "vocab:arubaito",
+          "vocab:shimasu",
+          "vocab:imasu",
+          "vocab:iimasu"
+        ]
+      },
+      {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Mbak Rina bilang apa?",
-          "before": "リナさんは何と",
-          "after": "か。"
+          "id": "Bahasa Jepang sulit, kan?",
+          "before": "日本語は",
+          "after": "でしょう？"
         },
-        "choices": ["言いました", "つかれました", "思いました"],
-        "answer": "言いました",
-        "items": ["pattern:san", "pattern:to-iimasu", "pattern:desu-ka", "vocab:iimasu"]
+        "choices": ["むずかしい", "長い", "安い"],
+        "answer": "むずかしい",
+        "items": ["pattern:deshou", "vocab:nihongo", "vocab:muzukashii"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "キムさんはわからないといいました",
+        "audioText": "ええ とてもつかれました",
         "choices": [
-          "キムさんはわからないと言いました。",
-          "たなかさんはパーティーに行くと言いました。",
-          "リナさんはアルバイトをしていると言いました。"
+          "ええ、とてもつかれました。",
+          "つかれましたから、うちで休みます。",
+          "ええ、行きます。"
         ],
-        "answer": "キムさんはわからないと言いました。",
-        "items": ["pattern:san", "pattern:to-iimasu", "vocab:wakarimasu", "vocab:iimasu"]
+        "answer": "ええ、とてもつかれました。",
+        "items": [
+          "pattern:totemo-amari",
+          "pattern:mashita",
+          "vocab:ee",
+          "vocab:totemo",
+          "vocab:tsukaremasu"
+        ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Akhir-akhir ini sibuk, kan?"
+          "id": "Kamu ikut ke pesta, kan?"
         },
         "choices": [
-          "さいきんいそがしいでしょう？",
-          "つかれたでしょう？",
-          "日本語はむずかしいでしょう？"
+          "パーティーに行くでしょう？",
+          "たなかさんはパーティーに行くと言いました。",
+          "あしたもさむいでしょう？"
         ],
-        "answer": "さいきんいそがしいでしょう？",
-        "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"]
+        "answer": "パーティーに行くでしょう？",
+        "items": ["pattern:deshou", "vocab:paatii", "vocab:ikimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Kembang apinya kapan?",
+          "id": "Akhir-akhir ini sibuk, kan?",
           "before": "",
-          "after": "はいつですか。"
+          "after": "いそがしいでしょう？"
         },
-        "choices": ["花火", "おまつり", "ニュース"],
-        "answer": "花火",
-        "items": ["pattern:desu-ka", "vocab:hanabi", "vocab:itsu"],
+        "choices": ["さいきん", "しゅうまつ", "毎朝"],
+        "answer": "さいきん",
+        "items": ["pattern:deshou", "vocab:saikin", "vocab:isogashii"],
         "bare": true
       },
       {
@@ -2339,12 +2402,12 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "おまつりはたのしいと思います。",
-          "audioText": "おまつりはたのしいとおもいます"
+          "jp": "どう思いますか。",
+          "audioText": "どうおもいますか"
         },
-        "tokens": ["Menurut", "saya", "festivalnya", "seru"],
-        "distractors": ["berita", "kalah", "pasti"],
-        "items": ["pattern:to-omoimasu", "vocab:omatsuri", "vocab:tanoshii", "vocab:omoimasu"],
+        "tokens": ["Bagaimana", "menurut", "Anda"],
+        "distractors": ["menang", "mungkin", "pasti"],
+        "items": ["pattern:to-omoimasu", "pattern:desu-ka", "vocab:dou", "vocab:omoimasu"],
         "bare": true
       }
     ]

@@ -31,3 +31,13 @@ Membandingkan suara Azure dengan rekaman Kokoro yang sekarang, lalu pemilik proy
 ## Jangan dulu
 
 Jangan mengganti `npm run voice`, paket suara, atau halaman Sumber sebelum pemilik proyek memilih. Itu jadi tugas lanjutan.
+
+## Keputusan (31 Oktober 2026)
+
+Pemilik proyek mendengarkan contoh (tujuh suara dan contoh obrolan per kucing) lalu memilih Azure, dengan paket F0.
+
+- Soal pelajaran dan semua teks tanpa pembicara: **Nanami**.
+- Obrolan dan cerita bergambar: Atum **Masaru** (Multilingual), Ace **Naoki**, Miko **Shiori**, Mochi **Mayu**, kucingmu **Aoi** (tetap, tidak bisa dipilih).
+- Keita dan Daichi tidak dipakai (kurang pas, terutama untuk huruf tunggal).
+- `npm run voice` sekarang memakai Azure (`scripts/voice/synth.mjs`), Kokoro tetap ada sebagai `npm run voice:kokoro`. Halaman Sumber mencantumkan Azure AI Speech.
+- Huruf tunggal Azure terdengar jernih, tapi `isSilent` belum diubah: menunggu keputusan apakah tab Huruf diberi suara.

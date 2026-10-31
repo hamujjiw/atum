@@ -10,8 +10,8 @@ const LINKS = {
   kanjivg: 'https://kanjivg.tagaini.net',
   ccBySa: 'https://creativecommons.org/licenses/by-sa/3.0/',
   ofl: 'https://openfontlicense.org',
-  kokoro: 'https://huggingface.co/hexgrad/Kokoro-82M',
-  apache: 'https://www.apache.org/licenses/LICENSE-2.0',
+  azureSpeech: 'https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech',
+  azureTerms: 'https://www.microsoft.com/licensing/terms',
 }
 
 type LinkKey = keyof typeof LINKS
@@ -143,7 +143,7 @@ export function About() {
 /** Semua karya yang dipakai beserta pembuat, lisensi, dan perubahannya. */
 export function AboutSources() {
   const fields = t.about.fields
-  // Rekaman Kokoro jadi suara utama; suara perangkat hanya cadangan.
+  // Rekaman Azure jadi suara utama; suara perangkat hanya cadangan.
   const sources = [
     ...t.about.sources,
     ...(audioService.voiceCredit ? [t.about.voicePack] : []),

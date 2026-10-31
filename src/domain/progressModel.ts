@@ -42,9 +42,12 @@ export type BadgeId = (typeof BADGE_IDS)[number]
 /**
  * Versi kurikulum, sama dengan `contentVersion` di content/stages.json. Versi 6 menyusun 16 unit dalam 8 tahap.
  * Versi 7 mengulang semua progres belajar dan tes penempatan (tes awal lama bisa menembus ke Unit 16),
- * jadi data dari versi sebelumnya di-reset saat dimuat.
+ * jadi data dari versi sebelum 7 di-reset saat dimuat. Versi 8 menjadikan kota satu tingkat: isi Kota 1 lama
+ * pindah ke Kota 2 tanpa reset, dan pengguna lama mendapat tiket kotanya (`shiftCities` di store).
  */
-export const CURRICULUM_VERSION = 7
+export const CURRICULUM_VERSION = 8
+/** Data dari versi sebelum ini diulang dari awal; versi sesudahnya dipindahkan tanpa kehilangan progres. */
+export const RESET_BEFORE_VERSION = 7
 
 export function emptyProgress(): ProgressDoc {
   return { lessons: {}, units: {}, placement: null, guestLessonUsed: false }

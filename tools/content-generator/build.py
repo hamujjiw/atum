@@ -16,16 +16,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'mnn1'))
 sys.path.insert(0, os.path.join(HERE, 'kota2'))
+sys.path.insert(0, os.path.join(HERE, 'kota1'))
 
 import core  # noqa: E402
 
-TAHAP = [f't{n}' for n in range(1, 9)]
+KOTA1 = ['f1', 'f2', 'f3', 'f4']
+TAHAP = [f't{n}' for n in range(2, 9)]
 KOTA2 = ['k1']
-CONTENT_VERSION = 7
+CONTENT_VERSION = 8
 
 
 def run_specs():
     importlib.import_module('base')
+    # Kota 1 (Fukuoka) untuk pemula: huruf dikenalkan di dalam pelajaran. Kota 2 (Hiroshima, mnn1/t2 sampai t8)
+    # memakai kata dan pola Kota 1.
+    for name in KOTA1:
+        importlib.import_module(name)
+    importlib.import_module('chats1')
     for name in TAHAP:
         if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
             importlib.import_module(name)
@@ -34,7 +41,7 @@ def run_specs():
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')
     if os.path.exists(focus_path):
         importlib.import_module('focus')
-    # Kota 2 (Hiroshima): spesifikasinya di kota2/, tahap 9 dan seterusnya.
+    # Kota 3 (Okayama): rancangannya di kota2/ (nama folder lama), tahap 9 dan seterusnya.
     for name in KOTA2:
         importlib.import_module(name)
     importlib.import_module('chats2')
@@ -115,6 +122,8 @@ def kanji_words(units):
             if k['jp'] in sg['jp'] and core.KANJI_RE.search(sg['jp']) and all(w['jp'] != sg['jp'] for w in found):
                 found.append({'jp': sg['jp'], 'kana': sg['kana'], 'meaning': sg['meaning']})
         found.sort(key=lambda w: w['jp'] != k['jp'])
+        # Kata yang sudah dikenal dalam kana lalu mulai ditulis berkanji (日本 untuk 日) didahulukan.
+        found.sort(key=lambda w: 0 if core.ITEMS.get(w.get('id', ''), {}).get('kanjiFrom') else 1)
         k['words'] = found[:WORDS_PER_KANJI]
         if found:
             k['example'], k['audioText'] = found[0]['jp'], found[0]['kana']
@@ -184,7 +193,7 @@ def write(root):
     dump(f'{root}/placement.json', placement)
 
     stages = []
-    for sid in sorted(set(core.STAGES) | set(core.PLANNED)):
+    for sid in [sid for cid in core.CITIES for sid in core.CITY_STAGES[cid]]:
         cid, number = core.STAGE_CITY[sid], core.stage_number(sid)
         if sid in core.PLANNED:
             title, summary, planned = core.PLANNED[sid]

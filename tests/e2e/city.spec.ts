@@ -23,7 +23,7 @@ test('kota: layar pilih kota menampilkan Fukuoka dan Hiroshima yang masih terkun
   await page.goto('/kota')
   await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
-  await expect(page.getByText('Terkunci')).toBeVisible()
+  await expect(page.getByText('Terkunci').first()).toBeVisible()
   await expect(page.getByText(/Tamatkan semua unit Fukuoka, atau lulus tes tiket/)).toBeVisible()
 })
 
@@ -38,7 +38,7 @@ test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka'
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Panduan unit 1' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Panduan unit 1', exact: true })).toBeVisible()
   // Animasinya hanya sekali: membuka Belajar lagi tidak kembali ke layar tiba.
   await page.goto('/belajar')
   await expect(page).toHaveURL(/\/belajar/)

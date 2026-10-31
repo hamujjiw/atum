@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Cat, Icon, IconButton, Jp, Modal, type IconName } from '@/components/ui'
-import { arrivalPath } from '@/domain/city'
+import { arrivalPath, FIRST_UNIT } from '@/domain/city'
 import { monthsToN5, SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
 import { useStats } from '@/hooks/useStats'
@@ -75,7 +75,9 @@ export function Onboarding() {
     }
     if (!reason || !goal || !kana) return
     await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
-    navigate(kana === 'none' ? arrivalPath('/pelajaran/u1-l1') : '/tes', { replace: true })
+    navigate(kana === 'none' ? arrivalPath(`/pelajaran/${FIRST_UNIT}-l1`) : '/tes', {
+      replace: true,
+    })
   }
 
   return (

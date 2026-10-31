@@ -129,7 +129,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
                   type="button"
                   className={exercise.say}
                   aria-label={t.common.listen}
-                  onClick={() => audioService.play(entry.jp)}
+                  onClick={() => audioService.play(entry.jp, { speaker: entry.who })}
                 >
                   <Icon name="volume" />
                 </button>

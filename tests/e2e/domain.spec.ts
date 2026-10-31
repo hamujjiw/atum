@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
 import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
+import { voiceKey } from '../../src/domain/voice.ts'
+import { kanaLearnQuestions } from '../../src/domain/kanaSession.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import {
@@ -465,10 +467,11 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
 test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya', async () => {
   const { readFileSync } = await import('node:fs')
   const unit = (id: string) => readFileSync(`content/units/${id}.json`, 'utf8')
-  // Tahap 1 tanpa kanji sama sekali.
-  expect(/[一-龯]/.test(unit('u1') + unit('u2'))).toBe(false)
-  // にほん dikenalkan dalam kana di Unit 1, lalu ditulis 日本 mulai Unit 3.
-  expect(unit('u1')).toContain('にほん')
+  // Kota 1 tanpa kanji sama sekali.
+  const kota1 = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => unit(`k1-u${n}`)).join('')
+  expect(/[一-龯]/.test(kota1)).toBe(false)
+  // にほん dikenalkan dalam kana di Kota 1, lalu ditulis 日本 mulai Unit 3 Hiroshima.
+  expect(unit('k1-u5')).toContain('にほん')
   expect(unit('u4')).toContain('日本')
   expect(unit('u4')).not.toMatch(/"にほんじん/)
   const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
@@ -507,4 +510,33 @@ test('ganti corak: warna tetap kalau ada, kalau tidak pakai warna terdekat', () 
   expect(withPattern(abu, 'tutul').color).toBe('perak')
   expect(withPattern({ ...abu, color: 'oranye' }, 'tuxedo').color).toBe('hitam')
   expect(withPattern({ ...abu, color: 'hitam' }, 'telon').color).toBe('oranye')
+})
+
+test('kunci suara: soal pelajaran tetap, suara kucing diberi awalan pembicara', () => {
+  expect(voiceKey('おちゃを のみますか。')).toBe('おちゃをのみますか')
+  expect(voiceKey('おちゃを のみますか。', true)).toBe('slow:おちゃをのみますか')
+  expect(voiceKey('おちゃを のみますか。', false, 'atum')).toBe('atum|おちゃをのみますか')
+  expect(voiceKey('どうも。', false, 'me')).toBe('me|どうも')
+})
+
+test('huruf bersuara: sesi Pelajari huruf memuat soal dengar lalu pilih huruf', () => {
+  const letter = (jp: string, romaji: string) => ({
+    id: `kana:hira:${romaji}`,
+    type: 'kana' as const,
+    jp,
+    romaji,
+    audioText: jp,
+  })
+  const fresh = [letter('か', 'ka'), letter('き', 'ki')]
+  const known = [letter('あ', 'a'), letter('い', 'i'), letter('う', 'u')]
+  const silent = kanaLearnQuestions(fresh, known)
+  expect(silent.some((question) => question.type === 'L02')).toBe(false)
+  const voiced = kanaLearnQuestions(fresh, known, [], () => true)
+  const listen = voiced.filter((question) => question.type === 'L02')
+  expect(listen.length).toBeGreaterThan(0)
+  for (const question of listen) {
+    if (question.type !== 'L02') continue
+    expect(question.choices).toContain(question.answer)
+    expect(question.audioText).toBe(question.answer)
+  }
 })

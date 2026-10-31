@@ -59,7 +59,7 @@
       "prompt": {
         "id": "trem"
       },
-      "choices": ["ろめんでんしゃ", "おこのみやき", "ひらがな"],
+      "choices": ["ろめんでんしゃ", "もみじまんじゅう", "ひらがな"],
       "answer": "ろめんでんしゃ",
       "items": ["vocab:romendensha"]
     },
@@ -68,176 +68,184 @@
       "type": "L09",
       "prompt": {
         "id": "Bisa dibeli di mana?",
-        "before": "",
-        "after": "で買えますか。"
+        "before": "どこで",
+        "after": "か。"
       },
-      "choices": ["どこ", "だれ", "どちら"],
-      "answer": "どこ",
+      "choices": ["買えます", "つくれます", "行けます"],
+      "answer": "買えます",
       "items": ["pattern:kanou", "pattern:desu-ka", "vocab:doko", "vocab:kaimasu"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Di pulau itu kita bisa melihat rusa."
+        "id": "Saya bisa menulis hiragana."
       },
-      "tokens": ["島", "で", "しか", "が", "見られます"],
-      "distractors": ["よかったら", "まで"],
-      "items": ["pattern:kanou", "vocab:shima", "vocab:shika", "vocab:mimasu"]
+      "tokens": ["ひらがな", "が", "書けます"],
+      "distractors": ["もみじまんじゅう", "でしょう"],
+      "items": ["pattern:kanou", "vocab:hiragana", "vocab:kakimasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Ada apa?"
+        "id": "Kalau begitu, ayo makan bersama."
       },
-      "choices": ["どうしたんですか。", "どう思いますか。", "どこへ行くんですか。"],
-      "answer": "どうしたんですか。",
-      "items": ["pattern:doushitan", "vocab:dou", "vocab:shimasu"]
+      "choices": [
+        "じゃ、いっしょに食べましょう。",
+        "いっしょに食べましょう。",
+        "よかったら、いっしょに食べませんか。"
+      ],
+      "answer": "じゃ、いっしょに食べましょう。",
+      "items": ["vocab:ja", "vocab:issho", "vocab:tabemasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "おこのみやきがつくれますか",
-      "choices": ["おこのみやきがつくれますか。", "すしが食べられますか。", "かんじが読めますか。"],
-      "answer": "おこのみやきがつくれますか。",
-      "items": ["pattern:kanou", "pattern:desu-ka", "vocab:okonomiyaki", "vocab:tsukurimasu"]
+      "audioText": "あたまがいたいんです",
+      "choices": ["あたまがいたいんです。", "水が飲みたいんです。", "おなかがすいたんです。"],
+      "answer": "あたまがいたいんです。",
+      "items": ["pattern:ndesu", "vocab:atama", "vocab:itai"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "広島はきれいな町ですね。",
-        "audioText": "ひろしまはきれいなまちですね"
+        "jp": "のりばはこちらです。",
+        "audioText": "のりばはこちらです"
       },
-      "tokens": ["Hiroshima", "kota", "yang", "indah", "ya"],
-      "distractors": ["okonomiyaki", "pedas", "rusa"],
-      "items": ["vocab:hiroshima", "vocab:kirei", "vocab:machi"]
+      "tokens": ["Tempat", "naiknya", "di", "sebelah", "sini"],
+      "distractors": ["jauh", "rusa", "membuat"],
+      "items": ["vocab:noriba", "vocab:kochira"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "十時に出るんです。",
-        "audioText": "じゅうじにでるんです"
+        "jp": "ケータイをなくしたんです。",
+        "audioText": "ケータイをなくしたんです"
       },
-      "choices": ["Berangkatnya jam sepuluh.", "Kapalnya berangkat jam berapa?", "Saya tersesat."],
-      "answer": "Berangkatnya jam sepuluh.",
-      "items": ["pattern:ndesu", "vocab:demasu"]
+      "choices": ["HP saya hilang.", "Dompet saya ketinggalan.", "Boleh saya tanya jalan?"],
+      "answer": "HP saya hilang.",
+      "items": ["pattern:ndesu", "vocab:keitai", "vocab:nakushimasu"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Tempat naiknya di sana, lho."
+        "id": "Saya tersesat."
       },
-      "tokens": ["のりば", "は", "あそこ", "です", "よ"],
-      "distractors": ["ぶたにく", "ください"],
-      "items": ["vocab:noriba", "vocab:asoko"]
+      "tokens": ["道", "に", "まよった", "んです"],
+      "distractors": ["遠い", "か"],
+      "items": ["pattern:ndesu", "vocab:michi", "vocab:mayoimasu"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Iya, begitulah.",
+        "id": "Saya minta dua okonomiyaki.",
         "before": "",
-        "after": "、そうなんです。"
+        "after": "を二つください。"
       },
-      "choices": ["はい", "よかったら", "いっしょに"],
-      "answer": "はい",
-      "items": ["pattern:nandesu", "vocab:hai"]
+      "choices": ["おこのみやき", "もみじまんじゅう", "ひらがな"],
+      "answer": "おこのみやき",
+      "items": ["vocab:okonomiyaki", "vocab:futatsu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "みちにまよったんです",
+      "audioText": "えきはちかいですか",
       "choices": [
-        "道にまよったんです。",
-        "道にまよったんですか。",
-        "道にまよったんですが、駅はどちらですか。"
+        "駅は近いですか。",
+        "道にまよったんですが、駅はどちらですか。",
+        "駅はどこですか。"
       ],
-      "answer": "道にまよったんです。",
-      "items": ["pattern:ndesu", "vocab:michi", "vocab:mayoimasu"]
+      "answer": "駅は近いですか。",
+      "items": ["vocab:eki", "vocab:chikai"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Kamu tersesat?"
+        "id": "Saya sudah tidak sanggup makan lagi."
       },
       "choices": [
-        "道にまよったんですか。",
-        "道にまよったんです。",
-        "道にまよったんですが、駅はどちらですか。"
+        "もう食べられません。",
+        "ぶたにくは食べられません。",
+        "からいものは食べられません。"
       ],
-      "answer": "道にまよったんですか。",
-      "items": ["pattern:ndesuka", "vocab:michi", "vocab:mayoimasu"]
+      "answer": "もう食べられません。",
+      "items": ["pattern:mou-kanou-neg", "vocab:mou", "vocab:tabemasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "つぎの駅で降ります。",
-        "audioText": "つぎのえきでおります"
+        "jp": "十時に出るんです。",
+        "audioText": "じゅうじにでるんです"
       },
       "choices": [
-        "Saya turun di stasiun berikutnya.",
-        "Saya mau turun di stasiun berikutnya...",
-        "Momiji manju bisa dibeli di stasiun."
+        "Berangkatnya jam sepuluh.",
+        "Kemarin saya tidur jam sepuluh.",
+        "Kapalnya berangkat jam berapa?"
       ],
-      "answer": "Saya turun di stasiun berikutnya.",
-      "items": ["vocab:eki", "vocab:orimasu"]
+      "answer": "Berangkatnya jam sepuluh.",
+      "items": ["pattern:ndesu", "vocab:demasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Saya ke pulau naik kapal.",
-        "before": "ふねで",
-        "after": "へ行くんです。"
+        "id": "Tremnya murah, lho.",
+        "before": "",
+        "after": "は安いんです。"
       },
-      "choices": ["島", "うみ", "駅"],
-      "answer": "島",
-      "items": ["pattern:ndesu", "vocab:fune", "vocab:shima", "vocab:ikimasu"],
+      "choices": ["ろめんでんしゃ", "ふね", "バス"],
+      "answer": "ろめんでんしゃ",
+      "items": ["pattern:ndesu", "vocab:romendensha", "vocab:yasui"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Saya tersesat. Stasiunnya ke arah mana?"
+        "id": "Tidak, saya tidak bisa."
       },
       "choices": [
-        "道にまよったんですが、駅はどちらですか。",
-        "ろめんでんしゃに乗りたいんですが、のりばはどこですか。",
-        "駅はどこですか。"
+        "いいえ、つくれません。",
+        "いいえ、あまり遠くないです。",
+        "いいえ、ぶたにくじゃないですよ。"
       ],
-      "answer": "道にまよったんですが、駅はどちらですか。",
-      "items": ["pattern:ndesuga", "vocab:michi", "vocab:mayoimasu", "vocab:eki", "vocab:dochira"],
+      "answer": "いいえ、つくれません。",
+      "items": ["pattern:kanou-neg", "vocab:iie", "vocab:tsukurimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "バスに乗ります。",
-        "audioText": "バスにのります"
+        "jp": "はい、少し話せます。",
+        "audioText": "はい すこしはなせます"
       },
-      "tokens": ["Saya", "akan", "naik", "bus"],
-      "distractors": ["membuat", "okonomiyaki", "pedas"],
-      "items": ["vocab:basu", "vocab:norimasu"],
+      "tokens": ["Ya", "sedikit"],
+      "distractors": ["jauh", "hiragana", "okonomiyaki"],
+      "items": ["pattern:kanou", "vocab:hai", "vocab:sukoshi", "vocab:hanashimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "これはぶたにくですか。",
-        "audioText": "これはぶたにくですか"
+        "jp": "ふねで島へ行くんです。",
+        "audioText": "ふねでしまへいくんです"
       },
-      "choices": ["Apakah ini daging babi?", "Ini bahasa Jepangnya apa?", "Apakah ini air?"],
-      "answer": "Apakah ini daging babi?",
-      "items": ["pattern:desu-ka", "vocab:kore", "vocab:butaniku"],
+      "choices": [
+        "Saya ke pulau naik kapal.",
+        "Saya mau ke pulau.",
+        "Di pulau itu kita bisa melihat rusa."
+      ],
+      "answer": "Saya ke pulau naik kapal.",
+      "items": ["pattern:ndesu", "vocab:fune", "vocab:shima", "vocab:ikimasu"],
       "bare": true
     }
   ]

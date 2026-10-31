@@ -1,13 +1,24 @@
+import type { MascotId } from './mascot'
+
 /** Satu suku kata: satu huruf, huruf gabungan (きゃ), atau partikel. */
 export const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
 
 /**
- * Kunci klip suara: spasi dan tanda titik atau seru di akhir diabaikan, tanda tanya tetap
- * karena intonasinya berbeda. Dipakai generator klip dan pemutar supaya teksnya cocok.
+ * Pembicara yang punya suara sendiri di obrolan dan cerita bergambar: keempat kucing dan kucingmu (`me`).
+ * `kana` adalah klip huruf tunggal di tab Huruf (suara guru), terpisah supaya partikel seperti は tetap tanpa suara.
+ * Teks tanpa pembicara memakai suara soal pelajaran.
  */
-export function voiceKey(text: string, slow = false): string {
+export type VoiceSpeaker = MascotId | 'me' | 'kana'
+
+/**
+ * Kunci klip suara: spasi dan tanda titik atau seru di akhir diabaikan, tanda tanya tetap
+ * karena intonasinya berbeda. Dipakai generator klip dan pemutar supaya teksnya cocok. Klip milik
+ * pembicara tertentu diberi awalan namanya, jadi kunci soal pelajaran tidak berubah.
+ */
+export function voiceKey(text: string, slow = false, speaker?: VoiceSpeaker): string {
   const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
-  return slow ? `slow:${key}` : key
+  const base = slow ? `slow:${key}` : key
+  return speaker ? `${speaker}|${base}` : base
 }
 
 export function isOneMora(text: string): boolean {
@@ -18,8 +29,9 @@ export function isOneMora(text: string): boolean {
 const LONE_KANJI = /^[一-鿿]$/
 
 /**
- * Teks yang sengaja tanpa suara, dinilai dari bacaan kananya: satu suku kata (berdesah kalau dibacakan
- * sendirian) dan kanji tunggal tanpa bacaan (mesin suara menebak bacaannya dan sering salah).
+ * Teks yang tanpa suara kalau diputar sebagai kata, dinilai dari bacaan kananya: satu suku kata (partikel seperti は
+ * akan terbaca "ha") dan kanji tunggal tanpa bacaan (mesin suara menebak bacaannya dan sering salah). Huruf di tab
+ * Huruf punya klip sendiri lewat pembicara `kana`.
  */
 export function isSilent(reading: string): boolean {
   return isOneMora(reading) || LONE_KANJI.test(reading.replace(/[。、？！?!\s]/g, ''))

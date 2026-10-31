@@ -89,13 +89,13 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
     if (!turn || entering) return
     if (turn.typed && finePointer()) input.current?.focus({ preventScroll: true })
     if (!autoAudio) return
-    audioService.play(turn.prompt.jp)
+    audioService.play(turn.prompt.jp, { speaker: partner })
     return () => audioService.stop()
-  }, [turn, autoAudio, entering])
+  }, [turn, autoAudio, entering, partner])
 
   const say = (who: Speaker, text: string) => {
     setSpeaker(who)
-    audioService.play(text)
+    audioService.play(text, { speaker: who === 'me' ? 'me' : partner })
   }
 
   const choose = useCallback(
@@ -104,7 +104,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
       setSelected(choice)
       if (autoAudio) {
         setSpeaker('me')
-        audioService.play(choice)
+        audioService.play(choice, { speaker: 'me' })
       }
     },
     [phase, autoAudio, entering, typing],

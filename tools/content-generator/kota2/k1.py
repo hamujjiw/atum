@@ -1,12 +1,12 @@
-# Kota 2 (Hiroshima), Tahap 1: Unit 1 (〜んです) dan Unit 2 (bentuk potensial).
+# Kota 3 (Okayama, rancangan Kota 2 lama), Tahap 1: Unit 1 (〜んです) dan Unit 2 (bentuk potensial).
 # Id unit k2-u1 dan seterusnya, id tahap 9 dan seterusnya; nomor yang tampil dihitung per kota.
 from core import *
 from t1 import KA
 from t6 import DAIJOUBU_Q
 
-city('hiroshima', 'Hiroshima', '広島', 'ひろしま',
-     'Kota kedua: menjelaskan keadaan, bilang bisa atau tidak, dan bicara sopan di kota yang ramai.',
-     'The second city: explain situations, say what you can do, and speak politely around town.')
+city('okayama', 'Okayama', '岡山', 'おかやま',
+     'Dasar lanjut: menjelaskan keadaan, bilang bisa atau tidak, dan bicara sopan di toko dan penginapan.',
+     'Beyond the basics: explain situations, say what you can do, and speak politely in shops and inns.')
 
 gloss('んです', 'んです', '(menjelaskan keadaan)', '(explaining)')
 gloss('んですか', 'んですか', '(bertanya alasan atau keadaan)', '(asking for an explanation)')

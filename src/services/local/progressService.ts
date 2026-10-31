@@ -4,7 +4,7 @@ import { CHAT_KEY } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { storyKey } from '@/domain/story'
-import { ticketId } from '@/domain/city'
+import { FIRST_UNIT, ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
 import {
   applyGoalMet,
@@ -155,7 +155,7 @@ export const progressService: ProgressService = {
         ...state,
         user: {
           ...user,
-          onboarding: { reason, dailyGoal, kana, startUnit: 'u1', completedAt: now },
+          onboarding: { reason, dailyGoal, kana, startUnit: FIRST_UNIT, completedAt: now },
         },
       }
     })

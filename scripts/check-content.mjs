@@ -77,7 +77,9 @@ function checkQuestion(question, where) {
   }
   if (question.type === 'L07' && !Array.isArray(question.accept))
     problems.push(`${at}: accept harus array`)
-  if (question.type === 'L02' && isOneMora(question.audioText))
+  const letterOnly =
+    (question.items ?? []).length > 0 && question.items.every((id) => id.startsWith('kana:'))
+  if (question.type === 'L02' && isOneMora(question.audioText) && !letterOnly)
     problems.push(
       `${at}: soal dengar tidak boleh satu suku kata karena terlalu singkat untuk didengar`,
     )
@@ -227,7 +229,11 @@ for (const group of placement.kosakata) {
   if (group.questions.length !== 6)
     problems.push(`penempatan tahap ${group.stage}: harus 6 soal, ada ${group.questions.length}`)
   for (const unit of stage.units) {
-    const own = new Set((unit.items ?? []).filter((id) => id.startsWith('pattern:')))
+    // Unit ungkapan tanpa pola baru (salam, katakana) diwakili kata unit itu, sama dengan checkpoint() di core.py.
+    const patterns = (unit.items ?? []).filter((id) => id.startsWith('pattern:'))
+    const own = new Set(
+      patterns.length > 0 ? patterns : (unit.items ?? []).filter((id) => id.startsWith('vocab:')),
+    )
     const covered = group.questions.filter((question) =>
       (question.items ?? []).some((id) => own.has(id)),
     ).length
@@ -341,7 +347,7 @@ if (thinWords.length)
     `Peringatan: ${thinWords.length} kata muncul di kurang dari 3 sesi dalam 12 sesi sejak dikenalkan (${thinWords.slice(0, 6).join(', ')}).`,
   )
 
-// Klip suara: hanya peringatan, karena membuat klip butuh Python dan model Kokoro (npm run voice).
+// Klip suara: hanya peringatan, karena membuat klip butuh kunci Azure Speech (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
 if (existsSync(voiceIndex)) {
@@ -367,7 +373,12 @@ if (existsSync(voiceIndex)) {
       ...itemList.map((item) => [item.kanji ?? item.jp, item.kana]),
     ]),
   )
-  const hasClip = (key) => Boolean(clips[key] || clips[plainOf(key)] || clips[kanaOf(key)])
+  // Baris cerita bergambar hanya punya klip suara kucing yang mengucapkannya (kunci berawalan `atum|` dan sejenisnya).
+  // `audioText` cerita ditulis tanpa tanda baca, sedangkan klipnya dibuat dari kalimat aslinya, jadi 、 dan 。 diabaikan.
+  const bare = (key) => key.replace(/^[a-z]+\|/, '').replace(/[、。]/g, '')
+  const voiced = new Set(Object.keys(clips).flatMap((key) => [bare(key), bare(kanaOf(key))]))
+  const hasClip = (key) =>
+    voiced.has(bare(key)) || voiced.has(bare(plainOf(key))) || voiced.has(bare(kanaOf(key)))
   const missing = new Set()
   const walk = (value, field) => {
     // Nama kota hanya untuk papan stasiun, tidak dibacakan.

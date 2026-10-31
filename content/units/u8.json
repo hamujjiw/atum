@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "apel"
               },
-              "choices": ["りんご", "九", "ひるごはん", "にもつ"],
+              "choices": ["りんご", "エレベーター", "右", "駅"],
               "answer": "りんご",
               "items": ["vocab:ringo"]
             },
@@ -65,7 +65,11 @@
                 "jp": "りんごを一つください。",
                 "audioText": "りんごをひとつください"
               },
-              "choices": ["Saya minta satu apel.", "Saya makan dua apel.", "Saya minta itu."],
+              "choices": [
+                "Saya minta satu apel.",
+                "Kalau begitu, saya minta apel.",
+                "Saya makan dua apel."
+              ],
               "answer": "Saya minta satu apel.",
               "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
             },
@@ -76,7 +80,7 @@
                 "id": "Ada buku di atas meja."
               },
               "tokens": ["つくえ", "の", "上", "日本", "が", "あります"],
-              "distractors": ["りんご", "に"],
+              "distractors": ["一つ", "に"],
               "items": [
                 "pattern:ichi",
                 "pattern:ni-ga-arimasu",
@@ -90,49 +94,20 @@
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya makan dua apel.",
-                "before": "",
-                "after": "を二つ食べました。"
+                "id": "Ada dua.",
+                "before": "二つ",
+                "after": "。"
               },
-              "choices": ["りんご", "テーブル", "中"],
-              "answer": "りんご",
-              "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:ringo",
-                "vocab:futatsu",
-                "vocab:tabemasu"
-              ]
+              "choices": ["あります", "おわります", "もらいます"],
+              "answer": "あります",
+              "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Ada dua."
+                "id": "Saya makan dua apel."
               },
-              "choices": [
-                "二つあります。",
-                "りんごを二つ食べました。",
-                "しゃしんはどこにありますか。"
-              ],
-              "answer": "二つあります。",
-              "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "へやにベッドがあります。",
-                "audioText": "へやにベッドがあります"
-              },
-              "tokens": ["Di", "kamar", "ada", "tempat", "tidur"],
-              "distractors": ["apel", "pria", "sibuk"],
-              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "りんごをふたつたべました",
               "choices": [
                 "りんごを二つ食べました。",
                 "りんごを一つください。",
@@ -148,26 +123,55 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "へやにベッドがあります。",
+                "audioText": "へやにベッドがあります"
+              },
+              "tokens": ["Di", "kamar", "ada", "tempat", "tidur"],
+              "distractors": ["kulkas", "kursi", "pesawat"],
+              "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "りんごをひとつください",
+              "choices": [
+                "りんごを一つください。",
+                "じゃ、りんごをください。",
+                "りんごを二つ食べました。"
+              ],
+              "answer": "りんごを一つください。",
+              "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Di kamar ada tempat tidur."
               },
               "tokens": ["へや", "に", "ベッド", "が", "あります"],
-              "distractors": ["りんご", "じゃないです"],
+              "distractors": ["二つ", "か"],
               "items": ["pattern:ni-ga-arimasu", "vocab:heya", "vocab:beddo", "vocab:arimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta satu apel.",
+                "id": "Saya makan dua apel.",
                 "before": "",
-                "after": "を一つください。"
+                "after": "を二つ食べました。"
               },
-              "choices": ["りんご", "にわ", "半"],
+              "choices": ["りんご", "お名前", "トイレ"],
               "answer": "りんご",
-              "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"],
+              "items": [
+                "pattern:wo-tabemasu",
+                "pattern:mashita",
+                "vocab:ringo",
+                "vocab:futatsu",
+                "vocab:tabemasu"
+              ],
               "bare": true
             },
             {
@@ -179,8 +183,8 @@
               },
               "choices": [
                 "Ada buku di atas meja.",
-                "Kuncinya ada di atas meja lho.",
-                "Di atas meja ada foto, bunga, dan lain-lain."
+                "Ada HP di atas meja.",
+                "Di bawah meja ada apa?"
               ],
               "answer": "Ada buku di atas meja.",
               "items": [
@@ -215,7 +219,7 @@
                 "jp": "いくつ",
                 "audioText": "いくつ"
               },
-              "choices": ["berapa (buah)", "apa", "di mana"],
+              "choices": ["berapa (buah)", "berapa (harga)", "kapan"],
               "answer": "berapa (buah)",
               "items": ["vocab:ikutsu"]
             },
@@ -224,9 +228,9 @@
               "type": "L04",
               "layout": "picture",
               "prompt": {
-                "id": "jeruk"
+                "id": "jeruk mandarin"
               },
-              "choices": ["みかん", "りんご", "ねます", "りょうり"],
+              "choices": ["みかん", "ねます", "しずか", "アニメ"],
               "answer": "みかん",
               "items": ["vocab:mikan"]
             },
@@ -237,7 +241,7 @@
                 "id": "Ada dua."
               },
               "tokens": ["二つ", "あります"],
-              "distractors": ["一つ", "と"],
+              "distractors": ["二つ", "まで"],
               "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"]
             },
             {
@@ -248,7 +252,7 @@
                 "before": "りんごを",
                 "after": "食べました。"
               },
-              "choices": ["二つ", "三つ", "一つ"],
+              "choices": ["二つ", "一つ", "三つ"],
               "answer": "二つ",
               "items": [
                 "pattern:wo-tabemasu",
@@ -262,25 +266,14 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya minta tiga jeruk."
+                "id": "Ada berapa apel?"
               },
               "choices": [
-                "みかんを三つください。",
-                "りんごを一つください。",
-                "コーヒーをください。"
+                "りんごはいくつありますか。",
+                "私のかぎはどこにありますか。",
+                "りんごはいくらですか。"
               ],
-              "answer": "みかんを三つください。",
-              "items": ["pattern:kazoeru", "vocab:mikan", "vocab:mittsu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "りんごはいくつありますか。",
-                "audioText": "りんごはいくつありますか"
-              },
-              "tokens": ["Ada", "berapa", "apel"],
-              "distractors": ["dalam", "mengerti", "delapan"],
+              "answer": "りんごはいくつありますか。",
               "items": [
                 "pattern:ga-arimasu",
                 "pattern:desu-ka",
@@ -290,12 +283,23 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "みかんを三つください。",
+                "audioText": "みかんをみっつください"
+              },
+              "tokens": ["Saya", "minta", "tiga", "jeruk"],
+              "distractors": ["belakang", "murah", "kamera"],
+              "items": ["pattern:kazoeru", "vocab:mikan", "vocab:mittsu"]
+            },
+            {
               "id": "q8",
               "type": "L02",
               "audioText": "りんごをひとつください",
               "choices": [
                 "りんごを一つください。",
-                "みかんを三つください。",
+                "じゃ、りんごをください。",
                 "りんごを二つ食べました。"
               ],
               "answer": "りんごを一つください。",
@@ -306,58 +310,54 @@
               "type": "L09",
               "prompt": {
                 "id": "Saya minta satu apel.",
-                "before": "",
-                "after": "を一つください。"
+                "before": "りんごを",
+                "after": "ください。"
               },
-              "choices": ["りんご", "みかん", "かぞく"],
-              "answer": "りんご",
+              "choices": ["一つ", "三つ", "二つ"],
+              "answer": "一つ",
               "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ada berapa apel?"
+                "id": "Saya makan dua apel."
               },
-              "tokens": ["りんご", "は", "いくつ", "あります", "か"],
-              "distractors": ["二つ", "へ"],
+              "tokens": ["りんご", "を", "二つ", "食べました"],
+              "distractors": ["二つ", "まで"],
               "items": [
-                "pattern:ga-arimasu",
-                "pattern:desu-ka",
+                "pattern:wo-tabemasu",
+                "pattern:mashita",
                 "vocab:ringo",
-                "vocab:ikutsu",
-                "vocab:arimasu"
+                "vocab:futatsu",
+                "vocab:tabemasu"
               ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "みかんを三つください。",
-                "audioText": "みかんをみっつください"
+                "jp": "二つあります。",
+                "audioText": "ふたつあります"
               },
-              "choices": [
-                "Saya minta tiga jeruk.",
-                "Saya minta satu apel.",
-                "Kalau begitu, saya minta ini."
-              ],
-              "answer": "Saya minta tiga jeruk.",
-              "items": ["pattern:kazoeru", "vocab:mikan", "vocab:mittsu"],
+              "choices": ["Ada dua.", "Ada berapa apel?", "Saya makan dua apel."],
+              "answer": "Ada dua.",
+              "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Ada dua."
+                "id": "Saya minta tiga jeruk."
               },
               "choices": [
-                "二つあります。",
-                "りんごはいくつありますか。",
-                "りんごを二つ食べました。"
+                "みかんを三つください。",
+                "りんごを一つください。",
+                "ジュースをください。"
               ],
-              "answer": "二つあります。",
-              "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"],
+              "answer": "みかんを三つください。",
+              "items": ["pattern:kazoeru", "vocab:mikan", "vocab:mittsu"],
               "bare": true
             }
           ]
@@ -371,7 +371,7 @@
               "prompt": {
                 "id": "membeli"
               },
-              "choices": ["買います", "みかん", "りんご", "にわ"],
+              "choices": ["買います", "子ども", "ひるごはん", "メール"],
               "answer": "買います",
               "items": ["vocab:kaimasu"]
             },
@@ -382,7 +382,7 @@
               "prompt": {
                 "id": "tiket (acara)"
               },
-              "choices": ["チケット", "りんご", "みかん", "買います"],
+              "choices": ["チケット", "買います", "七", "おきます"],
               "answer": "チケット",
               "items": ["vocab:chiketto"]
             },
@@ -393,7 +393,7 @@
                 "jp": "何まい",
                 "audioText": "なんまい"
               },
-              "choices": ["berapa lembar", "berapa (buah)", "di mana"],
+              "choices": ["berapa lembar", "berapa (buah)", "jam berapa"],
               "answer": "berapa lembar",
               "items": ["vocab:nanmai"]
             },
@@ -401,42 +401,74 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Saya makan dua apel."
+                "id": "Saya minta satu apel."
               },
               "choices": [
-                "りんごを二つ食べました。",
                 "りんごを一つください。",
-                "もうひるごはんを食べましたか。"
+                "じゃ、りんごをください。",
+                "みかんを三つください。"
               ],
-              "answer": "りんごを二つ食べました。",
-              "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:ringo",
-                "vocab:futatsu",
-                "vocab:tabemasu"
-              ]
+              "answer": "りんごを一つください。",
+              "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta satu apel.",
-                "before": "りんごを",
-                "after": "ください。"
+                "id": "Ada dua.",
+                "before": "",
+                "after": "あります。"
               },
-              "choices": ["一つ", "二つ", "三つ"],
-              "answer": "一つ",
-              "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
+              "choices": ["二つ", "三つ", "一つ"],
+              "answer": "二つ",
+              "items": ["pattern:ga-arimasu", "vocab:futatsu", "vocab:arimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Anda beli berapa jeruk?"
+                "id": "Saya minta tiga tiket."
               },
-              "tokens": ["みかん", "を", "いくつ", "買います", "か"],
-              "distractors": ["りんご", "から"],
+              "tokens": ["チケット", "を", "三まい", "ください"],
+              "distractors": ["三つ", "な"],
+              "items": ["pattern:kazoeru", "vocab:chiketto"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya beli tiga.",
+                "before": "三つ",
+                "after": "。"
+              },
+              "choices": ["買います", "おしえます", "はたらきます"],
+              "answer": "買います",
+              "items": ["vocab:mittsu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membeli dua tiket."
+              },
+              "choices": [
+                "チケットを二まい買いました。",
+                "チケットを何まい買いましたか。",
+                "チケットを三まいください。"
+              ],
+              "answer": "チケットを二まい買いました。",
+              "items": ["pattern:wo-tabemasu", "pattern:mashita", "vocab:chiketto", "vocab:kaimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "みかんをいくつかいますか",
+              "choices": [
+                "みかんをいくつ買いますか。",
+                "みかんを三つください。",
+                "チケットを何まい買いましたか。"
+              ],
+              "answer": "みかんをいくつ買いますか。",
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:desu-ka",
@@ -446,86 +478,49 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya minta tiga tiket.",
-                "before": "",
-                "after": "を三まいください。"
-              },
-              "choices": ["チケット", "みかん", "りんご"],
-              "answer": "チケット",
-              "items": ["pattern:kazoeru", "vocab:chiketto"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membeli lima lembar."
-              },
-              "choices": [
-                "五まい買いました。",
-                "チケットを何まい買いましたか。",
-                "チケットを二まい買いました。"
-              ],
-              "answer": "五まい買いました。",
-              "items": ["pattern:mashita", "vocab:kaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "チケットをなんまいかいましたか",
-              "choices": [
-                "チケットを何まい買いましたか。",
-                "チケットを二まい買いました。",
-                "みかんをいくつ買いますか。"
-              ],
-              "answer": "チケットを何まい買いましたか。",
-              "items": [
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:chiketto",
-                "vocab:nanmai",
-                "vocab:kaimasu"
-              ]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli tiga."
+                "id": "Anda beli berapa jeruk?"
               },
-              "tokens": ["三つ", "買います"],
-              "distractors": ["三つ", "を"],
-              "items": ["vocab:mittsu", "vocab:kaimasu"]
+              "tokens": ["みかん", "を", "いくつ", "買います", "か"],
+              "distractors": ["三つ", "から"],
+              "items": [
+                "pattern:wo-tabemasu",
+                "pattern:desu-ka",
+                "vocab:mikan",
+                "vocab:ikutsu",
+                "vocab:kaimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "三つ買います。",
-                "audioText": "みっつかいます"
+                "jp": "五まい買いました。",
+                "audioText": "ごまいかいました"
               },
-              "tokens": ["Saya", "beli", "tiga"],
-              "distractors": ["apel", "kursi", "kemarin"],
-              "items": ["vocab:mittsu", "vocab:kaimasu"],
+              "tokens": ["Saya", "membeli", "lima", "lembar"],
+              "distractors": ["kopi", "teman", "kenapa"],
+              "items": ["pattern:mashita", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya membeli dua tiket.",
-                "before": "チケットを二まい",
-                "after": "。"
+                "id": "Anda membeli berapa lembar tiket?",
+                "before": "チケットを何まい",
+                "after": "か。"
               },
-              "choices": ["買いました", "べんきょうしました", "飲みました"],
+              "choices": ["買いました", "はたらきました", "かしました"],
               "answer": "買いました",
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:mashita",
+                "pattern:desu-ka",
                 "vocab:chiketto",
+                "vocab:nanmai",
                 "vocab:kaimasu"
               ],
               "bare": true
@@ -565,7 +560,7 @@
                 "jp": "一人",
                 "audioText": "ひとり"
               },
-              "choices": ["satu orang, sendirian", "tiga (buah)", "dua (buah)"],
+              "choices": ["satu orang, sendirian", "dua (buah)", "satu (buah)"],
               "answer": "satu orang, sendirian",
               "items": ["vocab:hitori"]
             },
@@ -598,7 +593,11 @@
                 "jp": "かぞくは何人ですか。",
                 "audioText": "かぞくはなんにんですか"
               },
-              "choices": ["Keluarga Anda berapa orang?", "Apakah ini satu?", "Liftnya di mana?"],
+              "choices": [
+                "Keluarga Anda berapa orang?",
+                "Orang itu siapa?",
+                "Apakah payung ini bagus?"
+              ],
               "answer": "Keluarga Anda berapa orang?",
               "items": ["pattern:ninzu", "pattern:desu-ka", "vocab:kazoku", "vocab:nannin"]
             },
@@ -624,7 +623,7 @@
                 "before": "",
                 "after": "を三まいください。"
               },
-              "choices": ["チケット", "りんご", "みかん"],
+              "choices": ["チケット", "友だち", "ラーメン"],
               "answer": "チケット",
               "items": ["pattern:kazoeru", "vocab:chiketto"]
             },
@@ -654,22 +653,10 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Ada tiga orang."
+                "id": "Saya punya satu anak."
               },
-              "tokens": ["三人", "います"],
-              "distractors": ["一つ", "は"],
-              "items": ["pattern:ninzu", "vocab:imasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya punya satu anak.",
-                "before": "子どもが",
-                "after": "います。"
-              },
-              "choices": ["一人", "二つ", "二人"],
-              "answer": "一人",
+              "tokens": ["子ども", "が", "一人", "います"],
+              "distractors": ["買います", "も"],
               "items": [
                 "pattern:ninzu",
                 "pattern:ni-ga-arimasu",
@@ -679,23 +666,24 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ada tiga orang.",
+                "before": "三人",
+                "after": "。"
+              },
+              "choices": ["います", "買います", "べんきょうします"],
+              "answer": "います",
+              "items": ["pattern:ninzu", "vocab:imasu"]
+            },
+            {
               "id": "q10",
               "type": "L02",
-              "audioText": "へやになんにんいますか",
-              "choices": [
-                "へやに何人いますか。",
-                "へやにだれがいますか。",
-                "男の子はどこにいますか。"
-              ],
-              "answer": "へやに何人いますか。",
-              "items": [
-                "pattern:ninzu",
-                "pattern:ni-ga-arimasu",
-                "pattern:desu-ka",
-                "vocab:heya",
-                "vocab:nannin",
-                "vocab:imasu"
-              ]
+              "audioText": "よにんです",
+              "choices": ["四人です。", "かぞくは何人ですか。", "ごはんです。"],
+              "answer": "四人です。",
+              "items": ["pattern:ninzu"]
             },
             {
               "id": "q11",
@@ -727,7 +715,7 @@
                 "audioText": "よにんです"
               },
               "tokens": ["Empat", "orang"],
-              "distractors": ["membeli", "apel", "lima"],
+              "distractors": ["membeli", "sushi", "mengirim"],
               "items": ["pattern:ninzu"],
               "bare": true
             }
@@ -761,7 +749,7 @@
                 "jp": "かかります",
                 "audioText": "かかります"
               },
-              "choices": ["memakan (waktu, biaya)", "membeli", "memberi"],
+              "choices": ["memakan (waktu, biaya)", "membeli", "belajar (dari seseorang)"],
               "answer": "memakan (waktu, biaya)",
               "items": ["vocab:kakarimasu"]
             },
@@ -772,7 +760,7 @@
                 "jp": "どのくらい",
                 "audioText": "どのくらい"
               },
-              "choices": ["berapa lama, seberapa", "berapa lembar", "berapa (buah)"],
+              "choices": ["berapa lama, seberapa", "berapa (buah)", "berapa lembar"],
               "answer": "berapa lama, seberapa",
               "items": ["vocab:donokurai"]
             },
@@ -783,7 +771,7 @@
               "prompt": {
                 "id": "saudara kandung"
               },
-              "choices": ["きょうだい", "買います", "チケット", "みかん"],
+              "choices": ["きょうだい", "買います", "チケット", "ラーメン"],
               "answer": "きょうだい",
               "items": ["vocab:kyoudai"]
             },
@@ -796,8 +784,8 @@
               },
               "choices": [
                 "Dari rumah ke stasiun berapa lama?",
-                "Saya bekerja dari jam sembilan sampai jam lima.",
-                "Jam berapa Anda pulang ke rumah?"
+                "Jam berapa Anda pulang ke rumah?",
+                "Sampai jam berapa?"
               ],
               "answer": "Dari rumah ke stasiun berapa lama?",
               "items": [
@@ -829,11 +817,22 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Keluarga Anda berapa orang?"
+                "id": "Di kamar ada berapa orang?"
               },
-              "choices": ["かぞくは何人ですか。", "あしたは火曜日ですか。", "さいふはどこですか。"],
-              "answer": "かぞくは何人ですか。",
-              "items": ["pattern:ninzu", "pattern:desu-ka", "vocab:kazoku", "vocab:nannin"]
+              "choices": [
+                "へやに何人いますか。",
+                "へやにだれがいますか。",
+                "へやに一人だけいます。"
+              ],
+              "answer": "へやに何人いますか。",
+              "items": [
+                "pattern:ninzu",
+                "pattern:ni-ga-arimasu",
+                "pattern:desu-ka",
+                "vocab:heya",
+                "vocab:nannin",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q7",
@@ -843,7 +842,7 @@
                 "before": "",
                 "after": "買います。"
               },
-              "choices": ["三つ", "一人", "一つ"],
+              "choices": ["三つ", "一つ", "二人"],
               "answer": "三つ",
               "items": ["vocab:mittsu", "vocab:kaimasu"]
             },
@@ -851,82 +850,82 @@
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "りんごはいくつありますか。",
-                "audioText": "りんごはいくつありますか"
+                "jp": "みかんをいくつ買いますか。",
+                "audioText": "みかんをいくつかいますか"
               },
               "choices": [
-                "Ada berapa apel?",
-                "Supermarketnya ada di mana?",
-                "Fotonya ada di mana?"
+                "Anda beli berapa jeruk?",
+                "Anda membeli berapa lembar tiket?",
+                "Ada berapa apel?"
               ],
-              "answer": "Ada berapa apel?",
+              "answer": "Anda beli berapa jeruk?",
               "items": [
-                "pattern:ga-arimasu",
+                "pattern:wo-tabemasu",
                 "pattern:desu-ka",
-                "vocab:ringo",
+                "vocab:mikan",
                 "vocab:ikutsu",
-                "vocab:arimasu"
+                "vocab:kaimasu"
               ]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Jalan kaki sepuluh menit."
-              },
-              "tokens": ["あるいて", "十分", "かかります"],
-              "distractors": ["二人", "に"],
-              "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L09",
-              "prompt": {
-                "id": "Naik kereta dua jam.",
-                "before": "でんしゃで二時間",
-                "after": "。"
-              },
-              "choices": ["かかります", "買います", "はたらきます"],
-              "answer": "かかります",
-              "items": ["pattern:kikan", "vocab:densha", "vocab:kakarimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
                 "id": "Saya punya dua saudara."
               },
-              "choices": [
-                "きょうだいが二人います。",
-                "子どもが一人います。",
-                "あそこにねこがいます。"
-              ],
-              "answer": "きょうだいが二人います。",
+              "tokens": ["きょうだい", "が", "二人", "います"],
+              "distractors": ["かかります", "な"],
               "items": [
                 "pattern:ninzu",
                 "pattern:ni-ga-arimasu",
                 "vocab:kyoudai",
                 "vocab:futari",
                 "vocab:imasu"
-              ],
-              "bare": true
+              ]
             },
             {
-              "id": "q12",
-              "type": "L06",
+              "id": "q10",
+              "type": "L09",
               "prompt": {
-                "jp": "へやに一人だけいます。",
-                "audioText": "へやにひとりだけいます"
+                "id": "Di kamar hanya ada satu orang.",
+                "before": "へやに",
+                "after": "だけいます。"
               },
-              "tokens": ["Di", "kamar", "hanya", "ada", "satu", "orang"],
-              "distractors": ["membeli", "apel", "pria"],
+              "choices": ["一人", "二人", "二つ"],
+              "answer": "一人",
               "items": [
                 "pattern:dake",
                 "pattern:ni-ga-arimasu",
                 "vocab:heya",
                 "vocab:hitori",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Jalan kaki sepuluh menit."
+              },
+              "choices": [
+                "あるいて十分かかります。",
+                "でんしゃで二時間かかります。",
+                "うちから駅までどのくらいかかりますか。"
               ],
+              "answer": "あるいて十分かかります。",
+              "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "でんしゃで二時間かかります。",
+                "audioText": "でんしゃでにじかんかかります"
+              },
+              "tokens": ["Naik", "kereta", "dua", "jam"],
+              "distractors": ["membeli", "datang", "mengerti"],
+              "items": ["pattern:kikan", "vocab:densha", "vocab:kakarimasu"],
               "bare": true
             }
           ]
@@ -940,7 +939,7 @@
                 "jp": "毎週",
                 "audioText": "まいしゅう"
               },
-              "choices": ["setiap minggu", "sekarang", "setiap hari"],
+              "choices": ["setiap minggu", "setiap hari", "sekarang"],
               "answer": "setiap minggu",
               "items": ["vocab:maishuu"]
             },
@@ -951,7 +950,7 @@
               "prompt": {
                 "id": "tenis"
               },
-              "choices": ["テニス", "買います", "りんご", "チケット"],
+              "choices": ["テニス", "きょうだい", "チケット", "買います"],
               "answer": "テニス",
               "items": ["vocab:tenisu"]
             },
@@ -1014,7 +1013,7 @@
                 "before": "うちから駅まで",
                 "after": "かかりますか。"
               },
-              "choices": ["どのくらい", "何人", "何まい"],
+              "choices": ["どのくらい", "何人", "いくつ"],
               "answer": "どのくらい",
               "items": [
                 "pattern:kara-made",
@@ -1030,16 +1029,16 @@
               "id": "q7",
               "type": "L03",
               "prompt": {
-                "jp": "みかんを三つください。",
-                "audioText": "みかんをみっつください"
+                "jp": "チケットを二まい買いました。",
+                "audioText": "チケットをにまいかいました"
               },
               "choices": [
-                "Saya minta tiga jeruk.",
-                "Saya minta tiga tiket.",
-                "Anda beli berapa jeruk?"
+                "Saya membeli dua tiket.",
+                "Anda membeli berapa lembar tiket?",
+                "Saya minta tiga tiket."
               ],
-              "answer": "Saya minta tiga jeruk.",
-              "items": ["pattern:kazoeru", "vocab:mikan", "vocab:mittsu"]
+              "answer": "Saya membeli dua tiket.",
+              "items": ["pattern:wo-tabemasu", "pattern:mashita", "vocab:chiketto", "vocab:kaimasu"]
             },
             {
               "id": "q8",
@@ -1048,7 +1047,7 @@
                 "id": "Berapa kali seminggu Anda main tenis?"
               },
               "tokens": ["週に", "何回", "テニス", "を", "します", "か"],
-              "distractors": ["どのくらい", "と"],
+              "distractors": ["いくつ", "で"],
               "items": [
                 "pattern:kai",
                 "pattern:wo-shimasu",
@@ -1061,19 +1060,25 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya main tenis setiap minggu.",
-                "before": "毎週",
-                "after": "をします。"
+                "id": "Saya punya dua saudara.",
+                "before": "きょうだいが",
+                "after": "います。"
               },
-              "choices": ["テニス", "チケット", "きょうだい"],
-              "answer": "テニス",
-              "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"]
+              "choices": ["二人", "一人", "一つ"],
+              "answer": "二人",
+              "items": [
+                "pattern:ninzu",
+                "pattern:ni-ga-arimasu",
+                "vocab:kyoudai",
+                "vocab:futari",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L02",
               "audioText": "よにんです",
-              "choices": ["四人です。", "かぞくは何人ですか。", "週に一回です。"],
+              "choices": ["四人です。", "週に一回です。", "かぞくは何人ですか。"],
               "answer": "四人です。",
               "items": ["pattern:ninzu"]
             },
@@ -1081,33 +1086,23 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya punya dua saudara."
+                "id": "Sekali seminggu."
               },
-              "choices": [
-                "きょうだいが二人います。",
-                "子どもが一人います。",
-                "へやにだれがいますか。"
-              ],
-              "answer": "きょうだいが二人います。",
-              "items": [
-                "pattern:ninzu",
-                "pattern:ni-ga-arimasu",
-                "vocab:kyoudai",
-                "vocab:futari",
-                "vocab:imasu"
-              ],
+              "choices": ["週に一回です。", "かぞくは何人ですか。", "週に何回テニスをしますか。"],
+              "answer": "週に一回です。",
+              "items": ["pattern:kai"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "週に一回です。",
-                "audioText": "しゅうにいっかいです"
+                "jp": "毎週テニスをします。",
+                "audioText": "まいしゅうテニスをします"
               },
-              "tokens": ["Sekali", "seminggu"],
-              "distractors": ["apel", "membeli", "tenis"],
-              "items": ["pattern:kai"],
+              "tokens": ["Saya", "main", "tenis", "setiap", "minggu"],
+              "distractors": ["membeli", "bagaimana", "rumah"],
+              "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -1145,7 +1140,7 @@
               "prompt": {
                 "id": "dingin (cuaca)"
               },
-              "choices": ["さむい", "買います", "きょうだい", "チケット"],
+              "choices": ["さむい", "きょうだい", "テニス", "チケット"],
               "answer": "さむい",
               "items": ["vocab:samui"]
             },
@@ -1156,7 +1151,7 @@
               "prompt": {
                 "id": "panas"
               },
-              "choices": ["あつい", "きょうだい", "買います", "りんご"],
+              "choices": ["あつい", "さむい", "チケット", "きょうだい"],
               "answer": "あつい",
               "items": ["vocab:atsui"]
             },
@@ -1167,7 +1162,7 @@
               "prompt": {
                 "id": "cuaca"
               },
-              "choices": ["天気", "みかん", "きょうだい", "あつい"],
+              "choices": ["天気", "チケット", "テニス", "きょうだい"],
               "answer": "天気",
               "items": ["vocab:tenki"]
             },
@@ -1178,7 +1173,7 @@
                 "jp": "きのうはさむかったです。",
                 "audioText": "きのうはさむかったです"
               },
-              "choices": ["Kemarin dingin.", "Kemarin panas sekali.", "Hari ini panas, ya."],
+              "choices": ["Kemarin dingin.", "Kemarin panas sekali.", "Kemarin cuacanya bagus."],
               "answer": "Kemarin dingin.",
               "items": ["pattern:katta", "vocab:kinou", "vocab:samui"]
             },
@@ -1189,7 +1184,7 @@
                 "jp": "あまりさむくなかったです。",
                 "audioText": "あまりさむくなかったです"
               },
-              "choices": ["Tidak begitu dingin.", "Tidak begitu mahal.", "Kemarin dingin."],
+              "choices": ["Tidak begitu dingin.", "Tidak begitu mahal.", "Cuacanya bagus, ya."],
               "answer": "Tidak begitu dingin.",
               "items": ["pattern:totemo-amari", "pattern:kunakatta", "vocab:amari", "vocab:samui"]
             },
@@ -1201,8 +1196,8 @@
               },
               "choices": [
                 "毎週テニスをします。",
-                "週に何回テニスをしますか。",
-                "週に二回テニスをします。"
+                "週に二回テニスをします。",
+                "週に何回テニスをしますか。"
               ],
               "answer": "毎週テニスをします。",
               "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"]
@@ -1211,27 +1206,12 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya membeli dua tiket.",
-                "before": "",
-                "after": "を二まい買いました。"
+                "id": "Anda membeli berapa lembar tiket?",
+                "before": "チケットを",
+                "after": "買いましたか。"
               },
-              "choices": ["チケット", "みかん", "天気"],
-              "answer": "チケット",
-              "items": ["pattern:wo-tabemasu", "pattern:mashita", "vocab:chiketto", "vocab:kaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "チケットを何まい買いましたか。",
-                "audioText": "チケットをなんまいかいましたか"
-              },
-              "choices": [
-                "Anda membeli berapa lembar tiket?",
-                "Saya membeli dua tiket.",
-                "Saya minta tiga tiket."
-              ],
-              "answer": "Anda membeli berapa lembar tiket?",
+              "choices": ["何まい", "何人", "いくつ"],
+              "answer": "何まい",
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:mashita",
@@ -1242,51 +1222,72 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "子どもが一人います。",
+                "audioText": "こどもがひとりいます"
+              },
+              "choices": [
+                "Saya punya satu anak.",
+                "Di taman ada anak-anak, pria, dan lain-lain.",
+                "Di taman ada anak-anak."
+              ],
+              "answer": "Saya punya satu anak.",
+              "items": [
+                "pattern:ninzu",
+                "pattern:ni-ga-arimasu",
+                "vocab:kodomo",
+                "vocab:hitori",
+                "vocab:imasu"
+              ]
+            },
+            {
               "id": "q9",
               "type": "L06",
               "prompt": {
                 "id": "Hari ini panas, ya."
               },
               "tokens": ["今日", "は", "あつい", "です", "ね"],
-              "distractors": ["天気", "へ"],
+              "distractors": ["一人", "から"],
               "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
             },
             {
               "id": "q10",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana cuaca kemarin?",
-                "before": "きのうの",
-                "after": "はどうでしたか。"
+                "id": "Kemarin panas sekali.",
+                "before": "きのうはとても",
+                "after": "です。"
               },
-              "choices": ["天気", "りんご", "チケット"],
-              "answer": "天気",
-              "items": [
-                "pattern:no",
-                "pattern:dou-desuka",
-                "vocab:kinou",
-                "vocab:tenki",
-                "vocab:dou"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Kemarin panas sekali."
-              },
-              "choices": [
-                "きのうはとてもあつかったです。",
-                "きのうはさむかったです。",
-                "この町はとてもきれいです。"
-              ],
-              "answer": "きのうはとてもあつかったです。",
+              "choices": ["あつかった", "さむかった", "大きかった"],
+              "answer": "あつかった",
               "items": [
                 "pattern:totemo-amari",
                 "pattern:katta",
                 "vocab:kinou",
                 "vocab:totemo",
                 "vocab:atsui"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Bagaimana cuaca kemarin?"
+              },
+              "choices": [
+                "きのうの天気はどうでしたか。",
+                "きのうはいい天気でした。",
+                "町はどうですか。"
+              ],
+              "answer": "きのうの天気はどうでしたか。",
+              "items": [
+                "pattern:no",
+                "pattern:dou-desuka",
+                "vocab:kinou",
+                "vocab:tenki",
+                "vocab:dou"
               ],
               "bare": true
             },
@@ -1294,12 +1295,18 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "今日はあついですね。",
-                "audioText": "きょうはあついですね"
+                "jp": "きのうの天気はどうでしたか。",
+                "audioText": "きのうのてんきはどうでしたか"
               },
-              "tokens": ["Hari", "ini", "panas", "ya"],
-              "distractors": ["tenis", "apel", "membeli"],
-              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"],
+              "tokens": ["Bagaimana", "cuaca", "kemarin"],
+              "distractors": ["membeli", "panas", "tenis"],
+              "items": [
+                "pattern:no",
+                "pattern:dou-desuka",
+                "vocab:kinou",
+                "vocab:tenki",
+                "vocab:dou"
+              ],
               "bare": true
             }
           ]
@@ -1332,7 +1339,7 @@
               "prompt": {
                 "id": "hujan"
               },
-              "choices": ["雨", "テニス", "天気", "りんご"],
+              "choices": ["雨", "チケット", "きょうだい", "さむい"],
               "answer": "雨",
               "items": ["vocab:ame"]
             },
@@ -1343,7 +1350,7 @@
               "prompt": {
                 "id": "pesta"
               },
-              "choices": ["パーティー", "チケット", "買います", "きょうだい"],
+              "choices": ["パーティー", "さむい", "雨", "買います"],
               "answer": "パーティー",
               "items": ["vocab:paatii"]
             },
@@ -1354,7 +1361,7 @@
               "prompt": {
                 "id": "menyenangkan"
               },
-              "choices": ["たのしい", "りんご", "天気", "あつい"],
+              "choices": ["たのしい", "パーティー", "きょうだい", "あつい"],
               "answer": "たのしい",
               "items": ["vocab:tanoshii"]
             },
@@ -1365,7 +1372,7 @@
                 "jp": "きのうは雨じゃなかったです。",
                 "audioText": "きのうはあめじゃなかったです"
               },
-              "choices": ["Kemarin tidak hujan.", "Kemarin hujan.", "Kemarin panas sekali."],
+              "choices": ["Kemarin tidak hujan.", "Kemarin hujan.", "Kemarin dingin."],
               "answer": "Kemarin tidak hujan.",
               "items": ["pattern:ja-arimasen-deshita", "vocab:kinou", "vocab:ame"]
             },
@@ -1389,48 +1396,53 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini panas, ya."
+                "id": "Kemarin panas sekali."
               },
-              "choices": ["今日はあついですね。", "今日は休みです。", "今日の午後は休みです。"],
-              "answer": "今日はあついですね。",
-              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
+              "choices": [
+                "きのうはとてもあつかったです。",
+                "きのうはさむかったです。",
+                "この町はとてもきれいです。"
+              ],
+              "answer": "きのうはとてもあつかったです。",
+              "items": [
+                "pattern:totemo-amari",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:totemo",
+                "vocab:atsui"
+              ]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana cuaca kemarin?",
-                "before": "きのうの",
-                "after": "はどうでしたか。"
+                "id": "Cuacanya bagus, ya.",
+                "before": "いい",
+                "after": "ですね。"
               },
-              "choices": ["天気", "チケット", "りんご"],
+              "choices": ["天気", "チケット", "テニス"],
               "answer": "天気",
-              "items": [
-                "pattern:no",
-                "pattern:dou-desuka",
-                "vocab:kinou",
-                "vocab:tenki",
-                "vocab:dou"
-              ]
+              "items": ["pattern:ne", "vocab:ii", "vocab:tenki"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "子どもが一人います。",
-                "audioText": "こどもがひとりいます"
+                "jp": "へやに何人いますか。",
+                "audioText": "へやになんにんいますか"
               },
               "choices": [
-                "Saya punya satu anak.",
-                "Di taman ada anak-anak.",
-                "Di taman ada anak-anak, pria, dan lain-lain."
+                "Di kamar ada berapa orang?",
+                "Siapa yang ada di kamar?",
+                "Di kamar hanya ada satu orang."
               ],
-              "answer": "Saya punya satu anak.",
+              "answer": "Di kamar ada berapa orang?",
               "items": [
                 "pattern:ninzu",
                 "pattern:ni-ga-arimasu",
-                "vocab:kodomo",
-                "vocab:hitori",
+                "pattern:desu-ka",
+                "vocab:heya",
+                "vocab:nannin",
                 "vocab:imasu"
               ]
             },
@@ -1441,20 +1453,20 @@
                 "id": "Hujan, tetapi menyenangkan."
               },
               "tokens": ["雨", "でした", "が", "たのしかった", "です"],
-              "distractors": ["一人", "で"],
+              "distractors": ["天気", "まで"],
               "items": ["pattern:deshita", "pattern:katta", "vocab:ame", "vocab:tanoshii"]
             },
             {
               "id": "q10",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin dingin.",
+                "id": "Kemarin hujan.",
                 "before": "きのうは",
-                "after": "です。"
+                "after": "でした。"
               },
-              "choices": ["さむかった", "たのしかった", "あつかった"],
-              "answer": "さむかった",
-              "items": ["pattern:katta", "vocab:kinou", "vocab:samui"]
+              "choices": ["雨", "きょうだい", "チケット"],
+              "answer": "雨",
+              "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
             },
             {
               "id": "q11",
@@ -1464,7 +1476,7 @@
               },
               "choices": [
                 "パーティーはたのしかったです。",
-                "雨でしたが、たのしかったです。",
+                "今日はあついですね。",
                 "かぞくは何人ですか。"
               ],
               "answer": "パーティーはたのしかったです。",
@@ -1475,12 +1487,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "きのうは雨でした。",
-                "audioText": "きのうはあめでした"
+                "jp": "きのうはさむかったです。",
+                "audioText": "きのうはさむかったです"
               },
-              "tokens": ["Kemarin", "hujan"],
-              "distractors": ["menyenangkan", "apel", "panas"],
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"],
+              "tokens": ["Kemarin", "dingin"],
+              "distractors": ["panas", "pesta", "tenis"],
+              "items": ["pattern:katta", "vocab:kinou", "vocab:samui"],
               "bare": true
             }
           ]
@@ -1494,7 +1506,7 @@
               "prompt": {
                 "id": "ujian"
               },
-              "choices": ["しけん", "買います", "きょうだい", "テニス"],
+              "choices": ["しけん", "チケット", "パーティー", "天気"],
               "answer": "しけん",
               "items": ["vocab:shiken"]
             },
@@ -1505,7 +1517,7 @@
                 "jp": "かんたん",
                 "audioText": "かんたん"
               },
-              "choices": ["mudah, gampang", "tenang, sepi", "payah, tidak pandai"],
+              "choices": ["mudah, gampang", "payah, tidak pandai", "tenang, sepi"],
               "answer": "mudah, gampang",
               "items": ["vocab:kantan"]
             },
@@ -1516,7 +1528,7 @@
               "prompt": {
                 "id": "bagus, baik"
               },
-              "choices": ["いい", "天気", "みかん", "雨"],
+              "choices": ["いい", "天気", "あつい", "雨"],
               "answer": "いい",
               "items": ["vocab:ii"]
             },
@@ -1544,7 +1556,7 @@
               },
               "choices": [
                 "きのうは雨でした。",
-                "きのうの天気はどうでしたか。",
+                "きのうはいい天気でした。",
                 "きのうは雨じゃなかったです。"
               ],
               "answer": "きのうは雨でした。",
@@ -1558,7 +1570,7 @@
                 "before": "",
                 "after": "はたのしかったです。"
               },
-              "choices": ["パーティー", "雨", "しけん"],
+              "choices": ["パーティー", "テニス", "天気"],
               "answer": "パーティー",
               "items": ["pattern:katta", "vocab:paatii", "vocab:tanoshii"]
             },
@@ -1566,26 +1578,26 @@
               "id": "q7",
               "type": "L03",
               "prompt": {
-                "jp": "かぞくは何人ですか。",
-                "audioText": "かぞくはなんにんですか"
+                "jp": "あるいて十分かかります。",
+                "audioText": "あるいてじゅっぷんかかります"
               },
               "choices": [
-                "Keluarga Anda berapa orang?",
-                "HP itu punya siapa?",
-                "Ini bahasa Inggrisnya apa?"
+                "Jalan kaki sepuluh menit.",
+                "Dari rumah ke stasiun berapa lama?",
+                "Naik kereta dua jam."
               ],
-              "answer": "Keluarga Anda berapa orang?",
-              "items": ["pattern:ninzu", "pattern:desu-ka", "vocab:kazoku", "vocab:nannin"]
+              "answer": "Jalan kaki sepuluh menit.",
+              "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Ujiannya mudah."
+                "id": "Ujiannya tidak sulit."
               },
-              "tokens": ["しけん", "は", "かんたん", "でした"],
-              "distractors": ["チケット", "の"],
-              "items": ["pattern:deshita", "vocab:shiken", "vocab:kantan"]
+              "tokens": ["しけん", "は", "むずかしくなかった", "です"],
+              "distractors": ["パーティー", "の"],
+              "items": ["pattern:kunakatta", "vocab:shiken", "vocab:muzukashii"]
             },
             {
               "id": "q9",
@@ -1595,7 +1607,7 @@
                 "before": "きのうの",
                 "after": "はどうでしたか。"
               },
-              "choices": ["天気", "みかん", "雨"],
+              "choices": ["天気", "きょうだい", "チケット"],
               "answer": "天気",
               "items": [
                 "pattern:no",
@@ -1608,28 +1620,24 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "きのうはいいてんきでした",
-              "choices": [
-                "きのうはいい天気でした。",
-                "きのうの天気はどうでしたか。",
-                "きのうは雨でした。"
-              ],
-              "answer": "きのうはいい天気でした。",
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:ii", "vocab:tenki"]
+              "audioText": "いいてんきですね",
+              "choices": ["いい天気ですね。", "このかさ、いいですね。", "今日はあついですね。"],
+              "answer": "いい天気ですね。",
+              "items": ["pattern:ne", "vocab:ii", "vocab:tenki"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ujiannya tidak sulit."
+                "id": "Ujiannya mudah."
               },
               "choices": [
-                "しけんはむずかしくなかったです。",
-                "きのうはさむかったです。",
-                "きのうはとてもあつかったです。"
+                "しけんはかんたんでした。",
+                "しけんはどうでしたか。",
+                "しけんはむずかしくなかったです。"
               ],
-              "answer": "しけんはむずかしくなかったです。",
-              "items": ["pattern:kunakatta", "vocab:shiken", "vocab:muzukashii"],
+              "answer": "しけんはかんたんでした。",
+              "items": ["pattern:deshita", "vocab:shiken", "vocab:kantan"],
               "bare": true
             },
             {
@@ -1640,7 +1648,7 @@
                 "audioText": "しけんはどうでしたか"
               },
               "tokens": ["Bagaimana", "ujiannya"],
-              "distractors": ["apel", "panas", "menyenangkan"],
+              "distractors": ["menyenangkan", "pesta", "cuaca"],
               "items": ["pattern:dou-desuka", "vocab:shiken", "vocab:dou"],
               "bare": true
             }
@@ -1679,7 +1687,7 @@
                 "jp": "どちら",
                 "audioText": "どちら"
               },
-              "choices": ["yang mana (dari dua)", "berapa lembar", "berapa orang"],
+              "choices": ["yang mana (dari dua)", "berapa lembar", "berapa lama, seberapa"],
               "answer": "yang mana (dari dua)",
               "items": ["vocab:dochira"]
             },
@@ -1690,7 +1698,7 @@
               "prompt": {
                 "id": "musim panas"
               },
-              "choices": ["なつ", "あつい", "買います", "さむい"],
+              "choices": ["なつ", "天気", "きょうだい", "さむい"],
               "answer": "なつ",
               "items": ["vocab:natsu"]
             },
@@ -1701,7 +1709,7 @@
               "prompt": {
                 "id": "musim dingin"
               },
-              "choices": ["ふゆ", "パーティー", "テニス", "いい"],
+              "choices": ["ふゆ", "あつい", "なつ", "チケット"],
               "answer": "ふゆ",
               "items": ["vocab:fuyu"]
             },
@@ -1731,94 +1739,123 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Ujiannya tidak sulit."
+                "id": "Ujiannya mudah."
               },
               "choices": [
-                "しけんはむずかしくなかったです。",
-                "なつはとてもあついです。",
-                "パーティーはたのしかったです。"
+                "しけんはかんたんでした。",
+                "しけんはどうでしたか。",
+                "きのうは雨でした。"
               ],
-              "answer": "しけんはむずかしくなかったです。",
-              "items": ["pattern:kunakatta", "vocab:shiken", "vocab:muzukashii"]
+              "answer": "しけんはかんたんでした。",
+              "items": ["pattern:deshita", "vocab:shiken", "vocab:kantan"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Ujiannya mudah.",
-                "before": "しけんは",
-                "after": "でした。"
+                "id": "Dari rumah ke stasiun berapa lama?",
+                "before": "うちから駅まで",
+                "after": "かかりますか。"
               },
-              "choices": ["かんたん", "下手", "たいへん"],
-              "answer": "かんたん",
-              "items": ["pattern:deshita", "vocab:shiken", "vocab:kantan"]
+              "choices": ["どのくらい", "いくつ", "何まい"],
+              "answer": "どのくらい",
+              "items": [
+                "pattern:kara-made",
+                "pattern:kikan",
+                "pattern:desu-ka",
+                "vocab:uchi",
+                "vocab:eki",
+                "vocab:donokurai",
+                "vocab:kakarimasu"
+              ]
             },
             {
               "id": "q7",
               "type": "L03",
               "prompt": {
-                "jp": "いい天気ですね。",
-                "audioText": "いいてんきですね"
+                "jp": "きょうだいが二人います。",
+                "audioText": "きょうだいがふたりいます"
               },
-              "choices": ["Cuacanya bagus, ya.", "Kemarin cuacanya bagus.", "Hari ini panas, ya."],
-              "answer": "Cuacanya bagus, ya.",
-              "items": ["pattern:ne", "vocab:ii", "vocab:tenki"]
+              "choices": [
+                "Saya punya dua saudara.",
+                "Saya punya satu anak.",
+                "Di halaman ada kucing."
+              ],
+              "answer": "Saya punya dua saudara.",
+              "items": [
+                "pattern:ninzu",
+                "pattern:ni-ga-arimasu",
+                "vocab:kyoudai",
+                "vocab:futari",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Saya lebih suka musim panas."
+                "id": "Kemarin dingin."
               },
-              "tokens": ["なつ", "のほう", "が", "好き", "です"],
-              "distractors": ["何まい", "は"],
-              "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"]
+              "tokens": ["きのう", "は", "さむかった", "です"],
+              "distractors": ["二つ", "の"],
+              "items": ["pattern:katta", "vocab:kinou", "vocab:samui"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin dingin.",
-                "before": "きのうは",
-                "after": "です。"
+                "id": "Saya lebih suka musim panas.",
+                "before": "",
+                "after": "のほうが好きです。"
               },
-              "choices": ["さむかった", "よかった", "たのしかった"],
-              "answer": "さむかった",
-              "items": ["pattern:katta", "vocab:kinou", "vocab:samui"]
+              "choices": ["なつ", "天気", "パーティー"],
+              "answer": "なつ",
+              "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "なつのほうがすきです",
+              "audioText": "なつとふゆとどちらがすきですか",
               "choices": [
-                "なつのほうが好きです。",
                 "なつとふゆとどちらが好きですか。",
-                "おんがくが好きです。"
+                "なつのほうが好きです。",
+                "どんなえいがが好きですか。"
               ],
-              "answer": "なつのほうが好きです。",
-              "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"]
+              "answer": "なつとふゆとどちらが好きですか。",
+              "items": [
+                "pattern:dochira",
+                "pattern:ga-suki",
+                "vocab:natsu",
+                "vocab:fuyu",
+                "vocab:dochira",
+                "vocab:suki"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini panas, ya."
+                "id": "Musim panas sangat panas."
               },
-              "choices": ["今日はあついですね。", "なつはとてもあついです。", "今日は休みです。"],
-              "answer": "今日はあついですね。",
-              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"],
+              "choices": [
+                "なつはとてもあついです。",
+                "きのうはとてもあつかったです。",
+                "今日はあついですね。"
+              ],
+              "answer": "なつはとてもあついです。",
+              "items": ["pattern:totemo-amari", "vocab:natsu", "vocab:totemo", "vocab:atsui"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "なつはとてもあついです。",
-                "audioText": "なつはとてもあついです"
+                "jp": "今日はあついですね。",
+                "audioText": "きょうはあついですね"
               },
-              "tokens": ["Musim", "panas", "sangat", "panas"],
-              "distractors": ["menyenangkan", "apel", "cuaca"],
-              "items": ["pattern:totemo-amari", "vocab:natsu", "vocab:totemo", "vocab:atsui"],
+              "tokens": ["Hari", "ini", "panas", "ya"],
+              "distractors": ["ujian", "tenis", "pesta"],
+              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"],
               "bare": true
             }
           ]
@@ -1851,7 +1888,7 @@
               "prompt": {
                 "id": "cepat"
               },
-              "choices": ["はやい", "さむい", "天気", "みかん"],
+              "choices": ["はやい", "天気", "テニス", "しけん"],
               "answer": "はやい",
               "items": ["vocab:hayai"]
             },
@@ -1865,7 +1902,7 @@
               "choices": [
                 "Kereta lebih cepat daripada bus.",
                 "Mana yang lebih cepat, kereta atau bus?",
-                "Musim dingin lebih dingin daripada musim panas."
+                "Jeruk lebih murah daripada apel."
               ],
               "answer": "Kereta lebih cepat daripada bus.",
               "items": ["pattern:yori", "vocab:densha", "vocab:basu", "vocab:hayai"]
@@ -1890,65 +1927,63 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Jalan kaki sepuluh menit."
+                "id": "Saya main tenis setiap minggu."
               },
               "choices": [
-                "あるいて十分かかります。",
-                "でんしゃで二時間かかります。",
-                "うちから駅までどのくらいかかりますか。"
+                "毎週テニスをします。",
+                "週に二回テニスをします。",
+                "週に何回テニスをしますか。"
               ],
-              "answer": "あるいて十分かかります。",
-              "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"]
+              "answer": "毎週テニスをします。",
+              "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Dari rumah ke stasiun berapa lama?",
-                "before": "うちから駅まで",
-                "after": "かかりますか。"
+                "id": "Kemarin tidak hujan.",
+                "before": "きのうは",
+                "after": "じゃなかったです。"
               },
-              "choices": ["どのくらい", "何まい", "何人"],
-              "answer": "どのくらい",
-              "items": [
-                "pattern:kara-made",
-                "pattern:kikan",
-                "pattern:desu-ka",
-                "vocab:uchi",
-                "vocab:eki",
-                "vocab:donokurai",
-                "vocab:kakarimasu"
-              ]
+              "choices": ["雨", "なつ", "パーティー"],
+              "answer": "雨",
+              "items": ["pattern:ja-arimasen-deshita", "vocab:kinou", "vocab:ame"]
             },
             {
               "id": "q6",
               "type": "L03",
               "prompt": {
-                "jp": "きょうだいが二人います。",
-                "audioText": "きょうだいがふたりいます"
+                "jp": "パーティーはたのしかったです。",
+                "audioText": "パーティーはたのしかったです"
               },
               "choices": [
-                "Saya punya dua saudara.",
-                "Saya punya satu anak.",
-                "Di sini ada anjing."
+                "Pestanya menyenangkan.",
+                "Musim dingin lebih dingin daripada musim panas.",
+                "Bagaimana pestanya?"
               ],
-              "answer": "Saya punya dua saudara.",
-              "items": [
-                "pattern:ninzu",
-                "pattern:ni-ga-arimasu",
-                "vocab:kyoudai",
-                "vocab:futari",
-                "vocab:imasu"
-              ]
+              "answer": "Pestanya menyenangkan.",
+              "items": ["pattern:katta", "vocab:paatii", "vocab:tanoshii"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Mana yang lebih cepat, kereta atau bus?"
+                "id": "Kereta lebih cepat."
               },
-              "tokens": ["でんしゃ", "と", "バス", "と", "どちら", "が", "はやい", "です", "か"],
-              "distractors": ["毎週", "で"],
+              "tokens": ["でんしゃ", "のほう", "が", "はやい", "です"],
+              "distractors": ["かかります", "で"],
+              "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Mana yang lebih cepat, kereta atau bus?",
+                "before": "でんしゃとバスとどちらが",
+                "after": "ですか。"
+              },
+              "choices": ["はやい", "あつい", "たのしい"],
+              "answer": "はやい",
               "items": [
                 "pattern:dochira",
                 "vocab:densha",
@@ -1958,23 +1993,23 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Kereta lebih cepat.",
-                "before": "でんしゃのほうが",
-                "after": "です。"
-              },
-              "choices": ["はやい", "いい", "あつい"],
-              "answer": "はやい",
-              "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"]
-            },
-            {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Jeruk lebih murah daripada apel."
+                "id": "Musim dingin lebih dingin daripada musim panas."
               },
+              "choices": [
+                "ふゆはなつよりさむいです。",
+                "でんしゃはバスよりはやいです。",
+                "みかんはりんごより安いです。"
+              ],
+              "answer": "ふゆはなつよりさむいです。",
+              "items": ["pattern:yori", "vocab:fuyu", "vocab:natsu", "vocab:samui"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "みかんはりんごよりやすいです",
               "choices": [
                 "みかんはりんごより安いです。",
                 "でんしゃはバスよりはやいです。",
@@ -1984,18 +2019,6 @@
               "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ふゆはなつよりさむいです",
-              "choices": [
-                "ふゆはなつよりさむいです。",
-                "でんしゃはバスよりはやいです。",
-                "なつはとてもあついです。"
-              ],
-              "answer": "ふゆはなつよりさむいです。",
-              "items": ["pattern:yori", "vocab:fuyu", "vocab:natsu", "vocab:samui"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
@@ -2003,7 +2026,7 @@
                 "audioText": "なつのほうがすきです"
               },
               "tokens": ["Saya", "lebih", "suka", "musim", "panas"],
-              "distractors": ["membeli", "tenis", "pesta"],
+              "distractors": ["pesta", "tenis", "cepat"],
               "items": ["pattern:dochira", "pattern:ga-suki", "vocab:natsu", "vocab:suki"],
               "bare": true
             },
@@ -2015,7 +2038,7 @@
                 "before": "でんしゃはバスより",
                 "after": "です。"
               },
-              "choices": ["はやい", "さむい", "たのしい"],
+              "choices": ["はやい", "たのしい", "さむい"],
               "answer": "はやい",
               "items": ["pattern:yori", "vocab:densha", "vocab:basu", "vocab:hayai"],
               "bare": true
@@ -2050,7 +2073,7 @@
               "prompt": {
                 "id": "paling"
               },
-              "choices": ["いちばん", "買います", "りんご", "いい"],
+              "choices": ["いちばん", "きょうだい", "なつ", "たのしい"],
               "answer": "いちばん",
               "items": ["vocab:ichiban"]
             },
@@ -2061,7 +2084,7 @@
               "prompt": {
                 "id": "buah"
               },
-              "choices": ["くだもの", "パーティー", "いちばん", "みかん"],
+              "choices": ["くだもの", "たのしい", "天気", "さむい"],
               "answer": "くだもの",
               "items": ["vocab:kudamono"]
             },
@@ -2075,7 +2098,7 @@
               "choices": [
                 "Buah apa yang paling Anda suka?",
                 "Di keluarga Anda, siapa yang paling cepat?",
-                "Saya paling suka apel."
+                "Anda lebih suka musim panas atau musim dingin?"
               ],
               "answer": "Buah apa yang paling Anda suka?",
               "items": [
@@ -2128,47 +2151,73 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya main tenis setiap minggu."
+                "id": "Ujiannya mudah."
               },
               "choices": [
-                "毎週テニスをします。",
-                "週に二回テニスをします。",
-                "週に何回テニスをしますか。"
+                "しけんはかんたんでした。",
+                "しけんはどうでしたか。",
+                "きのうの天気はどうでしたか。"
               ],
-              "answer": "毎週テニスをします。",
-              "items": ["pattern:wo-shimasu", "vocab:maishuu", "vocab:tenisu", "vocab:shimasu"]
+              "answer": "しけんはかんたんでした。",
+              "items": ["pattern:deshita", "vocab:shiken", "vocab:kantan"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin hujan.",
-                "before": "きのうは",
-                "after": "でした。"
+                "id": "Anda lebih suka musim panas atau musim dingin?",
+                "before": "なつとふゆと",
+                "after": "が好きですか。"
               },
-              "choices": ["雨", "ふゆ", "みかん"],
-              "answer": "雨",
-              "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
+              "choices": ["どちら", "何人", "いくつ"],
+              "answer": "どちら",
+              "items": [
+                "pattern:dochira",
+                "pattern:ga-suki",
+                "vocab:natsu",
+                "vocab:fuyu",
+                "vocab:dochira",
+                "vocab:suki"
+              ]
             },
             {
               "id": "q8",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "しけんはむずかしくなかったです。",
-                "audioText": "しけんはむずかしくなかったです"
+                "id": "Kereta lebih cepat."
               },
-              "choices": ["Ujiannya tidak sulit.", "Musim panas sangat panas.", "Kemarin dingin."],
-              "answer": "Ujiannya tidak sulit.",
-              "items": ["pattern:kunakatta", "vocab:shiken", "vocab:muzukashii"]
+              "tokens": ["でんしゃ", "のほう", "が", "はやい", "です"],
+              "distractors": ["二つ", "だけ"],
+              "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"]
             },
             {
               "id": "q9",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "id": "Saya paling suka apel."
+                "id": "Di keluarga Anda, siapa yang paling cepat?",
+                "before": "かぞくでだれが",
+                "after": "はやいですか。"
               },
-              "tokens": ["りんご", "が", "いちばん", "好き", "です"],
-              "distractors": ["はやい", "な"],
+              "choices": ["いちばん", "あまり", "これから"],
+              "answer": "いちばん",
+              "items": [
+                "pattern:ichiban",
+                "vocab:kazoku",
+                "vocab:dare",
+                "vocab:ichiban",
+                "vocab:hayai"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "りんごがいちばんすきです",
+              "choices": [
+                "りんごがいちばん好きです。",
+                "くだもので何がいちばん好きですか。",
+                "なつとふゆとどちらが好きですか。"
+              ],
+              "answer": "りんごがいちばん好きです。",
               "items": [
                 "pattern:ichiban",
                 "pattern:ga-suki",
@@ -2178,48 +2227,30 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L09",
-              "prompt": {
-                "id": "Pestanya menyenangkan.",
-                "before": "",
-                "after": "はたのしかったです。"
-              },
-              "choices": ["パーティー", "なつ", "テニス"],
-              "answer": "パーティー",
-              "items": ["pattern:katta", "vocab:paatii", "vocab:tanoshii"]
-            },
-            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kereta lebih cepat."
+                "id": "Jeruk lebih murah daripada apel."
               },
               "choices": [
-                "でんしゃのほうがはやいです。",
-                "でんしゃとバスとどちらがはやいですか。",
+                "みかんはりんごより安いです。",
+                "ふゆはなつよりさむいです。",
                 "でんしゃはバスよりはやいです。"
               ],
-              "answer": "でんしゃのほうがはやいです。",
-              "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"],
+              "answer": "みかんはりんごより安いです。",
+              "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "かぞくでだれがいちばんはやいですか。",
-                "audioText": "かぞくでだれがいちばんはやいですか"
+                "jp": "パーティーはたのしかったです。",
+                "audioText": "パーティーはたのしかったです"
               },
-              "tokens": ["Di", "keluarga", "Anda", "siapa", "yang", "paling", "cepat"],
-              "distractors": ["tenis", "menyenangkan", "buah"],
-              "items": [
-                "pattern:ichiban",
-                "vocab:kazoku",
-                "vocab:dare",
-                "vocab:ichiban",
-                "vocab:hayai"
-              ],
+              "tokens": ["Pestanya", "menyenangkan"],
+              "distractors": ["ujian", "hujan", "tenis"],
+              "items": ["pattern:katta", "vocab:paatii", "vocab:tanoshii"],
               "bare": true
             }
           ]
@@ -2235,37 +2266,25 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "membeli"
+          "id": "dua orang"
         },
-        "choices": ["買います", "かかります", "ならいます"],
-        "answer": "買います",
-        "items": ["vocab:kaimasu"]
+        "choices": ["二人", "一つ", "二つ"],
+        "answer": "二人",
+        "items": ["vocab:futari"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "テニス",
-          "audioText": "テニス"
+          "jp": "二つ",
+          "audioText": "ふたつ"
         },
-        "choices": ["tenis", "musim panas", "tiket (acara)", "saudara kandung"],
-        "answer": "tenis",
-        "items": ["vocab:tenisu"]
+        "choices": ["dua (buah)", "satu orang, sendirian", "satu (buah)", "dua orang"],
+        "answer": "dua (buah)",
+        "items": ["vocab:futatsu"]
       },
       {
         "id": "t3",
-        "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
-        "prompt": {
-          "id": "Temanmu bertanya. Keluargamu empat orang:",
-          "jp": "かぞくは何人ですか。"
-        },
-        "choices": ["四人です。", "三人います。", "きょうだいが二人います。"],
-        "answer": "四人です。",
-        "items": ["pattern:ninzu"]
-      },
-      {
-        "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
@@ -2287,55 +2306,53 @@
         ]
       },
       {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu bertanya soal pesta kemarin. Pestanya seru:",
+          "jp": "パーティーはどうでしたか。"
+        },
+        "choices": [
+          "パーティーはたのしかったです。",
+          "きのうは雨じゃなかったです。",
+          "しけんはかんたんでした。"
+        ],
+        "answer": "パーティーはたのしかったです。",
+        "items": ["pattern:katta", "vocab:paatii", "vocab:tanoshii"]
+      },
+      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Saya makan dua apel.",
-          "before": "",
-          "after": "を二つ食べました。"
+          "id": "Saya beli tiga.",
+          "before": "三つ",
+          "after": "。"
         },
-        "choices": ["りんご", "くだもの", "パーティー"],
-        "answer": "りんご",
-        "items": [
-          "pattern:wo-tabemasu",
-          "pattern:mashita",
-          "vocab:ringo",
-          "vocab:futatsu",
-          "vocab:tabemasu"
-        ]
+        "choices": ["買います", "かかります", "べんきょうします"],
+        "answer": "買います",
+        "items": ["vocab:mittsu", "vocab:kaimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Ujiannya tidak sulit."
+          "id": "Saya hanya belajar satu jam."
         },
-        "tokens": ["しけん", "は", "むずかしくなかった", "です"],
-        "distractors": ["たのしい", "が"],
-        "items": ["pattern:kunakatta", "vocab:shiken", "vocab:muzukashii"]
+        "tokens": ["一時間", "だけ", "べんきょうしました"],
+        "distractors": ["天気", "も"],
+        "items": ["pattern:dake", "pattern:mashita", "vocab:benkyoushimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Jalan kaki sepuluh menit."
+          "id": "Dari rumah ke stasiun berapa lama?"
         },
         "choices": [
-          "あるいて十分かかります。",
-          "でんしゃで二時間かかります。",
-          "うちから駅までどのくらいかかりますか。"
-        ],
-        "answer": "あるいて十分かかります。",
-        "items": ["pattern:kikan", "vocab:aruite", "vocab:kakarimasu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "うちからえきまでどのくらいかかりますか",
-        "choices": [
           "うちから駅までどのくらいかかりますか。",
-          "九時から五時まではたらきます。",
-          "何時にうちへ帰りますか。"
+          "何時にうちへ帰りますか。",
+          "月曜日から金曜日まではたらきます。"
         ],
         "answer": "うちから駅までどのくらいかかりますか。",
         "items": [
@@ -2349,122 +2366,135 @@
         ]
       },
       {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "りんごをひとつください",
+        "choices": [
+          "りんごを一つください。",
+          "じゃ、りんごをください。",
+          "チケットを三まいください。"
+        ],
+        "answer": "りんごを一つください。",
+        "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
+      },
+      {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "チケットを三まいください。",
-          "audioText": "チケットをさんまいください"
+          "jp": "週に二回テニスをします。",
+          "audioText": "しゅうににかいテニスをします"
         },
-        "tokens": ["Saya", "minta", "tiga", "tiket"],
-        "distractors": ["pesta", "cuaca", "cepat"],
-        "items": ["pattern:kazoeru", "vocab:chiketto"]
+        "tokens": ["Saya", "main", "tenis", "dua", "kali", "seminggu"],
+        "distractors": ["menyenangkan", "ujian", "buah"],
+        "items": ["pattern:kai", "pattern:wo-shimasu", "vocab:tenisu", "vocab:shimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "週に二回テニスをします。",
-          "audioText": "しゅうににかいテニスをします"
+          "jp": "でんしゃで二時間かかります。",
+          "audioText": "でんしゃでにじかんかかります"
         },
         "choices": [
-          "Saya main tenis dua kali seminggu.",
-          "Berapa kali seminggu Anda main tenis?",
-          "Saya main tenis setiap minggu."
+          "Naik kereta dua jam.",
+          "Apakah Anda datang naik kereta?",
+          "Saya pergi ke sekolah naik kereta."
         ],
-        "answer": "Saya main tenis dua kali seminggu.",
-        "items": ["pattern:kai", "pattern:wo-shimasu", "vocab:tenisu", "vocab:shimasu"]
+        "answer": "Naik kereta dua jam.",
+        "items": ["pattern:kikan", "vocab:densha", "vocab:kakarimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Saya membeli dua tiket."
+          "id": "Buah apa yang paling Anda suka?"
         },
-        "tokens": ["チケット", "を", "二まい", "買いました"],
-        "distractors": ["どのくらい", "ね"],
-        "items": ["pattern:wo-tabemasu", "pattern:mashita", "vocab:chiketto", "vocab:kaimasu"]
+        "tokens": ["くだもの", "で", "何", "が", "いちばん", "好き", "です", "か"],
+        "distractors": ["テニス", "を"],
+        "items": [
+          "pattern:ichiban",
+          "pattern:ga-suki",
+          "vocab:kudamono",
+          "vocab:ichiban",
+          "vocab:suki"
+        ]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Di kamar hanya ada satu orang.",
-          "before": "へやに",
-          "after": "だけいます。"
+          "id": "Hari ini panas, ya.",
+          "before": "今日は",
+          "after": "ですね。"
         },
-        "choices": ["一人", "二人", "三つ"],
-        "answer": "一人",
-        "items": [
-          "pattern:dake",
-          "pattern:ni-ga-arimasu",
-          "vocab:heya",
-          "vocab:hitori",
-          "vocab:imasu"
-        ]
+        "choices": ["あつい", "はやい", "たのしい"],
+        "answer": "あつい",
+        "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "チケットをなんまいかいましたか",
+        "audioText": "きのうはいいてんきでした",
         "choices": [
-          "チケットを何まい買いましたか。",
-          "チケットを二まい買いました。",
-          "みかんをいくつ買いますか。"
+          "きのうはいい天気でした。",
+          "きのうの天気はどうでしたか。",
+          "きのうは雨でした。"
         ],
-        "answer": "チケットを何まい買いましたか。",
-        "items": [
-          "pattern:wo-tabemasu",
-          "pattern:mashita",
-          "pattern:desu-ka",
-          "vocab:chiketto",
-          "vocab:nanmai",
-          "vocab:kaimasu"
-        ]
+        "answer": "きのうはいい天気でした。",
+        "items": ["pattern:deshita", "vocab:kinou", "vocab:ii", "vocab:tenki"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya minta satu apel."
+          "id": "Jeruk lebih murah daripada apel."
         },
-        "choices": ["りんごを一つください。", "りんごを二つ食べました。", "みかんを三つください。"],
-        "answer": "りんごを一つください。",
-        "items": ["pattern:kazoeru", "vocab:ringo", "vocab:hitotsu"]
+        "choices": [
+          "みかんはりんごより安いです。",
+          "ふゆはなつよりさむいです。",
+          "でんしゃはバスよりはやいです。"
+        ],
+        "answer": "みかんはりんごより安いです。",
+        "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Bagaimana pestanya?",
-          "before": "",
-          "after": "はどうでしたか。"
+          "id": "Di keluarga Anda, siapa yang paling cepat?",
+          "before": "かぞくでだれがいちばん",
+          "after": "ですか。"
         },
-        "choices": ["パーティー", "きょうだい", "テニス"],
-        "answer": "パーティー",
-        "items": ["pattern:dou-desuka", "vocab:paatii", "vocab:dou"],
+        "choices": ["はやい", "たのしい", "あつい"],
+        "answer": "はやい",
+        "items": ["pattern:ichiban", "vocab:kazoku", "vocab:dare", "vocab:ichiban", "vocab:hayai"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Sekali seminggu."
+          "id": "Kemarin cuacanya bagus."
         },
-        "choices": ["週に一回です。", "きのうはさむかったです。", "週に二回テニスをします。"],
-        "answer": "週に一回です。",
-        "items": ["pattern:kai"],
+        "choices": [
+          "きのうはいい天気でした。",
+          "きのうの天気はどうでしたか。",
+          "きのうは雨でした。"
+        ],
+        "answer": "きのうはいい天気でした。",
+        "items": ["pattern:deshita", "vocab:kinou", "vocab:ii", "vocab:tenki"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "三人います。",
-          "audioText": "さんにんいます"
+          "jp": "かぞくは何人ですか。",
+          "audioText": "かぞくはなんにんですか"
         },
-        "tokens": ["Ada", "tiga", "orang"],
-        "distractors": ["hujan", "membeli", "pesta"],
-        "items": ["pattern:ninzu", "vocab:imasu"],
+        "tokens": ["Keluarga", "Anda", "berapa", "orang"],
+        "distractors": ["panas", "buah", "hujan"],
+        "items": ["pattern:ninzu", "pattern:desu-ka", "vocab:kazoku", "vocab:nannin"],
         "bare": true
       }
     ]

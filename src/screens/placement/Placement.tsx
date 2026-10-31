@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { arrivalPath } from '@/domain/city'
+import { arrivalPath, FIRST_UNIT } from '@/domain/city'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
@@ -65,21 +65,26 @@ const correctItems = (result: PlayerResult) =>
 
 const units = allUnits(course)
 const unitOrder = units.map((unit) => unit.id)
-const stageUnits = course.stages.map((stage) => ({
-  id: stage.id,
+// Pos tahap memakai urutan tahap di jalur belajar (1 = Kota 1 Tahap 1), bukan id tahapnya, supaya tahap Kota 1
+// yang ber-id 17 sampai 19 tetap diuji berurutan. MAX_SKIP_STAGE 4 berarti paling jauh melewati Kota 1.
+const stageUnits = course.stages.map((stage, index) => ({
+  id: index + 1,
   units: stage.units.map((unit) => unit.id),
 }))
+const rankOf = (stageId: number) => course.stages.findIndex((stage) => stage.id === stageId) + 1
+const stageAt = (rank: number) => course.stages[rank - 1]
 const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
-  units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? 'u1-l1'
+  units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? `${FIRST_UNIT}-l1`
 
 const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'star', none: 'close' }
 
 function PlacementTest({ content }: { content: PlacementContent }) {
   // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
   const checkpoints = content.kosakata
-    .map((group) => group.stage)
-    .filter((stage) => stage <= MAX_SKIP_STAGE)
+    .map((group) => rankOf(group.stage))
+    .filter((rank) => rank > 0 && rank <= MAX_SKIP_STAGE)
+    .sort((a, b) => a - b)
   const navigate = useNavigate()
   const { user, progress } = useAppState()
   const kanaStep = (script: KanaScript, tier: KanaTier, round: number): Step => ({
@@ -93,7 +98,8 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     part: 'vocab',
     stage,
     round,
-    questions: content.kosakata.find((group) => group.stage === stage)?.questions ?? [],
+    questions:
+      content.kosakata.find((group) => group.stage === stageAt(stage)?.id)?.questions ?? [],
   })
   const [step, setStep] = useState<Step>(() => kanaStep('hira', 'dasar', 0))
   const [scores, setScores] = useState<PlacementScores>({
@@ -107,7 +113,9 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   const [busy, setBusy] = useState(false)
 
   const beginner = () =>
-    navigate(arrivalPath(`/pelajaran/${firstLessonOf(unitOrder[0] ?? 'u1')}`), { replace: true })
+    navigate(arrivalPath(`/pelajaran/${firstLessonOf(unitOrder[0] ?? FIRST_UNIT)}`), {
+      replace: true,
+    })
 
   const remaining = () => {
     const kanaLeft = (list: TierScore[] | null) =>
@@ -339,7 +347,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
                 `tahap-${score.stage}`,
                 t.placement.stageScore(
                   score.stage,
-                  course.stages.find((stage) => stage.id === score.stage)?.title ?? '',
+                  stageAt(score.stage)?.title ?? '',
                   score.correct,
                   score.total,
                 ),

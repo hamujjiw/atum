@@ -1,186 +1,161 @@
-// Membuat klip suara dari scripts/voice/texts.json dengan model Kokoro (Apache 2.0, suara jf_alpha).
-// Pakai: siapkan Python sekali (lihat scripts/voice/requirements.txt), lalu `npm run voice`.
-// Model dan suaranya diambil dari npm (kokoro-q8-shards dan kokoro-js) ke node_modules/.cache/atum-voice/kokoro.
-// Pilihan: VOICE_PYTHON (Python yang sudah berisi paket di requirements.txt, bawaan .venv-voice/bin/python).
-// Keluaran: src/assets/voice/voice-{paket}.bin (MP3 berurutan, satu berkas per paket) dan index.json (paket dan
-// posisi tiap klip). Klip yang lolos dengan catatan dicantumkan di node_modules/.cache/atum-voice/periksa.txt.
-import { Mp3Encoder } from '@breezystack/lamejs'
-import { execFileSync, spawnSync } from 'node:child_process'
+// Membuat klip suara dari scripts/voice/texts.json dengan Azure Speech, lalu menyusun paket suara (pack.mjs).
+// Pakai: `npm run voice`. Kunci dibaca dari AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION, tidak pernah dicetak.
+// Soal pelajaran memakai satu suara; kalimat kucing di obrolan dan cerita (`speaker` di texts.json) memakai
+// suara kucing itu. Klip yang sudah ada di cache tidak dibuat ulang, jadi hanya teks baru yang ditagih.
+// Supaya jumlah permintaan sedikit (paket F0 membatasi permintaan per menit), beberapa teks dikirim dalam satu
+// permintaan dengan jeda hening panjang di antaranya, lalu dipotong lagi di jeda itu. Kelompok yang jumlah
+// potongannya tidak cocok dibuat ulang satu per satu.
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CACHE, RATE, encode, pcm16, writePacks } from './pack.mjs'
 
-const VOICE = 'jf_alpha'
-const MODEL = { name: 'kokoro-q8-shards', version: '1.0.0', parts: 6 }
-// Bobot model dari npm dibandingkan dengan sidik model_quantized.onnx di onnx-community/Kokoro-82M-v1.0-ONNX.
-const MODEL_SHA256 = 'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478'
-const VOICES = { name: 'kokoro-js', version: '1.2.1' }
-const RATE = 24000
-const KBPS = 40
-const VERSION = 3
-const CACHE = 'node_modules/.cache/atum-voice'
-const KOKORO = join(CACHE, 'kokoro')
-const OUT = 'src/assets/voice'
-const PYTHON =
-  process.env.VOICE_PYTHON ??
-  (existsSync('.venv-voice/bin/python') ? '.venv-voice/bin/python' : 'python3')
+/** Suara tiap pembicara. `guide` dipakai soal pelajaran dan semua teks tanpa pembicara. */
+const VOICES = {
+  guide: 'ja-JP-NanamiNeural',
+  kana: 'ja-JP-NanamiNeural',
+  me: 'ja-JP-AoiNeural',
+  atum: 'ja-JP-MasaruMultilingualNeural',
+  ace: 'ja-JP-NaokiNeural',
+  miko: 'ja-JP-ShioriNeural',
+  mochi: 'ja-JP-MayuNeural',
+}
+const SLOW_RATE = 0.75
+const VERSION = 1
+const GAP_MS = 1500
+// Jeda di dalam satu teks (tanda 、 di versi pelan) jauh lebih pendek dari ini.
+const SPLIT_MS = 1000
+const BATCH = 12
+const BATCH_CHARS = 300
+
+const key = process.env.AZURE_SPEECH_KEY
+const region = process.env.AZURE_SPEECH_REGION
+if (!key || !region) throw new Error('AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION belum diisi')
+const endpoint = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`
 
 const texts = JSON.parse(readFileSync('scripts/voice/texts.json', 'utf8'))
-
-/** Ambil isi paket npm tanpa memasangnya ke proyek. */
-function unpack({ name, version }) {
-  const dir = join(KOKORO, `${name}-${version}`)
-  if (!existsSync(join(dir, 'package'))) {
-    mkdirSync(dir, { recursive: true })
-    const file = execFileSync('npm', ['pack', `${name}@${version}`, '--pack-destination', dir], {
-      encoding: 'utf8',
-    })
-      .trim()
-      .split('\n')
-      .pop()
-    execFileSync('tar', ['xzf', join(dir, file), '-C', dir])
-    rmSync(join(dir, file))
-  }
-  return join(dir, 'package')
-}
-
-function prepareModel() {
-  const model = join(KOKORO, 'kokoro-q8.onnx')
-  if (!existsSync(model)) {
-    const dir = unpack(MODEL)
-    const parts = Array.from({ length: MODEL.parts }, (_, index) =>
-      readFileSync(join(dir, `kokoro-q8.part${index}.bin`)),
-    )
-    writeFileSync(model, Buffer.concat(parts))
-  }
-  const sha = createHash('sha256').update(readFileSync(model)).digest('hex')
-  if (sha !== MODEL_SHA256) throw new Error(`Sidik model Kokoro tidak cocok: ${sha}`)
-  const voice = join(unpack(VOICES), 'voices', `${VOICE}.bin`)
-  return { model, voice }
-}
-
+const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 const clipHash = (entry) =>
   createHash('sha1')
-    .update(JSON.stringify([VERSION, 'kokoro', VOICE, entry.text, entry.slow]))
+    .update(JSON.stringify([VERSION, 'azure', voiceOf(entry), entry.text, entry.slow]))
     .digest('hex')
 
-function pcm16(wav) {
-  let at = 12
-  while (at < wav.length) {
-    const id = wav.toString('ascii', at, at + 4)
-    const size = wav.readUInt32LE(at + 4)
-    if (id === 'data')
-      return new Int16Array(
-        wav.buffer.slice(wav.byteOffset + at + 8, wav.byteOffset + at + 8 + size),
-      )
-    at += 8 + size
-  }
-  throw new Error('WAV tanpa data')
-}
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const ssml = (voice, slow, items) =>
+  `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP">` +
+  `<voice name="${voice}"><prosody rate="${slow ? SLOW_RATE : 1}">` +
+  items.map((item) => `<s>${escape(item.text)}</s>`).join(`<break time="${GAP_MS}ms"/>`) +
+  `</prosody></voice></speak>`
 
-/** Memangkas hening di ujung, menyamakan kerasnya ke sekitar -16 dBFS RMS, puncak maksimal -1 dBFS. */
-function encode(samples) {
-  const threshold = 0.01 * 32768
-  let start = samples.findIndex((value) => Math.abs(value) > threshold)
-  let end = samples.findLastIndex((value) => Math.abs(value) > threshold)
-  if (start < 0) start = end = 0
-  start = Math.max(0, start - RATE * 0.05)
-  end = Math.min(samples.length, end + RATE * 0.12)
-  const clip = new Int16Array(Math.round(RATE * 0.06) + (end - start) + Math.round(RATE * 0.12))
-  clip.set(samples.subarray(start, end), Math.round(RATE * 0.06))
-  let peak = 1
-  let energy = 0
-  for (const value of clip) {
-    peak = Math.max(peak, Math.abs(value))
-    energy += value * value
-  }
-  const rms = Math.sqrt(energy / Math.max(1, clip.length))
-  const gain = Math.min((0.158 * 32768) / Math.max(1, rms), (0.89 * 32768) / peak)
-  const scaled = Int16Array.from(clip, (value) =>
-    Math.max(-32768, Math.min(32767, Math.round(value * gain))),
-  )
-  const encoder = new Mp3Encoder(1, RATE, KBPS)
-  const parts = []
-  for (let offset = 0; offset < scaled.length; offset += 1152)
-    parts.push(encoder.encodeBuffer(scaled.subarray(offset, offset + 1152)))
-  parts.push(encoder.flush())
-  return Buffer.concat(parts.map((part) => Buffer.from(part)))
-}
+const wait = (ms) => new Promise((done) => setTimeout(done, ms))
+let requests = 0
+let characters = 0
 
-/** Simpan klip yang sudah jadi di folder kerja ke cache, termasuk sisa proses yang terhenti di tengah. */
-function collect(work) {
-  if (!existsSync(work)) return
-  for (const name of readdirSync(work)) {
-    if (!/^[0-9a-f]{40}\.json$/.test(name)) continue
-    const result = JSON.parse(readFileSync(join(work, name), 'utf8'))
-    const wav = join(work, `${result.id}.wav`)
-    if (result.status === 'gagal' || !existsSync(wav)) {
-      console.error(`Gagal: ${result.text} (${result.problems.join(', ')})`)
-      continue
+async function synthesize(voice, slow, items) {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/ssml+xml',
+        'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm',
+        'User-Agent': 'atum-voice',
+      },
+      body: ssml(voice, slow, items),
+    })
+    if (response.ok) {
+      requests += 1
+      characters += items.reduce((sum, item) => sum + item.text.length, 0)
+      return pcm16(Buffer.from(await response.arrayBuffer()))
     }
-    writeFileSync(join(CACHE, `${result.id}.json`), JSON.stringify(result))
-    writeFileSync(join(CACHE, `${result.id}.mp3`), encode(pcm16(readFileSync(wav))))
+    if (response.status === 401 || response.status === 403)
+      throw new Error(`Azure menolak kunci (${response.status})`)
+    if (attempt >= 8) throw new Error(`Azure gagal (${response.status})`)
+    // 429 berarti batas permintaan per menit; tunggu sesuai Retry-After.
+    const retry = Number(response.headers.get('retry-after'))
+    await wait((Number.isFinite(retry) && retry > 0 ? retry : 2 ** attempt) * 1000)
   }
-  rmSync(work, { recursive: true, force: true })
 }
 
-mkdirSync(KOKORO, { recursive: true })
-mkdirSync(OUT, { recursive: true })
+/** Memotong rekaman satu kelompok di jeda hening panjang. */
+function split(samples) {
+  const frame = RATE / 100
+  const quiet = 0.004 * 32768
+  const parts = []
+  let start = -1
+  let silent = 0
+  for (let at = 0; at < samples.length; at += frame) {
+    let peak = 0
+    for (let i = at; i < Math.min(samples.length, at + frame); i += 1)
+      peak = Math.max(peak, Math.abs(samples[i]))
+    if (peak > quiet) {
+      if (start < 0) start = at
+      silent = 0
+    } else if (start >= 0) {
+      silent += 10
+      if (silent >= SPLIT_MS) {
+        parts.push(samples.subarray(start, at - ((silent - 10) * frame) / 10))
+        start = -1
+        silent = 0
+      }
+    }
+  }
+  if (start >= 0) parts.push(samples.subarray(start))
+  return parts
+}
 
-const work = join(CACHE, 'kokoro-kerja')
-collect(work)
+function save(item, samples) {
+  writeFileSync(join(CACHE, `${item.id}.mp3`), encode(samples))
+}
+
+mkdirSync(CACHE, { recursive: true })
 const jobs = texts
-  .map((entry) => ({ id: clipHash(entry), text: entry.text, words: entry.words, slow: entry.slow }))
+  .map((entry) => ({
+    id: clipHash(entry),
+    text: entry.text,
+    slow: entry.slow,
+    voice: voiceOf(entry),
+  }))
   .filter((job, index, all) => all.findIndex((other) => other.id === job.id) === index)
   .filter((job) => !existsSync(join(CACHE, `${job.id}.mp3`)))
 
-if (jobs.length) {
-  const { model, voice } = prepareModel()
-  mkdirSync(work)
-  writeFileSync(join(work, 'jobs.json'), JSON.stringify(jobs))
-  console.log(`Membuat ${jobs.length} klip baru dengan Kokoro (${VOICE})…`)
-  const run = spawnSync(
-    PYTHON,
-    ['-I', 'scripts/voice/kokoro.py', model, voice, join(work, 'jobs.json'), work],
-    { stdio: 'inherit' },
-  )
-  collect(work)
-  if (run.status !== 0) throw new Error(`kokoro.py terhenti (${run.status ?? run.signal})`)
-}
-
-const clips = {}
-const packs = new Map()
-const notes = []
-const status = {}
-for (const entry of texts) {
-  const hash = clipHash(entry)
-  // Teks yang gagal dibuat tetap tanpa klip dan dibacakan suara perangkat.
-  if (!existsSync(join(CACHE, `${hash}.mp3`))) {
-    notes.push(`${entry.key}\tgagal dibuat`)
-    continue
+const groups = Object.values(Object.groupBy(jobs, (job) => `${job.voice}|${job.slow}`))
+const batches = groups.flatMap((group) => {
+  const list = []
+  let current = []
+  let size = 0
+  for (const job of group) {
+    if (current.length && (current.length >= BATCH || size + job.text.length > BATCH_CHARS)) {
+      list.push(current)
+      current = []
+      size = 0
+    }
+    current.push(job)
+    size += job.text.length
   }
-  const data = readFileSync(join(CACHE, `${hash}.mp3`))
-  const result = JSON.parse(readFileSync(join(CACHE, `${hash}.json`), 'utf8'))
-  status[result.status] = (status[result.status] ?? 0) + 1
-  if (result.status === 'periksa')
-    notes.push(`${entry.key}\t${result.problems.join(', ')}\t${result.phonemes}`)
-  const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
-  packs.set(entry.pack, pack)
-  clips[entry.key] = [entry.pack, pack.size, data.length]
-  pack.chunks.push(data)
-  pack.size += data.length
-}
+  if (current.length) list.push(current)
+  return list
+})
 
-for (const name of readdirSync(OUT)) if (/^voice(-\d+)?\.bin$/.test(name)) rmSync(join(OUT, name))
-for (const [id, pack] of [...packs].sort(([a], [b]) => a - b)) {
-  writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
-  console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
+if (jobs.length)
+  console.log(`Membuat ${jobs.length} klip baru dengan Azure (${batches.length} kelompok)…`)
+let done = 0
+let single = 0
+for (const batch of batches) {
+  const { voice, slow } = batch[0]
+  const parts = split(await synthesize(voice, slow, batch))
+  if (parts.length === batch.length) batch.forEach((item, index) => save(item, parts[index]))
+  else
+    for (const item of batch) {
+      single += 1
+      save(item, await synthesize(voice, slow, [item]))
+    }
+  done += batch.length
+  if (done % 240 < batch.length) console.log(`${done}/${jobs.length}`)
 }
-writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker: `Kokoro:${VOICE}`, clips })}\n`)
-writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)
-console.log(
-  `${texts.length} klip → ${OUT}/voice-*.bin (${Object.entries(status)
-    .map(([key, count]) => `${key} ${count}`)
-    .join(', ')})`,
-)
-if (notes.length) console.log(`${notes.length} klip perlu didengar: ${CACHE}/periksa.txt`)
+if (jobs.length)
+  console.log(
+    `${requests} permintaan, ${characters} karakter teks, ${single} klip dibuat ulang satu per satu.`,
+  )
+
+writePacks(texts, clipHash, `Azure:${VOICES.guide}`)

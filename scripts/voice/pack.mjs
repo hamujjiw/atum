@@ -1,0 +1,97 @@
+// Bagian bersama pembuat klip (Azure di synth.mjs, Kokoro di synth-kokoro.mjs): mengubah PCM jadi MP3 yang sudah
+// dipangkas dan disamakan kerasnya, lalu menyusun paket suara src/assets/voice/voice-{paket}.bin dan index.json.
+import { Mp3Encoder } from '@breezystack/lamejs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+export const RATE = 24000
+const KBPS = 40
+export const CACHE = 'node_modules/.cache/atum-voice'
+const OUT = 'src/assets/voice'
+
+export function pcm16(wav) {
+  let at = 12
+  while (at < wav.length) {
+    const id = wav.toString('ascii', at, at + 4)
+    const size = wav.readUInt32LE(at + 4)
+    if (id === 'data')
+      return new Int16Array(
+        wav.buffer.slice(wav.byteOffset + at + 8, wav.byteOffset + at + 8 + size),
+      )
+    at += 8 + size
+  }
+  throw new Error('WAV tanpa data')
+}
+
+/** Memangkas hening di ujung, menyamakan kerasnya ke sekitar -16 dBFS RMS, puncak maksimal -1 dBFS. */
+export function encode(samples) {
+  const threshold = 0.01 * 32768
+  let start = samples.findIndex((value) => Math.abs(value) > threshold)
+  let end = samples.findLastIndex((value) => Math.abs(value) > threshold)
+  if (start < 0) start = end = 0
+  start = Math.max(0, start - RATE * 0.05)
+  end = Math.min(samples.length, end + RATE * 0.12)
+  const clip = new Int16Array(Math.round(RATE * 0.06) + (end - start) + Math.round(RATE * 0.12))
+  clip.set(samples.subarray(start, end), Math.round(RATE * 0.06))
+  let peak = 1
+  let energy = 0
+  for (const value of clip) {
+    peak = Math.max(peak, Math.abs(value))
+    energy += value * value
+  }
+  const rms = Math.sqrt(energy / Math.max(1, clip.length))
+  const gain = Math.min((0.158 * 32768) / Math.max(1, rms), (0.89 * 32768) / peak)
+  const scaled = Int16Array.from(clip, (value) =>
+    Math.max(-32768, Math.min(32767, Math.round(value * gain))),
+  )
+  const encoder = new Mp3Encoder(1, RATE, KBPS)
+  const parts = []
+  for (let offset = 0; offset < scaled.length; offset += 1152)
+    parts.push(encoder.encodeBuffer(scaled.subarray(offset, offset + 1152)))
+  parts.push(encoder.flush())
+  return Buffer.concat(parts.map((part) => Buffer.from(part)))
+}
+
+/**
+ * Menyusun paket dari klip di cache. `clipHash(entry)` menunjuk berkas `${hash}.mp3` (dan `${hash}.json` berisi
+ * status pemeriksaan kalau ada). Teks yang klipnya tidak ada tetap tanpa klip dan dibacakan suara perangkat.
+ */
+export function writePacks(texts, clipHash, speaker) {
+  mkdirSync(OUT, { recursive: true })
+  const clips = {}
+  const packs = new Map()
+  const notes = []
+  const status = {}
+  for (const entry of texts) {
+    const hash = clipHash(entry)
+    if (!existsSync(join(CACHE, `${hash}.mp3`))) {
+      notes.push(`${entry.key}\tgagal dibuat`)
+      continue
+    }
+    const data = readFileSync(join(CACHE, `${hash}.mp3`))
+    const meta = join(CACHE, `${hash}.json`)
+    const result = existsSync(meta) ? JSON.parse(readFileSync(meta, 'utf8')) : { status: 'baik' }
+    status[result.status] = (status[result.status] ?? 0) + 1
+    if (result.status === 'periksa')
+      notes.push(`${entry.key}\t${result.problems.join(', ')}\t${result.phonemes}`)
+    const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
+    packs.set(entry.pack, pack)
+    clips[entry.key] = [entry.pack, pack.size, data.length]
+    pack.chunks.push(data)
+    pack.size += data.length
+  }
+
+  for (const name of readdirSync(OUT)) if (/^voice(-\d+)?\.bin$/.test(name)) rmSync(join(OUT, name))
+  for (const [id, pack] of [...packs].sort(([a], [b]) => a - b)) {
+    writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
+    console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
+  }
+  writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker, clips })}\n`)
+  writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)
+  console.log(
+    `${texts.length} klip → ${OUT}/voice-*.bin (${Object.entries(status)
+      .map(([key, count]) => `${key} ${count}`)
+      .join(', ')})`,
+  )
+  if (notes.length) console.log(`${notes.length} klip perlu didengar: ${CACHE}/periksa.txt`)
+}

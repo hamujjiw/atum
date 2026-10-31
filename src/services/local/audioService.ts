@@ -222,6 +222,8 @@ export const audioService: AudioService = {
   voiceCredit: voiceSpeaker,
 
   // Kata satu suku kata dan kanji tunggal tanpa bacaan selalu tanpa suara (isSilent).
+  hasLetter: (kana) => hasClip(kana, false, 'kana'),
+
   hasVoice: (text) =>
     !isSilent(kanaOf(text)) &&
     (hasClip(text) || hasClip(plainOf(text)) || hasClip(kanaOf(text)) || deviceVoice() !== null),
@@ -241,24 +243,27 @@ export const audioService: AudioService = {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
-    if (isSilent(kanaOf(original))) return
+    const letter = options?.speaker === 'kana'
+    // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
+    if (letter ? !hasClip(original, false, 'kana') : isSilent(kanaOf(original))) return
     // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
     // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.
-    const plain = plainOf(original)
-    const text = hasClip(original, slow)
-      ? original
-      : hasClip(plain, slow)
-        ? plain
-        : kanaOf(original)
+    // Suara kucing yang bicara didahulukan; kalau tidak ada, dipakai suara soal pelajaran.
+    const candidates = [original, plainOf(original), kanaOf(original)]
+    const own = options?.speaker
+    const ownText = own && candidates.find((candidate) => hasClip(candidate, slow, own))
+    const speaker = ownText ? own : undefined
+    const text =
+      ownText || candidates.find((candidate) => hasClip(candidate, slow)) || kanaOf(original)
     // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat.
-    if (!webAudio || !hasClip(text, slow) || preferDevice()) {
-      speak(kanaOf(original), slow, busy)
+    if (!webAudio || !hasClip(text, slow, speaker) || (preferDevice() && !letter)) {
+      if (!letter) speak(kanaOf(original), slow, busy)
       return
     }
     // Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan.
     const token = playToken
     const ctx = audioContext()
-    void clipBuffer(ctx, text, slow).then((buffer) => {
+    void clipBuffer(ctx, text, slow, speaker).then((buffer) => {
       if (token !== playToken) return
       if (!buffer) {
         speak(text, slow, false)

@@ -1,3 +1,4 @@
+import { FIRST_UNIT } from './city'
 import type { KanaScript, Question } from './content'
 
 /**
@@ -170,7 +171,7 @@ export function nextUnitProbe(units: string[], scores: UnitScore[]): string | nu
 /** Unit tempat pengguna mulai belajar. */
 export function placementStartUnit(scores: PlacementScores, stages: StageUnits[]): string {
   const order = stages.flatMap((stage) => stage.units)
-  const first = order[0] ?? 'u1'
+  const first = order[0] ?? FIRST_UNIT
   if (!canTakeVocab(scores) || scores.stages.length === 0) return first
   const stage = placementStage(scores, stages)
   if (!stage) return order.at(-1) ?? first
