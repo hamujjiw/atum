@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { applyPreset, playUntil } from './helpers.ts'
+import { applyPreset, playUntil, summaryNext } from './helpers.ts'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
@@ -27,6 +27,8 @@ test('sesi pertama tahap memberi satu keping, sesi lain paling banyak satu', asy
   await expect(pop).toBeVisible()
   await expect(pop).toContainText('Puzzle kostum, 1 dari 6 keping terpasang')
   await expect(pop).toBeHidden({ timeout: 9000 })
+  // Kartu keping ada di layar kedua ringkasan.
+  await summaryNext(page)
   await expect(page.getByText('Dapat 1 keping puzzle')).toBeVisible()
   await expect(page.getByText('1/6')).toBeVisible()
   await expect(
@@ -37,6 +39,10 @@ test('sesi pertama tahap memberi satu keping, sesi lain paling banyak satu', asy
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await page.waitForTimeout(3000)
+  await expect(page.getByRole('status').filter({ hasText: 'Dapat 1 keping puzzle' })).toBeHidden({
+    timeout: 9000,
+  })
+  await summaryNext(page)
   await expect(page.getByText(/^Dapat 2 keping puzzle$/)).toHaveCount(0)
   if (await page.getByText('Dapat 1 keping puzzle').count())
     await expect(page.getByText('2/6')).toBeVisible()
@@ -46,7 +52,7 @@ test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipaka
   page,
 }) => {
   // Soal ulangan diganti soal satu pilihan supaya tes lompat pasti lulus.
-  const unit = JSON.parse(readFileSync('content/units/u4.json', 'utf8')) as {
+  const unit = JSON.parse(readFileSync('content/units/u3b.json', 'utf8')) as {
     test: { questions: { id: string; items: string[] }[] }
   }
   unit.test.questions = unit.test.questions.map((question) => ({
@@ -57,16 +63,16 @@ test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipaka
     choices: ['ほん'],
     answer: 'ほん',
   }))
-  await page.route('**/content/units/u4.json*', (route) =>
+  await page.route('**/content/units/u3b.json*', (route) =>
     route.fulfill({
       contentType: 'application/javascript',
       body: `export default ${JSON.stringify(unit)}`,
     }),
   )
-  // Pelajar aktif sudah menyelesaikan 4 dari 24 sesi Tahap 2 (5 keping, belum ada kostum lengkap).
+  // Pelajar aktif sudah menyelesaikan 4 dari 24 sesi Hiroshima Tahap 1 (belum ada kostum lengkap).
   await applyPreset(page, /^Pelajar aktif/)
-  // Lulus tes lompat Unit 4 menghitung 12 sesi lagi (18 keping): dua kostum jadi lengkap.
-  await page.goto('/ulangan-unit/u4?lompat=1')
+  // Lulus tes lompat Hiroshima Unit 2 menghitung 12 sesi lagi: kostum tahap itu jadi lengkap.
+  await page.goto('/ulangan-unit/u3b?lompat=1')
   await playUntil(page, /Unit 2 selesai/)
   await expect(page.getByText('Kostum baru!')).toBeVisible()
   await button(page, 'Pakai sekarang').click()
@@ -79,7 +85,9 @@ test('lemari: pakai dan lepas kostum', async ({ page }) => {
   await page.getByRole('navigation').getByRole('link', { name: 'Profil' }).first().click()
   await page.getByRole('button', { name: /Lemari kostum/ }).click()
   await expect(page).toHaveURL(/\/lemari/)
-  await expect(page.getByText('3 dari 3')).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Tahap 1 · Hari Pertama' }).getByText('3 dari 3'),
+  ).toBeVisible()
   await expect(page.getByRole('img', { name: /Kostum rahasia/ }).first()).toBeVisible()
   await button(page, 'Pakai kostum Onigiri').click()
   await expect(button(page, 'Kostum Onigiri, sedang dipakai')).toHaveAttribute(

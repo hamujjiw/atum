@@ -1,5 +1,5 @@
 {
-  "contentVersion": 8,
+  "contentVersion": 9,
   "cities": [
     {
       "id": "fukuoka",
@@ -7,6 +7,14 @@
       "kanji": "福岡",
       "kana": "ふくおか",
       "summary": "Mulai dari nol: semua huruf kana, makan dan minum, salam, angka, nama, dan tempat.",
+      "level": "Mulai dari nol",
+      "canDo": [
+        "Membaca semua hiragana dan katakana",
+        "Minta makanan dan minuman, lalu berterima kasih",
+        "Menanyakan harga dan menyebut angka",
+        "Menyebut nama dan asalmu",
+        "Mencari toilet dan stasiun"
+      ],
       "stages": [1, 17, 18, 19]
     },
     {
@@ -15,7 +23,15 @@
       "kanji": "広島",
       "kana": "ひろしま",
       "summary": "Dasar: kegiatan sehari-hari, jam dan hari, suka dan bisa, minta tolong, dan kanji yang paling umum.",
-      "stages": [2, 3, 4, 5, 6, 7, 8]
+      "level": "Dasar",
+      "canDo": [
+        "Bercerita kegiatan sehari-hari",
+        "Menyebut jam, hari, dan berapa lama",
+        "Bilang suka, bisa, dan ingin",
+        "Minta tolong dan minta izin",
+        "Membaca kanji yang paling umum"
+      ],
+      "stages": [2, 3, 4, 5, 6, 7, 8, 20, 21]
     },
     {
       "id": "okayama",
@@ -23,6 +39,12 @@
       "kanji": "岡山",
       "kana": "おかやま",
       "summary": "Dasar lanjut: menjelaskan keadaan, bilang bisa atau tidak, dan bicara sopan di toko dan penginapan.",
+      "level": "Dasar lanjut",
+      "canDo": [
+        "Menjelaskan keadaan dan alasan",
+        "Bicara sopan di toko dan penginapan",
+        "Bercerita santai dengan teman"
+      ],
       "stages": [9, 10, 11, 12, 13, 14, 15, 16]
     }
   ],
@@ -671,22 +693,22 @@
       "city": "hiroshima",
       "number": 1,
       "level": "N5",
-      "title": "Waktu dan Kegiatan",
+      "title": "Jam dan Hari",
       "available": true,
       "exam": {
         "id": "tahap-2-ujian",
         "title": "Ujian Tahap 1",
         "badge": "jago-waktu"
       },
-      "summary": "Angka, jam, hari, kata kerja sopan, pergi ke suatu tempat, dan mengajak teman.",
+      "summary": "Angka dalam kanji, jam, hari, dan kata kerja sopan untuk bercerita kegiatan sehari-hari.",
       "units": [
         {
           "id": "u3",
           "stage": 2,
           "order": 1,
           "code": "1",
-          "title": "Jam dan Hari",
-          "goal": "Menyebut angka, jam, dan hari, lalu bercerita kegiatan sehari-hari",
+          "title": "Jam Berapa?",
+          "goal": "Menyebut angka dalam kanji, bertanya dan menjawab jam, dan bilang hari ini libur",
           "romajiMode": "always",
           "lessons": [
             {
@@ -705,14 +727,14 @@
             },
             {
               "id": "u3-l3",
-              "title": "Bangun dan tidur",
-              "kind": "pola",
+              "title": "Latihan angka dan jam",
+              "kind": "campur",
               "sessions": 3,
               "playableSessions": 3
             },
             {
               "id": "u3-l4",
-              "title": "Jadwal seminggu",
+              "title": "Jam berapa sekarang?",
               "kind": "cerita",
               "sessions": 3,
               "playableSessions": 3
@@ -734,6 +756,61 @@
             "vocab:kyou",
             "vocab:ashita",
             "vocab:yasumi",
+            "kanji:一",
+            "kanji:二",
+            "kanji:三",
+            "kanji:四",
+            "kanji:五",
+            "kanji:六",
+            "kanji:七",
+            "kanji:八"
+          ],
+          "words": ["vocab:han", "vocab:yasumi"]
+        },
+        {
+          "id": "u3b",
+          "stage": 2,
+          "order": 2,
+          "code": "2",
+          "title": "Kegiatan Harian",
+          "goal": "Bercerita kegiatan sehari-hari, jam berapa melakukannya, dan hari apa",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "u3b-l1",
+              "title": "Bangun dan tidur",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u3b-l2",
+              "title": "Jadwal seminggu",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u3b-l3",
+              "title": "Latihan kegiatan harian",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u3b-l4",
+              "title": "Sibuk, ya?",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "u3b-test",
+            "title": "Ulangan unit 2",
+            "playable": true
+          },
+          "items": [
             "pattern:masu",
             "pattern:ji-ni",
             "pattern:masen",
@@ -761,24 +838,40 @@
             "vocab:nichiyoubi",
             "vocab:shigoto",
             "vocab:taihen",
-            "kanji:一",
-            "kanji:二",
-            "kanji:三",
-            "kanji:四",
-            "kanji:五",
-            "kanji:六",
-            "kanji:七",
-            "kanji:八"
+            "kanji:九",
+            "kanji:十",
+            "kanji:今",
+            "kanji:何",
+            "kanji:時",
+            "kanji:半",
+            "kanji:午",
+            "kanji:前"
           ],
-          "words": ["vocab:han", "vocab:yasumi", "vocab:shigoto"]
-        },
+          "words": ["vocab:shigoto"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "city": "hiroshima",
+      "number": 2,
+      "level": "N5",
+      "title": "Pergi",
+      "available": true,
+      "exam": {
+        "id": "tahap-3-ujian",
+        "title": "Ujian Tahap 2",
+        "badge": "suka-jalan"
+      },
+      "summary": "Pergi ke mana, naik apa, dengan siapa, makan dan menonton, lalu mengajak teman.",
+      "units": [
         {
           "id": "u4",
-          "stage": 2,
-          "order": 2,
-          "code": "2",
-          "title": "Pergi dan Kegiatan",
-          "goal": "Bercerita pergi ke mana, naik apa, dan dengan siapa, lalu mengajak teman",
+          "stage": 3,
+          "order": 1,
+          "code": "3",
+          "title": "Pergi ke Mana?",
+          "goal": "Bercerita pergi ke mana, naik apa, dengan siapa, dan kapan",
           "romajiMode": "always",
           "lessons": [
             {
@@ -797,14 +890,14 @@
             },
             {
               "id": "u4-l3",
-              "title": "Makan dan menonton",
-              "kind": "pola",
+              "title": "Latihan pergi",
+              "kind": "campur",
               "sessions": 3,
               "playableSessions": 3
             },
             {
               "id": "u4-l4",
-              "title": "Ayo, bareng!",
+              "title": "Mau ke mana?",
               "kind": "cerita",
               "sessions": 3,
               "playableSessions": 3
@@ -812,7 +905,7 @@
           ],
           "test": {
             "id": "u4-test",
-            "title": "Ulangan unit 2",
+            "title": "Ulangan unit 3",
             "playable": true
           },
           "items": [
@@ -835,6 +928,68 @@
             "vocab:itsu",
             "vocab:tanjoubi",
             "vocab:hikouki",
+            "kanji:後",
+            "kanji:日",
+            "kanji:休",
+            "kanji:分",
+            "kanji:本",
+            "kanji:水",
+            "kanji:私",
+            "kanji:毎"
+          ],
+          "words": [
+            "vocab:gakkou",
+            "vocab:uchi",
+            "vocab:suupaa",
+            "vocab:densha",
+            "vocab:tanjoubi",
+            "vocab:hikouki"
+          ]
+        },
+        {
+          "id": "u4b",
+          "stage": 3,
+          "order": 2,
+          "code": "4",
+          "title": "Makan dan Menonton",
+          "goal": "Bercerita makan, minum, dan menonton apa, lalu mengajak teman dan menentukan tempat bertemu",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "u4b-l1",
+              "title": "Makan dan menonton",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u4b-l2",
+              "title": "Ayo, bareng!",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u4b-l3",
+              "title": "Latihan makan dan mengajak",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u4b-l4",
+              "title": "Janjian",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "u4b-test",
+            "title": "Ulangan unit 4",
+            "playable": true
+          },
+          "items": [
             "pattern:wo-tabemasu",
             "pattern:nanimo-masen",
             "pattern:de-basho",
@@ -854,47 +1009,38 @@
             "vocab:iidesune",
             "vocab:chotto",
             "vocab:aimasu",
-            "kanji:九",
-            "kanji:十",
-            "kanji:今",
-            "kanji:何",
-            "kanji:時",
-            "kanji:半",
-            "kanji:午",
-            "kanji:前"
+            "kanji:月",
+            "kanji:曜",
+            "kanji:火",
+            "kanji:金",
+            "kanji:土",
+            "kanji:木",
+            "kanji:学",
+            "kanji:校"
           ],
-          "words": [
-            "vocab:gakkou",
-            "vocab:uchi",
-            "vocab:suupaa",
-            "vocab:densha",
-            "vocab:tanjoubi",
-            "vocab:hikouki",
-            "vocab:eiga",
-            "vocab:sakkaa"
-          ]
+          "words": ["vocab:eiga", "vocab:sakkaa"]
         }
       ]
     },
     {
-      "id": 3,
+      "id": 4,
       "city": "hiroshima",
-      "number": 2,
+      "number": 3,
       "level": "N5",
-      "title": "Barang dan Perasaan",
+      "title": "Memberi",
       "available": true,
       "exam": {
-        "id": "tahap-3-ujian",
-        "title": "Ujian Tahap 2",
+        "id": "tahap-4-ujian",
+        "title": "Ujian Tahap 3",
         "badge": "aktif-harian"
       },
-      "summary": "Alat, memberi dan menerima, kata sifat, suka dan tidak suka, serta alasan.",
+      "summary": "Alat, memberi dan menerima, dan kata sifat untuk menjelaskan benda dan tempat.",
       "units": [
         {
           "id": "u5",
-          "stage": 3,
+          "stage": 4,
           "order": 1,
-          "code": "3",
+          "code": "5",
           "title": "Memberi dan Menerima",
           "goal": "Bilang pakai alat apa, memberi dan menerima barang, dan bertanya sudah atau belum",
           "romajiMode": "always",
@@ -930,7 +1076,7 @@
           ],
           "test": {
             "id": "u5-test",
-            "title": "Ulangan unit 3",
+            "title": "Ulangan unit 5",
             "playable": true
           },
           "items": [
@@ -965,14 +1111,14 @@
             "vocab:ryokou",
             "vocab:okaasan",
             "vocab:otousan",
-            "kanji:後",
-            "kanji:日",
-            "kanji:休",
-            "kanji:分",
-            "kanji:毎",
-            "kanji:月",
-            "kanji:曜",
-            "kanji:火"
+            "kanji:行",
+            "kanji:駅",
+            "kanji:来",
+            "kanji:人",
+            "kanji:生",
+            "kanji:先",
+            "kanji:語",
+            "kanji:車"
           ],
           "words": [
             "vocab:supuun",
@@ -991,11 +1137,11 @@
         },
         {
           "id": "u6",
-          "stage": 3,
+          "stage": 4,
           "order": 2,
-          "code": "4",
-          "title": "Suka dan Bisa",
-          "goal": "Menjelaskan benda dan tempat dengan kata sifat, bilang suka, pandai, dan alasannya",
+          "code": "6",
+          "title": "Murah dan Tenang",
+          "goal": "Menjelaskan benda dan tempat dengan kata sifat, termasuk bentuk tidaknya",
           "romajiMode": "always",
           "lessons": [
             {
@@ -1014,14 +1160,14 @@
             },
             {
               "id": "u6-l3",
-              "title": "Suka dan pandai",
-              "kind": "pola",
+              "title": "Latihan kata sifat",
+              "kind": "campur",
               "sessions": 3,
               "playableSessions": 3
             },
             {
               "id": "u6-l4",
-              "title": "Kenapa?",
+              "title": "Bagaimana kotanya?",
               "kind": "cerita",
               "sessions": 3,
               "playableSessions": 3
@@ -1029,7 +1175,7 @@
           ],
           "test": {
             "id": "u6-test",
-            "title": "Ulangan unit 4",
+            "title": "Ulangan unit 6",
             "playable": true
           },
           "items": [
@@ -1055,6 +1201,77 @@
             "vocab:totemo",
             "vocab:amari",
             "vocab:dou",
+            "kanji:食",
+            "kanji:飲",
+            "kanji:見",
+            "kanji:会",
+            "kanji:書",
+            "kanji:友",
+            "kanji:花",
+            "kanji:母"
+          ],
+          "words": ["vocab:machi"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "city": "hiroshima",
+      "number": 4,
+      "level": "N5",
+      "title": "Suka",
+      "available": true,
+      "exam": {
+        "id": "tahap-5-ujian",
+        "title": "Ujian Tahap 4",
+        "badge": "jago-cerita"
+      },
+      "summary": "Bilang suka, pandai, mengerti, punya, alasannya, lalu menjelaskan letak benda dan orang.",
+      "units": [
+        {
+          "id": "u6b",
+          "stage": 5,
+          "order": 1,
+          "code": "7",
+          "title": "Suka dan Bisa",
+          "goal": "Bilang suka, pandai, mengerti, punya, dan alasannya",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "u6b-l1",
+              "title": "Suka dan pandai",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u6b-l2",
+              "title": "Kenapa?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u6b-l3",
+              "title": "Latihan suka dan alasan",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u6b-l4",
+              "title": "Hobimu apa?",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "u6b-test",
+            "title": "Ulangan unit 7",
+            "playable": true
+          },
+          "items": [
             "pattern:ga-suki",
             "pattern:ga-jouzu",
             "pattern:ga-wakarimasu",
@@ -1079,38 +1296,22 @@
             "vocab:yoku",
             "vocab:donna",
             "vocab:muzukashii",
-            "kanji:水",
-            "kanji:金",
-            "kanji:土",
-            "kanji:木",
-            "kanji:本",
-            "kanji:私",
-            "kanji:学",
-            "kanji:校"
+            "kanji:父",
+            "kanji:出",
+            "kanji:口",
+            "kanji:店",
+            "kanji:高",
+            "kanji:安",
+            "kanji:新",
+            "kanji:大"
           ],
-          "words": ["vocab:machi", "vocab:ongaku", "vocab:ryouri", "vocab:jikan"]
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "city": "hiroshima",
-      "number": 3,
-      "level": "N5",
-      "title": "Di Sekitar Kita",
-      "available": true,
-      "exam": {
-        "id": "tahap-4-ujian",
-        "title": "Ujian Tahap 3",
-        "badge": "jago-cerita"
-      },
-      "summary": "Letak benda, isi rumah, menghitung, cerita kemarin, dan membandingkan.",
-      "units": [
+          "words": ["vocab:ongaku", "vocab:ryouri", "vocab:jikan"]
+        },
         {
           "id": "u7",
-          "stage": 4,
-          "order": 1,
-          "code": "5",
+          "stage": 5,
+          "order": 2,
+          "code": "8",
           "title": "Ada di Mana?",
           "goal": "Bilang ada atau tidak ada, dan letak benda di sekitarmu",
           "romajiMode": "always",
@@ -1146,7 +1347,7 @@
           ],
           "test": {
             "id": "u7-test",
-            "title": "Ulangan unit 5",
+            "title": "Ulangan unit 8",
             "playable": true
           },
           "items": [
@@ -1178,14 +1379,14 @@
             "vocab:kodomo",
             "vocab:onnanoko",
             "vocab:otokonoko",
-            "kanji:行",
-            "kanji:駅",
-            "kanji:来",
-            "kanji:人",
-            "kanji:食",
-            "kanji:飲",
-            "kanji:見",
-            "kanji:会"
+            "kanji:小",
+            "kanji:古",
+            "kanji:町",
+            "kanji:名",
+            "kanji:好",
+            "kanji:上",
+            "kanji:手",
+            "kanji:下"
           ],
           "words": [
             "vocab:tsukue",
@@ -1207,14 +1408,30 @@
             "vocab:onnanoko",
             "vocab:otokonoko"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "city": "hiroshima",
+      "number": 5,
+      "level": "N5",
+      "title": "Hitung",
+      "available": true,
+      "exam": {
+        "id": "tahap-6-ujian",
+        "title": "Ujian Tahap 5",
+        "badge": "jago-hitung"
+      },
+      "summary": "Menghitung barang dan orang, lama dan seberapa sering, cerita kemarin, dan membandingkan.",
+      "units": [
         {
           "id": "u8",
-          "stage": 4,
-          "order": 2,
-          "code": "6",
-          "title": "Hitung dan Bandingkan",
-          "goal": "Menghitung barang dan orang, bercerita hal yang sudah lewat, dan membandingkan",
+          "stage": 6,
+          "order": 1,
+          "code": "9",
+          "title": "Berapa Banyak?",
+          "goal": "Menghitung barang dan orang, bilang berapa lama dan berapa kali",
           "romajiMode": "always",
           "lessons": [
             {
@@ -1233,14 +1450,14 @@
             },
             {
               "id": "u8-l3",
-              "title": "Kemarin dingin",
-              "kind": "pola",
+              "title": "Latihan berhitung",
+              "kind": "campur",
               "sessions": 3,
               "playableSessions": 3
             },
             {
               "id": "u8-l4",
-              "title": "Mana yang lebih?",
+              "title": "Di toko buah",
               "kind": "cerita",
               "sessions": 3,
               "playableSessions": 3
@@ -1248,7 +1465,7 @@
           ],
           "test": {
             "id": "u8-test",
-            "title": "Ulangan unit 6",
+            "title": "Ulangan unit 9",
             "playable": true
           },
           "items": [
@@ -1272,6 +1489,61 @@
             "vocab:maishuu",
             "vocab:tenisu",
             "vocab:kyoudai",
+            "kanji:少",
+            "kanji:間",
+            "kanji:犬",
+            "kanji:男",
+            "kanji:中",
+            "kanji:右",
+            "kanji:左",
+            "kanji:子"
+          ],
+          "words": ["vocab:chiketto", "vocab:tenisu", "vocab:kyoudai"]
+        },
+        {
+          "id": "u8b",
+          "stage": 6,
+          "order": 2,
+          "code": "10",
+          "title": "Kemarin dan Bandingkan",
+          "goal": "Bercerita hal yang sudah lewat dengan kata sifat, lalu membandingkan dua hal atau lebih",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "u8b-l1",
+              "title": "Kemarin dingin",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u8b-l2",
+              "title": "Mana yang lebih?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u8b-l3",
+              "title": "Latihan lampau dan banding",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "u8b-l4",
+              "title": "Gimana kemarin?",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "u8b-test",
+            "title": "Ulangan unit 10",
+            "playable": true
+          },
+          "items": [
             "pattern:katta",
             "pattern:kunakatta",
             "pattern:ja-arimasen-deshita",
@@ -1292,19 +1564,14 @@
             "vocab:hayai",
             "vocab:ichiban",
             "vocab:kudamono",
-            "kanji:生",
-            "kanji:先",
-            "kanji:語",
-            "kanji:車",
-            "kanji:書",
-            "kanji:友",
-            "kanji:花",
-            "kanji:母"
+            "kanji:女",
+            "kanji:買",
+            "kanji:週",
+            "kanji:天",
+            "kanji:気",
+            "kanji:雨"
           ],
           "words": [
-            "vocab:chiketto",
-            "vocab:tenisu",
-            "vocab:kyoudai",
             "vocab:tenki",
             "vocab:ame",
             "vocab:paatii",
@@ -1317,24 +1584,24 @@
       ]
     },
     {
-      "id": 5,
+      "id": 7,
       "city": "hiroshima",
-      "number": 4,
+      "number": 6,
       "level": "N5",
       "title": "Ingin dan Minta Tolong",
       "available": true,
       "exam": {
-        "id": "tahap-5-ujian",
-        "title": "Ujian Tahap 4",
+        "id": "tahap-7-ujian",
+        "title": "Ujian Tahap 6",
         "badge": "penjelajah"
       },
       "summary": "Bilang ingin, minta tolong, bertanya boleh, dan menceritakan urutan kegiatan.",
       "units": [
         {
           "id": "u9",
-          "stage": 5,
+          "stage": 7,
           "order": 1,
-          "code": "7",
+          "code": "11",
           "title": "Ingin dan Tolong",
           "goal": "Bilang ingin apa, minta tolong dengan sopan, dan cerita yang sedang terjadi",
           "romajiMode": "always",
@@ -1370,7 +1637,7 @@
           ],
           "test": {
             "id": "u9-test",
-            "title": "Ulangan unit 7",
+            "title": "Ulangan unit 11",
             "playable": true
           },
           "items": [
@@ -1407,14 +1674,11 @@
             "vocab:shinbun",
             "vocab:tetsudaimasu",
             "vocab:mochimasu",
-            "kanji:父",
-            "kanji:出",
-            "kanji:口",
-            "kanji:店",
-            "kanji:高",
-            "kanji:安",
-            "kanji:新",
-            "kanji:大"
+            "kanji:山",
+            "kanji:話",
+            "kanji:言",
+            "kanji:読",
+            "kanji:聞"
           ],
           "words": [
             "vocab:jitensha",
@@ -1430,9 +1694,9 @@
         },
         {
           "id": "u10",
-          "stage": 5,
+          "stage": 7,
           "order": 2,
-          "code": "8",
+          "code": "12",
           "title": "Boleh dan Cara",
           "goal": "Bertanya boleh atau tidak, menceritakan keadaan, urutan kegiatan, dan cara memakai sesuatu",
           "romajiMode": "always",
@@ -1468,7 +1732,7 @@
           ],
           "test": {
             "id": "u10-test",
-            "title": "Ulangan unit 8",
+            "title": "Ulangan unit 12",
             "playable": true
           },
           "items": [
@@ -1507,14 +1771,12 @@
             "vocab:iremasu",
             "vocab:me",
             "vocab:se",
-            "kanji:小",
-            "kanji:古",
-            "kanji:町",
-            "kanji:名",
-            "kanji:好",
-            "kanji:上",
-            "kanji:手",
-            "kanji:下"
+            "kanji:入",
+            "kanji:電",
+            "kanji:東",
+            "kanji:京",
+            "kanji:広",
+            "kanji:目"
           ],
           "words": [
             "vocab:toshokan",
@@ -1534,24 +1796,24 @@
       ]
     },
     {
-      "id": 6,
+      "id": 8,
       "city": "hiroshima",
-      "number": 5,
+      "number": 7,
       "level": "N5",
       "title": "Bentuk Kata Kerja",
       "available": true,
       "exam": {
-        "id": "tahap-6-ujian",
-        "title": "Ujian Tahap 5",
+        "id": "tahap-8-ujian",
+        "title": "Ujian Tahap 7",
         "badge": "ahli-bentuk-te"
       },
       "summary": "Bentuk nai, bentuk kamus, bentuk ta, pengalaman, dan bicara santai dengan teman.",
       "units": [
         {
           "id": "u11",
-          "stage": 6,
+          "stage": 8,
           "order": 1,
-          "code": "9",
+          "code": "13",
           "title": "Harus dan Bisa",
           "goal": "Melarang dengan sopan, bilang harus atau tidak perlu, dan bercerita kemampuan serta hobi",
           "romajiMode": "always",
@@ -1587,7 +1849,7 @@
           ],
           "test": {
             "id": "u11-test",
-            "title": "Ulangan unit 9",
+            "title": "Ulangan unit 13",
             "playable": true
           },
           "items": [
@@ -1619,15 +1881,7 @@
             "vocab:nodo",
             "vocab:itai",
             "vocab:netsu",
-            "vocab:ofuro",
-            "kanji:少",
-            "kanji:間",
-            "kanji:犬",
-            "kanji:男",
-            "kanji:中",
-            "kanji:右",
-            "kanji:左",
-            "kanji:子"
+            "vocab:ofuro"
           ],
           "words": [
             "vocab:kusuri",
@@ -1643,9 +1897,9 @@
         },
         {
           "id": "u12",
-          "stage": 6,
+          "stage": 8,
           "order": 2,
-          "code": "10",
+          "code": "14",
           "title": "Pengalaman dan Santai",
           "goal": "Cerita pengalaman, beberapa kegiatan sekaligus, perubahan, dan bicara santai dengan teman",
           "romajiMode": "always",
@@ -1681,7 +1935,7 @@
           ],
           "test": {
             "id": "u12-test",
-            "title": "Ulangan unit 10",
+            "title": "Ulangan unit 14",
             "playable": true
           },
           "items": [
@@ -1707,14 +1961,7 @@
             "vocab:hima",
             "vocab:sugoi",
             "vocab:kawaii",
-            "kanji:女",
-            "kanji:買",
-            "kanji:週",
-            "kanji:天",
-            "kanji:気",
-            "kanji:雨",
-            "kanji:山",
-            "kanji:話"
+            "kanji:元"
           ],
           "words": [
             "vocab:sumou",
@@ -1733,24 +1980,24 @@
       ]
     },
     {
-      "id": 7,
+      "id": 20,
       "city": "hiroshima",
-      "number": 6,
+      "number": 8,
       "level": "N5",
       "title": "Pendapat dan Cerita",
       "available": true,
       "exam": {
-        "id": "tahap-7-ujian",
-        "title": "Ujian Tahap 6",
+        "id": "tahap-20-ujian",
+        "title": "Ujian Tahap 8",
         "badge": "pemimpi"
       },
       "summary": "Menyampaikan pendapat, mengutip ucapan orang, menjelaskan benda dan orang, serta bilang kapan sesuatu terjadi.",
       "units": [
         {
           "id": "u13",
-          "stage": 7,
+          "stage": 20,
           "order": 1,
-          "code": "11",
+          "code": "15",
           "title": "Menurut Saya",
           "goal": "Menyampaikan pendapat, mengutip ucapan orang lain, dan memastikan sesuatu",
           "romajiMode": "always",
@@ -1786,7 +2033,7 @@
           ],
           "test": {
             "id": "u13-test",
-            "title": "Ulangan unit 11",
+            "title": "Ulangan unit 15",
             "playable": true
           },
           "items": [
@@ -1812,14 +2059,7 @@
             "vocab:omatsuri",
             "vocab:shiai",
             "vocab:hanabi",
-            "kanji:言",
-            "kanji:読",
-            "kanji:聞",
-            "kanji:入",
-            "kanji:電",
-            "kanji:東",
-            "kanji:京",
-            "kanji:広"
+            "kanji:長"
           ],
           "words": [
             "vocab:nyuusu",
@@ -1834,9 +2074,9 @@
         },
         {
           "id": "u14",
-          "stage": 7,
+          "stage": 20,
           "order": 2,
-          "code": "12",
+          "code": "16",
           "title": "Yang Mana dan Kapan",
           "goal": "Menjelaskan orang dan benda dengan kalimat, bilang kapan sesuatu terjadi, dan memberi petunjuk jalan",
           "romajiMode": "always",
@@ -1872,7 +2112,7 @@
           ],
           "test": {
             "id": "u14-test",
-            "title": "Ulangan unit 12",
+            "title": "Ulangan unit 16",
             "playable": true
           },
           "items": [
@@ -1901,9 +2141,6 @@
             "vocab:demasu",
             "vocab:botan",
             "vocab:oshimasu",
-            "kanji:目",
-            "kanji:元",
-            "kanji:長",
             "kanji:白",
             "kanji:道"
           ],
@@ -1921,24 +2158,24 @@
       ]
     },
     {
-      "id": 8,
+      "id": 21,
       "city": "hiroshima",
-      "number": 7,
+      "number": 9,
       "level": "N5",
       "title": "Saling Membantu",
       "available": true,
       "exam": {
-        "id": "tahap-8-ujian",
-        "title": "Ujian Tahap 7",
+        "id": "tahap-21-ujian",
+        "title": "Ujian Tahap 9",
         "badge": "siap-n5"
       },
       "summary": "Menerima dan memberi bantuan, berandai-andai, dan menyusun rencana masa depan.",
       "units": [
         {
           "id": "u15",
-          "stage": 8,
+          "stage": 21,
           "order": 1,
-          "code": "13",
+          "code": "17",
           "title": "Saling Membantu",
           "goal": "Bilang siapa memberi apa, dan siapa membantu siapa",
           "romajiMode": "always",
@@ -1974,7 +2211,7 @@
           ],
           "test": {
             "id": "u15-test",
-            "title": "Ulangan unit 13",
+            "title": "Ulangan unit 17",
             "playable": true
           },
           "items": [
@@ -2014,9 +2251,9 @@
         },
         {
           "id": "u16",
-          "stage": 8,
+          "stage": 21,
           "order": 2,
-          "code": "14",
+          "code": "18",
           "title": "Kalau dan Seandainya",
           "goal": "Berandai-andai, bilang syarat dan \"walaupun\", lalu cerita mimpi masa depan",
           "romajiMode": "always",
@@ -2052,7 +2289,7 @@
           ],
           "test": {
             "id": "u16-test",
-            "title": "Ulangan unit 14",
+            "title": "Ulangan unit 18",
             "playable": true
           },
           "items": [
@@ -2260,141 +2497,888 @@
       "id": 10,
       "city": "okayama",
       "number": 2,
+      "level": "N5",
       "title": "Sambil dan Juga",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-10-ujian",
+        "title": "Ujian Tahap 2",
+        "badge": "santai-okayama"
+      },
       "summary": "Dua kegiatan sekaligus, beberapa alasan, dan keadaan barang.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u3",
+          "stage": 10,
+          "order": 1,
           "code": "3",
-          "title": "Sambil"
+          "title": "Sambil",
+          "goal": "Menyebut dua kegiatan sekaligus dan memberi beberapa alasan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u3-l1",
+              "title": "Sambil minum kopi",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u3-l2",
+              "title": "Murah, dekat pula",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u3-l3",
+              "title": "Latihan sambil dan alasan",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u3-l4",
+              "title": "Memilih penginapan",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u3-test",
+            "title": "Ulangan unit 3",
+            "playable": true
+          },
+          "items": [
+            "pattern:nagara",
+            "vocab:kafe",
+            "vocab:arukimasu",
+            "vocab:rajio",
+            "pattern:shi-shi",
+            "pattern:soreni",
+            "pattern:kara-futsuu",
+            "vocab:okayama",
+            "vocab:ryokan",
+            "vocab:momo",
+            "vocab:benri",
+            "kanji:岡"
+          ],
+          "words": ["vocab:kafe", "vocab:rajio", "vocab:okayama", "vocab:ryokan", "vocab:momo"]
         },
         {
+          "id": "k2-u4",
+          "stage": 10,
+          "order": 2,
           "code": "4",
-          "title": "Keadaan Barang"
+          "title": "Keadaan Barang",
+          "goal": "Menjelaskan keadaan benda, persiapan, dan hal yang terlanjur terjadi",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u4-l1",
+              "title": "Pintunya terbuka",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u4-l2",
+              "title": "Sudah disiapkan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u4-l3",
+              "title": "Waduh, ketinggalan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u4-l4",
+              "title": "Siap-siap jalan",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u4-test",
+            "title": "Ulangan unit 4",
+            "playable": true
+          },
+          "items": [
+            "pattern:te-arimasu",
+            "vocab:doa",
+            "vocab:akimasu",
+            "vocab:shimarimasu",
+            "vocab:kowaremasu",
+            "vocab:keshimasu",
+            "vocab:denki",
+            "pattern:te-okimasu",
+            "vocab:yoyakushimasu",
+            "vocab:shirabemasu",
+            "pattern:te-shimaimashita",
+            "vocab:kowashimasu"
+          ],
+          "words": ["vocab:doa", "vocab:denki"]
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 11,
       "city": "okayama",
       "number": 3,
+      "level": "N5",
       "title": "Rencana",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-11-ujian",
+        "title": "Ujian Tahap 3",
+        "badge": "perencana"
+      },
       "summary": "Mengajak dengan santai, bilang niat, dan memberi saran.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u5",
+          "stage": 11,
+          "order": 1,
           "code": "5",
-          "title": "Ayo dan Niat"
+          "title": "Ayo dan Niat",
+          "goal": "Mengajak teman dengan santai, bilang rencana, dan mau mencoba hal baru",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u5-l1",
+              "title": "Yuk, jalan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u5-l2",
+              "title": "Rencanaku",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u5-l3",
+              "title": "Coba dulu",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u5-l4",
+              "title": "Rencana ke Kurashiki",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u5-test",
+            "title": "Ulangan unit 5",
+            "playable": true
+          },
+          "items": [
+            "pattern:ikou",
+            "vocab:kibidango",
+            "vocab:kimemasu",
+            "pattern:you-to-omoimasu",
+            "pattern:tsumori",
+            "vocab:rainen",
+            "vocab:shinkansen",
+            "pattern:te-mimasu"
+          ],
+          "words": ["vocab:kibidango", "vocab:rainen", "vocab:shinkansen"]
         },
         {
+          "id": "k2-u6",
+          "stage": 11,
+          "order": 2,
           "code": "6",
-          "title": "Saran"
+          "title": "Saran",
+          "goal": "Memberi saran dan menebak cuaca atau keadaan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u6-l1",
+              "title": "Sebaiknya begitu",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u6-l2",
+              "title": "Mungkin hujan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u6-l3",
+              "title": "Latihan saran dan dugaan",
+              "kind": "campur",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u6-l4",
+              "title": "Di klinik",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u6-test",
+            "title": "Ulangan unit 6",
+            "playable": true
+          },
+          "items": [
+            "pattern:ta-hou-ga-ii",
+            "pattern:nai-hou-ga-ii",
+            "vocab:murishimasu",
+            "pattern:deshou-dugaan",
+            "pattern:kamoshiremasen",
+            "vocab:tenkiyohou",
+            "vocab:kumori",
+            "vocab:yuki",
+            "vocab:okuremasu",
+            "vocab:haremasu",
+            "kanji:朝",
+            "kanji:持"
+          ],
+          "words": ["vocab:tenkiyohou", "vocab:kumori", "vocab:yuki"]
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 12,
       "city": "okayama",
       "number": 4,
+      "level": "N5",
       "title": "Kalau dan Supaya",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-12-ujian",
+        "title": "Ujian Tahap 4",
+        "badge": "si-tekun"
+      },
       "summary": "Syarat, tujuan, dan usaha.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u7",
+          "stage": 12,
+          "order": 1,
           "code": "7",
-          "title": "Kalau Begitu"
+          "title": "Kalau Begitu",
+          "goal": "Menyebut syarat, bertanya cara, dan menanggapi topik dengan \"kalau\"",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u7-l1",
+              "title": "Kalau ada waktu",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u7-l2",
+              "title": "Sebaiknya bagaimana?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u7-l3",
+              "title": "Kalau soal oleh-oleh",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u7-l4",
+              "title": "Ke Korakuen",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u7-test",
+            "title": "Ulangan unit 7",
+            "playable": true
+          },
+          "items": [
+            "pattern:ba",
+            "pattern:nakereba-joken",
+            "vocab:oshiro",
+            "vocab:isogimasu",
+            "vocab:renraku",
+            "pattern:ba-ii",
+            "vocab:uketsuke",
+            "pattern:nara"
+          ],
+          "words": ["vocab:oshiro", "vocab:renraku", "vocab:uketsuke"]
         },
         {
+          "id": "k2-u8",
+          "stage": 12,
+          "order": 2,
           "code": "8",
-          "title": "Supaya"
+          "title": "Supaya",
+          "goal": "Menyebut tujuan, usaha, dan perubahan kemampuan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u8-l1",
+              "title": "Supaya tidak lupa",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u8-l2",
+              "title": "Sekarang sudah bisa",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u8-l3",
+              "title": "Demi perjalanan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u8-l4",
+              "title": "Kenapa belajar bahasa Jepang?",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u8-test",
+            "title": "Ulangan unit 8",
+            "playable": true
+          },
+          "items": [
+            "pattern:youni",
+            "vocab:memo",
+            "vocab:miemasu",
+            "vocab:renshuushimasu",
+            "pattern:youni-narimashita",
+            "pattern:tameni",
+            "vocab:tamemasu",
+            "vocab:kenkou",
+            "kanji:使"
+          ],
+          "words": ["vocab:memo", "vocab:kenkou"]
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 13,
       "city": "okayama",
       "number": 5,
+      "level": "N5",
       "title": "Kelihatannya",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-13-ujian",
+        "title": "Ujian Tahap 5",
+        "badge": "kabar-angin"
+      },
       "summary": "Menilai dari penampilan, bilang terlalu, dan menyampaikan kabar.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u9",
+          "stage": 13,
+          "order": 1,
           "code": "9",
-          "title": "Kelihatannya Enak"
+          "title": "Kelihatannya Enak",
+          "goal": "Menilai barang dari penampilannya, bilang terlalu, dan mudah atau susah dipakai",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u9-l1",
+              "title": "Kelihatannya enak",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u9-l2",
+              "title": "Terlalu mahal",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u9-l3",
+              "title": "Mudah dipakai",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u9-l4",
+              "title": "Memilih oleh-oleh",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u9-test",
+            "title": "Ulangan unit 9",
+            "playable": true
+          },
+          "items": [
+            "pattern:sou-mitame",
+            "vocab:amai",
+            "vocab:omoi",
+            "vocab:karui",
+            "pattern:sugimasu",
+            "vocab:karee",
+            "pattern:yasui-nikui",
+            "vocab:apuri"
+          ],
+          "words": ["vocab:karee", "vocab:apuri"]
         },
         {
+          "id": "k2-u10",
+          "stage": 13,
+          "order": 2,
           "code": "10",
-          "title": "Katanya"
+          "title": "Katanya",
+          "goal": "Menyampaikan kabar yang didengar dan menebak dari apa yang terlihat",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u10-l1",
+              "title": "Katanya besok hujan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u10-l2",
+              "title": "Sepertinya tutup",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u10-l3",
+              "title": "Kabarnya ramai",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u10-l4",
+              "title": "Kabar festival",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u10-test",
+            "title": "Ulangan unit 10",
+            "playable": true
+          },
+          "items": [
+            "pattern:sou-denbun",
+            "vocab:uwasa",
+            "pattern:youdesu",
+            "pattern:rashii",
+            "vocab:ooi"
+          ],
+          "words": ["vocab:uwasa"]
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 14,
       "city": "okayama",
       "number": 6,
+      "level": "N5",
       "title": "Dikenai dan Disuruh",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-14-ujian",
+        "title": "Ujian Tahap 6",
+        "badge": "tahan-banting"
+      },
       "summary": "Kalimat pasif dan kausatif untuk cerita sehari-hari.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u11",
+          "stage": 14,
+          "order": 1,
           "code": "11",
-          "title": "Kena Juga"
+          "title": "Kena Juga",
+          "goal": "Bercerita tentang hal yang menimpamu dan hal yang dibuat atau dipakai banyak orang",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u11-l1",
+              "title": "Dimarahi dan dipuji",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u11-l2",
+              "title": "Kena sial",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u11-l3",
+              "title": "Dibuat di Okayama",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u11-l4",
+              "title": "Hari yang sial",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u11-test",
+            "title": "Ulangan unit 11",
+            "playable": true
+          },
+          "items": [
+            "pattern:ukemi",
+            "vocab:shikarimasu",
+            "vocab:homemasu",
+            "vocab:yobimasu",
+            "pattern:ukemi-meiwaku",
+            "vocab:fumimasu",
+            "vocab:nusumimasu",
+            "vocab:ashi",
+            "pattern:ukemi-de",
+            "vocab:keisatsu",
+            "kanji:足"
+          ],
+          "words": ["vocab:ashi", "vocab:keisatsu"]
         },
         {
+          "id": "k2-u12",
+          "stage": 14,
+          "order": 2,
           "code": "12",
-          "title": "Menyuruh dan Membiarkan"
+          "title": "Menyuruh dan Membiarkan",
+          "goal": "Menyebut siapa menyuruh atau membiarkan, dan minta izin dengan sopan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u12-l1",
+              "title": "Disuruh bersih-bersih",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u12-l2",
+              "title": "Dibiarkan bermain",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u12-l3",
+              "title": "Izinkan saya",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u12-l4",
+              "title": "Kerja paruh waktu",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u12-test",
+            "title": "Ulangan unit 12",
+            "playable": true
+          },
+          "items": [
+            "pattern:shieki",
+            "vocab:tenchou",
+            "pattern:shieki-kyoka",
+            "pattern:sasete-kudasai",
+            "vocab:kangaemasu"
+          ],
+          "words": ["vocab:tenchou"]
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 15,
       "city": "okayama",
       "number": 7,
+      "level": "N5",
       "title": "Sopan untuk Tamu",
-      "available": false,
+      "available": true,
+      "exam": {
+        "id": "tahap-15-ujian",
+        "title": "Ujian Tahap 7",
+        "badge": "tuan-rumah"
+      },
       "summary": "Pertanyaan sisipan, kegiatan sebagai benda, dan bahasa hormat.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u13",
+          "stage": 15,
+          "order": 1,
           "code": "13",
-          "title": "Apakah dan Bahwa"
+          "title": "Apakah dan Bahwa",
+          "goal": "Menyisipkan pertanyaan, menyebut kegiatan sebagai benda, dan memberi alasan dengan halus",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u13-l1",
+              "title": "Tahu jam berapa?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u13-l2",
+              "title": "Belajar itu menyenangkan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u13-l3",
+              "title": "Karena hujan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u13-l4",
+              "title": "Di museum",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u13-test",
+            "title": "Ulangan unit 13",
+            "playable": true
+          },
+          "items": [
+            "pattern:ka-umekomi",
+            "pattern:ka-dou-ka",
+            "vocab:hajimarimasu",
+            "pattern:no-wa",
+            "pattern:no-ga-suki",
+            "vocab:nigate",
+            "pattern:node",
+            "vocab:bijutsukan"
+          ],
+          "words": ["vocab:bijutsukan"]
         },
         {
+          "id": "k2-u14",
+          "stage": 15,
+          "order": 2,
           "code": "14",
-          "title": "Bahasa Hormat"
+          "title": "Bahasa Hormat",
+          "goal": "Bicara dengan hormat kepada tamu dan orang yang lebih tua",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u14-l1",
+              "title": "Silakan masuk",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u14-l2",
+              "title": "Mau makan apa?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u14-l3",
+              "title": "Sudah pulang",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u14-l4",
+              "title": "Di penginapan",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u14-test",
+            "title": "Ulangan unit 14",
+            "playable": true
+          },
+          "items": [
+            "pattern:o-kudasai",
+            "pattern:sonkeigo",
+            "vocab:irasshaimasu",
+            "vocab:meshiagarimasu",
+            "vocab:osshaimasu",
+            "pattern:o-ni-narimasu"
+          ],
+          "words": []
         }
-      ],
-      "units": []
+      ]
     },
     {
       "id": 16,
       "city": "okayama",
       "number": 8,
-      "title": "Sampai Jumpa, Hiroshima",
-      "available": false,
+      "level": "N5",
+      "title": "Sampai Jumpa, Okayama",
+      "available": true,
+      "exam": {
+        "id": "tahap-16-ujian",
+        "title": "Ujian Tahap 8",
+        "badge": "tamat-okayama"
+      },
       "summary": "Bahasa rendah hati, tahap kegiatan, dan berpamitan.",
-      "unitCount": 2,
-      "plannedUnits": [
+      "units": [
         {
+          "id": "k2-u15",
+          "stage": 16,
+          "order": 1,
           "code": "15",
-          "title": "Bahasa Rendah Hati"
+          "title": "Bahasa Rendah Hati",
+          "goal": "Merendahkan diri dengan sopan saat memperkenalkan diri, menawarkan bantuan, dan meminta tolong",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u15-l1",
+              "title": "Saya datang dari Indonesia",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u15-l2",
+              "title": "Saya bawakan",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u15-l3",
+              "title": "Bisakah Anda ...?",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u15-l4",
+              "title": "Perkenalan di acara",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u15-test",
+            "title": "Ulangan unit 15",
+            "playable": true
+          },
+          "items": [
+            "pattern:kenjougo",
+            "vocab:mairimasu",
+            "vocab:orimasu-humble",
+            "vocab:itashimasu",
+            "vocab:moushimasu",
+            "pattern:o-shimasu",
+            "pattern:te-itadakemasenka"
+          ],
+          "words": []
         },
         {
+          "id": "k2-u16",
+          "stage": 16,
+          "order": 2,
           "code": "16",
-          "title": "Baru Saja"
+          "title": "Baru Saja",
+          "goal": "Menyebut tahap kegiatan dan berpamitan sebelum ke kota berikutnya",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "k2-u16-l1",
+              "title": "Baru mau berangkat",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u16-l2",
+              "title": "Baru saja datang",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u16-l3",
+              "title": "Selama di Jepang",
+              "kind": "pola",
+              "sessions": 3,
+              "playableSessions": 3
+            },
+            {
+              "id": "k2-u16-l4",
+              "title": "Sampai jumpa",
+              "kind": "cerita",
+              "sessions": 3,
+              "playableSessions": 3
+            }
+          ],
+          "test": {
+            "id": "k2-u16-test",
+            "title": "Ulangan unit 16",
+            "playable": true
+          },
+          "items": [
+            "pattern:tokoro",
+            "pattern:ta-bakari",
+            "vocab:sakki",
+            "vocab:hajimemasu",
+            "pattern:aida-ni",
+            "vocab:tsugi"
+          ],
+          "words": ["vocab:sakki", "vocab:tsugi"]
         }
-      ],
-      "units": []
+      ]
     }
   ],
   "focus": [

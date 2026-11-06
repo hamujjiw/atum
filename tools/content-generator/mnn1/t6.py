@@ -7,12 +7,12 @@ from t3 import I_DESU, KUNAI, GA_SUKI, GA_ARU, KARA, TOTEMO, DOU, GA_JOUZU, GA_W
 from t4 import NI_GA, POS, KAI
 from t5 import TAI, TE_KUDASAI, TE_IMASU, TEKARA, TE_CHAIN, NI_IKU
 
-stage(6, 'Bentuk Kata Kerja', 'Verb Forms',
+stage(8, 'Bentuk Kata Kerja', 'Verb Forms',
       'Bentuk nai, bentuk kamus, bentuk ta, pengalaman, dan bicara santai dengan teman.',
       'The nai form, dictionary form, ta form, experiences, and casual talk with friends.', 'ahli-bentuk-te')
 
 # =====================================================================================================
-unit('u11', 6, 'Harus dan Bisa', 'Musts and Abilities',
+unit('u11', 8, 'Harus dan Bisa', 'Musts and Abilities',
      'Melarang dengan sopan, bilang harus atau tidak perlu, dan bercerita kemampuan serta hobi',
      'Ask people not to do things, say what you must or need not do, and talk about skills and hobbies', [
          ('Jangan, ya', "Please don't", 'pola'),
@@ -238,7 +238,7 @@ lesson(
 end_unit()
 
 # =====================================================================================================
-unit('u12', 6, 'Pengalaman dan Santai', 'Experiences and Casual Talk',
+unit('u12', 8, 'Pengalaman dan Santai', 'Experiences and Casual Talk',
      'Cerita pengalaman, beberapa kegiatan sekaligus, perubahan, dan bicara santai dengan teman',
      'Talk about experiences, several activities at once, changes, and chat casually with friends', [
          ('Pernah?', 'Have you ever?', 'pola'),
@@ -456,5 +456,5 @@ lesson(
 )
 end_unit()
 
-stage_exam(6)
-checkpoint(6)
+stage_exam(8)
+checkpoint(8)

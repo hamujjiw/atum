@@ -9,6 +9,7 @@ import {
   expectNoHorizontalScroll,
   freshStart,
   playUntil,
+  summaryNext,
   settled,
   type Answerer,
 } from './helpers.ts'
@@ -144,6 +145,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByText('Tanpa bantuan')).toBeVisible()
   await expect(page.locator('rt')).toHaveCount(0)
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  await summaryNext(page)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
@@ -186,38 +188,56 @@ test('pengguna lama yang belum melihat animasi tiba diarahkan ke sana dari peta'
   await expect(page).toHaveURL(/\/tiba/)
 })
 
-test('tes penempatan: semua tahap dikuasai, paling jauh melewati Tahap 4', async ({ page }) => {
+test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
+  page,
+}) => {
   await recordSpeech(page)
   await onboard(page, /Sudah bisa hiragana Tes/)
   await expect(page).toHaveURL(/\/tes/)
   await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers())
+  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
   await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
   // Katakana ikut diuji walau di onboarding hanya memilih hiragana.
   await expect(page.getByText(/Katakana: lulus 2 dari 2 tingkat/)).toBeVisible()
-  // Lulus melompat dua tahap: 1, 3, lalu 4. Pos tahap hanya ada untuk keempat tahap Kota 1, jadi nilai
-  // sempurna mulai di unit pertama Hiroshima.
+  // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
   await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Kenalan: 6 dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 4 Di Kota: [56] dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 2 Ini Apa/)).toHaveCount(0)
-  await expect(page.getByText(/Tahap 5 /)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Unit 1:/ })).toBeVisible()
+  await button(page, 'Coba tes Hiroshima').click()
+  await playUntil(page, /Kamu mulai di Hiroshima/, placementAnswers())
+  // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
+  await expect(page.getByText(/Hiroshima · Tahap 1 Jam dan Hari: [56] dari 6/)).toBeVisible()
+  await expect(page.getByText(/Hiroshima · Tahap 4 Suka: [56] dari 6/)).toBeVisible()
+  await expect(page.getByText(/Hiroshima · Tahap 5 /)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /Hiroshima, Unit 9:/ })).toBeVisible()
+  await expect(page.getByText(/Semua unit Fukuoka dan Hiroshima Unit 1 sampai 8/)).toBeVisible()
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai.
   await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*u3-l1/)
+  await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*u8-l1/)
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
-  await expect(page).toHaveURL(/\/pelajaran\/u3-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/u8-l1/)
   const saved = await page.evaluate(
     () =>
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
         ?.costume,
   )
   expect(saved).toBe('samurai')
+})
+
+test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {
+  await recordSpeech(page)
+  await onboard(page, /Sudah bisa hiragana Tes/)
+  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
+  await button(page, 'Mulai dari Fukuoka').click()
+  await expect(page.getByRole('heading', { name: /Kamu mulai dari Unit 1:/ })).toBeVisible()
+  await expect(page.getByText(/ditandai selesai di peta/)).toHaveCount(0)
 })
 
 test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
@@ -278,6 +298,7 @@ test('jari paw selesai: XP mengisi cincin pertumbuhan kucing', async ({ page }) 
   })
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  await summaryNext(page)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
   await expect(page.getByRole('progressbar', { name: /^Level \d+$/ })).toBeVisible()
@@ -297,6 +318,7 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await button(page, /^Pelajari huruf/).click()
   await expect(page.getByText('Huruf baru').first()).toBeVisible()
   await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
+  await summaryNext(page)
   await button(page, 'Lanjut').click()
   await expect(page.getByText(/2 dari 104 huruf dipelajari/)).toBeVisible()
 })
@@ -311,6 +333,7 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await expect(page.getByText('Kanji baru').first()).toBeVisible()
   await expect(page.getByText('Bacaan on')).toBeVisible()
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
+  await summaryNext(page)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByText(/^2 \/ \d+ tercap$/)).toBeVisible()
@@ -393,9 +416,9 @@ test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk 
         }
       ).progress.units,
   )
-  for (const id of ['u3', 'u4', 'u5', 'u6', 'tahap-2-ujian', 'tahap-3-ujian'])
+  for (const id of ['u3', 'u3b', 'u4', 'u4b', 'tahap-2-ujian', 'tahap-3-ujian'])
     expect(units[id]?.status).toBe('completed')
-  expect(units.u7?.status).toBeUndefined()
+  expect(units.u5?.status).toBeUndefined()
 })
 
 test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async ({ page }) => {
@@ -422,6 +445,7 @@ test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async
     await button(page, 'Lanjut').click()
   }
   await expect(page.getByText('Obrolan selesai!')).toBeVisible()
+  await summaryNext(page)
   await button(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/belajar/)
   const chats = await page.evaluate(
@@ -570,7 +594,7 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
   expect(saved?.settings?.catName).toBe('Bubu')
 })
 
-test('onboarding: alasan menjadi anime ditolak lalu kembali ke pilihan', async ({ page }) => {
+test('onboarding: pilihan alasan muat satu layar di HP kecil', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
@@ -578,19 +602,12 @@ test('onboarding: alasan menjadi anime ditolak lalu kembali ke pilihan', async (
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
   await button(page, /^Adopsi /).click()
-  // Lima pilihan alasan tetap muat satu layar di HP kecil.
   await page.getByRole('radio', { name: /Budaya/ }).waitFor()
   await settled(page)
   expect(
     await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight),
   ).toBe(true)
-  await page.getByRole('radio', { name: /Menjadi anime sepenuhnya/ }).click()
-  const nope = page.getByRole('dialog', { name: /Yang bener aja/ })
-  await expect(nope).toBeVisible()
-  await expect(nope.getByRole('button')).toHaveCount(1)
-  await nope.getByRole('button', { name: 'Kembali' }).click()
-  await expect(nope).toBeHidden()
-  await expect(page.getByRole('radio', { name: /Budaya/ })).toBeVisible()
+  await expect(page.getByRole('radio', { name: /Menjadi anime/ })).toHaveCount(0)
   await expect(button(page, 'Lanjut')).toBeDisabled()
 })
 
@@ -639,7 +656,7 @@ test('mode gelap mengikuti HP dan bisa diatur di pengaturan', async ({ page }) =
   await page.emulateMedia({ colorScheme: 'dark' })
   await applyPreset(page, /^Pelajar aktif/)
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  expect(await background()).toBe('rgb(18, 21, 28)')
+  expect(await background()).toBe('rgb(15, 28, 36)')
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'Terang' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')

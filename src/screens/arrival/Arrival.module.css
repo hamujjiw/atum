@@ -321,6 +321,15 @@
   animation: fact-in var(--duration-base) var(--ease-out) 400ms backwards;
 }
 
+/* Saat kucing tuan rumah bicara, kartu fakta menyingkir supaya gelembungnya tidak tertutup. */
+.factAway {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
+}
+
 .factLabel {
   color: var(--color-primary-ink);
   font-size: var(--text-micro);

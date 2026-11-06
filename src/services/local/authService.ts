@@ -75,6 +75,16 @@ export const authService: AuthService = {
     return OK
   },
 
+  async requestPasswordReset() {
+    await wait(SIMULATED_DELAY)
+    return OK
+  },
+
+  async setNewPassword() {
+    await wait(SIMULATED_DELAY)
+    return OK
+  },
+
   async signOut() {
     store.replace(initialState())
   },

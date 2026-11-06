@@ -7,13 +7,13 @@ import type { Course, Item } from './content'
  */
 export const SHELF_THEMES = [
   { id: 'angka', chars: '一二三四五六七八九十百千万円' },
-  { id: 'waktu', chars: '今何時半午前後分毎週年日月火水木金土曜休' },
+  { id: 'waktu', chars: '今何時半午前後分毎週年日月火水木金土曜休朝' },
   { id: 'orang', chars: '私人友先生学校名男女子母父自' },
-  { id: 'benda', chars: '本語車電話間目手' },
+  { id: 'benda', chars: '本語車電話間目手足' },
   { id: 'sifat', chars: '大小高安新古長好少白元広多' },
   { id: 'arah', chars: '上下中右左外北南東西' },
-  { id: 'kota', chars: '駅出入口店道町京' },
-  { id: 'kegiatan', chars: '行来見食飲買書読言会聞休' },
+  { id: 'kota', chars: '駅出入口店道町京岡' },
+  { id: 'kegiatan', chars: '行来見食飲買書読言会聞休持使' },
   { id: 'alam', chars: '天気雨山花川海犬' },
   { id: 'jalan', chars: '島乗降近遠' },
 ] as const

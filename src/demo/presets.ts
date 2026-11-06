@@ -339,9 +339,9 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
     case 'mulaiKanji':
       return withMascot(startingKanji(now), 'atum')
     case 'mulaiTahap3':
-      return withMascot(stagesDone(now, 2, 720), 'mochi')
+      return withMascot(stagesDone(now, 3, 720), 'mochi')
     case 'mulaiTahap8':
-      return withMascot(stagesDone(now, 7, 2450), 'ace')
+      return withMascot(stagesDone(now, 8, 2450), 'ace')
     case 'siapTiket':
       return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':

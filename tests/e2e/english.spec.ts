@@ -1,5 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
-import { applyPreset, expectNoHorizontalScroll, freshStart, LABELS, playUntil } from './helpers.ts'
+import {
+  applyPreset,
+  expectNoHorizontalScroll,
+  freshStart,
+  LABELS,
+  playUntil,
+  summaryNext,
+} from './helpers.ts'
 
 const NEW_LETTER = /New character/
 
@@ -61,6 +68,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Continue').click()
   await expect(page.getByText('No hints')).toBeVisible()
   await playUntil(page, /Lesson complete|Perfect score/, undefined, LABELS.en)
+  await summaryNext(page, 'Continue')
   await button(page, 'Continue').click()
   await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
   await button(page, 'Maybe later').click()
@@ -77,11 +85,11 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
 
   await page.goto('/belajar')
   await expect(page.getByRole('button', { name: 'Stage 1 exam, locked' })).toBeVisible()
-  await expect(page.getByText('Time and Activities').first()).toBeVisible()
+  await expect(page.getByText('Time and Days').first()).toBeVisible()
 
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
-  await expect(page.getByText('Waktu dan Kegiatan').first()).toBeVisible()
+  await expect(page.getByText('Jam dan Hari').first()).toBeVisible()
 })

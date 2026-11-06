@@ -119,7 +119,7 @@ export function PawMap({
         />
       )}
       {stages.map((stage, stageIndex) => (
-        <section key={stage.meta.id} className={styles.stage} data-tahap={tahapOf(stage.meta.id)}>
+        <section key={stage.meta.id} className={styles.stage} data-tahap={tahapOf(stage.meta)}>
           <StageBanner stage={stage} onSkip={handlers.onSkipStage} />
           {stage.units.map((unit, unitIndex) => {
             const step = (offsets[stageIndex] ?? 0) + unitIndex + 1
@@ -198,7 +198,7 @@ function UnitBar({
   return (
     <div className={styles.barWrap} data-hidden={hidden || undefined} aria-hidden={hidden}>
       <div className={styles.barInner}>
-        <div ref={barRef} className={styles.unitBar} data-tahap={tahapOf(stage.meta.id)}>
+        <div ref={barRef} className={styles.unitBar} data-tahap={tahapOf(stage.meta)}>
           <span key={unit.meta.id} className={styles.barText}>
             <span className={styles.barKicker}>
               {t.home.unitBarKicker(stageNumber(stage.meta), unit.meta.code)}

@@ -15,6 +15,7 @@ import { TicketRoute } from '@/screens/lesson/TicketRoute'
 import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
 import { Arrival } from '@/screens/arrival/Arrival'
 import { AuthCallback } from '@/screens/login/AuthCallback'
+import { NewPassword } from '@/screens/login/NewPassword'
 import { Login } from '@/screens/login/Login'
 import { Onboarding } from '@/screens/onboarding/Onboarding'
 import { Placement } from '@/screens/placement/Placement'
@@ -47,6 +48,7 @@ const routes: RouteObject[] = [
       { element: <RequireSignedOut />, children: [{ path: 'mulai', element: <Welcome /> }] },
       { path: 'masuk', element: <Login /> },
       { path: 'masuk/lanjut', element: <AuthCallback /> },
+      { path: 'masuk/sandi-baru', element: <NewPassword /> },
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },

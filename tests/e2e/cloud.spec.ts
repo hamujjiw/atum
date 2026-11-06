@@ -97,6 +97,47 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
 })
 
+test('akun: lupa kata sandi mengirim tautan, lalu sandi baru dipakai untuk masuk', async ({
+  page,
+}) => {
+  const rina = { ...RINA }
+  const server = await fakeSupabase(page, [rina])
+  seedProfile(server, rina.id, 'Rina')
+  await start(page)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lupa kata sandi?').click()
+  await expect(page.getByRole('heading', { name: 'Atur ulang kata sandi' })).toBeVisible()
+  await page.getByLabel('Email').fill(rina.email)
+  await button(page, 'Kirim tautan').click()
+  // Pesannya sama untuk email terdaftar atau tidak.
+  await expect(page.getByText(`Kalau ${rina.email} terdaftar`)).toBeVisible()
+  expect(server.recoveries).toEqual([rina.email])
+
+  // Tautan di email membuka /masuk/sandi-baru dengan sesi pemulihan.
+  await page.goto('/mulai')
+  await signInWithEmail(page, rina.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  await page.goto('/masuk/sandi-baru')
+  await page.getByLabel('Kata sandi baru').fill('pendek')
+  await button(page, 'Simpan dan masuk').click()
+  await expect(page.getByRole('alert').filter({ hasText: /minimal 8/i })).toBeVisible()
+  await page.getByLabel('Kata sandi baru').fill('sandibaru123')
+  await button(page, 'Simpan dan masuk').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  expect(rina.password).toBe('sandibaru123')
+})
+
+test('akun: tautan sandi baru tanpa sesi meminta tautan baru', async ({ page }) => {
+  await fakeSupabase(page, [{ ...RINA }])
+  await start(page)
+  await page.goto('/masuk/sandi-baru')
+  await page.getByLabel('Kata sandi baru').fill('sandibaru123')
+  await button(page, 'Simpan dan masuk').click()
+  await expect(page.getByText(/Tautannya sudah kedaluwarsa/)).toBeVisible()
+  await button(page, 'Minta tautan baru').click()
+  await expect(page.getByRole('heading', { name: 'Atur ulang kata sandi' })).toBeVisible()
+})
+
 test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obrolan unit mana pun', async ({
   page,
 }) => {

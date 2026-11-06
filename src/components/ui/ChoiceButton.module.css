@@ -1,7 +1,7 @@
 .choice {
-  --choice-border: var(--color-border);
+  --choice-border: var(--color-border-strong);
   --choice-edge: var(--color-border-strong);
-  --choice-bg: var(--color-surface);
+  --choice-bg: transparent;
   --choice-fg: var(--color-text);
 
   position: relative;
@@ -34,7 +34,7 @@
 
 @media (hover: hover) {
   .idle:hover:not(:disabled) {
-    --choice-bg: var(--color-background);
+    --choice-bg: var(--color-primary-faint);
   }
 }
 
@@ -50,9 +50,9 @@
 }
 
 .selected {
-  --choice-border: var(--color-primary-light);
-  --choice-edge: var(--color-primary-light);
-  --choice-bg: var(--color-primary-faint);
+  --choice-border: var(--color-primary);
+  --choice-edge: var(--color-primary);
+  --choice-bg: var(--color-primary-soft);
   --choice-fg: var(--color-primary-ink);
 }
 
@@ -96,8 +96,6 @@
   min-width: 24px;
   height: 24px;
   padding: 0 var(--space-1);
-  border: 2px solid var(--color-border);
-  border-radius: 6px;
   color: var(--color-text-muted);
   font-size: var(--text-small);
   line-height: 1;

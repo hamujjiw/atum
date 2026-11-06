@@ -4,7 +4,22 @@
 # Giliran `typed` dibalas dengan mengetik dan hanya dikoreksi, tanpa benar atau salah.
 from core import *
 
-chat('u3', 'rumah',
+chat('u3', 'stasiun',
+     'Kamu menunggu kereta di stasiun Hiroshima. {nama} juga menunggu di sebelahmu.',
+     "You're waiting for a train at Hiroshima Station. {nama} is waiting next to you.", [
+         turn('それは六ですか。', 'はい、六です。', ['いいえ、七です。', '三時です。'],
+              'Dia menunjuk nomor peron di depan kalian. Nomornya enam.',
+              'They point at the platform number in front of you. It is six.', typed=True),
+         turn('今何時ですか。', '三時です。', ['きょうはやすみです。', '七と八です。'],
+              'Jam stasiun menunjukkan jam tiga.', 'The station clock says three.', typed=True),
+         turn('あれは九ですか。', 'いいえ、七です。', ['はい、六です。', '午後二時です。'],
+              'Dia menunjuk nomor kereta di kejauhan. Nomornya tujuh.',
+              'They point at a train number in the distance. It is seven.'),
+         turn('あしたはやすみですか。', 'いいえ、あしたはやすみじゃないです。', ['きょうはやすみです。', '今十時です。'],
+              'Besok kamu tetap kerja.', 'You still work tomorrow.'),
+     ])
+
+chat('u3b', 'rumah',
      'Sore hari di rumah. {nama} teman serumahmu, dan kalian sedang mengatur jadwal minggu ini.',
      "An afternoon at home. {nama} is your housemate, and you're sorting out this week's plans.", [
          turn('今何時ですか。', '三時です。', ['きょうはやすみです。', 'いいえ、五時です。'],
@@ -20,7 +35,21 @@ chat('u3', 'rumah',
               'Kamu biasanya tidur jam sebelas.', 'You usually go to bed at eleven.'),
      ])
 
-chat('u4', 'stasiun',
+chat('u4', 'jalan',
+     'Pagi-pagi kamu bertemu {nama} di jalan dekat rumah.',
+     'Early in the morning you run into {nama} on the street near home.', [
+         turn('どこへ行きますか。', '駅へ行きます。', ['うちへ帰ります。', 'いいえ、行きません。'],
+              'Kamu mau ke stasiun.', "You're heading to the station."),
+         turn('何で行きますか。', 'バスで行きます。', ['一人で行きます。', 'ともだちと行きます。'],
+              'Kamu naik bus.', "You're taking the bus.", typed=True),
+         turn('だれと行きますか。', '一人で行きます。', ['ともだちと行きます。', 'バスで行きます。'],
+              'Kamu pergi sendirian.', "You're going alone.", typed=True),
+         turn('いつにほんへ行きますか。', 'らいしゅう行きます。', ['五月五日です。', 'ひこうきで行きますよ。'],
+              'Dia dengar kamu mau jalan-jalan ke Tokyo. Kamu berangkat minggu depan.',
+              "They heard you're going on a trip to Tokyo. You leave next week."),
+     ])
+
+chat('u4b', 'stasiun',
      'Kamu bertemu {nama} di stasiun. Dia ingin mengajakmu nonton film.',
      'You run into {nama} at the station. They want to invite you to a movie.', [
          turn('いっしょにえいがを見ませんか。', 'ええ、いいですね。', ['あしたはちょっと…。', '何も食べません。'],
@@ -50,7 +79,22 @@ chat('u5', 'restoran',
               'Kamu makan ramen pakai sumpit.', 'You eat ramen with chopsticks.'),
      ])
 
-chat('u6', 'jalan',
+chat('u6', 'toko',
+     'Kamu dan {nama} melihat-lihat barang di toko dekat stasiun.',
+     'You and {nama} are browsing a shop near the station.', [
+         turn('それは新しいパソコンですか。', 'わたしのパソコンは古いです。', ['新しいかばんです。', 'このくるまは高いです。'],
+              'Dia menunjuk komputer di tasmu. Komputermu sudah lama.',
+              'They point at the computer in your bag. It is old.'),
+         turn('そのみせはしずかですか。', 'あまりしずかじゃないです。', ['しずかなみせです。', '駅はにぎやかです。'],
+              'Dia menanyakan toko sebelah yang mau kalian datangi. Toko itu cukup ramai.',
+              "They ask about the shop next door you plan to visit. It's fairly busy.", typed=True),
+         turn('にほんごはどうですか。', 'とてもおもしろいです。', ['あまり高くないです。', 'このまちはしずかじゃないです。'],
+              'Menurutmu bahasa Jepang sangat menarik.', 'You think Japanese is really interesting.'),
+         turn('まちはどうですか。', 'このまちはとてもきれいです。', ['このまちはしずかじゃないです。', '大きい駅ですね。'],
+              'Menurutmu Hiroshima kota yang sangat cantik.', 'You think Hiroshima is a really pretty town.', typed=True),
+     ])
+
+chat('u6b', 'jalan',
      'Kamu dan {nama} jalan-jalan keliling kota sambil mengobrol.',
      'You and {nama} stroll around town and chat.', [
          turn('まちはどうですか。', 'しずかなまちです。', ['駅はにぎやかです。', 'このくるまは高いです。'],
@@ -82,7 +126,21 @@ chat('u7', 'rumah',
               'They want to shop on the way home. The supermarket is next to the hospital.', typed=True),
      ])
 
-chat('u8', 'toko',
+chat('u8', 'taman',
+     'Kamu dan {nama} duduk-duduk di taman sambil mengobrol soal keluarga dan kebiasaan.',
+     'You and {nama} are hanging out in the park, chatting about family and habits.', [
+         turn('かぞくは何人ですか。', '四人です。', ['三人います。', '週に一回です。'],
+              'Keluargamu empat orang.', 'There are four people in your family.', typed=True),
+         turn('週に何回テニスをしますか。', '週に一回です。', ['毎週テニスをします。', '四人です。'],
+              'Kamu main tenis sekali seminggu.', 'You play tennis once a week.', typed=True),
+         turn('うちから駅までどのくらいかかりますか。', 'あるいて十分かかります。', ['でんしゃで二時間かかります。', '一時間だけべんきょうしました。'],
+              'Dari rumahmu ke stasiun jalan kaki sepuluh menit.', "It's a ten-minute walk from your home to the station."),
+         turn('チケットを何まい買いましたか。', '五まい買いました。', ['みっつ買います。', 'チケットを三まいください。'],
+              'Kalian mau nonton pertandingan bareng. Kamu sudah beli lima tiket.',
+              "You're all going to a game together. You already bought five tickets."),
+     ])
+
+chat('u8b', 'toko',
      'Kamu belanja buah. {nama} pegawai tokonya.',
      "You're buying fruit. {nama} works at the shop.", [
          turn('いらっしゃいませ。', 'りんごをひとつください。', ['みかんはりんごより安いです。', 'ふたつあります。'],

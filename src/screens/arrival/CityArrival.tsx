@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import clipBackdrop from '@/assets/kota/tiba-latar.jpg'
 import clipTrain from '@/assets/kota/tiba-kereta.png'
 import hiroshimaArt from '@/assets/kota/hiroshima.svg'
+import okayamaArt from '@/assets/kota/okayama.jpg'
 import { Button, Cat } from '@/components/ui'
 import type { CityMeta } from '@/domain/content'
 import { useAppState } from '@/hooks/useAppState'
@@ -13,7 +14,7 @@ import { t } from '@/strings'
 import { StationSign } from '../home/CityBoard'
 import styles from './CityArrival.module.css'
 
-const ART: Record<string, string> = { hiroshima: hiroshimaArt }
+const ART: Record<string, string> = { hiroshima: hiroshimaArt, okayama: okayamaArt }
 
 type Step = 'rush' | 'sign' | 'stamp' | 'done'
 

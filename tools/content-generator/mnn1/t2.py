@@ -4,11 +4,17 @@ from t1 import (KA, WD, JA, NO, MO, SAN, KOKO, DOKO, HAI_SOU, R_TOMO)
 
 city('hiroshima', 'Hiroshima', '広島', 'ひろしま',
      'Dasar: kegiatan sehari-hari, jam dan hari, suka dan bisa, minta tolong, dan kanji yang paling umum.',
-     'The basics: daily routines, times and days, likes and skills, asking for help, and the most common kanji.')
+     'The basics: daily routines, times and days, likes and skills, asking for help, and the most common kanji.',
+     level=('Dasar', 'Basics'),
+     can=[('Bercerita kegiatan sehari-hari', 'Talk about your daily routine'),
+          ('Menyebut jam, hari, dan berapa lama', 'Say times, days, and how long things take'),
+          ('Bilang suka, bisa, dan ingin', 'Say what you like, can do, and want'),
+          ('Minta tolong dan minta izin', 'Ask for help and ask permission'),
+          ('Membaca kanji yang paling umum', 'Read the most common kanji')])
 
-stage(2, 'Waktu dan Kegiatan', 'Time and Activities',
-      'Angka, jam, hari, kata kerja sopan, pergi ke suatu tempat, dan mengajak teman.',
-      'Numbers, time, days, polite verbs, going places, and inviting friends.', 'jago-waktu')
+stage(2, 'Jam dan Hari', 'Time and Days',
+      'Angka dalam kanji, jam, hari, dan kata kerja sopan untuk bercerita kegiatan sehari-hari.',
+      'Numbers in kanji, time, days, and polite verbs to talk about your daily routine.', 'jago-waktu')
 
 KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二']
 JI = ['', 'いちじ', 'にじ', 'さんじ', 'よじ', 'ごじ', 'ろくじ', 'しちじ', 'はちじ', 'くじ', 'じゅうじ', 'じゅういちじ',
@@ -20,13 +26,13 @@ for _jp, _kana, _n in (('五分', 'ごふん', 5), ('十分', 'じゅっぷん',
     gloss(_jp, _kana, f'{_n} menit', f'{_n} minutes')
 
 # =====================================================================================================
-unit('u3', 2, 'Jam dan Hari', 'Time and Days',
-     'Menyebut angka, jam, dan hari, lalu bercerita kegiatan sehari-hari',
-     'Say numbers, times, and days, then talk about your daily routine', [
+unit('u3', 2, 'Jam Berapa?', 'What Time Is It?',
+     'Menyebut angka dalam kanji, bertanya dan menjawab jam, dan bilang hari ini libur',
+     'Read numbers in kanji, ask and tell the time, and say when you have a day off', [
          ('Angka', 'Numbers', 'pola'),
          ('Jam berapa?', 'What time is it?', 'pola'),
-         ('Bangun dan tidur', 'Waking up and sleeping', 'pola'),
-         ('Jadwal seminggu', 'A week of plans', 'cerita'),
+         ('Latihan angka dan jam', 'Numbers and time practice', 'campur'),
+         ('Jam berapa sekarang?', 'What time is it now?', 'cerita'),
      ])
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
@@ -167,6 +173,90 @@ def _r_ima(s):
           SHICHIJI_HAN, [GOZEN_KUJI, IIE_GOJI])
 
 
+# ---------- Pelajaran 3: latihan angka dan jam ----------
+@exam_extra
+def _r_yoji(s):
+    reply(s, 'Temanmu bertanya. Jam menunjukkan 5.00:', 'Your friend asks. The clock says 5:00:', IMA_YOJI_Q,
+          IIE_GOJI, [SANJI, SHICHIJI_HAN])
+
+
+@exam_extra
+def _r_ashita_yasumi(s):
+    reply(s, 'Rekan kerjamu bertanya. Besok kamu tetap kerja:', 'Your coworker asks. You still work tomorrow:',
+          ASHITA_YASUMI_Q, ASHITA_NEG, [KYOU_YASUMI, GOZEN_KUJI])
+
+
+def _r_roku(s):
+    reply(s, 'Temanmu menunjuk sebuah angka dan bertanya. Angka itu memang enam:',
+          'Your friend points at a number and asks. It really is six:', N_ROKU_Q, N_HAI_ROKU, [N_IIE_NANA, N_GO])
+
+
+def _r_kyuu(s):
+    reply(s, 'Temanmu menunjuk angka di papan. Angka itu tujuh:', 'Your friend points at a number on the board. It is seven:',
+          N_KYUU_Q, N_IIE_NANA, [N_HAI_ROKU, N_SAN])
+
+
+lesson(
+    lambda: sesi(sents=[N_ICHI_NI, N_SAN, N_YON_GO, N_ROKU_Q, N_HAI_ROKU, N_NANA_HACHI, N_KYUU_Q, N_IIE_NANA,
+                        N_YON_NEG, N_KYUU_JUU],
+                 extra=[_r_roku, change(N_SAN, 'neg')]),
+    lambda: sesi(sents=[IMA_NANJI, SANJI, IMA_JUUJI, SHICHIJI_HAN, GOZEN_KUJI, GOGO_NIJI, JUUJI_JUPPUN,
+                        IMA_SANJI_GOFUN, IMA_YOJI_Q, IIE_GOJI],
+                 extra=[_r_yoji, _r_ima]),
+    lambda: sesi(sents=[KYOU_YASUMI, ASHITA_YASUMI_Q, ASHITA_NEG, KYOU_GOGO_YASUMI, IMA_GOGO, GOZEN_Q, IIE_GOGO,
+                        N_ROKU_TO_KYUU, N_HACHI_NEG, N_SORE_NI],
+                 extra=[_r_kyuu, _r_ashita_yasumi]),
+)
+
+
+# ---------- Pelajaran 4: jam berapa sekarang? ----------
+def _r_juuji(s):
+    reply(s, 'Di stasiun, seseorang bertanya jam berapa. Jam menunjukkan 10.10:',
+          'At the station, someone asks the time. The clock says 10:10:', IMA_NANJI, JUUJI_JUPPUN,
+          [IMA_SANJI_GOFUN, GOGO_NIJI])
+
+
+def _r_gogo(s):
+    reply(s, 'Temanmu bertanya. Sekarang sudah lewat tengah hari:', "Your friend asks. It's already past noon:", GOZEN_Q,
+          IIE_GOGO, [GOZEN_KUJI, SANJI])
+
+
+def _s_gogo_yasumi(s):
+    scene(s, 'Kamu memberi tahu temanmu bahwa siang ini kamu libur.', 'You tell your friend you are free this afternoon.',
+          KYOU_GOGO_YASUMI, [ASHITA_YASUMI_Q, IMA_NANJI])
+
+
+def _s_rokuji_han(s):
+    scene(s, 'Kamu bilang ke temanmu sekarang jam setengah tujuh sore.', "You tell your friend it's 6:30 p.m. now.",
+          IMA_GOGO, [GOZEN_KUJI, SHICHIJI_HAN])
+
+
+def _s_yasumi(s):
+    scene(s, 'Kamu bilang ke rekan kerjamu bahwa hari ini kamu libur.', 'You tell your coworker you have today off.',
+          KYOU_YASUMI, [ASHITA_YASUMI_Q, IMA_JUUJI])
+
+
+lesson(
+    lambda: sesi(sents=[IMA_NANJI, SANJI, IMA_JUUJI, JUUJI_JUPPUN, IMA_SANJI_GOFUN, IIE_GOJI, IMA_YOJI_Q],
+                 extra=[_s_ima, _r_juuji, _r_yoji]),
+    lambda: sesi(sents=[GOZEN_Q, IIE_GOGO, IMA_GOGO, GOGO_NIJI, GOZEN_KUJI, SHICHIJI_HAN, IMA_NANJI],
+                 extra=[_r_gogo, _s_rokuji_han, _r_ima]),
+    lambda: sesi(sents=[KYOU_YASUMI, ASHITA_YASUMI_Q, ASHITA_NEG, KYOU_GOGO_YASUMI, N_SAN, N_YON_GO, N_GO],
+                 extra=[_s_gogo_yasumi, _s_yasumi, _r_ashita_yasumi]),
+)
+
+end_unit()
+
+# =====================================================================================================
+unit('u3b', 2, 'Kegiatan Harian', 'Daily Routine',
+     'Bercerita kegiatan sehari-hari, jam berapa melakukannya, dan hari apa',
+     'Talk about your daily routine, what time you do things, and on which day', [
+         ('Bangun dan tidur', 'Waking up and sleeping', 'pola'),
+         ('Jadwal seminggu', 'A week of plans', 'pola'),
+         ('Latihan kegiatan harian', 'Daily routine practice', 'campur'),
+         ('Sibuk, ya?', 'Busy, huh?', 'cerita'),
+     ])
+
 # ---------- Pelajaran 3: bangun dan tidur ----------
 okimasu = verb('okimasu', 'おきる', 'おきる', 'ru')
 nemasu = verb('nemasu', 'ねる', 'ねる', 'ru')
@@ -305,16 +395,93 @@ def _r_youbi(s):
           IIE_SUI, [KYOU_GETSU, SUI_YASUMI])
 
 
+# ---------- Pelajaran 3: latihan kegiatan harian ----------
+@exam_extra
+def _r_kinou_ben(s):
+    reply(s, 'Gurumu bertanya. Kemarin kamu tidak sempat belajar:', "Your teacher asks. You didn't get to study yesterday:",
+          KINOU_BEN_Q, KINOU_BEN_NEG, [MAINICHI_BEN, KINOU_NE])
+
+
+def _r_owari(s):
+    reply(s, 'Temanmu bertanya soal kelasmu. Kelasnya selesai jam lima:', 'Your friend asks about your class. It ends at five:',
+          NANJI_OWARI, GOJI_OWARI, [KUJI_GOJI, ROKUJI_OKI])
+
+
+def _r_ben(s):
+    reply(s, 'Temanmu bertanya. Kamu sedang tidak belajar:', "Your friend asks. You're not studying these days:", BEN_Q,
+          IIE_BEN_NEG, [MAINICHI_BEN, KINOU_YASUMI])
+
+
+lesson(
+    lambda: sesi(sents=[MAIASA_ROKU, NANJI_OKI, SHICHIJI_OKI, JUUICHI_NE, NANJI_NE, MAINICHI_HATA, MAINICHI_BEN,
+                        ASHITA_HATA_NEG, BEN_Q, IIE_BEN_NEG],
+                 extra=[_r_oki, _r_ben]),
+    lambda: sesi(sents=[KINOU_YASUMI, KINOU_BEN_Q, KINOU_BEN_NEG, KINOU_NE, KINOU_OKI_Q, KINOU_HATA_NEG, NANJI_OWARI,
+                        GOJI_OWARI, ROKUJI_OKI],
+                 extra=[_r_kinou_ben, change(MAINICHI_HATA, 'past')]),
+    lambda: sesi(sents=[KYOU_GETSU, ASHITA_KA_Q, IIE_SUI, GETSU_HATA, GETSU_KIN, KUJI_GOJI, MOKU_BEN, NANJI_MADE,
+                        KINOU_NICHI, NICHI_NE],
+                 extra=[_r_youbi, _r_owari]),
+)
+
+
+# ---------- Pelajaran 4: sibuk, ya? ----------
+def _r_taihen(s):
+    reply(s, 'Temanmu bilang dia kerja dari jam sembilan sampai jam lima setiap hari. Kamu menanggapi:',
+          'Your friend says they work from nine to five every day. You respond:', KUJI_GOJI, TAIHEN_NE,
+          [KINOU_YASUMI_D, ROKUJI_OKI])
+
+
+def _r_made(s):
+    reply(s, 'Temanmu bertanya kerjamu sampai jam berapa. Kerjamu selesai jam lima:',
+          'Your friend asks until when you work. You finish at five:', NANJI_MADE, SHIGOTO_GOJI,
+          [KUJI_GOJI, IIE_SUI])
+
+
+def _s_getsu_kin(s):
+    scene(s, 'Kamu menjelaskan bahwa kamu bekerja dari Senin sampai Jumat.', 'You explain that you work Monday to Friday.',
+          GETSU_KIN, [DO_YASUMI, KINOU_NICHI])
+
+
+def _s_do_yasumi(s):
+    scene(s, 'Temanmu mengajak bertemu akhir pekan. Kamu bilang Sabtu kamu libur.',
+          'Your friend wants to meet on the weekend. You say you have Saturday off.', DO_YASUMI,
+          [GETSU_HATA, MOKU_BEN])
+
+
+def _r_kinou_nichi(s):
+    reply(s, 'Temanmu bertanya apakah kemarin kamu belajar. Kemarin kamu libur:',
+          'Your friend asks if you studied yesterday. You had the day off:', KINOU_BEN_Q, KINOU_YASUMI_D,
+          [KYOU_GETSU, SHIGOTO_GOJI])
+
+
+lesson(
+    lambda: sesi(sents=[GETSU_KIN, KUJI_GOJI, SHIGOTO_GOJI, NANJI_MADE, TAIHEN_NE, SHIGOTO_TAIHEN, MAINICHI_HATA],
+                 extra=[_s_getsu_kin, _r_made, _r_taihen]),
+    lambda: sesi(sents=[KYOU_GETSU, SUI_YASUMI, DO_YASUMI, KINOU_YASUMI_D, KINOU_NICHI, NICHI_NE, ASHITA_KA_Q],
+                 extra=[_s_do_yasumi, _r_youbi, _r_kinou_nichi]),
+    lambda: sesi(sents=[NANJI_OKI, MAIASA_ROKU, JUUICHI_NE, KINOU_NE, KINOU_OKI_Q, ASHITA_HATA_Q, ASHITA_HATA_NEG],
+                 extra=[_r_oki, _r_hata, _r_kinou_ben]),
+)
+
+
 end_unit()
 
+stage_exam(2)
+checkpoint(2)
+
+stage(3, 'Pergi', 'Going Places',
+      'Pergi ke mana, naik apa, dengan siapa, makan dan menonton, lalu mengajak teman.',
+      'Where you go, how, and with whom, eating and watching, then inviting a friend.', 'suka-jalan')
+
 # =====================================================================================================
-unit('u4', 2, 'Pergi dan Kegiatan', 'Going Places and Doing Things',
-     'Bercerita pergi ke mana, naik apa, dan dengan siapa, lalu mengajak teman',
-     'Say where you go, how, and with whom, then invite a friend', [
+unit('u4', 3, 'Pergi ke Mana?', 'Where Are You Going?',
+     'Bercerita pergi ke mana, naik apa, dengan siapa, dan kapan',
+     'Say where you go, how you get there, who with, and when', [
          ('Pergi ke mana?', 'Where are you going?', 'pola'),
          ('Naik apa? Dengan siapa?', 'How? With whom?', 'pola'),
-         ('Makan dan menonton', 'Eating and watching', 'pola'),
-         ('Ayo, bareng!', "Let's do it together!", 'cerita'),
+         ('Latihan pergi', 'Going places practice', 'campur'),
+         ('Mau ke mana?', 'Where are you headed?', 'cerita'),
      ])
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
@@ -489,6 +656,88 @@ def _r_dare(s):
           HITORI_IKI, [TOMO_IKI, BASU_IKI])
 
 
+# ---------- Pelajaran 3: latihan pergi ----------
+@exam_extra
+def _r_gakkou(s):
+    reply(s, 'Temanmu bertanya. Besok sekolah libur, jadi kamu tidak pergi:',
+          "Your friend asks. There's no school tomorrow, so you're not going:", ASHITA_GAKKOU_Q, IIE_IKI_NEG,
+          [GAKKOU_IKI, KINOU_EKI])
+
+
+def _r_itsu(s):
+    reply(s, 'Temanmu bertanya kapan kamu ke Jepang. Kamu berangkat minggu depan:',
+          "Your friend asks when you're going to Japan. You leave next week:", ITSU_IKI, RAISHUU_IKI,
+          [HITORI_IKI, GOGATSU])
+
+
+def _r_kinou_doko(s):
+    reply(s, 'Temanmu bertanya. Kemarin kamu di rumah saja:', 'Your friend asks. You stayed home yesterday:',
+          KINOU_DOKO_Q, DOKOMO_S, [KINOU_EKI, SUUPAA_IKI])
+
+
+lesson(
+    lambda: sesi(sents=[GAKKOU_IKI, EKI_IKI, DOKO_IKI, ASHITA_GAKKOU_Q, IIE_IKI_NEG, KINOU_EKI, UCHI_KAERI,
+                        NANJI_KAERI, ROKUJI_KAERI, SUUPAA_IKI],
+                 extra=[_r_doko, _r_gakkou]),
+    lambda: sesi(sents=[DENSHA_GAKKOU, BASU_KAERI, ARUITE_EKI, NANDE_IKI, BASU_IKI, TOMO_IKI, DARE_TO, HITORI_IKI,
+                        KAZOKU_NIHON, DENSHA_Q, IIE_BASU],
+                 extra=[_r_nande, _r_dare]),
+    lambda: sesi(sents=[TANAKA_KI, KIM_KI, RINA_KI, DOKOMO_S, KINOU_DOKO_Q, RAISHUU_NIHON, ITSU_IKI, RAISHUU_IKI,
+                        TANJOUBI_ITSU, GOGATSU, HIKOUKI_IKI],
+                 extra=[_r_kinou_doko, _r_itsu]),
+)
+
+
+# ---------- Pelajaran 4: mau ke mana? ----------
+def _r_densha(s):
+    reply(s, 'Temanmu bertanya. Tadi kamu naik bus, bukan kereta:', 'Your friend asks. You took the bus, not the train:',
+          DENSHA_Q, IIE_BASU, [DENSHA_GAKKOU, BASU_IKI])
+
+
+def _r_tanjoubi(s):
+    reply(s, 'Temanmu bertanya kapan ulang tahunmu. Ulang tahunmu tanggal 5 Mei:',
+          'Your friend asks when your birthday is. It is May 5th:', TANJOUBI_ITSU, GOGATSU,
+          [RAISHUU_IKI, SHICHIGATSU])
+
+
+def _s_hikouki(s):
+    scene(s, 'Temanmu mengira kamu naik kereta ke Jepang. Kamu memberi tahu bahwa kamu naik pesawat.',
+          "Your friend thinks you're taking the train to Japan. You let them know you're flying.", HIKOUKI_YO,
+          [DENSHA_GAKKOU, ARUITE_EKI])
+
+
+def _s_tanjoubi(s):
+    scene(s, 'Kamu memberi tahu temanmu bahwa besok ulang tahunmu.', "You let your friend know tomorrow's your birthday.",
+          TANJOUBI_YO, [TANJOUBI_ITSU, GOGATSU])
+
+
+def _s_uchi(s):
+    scene(s, 'Kelas sudah selesai. Kamu pamit karena mau pulang.', "Class is over. You say you're heading home.",
+          UCHI_KAERI, [EKI_IKI, KIM_KI])
+
+
+lesson(
+    lambda: sesi(sents=[DOKO_IKI, EKI_IKI, UCHI_KAERI, NANJI_KAERI, ROKUJI_KAERI, ARUITE_EKI, NICHI_SUUPAA],
+                 extra=[_r_doko, _s_uchi, _r_gakkou]),
+    lambda: sesi(sents=[NANDE_IKI, BASU_IKI, DENSHA_Q, IIE_BASU, HIKOUKI_IKI, HIKOUKI_YO, DARE_TO, TOMO_IKI],
+                 extra=[_r_densha, _s_hikouki, _r_dare]),
+    lambda: sesi(sents=[ITSU_IKI, RAISHUU_IKI, TANJOUBI_ITSU, GOGATSU, TANJOUBI_YO, SHICHIGATSU, KAZOKU_NIHON],
+                 extra=[_r_tanjoubi, _s_tanjoubi, _r_itsu]),
+)
+
+end_unit()
+
+# =====================================================================================================
+unit('u4b', 3, 'Makan dan Menonton', 'Eating and Watching',
+     'Bercerita makan, minum, dan menonton apa, lalu mengajak teman dan menentukan tempat bertemu',
+     'Talk about what you eat, drink, and watch, then invite a friend and pick a place to meet', [
+         ('Makan dan menonton', 'Eating and watching', 'pola'),
+         ('Ayo, bareng!', "Let's do it together!", 'pola'),
+         ('Latihan makan dan mengajak', 'Eating and inviting practice', 'campur'),
+         ('Janjian', 'Making plans', 'cerita'),
+     ])
+
+
 # ---------- Pelajaran 3: makan dan menonton ----------
 taberu = verb('tabemasu', '食べる', 'たべる', 'ru', emoji='🍽️')
 nomu = verb('nomimasu', '飲む', 'のむ', 'u', emoji='🥤')
@@ -621,7 +870,69 @@ lesson(
                  sents=[DOKO_AI, EKI_AI, NANJI_AI, ROKUJI_AI, KINOU_TOMO_AI, ISSHO_GOHAN, TABEMASHOU],
                  extra=[_s_eki, _r_nande]),
 )
+
+
+# ---------- Pelajaran 3: latihan makan dan mengajak ----------
+def _r_nani_tabe(s):
+    reply(s, 'Temanmu bertanya. Pagi ini kamu tidak sarapan:', "Your friend asks. You skipped breakfast this morning:",
+          NANI_TABE, NANIMO_TABE, [GOHAN_TABE, MIZU_NOMI])
+
+
+@exam_extra
+def _r_ocha(s):
+    reply(s, 'Temanmu menawarimu teh. Kamu mau:', 'Your friend offers you tea. You want some:', OCHA_Q, HAI_OCHA,
+          [MIZU_NOMI, NANIMO_TABE])
+
+
+def _r_doko_tabe(s):
+    reply(s, 'Temanmu bertanya. Kamu biasanya makan siang di sekolah:', 'Your friend asks. You usually have lunch at school:',
+          DOKO_TABE, GAKKOU_GOHAN, [UCHI_TEREBI, EKI_OCHA])
+
+
+lesson(
+    lambda: sesi(sents=[GOHAN_TABE, NANI_TABE, ASA_GOHAN, NANI_NOMI, GOHAN_NEG, MIZU_NOMI, OCHA_Q, HAI_OCHA,
+                        NANIMO_TABE, ASA_NANIMO],
+                 extra=[_r_ocha, _r_nani_tabe]),
+    lambda: sesi(sents=[KINOU_NANI_Q, TEREBI_MI, UCHI_TEREBI, EIGA_Q, KINOU_EIGA, GAKKOU_GOHAN, DOKO_TABE, EKI_OCHA,
+                        SAKKAA, NICHI_SAKKAA],
+                 extra=[_r_doko_tabe, _s_ocha]),
+    lambda: sesi(sents=[ISSHO_SAKKAA, ISSHO_EIGA, ISSHO_GOHAN, EE_IIDESUNE, IKIMASHOU, TABEMASHOU, CHOTTO_S,
+                        DOKO_AI, EKI_AI, NANJI_AI, ROKUJI_AI],
+                 extra=[_r_issho, _r_chotto]),
+)
+
+
+# ---------- Pelajaran 4: janjian ----------
+def _r_nanji_ai(s):
+    reply(s, 'Temanmu bertanya mau bertemu jam berapa. Jam enam pas untukmu:',
+          'Your friend asks what time to meet. Six works for you:', NANJI_AI, ROKUJI_AI, [ROKUJI_KAERI, EKI_AI])
+
+
+def _r_gohan(s):
+    reply(s, 'Temanmu mengajak makan bersama. Kamu mau:', 'Your friend invites you to eat together. You want to:',
+          ISSHO_GOHAN, TABEMASHOU, [CHOTTO_S, GOHAN_NEG])
+
+
+def _s_issho(s):
+    scene(s, 'Kamu mau mengajak temanmu menonton film bersama.', 'You want to invite your friend to watch a movie together.',
+          ISSHO_EIGA, [KINOU_EIGA, EIGA_Q])
+
+
+def _r_eiga(s):
+    reply(s, 'Temanmu bertanya apa yang kamu lakukan kemarin. Kamu menonton film:',
+          'Your friend asks what you did yesterday. You watched a movie:', KINOU_DOKO_Q, KINOU_EIGA,
+          [TEREBI_MI, ISSHO_EIGA])
+
+
+lesson(
+    lambda: sesi(sents=[ISSHO_EIGA, EE_IIDESUNE, CHOTTO_S, IKIMASHOU, SAKKAA_SHIMASHOU, ISSHO_SAKKAA, KINOU_EIGA],
+                 extra=[_s_issho, _r_issho, _r_chotto]),
+    lambda: sesi(sents=[DOKO_AI, EKI_AI, NANJI_AI, ROKUJI_AI, KINOU_TOMO_AI, IKIMASHOU, NANDE_IKI],
+                 extra=[_s_eki, _r_nanji_ai, _r_nande]),
+    lambda: sesi(sents=[ISSHO_GOHAN, TABEMASHOU, NANI_TABE, NANI_NOMI, OCHA_Q, HAI_OCHA, EIGA_Q],
+                 extra=[_r_gohan, _r_ocha, _r_eiga]),
+)
 end_unit()
 
-stage_exam(2)
-checkpoint(2)
+stage_exam(3)
+checkpoint(3)

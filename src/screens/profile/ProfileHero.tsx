@@ -116,6 +116,12 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
         className={styles.settings}
         onClick={() => navigate('/pengaturan')}
       />
+      <IconButton
+        icon="hanger"
+        label={t.wardrobe.title}
+        className={styles.closetButton}
+        onClick={() => navigate('/lemari')}
+      />
       <p className={styles.bubbleSlot}>
         <span key={line.jp + line.id} className={styles.bubble}>
           <span className={styles.bubbleTop}>
@@ -135,7 +141,7 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
         onClick={pet}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
-          <Cat stage={stage} mood={mood} size={144} label="" />
+          <Cat stage={stage} mood={mood} size={200} label="" />
         </span>
         {hearts.map((heart) => (
           <span

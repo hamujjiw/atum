@@ -51,7 +51,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
       }
     >
       {unit && (
-        <div className={styles.sheetBody} data-tahap={tahapOf(unit.meta.stage)}>
+        <div className={styles.sheetBody} data-tahap={stage && tahapOf(stage)}>
           <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
           {story && unit.status === 'completed' && (
             <Button block variant="secondary" onClick={() => navigate(`/cerita/${unit.meta.id}`)}>

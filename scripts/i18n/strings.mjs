@@ -100,7 +100,11 @@ export function collectContentStrings(root = 'content') {
   for (const entry of read('glossary.json')) add(entry.meaning, 'meaning')
 
   const course = read('stages.json')
-  for (const city of course.cities ?? []) add(city.summary, 'title')
+  for (const city of course.cities ?? []) {
+    add(city.summary, 'title')
+    if (city.level) add(city.level, 'title')
+    for (const line of city.canDo ?? []) add(line, 'title')
+  }
   for (const stage of course.stages) {
     add(stage.title, 'title')
     add(stage.summary, 'title')

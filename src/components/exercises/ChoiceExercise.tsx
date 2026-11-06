@@ -6,7 +6,13 @@ import { shuffle } from '@/domain/shuffle'
 import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { itemsById, kanaTexts, pictureOf, readingOf } from '@/services/local/contentService'
+import {
+  itemsById,
+  kanaOfRomaji,
+  kanaTexts,
+  pictureOf,
+  readingOf,
+} from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
 import { ListenButton } from './ListenButton'
@@ -80,7 +86,8 @@ export function ChoiceExercise({
   const picture = question.type === 'L04' && question.layout === 'picture'
   // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
-  // Soal huruf di tab Huruf: suara hurufnya baru diputar setelah dijawab, supaya tidak membocorkan jawaban.
+  // Soal huruf: hurufnya tidak dibacakan saat soal tampil, supaya tidak membocorkan jawaban. Bunyinya terdengar
+  // saat pilihan diketuk, dan tidak diulang setelah Periksa.
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
   // Soal dengar huruf memutar klip huruf tunggal (pembicara `kana`), bukan klip kata.
   const letterAudio = question.type === 'L02' && kanaTexts.has(question.audioText)
@@ -125,23 +132,19 @@ export function ChoiceExercise({
     return () => audioService.stop()
   }, [question, sound])
 
-  // Setelah soal huruf dijawab, huruf yang diuji dibacakan supaya bunyinya ikut diingat.
-  useEffect(() => {
-    if (!checked || !sound || !kanaDrill) return
-    const tested =
-      question.type === 'L01'
-        ? question.prompt.jp
-        : question.type === 'L04'
-          ? question.answer
-          : null
-    if (!tested) return
-    if (kanaTexts.has(tested)) audioService.play(tested, { speaker: 'kana' })
-    else if (question.type === 'L01') audioService.play(tested)
-  }, [checked, sound, kanaDrill, question])
-
+  // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
+  // dan pilihan romaji di soal baca huruf dibacakan lewat hurufnya.
   const choose = (choice: string) => {
     if (checked) return
-    if (speaksChoices && sound && !kanaDrill && isJapanese(choice)) audioService.play(choice)
+    if (sound && question.type !== 'L02') {
+      if (isJapanese(choice)) {
+        if (kanaTexts.has(choice)) audioService.play(choice, { speaker: 'kana' })
+        else if (speaksChoices || question.type === 'L01') audioService.play(choice)
+      } else if (question.type === 'L01' && kanaTexts.has(question.prompt.jp)) {
+        const kana = kanaOfRomaji(choice, question.prompt.jp)
+        if (kana) audioService.play(kana, { speaker: 'kana' })
+      }
+    }
     onSelect(choice)
   }
 

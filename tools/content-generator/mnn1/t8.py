@@ -8,12 +8,12 @@ from t5 import TAI, TE_KUDASAI, TE_IMASU, TE_STATE, TE_CHAIN
 from t6 import FUTSUU, NARU, NAKEREBA
 from t7 import TO_OMOU, MOD, TOKI
 
-stage(8, 'Saling Membantu', 'Helping Each Other',
+stage(21, 'Saling Membantu', 'Helping Each Other',
       'Menerima dan memberi bantuan, berandai-andai, dan menyusun rencana masa depan.',
       'Give and receive help, talk about what-ifs, and plan your future.', 'siap-n5')
 
 # =====================================================================================================
-unit('u15', 8, 'Saling Membantu', 'Helping Each Other',
+unit('u15', 21, 'Saling Membantu', 'Helping Each Other',
      'Bilang siapa memberi apa, dan siapa membantu siapa',
      'Say who gave what, and who helped whom', [
          ('Dikasih apa?', 'What did you get?', 'pola'),
@@ -206,7 +206,7 @@ lesson(
 end_unit()
 
 # =====================================================================================================
-unit('u16', 8, 'Kalau dan Seandainya', 'If and What If',
+unit('u16', 21, 'Kalau dan Seandainya', 'If and What If',
      'Berandai-andai, bilang syarat dan "walaupun", lalu cerita mimpi masa depan',
      'Talk about what-ifs, conditions, and "even if", then share your dreams', [
          ('Kalau sudah...', 'Once...', 'pola'),
@@ -388,5 +388,5 @@ lesson(
 )
 end_unit()
 
-stage_exam(8)
-checkpoint(8)
+stage_exam(21)
+checkpoint(21)

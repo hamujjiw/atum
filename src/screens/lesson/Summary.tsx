@@ -177,6 +177,8 @@ export function Summary({
   const leveled = growth.level > before.level
   const after = grew ? 1 : growth.progressToLevel
   const [bar, setBar] = useState(leveled ? 0 : before.progressToLevel)
+  // Satu layar satu kabar: kucing, judul, dan nilai dulu; streak, target, kucing, dan hadiah di layar kedua.
+  const [step, setStep] = useState<0 | 1>(0)
   const cheer = mood === 'cheer'
   const offset = cheer ? BANNER_OFFSET : 0
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
@@ -192,9 +194,89 @@ export function Summary({
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setBar(after), 1100 + offset)
+    if (step === 0) return
+    const timer = window.setTimeout(() => setBar(after), 500)
     return () => window.clearTimeout(timer)
-  }, [after, offset])
+  }, [after, step])
+
+  if (step === 1) {
+    const streak = outcome.streak.increased
+    return (
+      <div className={styles.summary}>
+        <div className={cx(styles.summaryBody, styles.summaryNext)}>
+          <div className={cx(styles.nextHero, styles.popIn)}>
+            {streak ? (
+              <>
+                <Paw size={112} className={styles.pawStreak} />
+                <span className={styles.nextCount}>{formatNumber(outcome.streak.current)}</span>
+                <span className={styles.nextLabel}>
+                  {t.summary.streakUp(outcome.streak.current)}
+                </span>
+              </>
+            ) : (
+              <>
+                <ProgressRing
+                  value={outcome.goal.done / outcome.goal.target}
+                  size={112}
+                  strokeWidth={12}
+                  tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
+                />
+                <span className={styles.nextLabel}>
+                  {outcome.goal.reachedNow
+                    ? t.summary.goalReached
+                    : t.summary.goal(outcome.goal.done, outcome.goal.target)}
+                </span>
+              </>
+            )}
+          </div>
+          {extra && (
+            <div className={cx(styles.extra, styles.rise)} style={delay(120)}>
+              {extra}
+            </div>
+          )}
+          <div className={cx(styles.listCard, styles.rise)} style={delay(200)}>
+            {items && <div className={styles.listRow}>{items}</div>}
+            {streak && (
+              <div className={styles.listRow}>
+                <ProgressRing
+                  value={outcome.goal.done / outcome.goal.target}
+                  size={30}
+                  strokeWidth={5}
+                  tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
+                />
+                <span className={styles.flex}>
+                  {outcome.goal.reachedNow
+                    ? t.summary.goalReached
+                    : t.summary.goal(outcome.goal.done, outcome.goal.target)}
+                </span>
+              </div>
+            )}
+            <div className={styles.listRow}>
+              <Cat stage={outcome.cat.before} face size={30} animated={false} label="" />
+              <span className={styles.flex}>
+                <span className={styles.rowTop}>
+                  <span>
+                    {grew
+                      ? t.summary.catReady
+                      : leveled
+                        ? t.summary.levelUp(growth.level)
+                        : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
+                  </span>
+                </span>
+                <ProgressBar
+                  value={bar}
+                  label={t.cat.levelLabel(growth.level)}
+                  tone="primary"
+                  className={styles.thinBar}
+                />
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className={styles.footer}>{actions}</div>
+      </div>
+    )
+  }
   return (
     <div className={styles.summary}>
       <div className={styles.summaryBody}>
@@ -239,59 +321,11 @@ export function Summary({
           ))}
         </div>
         <BadgeRow badges={outcome.badges} offset={offset} />
-        {extra && (
-          <div className={cx(styles.extra, styles.rise)} style={delay(880 + offset)}>
-            {extra}
-          </div>
-        )}
-        <div className={cx(styles.listCard, styles.rise)} style={delay(900 + offset)}>
-          {items && <div className={styles.listRow}>{items}</div>}
-          {/* Target harian dan level kucing berdampingan supaya ringkasan muat satu layar. */}
-          <div className={cx(styles.listRow, styles.listPair)}>
-            <span className={styles.pairCell}>
-              <ProgressRing
-                value={outcome.goal.done / outcome.goal.target}
-                size={30}
-                strokeWidth={5}
-                tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
-              />
-              <span className={styles.flex}>
-                {outcome.goal.reachedNow
-                  ? t.summary.goalReached
-                  : t.summary.goal(outcome.goal.done, outcome.goal.target)}
-                {outcome.streak.increased && (
-                  <span className={styles.streakLine}>
-                    <Paw size={18} className={cx(styles.pawStreak, styles.streakPop)} />
-                    {t.summary.streakUp(outcome.streak.current)}
-                  </span>
-                )}
-              </span>
-            </span>
-            <span className={styles.pairCell}>
-              <Cat stage={outcome.cat.before} face size={30} animated={false} label="" />
-              <span className={styles.flex}>
-                <span className={styles.rowTop}>
-                  <span>
-                    {grew
-                      ? t.summary.catReady
-                      : leveled
-                        ? t.summary.levelUp(growth.level)
-                        : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
-                  </span>
-                </span>
-                <ProgressBar
-                  value={bar}
-                  label={t.cat.levelLabel(growth.level)}
-                  tone="primary"
-                  className={styles.thinBar}
-                />
-              </span>
-            </span>
-          </div>
-        </div>
       </div>
       <div className={cx(styles.footer, styles.rise)} style={delay(1000 + offset)}>
-        {actions}
+        <Button block onClick={() => setStep(1)} autoFocus>
+          {t.common.continue}
+        </Button>
       </div>
     </div>
   )

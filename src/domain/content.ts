@@ -234,6 +234,10 @@ export interface CityMeta {
   kanji: string
   kana: string
   summary: string
+  /** Nama tingkat kota, misalnya "Mulai dari nol". */
+  level?: string
+  /** 3 sampai 5 kemampuan "setelah kota ini kamu bisa ...". */
+  canDo?: string[]
   /** Id tahap kota ini, berurutan. */
   stages: number[]
 }

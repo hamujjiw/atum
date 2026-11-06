@@ -1,7 +1,6 @@
-import { useId, useState } from 'react'
-import { Cat } from '@/components/ui'
+import { useId, useState, type ReactNode } from 'react'
+import { Cat, Icon, Paw } from '@/components/ui'
 import { colorLabel, patternLabel } from './catLookLabels'
-import { eyeColorOf, swatchOf } from '@/components/ui/coatArt'
 import type { CatStage } from '@/domain/catGrowth'
 import {
   CAT_NAME_MAX,
@@ -33,7 +32,29 @@ interface CatLooksProps {
   onMascot?: (mascot: MascotId) => void
 }
 
-/** Pratinjau kucing dengan pilihan corak, warna, mata, bentuk, dan nama. */
+const TAB_ICONS: Record<Tab, ReactNode> = {
+  trait: <Paw size={22} />,
+  pattern: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8 6.5l1.5 3M12 4.5v4M16 6.5l-1.5 3M4.5 13h3M16.5 13h3" />
+    </svg>
+  ),
+  color: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3.5c3.6 4.2 6 7.4 6 10.3a6 6 0 0 1-12 0c0-2.9 2.4-6.1 6-10.3z" />
+      <path d="M9.4 14.5a2.6 2.6 0 0 0 2.6 2.6" />
+    </svg>
+  ),
+  eyes: <Icon name="eye" size={22} />,
+  shape: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4.5 19.5V7.5l4.5 4h6l4.5-4v12a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z" />
+    </svg>
+  ),
+}
+
+/** Pratinjau kucing dengan pilihan sifat, corak, warna, mata, bentuk, dan nama, seperti lemari avatar. */
 export function CatLooks({ mascot, stage, look, name, onLook, onName, onMascot }: CatLooksProps) {
   const inputId = useId()
   const tabs: Tab[] = onMascot
@@ -48,231 +69,269 @@ export function CatLooks({ mascot, stage, look, name, onLook, onName, onMascot }
   const [preferred, setPreferred] = useState(look.color)
   const asPattern = (pattern: PatternId) => withPattern({ ...look, color: preferred }, pattern)
 
+  const face = (preview: CatLook, size = 64) => (
+    <Cat
+      mascot={mascot}
+      stage="remaja"
+      face
+      animated={false}
+      size={size}
+      look={preview}
+      costume={null}
+      label=""
+    />
+  )
+  const body = (preview: CatLook, who = mascot, animated = false) => (
+    <Cat
+      mascot={who}
+      stage={stage}
+      mood="idle"
+      animated={animated}
+      size={96}
+      look={preview}
+      costume={null}
+      label=""
+    />
+  )
+
   return (
-    <div className={styles.root}>
-      <div className={styles.preview}>
-        <Cat
-          mascot={mascot}
-          stage={stage}
-          mood="idle"
-          size={168}
-          look={look}
-          costume={null}
-          label={t.look.preview}
-        />
-      </div>
+    <div className={styles.shell}>
+      <div className={styles.root}>
+        <div className={cx(styles.stage, 'mizutama')}>
+          <span className={styles.floor} aria-hidden="true" />
+          <div className={styles.hero}>
+            <Cat
+              mascot={mascot}
+              stage={stage}
+              mood="idle"
+              size="var(--look-cat, 184px)"
+              look={look}
+              costume={null}
+              label={t.look.preview}
+            />
+          </div>
+          <label className={styles.namePill}>
+            <span className="sr-only">{t.look.nameLabel}</span>
+            <input
+              id={inputId}
+              className={styles.input}
+              value={name}
+              maxLength={CAT_NAME_MAX}
+              placeholder={t.look.namePlaceholder}
+              autoComplete="off"
+              onChange={(event) => onName(event.target.value)}
+            />
+            <svg className={styles.pencil} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z M14 7l3 3" />
+            </svg>
+          </label>
+        </div>
 
-      <div className={styles.nameRow}>
-        <label htmlFor={inputId} className={styles.label}>
-          {t.look.nameLabel}
-        </label>
-        <input
-          id={inputId}
-          className={styles.input}
-          value={name}
-          maxLength={CAT_NAME_MAX}
-          placeholder={t.look.namePlaceholder}
-          autoComplete="off"
-          onChange={(event) => onName(event.target.value)}
-        />
-      </div>
-
-      <div
-        className={styles.tabs}
-        role="tablist"
-        aria-label={t.look.parts}
-        onKeyDown={(event) => {
-          const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-          if (!step) return
-          const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]!
-          setTab(next)
-          document.getElementById(`${inputId}-${next}`)?.focus()
-        }}
-      >
-        {tabs.map((value) => (
-          <button
-            key={value}
-            id={`${inputId}-${value}`}
-            type="button"
-            role="tab"
-            aria-selected={tab === value}
-            aria-controls={`${inputId}-panel`}
-            tabIndex={tab === value ? 0 : -1}
-            className={cx(styles.tab, tab === value && styles.tabOn)}
-            onClick={() => setTab(value)}
+        <div className={styles.side}>
+          <div
+            className={styles.tabs}
+            role="tablist"
+            aria-label={t.look.parts}
+            onKeyDown={(event) => {
+              const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+              if (!step) return
+              const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]!
+              setTab(next)
+              document.getElementById(`${inputId}-${next}`)?.focus()
+            }}
           >
-            {t.look.tab[value]}
-          </button>
-        ))}
-      </div>
-
-      <div
-        id={`${inputId}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${inputId}-${tab}`}
-        className={styles.panel}
-      >
-        {tab === 'trait' && onMascot && (
-          <div className={styles.traits} role="radiogroup" aria-label={t.look.trait}>
-            {MASCOTS.map((value) => (
+            {tabs.map((value) => (
               <button
                 key={value}
+                id={`${inputId}-${value}`}
                 type="button"
-                role="radio"
-                aria-checked={mascot === value}
-                className={cx(styles.chip, styles.traitChip, mascot === value && styles.on)}
-                onClick={() => onMascot(value)}
+                role="tab"
+                aria-selected={tab === value}
+                aria-controls={`${inputId}-panel`}
+                tabIndex={tab === value ? 0 : -1}
+                className={cx(styles.tab, tab === value && styles.tabOn)}
+                onClick={() => setTab(value)}
               >
-                <span>{t.mascots[value].trait}</span>
-                <span className={styles.traitBody}>{t.look.traitBody[value]}</span>
+                <span className={styles.tabIcon}>{TAB_ICONS[value]}</span>
+                <span>{t.look.tab[value]}</span>
               </button>
             ))}
           </div>
-        )}
 
-        {tab === 'pattern' && (
-          <div className={styles.field} role="radiogroup" aria-label={t.look.pattern}>
-            <span className={styles.label} aria-hidden="true">
-              {t.look.pattern}
-              <span className={styles.value}>{patternLabel(mascot, look.pattern)}</span>
-            </span>
-            <div className={styles.tiles}>
-              {patterns.map((pattern) => (
-                <button
-                  key={pattern}
-                  type="button"
-                  role="radio"
-                  aria-checked={look.pattern === pattern}
-                  aria-label={patternLabel(mascot, pattern)}
-                  className={cx(styles.tile, look.pattern === pattern && styles.on)}
-                  onClick={() => onLook(asPattern(pattern))}
-                >
-                  <Cat
-                    mascot={mascot}
-                    stage="remaja"
-                    face
-                    animated={false}
-                    size={46}
-                    look={look.pattern === pattern ? look : asPattern(pattern)}
-                    costume={null}
-                    label=""
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+          <div
+            id={`${inputId}-panel`}
+            key={tab}
+            role="tabpanel"
+            aria-labelledby={`${inputId}-${tab}`}
+            className={styles.panel}
+          >
+            {tab === 'trait' && onMascot && (
+              <Group label={t.look.trait} columns={2}>
+                {MASCOTS.map((value) => (
+                  <Tile
+                    key={value}
+                    on={mascot === value}
+                    label={t.mascots[value].trait}
+                    detail={t.look.traitBody[value]}
+                    onSelect={() => onMascot(value)}
+                  >
+                    {body(look, value, mascot === value)}
+                  </Tile>
+                ))}
+              </Group>
+            )}
 
-        {tab === 'color' &&
-          (colors.length ? (
-            <div className={styles.field} role="radiogroup" aria-label={t.look.color}>
-              <span className={styles.label} aria-hidden="true">
-                {t.look.color}
-                <span className={styles.value}>{colorLabel(look.pattern, look.color)}</span>
-              </span>
-              <div className={styles.swatches}>
-                {colors.map((color) => {
-                  const [main, second] = swatchOf(look.pattern, color)
-                  return (
-                    <button
+            {tab === 'pattern' && (
+              <Group label={t.look.pattern} columns={patterns.length % 4 === 0 ? 4 : 3}>
+                {patterns.map((pattern) => (
+                  <Tile
+                    key={pattern}
+                    on={look.pattern === pattern}
+                    label={patternLabel(mascot, pattern)}
+                    onSelect={() => onLook(asPattern(pattern))}
+                  >
+                    {face(look.pattern === pattern ? look : asPattern(pattern), 56)}
+                  </Tile>
+                ))}
+              </Group>
+            )}
+
+            {tab === 'color' &&
+              (colors.length ? (
+                <Group label={t.look.color} columns={colors.length % 4 === 0 ? 4 : 3}>
+                  {colors.map((color) => (
+                    <Tile
                       key={color}
-                      type="button"
-                      role="radio"
-                      aria-checked={look.color === color}
-                      aria-label={colorLabel(look.pattern, color)}
-                      className={cx(styles.swatch, look.color === color && styles.on)}
-                      style={{ background: `linear-gradient(135deg, ${main} 52%, ${second} 52%)` }}
-                      onClick={() => {
+                      on={look.color === color}
+                      label={colorLabel(look.pattern, color)}
+                      onSelect={() => {
                         setPreferred(color)
                         onLook({ ...look, color })
                       }}
-                    />
-                  )
-                })}
-              </div>
-            </div>
-          ) : (
-            <p className={styles.note}>{t.look.originalColor(t.mascots[mascot].name)}</p>
-          ))}
-
-        {tab === 'eyes' && (
-          <div className={styles.field} role="radiogroup" aria-label={t.look.eyes}>
-            <span className={styles.label} aria-hidden="true">
-              {t.look.eyes}
-              <span className={styles.value}>{t.look.eyeName[look.eyes]}</span>
-            </span>
-            <div className={styles.swatches}>
-              {EYE_IDS.map((eyes) => (
-                <button
-                  key={eyes}
-                  type="button"
-                  role="radio"
-                  aria-checked={look.eyes === eyes}
-                  aria-label={t.look.eyeName[eyes]}
-                  className={cx(styles.swatch, styles.eye, look.eyes === eyes && styles.on)}
-                  style={{ background: eyeColorOf(mascot, eyes) }}
-                  onClick={() => onLook({ ...look, eyes })}
-                />
+                    >
+                      {face({ ...look, color })}
+                    </Tile>
+                  ))}
+                </Group>
+              ) : (
+                <p className={styles.note}>{t.look.originalColor(t.mascots[mascot].name)}</p>
               ))}
-            </div>
-          </div>
-        )}
 
-        {tab === 'shape' && (
-          <div className={styles.shape}>
-            <Choice
-              label={t.look.coat}
-              value={look.coat}
-              options={COAT_IDS.map((value) => ({ value, label: t.look.coatName[value] }))}
-              onChange={(coat) => onLook({ ...look, coat })}
-            />
-            <Choice
-              label={t.look.ears}
-              value={look.ears}
-              options={EAR_IDS.map((value) => ({ value, label: t.look.earName[value] }))}
-              onChange={(ears) => onLook({ ...look, ears })}
-            />
-            <Choice
-              label={t.look.tail}
-              value={look.tail}
-              options={TAIL_IDS.map((value) => ({ value, label: t.look.tailName[value] }))}
-              onChange={(tail) => onLook({ ...look, tail })}
-            />
+            {tab === 'eyes' && (
+              <Group label={t.look.eyes} columns={3}>
+                {EYE_IDS.map((eyes) => (
+                  <Tile
+                    key={eyes}
+                    on={look.eyes === eyes}
+                    label={t.look.eyeName[eyes]}
+                    onSelect={() => onLook({ ...look, eyes })}
+                  >
+                    <span className={styles.eyeZoom}>{face({ ...look, eyes }, 96)}</span>
+                  </Tile>
+                ))}
+              </Group>
+            )}
+
+            {tab === 'shape' && (
+              <>
+                <Group label={t.look.coat} columns={2}>
+                  {COAT_IDS.map((coat) => (
+                    <Tile
+                      key={coat}
+                      on={look.coat === coat}
+                      label={t.look.coatName[coat]}
+                      onSelect={() => onLook({ ...look, coat })}
+                    >
+                      {body({ ...look, coat })}
+                    </Tile>
+                  ))}
+                </Group>
+                <Group label={t.look.ears} columns={2}>
+                  {EAR_IDS.map((ears) => (
+                    <Tile
+                      key={ears}
+                      on={look.ears === ears}
+                      label={t.look.earName[ears]}
+                      onSelect={() => onLook({ ...look, ears })}
+                    >
+                      {face({ ...look, ears })}
+                    </Tile>
+                  ))}
+                </Group>
+                <Group label={t.look.tail} columns={2}>
+                  {TAIL_IDS.map((tail) => (
+                    <Tile
+                      key={tail}
+                      on={look.tail === tail}
+                      label={t.look.tailName[tail]}
+                      onSelect={() => onLook({ ...look, tail })}
+                    >
+                      {body({ ...look, tail })}
+                    </Tile>
+                  ))}
+                </Group>
+              </>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   )
 }
 
-function Choice<T extends string>({
+function Group({
   label,
-  value,
-  options,
-  onChange,
+  columns,
+  children,
 }: {
   label: string
-  value: T
-  options: { value: T; label: string }[]
-  onChange: (value: T) => void
+  columns: number
+  children: ReactNode
 }) {
   return (
-    <div className={styles.row} role="radiogroup" aria-label={label}>
-      <span className={styles.label} aria-hidden="true">
-        {label}
-      </span>
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          role="radio"
-          aria-checked={option.value === value}
-          className={cx(styles.chip, option.value === value && styles.on)}
-          onClick={() => onChange(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+    <section className={styles.group}>
+      <h3 className={styles.groupTitle}>{label}</h3>
+      <div
+        className={styles.tiles}
+        role="radiogroup"
+        aria-label={label}
+        style={{ '--cols': columns } as React.CSSProperties}
+      >
+        {children}
+      </div>
+    </section>
+  )
+}
+
+function Tile({
+  on,
+  label,
+  detail,
+  onSelect,
+  children,
+}: {
+  on: boolean
+  label: string
+  detail?: string
+  onSelect: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      className={cx(styles.tile, on && styles.on)}
+      onClick={onSelect}
+    >
+      <span className={styles.art}>{children}</span>
+      <span className={styles.tileLabel}>{label}</span>
+      {detail && <span className={styles.tileDetail}>{detail}</span>}
+      {on && (
+        <span className={styles.check} aria-hidden="true">
+          <Icon name="check" size={14} strokeWidth={3} />
+        </span>
+      )}
+    </button>
   )
 }

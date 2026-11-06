@@ -359,7 +359,11 @@ function FukuokaArrival({ next }: { next: string }) {
           )}
         </div>
         {walking && (
-          <aside key={spec.id} className={styles.fact} aria-live="polite">
+          <aside
+            key={spec.id}
+            className={cx(styles.fact, talking && styles.factAway)}
+            aria-live="polite"
+          >
             <b className={styles.factLabel}>{t.arrival.factLabel}</b>
             {t.arrival.facts[spec.id]}
           </aside>

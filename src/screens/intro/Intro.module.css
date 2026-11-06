@@ -460,9 +460,56 @@
   }
 }
 
-/* Pembuat kucing: penjelasannya disembunyikan di layar pendek supaya pilihan tetap muat. */
-@media (max-height: 720px) {
-  .styling .body {
-    display: none;
+/* Pembuat kucing setinggi layar: pilihannya bergulir sendiri di bawah panggung, seperti lemari avatar. */
+.fixed {
+  height: 100dvh;
+  min-height: 0;
+}
+
+.styling {
+  /* Panggung mengikuti tinggi layar supaya daftar pilihan di bawahnya tetap lega untuk digulir. */
+  --look-stage: clamp(168px, calc(30dvh - 16px), 248px);
+  --look-cat: calc(var(--look-stage) * 0.72);
+
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+/* Di HP judul langkah hanya untuk pembaca layar: panggung dan tombol Adopsi sudah menjelaskan layarnya. */
+@media (max-width: 1023px) and (max-height: 900px) {
+  .styling > .text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.styling > :last-child {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+}
+
+@media (min-width: 1024px) {
+  .styling {
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+  }
+
+  .styling > :last-child {
+    max-width: 880px;
+  }
+}
+
+@media (max-width: 1023px) and (min-height: 820px) {
+  .styling {
+    --look-stage: clamp(220px, 30dvh, 280px);
+    --look-cat: calc(var(--look-stage) * 0.76);
+
+    justify-content: flex-start;
+    padding-bottom: 0;
   }
 }

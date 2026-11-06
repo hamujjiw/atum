@@ -40,11 +40,24 @@ const n = (value: number) => Math.round(value * 100) / 100
 /** Puncak topi (crown) di koordinat rig remaja, untuk kotak wajah. */
 const CROWN_TOP: Partial<Record<CostumeId, number>> = {
   penyihir: -22,
+  dango: -4,
+  usagi: -6,
   koki: -4,
   raja: 10,
   wisuda: 22,
   dokter: 44,
   happi: 73,
+  momotaro: 44,
+  oni: 20,
+  denim: 40,
+  pelangi: 10,
+  pemadam: 32,
+  polisi: 28,
+  pilot: 30,
+  yukata: 40,
+  pelukis: 22,
+  'bajak-laut': 34,
+  kapten: 28,
 }
 
 function line(ink: string, w: number) {
@@ -1249,6 +1262,388 @@ function petugas(): Art {
   }
 }
 
+/* Kostum Fukuoka Tahap 2 sampai 4 dan Hiroshima Tahap 8. */
+function panda(): Art {
+  const white = '#FAFAF7'
+  const black = '#2B2B33'
+  return {
+    sleeve: black,
+    tail: white,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        back: roundEars(19, black, '#4A4A55', ink, w),
+        inside:
+          `<ellipse cx="64" cy="118" rx="22" ry="30" fill="${black}" transform="rotate(-18 64 118)"/>` +
+          `<ellipse cx="176" cy="118" rx="22" ry="30" fill="${black}" transform="rotate(18 176 118)"/>` +
+          shine('M70 72 Q84 58 104 52', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M20 178 Q48 196 70 186 V240 H20 Z M220 178 Q192 196 170 186 V240 H220 Z" fill="${black}"/>` +
+      `<path d="M112 200 C104 192 96 202 104 208 L112 214 L120 208 C128 202 120 192 112 200 Z" fill="#7BC67E" ${line(ink, w * 0.4)}/>`,
+  }
+}
+
+function mentaiko(): Art {
+  const pink = '#F2777A'
+  const roe = '#FFB3A8'
+  const shiso = '#5DA34A'
+  const spots: [number, number, number][] = [
+    [58, 104, 3.4],
+    [76, 80, 3],
+    [100, 62, 2.8],
+    [140, 62, 2.8],
+    [164, 80, 3],
+    [182, 104, 3.4],
+    [48, 140, 3],
+    [192, 140, 3],
+    [120, 52, 2.6],
+    [70, 168, 2.8],
+    [170, 168, 2.8],
+  ]
+  return {
+    sleeve: pink,
+    hood: (ink, w) =>
+      hood(ink, w, pink, {
+        inside:
+          dots(spots, roe) +
+          `<path d="M44 96 Q60 70 90 58" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="${n(w * 1.4)}" stroke-linecap="round"/>`,
+        front:
+          `<path d="M120 46 C100 46 92 26 104 16 C116 18 124 30 120 46 Z" fill="${shiso}" ${line(ink, w * 0.65)}/>` +
+          `<path d="M120 46 C140 46 148 26 136 16 C124 18 116 30 120 46 Z" fill="${shiso}" ${line(ink, w * 0.65)}/>` +
+          `<path d="M120 44 L106 22 M120 44 L134 22" stroke="#3E7A31" stroke-width="${n(w * 0.45)}" stroke-linecap="round"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${pink}"/>` +
+      dots(
+        [
+          [56, 196, 3],
+          [82, 212, 2.8],
+          [158, 212, 2.8],
+          [184, 196, 3],
+          [120, 226, 2.6],
+        ],
+        roe,
+      ) +
+      `<rect x="20" y="184" width="200" height="7" fill="#FFFFFF"/>` +
+      `<path d="M20 184 H220 M20 191 H220" stroke="${ink}" stroke-width="${n(w * 0.35)}"/>`,
+  }
+}
+
+function taiyaki(): Art {
+  const crust = '#D99A45'
+  const dark = '#B57635'
+  const bean = '#6E3B2A'
+  const scales = [96, 120, 144]
+    .map(
+      (x) =>
+        `<path d="M${x - 12} 168 Q${x} 156 ${x + 12} 168" fill="none" stroke="${dark}" stroke-width="${n(2.4)}" stroke-linecap="round"/>`,
+    )
+    .join('')
+  return {
+    sleeve: crust,
+    tail: dark,
+    hood: (ink, w) =>
+      hood(ink, w, crust, {
+        back:
+          `<path d="M84 52 Q104 14 132 18 Q150 24 158 50 Z" fill="${crust}" ${line(ink, w)}/>` +
+          `<path d="M100 44 L110 26 M118 42 L124 22 M136 42 L140 26" stroke="${dark}" stroke-width="${n(w * 0.7)}" stroke-linecap="round"/>`,
+        inside:
+          scales +
+          `<path d="M58 72 Q70 60 84 56 M156 56 Q170 60 182 72" fill="none" stroke="${dark}" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>` +
+          shine('M60 100 Q66 84 80 74', w),
+        front:
+          `<circle cx="62" cy="96" r="9" fill="#FFFFFF" ${line(ink, w * 0.6)}/>` +
+          `<circle cx="64" cy="97" r="4.6" fill="#2B2427"/>` +
+          `<circle cx="62.5" cy="95" r="1.6" fill="#FFFFFF"/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${crust}"/>` +
+      `<path d="M60 196 Q72 186 84 196 M96 208 Q108 198 120 208 M132 196 Q144 186 156 196 M168 208 Q180 198 192 208" fill="none" stroke="${dark}" stroke-width="${n(w * 0.8)}" stroke-linecap="round"/>` +
+      `<path d="M108 222 Q120 214 132 222 Q120 230 108 222 Z" fill="${bean}"/>`,
+  }
+}
+
+function usagi(): Art {
+  const white = '#FFFFFF'
+  const pink = '#F6B6C8'
+  return {
+    sleeve: white,
+    tail: white,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        back: [
+          [94, -10],
+          [146, 10],
+        ]
+          .map(
+            ([x, tilt]) =>
+              `<g transform="rotate(${tilt} ${x} 60)">` +
+              `<ellipse cx="${x}" cy="28" rx="15" ry="36" fill="${white}" ${line(ink, w)}/>` +
+              `<ellipse cx="${x}" cy="32" rx="7.5" ry="25" fill="${pink}"/></g>`,
+          )
+          .join(''),
+        inside:
+          `<ellipse cx="54" cy="150" rx="10" ry="7" fill="${pink}" opacity=".7"/>` +
+          `<ellipse cx="186" cy="150" rx="10" ry="7" fill="${pink}" opacity=".7"/>` +
+          `<path d="M42 166 Q60 184 82 186 M198 166 Q180 184 158 186" fill="none" stroke="#E8ECF2" stroke-width="${n(w * 1.4)}" stroke-linecap="round"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M120 190 C104 176 92 196 108 200 Z M120 190 C136 176 148 196 132 200 Z" fill="${pink}" ${line(ink, w * 0.55)}/>` +
+      `<circle cx="120" cy="191" r="4.6" fill="${pink}" ${line(ink, w * 0.55)}/>`,
+  }
+}
+
+function dango(): Art {
+  const stick = '#C89B63'
+  const balls: [number, number, string][] = [
+    [104, 46, '#F5A3B5'],
+    [120, 30, '#FFFDF6'],
+    [136, 14, '#9ACD7A'],
+  ]
+  const kimono = '#8FC4A1'
+  return {
+    sleeve: kimono,
+    crown: (ink, w) =>
+      `<path d="M88 64 L150 -2" stroke="${ink}" stroke-width="${n(w * 2.4)}" stroke-linecap="round"/>` +
+      `<path d="M88 64 L150 -2" stroke="${stick}" stroke-width="${n(w * 1.2)}" stroke-linecap="round"/>` +
+      balls
+        .map(
+          ([x, y, fill]) =>
+            `<circle cx="${x}" cy="${y}" r="13" fill="${fill}" ${line(ink, w * 0.8)}/>`,
+        )
+        .join('') +
+      shine('M98 40 Q100 36 104 35', w),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${kimono}"/>` +
+      `<path d="M96 178 L120 204 L144 178" fill="none" stroke="#FFFDF6" stroke-width="${n(w * 2.6)}" stroke-linejoin="round"/>` +
+      `<rect x="20" y="206" width="200" height="10" fill="#F5A3B5"/>` +
+      `<path d="M20 206 H220 M20 216 H220" stroke="${ink}" stroke-width="${n(w * 0.35)}"/>` +
+      dots(
+        [
+          [104, 211, 3],
+          [120, 211, 3],
+          [136, 211, 3],
+        ],
+        '#FFFDF6',
+      ),
+  }
+}
+
+function kappa(): Art {
+  const green = '#6FBF73'
+  const dark = '#3F8A4E'
+  const plate = '#EEF3E6'
+  const belly = '#F2D675'
+  const fringe = Array.from({ length: 9 }, (_, i) => {
+    const x = 56 + i * 16
+    return `<path d="M${x - 8} 70 Q${x} 92 ${x + 8} 70" fill="${dark}"/>`
+  }).join('')
+  return {
+    sleeve: green,
+    tail: green,
+    hood: (ink, w) =>
+      hood(ink, w, green, {
+        inside:
+          `<path d="M40 76 Q120 34 200 76 V66 H40 Z" fill="${dark}"/>` +
+          fringe +
+          shine('M56 112 Q60 98 70 90', w),
+        front:
+          `<ellipse cx="120" cy="40" rx="34" ry="11" fill="${plate}" ${line(ink, w * 0.8)}/>` +
+          `<ellipse cx="120" cy="38" rx="22" ry="5.5" fill="#FFFFFF" opacity=".8"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${green}"/>` +
+      `<ellipse cx="120" cy="208" rx="34" ry="30" fill="${belly}" ${line(ink, w * 0.4)}/>` +
+      `<path d="M98 196 H142 M96 210 H144 M100 224 H140" stroke="#D9B84F" stroke-width="${n(w * 0.7)}" stroke-linecap="round"/>`,
+  }
+}
+
+function koi(): Art {
+  const white = '#FFFBF5'
+  const red = '#E8553B'
+  const fin = '#F7C1AE'
+  return {
+    sleeve: white,
+    tail: red,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        back:
+          `<path d="M40 112 Q8 96 14 134 Q26 132 42 130 Z" fill="${fin}" ${line(ink, w * 0.8)}/>` +
+          `<path d="M200 112 Q232 96 226 134 Q214 132 198 130 Z" fill="${fin}" ${line(ink, w * 0.8)}/>`,
+        inside:
+          `<path d="M70 40 C96 30 130 34 150 46 C136 66 98 72 72 62 Z" fill="${red}"/>` +
+          `<path d="M168 92 C190 98 200 120 196 140 C180 132 168 116 168 92 Z" fill="${red}"/>` +
+          `<path d="M44 150 C58 156 66 172 62 182 C50 176 42 164 44 150 Z" fill="${red}"/>` +
+          shine('M50 110 Q54 94 64 84', w),
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M28 186 C54 180 76 196 72 216 C52 222 30 208 28 186 Z" fill="${red}"/>` +
+      `<path d="M150 200 C172 192 200 200 208 222 C186 230 160 222 150 200 Z" fill="${red}"/>` +
+      `<path d="M104 198 Q120 190 136 198" fill="none" stroke="#F0D6C8" stroke-width="${n(w * 0.8)}" stroke-linecap="round"/>`,
+  }
+}
+
+function chochin(): Art {
+  const red = '#D9363E'
+  const rib = '#B02A31'
+  const black = '#2A2A30'
+  const ribs = [70, 96, 152, 178]
+    .map(
+      (y) =>
+        `<path d="M28 ${y} Q120 ${y + 14} 212 ${y}" fill="none" stroke="${rib}" stroke-width="${n(2.2)}"/>`,
+    )
+    .join('')
+  return {
+    sleeve: red,
+    tail: black,
+    hood: (ink, w) =>
+      hood(ink, w, red, {
+        outer: EGG,
+        inside: ribs + shine('M46 112 Q48 92 60 78', w),
+        front:
+          `<rect x="88" y="20" width="64" height="14" rx="4" fill="${black}" ${line(ink, w * 0.6)}/>` +
+          `<path d="M120 20 V8" stroke="${black}" stroke-width="${n(w * 1.2)}" stroke-linecap="round"/>` +
+          `<circle cx="120" cy="7" r="4" fill="${black}"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${red}"/>` +
+      `<path d="M20 192 Q120 204 220 192 M20 220 Q120 232 220 220" fill="none" stroke="${rib}" stroke-width="${n(w * 0.7)}"/>` +
+      `<circle cx="120" cy="204" r="11" fill="#FFF4E0" ${line(ink, w * 0.4)}/>` +
+      pawMon(120, 204.5, 13, red) +
+      `<rect x="20" y="230" width="200" height="10" fill="${black}"/>`,
+  }
+}
+
+function lebah(): Art {
+  const yellow = '#F6C744'
+  const black = '#2E2A26'
+  const wing = '#EAF4FF'
+  return {
+    sleeve: yellow,
+    tail: black,
+    hood: (ink, w) =>
+      hood(ink, w, yellow, {
+        back:
+          `<path d="M100 50 Q90 26 76 16 M140 50 Q150 26 164 16" fill="none" stroke="${ink}" stroke-width="${n(w * 1.1)}" stroke-linecap="round"/>` +
+          `<circle cx="74" cy="14" r="7" fill="${black}"/><circle cx="166" cy="14" r="7" fill="${black}"/>`,
+        inside:
+          `<path d="M30 74 Q120 40 210 74 V92 Q120 60 30 92 Z" fill="${black}"/>` +
+          `<path d="M30 160 Q120 140 210 160 V178 Q120 160 30 178 Z" fill="${black}"/>` +
+          shine('M48 118 Q52 104 60 96', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${yellow}"/>` +
+      `<rect x="20" y="196" width="200" height="12" fill="${black}"/>` +
+      `<rect x="20" y="222" width="200" height="12" fill="${black}"/>` +
+      `<ellipse cx="54" cy="192" rx="20" ry="11" fill="${wing}" ${line(ink, w * 0.5)} transform="rotate(-24 54 192)"/>` +
+      `<ellipse cx="186" cy="192" rx="20" ry="11" fill="${wing}" ${line(ink, w * 0.5)} transform="rotate(24 186 192)"/>`,
+  }
+}
+
+function kuma(): Art {
+  const brown = '#8A5A3B'
+  const inner = '#C99773'
+  const cream = '#E8CFAE'
+  return {
+    sleeve: brown,
+    tail: brown,
+    hood: (ink, w) =>
+      hood(ink, w, brown, {
+        back: roundEars(20, brown, inner, ink, w, 56),
+        inside:
+          `<ellipse cx="120" cy="188" rx="80" ry="26" fill="${cream}"/>` +
+          shine('M64 80 Q78 62 100 54', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${brown}"/>` +
+      `<ellipse cx="120" cy="208" rx="30" ry="26" fill="${cream}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M106 186 Q120 196 134 186 L130 200 Q120 206 110 200 Z" fill="#F5B83D" ${line(ink, w * 0.45)}/>`,
+  }
+}
+
+function tako(): Art {
+  const red = '#EE6B5B'
+  const sucker = '#FFC2B4'
+  const outer =
+    'M30 140 C24 70 66 18 120 18 C174 18 216 70 210 140 C206 178 176 192 120 192 C64 192 34 178 30 140 Z'
+  return {
+    sleeve: red,
+    tail: red,
+    hood: (ink, w) =>
+      hood(ink, w, red, {
+        outer,
+        inside:
+          dots(
+            [
+              [48, 150, 5],
+              [192, 150, 5],
+              [56, 172, 4],
+              [184, 172, 4],
+              [86, 44, 4.5],
+              [154, 44, 4.5],
+              [120, 34, 3.6],
+            ],
+            sucker,
+          ) + shine('M52 92 Q60 64 82 46', w),
+        front:
+          `<path d="M60 64 Q120 50 180 64" fill="none" stroke="${ink}" stroke-width="${n(w * 4.4)}" stroke-linecap="round"/>` +
+          `<path d="M60 64 Q120 50 180 64" fill="none" stroke="#FFFFFF" stroke-width="${n(w * 3)}" stroke-linecap="round"/>` +
+          `<path d="M60 64 Q120 50 180 64" fill="none" stroke="#3E57B0" stroke-width="${n(w * 1)}" stroke-dasharray="6 6" stroke-linecap="round"/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${red}"/>` +
+      `<path d="M20 214 Q36 230 52 214 Q68 230 84 214 Q100 230 116 214 Q132 230 148 214 Q164 230 180 214 Q196 230 212 214" fill="none" stroke="${sucker}" stroke-width="${n(w * 1.2)}" stroke-linecap="round"/>` +
+      dots(
+        [
+          [72, 196, 3.4],
+          [120, 200, 3.4],
+          [168, 196, 3.4],
+        ],
+        sucker,
+      ),
+  }
+}
+
+function sushi(): Art {
+  const salmon = '#F59A6B'
+  const fat = '#FFE1CF'
+  const rice = '#FFFDF7'
+  const nori = '#24392B'
+  return {
+    sleeve: rice,
+    hood: (ink, w) =>
+      hood(ink, w, rice, {
+        inside:
+          `<path d="M24 116 C24 64 70 30 120 30 C170 30 216 64 216 116 C190 96 160 90 120 90 C80 90 50 96 24 116 Z" fill="${salmon}"/>` +
+          `<path d="M54 58 Q76 74 70 100 M94 38 Q112 58 106 90 M140 38 Q156 58 150 90 M182 58 Q170 76 172 100" fill="none" stroke="${fat}" stroke-width="${n(w * 1.4)}" stroke-linecap="round"/>` +
+          dots(
+            [
+              [50, 150, 2.2],
+              [64, 166, 2.2],
+              [186, 152, 2.2],
+              [176, 170, 2.2],
+            ],
+            '#EDE6D6',
+          ),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${rice}"/>` +
+      `<rect x="96" y="178" width="48" height="62" fill="${nori}"/>` +
+      `<path d="M96 178 V240 M144 178 V240" stroke="${ink}" stroke-width="${n(w * 0.4)}"/>` +
+      dots(
+        [
+          [62, 200, 2.2],
+          [178, 206, 2.2],
+          [72, 222, 2.2],
+        ],
+        '#EDE6D6',
+      ),
+  }
+}
+
 const OUTFIT_ART: Record<WearableOutfit, () => Art> = {
   jas,
   seragam,
@@ -1256,6 +1651,602 @@ const OUTFIT_ART: Record<WearableOutfit, () => Art> = {
   celemek,
   'jas-putih': jasPutih,
   petugas,
+}
+
+/* ---------- Okayama ---------- */
+
+function peach(cx: number, cy: number, r: number, ink: string, w: number) {
+  return (
+    `<path d="M${cx} ${n(cy + r)} C${n(cx - r * 1.2)} ${n(cy + r * 0.6)} ${n(cx - r * 1.1)} ${n(cy - r * 0.9)} ${cx} ${n(cy - r * 0.6)} C${n(cx + r * 1.1)} ${n(cy - r * 0.9)} ${n(cx + r * 1.2)} ${n(cy + r * 0.6)} ${cx} ${n(cy + r)} Z" fill="#FFB3BE" ${line(ink, w * 0.6)}/>` +
+    `<path d="M${cx} ${n(cy - r * 0.55)} Q${n(cx - r * 0.25)} ${cy} ${cx} ${n(cy + r * 0.85)}" fill="none" stroke="#F0899B" stroke-width="${n(w * 0.5)}" stroke-linecap="round"/>` +
+    `<ellipse cx="${n(cx + r * 0.55)}" cy="${n(cy - r * 0.75)}" rx="${n(r * 0.5)}" ry="${n(r * 0.22)}" transform="rotate(-25 ${n(cx + r * 0.55)} ${n(cy - r * 0.75)})" fill="#6BB35A" ${line(ink, w * 0.45)}/>`
+  )
+}
+
+function momotaro(): Art {
+  const white = '#FFFFFF'
+  const vest = '#3E73C8'
+  return {
+    sleeve: '#F4E7CF',
+    crown: (ink, w) =>
+      `<path d="M46 86 Q120 66 194 86 L194 98 Q120 80 46 98 Z" fill="${white}" ${line(ink, w * 0.8)}/>` +
+      `<path d="M188 92 L206 84 L204 104 Z" fill="${white}" ${line(ink, w * 0.6)}/>` +
+      peach(120, 80, 13, ink, w),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#F4E7CF"/>` +
+      `<path d="M20 178 H96 L104 240 H20 Z M220 178 H144 L136 240 H220 Z" fill="${vest}"/>` +
+      `<path d="M96 178 L104 240 M144 178 L136 240" stroke="${ink}" stroke-width="${n(w * 0.45)}"/>` +
+      peach(60, 206, 10, ink, w) +
+      `<path d="M20 222 H220" stroke="#C9A54A" stroke-width="${n(w * 1.2)}"/>`,
+  }
+}
+
+function momo(): Art {
+  const pink = '#FFB8C3'
+  const deep = '#F0899B'
+  return {
+    sleeve: pink,
+    hood: (ink, w) =>
+      hood(ink, w, pink, {
+        outer: EGG,
+        inside:
+          `<path d="M120 30 Q104 80 120 130" fill="none" stroke="${deep}" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>` +
+          `<ellipse cx="62" cy="150" rx="18" ry="12" fill="${deep}" opacity=".45"/><ellipse cx="178" cy="150" rx="18" ry="12" fill="${deep}" opacity=".45"/>` +
+          shine('M58 90 Q70 62 98 46', w),
+        front:
+          `<path d="M120 32 Q118 18 124 8" fill="none" stroke="#7A5233" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>` +
+          `<path d="M124 20 C136 6 160 10 164 20 C150 30 132 30 124 20 Z" fill="#6BB35A" ${line(ink, w * 0.6)}/>` +
+          `<path d="M118 22 C106 10 86 14 84 24 C96 32 112 30 118 22 Z" fill="#82C46E" ${line(ink, w * 0.6)}/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${pink}"/>` +
+      `<path d="M120 178 Q112 210 120 240" fill="none" stroke="${deep}" stroke-width="${n(w * 0.7)}"/>`,
+  }
+}
+
+function kiji(): Art {
+  const green = '#2F8F6B'
+  const red = '#E5484D'
+  const brown = '#A0703F'
+  return {
+    sleeve: brown,
+    tail: brown,
+    hood: (ink, w) =>
+      hood(ink, w, green, {
+        inside:
+          `<path d="M50 100 Q60 80 82 92 Q72 104 50 100 Z M190 100 Q180 80 158 92 Q168 104 190 100 Z" fill="${red}"/>` +
+          shine('M62 74 Q78 58 102 52', w),
+        front:
+          `<path d="M112 44 Q104 20 118 6 Q124 24 120 44 Z" fill="${green}" ${line(ink, w * 0.6)}/>` +
+          `<path d="M120 44 Q126 22 144 14 Q138 34 126 46 Z" fill="#3FA77E" ${line(ink, w * 0.6)}/>` +
+          `<path d="M108 168 L120 184 L132 168 Z" fill="#F5B83D" ${line(ink, w * 0.6)}/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${brown}"/>` +
+      `<path d="M20 178 Q120 198 220 178 V196 Q120 214 20 196 Z" fill="${green}"/>` +
+      [70, 100, 140, 170]
+        .map(
+          (x) =>
+            `<path d="M${x - 8} 220 Q${x} 212 ${x + 8} 220" fill="none" stroke="#7A522C" stroke-width="${n(w * 0.6)}" stroke-linecap="round"/>`,
+        )
+        .join(''),
+  }
+}
+
+function inu(): Art {
+  const tan = '#D9A066'
+  const cream = '#F6E3C6'
+  const ear = '#8A5A3B'
+  return {
+    sleeve: tan,
+    tail: tan,
+    hood: (ink, w) =>
+      hood(ink, w, tan, {
+        back: mirror(
+          `<path d="M52 70 Q20 80 26 140 Q40 154 56 132 Q62 100 70 78 Z" fill="${ear}" ${line(ink, w)}/>`,
+        ),
+        inside:
+          `<ellipse cx="120" cy="186" rx="70" ry="22" fill="${cream}"/>` +
+          shine('M64 78 Q80 60 102 54', w),
+        front: `<ellipse cx="120" cy="40" rx="16" ry="9" fill="${cream}"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${tan}"/>` +
+      `<path d="M78 180 Q120 194 162 180" fill="none" stroke="#E5484D" stroke-width="${n(w * 2.4)}" stroke-linecap="round"/>` +
+      `<circle cx="120" cy="196" r="7" fill="#F5B83D" ${line(ink, w * 0.5)}/>` +
+      `<ellipse cx="120" cy="222" rx="28" ry="16" fill="${cream}"/>`,
+  }
+}
+
+function saru(): Art {
+  const brown = '#9B6A45'
+  const face = '#F2B8A0'
+  return {
+    sleeve: brown,
+    tail: brown,
+    hood: (ink, w) =>
+      hood(ink, w, brown, {
+        back: mirror(
+          `<circle cx="40" cy="122" r="18" fill="${face}" ${line(ink, w)}/><circle cx="42" cy="122" r="9" fill="#E59B85"/>`,
+        ),
+        inside:
+          `<path d="M120 52 C104 52 98 64 104 74 C112 70 128 70 136 74 C142 64 136 52 120 52 Z" fill="${face}"/>` +
+          shine('M62 80 Q76 62 98 56', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${brown}"/>` +
+      `<ellipse cx="120" cy="214" rx="32" ry="26" fill="${face}" ${line(ink, w * 0.35)}/>` +
+      `<path d="M76 186 Q66 196 70 210" fill="none" stroke="#7A4F31" stroke-width="${n(w * 0.7)}" stroke-linecap="round"/>`,
+  }
+}
+
+function oni(): Art {
+  const redFill = '#E5484D'
+  const yellow = '#F5C842'
+  return {
+    sleeve: redFill,
+    crown: (ink, w) =>
+      `<path d="M74 72 Q60 70 52 92 Q120 70 188 92 Q180 70 166 72 Q150 54 120 54 Q90 54 74 72 Z" fill="#3B3340" ${line(ink, w * 0.8)}/>` +
+      mirror(
+        `<path d="M80 62 Q76 34 88 20 Q96 40 96 60 Z" fill="${yellow}" ${line(ink, w * 0.7)}/><path d="M80 48 Q86 46 92 50" fill="none" stroke="#D9A72D" stroke-width="${n(w * 0.5)}"/>`,
+      ),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${yellow}"/>` +
+      [40, 72, 104, 136, 168, 200]
+        .map(
+          (x) =>
+            `<path d="M${x} 178 Q${x + 8} 196 ${x - 2} 214 L${x + 10} 214 Q${x + 18} 196 ${x + 10} 178 Z" fill="#2B2B33"/>`,
+        )
+        .join('') +
+      `<path d="M20 222 H220 V240 H20 Z" fill="${redFill}"/>` +
+      `<path d="M20 222 H220" stroke="${ink}" stroke-width="${n(w * 0.45)}"/>`,
+  }
+}
+
+function anggur(): Art {
+  const green = '#9FD36A'
+  const dark = '#7BB24B'
+  const grapes: [number, number, number][] = [
+    [70, 76, 15],
+    [100, 56, 15],
+    [140, 56, 15],
+    [170, 76, 15],
+    [52, 112, 14],
+    [188, 112, 14],
+    [120, 44, 13],
+  ]
+  return {
+    sleeve: green,
+    hood: (ink, w) =>
+      hood(ink, w, green, {
+        inside: grapes
+          .map(
+            ([x, y, r]) =>
+              `<circle cx="${x}" cy="${y}" r="${r}" fill="${dark}" ${line(ink, w * 0.4)}/><circle cx="${x - 4}" cy="${y - 5}" r="${n(r * 0.28)}" fill="#E7F7C9"/>`,
+          )
+          .join(''),
+        front:
+          `<path d="M120 32 Q122 16 130 8" fill="none" stroke="#7A5233" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>` +
+          `<path d="M128 14 C142 2 166 8 168 22 C152 28 136 26 128 14 Z" fill="#5DA34A" ${line(ink, w * 0.6)}/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${green}"/>` +
+      [
+        [70, 200],
+        [120, 214],
+        [170, 200],
+      ]
+        .map(
+          ([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${dark}" ${line(ink, w * 0.35)}/>`,
+        )
+        .join(''),
+  }
+}
+
+function denim(): Art {
+  const blue = '#3D5A8A'
+  const light = '#5C7DB3'
+  const stitch = '#E9B949'
+  return {
+    sleeve: '#F7F2E8',
+    crown: (ink, w) =>
+      `<path d="M58 80 Q60 44 120 42 Q180 44 182 80 Z" fill="${blue}" ${line(ink, w * 0.8)}/>` +
+      `<path d="M120 42 V80" stroke="${light}" stroke-width="${n(w * 0.6)}"/>` +
+      `<path d="M176 76 Q206 78 214 90 Q190 92 174 86 Z" fill="${blue}" ${line(ink, w * 0.7)}/>` +
+      stitches('M62 76 Q120 70 178 76', stitch, w) +
+      `<circle cx="120" cy="44" r="4" fill="${light}"/>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#F7F2E8"/>` +
+      `<path d="M70 190 H170 V240 H70 Z" fill="${blue}" ${line(ink, w * 0.45)}/>` +
+      `<path d="M74 190 L64 176 M166 190 L176 176" stroke="${blue}" stroke-width="${n(w * 2.2)}" stroke-linecap="round"/>` +
+      `<rect x="100" y="200" width="40" height="22" rx="3" fill="${light}" ${line(ink, w * 0.35)}/>` +
+      stitches('M104 204 H136', stitch, w) +
+      `<circle cx="80" cy="196" r="3" fill="${stitch}"/><circle cx="160" cy="196" r="3" fill="${stitch}"/>`,
+  }
+}
+
+function tsuru(): Art {
+  const white = '#FFFFFF'
+  const black = '#2B2B33'
+  const red = '#E5484D'
+  return {
+    sleeve: white,
+    tail: black,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        inside: `<path d="M44 150 Q56 178 84 186 M196 150 Q184 178 156 186" fill="none" stroke="${black}" stroke-width="${n(w * 2.2)}" stroke-linecap="round"/>`,
+        front:
+          `<ellipse cx="120" cy="44" rx="18" ry="11" fill="${red}" ${line(ink, w * 0.6)}/>` +
+          `<path d="M108 168 L120 196 L132 168 Z" fill="#E9B949" ${line(ink, w * 0.6)}/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M20 214 Q60 196 90 214 Q60 232 20 222 Z M220 214 Q180 196 150 214 Q180 232 220 222 Z" fill="${black}"/>` +
+      `<path d="M96 178 L120 200 L144 178" fill="none" stroke="#D9DEE5" stroke-width="${n(w * 0.8)}"/>`,
+  }
+}
+
+function matahari(): Art {
+  const sun = '#FFC93C'
+  const ray = '#FF9F2E'
+  const rays = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * 30 * Math.PI) / 180
+    const x = 120 + 104 * Math.cos(a)
+    const y = 118 + 92 * Math.sin(a)
+    const x2 = 120 + 80 * Math.cos(a - 0.14)
+    const y2 = 118 + 72 * Math.sin(a - 0.14)
+    const x3 = 120 + 80 * Math.cos(a + 0.14)
+    const y3 = 118 + 72 * Math.sin(a + 0.14)
+    return `M${n(x)} ${n(y)} L${n(x2)} ${n(y2)} L${n(x3)} ${n(y3)} Z`
+  }).join(' ')
+  return {
+    sleeve: sun,
+    hood: (ink, w) =>
+      hood(ink, w, sun, {
+        back: `<path d="${rays}" fill="${ray}" ${line(ink, w * 0.7)}/>`,
+        inside: shine('M58 92 Q70 64 98 50', w),
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${sun}"/>` +
+      `<circle cx="120" cy="208" r="13" fill="${ray}" ${line(ink, w * 0.45)}/>` +
+      `<path d="M20 230 H220" stroke="${ray}" stroke-width="${n(w * 1.4)}"/>`,
+  }
+}
+
+function awan(): Art {
+  const white = '#FFFFFF'
+  const shade = '#DCE7F5'
+  const puffs: [number, number, number][] = [
+    [60, 96, 30],
+    [90, 62, 30],
+    [130, 52, 32],
+    [168, 70, 30],
+    [190, 108, 28],
+    [44, 138, 26],
+    [196, 146, 24],
+  ]
+  const cloud = puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')
+  return {
+    sleeve: white,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        custom:
+          `<g fill="${ink}" transform="translate(0 0)">${puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${n(r + w)}"/>`).join('')}<ellipse cx="120" cy="140" rx="${n(80 + w)}" ry="${n(52 + w)}"/></g>` +
+          `<g fill="${white}">${cloud}<ellipse cx="120" cy="140" rx="80" ry="52"/></g>` +
+          `<path d="M150 64 Q170 60 182 76" fill="none" stroke="${shade}" stroke-width="${n(w * 1.4)}" stroke-linecap="round"/>`,
+        front: `<path d="M98 34 Q102 46 98 52 Q94 46 98 34 Z M146 28 Q150 40 146 46 Q142 40 146 28 Z" fill="#7CC4F2"/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M60 206 Q72 192 86 204 Q100 194 110 208 Q96 220 74 218 Q56 220 60 206 Z" fill="${shade}"/>` +
+      `<path d="M140 222 L150 202 L146 214 L158 212 L148 232 L152 220 Z" fill="#F5C842" ${line(ink, w * 0.4)}/>`,
+  }
+}
+
+function pelangi(): Art {
+  const colors = ['#E5484D', '#FF9F2E', '#F5C842', '#5DB85C', '#3E9BE0', '#7A62D9']
+  return {
+    sleeve: '#FFFFFF',
+    crown: (ink, w) =>
+      colors
+        .map(
+          (c, i) =>
+            `<path d="M${40 + i * 7} 92 Q120 ${8 + i * 7} ${200 - i * 7} 92" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,
+        )
+        .join('') +
+      `<path d="M40 92 Q120 8 200 92" fill="none" ${line(ink, w * 0.5)}/>` +
+      `<circle cx="38" cy="96" r="12" fill="#FFFFFF" ${line(ink, w * 0.6)}/><circle cx="202" cy="96" r="12" fill="#FFFFFF" ${line(ink, w * 0.6)}/>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#FFFFFF"/>` +
+      colors
+        .map((c, i) => `<rect x="20" y="${186 + i * 9}" width="200" height="9" fill="${c}"/>`)
+        .join('') +
+      `<path d="M20 186 H220" stroke="${ink}" stroke-width="${n(w * 0.4)}"/>`,
+  }
+}
+
+function semangka(): Art {
+  const green = '#3E9B4F'
+  const stripe = '#2A7239'
+  const flesh = '#F2545B'
+  return {
+    sleeve: green,
+    hood: (ink, w) =>
+      hood(ink, w, green, {
+        inside:
+          [60, 90, 120, 150, 180]
+            .map(
+              (x) =>
+                `<path d="M${x} 30 Q${x + (x - 120) * 0.2 - 10} 100 ${x} 190" fill="none" stroke="${stripe}" stroke-width="${n(w * 2)}" stroke-linecap="round"/>`,
+            )
+            .join('') + shine('M60 88 Q72 62 98 50', w),
+        rim: '#F7F2E8',
+      }),
+    body: () =>
+      `<rect ${FILL} fill="${flesh}"/>` +
+      `<rect x="20" y="176" width="200" height="8" fill="#F7F2E8"/>` +
+      dots(
+        [
+          [64, 204, 3.4],
+          [100, 222, 3.4],
+          [140, 204, 3.4],
+          [178, 222, 3.4],
+          [120, 196, 3],
+        ],
+        '#2B2B33',
+      ),
+  }
+}
+
+function karasu(): Art {
+  const black = '#2B2B38'
+  const sheen = '#4B4B66'
+  return {
+    sleeve: black,
+    tail: black,
+    hood: (ink, w) =>
+      hood(ink, w, black, {
+        inside:
+          shine('M62 80 Q78 60 104 52', w) +
+          `<path d="M150 56 Q170 66 182 90" fill="none" stroke="${sheen}" stroke-width="${n(w * 1.6)}" stroke-linecap="round"/>`,
+        front:
+          `<path d="M120 26 L104 46 L136 46 Z" fill="${black}" ${line(ink, w * 0.6)}/>` +
+          `<path d="M104 166 L120 188 L136 166 Z" fill="#F5B83D" ${line(ink, w * 0.6)}/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${black}"/>` +
+      `<path d="M20 196 Q50 186 74 200 Q50 214 20 210 Z M220 196 Q190 186 166 200 Q190 214 220 210 Z" fill="${sheen}"/>` +
+      `<circle cx="120" cy="208" r="6" fill="#E9B949" ${line(ink, w * 0.4)}/>`,
+  }
+}
+
+function kura(): Art {
+  const shell = '#6BA544'
+  const plate = '#8BC25E'
+  const skin = '#C9DD8F'
+  const cells: [number, number][] = [
+    [120, 66],
+    [84, 92],
+    [156, 92],
+    [60, 132],
+    [180, 132],
+  ]
+  const hexes = cells
+    .map(
+      ([x, y]) =>
+        `<path d="M${x - 16} ${y} L${x - 8} ${y - 14} L${x + 8} ${y - 14} L${x + 16} ${y} L${x + 8} ${y + 14} L${x - 8} ${y + 14} Z" fill="${plate}" stroke="#4E7F31" stroke-width="2.4"/>`,
+    )
+    .join('')
+  return {
+    sleeve: skin,
+    hood: (ink, w) => hood(ink, w, shell, { inside: hexes, rim: '#E9D9A6' }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${skin}"/>` +
+      `<path d="M74 182 H166 V236 Q120 246 74 236 Z" fill="#F0E2A8" ${line(ink, w * 0.45)}/>` +
+      `<path d="M74 200 H166 M74 218 H166 M120 182 V240" stroke="#C9B676" stroke-width="${n(w * 0.5)}"/>`,
+  }
+}
+
+function pemadam(): Art {
+  const redFill = '#D7373D'
+  const navy = '#2C3A5A'
+  const gold = '#E9B949'
+  return {
+    sleeve: navy,
+    crown: (ink, w) =>
+      `<path d="M44 92 Q42 40 120 34 Q198 40 196 92 Z" fill="${redFill}" ${line(ink, w)}/>` +
+      `<path d="M30 92 Q120 82 210 92 Q212 100 200 102 Q120 92 40 102 Q28 100 30 92 Z" fill="${redFill}" ${line(ink, w * 0.8)}/>` +
+      `<path d="M120 34 V90" stroke="#B02A2F" stroke-width="${n(w * 1.6)}"/>` +
+      `<path d="M120 52 L132 60 L128 74 L112 74 L108 60 Z" fill="${gold}" ${line(ink, w * 0.5)}/>`,
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${navy}"/>` +
+      `<rect x="20" y="206" width="200" height="8" fill="${gold}"/>` +
+      `<rect x="20" y="222" width="200" height="8" fill="#C9D1DC"/>` +
+      `<path d="M120 178 V240" stroke="#1E283F" stroke-width="${n(w * 0.6)}"/>`,
+  }
+}
+
+function polisi(): Art {
+  const navy = '#24345C'
+  const blue = '#4A6BC2'
+  const gold = '#E9B949'
+  return {
+    sleeve: blue,
+    crown: (ink, w) =>
+      `<path d="M58 72 Q60 34 120 30 Q180 34 182 72 Z" fill="${navy}" ${line(ink, w * 0.8)}/>` +
+      `<rect x="56" y="66" width="128" height="14" rx="4" fill="#1A2440" ${line(ink, w * 0.6)}/>` +
+      `<path d="M70 80 Q120 104 170 80 Q150 92 120 92 Q90 92 70 80 Z" fill="#1A2440" ${line(ink, w * 0.6)}/>` +
+      star(120, 50, 10, gold),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${blue}"/>` +
+      `<path d="M102 178 L120 198 L138 178" fill="none" stroke="${navy}" stroke-width="${n(w * 1.2)}"/>` +
+      `<path d="M120 198 V240" stroke="${navy}" stroke-width="${n(w * 1.6)}"/>` +
+      star(84, 206, 8, gold) +
+      `<rect x="20" y="224" width="200" height="10" fill="${navy}"/>`,
+  }
+}
+
+function pilot(): Art {
+  const navy = '#22304F'
+  const white = '#FFFFFF'
+  const gold = '#E9B949'
+  return {
+    sleeve: navy,
+    crown: (ink, w) =>
+      `<path d="M50 72 Q52 38 120 32 Q188 38 190 72 Z" fill="${white}" ${line(ink, w * 0.8)}/>` +
+      `<rect x="54" y="66" width="132" height="14" rx="4" fill="${navy}" ${line(ink, w * 0.6)}/>` +
+      `<path d="M74 80 Q120 100 166 80 Z" fill="#111827" ${line(ink, w * 0.6)}/>` +
+      `<path d="M96 56 Q108 48 120 56 Q132 48 144 56 L120 62 Z" fill="${gold}" ${line(ink, w * 0.4)}/>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${navy}"/>` +
+      `<path d="M102 178 L120 200 L138 178 Z" fill="${white}" ${line(ink, w * 0.4)}/>` +
+      `<path d="M120 196 L114 220 L120 226 L126 220 Z" fill="#111827"/>` +
+      `<path d="M68 204 Q78 198 88 204 Q78 208 68 204 Z M152 204 Q162 198 172 204 Q162 208 152 204 Z" fill="${gold}"/>` +
+      `<path d="M20 232 H220" stroke="${gold}" stroke-width="${n(w * 1)}"/>`,
+  }
+}
+
+function yukata(): Art {
+  const indigo = '#2E4A8A'
+  const sash = '#F2A33A'
+  return {
+    sleeve: indigo,
+    crown: (ink, w) =>
+      `<g transform="rotate(-18 176 70)"><path d="M150 70 L176 40 L202 70 Z" fill="#F7EFE0" ${line(ink, w * 0.6)}/>` +
+      `<path d="M176 40 L176 70 M163 55 L176 70 M189 55 L176 70" stroke="#C9A06B" stroke-width="${n(w * 0.4)}"/>` +
+      `<circle cx="176" cy="60" r="5" fill="#E5484D"/></g>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${indigo}"/>` +
+      bunga(60, 200, 14, '#FFFFFF', '#F5C842') +
+      bunga(180, 228, 12, '#FFFFFF', '#F5C842') +
+      `<path d="M96 178 L130 214 M144 178 L120 202" stroke="#F7EFE0" stroke-width="${n(w * 1.4)}"/>` +
+      `<rect x="20" y="212" width="200" height="16" fill="${sash}"/>` +
+      `<path d="M20 212 H220 M20 228 H220" stroke="${ink}" stroke-width="${n(w * 0.4)}"/>`,
+  }
+}
+
+function pelukis(): Art {
+  const beret = '#C2373D'
+  const smock = '#F7F2E8'
+  return {
+    sleeve: smock,
+    crown: (ink, w) =>
+      `<path d="M52 78 Q40 44 110 36 Q190 30 194 66 Q188 82 120 80 Q70 82 52 78 Z" fill="${beret}" ${line(ink, w * 0.8)}/>` +
+      `<path d="M126 36 Q128 24 136 22" fill="none" stroke="${ink}" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>`,
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${smock}"/>` +
+      dots(
+        [
+          [62, 200, 5],
+          [84, 222, 4],
+          [160, 196, 5],
+          [178, 220, 4],
+        ],
+        '#3E9BE0',
+      ) +
+      dots(
+        [
+          [104, 210, 4],
+          [146, 232, 4],
+        ],
+        '#F5C842',
+      ) +
+      `<path d="M96 178 Q120 196 144 178" fill="none" stroke="${beret}" stroke-width="${n(w * 1.8)}" stroke-linecap="round"/>` +
+      `<path d="M132 194 L120 188 L126 200 Z" fill="${beret}"/>`,
+  }
+}
+
+function astronot(): Art {
+  const white = '#F4F6FA'
+  const grey = '#C5CCD8'
+  const visor = '#3E73C8'
+  return {
+    sleeve: white,
+    hood: (ink, w) =>
+      hood(ink, w, white, {
+        outer: EGG,
+        inside:
+          `<ellipse cx="120" cy="134" rx="74" ry="52" fill="none" stroke="${grey}" stroke-width="${n(w * 3)}"/>` +
+          shine('M56 96 Q66 60 100 42', w),
+        rim: visor,
+        front: `<rect x="112" y="18" width="16" height="16" rx="4" fill="${grey}" ${line(ink, w * 0.6)}/><circle cx="120" cy="14" r="5" fill="#E5484D" ${line(ink, w * 0.5)}/>`,
+      }),
+    body: (ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<rect x="96" y="194" width="48" height="30" rx="6" fill="${grey}" ${line(ink, w * 0.45)}/>` +
+      `<circle cx="110" cy="209" r="4" fill="#E5484D"/><circle cx="130" cy="209" r="4" fill="#5DB85C"/>` +
+      `<rect x="56" y="198" width="22" height="14" fill="#E5484D"/><rect x="56" y="198" width="22" height="5" fill="${visor}"/>`,
+  }
+}
+
+function bajakLaut(): Art {
+  const black = '#26232B'
+  return {
+    sleeve: '#FFFFFF',
+    crown: (ink, w) =>
+      `<path d="M30 84 Q60 30 120 40 Q180 30 210 84 Q120 66 30 84 Z" fill="${black}" ${line(ink, w)}/>` +
+      `<path d="M38 82 Q120 64 202 82" fill="none" stroke="#E9B949" stroke-width="${n(w * 0.9)}"/>` +
+      `<circle cx="120" cy="56" r="8" fill="#FFFFFF"/><path d="M112 66 L128 74 M128 66 L112 74" stroke="#FFFFFF" stroke-width="${n(w * 0.9)}" stroke-linecap="round"/>`,
+    body: (ink, w) =>
+      `<rect ${FILL} fill="#FFFFFF"/>` +
+      [184, 202, 220]
+        .map((y) => `<rect x="20" y="${y}" width="200" height="9" fill="#E5484D"/>`)
+        .join('') +
+      `<path d="M20 214 Q120 222 220 214" fill="none" stroke="${black}" stroke-width="${n(w * 2.4)}"/>` +
+      `<rect x="110" y="208" width="20" height="14" rx="2" fill="#E9B949" ${line(ink, w * 0.4)}/>`,
+  }
+}
+
+function kapten(): Art {
+  const white = '#FFFFFF'
+  const navy = '#22304F'
+  const gold = '#E9B949'
+  return {
+    sleeve: white,
+    crown: (ink, w) =>
+      `<path d="M52 72 Q54 36 120 30 Q186 36 188 72 Z" fill="${white}" ${line(ink, w * 0.8)}/>` +
+      `<rect x="56" y="66" width="128" height="14" rx="4" fill="${navy}" ${line(ink, w * 0.6)}/>` +
+      `<path d="M74 80 Q120 100 166 80 Z" fill="#111827" ${line(ink, w * 0.6)}/>` +
+      `<circle cx="120" cy="54" r="9" fill="none" stroke="${gold}" stroke-width="${n(w * 0.8)}"/><path d="M120 46 V62 M113 54 H127" stroke="${gold}" stroke-width="${n(w * 0.6)}"/>`,
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${white}"/>` +
+      `<path d="M102 178 L120 198 L138 178" fill="none" stroke="${navy}" stroke-width="${n(w * 1.1)}"/>` +
+      dots(
+        [
+          [120, 206, 3],
+          [120, 220, 3],
+          [120, 234, 3],
+        ],
+        gold,
+      ) +
+      `<rect x="20" y="190" width="40" height="8" fill="${gold}"/><rect x="180" y="190" width="40" height="8" fill="${gold}"/>`,
+  }
+}
+
+function harimau(): Art {
+  const orange = '#F28C28'
+  const black = '#2B2B33'
+  const cream = '#FFF1DC'
+  return {
+    sleeve: orange,
+    tail: orange,
+    hood: (ink, w) =>
+      hood(ink, w, orange, {
+        back: roundEars(17, orange, cream, ink, w, 60),
+        inside:
+          `<path d="M120 36 V58 M104 40 L110 58 M136 40 L130 58" stroke="${black}" stroke-width="${n(w * 1.8)}" stroke-linecap="round"/>` +
+          mirror(
+            `<path d="M42 110 L64 116 M40 136 L62 138 M46 160 L66 156" stroke="${black}" stroke-width="${n(w * 1.8)}" stroke-linecap="round"/>`,
+          ) +
+          `<ellipse cx="120" cy="190" rx="70" ry="22" fill="${cream}"/>`,
+      }),
+    body: (_ink, w) =>
+      `<rect ${FILL} fill="${orange}"/>` +
+      `<ellipse cx="120" cy="214" rx="30" ry="24" fill="${cream}"/>` +
+      mirror(
+        `<path d="M24 190 L50 196 M24 210 L48 212 M26 230 L50 226" stroke="${black}" stroke-width="${n(w * 1.8)}" stroke-linecap="round"/>`,
+      ),
+  }
 }
 
 const ART: Record<CostumeId, () => Art> = {
@@ -1287,6 +2278,42 @@ const ART: Record<CostumeId, () => Art> = {
   okonomiyaki,
   rusa,
   momiji,
+  panda,
+  mentaiko,
+  taiyaki,
+  usagi,
+  dango,
+  kappa,
+  koi,
+  chochin,
+  lebah,
+  kuma,
+  tako,
+  sushi,
+  momotaro,
+  momo,
+  kiji,
+  inu,
+  saru,
+  oni,
+  anggur,
+  denim,
+  tsuru,
+  matahari,
+  awan,
+  pelangi,
+  semangka,
+  karasu,
+  kura,
+  pemadam,
+  polisi,
+  pilot,
+  yukata,
+  pelukis,
+  astronot,
+  'bajak-laut': bajakLaut,
+  kapten,
+  harimau,
 }
 
 /*

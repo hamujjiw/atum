@@ -54,7 +54,12 @@ export function LessonPopover({
           <span className={styles.popMicro}>
             {t.lessonCard.position(unit.meta.code, lesson.index + 1, unit.meta.lessons.length)}
           </span>
-          <IconButton icon="close" label={t.common.close} onClick={onClose} />
+          <IconButton
+            icon="close"
+            label={t.common.close}
+            className={styles.popClose}
+            onClick={onClose}
+          />
         </div>
         <h2 id="judul-pelajaran" className={styles.popTitle}>
           {lesson.meta.title}
@@ -86,7 +91,7 @@ export function LessonPopover({
         {ready ? (
           <Button
             block
-            variant="stage"
+            className={styles.popStart}
             onClick={() => onStart(admin ? session : undefined)}
             autoFocus
           >

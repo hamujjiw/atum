@@ -2,7 +2,6 @@ import { useId, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
 import { Segmented } from '@/components/app/Segmented'
-import { useToast } from '@/components/app/Toast'
 import { Button, Icon, IconButton, Logo } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { authService, type AuthError } from '@/services'
@@ -46,7 +45,6 @@ function Field({
 export function Login() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [toast, showToast] = useToast()
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'masuk' ? 'masuk' : 'daftar')
   const returnTo = params.get('dari') ?? '/belajar'
   const [name, setName] = useState('')
@@ -57,6 +55,9 @@ export function Login() {
   const [busy, setBusy] = useState<'google' | 'form' | null>(null)
   const [failed, setFailed] = useState<AuthError | null>(null)
   const [sent, setSent] = useState<string | null>(null)
+  /** Mode lupa kata sandi: hanya kolom email dan tombol kirim tautan. */
+  const [resetting, setResetting] = useState(params.get('mode') === 'lupa')
+  const [resetSent, setResetSent] = useState<string | null>(null)
   const ids = { name: useId(), email: useId(), password: useId() }
 
   // Akun baru belum punya onboarding; halaman awal yang memilih tujuannya.
@@ -82,6 +83,76 @@ export function Login() {
     else setFailed(result.error)
   }
 
+  const requestReset = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!EMAIL.test(email.trim())) {
+      setErrors({ email: t.login.errors.email })
+      return
+    }
+    setErrors({})
+    setBusy('form')
+    setFailed(null)
+    const result = await authService.requestPasswordReset(email.trim())
+    setBusy(null)
+    if (result.status === 'error') setFailed(result.error)
+    else setResetSent(email.trim())
+  }
+
+  const leaveReset = () => {
+    setResetting(false)
+    setResetSent(null)
+    setFailed(null)
+    setErrors({})
+    setMode('masuk')
+  }
+
+  const resetView = (
+    <>
+      <div className={styles.head}>
+        <h1 className={styles.title}>{t.login.reset.title}</h1>
+        <p className={styles.muted}>{t.login.reset.body}</p>
+      </div>
+      {failed && (
+        <p className={styles.failed} role="alert">
+          <Icon name="alert" size={20} />
+          {t.login.failed[failed]}
+        </p>
+      )}
+      {resetSent ? (
+        <section className={styles.sent} aria-live="polite">
+          <Icon name="mail" size={32} className={styles.sentIcon} />
+          <h2 className={styles.sentTitle}>{t.login.reset.sentTitle}</h2>
+          <p className={styles.muted}>{t.login.reset.sentBody(resetSent)}</p>
+          <Button variant="ghost" onClick={leaveReset}>
+            {t.login.reset.back}
+          </Button>
+        </section>
+      ) : (
+        <form className={styles.form} onSubmit={requestReset} noValidate>
+          <Field label={t.login.email} id={ids.email} error={errors.email}>
+            <input
+              id={ids.email}
+              className={styles.input}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${ids.email}-error` : undefined}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </Field>
+          <Button type="submit" block loading={busy === 'form'}>
+            {t.login.reset.submit}
+          </Button>
+          <Button variant="ghost" block onClick={leaveReset}>
+            {t.login.reset.back}
+          </Button>
+        </form>
+      )}
+    </>
+  )
+
   return (
     <main className={styles.screen}>
       <aside className={cx(styles.side, 'mizutama')}>
@@ -101,130 +172,145 @@ export function Login() {
           <IconButton icon="chevronLeft" label={t.login.back} onClick={() => navigate(-1)} />
         </div>
         <div className={styles.body}>
-          <div className={styles.head}>
-            <h1 className={styles.title}>{t.login.title}</h1>
-            <p className={styles.muted}>{t.login.subtitle}</p>
-          </div>
-          {failed && (
-            <p className={styles.failed} role="alert">
-              <Icon name="alert" size={20} />
-              {t.login.failed[failed]}
-            </p>
-          )}
-          <Button
-            block
-            variant="secondary"
-            loading={busy === 'google'}
-            disabled={busy !== null && busy !== 'google'}
-            icon={
-              <span className={styles.googleMark} aria-hidden="true">
-                G
-              </span>
-            }
-            onClick={async () => {
-              setBusy('google')
-              setFailed(null)
-              const result = await authService.signInWithGoogle(returnTo)
-              // Dengan akun server, halaman sedang pindah ke Google.
-              if (authService.cloud && result.status === 'ok') return
-              setBusy(null)
-              if (result.status === 'error') setFailed(result.error)
-              else done()
-            }}
-          >
-            {t.login.google}
-          </Button>
-          {sent ? (
-            <section className={styles.sent} aria-live="polite">
-              <Icon name="mail" size={32} className={styles.sentIcon} />
-              <h2 className={styles.sentTitle}>{t.login.sentTitle}</h2>
-              <p className={styles.muted}>{t.login.sentBody(sent)}</p>
-              <Button variant="ghost" onClick={() => setSent(null)}>
-                {t.login.sentBack}
-              </Button>
-            </section>
+          {resetting ? (
+            resetView
           ) : (
             <>
-              <div className={styles.divider}>
-                <span>{t.common.or}</span>
+              <div className={styles.head}>
+                <h1 className={styles.title}>{t.login.title}</h1>
+                <p className={styles.muted}>{t.login.subtitle}</p>
               </div>
-              <Segmented
-                label={t.login.title}
-                value={mode}
-                options={[
-                  { value: 'daftar', label: t.login.tabs.daftar },
-                  { value: 'masuk', label: t.login.tabs.masuk },
-                ]}
-                onChange={(value) => {
-                  setMode(value)
-                  setErrors({})
+              {failed && (
+                <p className={styles.failed} role="alert">
+                  <Icon name="alert" size={20} />
+                  {t.login.failed[failed]}
+                </p>
+              )}
+              <Button
+                block
+                variant="secondary"
+                loading={busy === 'google'}
+                disabled={busy !== null && busy !== 'google'}
+                icon={
+                  <span className={styles.googleMark} aria-hidden="true">
+                    G
+                  </span>
+                }
+                onClick={async () => {
+                  setBusy('google')
+                  setFailed(null)
+                  const result = await authService.signInWithGoogle(returnTo)
+                  // Dengan akun server, halaman sedang pindah ke Google.
+                  if (authService.cloud && result.status === 'ok') return
+                  setBusy(null)
+                  if (result.status === 'error') setFailed(result.error)
+                  else done()
                 }}
-              />
-              <form className={styles.form} onSubmit={submit} noValidate>
-                {mode === 'daftar' && (
-                  <Field label={t.login.name} id={ids.name} error={errors.name}>
-                    <input
-                      id={ids.name}
-                      className={styles.input}
-                      value={name}
-                      autoComplete="name"
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? `${ids.name}-error` : undefined}
-                      onChange={(event) => setName(event.target.value)}
-                    />
-                  </Field>
-                )}
-                <Field label={t.login.email} id={ids.email} error={errors.email}>
-                  <input
-                    id={ids.email}
-                    className={styles.input}
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    value={email}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? `${ids.email}-error` : undefined}
-                    onChange={(event) => setEmail(event.target.value)}
-                  />
-                </Field>
-                <Field
-                  label={t.login.password}
-                  id={ids.password}
-                  error={errors.password}
-                  hint={t.login.passwordHint}
-                >
-                  <div className={styles.passwordRow}>
-                    <input
-                      id={ids.password}
-                      className={styles.input}
-                      type={show ? 'text' : 'password'}
-                      autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
-                      value={password}
-                      aria-invalid={Boolean(errors.password)}
-                      aria-describedby={errors.password ? `${ids.password}-error` : undefined}
-                      onChange={(event) => setPassword(event.target.value)}
-                    />
-                    <IconButton
-                      icon={show ? 'eyeOff' : 'eye'}
-                      label={show ? t.login.hidePassword : t.login.showPassword}
-                      className={styles.eye}
-                      onClick={() => setShow(!show)}
-                    />
+              >
+                {t.login.google}
+              </Button>
+              {sent ? (
+                <section className={styles.sent} aria-live="polite">
+                  <Icon name="mail" size={32} className={styles.sentIcon} />
+                  <h2 className={styles.sentTitle}>{t.login.sentTitle}</h2>
+                  <p className={styles.muted}>{t.login.sentBody(sent)}</p>
+                  <Button variant="ghost" onClick={() => setSent(null)}>
+                    {t.login.sentBack}
+                  </Button>
+                </section>
+              ) : (
+                <>
+                  <div className={styles.divider}>
+                    <span>{t.common.or}</span>
                   </div>
-                </Field>
-                {mode === 'masuk' && (
-                  <button
-                    type="button"
-                    className={styles.link}
-                    onClick={() => showToast(t.login.forgotSent)}
-                  >
-                    {t.login.forgot}
-                  </button>
-                )}
-                <Button type="submit" block loading={busy === 'form'} disabled={busy === 'google'}>
-                  {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
-                </Button>
-              </form>
+                  <Segmented
+                    label={t.login.title}
+                    value={mode}
+                    options={[
+                      { value: 'daftar', label: t.login.tabs.daftar },
+                      { value: 'masuk', label: t.login.tabs.masuk },
+                    ]}
+                    onChange={(value) => {
+                      setMode(value)
+                      setErrors({})
+                    }}
+                  />
+                  <form className={styles.form} onSubmit={submit} noValidate>
+                    {mode === 'daftar' && (
+                      <Field label={t.login.name} id={ids.name} error={errors.name}>
+                        <input
+                          id={ids.name}
+                          className={styles.input}
+                          value={name}
+                          autoComplete="name"
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? `${ids.name}-error` : undefined}
+                          onChange={(event) => setName(event.target.value)}
+                        />
+                      </Field>
+                    )}
+                    <Field label={t.login.email} id={ids.email} error={errors.email}>
+                      <input
+                        id={ids.email}
+                        className={styles.input}
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        value={email}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? `${ids.email}-error` : undefined}
+                        onChange={(event) => setEmail(event.target.value)}
+                      />
+                    </Field>
+                    <Field
+                      label={t.login.password}
+                      id={ids.password}
+                      error={errors.password}
+                      hint={t.login.passwordHint}
+                    >
+                      <div className={styles.passwordRow}>
+                        <input
+                          id={ids.password}
+                          className={styles.input}
+                          type={show ? 'text' : 'password'}
+                          autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
+                          value={password}
+                          aria-invalid={Boolean(errors.password)}
+                          aria-describedby={errors.password ? `${ids.password}-error` : undefined}
+                          onChange={(event) => setPassword(event.target.value)}
+                        />
+                        <IconButton
+                          icon={show ? 'eyeOff' : 'eye'}
+                          label={show ? t.login.hidePassword : t.login.showPassword}
+                          className={styles.eye}
+                          onClick={() => setShow(!show)}
+                        />
+                      </div>
+                    </Field>
+                    {mode === 'masuk' && (
+                      <button
+                        type="button"
+                        className={styles.link}
+                        onClick={() => {
+                          setResetting(true)
+                          setFailed(null)
+                          setErrors({})
+                        }}
+                      >
+                        {t.login.forgot}
+                      </button>
+                    )}
+                    <Button
+                      type="submit"
+                      block
+                      loading={busy === 'form'}
+                      disabled={busy === 'google'}
+                    >
+                      {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
+                    </Button>
+                  </form>
+                </>
+              )}
             </>
           )}
           <p className={styles.note}>
@@ -235,7 +321,6 @@ export function Login() {
           </p>
         </div>
       </div>
-      {toast}
     </main>
   )
 }

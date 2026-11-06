@@ -6,7 +6,11 @@ from t6 import DAIJOUBU_Q
 
 city('okayama', 'Okayama', '岡山', 'おかやま',
      'Dasar lanjut: menjelaskan keadaan, bilang bisa atau tidak, dan bicara sopan di toko dan penginapan.',
-     'Beyond the basics: explain situations, say what you can do, and speak politely in shops and inns.')
+     'Beyond the basics: explain situations, say what you can do, and speak politely in shops and inns.',
+     level=('Dasar lanjut', 'Beyond the basics'),
+     can=[('Menjelaskan keadaan dan alasan', 'Explain situations and reasons'),
+          ('Bicara sopan di toko dan penginapan', 'Speak politely in shops and inns'),
+          ('Bercerita santai dengan teman', 'Chat casually with friends')])
 
 gloss('んです', 'んです', '(menjelaskan keadaan)', '(explaining)')
 gloss('んですか', 'んですか', '(bertanya alasan atau keadaan)', '(asking for an explanation)')
@@ -414,33 +418,3 @@ kanji('遠', 'jauh', 'far', 'エン', 'とお(い)')
 end_unit()
 
 stage_exam(9)
-
-# Tahap berikutnya sudah dirancang (docs/Kurikulum_Kota2_atum.md) dan ditulis setelah Tahap 1 dicoba.
-planned_stage(10, 'Sambil dan Juga', 'While and Also',
-              'Dua kegiatan sekaligus, beberapa alasan, dan keadaan barang.',
-              'Two things at once, several reasons, and the state of things.',
-              [('Sambil', 'While doing'), ('Keadaan Barang', 'How Things Are')])
-planned_stage(11, 'Rencana', 'Plans',
-              'Mengajak dengan santai, bilang niat, dan memberi saran.',
-              'Casual invitations, plans, and advice.',
-              [('Ayo dan Niat', "Let's and Plans"), ('Saran', 'Advice')])
-planned_stage(12, 'Kalau dan Supaya', 'If and So That',
-              'Syarat, tujuan, dan usaha.',
-              'Conditions, goals, and effort.',
-              [('Kalau Begitu', 'In That Case'), ('Supaya', 'So That')])
-planned_stage(13, 'Kelihatannya', 'It Looks Like',
-              'Menilai dari penampilan, bilang terlalu, dan menyampaikan kabar.',
-              'Judge by appearances, say "too", and pass on news.',
-              [('Kelihatannya Enak', 'Looks Tasty'), ('Katanya', 'I Heard')])
-planned_stage(14, 'Dikenai dan Disuruh', 'Done To and Made To',
-              'Kalimat pasif dan kausatif untuk cerita sehari-hari.',
-              'Passive and causative sentences for everyday stories.',
-              [('Kena Juga', 'It Happened to Me'), ('Menyuruh dan Membiarkan', 'Making and Letting')])
-planned_stage(15, 'Sopan untuk Tamu', 'Polite for Guests',
-              'Pertanyaan sisipan, kegiatan sebagai benda, dan bahasa hormat.',
-              'Embedded questions, activities as nouns, and respectful speech.',
-              [('Apakah dan Bahwa', 'Whether and That'), ('Bahasa Hormat', 'Respectful Speech')])
-planned_stage(16, 'Sampai Jumpa, Hiroshima', 'See You, Hiroshima',
-              'Bahasa rendah hati, tahap kegiatan, dan berpamitan.',
-              'Humble speech, stages of an action, and saying goodbye.',
-              [('Bahasa Rendah Hati', 'Humble Speech'), ('Baru Saja', 'Just Now')])

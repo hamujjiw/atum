@@ -4,8 +4,9 @@ import type { KanaScript, Question } from './content'
 /**
  * Tes penempatan adaptif yang singkat. Huruf diuji dua putaran per aksara: huruf dasar (gojūon), lalu
  * dakuten dan huruf gabungan; putaran kedua hanya muncul kalau putaran pertama lulus. Kosakata diuji
- * per tahap: mulai Tahap 1, lompat dua tahap kalau lulus, mundur satu tahap kalau gagal. Setelah tahap
- * awalnya ketemu, unit di dalam tahap itu diuji dengan pencarian biner supaya titik mulainya pas.
+ * per tahap di dalam satu kota: mulai Tahap 1, lompat dua tahap kalau lulus, mundur satu tahap kalau gagal.
+ * Setelah tahap awalnya ketemu, unit di dalam tahap itu diuji dengan pencarian biner supaya titik mulainya pas.
+ * Tesnya dua bagian: Fukuoka dulu, lalu Hiroshima hanya kalau bagian Fukuoka hampir sempurna (`cityOffer`).
  */
 export const KANA_TIERS = ['dasar', 'lanjut'] as const
 export type KanaTier = (typeof KANA_TIERS)[number]
@@ -130,18 +131,42 @@ export interface StageUnits {
  * Tahap tempat pengguna mulai: tahap sesudah tahap tertinggi yang lulus. Null kalau tes kosakata tidak
  * diikuti atau semua tahap lulus.
  */
-export function placementStage(scores: PlacementScores, stages: StageUnits[]): StageUnits | null {
+export function placementStage(
+  scores: PlacementScores,
+  stages: StageUnits[],
+  maxSkip = MAX_SKIP_STAGE,
+): StageUnits | null {
   if (!canTakeVocab(scores) || scores.stages.length === 0) return null
-  const highest = Math.min(highestPassedStage(scores.stages), MAX_SKIP_STAGE)
+  const highest = Math.min(highestPassedStage(scores.stages), maxSkip)
   return stages.find((stage) => stage.id > highest && stage.units.length > 0) ?? null
+}
+
+/** Salah paling banyak di seluruh pos kota pertama supaya tes kota berikutnya ditawarkan. */
+export const OFFER_MAX_WRONG = 1
+
+/**
+ * Tawaran tes kota berikutnya: kedua aksara lancar, semua pos tahap yang diuji lulus sampai tahap terakhir kota
+ * itu, dan paling banyak satu salah di seluruh pos.
+ */
+export function cityOffer(scores: PlacementScores, stageCount: number): boolean {
+  if (kanaLevel(scores.hiragana) !== 'fluent' || kanaLevel(scores.katakana) !== 'fluent')
+    return false
+  if (scores.stages.length === 0 || !scores.stages.every(stagePassed)) return false
+  if (highestPassedStage(scores.stages) < Math.min(stageCount, MAX_SKIP_STAGE)) return false
+  const wrong = scores.stages.reduce((sum, score) => sum + score.total - score.correct, 0)
+  return wrong <= OFFER_MAX_WRONG
 }
 
 /**
  * Unit di tahap awal yang perlu diuji. Pos tahap itu yang tidak dijawab benar sama sekali berarti
  * mulai dari unit pertamanya tanpa uji unit.
  */
-export function probeUnits(scores: PlacementScores, stages: StageUnits[]): string[] {
-  const stage = placementStage(scores, stages)
+export function probeUnits(
+  scores: PlacementScores,
+  stages: StageUnits[],
+  maxSkip = MAX_SKIP_STAGE,
+): string[] {
+  const stage = placementStage(scores, stages, maxSkip)
   if (!stage) return []
   if (stage.id > MAX_SKIP_STAGE) return []
   const post = scores.stages.find((score) => score.stage === stage.id)
@@ -169,13 +194,17 @@ export function nextUnitProbe(units: string[], scores: UnitScore[]): string | nu
 }
 
 /** Unit tempat pengguna mulai belajar. */
-export function placementStartUnit(scores: PlacementScores, stages: StageUnits[]): string {
+export function placementStartUnit(
+  scores: PlacementScores,
+  stages: StageUnits[],
+  maxSkip = MAX_SKIP_STAGE,
+): string {
   const order = stages.flatMap((stage) => stage.units)
   const first = order[0] ?? FIRST_UNIT
   if (!canTakeVocab(scores) || scores.stages.length === 0) return first
-  const stage = placementStage(scores, stages)
+  const stage = placementStage(scores, stages, maxSkip)
   if (!stage) return order.at(-1) ?? first
-  const units = probeUnits(scores, stages)
+  const units = probeUnits(scores, stages, maxSkip)
   if (units.length === 0) return stage.units[0] ?? first
   return units[unitBounds(units, scores.units ?? []).low] ?? first
 }

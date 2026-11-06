@@ -68,8 +68,8 @@ export function cityOfStage(course: Course, stage: StageMeta): string {
   )
 }
 
-/** Warna tahap (`data-tahap` 1 sampai 8) berulang di tiap kota. */
-export const tahapOf = (stageId: number) => ((stageId - 1) % 8) + 1
+/** Warna tahap (`data-tahap` 1 sampai 8) dari nomor tahap di kotanya, jadi tahap yang berurutan tidak pernah sewarna. */
+export const tahapOf = (stage: StageMeta) => ((stageNumber(stage) - 1) % 8) + 1
 
 /** Nomor tahap yang tampil: urutan di dalam kotanya. */
 export function stageNumber(stage: StageMeta): number {

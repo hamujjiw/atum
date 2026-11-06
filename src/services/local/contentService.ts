@@ -147,6 +147,14 @@ export function romajiOf(kana: string): string | undefined {
   return kanaByJp.get(kana)?.romaji
 }
 
+/** Huruf beraksara sama dengan `like` yang bunyinya `romaji`, misalnya "zu" untuk soal み menjadi ず. */
+export function kanaOfRomaji(romaji: string, like: string): string | undefined {
+  const script = kanaByJp.get(like)?.id.split(':')[1]
+  for (const item of kanaByJp.values())
+    if (item.romaji === romaji && item.id.split(':')[1] === script) return item.jp
+  return undefined
+}
+
 const PUNCTUATION = /^[.,?!]+$/
 
 export function readingOf(text: string): string {

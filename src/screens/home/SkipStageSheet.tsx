@@ -36,7 +36,7 @@ export function SkipStageSheet({ stage, skipped, onClose, onStart }: SkipStageSh
       }
     >
       {stage && first && last && (
-        <div className={styles.sheetBody} data-tahap={tahapOf(stage.meta.id)}>
+        <div className={styles.sheetBody} data-tahap={tahapOf(stage.meta)}>
           <p>{t.skipStage.body(stageNumber(first.meta), stageNumber(last.meta))}</p>
           <p className={styles.small}>{t.skipStage.rule}</p>
         </div>

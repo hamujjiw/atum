@@ -64,6 +64,7 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
   }
   const writes: { table: string; row: Row }[] = []
   const reports: Row[] = []
+  const recoveries: string[] = []
   const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
   const keyOf = (table: string) => (table === 'profiles' ? 'id' : 'user_id')
@@ -126,6 +127,17 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
       if (grant === 'pkce' && current) return json(route, 200, session(current))
       if (grant === 'refresh_token' && current) return json(route, 200, session(current))
       return json(route, 400, { code: 'bad_code_verifier', error_code: 'bad_code_verifier' })
+    }
+    if (path === '/auth/v1/recover') {
+      const body = request.postDataJSON() as { email: string }
+      recoveries.push(body.email)
+      return json(route, 200, {})
+    }
+    if (path === '/auth/v1/user' && request.method() === 'PUT') {
+      if (!current) return json(route, 401, {})
+      const body = request.postDataJSON() as { password?: string }
+      if (body.password) current.password = body.password
+      return json(route, 200, account(current))
     }
     if (path === '/auth/v1/user')
       return current ? json(route, 200, account(current)) : json(route, 401, {})
@@ -219,6 +231,8 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
     tables,
     writes,
     reports,
+    /** Email yang meminta tautan atur ulang kata sandi. */
+    recoveries,
     google,
     /** Permintaan baca berikutnya ke tabel ini ditolak sekali. */
     rejectNextRead(table: string) {

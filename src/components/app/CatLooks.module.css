@@ -1,163 +1,133 @@
+.shell {
+  container-type: inline-size;
+  min-height: 0;
+}
+
 .root {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  height: 100%;
+  min-height: 0;
 }
 
-.preview {
-  display: flex;
-  justify-content: center;
-  border-radius: var(--radius-card);
-  background: radial-gradient(closest-side, var(--color-primary-soft), transparent);
-}
-
-.field {
+.side {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-}
-
-.nameRow {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
   gap: var(--space-3);
+  min-height: 0;
 }
 
-.nameRow .input {
-  min-width: 0;
+/* Layar lebar: panggung di kiri, pilihan di kanan. */
+@container (min-width: 720px) {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .stage {
+    --look-stage: 380px;
+    --look-cat: 260px;
+  }
+
+  .side {
+    height: 100%;
+  }
 }
 
-.label {
+/* Panggung: pita biru bermotif dengan kucing berdiri di lantainya dan nama di pil putih. */
+.stage {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  color: var(--color-text-2);
-  font-size: var(--text-small);
-  font-weight: var(--font-weight-strong);
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--look-stage, 248px);
+  margin-bottom: 22px;
+  border-radius: var(--radius-card);
 }
 
-.value {
-  color: var(--color-text-muted);
-  font-weight: var(--font-weight);
+.floor {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  width: calc(var(--look-cat, 184px) * 0.86);
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ai-900) 34%, transparent);
+  transform: translateX(-50%);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.namePill {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: min(240px, calc(100% - 32px));
+  min-height: 48px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  transform: translateX(-50%);
+}
+
+.namePill:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-primary-dark);
 }
 
 .input {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-3);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--color-text);
   font: inherit;
-  font-size: var(--text-body);
-}
-
-.input:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.tile {
-  display: grid;
-  place-items: center;
-  min-height: 56px;
-  padding: 0;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
-  cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-spring);
-}
-
-.tile.on {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  box-shadow: 0 0 0 1px var(--color-primary);
-  transform: none;
-}
-
-.tile:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.note {
-  margin: 0;
-  color: var(--color-text-2);
-  font-size: var(--text-small);
-}
-
-.shape {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 4.5em 1fr 1fr;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.chip {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-2);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
-  color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--text-card-title);
   font-weight: var(--font-weight-strong);
-  cursor: pointer;
+  text-align: center;
 }
 
-.chip.on {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  box-shadow: 0 0 0 1px var(--color-primary);
-  color: var(--color-primary-ink);
-  transform: none;
+.input:focus {
+  outline: none;
 }
 
-.traits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.traitChip {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  min-height: 56px;
-  padding: var(--space-1) var(--space-3);
-  color: var(--color-text);
-  text-align: left;
-}
-
-.traitBody {
+.input::placeholder {
   color: var(--color-text-muted);
-  font-size: var(--text-micro);
   font-weight: var(--font-weight);
-  line-height: 1.3;
 }
 
-.chip:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
+.pencil {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
+/* Tab berikon dengan garis bawah yang meluncur. */
 .tabs {
   display: grid;
+  flex: none;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   border-bottom: 2px solid var(--color-border);
@@ -165,13 +135,38 @@
 
 .tab {
   position: relative;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--space-1) 2px;
   color: var(--color-text-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-micro);
   font-weight: var(--font-weight-strong);
   cursor: pointer;
   transition: color var(--duration-fast) ease;
+}
+
+.tabIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+
+.tabIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tabIcon svg:not([class]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 .tab::after {
@@ -200,52 +195,143 @@
 
 .panel {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  margin-inline: -8px;
+  padding: 2px 8px var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
+  animation: panel-in var(--duration-base) var(--ease-out);
 }
 
-.swatches {
+.group {
   display: flex;
-  gap: var(--space-3);
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.swatch {
-  width: var(--tap-min);
-  height: var(--tap-min);
-  padding: 0;
-  border: 3px solid var(--color-surface);
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--color-border-strong);
+.groupTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-heavy);
+}
+
+/* Petak dibungkus dan baris terakhir yang kurang ditaruh di tengah, jadi tidak ada slot kosong. */
+.tiles {
+  --gap: var(--space-2);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-1) var(--space-2);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-choice);
+  background: transparent;
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  color: var(--color-text);
   cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-spring);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.eye {
-  box-shadow:
-    inset 0 0 0 6px var(--color-surface),
-    0 0 0 2px var(--color-border-strong);
+.tile:active {
+  box-shadow: 0 1px 0 var(--color-border-strong);
+  transform: translateY(3px);
 }
 
-.on {
-  box-shadow: 0 0 0 3px var(--color-primary);
-  transform: scale(1.08);
+.tile.on {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: 0 4px 0 var(--color-primary);
 }
 
-.eye.on {
-  box-shadow:
-    inset 0 0 0 6px var(--color-surface),
-    0 0 0 3px var(--color-primary);
-}
-
-.swatch:focus-visible {
+.tile:focus-visible {
   outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Petak mata memperbesar wajah supaya warna matanya kelihatan. */
+.eyeZoom {
+  display: grid;
+  place-items: center;
+  height: 84px;
+}
+
+.eyeZoom > * {
+  margin-top: 10px;
+}
+
+.tileLabel {
+  max-width: 100%;
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.tileDetail {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-color);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-small);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swatch,
   .tile,
   .tab,
-  .tab::after {
+  .tab::after,
+  .panel {
     transition: none;
+    animation: none;
   }
 }

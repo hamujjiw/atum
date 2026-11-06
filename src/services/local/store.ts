@@ -47,7 +47,7 @@ function resetCurriculum(state: AppState): AppState {
  */
 function shiftCities(state: AppState): AppState {
   const user = state.user
-  if (!user || (user.contentVersion ?? 1) >= CURRICULUM_VERSION) return state
+  if (!user || (user.contentVersion ?? 1) >= 8) return state
   const { progress } = state
   const units = { ...progress.units }
   const oldTicket = units['tiket-hiroshima']
@@ -59,13 +59,64 @@ function shiftCities(state: AppState): AppState {
   if (started) units['tiket-hiroshima'] = { status: 'completed' }
   return {
     ...state,
-    user: { ...user, contentVersion: CURRICULUM_VERSION },
+    user: { ...user, contentVersion: 8 },
     progress: { ...progress, units },
   }
 }
 
+/** Unit Hiroshima yang dipecah jadi dua paw: pelajaran 3 dan 4 lama pindah ke pelajaran 1 dan 2 paruh kedua. */
+const SPLIT_UNITS = ['u3', 'u4', 'u6', 'u8']
+/** Tahap Hiroshima baru dan ujian tahap lama (dua unit per tahap, id 2 sampai 8) yang mencakup semua unitnya. */
+const EXAM_PARENTS: Record<number, number[]> = {
+  2: [2],
+  3: [2],
+  4: [3],
+  5: [3, 4],
+  6: [4],
+  7: [5],
+  8: [6],
+  20: [7],
+  21: [8],
+}
+
+/**
+ * Versi 9: Hiroshima jadi 9 tahap dan 18 unit. Tamat unit yang dipecah berarti tamat kedua paruhnya, progres
+ * pelajaran 3 dan 4 lama pindah ke paruh kedua, dan ujian tahap baru dianggap lulus kalau ujian lama yang
+ * mencakup semua unitnya sudah lulus.
+ */
+function splitUnits(state: AppState): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= 9) return state
+  const lessons = { ...state.progress.lessons }
+  const units = { ...state.progress.units }
+  for (const unit of SPLIT_UNITS) {
+    for (const [from, to] of [
+      [3, 1],
+      [4, 2],
+    ] as const) {
+      const old = lessons[`${unit}-l${from}`]
+      delete lessons[`${unit}-l${from}`]
+      if (old) lessons[`${unit}b-l${to}`] = old
+    }
+    const done = units[unit]
+    if (done?.status === 'completed') units[`${unit}b`] = { ...done }
+  }
+  const before = state.progress.units
+  for (const [stage, parents] of Object.entries(EXAM_PARENTS)) {
+    const passed = parents.map((id) => before[`tahap-${id}-ujian`])
+    if (passed.every((exam) => exam?.status === 'completed'))
+      units[`tahap-${stage}-ujian`] = { ...passed[passed.length - 1]!, status: 'completed' }
+    else delete units[`tahap-${stage}-ujian`]
+  }
+  return {
+    ...state,
+    user: { ...user, contentVersion: CURRICULUM_VERSION },
+    progress: { ...state.progress, lessons, units },
+  }
+}
+
 export function migrate(input: AppState): AppState {
-  const state = shiftCities(resetCurriculum(input))
+  const state = splitUnits(shiftCities(resetCurriculum(input)))
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

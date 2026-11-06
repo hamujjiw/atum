@@ -5,7 +5,13 @@ from core import *
 
 city('fukuoka', 'Fukuoka', '福岡', 'ふくおか',
      'Mulai dari nol: semua huruf kana, makan dan minum, salam, angka, nama, dan tempat.',
-     'Start from zero: all the kana, food and drinks, greetings, numbers, names, and places.', beginner=True)
+     'Start from zero: all the kana, food and drinks, greetings, numbers, names, and places.', beginner=True,
+     level=('Mulai dari nol', 'Starting from zero'),
+     can=[('Membaca semua hiragana dan katakana', 'Read every hiragana and katakana'),
+          ('Minta makanan dan minuman, lalu berterima kasih', 'Ask for food and drinks, then say thanks'),
+          ('Menanyakan harga dan menyebut angka', 'Ask prices and say numbers'),
+          ('Menyebut nama dan asalmu', 'Say your name and where you are from'),
+          ('Mencari toilet dan stasiun', 'Find the restroom and the station')])
 
 stage(1, 'Hari Pertama', 'First Day',
       'Minta makanan dan minuman, menyapa, dan bilang terima kasih.',

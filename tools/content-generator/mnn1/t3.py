@@ -4,12 +4,12 @@ from t1 import KA, WD, JA, NO, SAN, KONO, KORE, DOKO, ARIGATOU_S
 from t2 import (JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_BASHO, E, TO_WITH, MASENKA,
                 GOHAN_TABE, ISSHO_GOHAN)
 
-stage(3, 'Barang dan Perasaan', 'Things and Feelings',
-      'Alat, memberi dan menerima, kata sifat, suka dan tidak suka, serta alasan.',
-      'Tools, giving and receiving, adjectives, likes and dislikes, and reasons.', 'aktif-harian')
+stage(4, 'Memberi', 'Giving',
+      'Alat, memberi dan menerima, dan kata sifat untuk menjelaskan benda dan tempat.',
+      'Tools, giving and receiving, and adjectives to describe things and places.', 'aktif-harian')
 
 # =====================================================================================================
-unit('u5', 3, 'Memberi dan Menerima', 'Giving and Receiving',
+unit('u5', 4, 'Memberi dan Menerima', 'Giving and Receiving',
      'Bilang pakai alat apa, memberi dan menerima barang, dan bertanya sudah atau belum',
      'Say what you use, give and receive things, and ask whether something is done yet', [
          ('Pakai apa?', 'With what?', 'pola'),
@@ -267,13 +267,13 @@ lesson(
 end_unit()
 
 # =====================================================================================================
-unit('u6', 3, 'Suka dan Bisa', 'Likes and Skills',
-     'Menjelaskan benda dan tempat dengan kata sifat, bilang suka, pandai, dan alasannya',
-     'Describe things and places with adjectives, and say what you like, what you are good at, and why', [
+unit('u6', 4, 'Murah dan Tenang', 'Cheap and Quiet',
+     'Menjelaskan benda dan tempat dengan kata sifat, termasuk bentuk tidaknya',
+     'Describe things and places with adjectives, including how to say they are not', [
          ('Mahal atau murah?', 'Pricey or cheap?', 'pola'),
          ('Kota yang tenang', 'A quiet town', 'pola'),
-         ('Suka dan pandai', 'Likes and skills', 'pola'),
-         ('Kenapa?', 'Why?', 'cerita'),
+         ('Latihan kata sifat', 'Adjective practice', 'campur'),
+         ('Bagaimana kotanya?', "How's the town?", 'cerita'),
      ])
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
@@ -408,6 +408,90 @@ lesson(
 def _r_dou(s):
     reply(s, 'Temanmu bertanya. Menurutmu bahasa Jepang seru sekali:', 'Your friend asks. You think Japanese is really fun:',
           NIHONGO_DOU, TOTEMO_OMOSHIROI, [AMARI_TAKAKUNAI, MACHI_NEG])
+
+
+# ---------- Pelajaran 3: latihan kata sifat ----------
+def _r_pc(s):
+    reply(s, 'Temanmu bertanya soal komputermu. Komputermu sudah lama:', 'Your friend asks about your computer. It is old:',
+          ATARASHII_PC_Q, PC_FURUI, [ATARASHII_KABAN, CHIISAI_KURUMA])
+
+
+@exam_extra
+def _r_machi_dou(s):
+    reply(s, 'Temanmu bertanya soal kotamu. Kotamu cantik sekali:', 'Your friend asks about your town. It is really pretty:',
+          MACHI_DOU, MACHI_TOTEMO, [MACHI_NEG, EKI_NIGIYAKA])
+
+
+def _r_shizuka(s):
+    reply(s, 'Temanmu bertanya. Toko itu agak ramai:', 'Your friend asks. That shop is a bit busy:', KYOU_SHIZUKA_Q,
+          AMARI_SHIZUKA_NEG, [SHIZUKA_KYOU, HANA_KIREI])
+
+
+lesson(
+    lambda: sesi(sents=[KURUMA_TAKAI, PEN_YASUI, ATARASHII_KABAN, KABAN_OOKII, CHIISAI_KURUMA, GAKKOU_FURUI, PC_FURUI,
+                        OOKII_EKI, TAKAKUNAI, ATARASHII_PC_Q],
+                 extra=[_s_takai, _r_pc]),
+    lambda: sesi(sents=[EIGA_OMOSHIROI, HON_KUNAI, GOHAN_OISHII, TSUMARANAI_EIGA, HANA_KIREI, KIREI_HANA,
+                        EKI_NIGIYAKA, SHIZUKA_KYOU, KYOU_SHIZUKA_Q, MACHI_SHIZUKA],
+                 extra=[_r_shizuka, change(GOHAN_OISHII, 'neg')]),
+    lambda: sesi(sents=[YAMADA_SHINSETSU, YUUMEI_MACHI_Q, SHINSETSU_SENSEI, MACHI_NEG, NIHONGO_DOU, TOTEMO_OMOSHIROI,
+                        AMARI_TAKAKUNAI, MACHI_TOTEMO, AMARI_SHIZUKA_NEG, MACHI_DOU],
+                 extra=[_r_dou, _r_machi_dou]),
+)
+
+
+# ---------- Pelajaran 4: bagaimana kotanya? ----------
+def _s_hana(s):
+    scene(s, 'Kamu melihat bunga yang cantik di taman dan bilang ke temanmu.',
+          'You see some pretty flowers in the park and say so to your friend.', KIREI_HANA, [HANA_KIREI, SHIZUKA_KYOU])
+
+
+def _s_eki(s):
+    scene(s, 'Kamu baru sampai di stasiun yang sangat besar dan kagum.', 'You just arrived at a huge station and are amazed.',
+          OOKII_EKI, [EKI_NIGIYAKA, GAKKOU_FURUI])
+
+
+def _s_sensei(s):
+    scene(s, 'Kamu bercerita ke temanmu bahwa gurumu yang baru baik hati.',
+          'You tell your friend that your new teacher is kind.', SHINSETSU_SENSEI, [YUUMEI_MACHI_Q, TSUMARANAI_EIGA])
+
+
+def _s_eiga(s):
+    scene(s, 'Kamu baru selesai menonton film yang membosankan dan bercerita ke temanmu.',
+          'You just watched a boring movie and tell your friend about it.', TSUMARANAI_EIGA,
+          [EIGA_OMOSHIROI, TOTEMO_OMOSHIROI])
+
+
+lesson(
+    lambda: sesi(sents=[MACHI_DOU, MACHI_TOTEMO, MACHI_SHIZUKA, MACHI_NEG, YUUMEI_MACHI_Q, OOKII_EKI, EKI_NIGIYAKA],
+                 extra=[_r_machi_dou, _s_eki, _s_hana]),
+    lambda: sesi(sents=[NIHONGO_DOU, TOTEMO_OMOSHIROI, AMARI_TAKAKUNAI, SHINSETSU_SENSEI, YAMADA_SHINSETSU,
+                        TAKAI_TOKEI_NE, TAKAKUNAI],
+                 extra=[_r_dou, _s_sensei, _s_takai]),
+    lambda: sesi(sents=[EIGA_OMOSHIROI, TSUMARANAI_EIGA, HON_KUNAI, GOHAN_OISHII, KYOU_SHIZUKA_Q, AMARI_SHIZUKA_NEG,
+                        SHIZUKA_KYOU],
+                 extra=[_r_shizuka, _r_pc, _s_eiga]),
+)
+
+end_unit()
+
+stage_exam(4)
+checkpoint(4)
+
+stage(5, 'Suka', 'Likes',
+      'Bilang suka, pandai, mengerti, punya, alasannya, lalu menjelaskan letak benda dan orang.',
+      'Say what you like, are good at, understand, and have, give reasons, then say where things and people are.',
+      'jago-cerita')
+
+# =====================================================================================================
+unit('u6b', 5, 'Suka dan Bisa', 'Likes and Skills',
+     'Bilang suka, pandai, mengerti, punya, dan alasannya',
+     'Say what you like, what you are good at, what you understand and have, and why', [
+         ('Suka dan pandai', 'Likes and skills', 'pola'),
+         ('Kenapa?', 'Why?', 'pola'),
+         ('Latihan suka dan alasan', 'Likes and reasons practice', 'campur'),
+         ('Hobimu apa?', "What's your hobby?", 'cerita'),
+     ])
 
 
 # ---------- Pelajaran 3: suka dan pandai ----------
@@ -553,7 +637,70 @@ lesson(
                  sents=[DONNA_EIGA, OMOSHIROI_EIGA_SUKI, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI, ONGAKU_SUKI],
                  extra=[_r_donna, _r_suki]),
 )
+
+
+# ---------- Pelajaran 3: latihan suka dan alasan ----------
+def _r_eiga_suki(s):
+    reply(s, 'Temanmu bertanya. Kamu suka film yang lucu:', 'Your friend asks. You like funny movies:', DONNA_EIGA,
+          OMOSHIROI_EIGA_SUKI, [EIGA_SUKI_Q, YOKU_EIGA])
+
+
+@exam_extra
+def _r_isogashii(s):
+    reply(s, 'Temanmu bertanya kenapa kamu sibuk. Ada pekerjaan:', 'Your friend asks why you are busy. You have work:',
+          DOUSHITE_ISOGASHII, SHIGOTO_KARA, [JIKAN_Q, ASHITA_JIKAN])
+
+
+def _r_jikan(s):
+    reply(s, 'Temanmu bertanya. Hari ini kamu tidak sempat:', "Your friend asks. You don't have time today:", JIKAN_Q,
+          KYOU_JIKAN_NEG, [ASHITA_JIKAN, YOKU_WAKARU])
+
+
+lesson(
+    lambda: sesi(sents=[ONGAKU_SUKI, SAKKAA_SUKI_Q, HAI_TOTEMO_SUKI, SHUKUDAI_KIRAI, EIGA_SUKI_Q, ONGAKU_KIRAI_NEG,
+                        RYOURI_SUKI, RINA_RYOURI, W_RYOURI_HETA, NIHONGO_JOUZU],
+                 extra=[_r_suki, _r_eiga_suki]),
+    lambda: sesi(sents=[KANJI_WAKARU_Q, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, EIGO_WAKARU, KANJI_WAKARANAI,
+                        ZENZEN_WAKARANAI, YOKU_WAKARU, KIM_SAKKAA, JIKAN_Q, KYOU_JIKAN_NEG],
+                 extra=[_r_kanji, _r_jikan]),
+    lambda: sesi(sents=[DOUSHITE_Q, JIKAN_KARA, ISOGASHII_KARA, ASHITA_JIKAN, DOUSHITE_ISOGASHII, SHIGOTO_KARA,
+                        DONNA_EIGA, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI],
+                 extra=[_r_doushite, _r_isogashii]),
+)
+
+
+# ---------- Pelajaran 4: hobimu apa? ----------
+def _s_jouzu(s):
+    scene(s, 'Temanmu baru saja bicara bahasa Jepang dengan lancar. Kamu memujinya.',
+          'Your friend just spoke Japanese smoothly. You compliment them.', NIHONGO_JOUZU, [EIGO_WAKARU, SUKOSHI_WAKARU])
+
+
+def _s_heta(s):
+    scene(s, 'Temanmu memintamu memasak. Kamu bilang kamu payah memasak.',
+          "Your friend asks you to cook. You say you're bad at cooking.", W_RYOURI_HETA, [RYOURI_SUKI, RINA_RYOURI])
+
+
+def _r_nihongo(s):
+    reply(s, 'Gurumu bertanya pendapatmu soal bahasa Jepang. Sulit, tapi seru:',
+          'Your teacher asks what you think of Japanese. Hard, but fun:', NIHONGO_DOU, MUZUKASHII_GA,
+          [ZENZEN_WAKARANAI, SHUKUDAI_KIRAI])
+
+
+def _r_eiga_q(s):
+    reply(s, 'Temanmu bertanya. Kamu sering menonton film:', 'Your friend asks. You watch movies a lot:', EIGA_SUKI_Q,
+          YOKU_EIGA, [ONGAKU_KIRAI_NEG, KANJI_WAKARANAI])
+
+
+lesson(
+    lambda: sesi(sents=[ONGAKU_SUKI, EIGA_SUKI_Q, YOKU_EIGA, DONNA_EIGA, OMOSHIROI_EIGA_SUKI, HAI_TOTEMO_SUKI,
+                        SAKKAA_SUKI_Q],
+                 extra=[_r_eiga_q, _r_eiga_suki, _r_suki]),
+    lambda: sesi(sents=[NIHONGO_JOUZU, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, MUZUKASHII_GA, KIM_SAKKAA, RINA_RYOURI,
+                        W_RYOURI_HETA],
+                 extra=[_s_jouzu, _s_heta, _r_nihongo]),
+    lambda: sesi(sents=[DOUSHITE_Q, JIKAN_KARA, ISOGASHII_KARA, SHIGOTO_KARA, KYOU_JIKAN_NEG, ASHITA_JIKAN,
+                        DONNA_MACHI, SHIZUKA_MACHI],
+                 extra=[_r_doushite, _r_isogashii, _r_donna]),
+)
 end_unit()
 
-stage_exam(3)
-checkpoint(3)

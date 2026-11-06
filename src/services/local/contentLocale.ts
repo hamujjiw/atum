@@ -171,7 +171,14 @@ export function contentTranslator(dictionary: Dictionary) {
       return {
         ...source,
         ...(source.cities
-          ? { cities: source.cities.map((city) => ({ ...city, summary: tr(city.summary) })) }
+          ? {
+              cities: source.cities.map((city) => ({
+                ...city,
+                summary: tr(city.summary),
+                ...(city.level ? { level: tr(city.level) } : {}),
+                ...(city.canDo ? { canDo: city.canDo.map(tr) } : {}),
+              })),
+            }
           : {}),
         stages: source.stages.map(stage),
         ...(source.focus

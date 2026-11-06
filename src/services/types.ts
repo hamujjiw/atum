@@ -243,6 +243,10 @@ export type AuthError =
   | 'cancelled'
   /** Tautan email dibuka di browser lain: emailnya sudah terkonfirmasi, tinggal masuk lagi. */
   | 'signInAgain'
+  /** Tautan atur ulang kata sandi sudah kedaluwarsa atau dibuka tanpa sesi. */
+  | 'linkExpired'
+  /** Kata sandi baru sama dengan yang lama. */
+  | 'samePassword'
   | 'network'
   | 'unknown'
 
@@ -275,6 +279,13 @@ export interface AuthService {
   signInWithEmail(email: string, password: string): Promise<AuthResult>
   /** Dipanggil /masuk/lanjut setelah kembali dari Google atau dari tautan di email. */
   completeSignIn(): Promise<AuthResult>
+  /**
+   * Mengirim tautan atur ulang kata sandi. Hasilnya sama untuk email terdaftar atau tidak, supaya tidak bisa
+   * dipakai menebak akun; yang berbeda hanya gangguan jaringan dan batas kirim.
+   */
+  requestPasswordReset(email: string): Promise<AuthResult>
+  /** Dipanggil /masuk/sandi-baru setelah membuka tautan atur ulang: menyimpan sandi baru lalu masuk. */
+  setNewPassword(password: string): Promise<AuthResult>
   signOut(): Promise<void>
   /** Menghapus akun beserta semua progresnya di server, lalu keluar. */
   deleteAccount(): Promise<AuthResult>

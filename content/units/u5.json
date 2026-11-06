@@ -75,49 +75,24 @@
             },
             {
               "id": "q5",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Ya, boleh juga."
+                "id": "Ya, saya menulis dalam bahasa Jepang."
               },
-              "choices": ["ええ、いいですね。", "何で食べますか。", "はしで食べます。"],
-              "answer": "ええ、いいですね。",
-              "items": ["vocab:ee", "vocab:iidesune"]
+              "tokens": ["はい", "日本語", "で", "書きます"],
+              "distractors": ["スプーン", "も"],
+              "items": ["pattern:de-shudan", "vocab:hai", "vocab:nihongo", "vocab:kakimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Besok agak susah.",
-                "before": "あしたは",
-                "after": "…。"
+                "id": "Saya makan nasi pakai sendok.",
+                "before": "",
+                "after": "でごはんを食べます。"
               },
-              "choices": ["ちょっと", "ごちそうさまでした", "こんばんは"],
-              "answer": "ちょっと",
-              "items": ["vocab:ashita", "vocab:chotto"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "何時に会いましょうか。",
-                "audioText": "なんじにあいましょうか"
-              },
-              "choices": [
-                "Kita bertemu jam berapa?",
-                "Jam berapa Anda pulang ke rumah?",
-                "Selesainya jam berapa?"
-              ],
-              "answer": "Kita bertemu jam berapa?",
-              "items": ["pattern:mashouka", "pattern:ji-ni", "vocab:nanji", "vocab:aimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya makan nasi pakai sendok."
-              },
-              "tokens": ["スプーン", "で", "ごはん", "を", "食べます"],
-              "distractors": ["書きます", "も"],
+              "choices": ["スプーン", "すし", "ノート"],
+              "answer": "スプーン",
               "items": [
                 "pattern:de-shudan",
                 "pattern:wo-tabemasu",
@@ -127,46 +102,71 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
-                "id": "Anda makan pakai apa?",
-                "before": "何で",
-                "after": "か。"
+                "id": "Saya menulis dalam bahasa Inggris."
               },
-              "choices": ["食べます", "書きます", "べんきょうします"],
-              "answer": "食べます",
-              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:tabemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "えいごでかきます",
-              "choices": ["えいごで書きます。", "はい、日本語で書きます。", "日本語で書きますか。"],
+              "choices": ["えいごで書きます。", "日本語で書きますか。", "はい、日本語で書きます。"],
               "answer": "えいごで書きます。",
               "items": ["pattern:de-shudan", "vocab:eigo", "vocab:kakimasu"]
             },
             {
-              "id": "q11",
-              "type": "L04",
+              "id": "q8",
+              "type": "L06",
               "prompt": {
-                "id": "Ya, saya menulis dalam bahasa Jepang."
+                "jp": "何で食べますか。",
+                "audioText": "なんでたべますか"
               },
-              "choices": ["はい、日本語で書きます。", "日本語で書きますか。", "えいごで書きます。"],
-              "answer": "はい、日本語で書きます。",
-              "items": ["pattern:de-shudan", "vocab:hai", "vocab:nihongo", "vocab:kakimasu"],
+              "tokens": ["Anda", "makan", "pakai", "apa"],
+              "distractors": ["sendok", "menulis", "dua"],
+              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:tabemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "にほんごでかきますか",
+              "choices": ["日本語で書きますか。", "はい、日本語で書きます。", "えいごで書きます。"],
+              "answer": "日本語で書きますか。",
+              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:nihongo", "vocab:kakimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya makan pakai sumpit."
+              },
+              "tokens": ["はし", "で", "食べます"],
+              "distractors": ["スプーン", "ね"],
+              "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya menulis dalam bahasa Inggris.",
+                "before": "えいごで",
+                "after": "。"
+              },
+              "choices": ["書きます", "ねます", "会います"],
+              "answer": "書きます",
+              "items": ["pattern:de-shudan", "vocab:eigo", "vocab:kakimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L03",
               "prompt": {
-                "jp": "日本語で書きますか。",
-                "audioText": "にほんごでかきますか"
+                "jp": "はい、日本語で書きます。",
+                "audioText": "はい にほんごでかきます"
               },
-              "tokens": ["Apakah", "Anda", "menulis", "dalam", "bahasa", "Jepang"],
-              "distractors": ["sendok", "makan", "sekarang"],
-              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:nihongo", "vocab:kakimasu"],
+              "choices": [
+                "Ya, saya menulis dalam bahasa Jepang.",
+                "Apakah Anda menulis dalam bahasa Jepang?",
+                "Saya menulis dalam bahasa Inggris."
+              ],
+              "answer": "Ya, saya menulis dalam bahasa Jepang.",
+              "items": ["pattern:de-shudan", "vocab:hai", "vocab:nihongo", "vocab:kakimasu"],
               "bare": true
             }
           ]
@@ -180,7 +180,7 @@
               "prompt": {
                 "id": "komputer"
               },
-              "choices": ["パソコン", "スプーン", "書きます", "いいえ"],
+              "choices": ["パソコン", "書きます", "スプーン", "バス"],
               "answer": "パソコン",
               "items": ["vocab:pasokon"]
             },
@@ -191,7 +191,7 @@
               "prompt": {
                 "id": "surel, pesan"
               },
-              "choices": ["メール", "スプーン", "パソコン", "書きます"],
+              "choices": ["メール", "パソコン", "スプーン", "書きます"],
               "answer": "メール",
               "items": ["vocab:meeru"]
             },
@@ -202,7 +202,7 @@
                 "jp": "おくります",
                 "audioText": "おくります"
               },
-              "choices": ["mengirim", "menulis", "bertemu"],
+              "choices": ["mengirim", "menulis", "pergi"],
               "answer": "mengirim",
               "items": ["vocab:okurimasu"]
             },
@@ -230,8 +230,8 @@
               },
               "choices": [
                 "スプーンでごはんを食べます。",
-                "学校でごはんを食べます。",
-                "どこでごはんを食べますか。"
+                "どこでごはんを食べますか。",
+                "学校でごはんを食べます。"
               ],
               "answer": "スプーンでごはんを食べます。",
               "items": [
@@ -246,22 +246,10 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya menulis dalam bahasa Inggris."
+                "id": "Saya menulis surel dalam bahasa Jepang."
               },
-              "tokens": ["えいご", "で", "書きます"],
-              "distractors": ["メール", "と"],
-              "items": ["pattern:de-shudan", "vocab:eigo", "vocab:kakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya menulis surel dalam bahasa Jepang.",
-                "before": "日本語で",
-                "after": "を書きました。"
-              },
-              "choices": ["メール", "スプーン", "パソコン"],
-              "answer": "メール",
+              "tokens": ["日本語", "で", "メール", "を", "書きました"],
+              "distractors": ["スプーン", "か"],
               "items": [
                 "pattern:de-shudan",
                 "pattern:wo-tabemasu",
@@ -272,29 +260,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L04",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "id": "Saya mengirim surel."
+                "id": "Kemarin saya mengirim surel ke Pak Tanaka.",
+                "before": "きのうたなかさんにメールを",
+                "after": "。"
               },
-              "choices": [
-                "メールをおくります。",
-                "日本語でメールを書きました。",
-                "きのうたなかさんにメールをおくりました。"
-              ],
-              "answer": "メールをおくります。",
-              "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "きのうたなかさんにメールをおくりました",
-              "choices": [
-                "きのうたなかさんにメールをおくりました。",
-                "パソコンでメールを書きます。",
-                "日本語でメールを書きました。"
-              ],
-              "answer": "きのうたなかさんにメールをおくりました。",
+              "choices": ["おくりました", "書きました", "ねました"],
+              "answer": "おくりました",
               "items": [
                 "pattern:wo-tabemasu",
                 "pattern:mashita",
@@ -304,21 +278,36 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya menulis dalam bahasa Inggris."
+              },
+              "choices": ["えいごで書きます。", "はい、日本語で書きます。", "日本語で書きますか。"],
+              "answer": "えいごで書きます。",
+              "items": ["pattern:de-shudan", "vocab:eigo", "vocab:kakimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "メールをおくります",
+              "choices": [
+                "メールをおくります。",
+                "きのうたなかさんにメールをおくりました。",
+                "日本語でメールを書きました。"
+              ],
+              "answer": "メールをおくります。",
+              "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya menulis surel dalam bahasa Jepang."
+                "id": "Saya mengirim surel."
               },
-              "tokens": ["日本語", "で", "メール", "を", "書きました"],
-              "distractors": ["スプーン", "も"],
-              "items": [
-                "pattern:de-shudan",
-                "pattern:wo-tabemasu",
-                "pattern:mashita",
-                "vocab:nihongo",
-                "vocab:meeru",
-                "vocab:kakimasu"
-              ]
+              "tokens": ["メール", "を", "おくります"],
+              "distractors": ["書きます", "へ"],
+              "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
             },
             {
               "id": "q11",
@@ -328,7 +317,7 @@
                 "audioText": "はしでたべます"
               },
               "tokens": ["Saya", "makan", "pakai", "sumpit"],
-              "distractors": ["komputer", "menulis", "mengirim"],
+              "distractors": ["sendok", "menulis", "komputer"],
               "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"],
               "bare": true
             },
@@ -340,7 +329,7 @@
                 "before": "",
                 "after": "でメールを書きます。"
               },
-              "choices": ["パソコン", "スプーン", "えん"],
+              "choices": ["パソコン", "スプーン", "アニメ"],
               "answer": "パソコン",
               "items": [
                 "pattern:de-shudan",
@@ -381,7 +370,7 @@
               "prompt": {
                 "id": "ramen"
               },
-              "choices": ["ラーメン", "メール", "スプーン", "書きます"],
+              "choices": ["ラーメン", "スプーン", "書きます", "パソコン"],
               "answer": "ラーメン",
               "items": ["vocab:raamen"]
             },
@@ -392,7 +381,7 @@
               "prompt": {
                 "id": "warung tenda"
               },
-              "choices": ["やたい", "スプーン", "メール", "書きます"],
+              "choices": ["やたい", "メール", "ラーメン", "書きます"],
               "answer": "やたい",
               "items": ["vocab:yatai"]
             },
@@ -403,7 +392,7 @@
                 "jp": "めんたいこ",
                 "audioText": "めんたいこ"
               },
-              "choices": ["mentaiko (telur ikan pedas)", "sendok", "surel, pesan"],
+              "choices": ["mentaiko (telur ikan pedas)", "komputer", "surel, pesan"],
               "answer": "mentaiko (telur ikan pedas)",
               "items": ["vocab:mentaiko"]
             },
@@ -414,11 +403,7 @@
                 "jp": "これは日本語で何ですか。",
                 "audioText": "これはにほんごでなにですか"
               },
-              "choices": [
-                "Ini bahasa Jepangnya apa?",
-                "Ini bahasa Inggrisnya apa?",
-                "Ini punya siapa?"
-              ],
+              "choices": ["Ini bahasa Jepangnya apa?", "Ini bahasa Inggrisnya apa?", "Ini berapa?"],
               "answer": "Ini bahasa Jepangnya apa?",
               "items": ["pattern:go-de-nan", "vocab:kore", "vocab:nihongo"]
             },
@@ -431,7 +416,7 @@
               "choices": [
                 "パソコンでメールを書きます。",
                 "日本語でメールを書きました。",
-                "ラーメンをはしで食べます。"
+                "スプーンでごはんを食べます。"
               ],
               "answer": "パソコンでメールを書きます。",
               "items": [
@@ -450,7 +435,7 @@
                 "before": "メールを",
                 "after": "。"
               },
-              "choices": ["おくります", "書きます", "帰ります"],
+              "choices": ["おくります", "書きます", "行きます"],
               "answer": "おくります",
               "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
             },
@@ -463,8 +448,8 @@
               },
               "choices": [
                 "Saya makan nasi pakai sendok.",
-                "Anda makan di mana?",
-                "Saya makan di sekolah."
+                "Saya makan di sekolah.",
+                "Anda makan di mana?"
               ],
               "answer": "Saya makan nasi pakai sendok.",
               "items": [
@@ -482,7 +467,7 @@
                 "id": "Mentaiko."
               },
               "tokens": ["めんたいこ", "です"],
-              "distractors": ["書きます", "も"],
+              "distractors": ["スプーン", "よ"],
               "items": ["vocab:mentaiko"]
             },
             {
@@ -493,7 +478,7 @@
                 "before": "",
                 "after": "で何を食べますか。"
               },
-              "choices": ["やたい", "パソコン", "めんたいこ"],
+              "choices": ["やたい", "スプーン", "ラーメン"],
               "answer": "やたい",
               "items": [
                 "pattern:de-basho",
@@ -506,50 +491,44 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "やたいでラーメンをたべます",
+              "audioText": "ラーメンはなんでたべますか",
               "choices": [
-                "やたいでラーメンを食べます。",
-                "ラーメンをはしで食べます。",
-                "やたいで何を食べますか。"
+                "ラーメンは何で食べますか。",
+                "何で食べますか。",
+                "これは日本語で何ですか。"
               ],
-              "answer": "やたいでラーメンを食べます。",
-              "items": [
-                "pattern:de-basho",
-                "pattern:wo-tabemasu",
-                "vocab:yatai",
-                "vocab:raamen",
-                "vocab:tabemasu"
-              ]
+              "answer": "ラーメンは何で食べますか。",
+              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:raamen", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ramen dimakan pakai apa?"
+                "id": "Ini bahasa Inggrisnya apa?"
               },
               "choices": [
-                "ラーメンは何で食べますか。",
-                "何で食べますか。",
-                "ラーメンをはしで食べます。"
+                "これはえいごで何ですか。",
+                "これは日本語で何ですか。",
+                "これはだれのですか。"
               ],
-              "answer": "ラーメンは何で食べますか。",
-              "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:raamen", "vocab:tabemasu"],
+              "answer": "これはえいごで何ですか。",
+              "items": ["pattern:go-de-nan", "vocab:kore", "vocab:eigo"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ラーメンをはしで食べます。",
-                "audioText": "ラーメンをはしでたべます"
+                "jp": "やたいでラーメンを食べます。",
+                "audioText": "やたいでラーメンをたべます"
               },
-              "tokens": ["Saya", "makan", "ramen", "pakai", "sumpit"],
-              "distractors": ["komputer", "menulis", "mengirim"],
+              "tokens": ["Saya", "makan", "ramen", "di", "warung", "tenda"],
+              "distractors": ["menulis", "komputer", "sendok"],
               "items": [
-                "pattern:de-shudan",
+                "pattern:de-basho",
                 "pattern:wo-tabemasu",
+                "vocab:yatai",
                 "vocab:raamen",
-                "vocab:hashi",
                 "vocab:tabemasu"
               ],
               "bare": true
@@ -589,7 +568,7 @@
                 "jp": "あげます",
                 "audioText": "あげます"
               },
-              "choices": ["memberi", "mengirim", "menulis"],
+              "choices": ["memberi", "menulis", "mengirim"],
               "answer": "memberi",
               "items": ["vocab:agemasu"]
             },
@@ -600,7 +579,7 @@
                 "jp": "もらいます",
                 "audioText": "もらいます"
               },
-              "choices": ["menerima", "memberi", "menulis"],
+              "choices": ["menerima", "mengirim", "menulis"],
               "answer": "menerima",
               "items": ["vocab:moraimasu"]
             },
@@ -611,7 +590,7 @@
               "prompt": {
                 "id": "hadiah"
               },
-              "choices": ["プレゼント", "スプーン", "ラーメン", "やたい"],
+              "choices": ["プレゼント", "ラーメン", "やたい", "書きます"],
               "answer": "プレゼント",
               "items": ["vocab:purezento"]
             },
@@ -654,32 +633,14 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya makan ramen pakai sumpit."
+                "id": "Saya makan ramen di warung tenda."
               },
               "choices": [
-                "ラーメンをはしで食べます。",
                 "やたいでラーメンを食べます。",
+                "ラーメンをはしで食べます。",
                 "やたいで何を食べますか。"
               ],
-              "answer": "ラーメンをはしで食べます。",
-              "items": [
-                "pattern:de-shudan",
-                "pattern:wo-tabemasu",
-                "vocab:raamen",
-                "vocab:hashi",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya makan ramen di warung tenda.",
-                "before": "",
-                "after": "でラーメンを食べます。"
-              },
-              "choices": ["やたい", "スプーン", "パソコン"],
-              "answer": "やたい",
+              "answer": "やたいでラーメンを食べます。",
               "items": [
                 "pattern:de-basho",
                 "pattern:wo-tabemasu",
@@ -689,69 +650,97 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Mentaiko.",
+                "before": "",
+                "after": "です。"
+              },
+              "choices": ["めんたいこ", "やたい", "メール"],
+              "answer": "めんたいこ",
+              "items": ["vocab:mentaiko"]
+            },
+            {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "めんたいこです。",
-                "audioText": "めんたいこです"
+                "jp": "パソコンでメールを書きます。",
+                "audioText": "パソコンでメールをかきます"
               },
-              "choices": ["Mentaiko.", "Ini bahasa Inggrisnya apa?", "Ini bahasa Jepangnya apa?"],
-              "answer": "Mentaiko.",
-              "items": ["vocab:mentaiko"]
+              "choices": [
+                "Saya menulis surel pakai komputer.",
+                "Saya menulis surel dalam bahasa Jepang.",
+                "Anda makan apa di warung tenda?"
+              ],
+              "answer": "Saya menulis surel pakai komputer.",
+              "items": [
+                "pattern:de-shudan",
+                "pattern:wo-tabemasu",
+                "vocab:pasokon",
+                "vocab:meeru",
+                "vocab:kakimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Saya menerimanya dari Mas Kim."
+                "id": "Saya memberikannya kepada Mbak Rina."
               },
-              "tokens": ["キム", "さん", "に", "もらいました"],
-              "distractors": ["おくります", "と"],
-              "items": ["pattern:ni-moraimasu", "pattern:mashita", "vocab:moraimasu"]
+              "tokens": ["リナ", "さん", "に", "あげます"],
+              "distractors": ["プレゼント", "まで"],
+              "items": ["pattern:ni-agemasu", "pattern:san", "vocab:agemasu"]
             },
             {
               "id": "q10",
               "type": "L09",
               "prompt": {
-                "id": "Anda menerimanya dari siapa?",
-                "before": "だれに",
-                "after": "か。"
+                "id": "Saya menerimanya dari Mas Kim.",
+                "before": "キムさんに",
+                "after": "。"
               },
-              "choices": ["もらいました", "書きました", "おくりました"],
+              "choices": ["もらいました", "書きました", "あげました"],
               "answer": "もらいました",
+              "items": ["pattern:ni-moraimasu", "pattern:mashita", "vocab:moraimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Anda menerimanya dari siapa?"
+              },
+              "choices": [
+                "だれにもらいましたか。",
+                "たなかさんにプレゼントをもらいました。",
+                "キムさんにもらいました。"
+              ],
+              "answer": "だれにもらいましたか。",
               "items": [
                 "pattern:ni-moraimasu",
                 "pattern:mashita",
                 "pattern:desu-ka",
                 "vocab:dare",
                 "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya memberikannya kepada Mbak Rina."
-              },
-              "choices": [
-                "リナさんにあげます。",
-                "リナさんは四月に日本へ来ました。",
-                "キムさんにもらいました。"
               ],
-              "answer": "リナさんにあげます。",
-              "items": ["pattern:ni-agemasu", "pattern:san", "vocab:agemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "リナさんにあげます。",
-                "audioText": "リナさんにあげます"
+                "jp": "だれにもらいましたか。",
+                "audioText": "だれにもらいましたか"
               },
-              "tokens": ["Saya", "memberikannya", "kepada", "Mbak", "Rina"],
-              "distractors": ["sendok", "memberi", "mengirim"],
-              "items": ["pattern:ni-agemasu", "pattern:san", "vocab:agemasu"],
+              "tokens": ["Anda", "menerimanya", "dari", "siapa"],
+              "distractors": ["memberi", "komputer", "sendok"],
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:moraimasu"
+              ],
               "bare": true
             }
           ]
@@ -784,7 +773,7 @@
               "prompt": {
                 "id": "bunga"
               },
-              "choices": ["花", "プレゼント", "ラーメン", "やたい"],
+              "choices": ["花", "プレゼント", "メール", "書きます"],
               "answer": "花",
               "items": ["vocab:hana"]
             },
@@ -795,7 +784,7 @@
                 "jp": "かします",
                 "audioText": "かします"
               },
-              "choices": ["meminjamkan", "mengirim", "menerima"],
+              "choices": ["meminjamkan", "memberi", "mengirim"],
               "answer": "meminjamkan",
               "items": ["vocab:kashimasu"]
             },
@@ -806,7 +795,7 @@
                 "jp": "かります",
                 "audioText": "かります"
               },
-              "choices": ["meminjam", "meminjamkan", "menerima"],
+              "choices": ["meminjam", "memberi", "menerima"],
               "answer": "meminjam",
               "items": ["vocab:karimasu"]
             },
@@ -837,15 +826,21 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya menerimanya dari Mas Kim."
+                "id": "Anda menerimanya dari siapa?"
               },
               "choices": [
-                "キムさんにもらいました。",
-                "たなかさんにプレゼントをもらいました。",
-                "キムさんにかさをかしました。"
+                "だれにもらいましたか。",
+                "だれに花をあげますか。",
+                "たなかさんにプレゼントをもらいました。"
               ],
-              "answer": "キムさんにもらいました。",
-              "items": ["pattern:ni-moraimasu", "pattern:mashita", "vocab:moraimasu"]
+              "answer": "だれにもらいましたか。",
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:moraimasu"
+              ]
             },
             {
               "id": "q6",
@@ -855,7 +850,7 @@
                 "before": "たなかさんに",
                 "after": "をもらいました。"
               },
-              "choices": ["プレゼント", "ラーメン", "パソコン"],
+              "choices": ["プレゼント", "花", "やたい"],
               "answer": "プレゼント",
               "items": [
                 "pattern:ni-moraimasu",
@@ -868,22 +863,16 @@
               "id": "q7",
               "type": "L03",
               "prompt": {
-                "jp": "パソコンでメールを書きます。",
-                "audioText": "パソコンでメールをかきます"
+                "jp": "メールをおくります。",
+                "audioText": "メールをおくります"
               },
               "choices": [
+                "Saya mengirim surel.",
                 "Saya menulis surel pakai komputer.",
-                "Saya menulis surel dalam bahasa Jepang.",
-                "Anda makan apa di warung tenda?"
+                "Kemarin saya mengirim surel ke Pak Tanaka."
               ],
-              "answer": "Saya menulis surel pakai komputer.",
-              "items": [
-                "pattern:de-shudan",
-                "pattern:wo-tabemasu",
-                "vocab:pasokon",
-                "vocab:meeru",
-                "vocab:kakimasu"
-              ]
+              "answer": "Saya mengirim surel.",
+              "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
             },
             {
               "id": "q8",
@@ -892,45 +881,25 @@
                 "id": "Saya meminjamkan buku kepada Mbak Rina."
               },
               "tokens": ["リナ", "さん", "日本", "を", "かします"],
-              "distractors": ["もらいます", "よ"],
+              "distractors": ["パソコン", "か"],
               "items": ["pattern:ni-agemasu", "vocab:nihon", "vocab:kashimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya meminjam payung dari teman.",
-                "before": "友だちにかさを",
+                "id": "Saya meminjamkan payung kepada Mas Kim.",
+                "before": "キムさんにかさを",
                 "after": "。"
               },
-              "choices": ["かりました", "もらいました", "あげました"],
-              "answer": "かりました",
-              "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "vocab:tomodachi",
-                "vocab:kasa",
-                "vocab:karimasu"
-              ]
+              "choices": ["かしました", "おくりました", "かりました"],
+              "answer": "かしました",
+              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:kasa", "vocab:kashimasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "キムさんにかさをかしました",
-              "choices": [
-                "キムさんにかさをかしました。",
-                "友だちにかさをかりました。",
-                "キムさんにもらいました。"
-              ],
-              "answer": "キムさんにかさをかしました。",
-              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:kasa", "vocab:kashimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Anda memberi bunga kepada siapa?"
-              },
+              "audioText": "だれにはなをあげますか",
               "choices": [
                 "だれに花をあげますか。",
                 "友だちに花をあげます。",
@@ -943,6 +912,26 @@
                 "vocab:dare",
                 "vocab:hana",
                 "vocab:agemasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya memberi bunga kepada teman."
+              },
+              "choices": [
+                "友だちに花をあげます。",
+                "だれに花をあげますか。",
+                "友だちにかさをかりました。"
+              ],
+              "answer": "友だちに花をあげます。",
+              "items": [
+                "pattern:ni-agemasu",
+                "pattern:wo-tabemasu",
+                "vocab:tomodachi",
+                "vocab:hana",
+                "vocab:agemasu"
               ],
               "bare": true
             },
@@ -950,12 +939,18 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "本をかりますか。",
-                "audioText": "ほんをかりますか"
+                "jp": "友だちにかさをかりました。",
+                "audioText": "ともだちにかさをかりました"
               },
-              "tokens": ["Apakah", "Anda", "mau", "meminjam", "buku"],
-              "distractors": ["meminjamkan", "mengirim", "menulis"],
-              "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:hon", "vocab:karimasu"],
+              "tokens": ["Saya", "meminjam", "payung", "dari", "teman"],
+              "distractors": ["memberi", "sendok", "mengirim"],
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "vocab:tomodachi",
+                "vocab:kasa",
+                "vocab:karimasu"
+              ],
               "bare": true
             }
           ]
@@ -969,7 +964,7 @@
                 "jp": "おしえます",
                 "audioText": "おしえます"
               },
-              "choices": ["mengajari; memberi tahu", "menerima", "meminjam"],
+              "choices": ["mengajari; memberi tahu", "menulis", "memberi"],
               "answer": "mengajari; memberi tahu",
               "items": ["vocab:oshiemasu"]
             },
@@ -980,7 +975,7 @@
                 "jp": "ならいます",
                 "audioText": "ならいます"
               },
-              "choices": ["belajar (dari seseorang)", "meminjamkan", "menulis"],
+              "choices": ["belajar (dari seseorang)", "meminjam", "mengajari; memberi tahu"],
               "answer": "belajar (dari seseorang)",
               "items": ["vocab:naraimasu"]
             },
@@ -1012,7 +1007,7 @@
                 "before": "本を",
                 "after": "か。"
               },
-              "choices": ["かります", "おくります", "もらいます"],
+              "choices": ["かります", "あげます", "おくります"],
               "answer": "かります",
               "items": ["pattern:wo-tabemasu", "pattern:desu-ka", "vocab:hon", "vocab:karimasu"]
             },
@@ -1020,31 +1015,32 @@
               "id": "q5",
               "type": "L03",
               "prompt": {
-                "jp": "メールをおくります。",
-                "audioText": "メールをおくります"
+                "jp": "ラーメンをはしで食べます。",
+                "audioText": "ラーメンをはしでたべます"
               },
               "choices": [
-                "Saya mengirim surel.",
-                "Saya menulis surel pakai komputer.",
-                "Saya menulis surel dalam bahasa Jepang."
+                "Saya makan ramen pakai sumpit.",
+                "Saya makan ramen di warung tenda.",
+                "Saya makan pakai sumpit."
               ],
-              "answer": "Saya mengirim surel.",
-              "items": ["pattern:wo-tabemasu", "vocab:meeru", "vocab:okurimasu"]
+              "answer": "Saya makan ramen pakai sumpit.",
+              "items": [
+                "pattern:de-shudan",
+                "pattern:wo-tabemasu",
+                "vocab:raamen",
+                "vocab:hashi",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya menerima hadiah dari Pak Tanaka."
+                "id": "Saya mengajari Mbak Rina bahasa Inggris."
               },
-              "tokens": ["たなか", "さん", "に", "プレゼント", "を", "もらいました"],
-              "distractors": ["パソコン", "よ"],
-              "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "vocab:purezento",
-                "vocab:moraimasu"
-              ]
+              "tokens": ["リナ", "さん", "に", "えいご", "を", "おしえます"],
+              "distractors": ["ラーメン", "から"],
+              "items": ["pattern:ni-agemasu", "vocab:eigo", "vocab:oshiemasu"]
             },
             {
               "id": "q7",
@@ -1054,7 +1050,7 @@
                 "before": "やまだ先生に",
                 "after": "。"
               },
-              "choices": ["ならいました", "おくりました", "書きました"],
+              "choices": ["ならいました", "かりました", "おくりました"],
               "answer": "ならいました",
               "items": [
                 "pattern:ni-moraimasu",
@@ -1067,27 +1063,34 @@
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Saya meminjamkan payung kepada Mas Kim."
+                "id": "Anda belajar bahasa Jepang dari siapa?"
               },
               "choices": [
-                "キムさんにかさをかしました。",
-                "やまださんに日本語をならいます。",
-                "たなかさんにプレゼントをもらいました。"
+                "だれに日本語をならいましたか。",
+                "だれに花をあげますか。",
+                "やまださんに日本語をならいます。"
               ],
-              "answer": "キムさんにかさをかしました。",
-              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:kasa", "vocab:kashimasu"]
+              "answer": "だれに日本語をならいましたか。",
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:nihongo",
+                "vocab:naraimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "リナさんにえいごをおしえます",
+              "audioText": "キムさんにかさをかしました",
               "choices": [
-                "リナさんにえいごをおしえます。",
+                "キムさんにかさをかしました。",
                 "きのうたなかさんにメールをおくりました。",
-                "リナさんにあげます。"
+                "キムさんにもらいました。"
               ],
-              "answer": "リナさんにえいごをおしえます。",
-              "items": ["pattern:ni-agemasu", "vocab:eigo", "vocab:oshiemasu"]
+              "answer": "キムさんにかさをかしました。",
+              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:kasa", "vocab:kashimasu"]
             },
             {
               "id": "q10",
@@ -1096,7 +1099,7 @@
                 "id": "Saya belajar bahasa Jepang dari Bu Yamada."
               },
               "tokens": ["やまだ", "さん", "に", "日本語", "を", "ならいます"],
-              "distractors": ["プレゼント", "ね"],
+              "distractors": ["書きます", "は"],
               "items": ["pattern:ni-moraimasu", "vocab:nihongo", "vocab:naraimasu"]
             },
             {
@@ -1107,7 +1110,7 @@
                 "audioText": "やまださんににほんごをならいます"
               },
               "tokens": ["Saya", "belajar", "bahasa", "Jepang", "dari", "Bu", "Yamada"],
-              "distractors": ["ramen", "mengirim", "bunga"],
+              "distractors": ["meminjamkan", "ramen", "menerima"],
               "items": ["pattern:ni-moraimasu", "vocab:nihongo", "vocab:naraimasu"],
               "bare": true
             },
@@ -1115,19 +1118,17 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Anda belajar bahasa Jepang dari siapa?",
-                "before": "だれに日本語を",
-                "after": "か。"
+                "id": "Saya menerima hadiah dari Pak Tanaka.",
+                "before": "たなかさんにプレゼントを",
+                "after": "。"
               },
-              "choices": ["ならいました", "おくりました", "かりました"],
-              "answer": "ならいました",
+              "choices": ["もらいました", "書きました", "かしました"],
+              "answer": "もらいました",
               "items": [
                 "pattern:ni-moraimasu",
                 "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:dare",
-                "vocab:nihongo",
-                "vocab:naraimasu"
+                "vocab:purezento",
+                "vocab:moraimasu"
               ],
               "bare": true
             }
@@ -1166,7 +1167,7 @@
                 "jp": "もう",
                 "audioText": "もう"
               },
-              "choices": ["sudah", "belum, masih", "sebentar lagi, mulai sekarang"],
+              "choices": ["sudah", "sebentar lagi, mulai sekarang", "belum, masih"],
               "answer": "sudah",
               "items": ["vocab:mou"]
             },
@@ -1188,7 +1189,7 @@
               "prompt": {
                 "id": "makan siang"
               },
-              "choices": ["ひるごはん", "スプーン", "やたい", "プレゼント"],
+              "choices": ["ひるごはん", "花", "やたい", "メール"],
               "answer": "ひるごはん",
               "items": ["vocab:hirugohan"]
             },
@@ -1222,8 +1223,8 @@
               },
               "choices": [
                 "リナさんにえいごをおしえます。",
-                "リナさん日本をかします。",
-                "キムさんにかさをかしました。"
+                "リナさんにあげます。",
+                "リナさん日本をかします。"
               ],
               "answer": "リナさんにえいごをおしえます。",
               "items": ["pattern:ni-agemasu", "vocab:eigo", "vocab:oshiemasu"]
@@ -1236,7 +1237,7 @@
                 "before": "やまだ先生に",
                 "after": "。"
               },
-              "choices": ["ならいました", "かりました", "あげました"],
+              "choices": ["ならいました", "おしえました", "もらいました"],
               "answer": "ならいました",
               "items": [
                 "pattern:ni-moraimasu",
@@ -1254,8 +1255,8 @@
               },
               "choices": [
                 "Saya makan ramen di warung tenda.",
-                "Saya makan ramen pakai sumpit.",
-                "Anda makan apa di warung tenda?"
+                "Anda makan apa di warung tenda?",
+                "Saya makan ramen pakai sumpit."
               ],
               "answer": "Saya makan ramen di warung tenda.",
               "items": [
@@ -1273,7 +1274,7 @@
                 "id": "Saya menerima hadiah dari Pak Tanaka."
               },
               "tokens": ["たなか", "さん", "に", "プレゼント", "を", "もらいました"],
-              "distractors": ["おくります", "は"],
+              "distractors": ["もう", "よ"],
               "items": [
                 "pattern:ni-moraimasu",
                 "pattern:mashita",
@@ -1285,53 +1286,53 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya sudah makan siang.",
-                "before": "もう",
-                "after": "を食べました。"
+                "id": "Ya, saya sudah makan.",
+                "before": "はい、もう",
+                "after": "。"
               },
-              "choices": ["ひるごはん", "プレゼント", "スプーン"],
-              "answer": "ひるごはん",
-              "items": [
-                "pattern:mou-mashita",
-                "pattern:wo-tabemasu",
-                "vocab:mou",
-                "vocab:hirugohan",
-                "vocab:tabemasu"
-              ]
+              "choices": ["食べました", "書きました", "かりました"],
+              "answer": "食べました",
+              "items": ["pattern:mou-mashita", "vocab:hai", "vocab:mou", "vocab:tabemasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "はい もうたべました",
-              "choices": [
-                "はい、もう食べました。",
-                "もうひるごはんを食べました。",
-                "もうひるごはんを食べましたか。"
-              ],
-              "answer": "はい、もう食べました。",
-              "items": ["pattern:mou-mashita", "vocab:hai", "vocab:mou", "vocab:tabemasu"]
+              "audioText": "いいえ まだです",
+              "choices": ["いいえ、まだです。", "いいえ、八です。", "いいえ、かさです。"],
+              "answer": "いいえ、まだです。",
+              "items": ["vocab:iie", "vocab:mada"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Belum."
+                "id": "Saya makan pakai sumpit."
               },
-              "choices": ["いいえ、まだです。", "いいえ、かさです。", "いいえ、ホテルです。"],
-              "answer": "いいえ、まだです。",
-              "items": ["vocab:iie", "vocab:mada"],
+              "choices": [
+                "はしで食べます。",
+                "ラーメンをはしで食べます。",
+                "やたいでラーメンを食べます。"
+              ],
+              "answer": "はしで食べます。",
+              "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "はしで食べます。",
-                "audioText": "はしでたべます"
+                "jp": "もうひるごはんを食べました。",
+                "audioText": "もうひるごはんをたべました"
               },
-              "tokens": ["Saya", "makan", "pakai", "sumpit"],
-              "distractors": ["memberi", "meminjam", "mengirim"],
-              "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"],
+              "tokens": ["Saya", "sudah", "makan", "siang"],
+              "distractors": ["memberi", "meminjam", "meminjamkan"],
+              "items": [
+                "pattern:mou-mashita",
+                "pattern:wo-tabemasu",
+                "vocab:mou",
+                "vocab:hirugohan",
+                "vocab:tabemasu"
+              ],
               "bare": true
             }
           ]
@@ -1356,7 +1357,7 @@
               "prompt": {
                 "id": "PR, tugas rumah"
               },
-              "choices": ["しゅくだい", "書きます", "花", "スプーン"],
+              "choices": ["しゅくだい", "ひるごはん", "プレゼント", "やたい"],
               "answer": "しゅくだい",
               "items": ["vocab:shukudai"]
             },
@@ -1367,7 +1368,7 @@
               "prompt": {
                 "id": "barang, paket"
               },
-              "choices": ["にもつ", "しゅくだい", "花", "書きます"],
+              "choices": ["にもつ", "プレゼント", "やたい", "ラーメン"],
               "answer": "にもつ",
               "items": ["vocab:nimotsu"]
             },
@@ -1380,7 +1381,7 @@
               "choices": [
                 "もうひるごはんを食べました。",
                 "もうひるごはんを食べましたか。",
-                "はい、もう食べました。"
+                "もうしゅくだいをしましたか。"
               ],
               "answer": "もうひるごはんを食べました。",
               "items": [
@@ -1399,7 +1400,7 @@
                 "before": "",
                 "after": "です。"
               },
-              "choices": ["めんたいこ", "ラーメン", "花"],
+              "choices": ["めんたいこ", "パソコン", "花"],
               "answer": "めんたいこ",
               "items": ["vocab:mentaiko"]
             },
@@ -1412,8 +1413,8 @@
               },
               "choices": [
                 "Saya memberi bunga kepada ibu.",
-                "Saya memberi hadiah kepada Bu Yamada.",
-                "Saya memberi bunga kepada teman."
+                "Anda memberi bunga kepada siapa?",
+                "Saya menerima tas dari ibu."
               ],
               "answer": "Saya memberi bunga kepada ibu.",
               "items": [
@@ -1428,34 +1429,53 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Belum, saya mau mengerjakannya sekarang."
+                "id": "Belum."
               },
-              "tokens": ["いいえ", "これから", "します"],
-              "distractors": ["ひるごはん", "は"],
-              "items": ["vocab:iie", "vocab:korekara", "vocab:shimasu"]
+              "tokens": ["いいえ", "まだ", "です"],
+              "distractors": ["かします", "じゃないです"],
+              "items": ["vocab:iie", "vocab:mada"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Belum.",
+                "id": "Belum, saya mau mengerjakannya sekarang.",
                 "before": "いいえ、",
-                "after": "です。"
+                "after": "します。"
               },
-              "choices": ["まだ", "もう", "これから"],
-              "answer": "まだ",
-              "items": ["vocab:iie", "vocab:mada"]
+              "choices": ["これから", "まだ", "もう"],
+              "answer": "これから",
+              "items": ["vocab:iie", "vocab:korekara", "vocab:shimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Apakah Anda sudah mengerjakan PR?"
+                "id": "Apakah Anda sudah mengirim paketnya?"
               },
               "choices": [
-                "もうしゅくだいをしましたか。",
                 "もうにもつをおくりましたか。",
-                "もうひるごはんを食べましたか。"
+                "もうにもつをおくりました。",
+                "もうしゅくだいをしましたか。"
+              ],
+              "answer": "もうにもつをおくりましたか。",
+              "items": [
+                "pattern:mou-mashita",
+                "pattern:wo-tabemasu",
+                "pattern:desu-ka",
+                "vocab:mou",
+                "vocab:nimotsu",
+                "vocab:okurimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "もうしゅくだいをしましたか",
+              "choices": [
+                "もうしゅくだいをしましたか。",
+                "もうひるごはんを食べましたか。",
+                "もうにもつをおくりましたか。"
               ],
               "answer": "もうしゅくだいをしましたか。",
               "items": [
@@ -1467,30 +1487,17 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "これからたべます",
-              "choices": [
-                "これから食べます。",
-                "やたいでラーメンを食べます。",
-                "いいえ、これからします。"
-              ],
-              "answer": "これから食べます。",
-              "items": ["vocab:korekara", "vocab:tabemasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "もうにもつをおくりましたか。",
-                "audioText": "もうにもつをおくりましたか"
+                "jp": "もうにもつをおくりました。",
+                "audioText": "もうにもつをおくりました"
               },
-              "tokens": ["Apakah", "Anda", "sudah", "mengirim", "paketnya"],
-              "distractors": ["meminjamkan", "memberi", "sendok"],
+              "tokens": ["Saya", "sudah", "mengirim", "paketnya"],
+              "distractors": ["meminjam", "komputer", "menerima"],
               "items": [
                 "pattern:mou-mashita",
                 "pattern:wo-tabemasu",
-                "pattern:desu-ka",
                 "vocab:mou",
                 "vocab:nimotsu",
                 "vocab:okurimasu"
@@ -1501,19 +1508,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya sudah mengirim paketnya.",
-                "before": "もう",
-                "after": "をおくりました。"
+                "id": "Saya mau makan sekarang.",
+                "before": "",
+                "after": "食べます。"
               },
-              "choices": ["にもつ", "やたい", "パソコン"],
-              "answer": "にもつ",
-              "items": [
-                "pattern:mou-mashita",
-                "pattern:wo-tabemasu",
-                "vocab:mou",
-                "vocab:nimotsu",
-                "vocab:okurimasu"
-              ],
+              "choices": ["これから", "まだ", "もう"],
+              "answer": "これから",
+              "items": ["vocab:korekara", "vocab:tabemasu"],
               "bare": true
             }
           ]
@@ -1527,7 +1528,7 @@
               "prompt": {
                 "id": "ayah (saya)"
               },
-              "choices": ["父", "にもつ", "スプーン", "書きます"],
+              "choices": ["父", "スプーン", "書きます", "ひるごはん"],
               "answer": "父",
               "items": ["vocab:chichi"]
             },
@@ -1538,7 +1539,7 @@
               "prompt": {
                 "id": "ibu (saya)"
               },
-              "choices": ["母", "スプーン", "ラーメン", "プレゼント"],
+              "choices": ["母", "花", "スプーン", "書きます"],
               "answer": "母",
               "items": ["vocab:haha"]
             },
@@ -1573,8 +1574,8 @@
               },
               "choices": [
                 "これから食べます。",
-                "ラーメンは何で食べますか。",
-                "スプーンでごはんを食べます。"
+                "スプーンでごはんを食べます。",
+                "いいえ、これからします。"
               ],
               "answer": "これから食べます。",
               "items": ["vocab:korekara", "vocab:tabemasu"]
@@ -1587,7 +1588,7 @@
                 "before": "もう",
                 "after": "をしましたか。"
               },
-              "choices": ["しゅくだい", "プレゼント", "にもつ"],
+              "choices": ["しゅくだい", "パソコン", "にもつ"],
               "answer": "しゅくだい",
               "items": [
                 "pattern:mou-mashita",
@@ -1616,48 +1617,28 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya mengirim surel ke ayah."
+                "id": "Saya memberi bunga kepada ibu."
               },
-              "tokens": ["父", "に", "メール", "を", "おくりました"],
-              "distractors": ["にもつ", "ね"],
+              "tokens": ["母", "に", "花", "を", "あげました"],
+              "distractors": ["ひるごはん", "と"],
               "items": [
-                "pattern:wo-tabemasu",
+                "pattern:ni-agemasu",
                 "pattern:mashita",
-                "vocab:chichi",
-                "vocab:meeru",
-                "vocab:okurimasu"
+                "vocab:haha",
+                "vocab:hana",
+                "vocab:agemasu"
               ]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Anda menerimanya dari siapa?",
-                "before": "だれに",
-                "after": "か。"
+                "id": "Saya sudah mengirim paketnya.",
+                "before": "もう",
+                "after": "をおくりました。"
               },
-              "choices": ["もらいました", "かしました", "ならいました"],
-              "answer": "もらいました",
-              "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "pattern:desu-ka",
-                "vocab:dare",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya sudah mengirim paketnya."
-              },
-              "choices": [
-                "もうにもつをおくりました。",
-                "もうにもつをおくりましたか。",
-                "もうひるごはんを食べました。"
-              ],
-              "answer": "もうにもつをおくりました。",
+              "choices": ["にもつ", "やたい", "花"],
+              "answer": "にもつ",
               "items": [
                 "pattern:mou-mashita",
                 "pattern:wo-tabemasu",
@@ -1667,13 +1648,33 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Anda menerimanya dari siapa?"
+              },
+              "choices": [
+                "だれにもらいましたか。",
+                "だれに花をあげますか。",
+                "だれに日本語をならいましたか。"
+              ],
+              "answer": "だれにもらいましたか。",
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "pattern:desu-ka",
+                "vocab:dare",
+                "vocab:moraimasu"
+              ]
+            },
+            {
               "id": "q10",
               "type": "L02",
               "audioText": "やまださんににほんごをならいます",
               "choices": [
                 "やまださんに日本語をならいます。",
                 "やまださんにプレゼントをあげました。",
-                "だれに日本語をならいましたか。"
+                "きのうたなかさんにメールをおくりました。"
               ],
               "answer": "やまださんに日本語をならいます。",
               "items": ["pattern:ni-moraimasu", "vocab:nihongo", "vocab:naraimasu"]
@@ -1682,17 +1683,17 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "母に花をあげました。",
-                "audioText": "ははにはなをあげました"
+                "jp": "母にかばんをもらいました。",
+                "audioText": "ははにかばんをもらいました"
               },
-              "tokens": ["Saya", "memberi", "bunga", "kepada", "ibu"],
-              "distractors": ["ramen", "sudah", "menerima"],
+              "tokens": ["Saya", "menerima", "tas", "dari", "ibu"],
+              "distractors": ["meminjam", "bunga", "sendok"],
               "items": [
-                "pattern:ni-agemasu",
+                "pattern:ni-moraimasu",
                 "pattern:mashita",
                 "vocab:haha",
-                "vocab:hana",
-                "vocab:agemasu"
+                "vocab:kaban",
+                "vocab:moraimasu"
               ],
               "bare": true
             },
@@ -1700,18 +1701,18 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya menerima tas dari ibu.",
+                "id": "Saya mengirim surel ke ayah.",
                 "before": "",
-                "after": "にかばんをもらいました。"
+                "after": "にメールをおくりました。"
               },
-              "choices": ["母", "しゅくだい", "メール"],
-              "answer": "母",
+              "choices": ["父", "パソコン", "ラーメン"],
+              "answer": "父",
               "items": [
-                "pattern:ni-moraimasu",
+                "pattern:wo-tabemasu",
                 "pattern:mashita",
-                "vocab:haha",
-                "vocab:kaban",
-                "vocab:moraimasu"
+                "vocab:chichi",
+                "vocab:meeru",
+                "vocab:okurimasu"
               ],
               "bare": true
             }
@@ -1731,7 +1732,7 @@
               "prompt": {
                 "id": "oleh-oleh"
               },
-              "choices": ["おみやげ", "スプーン", "にもつ", "ラーメン"],
+              "choices": ["おみやげ", "花", "やたい", "プレゼント"],
               "answer": "おみやげ",
               "items": ["vocab:omiyage"]
             },
@@ -1742,7 +1743,7 @@
                 "jp": "どうぞ",
                 "audioText": "どうぞ"
               },
-              "choices": ["silakan", "bukan, tidak", "(tidak) apa pun"],
+              "choices": ["silakan", "(tidak) ke mana pun", "mohon bantuannya"],
               "answer": "silakan",
               "items": ["vocab:douzo"]
             },
@@ -1784,7 +1785,7 @@
                 "before": "リナさんにえいごを",
                 "after": "。"
               },
-              "choices": ["おしえます", "もらいます", "かします"],
+              "choices": ["おしえます", "ならいます", "書きます"],
               "answer": "おしえます",
               "items": ["pattern:ni-agemasu", "vocab:eigo", "vocab:oshiemasu"]
             },
@@ -1795,7 +1796,7 @@
                 "jp": "いいえ、まだです。",
                 "audioText": "いいえ まだです"
               },
-              "choices": ["Belum.", "Bukan, tiga.", "Bukan, jam lima."],
+              "choices": ["Belum.", "Bukan, saya Kim.", "Bukan, ini ikan."],
               "answer": "Belum.",
               "items": ["vocab:iie", "vocab:mada"]
             },
@@ -1803,89 +1804,84 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya menerima oleh-oleh."
+                "id": "Ini oleh-oleh. Silakan."
               },
-              "tokens": ["おみやげ", "を", "もらいました"],
-              "distractors": ["プレゼント", "で"],
-              "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "vocab:omiyage",
-                "vocab:moraimasu"
-              ]
+              "tokens": ["おみやげ", "です", "どうぞ"],
+              "distractors": ["にもつ", "じゃないです"],
+              "items": ["vocab:omiyage", "vocab:douzo"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Terima kasih banyak.",
-                "before": "",
+                "id": "Saya memberi hadiah kepada Bu Yamada.",
+                "before": "やまださんにプレゼントを",
                 "after": "。"
               },
-              "choices": ["ありがとうございます", "どうぞ", "はい"],
-              "answer": "ありがとうございます",
-              "items": ["vocab:arigatou"]
+              "choices": ["あげました", "書きました", "もらいました"],
+              "answer": "あげました",
+              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:purezento", "vocab:agemasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya memberi hadiah kepada Bu Yamada."
+                "id": "Terima kasih banyak."
               },
               "choices": [
-                "やまださんにプレゼントをあげました。",
-                "やまださんに日本語をならいます。",
-                "たなかさんにプレゼントをもらいました。"
+                "ありがとうございます。",
+                "どうもありがとうございます。",
+                "だれに花をあげますか。"
               ],
-              "answer": "やまださんにプレゼントをあげました。",
-              "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:purezento", "vocab:agemasu"]
+              "answer": "ありがとうございます。",
+              "items": ["vocab:arigatou"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "ともだちにはなをあげます",
+              "audioText": "おみやげをもらいました",
               "choices": [
-                "友だちに花をあげます。",
-                "だれに花をあげますか。",
-                "母に花をあげました。"
+                "おみやげをもらいました。",
+                "母にかばんをもらいました。",
+                "父にとけいをもらいました。"
               ],
-              "answer": "友だちに花をあげます。",
+              "answer": "おみやげをもらいました。",
               "items": [
-                "pattern:ni-agemasu",
-                "pattern:wo-tabemasu",
-                "vocab:tomodachi",
-                "vocab:hana",
-                "vocab:agemasu"
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "vocab:omiyage",
+                "vocab:moraimasu"
               ]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "おみやげです。どうぞ。",
-                "audioText": "おみやげですどうぞ"
+                "jp": "友だちに花をあげます。",
+                "audioText": "ともだちにはなをあげます"
               },
-              "tokens": ["Ini", "oleh-oleh", "Silakan"],
-              "distractors": ["menerima", "sendok", "mengirim"],
-              "items": ["vocab:omiyage", "vocab:douzo"],
+              "tokens": ["Saya", "memberi", "bunga", "kepada", "teman"],
+              "distractors": ["mengirim", "meminjamkan", "menerima"],
+              "items": [
+                "pattern:ni-agemasu",
+                "pattern:wo-tabemasu",
+                "vocab:tomodachi",
+                "vocab:hana",
+                "vocab:agemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya menerima oleh-oleh.",
-                "before": "",
-                "after": "をもらいました。"
+                "id": "Ini oleh-oleh. Silakan.",
+                "before": "おみやげです。",
+                "after": "。"
               },
-              "choices": ["おみやげ", "しゅくだい", "パソコン"],
-              "answer": "おみやげ",
-              "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "vocab:omiyage",
-                "vocab:moraimasu"
-              ],
+              "choices": ["どうぞ", "おかわり", "こんにちは"],
+              "answer": "どうぞ",
+              "items": ["vocab:omiyage", "vocab:douzo"],
               "bare": true
             }
           ]
@@ -1899,7 +1895,7 @@
               "prompt": {
                 "id": "perjalanan wisata"
               },
-              "choices": ["りょこう", "にもつ", "パソコン", "ラーメン"],
+              "choices": ["りょこう", "花", "しゅくだい", "書きます"],
               "answer": "りょこう",
               "items": ["vocab:ryokou"]
             },
@@ -1910,7 +1906,7 @@
                 "jp": "お母さん",
                 "audioText": "おかあさん"
               },
-              "choices": ["ibu (orang lain)", "ramen", "surel, pesan"],
+              "choices": ["ibu (orang lain)", "hadiah", "komputer"],
               "answer": "ibu (orang lain)",
               "items": ["vocab:okaasan"]
             },
@@ -1921,7 +1917,7 @@
                 "jp": "お父さん",
                 "audioText": "おとうさん"
               },
-              "choices": ["ayah (orang lain)", "warung tenda", "ibu (orang lain)"],
+              "choices": ["ayah (orang lain)", "perjalanan wisata", "warung tenda"],
               "answer": "ayah (orang lain)",
               "items": ["vocab:otousan"]
             },
@@ -1981,8 +1977,8 @@
               },
               "choices": [
                 "Apakah Anda sudah mengerjakan PR?",
-                "Apakah Anda sudah mengirim paketnya?",
-                "Apakah Anda sudah makan siang?"
+                "Apakah Anda sudah makan siang?",
+                "Apakah Anda sudah mengirim paketnya?"
               ],
               "answer": "Apakah Anda sudah mengerjakan PR?",
               "items": [
@@ -1997,52 +1993,44 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Apakah Anda memberi oleh-oleh kepada ibu Anda?"
+                "id": "Saya menerima tas dari ibu."
               },
-              "tokens": ["お母さん", "に", "おみやげ", "を", "あげます", "か"],
-              "distractors": ["書きます", "は"],
+              "tokens": ["母", "に", "かばん", "を", "もらいました"],
+              "distractors": ["もう", "じゃないです"],
               "items": [
-                "pattern:ni-agemasu",
-                "pattern:desu-ka",
-                "vocab:okaasan",
-                "vocab:omiyage",
-                "vocab:agemasu"
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "vocab:haha",
+                "vocab:kaban",
+                "vocab:moraimasu"
               ]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Ya, saya memberikannya kepada ibu.",
-                "before": "はい、母に",
+                "id": "Saya menerima jam dari ayah.",
+                "before": "父にとけいを",
                 "after": "。"
               },
-              "choices": ["あげます", "おしえます", "もらいます"],
-              "answer": "あげます",
-              "items": ["pattern:ni-agemasu", "vocab:hai", "vocab:haha", "vocab:agemasu"]
+              "choices": ["もらいました", "おしえました", "かりました"],
+              "answer": "もらいました",
+              "items": [
+                "pattern:ni-moraimasu",
+                "pattern:mashita",
+                "vocab:chichi",
+                "vocab:tokei",
+                "vocab:moraimasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "りょこうのおみやげです",
-              "choices": [
-                "りょこうのおみやげです。",
-                "おみやげです。どうぞ。",
-                "そのケータイはだれのですか。"
-              ],
-              "answer": "りょこうのおみやげです。",
-              "items": ["pattern:no", "vocab:ryokou", "vocab:omiyage"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Anda menerima apa dari ayah Anda?"
-              },
+              "audioText": "おとうさんになにをもらいましたか",
               "choices": [
                 "お父さんに何をもらいましたか。",
-                "たなかさんにプレゼントをもらいました。",
-                "お母さんにおみやげをあげますか。"
+                "母にかばんをもらいました。",
+                "だれに日本語をならいましたか。"
               ],
               "answer": "お父さんに何をもらいましたか。",
               "items": [
@@ -2051,24 +2039,38 @@
                 "pattern:desu-ka",
                 "vocab:otousan",
                 "vocab:moraimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Ini oleh-oleh dari perjalanan."
+              },
+              "choices": [
+                "りょこうのおみやげです。",
+                "おみやげです。どうぞ。",
+                "友だちのなまえはキムです。"
               ],
+              "answer": "りょこうのおみやげです。",
+              "items": ["pattern:no", "vocab:ryokou", "vocab:omiyage"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "母にかばんをもらいました。",
-                "audioText": "ははにかばんをもらいました"
+                "jp": "お母さんにおみやげをあげますか。",
+                "audioText": "おかあさんにおみやげをあげますか"
               },
-              "tokens": ["Saya", "menerima", "tas", "dari", "ibu"],
-              "distractors": ["meminjamkan", "sudah", "oleh-oleh"],
+              "tokens": ["Apakah", "Anda", "memberi", "oleh-oleh", "kepada", "ibu", "Anda"],
+              "distractors": ["meminjam", "bunga", "komputer"],
               "items": [
-                "pattern:ni-moraimasu",
-                "pattern:mashita",
-                "vocab:haha",
-                "vocab:kaban",
-                "vocab:moraimasu"
+                "pattern:ni-agemasu",
+                "pattern:desu-ka",
+                "vocab:okaasan",
+                "vocab:omiyage",
+                "vocab:agemasu"
               ],
               "bare": true
             }
@@ -2083,7 +2085,7 @@
                 "jp": "いただきます",
                 "audioText": "いただきます"
               },
-              "choices": ["selamat makan", "permisi, maaf", "tambah lagi (makanan)"],
+              "choices": ["selamat makan", "ya (lembut)", "selamat datang"],
               "answer": "selamat makan",
               "items": ["vocab:itadakimasu"]
             },
@@ -2094,7 +2096,7 @@
                 "jp": "ごちそうさまでした",
                 "audioText": "ごちそうさまでした"
               },
-              "choices": ["terima kasih atas makanannya", "sampai jumpa", "terima kasih (sopan)"],
+              "choices": ["terima kasih atas makanannya", "makasih", "sama-sama"],
               "answer": "terima kasih atas makanannya",
               "items": ["vocab:gochisousama"]
             },
@@ -2105,7 +2107,7 @@
               "prompt": {
                 "id": "tidak apa-apa"
               },
-              "choices": ["だいじょうぶ", "ラーメン", "おみやげ", "やたい"],
+              "choices": ["だいじょうぶ", "パソコン", "書きます", "おみやげ"],
               "answer": "だいじょうぶ",
               "items": ["vocab:daijoubu"]
             },
@@ -2187,7 +2189,7 @@
                 "before": "",
                 "after": "に何をもらいましたか。"
               },
-              "choices": ["お父さん", "スプーン", "ラーメン"],
+              "choices": ["お父さん", "スプーン", "やたい"],
               "answer": "お父さん",
               "items": [
                 "pattern:ni-moraimasu",
@@ -2207,7 +2209,7 @@
               "choices": [
                 "Saya sudah mengirim paketnya.",
                 "Apakah Anda sudah mengirim paketnya?",
-                "Apakah Anda sudah mengerjakan PR?"
+                "Apakah Anda sudah makan siang?"
               ],
               "answer": "Saya sudah mengirim paketnya.",
               "items": [
@@ -2222,34 +2224,34 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ini teh. Silakan."
+                "id": "Saya mau makan sekarang."
               },
-              "tokens": ["おちゃ", "です", "どうぞ"],
-              "distractors": ["もう", "か"],
-              "items": ["vocab:ocha", "vocab:douzo"]
+              "tokens": ["これから", "食べます"],
+              "distractors": ["おくります", "ね"],
+              "items": ["vocab:korekara", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Selamat makan.",
-                "before": "",
-                "after": "。"
+                "id": "Airnya tidak usah.",
+                "before": "水は",
+                "after": "です。"
               },
-              "choices": ["いただきます", "おやすみなさい", "こんばんは"],
-              "answer": "いただきます",
-              "items": ["vocab:itadakimasu"],
+              "choices": ["だいじょうぶ", "たいへん", "げんき"],
+              "answer": "だいじょうぶ",
+              "items": ["vocab:mizu", "vocab:daijoubu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya mau makan sekarang."
+                "id": "Terima kasih atas makanannya."
               },
-              "choices": ["これから食べます。", "何で食べますか。", "スプーンでごはんを食べます。"],
-              "answer": "これから食べます。",
-              "items": ["vocab:korekara", "vocab:tabemasu"],
+              "choices": ["ごちそうさまでした。", "日本語で書きますか。", "はい、もう食べました。"],
+              "answer": "ごちそうさまでした。",
+              "items": ["vocab:gochisousama"],
               "bare": true
             }
           ]

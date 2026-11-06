@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import fukuokaArt from '@/assets/kota/fukuoka.svg'
 import hiroshimaArt from '@/assets/kota/hiroshima.svg'
+import okayamaArt from '@/assets/kota/okayama.jpg'
 import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { arrivalPath, FIRST_CITY, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
@@ -15,7 +16,11 @@ import { StationSign } from '../home/CityBoard'
 import { TicketSheet } from '../home/TicketSheet'
 import styles from './CityPicker.module.css'
 
-const ART: Record<string, string> = { fukuoka: fukuokaArt, hiroshima: hiroshimaArt }
+const ART: Record<string, string> = {
+  fukuoka: fukuokaArt,
+  hiroshima: hiroshimaArt,
+  okayama: okayamaArt,
+}
 
 /** Pilih kota: kartu tiap kota dengan gambar, papan stasiun, progres, dan cara membukanya. */
 export function CityPicker() {
@@ -54,7 +59,9 @@ export function CityPicker() {
               <div className={styles.art}>
                 {ART[city.meta.id] && <img src={ART[city.meta.id]} alt="" />}
                 <span className={styles.number}>
-                  {t.city.number(index + 1, view.cities.length)}
+                  {city.meta.level
+                    ? t.city.numberLevel(index + 1, city.meta.level)
+                    : t.city.number(index + 1, view.cities.length)}
                 </span>
                 {here && <span className={styles.chip}>{t.city.here}</span>}
                 {!city.unlocked && (
@@ -66,7 +73,21 @@ export function CityPicker() {
               </div>
               <div className={styles.content}>
                 <StationSign city={city.meta} compact />
-                <p className={styles.summary}>{city.meta.summary}</p>
+                {city.meta.canDo?.length ? (
+                  <div className={styles.canDo}>
+                    <h3 className={styles.canDoTitle}>{t.city.canDoTitle}</h3>
+                    <ul>
+                      {city.meta.canDo.map((line) => (
+                        <li key={line}>
+                          <Icon name="check" size={14} strokeWidth={3} />
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <p className={styles.summary}>{city.meta.summary}</p>
+                )}
                 <ProgressBar
                   value={city.unitsDone / Math.max(1, city.unitsTotal)}
                   label={t.city.units(city.unitsDone, city.unitsTotal)}

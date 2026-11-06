@@ -5,12 +5,8 @@ from t2 import (UCHI_TEREBI, JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_
                 MASENKA)
 from t3 import (I_DESU, KUNAI, NA_DESU, DOU, GA_SUKI, GA_ARU, KARA, TOTEMO)
 
-stage(4, 'Di Sekitar Kita', 'All Around Us',
-      'Letak benda, isi rumah, menghitung, cerita kemarin, dan membandingkan.',
-      'Where things are, what is in your home, counting, talking about yesterday, and comparing.', 'jago-cerita')
-
 # =====================================================================================================
-unit('u7', 4, 'Ada di Mana?', 'Where Is It?',
+unit('u7', 5, 'Ada di Mana?', 'Where Is It?',
      'Bilang ada atau tidak ada, dan letak benda di sekitarmu',
      'Say what is there and where things are around you', [
          ('Ada apa di sana?', "What's there?", 'pola'),
@@ -235,14 +231,21 @@ lesson(
 )
 end_unit()
 
+stage_exam(5)
+checkpoint(5)
+
+stage(6, 'Hitung', 'Counting',
+      'Menghitung barang dan orang, lama dan seberapa sering, cerita kemarin, dan membandingkan.',
+      'Counting things and people, how long and how often, talking about yesterday, and comparing.', 'jago-hitung')
+
 # =====================================================================================================
-unit('u8', 4, 'Hitung dan Bandingkan', 'Count and Compare',
-     'Menghitung barang dan orang, bercerita hal yang sudah lewat, dan membandingkan',
-     'Count things and people, talk about the past, and compare', [
+unit('u8', 6, 'Berapa Banyak?', 'How Many?',
+     'Menghitung barang dan orang, bilang berapa lama dan berapa kali',
+     'Count things and people, and say how long and how often', [
          ('Berapa banyak?', 'How many?', 'pola'),
          ('Berapa orang? Berapa lama?', 'How many people? How long?', 'pola'),
-         ('Kemarin dingin', 'It was cold yesterday', 'pola'),
-         ('Mana yang lebih?', 'Which is more?', 'cerita'),
+         ('Latihan berhitung', 'Counting practice', 'campur'),
+         ('Di toko buah', 'At the fruit stand', 'cerita'),
      ])
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
@@ -396,6 +399,81 @@ def _r_donokurai(s):
           EKI_DONOKURAI, JUPPUN_KAKARU, [NIJIKAN_KAKARU, ICHIJIKAN_DAKE])
 
 
+# ---------- Pelajaran 3: latihan berhitung ----------
+@exam_extra
+def _r_ikutsu(s):
+    reply(s, 'Penjual bertanya kamu mau beli berapa jeruk. Kamu mau tiga:',
+          'The seller asks how many mandarins you want. You want three:', IKUTSU_KAI, MITTSU_KAI,
+          [FUTATSU_ARU, GOMAI])
+
+
+def _r_nankai(s):
+    reply(s, 'Temanmu bertanya seberapa sering kamu main tenis. Sekali seminggu:',
+          'Your friend asks how often you play tennis. Once a week:', NANKAI_Q, SHUU_IKKAI, [SANNIN, NIJIKAN_KAKARU])
+
+
+def _r_nanmai(s):
+    reply(s, 'Temanmu bertanya kamu beli berapa tiket. Kamu beli lima:',
+          'Your friend asks how many tickets you bought. You bought five:', HAGAKI_NANMAI, GOMAI,
+          [MITTSU_KAI, YONIN])
+
+
+lesson(
+    lambda: sesi(sents=[RINGO_HITOTSU, RINGO_FUTATSU, MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, IKUTSU_KAI, MITTSU_KAI,
+                        KITTE_SANMAI, HAGAKI_NANMAI, GOMAI, KITTE_NIMAI],
+                 extra=[_s_ringo, _r_ikutsu]),
+    lambda: sesi(sents=[KAZOKU_NANNIN, YONIN, KODOMO_HITORI, KYOUDAI_FUTARI, KYOUSHITSU_NANNIN, SANNIN, HITORI_DAKE,
+                        ICHIJIKAN_DAKE],
+                 extra=[_r_kazoku, _r_nanmai]),
+    lambda: sesi(sents=[EKI_DONOKURAI, JUPPUN_KAKARU, NIJIKAN_KAKARU, SHUU_NIKAI, MAISHUU_TENISU, NANKAI_Q, SHUU_IKKAI,
+                        ICHIJIKAN_DAKE],
+                 extra=[_r_donokurai, _r_nankai]),
+)
+
+
+# ---------- Pelajaran 4: di toko buah ----------
+def _s_ringo_hitotsu(s):
+    scene(s, 'Di toko buah, kamu cuma mau satu apel.', 'At the fruit stand, you just want one apple.', RINGO_HITOTSU,
+          [RINGO_FUTATSU, MIKAN_MITTSU])
+
+
+def _r_ringo(s):
+    reply(s, 'Penjual bertanya soal stok apel. Tinggal dua:', 'The seller asks about the apples in stock. There are two left:',
+          RINGO_IKUTSU, FUTATSU_ARU, [MITTSU_KAI, YONIN])
+
+
+def _s_chiketto(s):
+    scene(s, 'Di loket, kamu mau beli tiga tiket.', 'At the ticket window, you want three tickets.', KITTE_SANMAI,
+          [KITTE_NIMAI, GOMAI])
+
+
+def _r_heya(s):
+    reply(s, 'Temanmu bertanya ada berapa orang di kamar. Ada tiga:', 'Your friend asks how many people are in the room. Three:',
+          KYOUSHITSU_NANNIN, SANNIN, [HITORI_DAKE, YONIN])
+
+
+lesson(
+    lambda: sesi(sents=[RINGO_HITOTSU, MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, IKUTSU_KAI, MITTSU_KAI, RINGO_FUTATSU],
+                 extra=[_s_ringo_hitotsu, _r_ringo, _r_ikutsu]),
+    lambda: sesi(sents=[KITTE_SANMAI, KITTE_NIMAI, HAGAKI_NANMAI, GOMAI, NIJIKAN_KAKARU, EKI_DONOKURAI, JUPPUN_KAKARU],
+                 extra=[_s_chiketto, _r_nanmai, _r_donokurai]),
+    lambda: sesi(sents=[KAZOKU_NANNIN, YONIN, KYOUDAI_FUTARI, KODOMO_HITORI, KYOUSHITSU_NANNIN, SANNIN, HITORI_DAKE],
+                 extra=[_r_kazoku, _r_heya, _r_nankai]),
+)
+
+end_unit()
+
+# =====================================================================================================
+unit('u8b', 6, 'Kemarin dan Bandingkan', 'Yesterday and Comparing',
+     'Bercerita hal yang sudah lewat dengan kata sifat, lalu membandingkan dua hal atau lebih',
+     'Talk about the past with adjectives, then compare two or more things', [
+         ('Kemarin dingin', 'It was cold yesterday', 'pola'),
+         ('Mana yang lebih?', 'Which is more?', 'pola'),
+         ('Latihan lampau dan banding', 'Past and comparing practice', 'campur'),
+         ('Gimana kemarin?', 'How was yesterday?', 'cerita'),
+     ])
+
+
 # ---------- Pelajaran 3: kemarin dingin ----------
 samui = adj_i('samui', 'さむい', meaning='dingin (cuaca)', english='cold (weather)', emoji='🥶')
 atsui = adj_i('atsui', 'あつい', meaning='panas', english='hot', emoji='🔥')
@@ -517,7 +595,67 @@ lesson(
                  sents=[KUDAMONO_ICHIBAN, RINGO_ICHIBAN, KAZOKU_ICHIBAN, MIKAN_YORI, DENSHA_HOU, PAATII_TANOSHII],
                  extra=[_r_ichiban, _r_paatii]),
 )
+
+
+# ---------- Pelajaran 3: latihan lampau dan banding ----------
+@exam_extra
+def _r_shiken(s):
+    reply(s, 'Temanmu bertanya soal ujianmu. Ujiannya mudah:', 'Your friend asks about your exam. It was easy:', SHIKEN_DOU,
+          SHIKEN_KANTAN, [KINOU_AME, PAATII_TANOSHII])
+
+
+def _r_tenki(s):
+    reply(s, 'Temanmu bertanya soal cuaca kemarin. Tidak begitu dingin:',
+          "Your friend asks about yesterday's weather. It wasn't very cold:", TENKI_DOU, SAMUKUNAKATTA,
+          [KYOU_ATSUI, NATSU_ATSUI])
+
+
+def _r_hayai(s):
+    reply(s, 'Temanmu bertanya mana yang lebih cepat. Menurutmu kereta:', 'Your friend asks which is faster. You think the train is:',
+          DENSHA_BASU_Q, DENSHA_HOU, [DENSHA_YORI, NATSU_HOU])
+
+
+lesson(
+    lambda: sesi(sents=[KINOU_SAMUI, KYOU_ATSUI, TENKI_DOU, SAMUKUNAKATTA, KINOU_ATSUI, KINOU_AME, KINOU_AME_NEG,
+                        II_TENKI, KINOU_II_TENKI],
+                 extra=[_s_samui, _r_tenki]),
+    lambda: sesi(sents=[PAATII_TANOSHII, PAATII_DOU, AME_PAATII, SHIKEN_KANTAN, SHIKEN_KUNAKATTA, SHIKEN_DOU,
+                        KINOU_AME],
+                 extra=[_r_paatii, _r_shiken]),
+    lambda: sesi(sents=[DENSHA_YORI, NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, DENSHA_BASU_Q, DENSHA_HOU,
+                        KUDAMONO_ICHIBAN, RINGO_ICHIBAN, MIKAN_YORI, KAZOKU_ICHIBAN],
+                 extra=[_r_dochira, _r_hayai]),
+)
+
+
+# ---------- Pelajaran 4: gimana kemarin? ----------
+def _s_ii_tenki(s):
+    scene(s, 'Pagi ini cerah. Kamu menyapa tetanggamu soal cuaca.', "It's sunny this morning. You greet your neighbor about the weather.",
+          II_TENKI, [KINOU_AME, TENKI_DOU])
+
+
+def _s_ame_paatii(s):
+    scene(s, 'Kemarin pestanya kehujanan, tapi tetap seru. Kamu bercerita.',
+          'It rained at the party yesterday, but it was still fun. You tell someone.', AME_PAATII,
+          [PAATII_TANOSHII, KINOU_AME_NEG])
+
+
+def _r_kazoku_ichiban(s):
+    reply(s, 'Temanmu bertanya buah apa yang paling kamu suka. Kamu paling suka apel:',
+          'Your friend asks which fruit you like most. You like apples the most:', KUDAMONO_ICHIBAN, RINGO_ICHIBAN,
+          [MIKAN_YORI, NATSU_HOU])
+
+
+lesson(
+    lambda: sesi(sents=[TENKI_DOU, KINOU_SAMUI, SAMUKUNAKATTA, KINOU_II_TENKI, II_TENKI, KINOU_AME, KYOU_ATSUI],
+                 extra=[_s_ii_tenki, _r_tenki, _s_samui]),
+    lambda: sesi(sents=[PAATII_DOU, PAATII_TANOSHII, AME_PAATII, SHIKEN_DOU, SHIKEN_KANTAN, SHIKEN_KUNAKATTA,
+                        KINOU_AME_NEG],
+                 extra=[_s_ame_paatii, _r_paatii, _r_shiken]),
+    lambda: sesi(sents=[NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, NATSU_ATSUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI],
+                 extra=[_r_dochira, _r_hayai, _r_kazoku_ichiban]),
+)
 end_unit()
 
-stage_exam(4)
-checkpoint(4)
+stage_exam(6)
+checkpoint(6)

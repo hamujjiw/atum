@@ -28,7 +28,7 @@ Acuannya cara Duolingo membagi *section*: tiap bagian adalah satu tingkat dengan
 
 ## Kota 1 · Fukuoka: Mulai dari nol
 
-4 tahap, 8 unit, 4 pelajaran x 3 sesi per unit (96 sesi). Tahap memakai id 17 sampai 20 (warna tahap 1 sampai 4), unit `k1-u1` sampai `k1-u8`, ujian `tahap-17-ujian` sampai `tahap-20-ujian`. Kanji belum ada.
+4 tahap, 8 unit, 4 pelajaran x 3 sesi per unit (96 sesi). Tahap memakai id 1, 17, 18, dan 19 (warna tahap mengikuti nomor tahap di kota), unit `k1-u1` sampai `k1-u8`, ujian `tahap-1-ujian` dan `tahap-17-ujian` sampai `tahap-19-ujian`. Kanji belum ada.
 
 **Huruf di dalam pelajaran.** Sebelum kata baru, huruf yang belum dikenal pengguna dikenalkan dulu (kartu kenalan dengan suara, lalu satu soal pilih bunyi atau dengar lalu pilih huruf). Paling banyak 4 huruf baru per sesi; ゃ dalam ちゃ dan ー dihitung bersama hurufnya. Huruf yang dipelajari di sini tercatat di SRS yang sama dengan tab Huruf (`kana:hira:*`), jadi tidak dobel; yang sudah mengenal hurufnya (lewat tab Huruf atau tes awal) tidak melihat kartunya. Romaji di atas huruf hilang sendiri per huruf seperti sekarang. Di akhir Kota 1 semua hiragana dan katakana dasar sudah dikenalkan, dan bagian tanpa bantuan di akhir sesi membiasakan membaca tanpa romaji.
 
@@ -120,7 +120,7 @@ Selain tes tiket sesudah kota selesai, kartu kota berikutnya punya tombol "Lompa
 
 1. ~~Suara huruf di tab Huruf dan soal dengar lalu pilih huruf.~~ Selesai.
 2. Kota 1 lengkap (8 unit) di generator, dengan kartu huruf di dalam sesi dan isi Unit 1 dan 2 lama yang disebar ulang. Belum tampil sampai langkah 4.
-3. Pecah Unit 3, 4, 6, dan 8 lama, tambah pelajaran, obrolan, dan cerita untuk paruh barunya.
-4. Pindah kota sekaligus: Kota 1 baru tampil, Kota 2 Hiroshima 18 unit, Kota 3 Okayama, migrasi progres, kartu kota dengan nama tingkat dan can-do.
-5. Tes awal dua bagian dengan tawaran Hiroshima.
-6. Kostum untuk tahap baru, lalu Kota 3 tahap demi tahap.
+3. ~~Pecah Unit 3, 4, 6, dan 8 lama, tambah pelajaran, obrolan, dan cerita untuk paruh barunya.~~ Selesai (5 November 2026): paruh kedua `u3b`, `u4b`, `u6b`, `u8b`; tahap Hiroshima ber-id 2 sampai 8, 20, dan 21.
+4. ~~Pindah kota sekaligus: Kota 1 baru tampil, Kota 2 Hiroshima 18 unit, Kota 3 Okayama, migrasi progres, kartu kota dengan nama tingkat dan can-do.~~ Selesai: migrasi versi 9 (`splitUnits`).
+5. ~~Tes awal dua bagian dengan tawaran Hiroshima.~~ Selesai.
+6. ~~Kostum untuk tahap baru~~ (Fukuoka Tahap 2 sampai 4 dan Hiroshima Tahap 8 selesai), lalu Kota 3 tahap demi tahap.

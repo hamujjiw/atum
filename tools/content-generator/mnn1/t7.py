@@ -7,13 +7,13 @@ from t4 import NI_GA, POS, KATTA
 from t5 import TAI, TE_KUDASAI, TE_IMASU, TE_STATE, TE_CHAIN
 from t6 import FUTSUU, NARU
 
-stage(7, 'Pendapat dan Cerita', 'Opinions and Stories',
+stage(20, 'Pendapat dan Cerita', 'Opinions and Stories',
       'Menyampaikan pendapat, mengutip ucapan orang, menjelaskan benda dan orang, serta bilang kapan sesuatu terjadi.',
       "Give opinions, report what people said, describe things and people, and say when things happen.",
       'pemimpi')
 
 # =====================================================================================================
-unit('u13', 7, 'Menurut Saya', 'In My Opinion',
+unit('u13', 20, 'Menurut Saya', 'In My Opinion',
      'Menyampaikan pendapat, mengutip ucapan orang lain, dan memastikan sesuatu',
      "Give your opinion, report what others said, and check that something is so", [
          ('Menurut saya...', 'I think...', 'pola'),
@@ -229,7 +229,7 @@ lesson(
 end_unit()
 
 # =====================================================================================================
-unit('u14', 7, 'Yang Mana dan Kapan', 'Which One and When',
+unit('u14', 20, 'Yang Mana dan Kapan', 'Which One and When',
      'Menjelaskan orang dan benda dengan kalimat, bilang kapan sesuatu terjadi, dan memberi petunjuk jalan',
      'Describe people and things with a phrase, say when things happen, and give directions', [
          ('Orang yang...', 'The person who...', 'pola'),
@@ -436,5 +436,5 @@ lesson(
 )
 end_unit()
 
-stage_exam(7)
-checkpoint(7)
+stage_exam(20)
+checkpoint(20)

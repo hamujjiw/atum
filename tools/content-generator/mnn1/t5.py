@@ -6,12 +6,12 @@ from t2 import (JINI, MASEN, MASHITA, MASENDESHITA, NE, YO, WO, DE_BASHO, E, DES
 from t3 import I_DESU, KUNAI, NA_DESU, GA_SUKI, GA_ARU, KARA, TOTEMO, DOU, I_NOUN, NA_NOUN
 from t4 import NI_GA, WA_NI, POS
 
-stage(5, 'Ingin dan Minta Tolong', 'Wishes and Requests',
+stage(7, 'Ingin dan Minta Tolong', 'Wishes and Requests',
       'Bilang ingin, minta tolong, bertanya boleh, dan menceritakan urutan kegiatan.',
       'Say what you want, ask for help, ask permission, and describe a sequence of actions.', 'penjelajah')
 
 # =====================================================================================================
-unit('u9', 5, 'Ingin dan Tolong', 'Wants and Favors',
+unit('u9', 7, 'Ingin dan Tolong', 'Wants and Favors',
      'Bilang ingin apa, minta tolong dengan sopan, dan cerita yang sedang terjadi',
      'Say what you want, ask for favors politely, and talk about what is happening now', [
          ('Ingin punya', 'I want one', 'pola'),
@@ -265,7 +265,7 @@ lesson(
 end_unit()
 
 # =====================================================================================================
-unit('u10', 5, 'Boleh dan Cara', 'Permission and How-To',
+unit('u10', 7, 'Boleh dan Cara', 'Permission and How-To',
      'Bertanya boleh atau tidak, menceritakan keadaan, urutan kegiatan, dan cara memakai sesuatu',
      'Ask for permission, describe situations, a sequence of actions, and how to use something', [
          ('Boleh?', 'May I?', 'pola'),
@@ -515,5 +515,5 @@ lesson(
 )
 end_unit()
 
-stage_exam(5)
-checkpoint(5)
+stage_exam(7)
+checkpoint(7)

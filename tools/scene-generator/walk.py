@@ -68,12 +68,17 @@ def ground(s, y0, top, bottom, step=62, vp=(200, 250), seam='#2B3443', opacity=0
     s.add(f'<path d="{"".join(lines)}" stroke="{seam}" stroke-opacity="{opacity}" stroke-width="1.3" fill="none"/>')
 
 
-def leaf_ball(s, cx, cy, rx, ry, seed):
+GREEN = (('#6FB463', '#3F8A4E', '#24603A'), ['#24603A', '#2F7344', '#3F8A4E', '#55A35A', '#72BC68', '#9BD486'])
+SAKURA = (('#FFE3EC', '#F7B9CC', '#DE8FA9'), ['#D98AA4', '#E9A2B9', '#F4B8CB', '#F9CAD8', '#FCDCE6', '#FFF0F5'])
+MOMIJI = (('#F08A4B', '#D9472F', '#9E2A24'), ['#9E2A24', '#B8352A', '#D9472F', '#E8653A', '#F28B48', '#F9B262'])
+
+
+def leaf_ball(s, cx, cy, rx, ry, seed, palette=GREEN):
     """Tajuk bulat yang rapi: siluet tetap, bintik daun tersebar merata, terang di kanan atas, gelap di kiri bawah."""
     rnd = random.Random(seed)
+    (light, mid, dark), shades = palette
     s.add(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" '
-          f'fill="{s.rad([(0, "#6FB463"), (0.55, "#3F8A4E"), (1, "#24603A")], 0.66, 0.3, 0.85)}"/>')
-    shades = ['#24603A', '#2F7344', '#3F8A4E', '#55A35A', '#72BC68', '#9BD486']
+          f'fill="{s.rad([(0, light), (0.55, mid), (1, dark)], 0.66, 0.3, 0.85)}"/>')
     r_leaf = (rx + ry) / 2 * 0.13
     # Kisi berselang supaya sebarannya rata, digeser acak sedikit agar tidak terlihat seperti pola.
     step = r_leaf * 1.15
@@ -479,14 +484,51 @@ def shrine(s, x0, deck):
     return ''.join(out)
 
 
+def ishidoro(s, x, base, k=1.0):
+    """Lentera batu (ishidoro) dengan cahaya hangat di kotak apinya."""
+    s.shadow(x, base, 16 * k, 3.5 * k, 0.3, 2)
+    stone = s.lin([(0, '#C9C3B4'), (1, '#8F897B')], 0, 0, 1, 0)
+    s.add(f'<rect x="{f(x - 9 * k)}" y="{f(base - 6 * k)}" width="{f(18 * k)}" height="{f(6 * k)}" fill="{stone}"/>')
+    s.add(f'<rect x="{f(x - 3.5 * k)}" y="{f(base - 30 * k)}" width="{f(7 * k)}" height="{f(24 * k)}" fill="{stone}"/>')
+    s.add(f'<rect x="{f(x - 10 * k)}" y="{f(base - 34 * k)}" width="{f(20 * k)}" height="{f(5 * k)}" fill="{stone}"/>')
+    s.add(f'<circle cx="{f(x)}" cy="{f(base - 41 * k)}" r="{f(18 * k)}" fill="{s.rad([(0, "#FFC978", 0.6), (1, "#FFC978", 0)])}"/>')
+    s.add(f'<rect x="{f(x - 8 * k)}" y="{f(base - 47 * k)}" width="{f(16 * k)}" height="{f(13 * k)}" fill="{stone}"/>')
+    s.add(f'<rect x="{f(x - 4.5 * k)}" y="{f(base - 45 * k)}" width="{f(9 * k)}" height="{f(8 * k)}" fill="#FFD98A"/>')
+    s.add(f'<path d="M{f(x - 16 * k)} {f(base - 47 * k)} Q{f(x)} {f(base - 60 * k)} {f(x + 16 * k)} {f(base - 47 * k)}Z" fill="{stone}"/>')
+    s.add(f'<circle cx="{f(x)}" cy="{f(base - 56 * k)}" r="{f(2.6 * k)}" fill="#A9A293"/>')
+
+
+def manju_tray(s, x, y, k=1.0):
+    """Nampan berisi momiji manju: kue panggang berbentuk daun maple, cokelat keemasan."""
+    s.add(f'<rect x="{f(x - 2)}" y="{f(y + 3 * k)}" width="{f(34 * k)}" height="{f(4 * k)}" rx="1.5" fill="#E9E1D0"/>')
+    for i in range(3):
+        cx, cy = x + 5 * k + i * 11 * k, y
+        pts = []
+        for j in range(14):
+            a = math.pi * (-0.5 + j / 7)
+            r = (5.4 if j % 2 == 0 else 3.4) * k
+            pts.append((cx + r * math.cos(a), cy + 0.6 * k + r * math.sin(a) * 0.82))
+        d = 'M' + ' L'.join(f'{f(px)} {f(py)}' for px, py in pts) + 'Z'
+        s.add(f'<path d="{d}" fill="{s.lin([(0, "#F3C673"), (1, "#C98A3C")])}" stroke="#B57A33" stroke-width="1.1" stroke-linejoin="round"/>')
+        s.add(f'<path d="M{f(cx)} {f(cy + 5 * k)} l{f(1.2 * k)} {f(2.4 * k)}" stroke="#8C5A24" stroke-width="1" stroke-linecap="round"/>')
+        s.add(f'<ellipse cx="{f(cx - 1.4 * k)}" cy="{f(cy - 1 * k)}" rx="{f(1.8 * k)}" ry="{f(1 * k)}" fill="#FFF1C9" opacity="0.5"/>')
+
+
+def momiji_tree(s, x, base, k, seed):
+    """Pohon momiji di musim gugur, bertajuk rapi seperti pohon di kartu Fukuoka tapi berwarna merah jingga."""
+    s.shadow(x - 10 * k, base, 30 * k, 5 * k, 0.28, 3)
+    s.add(f'<path d="M{f(x - 4 * k)} {f(base)} L{f(x - 3 * k)} {f(base - 50 * k)} H{f(x + 3 * k)} L{f(x + 4 * k)} {f(base)}Z" fill="{s.lin([(0, "#8A6240"), (1, "#5C3F28")], 0, 0, 1, 0)}"/>')
+    leaf_ball(s, x, base - 72 * k, 36 * k, 32 * k, seed, MOMIJI)
+
+
 def kartu_hiroshima():
     """Pagi di pulau kuil: torii merah di atas laut, lorong kuil bertiang, dan gunung berhutan."""
     s = Scene('hiroshima')
     s.add(f'<rect width="{CW}" height="{CH}" fill="{s.lin([(0, "#86BFE8"), (0.5, "#CFE6F2"), (1, "#F6EEDC")])}"/>')
     s.add(f'<circle cx="330" cy="54" r="104" fill="{s.rad([(0, "#FFF6D2", 0.9), (0.3, "#FFF0C2", 0.4), (1, "#FFF0C2", 0)])}"/>')
     s.add('<circle cx="330" cy="54" r="13" fill="#FFFBEA"/>')
-    sc.cloud(s, 70, 30, 64)
-    sc.cloud(s, 214, 18, 42)
+    sc.cloud(s, 70, 46, 64)
+    sc.cloud(s, 214, 38, 42)
     # Punggung gunung jauh, lalu Gunung Misen berhutan dengan sisi kanan yang terkena cahaya.
     s.add('<path d="M0 132 C40 118 70 116 104 124 C140 110 170 104 206 116 C240 106 280 112 312 120 C350 108 380 112 400 118 V160 H0Z" fill="#B9CDE2"/>')
     misen = s.lin([(0, '#3E7653'), (0.6, '#5E9A68'), (1, '#8CC384')], 0, 0, 1, 0)
@@ -519,6 +561,226 @@ def kartu_hiroshima():
     s.add(torii_mark)
     for gx, gy in ((156, 62), (176, 74)):
         s.add(f'<path d="M{gx} {gy}q4 -5 8 0q4 -5 8 0" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
+    # Pemandangan laut digeser ke kiri atas supaya ada promenade Miyajima di depan, seperti kartu Fukuoka.
+    s.body[:] = [f'<g transform="translate(-104 -64) scale(1.26)">{"".join(s.body)}</g>']
+    s.add(f'<path d="M0 214 Q100 209 200 213 T400 211 V218 H0Z" fill="#EFE6D0"/>')
+    card_ground(s, 216, '#E8DEC6', '#C2B392')
+    s.add(f'<rect x="0" y="216" width="{CW}" height="4" fill="#000" opacity="0.08"/>')
+    momiji_tree(s, 34, 230, 0.86, 7)
+    ishidoro(s, 104, 236, 0.86)
+    # Warung momiji manju di kanan depan, khas jalan belanja Miyajima.
+    sx, sy, sw, sh = 296, 152, 96, 66
+    stall(s, sx, sy, sw, sh, 0.8, tone=('#F2884B', '#D2582E'))
+    cy = sy + sh - 2
+    s.shadow(sx + sw * 0.46, cy + 22, sw * 0.6, 6, 0.32, 3)
+    s.add(f'<rect x="{sx - 8}" y="{cy - 5}" width="{sw + 16}" height="7" rx="2.4" fill="{s.lin([(0, "#E5B67A"), (1, "#C28D52")])}"/>')
+    s.add(f'<rect x="{sx - 5}" y="{cy + 2}" width="{sw + 10}" height="20" fill="{s.lin([(0, "#A8743F"), (1, "#6E4724")])}"/>')
+    s.add(''.join(f'<path d="M{f(sx - 5 + (sw + 10) * i / 4)} {cy + 2}V{cy + 22}" stroke="#3E2511" stroke-width="1" opacity="0.4"/>' for i in range(1, 4)))
+    s.add(f'<rect x="{sx - 5}" y="{cy + 2}" width="{sw + 10}" height="4" fill="#000" opacity="0.18"/>')
+    for px in (sx + 4, sx + 34, sx + 64):
+        manju_tray(s, px, cy - 10, 0.85)
+    s.add(f'<path d="M{sx + 42} {cy - 16} q-5 -8 0 -15 q5 -7 0 -14 M{sx + 52} {cy - 16} q5 -8 0 -15 q-5 -7 0 -14" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4" filter="{s.blur(1.4)}"/>')
+    # Daun momiji yang gugur di promenade.
+    rnd = random.Random(17)
+    for _ in range(7):
+        lx, ly = rnd.uniform(130, 250), rnd.uniform(224, 256)
+        s.add(f'<path d="M{f(lx)} {f(ly)} l2 -4 l1.4 3 l3 -1.4 l-1.6 3 l3 1.4 l-3.4 .6 l.4 3 l-2.4 -2 l-2.4 2 l.4 -3 l-3.4 -.6 l3 -1.4 l-1.6 -3 l3 1.4Z" fill="{rnd.choice(["#E2563A", "#F59A4A", "#C9362A"])}" opacity="0.9"/>')
+    sc.vignette(s, 0.1)
+    return s
+
+
+def castle_roof(s, cx, y, half, h):
+    """Atap genteng hitam dengan ujung melengkung ke atas, lis emas, dan sisi bawah kayu yang terkena cahaya."""
+    top = half * 0.72
+    d = (f'M{f(cx - top)} {f(y)} H{f(cx + top)} Q{f(cx + half * 0.86)} {f(y + h * 0.55)} {f(cx + half + 7)} {f(y + h - 4)} '
+         f'L{f(cx + half + 3)} {f(y + h + 1)} H{f(cx - half - 3)} L{f(cx - half - 7)} {f(y + h - 4)} '
+         f'Q{f(cx - half * 0.86)} {f(y + h * 0.55)} {f(cx - top)} {f(y)}Z')
+    s.add(f'<path d="{d}" fill="{s.lin([(0, "#454B5A"), (0.5, "#2A2E38"), (1, "#1A1C23")])}"/>')
+    s.add(''.join(f'<path d="M{f(cx + k)} {f(y + 1)} L{f(cx + k * 1.28)} {f(y + h)}" stroke="#5A6172" stroke-width="0.7" opacity="0.55"/>'
+                  for k in range(-int(top) + 3, int(top), 4)))
+    s.add(f'<path d="M{f(cx - half - 3)} {f(y + h + 1)} H{f(cx + half + 3)}" stroke="#C99A3E" stroke-width="1.4"/>')
+    s.add(f'<rect x="{f(cx - half + 4)}" y="{f(y + h + 1.5)}" width="{f(half * 2 - 8)}" height="2.2" fill="#8C6A44" opacity="0.8"/>')
+    for sx in (-1, 1):
+        s.add(f'<circle cx="{f(cx + sx * (half + 6))}" cy="{f(y + h - 4)}" r="1.6" fill="#E3B957"/>')
+
+
+def castle_gable(s, cx, base, w, h):
+    """Atap segitiga kecil (chidori-hafu) di depan tingkat kastil, dengan bidang putih dan lis emas."""
+    s.add(f'<path d="M{f(cx - w)} {f(base)} Q{f(cx - w * 0.45)} {f(base - h * 0.55)} {f(cx)} {f(base - h)} Q{f(cx + w * 0.45)} {f(base - h * 0.55)} {f(cx + w)} {f(base)}Z" fill="#23262E"/>')
+    s.add(f'<path d="M{f(cx - w * 0.62)} {f(base - 1)} L{f(cx)} {f(base - h * 0.72)} L{f(cx + w * 0.62)} {f(base - 1)}Z" fill="#EDE5D3"/>')
+    s.add(f'<path d="M{f(cx - w)} {f(base)} Q{f(cx - w * 0.45)} {f(base - h * 0.55)} {f(cx)} {f(base - h)} Q{f(cx + w * 0.45)} {f(base - h * 0.55)} {f(cx + w)} {f(base)}" stroke="#C99A3E" stroke-width="1.1" fill="none"/>')
+    s.add(f'<circle cx="{f(cx)}" cy="{f(base - h * 0.42)}" r="1.8" fill="#C99A3E"/>')
+
+
+def castle_wall(s, cx, bottom, half, h, windows, seed):
+    """Dinding papan hitam dengan pita plester putih di atasnya dan jendela berkisi yang menyala."""
+    board = s.lin([(0, '#3A3F4B'), (0.55, '#24272F'), (1, '#30343E')], 0, 0, 1, 0)
+    s.add(f'<rect x="{f(cx - half)}" y="{f(bottom - h)}" width="{f(half * 2)}" height="{f(h)}" fill="{board}"/>')
+    s.add(''.join(f'<path d="M{f(cx - half + i * 3.2)} {f(bottom - h + 4)}V{f(bottom)}" stroke="#4A505E" stroke-width="0.5" opacity="0.6"/>'
+                  for i in range(1, int(half * 2 / 3.2))))
+    s.add(f'<rect x="{f(cx - half)}" y="{f(bottom - h)}" width="{f(half * 2)}" height="4" fill="#EAE2CF"/>')
+    rnd = random.Random(seed)
+    gap = half * 2 / (windows + 1)
+    for i in range(1, windows + 1):
+        wx = cx - half + gap * i - 3.5
+        lit = rnd.random() < 0.55
+        s.add(f'<rect x="{f(wx)}" y="{f(bottom - h + 7)}" width="7" height="{f(h - 12)}" fill="{"#FFD27A" if lit else "#565C69"}" opacity="{0.9 if lit else 1}"/>')
+        s.add(''.join(f'<path d="M{f(wx + 1.75 * j)} {f(bottom - h + 7)}V{f(bottom - 5)}" stroke="#1A1C23" stroke-width="0.7"/>' for j in range(1, 4)))
+    s.add(f'<rect x="{f(cx - half)}" y="{f(bottom - h)}" width="{f(half * 0.35)}" height="{f(h)}" fill="#000" opacity="0.12"/>')
+
+
+def okayama_castle(s, cx, base):
+    """Kastil Okayama (kastil gagak): tembok batu miring, empat tingkat dinding hitam, atap bergenteng dengan
+    atap segitiga, dan ikan shachi emas di puncaknya. Sisi kanan terkena cahaya sore."""
+    # Tembok batu.
+    sw = s.lin([(0, '#C3B9A2'), (1, '#8E8571')])
+    wall = f'M{cx - 74} {base} Q{cx - 66} {base - 14} {cx - 58} {base - 30} H{cx + 58} Q{cx + 66} {base - 14} {cx + 74} {base}Z'
+    s.add(f'<path d="{wall}" fill="{sw}"/>')
+    clip = s.uid('c')
+    s.defs.append(f'<clipPath id="{clip}"><path d="{wall}"/></clipPath>')
+    rnd = random.Random(44)
+    rows = []
+    for r in range(5):
+        y = base - 4 - r * 6
+        x = cx - 72 + r * 3 + rnd.uniform(0, 6)
+        while x < cx + 70 - r * 3:
+            ww = rnd.uniform(8, 15)
+            rows.append(f'M{f(x)} {f(y)}h{f(ww - 1.5)}M{f(x + ww)} {f(y)}v-6')
+            x += ww
+    s.add(f'<path d="{"".join(rows)}" stroke="#6F6857" stroke-width="0.7" opacity="0.55" fill="none" clip-path="url(#{clip})"/>')
+    s.add(f'<path d="M{cx + 58} {base - 30} Q{cx + 66} {base - 14} {cx + 74} {base}" stroke="#FFF1C9" stroke-width="2" opacity="0.5" fill="none"/>')
+    # Tingkat: (bawah dinding, setengah lebar, tinggi, jumlah jendela)
+    tiers = [(base - 30, 52, 26, 6), (base - 66, 42, 20, 5), (base - 96, 32, 18, 3), (base - 124, 22, 16, 2)]
+    for i, (bottom, half, h, win) in enumerate(tiers):
+        castle_wall(s, cx, bottom, half, h, win, 7 + i)
+        castle_roof(s, cx, bottom - h - 10, half + 8, 11)
+    # Atap segitiga di depan tingkat kedua dan ketiga.
+    castle_gable(s, cx, base - 85, 20, 13)
+    castle_gable(s, cx - 22, base - 113, 12, 9)
+    castle_gable(s, cx + 22, base - 113, 12, 9)
+    # Atap puncak bergaya irimoya dan shachi emas.
+    top = tiers[-1][0] - tiers[-1][2] - 10
+    castle_gable(s, cx, top + 1, 18, 14)
+    ridge = top - 13
+    s.add(f'<path d="M{cx - 12} {ridge} H{cx + 12}" stroke="#1A1C23" stroke-width="3" stroke-linecap="round"/>')
+    for sx in (-1, 1):
+        x0 = cx + sx * 12
+        s.add(f'<path d="M{x0} {ridge} q{f(sx * 1)} -6 {f(sx * 5)} -9 q{f(-sx * 1)} 4 {f(sx * 1)} 6 q{f(-sx * 3)} 1 {f(-sx * 6)} 3Z" fill="#F0C75A" stroke="#B88A2C" stroke-width="0.6"/>')
+
+
+def peach_crate(s, x, y, k=1.0):
+    s.add(f'<rect x="{f(x)}" y="{f(y)}" width="{f(30 * k)}" height="{f(12 * k)}" fill="{s.lin([(0, "#D9A86A"), (1, "#A8763E")])}"/>')
+    s.add(f'<path d="M{f(x)} {f(y + 6 * k)}h{f(30 * k)}" stroke="#7A5328" stroke-width="0.8" opacity="0.6"/>')
+    for i in range(4):
+        px = x + 4.5 * k + i * 7 * k
+        s.add(f'<circle cx="{f(px)}" cy="{f(y - 2 * k)}" r="{f(4.4 * k)}" fill="{s.rad([(0, "#FFE2E6"), (0.55, "#FFA3B3"), (1, "#E9768C")], 0.35, 0.35, 0.7)}"/>')
+        s.add(f'<path d="M{f(px)} {f(y - 6 * k)} q{f(-1 * k)} {f(3 * k)} 0 {f(6 * k)}" stroke="#E07A90" stroke-width="0.6" fill="none"/>')
+        if i % 2 == 0:
+            s.add(f'<ellipse cx="{f(px + 2.5 * k)}" cy="{f(y - 6.4 * k)}" rx="{f(2.4 * k)}" ry="{f(1.1 * k)}" fill="#6BB35A" transform="rotate(-25 {f(px + 2.5 * k)} {f(y - 6.4 * k)})"/>')
+
+
+def sakura_branch(s, d, width, clusters, seed):
+    """Dahan sakura gelap dengan gerombolan bunga di sepanjangnya, untuk bingkai depan."""
+    s.add(f'<path d="{d}" stroke="#3E2A22" stroke-width="{width}" fill="none" stroke-linecap="round"/>')
+    rnd = random.Random(seed)
+    for cx, cy, r in clusters:
+        leaf_ball(s, cx, cy, r * rnd.uniform(1.0, 1.3), r, seed + int(cx), SAKURA)
+        s.add(''.join(f'<circle cx="{f(cx + rnd.uniform(-r, r))}" cy="{f(cy + rnd.uniform(-r * 0.8, r * 0.8))}" r="{f(rnd.uniform(0.9, 1.5))}" fill="#FFFFFF" opacity="0.7"/>' for _ in range(5)))
+
+
+def red_bridge(s, x0, x1, y):
+    """Jembatan kayu merah melengkung di atas parit, dengan tiang batu dan pagar berkisi."""
+    mid = (x0 + x1) / 2
+    for px in (x0 + 26, mid, x1 - 26):
+        s.add(f'<rect x="{f(px - 4)}" y="{f(y + 3)}" width="8" height="12" fill="{s.lin([(0, "#B9B4A8"), (1, "#8C877B")], 0, 0, 1, 0)}"/>')
+    s.add(f'<path d="M{x0} {y + 4} Q{f(mid)} {y - 4} {x1} {y + 4} V{y + 8} Q{f(mid)} {y} {x0} {y + 8}Z" fill="#6B5A4C"/>')
+    s.add(f'<path d="M{x0} {y - 6} Q{f(mid)} {y - 14} {x1} {y - 6}" stroke="#D9362E" stroke-width="2.2" fill="none"/>')
+    s.add(f'<path d="M{x0} {y + 2} Q{f(mid)} {y - 6} {x1} {y + 2}" stroke="#C42E28" stroke-width="2" fill="none"/>')
+    posts = []
+    for k in range(0, 41):
+        t = k / 40
+        px = x0 + (x1 - x0) * t
+        top = y - 6 - 8 * (1 - (2 * t - 1) ** 2)
+        posts.append(f'M{f(px)} {f(top)} V{f(top + 8)}')
+    s.add(f'<path d="{"".join(posts)}" stroke="#D9362E" stroke-width="1.1"/>')
+
+
+def wasen(s, x, y, k=1.0):
+    """Perahu kayu wisata (wasen): lambung papan jingga, pendayung bertopi caping, penumpang, dan dayung panjang."""
+    s.shadow(x, y + 6 * k, 46 * k, 4 * k, 0.25, 3)
+    wood = s.lin([(0, '#E8A25C'), (1, '#B66A2E')])
+    # Dayung panjang menjulur ke kiri bawah.
+    s.add(f'<path d="M{f(x - 6 * k)} {f(y - 18 * k)} L{f(x - 74 * k)} {f(y + 22 * k)}" stroke="#D9B07A" stroke-width="{f(2.4 * k)}" stroke-linecap="round"/>')
+    s.add(f'<path d="M{f(x - 62 * k)} {f(y + 15 * k)} L{f(x - 80 * k)} {f(y + 26 * k)}" stroke="#E5532F" stroke-width="{f(4.4 * k)}" stroke-linecap="round"/>')
+    # Lambung.
+    s.add(f'<path d="M{f(x - 34 * k)} {f(y - 10 * k)} H{f(x + 40 * k)} L{f(x + 52 * k)} {f(y - 18 * k)} L{f(x + 44 * k)} {f(y + 4 * k)} H{f(x - 28 * k)}Z" fill="{wood}" stroke="#8A4E22" stroke-width="{f(0.8 * k)}"/>')
+    s.add(f'<path d="M{f(x - 32 * k)} {f(y - 3 * k)} H{f(x + 46 * k)}" stroke="#9C5A28" stroke-width="{f(0.8 * k)}" opacity="0.6"/>')
+    s.add(f'<path d="M{f(x - 34 * k)} {f(y - 10 * k)} H{f(x + 40 * k)} L{f(x + 52 * k)} {f(y - 18 * k)}" stroke="#F6C78C" stroke-width="{f(1.6 * k)}" fill="none"/>')
+
+    def hat(hx, hy, r):
+        s.add(f'<path d="M{f(hx - r)} {f(hy)} L{f(hx)} {f(hy - r * 0.62)} L{f(hx + r)} {f(hy)}Z" fill="{s.lin([(0, "#F4D48A"), (1, "#D7A94E")])}" stroke="#B98A38" stroke-width="{f(0.5 * k)}"/>')
+
+    # Penumpang duduk.
+    for i, (dx, shirt) in enumerate(((6, '#F28B8B'), (17, '#FFFFFF'), (28, '#2E3A55'), (38, '#7FB4E0'))):
+        px = x + dx * k
+        s.add(f'<rect x="{f(px - 4 * k)}" y="{f(y - 18 * k)}" width="{f(8 * k)}" height="{f(9 * k)}" rx="{f(2.5 * k)}" fill="{shirt}"/>')
+        s.add(f'<circle cx="{f(px)}" cy="{f(y - 20 * k)}" r="{f(2.6 * k)}" fill="#F2D2B4"/>')
+        hat(px, y - 21 * k, 6 * k)
+    # Pendayung berdiri di buritan.
+    bx = x - 12 * k
+    s.add(f'<rect x="{f(bx - 2.6 * k)}" y="{f(y - 18 * k)}" width="{f(2.4 * k)}" height="{f(8 * k)}" fill="#2B2B33"/><rect x="{f(bx + 0.4 * k)}" y="{f(y - 18 * k)}" width="{f(2.4 * k)}" height="{f(8 * k)}" fill="#2B2B33"/>')
+    s.add(f'<rect x="{f(bx - 5 * k)}" y="{f(y - 33 * k)}" width="{f(10 * k)}" height="{f(16 * k)}" rx="{f(3 * k)}" fill="#2F6FC9"/>')
+    s.add(f'<path d="M{f(bx - 5 * k)} {f(y - 29 * k)} H{f(bx + 5 * k)}" stroke="#FFFFFF" stroke-width="{f(1.2 * k)}"/>')
+    s.add(f'<circle cx="{f(bx)}" cy="{f(y - 35 * k)}" r="{f(3 * k)}" fill="#F2D2B4"/>')
+    hat(bx, y - 36 * k, 9 * k)
+
+
+def kartu_okayama():
+    """Musim semi di parit Kastil Okayama: dahan sakura membingkai langit, kastil gagak di balik pepohonan,
+    jembatan merah, dan perahu kayu wisata dengan pendayung bertopi caping."""
+    s = Scene('okayama')
+    s.add(f'<rect width="{CW}" height="{CH}" fill="{s.lin([(0, "#3F8EE6"), (0.5, "#8EC2F2"), (1, "#D7EBFA")])}"/>')
+    sc.cloud(s, 214, 96, 30)
+    # Pepohonan di seberang: hijau muda dan sakura bercampur.
+    rnd = random.Random(12)
+    x = -6
+    while x < 410:
+        r = rnd.uniform(11, 16)
+        palette = SAKURA if rnd.random() < 0.45 else GREEN
+        leaf_ball(s, x, 150 + rnd.uniform(-6, 4), r * 1.1, r, int(x) + 11, palette)
+        x += r * rnd.uniform(1.1, 1.5)
+    start = len(s.body)
+    okayama_castle(s, 176, 150)
+    s.body[start:] = [f'<g transform="translate(176 150) scale(0.62) translate(-176 -150)">{"".join(s.body[start:])}</g>']
+    x = 60
+    while x < 330:
+        r = rnd.uniform(10, 14)
+        leaf_ball(s, x, 160 + rnd.uniform(-3, 3), r * 1.15, r, int(x) + 51, SAKURA if rnd.random() < 0.6 else GREEN)
+        x += r * rnd.uniform(1.4, 1.9)
+    # Tembok batu tepi parit.
+    s.add(f'<rect x="0" y="164" width="{CW}" height="12" fill="{s.lin([(0, "#A9A291"), (1, "#7E7766")])}"/>')
+    rows = ''.join(f'M{f(x0)} {y}h10' for y in (168, 172) for x0 in range(-4, 404, 12))
+    s.add(f'<path d="{rows}" stroke="#6A6455" stroke-width="0.6" opacity="0.5"/>')
+    start = len(s.body)
+    red_bridge(s, 40, 360, 166)
+    bridge = ''.join(s.body[start:])
+    # Air parit dengan pantulan pepohonan, jembatan, dan sakura.
+    wy = 178
+    s.add(f'<rect x="0" y="{wy}" width="{CW}" height="{CH - wy}" fill="{s.lin([(0, "#7FA7A4"), (0.45, "#5D8C8E"), (1, "#3F6E74")])}"/>')
+    s.add(f'<g transform="translate(0 {2 * wy}) scale(1 -1)" opacity="0.35" filter="{s.blur(1.5)}">{bridge}</g>')
+    s.add(f'<rect x="0" y="{wy}" width="{CW}" height="26" fill="{s.lin([(0, "#F3B9C9", 0.35), (1, "#F3B9C9", 0)])}"/>')
+    s.add(''.join(f'<path d="M{f(rnd.uniform(0, CW))} {f(wy + 6 + (CH - wy) * (k / 30) ** 1.2)}q{f(5 + k * 0.4)} -2 {f(10 + k * 0.8)} 0t{f(10 + k * 0.8)} 0" stroke="#FFFFFF" stroke-opacity="{rnd.uniform(.2, .4):.2f}" stroke-width="1.1" fill="none"/>' for k in range(30)))
+    s.add(''.join(f'<ellipse cx="{f(rnd.uniform(0, CW))}" cy="{f(rnd.uniform(wy + 4, CH))}" rx="1.6" ry="1" fill="#FFD9E4" opacity="0.85"/>' for _ in range(40)))
+    # Tembok batu di kiri depan.
+    s.add(f'<path d="M0 196 L40 200 L52 260 H0Z" fill="{s.lin([(0, "#9C9585"), (1, "#6E6758")], 0, 0, 1, 0)}"/>')
+    s.add(f'<path d="M0 210 L44 214 M0 226 L47 229 M0 242 L50 245 M18 198 L20 212 M30 214 L32 228 M14 228 L16 243 M34 245 L36 260" stroke="#5A5447" stroke-width="0.8" opacity="0.6"/>')
+    wasen(s, 238, 236, 1.15)
+    # Dahan sakura yang membingkai bagian atas.
+    sakura_branch(s, 'M-10 34 C60 46 120 30 190 12 C230 2 280 -2 320 6', 7,
+                  [(10, 40, 16), (44, 48, 18), (84, 44, 15), (120, 36, 17), (158, 24, 15), (196, 12, 16), (236, 6, 14), (280, 4, 15), (318, 10, 14)], 3)
+    sakura_branch(s, 'M410 20 C380 40 368 70 372 104 M380 56 C360 70 344 82 330 100', 5,
+                  [(392, 26, 16), (370, 54, 15), (360, 84, 14), (338, 98, 13), (384, 110, 14), (400, 70, 13)], 9)
+    sakura_branch(s, 'M-10 80 C10 96 26 118 30 140', 4, [(4, 86, 14), (20, 112, 12), (28, 136, 11)], 15)
     sc.vignette(s, 0.1)
     return s
 
@@ -527,5 +789,7 @@ for build in (plaza, yatai, momochi):
     scene, fg = build()
     (OUT / f'{scene.name}.svg').write_text(finish(scene))
     (OUT / f'{fg.name}.svg').write_text(finish(fg))
-for build in (kartu_fukuoka, kartu_hiroshima):
+import kartu_kota  # noqa: E402
+
+for build in (kartu_fukuoka, kartu_kota.kartu_hiroshima, kartu_kota.kartu_okayama):
     (OUT / f'{build().name}.svg').write_text(build().svg())

@@ -698,11 +698,26 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px 16px 16px;
-  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-float);
+  background: var(--tahap);
+  box-shadow:
+    0 5px 0 var(--tahap-edge),
+    var(--shadow-float);
+  color: var(--color-on-color);
   animation: pop var(--duration-base) var(--ease-out);
+}
+
+/* Kartu aksi berwarna tahap: tombol mulai berisi putih dengan teks warna tahap. */
+.popover .popStart {
+  --btn-top: var(--color-on-color);
+  --btn-bg: var(--color-on-color);
+  --btn-fg: var(--tahap);
+  --btn-edge: color-mix(in srgb, var(--tahap-edge) 70%, transparent);
+  --btn-border: transparent;
+}
+
+.popover .popClose {
+  color: var(--color-on-color);
 }
 
 .popover::before {
@@ -712,9 +727,8 @@
   width: 16px;
   height: 16px;
   margin-left: -8px;
-  border-top: 2px solid var(--color-border);
-  border-left: 2px solid var(--color-border);
-  background: var(--color-surface);
+  border-radius: 3px;
+  background: var(--tahap);
   transform: rotate(45deg);
   content: '';
 }
@@ -728,7 +742,7 @@
 
 .popMicro {
   padding-top: 4px;
-  color: var(--tahap-ink);
+  color: color-mix(in srgb, var(--color-on-color) 88%, transparent);
   font-size: var(--text-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -741,7 +755,7 @@
 }
 
 .popBody {
-  color: var(--color-text-muted);
+  color: var(--color-on-color);
   font-size: var(--text-small);
 }
 
@@ -779,16 +793,16 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
-  background: var(--tahap-soft);
-  color: var(--tahap-ink);
+  background: color-mix(in srgb, var(--color-on-color) 18%, transparent);
+  color: var(--color-on-color);
   font-size: var(--text-small);
 }
 
 .notReady {
   padding: var(--space-3);
   border-radius: var(--radius-small);
-  background: var(--color-background-2);
-  color: var(--color-text-2);
+  background: color-mix(in srgb, var(--tahap-edge) 55%, transparent);
+  color: var(--color-on-color);
   font-size: var(--text-small);
 }
 

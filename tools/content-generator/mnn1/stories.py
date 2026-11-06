@@ -1,10 +1,38 @@
 # Cerita bergambar (tugas 22), satu per unit, terbuka setelah ulangan unitnya lulus. Ceritanya menyambung
-# sepanjang kota: kucingmu baru tiba di Fukuoka dan berkenalan dengan Atum, Miko, Ace, dan Mochi. Kalimatnya
+# sepanjang kota: kucingmu pindah ke Hiroshima dan berkenalan dengan Atum, Miko, Ace, dan Mochi. Kalimatnya
 # diambil dari pelajaran supaya ada rekamannya; kucing tidak saling menyebut nama dalam bahasa Jepang, jadi
 # nama mereka hanya muncul di narasi.
 from core import ask, line, panel, story
 
-story('u3', 'Jadwal Miko', "Miko's schedule", [
+story('u3', 'Peron nomor enam', 'Platform six', [
+    panel('stasiun', 'Hari pertama di Hiroshima. Kucingmu bingung mencari peron.',
+          'First day in Hiroshima. Your cat is trying to find the right platform.',
+          {'me': 'idle', 'atum': 'happy'},
+          [line('me', 'それは六ですか。'), line('atum', 'はい、六です。')]),
+    panel('stasiun', 'Atum, si kondektur, melirik jam besar di atas peron.',
+          'Atum the conductor glances at the big clock above the platform.',
+          {'atum': 'idle', 'me': 'idle'},
+          [line('me', '今何時ですか。'), line('atum', '三時です。')]),
+    panel('stasiun', 'Kereta berikutnya baru datang nanti. Kucingmu menunjuk papan.',
+          'The next train comes later. Your cat points at the board.',
+          {'me': 'happy', 'atum': 'idle'},
+          [line('me', 'あれは九ですか。'), line('atum', 'いいえ、七です。')]),
+    panel('stasiun', 'Miko lewat sambil menguap. Hari ini dia libur.',
+          "Miko walks by, yawning. She has today off.",
+          {'miko': 'sleep', 'me': 'happy', 'atum': 'idle'},
+          [line('miko', 'きょうはやすみです。'), line('me', 'あしたはやすみですか。'),
+           line('miko', 'いいえ、あしたはやすみじゃないです。')]),
+], [
+    ask('Kucingmu mencari peron nomor berapa?', 'Which platform number is your cat looking for?',
+        'Enam', 'Six', [('Tujuh', 'Seven'), ('Sembilan', 'Nine')]),
+    ask('Jam berapa di stasiun?', 'What time is it at the station?',
+        'Jam tiga', "It's three o'clock", [('Jam tujuh', "It's seven o'clock"), ('Jam sembilan', "It's nine o'clock")]),
+    ask('Apakah Miko libur besok?', 'Does Miko have tomorrow off?',
+        'Tidak, besok dia kerja', 'No, she works tomorrow', [('Ya, besok libur', 'Yes, tomorrow is off'),
+                                                              ('Ya, sampai jam tiga', 'Yes, until three')]),
+])
+
+story('u3b', 'Jadwal Miko', "Miko's schedule", [
     panel('rumah', 'Sore di rumah. Miko baru bangun dari tidur siang yang panjang sekali.',
           'Afternoon at home. Miko just woke up from a very long nap.',
           {'me': 'idle', 'miko': 'sleep'},
@@ -35,7 +63,33 @@ story('u3', 'Jadwal Miko', "Miko's schedule", [
                                              ('Ya, dari pagi', 'Yes, from the morning')]),
 ])
 
-story('u4', 'Nonton bareng', 'Movie night', [
+story('u4', 'Mau ke mana, Ace?', 'Where to, Ace?', [
+    panel('jalan', 'Pagi-pagi, Ace berlari melewati kucingmu.',
+          'Early in the morning, Ace dashes past your cat.',
+          {'ace': 'happy', 'me': 'idle'},
+          [line('me', 'どこへ行きますか。'), line('ace', '駅へ行きます。')]),
+    panel('jalan', 'Kucingmu penasaran Ace naik apa.',
+          'Your cat wonders how Ace is getting there.',
+          {'me': 'idle', 'ace': 'idle'},
+          [line('me', '何で行きますか。'), line('ace', 'バスで行きます。')]),
+    panel('jalan', 'Ternyata Ace mau ke Jepang bagian timur bersama keluarganya.',
+          "Turns out Ace is heading east with his family.",
+          {'ace': 'cheer', 'me': 'happy'},
+          [line('me', 'だれと行きますか。'), line('ace', 'かぞくとにほんへ行きます。')]),
+    panel('stasiun', 'Di stasiun, Mochi juga sedang menunggu bus.',
+          'At the station, Mochi is waiting for the bus too.',
+          {'mochi': 'happy', 'me': 'idle', 'ace': 'idle'},
+          [line('me', 'いつにほんへ行きますか。'), line('mochi', 'らいしゅう行きます。')]),
+], [
+    ask('Ace pergi ke mana?', 'Where is Ace going?',
+        'Ke stasiun', 'To the station', [('Ke sekolah', 'To school'), ('Ke supermarket', 'To the supermarket')]),
+    ask('Ace naik apa?', 'How is Ace getting there?',
+        'Bus', 'By bus', [('Kereta', 'By train'), ('Jalan kaki', 'On foot')]),
+    ask('Dengan siapa Ace pergi?', 'Who is Ace going with?',
+        'Keluarganya', 'His family', [('Sendirian', 'Alone'), ('Temannya', 'A friend')]),
+])
+
+story('u4b', 'Nonton bareng', 'Movie night', [
     panel('jalan', 'Ace, kucing bengal yang lincah, mengajak kucingmu nonton film.',
           'Ace, the lively Bengal cat, invites your cat to a movie.',
           {'ace': 'happy', 'me': 'idle'},
@@ -94,7 +148,33 @@ story('u5', 'Oleh-oleh di yatai', 'A souvenir at the food stall', [
         'Sumpit', 'Chopsticks', [('Sendok', 'A spoon'), ('Garpu', 'A fork')]),
 ])
 
-story('u6', 'Jalan-jalan sore', 'An evening stroll', [
+story('u6', 'Toko jam Mochi', "Mochi's watch shop", [
+    panel('toko', 'Kucingmu mampir ke toko kecil tempat Mochi bekerja. Tokonya sepi dan nyaman.',
+          'Your cat drops by the little shop where Mochi works. It is calm and cozy.',
+          {'mochi': 'happy', 'me': 'idle'},
+          [line('mochi', 'しずかなみせです。')]),
+    panel('toko', 'Kucingmu melihat jam tangan yang berkilau.',
+          'Your cat spots a shiny watch.',
+          {'me': 'happy', 'mochi': 'idle'},
+          [line('me', '高いとけいですね。'), line('mochi', 'このとけいは高くないです。')]),
+    panel('toko', 'Mochi menunjuk payung di dekat pintu.',
+          'Mochi points at an umbrella by the door.',
+          {'mochi': 'idle', 'me': 'idle'},
+          [line('mochi', 'このかさは安いです。')]),
+    panel('jalan', 'Di luar, Miko bertanya pendapat kucingmu soal kota baru ini.',
+          'Outside, Miko asks what your cat thinks of the new town.',
+          {'miko': 'idle', 'me': 'happy'},
+          [line('miko', 'まちはどうですか。'), line('me', 'このまちはとてもきれいです。')]),
+], [
+    ask('Bagaimana toko tempat Mochi bekerja?', 'What is the shop where Mochi works like?',
+        'Tenang', 'Quiet', [('Ramai', 'Busy'), ('Besar', 'Big')]),
+    ask('Apakah jam tangannya mahal?', 'Is the watch expensive?',
+        'Tidak mahal', "It isn't expensive", [('Mahal sekali', 'Really expensive'), ('Sudah lama', "It's old")]),
+    ask('Menurut kucingmu, kotanya bagaimana?', 'What does your cat think of the town?',
+        'Sangat cantik', 'Really pretty', [('Tidak tenang', 'Not quiet'), ('Membosankan', 'Boring')]),
+])
+
+story('u6b', 'Jalan-jalan sore', 'An evening stroll', [
     panel('jalan', 'Miko mengajak kucingmu jalan-jalan keliling kota.',
           'Miko takes your cat for a walk around town.',
           {'miko': 'happy', 'me': 'idle'},
@@ -150,7 +230,34 @@ story('u7', 'Kunci Mochi', "Mochi's keys", [
                                                            ('Di belakang sekolah', 'Behind the school')]),
 ])
 
-story('u8', 'Buah di toko Mochi', "Fruit at Mochi's shop", [
+story('u8', 'Tenis di taman', 'Tennis in the park', [
+    panel('taman', 'Sore hari, Ace mengajak semua main tenis di taman.',
+          'In the afternoon, Ace gets everyone together for tennis in the park.',
+          {'ace': 'cheer', 'me': 'happy'},
+          [line('me', '週に何回テニスをしますか。'), line('ace', '週に二回テニスをします。')]),
+    panel('taman', 'Atum menghitung siapa saja yang sudah datang.',
+          'Atum counts who has shown up so far.',
+          {'me': 'idle', 'atum': 'idle', 'miko': 'happy'},
+          [line('atum', '三人います。')]),
+    panel('taman', 'Mochi datang terlambat. Rumahnya jauh dari taman.',
+          'Mochi arrives late. Her home is far from the park.',
+          {'mochi': 'sad', 'me': 'idle'},
+          [line('me', 'うちから駅までどのくらいかかりますか。'), line('mochi', 'でんしゃで二時間かかります。')]),
+    panel('taman', 'Habis main, Miko membagikan jeruk.',
+          'After playing, Miko hands out mandarins.',
+          {'miko': 'happy', 'me': 'cheer', 'ace': 'happy'},
+          [line('miko', 'みかんをいくつ買いますか。'), line('me', 'みっつ買います。')]),
+], [
+    ask('Berapa kali seminggu Ace main tenis?', 'How many times a week does Ace play tennis?',
+        'Dua kali', 'Twice', [('Sekali', 'Once'), ('Tiga kali', 'Three times')]),
+    ask('Berapa lama perjalanan Mochi?', "How long is Mochi's trip?",
+        'Dua jam naik kereta', 'Two hours by train', [('Sepuluh menit jalan kaki', 'Ten minutes on foot'),
+                                                    ('Satu jam naik bus', 'One hour by bus')]),
+    ask('Kucingmu mau berapa jeruk?', 'How many mandarins does your cat want?',
+        'Tiga', 'Three', [('Satu', 'One'), ('Dua', 'Two')]),
+])
+
+story('u8b', 'Buah di toko Mochi', "Fruit at Mochi's shop", [
     panel('toko', 'Kucingmu mampir lagi ke toko. Hari ini Mochi menjaga rak buah.',
           'Your cat drops by the shop again. Today Mochi is minding the fruit stand.',
           {'mochi': 'happy', 'me': 'idle'},

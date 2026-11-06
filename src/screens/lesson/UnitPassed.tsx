@@ -8,10 +8,16 @@ import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
+import { course } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { Award, BadgeRow, Confetti, Sparkburst } from './Summary'
 import styles from './Lesson.module.css'
+
+function tahapOfId(id: number) {
+  const stage = course.stages.find((item) => item.id === id)
+  return stage ? tahapOf(stage) : undefined
+}
 
 interface UnitPassedProps {
   label: string
@@ -96,7 +102,7 @@ export function UnitPassed({
           <div
             className={cx(styles.nextCard, styles.rise)}
             style={delay(900)}
-            data-tahap={tahapOf(next.stage)}
+            data-tahap={tahapOfId(next.stage)}
           >
             <span className={styles.nextNode}>
               {next.lessons[0]?.glyph ? <Jp>{next.lessons[0].glyph}</Jp> : <Icon name="star" />}

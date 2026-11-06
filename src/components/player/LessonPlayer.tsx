@@ -517,7 +517,7 @@ export function LessonPlayer({
                 </SpeakerMood>
               </AidContext>
 
-              {phase === 'checked' && lastCorrect !== null ? (
+              {phase === 'checked' && lastCorrect !== null && (
                 <FeedbackPanel
                   correct={lastCorrect}
                   title={
@@ -532,15 +532,23 @@ export function LessonPlayer({
                   leaving={leaving}
                   onContinue={next}
                 />
-              ) : question.type === 'L08' ? (
-                <div className={styles.foot}>
+              )}
+              {/* Bar bawah tetap memakan tempat saat lembar umpan balik tampil, supaya pilihan tidak bergeser. */}
+              {question.type === 'L08' ? (
+                <div
+                  className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
+                  aria-hidden={phase === 'checked' || undefined}
+                >
                   <Button block variant="ghost" onClick={() => onMatchDone(false)}>
                     {t.questions.traceSkip}
                   </Button>
                 </div>
               ) : (
                 question.type !== 'L05' && (
-                  <div className={styles.foot}>
+                  <div
+                    className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
+                    aria-hidden={phase === 'checked' || undefined}
+                  >
                     <Button block disabled={!canCheck} onClick={check}>
                       {silent ? t.common.continue : t.common.check}
                     </Button>

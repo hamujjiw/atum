@@ -7,282 +7,286 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Temanmu mau pergi, padahal kamu belum siap."
+        "id": "HP-mu hilang. Kamu bilang ke temanmu."
       },
-      "choices": ["ちょっとまってください。", "駅でまってください。", "おねがいします。"],
-      "answer": "ちょっとまってください。",
-      "items": ["pattern:te-kudasai", "vocab:chotto", "vocab:machimasu"]
+      "choices": [
+        "ケータイがありません。",
+        "テーブルの上にケータイがあります。",
+        "さいふはどこですか。"
+      ],
+      "answer": "ケータイがありません。",
+      "items": ["pattern:ga-arimasu", "pattern:masen", "vocab:keitai", "vocab:arimasu"]
     },
     {
       "id": "e2",
       "type": "L04",
       "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Barangmu berat. Temanmu menawarkan bantuan:",
-        "jp": "にもつをもちましょうか。"
+        "id": "Temanmu bertanya. Kamu tidak melihat kucing:",
+        "jp": "ねこがいますか。"
       },
-      "choices": ["ええ、おねがいします。", "何をしていますか。", "もういちど話してください。"],
-      "answer": "ええ、おねがいします。",
-      "items": ["vocab:ee", "vocab:onegaishimasu"]
+      "choices": ["いいえ、いません。", "いいえ、ありません。", "あそこにねこがいます。"],
+      "answer": "いいえ、いません。",
+      "items": ["pattern:masen", "vocab:iie", "vocab:imasu"]
     },
     {
       "id": "e3",
       "type": "L04",
-      "instruction": "Pilih kalimat yang pas",
+      "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Kamu menceritakan pagimu: bangun, mandi, lalu ke sekolah."
+        "id": "Temanmu bertanya kenapa kamu tidak datang. Kamu tidak punya waktu:",
+        "jp": "どうしてきのう来ませんでしたか。"
       },
-      "choices": [
-        "あさおきて、シャワーをあびて、学校へ行きます。",
-        "毎朝シャワーをあびます。",
-        "ごはんを食べてから、しゅくだいをします。"
-      ],
-      "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
-      "items": [
-        "pattern:te-renzoku",
-        "vocab:asa",
-        "vocab:okimasu",
-        "vocab:shawaa",
-        "vocab:abimasu",
-        "vocab:gakkou",
-        "vocab:ikimasu"
-      ]
+      "choices": ["時間がありませんでしたから。", "あしたは時間があります。", "よくわかります。"],
+      "answer": "時間がありませんでしたから。",
+      "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:jikan", "vocab:arimasu"]
     },
     {
       "id": "e4",
       "type": "L04",
       "instruction": "Pilih jawaban yang pas",
       "prompt": {
-        "id": "Temanmu bertanya cara membeli tiket kereta:",
-        "jp": "どうやってきっぷを買いますか。"
+        "id": "Temanmu bertanya kenapa kamu sibuk. Ada pekerjaan:",
+        "jp": "どうしていそがしいですか。"
       },
-      "choices": [
-        "お金を入れて、きっぷを買います。",
-        "駅できっぷを買いました。",
-        "ここにカードを入れてください。"
-      ],
-      "answer": "お金を入れて、きっぷを買います。",
-      "items": [
-        "pattern:te-renzoku",
-        "vocab:okane",
-        "vocab:iremasu",
-        "vocab:kippu",
-        "vocab:kaimasu"
-      ]
+      "choices": ["しごとがありますから。", "時間がありますか。", "あしたは時間があります。"],
+      "answer": "しごとがありますから。",
+      "items": ["pattern:ga-arimasu", "pattern:kara-alasan", "vocab:shigoto", "vocab:arimasu"]
     },
     {
       "id": "e5",
       "type": "L04",
       "prompt": {
-        "id": "nomor telepon"
+        "id": "sama sekali (tidak)"
       },
-      "choices": ["でんわばんごう", "ぎんこう", "手"],
-      "answer": "でんわばんごう",
-      "items": ["vocab:denwabangou"]
+      "choices": ["ぜんぜん", "少し", "とても"],
+      "answer": "ぜんぜん",
+      "items": ["vocab:zenzen"]
     },
     {
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
+        "id": "Di halaman ada apa?",
         "before": "",
-        "after": "おきて、シャワーをあびて、学校へ行きます。"
+        "after": "に何がありますか。"
       },
-      "choices": ["あさ", "としょかん", "お金"],
-      "answer": "あさ",
-      "items": [
-        "pattern:te-renzoku",
-        "vocab:asa",
-        "vocab:okimasu",
-        "vocab:shawaa",
-        "vocab:abimasu",
-        "vocab:gakkou",
-        "vocab:ikimasu"
-      ]
+      "choices": ["にわ", "ベッド", "子ども"],
+      "answer": "にわ",
+      "items": ["pattern:ni-ga-arimasu", "pattern:desu-ka", "vocab:niwa", "vocab:arimasu"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Tolong buka jendelanya."
+        "id": "Ada buku di atas meja."
       },
-      "tokens": ["まど", "を", "あけて", "ください"],
-      "distractors": ["あさ", "と"],
-      "items": ["pattern:te-kudasai", "vocab:mado", "vocab:akemasu"]
+      "tokens": ["つくえ", "の", "上", "日本", "が", "あります"],
+      "distractors": ["こうえん", "と"],
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:tsukue",
+        "vocab:ue",
+        "vocab:nihon",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Mas Kim tinggi."
+        "id": "Ada dompet di dalam tas."
       },
       "choices": [
-        "キムさんはせが高いです。",
-        "キムさんはサッカーが上手ですね。",
-        "リナさんは目が大きいです。"
+        "かばんの中にさいふがあります。",
+        "さいふはかばんの中にあります。",
+        "かばんの中に何がありますか。"
       ],
-      "answer": "キムさんはせが高いです。",
-      "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:se", "vocab:takai"]
+      "answer": "かばんの中にさいふがあります。",
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:kaban",
+        "vocab:naka",
+        "vocab:saifu",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "とうきょうにすんでいます",
+      "audioText": "へやにベッドやテーブルがあります",
       "choices": [
-        "東京にすんでいます。",
-        "リナさんは東京にすんでいます。",
-        "どこにすんでいますか。"
+        "へやにベッドやテーブルがあります。",
+        "テーブルの上にしゃしんや花などがあります。",
+        "へやにベッドがあります。"
       ],
-      "answer": "東京にすんでいます。",
-      "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"]
+      "answer": "へやにベッドやテーブルがあります。",
+      "items": [
+        "pattern:ya",
+        "pattern:ni-ga-arimasu",
+        "vocab:heya",
+        "vocab:beddo",
+        "vocab:teeburu",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "お金を入れて、きっぷを買います。",
-        "audioText": "おかねをいれて きっぷをかいます"
+        "jp": "そこに犬がいますか。",
+        "audioText": "そこにいぬがいますか"
       },
-      "tokens": ["Masukkan", "uang", "lalu", "beli", "tiketnya"],
-      "distractors": ["mencuci", "bank", "pagi"],
+      "tokens": ["Apakah", "di", "situ", "ada", "anjing"],
+      "distractors": ["foto", "pohon", "kursi"],
       "items": [
-        "pattern:te-renzoku",
-        "vocab:okane",
-        "vocab:iremasu",
-        "vocab:kippu",
-        "vocab:kaimasu"
+        "pattern:ni-ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:soko",
+        "vocab:inu",
+        "vocab:imasu"
       ]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "どこではたらいていますか。",
-        "audioText": "どこではたらいていますか"
+        "jp": "駅の左にこうえんがあります。",
+        "audioText": "えきのひだりにこうえんがあります"
       },
-      "choices": ["Anda bekerja di mana?", "Ayah saya bekerja di bank.", "Anda tinggal di mana?"],
-      "answer": "Anda bekerja di mana?",
+      "choices": [
+        "Ada taman di sebelah kiri stasiun.",
+        "Apakah ada taman di dekat sekolah?",
+        "Di taman ada pohon."
+      ],
+      "answer": "Ada taman di sebelah kiri stasiun.",
       "items": [
-        "pattern:te-imasu-keadaan",
-        "pattern:de-basho",
-        "pattern:desu-ka",
-        "vocab:doko",
-        "vocab:hatarakimasu",
-        "vocab:imasu"
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "vocab:eki",
+        "vocab:hidari",
+        "vocab:kouen",
+        "vocab:arimasu"
       ]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Tolong bantu sebentar."
+        "id": "Saya payah dalam memasak."
       },
-      "tokens": ["ちょっと", "てつだって", "ください"],
-      "distractors": ["あらいます", "や"],
-      "items": ["pattern:te-kudasai", "vocab:chotto", "vocab:tetsudaimasu"]
+      "tokens": ["私", "は", "りょうり", "が", "下手", "です"],
+      "distractors": ["れいぞうこ", "を"],
+      "items": ["pattern:ga-jouzu", "vocab:watashi", "vocab:ryouri", "vocab:heta"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Saya membeli tiket pakai kartu.",
+        "id": "Fotonya ada di mana?",
         "before": "",
-        "after": "できっぷを買います。"
+        "after": "はどこにありますか。"
       },
-      "choices": ["カード", "ぎんこう", "でんわばんごう"],
-      "answer": "カード",
-      "items": ["pattern:wo-tabemasu", "vocab:kaado", "vocab:kippu", "vocab:kaimasu"]
+      "choices": ["しゃしん", "つくえ", "いす"],
+      "answer": "しゃしん",
+      "items": [
+        "pattern:wa-ni-arimasu",
+        "pattern:desu-ka",
+        "vocab:shashin",
+        "vocab:doko",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "このパソコンをつかってもいいですか",
+      "audioText": "テーブルのうえにしゃしんやはななどがあります",
       "choices": [
-        "このパソコンをつかってもいいですか。",
-        "としょかんで本を読んでもいいですか。",
-        "ここでしゃしんをとってもいいですか。"
+        "テーブルの上にしゃしんや花などがあります。",
+        "テーブルの上にケータイがあります。",
+        "テーブルの上にあります。"
       ],
-      "answer": "このパソコンをつかってもいいですか。",
+      "answer": "テーブルの上にしゃしんや花などがあります。",
       "items": [
-        "pattern:te-mo-ii",
-        "pattern:kono",
-        "vocab:kono",
-        "vocab:pasokon",
-        "vocab:tsukaimasu"
+        "pattern:ichi",
+        "pattern:ya",
+        "vocab:teeburu",
+        "vocab:ue",
+        "vocab:shashin",
+        "vocab:hana",
+        "vocab:arimasu"
       ]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Tidak boleh memotret di perpustakaan."
+        "id": "Ada pohon dan bunga."
       },
       "choices": [
-        "としょかんでしゃしんをとってはいけません。",
-        "としょかんで電話してはいけません。",
-        "としょかんで本を読んでもいいですか。"
+        "木と花があります。",
+        "テーブルの上にしゃしんや花などがあります。",
+        "にわに花があります。"
       ],
-      "answer": "としょかんでしゃしんをとってはいけません。",
-      "items": [
-        "pattern:te-wa-ikemasen",
-        "pattern:de-basho",
-        "vocab:toshokan",
-        "vocab:shashin",
-        "vocab:torimasu"
-      ]
+      "answer": "木と花があります。",
+      "items": ["pattern:ni-ga-arimasu", "vocab:ki", "vocab:hana", "vocab:arimasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "たなかさんをしっていますか。",
-        "audioText": "たなかさんをしっていますか"
+        "jp": "学校のちかくにこうえんがありますか。",
+        "audioText": "がっこうのちかくにこうえんがありますか"
       },
       "choices": [
-        "Apakah Anda kenal Pak Tanaka?",
-        "Apakah Anda tahu nomor telepon Mbak Rina?",
-        "Pak Tanaka sedang apa?"
+        "Apakah ada taman di dekat sekolah?",
+        "Di dalam tas ada apa?",
+        "Di bawah meja ada apa?"
       ],
-      "answer": "Apakah Anda kenal Pak Tanaka?",
-      "items": ["pattern:te-imasu-keadaan", "pattern:desu-ka", "vocab:shirimasu", "vocab:imasu"]
+      "answer": "Apakah ada taman di dekat sekolah?",
+      "items": [
+        "pattern:ichi",
+        "pattern:ni-ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:gakkou",
+        "vocab:chikaku",
+        "vocab:kouen",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Ayah saya bekerja di bank.",
-        "before": "父は",
-        "after": "ではたらいています。"
+        "id": "Saya sedikit mengerti bahasa Jepang.",
+        "before": "日本語が少し",
+        "after": "。"
       },
-      "choices": ["ぎんこう", "学校", "びょういん"],
-      "answer": "ぎんこう",
-      "items": [
-        "pattern:te-imasu-keadaan",
-        "pattern:de-basho",
-        "vocab:chichi",
-        "vocab:ginkou",
-        "vocab:hatarakimasu",
-        "vocab:imasu"
-      ],
+      "choices": ["わかります", "います", "おわります"],
+      "answer": "わかります",
+      "items": ["pattern:ga-wakarimasu", "vocab:nihongo", "vocab:sukoshi", "vocab:wakarimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Saya sedang menonton TV."
+        "id": "Kucingnya ada di belakang kursi."
       },
       "choices": [
-        "テレビを見ています。",
-        "雨がふっていますから、うちでテレビを見ます。",
-        "リナさんのでんわばんごうをしっていますか。"
+        "ねこはいすの後ろにいます。",
+        "ねこはベッドの上にいますよ。",
+        "いすの下にねこがいます。"
       ],
-      "answer": "テレビを見ています。",
+      "answer": "ねこはいすの後ろにいます。",
       "items": [
-        "pattern:te-imasu",
-        "pattern:wo-tabemasu",
-        "vocab:terebi",
-        "vocab:mimasu",
+        "pattern:wa-ni-arimasu",
+        "pattern:ichi",
+        "vocab:neko",
+        "vocab:isu",
+        "vocab:ushiro",
         "vocab:imasu"
       ],
       "bare": true
@@ -291,32 +295,32 @@
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "これを見せてください。",
-        "audioText": "これをみせてください"
+        "jp": "かんじがわかりますか。",
+        "audioText": "かんじがわかりますか"
       },
-      "tokens": ["Tolong", "perlihatkan", "ini"],
-      "distractors": ["bank", "mencuci", "tangan"],
-      "items": ["pattern:te-kudasai", "vocab:kore", "vocab:misemasu"],
+      "tokens": ["Apakah", "Anda", "mengerti", "kanji"],
+      "distractors": ["pria", "belakang", "taman"],
+      "items": ["pattern:ga-wakarimasu", "pattern:desu-ka", "vocab:kanji", "vocab:wakarimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "メールを書いています。",
-        "audioText": "メールをかいています"
+        "jp": "こうえんにだれがいますか。",
+        "audioText": "こうえんにだれがいますか"
       },
       "choices": [
-        "Dia sedang menulis surel.",
-        "Apakah Anda kenal Pak Tanaka?",
-        "Apakah Anda tahu nomor telepon Mbak Rina?"
+        "Siapa yang ada di taman?",
+        "Siapa yang ada di kamar?",
+        "Apakah ada taman di dekat sekolah?"
       ],
-      "answer": "Dia sedang menulis surel.",
+      "answer": "Siapa yang ada di taman?",
       "items": [
-        "pattern:te-imasu",
-        "pattern:wo-tabemasu",
-        "vocab:meeru",
-        "vocab:kakimasu",
+        "pattern:ni-ga-arimasu",
+        "pattern:desu-ka",
+        "vocab:kouen",
+        "vocab:dare",
         "vocab:imasu"
       ],
       "bare": true

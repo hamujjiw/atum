@@ -322,6 +322,105 @@ def potential(vid):
     return vid
 
 
+_GO = dict(zip('うくぐすつぬぶむる', 'おこごそとのぼもろ'))
+# Bentuk tambahan kata kerja untuk Kota 3 (Okayama). Tiap jenis: akhiran sesudah pangkalnya, arti, terjemahan.
+_CONJ = {
+    'vol': {'': ('ayo {m} (bentuk ajakan biasa)', "let's {m} (plain volitional)")},
+    'pass': {'ます': ('di-{m} (pasif)', 'be {m}-ed (passive)'), 'ました': ('di-{m} (pasif, lampau)', 'was {m}-ed'),
+             'ません': ('tidak di-{m} (pasif)', 'not be {m}-ed'), 'る': ('di-{m} (pasif, bentuk kamus)', 'be {m}-ed (plain)'),
+             'た': ('di-{m} (pasif, bentuk ta)', 'was {m}-ed (plain)'), 'て': ('di-{m} (pasif, bentuk te)', 'be {m}-ed (te-form)')},
+    'caus': {'ます': ('menyuruh atau membiarkan {m}', 'make or let (someone) {m}'),
+             'ました': ('menyuruh {m} (lampau)', 'made (someone) {m}'),
+             'ません': ('tidak menyuruh {m}', "don't make (someone) {m}"),
+             'て': ('menyuruh {m} (bentuk te)', 'make (someone) {m} (te-form)'),
+             'る': ('menyuruh {m} (bentuk kamus)', 'make (someone) {m} (plain)')},
+    'ba': {'': ('kalau {m}', 'if (you) {m}')},
+}
+
+
+def conj(vid, *kinds):
+    """Bentuk ajakan biasa (行こう), pasif (読まれます), kausatif (読ませます), dan bentuk ば (読めば). Dipanggil
+    hanya untuk kata kerja yang dipakai dalam bentuk itu, seperti potential()."""
+    dj, dk = VERBS[vid]['dict']
+    group = VERB_GROUP[vid]
+    m, me = _sense(ITEMS[vid]['meaning']), _sense(EN[ITEMS[vid]['meaning']])
+    for kind in kinds:
+        if group == 'suru':
+            base = {'vol': 'しよう', 'pass': 'され', 'caus': 'させ', 'ba': 'すれば'}[kind]
+            pj, pk = dj[:-2] + base, dk[:-2] + base
+        elif group == 'kuru':
+            kana = {'vol': 'こよう', 'pass': 'こられ', 'caus': 'こさせ', 'ba': 'くれば'}[kind]
+            pj, pk = (dj[:-2] + '来' + kana[1:], dk[:-2] + kana) if dj.endswith('来る') else (dj[:-2] + kana, dk[:-2] + kana)
+        elif group == 'ru':
+            tail = {'vol': 'よう', 'pass': 'られ', 'caus': 'させ', 'ba': 'れば'}[kind]
+            pj, pk = dj[:-1] + tail, dk[:-1] + tail
+        else:
+            last = dk[-1]
+            tail = {'vol': _GO[last] + 'う', 'pass': _GA[last] + 'れ', 'caus': _GA[last] + 'せ',
+                    'ba': _GE[last] + 'ば'}[kind]
+            pj, pk = dj[:-1] + tail, dk[:-1] + tail
+        for suffix, (mi, mie) in _CONJ[kind].items():
+            fj, fk = pj + suffix, pk + suffix
+            form = kind + suffix
+            VERBS[vid][form] = (fj, fk)
+            add_entry(fj, fk, mi.format(m=m), mie.format(m=me), item=vid, pos='v', form=form)
+            c = len(os.path.commonprefix([dj, fj]))
+            _follow_kanji(dj, fj, fk, len(dj) - c, fj[c:])
+    return vid
+
+
+def _follow_kanji(base_jp, fj, fk, cut, suffix):
+    """Bentuk baru dari kata yang sudah punya bentuk kanji (kanji_form) ikut ditulis dengan kanji: `cut` huruf
+    di ujung bentuk dasarnya diganti `suffix`."""
+    if base_jp in KANJI_FORMS and fj not in KANJI_FORMS:
+        surface, uid = KANJI_FORMS[base_jp]
+        surface = surface[:len(surface) - cut] + suffix
+        entry = DICT[fj]
+        KANJI_FORMS[fj] = (surface, uid)
+        add_entry(surface, fk, entry['meaning'], entry['en'], item=entry['item'], pos=entry['pos'],
+                  form=entry['form'], romaji=entry['romaji'], gloss=entry['gloss'])
+        DICT[surface]['kanji_form'] = True
+
+
+def compound(item, base, suffix, meaning, english, form=None):
+    """Bentuk kata kerja atau kata sifat ditambah akhiran sebagai satu potongan milik kata itu, misalnya
+    買っておきます (bentuk te + おきます) atau 聞きながら (pangkal + ながら). Dipakai untuk akhiran yang tulisannya
+    bentrok dengan kata lain di kamus (おきます, みます, そうです). `meaning` dan `english` boleh memuat {m}."""
+    table = VERBS.get(item) or ADJ.get(item)
+    if base == 'masu' and item in VERBS:
+        bj, bk = ITEMS[item]['jp'], ITEMS[item]['kana']
+    else:
+        bj, bk = table[base]
+    m, me = _sense(ITEMS[item]['meaning']), _sense(EN[ITEMS[item]['meaning']])
+    fj, fk = bj + suffix, bk + suffix
+    name_ = form or f'{base}+{suffix}'
+    table[name_] = (fj, fk)
+    add_entry(fj, fk, meaning.format(m=m), english.format(m=me), item=item, pos=POS[item], form=name_)
+    _follow_kanji(bj, fj, fk, 0, suffix)
+    return fj
+
+
+def adj_more(aid, *kinds):
+    """Bentuk tambahan kata sifat -i: そう (kelihatannya), すぎ (terlalu), ければ (kalau)."""
+    jp, kana = ADJ[aid]['base']
+    m, me = _sense(ITEMS[aid]['meaning']), _sense(EN[ITEMS[aid]['meaning']])
+    table = {'sou': ('そう', f'kelihatannya {m}', f'looks {me}'), 'sugi': ('すぎ', f'terlalu {m}', f'too {me}'),
+             'kereba': ('ければ', f'kalau {m}', f'if {me}')}
+    for kind in kinds:
+        suffix, mi, mie = table[kind]
+        if kana == 'いい':
+            stem = 'よさ' if kind == 'sou' else 'よ'
+            sj, sk = jp[:-2] + stem, stem
+        else:
+            sj, sk = jp[:-1], kana[:-1]
+        fj, fk = sj + suffix, sk + suffix
+        ADJ[aid][kind] = (fj, fk)
+        add_entry(fj, fk, mi, mie, item=aid, pos='ai', form=kind)
+        if kana != 'いい':
+            _follow_kanji(jp, fj, fk, 1, suffix)
+    return aid
+
+
 ADJ = {}
 
 
@@ -634,7 +733,7 @@ def _romaji_choices(letter, n=2):
 
 def _letter_read(s, letter):
     item = KANA_BY_JP[letter]
-    s.add({'type': 'L01', 'prompt': {'jp': letter}, 'choices': [item['romaji']] + _romaji_choices(letter),
+    s.add({'type': 'L01', 'prompt': {'jp': letter}, 'choices': [item['romaji']] + _romaji_choices(letter, 3),
            'answer': item['romaji'], 'items': [item['id']]})
 
 
@@ -646,7 +745,8 @@ def _letter_listen(s, letter):
     if len(others) < 2:
         return False
     random.shuffle(others)
-    s.add({'type': 'L02', 'audioText': letter, 'choices': [letter] + others[:2], 'answer': letter,
+    # Empat pilihan kalau sudah ada cukup huruf yang dikenal, supaya papan 2 x 2 penuh.
+    s.add({'type': 'L02', 'audioText': letter, 'choices': [letter] + others[:3], 'answer': letter,
            'items': [item['id']]})
     return True
 
@@ -1518,12 +1618,24 @@ UNIT_CITY = {}
 PLANNED = {}
 
 
-def city(cid, name, kanji, kana, summary, english_summary, beginner=False):
-    """Mulai kota baru. Tahap yang ditulis sesudahnya masuk kota ini. `beginner`: huruf dikenalkan di pelajaran."""
+def city(cid, name, kanji, kana, summary, english_summary, beginner=False, level=None, can=()):
+    """Mulai kota baru. Tahap yang ditulis sesudahnya masuk kota ini. `beginner`: huruf dikenalkan di pelajaran.
+
+    `level`: (nama tingkat, terjemahan) dan `can`: 3 sampai 5 (kemampuan, terjemahan) untuk kartu kota.
+    """
     CUR['city'] = cid
     if beginner:
         KANA_CITIES.add(cid)
     CITIES[cid] = {'id': cid, 'name': name, 'kanji': kanji, 'kana': kana, 'summary': summary}
+    if level:
+        CITIES[cid]['level'] = level[0]
+        en(*level)
+    if can:
+        if not 3 <= len(can) <= 5:
+            raise SystemExit(f'{cid}: kemampuan kota harus 3 sampai 5')
+        CITIES[cid]['canDo'] = [text for text, _ in can]
+        for pair in can:
+            en(*pair)
     CITY_STAGES.setdefault(cid, [])
     en(summary, english_summary)
 

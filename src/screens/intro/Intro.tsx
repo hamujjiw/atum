@@ -127,7 +127,7 @@ export function Intro() {
   }
 
   return (
-    <main className={styles.screen}>
+    <main className={cx(styles.screen, adopting && styles.fixed)}>
       <header className={styles.top}>
         <IconButton
           icon="chevronLeft"
@@ -199,7 +199,6 @@ export function Intro() {
             <h1 ref={title} tabIndex={-1} className={styles.title}>
               {t.look.title}
             </h1>
-            <p className={styles.body}>{t.look.body}</p>
           </div>
           <CatLooks
             mascot={mascot}

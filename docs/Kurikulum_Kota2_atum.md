@@ -117,7 +117,7 @@ Tingkat internal: Unit 1–8 kira-kira A2 awal, 9–16 kira-kira A2 tengah sampa
 - Pola: いらっしゃいます, めしあがります, おっしゃいます, お〜になります, お〜ください.
 - Situasi: penginapan dan toko. Latar: toko.
 
-### Tahap 8: Sampai Jumpa, Hiroshima (stage 16)
+### Tahap 8: Sampai Jumpa, Okayama (stage 16)
 
 **Unit 15 · Bahasa Rendah Hati.** Can-do: merendahkan diri dengan sopan saat menawarkan atau memperkenalkan diri.
 - Pola: まいります, おります, いたします, お〜します, 〜ていただけませんか.
@@ -135,11 +135,17 @@ Mengikuti aturan tugas 19: paling banyak 8 kanji baru per unit, kata tetap kana 
 | --- | --- |
 | 1 | 広 島 車 乗 待 地 図 近 |
 | 2 | 読 書 話 聞 早 遠 |
-| 3–16 | dikunci saat unitnya ditulis (sekitar 70 kanji Kota 2 di tugas 19: 会 持 作 使 思, 自 転, 家 部 屋 室, 山 川 海, 朝 昼 夜, 手 足 耳, 色 赤 青 黒, dan kanji tanda) |
+| 3 | 岡 |
+| 6 | 朝 持 |
+| 8 | 使 |
+| 11 | 足 |
+| lainnya | belum dikunci: kanji Kota 2 lain (会 作 思, 自 転, 家 部 屋 室, 川 海, 昼 夜, 耳, 色 赤 青 黒) ditambahkan kalau kalimatnya sudah memakai kata itu |
 
 ## Kostum per tahap
 
-Tahap 1 Kota 2: **Okonomiyaki**, **Rusa**, **Momiji**. Tahap berikutnya dipilih saat tahapnya ditulis.
+Tahap 1 Momotaro, Persik, Burung kiji; 2 Anjing, Monyet, Oni; 3 Anggur muscat, Denim Kojima, Burung bangau; 4 Matahari, Awan, Pelangi; 5 Semangka, Gagak, Kura-kura; 6 Pemadam kebakaran, Polisi, Pilot; 7 Yukata, Pelukis, Astronot; 8 Bajak laut, Kapten kapal, Harimau.
+
+Catatan: Unit 8 tidak memakai 〜のに (untuk) karena のに bisa memotong kalimat lama secara keliru (の + に); polanya diganti ために dan ように saja.
 
 ## Tiket ke Kota 2
 

@@ -22,8 +22,8 @@ import core  # noqa: E402
 
 KOTA1 = ['f1', 'f2', 'f3', 'f4']
 TAHAP = [f't{n}' for n in range(2, 9)]
-KOTA2 = ['k1']
-CONTENT_VERSION = 8
+KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
+CONTENT_VERSION = 9
 
 
 def run_specs():

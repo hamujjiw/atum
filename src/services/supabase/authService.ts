@@ -14,6 +14,7 @@ const ERRORS: Record<string, AuthError> = {
   user_already_exists: 'emailTaken',
   email_exists: 'emailTaken',
   weak_password: 'weakPassword',
+  same_password: 'samePassword',
   over_email_send_rate_limit: 'rateLimited',
   over_request_rate_limit: 'rateLimited',
   // Tautan konfirmasi dibuka di browser lain: emailnya sudah terkonfirmasi, tinggal masuk.
@@ -126,6 +127,28 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       // Kode dari Google atau tautan email ditukar jadi sesi saat klien dibuat; getSession menunggunya.
       const { data, error } = await supabase.auth.getSession()
       if (error || !data.session) return failure(error ?? { code: 'flow_state_not_found' })
+      return connect(data.session)
+    },
+
+    async requestPasswordReset(email) {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/masuk/sandi-baru`,
+      })
+      if (!error) return OK
+      const result = failure(error)
+      // Selain gangguan jaringan dan batas kirim, hasilnya selalu "terkirim" supaya akun tidak bisa ditebak.
+      return result.status === 'error' &&
+        (result.error === 'network' || result.error === 'rateLimited')
+        ? result
+        : OK
+    },
+
+    async setNewPassword(password) {
+      // Kode dari tautan email ditukar jadi sesi saat klien dibuat; getSession menunggunya.
+      const { data } = await supabase.auth.getSession()
+      if (!data.session) return { status: 'error', error: 'linkExpired' }
+      const { error } = await supabase.auth.updateUser({ password })
+      if (error) return failure(error)
       return connect(data.session)
     },
 

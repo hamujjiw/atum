@@ -1,10 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Cat, Icon, IconButton, Jp, Modal, type IconName } from '@/components/ui'
+import { Button, Icon, IconButton, Jp, type IconName } from '@/components/ui'
 import { arrivalPath, FIRST_UNIT } from '@/domain/city'
 import { monthsToN5, SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import type { KanaKnowledge, Reason } from '@/services/types'
@@ -59,8 +58,6 @@ function Option({
 
 export function Onboarding() {
   const navigate = useNavigate()
-  const { cat } = useStats()
-  const [nope, setNope] = useState(false)
   const [step, setStep] = useState(0)
   const [reason, setReason] = useState<Reason | null>(null)
   const [goal, setGoal] = useState<DailyGoal | null>(2)
@@ -82,20 +79,6 @@ export function Onboarding() {
 
   return (
     <main className={styles.screen}>
-      <Modal
-        open={nope}
-        onClose={() => setNope(false)}
-        showClose={false}
-        title={t.onboarding.anime.nopeTitle}
-        illustration={<Cat stage={cat.stage} mood="sad" size={120} label="" />}
-        actions={
-          <Button block onClick={() => setNope(false)}>
-            {t.onboarding.anime.back}
-          </Button>
-        }
-      >
-        <p>{t.onboarding.anime.nopeBody}</p>
-      </Modal>
       <div className={styles.top}>
         <IconButton
           icon="chevronLeft"
@@ -131,13 +114,6 @@ export function Onboarding() {
                 detail={t.onboarding.reasonDetails[item.value]}
               />
             ))}
-            <Option
-              selected={false}
-              onSelect={() => setNope(true)}
-              icon={<Icon name="crown" />}
-              title={t.onboarding.anime.name}
-              detail={t.onboarding.anime.detail}
-            />
           </>
         )}
         {step === 1 && (

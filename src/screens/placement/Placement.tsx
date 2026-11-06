@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { arrivalPath, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
+import { arrivalPath, citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
@@ -8,6 +8,7 @@ import { ownedCostumes, placementCostumes, type CostumeId } from '@/domain/costu
 import { allUnits } from '@/domain/courseView'
 import {
   canTakeVocab,
+  cityOffer,
   KANA_TIERS,
   kanaLevel,
   knownScripts,
@@ -44,11 +45,14 @@ import { Loading } from '../lesson/NotReady'
 import { SkipCelebration } from './SkipCelebration'
 import styles from './Placement.module.css'
 
+/** Bagian tes: kota pertama (Fukuoka), lalu kota kedua (Hiroshima) kalau ditawarkan dan diterima. */
+type Part = 0 | 1
+
 type Step =
   | { part: 'kana'; script: KanaScript; tier: KanaTier; questions: Question[]; round: number }
   | { part: 'bridge' }
-  | { part: 'vocab'; stage: number; questions: Question[]; round: number }
-  | { part: 'unit'; unit: string; questions: Question[]; round: number }
+  | { part: 'vocab'; city: Part; stage: number; questions: Question[]; round: number }
+  | { part: 'unit'; city: Part; unit: string; questions: Question[]; round: number }
   | { part: 'loading' }
   | { part: 'result' }
   | { part: 'celebrate'; costume: CostumeId }
@@ -65,14 +69,38 @@ const correctItems = (result: PlayerResult) =>
 
 const units = allUnits(course)
 const unitOrder = units.map((unit) => unit.id)
-// Pos tahap memakai urutan tahap di jalur belajar (1 = Kota 1 Tahap 1), bukan id tahapnya, supaya tahap Kota 1
-// yang ber-id 17 sampai 19 tetap diuji berurutan. MAX_SKIP_STAGE 4 berarti paling jauh melewati Kota 1.
-const stageUnits = course.stages.map((stage, index) => ({
-  id: index + 1,
-  units: stage.units.map((unit) => unit.id),
-}))
-const rankOf = (stageId: number) => course.stages.findIndex((stage) => stage.id === stageId) + 1
-const stageAt = (rank: number) => course.stages[rank - 1]
+// Tiap bagian menguji tahap satu kota. Pos tahap memakai nomor tahap di kotanya (1 = Tahap 1), bukan id tahapnya,
+// karena tahap Fukuoka ber-id 1 dan 17 sampai 19. MAX_SKIP_STAGE 4 berarti paling jauh Tahap 4 kota itu.
+const CITIES = citiesOf(course)
+  .slice(0, 2)
+  .map((city) => {
+    const stages = course.stages.filter(
+      (stage) => cityOfStage(course, stage) === city.id && stage.units.length > 0,
+    )
+    return {
+      id: city.id,
+      name: city.name,
+      stages,
+      ranks: stages.map((stage, index) => ({
+        id: index + 1,
+        units: stage.units.map((unit) => unit.id),
+      })),
+    }
+  })
+const cityAt = (part: Part) => CITIES[part] ?? CITIES[0]!
+const unitCity = (unitId: string) => {
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  return stage ? cityOfStage(course, stage) : FIRST_CITY
+}
+const stageAt = (part: Part, rank: number) => cityAt(part).stages[rank - 1]
+/** Tahap terjauh yang boleh dilewati bagian Fukuoka: tahap terakhirnya hanya kalau tawaran Hiroshima muncul. */
+const firstCityCap = (scores: PlacementScores) =>
+  Math.min(
+    MAX_SKIP_STAGE,
+    cityOffer(scores, cityAt(0).stages.length)
+      ? cityAt(0).stages.length
+      : cityAt(0).stages.length - 1,
+  )
 /** Layar tiba kota tempat pengguna mulai, lalu pelajaran pertamanya. */
 const arriveAt = (unitId: string) => {
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
@@ -88,11 +116,12 @@ const firstLessonOf = (unitId: string) =>
 const LEVEL_ICON: Record<KanaLevel, IconName> = { fluent: 'check', partial: 'star', none: 'close' }
 
 function PlacementTest({ content }: { content: PlacementContent }) {
-  // Tes kosakata hanya untuk tahap yang punya pos soal; unit mulai dihitung dari seluruh jalur.
-  const checkpoints = content.kosakata
-    .map((group) => rankOf(group.stage))
-    .filter((rank) => rank > 0 && rank <= MAX_SKIP_STAGE)
-    .sort((a, b) => a - b)
+  // Tes kosakata hanya untuk tahap yang punya pos soal, sampai MAX_SKIP_STAGE di tiap kota.
+  const checkpoints = (part: Part) =>
+    content.kosakata
+      .map((group) => cityAt(part).stages.findIndex((stage) => stage.id === group.stage) + 1)
+      .filter((rank) => rank > 0 && rank <= MAX_SKIP_STAGE)
+      .sort((a, b) => a - b)
   const navigate = useNavigate()
   const { user, progress } = useAppState()
   const kanaStep = (script: KanaScript, tier: KanaTier, round: number): Step => ({
@@ -102,12 +131,13 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     round,
     questions: kanaTierQuestions(kanaTable, script, tier, content.readingWords[script]),
   })
-  const vocabStep = (stage: number, round: number): Step => ({
+  const vocabStep = (city: Part, stage: number, round: number): Step => ({
     part: 'vocab',
+    city,
     stage,
     round,
     questions:
-      content.kosakata.find((group) => group.stage === stageAt(stage)?.id)?.questions ?? [],
+      content.kosakata.find((group) => group.stage === stageAt(city, stage)?.id)?.questions ?? [],
   })
   const [step, setStep] = useState<Step>(() => kanaStep('hira', 'dasar', 0))
   const [scores, setScores] = useState<PlacementScores>({
@@ -116,6 +146,10 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     stages: [],
     units: [],
   })
+  /** Skor bagian Hiroshima. Null selama bagian itu belum diambil. */
+  const [second, setSecond] = useState<PlacementScores | null>(null)
+  /** Pengguna memilih tetap mulai dari Fukuoka walau ditawari Hiroshima. */
+  const [stayFirst, setStayFirst] = useState(false)
   const [knownKana, setKnownKana] = useState<string[]>([])
   const [answered, setAnswered] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -131,14 +165,22 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       kanaLeft(scores.hiragana) +
       kanaLeft(scores.katakana) +
-      Math.max(STAGE_SIZE, VOCAB_ESTIMATE - scores.stages.length * STAGE_SIZE) +
-      Math.max(UNIT_PROBE_SIZE, UNIT_ESTIMATE - (scores.units?.length ?? 0) * UNIT_PROBE_SIZE)
+      Math.max(STAGE_SIZE, VOCAB_ESTIMATE - current.stages.length * STAGE_SIZE) +
+      Math.max(UNIT_PROBE_SIZE, UNIT_ESTIMATE - (current.units?.length ?? 0) * UNIT_PROBE_SIZE)
     )
   }
+  const current = second ?? scores
+  const save = (city: Part, next: PlacementScores) =>
+    city === 1 ? setSecond(next) : setScores(next)
+  const capOf = (city: Part, next: PlacementScores) =>
+    city === 1 ? MAX_SKIP_STAGE : firstCityCap(next)
 
   // Sesudah pos tahap: uji unit di tahap awal satu per satu sampai unit mulainya ketemu.
-  const probeNext = (next: PlacementScores, round: number) => {
-    const unit = nextUnitProbe(probeUnits(next, stageUnits), next.units ?? [])
+  const probeNext = (city: Part, next: PlacementScores, round: number) => {
+    const unit = nextUnitProbe(
+      probeUnits(next, cityAt(city).ranks, capOf(city, next)),
+      next.units ?? [],
+    )
     if (!unit) {
       setStep({ part: 'result' })
       return
@@ -147,14 +189,14 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     void contentService.getUnit(unit).then((content) => {
       const questions = unitProbeQuestions(content?.test?.questions ?? [])
       if (questions.length > 0) {
-        setStep({ part: 'unit', unit, questions, round })
+        setStep({ part: 'unit', city, unit, questions, round })
         return
       }
       // Unit tanpa soal ulangan dianggap dikuasai supaya pencarian tetap berjalan.
       const units = [...(next.units ?? []), { unit, correct: 1, total: 1 }]
       const scored = { ...next, units }
-      setScores(scored)
-      probeNext(scored, round)
+      save(city, scored)
+      probeNext(city, scored, round)
     })
   }
 
@@ -169,7 +211,9 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             t.placement.tiers[step.tier],
           )
         : step.part === 'vocab'
-          ? t.placement.stagePart(step.stage)
+          ? step.city === 1
+            ? t.placement.cityStagePart(cityAt(1).name, step.stage)
+            : t.placement.stagePart(step.stage)
           : t.placement.unitPart(unitCode(step.unit))
     return (
       <LessonPlayer
@@ -210,25 +254,26 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             }
             return
           }
+          const base = step.city === 1 && second ? second : scores
           if (step.part === 'unit') {
             const units = [
-              ...(scores.units ?? []),
+              ...(base.units ?? []),
               { unit: step.unit, correct, total: step.questions.length },
             ]
-            const next = { ...scores, units }
-            setScores(next)
-            probeNext(next, round)
+            const next = { ...base, units }
+            save(step.city, next)
+            probeNext(step.city, next, round)
             return
           }
           const list = [
-            ...scores.stages,
+            ...base.stages,
             { stage: step.stage, correct, total: step.questions.length },
           ]
-          const next = { ...scores, stages: list }
-          setScores(next)
-          const stage = nextCheckpoint(list, checkpoints)
-          if (stage) setStep(vocabStep(stage, round))
-          else probeNext(next, round)
+          const next = { ...base, stages: list }
+          save(step.city, next)
+          const stage = nextCheckpoint(list, checkpoints(step.city))
+          if (stage) setStep(vocabStep(step.city, stage, round))
+          else probeNext(step.city, next, round)
         }}
       />
     )
@@ -247,7 +292,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
           <Button
             block
             autoFocus
-            onClick={() => setStep(vocabStep(nextCheckpoint([], checkpoints) ?? 1, 0))}
+            onClick={() => setStep(vocabStep(0, nextCheckpoint([], checkpoints(0)) ?? 1, 0))}
           >
             {t.common.continue}
           </Button>
@@ -260,11 +305,28 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   }
 
   const scripts = knownScripts(scores)
-  const startUnitId = placementStartUnit(scores, stageUnits)
+  const offer = !second && !stayFirst && cityOffer(scores, cityAt(0).stages.length)
+  const startUnitId = second
+    ? placementStartUnit(second, cityAt(1).ranks, MAX_SKIP_STAGE)
+    : stayFirst
+      ? (cityAt(0).ranks[0]?.units[0] ?? FIRST_UNIT)
+      : placementStartUnit(scores, cityAt(0).ranks, firstCityCap(scores))
   const startIndex = Math.max(0, unitOrder.indexOf(startUnitId))
   const startUnit = units[startIndex]
   const skipped = units.slice(0, startIndex)
   const uniqueKana = [...new Set(knownKana)]
+  const startCity = unitCity(startUnitId)
+  const cityName = CITIES.find((city) => city.id === startCity)?.name ?? ''
+  const takeSecond = () => {
+    const next: PlacementScores = {
+      hiragana: scores.hiragana,
+      katakana: scores.katakana,
+      stages: [],
+      units: [],
+    }
+    setSecond(next)
+    setStep(vocabStep(1, nextCheckpoint([], checkpoints(1)) ?? 1, 1000))
+  }
 
   const begin = async () => {
     setBusy(true)
@@ -339,30 +401,40 @@ function PlacementTest({ content }: { content: PlacementContent }) {
           size={160}
           label=""
         />
-        <span className={styles.micro}>{t.placement.resultTitle}</span>
+        <span className={styles.micro}>
+          {offer ? t.placement.offerChip(cityAt(0).name) : t.placement.resultTitle}
+        </span>
         <h1 className={styles.title}>
-          {startUnit
-            ? t.placement.resultStart(startUnit.code, startUnit.title)
-            : t.placement.resultBeginner}
+          {offer
+            ? t.placement.offerTitle(cityAt(1).name)
+            : !startUnit
+              ? t.placement.resultBeginner
+              : startCity !== FIRST_CITY
+                ? t.placement.resultStartCity(cityName, startUnit.code, startUnit.title)
+                : t.placement.resultStart(startUnit.code, startUnit.title)}
         </h1>
+        {offer && <p className={styles.muted}>{t.placement.offerBody(cityAt(0).name)}</p>}
         <ul className={styles.scores}>
           {scriptRow('hira', scores.hiragana)}
           {scriptRow('kata', scores.katakana)}
-          {[...scores.stages]
-            .sort((a, b) => a.stage - b.stage)
-            .map((score) =>
-              row(
-                `tahap-${score.stage}`,
-                t.placement.stageScore(
-                  score.stage,
-                  stageAt(score.stage)?.title ?? '',
-                  score.correct,
-                  score.total,
+          {([0, 1] as const).flatMap((city) =>
+            [...((city === 1 ? second : scores)?.stages ?? [])]
+              .sort((a, b) => a.stage - b.stage)
+              .map((score) =>
+                row(
+                  `tahap-${city}-${score.stage}`,
+                  (city === 1 ? `${cityAt(1).name} · ` : '') +
+                    t.placement.stageScore(
+                      score.stage,
+                      stageAt(city, score.stage)?.title ?? '',
+                      score.correct,
+                      score.total,
+                    ),
+                  stagePassed(score) ? 'fluent' : 'none',
                 ),
-                stagePassed(score) ? 'fluent' : 'none',
               ),
-            )}
-          {(scores.units ?? []).map((score) =>
+          )}
+          {[...(scores.units ?? []), ...(second?.units ?? [])].map((score) =>
             row(
               `unit-${score.unit}`,
               t.placement.unitScore(
@@ -378,15 +450,34 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         <p className={styles.muted}>
           {notes.length > 0 ? notes.join(' ') : t.placement.kanaFromStart}
         </p>
-        {skipped.length > 0 && (
-          <p className={styles.muted}>{t.placement.skipped(skipped.at(-1)?.code ?? '')}</p>
+        {!offer && skipped.length > 0 && (
+          <p className={styles.muted}>
+            {startCity === FIRST_CITY
+              ? t.placement.skipped(skipped.at(-1)?.code ?? '')
+              : t.placement.skippedCity(
+                  cityAt(0).name,
+                  cityName,
+                  skipped.filter((unit) => unitCity(unit.id) === startCity).at(-1)?.code ?? '',
+                )}
+          </p>
         )}
       </div>
       <div className={styles.foot}>
-        <Button block onClick={begin} loading={busy} autoFocus>
-          {t.common.start}
-        </Button>
-        {(skipped.length > 0 || scripts.length > 0) && (
+        {offer ? (
+          <>
+            <Button block onClick={takeSecond} autoFocus>
+              {t.placement.offerYes(cityAt(1).name)}
+            </Button>
+            <Button block variant="ghost" onClick={() => setStayFirst(true)}>
+              {t.placement.offerNo(cityAt(0).name)}
+            </Button>
+          </>
+        ) : (
+          <Button block onClick={begin} loading={busy} autoFocus>
+            {t.common.start}
+          </Button>
+        )}
+        {!offer && (skipped.length > 0 || scripts.length > 0) && (
           <Button block variant="ghost" onClick={beginner}>
             {t.placement.fromStart}
           </Button>

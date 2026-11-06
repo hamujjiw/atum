@@ -25,6 +25,7 @@ import {
   nextUnitProbe,
   placementStartUnit,
   probeUnits,
+  cityOffer,
   unitProbeQuestions,
   type StageScore,
 } from '../../src/domain/placement.ts'
@@ -234,6 +235,30 @@ test('tes penempatan: paling jauh melewati Tahap 4, sisanya selalu dijalani', ()
   const scores = { hiragana, katakana: null, stages: [1, 3, 5, 7, 8].map(pass) }
   expect(placementStartUnit(scores, stages)).toBe('u9')
   expect(probeUnits(scores, stages)).toEqual([])
+})
+
+test('tes penempatan: tes Hiroshima hanya ditawarkan kalau bagian Fukuoka hampir sempurna', () => {
+  const fluent = [
+    { tier: 'dasar' as const, correct: 4, total: 4 },
+    { tier: 'lanjut' as const, correct: 4, total: 4 },
+  ]
+  const post = (stage: number, correct = 6) => ({ stage, correct, total: 6 })
+  const scores = (stages: ReturnType<typeof post>[], katakana = fluent) => ({
+    hiragana: fluent,
+    katakana,
+    stages,
+  })
+  expect(cityOffer(scores([post(1), post(3), post(4)]), 4)).toBe(true)
+  expect(cityOffer(scores([post(1), post(3), post(4, 5)]), 4)).toBe(true)
+  // Dua salah di seluruh pos: tidak ditawarkan walau semua pos lulus.
+  expect(cityOffer(scores([post(1, 5), post(3), post(4, 5)]), 4)).toBe(false)
+  expect(cityOffer(scores([post(1), post(3, 4), post(2)]), 4)).toBe(false)
+  expect(cityOffer(scores([post(1), post(3)]), 4)).toBe(false)
+  expect(cityOffer(scores([post(1), post(3), post(4)], [fluent[0]!]), 4)).toBe(false)
+  // Tanpa tawaran, tahap terakhir Fukuoka diuji per unit, jadi nilai bagus tetap mulai di Fukuoka.
+  const stages = [1, 2, 3, 4].map((id) => ({ id, units: [`k${id}a`, `k${id}b`] }))
+  const almost = scores([post(1, 5), post(3), post(4, 5)])
+  expect(probeUnits(almost, stages, 3)).toEqual(['k4a', 'k4b'])
 })
 
 test('tes penempatan: kosakata hanya diuji kalau hiragana dan katakana sama-sama lulus', () => {
