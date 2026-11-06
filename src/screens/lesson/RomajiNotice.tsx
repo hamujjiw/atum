@@ -1,5 +1,4 @@
 import { Button, Cat } from '@/components/ui'
-import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -18,7 +17,6 @@ interface RomajiNoticeProps {
 export function RomajiNotice({ onReady, onKeepRomaji }: RomajiNoticeProps) {
   const { cat } = useStats()
   useScrollTop()
-  useCueOnMount('celebrate')
   return (
     <main className={styles.screen}>
       <div className={cx(styles.hero, 'mizutama')}>

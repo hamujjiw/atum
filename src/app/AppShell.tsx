@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import { Splash } from '@/components/app/Splash'
 import { useTheme } from '@/hooks/useTheme'
 import { isWideRoute } from './desktopLayout'
 import styles from './AppShell.module.css'
@@ -13,6 +14,7 @@ export function AppShell() {
 
   return (
     <div className={styles.shell} data-wide={isWideRoute(pathname) || undefined}>
+      <Splash />
       <Outlet />
     </div>
   )

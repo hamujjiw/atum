@@ -1,0 +1,57 @@
+import { useState, type CSSProperties } from 'react'
+import { Paw } from '@/components/ui'
+import { setSplashPlaying } from '@/hooks/useSplashDone'
+import { cx } from '@/lib/cx'
+import { t } from '@/strings'
+import styles from './Splash.module.css'
+
+/**
+ * Halaman yang tidak memakai animasi pembuka: sambutan punya pembukanya sendiri, kembali dari login harus langsung
+ * lanjut, dan halaman pengembangan.
+ */
+const SKIP = ['/mulai', '/masuk/lanjut', '/masuk/sandi-baru', '/_komponen', '/gerak-kucing']
+
+let played = false
+
+/** Sekali per pemuatan halaman. Pengujian otomatis (navigator.webdriver) tidak memutarnya supaya tidak tertahan. */
+function wanted(): boolean {
+  if (played || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return false
+  played = true
+  const playing = !SKIP.some((path) => window.location.pathname.startsWith(path))
+  setSplashPlaying(playing)
+  return playing
+}
+
+/** Animasi pembuka atum setiap kali web dibuka; ketuk untuk melewatinya. */
+export function Splash() {
+  const [show, setShow] = useState(wanted)
+  const hide = () => {
+    setShow(false)
+    setSplashPlaying(false)
+  }
+  if (!show) return null
+  return (
+    <div
+      className={cx(styles.splash, 'mizutama')}
+      aria-hidden="true"
+      onClick={hide}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) hide()
+      }}
+    >
+      <span className={styles.lockup}>
+        <span className={styles.paw}>
+          <Paw size={96} />
+        </span>
+        <span className={styles.word}>
+          {[...t.app.name].map((letter, index) => (
+            <span key={index} style={{ '--delay': `${380 + index * 70}ms` } as CSSProperties}>
+              {letter}
+            </span>
+          ))}
+        </span>
+      </span>
+    </div>
+  )
+}

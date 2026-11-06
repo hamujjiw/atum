@@ -431,7 +431,8 @@ test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async
   const typing = page.getByLabel('Ketik balasanmu')
   for (let turn = 0; turn < 5; turn += 1) {
     const done = page.getByText('Obrolan selesai!')
-    await expect(replies.or(typing).or(done)).toBeVisible()
+    // Kucing berjalan masuk dan lawan bicara mengetik dulu, jadi di mesin yang sibuk butuh lebih dari 5 detik.
+    await expect(replies.or(typing).or(done)).toBeVisible({ timeout: 15_000 })
     if (await done.isVisible()) break
     if (await typing.isVisible()) {
       // Balasan ketik tidak dinilai salah: yang meleset jauh tetap diberi contoh cara bilangnya.

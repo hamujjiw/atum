@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import { stageNumber, tahapOf } from '@/domain/city'
@@ -61,24 +61,39 @@ export function PawMap({
   const units = stages.flatMap((stage) => stage.units.map((unit) => ({ stage, unit })))
   const unitKey = units.map(({ unit }) => unit.meta.id).join()
   const [activeId, setActiveId] = useState<string | undefined>(undefined)
+  const [bannerNear, setBannerNear] = useState(false)
+  // Kartu hanya bergerak masuk kalau berganti karena peta digulir, tidak saat peta baru dibuka.
+  const [animate, setAnimate] = useState(false)
   const [jump, setJump] = useState<'up' | 'down' | null>(null)
+  const [settled, setSettled] = useState(false)
 
   // Kartu unit di atas mengikuti unit yang sedang lewat di bawahnya, dan tombol panah muncul kalau
-  // pelajaran yang sedang berjalan keluar dari layar.
-  useEffect(() => {
+  // pelajaran yang sedang berjalan keluar dari layar. Diukur sebelum peta digambar supaya tidak berkedip.
+  useLayoutEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
       const map = mapRef.current
       const bar = barRef.current
       if (!map || !bar) return
-      const line = bar.getBoundingClientRect().bottom + 12
+      const barBox = bar.getBoundingClientRect()
+      const line = barBox.bottom + 12
+      // Unit pertama tiap tahap dimulai dari banner tahapnya.
       let active: string | undefined
       for (const block of map.querySelectorAll<HTMLElement>('[data-unit]')) {
-        if (block.getBoundingClientRect().top > line) break
+        const start = block.dataset.first ? block.closest('section') : block
+        if ((start ?? block).getBoundingClientRect().top > line) break
         active = block.dataset.unit
       }
       setActiveId(active)
+      // Banner tahap yang sedang lewat di dekat kartu sudah memberi tahu tempatnya, jadi kartu disembunyikan
+      // supaya tidak menutupinya.
+      setBannerNear(
+        [...map.querySelectorAll<HTMLElement>('[data-banner]')].some((banner) => {
+          const box = banner.getBoundingClientRect()
+          return box.bottom > barBox.top && box.top < barBox.bottom + BANNER_GAP
+        }),
+      )
       const current = map.querySelector('[data-current]')?.getBoundingClientRect()
       setJump(
         !current
@@ -93,12 +108,24 @@ export function PawMap({
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
+    // Guliran otomatis ke pelajaran yang sedang berjalan saat peta dibuka bukan guliran pengguna.
+    const openedAt = performance.now()
+    const onScroll = () => {
+      if (performance.now() - openedAt > SETTLE_MS) setAnimate(true)
+      schedule()
+    }
     update()
-    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', schedule)
+    // Tombol panah baru dinilai setelah guliran pembuka selesai, supaya tidak berkedip sekejap.
+    const settle = window.setTimeout(() => {
+      setSettled(true)
+      update()
+    }, SETTLE_MS)
     return () => {
+      window.clearTimeout(settle)
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', schedule)
     }
   }, [unitKey])
@@ -114,7 +141,8 @@ export function PawMap({
           barRef={barRef}
           stage={shown.stage}
           unit={shown.unit}
-          hidden={!active}
+          hidden={!active || bannerNear}
+          animate={animate}
           onGuide={handlers.onGuide}
         />
       )}
@@ -127,6 +155,7 @@ export function PawMap({
               <Fragment key={unit.meta.id}>
                 <UnitBlock
                   unit={unit}
+                  first={unitIndex === 0}
                   side={step % 2 === 0 ? 'right' : 'left'}
                   catStage={catStage}
                   openLessonId={openLessonId}
@@ -157,7 +186,7 @@ export function PawMap({
           )}
         </section>
       ))}
-      {jump && (
+      {settled && jump && (
         <div className={styles.jumpWrap}>
           <button
             type="button"
@@ -180,23 +209,34 @@ export function PawMap({
 
 /** Jarak dari bawah layar (bar tab) yang dianggap sudah keluar dari pandangan. */
 const JUMP_MARGIN = 96
+/** Banner tahap sedekat ini di bawah kartu unit menyembunyikan kartu. */
+const BANNER_GAP = 72
+/** Guliran dalam selang ini setelah peta dibuka berasal dari peta sendiri. */
+const SETTLE_MS = 400
 
 function UnitBar({
   barRef,
   stage,
   unit,
   hidden,
+  animate,
   onGuide,
 }: {
   barRef: Ref<HTMLDivElement>
   stage: StageView
   unit: UnitView
   hidden: boolean
+  animate: boolean
   onGuide: (unit: UnitView) => void
 }) {
   const locked = unit.status === 'locked'
   return (
-    <div className={styles.barWrap} data-hidden={hidden || undefined} aria-hidden={hidden}>
+    <div
+      className={styles.barWrap}
+      data-hidden={hidden || undefined}
+      data-animate={animate || undefined}
+      aria-hidden={hidden}
+    >
       <div className={styles.barInner}>
         <div ref={barRef} className={styles.unitBar} data-tahap={tahapOf(stage.meta)}>
           <span key={unit.meta.id} className={styles.barText}>
@@ -224,7 +264,7 @@ function UnitBar({
 
 function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: StageView) => void }) {
   return (
-    <div className={styles.stageBanner}>
+    <div className={styles.stageBanner} data-banner>
       <span className={styles.stageText}>
         <span className={styles.stageSub}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
         <span className={styles.stageTitle}>{stage.meta.title}</span>
@@ -240,6 +280,8 @@ function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: Stag
 }
 
 interface UnitBlockProps extends MapHandlers {
+  /** Unit pertama di tahapnya: dimulai dari banner tahap. */
+  first: boolean
   unit: UnitView
   side: 'left' | 'right'
   catStage: CatStage
@@ -250,6 +292,7 @@ interface UnitBlockProps extends MapHandlers {
 
 function UnitBlock({
   unit,
+  first,
   side,
   catStage,
   openLessonId,
@@ -266,7 +309,7 @@ function UnitBlock({
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
 
   return (
-    <div className={styles.unitBlock} data-unit={meta.id}>
+    <div className={styles.unitBlock} data-unit={meta.id} data-first={first || undefined}>
       <button
         type="button"
         className={cx(styles.divider, done && styles.dividerDone, locked && styles.dividerLocked)}

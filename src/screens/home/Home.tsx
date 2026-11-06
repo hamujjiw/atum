@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
@@ -12,6 +12,7 @@ import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useSplashDone } from '@/hooks/useSplashDone'
 import { useArrivalSeen } from '@/hooks/useArrival'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
@@ -68,6 +69,7 @@ export function Home() {
   const [streakOpen, setStreakOpen] = useState(false)
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
+  const splashDone = useSplashDone()
   const [status, setStatus] = useState<Status>(
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
   )
@@ -90,12 +92,18 @@ export function Home() {
     return () => window.clearTimeout(timer)
   }, [status])
 
-  useEffect(() => {
+  // Gulir ke pelajaran yang sedang berjalan sebelum peta digambar, supaya peta tidak melompat setelah tampil.
+  // Lewat requestAnimationFrame (masih sebelum gambar pertama) karena AppShell mengembalikan gulir ke atas
+  // sesudah efek halaman ini.
+  useLayoutEffect(() => {
     if (status !== 'ready') return
-    const target = currentRef.current
-    if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
-      target.scrollIntoView({ block: 'center' })
-    }
+    const frame = requestAnimationFrame(() => {
+      const target = currentRef.current
+      if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
+        target.scrollIntoView({ block: 'center' })
+      }
+    })
+    return () => cancelAnimationFrame(frame)
   }, [status])
 
   const startLesson = useCallback(
@@ -346,7 +354,8 @@ export function Home() {
           skipTarget === null &&
           ticketTo === null &&
           !streakOpen &&
-          loginFor === null
+          loginFor === null &&
+          splashDone
         }
         onStart={() => navigate('/ngobrol')}
       />

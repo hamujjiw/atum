@@ -155,6 +155,9 @@
   animation: bar-drop var(--duration-slow) var(--ease-out);
 }
 
+/* Kartu bergerak masuk hanya kalau berganti karena peta digulir, tidak saat peta baru dibuka. */
+.barWrap:not([data-animate]) .barInner,
+.barWrap:not([data-animate]) .barText,
 .barWrap[data-hidden] .barInner {
   animation: none;
 }
