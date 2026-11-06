@@ -806,3 +806,16 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   await page.getByRole('button', { name: 'Kembali ke peta' }).click()
   await expect(page).toHaveURL(/\/belajar/)
 })
+
+test('romaji berhenti: pemberitahuan sekali sebelum pelajaran pertama tanpa romaji', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Tahap 3/)
+  await page.goto('/pelajaran/u5-l1')
+  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toBeVisible()
+  await button(page, 'Siap!').click()
+  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
+  await page.goto('/pelajaran/u5-l1')
+  await expect(page.getByText('Pola baru').first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
+})

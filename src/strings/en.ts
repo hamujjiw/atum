@@ -547,6 +547,12 @@ export const t: Strings = {
     levelUp: (level: number) => `Up to Lv ${level}!`,
   },
 
+  romajiNotice: {
+    title: 'You can read kana now!',
+    body: 'From here on, sentences show without romaji. Kanji still get furigana on top.',
+    ready: "I'm ready",
+    keep: 'Keep romaji',
+  },
   catGrew: {
     chip: (level: number) => `Your cat grew! · Lv ${level}`,
     from: (from: string, to: string) => `${from} → ${to}`,

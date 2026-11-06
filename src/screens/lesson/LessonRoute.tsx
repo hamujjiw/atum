@@ -23,15 +23,16 @@ import { LoginPrompt } from '../login/LoginPrompt'
 import { CatGrew } from './CatGrew'
 import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
+import { RomajiNotice } from './RomajiNotice'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 
-type Phase = 'play' | 'summary' | 'grew' | 'finger' | 'login'
+type Phase = 'notice' | 'play' | 'summary' | 'grew' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
   const navigate = useNavigate()
-  const { progress, srs } = useAppState()
+  const { progress, srs, user } = useAppState()
   const { cat } = useStats()
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
@@ -52,7 +53,14 @@ export function LessonRoute() {
     if (admin && Number.isInteger(picked) && picked >= 1 && picked <= total) return picked - 1
     return done >= total ? 0 : done
   })
-  const [phase, setPhase] = useState<Phase>('play')
+  // Pertama kali masuk unit tanpa romaji (kana sudah tamat): beri tahu dulu, dengan pilihan tetap memakai romaji.
+  const [phase, setPhase] = useState<Phase>(() =>
+    found?.unit.romajiMode === 'never' &&
+    !user?.settings.romajiNotice &&
+    user?.settings.romaji !== 'always'
+      ? 'notice'
+      : 'play',
+  )
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
   const seed = usePuzzleSeed()
@@ -131,6 +139,21 @@ export function LessonRoute() {
     else if (outcome.lessonCompleted) setPhase('finger')
     else if (outcome.askToSignIn) setPhase('login')
     else home()
+  }
+
+  if (phase === 'notice') {
+    return (
+      <RomajiNotice
+        onReady={() => {
+          void progressService.updateSettings({ romajiNotice: true })
+          setPhase('play')
+        }}
+        onKeepRomaji={() => {
+          void progressService.updateSettings({ romajiNotice: true, romaji: 'always' })
+          setPhase('play')
+        }}
+      />
+    )
   }
 
   if (phase === 'play') {

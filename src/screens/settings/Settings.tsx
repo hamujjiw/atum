@@ -24,7 +24,7 @@ import {
   progressService,
   type Locale,
 } from '@/services'
-import type { RomajiAid, Settings as SettingsDoc, ThemeMode, VoiceSource } from '@/services/types'
+import type { RomajiAid, ThemeMode, VoiceSource } from '@/services/types'
 import { t } from '@/strings'
 import { AdminRetention } from './AdminRetention'
 import styles from './Settings.module.css'
@@ -38,18 +38,7 @@ const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
 const VOICE_SAMPLE = 'はじめまして。リナです。'
 
 const TOGGLES: {
-  key: Exclude<
-    keyof SettingsDoc,
-    | 'furigana'
-    | 'romaji'
-    | 'theme'
-    | 'voice'
-    | 'arrivals'
-    | 'look'
-    | 'catName'
-    | 'ticketFailedAt'
-    | 'city'
-  >
+  key: 'autoAudio' | 'sfx' | 'music' | 'haptics'
   icon: IconName
   tone: string
 }[] = [

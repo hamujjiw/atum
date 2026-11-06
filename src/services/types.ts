@@ -35,6 +35,8 @@ export type VoiceSource = 'device' | 'recorded'
 
 export interface Settings {
   romaji?: RomajiAid
+  /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
+  romajiNotice?: boolean
   theme?: ThemeMode
   /** Bawaan: suara perangkat, rekaman hanya dipakai kalau perangkat tidak punya suara Jepang. */
   voice?: VoiceSource

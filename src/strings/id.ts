@@ -576,6 +576,12 @@ export const t = {
     levelUp: (level: number) => `Naik ke Lv ${level}!`,
   },
 
+  romajiNotice: {
+    title: 'Kamu sudah bisa kana!',
+    body: 'Mulai sekarang kalimat tampil tanpa romaji. Kanji tetap dibantu furigana di atasnya.',
+    ready: 'Siap!',
+    keep: 'Tetap pakai romaji',
+  },
   catGrew: {
     chip: (level: number) => `Kucingmu tumbuh! · Lv ${level}`,
     from: (from: string, to: string) => `${from} → ${to}`,
