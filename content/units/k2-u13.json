@@ -1092,7 +1092,7 @@
                 "id": "Bicara bahasa Jepang itu menyenangkan."
               },
               "tokens": ["日本語", "を", "話す", "の", "は", "たのしい", "です"],
-              "distractors": ["にがて", "じゃないです"],
+              "distractors": ["はじまります", "じゃないです"],
               "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"]
             },
             {
@@ -1680,35 +1680,42 @@
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "はじめてなので、よくわかりません。",
-                "audioText": "はじめてなので よくわかりません"
+                "jp": "道がわからないので、ちずを見ます。",
+                "audioText": "みちがわからないので ちずをみます"
               },
               "choices": [
-                "Karena baru pertama kali, saya kurang paham.",
-                "Saya belum tahu datang ke pesta atau tidak.",
-                "Di sini tenang, jadi saya bisa santai membaca buku."
+                "Karena tidak tahu jalannya, saya lihat peta.",
+                "Karena sedang hujan, saya menonton TV di rumah.",
+                "Saya suka memasak."
               ],
-              "answer": "Karena baru pertama kali, saya kurang paham.",
-              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Karena tidak tahu jalannya, saya lihat peta."
-              },
-              "choices": [
-                "道がわからないので、ちずを見ます。",
-                "雨がふっていますから、うちでテレビを見ます。",
-                "あたまがいたいので、少し休みます。"
-              ],
-              "answer": "道がわからないので、ちずを見ます。",
+              "answer": "Karena tidak tahu jalannya, saya lihat peta.",
               "items": [
                 "pattern:node",
                 "vocab:michi",
                 "vocab:wakarimasu",
                 "vocab:chizu",
                 "vocab:mimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kamu tahu kapalnya berangkat jam berapa?"
+              },
+              "choices": [
+                "ふねが何時に出るか、しっていますか。",
+                "そこに犬がいますか。",
+                "へやにだれがいますか。"
+              ],
+              "answer": "ふねが何時に出るか、しっていますか。",
+              "items": [
+                "pattern:ka-umekomi",
+                "vocab:fune",
+                "vocab:nanji",
+                "vocab:demasu",
+                "vocab:shirimasu",
+                "vocab:imasu"
               ]
             },
             {
@@ -1737,7 +1744,7 @@
                 "audioText": "おそくなるので さきにかえってください"
               },
               "tokens": ["Saya", "akan", "telat", "jadi", "silakan", "pulang", "duluan"],
-              "distractors": ["buah", "tiga", "stasiun"],
+              "distractors": ["kacamata", "menunggu", "menyanyi"],
               "items": ["pattern:node", "pattern:te-kudasai", "vocab:narimasu", "vocab:kaerimasu"],
               "bare": true
             },
@@ -1745,19 +1752,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Karena tidak tahu jalannya, saya lihat peta.",
-                "before": "道がわからないので、",
-                "after": "を見ます。"
+                "id": "Karena baru pertama kali, saya kurang paham.",
+                "before": "",
+                "after": "なので、よくわかりません。"
               },
-              "choices": ["ちず", "スーパー", "てんちょう"],
-              "answer": "ちず",
-              "items": [
-                "pattern:node",
-                "vocab:michi",
-                "vocab:wakarimasu",
-                "vocab:chizu",
-                "vocab:mimasu"
-              ],
+              "choices": ["はじめて", "たぶん", "まっすぐ"],
+              "answer": "はじめて",
+              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"],
               "bare": true
             }
           ]
@@ -1776,7 +1777,7 @@
               "prompt": {
                 "id": "museum seni"
               },
-              "choices": ["びじゅつかん", "にがて", "はじまります", "セーター"],
+              "choices": ["びじゅつかん", "はじまります", "にがて", "パイロット"],
               "answer": "びじゅつかん",
               "items": ["vocab:bijutsukan"]
             },
@@ -1824,7 +1825,7 @@
                 "id": "Kamu tahu museumnya buka sampai jam berapa?"
               },
               "tokens": ["びじゅつかん", "は", "何時", "まで", "か", "しって", "います", "か"],
-              "distractors": ["はじまります", "でしょう"],
+              "distractors": ["にがて", "や"],
               "items": [
                 "pattern:ka-umekomi",
                 "vocab:bijutsukan",
@@ -1837,47 +1838,24 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Maaf, di sini jangan memotret.",
-                "before": "すみません、ここでは",
-                "after": "ください。"
+                "id": "Boleh memotret di sini?",
+                "before": "ここで",
+                "after": "をとってもいいですか。"
               },
-              "choices": ["とらないで", "はじまらないで", "おくらないで"],
-              "answer": "とらないで",
-              "items": ["vocab:sumimasen", "vocab:koko", "vocab:torimasu"]
+              "choices": ["しゃしん", "びじゅつかん", "えきいん"],
+              "answer": "しゃしん",
+              "items": ["vocab:koko", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Boleh memotret di sini?"
+                "id": "Ayo tanya dulu boleh memotret atau tidak."
               },
-              "choices": [
-                "ここでしゃしんをとってもいいですか。",
-                "ここでしゃしんをとらせてもらいました。",
-                "ここでしゃしんをとろう。"
-              ],
-              "answer": "ここでしゃしんをとってもいいですか。",
-              "items": ["vocab:koko", "vocab:shashin", "vocab:torimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "はじめてなので、よくわかりません。",
-                "audioText": "はじめてなので よくわかりません"
-              },
-              "tokens": ["Karena", "baru", "pertama", "kali", "saya", "kurang", "paham"],
-              "distractors": ["mengerti", "konser", "sangat"],
-              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "しゃしんをとってもいいかどうか きいてみましょう",
               "choices": [
                 "しゃしんをとってもいいかどうか、聞いてみましょう。",
                 "ここでしゃしんをとってもいいですか。",
-                "しゃしんをとってもらいました。"
+                "しゃしんをとりたいんですが、いいですか。"
               ],
               "answer": "しゃしんをとってもいいかどうか、聞いてみましょう。",
               "items": [
@@ -1889,55 +1867,69 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "すみません、ここではとらないでください。",
+                "audioText": "すみません ここではとらないでください"
+              },
+              "tokens": ["Maaf", "di", "sini", "jangan", "memotret"],
+              "distractors": ["bekerja", "kue", "menyanyi"],
+              "items": ["vocab:sumimasen", "vocab:koko", "vocab:torimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "はじめてなので よくわかりません",
+              "choices": [
+                "はじめてなので、よくわかりません。",
+                "ここはしずかなので、ゆっくり本が読めます。",
+                "おまつりは何時にはじまるか、わかりません。"
+              ],
+              "answer": "はじめてなので、よくわかりません。",
+              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Boleh memotret di sini?",
-                "before": "ここでしゃしんを",
-                "after": "いいですか。"
+                "id": "Ayo tanya dulu boleh memotret atau tidak.",
+                "before": "しゃしんを",
+                "after": "いいかどうか、聞いてみましょう。"
               },
-              "choices": ["とっても", "はじまっても", "入れても"],
+              "choices": ["とっても", "はじまっても", "休んでも"],
               "answer": "とっても",
-              "items": ["vocab:koko", "vocab:shashin", "vocab:torimasu"]
+              "items": [
+                "pattern:ka-dou-ka",
+                "vocab:shashin",
+                "vocab:torimasu",
+                "vocab:ii",
+                "vocab:kikimasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Maaf, di sini jangan memotret."
+                "id": "Karena baru pertama kali, saya kurang paham."
               },
-              "tokens": ["すみません", "ここ", "で", "は", "とらないで", "ください"],
-              "distractors": ["びじゅつかん", "んですか"],
-              "items": ["vocab:sumimasen", "vocab:koko", "vocab:torimasu"]
+              "tokens": ["はじめて", "なので", "よく", "わかりません"],
+              "distractors": ["びじゅつかん", "ください"],
+              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "はじめてなので、よくわかりません。",
-                "audioText": "はじめてなので よくわかりません"
+                "jp": "びじゅつかんは何時までか、しっていますか。",
+                "audioText": "びじゅつかんはなんじまでか しっていますか"
               },
               "choices": [
-                "Karena baru pertama kali, saya kurang paham.",
-                "Di sini tenang, jadi saya bisa santai membaca buku.",
+                "Kamu tahu museumnya buka sampai jam berapa?",
+                "Kamu tahu kapalnya berangkat jam berapa?",
                 "Saya tidak tahu festivalnya mulai jam berapa."
               ],
-              "answer": "Karena baru pertama kali, saya kurang paham.",
-              "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Kamu tahu museumnya buka sampai jam berapa?"
-              },
-              "choices": [
-                "びじゅつかんは何時までか、しっていますか。",
-                "ふねが何時に出るか、しっていますか。",
-                "おまつりは何時にはじまるか、わかりません。"
-              ],
-              "answer": "びじゅつかんは何時までか、しっていますか。",
+              "answer": "Kamu tahu museumnya buka sampai jam berapa?",
               "items": [
                 "pattern:ka-umekomi",
                 "vocab:bijutsukan",
@@ -1945,6 +1937,21 @@
                 "vocab:shirimasu",
                 "vocab:imasu"
               ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Maaf, di sini jangan memotret."
+              },
+              "choices": [
+                "すみません、ここではとらないでください。",
+                "ここでしゃしんをとらないでください。",
+                "ここで食べてはいけません。"
+              ],
+              "answer": "すみません、ここではとらないでください。",
+              "items": ["vocab:sumimasen", "vocab:koko", "vocab:torimasu"],
               "bare": true
             }
           ]
@@ -2006,28 +2013,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya belum tahu datang ke pesta atau tidak."
+                "id": "Saya tidak tahu festivalnya mulai jam berapa."
               },
-              "tokens": ["パーティー", "に", "来る", "かどうか", "まだ", "わかりません"],
-              "distractors": ["びじゅつかん", "ください"],
-              "items": [
-                "pattern:ka-dou-ka",
-                "vocab:paatii",
-                "vocab:kimasu",
-                "vocab:mada",
-                "vocab:wakarimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya tidak tahu festivalnya mulai jam berapa.",
-                "before": "おまつりは何時に",
-                "after": "か、わかりません。"
-              },
-              "choices": ["はじまる", "見える", "しまる"],
-              "answer": "はじまる",
+              "tokens": ["おまつり", "は", "何時", "に", "はじまる", "か", "わかりません"],
+              "distractors": ["びじゅつかん", "ように"],
               "items": [
                 "pattern:ka-umekomi",
                 "vocab:omatsuri",
@@ -2037,28 +2026,35 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya cari tahu tokonya buka atau tidak.",
+                "before": "店があいているかどうか、",
+                "after": "。"
+              },
+              "choices": ["しらべます", "はじまります", "つきます"],
+              "answer": "しらべます",
+              "items": [
+                "pattern:ka-dou-ka",
+                "vocab:mise",
+                "vocab:akimasu",
+                "vocab:imasu",
+                "vocab:shirabemasu"
+              ]
+            },
+            {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Kalau begitu, saya cari tahu dulu."
+                "id": "Kamu tahu kapalnya berangkat jam berapa?"
               },
               "choices": [
-                "じゃ、しらべてみます。",
-                "じゃ、ここにしましょう。",
-                "じゃ、これをください。"
+                "ふねが何時に出るか、しっていますか。",
+                "びじゅつかんは何時までか、しっていますか。",
+                "そこに犬がいますか。"
               ],
-              "answer": "じゃ、しらべてみます。",
-              "items": ["vocab:ja", "vocab:shirabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "ふねが何時に出るか、しっていますか。",
-                "audioText": "ふねがなんじにでるか しっていますか"
-              },
-              "tokens": ["Kamu", "tahu", "kapalnya", "berangkat", "jam", "berapa"],
-              "distractors": ["topi", "hotel", "putih"],
+              "answer": "ふねが何時に出るか、しっていますか。",
               "items": [
                 "pattern:ka-umekomi",
                 "vocab:fune",
@@ -2069,97 +2065,103 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "どこでかえるか おしえてください",
-              "choices": [
-                "どこで買えるか、おしえてください。",
-                "どこできっぷを買いますか。",
-                "どこでごはんを食べますか。"
-              ],
-              "answer": "どこで買えるか、おしえてください。",
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "どこで買えるか、おしえてください。",
+                "audioText": "どこでかえるか おしえてください"
+              },
+              "tokens": ["Tolong", "beri", "tahu", "di", "mana", "bisa", "membelinya"],
+              "distractors": ["ikan", "komputer", "kue"],
               "items": [
                 "pattern:ka-umekomi",
                 "pattern:te-kudasai",
                 "vocab:doko",
                 "vocab:kaimasu",
                 "vocab:oshiemasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "パーティーにくるかどうか まだわかりません",
+              "choices": [
+                "パーティーに来るかどうか、まだわかりません。",
+                "おまつりは何時にはじまるか、わかりません。",
+                "たなかさんはパーティーに行くと言いました。"
+              ],
+              "answer": "パーティーに来るかどうか、まだわかりません。",
+              "items": [
+                "pattern:ka-dou-ka",
+                "vocab:paatii",
+                "vocab:kimasu",
+                "vocab:mada",
+                "vocab:wakarimasu"
               ]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya cari tahu tokonya buka atau tidak.",
-                "before": "店が",
-                "after": "いるかどうか、しらべます。"
+                "id": "Kalau begitu, saya cari tahu dulu.",
+                "before": "",
+                "after": "、しらべてみます。"
               },
-              "choices": ["あいて", "はじまって", "うたって"],
-              "answer": "あいて",
-              "items": [
-                "pattern:ka-dou-ka",
-                "vocab:mise",
-                "vocab:akimasu",
-                "vocab:imasu",
-                "vocab:shirabemasu"
-              ]
+              "choices": ["じゃ", "何か", "よろしくおねがいします"],
+              "answer": "じゃ",
+              "items": ["vocab:ja", "vocab:shirabemasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya tidak tahu festivalnya mulai jam berapa."
+                "id": "Kamu tahu kapalnya berangkat jam berapa?"
               },
-              "tokens": ["おまつり", "は", "何時", "に", "はじまる", "か", "わかりません"],
-              "distractors": ["はじまります", "が"],
+              "tokens": ["ふね", "が", "何時", "に", "出る", "か", "しって", "います", "か"],
+              "distractors": ["にがて", "で"],
               "items": [
                 "pattern:ka-umekomi",
-                "vocab:omatsuri",
+                "vocab:fune",
                 "vocab:nanji",
-                "vocab:hajimarimasu",
-                "vocab:wakarimasu"
+                "vocab:demasu",
+                "vocab:shirimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "店があいているかどうか、しらべます。",
-                "audioText": "みせがあいているかどうか しらべます"
+                "jp": "じゃ、しらべてみます。",
+                "audioText": "じゃ しらべてみます"
               },
               "choices": [
-                "Saya cari tahu tokonya buka atau tidak.",
-                "Pintunya terbuka.",
-                "Apakah jendelanya terbuka?"
+                "Kalau begitu, saya cari tahu dulu.",
+                "Kalau begitu, ayo pergi bareng.",
+                "Kalau begitu, saya minta apel."
               ],
-              "answer": "Saya cari tahu tokonya buka atau tidak.",
-              "items": [
-                "pattern:ka-dou-ka",
-                "vocab:mise",
-                "vocab:akimasu",
-                "vocab:imasu",
-                "vocab:shirabemasu"
-              ],
+              "answer": "Kalau begitu, saya cari tahu dulu.",
+              "items": ["vocab:ja", "vocab:shirabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Tolong beri tahu di mana bisa membelinya."
+                "id": "Saya tidak tahu festivalnya mulai jam berapa."
               },
               "choices": [
-                "どこで買えるか、おしえてください。",
-                "どこでごはんを食べますか。",
-                "どこできっぷを買いますか。"
+                "おまつりは何時にはじまるか、わかりません。",
+                "びじゅつかんは何時までか、しっていますか。",
+                "ふねが何時に出るか、しっていますか。"
               ],
-              "answer": "どこで買えるか、おしえてください。",
+              "answer": "おまつりは何時にはじまるか、わかりません。",
               "items": [
                 "pattern:ka-umekomi",
-                "pattern:te-kudasai",
-                "vocab:doko",
-                "vocab:kaimasu",
-                "vocab:oshiemasu"
+                "vocab:omatsuri",
+                "vocab:nanji",
+                "vocab:hajimarimasu",
+                "vocab:wakarimasu"
               ],
               "bare": true
             }
@@ -2228,53 +2230,30 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Bicara bahasa Jepang itu menyenangkan."
+                "id": "Saya tidak pandai bangun pagi."
               },
-              "tokens": ["日本語", "を", "話す", "の", "は", "たのしい", "です"],
-              "distractors": ["はじまります", "や"],
-              "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"]
+              "tokens": ["早く", "おきる", "の", "が", "にがて", "です"],
+              "distractors": ["はじまります", "なら"],
+              "items": ["pattern:no-ga-suki", "vocab:okimasu", "vocab:nigate"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya suka menonton film.",
-                "before": "えいがを見るのが",
+                "id": "Bicara bahasa Jepang itu menyenangkan.",
+                "before": "日本語を話すのは",
                 "after": "です。"
               },
-              "choices": ["好き", "上手", "きらい"],
-              "answer": "好き",
-              "items": ["pattern:no-ga-suki", "vocab:eiga", "vocab:mimasu", "vocab:suki"]
+              "choices": ["たのしい", "ねむい", "からい"],
+              "answer": "たのしい",
+              "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Kamu suka melakukan apa?"
+                "id": "Jalan pagi di taman itu menyegarkan."
               },
-              "choices": [
-                "何をするのが好きですか。",
-                "私はりょうりをするのが好きです。",
-                "えいがを見るのが好きです。"
-              ],
-              "answer": "何をするのが好きですか。",
-              "items": ["pattern:no-ga-suki", "pattern:desu-ka", "vocab:shimasu", "vocab:suki"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "早くおきるのがにがてです。",
-                "audioText": "はやくおきるのがにがてです"
-              },
-              "tokens": ["Saya", "tidak", "pandai", "bangun", "pagi"],
-              "distractors": ["radio", "koran", "roti"],
-              "items": ["pattern:no-ga-suki", "vocab:okimasu", "vocab:nigate"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "あさ こうえんをあるくのはきもちがいいです",
               "choices": [
                 "朝、こうえんをあるくのはきもちがいいです。",
                 "かんじを書くのはむずかしいです。",
@@ -2284,15 +2263,14 @@
               "items": ["pattern:no-wa", "vocab:asa", "vocab:kouen", "vocab:arukimasu"]
             },
             {
-              "id": "q9",
-              "type": "L09",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Karena kepala saya sakit, saya istirahat sebentar.",
-                "before": "あたまがいたいので、",
-                "after": "休みます。"
+                "jp": "あたまがいたいので、少し休みます。",
+                "audioText": "あたまがいたいので すこしやすみます"
               },
-              "choices": ["少し", "たくさん", "ぜんぶ"],
-              "answer": "少し",
+              "tokens": ["Karena", "kepala", "saya", "sakit", "saya", "istirahat", "sebentar"],
+              "distractors": ["kimono", "persiapan", "okonomiyaki"],
               "items": [
                 "pattern:node",
                 "vocab:atama",
@@ -2300,52 +2278,70 @@
                 "vocab:sukoshi",
                 "vocab:yasumimasu"
               ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "なにをするのがすきですか",
+              "choices": [
+                "何をするのが好きですか。",
+                "私はりょうりをするのが好きです。",
+                "えいがを見るのが好きです。"
+              ],
+              "answer": "何をするのが好きですか。",
+              "items": ["pattern:no-ga-suki", "pattern:desu-ka", "vocab:shimasu", "vocab:suki"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya suka menonton film.",
+                "before": "えいがを",
+                "after": "のが好きです。"
+              },
+              "choices": ["見る", "はじまる", "すむ"],
+              "answer": "見る",
+              "items": ["pattern:no-ga-suki", "vocab:eiga", "vocab:mimasu", "vocab:suki"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Karena kepala saya sakit, saya istirahat sebentar."
+                "id": "Kamu suka melakukan apa?"
               },
-              "tokens": ["あたま", "が", "いたい", "ので", "少し", "休みます"],
-              "distractors": ["にがて", "へ"],
-              "items": [
-                "pattern:node",
-                "vocab:atama",
-                "vocab:itai",
-                "vocab:sukoshi",
-                "vocab:yasumimasu"
-              ]
+              "tokens": ["何", "を", "する", "の", "が", "好き", "です", "か"],
+              "distractors": ["びじゅつかん", "ように"],
+              "items": ["pattern:no-ga-suki", "pattern:desu-ka", "vocab:shimasu", "vocab:suki"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "早くおきるのがにがてです。",
-                "audioText": "はやくおきるのがにがてです"
+                "jp": "日本語を話すのはたのしいです。",
+                "audioText": "にほんごをはなすのはたのしいです"
               },
               "choices": [
-                "Saya tidak pandai bangun pagi.",
-                "Kamu suka melakukan apa?",
-                "Saya suka menonton film."
+                "Bicara bahasa Jepang itu menyenangkan.",
+                "Saya suka memasak.",
+                "Jalan pagi di taman itu menyegarkan."
               ],
-              "answer": "Saya tidak pandai bangun pagi.",
-              "items": ["pattern:no-ga-suki", "vocab:okimasu", "vocab:nigate"],
+              "answer": "Bicara bahasa Jepang itu menyenangkan.",
+              "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Bicara bahasa Jepang itu menyenangkan."
+                "id": "Saya suka menonton film."
               },
               "choices": [
-                "日本語を話すのはたのしいです。",
+                "えいがを見るのが好きです。",
                 "私はりょうりをするのが好きです。",
-                "かんじを書くのはむずかしいです。"
+                "何をするのが好きですか。"
               ],
-              "answer": "日本語を話すのはたのしいです。",
-              "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"],
+              "answer": "えいがを見るのが好きです。",
+              "items": ["pattern:no-ga-suki", "vocab:eiga", "vocab:mimasu", "vocab:suki"],
               "bare": true
             }
           ]
@@ -2429,7 +2425,7 @@
           "id": "Saya tidak pandai bangun pagi."
         },
         "tokens": ["早く", "おきる", "の", "が", "にがて", "です"],
-        "distractors": ["はじまります", "ほう"],
+        "distractors": ["びじゅつかん", "ほう"],
         "items": ["pattern:no-ga-suki", "vocab:okimasu", "vocab:nigate"]
       },
       {
@@ -2449,80 +2445,68 @@
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "あさ こうえんをあるくのはきもちがいいです",
+        "audioText": "はじめてなので よくわかりません",
         "choices": [
-          "朝、こうえんをあるくのはきもちがいいです。",
-          "かんじを書くのはむずかしいです。",
-          "日本語を話すのはたのしいです。"
+          "はじめてなので、よくわかりません。",
+          "パーティーに来るかどうか、まだわかりません。",
+          "ここはしずかなので、ゆっくり本が読めます。"
         ],
-        "answer": "朝、こうえんをあるくのはきもちがいいです。",
-        "items": ["pattern:no-wa", "vocab:asa", "vocab:kouen", "vocab:arukimasu"]
+        "answer": "はじめてなので、よくわかりません。",
+        "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "パーティーに来るかどうか、まだわかりません。",
-          "audioText": "パーティーにくるかどうか まだわかりません"
+          "jp": "じゃ、しらべてみます。",
+          "audioText": "じゃ しらべてみます"
         },
-        "tokens": ["Saya", "belum", "tahu", "datang", "ke", "pesta", "atau", "tidak"],
-        "distractors": ["suka", "mencuri", "sepatu"],
-        "items": [
-          "pattern:ka-dou-ka",
-          "vocab:paatii",
-          "vocab:kimasu",
-          "vocab:mada",
-          "vocab:wakarimasu"
-        ]
+        "tokens": ["Kalau", "begitu", "saya", "cari", "tahu", "dulu"],
+        "distractors": ["payung", "kenapa", "sepatu"],
+        "items": ["vocab:ja", "vocab:shirabemasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "びじゅつかんは何時までか、しっていますか。",
-          "audioText": "びじゅつかんはなんじまでか しっていますか"
+          "jp": "どこで買えるか、おしえてください。",
+          "audioText": "どこでかえるか おしえてください"
         },
         "choices": [
-          "Kamu tahu museumnya buka sampai jam berapa?",
-          "Kamu tahu kapalnya berangkat jam berapa?",
-          "Saya tidak tahu festivalnya mulai jam berapa."
+          "Tolong beri tahu di mana bisa membelinya.",
+          "Pertandingan sepak bola diadakan di mana?",
+          "Ini dibuat di mana?"
         ],
-        "answer": "Kamu tahu museumnya buka sampai jam berapa?",
+        "answer": "Tolong beri tahu di mana bisa membelinya.",
         "items": [
           "pattern:ka-umekomi",
-          "vocab:bijutsukan",
-          "vocab:nanji",
-          "vocab:shirimasu",
-          "vocab:imasu"
+          "pattern:te-kudasai",
+          "vocab:doko",
+          "vocab:kaimasu",
+          "vocab:oshiemasu"
         ]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Saya cari tahu tokonya buka atau tidak."
+          "id": "Kamu suka melakukan apa?"
         },
-        "tokens": ["店", "が", "あいて", "いる", "かどうか", "しらべます"],
-        "distractors": ["にがて", "で"],
-        "items": [
-          "pattern:ka-dou-ka",
-          "vocab:mise",
-          "vocab:akimasu",
-          "vocab:imasu",
-          "vocab:shirabemasu"
-        ]
+        "tokens": ["何", "を", "する", "の", "が", "好き", "です", "か"],
+        "distractors": ["びじゅつかん", "や"],
+        "items": ["pattern:no-ga-suki", "pattern:desu-ka", "vocab:shimasu", "vocab:suki"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Karena baru pertama kali, saya kurang paham.",
-          "before": "はじめてなので、よく",
-          "after": "。"
+          "id": "Boleh memotret di sini?",
+          "before": "",
+          "after": "でしゃしんをとってもいいですか。"
         },
-        "choices": ["わかりません", "はじまりません", "しりません"],
-        "answer": "わかりません",
-        "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"]
+        "choices": ["ここ", "あそこ", "そこ"],
+        "answer": "ここ",
+        "items": ["vocab:koko", "vocab:shashin", "vocab:torimasu"]
       },
       {
         "id": "t13",
@@ -2540,72 +2524,54 @@
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya tidak tahu festivalnya mulai jam berapa."
+          "id": "Bicara bahasa Jepang itu menyenangkan."
         },
         "choices": [
-          "おまつりは何時にはじまるか、わかりません。",
-          "ふねが何時に出るか、しっていますか。",
-          "びじゅつかんは何時までか、しっていますか。"
+          "日本語を話すのはたのしいです。",
+          "私はりょうりをするのが好きです。",
+          "朝、こうえんをあるくのはきもちがいいです。"
         ],
-        "answer": "おまつりは何時にはじまるか、わかりません。",
-        "items": [
-          "pattern:ka-umekomi",
-          "vocab:omatsuri",
-          "vocab:nanji",
-          "vocab:hajimarimasu",
-          "vocab:wakarimasu"
-        ]
+        "answer": "日本語を話すのはたのしいです。",
+        "items": ["pattern:no-wa", "vocab:nihongo", "vocab:hanashimasu", "vocab:tanoshii"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Saya belum tahu datang ke pesta atau tidak.",
-          "before": "パーティーに",
-          "after": "かどうか、まだわかりません。"
+          "id": "Karena kepala saya sakit, saya istirahat sebentar.",
+          "before": "あたまがいたいので、",
+          "after": "休みます。"
         },
-        "choices": ["来る", "はじまる", "飲む"],
-        "answer": "来る",
-        "items": [
-          "pattern:ka-dou-ka",
-          "vocab:paatii",
-          "vocab:kimasu",
-          "vocab:mada",
-          "vocab:wakarimasu"
-        ],
+        "choices": ["少し", "よく", "あまり"],
+        "answer": "少し",
+        "items": ["pattern:node", "vocab:atama", "vocab:itai", "vocab:sukoshi", "vocab:yasumimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Saya cari tahu tokonya buka atau tidak."
+          "id": "Kalau begitu, saya cari tahu dulu."
         },
         "choices": [
-          "店があいているかどうか、しらべます。",
-          "リナさんがすんでいる町はしずかです。",
-          "店はしまっているみたいです。"
+          "じゃ、しらべてみます。",
+          "じゃ、いっしょに行こうよ。",
+          "じゃ、それをください。"
         ],
-        "answer": "店があいているかどうか、しらべます。",
-        "items": [
-          "pattern:ka-dou-ka",
-          "vocab:mise",
-          "vocab:akimasu",
-          "vocab:imasu",
-          "vocab:shirabemasu"
-        ],
+        "answer": "じゃ、しらべてみます。",
+        "items": ["vocab:ja", "vocab:shirabemasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "かんじを書くのはむずかしいです。",
-          "audioText": "かんじをかくのはむずかしいです"
+          "jp": "はじめてなので、よくわかりません。",
+          "audioText": "はじめてなので よくわかりません"
         },
-        "tokens": ["Menulis", "kanji", "itu", "sulit"],
-        "distractors": ["maaf", "lima", "membeli"],
-        "items": ["pattern:no-wa", "vocab:kanji", "vocab:kakimasu", "vocab:muzukashii"],
+        "tokens": ["Karena", "baru", "pertama", "kali", "saya", "kurang", "paham"],
+        "distractors": ["pelan-pelan", "sekolah", "pedas"],
+        "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasu"],
         "bare": true
       }
     ]

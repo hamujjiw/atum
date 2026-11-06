@@ -664,6 +664,7 @@ export const t: Strings = {
     padLabel: (code: string, status: string) => `Unit ${code} test, ${status}`,
     examLabel: (title: string, status: string) => `${title}, ${status}`,
     lessonLocked: 'Finish the previous lesson first',
+    kanaGate: 'Pass the previous stage exam first, then kanji begins',
     nodeLocked: 'Finish the previous unit first',
     testLocked: 'Finish all four lessons first',
     examLocked: 'Finish every unit in this stage first',

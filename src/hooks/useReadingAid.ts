@@ -11,9 +11,12 @@ export interface Aid {
   romaji: boolean
   taps: boolean
   audio: boolean
+  /** Unit yang sudah lewat tahap kana: romaji hanya tampil kalau pengguna memilih Selalu. */
+  romajiOff?: boolean
 }
 
 export const FULL_AID: Aid = { romaji: true, taps: true, audio: true }
+export const KANA_READER_AID: Aid = { ...FULL_AID, romajiOff: true }
 /** Tes penempatan: romaji dan arti ketuk dimatikan supaya tidak membocorkan jawaban. */
 export const PLACEMENT_AID: Aid = { romaji: false, taps: false, audio: true }
 /** Bagian "Tanpa bantuan" di akhir ulangan: tanpa romaji, arti ketuk, dan suara. */
@@ -28,8 +31,9 @@ export function useAid(): Aid {
 /** Menentukan apakah romaji perlu tampil di atas satu suku kata. */
 export function useReadingAid() {
   const { user, srs } = useAppState()
-  const { romaji } = useAid()
-  const mode = romaji ? (user?.settings.romaji ?? 'auto') : 'never'
+  const { romaji, romajiOff } = useAid()
+  const setting = user?.settings.romaji ?? 'auto'
+  const mode = !romaji || (romajiOff && setting !== 'always') ? 'never' : setting
 
   const readable = useMemo(() => {
     const chars = new Set<string>()

@@ -17,6 +17,8 @@ export interface UnitView {
   lessons: LessonView[]
   lessonsDone: number
   test: { status: NodeStatus; score?: number }
+  /** Terkunci hanya karena gerbang kana: ujian tahap sebelumnya belum lulus. */
+  gated?: boolean
 }
 
 export interface StageView {
@@ -81,7 +83,25 @@ export function isLessonDone(progress: ProgressDoc, lesson: LessonMeta): boolean
   return (progress.lessons[lesson.id]?.sessionsDone ?? 0) >= lesson.sessions
 }
 
-export function buildCourseView(course: Course, progress: ProgressDoc): CourseView {
+/**
+ * Gerbang kana terbuka kalau ujiannya lulus, semua kana sudah ada di hafalan (tes awal atau tab Huruf), atau
+ * pengguna sudah mulai belajar di tahap itu sebelum gerbangnya ada.
+ */
+function gateOpen(progress: ProgressDoc, stage: StageMeta, kanaReady: boolean): boolean {
+  if (!stage.kanaGate || kanaReady) return true
+  if (progress.units[stage.kanaGate]?.status === 'completed') return true
+  return stage.units.some(
+    (unit) =>
+      progress.units[unit.id] !== undefined ||
+      unit.lessons.some((lesson) => (progress.lessons[lesson.id]?.sessionsDone ?? 0) > 0),
+  )
+}
+
+export function buildCourseView(
+  course: Course,
+  progress: ProgressDoc,
+  kanaReady = false,
+): CourseView {
   let previousCompleted = true
   // Unit yang sedang berjalan per kota; yang dipakai adalah kota terbuka paling jauh (lewat tiket atau tamat).
   const currentByCity = new Map<string, { unit: string; lesson: string | null }>()
@@ -96,7 +116,9 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
       cityOpen = previousCompleted || ticketPassed(progress, entering)
       previousCompleted = cityOpen
     }
-    const units = stage.units.map((unit): UnitView => {
+    const gated = previousCompleted && !gateOpen(progress, stage, kanaReady)
+    if (gated) previousCompleted = false
+    const units = stage.units.map((unit, unitIndex): UnitView => {
       const completed = progress.units[unit.id]?.status === 'completed'
       const unlocked = previousCompleted
       previousCompleted = completed
@@ -139,6 +161,7 @@ export function buildCourseView(course: Course, progress: ProgressDoc): CourseVi
         lessons,
         lessonsDone,
         test: { status: testStatus, score: progress.units[unit.id]?.testScore },
+        gated: gated && unitIndex === 0 && !completed,
       }
     })
 

@@ -25,7 +25,7 @@ import {
   runProgress,
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
-import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, FULL_AID, KANA_READER_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -108,6 +108,8 @@ export function LessonPlayer({
   const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const teaches = mode === 'lesson' || mode === 'learn'
   const silent = mode === 'placement'
+  // Unit sesudah kana tamat tidak memakai romaji di kalimat (kecuali pengaturan Romaji Selalu).
+  const aid = romajiMode === 'never' ? KANA_READER_AID : FULL_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(() => new Set(Object.keys(srs.items)))
@@ -358,7 +360,7 @@ export function LessonPlayer({
   }
 
   return (
-    <AidContext value={silent ? PLACEMENT_AID : FULL_AID}>
+    <AidContext value={silent ? PLACEMENT_AID : aid}>
       <div className={styles.screen}>
         <div className={styles.top}>
           <IconButton
@@ -440,7 +442,7 @@ export function LessonPlayer({
           (phase === 'answering' || phase === 'checked') &&
           (!pop || leaving) && (
             <>
-              <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : FULL_AID}>
+              <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : aid}>
                 <SpeakerMood value={speakerMood}>
                   <div
                     className={cx(styles.body, leaving && styles.leave)}

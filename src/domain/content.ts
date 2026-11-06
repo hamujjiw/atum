@@ -213,6 +213,8 @@ export interface UnitMeta {
 export interface StageMeta {
   /** Id global (Kota 2 mulai dari 9); nomor yang tampil ada di `number`. */
   id: number
+  /** Gerbang kana: id ujian tahap yang harus lulus dulu sebelum tahap ini (tempat kanji dimulai) terbuka. */
+  kanaGate?: string
   /** Kota tempat tahap ini, dan nomornya di dalam kota itu. */
   city?: string
   number?: number

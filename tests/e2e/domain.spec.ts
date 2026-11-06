@@ -35,6 +35,8 @@ import {
 } from '../../src/domain/placement.ts'
 import type { CitySign, Item, Question } from '../../src/domain/content.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
+import { buildCourseView } from '../../src/domain/courseView.ts'
+import stagesJson from '../../content/stages.json' with { type: 'json' }
 
 const upcoming = (run: ReturnType<typeof createRun>) =>
   run.entries.slice(run.position).map((entry) => entry.index)
@@ -501,7 +503,9 @@ test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya',
   // Kota 1 tanpa kanji sama sekali.
   const kota1 = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => unit(`k1-u${n}`)).join('')
   expect(/[一-龯]/.test(kota1)).toBe(false)
-  // にほん dikenalkan dalam kana di Kota 1, lalu ditulis 日本 mulai Unit 3 Hiroshima.
+  // Hiroshima Tahap 1 menamatkan kana, jadi juga tanpa kanji.
+  expect(/[一-龯]/.test(unit('u3') + unit('u3b'))).toBe(false)
+  // にほん dikenalkan dalam kana di Kota 1, lalu ditulis 日本 mulai Hiroshima Tahap 2 (u4).
   expect(unit('k1-u5')).toContain('にほん')
   expect(unit('u4')).toContain('日本')
   expect(unit('u4')).not.toMatch(/"にほんじん/)
@@ -509,7 +513,7 @@ test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya',
   expect(items.find((item) => item.id === 'vocab:nihon')).toMatchObject({
     jp: 'にほん',
     kanji: '日本',
-    kanjiFrom: 'u3',
+    kanjiFrom: 'u4',
   })
 })
 
@@ -613,4 +617,26 @@ test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', ()
   for (const question of questions) {
     if (question.type === 'L03') expect(question.prompt.jp).not.toMatch(/^(N|〜)/)
   }
+})
+
+test('gerbang kana: tahap tempat kanji mulai menunggu ujian tahap sebelumnya', () => {
+  const course = stagesJson as unknown as Parameters<typeof buildCourseView>[0]
+  const gate = course.stages.find((stage) => stage.kanaGate)
+  expect(gate?.units[0]?.id).toBe('u4')
+  const progress = emptyProgress()
+  for (const stage of course.stages) {
+    for (const unit of stage.units) {
+      if (unit.id === 'u4') break
+      progress.units[unit.id] = { status: 'completed' }
+    }
+    if (stage === gate) break
+  }
+  const u4 = (view: ReturnType<typeof buildCourseView>) =>
+    view.stages.flatMap((stage) => stage.units).find((unit) => unit.meta.id === 'u4')
+  const closed = u4(buildCourseView(course, progress))
+  expect(closed?.status).toBe('locked')
+  expect(closed?.gated).toBe(true)
+  expect(u4(buildCourseView(course, progress, true))?.status).toBe('current')
+  progress.units[gate?.kanaGate ?? ''] = { status: 'completed' }
+  expect(u4(buildCourseView(course, progress))?.status).toBe('current')
 })

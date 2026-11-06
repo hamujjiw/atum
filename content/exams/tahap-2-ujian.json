@@ -8,10 +8,14 @@
       "instruction": "Pilih jawaban yang pas",
       "prompt": {
         "id": "Temanmu bertanya. Besok hari Rabu:",
-        "jp": "あしたは火曜日ですか。"
+        "jp": "あしたはかようびですか。"
       },
-      "choices": ["いいえ、水曜日です。", "今日は月曜日です。", "水曜日は休みです。"],
-      "answer": "いいえ、水曜日です。",
+      "choices": [
+        "いいえ、すいようびです。",
+        "きょうはげつようびです。",
+        "すいようびはやすみです。"
+      ],
+      "answer": "いいえ、すいようびです。",
       "items": ["pattern:youbi", "vocab:iie", "vocab:suiyoubi"]
     },
     {
@@ -22,7 +26,7 @@
         "id": "Rekan kerjamu bertanya. Besok kamu libur:",
         "jp": "あしたはたらきますか。"
       },
-      "choices": ["あしたははたらきません。", "毎日はたらきます。", "きのう休みました。"],
+      "choices": ["あしたははたらきません。", "まいにちはたらきます。", "きのうやすみました。"],
       "answer": "あしたははたらきません。",
       "items": ["pattern:masen", "vocab:ashita", "vocab:hatarakimasu"]
     },
@@ -36,8 +40,8 @@
       },
       "choices": [
         "いいえ、きのうはべんきょうしませんでした。",
-        "毎日べんきょうします。",
-        "きのう十時にねました。"
+        "まいにちべんきょうします。",
+        "きのうじゅうじにねました。"
       ],
       "answer": "いいえ、きのうはべんきょうしませんでした。",
       "items": ["pattern:masendeshita", "vocab:iie", "vocab:kinou", "vocab:benkyoushimasu"]
@@ -49,8 +53,8 @@
       "prompt": {
         "id": "Kamu mau tahu sekarang jam berapa."
       },
-      "choices": ["今何時ですか。", "三時です。", "あしたは休みですか。"],
-      "answer": "今何時ですか。",
+      "choices": ["いまなんじですか。", "さんじです。", "あしたはやすみですか。"],
+      "answer": "いまなんじですか。",
       "items": ["pattern:ima-nanji", "vocab:ima", "vocab:nanji"]
     },
     {
@@ -59,177 +63,269 @@
       "prompt": {
         "id": "hari ini"
       },
-      "choices": ["今日", "土曜日", "日曜日"],
-      "answer": "今日",
+      "choices": ["きょう", "どようび", "にちようび"],
+      "answer": "きょう",
       "items": ["vocab:kyou"]
     },
     {
       "id": "e6",
-      "type": "L09",
+      "type": "L01",
       "prompt": {
-        "id": "Saya bekerja dari hari Senin sampai Jumat.",
-        "before": "",
-        "after": "から金曜日まではたらきます。"
+        "jp": "ぴょ"
       },
-      "choices": ["月曜日", "日曜日", "火曜日"],
-      "answer": "月曜日",
-      "items": ["pattern:kara-made", "vocab:getsuyoubi", "vocab:kinyoubi", "vocab:hatarakimasu"]
+      "choices": ["pyo", "se", "ri", "myo"],
+      "answer": "pyo",
+      "items": ["kana:hira:pyo"]
     },
     {
       "id": "e7",
-      "type": "L06",
+      "type": "L01",
       "prompt": {
-        "id": "Ini bukan empat."
+        "jp": "きょ"
       },
-      "tokens": ["これ", "は", "四", "じゃないです"],
-      "distractors": ["日曜日", "から"],
-      "items": ["pattern:ja-arimasen", "vocab:kore", "vocab:yon"]
+      "choices": ["kyo", "pu", "hyo", "byo"],
+      "answer": "kyo",
+      "items": ["kana:hira:kyo"]
     },
     {
       "id": "e8",
-      "type": "L04",
+      "type": "L01",
       "prompt": {
-        "id": "Apakah jam sebelas pagi?"
+        "jp": "しゅ"
       },
-      "choices": ["午前十一時ですか。", "あしたは火曜日ですか。", "何時までですか。"],
-      "answer": "午前十一時ですか。",
-      "items": ["pattern:ima-nanji", "pattern:desu-ka", "vocab:gozen"]
+      "choices": ["shu", "jo", "pya", "ryu"],
+      "answer": "shu",
+      "items": ["kana:hira:shu"]
     },
     {
       "id": "e9",
-      "type": "L02",
-      "audioText": "なんじにねますか",
-      "choices": ["何時にねますか。", "何時におきますか。", "きのう何時におきましたか。"],
-      "answer": "何時にねますか。",
-      "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:nemasu"]
+      "type": "L01",
+      "prompt": {
+        "jp": "プ"
+      },
+      "choices": ["pu", "to", "u", "ze"],
+      "answer": "pu",
+      "items": ["kana:kata:pu"]
     },
     {
       "id": "e10",
-      "type": "L06",
+      "type": "L01",
       "prompt": {
-        "jp": "午後二時です。",
-        "audioText": "ごごにじです"
+        "jp": "ヅ"
       },
-      "tokens": ["Jam", "dua", "siang"],
-      "distractors": ["bekerja", "tidur", "kemarin"],
-      "items": ["pattern:ima-nanji", "vocab:gogo"]
+      "choices": ["zu", "pyu", "ko", "pa"],
+      "answer": "zu",
+      "items": ["kana:kata:du"]
     },
     {
       "id": "e11",
-      "type": "L03",
+      "type": "L01",
       "prompt": {
-        "jp": "きのうははたらきませんでした。",
-        "audioText": "きのうははたらきませんでした"
+        "jp": "りょ"
       },
-      "choices": ["Kemarin saya tidak bekerja.", "Kemarin hari Minggu.", "Kemarin libur."],
-      "answer": "Kemarin saya tidak bekerja.",
-      "items": ["pattern:masendeshita", "vocab:kinou", "vocab:hatarakimasu"]
+      "choices": ["ryo", "ni", "ne", "ru"],
+      "answer": "ryo",
+      "items": ["kana:hira:ryo"]
     },
     {
       "id": "e12",
-      "type": "L06",
+      "type": "L01",
       "prompt": {
-        "id": "Sampai jam berapa?"
+        "jp": "び"
       },
-      "tokens": ["何時", "まで", "です", "か"],
-      "distractors": ["しごと", "を"],
-      "items": ["pattern:kara-made", "pattern:desu-ka", "vocab:nanji"]
+      "choices": ["bi", "na", "mu", "a"],
+      "answer": "bi",
+      "items": ["kana:hira:bi"]
     },
     {
       "id": "e13",
-      "type": "L09",
+      "type": "L01",
       "prompt": {
-        "id": "Tidak, kemarin saya tidak belajar.",
-        "before": "いいえ、きのうは",
-        "after": "。"
+        "jp": "みゃ"
       },
-      "choices": ["べんきょうしませんでした", "はたらきませんでした", "休みませんでした"],
-      "answer": "べんきょうしませんでした",
-      "items": ["pattern:masendeshita", "vocab:iie", "vocab:kinou", "vocab:benkyoushimasu"]
+      "choices": ["mya", "ho", "myo", "mu"],
+      "answer": "mya",
+      "items": ["kana:hira:mya"]
     },
     {
       "id": "e14",
-      "type": "L02",
-      "audioText": "くじからごじまではたらきます",
-      "choices": [
-        "九時から五時まではたらきます。",
-        "月曜日から金曜日まではたらきます。",
-        "しごとは五時までです。"
-      ],
-      "answer": "九時から五時まではたらきます。",
-      "items": ["pattern:kara-made", "vocab:hatarakimasu"]
+      "type": "L09",
+      "prompt": {
+        "id": "Tidak, besok tidak libur.",
+        "before": "いいえ、あしたは",
+        "after": "じゃないです。"
+      },
+      "choices": ["やすみ", "しごと", "コーヒー"],
+      "answer": "やすみ",
+      "items": ["pattern:ja-arimasen", "vocab:iie", "vocab:ashita", "vocab:yasumi"]
     },
     {
       "id": "e15",
-      "type": "L04",
+      "type": "L06",
       "prompt": {
-        "id": "Saya belajar hari Kamis."
+        "id": "Sekarang jam sepuluh."
       },
-      "choices": ["木曜日にべんきょうします。", "何時にねますか。", "七時におきます。"],
-      "answer": "木曜日にべんきょうします。",
-      "items": ["pattern:ji-ni", "vocab:mokuyoubi", "vocab:benkyoushimasu"]
+      "tokens": ["いま", "じゅうじ", "です"],
+      "distractors": ["もくようび", "の"],
+      "items": ["pattern:ima-nanji", "vocab:ima"]
     },
     {
       "id": "e16",
-      "type": "L03",
+      "type": "L04",
       "prompt": {
-        "jp": "日曜日に十時までねます。",
-        "audioText": "にちようびにじゅうじまでねます"
+        "id": "Itu bukan delapan."
       },
       "choices": [
-        "Hari Minggu saya tidur sampai jam sepuluh.",
-        "Kemarin saya tidur jam sepuluh.",
-        "Saya tidur jam sebelas."
+        "それははちじゃないです。",
+        "それはわたしのかぎじゃないです。",
+        "それはほんじゃないです。"
       ],
-      "answer": "Hari Minggu saya tidur sampai jam sepuluh.",
-      "items": ["pattern:ji-ni", "pattern:kara-made", "vocab:nichiyoubi", "vocab:nemasu"]
+      "answer": "それははちじゃないです。",
+      "items": ["pattern:ja-arimasen", "vocab:sore", "vocab:hachi"]
     },
     {
       "id": "e17",
-      "type": "L09",
-      "prompt": {
-        "id": "Hari Sabtu libur.",
-        "before": "",
-        "after": "は休みです。"
-      },
-      "choices": ["土曜日", "きのう", "日曜日"],
-      "answer": "土曜日",
-      "items": ["pattern:wa-desu", "vocab:doyoubi", "vocab:yasumi"],
-      "bare": true
+      "type": "L02",
+      "audioText": "しちじにおきます",
+      "choices": ["しちじにおきます。", "まいあさろくじにおきます。", "ろくじにおきます。"],
+      "answer": "しちじにおきます。",
+      "items": ["pattern:ji-ni", "vocab:okimasu"]
     },
     {
       "id": "e18",
-      "type": "L04",
+      "type": "L06",
       "prompt": {
-        "id": "Hari ini libur."
+        "jp": "ろくときゅうです。",
+        "audioText": "ろくときゅうです"
       },
-      "choices": ["今日は休みです。", "今日の午後は休みです。", "土曜日は休みです。"],
-      "answer": "今日は休みです。",
-      "items": ["pattern:wa-desu", "vocab:kyou", "vocab:yasumi"],
-      "bare": true
+      "tokens": ["Enam", "dan", "sembilan"],
+      "distractors": ["belajar", "tidur", "kemarin"],
+      "items": ["pattern:to", "vocab:roku", "vocab:kyuu"]
     },
     {
       "id": "e19",
-      "type": "L06",
+      "type": "L03",
       "prompt": {
-        "jp": "それは二です。",
-        "audioText": "それはにです"
+        "jp": "いいえ、さんです。",
+        "audioText": "いいえ さんです"
       },
-      "tokens": ["Itu", "dua"],
-      "distractors": ["belajar", "bekerja", "tidur"],
-      "items": ["pattern:wa-desu", "vocab:sore", "vocab:ni"],
-      "bare": true
+      "choices": ["Bukan, tiga.", "Bukan, hari Rabu.", "Bukan, ini air."],
+      "answer": "Bukan, tiga.",
+      "items": ["vocab:iie", "vocab:san-3"]
     },
     {
       "id": "e20",
+      "type": "L06",
+      "prompt": {
+        "id": "Saya belajar hari Kamis."
+      },
+      "tokens": ["もくようび", "に", "べんきょうします"],
+      "distractors": ["やすみます", "じゃないです"],
+      "items": ["pattern:ji-ni", "vocab:mokuyoubi", "vocab:benkyoushimasu"]
+    },
+    {
+      "id": "e21",
+      "type": "L09",
+      "prompt": {
+        "id": "Apakah itu enam?",
+        "before": "それは",
+        "after": "ですか。"
+      },
+      "choices": ["ろく", "じゅう", "に"],
+      "answer": "ろく",
+      "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:sore", "vocab:roku"]
+    },
+    {
+      "id": "e22",
+      "type": "L02",
+      "audioText": "いまさんじごふんです",
+      "choices": ["いまさんじごふんです。", "さんじです。", "いまごごろくじはんです。"],
+      "answer": "いまさんじごふんです。",
+      "items": ["pattern:ima-nanji", "vocab:ima"]
+    },
+    {
+      "id": "e23",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya bekerja hari Senin."
+      },
+      "choices": [
+        "げつようびにはたらきます。",
+        "げつようびからきんようびまではたらきます。",
+        "ごじにおわります。"
+      ],
+      "answer": "げつようびにはたらきます。",
+      "items": ["pattern:ji-ni", "vocab:getsuyoubi", "vocab:hatarakimasu"]
+    },
+    {
+      "id": "e24",
       "type": "L03",
       "prompt": {
-        "jp": "今何時ですか。",
-        "audioText": "いまなんじですか"
+        "jp": "きのうべんきょうしましたか。",
+        "audioText": "きのうべんきょうしましたか"
       },
-      "choices": ["Jam berapa sekarang?", "Sampai jam berapa?", "Apakah sekarang jam empat?"],
-      "answer": "Jam berapa sekarang?",
-      "items": ["pattern:ima-nanji", "vocab:ima", "vocab:nanji"],
+      "choices": [
+        "Apakah kemarin Anda belajar?",
+        "Kemarin Anda bangun jam berapa?",
+        "Jam berapa Anda bangun?"
+      ],
+      "answer": "Apakah kemarin Anda belajar?",
+      "items": ["pattern:mashita", "pattern:desu-ka", "vocab:kinou", "vocab:benkyoushimasu"]
+    },
+    {
+      "id": "e25",
+      "type": "L09",
+      "prompt": {
+        "id": "Apakah yang di sana itu sembilan?",
+        "before": "あれは",
+        "after": "ですか。"
+      },
+      "choices": ["きゅう", "ろく", "じゅう"],
+      "answer": "きゅう",
+      "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:are", "vocab:kyuu"],
+      "bare": true
+    },
+    {
+      "id": "e26",
+      "type": "L04",
+      "prompt": {
+        "id": "Ini bukan empat."
+      },
+      "choices": [
+        "これはよんじゃないです。",
+        "これはすしじゃないです。",
+        "これはかさじゃないです。"
+      ],
+      "answer": "これはよんじゃないです。",
+      "items": ["pattern:ja-arimasen", "vocab:kore", "vocab:yon"],
+      "bare": true
+    },
+    {
+      "id": "e27",
+      "type": "L06",
+      "prompt": {
+        "jp": "げつようびからきんようびまではたらきます。",
+        "audioText": "げつようびからきんようびまではたらきます"
+      },
+      "tokens": ["Saya", "bekerja", "dari", "hari", "Senin", "sampai", "Jumat"],
+      "distractors": ["kemarin", "belajar", "tidur"],
+      "items": ["pattern:kara-made", "vocab:getsuyoubi", "vocab:kinyoubi", "vocab:hatarakimasu"],
+      "bare": true
+    },
+    {
+      "id": "e28",
+      "type": "L03",
+      "prompt": {
+        "jp": "なんじにおきますか。",
+        "audioText": "なんじにおきますか"
+      },
+      "choices": [
+        "Jam berapa Anda bangun?",
+        "Jam berapa Anda tidur?",
+        "Kemarin Anda bangun jam berapa?"
+      ],
+      "answer": "Jam berapa Anda bangun?",
+      "items": ["pattern:ji-ni", "pattern:desu-ka", "vocab:nanji", "vocab:okimasu"],
       "bare": true
     }
   ]

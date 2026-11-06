@@ -484,6 +484,14 @@ def kanji(char, meaning=None, english=None, on=None, kun=None):
 # jadi Tahap 1 tetap tanpa kanji. Kuncinya tulisan kana (termasuk bentuk ubahannya), isinya (kanji, unit).
 KANJI_FORMS = {}
 JP_RE = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+# Kanji baru dipakai mulai unit ini, setelah kana tamat di Hiroshima Tahap 1. Unit sebelumnya (PRE_KANJI) ditulis
+# kana walau spesifikasinya memakai kanji, dan bentuk kanji yang ditetapkan di sana baru berlaku mulai unit ini.
+KANJI_START = 'u4'
+PRE_KANJI = set()
+
+
+def kanji_unit():
+    return KANJI_START if CUR['unit'] in PRE_KANJI else CUR['unit']
 
 
 def kanji_form(key, surface):
@@ -499,19 +507,42 @@ def kanji_form(key, surface):
     for jp, entry in list(DICT.items()):
         if entry.get('item') == id_ and jp.startswith(k_stem):
             form = s_stem + jp[len(k_stem):]
-            KANJI_FORMS[jp] = (form, CUR['unit'])
+            KANJI_FORMS[jp] = (form, kanji_unit())
             add_entry(form, entry['kana'], entry['meaning'], entry['en'], item=id_, pos=entry['pos'],
                       form=entry['form'], romaji=entry['romaji'], gloss=entry['gloss'])
             DICT[form]['kanji_form'] = True
-    if UNIT_OF.get(id_) == CUR['unit']:
+    if UNIT_OF.get(id_) == CUR['unit'] and CUR['unit'] not in PRE_KANJI:
         ITEMS[id_]['jp'] = surface  # langsung dikenalkan dengan kanji
     else:
         ITEMS[id_]['kanji'] = surface
-    ITEMS[id_]['kanjiFrom'] = CUR['unit']
+    ITEMS[id_]['kanjiFrom'] = kanji_unit()
+
+
+def kana_entry(tok):
+    """Bacaan kana kata berkanji, sekaligus didaftarkan ke kamus supaya bisa diketuk."""
+    entry = DICT[tok]
+    kana = entry['kana']
+    if kana not in DICT:
+        add_entry(kana, kana, entry['meaning'], entry['en'], item=entry.get('item'), pos=entry['pos'],
+                  form=entry['form'], romaji=entry['romaji'], gloss=entry['gloss'])
+    USED_TOKENS.add(kana)
+    return kana
 
 
 def render_text(text, uid):
-    if not KANJI_FORMS or not JP_RE.search(text) or re.search(r'[A-Za-z]', text):
+    if not JP_RE.search(text) or re.search(r'[A-Za-z]', text):
+        return text
+    if uid in PRE_KANJI:
+        if not KANJI_RE.search(text):
+            return text
+        # Sebelum kanji dimulai, kata berkanji ditulis dengan bacaannya.
+        out = ''
+        for tok, kind in segment(text):
+            if kind == 'w' and KANJI_RE.search(tok):
+                tok = kana_entry(tok)
+            out += tok
+        return out
+    if not KANJI_FORMS:
         return text
     at = unit_index(uid)
     out = ''
@@ -682,11 +713,31 @@ def known(items):
 KANA_CITIES = set()
 KANA_TAUGHT = []
 KANA_MAX = 4
+# Urutan huruf yang belum dikenalkan di LETTER_UNITS: hiragana lalu katakana, gojuon, dakuten, lalu huruf gabungan.
+LETTER_QUEUE = [i['jp'] for i in KANA_ITEMS]
+UNIT_LETTERS = {}
+# Soal baca huruf di ujian tahap gerbang kana.
+GATE_LETTERS = 8
 SMALL_YOON = 'ゃゅょャュョ'
 
 
 def kana_mode():
     return STAGE_CITY.get(CUR['stage']) in KANA_CITIES
+
+
+# Unit yang menamatkan kana setelah kota pemula: huruf yang belum dikenalkan (huruf gabungan, katakana bertitik)
+# dikenalkan di sesi seperti di Kota 1, tapi tanpa pemanasan kata. Di akhir unit terakhirnya semua kana sudah
+# dikenalkan.
+LETTER_UNITS = ('u3', 'u3b')
+
+
+def letters_mode():
+    return kana_mode() or CUR['unit'] in LETTER_UNITS
+
+
+def shown(text):
+    """Tulisan yang tampil di unit ini (sebelum kanji dimulai, kata berkanji ditulis kana)."""
+    return render_text(text, CUR['unit'])
 
 
 def letters(text):
@@ -707,10 +758,10 @@ def letters(text):
 
 
 def readable(text, extra=()):
-    if not kana_mode():
+    if not letters_mode():
         return True
     taught = set(KANA_TAUGHT) | set(extra)
-    return all(c in taught for c in letters(text))
+    return all(c in taught for c in letters(shown(text)))
 
 
 def _romaji_choices(letter, n=2):
@@ -752,17 +803,25 @@ def _letter_listen(s, letter):
 
 
 def teach_letters(s, texts, extra=''):
-    """Kenalkan huruf baru dari teks sesi ini (paling banyak KANA_MAX)."""
+    """Kenalkan huruf baru dari teks sesi ini (paling banyak KANA_MAX). Di LETTER_UNITS sisa kuotanya diisi huruf
+    yang belum pernah dikenalkan, urut tabel, supaya semua kana tamat di unit terakhirnya."""
     fresh = []
-    for c in letters(extra) + [c for t in texts for c in letters(t)]:
+    for c in letters(extra) + [c for t in texts for c in letters(shown(t))]:
         if c not in KANA_TAUGHT and c not in fresh:
             fresh.append(c)
+    if CUR['unit'] in LETTER_UNITS:
+        for c in LETTER_QUEUE:
+            if len(fresh) >= KANA_MAX:
+                break
+            if c not in KANA_TAUGHT and c not in fresh:
+                fresh.append(c)
     if len(fresh) > KANA_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {KANA_MAX} huruf baru per sesi, ada {len(fresh)}: '
                          f'{"".join(fresh)}')
     for c in fresh:
         _letter_read(s, c)
         KANA_TAUGHT.append(c)
+        UNIT_LETTERS.setdefault(CUR['unit'], []).append(c)
     for c in fresh[:2]:
         _letter_listen(s, c)
     return fresh
@@ -777,12 +836,12 @@ def _jp_strings(q):
 
 
 def check_letters(qs, cards=()):
-    if not kana_mode():
+    if not letters_mode():
         return
     texts = [t for q in qs for t in _jp_strings(q)]
     texts += [e['jp'] for c in cards for e in c.get('examples', [])]
     for t in texts:
-        bad = [c for c in letters(t) if c not in KANA_TAUGHT]
+        bad = [c for c in letters(shown(t)) if c not in KANA_TAUGHT]
         if bad:
             raise SystemExit(f'{CUR["unit"]}: huruf {"".join(bad)} di "{t}" belum dikenalkan')
 
@@ -1447,10 +1506,12 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
     if len(new) > INTRO_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {INTRO_MAX} kata baru per sesi: {new}')
     s = Sess(card)
-    if kana_mode():
+    if letters_mode():
         texts = [ITEMS[w]['jp'] for w in new] + [x.jp for x in sents]
         texts += [e['jp'] for c in (card or []) for e in c['examples']]
         teach_letters(s, texts, kana)
+        if not kana_mode():
+            target += len(s.qs)  # soal huruf di LETTER_UNITS menambah sesi, tidak mengganti soal kalimat
     for w in new:
         intro(s, w)
     if new and kana_mode():
@@ -1491,6 +1552,7 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
         kind_of = {'L03': 'meaning', 'L04': 'pick', 'L02': 'listen'}
         _word_fill(s, new, target, {(kind_of[q['type']], q['items'][0]) for q in s.qs
                                     if q['type'] in kind_of and len(q['items']) == 1})
+    if letters_mode():
         check_letters(s.qs, card or [])
     if len(s.qs) < target:
         raise SystemExit(f'{CUR["unit"]}: sesi kurang soal ({len(s.qs)})')
@@ -1504,6 +1566,8 @@ def unit(uid, stage, title, english_title, goal, english_goal, lessons):
     CUR['unit'] = uid
     CUR['stage'] = stage
     CUR['lesson'] = 0
+    if KANJI_START not in UNITS and uid != KANJI_START:
+        PRE_KANJI.add(uid)
     UNITS.append(uid)
     STAGES.setdefault(stage, []).append(uid)
     UNIT_CITY[uid] = STAGE_CITY[stage]
@@ -1558,12 +1622,18 @@ def _mixed(s, sents, plan, prefer=()):
 
 
 KANJI_PER_UNIT = 8
+# Kanji dikenalkan bertahap: sedikit di unit pertama yang berkanji, lalu naik sampai KANJI_PER_UNIT.
+KANJI_RAMP = {'u4': 4, 'u4b': 4, 'u5': 6, 'u6': 6}
 KANJI_CARRY = []
 
 
 def end_unit():
     """Tutup unit: semua kata unit harus sudah diajarkan, lalu buat ulangan unit (16 soal)."""
     uid = CUR['unit']
+    if uid == LETTER_UNITS[-1]:
+        left = [c for c in LETTER_QUEUE if c not in KANA_TAUGHT]
+        if left:
+            raise SystemExit(f'{uid}: kana belum semua dikenalkan: {"".join(left)}')
     missing = [w for w in UNIT_WORDS.get(uid, []) if w not in TAUGHT]
     if missing:
         raise SystemExit(f'{uid}: kata belum diajarkan: {missing}')
@@ -1572,7 +1642,9 @@ def end_unit():
     # Kanji daftar N5 (butir kanji lama) yang muncul di kalimat unit ini masuk papan kanji unit ini.
     # Kanji lain tetap tampil dengan furigana tapi tidak dipelajari di tab Huruf.
     forms = [f for f, u in KANJI_FORMS.values() if u == uid]
-    texts = [render_text(x.jp, uid) for x in UNIT_SENTS.get(uid, [])] + forms
+    # Unit sebelum kanji dimulai tetap mengumpulkan kanji dari spesifikasinya, supaya kanji kata yang baru dipelajari
+    # di sana (angka, jam, hari) jadi kanji pertama yang dikenalkan begitu kanji dimulai.
+    texts = [x.jp if uid in PRE_KANJI else render_text(x.jp, uid) for x in UNIT_SENTS.get(uid, [])] + forms
     for text in texts:
         for ch in KANJI_RE.findall(text):
             if f'kanji:{ch}' in OLD_ITEMS or f'kanji:{ch}' in ITEMS:
@@ -1584,7 +1656,8 @@ def end_unit():
     # angka dan nama hari yang muncul bersamaan di Unit 3, dipelajari di unit berikutnya; kalimatnya tetap
     # memakai kanji itu dengan furigana.
     queue = KANJI_CARRY + fresh
-    UNIT_KANJI[uid], KANJI_CARRY[:] = queue[:KANJI_PER_UNIT], queue[KANJI_PER_UNIT:]
+    limit = 0 if uid in PRE_KANJI else KANJI_RAMP.get(uid, KANJI_PER_UNIT)
+    UNIT_KANJI[uid], KANJI_CARRY[:] = queue[:limit], queue[limit:]
     for k in UNIT_KANJI[uid]:
         UNIT_OF[k] = uid
     UNIT_ITEMS[uid] = list(dict.fromkeys(UNIT_ITEMS[uid] + UNIT_KANJI.get(uid, [])))
@@ -1691,6 +1764,10 @@ def stage_exam(sid):
     words = [w for u in uids for w in UNIT_WORDS[u]]
     random.shuffle(words)
     w_l04(s, words[0])
+    # Gerbang kana: ujian tahap yang menamatkan kana ikut menguji baca huruf yang baru dikenalkan di tahap itu.
+    fresh_letters = [c for u in uids for c in UNIT_LETTERS.get(u, []) if u in LETTER_UNITS]
+    for c in random.sample(fresh_letters, min(GATE_LETTERS, len(fresh_letters))):
+        _letter_read(s, c)
     sents = [x for u in uids for x in UNIT_SENTS[u] if known(x.items)]
     _mixed(s, sents, ['fill', 'build', 'pick', 'listen', 'trans', 'meaning', 'build', 'fill', 'listen', 'pick',
                       'meaning'])

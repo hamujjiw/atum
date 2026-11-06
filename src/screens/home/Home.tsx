@@ -113,7 +113,13 @@ export function Home() {
 
   const onToe = (unit: UnitView, lesson: LessonView) => {
     if (lesson.status === 'locked' && !admin) {
-      showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.lessonLocked)
+      showToast(
+        unit.gated
+          ? t.home.kanaGate
+          : unit.status === 'locked'
+            ? t.home.nodeLocked
+            : t.home.lessonLocked,
+      )
       return
     }
     setOpen((current) => (current?.lesson.meta.id === lesson.meta.id ? null : { unit, lesson }))
@@ -121,7 +127,13 @@ export function Home() {
 
   const onPad = (unit: UnitView) => {
     if (unit.test.status === 'locked' && !admin) {
-      showToast(unit.status === 'locked' ? t.home.nodeLocked : t.home.testLocked)
+      showToast(
+        unit.gated
+          ? t.home.kanaGate
+          : unit.status === 'locked'
+            ? t.home.nodeLocked
+            : t.home.testLocked,
+      )
       return
     }
     if (!unit.meta.test.playable) {

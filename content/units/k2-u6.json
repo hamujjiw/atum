@@ -622,7 +622,7 @@
                 "id": "Saya lihat di prakiraan cuaca."
               },
               "tokens": ["天気よほう", "で", "見ました"],
-              "distractors": ["むりします", "んですか"],
+              "distractors": ["くもり", "んですか"],
               "items": ["vocab:tenkiyohou", "vocab:mimasu"]
             },
             {
@@ -790,7 +790,7 @@
                 "id": "Sore nanti mungkin hujan."
               },
               "tokens": ["午後", "は", "雨", "が", "ふる", "でしょう"],
-              "distractors": ["天気よほう", "います"],
+              "distractors": ["おくれます", "います"],
               "items": ["pattern:deshou-dugaan", "vocab:gogo", "vocab:ame", "vocab:furimasu"]
             },
             {
@@ -1078,7 +1078,7 @@
                 "id": "Tenggorokan saya sakit."
               },
               "tokens": ["のど", "が", "いたい", "んです"],
-              "distractors": ["おくれます", "くれました"],
+              "distractors": ["天気よほう", "くれました"],
               "items": ["vocab:nodo", "vocab:itai"]
             },
             {
@@ -1137,7 +1137,7 @@
                 "id": "Hari ini sebaiknya jangan berendam."
               },
               "tokens": ["今日", "は", "おふろ", "に", "入らない", "ほう", "が", "いいです"],
-              "distractors": ["むりします", "んです"],
+              "distractors": ["ゆき", "んです"],
               "items": ["pattern:nai-hou-ga-ii", "vocab:kyou", "vocab:ofuro", "vocab:hairimasu"]
             },
             {
@@ -1157,16 +1157,16 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "むりしないほうがいいです。",
-                "audioText": "むりしないほうがいいです"
+                "jp": "くすりを飲んだほうがいいです。",
+                "audioText": "くすりをのんだほうがいいです"
               },
               "choices": [
-                "Sebaiknya jangan memaksakan diri.",
                 "Sebaiknya kamu minum obat.",
-                "Sebaiknya kamu ke rumah sakit."
+                "Mungkin hujan, jadi sebaiknya bawa payung.",
+                "Sebaiknya kamu istirahat yang cukup."
               ],
-              "answer": "Sebaiknya jangan memaksakan diri.",
-              "items": ["pattern:nai-hou-ga-ii", "vocab:murishimasu"],
+              "answer": "Sebaiknya kamu minum obat.",
+              "items": ["pattern:ta-hou-ga-ii", "vocab:kusuri", "vocab:nomimasu"],
               "bare": true
             }
           ]
@@ -1584,7 +1584,7 @@
                 "id": "Sebaiknya kamu minum obat."
               },
               "tokens": ["くすり", "を", "飲んだ", "ほう", "が", "いいです"],
-              "distractors": ["おくれます", "います"],
+              "distractors": ["天気よほう", "います"],
               "items": ["pattern:ta-hou-ga-ii", "vocab:kusuri", "vocab:nomimasu"]
             },
             {
@@ -1660,23 +1660,23 @@
                 "id": "Tenggorokan saya sakit."
               },
               "tokens": ["のど", "が", "いたい", "んです"],
-              "distractors": ["ゆき", "や"],
+              "distractors": ["はれます", "や"],
               "items": ["vocab:nodo", "vocab:itai"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "くすりを飲んだほうがいいです。",
-                "audioText": "くすりをのんだほうがいいです"
+                "jp": "今日はどうしましたか。",
+                "audioText": "きょうはどうしましたか"
               },
               "choices": [
-                "Sebaiknya kamu minum obat.",
-                "Mungkin hujan, jadi sebaiknya bawa payung.",
-                "Hari ini sebaiknya tidur lebih awal."
+                "Ada keluhan apa hari ini?",
+                "Hari ini sebaiknya tidur lebih awal.",
+                "Hari ini sebaiknya jangan berendam."
               ],
-              "answer": "Sebaiknya kamu minum obat.",
-              "items": ["pattern:ta-hou-ga-ii", "vocab:kusuri", "vocab:nomimasu"],
+              "answer": "Ada keluhan apa hari ini?",
+              "items": ["vocab:kyou"],
               "bare": true
             },
             {
@@ -1752,7 +1752,7 @@
                 "id": "Hari ini sebaiknya jangan berendam."
               },
               "tokens": ["今日", "は", "おふろ", "に", "入らない", "ほう", "が", "いいです"],
-              "distractors": ["むりします", "でしょう"],
+              "distractors": ["くもり", "でしょう"],
               "items": ["pattern:nai-hou-ga-ii", "vocab:kyou", "vocab:ofuro", "vocab:hairimasu"]
             },
             {
@@ -1922,7 +1922,7 @@
                 "id": "Besok cuacanya bagaimana, ya?"
               },
               "tokens": ["あした", "の", "天気", "は", "どう", "でしょう"],
-              "distractors": ["むりします", "を"],
+              "distractors": ["おくれます", "を"],
               "items": ["pattern:deshou-dugaan", "vocab:ashita", "vocab:tenki", "vocab:dou"]
             },
             {
@@ -2007,7 +2007,7 @@
                 "id": "Saya lihat di prakiraan cuaca."
               },
               "tokens": ["天気よほう", "で", "見ました"],
-              "distractors": ["おくれます", "くれました"],
+              "distractors": ["くもり", "くれました"],
               "items": ["vocab:tenkiyohou", "vocab:mimasu"]
             },
             {
@@ -2130,7 +2130,7 @@
           "id": "Ada keluhan apa hari ini?"
         },
         "tokens": ["今日", "は", "どうしましたか"],
-        "distractors": ["はれます", "でしょう"],
+        "distractors": ["天気よほう", "でしょう"],
         "items": ["vocab:kyou"]
       },
       {
@@ -2192,7 +2192,7 @@
           "id": "Sebaiknya kamu ke rumah sakit."
         },
         "tokens": ["びょういん", "へ", "行った", "ほう", "が", "いいです", "よ"],
-        "distractors": ["くもり", "に"],
+        "distractors": ["おくれます", "に"],
         "items": ["pattern:ta-hou-ga-ii", "vocab:byouin", "vocab:ikimasu"]
       },
       {

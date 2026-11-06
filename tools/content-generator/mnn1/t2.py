@@ -1,4 +1,5 @@
-# Tahap 2: Unit 3 (bab 4, waktu dan kata kerja) dan Unit 4 (bab 5 dan 6, pergi dan kegiatan). Kanji mulai dipakai.
+# Tahap 2: Unit 3 (bab 4, waktu dan kata kerja) dan Unit 4 (bab 5 dan 6, pergi dan kegiatan). Unit 3 menamatkan kana
+# (LETTER_UNITS di core.py) dan masih tanpa kanji; kanji mulai dipakai di Unit 4 (KANJI_START).
 from core import *
 from t1 import (KA, WD, JA, NO, MO, SAN, KOKO, DOKO, HAI_SOU, R_TOMO)
 
@@ -13,8 +14,8 @@ city('hiroshima', 'Hiroshima', '広島', 'ひろしま',
           ('Membaca kanji yang paling umum', 'Read the most common kanji')])
 
 stage(2, 'Jam dan Hari', 'Time and Days',
-      'Angka dalam kanji, jam, hari, dan kata kerja sopan untuk bercerita kegiatan sehari-hari.',
-      'Numbers in kanji, time, days, and polite verbs to talk about your daily routine.', 'jago-waktu')
+      'Angka, jam, hari, dan kata kerja sopan untuk bercerita kegiatan sehari-hari, sambil menamatkan kana.',
+      'Numbers, time, days, and polite verbs to talk about your daily routine, while finishing kana.', 'jago-waktu')
 
 KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二']
 JI = ['', 'いちじ', 'にじ', 'さんじ', 'よじ', 'ごじ', 'ろくじ', 'しちじ', 'はちじ', 'くじ', 'じゅうじ', 'じゅういちじ',
@@ -27,8 +28,8 @@ for _jp, _kana, _n in (('五分', 'ごふん', 5), ('十分', 'じゅっぷん',
 
 # =====================================================================================================
 unit('u3', 2, 'Jam Berapa?', 'What Time Is It?',
-     'Menyebut angka dalam kanji, bertanya dan menjawab jam, dan bilang hari ini libur',
-     'Read numbers in kanji, ask and tell the time, and say when you have a day off', [
+     'Menyebut angka, bertanya dan menjawab jam, dan bilang hari ini libur',
+     'Say numbers, ask and tell the time, and say when you have a day off', [
          ('Angka', 'Numbers', 'pola'),
          ('Jam berapa?', 'What time is it?', 'pola'),
          ('Latihan angka dan jam', 'Numbers and time practice', 'campur'),
@@ -44,14 +45,14 @@ kanji('本', 'buku; asal', 'book; origin', 'ホン', 'もと')
 kanji('私', 'saya', None, 'シ', 'わたし、わたくし')
 
 TO = pattern('to', 'N1とN2', 'N1 dan N2', 'N1 and N2', 'さんとご')
-IMA = pattern('ima-nanji', '今〜時です', 'Sekarang jam ~', "It's ~ o'clock now", 'いまなんじですか')
+IMA = pattern('ima-nanji', 'いま〜じです', 'Sekarang jam ~', "It's ~ o'clock now", 'いまなんじですか')
 MASU = pattern('masu', 'Vます', 'kata kerja bentuk sopan', 'polite verb form', 'まいにちべんきょうします')
 JINI = pattern('ji-ni', 'N(waktu)にVます', 'V pada waktu N', 'V at time N', 'しちじにおきます')
 MASEN = pattern('masen', 'Vません', 'tidak V (sopan)', "don't V (polite)", 'はたらきません')
 MASHITA = pattern('mashita', 'Vました', 'V (lampau, sopan)', 'V-ed (past, polite)', 'ねました')
 MASENDESHITA = pattern('masendeshita', 'Vませんでした', 'tidak V (lampau, sopan)', "didn't V (past, polite)",
                        'べんきょうしませんでした')
-YOUBI = pattern('youbi', 'Nは〜曜日です', 'N hari ~', 'N is ~day', 'きょうはげつようびです')
+YOUBI = pattern('youbi', 'Nは〜ようびです', 'N hari ~', 'N is ~day', 'きょうはげつようびです')
 KARAMADE = pattern('kara-made', 'N1からN2まで', 'dari N1 sampai N2', 'from N1 to N2', 'くじからごじまで')
 DESHITA = pattern('deshita', 'Nでした', 'N (lampau, sopan)', 'was N (polite)', 'やすみでした')
 NE = pattern('ne', '〜ね', '..., ya (mengajak setuju)', '..., right? (asking to agree)', 'たいへんですね')
@@ -97,8 +98,8 @@ N_HACHI_NEG = S('それは八じゃないです。', 'Itu bukan delapan.', "That
 N_ROKU_TO_KYUU = S('六と九です。', 'Enam dan sembilan.', 'Six and nine.', [TO])
 
 CARD_TO = card('N1とN2',
-               'と menyambung dua kata benda, artinya "dan": 一と二 satu dan dua.',
-               'と joins two nouns and means "and": 一と二 is one and two.',
+               'と menyambung dua kata benda, artinya "dan": いちとに satu dan dua.',
+               'と joins two nouns and means "and": いちとに is one and two.',
                [N_ICHI_NI, N_YON_GO])
 
 lesson(
@@ -145,9 +146,9 @@ JUUJI_JUPPUN = S('十時十分です。', 'Jam sepuluh lewat sepuluh.', "It's te
 IMA_SANJI_GOFUN = S('今三時五分です。', 'Sekarang jam tiga lewat lima.', "It's 3:05 now.", [IMA])
 KYOU_GOGO_YASUMI = S('きょうの午後はやすみです。', 'Siang ini libur.', 'This afternoon is free.', [NO, WD])
 
-CARD_IMA = card('今〜時です',
-                'Jam disebut dengan angka + 時 (じ). Jam 4, 7, dan 9 dibaca よじ, しちじ, dan くじ. 半 artinya lewat tiga puluh menit.',
-                "Hours are a number + 時 (じ). 4, 7, and 9 o'clock are read よじ, しちじ, and くじ. 半 means half past.",
+CARD_IMA = card('いま〜じです',
+                'Jam disebut dengan angka + じ. Jam 4, 7, dan 9 dibaca よじ, しちじ, dan くじ. はん artinya lewat tiga puluh menit.',
+                "Hours are a number + じ. 4, 7, and 9 o'clock are read よじ, しちじ, and くじ. はん means half past.",
                 [IMA_NANJI, SANJI])
 
 lesson(
@@ -296,8 +297,8 @@ NANJI_OWARI = S('何時におわりますか。', 'Selesainya jam berapa?', 'Wha
 GOJI_OWARI = S('五時におわります。', 'Selesai jam lima.', 'It ends at five.', [JINI])
 
 CARD_MASU = card('Vます',
-                 'Kata kerja bentuk sopan berakhiran ます. Waktu kegiatan ditandai に: 七時におきます artinya bangun jam tujuh.',
-                 'Polite verbs end in ます. The time of an action is marked with に: 七時におきます means I get up at seven.',
+                 'Kata kerja bentuk sopan berakhiran ます. Waktu kegiatan ditandai に: しちじにおきます artinya bangun jam tujuh.',
+                 'Polite verbs end in ます. The time of an action is marked with に: しちじにおきます means I get up at seven.',
                  [MAIASA_ROKU, SHICHIJI_OKI])
 CARD_MASEN = card('Vません',
                   'Untuk bilang "tidak", ganti ます dengan ません: はたらきます bekerja, はたらきません tidak bekerja.',
@@ -364,9 +365,9 @@ SHIGOTO_TAIHEN = S('しごとはたいへんですね。', 'Pekerjaannya berat, 
 NICHI_NE = S('日曜日に十時までねます。', 'Hari Minggu saya tidur sampai jam sepuluh.', 'On Sunday I sleep until ten.',
              [JINI, KARAMADE])
 
-CARD_YOUBI = card('〜曜日',
-                  'Nama hari berakhiran 曜日 (ようび): 月曜日 Senin, 火曜日 Selasa, 水曜日 Rabu, 木曜日 Kamis, 金曜日 Jumat, 土曜日 Sabtu, 日曜日 Minggu.',
-                  'Day names end in 曜日 (ようび): 月曜日 Monday, 火曜日 Tuesday, 水曜日 Wednesday, 木曜日 Thursday, 金曜日 Friday, 土曜日 Saturday, 日曜日 Sunday.',
+CARD_YOUBI = card('〜ようび',
+                  'Nama hari berakhiran ようび: げつようび Senin, かようび Selasa, すいようび Rabu, もくようび Kamis, きんようび Jumat, どようび Sabtu, にちようび Minggu.',
+                  'Day names end in ようび: げつようび Monday, かようび Tuesday, すいようび Wednesday, もくようび Thursday, きんようび Friday, どようび Saturday, にちようび Sunday.',
                   [KYOU_GETSU, IIE_SUI])
 CARD_KARAMADE = card('N1からN2まで',
                      'から artinya dari, まで artinya sampai. Bisa untuk waktu maupun hari.',
@@ -471,8 +472,8 @@ stage_exam(2)
 checkpoint(2)
 
 stage(3, 'Pergi', 'Going Places',
-      'Pergi ke mana, naik apa, dengan siapa, makan dan menonton, lalu mengajak teman.',
-      'Where you go, how, and with whom, eating and watching, then inviting a friend.', 'suka-jalan')
+      'Pergi ke mana, naik apa, dengan siapa, makan dan menonton, lalu mengajak teman. Kanji pertama mulai dibaca.',
+      'Where you go, how, and with whom, eating and watching, then inviting a friend. Your first kanji start here.', 'suka-jalan')
 
 # =====================================================================================================
 unit('u4', 3, 'Pergi ke Mana?', 'Where Are You Going?',

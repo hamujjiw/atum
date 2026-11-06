@@ -452,52 +452,62 @@
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Tolong jangan melihat HP sambil berjalan.",
+                "id": "Saya belajar sambil mendengarkan radio.",
                 "before": "",
-                "after": "、ケータイを見ないでください。"
+                "after": "を聞きながら、べんきょうします。"
               },
-              "choices": ["あるきながら", "聞きながら", "見ながら"],
-              "answer": "あるきながら",
+              "choices": ["ラジオ", "カフェ", "島"],
+              "answer": "ラジオ",
               "items": [
                 "pattern:nagara",
-                "pattern:naide-kudasai",
-                "vocab:arukimasu",
-                "vocab:keitai",
-                "vocab:mimasu"
+                "pattern:wo-tabemasu",
+                "vocab:rajio",
+                "vocab:kikimasu",
+                "vocab:benkyoushimasu"
               ]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Saya berjalan sambil bernyanyi."
+                "id": "Saya makan sambil menonton TV."
               },
               "choices": [
-                "うたをうたいながら、あるきます。",
-                "私のしゅみはうたをうたうことです。",
-                "ギターをひいたり、うたをうたったりします。"
+                "テレビを見ながら、ごはんを食べます。",
+                "どこでごはんを食べますか。",
+                "学校でごはんを食べます。"
               ],
-              "answer": "うたをうたいながら、あるきます。",
-              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
+              "answer": "テレビを見ながら、ごはんを食べます。",
+              "items": [
+                "pattern:nagara",
+                "pattern:wo-tabemasu",
+                "vocab:terebi",
+                "vocab:mimasu",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "アルバイトをしながら、日本語をべんきょうしています。",
-                "audioText": "アルバイトをしながら にほんごをべんきょうしています"
+                "jp": "うたをうたいながら、あるきます。",
+                "audioText": "うたをうたいながら あるきます"
               },
-              "tokens": [
-                "Saya",
-                "belajar",
-                "bahasa",
-                "Jepang",
-                "sambil",
-                "kerja",
-                "paruh",
-                "waktu"
+              "tokens": ["Saya", "berjalan", "sambil", "bernyanyi"],
+              "distractors": ["kafe", "radio", "bunga"],
+              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "アルバイトをしながら にほんごをべんきょうしています",
+              "choices": [
+                "アルバイトをしながら、日本語をべんきょうしています。",
+                "どうして日本語をべんきょうしているんですか。",
+                "何をしながら、べんきょうしますか。"
               ],
-              "distractors": ["radio", "kafe", "belakang"],
+              "answer": "アルバイトをしながら、日本語をべんきょうしています。",
               "items": [
                 "pattern:nagara",
                 "pattern:te-imasu",
@@ -509,15 +519,15 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "カフェでおちゃをのみながら ほんをよみます",
-              "choices": [
-                "カフェでおちゃを飲みながら、本を読みます。",
-                "駅でおちゃを飲みました。",
-                "コーヒーを飲みながら、話しましょう。"
-              ],
-              "answer": "カフェでおちゃを飲みながら、本を読みます。",
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Di kafe saya membaca buku sambil minum teh.",
+                "before": "",
+                "after": "でおちゃを飲みながら、本を読みます。"
+              },
+              "choices": ["カフェ", "ラジオ", "にわ"],
+              "answer": "カフェ",
               "items": [
                 "pattern:nagara",
                 "vocab:kafe",
@@ -528,60 +538,35 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya belajar sambil mendengarkan radio.",
-                "before": "",
-                "after": "を聞きながら、べんきょうします。"
-              },
-              "choices": ["ラジオ", "カフェ", "ぶたにく"],
-              "answer": "ラジオ",
-              "items": [
-                "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:rajio",
-                "vocab:kikimasu",
-                "vocab:benkyoushimasu"
-              ]
-            },
-            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya makan sambil menonton TV."
+                "id": "Tolong jangan melihat HP sambil berjalan."
               },
-              "tokens": ["テレビ", "を", "見ながら", "ごはん", "を", "食べます"],
-              "distractors": ["カフェ", "こと"],
+              "tokens": ["あるきながら", "ケータイ", "を", "見ないで", "ください"],
+              "distractors": ["ラジオ", "へ"],
               "items": [
                 "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:terebi",
-                "vocab:mimasu",
-                "vocab:gohan",
-                "vocab:tabemasu"
+                "pattern:naide-kudasai",
+                "vocab:arukimasu",
+                "vocab:keitai",
+                "vocab:mimasu"
               ]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "ラジオを聞きながら、べんきょうします。",
-                "audioText": "ラジオをききながら べんきょうします"
+                "jp": "いっしょにカフェへ行きませんか。",
+                "audioText": "いっしょにカフェへいきませんか"
               },
               "choices": [
-                "Saya belajar sambil mendengarkan radio.",
-                "Saya belajar sambil mendengarkan musik.",
-                "Kamu belajar sambil melakukan apa?"
+                "Mau ke kafe bareng?",
+                "Maukah pergi ke festival bersama?",
+                "Di kafe saya membaca buku sambil minum teh."
               ],
-              "answer": "Saya belajar sambil mendengarkan radio.",
-              "items": [
-                "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:rajio",
-                "vocab:kikimasu",
-                "vocab:benkyoushimasu"
-              ]
+              "answer": "Mau ke kafe bareng?",
+              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"]
             },
             {
               "id": "q9",
@@ -608,37 +593,13 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "うたをうたいながら あるきます",
+              "audioText": "テレビをみながら ごはんをたべます",
               "choices": [
-                "うたをうたいながら、あるきます。",
-                "ギターをひいたり、うたをうたったりします。",
-                "私のしゅみはうたをうたうことです。"
+                "テレビを見ながら、ごはんを食べます。",
+                "ごはんを食べます。",
+                "スプーンでごはんを食べます。"
               ],
-              "answer": "うたをうたいながら、あるきます。",
-              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "いっしょにカフェへ行きませんか。",
-                "audioText": "いっしょにカフェへいきませんか"
-              },
-              "tokens": ["Mau", "ke", "kafe", "bareng"],
-              "distractors": ["radio", "duduk", "perut"],
-              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya makan sambil menonton TV.",
-                "before": "テレビを見ながら、",
-                "after": "を食べます。"
-              },
-              "choices": ["ごはん", "すし", "ケーキ"],
-              "answer": "ごはん",
+              "answer": "テレビを見ながら、ごはんを食べます。",
               "items": [
                 "pattern:nagara",
                 "pattern:wo-tabemasu",
@@ -646,7 +607,37 @@
                 "vocab:mimasu",
                 "vocab:gohan",
                 "vocab:tabemasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "あるきながら、ケータイを見ないでください。",
+                "audioText": "あるきながら ケータイをみないでください"
+              },
+              "tokens": ["Tolong", "jangan", "melihat", "HP", "sambil", "berjalan"],
+              "distractors": ["kafe", "radio", "ramai"],
+              "items": [
+                "pattern:nagara",
+                "pattern:naide-kudasai",
+                "vocab:arukimasu",
+                "vocab:keitai",
+                "vocab:mimasu"
               ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya berjalan sambil bernyanyi.",
+                "before": "うたをうたいながら、",
+                "after": "。"
+              },
+              "choices": ["あるきます", "れんらくします", "とります"],
+              "answer": "あるきます",
+              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"],
               "bare": true
             }
           ]
@@ -684,7 +675,7 @@
               "prompt": {
                 "id": "Okayama"
               },
-              "choices": ["岡山", "カフェ", "あるきます", "ラジオ"],
+              "choices": ["岡山", "ラジオ", "カフェ", "あるきます"],
               "answer": "岡山",
               "items": ["vocab:okayama"]
             },
@@ -695,7 +686,7 @@
               "prompt": {
                 "id": "penginapan Jepang"
               },
-              "choices": ["りょかん", "岡山", "カフェ", "あるきます"],
+              "choices": ["りょかん", "ラジオ", "あるきます", "岡山"],
               "answer": "りょかん",
               "items": ["vocab:ryokan"]
             },
@@ -706,7 +697,7 @@
               "prompt": {
                 "id": "buah persik"
               },
-              "choices": ["もも", "りょかん", "カフェ", "ラジオ"],
+              "choices": ["もも", "カフェ", "岡山", "ラジオ"],
               "answer": "もも",
               "items": ["vocab:momo"]
             },
@@ -720,7 +711,7 @@
               "choices": [
                 "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
                 "Penginapan itu mahal, jauh dari stasiun pula...",
-                "Hotel ini mahal."
+                "Stasiunnya ramai."
               ],
               "answer": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
               "items": [
@@ -743,7 +734,7 @@
               "choices": [
                 "Selain itu, persiknya enak.",
                 "Persik Okayama besar dan enak.",
-                "Apakah Anda suka sepak bola?"
+                "Salad ini enak."
               ],
               "answer": "Selain itu, persiknya enak.",
               "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
@@ -756,8 +747,8 @@
               },
               "choices": [
                 "うたをうたいながら、あるきます。",
-                "私のしゅみはうたをうたうことです。",
-                "ギターをひいたり、うたをうたったりします。"
+                "ギターをひいたり、うたをうたったりします。",
+                "私のしゅみはうたをうたうことです。"
               ],
               "answer": "うたをうたいながら、あるきます。",
               "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
@@ -766,16 +757,15 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya suka Okayama, tenang dan indah pula."
+                "id": "Kenapa kamu suka kafe ini?"
               },
-              "tokens": ["岡山", "は", "しずか", "だし", "きれい", "だし", "好き", "です"],
-              "distractors": ["あるきます", "に"],
+              "tokens": ["どうして", "この", "カフェ", "が", "好き", "なんですか"],
+              "distractors": ["ラジオ", "います"],
               "items": [
-                "pattern:shi-shi",
-                "pattern:ga-suki",
-                "vocab:okayama",
-                "vocab:shizuka",
-                "vocab:kirei",
+                "pattern:ndesuka",
+                "vocab:doushite",
+                "vocab:kono",
+                "vocab:kafe",
                 "vocab:suki"
               ]
             },
@@ -784,11 +774,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Tenang, kopinya juga enak, jadi saya sering datang.",
-                "before": "しずかだし、",
-                "after": "もおいしいし、よく来ます。"
+                "before": "しずかだし、コーヒーも",
+                "after": "、よく来ます。"
               },
-              "choices": ["コーヒー", "水", "おちゃ"],
-              "answer": "コーヒー",
+              "choices": ["おいしいし", "近いし", "安いし"],
+              "answer": "おいしいし",
               "items": [
                 "pattern:shi-shi",
                 "vocab:shizuka",
@@ -802,11 +792,30 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kenapa kamu suka kafe ini?"
+                "id": "Saya suka Okayama, tenang dan indah pula."
               },
               "choices": [
+                "岡山はしずかだし、きれいだし、好きです。",
+                "この町はしずかで、きれいです。",
+                "岡山のももは大きくておいしいです。"
+              ],
+              "answer": "岡山はしずかだし、きれいだし、好きです。",
+              "items": [
+                "pattern:shi-shi",
+                "pattern:ga-suki",
+                "vocab:okayama",
+                "vocab:shizuka",
+                "vocab:kirei",
+                "vocab:suki"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "どうしてこのカフェがすきなんですか",
+              "choices": [
                 "どうしてこのカフェが好きなんですか。",
-                "このシャツは母が買ったシャツです。",
+                "このねこは目がきれいですね。",
                 "このボタンをおすと、きっぷが出ます。"
               ],
               "answer": "どうしてこのカフェが好きなんですか。",
@@ -819,15 +828,14 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "しずかだし コーヒーもおいしいし よくきます",
-              "choices": [
-                "しずかだし、コーヒーもおいしいし、よく来ます。",
-                "岡山はしずかだし、きれいだし、好きです。",
-                "コーヒーを飲みながら、話しましょう。"
-              ],
-              "answer": "しずかだし、コーヒーもおいしいし、よく来ます。",
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "しずかだし、コーヒーもおいしいし、よく来ます。",
+                "audioText": "しずかだし コーヒーもおいしいし よくきます"
+              },
+              "tokens": ["Tenang", "kopinya", "juga", "enak", "jadi", "saya", "sering", "datang"],
+              "distractors": ["kafe", "radio", "besar"],
               "items": [
                 "pattern:shi-shi",
                 "vocab:shizuka",
@@ -835,27 +843,19 @@
                 "vocab:oishii",
                 "vocab:yoku",
                 "vocab:kimasu"
-              ]
+              ],
+              "bare": true
             },
             {
-              "id": "q11",
-              "type": "L06",
+              "id": "q12",
+              "type": "L09",
               "prompt": {
-                "jp": "このりょかんは安いし、駅から近いし、いいですね。",
-                "audioText": "このりょかんはやすいし えきからちかいし いいですね"
+                "id": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
+                "before": "この",
+                "after": "は安いし、駅から近いし、いいですね。"
               },
-              "tokens": [
-                "Penginapan",
-                "ini",
-                "murah",
-                "dekat",
-                "dari",
-                "stasiun",
-                "pula",
-                "Bagus",
-                "ya"
-              ],
-              "distractors": ["radio", "kafe", "kapan"],
+              "choices": ["りょかん", "ラジオ", "岡山"],
+              "answer": "りょかん",
               "items": [
                 "pattern:shi-shi",
                 "vocab:kono",
@@ -864,26 +864,6 @@
                 "vocab:eki",
                 "vocab:chikai",
                 "vocab:iidesune"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya suka Okayama, tenang dan indah pula.",
-                "before": "",
-                "after": "はしずかだし、きれいだし、好きです。"
-              },
-              "choices": ["岡山", "カフェ", "りょかん"],
-              "answer": "岡山",
-              "items": [
-                "pattern:shi-shi",
-                "pattern:ga-suki",
-                "vocab:okayama",
-                "vocab:shizuka",
-                "vocab:kirei",
-                "vocab:suki"
               ],
               "bare": true
             }
@@ -917,7 +897,7 @@
                 "jp": "べんり",
                 "audioText": "べんり"
               },
-              "choices": ["praktis, mudah dijangkau", "pandai, jago", "indah; bersih"],
+              "choices": ["praktis, mudah dijangkau", "ramai", "mudah, gampang"],
               "answer": "praktis, mudah dijangkau",
               "items": ["vocab:benri"]
             },
@@ -931,7 +911,7 @@
               "choices": [
                 "Aku capek, jadi mau pulang.",
                 "Karena sedang hujan, saya naik taksi.",
-                "Praktis karena dekat stasiun."
+                "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya."
               ],
               "answer": "Aku capek, jadi mau pulang.",
               "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
@@ -954,51 +934,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
-              },
-              "tokens": ["あの", "りょかん", "は", "高いし", "駅", "から", "遠いし"],
-              "distractors": ["ラジオ", "まで"],
-              "items": [
-                "pattern:shi-shi",
-                "vocab:ano",
-                "vocab:ryokan",
-                "vocab:takai",
-                "vocab:eki",
-                "vocab:tooi"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
-                "before": "この",
-                "after": "は安いし、駅から近いし、いいですね。"
-              },
-              "choices": ["りょかん", "カフェ", "ラジオ"],
-              "answer": "りょかん",
-              "items": [
-                "pattern:shi-shi",
-                "vocab:kono",
-                "vocab:ryokan",
-                "vocab:yasui",
-                "vocab:eki",
-                "vocab:chikai",
-                "vocab:iidesune"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
                 "id": "Karena sedang hujan, saya naik taksi."
               },
-              "choices": [
-                "雨がふっているから、タクシーで行きます。",
-                "雨がふっていますから、うちでテレビを見ます。",
-                "雨がふっても、行きます。"
-              ],
-              "answer": "雨がふっているから、タクシーで行きます。",
+              "tokens": ["雨", "が", "ふって", "いる", "から", "タクシー", "で", "行きます"],
+              "distractors": ["岡山", "よ"],
               "items": [
                 "pattern:kara-futsuu",
                 "pattern:te-imasu",
@@ -1010,44 +949,14 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日はひまだから、カフェに行きませんか。",
-                "audioText": "きょうはひまだから カフェにいきませんか"
-              },
-              "tokens": ["Hari", "ini", "aku", "senggang", "Mau", "ke", "kafe"],
-              "distractors": ["radio", "anak", "anime"],
-              "items": [
-                "pattern:kara-futsuu",
-                "pattern:masenka",
-                "vocab:kyou",
-                "vocab:hima",
-                "vocab:kafe",
-                "vocab:ikimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "えきにちかいから べんりです",
-              "choices": [
-                "駅に近いから、べんりです。",
-                "道にまよったんですが、駅はどちらですか。",
-                "駅は近いですか。"
-              ],
-              "answer": "駅に近いから、べんりです。",
-              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
-            },
-            {
-              "id": "q9",
+              "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Penginapan itu mahal, jauh dari stasiun pula...",
                 "before": "あの",
                 "after": "は高いし、駅から遠いし…。"
               },
-              "choices": ["りょかん", "ラジオ", "岡山"],
+              "choices": ["りょかん", "もも", "カフェ"],
               "answer": "りょかん",
               "items": [
                 "pattern:shi-shi",
@@ -1059,13 +968,48 @@
               ]
             },
             {
-              "id": "q10",
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya."
+              },
+              "choices": [
+                "このりょかんは安いし、駅から近いし、いいですね。",
+                "あのりょかんは高いし、駅から遠いし…。",
+                "今日はひまだから、カフェに行きませんか。"
+              ],
+              "answer": "このりょかんは安いし、駅から近いし、いいですね。",
+              "items": [
+                "pattern:shi-shi",
+                "vocab:kono",
+                "vocab:ryokan",
+                "vocab:yasui",
+                "vocab:eki",
+                "vocab:chikai",
+                "vocab:iidesune"
+              ]
+            },
+            {
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Hari ini aku senggang. Mau ke kafe?"
+                "jp": "駅に近いから、べんりです。",
+                "audioText": "えきにちかいから べんりです"
               },
-              "tokens": ["今日", "は", "ひま", "だ", "から", "カフェ", "に", "行きませんか"],
-              "distractors": ["ラジオ", "の"],
+              "tokens": ["Praktis", "karena", "dekat", "stasiun"],
+              "distractors": ["radio", "kafe", "pria"],
+              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きょうはひまだから カフェにいきませんか",
+              "choices": [
+                "今日はひまだから、カフェに行きませんか。",
+                "今日はおふろに入らないでください。",
+                "あのりょかんは高いし、駅から遠いし…。"
+              ],
+              "answer": "今日はひまだから、カフェに行きませんか。",
               "items": [
                 "pattern:kara-futsuu",
                 "pattern:masenka",
@@ -1073,6 +1017,43 @@
                 "vocab:hima",
                 "vocab:kafe",
                 "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Karena sedang hujan, saya naik taksi.",
+                "before": "雨が",
+                "after": "いるから、タクシーで行きます。"
+              },
+              "choices": ["ふって", "あるいて", "あたって"],
+              "answer": "ふって",
+              "items": [
+                "pattern:kara-futsuu",
+                "pattern:te-imasu",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:imasu",
+                "vocab:takushii",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
+              },
+              "tokens": ["あの", "りょかん", "は", "高いし", "駅", "から", "遠いし"],
+              "distractors": ["もも", "じゃないです"],
+              "items": [
+                "pattern:shi-shi",
+                "vocab:ano",
+                "vocab:ryokan",
+                "vocab:takai",
+                "vocab:eki",
+                "vocab:tooi"
               ]
             },
             {
@@ -1085,7 +1066,7 @@
               "choices": [
                 "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
                 "Penginapan itu mahal, jauh dari stasiun pula...",
-                "Hari ini aku senggang. Mau ke kafe?"
+                "Praktis karena dekat stasiun."
               ],
               "answer": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
               "items": [
@@ -1107,8 +1088,8 @@
               },
               "choices": [
                 "つかれたから、もう帰る。",
-                "駅に近いから、べんりです。",
-                "あのりょかんは高いし、駅から遠いし…。"
+                "雨がふっているから、タクシーで行きます。",
+                "今日はひまだから、カフェに行きませんか。"
               ],
               "answer": "つかれたから、もう帰る。",
               "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"],
@@ -1122,22 +1103,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Selain itu, persiknya enak."
+                "id": "Saya suka Okayama, tenang dan indah pula."
               },
-              "tokens": ["それに", "もも", "が", "おいしい", "です"],
-              "distractors": ["岡山", "な"],
-              "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya suka Okayama, tenang dan indah pula.",
-                "before": "",
-                "after": "はしずかだし、きれいだし、好きです。"
-              },
-              "choices": ["岡山", "ラジオ", "カフェ"],
-              "answer": "岡山",
+              "tokens": ["岡山", "は", "しずか", "だし", "きれい", "だし", "好き", "です"],
+              "distractors": ["ラジオ", "まで"],
               "items": [
                 "pattern:shi-shi",
                 "pattern:ga-suki",
@@ -1148,58 +1117,14 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Tenang, kopinya juga enak, jadi saya sering datang."
-              },
-              "choices": [
-                "しずかだし、コーヒーもおいしいし、よく来ます。",
-                "岡山はしずかだし、きれいだし、好きです。",
-                "コーヒーを飲みながら、話しましょう。"
-              ],
-              "answer": "しずかだし、コーヒーもおいしいし、よく来ます。",
-              "items": [
-                "pattern:shi-shi",
-                "vocab:shizuka",
-                "vocab:koohii",
-                "vocab:oishii",
-                "vocab:yoku",
-                "vocab:kimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "つかれたから、もう帰る。",
-                "audioText": "つかれたから もうかえる"
-              },
-              "tokens": ["Aku", "capek", "jadi", "mau", "pulang"],
-              "distractors": ["kafe", "radio", "foto"],
-              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "えきにちかいから べんりです",
-              "choices": [
-                "駅に近いから、べんりです。",
-                "駅は近いですか。",
-                "道にまよったんですが、駅はどちらですか。"
-              ],
-              "answer": "駅に近いから、べんりです。",
-              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
-            },
-            {
-              "id": "q6",
+              "id": "q2",
               "type": "L09",
               "prompt": {
                 "id": "Penginapan itu mahal, jauh dari stasiun pula...",
                 "before": "あの",
                 "after": "は高いし、駅から遠いし…。"
               },
-              "choices": ["りょかん", "カフェ", "ラジオ"],
+              "choices": ["りょかん", "ラジオ", "カフェ"],
               "answer": "りょかん",
               "items": [
                 "pattern:shi-shi",
@@ -1211,45 +1136,7 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kenapa kamu suka kafe ini?"
-              },
-              "tokens": ["どうして", "この", "カフェ", "が", "好き", "なんですか"],
-              "distractors": ["あるきます", "と"],
-              "items": [
-                "pattern:ndesuka",
-                "vocab:doushite",
-                "vocab:kono",
-                "vocab:kafe",
-                "vocab:suki"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "岡山はしずかだし、きれいだし、好きです。",
-                "audioText": "おかやまはしずかだし きれいだし すきです"
-              },
-              "choices": [
-                "Saya suka Okayama, tenang dan indah pula.",
-                "Kota ini tenang dan indah.",
-                "Persik Okayama besar dan enak."
-              ],
-              "answer": "Saya suka Okayama, tenang dan indah pula.",
-              "items": [
-                "pattern:shi-shi",
-                "pattern:ga-suki",
-                "vocab:okayama",
-                "vocab:shizuka",
-                "vocab:kirei",
-                "vocab:suki"
-              ]
-            },
-            {
-              "id": "q9",
+              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Selain itu, persiknya enak."
@@ -1257,13 +1144,24 @@
               "choices": [
                 "それに、ももがおいしいです。",
                 "岡山のももは大きくておいしいです。",
-                "おにぎり、おいしいです。"
+                "カメラがほしいですか。"
               ],
               "answer": "それに、ももがおいしいです。",
               "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
             },
             {
-              "id": "q10",
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "つかれたから、もう帰る。",
+                "audioText": "つかれたから もうかえる"
+              },
+              "tokens": ["Aku", "capek", "jadi", "mau", "pulang"],
+              "distractors": ["kafe", "radio", "okonomiyaki"],
+              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
+            },
+            {
+              "id": "q5",
               "type": "L02",
               "audioText": "しずかだし コーヒーもおいしいし よくきます",
               "choices": [
@@ -1282,34 +1180,118 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "駅に近いから、べんりです。",
-                "audioText": "えきにちかいから べんりです"
-              },
-              "tokens": ["Praktis", "karena", "dekat", "stasiun"],
-              "distractors": ["radio", "kafe", "foto"],
-              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kenapa kamu suka kafe ini?",
-                "before": "どうしてこの",
-                "after": "が好きなんですか。"
+                "id": "Praktis karena dekat stasiun.",
+                "before": "駅に近いから、",
+                "after": "です。"
               },
-              "choices": ["カフェ", "ラジオ", "りょかん"],
-              "answer": "カフェ",
+              "choices": ["べんり", "だいじょうぶ", "だめ"],
+              "answer": "べんり",
+              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kenapa kamu suka kafe ini?"
+              },
+              "tokens": ["どうして", "この", "カフェ", "が", "好き", "なんですか"],
+              "distractors": ["りょかん", "に"],
               "items": [
                 "pattern:ndesuka",
                 "vocab:doushite",
                 "vocab:kono",
                 "vocab:kafe",
                 "vocab:suki"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "それに、ももがおいしいです。",
+                "audioText": "それに ももがおいしいです"
+              },
+              "choices": [
+                "Selain itu, persiknya enak.",
+                "Persik Okayama besar dan enak.",
+                "Anda suka film seperti apa?"
               ],
+              "answer": "Selain itu, persiknya enak.",
+              "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
+              },
+              "choices": [
+                "あのりょかんは高いし、駅から遠いし…。",
+                "このりょかんは安いし、駅から近いし、いいですね。",
+                "今日はひまだから、カフェに行きませんか。"
+              ],
+              "answer": "あのりょかんは高いし、駅から遠いし…。",
+              "items": [
+                "pattern:shi-shi",
+                "vocab:ano",
+                "vocab:ryokan",
+                "vocab:takai",
+                "vocab:eki",
+                "vocab:tooi"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "おかやまはしずかだし きれいだし すきです",
+              "choices": [
+                "岡山はしずかだし、きれいだし、好きです。",
+                "この町はしずかで、きれいです。",
+                "岡山のももは大きくておいしいです。"
+              ],
+              "answer": "岡山はしずかだし、きれいだし、好きです。",
+              "items": [
+                "pattern:shi-shi",
+                "pattern:ga-suki",
+                "vocab:okayama",
+                "vocab:shizuka",
+                "vocab:kirei",
+                "vocab:suki"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "しずかだし、コーヒーもおいしいし、よく来ます。",
+                "audioText": "しずかだし コーヒーもおいしいし よくきます"
+              },
+              "tokens": ["Tenang", "kopinya", "juga", "enak", "jadi", "saya", "sering", "datang"],
+              "distractors": ["radio", "kafe", "minum"],
+              "items": [
+                "pattern:shi-shi",
+                "vocab:shizuka",
+                "vocab:koohii",
+                "vocab:oishii",
+                "vocab:yoku",
+                "vocab:kimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Aku capek, jadi mau pulang.",
+                "before": "",
+                "after": "から、もう帰る。"
+              },
+              "choices": ["つかれた", "あるいた", "入れた"],
+              "answer": "つかれた",
+              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"],
               "bare": true
             }
           ]
@@ -1372,8 +1354,8 @@
               },
               "choices": [
                 "駅に近いから、べんりです。",
-                "駅は近いですか。",
-                "道にまよったんですが、駅はどちらですか。"
+                "道にまよったんですが、駅はどちらですか。",
+                "駅は近いですか。"
               ],
               "answer": "駅に近いから、べんりです。",
               "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
@@ -1382,112 +1364,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Tolong jangan melihat HP sambil berjalan."
+                "id": "Saya berjalan sambil bernyanyi."
               },
-              "tokens": ["あるきながら", "ケータイ", "を", "見ないで", "ください"],
-              "distractors": ["カフェ", "じゃないです"],
-              "items": [
-                "pattern:nagara",
-                "pattern:naide-kudasai",
-                "vocab:arukimasu",
-                "vocab:keitai",
-                "vocab:mimasu"
-              ]
+              "tokens": ["うた", "を", "うたいながら", "あるきます"],
+              "distractors": ["もも", "ね"],
+              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya belajar sambil mendengarkan radio.",
-                "before": "",
-                "after": "を聞きながら、べんきょうします。"
+                "id": "Kamu belajar sambil melakukan apa?",
+                "before": "何をしながら、",
+                "after": "か。"
               },
-              "choices": ["ラジオ", "りょかん", "岡山"],
-              "answer": "ラジオ",
-              "items": [
-                "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:rajio",
-                "vocab:kikimasu",
-                "vocab:benkyoushimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya belajar sambil mendengarkan musik."
-              },
-              "choices": [
-                "おんがくを聞きながら、べんきょうします。",
-                "ラジオを聞きながら、べんきょうします。",
-                "何をしながら、べんきょうしますか。"
-              ],
-              "answer": "おんがくを聞きながら、べんきょうします。",
-              "items": [
-                "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:ongaku",
-                "vocab:kikimasu",
-                "vocab:benkyoushimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "テレビを見ながら、ごはんを食べます。",
-                "audioText": "テレビをみながら ごはんをたべます"
-              },
-              "tokens": ["Saya", "makan", "sambil", "menonton", "TV"],
-              "distractors": ["kafe", "radio", "duduk"],
-              "items": [
-                "pattern:nagara",
-                "pattern:wo-tabemasu",
-                "vocab:terebi",
-                "vocab:mimasu",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "コーヒーをのみながら はなしましょう",
-              "choices": [
-                "コーヒーを飲みながら、話しましょう。",
-                "カフェでおちゃを飲みながら、本を読みます。",
-                "コーヒーをください。"
-              ],
-              "answer": "コーヒーを飲みながら、話しましょう。",
-              "items": [
-                "pattern:nagara",
-                "pattern:mashou",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:hanashimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya berjalan sambil bernyanyi.",
-                "before": "うたをうたいながら、",
-                "after": "。"
-              },
-              "choices": ["あるきます", "せんたくします", "書きます"],
-              "answer": "あるきます",
-              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu belajar sambil melakukan apa?"
-              },
-              "tokens": ["何", "を", "しながら", "べんきょうします", "か"],
-              "distractors": ["カフェ", "こと"],
+              "choices": ["べんきょうします", "あるきます", "はらいます"],
+              "answer": "べんきょうします",
               "items": [
                 "pattern:nagara",
                 "pattern:desu-ka",
@@ -1496,30 +1388,7 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "カフェでおちゃを飲みながら、本を読みます。",
-                "audioText": "カフェでおちゃをのみながら ほんをよみます"
-              },
-              "choices": [
-                "Di kafe saya membaca buku sambil minum teh.",
-                "Saya minum teh di stasiun.",
-                "Ayo ngobrol sambil minum kopi."
-              ],
-              "answer": "Di kafe saya membaca buku sambil minum teh.",
-              "items": [
-                "pattern:nagara",
-                "vocab:kafe",
-                "vocab:ocha",
-                "vocab:nomimasu",
-                "vocab:hon",
-                "vocab:yomimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q6",
               "type": "L04",
               "prompt": {
                 "id": "Saya belajar sambil mendengarkan radio."
@@ -1536,7 +1405,114 @@
                 "vocab:rajio",
                 "vocab:kikimasu",
                 "vocab:benkyoushimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "カフェでおちゃを飲みながら、本を読みます。",
+                "audioText": "カフェでおちゃをのみながら ほんをよみます"
+              },
+              "tokens": ["Di", "kafe", "saya", "membaca", "buku", "sambil", "minum", "teh"],
+              "distractors": ["radio", "kursi", "kartu"],
+              "items": [
+                "pattern:nagara",
+                "vocab:kafe",
+                "vocab:ocha",
+                "vocab:nomimasu",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おんがくをききながら べんきょうします",
+              "choices": [
+                "おんがくを聞きながら、べんきょうします。",
+                "ラジオを聞きながら、べんきょうします。",
+                "何をしながら、べんきょうしますか。"
               ],
+              "answer": "おんがくを聞きながら、べんきょうします。",
+              "items": [
+                "pattern:nagara",
+                "pattern:wo-tabemasu",
+                "vocab:ongaku",
+                "vocab:kikimasu",
+                "vocab:benkyoushimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Ayo ngobrol sambil minum kopi.",
+                "before": "",
+                "after": "を飲みながら、話しましょう。"
+              },
+              "choices": ["コーヒー", "水", "ジュース"],
+              "answer": "コーヒー",
+              "items": [
+                "pattern:nagara",
+                "pattern:mashou",
+                "vocab:koohii",
+                "vocab:nomimasu",
+                "vocab:hanashimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya makan sambil menonton TV."
+              },
+              "tokens": ["テレビ", "を", "見ながら", "ごはん", "を", "食べます"],
+              "distractors": ["岡山", "より"],
+              "items": [
+                "pattern:nagara",
+                "pattern:wo-tabemasu",
+                "vocab:terebi",
+                "vocab:mimasu",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "あるきながら、ケータイを見ないでください。",
+                "audioText": "あるきながら ケータイをみないでください"
+              },
+              "choices": [
+                "Tolong jangan melihat HP sambil berjalan.",
+                "Saya minta nasi kepal.",
+                "Tolong minum obat ini."
+              ],
+              "answer": "Tolong jangan melihat HP sambil berjalan.",
+              "items": [
+                "pattern:nagara",
+                "pattern:naide-kudasai",
+                "vocab:arukimasu",
+                "vocab:keitai",
+                "vocab:mimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya berjalan sambil bernyanyi."
+              },
+              "choices": [
+                "うたをうたいながら、あるきます。",
+                "ギターをひいたり、うたをうたったりします。",
+                "私のしゅみはうたをうたうことです。"
+              ],
+              "answer": "うたをうたいながら、あるきます。",
+              "items": ["pattern:nagara", "vocab:uta", "vocab:utaimasu", "vocab:arukimasu"],
               "bare": true
             }
           ]
@@ -1595,7 +1571,7 @@
                 "id": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya."
               },
               "tokens": ["この", "りょかん", "は", "安いし", "駅", "から", "近いし", "いいですね"],
-              "distractors": ["べんり", "じゃないです"],
+              "distractors": ["ラジオ", "んですか"],
               "items": [
                 "pattern:shi-shi",
                 "vocab:kono",
@@ -1610,123 +1586,16 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Penginapan itu mahal, jauh dari stasiun pula...",
-                "before": "あの",
-                "after": "は高いし、駅から遠いし…。"
+                "id": "Selain itu, persiknya enak.",
+                "before": "それに、",
+                "after": "がおいしいです。"
               },
-              "choices": ["りょかん", "カフェ", "ラジオ"],
-              "answer": "りょかん",
-              "items": [
-                "pattern:shi-shi",
-                "vocab:ano",
-                "vocab:ryokan",
-                "vocab:takai",
-                "vocab:eki",
-                "vocab:tooi"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Selain itu, persiknya enak."
-              },
-              "choices": [
-                "それに、ももがおいしいです。",
-                "岡山のももは大きくておいしいです。",
-                "花火が見たいです。"
-              ],
-              "answer": "それに、ももがおいしいです。",
+              "choices": ["もも", "岡山", "りょかん"],
+              "answer": "もも",
               "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "岡山はしずかだし、きれいだし、好きです。",
-                "audioText": "おかやまはしずかだし きれいだし すきです"
-              },
-              "tokens": ["Saya", "suka", "Okayama", "tenang", "dan", "indah", "pula"],
-              "distractors": ["radio", "kafe", "itu"],
-              "items": [
-                "pattern:shi-shi",
-                "pattern:ga-suki",
-                "vocab:okayama",
-                "vocab:shizuka",
-                "vocab:kirei",
-                "vocab:suki"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "おかやまのももはおおきくておいしいです",
-              "choices": [
-                "岡山のももは大きくておいしいです。",
-                "岡山はしずかだし、きれいだし、好きです。",
-                "それに、ももがおいしいです。"
-              ],
-              "answer": "岡山のももは大きくておいしいです。",
-              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Kenapa kamu suka kafe ini?",
-                "before": "どうしてこの",
-                "after": "が好きなんですか。"
-              },
-              "choices": ["カフェ", "もも", "ラジオ"],
-              "answer": "カフェ",
-              "items": [
-                "pattern:ndesuka",
-                "vocab:doushite",
-                "vocab:kono",
-                "vocab:kafe",
-                "vocab:suki"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Tenang, kopinya juga enak, jadi saya sering datang."
-              },
-              "tokens": ["しずか", "だし", "コーヒー", "も", "おいしいし", "よく", "来ます"],
-              "distractors": ["あるきます", "に"],
-              "items": [
-                "pattern:shi-shi",
-                "vocab:shizuka",
-                "vocab:koohii",
-                "vocab:oishii",
-                "vocab:yoku",
-                "vocab:kimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "どうしてこのカフェが好きなんですか。",
-                "audioText": "どうしてこのカフェがすきなんですか"
-              },
-              "choices": [
-                "Kenapa kamu suka kafe ini?",
-                "Kalau tombol ini ditekan, tiketnya keluar.",
-                "Mata kucing ini indah, ya."
-              ],
-              "answer": "Kenapa kamu suka kafe ini?",
-              "items": [
-                "pattern:ndesuka",
-                "vocab:doushite",
-                "vocab:kono",
-                "vocab:kafe",
-                "vocab:suki"
-              ]
-            },
-            {
-              "id": "q11",
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Tenang, kopinya juga enak, jadi saya sering datang."
@@ -1744,6 +1613,113 @@
                 "vocab:oishii",
                 "vocab:yoku",
                 "vocab:kimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "どうしてこのカフェが好きなんですか。",
+                "audioText": "どうしてこのカフェがすきなんですか"
+              },
+              "tokens": ["Kenapa", "kamu", "suka", "kafe", "ini"],
+              "distractors": ["radio", "pergi", "tenis"],
+              "items": [
+                "pattern:ndesuka",
+                "vocab:doushite",
+                "vocab:kono",
+                "vocab:kafe",
+                "vocab:suki"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "あのりょかんはたかいし えきからとおいし",
+              "choices": [
+                "あのりょかんは高いし、駅から遠いし…。",
+                "このりょかんは安いし、駅から近いし、いいですね。",
+                "今日はひまだから、カフェに行きませんか。"
+              ],
+              "answer": "あのりょかんは高いし、駅から遠いし…。",
+              "items": [
+                "pattern:shi-shi",
+                "vocab:ano",
+                "vocab:ryokan",
+                "vocab:takai",
+                "vocab:eki",
+                "vocab:tooi"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya suka Okayama, tenang dan indah pula.",
+                "before": "",
+                "after": "はしずかだし、きれいだし、好きです。"
+              },
+              "choices": ["岡山", "りょかん", "カフェ"],
+              "answer": "岡山",
+              "items": [
+                "pattern:shi-shi",
+                "pattern:ga-suki",
+                "vocab:okayama",
+                "vocab:shizuka",
+                "vocab:kirei",
+                "vocab:suki"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Persik Okayama besar dan enak."
+              },
+              "tokens": ["岡山", "の", "もも", "は", "大きくて", "おいしい", "です"],
+              "distractors": ["ラジオ", "や"],
+              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "どうしてこのカフェが好きなんですか。",
+                "audioText": "どうしてこのカフェがすきなんですか"
+              },
+              "choices": [
+                "Kenapa kamu suka kafe ini?",
+                "Kemeja ini adalah kemeja yang dibeli ibu.",
+                "Mata kucing ini indah, ya."
+              ],
+              "answer": "Kenapa kamu suka kafe ini?",
+              "items": [
+                "pattern:ndesuka",
+                "vocab:doushite",
+                "vocab:kono",
+                "vocab:kafe",
+                "vocab:suki"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
+              },
+              "choices": [
+                "あのりょかんは高いし、駅から遠いし…。",
+                "このりょかんは安いし、駅から近いし、いいですね。",
+                "今日はひまだから、カフェに行きませんか。"
+              ],
+              "answer": "あのりょかんは高いし、駅から遠いし…。",
+              "items": [
+                "pattern:shi-shi",
+                "vocab:ano",
+                "vocab:ryokan",
+                "vocab:takai",
+                "vocab:eki",
+                "vocab:tooi"
               ],
               "bare": true
             },
@@ -1751,12 +1727,30 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "岡山のももは大きくておいしいです。",
-                "audioText": "おかやまのももはおおきくておいしいです"
+                "jp": "このりょかんは安いし、駅から近いし、いいですね。",
+                "audioText": "このりょかんはやすいし えきからちかいし いいですね"
               },
-              "tokens": ["Persik", "Okayama", "besar", "dan", "enak"],
-              "distractors": ["radio", "kafe", "kota"],
-              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"],
+              "tokens": [
+                "Penginapan",
+                "ini",
+                "murah",
+                "dekat",
+                "dari",
+                "stasiun",
+                "pula",
+                "Bagus",
+                "ya"
+              ],
+              "distractors": ["kafe", "radio", "menghubungi"],
+              "items": [
+                "pattern:shi-shi",
+                "vocab:kono",
+                "vocab:ryokan",
+                "vocab:yasui",
+                "vocab:eki",
+                "vocab:chikai",
+                "vocab:iidesune"
+              ],
               "bare": true
             }
           ]
@@ -1806,27 +1800,36 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kamu belajar sambil melakukan apa?"
+                "id": "Aku capek, jadi mau pulang."
               },
-              "tokens": ["何", "を", "しながら", "べんきょうします", "か"],
-              "distractors": ["ラジオ", "いけません"],
-              "items": [
-                "pattern:nagara",
-                "pattern:desu-ka",
-                "vocab:shimasu",
-                "vocab:benkyoushimasu"
-              ]
+              "tokens": ["つかれた", "から", "もう", "帰る"],
+              "distractors": ["りょかん", "ながら"],
+              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Karena sedang hujan, saya naik taksi.",
-                "before": "",
-                "after": "がふっているから、タクシーで行きます。"
+                "id": "Mau ke kafe bareng?",
+                "before": "いっしょに",
+                "after": "へ行きませんか。"
               },
-              "choices": ["雨", "岡山", "りょかん"],
-              "answer": "雨",
+              "choices": ["カフェ", "ラジオ", "もも"],
+              "answer": "カフェ",
+              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Karena sedang hujan, saya naik taksi."
+              },
+              "choices": [
+                "雨がふっているから、タクシーで行きます。",
+                "雨がふっていますから、うちでテレビを見ます。",
+                "雨がふっても、行きます。"
+              ],
+              "answer": "雨がふっているから、タクシーで行きます。",
               "items": [
                 "pattern:kara-futsuu",
                 "pattern:te-imasu",
@@ -1836,20 +1839,6 @@
                 "vocab:takushii",
                 "vocab:ikimasu"
               ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Aku capek, jadi mau pulang."
-              },
-              "choices": [
-                "つかれたから、もう帰る。",
-                "駅に近いから、べんりです。",
-                "今日はひまだから、カフェに行きませんか。"
-              ],
-              "answer": "つかれたから、もう帰る。",
-              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
             },
             {
               "id": "q6",
@@ -1868,7 +1857,7 @@
                 "paruh",
                 "waktu"
               ],
-              "distractors": ["radio", "kafe", "membosankan"],
+              "distractors": ["kafe", "radio", "membayar"],
               "items": [
                 "pattern:nagara",
                 "pattern:te-imasu",
@@ -1882,14 +1871,19 @@
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "いっしょにカフェへいきませんか",
+              "audioText": "なにをしながら べんきょうしますか",
               "choices": [
-                "いっしょにカフェへ行きませんか。",
-                "今日はひまだから、カフェに行きませんか。",
-                "いっしょにおまつりに行きませんか。"
+                "何をしながら、べんきょうしますか。",
+                "きのう何を食べましたか。",
+                "休みの日は何をしますか。"
               ],
-              "answer": "いっしょにカフェへ行きませんか。",
-              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"]
+              "answer": "何をしながら、べんきょうしますか。",
+              "items": [
+                "pattern:nagara",
+                "pattern:desu-ka",
+                "vocab:shimasu",
+                "vocab:benkyoushimasu"
+              ]
             },
             {
               "id": "q8",
@@ -1899,7 +1893,7 @@
                 "before": "今日はひまだから、",
                 "after": "に行きませんか。"
               },
-              "choices": ["カフェ", "岡山", "りょかん"],
+              "choices": ["カフェ", "りょかん", "ラジオ"],
               "answer": "カフェ",
               "items": [
                 "pattern:kara-futsuu",
@@ -1917,54 +1911,64 @@
                 "id": "Praktis karena dekat stasiun."
               },
               "tokens": ["駅", "に", "近い", "から", "べんり", "です"],
-              "distractors": ["ラジオ", "の"],
+              "distractors": ["あるきます", "を"],
               "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "何をしながら、べんきょうしますか。",
-                "audioText": "なにをしながら べんきょうしますか"
+                "jp": "雨がふっているから、タクシーで行きます。",
+                "audioText": "あめがふっているから タクシーでいきます"
               },
               "choices": [
-                "Kamu belajar sambil melakukan apa?",
-                "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
-                "Teman memberi Anda apa?"
+                "Karena sedang hujan, saya naik taksi.",
+                "Karena sedang hujan, saya menonton TV di rumah.",
+                "Sekarang sedang hujan."
               ],
-              "answer": "Kamu belajar sambil melakukan apa?",
+              "answer": "Karena sedang hujan, saya naik taksi.",
               "items": [
-                "pattern:nagara",
-                "pattern:desu-ka",
-                "vocab:shimasu",
-                "vocab:benkyoushimasu"
+                "pattern:kara-futsuu",
+                "pattern:te-imasu",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:imasu",
+                "vocab:takushii",
+                "vocab:ikimasu"
               ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Praktis karena dekat stasiun."
+                "id": "Hari ini aku senggang. Mau ke kafe?"
               },
               "choices": [
-                "駅に近いから、べんりです。",
-                "駅は近いですか。",
-                "道にまよったんですが、駅はどちらですか。"
+                "今日はひまだから、カフェに行きませんか。",
+                "今日はおふろに入らないでください。",
+                "このりょかんは安いし、駅から近いし、いいですね。"
               ],
-              "answer": "駅に近いから、べんりです。",
-              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"],
+              "answer": "今日はひまだから、カフェに行きませんか。",
+              "items": [
+                "pattern:kara-futsuu",
+                "pattern:masenka",
+                "vocab:kyou",
+                "vocab:hima",
+                "vocab:kafe",
+                "vocab:ikimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "つかれたから、もう帰る。",
-                "audioText": "つかれたから もうかえる"
+                "jp": "駅に近いから、べんりです。",
+                "audioText": "えきにちかいから べんりです"
               },
-              "tokens": ["Aku", "capek", "jadi", "mau", "pulang"],
-              "distractors": ["kafe", "radio", "rumah"],
-              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"],
+              "tokens": ["Praktis", "karena", "dekat", "stasiun"],
+              "distractors": ["kafe", "radio", "membuat"],
+              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"],
               "bare": true
             }
           ]
@@ -2041,10 +2045,47 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kamarnya luas, tenang pula. Yang ini bagus."
+                "id": "Kalau begitu, yang ini saja."
               },
-              "tokens": ["へや", "も", "広いし", "しずか", "だし", "ここ", "が", "いいです"],
-              "distractors": ["べんり", "を"],
+              "tokens": ["じゃ", "ここ", "に", "しましょう"],
+              "distractors": ["カフェ", "ながら"],
+              "items": ["pattern:mashou", "vocab:ja", "vocab:koko", "vocab:shimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Boleh. Begitu saja.",
+                "before": "いいですね。そう",
+                "after": "。"
+              },
+              "choices": ["しましょう", "あるきましょう", "かりましょう"],
+              "answer": "しましょう",
+              "items": ["pattern:mashou", "vocab:iidesune", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Praktis karena dekat stasiun."
+              },
+              "choices": [
+                "駅に近いから、べんりです。",
+                "道にまよったんですが、駅はどちらですか。",
+                "駅は近いですか。"
+              ],
+              "answer": "駅に近いから、べんりです。",
+              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "へやも広いし、しずかだし、ここがいいです。",
+                "audioText": "へやもひろいし しずかだし ここがいいです"
+              },
+              "tokens": ["Kamarnya", "luas", "tenang", "pula", "Yang", "ini", "bagus"],
+              "distractors": ["radio", "kafe", "menulis"],
               "items": [
                 "pattern:shi-shi",
                 "vocab:heya",
@@ -2054,15 +2095,15 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.",
-                "before": "この",
-                "after": "は安いし、駅から近いし、いいですね。"
-              },
-              "choices": ["りょかん", "カフェ", "岡山"],
-              "answer": "りょかん",
+              "id": "q8",
+              "type": "L02",
+              "audioText": "このりょかんはやすいし えきからちかいし いいですね",
+              "choices": [
+                "このりょかんは安いし、駅から近いし、いいですね。",
+                "あのりょかんは高いし、駅から遠いし…。",
+                "駅に近いから、べんりです。"
+              ],
+              "answer": "このりょかんは安いし、駅から近いし、いいですね。",
               "items": [
                 "pattern:shi-shi",
                 "vocab:kono",
@@ -2072,50 +2113,6 @@
                 "vocab:chikai",
                 "vocab:iidesune"
               ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
-              },
-              "choices": [
-                "あのりょかんは高いし、駅から遠いし…。",
-                "このりょかんは安いし、駅から近いし、いいですね。",
-                "今日はひまだから、カフェに行きませんか。"
-              ],
-              "answer": "あのりょかんは高いし、駅から遠いし…。",
-              "items": [
-                "pattern:shi-shi",
-                "vocab:ano",
-                "vocab:ryokan",
-                "vocab:takai",
-                "vocab:eki",
-                "vocab:tooi"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "じゃ、ここにしましょう。",
-                "audioText": "じゃ ここにしましょう"
-              },
-              "tokens": ["Kalau", "begitu", "yang", "ini", "saja"],
-              "distractors": ["radio", "kafe", "besok"],
-              "items": ["pattern:mashou", "vocab:ja", "vocab:koko", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "いいですねそうしましょう",
-              "choices": [
-                "いいですね。そうしましょう。",
-                "このりょかんは安いし、駅から近いし、いいですね。",
-                "じゃ、ここにしましょう。"
-              ],
-              "answer": "いいですね。そうしましょう。",
-              "items": ["pattern:mashou", "vocab:iidesune", "vocab:shimasu"]
             },
             {
               "id": "q9",
@@ -2133,11 +2130,18 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Praktis karena dekat stasiun."
+                "id": "Penginapan itu mahal, jauh dari stasiun pula..."
               },
-              "tokens": ["駅", "に", "近い", "から", "べんり", "です"],
-              "distractors": ["カフェ", "より"],
-              "items": ["pattern:kara-futsuu", "vocab:eki", "vocab:chikai", "vocab:benri"]
+              "tokens": ["あの", "りょかん", "は", "高いし", "駅", "から", "遠いし"],
+              "distractors": ["岡山", "か"],
+              "items": [
+                "pattern:shi-shi",
+                "vocab:ano",
+                "vocab:ryokan",
+                "vocab:takai",
+                "vocab:eki",
+                "vocab:tooi"
+              ]
             },
             {
               "id": "q11",
@@ -2149,7 +2153,7 @@
               "choices": [
                 "Penginapan yang mana yang bagus?",
                 "Kamarnya luas, tenang pula. Yang ini bagus.",
-                "Buah apa yang paling Anda suka?"
+                "Apakah Anda pernah memakai kimono?"
               ],
               "answer": "Penginapan yang mana yang bagus?",
               "items": ["vocab:ryokan"],
@@ -2159,15 +2163,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Boleh. Begitu saja."
+                "id": "Kalau begitu, yang ini saja."
               },
               "choices": [
-                "いいですね。そうしましょう。",
-                "このりょかんは安いし、駅から近いし、いいですね。",
-                "じゃ、ここにしましょう。"
+                "じゃ、ここにしましょう。",
+                "ここに犬がいます。",
+                "ここに名前を書いてください。"
               ],
-              "answer": "いいですね。そうしましょう。",
-              "items": ["pattern:mashou", "vocab:iidesune", "vocab:shimasu"],
+              "answer": "じゃ、ここにしましょう。",
+              "items": ["pattern:mashou", "vocab:ja", "vocab:koko", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -2239,28 +2243,43 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ayo ngobrol sambil minum kopi."
+                "id": "Tenang, kopinya juga enak, jadi saya sering datang."
               },
-              "tokens": ["コーヒー", "を", "飲みながら", "話しましょう"],
-              "distractors": ["ラジオ", "や"],
+              "tokens": ["しずか", "だし", "コーヒー", "も", "おいしいし", "よく", "来ます"],
+              "distractors": ["ラジオ", "でしょう"],
               "items": [
-                "pattern:nagara",
-                "pattern:mashou",
+                "pattern:shi-shi",
+                "vocab:shizuka",
                 "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:hanashimasu"
+                "vocab:oishii",
+                "vocab:yoku",
+                "vocab:kimasu"
               ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kenapa kamu suka kafe ini?",
-                "before": "どうしてこの",
-                "after": "が好きなんですか。"
+                "id": "Persik Okayama besar dan enak.",
+                "before": "",
+                "after": "のももは大きくておいしいです。"
               },
-              "choices": ["カフェ", "岡山", "もも"],
-              "answer": "カフェ",
+              "choices": ["岡山", "カフェ", "ラジオ"],
+              "answer": "岡山",
+              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Kenapa kamu suka kafe ini?"
+              },
+              "choices": [
+                "どうしてこのカフェが好きなんですか。",
+                "このボタンをおすと、きっぷが出ます。",
+                "このシャツは母が買ったシャツです。"
+              ],
+              "answer": "どうしてこのカフェが好きなんですか。",
               "items": [
                 "pattern:ndesuka",
                 "vocab:doushite",
@@ -2270,15 +2289,24 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Hari ini aku senggang. Mau ke kafe?"
+                "jp": "それに、ももがおいしいです。",
+                "audioText": "それに ももがおいしいです"
               },
+              "tokens": ["Selain", "itu", "persiknya", "enak"],
+              "distractors": ["kafe", "radio", "hobi"],
+              "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きょうはひまだから カフェにいきませんか",
               "choices": [
                 "今日はひまだから、カフェに行きませんか。",
                 "今日はおふろに入らないでください。",
-                "このりょかんは安いし、駅から近いし、いいですね。"
+                "いっしょにカフェへ行きませんか。"
               ],
               "answer": "今日はひまだから、カフェに行きませんか。",
               "items": [
@@ -2291,71 +2319,54 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "岡山のももは大きくておいしいです。",
-                "audioText": "おかやまのももはおおきくておいしいです"
-              },
-              "tokens": ["Persik", "Okayama", "besar", "dan", "enak"],
-              "distractors": ["radio", "kafe", "roti"],
-              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "それに ももがおいしいです",
-              "choices": [
-                "それに、ももがおいしいです。",
-                "岡山のももは大きくておいしいです。",
-                "ゲームが好きです。"
-              ],
-              "answer": "それに、ももがおいしいです。",
-              "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"]
-            },
-            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Mau ke kafe bareng?",
-                "before": "いっしょに",
-                "after": "へ行きませんか。"
+                "id": "Ayo ngobrol sambil minum kopi.",
+                "before": "",
+                "after": "を飲みながら、話しましょう。"
               },
-              "choices": ["カフェ", "ラジオ", "岡山"],
-              "answer": "カフェ",
-              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"]
+              "choices": ["コーヒー", "水", "ジュース"],
+              "answer": "コーヒー",
+              "items": [
+                "pattern:nagara",
+                "pattern:mashou",
+                "vocab:koohii",
+                "vocab:nomimasu",
+                "vocab:hanashimasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Tenang, kopinya juga enak, jadi saya sering datang."
+                "id": "Mau ke kafe bareng?"
               },
-              "tokens": ["しずか", "だし", "コーヒー", "も", "おいしいし", "よく", "来ます"],
-              "distractors": ["りょかん", "こと"],
-              "items": [
-                "pattern:shi-shi",
-                "vocab:shizuka",
-                "vocab:koohii",
-                "vocab:oishii",
-                "vocab:yoku",
-                "vocab:kimasu"
-              ]
+              "tokens": ["いっしょに", "カフェ", "へ", "行きませんか"],
+              "distractors": ["りょかん", "な"],
+              "items": ["pattern:masenka", "vocab:issho", "vocab:kafe", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "岡山のももは大きくておいしいです。",
-                "audioText": "おかやまのももはおおきくておいしいです"
+                "jp": "今日はひまだから、カフェに行きませんか。",
+                "audioText": "きょうはひまだから カフェにいきませんか"
               },
               "choices": [
-                "Persik Okayama besar dan enak.",
-                "Selain itu, persiknya enak.",
-                "Saya suka Okayama, tenang dan indah pula."
+                "Hari ini aku senggang. Mau ke kafe?",
+                "Hari ini jangan berendam dulu.",
+                "Mau ke kafe bareng?"
               ],
-              "answer": "Persik Okayama besar dan enak.",
-              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"],
+              "answer": "Hari ini aku senggang. Mau ke kafe?",
+              "items": [
+                "pattern:kara-futsuu",
+                "pattern:masenka",
+                "vocab:kyou",
+                "vocab:hima",
+                "vocab:kafe",
+                "vocab:ikimasu"
+              ],
               "bare": true
             },
             {
@@ -2367,7 +2378,7 @@
               "choices": [
                 "それに、ももがおいしいです。",
                 "岡山のももは大きくておいしいです。",
-                "電車のほうがはやいです。"
+                "もし時間があったら、いなかへ帰りたいです。"
               ],
               "answer": "それに、ももがおいしいです。",
               "items": ["pattern:soreni", "vocab:momo", "vocab:oishii"],
@@ -2447,67 +2458,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Penginapan yang mana yang bagus?"
+                "id": "Saya suka Okayama, tenang dan indah pula."
               },
-              "tokens": ["どの", "りょかん", "が", "いいです", "か"],
-              "distractors": ["カフェ", "や"],
-              "items": ["vocab:ryokan"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya belajar bahasa Jepang sambil kerja paruh waktu.",
-                "before": "アルバイトをしながら、日本語をべんきょうして",
-                "after": "。"
-              },
-              "choices": ["います", "あるきます", "見せます"],
-              "answer": "います",
-              "items": [
-                "pattern:nagara",
-                "pattern:te-imasu",
-                "vocab:arubaito",
-                "vocab:shimasu",
-                "vocab:nihongo",
-                "vocab:benkyoushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Persik Okayama besar dan enak."
-              },
-              "choices": [
-                "岡山のももは大きくておいしいです。",
-                "岡山はしずかだし、きれいだし、好きです。",
-                "それに、ももがおいしいです。"
-              ],
-              "answer": "岡山のももは大きくておいしいです。",
-              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "つかれたから、もう帰る。",
-                "audioText": "つかれたから もうかえる"
-              },
-              "tokens": ["Aku", "capek", "jadi", "mau", "pulang"],
-              "distractors": ["kafe", "radio", "hujan"],
-              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "おかやまはしずかだし きれいだし すきです",
-              "choices": [
-                "岡山はしずかだし、きれいだし、好きです。",
-                "この町はしずかで、きれいです。",
-                "岡山のももは大きくておいしいです。"
-              ],
-              "answer": "岡山はしずかだし、きれいだし、好きです。",
+              "tokens": ["岡山", "は", "しずか", "だし", "きれい", "だし", "好き", "です"],
+              "distractors": ["あるきます", "んですか"],
               "items": [
                 "pattern:shi-shi",
                 "pattern:ga-suki",
@@ -2518,15 +2472,15 @@
               ]
             },
             {
-              "id": "q9",
+              "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Karena sedang hujan, saya naik taksi.",
-                "before": "雨がふっているから、",
-                "after": "で行きます。"
+                "before": "雨がふって",
+                "after": "から、タクシーで行きます。"
               },
-              "choices": ["タクシー", "もも", "岡山"],
-              "answer": "タクシー",
+              "choices": ["いる", "あるく", "すく"],
+              "answer": "いる",
               "items": [
                 "pattern:kara-futsuu",
                 "pattern:te-imasu",
@@ -2538,39 +2492,7 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamarnya luas, tenang pula. Yang ini bagus."
-              },
-              "tokens": ["へや", "も", "広いし", "しずか", "だし", "ここ", "が", "いいです"],
-              "distractors": ["あるきます", "ながら"],
-              "items": [
-                "pattern:shi-shi",
-                "vocab:heya",
-                "vocab:hiroi",
-                "vocab:shizuka",
-                "vocab:koko"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "どのりょかんがいいですか。",
-                "audioText": "どのりょかんがいいですか"
-              },
-              "choices": [
-                "Penginapan yang mana yang bagus?",
-                "Kamarnya luas, tenang pula. Yang ini bagus.",
-                "Siapa yang memberikannya?"
-              ],
-              "answer": "Penginapan yang mana yang bagus?",
-              "items": ["vocab:ryokan"],
-              "bare": true
-            },
-            {
-              "id": "q12",
+              "id": "q6",
               "type": "L04",
               "prompt": {
                 "id": "Saya belajar bahasa Jepang sambil kerja paruh waktu."
@@ -2589,7 +2511,88 @@
                 "vocab:nihongo",
                 "vocab:benkyoushimasu",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "つかれたから、もう帰る。",
+                "audioText": "つかれたから もうかえる"
+              },
+              "tokens": ["Aku", "capek", "jadi", "mau", "pulang"],
+              "distractors": ["radio", "kafe", "menjelaskan"],
+              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "どのりょかんがいいですか",
+              "choices": [
+                "どのりょかんがいいですか。",
+                "へやも広いし、しずかだし、ここがいいです。",
+                "にわに何がありますか。"
               ],
+              "answer": "どのりょかんがいいですか。",
+              "items": ["vocab:ryokan"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamarnya luas, tenang pula. Yang ini bagus.",
+                "before": "へやも広いし、しずかだし、",
+                "after": "がいいです。"
+              },
+              "choices": ["ここ", "そこ", "あそこ"],
+              "answer": "ここ",
+              "items": [
+                "pattern:shi-shi",
+                "vocab:heya",
+                "vocab:hiroi",
+                "vocab:shizuka",
+                "vocab:koko"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Persik Okayama besar dan enak."
+              },
+              "tokens": ["岡山", "の", "もも", "は", "大きくて", "おいしい", "です"],
+              "distractors": ["りょかん", "な"],
+              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "つかれたから、もう帰る。",
+                "audioText": "つかれたから もうかえる"
+              },
+              "choices": [
+                "Aku capek, jadi mau pulang.",
+                "Penginapan itu mahal, jauh dari stasiun pula...",
+                "Karena sedang hujan, saya naik taksi."
+              ],
+              "answer": "Aku capek, jadi mau pulang.",
+              "items": ["pattern:kara-futsuu", "vocab:tsukaremasu", "vocab:mou", "vocab:kaerimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Persik Okayama besar dan enak."
+              },
+              "choices": [
+                "岡山のももは大きくておいしいです。",
+                "岡山はしずかだし、きれいだし、好きです。",
+                "それに、ももがおいしいです。"
+              ],
+              "answer": "岡山のももは大きくておいしいです。",
+              "items": ["vocab:okayama", "vocab:momo", "vocab:ookii", "vocab:oishii"],
               "bare": true
             }
           ]
@@ -2692,7 +2695,7 @@
           "id": "Ayo ngobrol sambil minum kopi."
         },
         "tokens": ["コーヒー", "を", "飲みながら", "話しましょう"],
-        "distractors": ["ラジオ", "います"],
+        "distractors": ["べんり", "います"],
         "items": [
           "pattern:nagara",
           "pattern:mashou",

@@ -100,26 +100,12 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Hari ini panas, ya.",
-                "before": "今日は",
-                "after": "ですね。"
+                "id": "Kemarin panas sekali.",
+                "before": "きのうはとても",
+                "after": "です。"
               },
-              "choices": ["あつい", "さむい", "安い"],
-              "answer": "あつい",
-              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Kemarin panas sekali."
-              },
-              "choices": [
-                "きのうはとてもあつかったです。",
-                "きのうはさむかったです。",
-                "この町はとてもきれいです。"
-              ],
-              "answer": "きのうはとてもあつかったです。",
+              "choices": ["あつかった", "さむかった", "小さかった"],
+              "answer": "あつかった",
               "items": [
                 "pattern:totemo-amari",
                 "pattern:katta",
@@ -127,6 +113,20 @@
                 "vocab:totemo",
                 "vocab:atsui"
               ]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Hari ini panas, ya."
+              },
+              "choices": [
+                "今日はあついですね。",
+                "今日の午後は休みです。",
+                "ねこの名前はミミです。"
+              ],
+              "answer": "今日はあついですね。",
+              "items": ["pattern:i-desu", "pattern:ne", "vocab:kyou", "vocab:atsui"]
             },
             {
               "id": "q9",
@@ -140,11 +140,17 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Tidak begitu dingin."
+                "id": "Kemarin panas sekali."
               },
-              "tokens": ["あまり", "さむくなかった", "です"],
-              "distractors": ["さむい", "から"],
-              "items": ["pattern:totemo-amari", "pattern:kunakatta", "vocab:amari", "vocab:samui"]
+              "tokens": ["きのう", "は", "とても", "あつかった", "です"],
+              "distractors": ["あつい", "や"],
+              "items": [
+                "pattern:totemo-amari",
+                "pattern:katta",
+                "vocab:kinou",
+                "vocab:totemo",
+                "vocab:atsui"
+              ]
             },
             {
               "id": "q11",
@@ -162,19 +168,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin panas sekali.",
-                "before": "きのうはとても",
+                "id": "Tidak begitu dingin.",
+                "before": "あまり",
                 "after": "です。"
               },
-              "choices": ["あつかった", "さむかった", "古かった"],
-              "answer": "あつかった",
-              "items": [
-                "pattern:totemo-amari",
-                "pattern:katta",
-                "vocab:kinou",
-                "vocab:totemo",
-                "vocab:atsui"
-              ],
+              "choices": ["さむくなかった", "あつくなかった", "よくなかった"],
+              "answer": "さむくなかった",
+              "items": ["pattern:totemo-amari", "pattern:kunakatta", "vocab:amari", "vocab:samui"],
               "bare": true
             }
           ]
@@ -293,7 +293,7 @@
                 "id": "Kemarin hujan."
               },
               "tokens": ["きのう", "は", "雨", "でした"],
-              "distractors": ["天気", "に"],
+              "distractors": ["さむい", "に"],
               "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
             },
             {
@@ -448,7 +448,7 @@
                 "id": "Kemarin cuacanya bagus."
               },
               "tokens": ["きのう", "は", "いい", "天気", "でした"],
-              "distractors": ["たのしい", "も"],
+              "distractors": ["さむい", "も"],
               "items": ["pattern:deshita", "vocab:kinou", "vocab:ii", "vocab:tenki"]
             },
             {
@@ -631,7 +631,7 @@
                 "id": "Musim panas sangat panas."
               },
               "tokens": ["なつ", "は", "とても", "あつい", "です"],
-              "distractors": ["どちら", "へ"],
+              "distractors": ["たのしい", "へ"],
               "items": ["pattern:totemo-amari", "vocab:natsu", "vocab:totemo", "vocab:atsui"]
             },
             {
@@ -783,7 +783,7 @@
                 "id": "Kereta lebih cepat."
               },
               "tokens": ["でんしゃ", "のほう", "が", "はやい", "です"],
-              "distractors": ["たのしい", "か"],
+              "distractors": ["パーティー", "か"],
               "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"]
             },
             {
@@ -901,7 +901,7 @@
               "prompt": {
                 "id": "paling"
               },
-              "choices": ["いちばん", "雨", "天気", "ふゆ"],
+              "choices": ["いちばん", "しけん", "さむい", "ふゆ"],
               "answer": "いちばん",
               "items": ["vocab:ichiban"]
             },
@@ -912,7 +912,7 @@
               "prompt": {
                 "id": "buah"
               },
-              "choices": ["くだもの", "ふゆ", "いちばん", "たのしい"],
+              "choices": ["くだもの", "たのしい", "いちばん", "さむい"],
               "answer": "くだもの",
               "items": ["vocab:kudamono"]
             },
@@ -1003,7 +1003,7 @@
                 "id": "Jeruk lebih murah daripada apel."
               },
               "tokens": ["みかん", "は", "りんご", "より", "安い", "です"],
-              "distractors": ["さむい", "や"],
+              "distractors": ["いちばん", "や"],
               "items": ["pattern:yori", "vocab:mikan", "vocab:ringo", "vocab:yasui"]
             },
             {
@@ -1756,7 +1756,7 @@
                 "id": "Kemarin hujan."
               },
               "tokens": ["きのう", "は", "雨", "でした"],
-              "distractors": ["あつい", "や"],
+              "distractors": ["どちら", "や"],
               "items": ["pattern:deshita", "vocab:kinou", "vocab:ame"]
             },
             {
@@ -1766,7 +1766,7 @@
                 "jp": "あまりさむくなかったです。",
                 "audioText": "あまりさむくなかったです"
               },
-              "choices": ["Tidak begitu dingin.", "Tidak begitu mahal.", "Kemarin panas sekali."],
+              "choices": ["Tidak begitu dingin.", "Tidak begitu mahal.", "Saya paling suka apel."],
               "answer": "Tidak begitu dingin.",
               "items": ["pattern:totemo-amari", "pattern:kunakatta", "vocab:amari", "vocab:samui"],
               "bare": true
@@ -2010,7 +2010,7 @@
                 "id": "Kereta lebih cepat."
               },
               "tokens": ["でんしゃ", "のほう", "が", "はやい", "です"],
-              "distractors": ["なつ", "ね"],
+              "distractors": ["しけん", "ね"],
               "items": ["pattern:dochira", "vocab:densha", "vocab:hayai"]
             },
             {
@@ -2214,7 +2214,7 @@
           "id": "Bagaimana cuaca kemarin?"
         },
         "tokens": ["きのう", "の", "天気", "は", "どう", "でした", "か"],
-        "distractors": ["しけん", "ね"],
+        "distractors": ["くだもの", "ね"],
         "items": ["pattern:no", "pattern:dou-desuka", "vocab:kinou", "vocab:tenki", "vocab:dou"]
       },
       {

@@ -24,8 +24,8 @@
               "prompt": {
                 "id": "libur"
               },
-              "choices": ["休み", "えき", "びょういん", "くるま"],
-              "answer": "休み",
+              "choices": ["やすみ", "えき", "びょういん", "くるま"],
+              "answer": "やすみ",
               "items": ["vocab:yasumi"]
             },
             {
@@ -201,7 +201,7 @@
                 "id": "Ini adalah telepon kantor."
               },
               "tokens": ["これ", "は", "か", "いしゃ", "の", "でんわ", "です"],
-              "distractors": ["でぐち", "じゃないです"],
+              "distractors": ["どこ", "じゃないです"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
             },
             {
@@ -260,7 +260,7 @@
                 "id": "Teleponnya di mana?"
               },
               "tokens": ["でんわ", "は", "どこ", "です", "か"],
-              "distractors": ["あそこ", "の"],
+              "distractors": ["おつかれさまです", "の"],
               "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
             },
             {
@@ -317,50 +317,27 @@
                 "id": "Ini adalah telepon kantor."
               },
               "tokens": ["これ", "は", "か", "いしゃ", "の", "でんわ", "です"],
-              "distractors": ["どこ", "じゃないです"],
+              "distractors": ["びょういん", "じゃないです"],
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Apakah besok libur?",
-                "before": "あしたは",
-                "after": "ですか。"
+                "id": "Baik, saya mengerti.",
+                "before": "はい、",
+                "after": "。"
               },
-              "choices": ["やすみ", "びょういん", "えき"],
-              "answer": "やすみ",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+              "choices": ["わかりました", "おつかれさまです", "どういたしまして"],
+              "answer": "わかりました",
+              "items": ["vocab:hai", "vocab:wakarimashita"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Baik, saya mengerti."
+                "id": "Besok tidak kerja."
               },
-              "choices": [
-                "はい、わかりました。",
-                "はい、そのめがねです。",
-                "はい、ごひゃくえんです。"
-              ],
-              "answer": "はい、わかりました。",
-              "items": ["vocab:hai", "vocab:wakarimashita"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "でんわはどこですか。",
-                "audioText": "でんわはどこですか"
-              },
-              "tokens": ["Teleponnya", "di", "mana"],
-              "distractors": ["stasiun", "mobil", "sepuluh"],
-              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "あしたはしごとじゃないです",
               "choices": [
                 "あしたはしごとじゃないです。",
                 "あしたはやすみですか。",
@@ -370,79 +347,98 @@
               "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
             },
             {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "でんわはどこですか。",
+                "audioText": "でんわはどこですか"
+              },
+              "tokens": ["Teleponnya", "di", "mana"],
+              "distractors": ["mobil", "stasiun", "kue"],
+              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "あしたはやすみですか",
+              "choices": [
+                "あしたはやすみですか。",
+                "いりぐちはどこですか。",
+                "すみません、トイレはどこですか。"
+              ],
+              "answer": "あしたはやすみですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+            },
+            {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Besok tidak kerja.",
-                "before": "あしたは",
-                "after": "じゃないです。"
+                "id": "Teleponnya di mana?",
+                "before": "でんわは",
+                "after": "ですか。"
               },
-              "choices": ["しごと", "くるま", "でんわ"],
-              "answer": "しごと",
-              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
+              "choices": ["どこ", "だれ", "なん"],
+              "answer": "どこ",
+              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Baik, saya mengerti."
+                "id": "Apakah besok libur?"
               },
-              "tokens": ["はい", "わかりました"],
-              "distractors": ["えき", "は"],
-              "items": ["vocab:hai", "vocab:wakarimashita"]
+              "tokens": ["あした", "は", "やすみ", "です", "か"],
+              "distractors": ["いりぐち", "の"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "これはかいしゃのでんわです。",
-                "audioText": "これはかいしゃのでんわです"
+                "jp": "あしたはしごとじゃないです。",
+                "audioText": "あしたはしごとじゃないです"
               },
               "choices": [
-                "Ini adalah telepon kantor.",
-                "Kantor saya di sini.",
-                "Apakah ini payung toko?"
+                "Besok tidak kerja.",
+                "Apakah besok libur?",
+                "Pak Tanaka bukan orang Korea."
               ],
-              "answer": "Ini adalah telepon kantor.",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
+              "answer": "Besok tidak kerja.",
+              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "でんわはどこですか",
-              "choices": [
-                "でんわはどこですか。",
-                "いりぐちはどこですか。",
-                "すみません、トイレはどこですか。"
-              ],
-              "answer": "でんわはどこですか。",
-              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
+              "audioText": "はい わかりました",
+              "choices": ["はい、わかりました。", "はい、そのめがねです。", "はい、わたしのです。"],
+              "answer": "はい、わかりました。",
+              "items": ["vocab:hai", "vocab:wakarimashita"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Apakah besok libur?"
+                "id": "Ini adalah telepon kantor."
               },
               "choices": [
-                "あしたはやすみですか。",
-                "すみません、ホテルはどこですか。",
-                "あそこはでぐちですか。"
+                "これはかいしゃのでんわです。",
+                "わたしのかいしゃはここです。",
+                "これはみせのかさですか。"
               ],
-              "answer": "あしたはやすみですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"],
+              "answer": "これはかいしゃのでんわです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "これはかいしゃのでんわです。",
-                "audioText": "これはかいしゃのでんわです"
+                "jp": "はい、わかりました。",
+                "audioText": "はい わかりました"
               },
-              "tokens": ["Ini", "adalah", "telepon", "kantor"],
-              "distractors": ["mobil", "stasiun", "murah"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"],
+              "tokens": ["Baik", "saya", "mengerti"],
+              "distractors": ["mobil", "stasiun", "telepon"],
+              "items": ["vocab:hai", "vocab:wakarimashita"],
               "bare": true
             }
           ]
@@ -458,11 +454,11 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Ini adalah telepon kantor."
+                "id": "Besok tidak kerja."
               },
-              "tokens": ["これ", "は", "か", "いしゃ", "の", "でんわ", "です"],
-              "distractors": ["あそこ", "も"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
+              "tokens": ["あした", "は", "しごと", "じゃないです"],
+              "distractors": ["ここ", "も"],
+              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
             },
             {
               "id": "q2",
@@ -472,7 +468,7 @@
                 "before": "",
                 "after": "、しごとです。"
               },
-              "choices": ["いいえ", "わかりました", "おつかれさまです"],
+              "choices": ["いいえ", "おつかれさまです", "わかりました"],
               "answer": "いいえ",
               "items": ["vocab:iie", "vocab:shigoto"]
             },
@@ -480,50 +476,50 @@
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Besok tidak kerja."
+                "id": "Terima kasih atas kerja kerasnya."
               },
               "choices": [
-                "あしたはしごとじゃないです。",
-                "あしたはやすみですか。",
-                "それはわたしのかぎじゃないです。"
+                "おつかれさまです。",
+                "かぎはここです。",
+                "すみません、ホテルはどこですか。"
               ],
-              "answer": "あしたはしごとじゃないです。",
-              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
+              "answer": "おつかれさまです。",
+              "items": ["vocab:otsukaresama"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "おつかれさまです。",
-                "audioText": "おつかれさまです"
+                "jp": "わたしのかいしゃはここです。",
+                "audioText": "わたしのかいしゃはここです"
               },
-              "tokens": ["Terima", "kasih", "atas", "kerja", "kerasnya"],
-              "distractors": ["stasiun", "telepon", "mobil"],
-              "items": ["vocab:otsukaresama"]
+              "tokens": ["Kantor", "saya", "di", "sini"],
+              "distractors": ["telepon", "stasiun", "mobil"],
+              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "わたしのかいしゃはここです",
+              "audioText": "これはかいしゃのでんわです",
               "choices": [
+                "これはかいしゃのでんわです。",
                 "わたしのかいしゃはここです。",
-                "わたしのくるまはどこですか。",
-                "これはかいしゃのでんわです。"
+                "これはみせのかさですか。"
               ],
-              "answer": "わたしのかいしゃはここです。",
-              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
+              "answer": "これはかいしゃのでんわです。",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kantor saya di sini.",
-                "before": "わたしのかいしゃは",
-                "after": "です。"
+                "id": "Besok tidak kerja.",
+                "before": "あしたは",
+                "after": "じゃないです。"
               },
-              "choices": ["ここ", "あそこ", "そこ"],
-              "answer": "ここ",
-              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
+              "choices": ["しごと", "いりぐち", "びょういん"],
+              "answer": "しごと",
+              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
             },
             {
               "id": "q7",
@@ -532,103 +528,22 @@
                 "id": "Tidak, kerja."
               },
               "tokens": ["いいえ", "しごと", "です"],
-              "distractors": ["そこ", "じゃないです"],
+              "distractors": ["でぐち", "の"],
               "items": ["vocab:iie", "vocab:shigoto"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "これはかいしゃのでんわです。",
-                "audioText": "これはかいしゃのでんわです"
+                "jp": "わたしのかいしゃはここです。",
+                "audioText": "わたしのかいしゃはここです"
               },
-              "choices": [
-                "Ini adalah telepon kantor.",
-                "Kantor saya di sini.",
-                "Apakah ini payung toko?"
-              ],
-              "answer": "Ini adalah telepon kantor.",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Terima kasih atas kerja kerasnya."
-              },
-              "choices": [
-                "おつかれさまです。",
-                "すみません、トイレはどこですか。",
-                "びょういんはどこですか。"
-              ],
-              "answer": "おつかれさまです。",
-              "items": ["vocab:otsukaresama"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "いいえ しごとです",
-              "choices": [
-                "いいえ、しごとです。",
-                "いいえ、トイレはそこです。",
-                "いいえ、タクシーです。"
-              ],
-              "answer": "いいえ、しごとです。",
-              "items": ["vocab:iie", "vocab:shigoto"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "あしたはしごとじゃないです。",
-                "audioText": "あしたはしごとじゃないです"
-              },
-              "tokens": ["Besok", "tidak", "kerja"],
-              "distractors": ["mobil", "telepon", "stasiun"],
-              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Terima kasih atas kerja kerasnya.",
-                "before": "",
-                "after": "。"
-              },
-              "choices": ["おつかれさまです", "わかりました", "いらっしゃいませ"],
-              "answer": "おつかれさまです",
-              "items": ["vocab:otsukaresama"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Kantor saya di sini."
-              },
-              "tokens": ["わたし", "の", "か", "いしゃ", "は", "ここ", "です"],
-              "distractors": ["いりぐち", "も"],
+              "choices": ["Kantor saya di sini.", "Ini adalah telepon kantor.", "HP saya di mana?"],
+              "answer": "Kantor saya di sini.",
               "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
             },
             {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Baik, saya mengerti.",
-                "before": "はい、",
-                "after": "。"
-              },
-              "choices": ["わかりました", "おつかれさまです", "そうです"],
-              "answer": "わかりました",
-              "items": ["vocab:hai", "vocab:wakarimashita"]
-            },
-            {
-              "id": "q3",
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Ini adalah telepon kantor."
@@ -642,67 +557,9 @@
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "あしたはやすみですか。",
-                "audioText": "あしたはやすみですか"
-              },
-              "tokens": ["Apakah", "besok", "libur"],
-              "distractors": ["telepon", "stasiun", "mobil"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
-            },
-            {
-              "id": "q5",
+              "id": "q10",
               "type": "L02",
-              "audioText": "でんわはどこですか",
-              "choices": [
-                "でんわはどこですか。",
-                "すみません、トイレはどこですか。",
-                "えきのトイレはどこですか。"
-              ],
-              "answer": "でんわはどこですか。",
-              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Ini adalah telepon kantor.",
-                "before": "これはかいしゃの",
-                "after": "です。"
-              },
-              "choices": ["でんわ", "でぐち", "えき"],
-              "answer": "でんわ",
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Apakah besok libur?"
-              },
-              "tokens": ["あした", "は", "やすみ", "です", "か"],
-              "distractors": ["でぐち", "も"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "はい、わかりました。",
-                "audioText": "はい わかりました"
-              },
-              "choices": ["Baik, saya mengerti.", "Ya, tidak apa-apa.", "Ya, satu."],
-              "answer": "Baik, saya mengerti.",
-              "items": ["vocab:hai", "vocab:wakarimashita"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kantor saya di sini."
-              },
+              "audioText": "わたしのかいしゃはここです",
               "choices": [
                 "わたしのかいしゃはここです。",
                 "わたしのくるまはどこですか。",
@@ -712,36 +569,28 @@
               "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "はい わかりました",
-              "choices": ["はい、わかりました。", "はい、いちです。", "はい、うどんです。"],
-              "answer": "はい、わかりました。",
-              "items": ["vocab:hai", "vocab:wakarimashita"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "でんわはどこですか。",
-                "audioText": "でんわはどこですか"
+                "jp": "おつかれさまです。",
+                "audioText": "おつかれさまです"
               },
-              "tokens": ["Teleponnya", "di", "mana"],
-              "distractors": ["stasiun", "mobil", "keluarga"],
-              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"],
+              "tokens": ["Terima", "kasih", "atas", "kerja", "kerasnya"],
+              "distractors": ["telepon", "stasiun", "mobil"],
+              "items": ["vocab:otsukaresama"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kantor saya di sini.",
-                "before": "わたしのかいしゃは",
+                "id": "Ini adalah telepon kantor.",
+                "before": "これはかいしゃの",
                 "after": "です。"
               },
-              "choices": ["ここ", "そこ", "あそこ"],
-              "answer": "ここ",
-              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"],
+              "choices": ["でんわ", "びょういん", "いりぐち"],
+              "answer": "でんわ",
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"],
               "bare": true
             }
           ]
@@ -755,90 +604,86 @@
                 "id": "Kantor saya di sini."
               },
               "tokens": ["わたし", "の", "か", "いしゃ", "は", "ここ", "です"],
-              "distractors": ["あそこ", "じゃないです"],
+              "distractors": ["わかりました", "も"],
               "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Baik, saya mengerti.",
-                "before": "はい、",
-                "after": "。"
+                "id": "Teleponnya di mana?",
+                "before": "",
+                "after": "はどこですか。"
               },
-              "choices": ["わかりました", "おつかれさまです", "ごめんなさい"],
-              "answer": "わかりました",
-              "items": ["vocab:hai", "vocab:wakarimashita"]
+              "choices": ["でんわ", "くるま", "でぐち"],
+              "answer": "でんわ",
+              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Apakah besok libur?"
+                "id": "Baik, saya mengerti."
               },
-              "choices": [
-                "あしたはやすみですか。",
-                "ここはえきですか。",
-                "すみません、トイレはどこですか。"
-              ],
-              "answer": "あしたはやすみですか。",
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+              "choices": ["はい、わかりました。", "はい、たまごです。", "はい、すしです。"],
+              "answer": "はい、わかりました。",
+              "items": ["vocab:hai", "vocab:wakarimashita"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "あしたはしごとじゃないです。",
-                "audioText": "あしたはしごとじゃないです"
+                "jp": "これはかいしゃのでんわです。",
+                "audioText": "これはかいしゃのでんわです"
               },
-              "tokens": ["Besok", "tidak", "kerja"],
-              "distractors": ["mobil", "telepon", "stasiun"],
-              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
+              "tokens": ["Ini", "adalah", "telepon", "kantor"],
+              "distractors": ["mobil", "stasiun", "lift"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "おつかれさまです",
+              "audioText": "あしたはやすみですか",
               "choices": [
-                "おつかれさまです。",
-                "これはかいしゃのでんわです。",
-                "いりぐちはどこですか。"
+                "あしたはやすみですか。",
+                "ここはえきですか。",
+                "えきのトイレはどこですか。"
               ],
-              "answer": "おつかれさまです。",
-              "items": ["vocab:otsukaresama"]
+              "answer": "あしたはやすみですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Tidak, kerja.",
-                "before": "",
-                "after": "、しごとです。"
+                "id": "Apakah besok libur?",
+                "before": "あしたは",
+                "after": "ですか。"
               },
-              "choices": ["いいえ", "おつかれさまです", "わかりました"],
-              "answer": "いいえ",
-              "items": ["vocab:iie", "vocab:shigoto"]
+              "choices": ["やすみ", "くるま", "びょういん"],
+              "answer": "やすみ",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ini adalah telepon kantor."
+                "id": "Teleponnya di mana?"
               },
-              "tokens": ["これ", "は", "か", "いしゃ", "の", "でんわ", "です"],
-              "distractors": ["わかりました", "も"],
-              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
+              "tokens": ["でんわ", "は", "どこ", "です", "か"],
+              "distractors": ["くるま", "も"],
+              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "あしたはしごとじゃないです。",
-                "audioText": "あしたはしごとじゃないです"
+                "jp": "はい、わかりました。",
+                "audioText": "はい わかりました"
               },
-              "choices": ["Besok tidak kerja.", "Apakah besok libur?", "Mas John bukan guru."],
-              "answer": "Besok tidak kerja.",
-              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
+              "choices": ["Baik, saya mengerti.", "Ya, saya pelajar.", "Ya, udon."],
+              "answer": "Baik, saya mengerti.",
+              "items": ["vocab:hai", "vocab:wakarimashita"]
             },
             {
               "id": "q9",
@@ -861,7 +706,7 @@
               "choices": [
                 "これはかいしゃのでんわです。",
                 "わたしのかいしゃはここです。",
-                "これはだれのですか。"
+                "これはみせのかさですか。"
               ],
               "answer": "これはかいしゃのでんわです。",
               "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
@@ -870,25 +715,176 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "あしたはやすみですか。",
-                "audioText": "あしたはやすみですか"
+                "jp": "でんわはどこですか。",
+                "audioText": "でんわはどこですか"
               },
-              "tokens": ["Apakah", "besok", "libur"],
-              "distractors": ["mobil", "telepon", "stasiun"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"],
+              "tokens": ["Teleponnya", "di", "mana"],
+              "distractors": ["stasiun", "mobil", "enak"],
+              "items": ["pattern:doko", "vocab:denwa", "vocab:doko"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
+                "id": "Kantor saya di sini.",
+                "before": "わたしのかいしゃは",
+                "after": "です。"
+              },
+              "choices": ["ここ", "あそこ", "そこ"],
+              "answer": "ここ",
+              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah besok libur?"
+              },
+              "tokens": ["あした", "は", "やすみ", "です", "か"],
+              "distractors": ["わかりました", "も"],
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
                 "id": "Terima kasih atas kerja kerasnya.",
                 "before": "",
                 "after": "。"
               },
-              "choices": ["おつかれさまです", "わかりました", "さようなら"],
+              "choices": ["おつかれさまです", "わかりました", "よろしくおねがいします"],
               "answer": "おつかれさまです",
+              "items": ["vocab:otsukaresama"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok tidak kerja."
+              },
+              "choices": [
+                "あしたはしごとじゃないです。",
+                "あしたはやすみですか。",
+                "たなかさんはかんこくじんじゃないです。"
+              ],
+              "answer": "あしたはしごとじゃないです。",
+              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "はい、わかりました。",
+                "audioText": "はい わかりました"
+              },
+              "tokens": ["Baik", "saya", "mengerti"],
+              "distractors": ["mobil", "telepon", "stasiun"],
+              "items": ["vocab:hai", "vocab:wakarimashita"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "いいえ しごとです",
+              "choices": [
+                "いいえ、しごとです。",
+                "いいえ、トイレはそこです。",
+                "いいえ、みずです。"
+              ],
+              "answer": "いいえ、しごとです。",
+              "items": ["vocab:iie", "vocab:shigoto"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Kantor saya di sini.",
+                "before": "わたしのかいしゃは",
+                "after": "です。"
+              },
+              "choices": ["ここ", "そこ", "あそこ"],
+              "answer": "ここ",
+              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini adalah telepon kantor."
+              },
+              "tokens": ["これ", "は", "か", "いしゃ", "の", "でんわ", "です"],
+              "distractors": ["おつかれさまです", "も"],
+              "items": ["pattern:kore", "pattern:no", "vocab:kore", "vocab:isha", "vocab:denwa"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "わたしのかいしゃはここです。",
+                "audioText": "わたしのかいしゃはここです"
+              },
+              "choices": [
+                "Kantor saya di sini.",
+                "Ini adalah telepon kantor.",
+                "Mobil saya di mana?"
+              ],
+              "answer": "Kantor saya di sini.",
+              "items": ["pattern:no", "pattern:koko", "vocab:watashi", "vocab:isha", "vocab:koko"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Tidak, kerja."
+              },
+              "choices": [
+                "いいえ、しごとです。",
+                "いいえ、トイレはそこです。",
+                "いいえ、おちゃです。"
+              ],
+              "answer": "いいえ、しごとです。",
+              "items": ["vocab:iie", "vocab:shigoto"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "あしたはやすみですか",
+              "choices": [
+                "あしたはやすみですか。",
+                "わたしのケータイはどこですか。",
+                "でぐちはどこですか。"
+              ],
+              "answer": "あしたはやすみですか。",
+              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:ashita", "vocab:yasumi"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "おつかれさまです。",
+                "audioText": "おつかれさまです"
+              },
+              "tokens": ["Terima", "kasih", "atas", "kerja", "kerasnya"],
+              "distractors": ["stasiun", "telepon", "mobil"],
               "items": ["vocab:otsukaresama"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Besok tidak kerja.",
+                "before": "あしたは",
+                "after": "じゃないです。"
+              },
+              "choices": ["しごと", "えき", "いりぐち"],
+              "answer": "しごと",
+              "items": ["pattern:ja-arimasen", "vocab:ashita", "vocab:shigoto"],
               "bare": true
             }
           ]

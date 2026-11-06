@@ -695,6 +695,7 @@ export const t = {
     padLabel: (code: string, status: string) => `Ulangan unit ${code}, ${status}`,
     examLabel: (title: string, status: string) => `${title}, ${status}`,
     lessonLocked: 'Selesaikan pelajaran sebelumnya dulu',
+    kanaGate: 'Lulus ujian tahap sebelumnya dulu, baru kanji dimulai',
     nodeLocked: 'Selesaikan unit sebelumnya dulu',
     testLocked: 'Selesaikan keempat pelajaran dulu',
     examLocked: 'Selesaikan semua unit di tahap ini dulu',

@@ -60,7 +60,8 @@ def unit_meta(uid, order):
     n = core.unit_number(uid)
     return {
         'id': uid, 'stage': stage, 'order': order, 'code': str(n), 'title': title, 'goal': goal,
-        'romajiMode': 'always',
+        # Romaji di kalimat hanya sampai kana tamat (Kota 1 dan LETTER_UNITS); sesudahnya hanya lewat pengaturan.
+        'romajiMode': 'always' if uid in core.PRE_KANJI else 'never',
         'lessons': [{'id': f'{uid}-l{i + 1}', 'title': lt, 'kind': kind, 'sessions': 3, 'playableSessions': 3}
                     for i, (lt, _, kind) in enumerate(lessons)],
         'test': {'id': f'{uid}-test', 'title': f'Ulangan unit {n}', 'playable': True},
@@ -210,6 +211,9 @@ def write(root):
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
             entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
         entry['summary'] = summary
+        if core.KANJI_START in core.STAGES[sid]:
+            # Gerbang kana: tahap tempat kanji dimulai baru terbuka setelah ujian tahap sebelumnya lulus.
+            entry['kanaGate'] = f'tahap-{core.CITY_STAGES[cid][number - 2]}-ujian'
         entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES[sid])]
         stages.append(entry)
     cities = [{**meta, 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]

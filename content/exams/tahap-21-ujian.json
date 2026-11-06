@@ -101,7 +101,7 @@
         "id": "Setelah pulang, saya mandi."
       },
       "tokens": ["うち", "へ", "帰ったら", "シャワー", "を", "あびます"],
-      "distractors": ["たくさん", "でしょう"],
+      "distractors": ["つきます", "でしょう"],
       "items": ["pattern:tara", "vocab:uchi", "vocab:kaerimasu", "vocab:shawaa", "vocab:abimasu"]
     },
     {
@@ -163,37 +163,106 @@
         "id": "Kita memberi hadiah apa, ya?"
       },
       "tokens": ["おいわい", "に", "何", "を", "あげましょうか"],
-      "distractors": ["あたります", "か"],
+      "distractors": ["たからくじ", "か"],
       "items": ["pattern:ni-agemasu", "vocab:oiwai", "vocab:agemasu"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Ibu memberi saya sweter.",
-        "before": "",
-        "after": "がセーターをくれました。"
+        "id": "Iya, nanti saya telepon kalau sudah sampai.",
+        "before": "はい、",
+        "after": "電話します。"
       },
-      "choices": ["母", "せかい", "ゆめ"],
-      "answer": "母",
-      "items": [
-        "pattern:kuremasu",
-        "pattern:mashita",
-        "vocab:haha",
-        "vocab:seetaa",
-        "vocab:kuremasu"
-      ]
+      "choices": ["ついたら", "れんらくしたら", "りゅうがくしたら"],
+      "answer": "ついたら",
+      "items": ["pattern:tara", "vocab:hai", "vocab:tsukimasu", "vocab:denwashimasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "ははがパーティーのじゅんびをしてくれました",
+      "audioText": "きょうはおばあさんのたんじょうびです",
       "choices": [
-        "母がパーティーのじゅんびをしてくれました。",
-        "母がケーキを買ってくれました。",
-        "母がセーターをくれました。"
+        "今日はおばあさんのたんじょうびです。",
+        "今日の午後は休みです。",
+        "私のゆめは日本でりゅうがくすることです。"
       ],
-      "answer": "母がパーティーのじゅんびをしてくれました。",
+      "answer": "今日はおばあさんのたんじょうびです。",
+      "items": ["pattern:no", "pattern:wa-desu", "vocab:kyou", "vocab:obaasan", "vocab:tanjoubi"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Kalau senggang, ikutlah bersama kami."
+      },
+      "choices": [
+        "ひまだったら、いっしょに来てください。",
+        "九時までに来てください。",
+        "ぜひ来てください。"
+      ],
+      "answer": "ひまだったら、いっしょに来てください。",
+      "items": ["pattern:tara", "pattern:te-kudasai", "vocab:hima", "vocab:issho", "vocab:kimasu"]
+    },
+    {
+      "id": "e16",
+      "type": "L03",
+      "prompt": {
+        "jp": "雨がふっても、行きます。",
+        "audioText": "あめがふっても いきます"
+      },
+      "choices": [
+        "Walaupun hujan, saya tetap pergi.",
+        "Kalau hujan, saya tidak pergi.",
+        "Sekarang sedang hujan."
+      ],
+      "answer": "Walaupun hujan, saya tetap pergi.",
+      "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+    },
+    {
+      "id": "e17",
+      "type": "L09",
+      "prompt": {
+        "id": "Saya menuliskan surat untuk nenek.",
+        "before": "",
+        "after": "にてがみを書いてあげました。"
+      },
+      "choices": ["おばあさん", "くうこう", "たからくじ"],
+      "answer": "おばあさん",
+      "items": [
+        "pattern:te-agemasu",
+        "pattern:mashita",
+        "vocab:obaasan",
+        "vocab:tegami",
+        "vocab:kakimasu",
+        "vocab:agemasu"
+      ],
+      "bare": true
+    },
+    {
+      "id": "e18",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya akan membeli rumah besar."
+      },
+      "choices": [
+        "大きいいえを買います。",
+        "もしたからくじがあたったら、何を買いますか。",
+        "水を買います。"
+      ],
+      "answer": "大きいいえを買います。",
+      "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"],
+      "bare": true
+    },
+    {
+      "id": "e19",
+      "type": "L06",
+      "prompt": {
+        "jp": "母がパーティーのじゅんびをしてくれました。",
+        "audioText": "ははがパーティーのじゅんびをしてくれました"
+      },
+      "tokens": ["Ibu", "menyiapkan", "pesta", "untuk", "saya"],
+      "distractors": ["dunia", "menghubungi", "mengantuk"],
       "items": [
         "pattern:te-kuremasu",
         "pattern:no",
@@ -203,102 +272,6 @@
         "vocab:junbi",
         "vocab:shimasu",
         "vocab:kuremasu"
-      ]
-    },
-    {
-      "id": "e15",
-      "type": "L04",
-      "prompt": {
-        "id": "Kalau berusaha, saya yakin pasti bisa."
-      },
-      "choices": [
-        "がんばったら、きっとできると思います。",
-        "リナさんはきっと来ると思います。",
-        "東京はにぎやかだと思います。"
-      ],
-      "answer": "がんばったら、きっとできると思います。",
-      "items": [
-        "pattern:tara",
-        "pattern:to-omoimasu",
-        "vocab:ganbarimasu",
-        "vocab:kitto",
-        "vocab:dekimasu",
-        "vocab:omoimasu"
-      ]
-    },
-    {
-      "id": "e16",
-      "type": "L03",
-      "prompt": {
-        "jp": "おばあさんがくれました。",
-        "audioText": "おばあさんがくれました"
-      },
-      "choices": [
-        "Nenek yang memberikannya.",
-        "Mbak Rina meminjami saya payung.",
-        "Siapa yang memberikannya?"
-      ],
-      "answer": "Nenek yang memberikannya.",
-      "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"]
-    },
-    {
-      "id": "e17",
-      "type": "L09",
-      "prompt": {
-        "id": "Seandainya jadi orang kaya, saya ingin keliling dunia.",
-        "before": "もし",
-        "after": "になったら、せかいりょこうをしたいです。"
-      },
-      "choices": ["おかねもち", "ゆめ", "くうこう"],
-      "answer": "おかねもち",
-      "items": [
-        "pattern:moshi",
-        "pattern:ni-narimasu",
-        "pattern:tai",
-        "vocab:moshi",
-        "vocab:okanemochi",
-        "vocab:narimasu",
-        "vocab:shimasu"
-      ],
-      "bare": true
-    },
-    {
-      "id": "e18",
-      "type": "L04",
-      "prompt": {
-        "id": "Teman memberi saya camilan."
-      },
-      "choices": [
-        "友だちがおかしをくれました。",
-        "たんじょうびに友だちがぬいぐるみをくれました。",
-        "母がパーティーのじゅんびをしてくれました。"
-      ],
-      "answer": "友だちがおかしをくれました。",
-      "items": [
-        "pattern:kuremasu",
-        "pattern:mashita",
-        "vocab:tomodachi",
-        "vocab:okashi",
-        "vocab:kuremasu"
-      ],
-      "bare": true
-    },
-    {
-      "id": "e19",
-      "type": "L06",
-      "prompt": {
-        "jp": "いくらべんきょうしても、かんじはむずかしいです。",
-        "audioText": "いくらべんきょうしても かんじはむずかしいです"
-      },
-      "tokens": ["Sebanyak", "apa", "pun", "belajar", "kanji", "tetap", "sulit"],
-      "distractors": ["mengantuk", "menghubungi", "bandara"],
-      "items": [
-        "pattern:ikura-temo",
-        "pattern:temo",
-        "vocab:ikura",
-        "vocab:benkyoushimasu",
-        "vocab:kanji",
-        "vocab:muzukashii"
       ],
       "bare": true
     },
@@ -306,16 +279,22 @@
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "おばあさんがくれました。",
-        "audioText": "おばあさんがくれました"
+        "jp": "母がセーターをくれました。",
+        "audioText": "ははがセーターをくれました"
       },
       "choices": [
-        "Nenek yang memberikannya.",
-        "Nenek senang sekali.",
-        "Ayah mengajak saya ke taman."
+        "Ibu memberi saya sweter.",
+        "Ibu membelikan kue untuk saya.",
+        "Ibu menyiapkan pesta untuk saya."
       ],
-      "answer": "Nenek yang memberikannya.",
-      "items": ["pattern:kuremasu", "pattern:mashita", "vocab:obaasan", "vocab:kuremasu"],
+      "answer": "Ibu memberi saya sweter.",
+      "items": [
+        "pattern:kuremasu",
+        "pattern:mashita",
+        "vocab:haha",
+        "vocab:seetaa",
+        "vocab:kuremasu"
+      ],
       "bare": true
     }
   ]

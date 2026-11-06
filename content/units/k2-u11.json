@@ -147,27 +147,27 @@
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "だれにしかられたんですか。",
-                "audioText": "だれにしかられたんですか"
+                "jp": "先生にほめられました。",
+                "audioText": "せんせいにほめられました"
               },
-              "choices": [
-                "Kamu dimarahi siapa?",
-                "Sebaiknya saya menghubungi siapa?",
-                "Anda belajar bahasa Jepang dari siapa?"
-              ],
-              "answer": "Kamu dimarahi siapa?",
-              "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"],
+              "choices": ["Saya dipuji guru.", "Saya dimarahi guru.", "Saya dipuji ibu."],
+              "answer": "Saya dipuji guru.",
+              "items": ["pattern:ukemi", "vocab:sensei", "vocab:homemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya dipuji ibu."
+                "id": "Saya dimarahi guru."
               },
-              "choices": ["母にほめられました。", "先生にほめられました。", "母に花をあげました。"],
-              "answer": "母にほめられました。",
-              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"],
+              "choices": [
+                "先生にしかられました。",
+                "子どものとき、よく父にしかられました。",
+                "先生にほめられました。"
+              ],
+              "answer": "先生にしかられました。",
+              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"],
               "bare": true
             }
           ]
@@ -192,7 +192,7 @@
                 "id": "Nama saya dipanggil teman."
               },
               "tokens": ["友だち", "に", "名前", "を", "よばれました"],
-              "distractors": ["よびます", "も"],
+              "distractors": ["ほめます", "も"],
               "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
             },
             {
@@ -423,7 +423,7 @@
                 "id": "Saya dipuji ibu."
               },
               "tokens": ["母", "に", "ほめられました"],
-              "distractors": ["しかります", "と"],
+              "distractors": ["よびます", "と"],
               "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
             },
             {
@@ -433,7 +433,7 @@
                 "jp": "先生にほめられました。",
                 "audioText": "せんせいにほめられました"
               },
-              "choices": ["Saya dipuji guru.", "Saya dipuji ibu.", "Saya dimarahi guru."],
+              "choices": ["Saya dipuji guru.", "Saya dimarahi guru.", "Saya dipuji ibu."],
               "answer": "Saya dipuji guru.",
               "items": ["pattern:ukemi", "vocab:sensei", "vocab:homemasu"]
             },
@@ -446,7 +446,7 @@
               "choices": [
                 "もうしかられませんよ。",
                 "店はもうしまっていますよ。",
-                "あのバスに乗れば、すぐですよ。"
+                "うん、ひまだよ。"
               ],
               "answer": "もうしかられませんよ。",
               "items": ["pattern:ukemi", "vocab:mou", "vocab:shikarimasu"]
@@ -454,24 +454,37 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "ともだちになまえをよばれました",
+              "audioText": "だれにしかられたんですか",
               "choices": [
-                "友だちに名前をよばれました。",
-                "友だちにしゅくだいをてつだってもらいました。",
-                "ここに名前を書いてください。"
+                "だれにしかられたんですか。",
+                "だれに日本語をならいましたか。",
+                "へやにだれがいますか。"
               ],
-              "answer": "友だちに名前をよばれました。",
-              "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
+              "answer": "だれにしかられたんですか。",
+              "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "子どものとき、よく父にしかられました。",
-                "audioText": "こどものとき よくちちにしかられました"
+                "jp": "友だちに名前をよばれました。",
+                "audioText": "ともだちになまえをよばれました"
               },
-              "tokens": ["Waktu", "kecil", "saya", "sering", "dimarahi", "ayah"],
-              "distractors": ["memuji", "memanggil", "memarahi"],
+              "tokens": ["Nama", "saya", "dipanggil", "teman"],
+              "distractors": ["memuji", "memarahi", "memanggil"],
+              "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Waktu kecil, saya sering dimarahi ayah.",
+                "before": "子どものとき、よく父に",
+                "after": "。"
+              },
+              "choices": ["しかられました", "ほめられました", "よばれました"],
+              "answer": "しかられました",
               "items": [
                 "pattern:ukemi",
                 "vocab:kodomo",
@@ -480,19 +493,6 @@
                 "vocab:chichi",
                 "vocab:shikarimasu"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kamu dimarahi siapa?",
-                "before": "だれに",
-                "after": "んですか。"
-              },
-              "choices": ["しかられた", "ほめられた", "よばれた"],
-              "answer": "しかられた",
-              "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"],
               "bare": true
             }
           ]
@@ -530,7 +530,7 @@
               "prompt": {
                 "id": "mencuri"
               },
-              "choices": ["ぬすみます", "ほめます", "よびます", "しかります"],
+              "choices": ["ぬすみます", "しかります", "よびます", "ほめます"],
               "answer": "ぬすみます",
               "items": ["vocab:nusumimasu"]
             },
@@ -541,7 +541,7 @@
               "prompt": {
                 "id": "menginjak"
               },
-              "choices": ["ふみます", "しかります", "よびます", "ぬすみます"],
+              "choices": ["ふみます", "ほめます", "ぬすみます", "しかります"],
               "answer": "ふみます",
               "items": ["vocab:fumimasu"]
             },
@@ -552,7 +552,7 @@
               "prompt": {
                 "id": "kaki"
               },
-              "choices": ["足", "ほめます", "ぬすみます", "しかります"],
+              "choices": ["足", "ふみます", "ほめます", "しかります"],
               "answer": "足",
               "items": ["vocab:ashi"]
             },
@@ -565,8 +565,8 @@
               },
               "choices": [
                 "Dompet saya dicuri.",
-                "Waduh, dompet saya ketinggalan.",
-                "Dompet saya ketinggalan."
+                "Dompet saya ketinggalan.",
+                "Waduh, dompet saya ketinggalan."
               ],
               "answer": "Dompet saya dicuri.",
               "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
@@ -580,7 +580,7 @@
               "choices": [
                 "友だちに名前をよばれました。",
                 "友だちに花をあげます。",
-                "友だちにかさをかしてあげました。"
+                "たんじょうびに友だちがぬいぐるみをくれました。"
               ],
               "answer": "友だちに名前をよばれました。",
               "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
@@ -592,193 +592,39 @@
                 "id": "Kaki saya terinjak di kereta."
               },
               "tokens": ["電車", "で", "足", "を", "ふまれました"],
-              "distractors": ["ぬすみます", "が"],
+              "distractors": ["よびます", "ながら"],
               "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya kehujanan.",
+                "id": "Kamu tidak apa-apa?",
                 "before": "",
-                "after": "にふられました。"
+                "after": "ですか。"
               },
-              "choices": ["雨", "足", "うわさ"],
-              "answer": "雨",
-              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
+              "choices": ["だいじょうぶ", "有名", "にぎやか"],
+              "answer": "だいじょうぶ",
+              "items": ["vocab:daijoubu"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Kamu tidak apa-apa?"
+                "id": "Saya kehujanan."
               },
-              "choices": [
-                "だいじょうぶですか。",
-                "キムさんのへやは広いですか。",
-                "何が飲みたいですか。"
-              ],
-              "answer": "だいじょうぶですか。",
-              "items": ["vocab:daijoubu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "あめにふられました",
               "choices": [
                 "雨にふられました。",
                 "雨がふれば、うちにいます。",
-                "先生にほめられました。"
+                "友だちに名前をよばれました。"
               ],
               "answer": "雨にふられました。",
               "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu tidak apa-apa?"
-              },
-              "tokens": ["だいじょうぶ", "です", "か"],
-              "distractors": ["ほめます", "も"],
-              "items": ["vocab:daijoubu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "電車で足をふまれました。",
-                "audioText": "でんしゃであしをふまれました"
-              },
-              "tokens": ["Kaki", "saya", "terinjak", "di", "kereta"],
-              "distractors": ["memuji", "memanggil", "memarahi"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Dompet saya dicuri.",
-                "before": "さいふを",
-                "after": "。"
-              },
-              "choices": ["ぬすまれました", "しかられました", "よばれました"],
-              "answer": "ぬすまれました",
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Kaki saya terinjak di kereta."
-              },
-              "tokens": ["電車", "で", "足", "を", "ふまれました"],
-              "distractors": ["ふみます", "と"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Kue saya dimakan kucing.",
-                "before": "",
-                "after": "にケーキを食べられました。"
-              },
-              "choices": ["ねこ", "足", "バス"],
-              "answer": "ねこ",
-              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kamu tidak apa-apa?"
-              },
-              "choices": [
-                "だいじょうぶですか。",
-                "そのうわさはほんとうですか。",
-                "これはエレベーターですか。"
-              ],
-              "answer": "だいじょうぶですか。",
-              "items": ["vocab:daijoubu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "おとうとにカメラをこわされました。",
-                "audioText": "おとうとにカメラをこわされました"
-              },
-              "tokens": ["Kamera", "saya", "dirusak", "adik"],
-              "distractors": ["mencuri", "memarahi", "memuji"],
-              "items": [
-                "pattern:ukemi-meiwaku",
-                "vocab:otouto",
-                "vocab:kamera",
-                "vocab:kowashimasu"
-              ]
-            },
-            {
-              "id": "q5",
+              "id": "q9",
               "type": "L02",
               "audioText": "さいふをぬすまれました",
-              "choices": [
-                "さいふをぬすまれました。",
-                "さいふをわすれてしまいました。",
-                "さいふをわすれたんです。"
-              ],
-              "answer": "さいふをぬすまれました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Wah, repot sekali, ya.",
-                "before": "",
-                "after": "はたいへんでしたね。"
-              },
-              "choices": ["それ", "あれ", "これ"],
-              "answer": "それ",
-              "items": ["vocab:sore", "vocab:taihen"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu tidak apa-apa?"
-              },
-              "tokens": ["だいじょうぶ", "です", "か"],
-              "distractors": ["よびます", "います"],
-              "items": ["vocab:daijoubu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "電車で足をふまれました。",
-                "audioText": "でんしゃであしをふまれました"
-              },
-              "choices": [
-                "Kaki saya terinjak di kereta.",
-                "Saya menulis surel dalam bahasa Jepang.",
-                "Saya membeli tiket di stasiun."
-              ],
-              "answer": "Kaki saya terinjak di kereta.",
-              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Dompet saya dicuri."
-              },
               "choices": [
                 "さいふをぬすまれました。",
                 "さいふをわすれたんです。",
@@ -789,14 +635,51 @@
             },
             {
               "id": "q10",
-              "type": "L02",
-              "audioText": "おとうとにカメラをこわされました",
-              "choices": [
-                "おとうとにカメラをこわされました。",
-                "友だちに名前をよばれました。",
-                "ねこにケーキを食べられました。"
-              ],
-              "answer": "おとうとにカメラをこわされました。",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya kehujanan."
+              },
+              "tokens": ["雨", "に", "ふられました"],
+              "distractors": ["ふみます", "ほう"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "だいじょうぶですか。",
+                "audioText": "だいじょうぶですか"
+              },
+              "tokens": ["Kamu", "tidak", "apa-apa"],
+              "distractors": ["memanggil", "mencuri", "memuji"],
+              "items": ["vocab:daijoubu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kaki saya terinjak di kereta.",
+                "before": "電車で足を",
+                "after": "。"
+              },
+              "choices": ["ふまれました", "よばれました", "ぬすまれました"],
+              "answer": "ふまれました",
+              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamera saya dirusak adik."
+              },
+              "tokens": ["おとうと", "に", "カメラ", "を", "こわされました"],
+              "distractors": ["ふみます", "でしょう"],
               "items": [
                 "pattern:ukemi-meiwaku",
                 "vocab:otouto",
@@ -805,28 +688,137 @@
               ]
             },
             {
-              "id": "q11",
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Dompet saya dicuri.",
+                "before": "さいふを",
+                "after": "。"
+              },
+              "choices": ["ぬすまれました", "ふまれました", "ほめられました"],
+              "answer": "ぬすまれました",
+              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Kue saya dimakan kucing."
+              },
+              "choices": [
+                "ねこにケーキを食べられました。",
+                "おとうとにカメラをこわされました。",
+                "友だちに名前をよばれました。"
+              ],
+              "answer": "ねこにケーキを食べられました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
+            },
+            {
+              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "それはたいへんでしたね。",
                 "audioText": "それはたいへんでしたね"
               },
               "tokens": ["Wah", "repot", "sekali", "ya"],
-              "distractors": ["mencuri", "memarahi", "memanggil"],
-              "items": ["vocab:sore", "vocab:taihen"],
-              "bare": true
+              "distractors": ["memanggil", "memuji", "mencuri"],
+              "items": ["vocab:sore", "vocab:taihen"]
             },
             {
-              "id": "q12",
+              "id": "q5",
+              "type": "L02",
+              "audioText": "でんしゃであしをふまれました",
+              "choices": [
+                "電車で足をふまれました。",
+                "駅できっぷを買いました。",
+                "電車で学校へ行きます。"
+              ],
+              "answer": "電車で足をふまれました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Kamu tidak apa-apa?",
                 "before": "",
                 "after": "ですか。"
               },
-              "choices": ["だいじょうぶ", "上手", "しんせつ"],
+              "choices": ["だいじょうぶ", "しんせつ", "かんたん"],
               "answer": "だいじょうぶ",
-              "items": ["vocab:daijoubu"],
+              "items": ["vocab:daijoubu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Dompet saya dicuri."
+              },
+              "tokens": ["さいふ", "を", "ぬすまれました"],
+              "distractors": ["しかります", "くれました"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "それはたいへんでしたね。",
+                "audioText": "それはたいへんでしたね"
+              },
+              "choices": ["Wah, repot sekali, ya.", "Pekerjaannya berat, ya.", "Apakah itu benar?"],
+              "answer": "Wah, repot sekali, ya.",
+              "items": ["vocab:sore", "vocab:taihen"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kaki saya terinjak di kereta."
+              },
+              "choices": [
+                "電車で足をふまれました。",
+                "日本でりゅうがくするために、日本語をべんきょうしています。",
+                "どこでごはんを食べますか。"
+              ],
+              "answer": "電車で足をふまれました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "だいじょうぶですか",
+              "choices": ["だいじょうぶですか。", "犬はかわいいですか。", "あの人はだれですか。"],
+              "answer": "だいじょうぶですか。",
+              "items": ["vocab:daijoubu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "ねこにケーキを食べられました。",
+                "audioText": "ねこにケーキをたべられました"
+              },
+              "tokens": ["Kue", "saya", "dimakan", "kucing"],
+              "distractors": ["memuji", "memarahi", "memanggil"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamera saya dirusak adik.",
+                "before": "おとうとに",
+                "after": "をこわされました。"
+              },
+              "choices": ["カメラ", "足", "セーター"],
+              "answer": "カメラ",
+              "items": [
+                "pattern:ukemi-meiwaku",
+                "vocab:otouto",
+                "vocab:kamera",
+                "vocab:kowashimasu"
+              ],
               "bare": true
             }
           ]
@@ -855,7 +847,7 @@
                 "before": "電車で足を",
                 "after": "。"
               },
-              "choices": ["ふまれました", "しかられました", "ぬすまれました"],
+              "choices": ["ふまれました", "よばれました", "しかられました"],
               "answer": "ふまれました",
               "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
             },
@@ -863,16 +855,11 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kamera saya dirusak adik."
+                "id": "Wah, repot sekali, ya."
               },
-              "tokens": ["おとうと", "に", "カメラ", "を", "こわされました"],
-              "distractors": ["ふみます", "くれました"],
-              "items": [
-                "pattern:ukemi-meiwaku",
-                "vocab:otouto",
-                "vocab:kamera",
-                "vocab:kowashimasu"
-              ]
+              "tokens": ["それ", "は", "たいへん", "でした", "ね"],
+              "distractors": ["ほめます", "じゃないです"],
+              "items": ["vocab:sore", "vocab:taihen"]
             },
             {
               "id": "q4",
@@ -882,7 +869,7 @@
                 "before": "友だちに名前を",
                 "after": "。"
               },
-              "choices": ["よばれました", "しかられました", "ぬすまれました"],
+              "choices": ["よばれました", "しかられました", "ほめられました"],
               "answer": "よばれました",
               "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
             },
@@ -890,38 +877,43 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kue saya dimakan kucing."
+                "id": "Kamera saya dirusak adik."
               },
               "choices": [
-                "ねこにケーキを食べられました。",
                 "おとうとにカメラをこわされました。",
+                "ねこにケーキを食べられました。",
                 "友だちに名前をよばれました。"
               ],
-              "answer": "ねこにケーキを食べられました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
+              "answer": "おとうとにカメラをこわされました。",
+              "items": [
+                "pattern:ukemi-meiwaku",
+                "vocab:otouto",
+                "vocab:kamera",
+                "vocab:kowashimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "雨にふられました。",
-                "audioText": "あめにふられました"
+                "jp": "ねこにケーキを食べられました。",
+                "audioText": "ねこにケーキをたべられました"
               },
-              "tokens": ["Saya", "kehujanan"],
-              "distractors": ["memanggil", "memarahi", "mencuri"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
+              "tokens": ["Kue", "saya", "dimakan", "kucing"],
+              "distractors": ["mencuri", "memarahi", "memanggil"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "それはたいへんでしたね",
+              "audioText": "あめにふられました",
               "choices": [
-                "それはたいへんでしたね。",
-                "しごとはたいへんですね。",
-                "それは新しいパソコンですか。"
+                "雨にふられました。",
+                "雨がふれば、うちにいます。",
+                "母にほめられました。"
               ],
-              "answer": "それはたいへんでしたね。",
-              "items": ["vocab:sore", "vocab:taihen"]
+              "answer": "雨にふられました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
             },
             {
               "id": "q8",
@@ -931,7 +923,7 @@
                 "before": "先生に",
                 "after": "。"
               },
-              "choices": ["しかられました", "ほめられました", "ぬすまれました"],
+              "choices": ["しかられました", "ふまれました", "ぬすまれました"],
               "answer": "しかられました",
               "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
             },
@@ -939,11 +931,11 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Wah, repot sekali, ya."
+                "id": "Saya dimarahi guru."
               },
-              "tokens": ["それ", "は", "たいへん", "でした", "ね"],
-              "distractors": ["ふみます", "を"],
-              "items": ["vocab:sore", "vocab:taihen"]
+              "tokens": ["先生", "に", "しかられました"],
+              "distractors": ["よびます", "ために"],
+              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
             },
             {
               "id": "q10",
@@ -964,27 +956,32 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya dimarahi guru."
+                "id": "Saya kehujanan."
               },
               "choices": [
-                "先生にしかられました。",
-                "子どものとき、よく父にしかられました。",
-                "先生にほめられました。"
+                "雨にふられました。",
+                "雨がふれば、うちにいます。",
+                "だれにしかられたんですか。"
               ],
-              "answer": "先生にしかられました。",
-              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"],
+              "answer": "雨にふられました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "友だちに名前をよばれました。",
-                "audioText": "ともだちになまえをよばれました"
+                "jp": "おとうとにカメラをこわされました。",
+                "audioText": "おとうとにカメラをこわされました"
               },
-              "tokens": ["Nama", "saya", "dipanggil", "teman"],
-              "distractors": ["memanggil", "memarahi", "memuji"],
-              "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"],
+              "tokens": ["Kamera", "saya", "dirusak", "adik"],
+              "distractors": ["mencuri", "memarahi", "memuji"],
+              "items": [
+                "pattern:ukemi-meiwaku",
+                "vocab:otouto",
+                "vocab:kamera",
+                "vocab:kowashimasu"
+              ],
               "bare": true
             }
           ]
@@ -1024,8 +1021,8 @@
               },
               "choices": [
                 "Kibidango dibuat di Okayama.",
-                "Manga ini dibaca di seluruh dunia.",
-                "Bahasa Inggris dipakai di banyak negara."
+                "Bahasa Inggris dipakai di banyak negara.",
+                "Manga ini dibaca di seluruh dunia."
               ],
               "answer": "Kibidango dibuat di Okayama.",
               "items": [
@@ -1044,7 +1041,7 @@
                 "id": "Bahasa Jepang juga dipelajari di Indonesia."
               },
               "tokens": ["日本語", "は", "インドネシア", "でも", "べんきょうされて", "います"],
-              "distractors": ["ふみます", "いけません"],
+              "distractors": ["よびます", "で"],
               "items": [
                 "pattern:ukemi-de",
                 "pattern:te-imasu",
@@ -1062,7 +1059,7 @@
                 "before": "これは",
                 "after": "でつくられましたか。"
               },
-              "choices": ["どこ", "何時", "どうして"],
+              "choices": ["どこ", "どうやって", "どちら"],
               "answer": "どこ",
               "items": [
                 "pattern:ukemi-de",
@@ -1080,8 +1077,8 @@
               },
               "choices": [
                 "このまんがはせかいで読まれています。",
-                "きびだんごは岡山でつくられています。",
-                "このアプリはたくさんの人に使われています。"
+                "えいごはいろいろな国で話されています。",
+                "きびだんごは岡山でつくられています。"
               ],
               "answer": "このまんがはせかいで読まれています。",
               "items": [
@@ -1098,31 +1095,11 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "このまんがはせかいで読まれています。",
-                "audioText": "このまんがはせかいでよまれています"
+                "jp": "きびだんごは岡山でつくられています。",
+                "audioText": "きびだんごはおかやまでつくられています"
               },
-              "tokens": ["Manga", "ini", "dibaca", "di", "seluruh", "dunia"],
-              "distractors": ["memuji", "memarahi", "mencuri"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:manga",
-                "vocab:sekai",
-                "vocab:yomimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "きびだんごはおかやまでつくられています",
-              "choices": [
-                "きびだんごは岡山でつくられています。",
-                "えいごはいろいろな国で話されています。",
-                "このまんがはせかいで読まれています。"
-              ],
-              "answer": "きびだんごは岡山でつくられています。",
+              "tokens": ["Kibidango", "dibuat", "di", "Okayama"],
+              "distractors": ["memarahi", "memuji", "memanggil"],
               "items": [
                 "pattern:ukemi-de",
                 "pattern:te-imasu",
@@ -1133,70 +1110,12 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Bahasa Jepang juga dipelajari di Indonesia.",
-                "before": "日本語はインドネシアでもべんきょうされて",
-                "after": "。"
-              },
-              "choices": ["います", "しかります", "ぬすみます"],
-              "answer": "います",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:indoneshia",
-                "vocab:benkyoushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini dibuat di mana?"
-              },
-              "tokens": ["これ", "は", "どこ", "で", "つくられました", "か"],
-              "distractors": ["しかります", "より"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:doko",
-                "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "このまんがはせかいで読まれています。",
-                "audioText": "このまんがはせかいでよまれています"
-              },
-              "choices": [
-                "Manga ini dibaca di seluruh dunia.",
-                "Aplikasi ini dipakai banyak orang.",
-                "Bahasa Inggris dipakai di banyak negara."
-              ],
-              "answer": "Manga ini dibaca di seluruh dunia.",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:manga",
-                "vocab:sekai",
-                "vocab:yomimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
+              "id": "q6",
               "type": "L02",
               "audioText": "にほんごはインドネシアでもべんきょうされています",
               "choices": [
                 "日本語はインドネシアでもべんきょうされています。",
-                "このまんがはせかいで読まれています。",
+                "えいごはいろいろな国で話されています。",
                 "きびだんごは岡山でつくられています。"
               ],
               "answer": "日本語はインドネシアでもべんきょうされています。",
@@ -1210,6 +1129,82 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Manga ini dibaca di seluruh dunia.",
+                "before": "このまんがはせかいで読まれて",
+                "after": "。"
+              },
+              "choices": ["います", "ほめます", "ふみます"],
+              "answer": "います",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:manga",
+                "vocab:sekai",
+                "vocab:yomimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini dibuat di mana?"
+              },
+              "tokens": ["これ", "は", "どこ", "で", "つくられました", "か"],
+              "distractors": ["しかります", "じゃないです"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:desu-ka",
+                "vocab:kore",
+                "vocab:doko",
+                "vocab:tsukurimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "日本語はインドネシアでもべんきょうされています。",
+                "audioText": "にほんごはインドネシアでもべんきょうされています"
+              },
+              "choices": [
+                "Bahasa Jepang juga dipelajari di Indonesia.",
+                "Kibidango dibuat di Okayama.",
+                "Aplikasi ini dipakai banyak orang."
+              ],
+              "answer": "Bahasa Jepang juga dipelajari di Indonesia.",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:indoneshia",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "これはどこでつくられましたか",
+              "choices": [
+                "これはどこでつくられましたか。",
+                "これはえいごで何ですか。",
+                "きっぷはどこで買えばいいですか。"
+              ],
+              "answer": "これはどこでつくられましたか。",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:desu-ka",
+                "vocab:kore",
+                "vocab:doko",
+                "vocab:tsukurimasu"
+              ]
+            },
+            {
               "id": "q11",
               "type": "L04",
               "prompt": {
@@ -1217,8 +1212,8 @@
               },
               "choices": [
                 "きびだんごは岡山でつくられています。",
-                "このまんがはせかいで読まれています。",
-                "えいごはいろいろな国で話されています。"
+                "えいごはいろいろな国で話されています。",
+                "このまんがはせかいで読まれています。"
               ],
               "answer": "きびだんごは岡山でつくられています。",
               "items": [
@@ -1235,17 +1230,19 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "これはどこでつくられましたか。",
-                "audioText": "これはどこでつくられましたか"
+                "jp": "このまんがはせかいで読まれています。",
+                "audioText": "このまんがはせかいでよまれています"
               },
-              "tokens": ["Ini", "dibuat", "di", "mana"],
-              "distractors": ["memuji", "mencuri", "memanggil"],
+              "tokens": ["Manga", "ini", "dibaca", "di", "seluruh", "dunia"],
+              "distractors": ["memuji", "mencuri", "memarahi"],
               "items": [
                 "pattern:ukemi-de",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:doko",
-                "vocab:tsukurimasu"
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:manga",
+                "vocab:sekai",
+                "vocab:yomimasu",
+                "vocab:imasu"
               ],
               "bare": true
             }
@@ -1260,7 +1257,7 @@
                 "id": "Kibidango dibuat di Okayama."
               },
               "tokens": ["きびだんご", "は", "岡山", "で", "つくられて", "います"],
-              "distractors": ["足", "な"],
+              "distractors": ["しかります", "なら"],
               "items": [
                 "pattern:ukemi-de",
                 "pattern:te-imasu",
@@ -1274,12 +1271,43 @@
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Ini dibuat di mana?",
-                "before": "",
-                "after": "はどこでつくられましたか。"
+                "id": "Bahasa Inggris dipakai di banyak negara.",
+                "before": "えいごはいろいろな国で",
+                "after": "います。"
               },
-              "choices": ["これ", "あれ", "それ"],
-              "answer": "これ",
+              "choices": ["話されて", "ふまれて", "よばれて"],
+              "answer": "話されて",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:eigo",
+                "vocab:hanashimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Dompet saya dicuri."
+              },
+              "choices": [
+                "さいふをぬすまれました。",
+                "さいふをわすれてしまいました。",
+                "さいふをわすれたんです。"
+              ],
+              "answer": "さいふをぬすまれました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "これはどこでつくられましたか。",
+                "audioText": "これはどこでつくられましたか"
+              },
+              "tokens": ["Ini", "dibuat", "di", "mana"],
+              "distractors": ["memarahi", "memuji", "mencuri"],
               "items": [
                 "pattern:ukemi-de",
                 "pattern:desu-ka",
@@ -1289,11 +1317,321 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L04",
+              "id": "q5",
+              "type": "L02",
+              "audioText": "このまんがはせかいでよまれています",
+              "choices": [
+                "このまんがはせかいで読まれています。",
+                "このアプリはたくさんの人に使われています。",
+                "えいごはいろいろな国で話されています。"
+              ],
+              "answer": "このまんがはせかいで読まれています。",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:manga",
+                "vocab:sekai",
+                "vocab:yomimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Aplikasi ini dipakai banyak orang.",
+                "before": "",
+                "after": "アプリはたくさんの人に使われています。"
+              },
+              "choices": ["この", "その", "あの"],
+              "answer": "この",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:apuri",
+                "vocab:takusan",
+                "vocab:tsukaimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
               "prompt": {
                 "id": "Aplikasi ini dipakai banyak orang."
               },
+              "tokens": [
+                "この",
+                "アプリ",
+                "は",
+                "たくさん",
+                "の",
+                "人",
+                "に",
+                "使われて",
+                "います"
+              ],
+              "distractors": ["ふみます", "が"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:apuri",
+                "vocab:takusan",
+                "vocab:tsukaimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "これはどこでつくられましたか。",
+                "audioText": "これはどこでつくられましたか"
+              },
+              "choices": [
+                "Ini dibuat di mana?",
+                "Tiketnya sebaiknya dibeli di mana?",
+                "Ini bahasa Jepangnya apa?"
+              ],
+              "answer": "Ini dibuat di mana?",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:desu-ka",
+                "vocab:kore",
+                "vocab:doko",
+                "vocab:tsukurimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Manga ini dibaca di seluruh dunia."
+              },
+              "choices": [
+                "このまんがはせかいで読まれています。",
+                "きびだんごは岡山でつくられています。",
+                "えいごはいろいろな国で話されています。"
+              ],
+              "answer": "このまんがはせかいで読まれています。",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:manga",
+                "vocab:sekai",
+                "vocab:yomimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "さいふをぬすまれました",
+              "choices": [
+                "さいふをぬすまれました。",
+                "さいふをわすれたんです。",
+                "さいふをわすれてしまいました。"
+              ],
+              "answer": "さいふをぬすまれました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "えいごはいろいろな国で話されています。",
+                "audioText": "えいごはいろいろなくにではなされています"
+              },
+              "tokens": ["Bahasa", "Inggris", "dipakai", "di", "banyak", "negara"],
+              "distractors": ["memuji", "mencuri", "memanggil"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:eigo",
+                "vocab:hanashimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kibidango dibuat di Okayama.",
+                "before": "きびだんごは岡山でつくられて",
+                "after": "。"
+              },
+              "choices": ["います", "ふみます", "ぬすみます"],
+              "answer": "います",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kibidango",
+                "vocab:okayama",
+                "vocab:tsukurimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kibidango dibuat di Okayama."
+              },
+              "tokens": ["きびだんご", "は", "岡山", "で", "つくられて", "います"],
+              "distractors": ["よびます", "から"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kibidango",
+                "vocab:okayama",
+                "vocab:tsukurimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Aplikasi ini dipakai banyak orang.",
+                "before": "この",
+                "after": "はたくさんの人に使われています。"
+              },
+              "choices": ["アプリ", "足", "時間"],
+              "answer": "アプリ",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:apuri",
+                "vocab:takusan",
+                "vocab:tsukaimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Bahasa Jepang juga dipelajari di Indonesia."
+              },
+              "choices": [
+                "日本語はインドネシアでもべんきょうされています。",
+                "きびだんごは岡山でつくられています。",
+                "えいごはいろいろな国で話されています。"
+              ],
+              "answer": "日本語はインドネシアでもべんきょうされています。",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:indoneshia",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "母にほめられました。",
+                "audioText": "ははにほめられました"
+              },
+              "tokens": ["Saya", "dipuji", "ibu"],
+              "distractors": ["memarahi", "memanggil", "mencuri"],
+              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "あめにふられました",
+              "choices": [
+                "雨にふられました。",
+                "雨がふれば、うちにいます。",
+                "母にほめられました。"
+              ],
+              "answer": "雨にふられました。",
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Bahasa Inggris dipakai di banyak negara.",
+                "before": "えいごはいろいろな国で",
+                "after": "います。"
+              },
+              "choices": ["話されて", "ほめられて", "しかられて"],
+              "answer": "話されて",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:eigo",
+                "vocab:hanashimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Bahasa Inggris dipakai di banyak negara."
+              },
+              "tokens": ["えいご", "は", "いろいろな", "国", "で", "話されて", "います"],
+              "distractors": ["しかります", "こと"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:eigo",
+                "vocab:hanashimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "母にほめられました。",
+                "audioText": "ははにほめられました"
+              },
+              "choices": ["Saya dipuji ibu.", "Saya dipuji guru.", "Saya menerima tas dari ibu."],
+              "answer": "Saya dipuji ibu.",
+              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kibidango dibuat di Okayama."
+              },
+              "choices": [
+                "きびだんごは岡山でつくられています。",
+                "えいごはいろいろな国で話されています。",
+                "このまんがはせかいで読まれています。"
+              ],
+              "answer": "きびだんごは岡山でつくられています。",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kibidango",
+                "vocab:okayama",
+                "vocab:tsukurimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "このアプリはたくさんのひとにつかわれています",
               "choices": [
                 "このアプリはたくさんの人に使われています。",
                 "ねこはベッドの上にいますよ。",
@@ -1311,223 +1649,7 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "さいふをぬすまれました。",
-                "audioText": "さいふをぬすまれました"
-              },
-              "tokens": ["Dompet", "saya", "dicuri"],
-              "distractors": ["memarahi", "memanggil", "mencuri"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "このまんがはせかいでよまれています",
-              "choices": [
-                "このまんがはせかいで読まれています。",
-                "きびだんごは岡山でつくられています。",
-                "このアプリはたくさんの人に使われています。"
-              ],
-              "answer": "このまんがはせかいで読まれています。",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:manga",
-                "vocab:sekai",
-                "vocab:yomimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Bahasa Inggris dipakai di banyak negara.",
-                "before": "えいごはいろいろな国で話されて",
-                "after": "。"
-              },
-              "choices": ["います", "ほめます", "ふみます"],
-              "answer": "います",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:eigo",
-                "vocab:hanashimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini dibuat di mana?"
-              },
-              "tokens": ["これ", "は", "どこ", "で", "つくられました", "か"],
-              "distractors": ["しかります", "んです"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:doko",
-                "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "このアプリはたくさんの人に使われています。",
-                "audioText": "このアプリはたくさんのひとにつかわれています"
-              },
-              "choices": [
-                "Aplikasi ini dipakai banyak orang.",
-                "Kucingnya ada di belakang kursi.",
-                "Kucingnya ada di atas tempat tidur lho."
-              ],
-              "answer": "Aplikasi ini dipakai banyak orang.",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:apuri",
-                "vocab:takusan",
-                "vocab:tsukaimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kibidango dibuat di Okayama."
-              },
-              "choices": [
-                "きびだんごは岡山でつくられています。",
-                "えいごはいろいろな国で話されています。",
-                "このまんがはせかいで読まれています。"
-              ],
-              "answer": "きびだんごは岡山でつくられています。",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kibidango",
-                "vocab:okayama",
-                "vocab:tsukurimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "さいふをぬすまれました",
-              "choices": [
-                "さいふをぬすまれました。",
-                "さいふをわすれてしまいました。",
-                "さいふをわすれたんです。"
-              ],
-              "answer": "さいふをぬすまれました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
-            },
-            {
               "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このまんがはせかいで読まれています。",
-                "audioText": "このまんがはせかいでよまれています"
-              },
-              "tokens": ["Manga", "ini", "dibaca", "di", "seluruh", "dunia"],
-              "distractors": ["memarahi", "memanggil", "memuji"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:manga",
-                "vocab:sekai",
-                "vocab:yomimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kibidango dibuat di Okayama.",
-                "before": "きびだんごは岡山で",
-                "after": "います。"
-              },
-              "choices": ["つくられて", "ほめられて", "しかられて"],
-              "answer": "つくられて",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kibidango",
-                "vocab:okayama",
-                "vocab:tsukurimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya dipuji ibu."
-              },
-              "tokens": ["母", "に", "ほめられました"],
-              "distractors": ["足", "が"],
-              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Aplikasi ini dipakai banyak orang.",
-                "before": "このアプリは",
-                "after": "の人に使われています。"
-              },
-              "choices": ["たくさん", "きっと", "もういちど"],
-              "answer": "たくさん",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:apuri",
-                "vocab:takusan",
-                "vocab:tsukaimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kibidango dibuat di Okayama."
-              },
-              "choices": [
-                "きびだんごは岡山でつくられています。",
-                "えいごはいろいろな国で話されています。",
-                "このまんがはせかいで読まれています。"
-              ],
-              "answer": "きびだんごは岡山でつくられています。",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kibidango",
-                "vocab:okayama",
-                "vocab:tsukurimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "雨にふられました。",
@@ -1535,143 +1657,27 @@
               },
               "tokens": ["Saya", "kehujanan"],
               "distractors": ["mencuri", "memarahi", "memanggil"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "にほんごはインドネシアでもべんきょうされています",
-              "choices": [
-                "日本語はインドネシアでもべんきょうされています。",
-                "このまんがはせかいで読まれています。",
-                "きびだんごは岡山でつくられています。"
-              ],
-              "answer": "日本語はインドネシアでもべんきょうされています。",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:indoneshia",
-                "vocab:benkyoushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Bahasa Inggris dipakai di banyak negara.",
-                "before": "えいごはいろいろな国で",
-                "after": "います。"
-              },
-              "choices": ["話されて", "ほめられて", "よばれて"],
-              "answer": "話されて",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:eigo",
-                "vocab:hanashimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kibidango dibuat di Okayama."
-              },
-              "tokens": ["きびだんご", "は", "岡山", "で", "つくられて", "います"],
-              "distractors": ["ぬすみます", "ように"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kibidango",
-                "vocab:okayama",
-                "vocab:tsukurimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "えいごはいろいろな国で話されています。",
-                "audioText": "えいごはいろいろなくにではなされています"
-              },
-              "choices": [
-                "Bahasa Inggris dipakai di banyak negara.",
-                "Kibidango dibuat di Okayama.",
-                "Manga ini dibaca di seluruh dunia."
-              ],
-              "answer": "Bahasa Inggris dipakai di banyak negara.",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:eigo",
-                "vocab:hanashimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Bahasa Jepang juga dipelajari di Indonesia."
-              },
-              "choices": [
-                "日本語はインドネシアでもべんきょうされています。",
-                "このアプリはたくさんの人に使われています。",
-                "このまんがはせかいで読まれています。"
-              ],
-              "answer": "日本語はインドネシアでもべんきょうされています。",
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:indoneshia",
-                "vocab:benkyoushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ははにほめられました",
-              "choices": ["母にほめられました。", "先生にほめられました。", "はい、母にあげます。"],
-              "answer": "母にほめられました。",
-              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このアプリはたくさんの人に使われています。",
-                "audioText": "このアプリはたくさんのひとにつかわれています"
-              },
-              "tokens": ["Aplikasi", "ini", "dipakai", "banyak", "orang"],
-              "distractors": ["memarahi", "memanggil", "mencuri"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:te-imasu",
-                "vocab:kono",
-                "vocab:apuri",
-                "vocab:takusan",
-                "vocab:tsukaimasu",
-                "vocab:imasu"
-              ],
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya kehujanan.",
-                "before": "雨に",
+                "id": "Bahasa Jepang juga dipelajari di Indonesia.",
+                "before": "日本語はインドネシアでもべんきょうされて",
                 "after": "。"
               },
-              "choices": ["ふられました", "しかられました", "ほめられました"],
-              "answer": "ふられました",
-              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"],
+              "choices": ["います", "ほめます", "ふみます"],
+              "answer": "います",
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:indoneshia",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -1690,7 +1696,7 @@
               "prompt": {
                 "id": "polisi"
               },
-              "choices": ["けいさつ", "ほめます", "足", "ぬすみます"],
+              "choices": ["けいさつ", "ぬすみます", "足", "ほめます"],
               "answer": "けいさつ",
               "items": ["vocab:keisatsu"]
             },
@@ -1749,36 +1755,53 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Wah, repot sekali, ya."
+                "id": "Dompet saya dicuri."
               },
-              "tokens": ["それ", "は", "たいへん", "でした", "ね"],
-              "distractors": ["しかります", "ように"],
-              "items": ["vocab:sore", "vocab:taihen"]
+              "tokens": ["さいふ", "を", "ぬすまれました"],
+              "distractors": ["よびます", "か"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Sebaiknya lapor ke polisi.",
-                "before": "",
-                "after": "にれんらくしたほうがいいですよ。"
+                "id": "Ada apa? Kamu kelihatan lesu.",
+                "before": "どう",
+                "after": "んですか。元気がないですね。"
               },
-              "choices": ["けいさつ", "足", "大人"],
-              "answer": "けいさつ",
-              "items": ["vocab:keisatsu", "vocab:renrakushimasu"]
+              "choices": ["した", "よんだ", "ふんだ"],
+              "answer": "した",
+              "items": [
+                "pattern:ndesuka",
+                "vocab:dou",
+                "vocab:shimasu",
+                "vocab:genki",
+                "vocab:arimasu"
+              ]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini saya kehujanan, dompet saya juga dicuri."
+                "id": "Wah, repot sekali, ya."
               },
               "choices": [
-                "今日は雨にふられて、さいふもぬすまれたんです。",
-                "さいふはかばんの中にあります。",
-                "今日はおふろに入らないほうがいいです。"
+                "それはたいへんでしたね。",
+                "しごとはたいへんですね。",
+                "それは私のかばんです。"
               ],
-              "answer": "今日は雨にふられて、さいふもぬすまれたんです。",
+              "answer": "それはたいへんでしたね。",
+              "items": ["vocab:sore", "vocab:taihen"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "今日は雨にふられて、さいふもぬすまれたんです。",
+                "audioText": "きょうはあめにふられて さいふもぬすまれたんです"
+              },
+              "tokens": ["Hari", "ini", "saya", "kehujanan", "dompet", "saya", "juga", "dicuri"],
+              "distractors": ["memarahi", "polisi", "memuji"],
               "items": [
                 "pattern:ukemi-meiwaku",
                 "pattern:ndesu",
@@ -1790,14 +1813,25 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q9",
+              "type": "L02",
+              "audioText": "けいさつにれんらくしたほうがいいですよ",
+              "choices": [
+                "けいさつにれんらくしたほうがいいですよ。",
+                "今日は早くねたほうがいいですよ。",
+                "びょういんへ行ったほうがいいですよ。"
+              ],
+              "answer": "けいさつにれんらくしたほうがいいですよ。",
+              "items": ["vocab:keisatsu", "vocab:renrakushimasu"]
+            },
+            {
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "どうしたんですか。元気がないですね。",
-                "audioText": "どうしたんですかげんきがないですね"
+                "id": "Ada apa? Kamu kelihatan lesu."
               },
-              "tokens": ["Ada", "apa", "Kamu", "kelihatan", "lesu"],
-              "distractors": ["memuji", "mencuri", "polisi"],
+              "tokens": ["どう", "した", "んですか", "元気", "が", "ない", "です", "ね"],
+              "distractors": ["しかります", "へ"],
               "items": [
                 "pattern:ndesuka",
                 "vocab:dou",
@@ -1807,28 +1841,6 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "さいふをぬすまれました",
-              "choices": [
-                "さいふをぬすまれました。",
-                "さいふをわすれてしまいました。",
-                "さいふをわすれたんです。"
-              ],
-              "answer": "さいふをぬすまれました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu tidak apa-apa?"
-              },
-              "tokens": ["だいじょうぶ", "です", "か"],
-              "distractors": ["足", "を"],
-              "items": ["vocab:daijoubu"]
-            },
-            {
               "id": "q11",
               "type": "L09",
               "prompt": {
@@ -1836,7 +1848,7 @@
                 "before": "",
                 "after": "ですか。"
               },
-              "choices": ["だいじょうぶ", "たいへん", "だめ"],
+              "choices": ["だいじょうぶ", "好き", "ひま"],
               "answer": "だいじょうぶ",
               "items": ["vocab:daijoubu"],
               "bare": true
@@ -1845,16 +1857,24 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "さいふをぬすまれました。",
-                "audioText": "さいふをぬすまれました"
+                "jp": "今日は雨にふられて、さいふもぬすまれたんです。",
+                "audioText": "きょうはあめにふられて さいふもぬすまれたんです"
               },
               "choices": [
-                "Dompet saya dicuri.",
-                "Dompet saya ketinggalan.",
-                "Waduh, dompet saya ketinggalan."
+                "Hari ini saya kehujanan, dompet saya juga dicuri.",
+                "Dompetnya ada di dalam tas.",
+                "Hari ini sebaiknya jangan berendam."
               ],
-              "answer": "Dompet saya dicuri.",
-              "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"],
+              "answer": "Hari ini saya kehujanan, dompet saya juga dicuri.",
+              "items": [
+                "pattern:ukemi-meiwaku",
+                "pattern:ndesu",
+                "vocab:kyou",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:saifu",
+                "vocab:nusumimasu"
+              ],
               "bare": true
             }
           ]
@@ -1901,7 +1921,7 @@
               "choices": [
                 "けいさつにれんらくしたほうがいいですよ。",
                 "今日はおふろに入らないほうがいいです。",
-                "びょういんへ行ったほうがいいですよ。"
+                "今日は早くねたほうがいいですよ。"
               ],
               "answer": "けいさつにれんらくしたほうがいいですよ。",
               "items": ["vocab:keisatsu", "vocab:renrakushimasu"]
@@ -1910,23 +1930,30 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya dimarahi guru."
+                "id": "Kaki saya terinjak di kereta."
               },
-              "tokens": ["先生", "に", "しかられました"],
-              "distractors": ["足", "と"],
-              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
+              "tokens": ["電車", "で", "足", "を", "ふまれました"],
+              "distractors": ["ふみます", "んです"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kamu dimarahi siapa?",
-                "before": "だれに",
-                "after": "んですか。"
+                "id": "Waktu kecil, saya sering dimarahi ayah.",
+                "before": "子どものとき、よく父に",
+                "after": "。"
               },
-              "choices": ["しかられた", "ほめられた", "よばれた"],
-              "answer": "しかられた",
-              "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"]
+              "choices": ["しかられました", "ぬすまれました", "ふまれました"],
+              "answer": "しかられました",
+              "items": [
+                "pattern:ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:yoku",
+                "vocab:chichi",
+                "vocab:shikarimasu"
+              ]
             },
             {
               "id": "q6",
@@ -1942,53 +1969,46 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "友だちに名前をよばれました。",
-                "audioText": "ともだちになまえをよばれました"
+                "jp": "先生にしかられました。",
+                "audioText": "せんせいにしかられました"
               },
-              "tokens": ["Nama", "saya", "dipanggil", "teman"],
-              "distractors": ["mencuri", "memanggil", "polisi"],
-              "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
+              "tokens": ["Saya", "dimarahi", "guru"],
+              "distractors": ["mencuri", "memarahi", "memanggil"],
+              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "でんしゃであしをふまれました",
+              "audioText": "だれにしかられたんですか",
               "choices": [
-                "電車で足をふまれました。",
-                "やたいでラーメンを食べます。",
-                "電車で学校へ行きます。"
+                "だれにしかられたんですか。",
+                "だれにてつだってもらいましたか。",
+                "だれにれんらくすればいいですか。"
               ],
-              "answer": "電車で足をふまれました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
+              "answer": "だれにしかられたんですか。",
+              "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Waktu kecil, saya sering dimarahi ayah.",
-                "before": "子どものとき、よく父に",
+                "id": "Nama saya dipanggil teman.",
+                "before": "友だちに名前を",
                 "after": "。"
               },
-              "choices": ["しかられました", "ふまれました", "ぬすまれました"],
-              "answer": "しかられました",
-              "items": [
-                "pattern:ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:yoku",
-                "vocab:chichi",
-                "vocab:shikarimasu"
-              ]
+              "choices": ["よばれました", "ほめられました", "しかられました"],
+              "answer": "よばれました",
+              "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kaki saya terinjak di kereta."
+                "id": "Saya dipuji ibu."
               },
-              "tokens": ["電車", "で", "足", "を", "ふまれました"],
-              "distractors": ["ぬすみます", "んです"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
+              "tokens": ["母", "に", "ほめられました"],
+              "distractors": ["しかります", "の"],
+              "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
             },
             {
               "id": "q11",
@@ -2021,8 +2041,8 @@
               },
               "choices": [
                 "だれにしかられたんですか。",
-                "道にまよったんですか。",
-                "ふねは何時に出るんですか。"
+                "だれにてつだってもらいましたか。",
+                "だれに日本語をならいましたか。"
               ],
               "answer": "だれにしかられたんですか。",
               "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"],
@@ -2074,28 +2094,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Ini dibuat di mana?"
+                "id": "Kue saya dimakan kucing."
               },
-              "tokens": ["これ", "は", "どこ", "で", "つくられました", "か"],
-              "distractors": ["しかります", "なら"],
-              "items": [
-                "pattern:ukemi-de",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:doko",
-                "vocab:tsukurimasu"
-              ]
+              "tokens": ["ねこ", "に", "ケーキ", "を", "食べられました"],
+              "distractors": ["けいさつ", "ほう"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Aplikasi ini dipakai banyak orang.",
-                "before": "この",
-                "after": "はたくさんの人に使われています。"
+                "before": "このアプリはたくさんの人に",
+                "after": "います。"
               },
-              "choices": ["アプリ", "けいさつ", "足"],
-              "answer": "アプリ",
+              "choices": ["使われて", "ぬすまれて", "ほめられて"],
+              "answer": "使われて",
               "items": [
                 "pattern:ukemi-de",
                 "pattern:te-imasu",
@@ -2110,15 +2124,20 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kue saya dimakan kucing."
+                "id": "Kamera saya dirusak adik."
               },
               "choices": [
-                "ねこにケーキを食べられました。",
                 "おとうとにカメラをこわされました。",
-                "友だちに名前をよばれました。"
+                "友だちに名前をよばれました。",
+                "ねこにケーキを食べられました。"
               ],
-              "answer": "ねこにケーキを食べられました。",
-              "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
+              "answer": "おとうとにカメラをこわされました。",
+              "items": [
+                "pattern:ukemi-meiwaku",
+                "vocab:otouto",
+                "vocab:kamera",
+                "vocab:kowashimasu"
+              ]
             },
             {
               "id": "q6",
@@ -2128,7 +2147,7 @@
                 "audioText": "きびだんごはおかやまでつくられています"
               },
               "tokens": ["Kibidango", "dibuat", "di", "Okayama"],
-              "distractors": ["memuji", "memanggil", "polisi"],
+              "distractors": ["memuji", "polisi", "memarahi"],
               "items": [
                 "pattern:ukemi-de",
                 "pattern:te-imasu",
@@ -2154,28 +2173,47 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kamera saya dirusak adik.",
-                "before": "おとうとに",
-                "after": "をこわされました。"
+                "id": "Ini dibuat di mana?",
+                "before": "これは",
+                "after": "でつくられましたか。"
               },
-              "choices": ["カメラ", "足", "けいさつ"],
-              "answer": "カメラ",
+              "choices": ["どこ", "どうやって", "どのくらい"],
+              "answer": "どこ",
               "items": [
-                "pattern:ukemi-meiwaku",
-                "vocab:otouto",
-                "vocab:kamera",
-                "vocab:kowashimasu"
+                "pattern:ukemi-de",
+                "pattern:desu-ka",
+                "vocab:kore",
+                "vocab:doko",
+                "vocab:tsukurimasu"
               ]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Saya kehujanan."
+                "id": "Aplikasi ini dipakai banyak orang."
               },
-              "tokens": ["雨", "に", "ふられました"],
-              "distractors": ["ふみます", "ために"],
-              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
+              "tokens": [
+                "この",
+                "アプリ",
+                "は",
+                "たくさん",
+                "の",
+                "人",
+                "に",
+                "使われて",
+                "います"
+              ],
+              "distractors": ["しかります", "でしょう"],
+              "items": [
+                "pattern:ukemi-de",
+                "pattern:te-imasu",
+                "vocab:kono",
+                "vocab:apuri",
+                "vocab:takusan",
+                "vocab:tsukaimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q10",
@@ -2186,8 +2224,8 @@
               },
               "choices": [
                 "Kibidango dibuat di Okayama.",
-                "Manga ini dibaca di seluruh dunia.",
-                "Bahasa Inggris dipakai di banyak negara."
+                "Bahasa Inggris dipakai di banyak negara.",
+                "Manga ini dibaca di seluruh dunia."
               ],
               "answer": "Kibidango dibuat di Okayama.",
               "items": [
@@ -2207,8 +2245,8 @@
               },
               "choices": [
                 "これはどこでつくられましたか。",
-                "これは日本語で何ですか。",
-                "きっぷはどこで買えばいいですか。"
+                "これはえいごで何ですか。",
+                "これは日本語で何ですか。"
               ],
               "answer": "これはどこでつくられましたか。",
               "items": [
@@ -2224,17 +2262,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "おとうとにカメラをこわされました。",
-                "audioText": "おとうとにカメラをこわされました"
+                "jp": "雨にふられました。",
+                "audioText": "あめにふられました"
               },
-              "tokens": ["Kamera", "saya", "dirusak", "adik"],
-              "distractors": ["mencuri", "polisi", "memanggil"],
-              "items": [
-                "pattern:ukemi-meiwaku",
-                "vocab:otouto",
-                "vocab:kamera",
-                "vocab:kowashimasu"
-              ],
+              "tokens": ["Saya", "kehujanan"],
+              "distractors": ["mencuri", "memarahi", "polisi"],
+              "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"],
               "bare": true
             }
           ]
@@ -2317,7 +2350,7 @@
           "id": "Ini dibuat di mana?"
         },
         "tokens": ["これ", "は", "どこ", "で", "つくられました", "か"],
-        "distractors": ["よびます", "が"],
+        "distractors": ["足", "が"],
         "items": [
           "pattern:ukemi-de",
           "pattern:desu-ka",
@@ -2330,23 +2363,105 @@
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Nama saya dipanggil teman."
+          "id": "Manga ini dibaca di seluruh dunia."
         },
         "choices": [
-          "友だちに名前をよばれました。",
-          "友だちに花をあげます。",
-          "たんじょうびに友だちがぬいぐるみをくれました。"
+          "このまんがはせかいで読まれています。",
+          "きびだんごは岡山でつくられています。",
+          "このアプリはたくさんの人に使われています。"
         ],
-        "answer": "友だちに名前をよばれました。",
-        "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
+        "answer": "このまんがはせかいで読まれています。",
+        "items": [
+          "pattern:ukemi-de",
+          "pattern:te-imasu",
+          "vocab:kono",
+          "vocab:manga",
+          "vocab:sekai",
+          "vocab:yomimasu",
+          "vocab:imasu"
+        ]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "にほんごはインドネシアでもべんきょうされています",
+        "audioText": "それはたいへんでしたね",
+        "choices": [
+          "それはたいへんでしたね。",
+          "しごとはたいへんですね。",
+          "ねこの名前はミミです。"
+        ],
+        "answer": "それはたいへんでしたね。",
+        "items": ["vocab:sore", "vocab:taihen"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "母にほめられました。",
+          "audioText": "ははにほめられました"
+        },
+        "tokens": ["Saya", "dipuji", "ibu"],
+        "distractors": ["memarahi", "mencuri", "memanggil"],
+        "items": ["pattern:ukemi", "vocab:haha", "vocab:homemasu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "だいじょうぶですか。",
+          "audioText": "だいじょうぶですか"
+        },
+        "choices": ["Kamu tidak apa-apa?", "Airnya tidak usah.", "Apakah anjingnya imut?"],
+        "answer": "Kamu tidak apa-apa?",
+        "items": ["vocab:daijoubu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Hari ini saya kehujanan, dompet saya juga dicuri."
+        },
+        "tokens": ["今日", "は", "雨", "に", "ふられて", "さいふ", "も", "ぬすまれた", "んです"],
+        "distractors": ["ふみます", "から"],
+        "items": [
+          "pattern:ukemi-meiwaku",
+          "pattern:ndesu",
+          "vocab:kyou",
+          "vocab:ame",
+          "vocab:furimasu",
+          "vocab:saifu",
+          "vocab:nusumimasu"
+        ]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Kamu dimarahi siapa?",
+          "before": "だれに",
+          "after": "んですか。"
+        },
+        "choices": ["しかられた", "よばれた", "ふまれた"],
+        "answer": "しかられた",
+        "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "せんせいにほめられました",
+        "choices": ["先生にほめられました。", "母にほめられました。", "先生にしかられました。"],
+        "answer": "先生にほめられました。",
+        "items": ["pattern:ukemi", "vocab:sensei", "vocab:homemasu"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Bahasa Jepang juga dipelajari di Indonesia."
+        },
         "choices": [
           "日本語はインドネシアでもべんきょうされています。",
-          "きびだんごは岡山でつくられています。",
+          "このまんがはせかいで読まれています。",
           "えいごはいろいろな国で話されています。"
         ],
         "answer": "日本語はインドネシアでもべんきょうされています。",
@@ -2358,84 +2473,6 @@
           "vocab:benkyoushimasu",
           "vocab:imasu"
         ]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "さいふをぬすまれました。",
-          "audioText": "さいふをぬすまれました"
-        },
-        "tokens": ["Dompet", "saya", "dicuri"],
-        "distractors": ["memanggil", "polisi", "memarahi"],
-        "items": ["pattern:ukemi-meiwaku", "vocab:saifu", "vocab:nusumimasu"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "だれにしかられたんですか。",
-          "audioText": "だれにしかられたんですか"
-        },
-        "choices": ["Kamu dimarahi siapa?", "Anda dibantu siapa?", "Kamu tersesat?"],
-        "answer": "Kamu dimarahi siapa?",
-        "items": ["pattern:ukemi", "pattern:ndesuka", "vocab:dare", "vocab:shikarimasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Aplikasi ini dipakai banyak orang."
-        },
-        "tokens": ["この", "アプリ", "は", "たくさん", "の", "人", "に", "使われて", "います"],
-        "distractors": ["ほめます", "んですか"],
-        "items": [
-          "pattern:ukemi-de",
-          "pattern:te-imasu",
-          "vocab:kono",
-          "vocab:apuri",
-          "vocab:takusan",
-          "vocab:tsukaimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Saya dimarahi guru.",
-          "before": "先生に",
-          "after": "。"
-        },
-        "choices": ["しかられました", "ぬすまれました", "ほめられました"],
-        "answer": "しかられました",
-        "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "ねこにケーキをたべられました",
-        "choices": [
-          "ねこにケーキを食べられました。",
-          "おとうとにカメラをこわされました。",
-          "友だちに名前をよばれました。"
-        ],
-        "answer": "ねこにケーキを食べられました。",
-        "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya kehujanan."
-        },
-        "choices": [
-          "雨にふられました。",
-          "今日は雨にふられて、さいふもぬすまれたんです。",
-          "雨がふれば、うちにいます。"
-        ],
-        "answer": "雨にふられました。",
-        "items": ["pattern:ukemi-meiwaku", "vocab:ame", "vocab:furimasu"]
       },
       {
         "id": "t15",

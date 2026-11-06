@@ -129,7 +129,7 @@ Tingkat internal: Unit 1–8 kira-kira A2 awal, 9–16 kira-kira A2 tengah sampa
 
 ## Kanji Kota 2
 
-Mengikuti aturan tugas 19: paling banyak 8 kanji baru per unit, kata tetap kana sampai kanjinya dikenalkan. Tahap 1 memperkenalkan kanji yang paling sering di jalan dan di papan stasiun.
+Kana dulu, baru kanji: Tahap 1 Hiroshima (`u3`, `u3b`) menamatkan kana (huruf gabungan dan katakana bertitik dikenalkan di sesi) dan masih ditulis kana seluruhnya. Ujian Tahap 1 menguji baca huruf yang baru dikenalkan dan menjadi gerbang ke Tahap 2. Kanji mulai di Tahap 2 (`u4`) secara bertahap: 4 kanji baru per unit di Tahap 2, 6 di Tahap 3, lalu paling banyak 8. Kata tetap kana sampai kanjinya dikenalkan. Tabel di bawah dibuat sebelum aturan ini; daftar per unit yang berlaku ada di `items` tiap unit di `stages.json`.
 
 | Unit | Kanji baru |
 | --- | --- |
