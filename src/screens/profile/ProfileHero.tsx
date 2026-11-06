@@ -43,6 +43,15 @@ interface ProfileHeroProps {
   srs: Record<string, SrsItem>
 }
 
+/** Jarak puncak kepala kucing (ukuran 200) dari tepi bawah pita, per bentuk, untuk menaruh gelembung sapaan. */
+const CAT_HEAD: Record<CatStage, number> = {
+  bayi: 119,
+  anak: 135,
+  remaja: 151,
+  muda: 168,
+  dewasa: 186,
+}
+
 export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
   const reactions = t.profile.reactions[useMascot()]
   const navigate = useNavigate()
@@ -102,7 +111,10 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
   }
 
   return (
-    <div className={cx(styles.band, 'mizutama')}>
+    <div
+      className={cx(styles.band, 'mizutama')}
+      style={{ '--cat-head': `${CAT_HEAD[stage]}px` } as CSSProperties}
+    >
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
           <span key={index} lang="ja" style={{ '--i': index } as CSSProperties}>

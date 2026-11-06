@@ -1,0 +1,61 @@
+/* Satu kolom di tengah, sama di HP dan desktop: kartu biru berisi kucing, judul, keterangan, lalu dua tombol. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.body {
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (max-height: 680px) {
+  .hero {
+    height: 200px;
+  }
+}
+
+.cat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+}

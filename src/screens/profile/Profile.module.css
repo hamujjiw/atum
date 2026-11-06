@@ -49,14 +49,18 @@
   animation-duration: 9s;
 }
 
+/*
+ * Gelembung tepat di atas kepala kucing (tinggi kepala per bentuk lewat --cat-head), ekornya menunjuk ke kucing.
+ * Jarak kiri dan kanan sama dengan lebar tombol ikon supaya tidak menimpa ikon Lemari dan Pengaturan.
+ */
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  top: 14px;
   right: 108px;
-  left: 16px;
+  bottom: calc(var(--cat-head) + 4px);
+  left: 108px;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .bubble {
