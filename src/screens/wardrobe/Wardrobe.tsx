@@ -1,6 +1,8 @@
+import { Fragment } from 'react'
 import { useNavigate } from 'react-router'
 import { CostumeFigure } from '@/components/app/CostumeReward'
 import { Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { citiesOf, cityOfStage, stageNumber } from '@/domain/city'
 import { costumeShelves, type CostumeSlot } from '@/domain/costume'
 import { useAppState } from '@/hooks/useAppState'
 import { useCostume, usePuzzleSeed } from '@/hooks/useMascot'
@@ -108,23 +110,34 @@ export function Wardrobe() {
           </div>
         </section>
         <p className={styles.intro}>{t.wardrobe.intro}</p>
-        {shelves.map(({ stage, slots }) => (
-          <section key={stage.id} className={styles.shelf} aria-labelledby={`rak-${stage.id}`}>
-            <div className={styles.shelfHead}>
-              <h2 id={`rak-${stage.id}`} className={styles.shelfTitle}>
-                {t.wardrobe.shelf(stage.id, stage.title)}
-              </h2>
-              <span className={styles.sub}>
-                {t.wardrobe.count(slots.filter((slot) => slot.owned).length, slots.length)}
-              </span>
-            </div>
-            <div className={styles.grid}>
-              {slots.map((slot) => (
-                <Slot key={slot.costume} slot={slot} worn={worn === slot.costume} />
-              ))}
-            </div>
-          </section>
-        ))}
+        {shelves.map(({ stage, slots }, index) => {
+          const city = cityOfStage(course, stage)
+          const firstOfCity = index === 0 || cityOfStage(course, shelves[index - 1]!.stage) !== city
+          return (
+            <Fragment key={stage.id}>
+              {firstOfCity && (
+                <h2 className={styles.city}>
+                  {citiesOf(course).find((meta) => meta.id === city)?.name}
+                </h2>
+              )}
+              <section className={styles.shelf} aria-labelledby={`rak-${stage.id}`}>
+                <div className={styles.shelfHead}>
+                  <h3 id={`rak-${stage.id}`} className={styles.shelfTitle}>
+                    {t.wardrobe.shelf(stageNumber(stage), stage.title)}
+                  </h3>
+                  <span className={styles.sub}>
+                    {t.wardrobe.count(slots.filter((slot) => slot.owned).length, slots.length)}
+                  </span>
+                </div>
+                <div className={styles.grid}>
+                  {slots.map((slot) => (
+                    <Slot key={slot.costume} slot={slot} worn={worn === slot.costume} />
+                  ))}
+                </div>
+              </section>
+            </Fragment>
+          )
+        })}
       </main>
     </div>
   )
