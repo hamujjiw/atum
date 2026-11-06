@@ -111,7 +111,11 @@ export function OrderExercise({
   }
 
   const label = (token: string) =>
-    translating || question.kana ? token : <HintText text={token} hints={false} />
+    translating || question.kana ? (
+      token
+    ) : (
+      <HintText text={token} hints={false} className={styles.rubyBox} />
+    )
 
   return (
     <>

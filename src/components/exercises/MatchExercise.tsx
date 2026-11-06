@@ -102,7 +102,12 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
         onClick={() => pick(side, entry.index, entry.text)}
       >
         {side === 'left' && !kanaTexts.has(entry.text) ? (
-          <HintText text={entry.text} hints={false} furigana={!kanjiDrill} />
+          <HintText
+            text={entry.text}
+            hints={false}
+            furigana={!kanjiDrill}
+            className={styles.rubyBox}
+          />
         ) : (
           entry.text
         )}

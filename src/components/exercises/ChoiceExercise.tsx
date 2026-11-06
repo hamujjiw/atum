@@ -175,7 +175,9 @@ export function ChoiceExercise({
     const kanaDrill =
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
-    return <HintText text={choice} hints={false} furigana={!kanjiDrill} />
+    return (
+      <HintText text={choice} hints={false} furigana={!kanjiDrill} className={styles.rubyBox} />
+    )
   }
 
   return (

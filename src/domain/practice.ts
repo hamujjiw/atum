@@ -1,4 +1,4 @@
-import type { Item, MatchQuestion, Question } from './content'
+import type { Course, Item, MatchQuestion, Question } from './content'
 import { buildReviewQuestions, distractors } from './reviewQuestions'
 import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
 import { chunk, sample, shuffle } from './shuffle'
@@ -66,27 +66,46 @@ export function practiceSize(
   }
 }
 
+/** Butir yang diulang di latihan jatuh tempo dan kata lemah. */
+function reviewIds(kind: PracticeKind, srs: Record<string, SrsItem>, now: number): string[] {
+  if (kind === 'due') return dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE)
+  if (kind === 'weak') return weakestIds(srs)
+  return []
+}
+
+/** Unit yang perlu dimuat supaya pola kalimat di latihan bisa diulang lewat soal kalimatnya. */
+export function practiceUnits(
+  kind: PracticeKind,
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  now: number,
+  course: Course,
+): string[] {
+  const patterns = reviewIds(kind, inCourse(srs, dictionary), now).filter(
+    (id) => dictionary[id]?.type === 'pattern',
+  )
+  return course.stages
+    .flatMap((stage) => stage.units)
+    .filter((unit) => patterns.some((id) => unit.items.includes(id)))
+    .map((unit) => unit.id)
+}
+
 export function buildPractice(
   kind: PracticeKind,
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   now: number,
   voiced?: (text: string) => boolean,
+  pool: Question[] = [],
 ): Question[] {
   srs = inCourse(srs, dictionary)
   const all = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
   const words = learnedWords(srs, dictionary)
 
-  if (kind === 'due') {
-    return buildReviewQuestions(
-      dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE),
-      srs,
-      dictionary,
-      voiced,
-    )
+  if (kind === 'due' || kind === 'weak') {
+    return buildReviewQuestions(reviewIds(kind, srs, now), srs, dictionary, voiced, pool)
   }
-  if (kind === 'weak') return buildReviewQuestions(weakestIds(srs), srs, dictionary, voiced)
 
   if (kind === 'pairs') {
     return chunk(sample(words, PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)

@@ -1,6 +1,7 @@
 import { confusablesOf } from './confusable'
 import type { Item, Question } from './content'
 import { hiraganaToKatakana } from './romaji'
+import { isSentence } from './sessionVariety'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 import { isOneMora } from './voice'
@@ -56,18 +57,52 @@ function wordFormat(item: Item, level: number, voiced?: (text: string) => boolea
   return options[Math.floor(Math.random() * options.length)] ?? 'meaning'
 }
 
+/**
+ * Pola kalimat tidak bisa ditanyakan seperti kata ("Apa artinya Nがほしいです?"), jadi diulang lewat soal kalimat
+ * dari pelajaran yang memuat pola itu.
+ */
+function patternQuestion(
+  id: string,
+  srs: Record<string, SrsItem>,
+  pool: Question[],
+  used: Set<Question>,
+  voiced?: (text: string) => boolean,
+): Question[] {
+  const candidates = shuffle(
+    pool.filter(
+      (question) =>
+        question.items.includes(id) &&
+        isSentence(question) &&
+        !question.bare &&
+        !used.has(question) &&
+        question.type !== 'L05' &&
+        question.type !== 'L08' &&
+        (question.type !== 'L02' || !voiced || voiced(question.audioText)),
+    ),
+  )
+  // Kalimat yang semua butirnya sudah dikenal didahulukan; kalau tidak ada, kalimat lain dari pelajaran pola itu.
+  const found =
+    candidates.find((question) => question.items.every((other) => srs[other])) ?? candidates[0]
+  if (!found) return []
+  used.add(found)
+  return [{ ...found, id: `r-${id}` }]
+}
+
 export function buildReviewQuestions(
   itemIds: string[],
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   voiced?: (text: string) => boolean,
+  pool: Question[] = [],
 ): Question[] {
   const items = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
+  const used = new Set<Question>()
 
   return itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
     if (!item) return []
+    if (item.type === 'pattern') return patternQuestion(id, srs, pool, used, voiced)
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`
 

@@ -1,15 +1,17 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { buildPractice, isPracticeKind } from '@/domain/practice'
+import { buildPractice, isPracticeKind, practiceUnits } from '@/domain/practice'
 import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
-import { audioService, progressService } from '@/services'
-import { itemsById } from '@/services/local/contentService'
+import { audioService, contentService, progressService } from '@/services'
+import { course, itemsById } from '@/services/local/contentService'
 import type { ReviewOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { CatGrew } from '../lesson/CatGrew'
 import { resultStats } from '../lesson/format'
+import { Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 
 export function ReviewSession() {
@@ -19,13 +21,39 @@ export function ReviewSession() {
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'
-  const [questions] = useState(() =>
-    buildPractice(kind, srs.items, itemsById, Date.now(), audioService.hasVoice),
+  const [start] = useState(() => ({ srs: srs.items, now: Date.now() }))
+  const pool = useAsync(async () => {
+    const units = await Promise.all(
+      practiceUnits(kind, start.srs, itemsById, start.now, course).map((id) =>
+        contentService.getUnit(id),
+      ),
+    )
+    return units.flatMap(
+      (unit) =>
+        unit?.lessons.flatMap((lesson) =>
+          lesson.sessions.flatMap((session) => session.questions),
+        ) ?? [],
+    )
+  }, [kind, start])
+  const questions = useMemo(
+    () =>
+      pool.status === 'loading'
+        ? null
+        : buildPractice(
+            kind,
+            start.srs,
+            itemsById,
+            start.now,
+            audioService.hasVoice,
+            pool.data ?? [],
+          ),
+    [kind, start, pool.status, pool.data],
   )
   const [outcome, setOutcome] = useState<ReviewOutcome | null>(null)
   const [duration, setDuration] = useState(0)
   const [grew, setGrew] = useState(false)
 
+  if (!questions) return <Loading />
   if (questions.length === 0) return <Navigate to="/ulangan" replace />
 
   const finish = async (result: PlayerResult) => {
