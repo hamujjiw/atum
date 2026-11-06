@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { buildPractice, isPracticeKind, practiceUnits } from '@/domain/practice'
+import { buildPractice, buildUnitPractice, isPracticeKind, practiceUnits } from '@/domain/practice'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useStats } from '@/hooks/useStats'
@@ -21,40 +21,37 @@ export function ReviewSession() {
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'
+  // Ulang unit yang sudah tamat, dari bantalan paw di peta.
+  const unitMeta = course.stages
+    .flatMap((stage) => stage.units)
+    .find((unit) => unit.id === params.get('unit'))
   const [start] = useState(() => ({ srs: srs.items, now: Date.now() }))
   const pool = useAsync(async () => {
-    const units = await Promise.all(
-      practiceUnits(kind, start.srs, itemsById, start.now, course).map((id) =>
-        contentService.getUnit(id),
-      ),
-    )
+    const unitIds = unitMeta
+      ? [unitMeta.id]
+      : practiceUnits(kind, start.srs, itemsById, start.now, course)
+    const units = await Promise.all(unitIds.map((id) => contentService.getUnit(id)))
     return units.flatMap(
       (unit) =>
         unit?.lessons.flatMap((lesson) =>
           lesson.sessions.flatMap((session) => session.questions),
         ) ?? [],
     )
-  }, [kind, start])
-  const questions = useMemo(
-    () =>
-      pool.status === 'loading'
-        ? null
-        : buildPractice(
-            kind,
-            start.srs,
-            itemsById,
-            start.now,
-            audioService.hasVoice,
-            pool.data ?? [],
-          ),
-    [kind, start, pool.status, pool.data],
-  )
+  }, [kind, start, unitMeta])
+  const questions = useMemo(() => {
+    if (pool.status === 'loading') return null
+    const voiced = audioService.hasVoice
+    return unitMeta
+      ? buildUnitPractice(unitMeta.items, start.srs, itemsById, pool.data ?? [], start.now, voiced)
+      : buildPractice(kind, start.srs, itemsById, start.now, voiced, pool.data ?? [])
+  }, [kind, start, unitMeta, pool.status, pool.data])
+  const back = () => navigate(unitMeta ? '/belajar' : '/ulangan')
   const [outcome, setOutcome] = useState<ReviewOutcome | null>(null)
   const [duration, setDuration] = useState(0)
   const [grew, setGrew] = useState(false)
 
   if (!questions) return <Loading />
-  if (questions.length === 0) return <Navigate to="/ulangan" replace />
+  if (questions.length === 0) return <Navigate to={unitMeta ? '/belajar' : '/ulangan'} replace />
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeReview({
@@ -73,21 +70,21 @@ export function ReviewSession() {
         questions={questions}
         items={itemsById}
         mode="review"
-        label={kind === 'due' ? t.lesson.reviewTitle : t.review.modes[kind].name}
-        onExit={() => navigate('/ulangan')}
+        label={
+          unitMeta
+            ? t.review.unitPractice(unitMeta.code)
+            : kind === 'due'
+              ? t.lesson.reviewTitle
+              : t.review.modes[kind].name
+        }
+        onExit={back}
         onFinish={finish}
       />
     )
   }
 
   if (grew) {
-    return (
-      <CatGrew
-        from={outcome.cat.before}
-        xp={outcome.xpTotal}
-        onContinue={() => navigate('/ulangan')}
-      />
-    )
+    return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={back} />
   }
 
   const accuracy = outcome.correct / Math.max(1, outcome.total)
@@ -97,7 +94,7 @@ export function ReviewSession() {
       title={
         perfect
           ? t.summary.perfectTitle
-          : kind === 'due'
+          : kind === 'due' && !unitMeta
             ? t.summary.reviewTitle
             : t.review.practiceDone
       }
@@ -114,9 +111,7 @@ export function ReviewSession() {
       items={<span>{t.summary.leveledUp(outcome.leveledUp)}</span>}
       actions={
         <SummaryButton
-          onClick={() =>
-            outcome.cat.before !== outcome.cat.after ? setGrew(true) : navigate('/ulangan')
-          }
+          onClick={() => (outcome.cat.before !== outcome.cat.after ? setGrew(true) : back())}
         />
       }
     />

@@ -320,7 +320,7 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
   await summaryNext(page)
   await button(page, 'Lanjut').click()
-  await expect(page.getByText(/2 dari 104 huruf dipelajari/)).toBeVisible()
+  await expect(page.getByText(/5 dari 104 huruf dipelajari/)).toBeVisible()
 })
 
 test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({ page }) => {

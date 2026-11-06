@@ -755,6 +755,7 @@ export const t: Strings = {
       bare: { name: 'No hints', detail: 'No romaji and no audio' },
       pairs: { name: 'Speed match', detail: '3 rounds of matching words' },
     },
+    unitPractice: (code: string) => `Review Unit ${code}`,
     modeLocked: (count: number) => `Unlocks after ${count} words learned`,
     wordsTitle: 'Your vocabulary',
     wordsCount: (count: number) => `${count} learned`,

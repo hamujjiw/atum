@@ -128,7 +128,11 @@ export function Home() {
       showToast(t.lessonCard.notReady)
       return
     }
-    const path = `/ulangan-unit/${unit.meta.id}`
+    // Unit yang sudah lulus diulang lewat soal ulang dari isinya, bukan ulangan unit yang sama lagi.
+    const path =
+      unit.test.status === 'done' && !admin
+        ? `/ulangan/sesi?unit=${unit.meta.id}`
+        : `/ulangan-unit/${unit.meta.id}`
     if (guestBlocked) setLoginFor(path)
     else navigate(path)
   }

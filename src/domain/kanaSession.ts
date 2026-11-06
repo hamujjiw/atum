@@ -16,7 +16,8 @@ import { kanaToRomaji } from './romaji'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
-export const LEARN_BATCH = 2
+/** Paling banyak huruf baru per sesi Pelajari; satu baris tabel (あいうえお) muat. */
+export const LEARN_MAX = 5
 const PRACTICE_SIZE = 8
 
 function distractors(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
@@ -145,30 +146,34 @@ function readWord(word: ReadingWord, others: ReadingWord[]): ChoiceQuestionL01 |
   }
 }
 
+/**
+ * Sesi Pelajari: tiap huruf baru digores lalu dibaca di antara huruf baru lainnya, kemudian semuanya dipasangkan,
+ * dilatih bergantian (pilih huruf dari bunyinya atau dengar), dan tiga di antaranya dibaca lagi di antara huruf lama.
+ */
 export function kanaLearnQuestions(
   fresh: Item[],
   known: Item[],
   words: ReadingWord[] = [],
   voiced?: Voiced,
 ): Question[] {
-  const [a, b] = fresh
-  if (!a) return []
-  const warm = sample(known, 2)
-  const pair = b ? [a, b] : [a, ...warm.slice(0, 1)]
+  if (fresh.length === 0) return []
+  const warm = sample(known, fresh.length === 1 ? 2 : 1)
   const pool = [...fresh, ...warm]
-  const listen = (item: Item, from: Item[], count: number) =>
-    voiced?.(item.jp) ? [listenKana(item, from, count)] : []
-  const questions: Question[] = [readKana(a, pair, 1), pickKana(a, pair, 1), ...trace(a, true)]
-  if (b) {
-    questions.push(readKana(b, pair, 1), pickKana(b, pair, 1), ...trace(b, true))
-    questions.push(...listen(a, pair, 1), readKana(a, pool, 2))
-  }
-  for (const item of warm) questions.push(pickKana(item, pool, 3))
+  const group = fresh.length >= 2 ? fresh : pool
+  const questions: Question[] = []
+  fresh.forEach((item, index) => {
+    questions.push(...trace(item, true))
+    // Huruf pertama dibaca di antara huruf baru yang belum dikenal, jadi pilihannya dibuat sedikit.
+    questions.push(readKana(item, group.slice(0, Math.max(2, index + 1)), Math.min(index + 1, 2)))
+  })
   if (pool.length >= 3) questions.push(matchKana(pool.slice(0, 5)))
-  if (b) questions.push(pickKana(b, pool, 3))
-  questions.push(readKana(a, pool, 3))
-  if (b) questions.push(readKana(b, pool, 3), ...listen(b, pool, 3), pickKana(a, pool, 3))
-  else questions.push(...listen(a, pool, 3))
+  shuffle(fresh).forEach((item, index) => {
+    questions.push(
+      index % 2 === 1 && voiced?.(item.jp) ? listenKana(item, pool, 3) : pickKana(item, pool, 3),
+    )
+  })
+  for (const item of warm) questions.push(pickKana(item, pool, 3))
+  for (const item of sample(fresh, 3)) questions.push(readKana(item, [...pool, ...known], 3))
   const [first, second] = sample(words, 2)
   if (first) {
     const question = readWord(first, words)
@@ -212,14 +217,26 @@ export function kanaOrder(table: KanaTable, script: KanaScript): KanaCell[] {
     .filter((cell): cell is KanaCell => cell !== null)
 }
 
+/**
+ * Huruf berikutnya dipelajari per baris tabel: satu baris gojuon (あいうえお), satu baris dakuten (がぎぐげご), atau satu
+ * keluarga huruf gabungan (きゃきゅきょ). Baris yang kurang dari 3 huruf disambung dengan baris berikutnya selama
+ * jumlahnya tidak lebih dari LEARN_MAX (わを lalu ん).
+ */
 export function nextKanaToLearn(
   table: KanaTable,
   script: KanaScript,
   srs: Record<string, SrsItem>,
 ): KanaCell[] {
-  return kanaOrder(table, script)
-    .filter((cell) => !srs[cell.id])
-    .slice(0, LEARN_BATCH)
+  const sections = table[script]
+  const rows = [...sections.gojuon, ...sections.dakuten, ...sections.yoon]
+    .map((row) => row.filter((cell): cell is KanaCell => cell !== null && !srs[cell.id]))
+    .filter((row) => row.length > 0)
+  const batch: KanaCell[] = []
+  for (const row of rows) {
+    if (batch.length > 0 && (batch.length >= 3 || batch.length + row.length > LEARN_MAX)) break
+    batch.push(...row.slice(0, LEARN_MAX - batch.length))
+  }
+  return batch
 }
 
 export interface KanaPlan {

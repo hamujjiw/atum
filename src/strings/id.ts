@@ -783,6 +783,7 @@ export const t = {
       bare: { name: 'Tanpa bantuan', detail: 'Tanpa romaji dan suara' },
       pairs: { name: 'Pasangkan cepat', detail: '3 ronde mencocokkan kata' },
     },
+    unitPractice: (code: string) => `Ulang Unit ${code}`,
     modeLocked: (count: number) => `Buka setelah ${count} kata dipelajari`,
     wordsTitle: 'Kosakatamu',
     wordsCount: (count: number) => `${count} dipelajari`,

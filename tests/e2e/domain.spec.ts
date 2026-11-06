@@ -2,7 +2,11 @@ import { expect, test } from '@playwright/test'
 import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
 import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
 import { voiceKey } from '../../src/domain/voice.ts'
-import { kanaLearnQuestions } from '../../src/domain/kanaSession.ts'
+import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
+import kanaJson from '../../content/kana.json' with { type: 'json' }
+import itemsJson from '../../content/items.json' with { type: 'json' }
+import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
+import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import {
@@ -565,5 +569,48 @@ test('huruf bersuara: sesi Pelajari huruf memuat soal dengar lalu pilih huruf', 
     if (question.type !== 'L02') continue
     expect(question.choices).toContain(question.answer)
     expect(question.audioText).toBe(question.answer)
+  }
+})
+
+test('pelajari huruf: satu baris tabel per sesi, baris pendek disambung', () => {
+  const table = kanaJson as unknown as Parameters<typeof nextKanaToLearn>[0]
+  const learn = (done: string[]) => {
+    const srs = Object.fromEntries(
+      done.map((id) => [id, { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }]),
+    )
+    return nextKanaToLearn(table, 'hira', srs)
+      .map((cell) => cell.kana)
+      .join('')
+  }
+  const ids = (kana: string) =>
+    [...kana].map(
+      (char) =>
+        Object.values(table.hira)
+          .flat(2)
+          .find((cell) => cell?.kana === char)?.id ?? '',
+    )
+  expect(learn([])).toBe('あいうえお')
+  expect(learn(ids('あいうえお'))).toBe('かきくけこ')
+  const gojuon = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめも'
+  expect(learn(ids(gojuon))).toBe('やゆよ')
+  expect(learn(ids(gojuon + 'やゆよらりるれろ'))).toBe('わをん')
+  expect(learn(ids('あいう'))).toBe('えお')
+})
+
+test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', () => {
+  const dictionary = Object.fromEntries(
+    (itemsJson as unknown as Item[]).map((item) => [item.id, item]),
+  )
+  const lessons = (unitK1U6 as unknown as { lessons: { sessions: { questions: Question[] }[] }[] })
+    .lessons
+  const pool = lessons.flatMap((lesson) => lesson.sessions.flatMap((session) => session.questions))
+  const unitItems = [...new Set(pool.flatMap((question) => question.items))]
+  const srs = Object.fromEntries(
+    Object.keys(dictionary).map((id) => [id, { lvl: 2, due: 0, ok: 1, ng: 0, last: 0 }]),
+  )
+  const questions = buildUnitPractice(unitItems, srs, dictionary, pool, 1)
+  expect(questions.length).toBe(UNIT_PRACTICE_SIZE)
+  for (const question of questions) {
+    if (question.type === 'L03') expect(question.prompt.jp).not.toMatch(/^(N|〜)/)
   }
 })

@@ -9,11 +9,12 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
-import { LEARN_BATCH } from './kanaSession'
 import { SHELF_THEMES } from './kanjiShelves'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
+/** Kanji baru per sesi Pelajari kanji. */
+const KANJI_BATCH = 2
 const PRACTICE_SIZE = 6
 const BARE_ENDING = 2
 
@@ -44,7 +45,7 @@ export function nextKanjiToLearn(
 ): Item[] {
   return kanjiOrder(dictionary)
     .filter((item) => !srs[item.id] && (!reached || reached.has(item.id)))
-    .slice(0, LEARN_BATCH)
+    .slice(0, KANJI_BATCH)
 }
 
 function others(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {

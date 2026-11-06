@@ -1,5 +1,6 @@
 import type { Course, Item, MatchQuestion, Question } from './content'
 import { buildReviewQuestions, distractors } from './reviewQuestions'
+import { isSentence } from './sessionVariety'
 import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
 import { chunk, sample, shuffle } from './shuffle'
 import { isOneMora } from './voice'
@@ -158,4 +159,56 @@ export function buildPractice(
       bare: true,
     }
   })
+}
+
+/** Jumlah soal di sesi ulang unit yang sudah tamat. */
+export const UNIT_PRACTICE_SIZE = 12
+
+/**
+ * Sesi ulang untuk unit yang sudah tamat: butir unit itu yang paling lemah atau jatuh tempo, diulang lewat soal
+ * kalimat dari pelajaran unit itu (kalau ada), selain itu soal kata biasa.
+ */
+export function buildUnitPractice(
+  unitItems: string[],
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  pool: Question[],
+  now: number,
+  voiced?: (text: string) => boolean,
+): Question[] {
+  srs = inCourse(srs, dictionary)
+  const ids = unitItems
+    .filter(
+      (id) => srs[id] && (dictionary[id]?.type === 'vocab' || dictionary[id]?.type === 'pattern'),
+    )
+    .sort((a, b) => {
+      const left = srs[a]
+      const right = srs[b]
+      if (!left || !right) return 0
+      return (
+        Number(right.due <= now) - Number(left.due <= now) ||
+        left.lvl - right.lvl ||
+        right.ng - left.ng
+      )
+    })
+    .slice(0, UNIT_PRACTICE_SIZE)
+  const sentences = shuffle(
+    pool.filter(
+      (question) =>
+        isSentence(question) &&
+        !question.bare &&
+        question.type !== 'L05' &&
+        question.type !== 'L08' &&
+        question.items.every((id) => srs[id]) &&
+        (question.type !== 'L02' || !voiced || voiced(question.audioText)),
+    ),
+  )
+  const used = new Set<Question>()
+  const questions = ids.flatMap((id, index): Question[] => {
+    const found = sentences.find((question) => !used.has(question) && question.items.includes(id))
+    if (!found) return buildReviewQuestions([id], srs, dictionary, voiced, pool)
+    used.add(found)
+    return [{ ...found, id: `u${index}-${found.id}` }]
+  })
+  return shuffle(questions)
 }
