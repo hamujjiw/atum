@@ -42,7 +42,7 @@ export const itemList = (itemsJson as unknown as Item[]).map((item) =>
 )
 export const kanaTable = kanaJson as unknown as KanaTable
 /** Cerita bergambar per unit (tugas 22). */
-export const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
+const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
   translator ? translator.story(story) : story,
 )
 
@@ -59,7 +59,7 @@ export const itemsById: Record<string, Item> = Object.fromEntries(
   itemList.map((item) => [item.id, item]),
 )
 
-export const glossary = new Map<string, Gloss>([
+const glossary = new Map<string, Gloss>([
   ...(glossaryJson as (Gloss & { jp: string })[]).map((entry): [string, Gloss] => [
     entry.jp,
     translator ? translator.gloss(entry) : entry,

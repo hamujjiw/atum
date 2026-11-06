@@ -39,7 +39,7 @@ function foldPairs(text: string): { shown: string; folded: string }[] {
 }
 
 /** Bacaan yang sudah dilipat, untuk dibandingkan. */
-export function foldReply(text: string): string {
+function foldReply(text: string): string {
   return foldPairs(text)
     .map((pair) => pair.folded)
     .join('')
@@ -97,7 +97,7 @@ function distance(a: string[], b: string[]): number {
  * Membandingkan ketikan (sudah jadi kana) dengan bacaan balasan contoh. Sama persis: pas. Beda sedikit
  * (sekitar sepertiga huruf): hampir benar. Selebihnya pengguna cukup diberi contoh cara bilangnya.
  */
-export function gradeReply(typed: string, reading: string): ReplyGrade {
+function gradeReply(typed: string, reading: string): ReplyGrade {
   const pairs = foldPairs(typed)
   const mine = pairs.map((pair) => pair.folded)
   const model = [...foldReply(reading)]

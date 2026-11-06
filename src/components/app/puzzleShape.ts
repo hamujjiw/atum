@@ -3,7 +3,7 @@
  * gambar dan tepi bawah tebal, dengan celah kecil antarkeping.
  */
 export const BOARD_W = 288
-export const BOARD_H = 216
+const BOARD_H = 216
 export const PUZZLE_VIEWBOX = `0 0 ${BOARD_W} ${BOARD_H}`
 
 const GAP = 5
@@ -12,7 +12,7 @@ const RADIUS = 12
 
 type Point = [number, number]
 
-export interface PuzzleBox {
+interface PuzzleBox {
   x: number
   y: number
   w: number
@@ -20,7 +20,7 @@ export interface PuzzleBox {
   h: number
 }
 
-export interface PuzzleGrid {
+interface PuzzleGrid {
   cols: number
   rows: number
   /** Muka tiap keping, urut baris lalu kolom. */

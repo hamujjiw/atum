@@ -35,7 +35,7 @@ export function inCourse(
 /** Kata satu suku kata tidak diputar, jadi tidak bisa jadi soal dengar. */
 const listenable = (words: Item[]) => words.filter((item) => !isOneMora(item.audioText))
 
-export function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
+function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
   return Object.entries(srs)
     .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - b.ok - (a.ng - a.ok) || a.last - b.last)
     .slice(0, limit)

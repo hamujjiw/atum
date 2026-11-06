@@ -8,7 +8,7 @@ export interface SrsItem {
   last: number
 }
 
-export const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
+const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
 export const MASTERED_LEVEL = 6
 export const REVIEW_SESSION_SIZE = 15
 
@@ -18,7 +18,7 @@ export function newSrsItem(now: number): SrsItem {
   return { lvl: 1, due: now + hoursFor(1) * HOUR, ok: 0, ng: 0, last: now }
 }
 
-export function reviewItem(item: SrsItem, correct: boolean, now: number): SrsItem {
+function reviewItem(item: SrsItem, correct: boolean, now: number): SrsItem {
   const lvl = correct ? Math.min(MASTERED_LEVEL, item.lvl + 1) : Math.max(1, item.lvl - 2)
   return {
     lvl,
@@ -34,7 +34,7 @@ export function reviewItem(item: SrsItem, correct: boolean, now: number): SrsIte
  * benar hanya menaikkan level kalau butirnya sudah jatuh tempo, supaya butir tidak dianggap dikuasai
  * karena diulang berkali-kali dalam sehari.
  */
-export function answerItem(item: SrsItem, correct: boolean, now: number): SrsItem {
+function answerItem(item: SrsItem, correct: boolean, now: number): SrsItem {
   if (!correct || item.due <= now) return reviewItem(item, correct, now)
   return { ...item, ok: item.ok + 1, last: now }
 }

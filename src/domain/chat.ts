@@ -40,15 +40,15 @@ const talked = (progress: ProgressDoc, unit: UnitMeta) => {
 }
 
 /** Unit yang pelajaran percakapannya (pelajaran terakhir) sudah selesai dimainkan: tiap unit membuka satu obrolan. */
-export function chatUnits(course: Course, progress: ProgressDoc): UnitMeta[] {
+function chatUnits(course: Course, progress: ProgressDoc): UnitMeta[] {
   return units(course).filter((unit) => talked(progress, unit))
 }
 
-export function chatsDone(progress: ProgressDoc): number {
+function chatsDone(progress: ProgressDoc): number {
   return progress.lessons[CHAT_KEY]?.timesCompleted ?? 0
 }
 
-export interface ChatOffer {
+interface ChatOffer {
   /** Urutan obrolan, mulai 1. */
   number: number
   unit: UnitMeta

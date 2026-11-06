@@ -102,7 +102,7 @@ export const STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, Cost
 }
 
 /** Kostum khusus untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
-export const PLACEMENT_COSTUMES: Partial<Record<number, CostumeId>> = { 1: 'samurai' }
+const PLACEMENT_COSTUMES: Partial<Record<number, CostumeId>> = { 1: 'samurai' }
 
 /** Kostum khusus yang didapat kalau tes awal menempatkan pengguna di `startUnit`. */
 export function placementCostumes(course: Course, startUnit: string | undefined): CostumeId[] {
@@ -189,7 +189,7 @@ export function stagePieces(stage: StageMeta, progress: ProgressDoc, seed: numbe
   return pieceSessions(stage, seed).filter((session) => session < done).length
 }
 
-export interface PieceSlot {
+interface PieceSlot {
   costume: CostumeId
   piece: number
 }
@@ -242,7 +242,7 @@ export type CostumeSlot =
   | ({ kind: 'stage' } & CostumePuzzleState)
   | { kind: 'placement'; costume: CostumeId; stage: StageMeta; owned: true }
 
-export interface CostumeShelf {
+interface CostumeShelf {
   stage: StageMeta
   slots: CostumeSlot[]
 }
@@ -258,7 +258,7 @@ export function costumeShelves(
 ): CostumeShelf[] {
   const fromPlacement = placementCostumes(course, progress.placement?.result)
   return course.stages
-    .filter((stage) => stage.available && STAGE_COSTUMES[stage.id])
+    .filter((stage) => STAGE_COSTUMES[stage.id])
     .map((stage) => {
       const slots: CostumeSlot[] = stagePuzzles(stage, progress, seed).map((puzzle) => ({
         kind: 'stage',

@@ -2,13 +2,13 @@ import type { ExamContent, Question } from './content'
 import type { CourseView, StageView } from './courseView'
 
 /** Panjang tes lompat tahap kalau yang dilewati lebih dari satu tahap. */
-export const SKIP_EXAM_SIZE = 30
+const SKIP_EXAM_SIZE = 30
 const PER_STAGE_MIN = 4
 const PER_STAGE_MAX = 12
 
 /** Tahap bisa dituju lewat lompat tahap kalau unit pertamanya masih terkunci. */
 export function canSkipTo(stage: StageView): boolean {
-  return stage.meta.available && stage.units[0]?.status === 'locked'
+  return stage.units[0]?.status === 'locked'
 }
 
 /** Tahap yang dilewati kalau melompat ke tahap `target`: tahap sebelumnya yang unitnya belum semua selesai. */

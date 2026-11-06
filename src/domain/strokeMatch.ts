@@ -35,7 +35,7 @@ function distanceToLine(p: Point, line: Point[]) {
   return best
 }
 
-export const lineLength = (line: Point[]) =>
+const lineLength = (line: Point[]) =>
   line.reduce((sum, point, i) => (i === 0 ? 0 : sum + distance(line[i - 1] ?? point, point)), 0)
 
 /**

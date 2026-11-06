@@ -1,4 +1,4 @@
-// Bagian bersama pembuat klip (Azure di synth.mjs, Kokoro di synth-kokoro.mjs): mengubah PCM jadi MP3 yang sudah
+// Bagian pembuat klip di synth.mjs: mengubah PCM jadi MP3 yang sudah
 // dipangkas dan disamakan kerasnya, lalu menyusun paket suara src/assets/voice/voice-{paket}.bin dan index.json.
 import { Mp3Encoder } from '@breezystack/lamejs'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'

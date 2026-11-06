@@ -19,24 +19,7 @@ const { MASCOTS } = await server.ssrLoadModule('/src/domain/mascot.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
-const { tokenize } = await server.ssrLoadModule('/src/domain/hints.ts')
 await server.close()
-
-/**
- * Teks yang sama dengan batas kata dari glosarium, dipisah spasi. Kokoro hanya memakainya kalau MeCab memotong
- * kata tepat sebelum huruf kecil (じし + ょ). Huruf yang tidak ada di glosarium tetap disambung.
- */
-function spaced(text) {
-  const words = []
-  let loose = false
-  for (const segment of tokenize(text, speechGlossary)) {
-    if (!segment.gloss && loose && words.length) words[words.length - 1] += segment.text
-    else words.push(segment.text)
-    loose = !segment.gloss
-  }
-  const result = words.join(' ').replace(/ +/g, ' ').trim()
-  return result.replace(/ /g, '') === text.replace(/ /g, '') ? result : text
-}
 
 const files = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -67,7 +50,7 @@ const add = (text, slow, pack, fallback) => {
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
   const reading = kanaOf(paced)
-  texts.set(key, { key, text: reading, words: slow ? reading : spaced(reading), slow, pack })
+  texts.set(key, { key, text: reading, slow, pack })
 }
 
 /**
@@ -84,7 +67,7 @@ const addSpoken = (text, speaker, pack) => {
     return
   }
   const reading = kanaOf(clean)
-  texts.set(key, { key, text: reading, words: spaced(reading), slow: false, pack, speaker })
+  texts.set(key, { key, text: reading, slow: false, pack, speaker })
 }
 
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.

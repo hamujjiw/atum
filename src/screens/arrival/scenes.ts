@@ -9,9 +9,9 @@ import yatai from '@/assets/kota/yatai.svg'
 import yataiFront from '@/assets/kota/yatai-fg.svg'
 import type { MascotId } from '@/domain/mascot'
 
-export type PlaceId = 'peron' | 'plaza' | 'yatai' | 'momochi'
+type PlaceId = 'peron' | 'plaza' | 'yatai' | 'momochi'
 
-export interface Place {
+interface Place {
   id: PlaceId
   art: string
   /** Perabot di depan kucing penghuni, supaya kakinya tertutup. */

@@ -2,7 +2,7 @@ import { localeService } from '@/services/local/localeService'
 import * as en from './en'
 import * as id from './id'
 
-export type { BubbleLine, Strings } from './id'
+export type { BubbleLine } from './id'
 
 const pack = localeService.locale === 'en' ? en : id
 

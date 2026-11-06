@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './Jp.module.css'
 
-export type JpSize = 'kana' | 'word' | 'sentence' | 'inherit'
+type JpSize = 'kana' | 'word' | 'sentence' | 'inherit'
 
 interface JpProps {
   children: ReactNode

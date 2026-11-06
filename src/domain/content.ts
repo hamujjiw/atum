@@ -150,7 +150,6 @@ export interface StrokeData {
 }
 
 export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypeQuestion | TraceQuestion
-export type QuestionType = Question['type']
 
 export type Card =
   | { kind: 'text'; title: string; body: string }
@@ -162,7 +161,7 @@ export type Card =
       examples: { jp: string; meaning: string; audioText: string }[]
     }
 
-export interface Session {
+interface Session {
   cards?: Card[]
   questions: Question[]
 }
@@ -221,11 +220,8 @@ export interface StageMeta {
   /** Tingkat JLPT, supaya N4 dan N3 nanti bisa ditambahkan sebagai bagian baru. */
   level?: string
   title: string
-  available: boolean
   units: UnitMeta[]
   summary?: string
-  unitCount?: number
-  plannedUnits?: { code: string; title: string }[]
   exam?: { id: string; title: string; badge: string }
 }
 

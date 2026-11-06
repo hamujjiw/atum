@@ -8,10 +8,10 @@ import { isOneMora } from './voice'
 /** Tantangan kilat di tab Ulangan (tugas 23): 60 detik, soal datang terus, skor = jawaban benar. */
 export const FLASH_SECONDS = 60
 /** Setiap kelipatan kombo ini menambah waktu. */
-export const FLASH_BONUS_EVERY = 5
+const FLASH_BONUS_EVERY = 5
 export const FLASH_BONUS_SECONDS = 2
 /** Butir yang paling baru dipelajari untuk cakupan "Yang baru". */
-export const FLASH_RECENT = 20
+const FLASH_RECENT = 20
 export const FLASH_MIN_WORDS = 4
 /** Disimpan di progress.lessons tanpa migrasi: bestAccuracy berisi skor terbaik. */
 export const FLASH_KEY = 'kilat'

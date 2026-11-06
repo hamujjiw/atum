@@ -1,7 +1,7 @@
 import type { MascotId } from './mascot'
 
 /** Satu suku kata: satu huruf, huruf gabungan (きゃ), atau partikel. */
-export const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
+const ONE_MORA = /^[぀-ヿ][ゃゅょャュョァィゥェォ]?$/
 
 /**
  * Pembicara yang punya suara sendiri di obrolan dan cerita bergambar: keempat kucing dan kucingmu (`me`).

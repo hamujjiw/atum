@@ -63,7 +63,7 @@ export const CAT_NAME_MAX = 14
  * Warna yang cocok untuk tiap corak, sesuai warna kucing sungguhan. Telon dan kembang memakai pasangan
  * warna: oranye atau hitam untuk versi klasik, krem atau abu untuk versi pudar.
  */
-export const PATTERN_COLORS: Record<Exclude<PatternId, 'asli'>, readonly ColorId[]> = {
+const PATTERN_COLORS: Record<Exclude<PatternId, 'asli'>, readonly ColorId[]> = {
   polos: ['putih', 'krem', 'oranye', 'cokelat', 'abu', 'hitam'],
   tabby: ['cokelat', 'oranye', 'abu', 'perak', 'krem'],
   tutul: ['emas', 'perak', 'krem'],

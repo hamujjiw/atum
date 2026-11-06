@@ -1,8 +1,8 @@
 """Gambar kota untuk sistem kota atum (kartu pilih kota, layar pembuka kota): python3 tools/scene-generator/kota.py <keluaran>
 
 Memakai gaya dan alat bantu yang sama dengan scenes.py (cahaya dari kanan atas, bayangan jatuh ke kiri bawah).
-Keluaran: peron.svg dan peron-fg.svg (peron Hakata) serta shinkansen.svg (kereta tampak samping, latar
-transparan). Kartu kota (fukuoka.svg, hiroshima.svg) dibuat walk.py.
+Keluaran: peron.svg, peron-fg.svg, dan peron-tiang.svg (peron Hakata). Kartu kota dibuat walk.py dan kartu_kota.py,
+kereta dari render 3D di shinkansen3d/.
 """
 import math
 import random
@@ -62,31 +62,6 @@ def sea(s, y0, y1, top, bottom, glitter_x=300, seed=3):
     s.add(''.join(glit))
 
 
-def shinkansen():
-    s = Scene('shinkansen')
-    body = s.lin([(0, '#D5DCE4'), (0.1, '#FFFFFF'), (0.5, '#F4F7FA'), (0.88, '#D6DDE5'), (1, '#B0BAC6')])
-    stripe = s.lin([(0, '#3D7DD1'), (1, '#1F5BAA')])
-    glass = s.lin([(0, '#22344C'), (0.55, '#3E5878'), (1, '#24344A')])
-    # Badan memanjang dengan hidung runcing di kanan.
-    s.add('<ellipse cx="250" cy="118" rx="236" ry="5" fill="#1d2433" opacity="0.22"/>')
-    s.add(f'<path d="M6 40 Q6 28 20 28 H372 Q440 32 494 86 Q500 98 492 104 L470 108 H20 Q6 108 6 96Z" fill="{body}"/>')
-    s.add(f'<path d="M20 28 H372 Q392 29 410 34 H20Z" fill="#9AA5B2" opacity="0.55"/>')
-    s.add(f'<path d="M6 80 H462 L474 90 H6Z" fill="{stripe}"/><path d="M6 91 H476 L480 94 H6Z" fill="#7FB0E8"/>')
-    # Jendela kabin dan penumpang.
-    for k in range(10):
-        x = 40 + k * 32
-        s.add(f'<rect x="{x}" y="46" width="22" height="20" rx="4" fill="{glass}"/>'
-              f'<path d="M{x + 3} 66 L{x + 11} 46 H{x + 15} L{x + 7} 66Z" fill="#FFFFFF" opacity="0.2"/>')
-    s.add(f'<path d="M372 40 Q418 46 452 74 L372 74Z" fill="{glass}"/>')
-    s.add(f'<path d="M382 44 Q410 50 432 66 L392 66Z" fill="#FFFFFF" opacity="0.18"/>')
-    # Pintu dan rok bawah.
-    s.add('<rect x="346" y="40" width="12" height="40" rx="2" fill="#E1E6EC" stroke="#9AA5B2" stroke-width="1"/>')
-    s.add(f'<path d="M14 100 H468 L470 110 H20Z" fill="{s.lin([(0, "#4F5966"), (1, "#2B323C")])}"/>')
-    s.add('<circle cx="496" cy="96" r="3" fill="#FFE9A3"/>')
-    return s
-
-
-
 # ---------- Layar pembuka Fukuoka: peron Shinkansen (potret 400 x 616) ----------
 PW, PH = 400, 616
 
@@ -122,7 +97,6 @@ def tower(s, tx, base, top, k=1.0):
     gy = apex - 14 * k
     s.add(f'<path d="M{tx - 9 * k} {gy + 10 * k} L{tx - 6 * k} {gy} H{tx + 6 * k} L{tx + 9 * k} {gy + 10 * k} L{tx + 6 * k} {gy + 15 * k} H{tx - 6 * k}Z" fill="{s.lin([(0, "#EEF3F8"), (1, "#9FB2C6")])}"/>')
     s.add(f'<path d="M{tx - 7 * k} {gy + 7 * k} H{tx + 7 * k}" stroke="#4A5B70" stroke-width="{3.4 * k}"/>')
-
 
 
 def dome(s, cx, base):
@@ -223,7 +197,6 @@ def platform():
     return s
 
 
-
 def platform_fg():
     """Sisi depan bangku, menutupi kaki kucing tuan rumah yang duduk di sana."""
     s = Scene('peron-fg')
@@ -241,58 +214,6 @@ def platform_pillars():
         s.add(f'<ellipse cx="{px - 14}" cy="{PH - 18}" rx="40" ry="9" fill="#1d2433" opacity="0.28" filter="{s.blur(4)}"/>')
         s.add(f'<rect x="{px - 8}" y="0" width="16" height="{PH - 10}" fill="{s.lin([(0, "#6E7987"), (0.4, "#BCC5CF"), (1, "#5D6878")], 0, 0, 1, 0)}"/>')
     return s
-
-
-# ---------- Shinkansen panjang: delapan gerbong tampak samping, hidung di kanan, pintu di tengah tiap gerbong ----------
-def train_long():
-    s = Scene('shinkansen-panjang')
-    car_w, cars = 300, 8
-    total = car_w * cars
-    body = s.lin([(0, '#D5DCE4'), (0.1, '#FFFFFF'), (0.5, '#F4F7FA'), (0.88, '#D6DDE5'), (1, '#B0BAC6')])
-    stripe = s.lin([(0, '#3D7DD1'), (1, '#1F5BAA')])
-    glass = s.lin([(0, '#22344C'), (0.55, '#3E5878'), (1, '#24344A')])
-    skirt = s.lin([(0, '#4F5966'), (1, '#2B323C')])
-    parts = [f'<ellipse cx="{total // 2}" cy="152" rx="{total // 2 - 20}" ry="6" fill="#1d2433" opacity="0.28"/>']
-    for c in range(cars):
-        x0 = c * car_w
-        last = c == cars - 1
-        if last:
-            parts.append(f'<path d="M{x0 + 2} 30 H{x0 + 160} Q{x0 + 290} 36 {x0 + 394} 110 Q{x0 + 400} 126 {x0 + 392} 134 L{x0 + 360} 138 H{x0 + 2}Z" fill="{body}"/>')
-        else:
-            parts.append(f'<rect x="{x0 + 2}" y="30" width="{car_w - 4}" height="108" rx="8" fill="{body}"/>')
-        parts.append(f'<rect x="{x0 + 8}" y="30" width="{car_w - 16 if not last else 150}" height="8" rx="4" fill="#9AA5B2" opacity="0.6"/>')
-        parts.append(f'<path d="M{x0 + 2} 108 H{x0 + (car_w - 2 if not last else 392)} L{x0 + (car_w - 2 if not last else 404)} 120 H{x0 + 2}Z" fill="{stripe}"/>')
-        parts.append(f'<rect x="{x0 + 2}" y="121" width="{car_w - 4 if not last else 400}" height="3" fill="#7FB0E8"/>')
-        for k in range(5):
-            wx = x0 + 22 + k * 48
-            if abs(wx + 12 - (x0 + 150)) < 30:
-                continue
-            parts.append(f'<rect x="{wx}" y="52" width="26" height="26" rx="5" fill="{glass}"/><path d="M{wx + 4} 78 L{wx + 13} 52 H{wx + 18} L{wx + 9} 78Z" fill="#FFFFFF" opacity="0.2"/><rect x="{wx}" y="52" width="26" height="3" rx="1.5" fill="#000" opacity="0.25"/>')
-        # Pintu di tengah gerbong.
-        dx = x0 + 150
-        parts.append(f'<rect x="{dx - 22}" y="44" width="44" height="82" rx="3" fill="#E4E9EF" stroke="#9AA5B2" stroke-width="1.4"/><line x1="{dx}" y1="44" x2="{dx}" y2="126" stroke="#8795A5" stroke-width="1.4"/><rect x="{dx - 17}" y="52" width="13" height="28" rx="3" fill="{glass}"/><rect x="{dx + 4}" y="52" width="13" height="28" rx="3" fill="{glass}"/>')
-        parts.append(f'<rect x="{dx - 22}" y="108" width="44" height="12" fill="{stripe}" opacity="0.85"/>')
-        if last:
-            parts.append(f'<path d="M{x0 + 160} 44 Q{x0 + 262} 52 {x0 + 330} 92 L{x0 + 190} 92Z" fill="{glass}"/><path d="M{x0 + 190} 50 Q{x0 + 250} 58 {x0 + 296} 82 L{x0 + 214} 82Z" fill="#FFFFFF" opacity="0.18"/>')
-            parts.append(f'<circle cx="{x0 + 388}" cy="116" r="4" fill="#FFE9A3"/>')
-        parts.append(f'<path d="M{x0 + 6} 128 H{x0 + (car_w - 6 if not last else 372)} L{x0 + (car_w - 4 if not last else 376)} 140 H{x0 + 8}Z" fill="{skirt}"/>')
-        # Sambungan antargerbong.
-        if not last:
-            parts.append(f'<rect x="{x0 + car_w - 6}" y="46" width="10" height="86" fill="#3E4652"/>')
-    return s, ''.join(parts), total + 110
-
-
-for build in (shinkansen,):
-    scene = build()
-    svg = scene.svg()
-    if scene.name == 'shinkansen':
-        svg = svg.replace(f'viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice"', 'viewBox="0 0 520 124"')
-    (OUT / f'{scene.name}.svg').write_text(svg)
-    print(scene.name, len(svg))
-
-
-
-
 
 
 for build, name in ((platform, 'peron'), (platform_fg, 'peron-fg'), (platform_pillars, 'peron-tiang')):

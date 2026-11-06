@@ -197,17 +197,8 @@ def write(root):
     stages = []
     for sid in [sid for cid in core.CITIES for sid in core.CITY_STAGES[cid]]:
         cid, number = core.STAGE_CITY[sid], core.stage_number(sid)
-        if sid in core.PLANNED:
-            title, summary, planned = core.PLANNED[sid]
-            first = sum(len(core.STAGES.get(s, [])) or len(core.PLANNED.get(s, ('', '', []))[2])
-                        for s in core.CITY_STAGES[cid][:number - 1]) + 1
-            stages.append({'id': sid, 'city': cid, 'number': number, 'title': title, 'available': False,
-                           'summary': summary, 'unitCount': len(planned),
-                           'plannedUnits': [{'code': str(first + i), 'title': t} for i, t in enumerate(planned)],
-                           'units': []})
-            continue
         title, summary, badge = core.STAGE_META[sid]
-        entry = {'id': sid, 'city': cid, 'number': number, 'level': 'N5', 'title': title, 'available': True}
+        entry = {'id': sid, 'city': cid, 'number': number, 'level': 'N5', 'title': title}
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
             entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
         entry['summary'] = summary

@@ -1253,15 +1253,6 @@ def said(jp):
     raise SystemExit(f'kalimat obrolan belum ada di pelajaran mana pun: {jp}')
 
 
-def sentence(uid, jp, id_, english, pats=()):
-    """Kalimat khusus obrolan, dicatat sebagai kalimat unit `uid`. Rekamannya harus sudah ada."""
-    unit = CUR['unit']
-    CUR['unit'] = uid
-    sent = S(jp, id_, english, pats)
-    CUR['unit'] = unit
-    return sent
-
-
 def turn(line, answer, wrong, note=None, english=None, typed=False, also=()):
     """Satu giliran obrolan: lawan bicara mengucapkan `line`, kucingmu membalas `answer`. Giliran ketik boleh
     punya balasan lain yang juga wajar (`also`), supaya ketikan itu tidak dikoreksi ke contoh utama."""
@@ -1688,7 +1679,6 @@ CITIES = {}
 CITY_STAGES = {}
 STAGE_CITY = {}
 UNIT_CITY = {}
-PLANNED = {}
 
 
 def city(cid, name, kanji, kana, summary, english_summary, beginner=False, level=None, can=()):
@@ -1730,16 +1720,6 @@ def _stage_city(sid):
     STAGE_CITY[sid] = cid
     if sid not in CITY_STAGES[cid]:
         CITY_STAGES[cid].append(sid)
-
-
-def planned_stage(sid, title, english_title, summary, english_summary, units):
-    """Tahap yang sudah dirancang tapi isinya belum ditulis: tampil terkunci dengan daftar unitnya."""
-    _stage_city(sid)
-    PLANNED[sid] = (title, summary, [t for t, _ in units])
-    en(title, english_title)
-    en(summary, english_summary)
-    for t, e in units:
-        en(t, e)
 
 
 def stage(sid, title, english_title, summary, english_summary, badge):

@@ -132,7 +132,6 @@ def stall(s, x, y, w, h, scale_noren=1.0, tone=('#E2584B', '#B63A30')):
     s.add(f'<rect x="{x + 2}" y="{y + 28}" width="{w - 4}" height="{h * 0.14}" fill="#FFD98A" opacity="0.5" filter="{s.blur(3)}"/>')
 
 
-
 def lantern(s, lx, ly):
     """Lampion merah dengan cahaya hangat, tergantung dari pengait di atasnya."""
     s.add(f'<circle cx="{lx}" cy="{ly}" r="30" fill="{s.rad([(0, "#FFB868", 0.7), (1, "#FFB868", 0)])}"/>')
@@ -666,17 +665,6 @@ def okayama_castle(s, cx, base):
     for sx in (-1, 1):
         x0 = cx + sx * 12
         s.add(f'<path d="M{x0} {ridge} q{f(sx * 1)} -6 {f(sx * 5)} -9 q{f(-sx * 1)} 4 {f(sx * 1)} 6 q{f(-sx * 3)} 1 {f(-sx * 6)} 3Z" fill="#F0C75A" stroke="#B88A2C" stroke-width="0.6"/>')
-
-
-def peach_crate(s, x, y, k=1.0):
-    s.add(f'<rect x="{f(x)}" y="{f(y)}" width="{f(30 * k)}" height="{f(12 * k)}" fill="{s.lin([(0, "#D9A86A"), (1, "#A8763E")])}"/>')
-    s.add(f'<path d="M{f(x)} {f(y + 6 * k)}h{f(30 * k)}" stroke="#7A5328" stroke-width="0.8" opacity="0.6"/>')
-    for i in range(4):
-        px = x + 4.5 * k + i * 7 * k
-        s.add(f'<circle cx="{f(px)}" cy="{f(y - 2 * k)}" r="{f(4.4 * k)}" fill="{s.rad([(0, "#FFE2E6"), (0.55, "#FFA3B3"), (1, "#E9768C")], 0.35, 0.35, 0.7)}"/>')
-        s.add(f'<path d="M{f(px)} {f(y - 6 * k)} q{f(-1 * k)} {f(3 * k)} 0 {f(6 * k)}" stroke="#E07A90" stroke-width="0.6" fill="none"/>')
-        if i % 2 == 0:
-            s.add(f'<ellipse cx="{f(px + 2.5 * k)}" cy="{f(y - 6.4 * k)}" rx="{f(2.4 * k)}" ry="{f(1.1 * k)}" fill="#6BB35A" transform="rotate(-25 {f(px + 2.5 * k)} {f(y - 6.4 * k)})"/>')
 
 
 def sakura_branch(s, d, width, clusters, seed):

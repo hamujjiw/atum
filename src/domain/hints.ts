@@ -77,7 +77,7 @@ const KANJI_RUN = /[一-龯々]+|[^一-龯々]+/g
 
 export const hasKanji = (text: string) => KANJI.test(text)
 
-export interface FuriganaPart {
+interface FuriganaPart {
   text: string
   reading?: string
 }

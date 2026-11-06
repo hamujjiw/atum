@@ -19,7 +19,7 @@ export interface BubbleLine {
   id: string
 }
 
-export interface IntroSlide {
+interface IntroSlide {
   title: string
   body: string
   /** Sorotan kecil di atas judul. */
@@ -454,7 +454,6 @@ export const t = {
     here: 'Kamu di sini',
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
-    partial: 'Tahap 1 sudah bisa dimainkan, tahap lainnya segera hadir.',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
     ticketTake: 'Ambil tes tiket',
     ticketWait: (hours: number) => `Tes tiket bisa diambil lagi dalam ${hours} jam`,
@@ -683,8 +682,6 @@ export const t = {
       `${name}, ${stage.toLowerCase()} umur ${age}`,
     catShort: (months: number) => (months < 12 ? `${months} bln` : `${Math.floor(months / 12)} th`),
     stageBanner: (id: number) => `Tahap ${id}`,
-    comingSoon: 'Segera hadir',
-    plannedUnits: (count: number) => `Lihat ${count} unit yang disiapkan`,
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
@@ -972,7 +969,6 @@ export const t = {
       jalan: 'Jalan-jalan',
       lainnya: 'Lainnya',
     },
-    shelfLocked: (code: string) => `dibuka setelah Unit ${code}`,
     learnNextKanji: (count: number) => `Pelajari ${count} kanji`,
   },
 
@@ -1089,7 +1085,6 @@ export const t = {
       ujiStatus: { name: 'Uji status', detail: 'Beranda memuat lalu gagal' },
     },
     reset: 'Reset semua data',
-    resetDone: 'Semua data dihapus.',
     about: 'Tentang',
     on: 'Aktif',
     off: 'Nonaktif',

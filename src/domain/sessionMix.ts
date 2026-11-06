@@ -5,13 +5,13 @@ import { shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
 /** Jumlah soal butir lama (dari pelajaran dan unit sebelumnya) per sesi pelajaran, sekitar sepertiga sesi. */
-export const REFRESH_COUNT = 4
+const REFRESH_COUNT = 4
 /** Setelah sesi dengan akurasi di bawah batas ini, sesi berikutnya menambah soal ulang. */
 export const SLOW_ACCURACY = 0.7
-export const SLOW_REFRESH_COUNT = 6
+const SLOW_REFRESH_COUNT = 6
 
 /** Butir lama untuk disisipkan: yang jatuh tempo dulu, lalu yang paling sering salah. */
-export function refreshItemIds(
+function refreshItemIds(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   exclude: Set<string>,

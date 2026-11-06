@@ -223,36 +223,6 @@ function UnitBar({
 }
 
 function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: StageView) => void }) {
-  if (!stage.meta.available) {
-    return (
-      <div className={cx(styles.stageBanner, styles.stageLocked)}>
-        <span className={styles.stageText}>
-          <span className={styles.stageSub}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
-          <span className={styles.stageTitle}>{stage.meta.title}</span>
-        </span>
-        {stage.meta.plannedUnits && stage.meta.plannedUnits.length > 0 && (
-          <details className={styles.planned}>
-            <summary className={styles.plannedToggle}>
-              {t.home.plannedUnits(stage.meta.plannedUnits.length)}
-              <Icon name="chevronRight" size={18} className={styles.plannedChevron} />
-            </summary>
-            <ol className={styles.plannedList}>
-              {stage.meta.plannedUnits.map((unit) => (
-                <li key={unit.code} className={styles.plannedItem}>
-                  <span className={styles.plannedCode}>{unit.code}</span>
-                  {unit.title}
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-        <span className={styles.soonChip}>
-          <Icon name="lock" size={16} />
-          {t.home.comingSoon}
-        </span>
-      </div>
-    )
-  }
   return (
     <div className={styles.stageBanner}>
       <span className={styles.stageText}>

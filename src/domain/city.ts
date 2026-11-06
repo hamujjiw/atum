@@ -21,14 +21,10 @@ export const ROUTE_KANA = [
   'よこはま',
   'とうきょう',
 ] as const
-
-export const isCityId = (value: unknown): value is CityId =>
-  typeof value === 'string' && (CITY_IDS as readonly string[]).includes(value)
-
 /** Tes tiket ke kota berikutnya: soal dari semua tahap kota sebelumnya. */
 export const TICKET_PER_STAGE = 5
 export const TICKET_PASS = 0.85
-export const TICKET_COOLDOWN = 24 * 60 * 60 * 1000
+const TICKET_COOLDOWN = 24 * 60 * 60 * 1000
 
 /** Id hasil tes tiket di `progress.units`, supaya tidak butuh kolom baru di Supabase. */
 export const ticketId = (city: string) => `tiket-${city}`
@@ -82,18 +78,6 @@ export function cityStages(course: Course, city: string): StageMeta[] {
 
 export function ticketPassed(progress: ProgressDoc, city: string): boolean {
   return progress.units[ticketId(city)]?.status === 'completed'
-}
-
-/** Kota terbuka kalau itu kota pertama, tiketnya sudah didapat, atau semua unit kota sebelumnya selesai. */
-export function cityUnlocked(course: Course, progress: ProgressDoc, city: string): boolean {
-  const cities = citiesOf(course)
-  const index = cities.findIndex((entry) => entry.id === city)
-  if (index <= 0) return index === 0
-  if (ticketPassed(progress, city)) return true
-  const previous = cities[index - 1]
-  if (!previous) return false
-  const units = cityStages(course, previous.id).flatMap((stage) => stage.units)
-  return units.length > 0 && units.every((unit) => progress.units[unit.id]?.status === 'completed')
 }
 
 /** Sisa jeda sebelum tes tiket boleh diambil lagi, dalam milidetik. 0 berarti boleh sekarang. */

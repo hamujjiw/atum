@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
  * Bagian XP dan streak yang belum "mendarat": penghitung di bar atas menahan angka lamanya sampai hadiah
  * yang terbang dari tengah layar tiba, baru kemudian bertambah.
  */
-export interface RewardHold {
+interface RewardHold {
   xp: number
   streak: number
 }

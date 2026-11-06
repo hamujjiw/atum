@@ -21,7 +21,7 @@ export const MAX_SKIP_STAGE = 4
 export const STAGE_SIZE = 6
 export const STAGE_PASS = 5
 /** Putaran hiragana dan katakana yang harus lulus sebelum tes kosakata. */
-export const VOCAB_GATE_TIERS = 1
+const VOCAB_GATE_TIERS = 1
 
 export type KanaLevel = 'fluent' | 'partial' | 'none'
 
@@ -92,7 +92,7 @@ export function knownScripts(scores: PlacementScores): KanaScript[] {
 }
 
 /** Tahap tertinggi yang lulus. Tahap yang dilompati di bawahnya dianggap ikut dikuasai. */
-export function highestPassedStage(scores: StageScore[]): number {
+function highestPassedStage(scores: StageScore[]): number {
   return Math.max(0, ...scores.filter(stagePassed).map((score) => score.stage))
 }
 
@@ -122,7 +122,7 @@ export function nextCheckpoint(scores: StageScore[], available: number[]): numbe
     : null
 }
 
-export interface StageUnits {
+interface StageUnits {
   id: number
   units: string[]
 }
@@ -131,7 +131,7 @@ export interface StageUnits {
  * Tahap tempat pengguna mulai: tahap sesudah tahap tertinggi yang lulus. Null kalau tes kosakata tidak
  * diikuti atau semua tahap lulus.
  */
-export function placementStage(
+function placementStage(
   scores: PlacementScores,
   stages: StageUnits[],
   maxSkip = MAX_SKIP_STAGE,
@@ -142,7 +142,7 @@ export function placementStage(
 }
 
 /** Salah paling banyak di seluruh pos kota pertama supaya tes kota berikutnya ditawarkan. */
-export const OFFER_MAX_WRONG = 1
+const OFFER_MAX_WRONG = 1
 
 /**
  * Tawaran tes kota berikutnya: kedua aksara lancar, semua pos tahap yang diuji lulus sampai tahap terakhir kota

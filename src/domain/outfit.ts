@@ -14,9 +14,5 @@ export const OUTFITS = [
 ] as const
 export type OutfitId = (typeof OUTFITS)[number]
 export type WearableOutfit = Exclude<OutfitId, 'koper'>
-
-export const isOutfit = (value: unknown): value is OutfitId =>
-  typeof value === 'string' && (OUTFITS as readonly string[]).includes(value)
-
 export const isWearable = (outfit: OutfitId | undefined): outfit is WearableOutfit =>
   outfit !== undefined && outfit !== 'koper'

@@ -95,9 +95,6 @@ export function CityPicker() {
                 />
                 <span className={styles.micro}>
                   {t.city.units(city.unitsDone, city.unitsTotal)}
-                  {city.unlocked && city.stages.some((stage) => !stage.meta.available)
-                    ? ` · ${t.city.partial}`
-                    : ''}
                 </span>
                 {city.unlocked ? (
                   <div className={styles.actions}>

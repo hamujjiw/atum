@@ -9,7 +9,7 @@ const KANA = /[ぁ-ゖァ-ヺー]/
 const ATTACH_BACK = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮー]/
 const SOKUON = /[っッ]/
 
-export function moraUnits(text: string): Mora[] {
+function moraUnits(text: string): Mora[] {
   const units: string[] = []
   let pending = ''
   for (const char of text) {

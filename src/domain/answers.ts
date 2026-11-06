@@ -6,14 +6,14 @@ import {
 } from './content'
 import { katakanaToHiragana, toKana } from './romaji'
 
-export function normalizeTyped(text: string): string {
+function normalizeTyped(text: string): string {
   return text
     .normalize('NFKC')
     .replace(/[\s\u3000]+/g, '')
     .replace(/[。、？！?!.,]+$/u, '')
 }
 
-export function convertTyped(question: TypeQuestion, typed: string): string {
+function convertTyped(question: TypeQuestion, typed: string): string {
   return toKana(typed, { final: true, katakana: question.script === 'kata' })
 }
 

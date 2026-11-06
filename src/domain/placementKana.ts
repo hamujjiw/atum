@@ -75,7 +75,7 @@ const SMALL_TO_BIG: Record<string, string> = {
 }
 
 /** Salah baca yang umum: っ terlewat, huruf kecil dibaca besar, bunyi panjang dipendekkan. */
-export function misreadings(word: string): string[] {
+function misreadings(word: string): string[] {
   const variants = [
     word.replace(/[っッ]/g, ''),
     word.replace(/[ゃゅょャュョ]/g, (char) => SMALL_TO_BIG[char] ?? char),

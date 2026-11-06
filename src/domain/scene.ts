@@ -15,10 +15,6 @@ export const SCENES = [
   'bandara',
 ] as const
 export type SceneId = (typeof SCENES)[number]
-
-export const isScene = (value: unknown): value is SceneId =>
-  typeof value === 'string' && (SCENES as readonly string[]).includes(value)
-
 /** Kucing lawan bicara: salah satu kucing selain kucing pengguna, tetap sama untuk soal yang sama. */
 export function chatPartner(own: MascotId, key: string): MascotId {
   const others = MASCOTS.filter((mascot) => mascot !== own)

@@ -91,7 +91,7 @@ export interface SrsDoc {
   kanji?: Record<string, SrsItem>
 }
 
-export type AuthStatus = 'signedOut' | 'guest' | 'linked'
+type AuthStatus = 'signedOut' | 'guest' | 'linked'
 
 export interface AuthState {
   status: AuthStatus

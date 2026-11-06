@@ -1,7 +1,7 @@
 import { voiceKey, type VoiceSpeaker } from '@/domain/voice'
 
 /** Indeks klip: kunci teks → [nomor paket, posisi byte, panjang byte]. Satu paket per tahap. */
-export interface VoiceIndex {
+interface VoiceIndex {
   speaker: string
   clips: Record<string, [number, number, number]>
 }

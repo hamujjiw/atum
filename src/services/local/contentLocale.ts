@@ -123,11 +123,6 @@ export function contentTranslator(dictionary: Dictionary) {
       title: tr(source.title),
       ...(source.summary ? { summary: tr(source.summary) } : {}),
       ...(source.exam ? { exam: { ...source.exam, title: tr(source.exam.title) } } : {}),
-      ...(source.plannedUnits
-        ? {
-            plannedUnits: source.plannedUnits.map((unit) => ({ ...unit, title: tr(unit.title) })),
-          }
-        : {}),
       units: source.units.map(unitMeta),
     }
   }

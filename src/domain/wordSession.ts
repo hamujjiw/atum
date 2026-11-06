@@ -4,13 +4,13 @@ import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
 /** Kata baru per sesi "Pelajari kata". */
-export const WORD_BATCH = 3
+const WORD_BATCH = 3
 const PRACTICE_SIZE = 8
 
 let counter = 0
 const nextId = () => `kt${(counter += 1)}`
 
-export interface WordSection {
+interface WordSection {
   id: string
   /** Kota tempat unit ini, untuk judul kota di papan kata. */
   city: string
@@ -83,7 +83,7 @@ function match(words: Item[]): MatchQuestion {
   }
 }
 
-export interface WordPlan {
+interface WordPlan {
   questions: Question[]
   freshIds: string[]
 }

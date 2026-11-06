@@ -21,13 +21,13 @@ function levelCost(level: number): number {
   return Math.min(30 + 5 * (level - 1), 100)
 }
 
-export function levelMinXp(level: number): number {
+function levelMinXp(level: number): number {
   let xp = 0
   for (let current = 1; current < level; current += 1) xp += levelCost(current)
   return xp
 }
 
-export function levelForXp(xp: number): number {
+function levelForXp(xp: number): number {
   let level = 1
   let next = levelCost(1)
   while (xp >= next) {
@@ -37,7 +37,7 @@ export function levelForXp(xp: number): number {
   return level
 }
 
-export const STAGE_MIN_XP = Object.fromEntries(
+const STAGE_MIN_XP = Object.fromEntries(
   CAT_STAGES.map((stage) => [stage, levelMinXp(STAGE_LEVEL[stage])]),
 ) as Record<CatStage, number>
 
@@ -68,7 +68,7 @@ function stageFrom(thresholds: Record<CatStage, number>, xp: number): CatStage {
   return stage
 }
 
-export function stageForXp(xp: number): CatStage {
+function stageForXp(xp: number): CatStage {
   return stageFrom(STAGE_MIN_XP, xp)
 }
 
@@ -77,7 +77,7 @@ export function legacyStageForXp(xp: number): CatStage {
 }
 
 /** Bentuk yang lebih besar dari dua bentuk. Kucing tidak pernah mengecil. */
-export function largerStage(a: CatStage, b: CatStage | undefined): CatStage {
+function largerStage(a: CatStage, b: CatStage | undefined): CatStage {
   if (!b) return a
   return CAT_STAGES.indexOf(b) > CAT_STAGES.indexOf(a) ? b : a
 }
@@ -87,12 +87,12 @@ export function catStageOf(xp: number, reached?: CatStage): CatStage {
   return largerStage(stageForXp(xp), reached)
 }
 
-export function nextStage(stage: CatStage): CatStage | null {
+function nextStage(stage: CatStage): CatStage | null {
   const index = CAT_STAGES.indexOf(stage)
   return CAT_STAGES[index + 1] ?? null
 }
 
-export function ageInMonths(xp: number): number {
+function ageInMonths(xp: number): number {
   const stage = stageForXp(Math.max(0, xp))
   const from = STAGE_MIN_XP[stage]
   const startAge = STAGE_AGE_MONTHS[stage]
@@ -103,7 +103,7 @@ export function ageInMonths(xp: number): number {
   return startAge + Math.floor(((xp - from) / span) * months)
 }
 
-export interface CatGrowth {
+interface CatGrowth {
   stage: CatStage
   ageMonths: number
   next: CatStage | null

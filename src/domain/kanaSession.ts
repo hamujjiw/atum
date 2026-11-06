@@ -17,7 +17,7 @@ import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
 /** Paling banyak huruf baru per sesi Pelajari; satu baris tabel (あいうえお) muat. */
-export const LEARN_MAX = 5
+const LEARN_MAX = 5
 const PRACTICE_SIZE = 8
 
 function distractors(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
@@ -77,7 +77,7 @@ function listenKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL02 {
 }
 
 /** Huruf yang punya klip suara; tanpa pemeriksa, soal dengar tidak dibuat. */
-export type Voiced = (kana: string) => boolean
+type Voiced = (kana: string) => boolean
 
 function matchKana(kana: Item[]): MatchQuestion {
   return {
@@ -96,7 +96,7 @@ function trace(kana: Item, guided: boolean): TraceQuestion[] {
 }
 
 /** Soal baca dan susun di bagian akhir dipindah ke ujung dan dijadikan tanpa bantuan. */
-export function withBareEnding(questions: Question[], count = BARE_ENDING): Question[] {
+function withBareEnding(questions: Question[], count = BARE_ENDING): Question[] {
   const picked = new Set<Question>()
   for (let i = questions.length - 1; i >= 0 && picked.size < count; i -= 1) {
     const question = questions[i]
@@ -107,7 +107,7 @@ export function withBareEnding(questions: Question[], count = BARE_ENDING): Ques
   return [...rest, ...ending.map((question) => ({ ...question, bare: true }))]
 }
 
-export interface ReadingWord {
+interface ReadingWord {
   jp: string
   romaji: string
   meaning: string
@@ -183,7 +183,7 @@ export function kanaLearnQuestions(
   return withBareEnding(questions)
 }
 
-export function kanaPracticeQuestions(
+function kanaPracticeQuestions(
   focus: Item[],
   pool: Item[],
   words: ReadingWord[] = [],
@@ -239,7 +239,7 @@ export function nextKanaToLearn(
   return batch
 }
 
-export interface KanaPlan {
+interface KanaPlan {
   questions: Question[]
   freshIds: string[]
 }

@@ -7,7 +7,6 @@ import { furiganaParts } from '@/domain/hints'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
-import { useReachedKanji } from '@/hooks/useReachedKanji'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
@@ -46,17 +45,13 @@ function WithReading({ word }: { word: KanjiWord }) {
 export function KanjiBoard({ host }: { host: ReactNode }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const reached = useReachedKanji()
   const [open, setOpen] = useState<Item | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
-  const upcoming = nextKanjiToLearn(itemsById, srs.items, reached)
+  const upcoming = nextKanjiToLearn(itemsById, srs.items)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const cityShelves = shelves
-  const cityKanji = cityShelves.flatMap((shelf) => shelf.kanji)
-  const cityStamped = cityKanji.filter((item) => level(item.id) > 0).length
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? signsOf(open) : []
@@ -67,41 +62,31 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   }
 
   const stateOf = (item: Item) =>
-    level(item.id) > 0
-      ? 'stamped'
-      : next.has(item.id)
-        ? 'next'
-        : reached.has(item.id)
-          ? 'open'
-          : 'locked'
+    level(item.id) > 0 ? 'stamped' : next.has(item.id) ? 'next' : 'open'
 
   return (
     <>
       <div className={styles.kanjiHead}>
         <h1 className={page.title}>{t.kana.kanjiTitle}</h1>
-        <span className={styles.stamped}>{t.kana.stamped(cityStamped, cityKanji.length)}</span>
+        <span className={styles.stamped}>{t.kana.stamped(learned, kanji.length)}</span>
       </div>
 
-      {cityShelves.map((shelf, index) => {
+      {shelves.map((shelf, index) => {
         const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length
-        const shelfOpen = shelf.kanji.some((item) => reached.has(item.id))
         return (
-          <Fragment key={`${shelf.city}-${shelf.id}`}>
-            <section className={cx(styles.shelf, !shelfOpen && styles.shelfLocked)}>
+          <Fragment key={shelf.id}>
+            <section className={styles.shelf}>
               <div className={styles.shelfHead}>
                 <h2 className={styles.shelfTitle}>{t.kana.shelves[shelf.id]}</h2>
                 <span className={styles.shelfCount}>
                   {stampedHere} / {shelf.kanji.length}
-                  {!shelfOpen && ` · ${t.kana.shelfLocked(shelf.unitCode)}`}
                 </span>
               </div>
-              {shelfOpen && (
-                <ProgressBar
-                  value={stampedHere / shelf.kanji.length}
-                  tone="success"
-                  label={t.kana.shelves[shelf.id]}
-                />
-              )}
+              <ProgressBar
+                value={stampedHere / shelf.kanji.length}
+                tone="success"
+                label={t.kana.shelves[shelf.id]}
+              />
               <div className={styles.shelfGrid}>
                 {shelf.kanji.map((item) => {
                   const state = stateOf(item)

@@ -6,7 +6,7 @@ import type { DailyGoal } from './goals'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
-export interface Journey {
+interface Journey {
   city: string
   stageNumber: number
   stageCount: number
@@ -29,10 +29,7 @@ export function journeyOf(
     ) ?? playable.at(-1)
   const city = current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? '')
   const stages = cityStages(course, city)
-  const unitsTotal = stages.reduce(
-    (sum, stage) => sum + (stage.units.length || (stage.unitCount ?? 0)),
-    0,
-  )
+  const unitsTotal = stages.reduce((sum, stage) => sum + stage.units.length, 0)
   const units = stages.flatMap((stage) => stage.units)
   const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
   const remaining = unitsTotal - unitsDone
@@ -46,7 +43,7 @@ export function journeyOf(
   }
 }
 
-export interface LearningCounts {
+interface LearningCounts {
   words: number
   kana: number
   kanji: number

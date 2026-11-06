@@ -7,7 +7,7 @@ import { useAppState } from './useAppState'
 
 const READABLE_LEVEL = 2
 
-export interface Aid {
+interface Aid {
   romaji: boolean
   taps: boolean
   audio: boolean

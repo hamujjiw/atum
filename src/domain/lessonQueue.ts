@@ -1,11 +1,11 @@
-export const MAX_RETRIES = 2
+const MAX_RETRIES = 2
 
-export interface QueueEntry {
+interface QueueEntry {
   index: number
   retry: boolean
 }
 
-export interface LessonRun {
+interface LessonRun {
   count: number
   entries: QueueEntry[]
   position: number

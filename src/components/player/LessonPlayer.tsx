@@ -39,7 +39,7 @@ import { MarkerScene } from './MarkerScene'
 import { TeachCard } from './TeachCard'
 import styles from './Player.module.css'
 
-export type PlayerMode = 'lesson' | 'learn' | 'test' | 'review' | 'placement'
+type PlayerMode = 'lesson' | 'learn' | 'test' | 'review' | 'placement'
 
 export interface PlayerAnswer {
   questionId: string

@@ -867,27 +867,3 @@ export function applyLook(svg: string, mascot: MascotId, look: CatLook): string 
   if (look.tail === 'pendek') bobTail(rig)
   return new XMLSerializer().serializeToString(rig.root)
 }
-
-/** Warna contoh untuk tombol pilihan: bulu utama dan warna kedua corak itu. */
-export function swatchOf(pattern: PatternId, color: ColorId): [string, string] {
-  const shade = SHADES[color]
-  if (pattern === 'asli') return [shade.main, shade.dark]
-  switch (pattern) {
-    case 'bicolor':
-      return [shade.main, WHITE]
-    case 'tuxedo':
-      return [shade.main, WHITE]
-    case 'telon':
-    case 'kembang':
-      return [PAIRS[color]!.warm, PAIRS[color]!.cool]
-    case 'siam':
-      return ['#F5EBDC', POINTS[color] ?? shade.dark]
-    case 'polos':
-      return [shade.main, shade.main]
-    default:
-      return [shade.main, shade.dark]
-  }
-}
-
-export const eyeColorOf = (mascot: MascotId, eyes: EyeId) =>
-  eyes === 'asli' ? ORIGINAL[mascot].eyes : EYES[eyes]

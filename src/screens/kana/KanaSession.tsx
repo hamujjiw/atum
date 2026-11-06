@@ -4,7 +4,6 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { planKanaSession } from '@/domain/kanaSession'
 import { planKanjiSession } from '@/domain/kanjiSession'
 import { useAppState } from '@/hooks/useAppState'
-import { useReachedKanji } from '@/hooks/useReachedKanji'
 import { useStats } from '@/hooks/useStats'
 import { audioService, progressService } from '@/services'
 import { citySigns, itemsById, kanaTable } from '@/services/local/contentService'
@@ -23,10 +22,9 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const { srs } = useAppState()
   const { cat } = useStats()
   const kanaScript = scriptOf(script)
-  const reached = useReachedKanji()
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
-      return planKanjiSession(mode, srs.items, itemsById, citySigns, srs.kanji, reached)
+      return planKanjiSession(mode, srs.items, itemsById, citySigns, srs.kanji)
     return kanaScript
       ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById, audioService.hasLetter)
       : null

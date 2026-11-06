@@ -2,7 +2,7 @@ import { cx } from '@/lib/cx'
 import { formatNumber } from '@/strings'
 import styles from './BarChart.module.css'
 
-export interface ChartBar {
+interface ChartBar {
   key: string
   label: string
   value: number

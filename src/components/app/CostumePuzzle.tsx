@@ -28,7 +28,7 @@ export function PuzzlePicture({ costume }: { costume: CostumeId }) {
 }
 
 /** Papan puzzle kostum: kartu-kartu bergaya tombol yang membuka gambar kucing berkostum. */
-export function CostumePuzzle({ costume, total, pieces, fresh, wait = 0 }: CostumePuzzleProps) {
+function CostumePuzzle({ costume, total, pieces, fresh, wait = 0 }: CostumePuzzleProps) {
   const shown = new Set(pieces)
   const { faces, edges, gaps } = puzzleGrid(total)
   return (

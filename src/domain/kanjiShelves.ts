@@ -1,4 +1,3 @@
-import { cityOfStage } from './city'
 import type { Course, Item } from './content'
 
 /**
@@ -18,52 +17,25 @@ export const SHELF_THEMES = [
   { id: 'jalan', chars: '島乗降近遠' },
 ] as const
 
-export type ShelfId = (typeof SHELF_THEMES)[number]['id'] | 'lainnya'
+type ShelfId = (typeof SHELF_THEMES)[number]['id'] | 'lainnya'
 
-export interface KanjiShelf {
+interface KanjiShelf {
   id: ShelfId
-  city: string
   kanji: Item[]
-  /** Unit tempat kanji paling awal di rak ini mulai dipakai; rak terbuka setelah unit ini tercapai. */
-  unitId: string
-  unitCode: string
 }
 
-/** Unit tiap kanji, dari daftar butir unit di `stages.json`. */
-export function kanjiUnits(
-  course: Course,
-): Map<string, { unitId: string; code: string; city: string }> {
-  const units = new Map<string, { unitId: string; code: string; city: string }>()
-  for (const stage of course.stages) {
-    const city = cityOfStage(course, stage)
-    for (const unit of stage.units) {
-      for (const id of unit.items) {
-        if (id.startsWith('kanji:') && !units.has(id))
-          units.set(id, { unitId: unit.id, code: unit.code, city })
-      }
-    }
-  }
-  return units
-}
-
+/** Rak kanji per tema. Hanya kanji yang dipakai di unit kurikulum (`items` di `stages.json`) yang ditampilkan. */
 export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
-  const units = kanjiUnits(course)
-  const shelves = new Map<string, KanjiShelf>()
+  const inCourse = new Set(
+    course.stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items)),
+  )
+  const shelves = new Map<ShelfId, KanjiShelf>()
   for (const item of kanji) {
-    const home = units.get(item.id)
-    if (!home) continue
+    if (!inCourse.has(item.id)) continue
     const theme = SHELF_THEMES.find((entry) => entry.chars.includes(item.jp))?.id ?? 'lainnya'
-    const key = theme
-    const shelf = shelves.get(key)
+    const shelf = shelves.get(theme)
     if (shelf) shelf.kanji.push(item)
-    else
-      shelves.set(key, {
-        id: theme,
-        city: home.city,
-        kanji: [item],
-        unitId: home.unitId,
-        unitCode: home.code,
-      })
+    else shelves.set(theme, { id: theme, kanji: [item] })
   }
   const order = (id: ShelfId) => {
     const index = SHELF_THEMES.findIndex((theme) => theme.id === id)

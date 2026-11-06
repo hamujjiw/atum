@@ -34,17 +34,13 @@ export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
     .map(({ item }) => item)
 }
 
-/**
- * Dua kanji berikutnya sesuai urutan belajar. `reached`: kanji yang unitnya sudah tercapai di peta; kanji di rak
- * yang masih terkunci belum bisa dipelajari. Tanpa `reached` semua kanji terbuka.
- */
+/** Dua kanji berikutnya sesuai urutan belajar. */
 export function nextKanjiToLearn(
   dictionary: Record<string, Item>,
   srs: Record<string, SrsItem>,
-  reached?: Set<string>,
 ): Item[] {
   return kanjiOrder(dictionary)
-    .filter((item) => !srs[item.id] && (!reached || reached.has(item.id)))
+    .filter((item) => !srs[item.id])
     .slice(0, KANJI_BATCH)
 }
 
@@ -194,7 +190,7 @@ function withBareEnding(questions: Question[]): Question[] {
   return [...rest, ...ending.map((question) => ({ ...question, bare: true }))]
 }
 
-export interface KanjiPlan {
+interface KanjiPlan {
   questions: Question[]
   freshIds: string[]
 }
@@ -210,7 +206,6 @@ export function planKanjiSession(
   dictionary: Record<string, Item>,
   signs: CitySign[] = [],
   wordSrs: Record<string, SrsItem> = {},
-  reached?: Set<string>,
 ): KanjiPlan {
   // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan.
   const weakestWord = (kanji: Item): KanjiWord | undefined =>
@@ -232,7 +227,7 @@ export function planKanjiSession(
   const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
   if (mode === 'learn') {
-    const fresh = nextKanjiToLearn(dictionary, srs, reached)
+    const fresh = nextKanjiToLearn(dictionary, srs)
     const warm = sample(learned, 2)
     const known = [...fresh, ...learned]
     const pool = poolOf(known)

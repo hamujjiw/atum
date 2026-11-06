@@ -31,7 +31,7 @@ function highlight(word: string, kana: string) {
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 
-export function CardView({
+function CardView({
   card,
   romajiMode,
   stage,
@@ -119,7 +119,7 @@ export function CardView({
   )
 }
 
-export function CardDots({ total, index }: { total: number; index: number }) {
+function CardDots({ total, index }: { total: number; index: number }) {
   return (
     <div className={styles.dots} role="img" aria-label={t.lesson.cardProgress(index + 1, total)}>
       {Array.from({ length: total }, (_, dot) => (

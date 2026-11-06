@@ -57,37 +57,6 @@ def taper(x0, y0, x1, y1, w0, w1, bend=0.0):
             f'L{f(x1 - nx * w1 / 2)} {f(y1 - ny * w1 / 2)} Q{f(mx - nx * wm)} {f(my - ny * wm)} {f(x0 - nx * w0 / 2)} {f(y0 - ny * w0 / 2)}Z')
 
 
-def blossom_defs(s):
-    """Bunga sakura lima kelopak bertakik dengan pusat merah muda dan benang sari kuning, dalam tiga warna
-    (terang, sedang, teduh). Ditaruh sekali di defs lalu dipakai ulang dengan <use> supaya berkasnya kecil."""
-    if getattr(s, 'blossoms', None):
-        return s.blossoms
-    petal = 'M0 0 C-3.6 -1.6 -5.6 -6.4 -3 -9.2 Q-1.4 -9.6 0 -7.8 Q1.4 -9.6 3 -9.2 C5.6 -6.4 3.6 -1.6 0 0Z'
-    ids = []
-    for name, edge, mid, core in (('lt', '#FFFFFF', '#FFE9F0', '#F7A9C0'), ('md', '#FFEFF4', '#FBCFDD', '#EE8FAE'),
-                                  ('sh', '#EFD3DC', '#DDB0C0', '#C97E98')):
-        gid = s.uid('bg')
-        s.defs.append(f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="9.6">'
-                      f'<stop offset="0" stop-color="{core}"/><stop offset="0.45" stop-color="{mid}"/>'
-                      f'<stop offset="1" stop-color="{edge}"/></radialGradient>')
-        petals = ''.join(f'<path d="{petal}" transform="rotate({i * 72})"/>' for i in range(5))
-        stamens = ''.join(
-            f'<path d="M0 0 L{f(3.6 * math.cos(a))} {f(3.6 * math.sin(a))}"/>' for a in (i * math.tau / 9 for i in range(9)))
-        dots = ''.join(f'<circle cx="{f(3.8 * math.cos(a))}" cy="{f(3.8 * math.sin(a))}" r="0.55"/>' for a in (i * math.tau / 9 for i in range(9)))
-        bid = s.uid('bl')
-        s.defs.append(f'<g id="{bid}"><g fill="url(#{gid})" stroke="{core}" stroke-width="0.25" stroke-opacity="0.5">{petals}</g>'
-                      f'<g stroke="#E26F92" stroke-width="0.35">{stamens}</g><g fill="#F4C04F">{dots}</g>'
-                      f'<circle r="1.1" fill="#D9557F"/></g>')
-        ids.append(bid)
-    s.blossoms = ids
-    return ids
-
-
-def blossom(s, x, y, size, shade, rot):
-    ids = blossom_defs(s)
-    return f'<use href="#{ids[shade]}" transform="translate({f(x)} {f(y)}) rotate({f(rot)}) scale({f(size / 9.6)})"/>'
-
-
 def sakura_tree(s, x, y, angle, length, width, seed, depth=6, spread=0.55, droop=0.0, bloom=1.0, size=3.2):
     """Pohon sakura: ranting tumbuh bercabang, lalu gerombolan bunga lima kelopak di ujung ranting.
     Tiap gerombolan diberi alas lembut supaya tajuknya terlihat padat, dan bunga di sisi kiri atas (arah cahaya)
@@ -143,20 +112,6 @@ def sakura_tree(s, x, y, angle, length, width, seed, depth=6, spread=0.55, droop
     for i in sorted(by_shade):
         s.add(f'<path d="{"".join(by_shade[i])}" fill="{shades[i]}"/>')
     return spots
-
-
-def sakura_bough(s, d, width, points, seed, size=7.5):
-    """Dahan sakura besar di latar paling depan, dengan bunga yang cukup besar untuk terlihat bentuknya."""
-    rnd = random.Random(seed)
-    s.add(f'<path d="{d}" stroke="#2C2320" stroke-width="{width}" fill="none" stroke-linecap="round"/>')
-    out = []
-    for px, py, r in points:
-        out.append(f'<path d="M{f(px)} {f(py)} l{f(rnd.uniform(-6, 6))} {f(rnd.uniform(2, 8))}" stroke="#3A2D28" stroke-width="1.2" stroke-linecap="round"/>')
-        for _ in range(int(r)):
-            qx, qy = px + rnd.gauss(0, r * 0.9), py + rnd.gauss(0, r * 0.6)
-            shade = rnd.choice((0, 0, 1, 1, 2))
-            out.append(blossom(s, qx, qy, size * rnd.uniform(0.75, 1.15), shade, rnd.uniform(0, 72)))
-    s.add(''.join(out))
 
 
 def straw_hat(s, x, y, r, tilt=0):

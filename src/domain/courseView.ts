@@ -36,10 +36,7 @@ export interface CityView {
   unlocked: boolean
   ticket: boolean
   unitsDone: number
-  /** Unit yang sudah ditulis ditambah unit yang baru direncanakan. */
   unitsTotal: number
-  /** Ada unit yang bisa dimainkan. */
-  available: boolean
 }
 
 export interface CourseView {
@@ -195,11 +192,7 @@ export function buildCourseView(
       unlocked,
       ticket,
       unitsDone: units.filter((unit) => unit.status === 'completed').length,
-      unitsTotal: own.reduce(
-        (sum, stage) => sum + (stage.units.length || (stage.meta.unitCount ?? 0)),
-        0,
-      ),
-      available: units.length > 0,
+      unitsTotal: own.reduce((sum, stage) => sum + stage.units.length, 0),
     }
   })
 
