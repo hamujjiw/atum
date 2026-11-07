@@ -70,4 +70,6 @@ docs/         product and curriculum documents (in Indonesian)
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Third-party data and fonts keep their own licenses listed above.
+- **Code:** [MIT License](LICENSE).
+- **Brand, characters, artwork, audio, and learning content:** all rights reserved. This covers the atum name and logo, the cats, the illustrations, the voice clips, the curriculum, and the interface text. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md) for the full list. You can read them here, but you may not reuse them without permission.
+- **Third-party data and fonts** keep their own licenses, listed under Credits.
