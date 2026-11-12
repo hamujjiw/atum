@@ -95,3 +95,33 @@ export function writePacks(texts, clipHash, speaker) {
   )
   if (notes.length) console.log(`${notes.length} klip perlu didengar: ${CACHE}/periksa.txt`)
 }
+
+/**
+ * Mengisi cache dari paket yang sudah ada. Cache tidak ikut git, jadi di sesi baru semua klip akan dianggap belum
+ * ada padahal sudah tersimpan di src/assets/voice. Paket berisi MP3 yang sama persis dengan berkas cache (lihat
+ * writePacks), jadi potongan bytenya cukup disalin. Hanya entri yang kuncinya sudah ada di index.json dan klipnya
+ * belum ada di cache; teks yang kuncinya baru atau berubah tetap dibuat. Mengembalikan jumlah klip yang disalin.
+ */
+export function fillCacheFromPacks(texts, clipHash) {
+  mkdirSync(CACHE, { recursive: true })
+  const indexPath = join(OUT, 'index.json')
+  if (!existsSync(indexPath)) return 0
+  const { clips } = JSON.parse(readFileSync(indexPath, 'utf8'))
+  const packs = new Map()
+  let taken = 0
+  for (const entry of texts) {
+    const target = join(CACHE, `${clipHash(entry)}.mp3`)
+    const at = clips[entry.key]
+    if (!at || existsSync(target)) continue
+    const [pack, offset, length] = at
+    if (!packs.has(pack)) {
+      const path = join(OUT, `voice-${pack}.bin`)
+      packs.set(pack, existsSync(path) ? readFileSync(path) : null)
+    }
+    const data = packs.get(pack)
+    if (!data || offset + length > data.length) continue
+    writeFileSync(target, data.subarray(offset, offset + length))
+    taken += 1
+  }
+  return taken
+}

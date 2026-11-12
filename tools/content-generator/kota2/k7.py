@@ -46,8 +46,9 @@ def o_form(vid, suffix, meaning, english):
     m, me = core._sense(ITEMS[vid]['meaning']), core._sense(EN[ITEMS[vid]['meaning']])
     fj, fk = 'お' + sj + suffix, 'お' + sk + suffix
     add_entry(fj, fk, meaning.format(m=m), english.format(m=me), item=vid, pos='v', form='o' + suffix)
-    if sj in KANJI_FORMS:
-        surface, uid = KANJI_FORMS[sj]
+    # Bentuk kanji dipakai hanya kalau milik kata kerja itu sendiri; まち (kota) bukan pangkal まちます (menunggu).
+    surface, uid = KANJI_FORMS.get(sj, (None, None))
+    if surface and DICT.get(surface, {}).get('item') == vid:
         KANJI_FORMS[fj] = ('お' + surface + suffix, uid)
         add_entry('お' + surface + suffix, fk, meaning.format(m=m), english.format(m=me), item=vid, pos='v',
                   form='o' + suffix)

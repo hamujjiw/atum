@@ -304,6 +304,31 @@ for (const story of read('stories.json').stories) {
 }
 
 const english = checkLocale('en', fileURLToPath(new URL('../content', import.meta.url)))
+// お待ち (おまちください) pernah tertulis お町 karena まち (kota) punya bentuk kanji. Teks Jepang yang memuat お町 ditolak;
+// soal atau obrolannya disebut lewat id terdekat. Kamus terjemahan (i18n) tidak diperiksa.
+function findOMachi(value, where, file) {
+  if (typeof value === 'string') {
+    if (value.includes('お町'))
+      problems.push(`${file} ${where}: teks Jepang memuat お町 ("${value}"), seharusnya おまち`)
+  } else if (Array.isArray(value)) value.forEach((item) => findOMachi(item, where, file))
+  else if (value && typeof value === 'object') {
+    const here = typeof value.id === 'string' ? value.id : where
+    for (const item of Object.values(value)) findOMachi(item, here, file)
+  }
+}
+const contentFiles = (dir) =>
+  readdirSync(new URL(`../content/${dir}`, import.meta.url), { withFileTypes: true }).flatMap(
+    (entry) =>
+      entry.isDirectory()
+        ? entry.name === 'i18n'
+          ? []
+          : contentFiles(`${dir}${entry.name}/`)
+        : entry.name.endsWith('.json') && !entry.name.startsWith('strokes')
+          ? [`${dir}${entry.name}`]
+          : [],
+  )
+for (const file of contentFiles('')) findOMachi(read(file), '', file)
+
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
 if (problems.length) {

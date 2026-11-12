@@ -1,14 +1,16 @@
 // Membuat klip suara dari scripts/voice/texts.json dengan Azure Speech, lalu menyusun paket suara (pack.mjs).
 // Pakai: `npm run voice`. Kunci dibaca dari AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION, tidak pernah dicetak.
 // Soal pelajaran memakai satu suara; kalimat kucing di obrolan dan cerita (`speaker` di texts.json) memakai
-// suara kucing itu. Klip yang sudah ada di cache tidak dibuat ulang, jadi hanya teks baru yang ditagih.
+// suara kucing itu. Klip yang sudah ada di cache tidak dibuat ulang, jadi hanya teks baru yang ditagih. Cache
+// tidak ikut git, jadi di awal ia diisi dari paket yang sudah ada (fillCacheFromPacks). Kalau lebih dari 300 klip
+// harus dibuat, skrip berhenti kecuali dijalankan dengan VOICE_ALLOW_MANY=1.
 // Supaya jumlah permintaan sedikit (paket F0 membatasi permintaan per menit), beberapa teks dikirim dalam satu
 // permintaan dengan jeda hening panjang di antaranya, lalu dipotong lagi di jeda itu. Kelompok yang jumlah
 // potongannya tidak cocok dibuat ulang satu per satu.
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { CACHE, RATE, encode, pcm16, writePacks } from './pack.mjs'
+import { CACHE, RATE, encode, fillCacheFromPacks, pcm16, writePacks } from './pack.mjs'
 
 /** Suara tiap pembicara. `guide` dipakai soal pelajaran dan semua teks tanpa pembicara. */
 const VOICES = {
@@ -109,6 +111,7 @@ function save(item, samples) {
 }
 
 mkdirSync(CACHE, { recursive: true })
+const taken = fillCacheFromPacks(texts, clipHash)
 const jobs = texts
   .map((entry) => ({
     id: clipHash(entry),
@@ -118,6 +121,16 @@ const jobs = texts
   }))
   .filter((job, index, all) => all.findIndex((other) => other.id === job.id) === index)
   .filter((job) => !existsSync(join(CACHE, `${job.id}.mp3`)))
+
+console.log(`${taken} klip diambil dari paket, ${jobs.length} perlu dibuat dengan Azure.`)
+const MANY = 300
+if (jobs.length > MANY && process.env.VOICE_ALLOW_MANY !== '1') {
+  console.error(
+    `Berhenti: ${jobs.length} klip perlu dibuat (batas ${MANY}). Biasanya ini berarti paket di src/assets/voice tidak ` +
+      'cocok dengan texts.json. Periksa dulu; kalau memang disengaja, jalankan dengan VOICE_ALLOW_MANY=1.',
+  )
+  process.exit(1)
+}
 
 const groups = Object.values(Object.groupBy(jobs, (job) => `${job.voice}|${job.slow}`))
 const batches = groups.flatMap((group) => {

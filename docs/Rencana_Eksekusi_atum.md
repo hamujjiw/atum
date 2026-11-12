@@ -1,6 +1,6 @@
 # Rencana Eksekusi
 
-Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026).
+Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). Langkah bertanda ✓ sudah selesai.
 
 ## Dokumen
 
@@ -16,7 +16,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026).
 
 ## Cara menjalankan
 
-1. **Gabungkan branch `claude/modest-bell-20saj6` ke `main` dulu.** Sesi baru mulai dari `main`.
+1. **Sesi baru mulai dari branch default `claude/new-session-2823kr`.** Repo ini tidak punya `main`. Setiap sesi yang selesai harus digabung kembali ke branch default supaya sesi berikutnya membaca dokumen dan kode terbaru.
 2. **Satu langkah, satu sesi baru.** Tempel satu prompt, selesai, tutup. Konteks yang menumpuk membuat setiap putaran lebih mahal.
 3. **Pilih model sesuai kolom Model** di tabel di bawah.
 
@@ -24,9 +24,9 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026).
 
 | Langkah | Model | Isi | Butuh dulu |
 | --- | --- | --- | --- |
-| V0 | Sonnet | Cache suara diisi dari paket (wajib sebelum `npm run voice` mana pun) | |
-| P1 | Sonnet | Suara partikel | |
-| P2 | Sonnet | Perbaikan お町 | |
+| V0 ✓ | Sonnet | Cache suara diisi dari paket (wajib sebelum `npm run voice` mana pun) | |
+| P1 ✓ | Sonnet | Suara partikel | |
+| P2 ✓ | Sonnet | Perbaikan お町 | |
 | K1 | Sonnet | Kucing tanpa tumbuh | |
 | K2 | Sonnet | Koban dan koleksi, migrasi Supabase | K1 |
 | K3 | Sonnet | Hapus puzzle | K2 |

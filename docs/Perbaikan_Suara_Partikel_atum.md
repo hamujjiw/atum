@@ -1,6 +1,6 @@
 # Perbaikan: Suara Kata Satu Suku Kata di Pelajaran
 
-Status: **siap dieksekusi**, hasil audit 12 November 2026. Laporan pemilik proyek: di Belajar, kata seperti か, を, は, の tidak berbunyi saat diketuk.
+Status: **selesai** (P1, commit `a0b1be6`). Hasil audit 12 November 2026. Laporan pemilik proyek: di Belajar, kata seperti か, を, は, の tidak berbunyi saat diketuk.
 
 ## 1. Penyebab
 
