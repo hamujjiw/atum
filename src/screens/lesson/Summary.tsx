@@ -1,6 +1,8 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { KobanIcon } from '@/components/app/KobanIcon'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
+import { kobanFromXp } from '@/domain/closet'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -237,10 +239,8 @@ export function Summary({
               </div>
             )}
             <div className={styles.listRow}>
-              <Cat face size={30} animated={false} label="" />
-              <span className={styles.flex}>
-                {t.summary.xpTotal(formatNumber(outcome.xpTotal))}
-              </span>
+              <KobanIcon size={30} />
+              <span className={styles.flex}>{t.koban.gain(kobanFromXp(outcome.xpGained))}</span>
             </div>
           </div>
         </div>

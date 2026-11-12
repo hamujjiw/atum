@@ -21,6 +21,27 @@ import {
   stagePieces,
   stagePuzzles,
 } from '../../src/domain/costume.ts'
+import {
+  availableIds,
+  balance,
+  buy,
+  canBuy,
+  CATALOG,
+  catalogEntry,
+  emptyCloset,
+  grantPlacement,
+  inShop,
+  kobanFromXp,
+  LEGACY_REFUND,
+  migrateLegacy,
+  normalizeCloset,
+  openCities,
+  PRICES,
+  priceOf,
+} from '../../src/domain/closet.ts'
+import { COSTUMES, isCostume } from '../../src/domain/costume.ts'
+import { newUser } from '../../src/services/local/defaults.ts'
+import type { Course } from '../../src/domain/content.ts'
 import { pickInvite } from '../../src/domain/hosts.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
 import { matchesSamples, toleranceScale } from '../../src/domain/strokeMatch.ts'
@@ -182,6 +203,164 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
     expect(new Set(short).size).toBe(18)
     expect(Math.max(...short)).toBeLessThanOrEqual(23)
   }
+})
+
+test('koban: 1 XP = 1 koban dan saldo dihitung dari XP, bonus, dan yang dibelanjakan', () => {
+  expect(kobanFromXp(15)).toBe(15)
+  expect(PRICES).toEqual({ biasa: 150, spesial: 300, langka: 600 })
+  expect(LEGACY_REFUND).toBe(150)
+  const closet = { ...emptyCloset(1), bonus: 300, spent: 450 }
+  expect(balance({ xpTotal: 900 }, closet)).toBe(750)
+  // XP tidak pernah berkurang karena belanja, dan saldo tidak pernah negatif.
+  expect(balance({ xpTotal: 100 }, { ...emptyCloset(1), spent: 150 })).toBe(0)
+  expect(balance({ xpTotal: 0 }, emptyCloset())).toBe(0)
+})
+
+test('katalog kostum: tingkat, harga, dan kostum rancangan yang belum punya gambar', () => {
+  const ids = CATALOG.map((entry) => entry.id)
+  expect(new Set(ids).size).toBe(ids.length)
+  // Kostum dengan gambar harus dikenal aplikasi; yang rancangan belum boleh ada di daftar kostum.
+  for (const entry of CATALOG) expect(isCostume(entry.id)).toBe(entry.available)
+  expect(CATALOG.filter((entry) => !entry.available).map((entry) => entry.id)).toEqual([
+    'es-krim',
+    'kondektur',
+    'tukang-pos',
+    'syal',
+    'tuan',
+  ])
+  expect(availableIds().every((id) => (COSTUMES as readonly string[]).includes(id))).toBe(true)
+  expect(priceOf(catalogEntry('katak')!)).toBe(150)
+  expect(priceOf(catalogEntry('kitsune')!)).toBe(300)
+  expect(priceOf(catalogEntry('raja')!)).toBe(600)
+  expect(priceOf(catalogEntry('samurai')!)).toBe(0)
+  // Toko hanya menampilkan yang gambarnya ada, bukan eksklusif, dan kotanya sudah terbuka.
+  const shop = (cities: string[]) =>
+    CATALOG.filter((entry) => inShop(entry, cities)).map((entry) => entry.id)
+  expect(shop(['fukuoka'])).not.toContain('es-krim')
+  expect(shop(['fukuoka'])).not.toContain('samurai')
+  expect(shop(['fukuoka'])).not.toContain('momo')
+  expect(shop(['fukuoka', 'hiroshima', 'okayama'])).toContain('momo')
+})
+
+test('beli kostum: saldo kurang, sudah dimiliki, belum tersedia, dan kota belum terbuka', () => {
+  const cities = ['fukuoka']
+  const stats = { xpTotal: 450 }
+  const empty = emptyCloset(1)
+
+  expect(canBuy(stats, empty, 'katak', cities)).toEqual({ ok: true, price: 150 })
+  expect(canBuy({ xpTotal: 100 }, empty, 'katak', cities)).toEqual({
+    ok: false,
+    reason: 'balance',
+    short: 50,
+  })
+  expect(canBuy(stats, empty, 'kitsune', cities)).toEqual({ ok: true, price: 300 })
+  expect(canBuy(stats, empty, 'raja', cities)).toEqual({ ok: false, reason: 'balance', short: 150 })
+  expect(canBuy(stats, empty, 'es-krim', cities)).toEqual({ ok: false, reason: 'unavailable' })
+  expect(canBuy(stats, empty, 'samurai', cities)).toEqual({ ok: false, reason: 'notForSale' })
+  expect(canBuy(stats, empty, 'bebek', cities)).toEqual({ ok: false, reason: 'unknown' })
+  expect(canBuy(stats, empty, 'momo', cities)).toEqual({ ok: false, reason: 'locked' })
+  expect(canBuy(stats, empty, 'momo', [...cities, 'okayama'])).toEqual({ ok: true, price: 150 })
+
+  const bought = buy(stats, empty, 'katak', cities, 1000)
+  if (!bought.ok) throw new Error('seharusnya berhasil')
+  expect(bought.closet.owned.katak).toEqual({ at: 1000, price: 150, from: 'shop' })
+  expect(bought.closet.spent).toBe(150)
+  expect(bought.price).toBe(150)
+  expect(bought.balance).toBe(300)
+  // Closet awal tidak diubah, dan membeli lagi ditolak.
+  expect(empty.owned).toEqual({})
+  expect(canBuy(stats, bought.closet, 'katak', cities)).toEqual({ ok: false, reason: 'owned' })
+
+  const second = buy(stats, bought.closet, 'kitsune', cities, 2000)
+  if (!second.ok) throw new Error('seharusnya berhasil')
+  expect(second.closet.spent).toBe(450)
+  expect(second.balance).toBe(0)
+  expect(buy(stats, second.closet, 'usagi', cities, 3000)).toMatchObject({
+    ok: false,
+    reason: 'balance',
+    short: 150,
+  })
+})
+
+test('kota terbuka untuk Toko: Okayama baru terbuka lewat tiket atau unit sebelumnya', () => {
+  const course = stagesJson as unknown as Course
+  expect(openCities(course, emptyProgress())).toEqual(['fukuoka'])
+  const progress = emptyProgress()
+  progress.units['tiket-hiroshima'] = { status: 'completed' }
+  progress.units['tiket-okayama'] = { status: 'completed' }
+  expect(openCities(course, progress)).toEqual(['fukuoka', 'hiroshima', 'okayama'])
+})
+
+test('migrasi kostum: yang ada di katalog gratis, yang pensiun dikembalikan 150 koban', () => {
+  const closet = migrateLegacy(['katak', 'bebek', 'samurai', 'jam-weker', 'katak'], {
+    fromPlacement: ['samurai'],
+    now: 5,
+  })
+  expect(closet.migrated).toBe(1)
+  expect(closet.owned).toEqual({
+    katak: { at: 5, price: 0, from: 'legacy' },
+    samurai: { at: 5, price: 0, from: 'placement' },
+  })
+  // Dua kostum pensiun (bebek, jam-weker), kostum kembar tidak dihitung dua kali.
+  expect(closet.bonus).toBe(2 * LEGACY_REFUND)
+  expect(closet.spent).toBe(0)
+  expect(migrateLegacy([], { now: 1 })).toEqual(emptyCloset(1))
+
+  const granted = grantPlacement(emptyCloset(1), ['samurai'], 9)
+  expect(granted.owned.samurai).toEqual({ at: 9, price: 0, from: 'placement' })
+  expect(grantPlacement(granted, ['samurai'], 99).owned.samurai?.at).toBe(9)
+
+  expect(normalizeCloset({})).toEqual(emptyCloset(0))
+  expect(normalizeCloset(null)).toEqual(emptyCloset(0))
+  expect(
+    normalizeCloset({
+      owned: { katak: { at: 1, price: 0, from: 'legacy' }, hantu: {} },
+      spent: 150,
+    }),
+  ).toMatchObject({ owned: { katak: { at: 1 } }, spent: 150, migrated: 0 })
+})
+
+test('migrasi kostum saat dimuat: dari kepemilikan sistem keping, sekali saja, dan kostum pensiun dilepas', () => {
+  const course = stagesJson as unknown as Course
+  const unitsOf = (stageId: number) =>
+    course.stages.find((stage) => stage.id === stageId)!.units.map((unit) => unit.id)
+  const base = () => {
+    const state = initialState()
+    state.user = { ...newUser(1111), contentVersion: 11, closet: undefined, costume: 'bebek' }
+    // Tahap 1 (onigiri, katak, maneki: semuanya di katalog) dan tahap 2 (jam-weker, bebek, daruma: pensiun) tamat.
+    for (const id of [...unitsOf(1), ...unitsOf(2)])
+      state.progress.units[id] = { status: 'completed', testScore: 0.9 }
+    return state
+  }
+
+  const state = base()
+  const next = migrate(state, 77)
+  const closet = next.user!.closet!
+  expect(Object.keys(closet.owned).sort()).toEqual(['katak', 'maneki', 'onigiri'])
+  expect(closet.owned.katak).toEqual({ at: 77, price: 0, from: 'legacy' })
+  expect(closet.bonus).toBe(3 * LEGACY_REFUND)
+  expect(closet.migrated).toBe(1)
+  // Kostum yang dipakai sudah pensiun: dilepas. XP tidak berubah, jadi saldo awal = XP + pengembalian.
+  expect(next.user!.costume).toBeNull()
+  expect(balance(next.user!.stats, closet)).toBe(next.user!.stats.xpTotal + 450)
+  // Hanya sekali: dimuat lagi tidak mengubah apa pun, juga setelah ada pembelian.
+  expect(migrate(next, 99)).toEqual(next)
+
+  // Kostum yang dipakai masih ada di katalog: tetap dipakai.
+  const keep = base()
+  keep.user = { ...keep.user!, costume: 'katak' }
+  expect(migrate(keep, 1).user!.costume).toBe('katak')
+
+  // Samurai hadiah tes awal ikut dipindah dengan tanda `placement`.
+  const placed = base()
+  placed.progress.placement = { result: unitsOf(2)[0]!, takenAt: 1 }
+  expect(migrate(placed, 1).user!.closet!.owned.samurai?.from).toBe('placement')
+
+  // Akun baru langsung dianggap sudah dimigrasi dan tidak dapat kostum atau pengembalian.
+  const fresh = initialState()
+  fresh.user = newUser(5)
+  expect(fresh.user.closet).toEqual(emptyCloset(1))
+  expect(migrate(fresh, 1).user!.closet).toEqual(emptyCloset(1))
 })
 
 test('kucing tidak tumbuh: data lama dengan catStage dan lencana anak-kucing dimuat tanpa lencana itu', () => {

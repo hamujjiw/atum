@@ -282,7 +282,7 @@ test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async
   await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
 })
 
-test('jari paw selesai: XP yang didapat menghitung naik ke total', async ({ page }) => {
+test('jari paw selesai: koban yang didapat menghitung naik ke saldo', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
   // Dua sesi pertama Unit 3 Pelajaran 1 sudah selesai, jadi sesi ini menuntaskan jarinya.
   await page.evaluate(() => {
@@ -301,8 +301,9 @@ test('jari paw selesai: XP yang didapat menghitung naik ke total', async ({ page
   await summaryNext(page)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
-  await expect(page.getByText(/^\+3\d XP$/)).toBeVisible()
-  await expect(page.getByText('Total XP kamu')).toBeVisible()
+  // 1 XP = 1 koban: tiga sesi di jari ini memberi 3x koban, dan saldonya menghitung naik.
+  await expect(page.getByText(/^\+3\d koban$/)).toBeVisible()
+  await expect(page.getByText('Saldo koban kamu')).toBeVisible()
   await button(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/belajar/)
   // XP sesi terbang ke bar atas, lalu hadiahnya hilang sendiri.

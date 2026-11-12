@@ -413,7 +413,6 @@ export const t = {
     goalReached: 'Target hari ini tercapai!',
     streakUp: (days: number) => `Streak ${days} hari`,
     sessionProgress: (done: number, total: number) => `Sesi ${done} dari ${total} selesai`,
-    xpTotal: (xp: string) => `Total XP kamu: ${xp}`,
     badge: 'Lencana baru',
     retryTest: 'Coba lagi',
     backToMap: 'Kembali ke peta',
@@ -570,8 +569,14 @@ export const t = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · jari paw selesai`,
     title: (finger: number) => `Jari ke-${finger} selesai!`,
-    total: 'Total XP kamu',
-    xp: (xp: string) => `${xp} XP`,
+    total: 'Saldo koban kamu',
+  },
+
+  koban: {
+    /** Jumlah saldo, misalnya "1.240 koban". */
+    amount: (koban: number) => `${formatNumber(koban)} koban`,
+    /** Koban yang baru didapat, sama banyak dengan XP-nya. */
+    gain: (koban: number) => `+${formatNumber(koban)} koban`,
   },
 
   romajiNotice: {

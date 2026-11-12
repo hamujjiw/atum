@@ -1,4 +1,6 @@
 import { cleanCatName } from '@/domain/catLook'
+import { buy, emptyCloset, grantPlacement, openCities } from '@/domain/closet'
+import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
@@ -19,7 +21,7 @@ import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, newSrsItem, type SrsItem } from '@/domain/srs'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
-import { contentService, kanaTable } from './contentService'
+import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
 import { store } from './store'
 
@@ -176,11 +178,18 @@ export const progressService: ProgressService = {
       })
       const badges = { ...user.badges }
       for (const badge of kanaBadge(srsItems)) badges[badge] ??= now
+      // Kostum hadiah tes awal (Samurai) langsung masuk lemari.
+      const closet = grantPlacement(
+        user.closet ?? emptyCloset(1),
+        placementCostumes(course, startUnit),
+        now,
+      )
       return {
         ...state,
         user: {
           ...user,
           badges,
+          closet,
           onboarding: user.onboarding ? { ...user.onboarding, startUnit } : user.onboarding,
         },
         progress: {
@@ -590,6 +599,21 @@ export const progressService: ProgressService = {
 
   async setCostume(costume) {
     store.setState((state) => (state.user ? { ...state, user: { ...state.user, costume } } : state))
+  },
+
+  async buyCostume(id) {
+    const state = store.getState()
+    const user = state.user
+    if (!user) return { ok: false, reason: 'noUser' }
+    const result = buy(
+      user.stats,
+      user.closet ?? emptyCloset(1),
+      id,
+      openCities(course, state.progress),
+      Date.now(),
+    )
+    if (result.ok) store.replace({ ...state, user: { ...user, closet: result.closet } })
+    return result
   },
 
   async setReason(reason) {

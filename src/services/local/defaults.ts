@@ -1,3 +1,4 @@
+import { emptyCloset } from '@/domain/closet'
 import { CURRICULUM_VERSION } from '@/domain/progressModel'
 import type { UserDoc } from '../types'
 
@@ -9,6 +10,8 @@ export function newUser(now: number): UserDoc {
     createdAt: now,
     contentVersion: CURRICULUM_VERSION,
     onboarding: null,
+    // Akun baru tidak punya kostum dari sistem keping, jadi tidak ada yang dimigrasi.
+    closet: emptyCloset(1),
     settings: { autoAudio: true, sfx: true, music: true, haptics: true, furigana: 'always' },
     stats: {
       xpTotal: 0,

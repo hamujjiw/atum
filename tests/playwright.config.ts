@@ -17,6 +17,10 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     viewport: { width: 390, height: 844 },
     locale: 'id-ID',
+    // Chromium yang terpasang terpisah (mis. PW_CHROMIUM=/opt/pw-browsers/chromium); kosong memakai bawaan Playwright.
+    ...(process.env.PW_CHROMIUM
+      ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } }
+      : {}),
   },
   webServer: [
     {

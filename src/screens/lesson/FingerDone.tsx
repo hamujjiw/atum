@@ -1,14 +1,16 @@
+import { KobanAmount } from '@/components/app/KobanIcon'
 import { Button, Cat } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
+import { useKoban } from '@/hooks/useCloset'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
-import { formatNumber, t } from '@/strings'
+import { t } from '@/strings'
 import styles from './FingerDone.module.css'
 import lesson from './Lesson.module.css'
 
-/** Angka XP mulai menghitung naik setelah jari paw menyala. */
+/** Angka koban mulai menghitung naik setelah jari paw menyala. */
 const COUNT_AT = 900
 const COUNT_MS = 1400
 
@@ -19,24 +21,23 @@ interface FingerDoneProps {
   finger: number
   /** Jari mana saja di unit ini yang sudah selesai, dari kiri ke kanan. */
   done: boolean[]
-  xpTotal: number
-  /** XP yang didapat dari semua sesi jari ini. */
-  xpGained: number
+  /** Koban yang didapat dari semua sesi jari ini (1 XP = 1 koban). */
+  kobanGained: number
   onContinue: () => void
 }
 
-/** Layar setelah satu jari paw (satu pelajaran) selesai: XP yang baru didapat menghitung naik ke total. */
+/** Layar setelah satu jari paw (satu pelajaran) selesai: koban yang baru didapat menghitung naik ke saldo. */
 export function FingerDone({
   unitCode,
   lessonTitle,
   finger,
   done,
-  xpTotal,
-  xpGained,
+  kobanGained,
   onContinue,
 }: FingerDoneProps) {
   useScrollTop()
-  const shown = useCountUp(xpTotal, COUNT_AT, COUNT_MS, Math.max(0, xpTotal - xpGained))
+  const koban = useKoban()
+  const shown = useCountUp(koban, COUNT_AT, COUNT_MS, Math.max(0, koban - kobanGained))
 
   return (
     <div className={lesson.summary}>
@@ -69,11 +70,13 @@ export function FingerDone({
           <div className={styles.catWrap}>
             <Cat mood="happy" size={150} label="" />
             <span className={cx(styles.gain, lesson.popIn)} style={delay(COUNT_AT - 150)}>
-              +{xpGained} XP
+              {t.koban.gain(kobanGained)}
             </span>
           </div>
           <span className={styles.stage}>{t.fingerDone.total}</span>
-          <span className={styles.numbers}>{t.fingerDone.xp(formatNumber(shown))}</span>
+          <KobanAmount className={styles.numbers} size={20}>
+            {t.koban.amount(shown)}
+          </KobanAmount>
         </div>
       </div>
       <div className={cx(lesson.footer, lesson.rise)} style={delay(650)}>

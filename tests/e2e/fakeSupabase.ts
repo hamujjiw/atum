@@ -185,7 +185,8 @@ export async function fakeSupabase(page: Page, users: FakeUser[]) {
         return json(route, 401, { code: 'PGRST303', message: 'JWT issued at future' })
       const id = url.searchParams.get(keyOf(table))?.replace('eq.', '')
       const row = id ? rows.get(id) : undefined
-      return json(route, 200, row ? [row] : [])
+      // Kolom closet NOT NULL default '{}' di server: baris lama tanpa kolom itu terbaca kosong.
+      return json(route, 200, row ? [table === 'profiles' ? { closet: {}, ...row } : row] : [])
     }
     if (request.method() === 'POST') {
       const body = request.postDataJSON() as Row | Row[]

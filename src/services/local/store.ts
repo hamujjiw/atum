@@ -1,7 +1,10 @@
+import type { Course } from '@/domain/content'
+import { legacyCloset } from '@/domain/closet'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
+import courseJson from '../../../content/stages.json' with { type: 'json' }
 
 const KEY = 'atum:v1'
 
@@ -114,8 +117,26 @@ function splitUnits(state: AppState): AppState {
   }
 }
 
-export function migrate(input: AppState): AppState {
-  const state = splitUnits(shiftCities(resetCurriculum(input)))
+/**
+ * Kostum dari sistem keping pindah ke lemari sekali saja (`closet.migrated`): yang ada di katalog baru masuk gratis,
+ * sisanya dikembalikan sebagai koban. Kostum yang dipakai dilepas kalau sudah pensiun. Hasilnya ikut terkirim ke
+ * akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
+ */
+function migrateCloset(state: AppState, now: number): AppState {
+  const user = state.user
+  if (!user || user.closet?.migrated) return state
+  const { closet, costume } = legacyCloset(
+    courseJson as unknown as Course,
+    state.progress,
+    user.createdAt,
+    user.costume,
+    now,
+  )
+  return { ...state, user: { ...user, closet, costume } }
+}
+
+export function migrate(input: AppState, now = Date.now()): AppState {
+  const state = migrateCloset(splitUnits(shiftCities(resetCurriculum(input))), now)
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

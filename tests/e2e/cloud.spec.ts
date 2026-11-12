@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
+import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -35,6 +36,7 @@ function seedProfile(
   id: string,
   name: string,
   version = CURRICULUM_VERSION,
+  extra: Record<string, unknown> = {},
 ) {
   server.seed('profiles', {
     id,
@@ -49,8 +51,19 @@ function seedProfile(
     history: {},
     badges: {},
     created_at: new Date().toISOString(),
+    ...extra,
   })
   server.seed('srs', { user_id: id, items: {} })
+}
+
+/** Unit yang tamat di satu tahap, supaya kostum sistem keping lengkap. */
+function completedUnits(...stageIds: number[]) {
+  const stages = (stagesJson as { stages: { id: number; units: { id: string }[] }[] }).stages
+  return Object.fromEntries(
+    stages
+      .filter((stage) => stageIds.includes(stage.id))
+      .flatMap((stage) => stage.units.map((unit) => [unit.id, { status: 'completed' }])),
+  )
 }
 
 async function localState(page: Page) {
@@ -73,6 +86,14 @@ async function signInWithEmail(page: Page, email: string, password: string) {
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
   seedProfile(server, RINA.id, 'Rina')
+  // Tahap 1 tamat, jadi katak yang dipakai memang dimiliki dan tetap dipakai setelah dipindah ke lemari.
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: completedUnits(1),
+    placement: null,
+    guest_lesson_used: false,
+  })
   await start(page)
   await expect(page.getByText(/disimpan di akun/)).toHaveCount(0)
   await signInWithEmail(page, RINA.email, RINA.password)
@@ -95,6 +116,82 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
     )
     .toBe(4)
   expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
+})
+
+test('akun: kostum sistem keping dipindah ke lemari saat masuk lalu terkirim ke kolom closet', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  // Kolom closet masih kosong (baris lama). Tahap 1 (katak, onigiri, maneki) dan tahap 2 (kostum pensiun) tamat.
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet: {} })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: completedUnits(1, 2),
+    placement: null,
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+
+  const local = (await localState(page)).user
+  expect(local.closet.migrated).toBe(1)
+  expect(Object.keys(local.closet.owned).sort()).toEqual(['katak', 'maneki', 'onigiri'])
+  expect(local.closet.bonus).toBe(450)
+  expect(local.costume).toBe('katak')
+
+  // Hasil migrasi dikirim balik ke akun tanpa menunggu perubahan lain.
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
+    .toBe(1)
+  const sent = server.tables.profiles.get(RINA.id)?.closet as {
+    owned: Record<string, { from: string }>
+    bonus: number
+    spent: number
+  }
+  expect(Object.keys(sent.owned).sort()).toEqual(['katak', 'maneki', 'onigiri'])
+  expect(sent.owned.katak?.from).toBe('legacy')
+  expect(sent.bonus).toBe(450)
+  expect(sent.spent).toBe(0)
+  expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
+})
+
+test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi lagi', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  const closet = {
+    owned: { raja: { at: 5, price: 600, from: 'shop' } },
+    spent: 600,
+    bonus: 0,
+    migrated: 1,
+  }
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet, costume: 'raja' })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: completedUnits(1, 2),
+    placement: null,
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+
+  const local = (await localState(page)).user
+  expect(local.closet).toEqual(closet)
+  expect(local.costume).toBe('raja')
+
+  // Perubahan lain mengirim lemari yang sama, tanpa kostum lama atau pengembalian.
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'Serius' }).click()
+  await expect
+    .poll(
+      () => (server.tables.profiles.get(RINA.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
+    )
+    .toBe(4)
+  expect(server.tables.profiles.get(RINA.id)?.closet).toEqual(closet)
 })
 
 test('akun: lupa kata sandi mengirim tautan, lalu sandi baru dipakai untuk masuk', async ({

@@ -392,7 +392,6 @@ export const t: Strings = {
     goalReached: "Today's goal is done!",
     streakUp: (days: number) => `${days}-day streak`,
     sessionProgress: (done: number, total: number) => `Session ${done} of ${total} done`,
-    xpTotal: (xp: string) => `Your total XP: ${xp}`,
     badge: 'New badge',
     retryTest: 'Try again',
     backToMap: 'Back to the map',
@@ -541,8 +540,12 @@ export const t: Strings = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · paw toe done`,
     title: (finger: number) => `Toe ${finger} done!`,
-    total: 'Your total XP',
-    xp: (xp: string) => `${xp} XP`,
+    total: 'Your koban balance',
+  },
+
+  koban: {
+    amount: (koban: number) => `${formatNumber(koban)} koban`,
+    gain: (koban: number) => `+${formatNumber(koban)} koban`,
   },
 
   romajiNotice: {

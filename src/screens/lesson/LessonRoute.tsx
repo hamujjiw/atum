@@ -4,6 +4,7 @@ import { PuzzleCard } from '@/components/app/CostumePuzzle'
 import { PuzzlePop } from '@/components/app/PuzzlePop'
 import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { kobanFromXp } from '@/domain/closet'
 import { newPieces, stagePieces, stagePuzzles } from '@/domain/costume'
 import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
@@ -174,8 +175,7 @@ export function LessonRoute() {
         lessonTitle={found.lesson.title}
         finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
         done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
-        xpTotal={outcome.xpTotal}
-        xpGained={outcome.lessonXp}
+        kobanGained={kobanFromXp(outcome.lessonXp)}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )

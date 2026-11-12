@@ -50,6 +50,7 @@ export type Database = {
       profiles: {
         Row: {
           badges: Json
+          closet: Json
           content_version: number
           costume: string | null
           created_at: string
@@ -65,6 +66,7 @@ export type Database = {
         }
         Insert: {
           badges?: Json
+          closet?: Json
           content_version?: number
           costume?: string | null
           created_at?: string

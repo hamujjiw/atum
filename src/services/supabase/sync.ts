@@ -1,4 +1,5 @@
 import type { Session, User } from '@supabase/supabase-js'
+import { normalizeCloset } from '@/domain/closet'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
@@ -107,6 +108,8 @@ export function createSync(supabase: SupabaseClient) {
         // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
         mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
         costume: isCostume(row.costume) ? row.costume : null,
+        // Kolom kosong (`{}`) berarti akun ini belum dimigrasi dari sistem keping: migrate() yang mengisinya.
+        closet: normalizeCloset(row.closet),
         settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
         stats: {
           ...base.stats,
@@ -154,6 +157,7 @@ export function createSync(supabase: SupabaseClient) {
         content_version: user.contentVersion,
         mascot: user.mascot ?? DEFAULT_MASCOT,
         costume: user.costume ?? null,
+        closet: json(user.closet ?? {}),
         onboarding: json(user.onboarding),
         settings: json(user.settings),
         stats: json(user.stats),
@@ -253,8 +257,11 @@ export function createSync(supabase: SupabaseClient) {
       })
       apply(next)
       connectedUid = uid
-      // Progres akun dari kurikulum lama baru saja di-reset: kirim balik supaya akun ikut berganti versi.
-      const reset = next.user?.contentVersion !== remote.user.contentVersion
+      // Progres akun dari kurikulum lama baru saja di-reset, atau kostumnya baru dipindah ke lemari: kirim balik
+      // supaya akun ikut berganti.
+      const reset =
+        next.user?.contentVersion !== remote.user.contentVersion ||
+        next.user?.closet?.migrated !== remote.user.closet?.migrated
       writeMeta({ uid, dirty: reset })
       if (reset) await flush()
       return

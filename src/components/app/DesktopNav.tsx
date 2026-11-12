@@ -1,11 +1,13 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, Paw, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
+import { useKoban } from '@/hooks/useCloset'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { formatNumber, t } from '@/strings'
+import { KobanAmount } from './KobanIcon'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
 import styles from './Desktop.module.css'
@@ -72,6 +74,7 @@ export function DesktopRail() {
   const { pathname } = useLocation()
   const { auth } = useAppState()
   const stats = useStats()
+  const koban = useKoban()
   const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
   const due = stats.due.length
@@ -106,7 +109,7 @@ export function DesktopRail() {
         <section className={cx(styles.card, styles.column, styles.catCard)}>
           <Cat size={120} label={t.cat.mood.idle} />
           <span className={styles.cardTitle}>{catName}</span>
-          <span className={styles.muted}>{t.home.xpLabel(stats.xp)}</span>
+          <KobanAmount className={styles.muted}>{t.koban.amount(koban)}</KobanAmount>
         </section>
       )}
       {auth.status !== 'linked' && !onProfile && (

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { CatLooks } from '@/components/app/CatLooks'
+import { KobanAmount } from '@/components/app/KobanIcon'
 import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
@@ -13,6 +14,7 @@ import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
+import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -86,6 +88,7 @@ export function Profile() {
   const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | null>(null)
   const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
+  const koban = useKoban()
   const mascot = useMascot()
   const catName = useCatName()
   const savedLook = useCatLook()
@@ -237,7 +240,7 @@ export function Profile() {
             <Cat size={64} animated={false} label="" />
             <div className={styles.catText}>
               <h2 className={styles.cardTitle}>{catName}</h2>
-              <span className={page.micro}>{t.home.xpLabel(stats.xp)}</span>
+              <KobanAmount className={page.micro}>{t.koban.amount(koban)}</KobanAmount>
             </div>
           </div>
           <button

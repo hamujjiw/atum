@@ -14,6 +14,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
+import type { BuyResult, Closet } from '@/domain/closet'
 import type { CostumeId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
@@ -22,6 +23,7 @@ import type { ReportKind } from '@/domain/questionReport'
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
 export type { MascotId } from '@/domain/mascot'
+export type { BuyResult, Closet } from '@/domain/closet'
 
 export type KanaKnowledge = 'none' | 'hiragana' | 'both'
 export type Provider = 'google' | 'email'
@@ -76,6 +78,8 @@ export interface UserDoc {
   mascot?: MascotId
   /** Kostum yang sedang dipakai. Kosong berarti tanpa kostum. */
   costume?: CostumeId | null
+  /** Kostum yang dimiliki, koban yang dibelanjakan, dan koban bonus. Kosong berarti belum dimigrasi dari sistem keping. */
+  closet?: Closet
   settings: Settings
   stats: Stats & { timezone: string }
   history: Record<string, DayHistory>
@@ -342,6 +346,8 @@ export interface ProgressService {
   setCatLook(look: CatLook, name: string): Promise<void>
   /** Memakai kostum yang sudah dimiliki, atau null untuk melepasnya. */
   setCostume(costume: CostumeId | null): Promise<void>
+  /** Membeli kostum dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
+  buyCostume(id: string): Promise<BuyResult | { ok: false; reason: 'noUser' }>
 }
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
