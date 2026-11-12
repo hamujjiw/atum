@@ -1,18 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
-import { PuzzleCard } from '@/components/app/CostumePuzzle'
-import { PuzzlePop } from '@/components/app/PuzzlePop'
 import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { kobanFromXp } from '@/domain/closet'
-import { newPieces, stagePieces, stagePuzzles } from '@/domain/costume'
 import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { usePuzzleSeed } from '@/hooks/useMascot'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { LessonOutcome } from '@/services/types'
@@ -61,13 +57,10 @@ export function LessonRoute() {
   )
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
-  const seed = usePuzzleSeed()
-  const stageMeta = course.stages.find((stage) => stage.id === found?.unit.stage)
   const [start] = useState(() => ({
     srs: srs.items,
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
-    pieces: stageMeta ? stagePieces(stageMeta, progress, seed) : 0,
   }))
   const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
     sessionIndex
@@ -181,27 +174,15 @@ export function LessonRoute() {
     )
   }
 
-  // Sesi yang pertama kali selesai memberi keping acak untuk salah satu kostum tahap ini, kadang dua.
-  // Kalau salah satunya melengkapi kostum, keping itu yang ditampilkan.
-  const fresh = stageMeta
-    ? newPieces(stageMeta, seed, start.pieces, stagePieces(stageMeta, progress, seed))
-    : []
-  const puzzles = stageMeta ? stagePuzzles(stageMeta, progress, seed) : []
-  const owned = (costume: string) => puzzles.some((item) => item.costume === costume && item.owned)
-  const piece = fresh.findLast((slot) => owned(slot.costume)) ?? fresh.at(-1)
-  const puzzle = piece ? puzzles.find((item) => item.costume === piece.costume) : undefined
   const mistakes = new Set(
     result.answers.filter((answer) => !answer.correct).map((answer) => answer.questionId),
   ).size
-  // Ajakan santai hanya tampil kalau tidak ada kartu keping (supaya ringkasan tetap muat satu layar) dan
-  // sesudah ringkasan langsung kembali ke peta, supaya layar jari selesai dan ajakan masuk tidak terlewat.
+  // Ajakan santai tampil di setiap sesi yang memenuhi syarat, tapi hanya kalau sesudah ringkasan langsung
+  // kembali ke peta, supaya layar jari selesai dan ajakan masuk tidak terlewat.
   const quiet = !outcome.lessonCompleted && !outcome.askToSignIn
-  const invite =
-    piece && puzzle
-      ? null
-      : quiet
-        ? pickInvite({ mistakes, unit: found.unit, items: srs.items, words: srs.words })
-        : null
+  const invite = quiet
+    ? pickInvite({ mistakes, unit: found.unit, items: srs.items, words: srs.words })
+    : null
 
   return (
     <>
@@ -231,37 +212,12 @@ export function LessonRoute() {
           </span>
         }
         extra={
-          invite ? (
+          invite && (
             <InviteCard invite={invite} onGo={() => navigate(invite.path, { replace: true })} />
-          ) : (
-            piece &&
-            puzzle && (
-              <PuzzleCard
-                costume={piece.costume}
-                total={puzzle.total}
-                pieces={puzzle.pieces}
-                fresh={piece.piece}
-                stage={found.unit.stage}
-                count={fresh.length}
-                wait={1100}
-              />
-            )
           )
         }
         actions={<SummaryButton onClick={afterSummary} />}
       />
-      {/* Popup keping menunggu spanduk, judul, dan kotak nilai selesai muncul. */}
-      {piece && puzzle && (
-        <PuzzlePop
-          costume={piece.costume}
-          total={puzzle.total}
-          pieces={puzzle.pieces}
-          fresh={piece.piece}
-          stage={found.unit.stage}
-          count={fresh.length}
-          wait={2400}
-        />
-      )}
       <LoginPrompt open={phase === 'login'} onLater={home} onLinked={home} />
     </>
   )

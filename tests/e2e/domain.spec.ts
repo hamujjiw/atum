@@ -10,17 +10,7 @@ import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
-import {
-  completedBetween,
-  newPieces,
-  ownedCostumes,
-  PIECES_PER_COSTUME,
-  pieceOrder,
-  pieceSessions,
-  placementCostumes,
-  stagePieces,
-  stagePuzzles,
-} from '../../src/domain/costume.ts'
+import { placementCostumes } from '../../src/domain/costume.ts'
 import {
   availableIds,
   balance,
@@ -32,7 +22,12 @@ import {
   grantPlacement,
   inShop,
   kobanFromXp,
+  LEGACY_PIECES_PER_COSTUME,
   LEGACY_REFUND,
+  legacyOwnedCostumes,
+  legacyPieceOrder,
+  legacyPieceSessions,
+  legacyStagePieces,
   migrateLegacy,
   normalizeCloset,
   openCities,
@@ -86,7 +81,7 @@ test('antrean: soal yang salah diulang sebelum bagian tanpa bantuan', () => {
   expect(upcoming(run)).toEqual([4, 3])
 })
 
-test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per akun', () => {
+test('kostum sistem keping lama (dasar migrasi): 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per akun', () => {
   const makeUnit = (index: number) => ({
     id: `u${index}`,
     stage: 1,
@@ -119,10 +114,10 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
     ],
   }
   const stage = course.stages[0]!
-  expect(PIECES_PER_COSTUME).toBe(6)
+  expect(LEGACY_PIECES_PER_COSTUME).toBe(6)
 
   // 60 sesi, 18 keping: tidak setiap sesi dapat keping, jadwalnya tetap untuk akun yang sama dan beda antarakun.
-  const sessions = pieceSessions(stage, 1111)
+  const sessions = legacyPieceSessions(stage, 1111)
   expect(sessions).toHaveLength(18)
   expect(new Set(sessions).size).toBe(18)
   expect(sessions.every((session, index) => index === 0 || session > sessions[index - 1]!)).toBe(
@@ -130,10 +125,10 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
   )
   expect(Math.max(...sessions)).toBeLessThan(60)
   // Sesi pertama tahap selalu memberi keping, untuk akun mana pun.
-  expect([1111, 2222, 3333].map((seed) => pieceSessions(stage, seed)[0])).toEqual([0, 0, 0])
-  expect(pieceSessions(stage, 1111)).toEqual(sessions)
+  expect([1111, 2222, 3333].map((seed) => legacyPieceSessions(stage, seed)[0])).toEqual([0, 0, 0])
+  expect(legacyPieceSessions(stage, 1111)).toEqual(sessions)
   const schedules = [2222, 3333, 4444, 5555].map((seed) =>
-    JSON.stringify(pieceSessions(stage, seed)),
+    JSON.stringify(legacyPieceSessions(stage, seed)),
   )
   expect(schedules.some((other) => other !== JSON.stringify(sessions))).toBe(true)
 
@@ -150,36 +145,33 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
     timesCompleted: 0,
     sessionsDone: 2,
   }
-  expect(stagePieces(stage, progress, 1111)).toBe(sessions.filter((session) => session < 5).length)
+  expect(legacyStagePieces(stage, progress, 1111)).toBe(
+    sessions.filter((session) => session < 5).length,
+  )
 
   // Urutan keping sama untuk akun yang sama, beda untuk akun lain, dan tidak pernah kembar.
-  const order = pieceOrder(stage, 1111)
-  expect(pieceOrder(stage, 1111)).toEqual(order)
+  const order = legacyPieceOrder(stage, 1111)
+  expect(legacyPieceOrder(stage, 1111)).toEqual(order)
   expect(new Set(order.map((slot) => `${slot.costume}-${slot.piece}`)).size).toBe(18)
   expect(new Set(order.map((slot) => slot.costume))).toEqual(
     new Set(['onigiri', 'katak', 'maneki']),
   )
-  const others = [2222, 3333, 4444, 5555].map((seed) => JSON.stringify(pieceOrder(stage, seed)))
+  const others = [2222, 3333, 4444, 5555].map((seed) =>
+    JSON.stringify(legacyPieceOrder(stage, seed)),
+  )
   expect(others.some((other) => other !== JSON.stringify(order))).toBe(true)
-  expect(newPieces(stage, 1111, 4, 5)).toEqual([order[4]])
 
   // Kostum pertama di giliran akun ini lengkap setelah 6 keping, yang lain belum.
   for (const id of ['u1', 'u2']) progress.units[id] = { status: 'completed', testScore: 0.9 }
-  const got = stagePieces(stage, progress, 1111)
+  const got = legacyStagePieces(stage, progress, 1111)
   expect(got).toBeGreaterThanOrEqual(6)
   expect(got).toBeLessThan(12)
-  const puzzles = stagePuzzles(stage, progress, 1111)
-  expect(puzzles[0]).toMatchObject({ owned: true, total: 6 })
-  expect(puzzles[1]).toMatchObject({ owned: false })
-  expect(puzzles[1]!.pieces).toHaveLength(got - 6)
-  expect(ownedCostumes(course, progress, 1111)).toEqual([order[0]!.costume])
+  expect(legacyOwnedCostumes(course, progress, 1111)).toEqual([order[0]!.costume])
 
   // Semua unit lulus (termasuk lewat tes lompat): ketiga kostum lengkap.
-  const before = structuredClone(progress)
   for (const id of ['u3', 'u4', 'u5']) progress.units[id] = { status: 'completed', testScore: 0.9 }
-  expect(stagePieces(stage, progress, 1111)).toBe(18)
-  expect(ownedCostumes(course, progress, 1111)).toHaveLength(3)
-  expect(completedBetween(course, before, progress, 1111)).toHaveLength(2)
+  expect(legacyStagePieces(stage, progress, 1111)).toBe(18)
+  expect(legacyOwnedCostumes(course, progress, 1111)).toHaveLength(3)
 
   // Samurai hanya untuk yang tes awalnya melewati seluruh Tahap 1.
   const later = { ...unit, id: 'u6', stage: 2, code: '6' }
@@ -190,14 +182,14 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
   expect(placementCostumes(twoStages, 'u1')).toEqual([])
   expect(placementCostumes(twoStages, 'u6')).toEqual(['samurai'])
   expect(placementCostumes(twoStages, undefined)).toEqual([])
-  expect(ownedCostumes(twoStages, progress, 1111)).not.toContain('samurai')
+  expect(legacyOwnedCostumes(twoStages, progress, 1111)).not.toContain('samurai')
   progress.placement = { result: 'u6', takenAt: 1 }
-  expect(ownedCostumes(twoStages, progress, 1111)[0]).toBe('samurai')
+  expect(legacyOwnedCostumes(twoStages, progress, 1111)[0]).toBe('samurai')
 
   // Tahap dua unit (24 sesi): 18 keping, sesi pertama tepat satu, tidak ada sesi yang memberi dua.
   const shortStage = { ...course.stages[0]!, units: [1, 2].map(makeUnit) }
   for (const seed of [1111, 2222, 3333]) {
-    const short = pieceSessions(shortStage, seed)
+    const short = legacyPieceSessions(shortStage, seed)
     expect(short).toHaveLength(18)
     expect(short[0]).toBe(0)
     expect(new Set(short).size).toBe(18)

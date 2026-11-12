@@ -14,43 +14,26 @@ const savedCostume = (page: Page) =>
       ).user?.costume ?? null,
   )
 
-test('sesi pertama tahap memberi satu keping, sesi lain paling banyak satu', async ({ page }) => {
+// Puzzle dihapus (PRD Kostum langkah 3). Toko, beli, dan migrasi ditulis ulang di langkah 4 dan 7.
+
+test('sesi pelajaran tidak lagi memberi keping puzzle dan lembar unit tanpa kartu kostum', async ({
+  page,
+}) => {
   await applyPreset(page, /^Mulai kanji/)
   await button(page, 'Panduan unit 1').click()
-  await expect(page.getByText('Kostum tahap ini')).toBeVisible()
-  await expect(page.getByText('0 dari 6 keping')).toBeVisible()
+  await expect(page.getByText('Kostum tahap ini')).toHaveCount(0)
+  await expect(page.getByText(/keping/)).toHaveCount(0)
 
-  await page.goto('/pelajaran/u3-l1')
-  await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
-  // Popup keping muncul, kepingnya mendarat, lalu popup menutup sendiri.
-  const pop = page.getByRole('status').filter({ hasText: 'Dapat 1 keping puzzle' })
-  await expect(pop).toBeVisible()
-  await expect(pop).toContainText('Puzzle kostum, 1 dari 6 keping terpasang')
-  await expect(pop).toBeHidden({ timeout: 9000 })
-  // Kartu keping ada di layar kedua ringkasan.
-  await summaryNext(page)
-  await expect(page.getByText('Dapat 1 keping puzzle')).toBeVisible()
-  await expect(page.getByText('1/6')).toBeVisible()
-  await expect(
-    page.getByRole('img', { name: 'Puzzle kostum, 1 dari 6 keping terpasang' }),
-  ).toBeVisible()
-
-  // Tahap 2 punya 24 sesi untuk 18 keping: sesi berikutnya memberi satu keping atau tidak sama sekali.
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await page.waitForTimeout(3000)
-  await expect(page.getByRole('status').filter({ hasText: 'Dapat 1 keping puzzle' })).toBeHidden({
-    timeout: 9000,
-  })
+  await expect(page.getByText(/keping puzzle/)).toHaveCount(0)
   await summaryNext(page)
-  await expect(page.getByText(/^Dapat 2 keping puzzle$/)).toHaveCount(0)
-  if (await page.getByText('Dapat 1 keping puzzle').count())
-    await expect(page.getByText('2/6')).toBeVisible()
+  await expect(page.getByText(/keping puzzle/)).toHaveCount(0)
+  await expect(page.getByRole('img', { name: /Puzzle kostum/ })).toHaveCount(0)
 })
 
-test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipakai', async ({
-  page,
-}) => {
+test('tes lompat yang lulus tidak lagi membuka kostum', async ({ page }) => {
   // Soal ulangan diganti soal satu pilihan supaya tes lompat pasti lulus.
   const unit = JSON.parse(readFileSync('content/units/u3b.json', 'utf8')) as {
     test: { questions: { id: string; items: string[] }[] }
@@ -69,26 +52,33 @@ test('tes lompat yang melengkapi keping membuka kostum yang bisa langsung dipaka
       body: `export default ${JSON.stringify(unit)}`,
     }),
   )
-  // Pelajar aktif sudah menyelesaikan 4 dari 24 sesi Hiroshima Tahap 1 (belum ada kostum lengkap).
   await applyPreset(page, /^Pelajar aktif/)
-  // Lulus tes lompat Hiroshima Unit 2 menghitung 12 sesi lagi: kostum tahap itu jadi lengkap.
   await page.goto('/ulangan-unit/u3b?lompat=1')
   await playUntil(page, /Unit 2 selesai/)
-  await expect(page.getByText('Kostum baru!')).toBeVisible()
-  await button(page, 'Pakai sekarang').click()
-  await expect(button(page, 'Dipakai')).toBeDisabled()
-  expect(['jam-weker', 'bebek', 'daruma']).toContain(await savedCostume(page))
+  await expect(page.getByText('Kostum baru!')).toHaveCount(0)
+  await expect(button(page, 'Pakai sekarang')).toHaveCount(0)
+  expect(await savedCostume(page)).toBeNull()
 })
 
-test('lemari: pakai dan lepas kostum', async ({ page }) => {
+// Preset demo belum punya kostum (preset baru menyusul di langkah 4), jadi kostum dimasukkan langsung ke lemari.
+const addToCloset = (page: Page, ids: string[]) =>
+  page.evaluate((list) => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+      user: { closet: { owned: Record<string, unknown> } }
+    }
+    for (const id of list) state.user.closet.owned[id] = { at: 1, price: 150, from: 'shop' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, ids)
+
+// Sementara sampai Toko ada (langkah 4): Lemari hanya menampilkan kostum yang sudah dimiliki.
+test('lemari: pakai dan lepas kostum yang dimiliki', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
+  await addToCloset(page, ['onigiri', 'katak'])
+  await page.reload()
   await page.getByRole('navigation').getByRole('link', { name: 'Profil' }).first().click()
   await page.getByRole('button', { name: /Lemari kostum/ }).click()
   await expect(page).toHaveURL(/\/lemari/)
-  await expect(
-    page.getByRole('region', { name: 'Tahap 1 · Hari Pertama' }).getByText('3 dari 3'),
-  ).toBeVisible()
-  await expect(page.getByRole('img', { name: /Kostum rahasia/ }).first()).toBeVisible()
+  await expect(page.getByRole('img', { name: /Kostum rahasia/ })).toHaveCount(0)
   await button(page, 'Pakai kostum Onigiri').click()
   await expect(button(page, 'Kostum Onigiri, sedang dipakai')).toHaveAttribute(
     'aria-pressed',

@@ -3,14 +3,11 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
 import { stageNumber } from '@/domain/city'
-import { completedBetween } from '@/domain/costume'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
 import { skippedStages, stageSkipQuestions } from '@/domain/stageSkip'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
-import { usePuzzleSeed } from '@/hooks/useMascot'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
@@ -32,13 +29,9 @@ export function StageSkipRoute() {
   const { stageId = '' } = useParams()
   const target = Number(stageId)
   const navigate = useNavigate()
-  const { progress } = useAppState()
-  const seed = usePuzzleSeed()
   const view = useCourseView()
-  // Tahap yang dilewati dan progres sebelum tes dibekukan saat rute dibuka, supaya hasilnya tetap
-  // bisa dibandingkan setelah tes lulus mengubah progres.
+  // Tahap yang dilewati dibekukan saat rute dibuka, supaya tetap sama setelah tes lulus mengubah progres.
   const [skipped] = useState(() => skippedStages(view, target))
-  const [before] = useState(() => progress)
   const examIds = skipped.flatMap((stage) => (stage.meta.exam ? [stage.meta.exam.id] : []))
   const exams = useAsync(
     () => Promise.all(examIds.map((id) => contentService.getExam(id))),
@@ -100,10 +93,8 @@ export function StageSkipRoute() {
   if (!outcome) return <Loading />
 
   if (outcome.passed) {
-    const costume = completedBetween(course, before, progress, seed)[0]
     return (
       <UnitPassed
-        costume={costume ? { id: costume, special: false } : undefined}
         label={t.skipStage.passedLabel}
         title={t.skipStage.passedTitle(shown)}
         count={{ label: t.unitPassed.units, value: units.length }}

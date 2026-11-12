@@ -10,22 +10,16 @@ import { t } from '@/strings'
 import styles from './SkipCelebration.module.css'
 
 const CONFETTI = 24
-const MINI_START = 1750
-const MINI_STEP = 110
-/** Kostum yang ditampilkan satu per satu; sisanya cukup disebut jumlahnya. */
-const MINI_MAX = 8
 
 interface SkipCelebrationProps {
   /** Kostum langka dari tes awal. */
   costume: CostumeId
-  /** Kostum unit yang ikut terbuka karena unitnya dilewati. */
-  bonus: CostumeId[]
   unit: UnitMeta | undefined
   onStart: (wear: boolean) => Promise<void> | void
 }
 
 /** Perayaan untuk yang lolos tes awal sampai melewati satu tahap penuh, dengan kostum langka. */
-export function SkipCelebration({ costume, bonus, unit, onStart }: SkipCelebrationProps) {
+export function SkipCelebration({ costume, unit, onStart }: SkipCelebrationProps) {
   useScrollTop()
   useCueOnMount('celebrate')
   const [busy, setBusy] = useState<'wear' | 'plain' | null>(null)
@@ -74,30 +68,9 @@ export function SkipCelebration({ costume, bonus, unit, onStart }: SkipCelebrati
           <span className={styles.rareName}>{name}</span>
           <span className={styles.rareNote}>{t.skipCelebration.rareNote}</span>
         </div>
-
-        {bonus.length > 0 && (
-          <div className={cx(styles.bonus, styles.step)} style={delay(1550)}>
-            <span className={styles.bonusText}>{t.skipCelebration.bonus(bonus.length)}</span>
-            <ul className={styles.minis}>
-              {bonus.slice(0, MINI_MAX).map((id, index) => (
-                <li key={id} className={styles.mini} style={delay(MINI_START + index * MINI_STEP)}>
-                  <Cat costume={id} face animated={false} size={52} label={t.costumes[id].name} />
-                </li>
-              ))}
-              {bonus.length > MINI_MAX && (
-                <li
-                  className={cx(styles.mini, styles.more)}
-                  style={delay(MINI_START + MINI_MAX * MINI_STEP)}
-                >
-                  {t.skipCelebration.bonusMore(bonus.length - MINI_MAX)}
-                </li>
-              )}
-            </ul>
-          </div>
-        )}
       </div>
 
-      <div className={cx(styles.foot, styles.step)} style={delay(2100)}>
+      <div className={cx(styles.foot, styles.step)} style={delay(1700)}>
         <Button
           block
           autoFocus

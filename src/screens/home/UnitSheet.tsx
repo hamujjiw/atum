@@ -1,10 +1,6 @@
-import { StageCostumeCard } from '@/components/app/CostumeReward'
 import { BottomSheet, Button, Icon } from '@/components/ui'
 import { tahapOf } from '@/domain/city'
-import { stagePuzzles } from '@/domain/costume'
 import type { UnitView } from '@/domain/courseView'
-import { useAppState } from '@/hooks/useAppState'
-import { usePuzzleSeed } from '@/hooks/useMascot'
 import { useNavigate } from 'react-router'
 import { course, storyOf } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
@@ -19,12 +15,7 @@ interface UnitSheetProps {
 }
 
 export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
-  const { progress } = useAppState()
-  const seed = usePuzzleSeed()
   const stage = unit ? course.stages.find((item) => item.id === unit.meta.stage) : undefined
-  // Kostum yang sedang dikumpulkan: yang pertama belum lengkap, atau yang terakhir kalau semua lengkap.
-  const puzzles = stage ? stagePuzzles(stage, progress, seed) : []
-  const costume = puzzles.find((puzzle) => !puzzle.owned) ?? puzzles.at(-1)
   const navigate = useNavigate()
   const story = unit ? storyOf(unit.meta.id) : undefined
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
@@ -58,14 +49,6 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
               <Icon name="book" size={20} />
               {t.story.open}
             </Button>
-          )}
-          {costume && (
-            <StageCostumeCard
-              costume={costume.costume}
-              pieces={costume.pieces.length}
-              total={costume.total}
-              owned={costume.owned}
-            />
           )}
           <ol className={styles.lessonList}>
             {unit.lessons.map((lesson) => (
@@ -106,12 +89,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
               </span>
             </li>
           </ol>
-          {canSkip && (
-            <p className={styles.small}>
-              {t.lessonCard.skipBody}
-              {costume && ` ${t.puzzle.skipHint}`}
-            </p>
-          )}
+          {canSkip && <p className={styles.small}>{t.lessonCard.skipBody}</p>}
         </div>
       )}
     </BottomSheet>

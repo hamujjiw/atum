@@ -72,30 +72,6 @@
   font-size: var(--text-small);
 }
 
-.city {
-  margin: var(--space-2) 0 0;
-  font-size: var(--text-heading);
-  font-weight: var(--font-weight-heavy);
-}
-
-.shelf {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.shelfHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.shelfTitle {
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-strong);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -147,28 +123,6 @@ button.tile:active {
   color: var(--color-success-strong);
 }
 
-.locked {
-  border-style: dashed;
-  border-color: var(--color-locked-dark);
-  background: var(--color-background-2);
-  box-shadow: none;
-}
-
-/* Kostum yang belum punya keping sama sekali cukup ditandai gembok kecil supaya rak tahap depan tidak memanjang. */
-.empty .lock {
-  width: 40px;
-  height: 40px;
-}
-
-.lock {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 92px;
-  height: 92px;
-  color: var(--color-locked-ink);
-}
-
 .name {
   font-size: var(--text-micro);
   font-weight: var(--font-weight-strong);
@@ -189,16 +143,4 @@ button.tile:active {
 
 .rare .sub {
   color: var(--color-done-text);
-}
-
-.bar {
-  width: 76%;
-  height: 8px;
-}
-
-/* Rak dengan kostum tes awal berisi 4; di desktop keempatnya muat sebaris. */
-@media (min-width: 1024px) {
-  .grid:has(> :nth-child(4)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }

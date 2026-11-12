@@ -213,10 +213,10 @@ export const t = {
       `Kamu mulai di ${city}, Unit ${code}: ${title}`,
     skippedCity: (first: string, city: string, code: string) =>
       code === ''
-        ? `Semua unit ${first} ditandai selesai di peta, keping puzzle-nya ikut terkumpul.`
+        ? `Semua unit ${first} ditandai selesai di peta.`
         : code === '1'
-          ? `Semua unit ${first} dan ${city} Unit 1 ditandai selesai di peta, keping puzzle-nya ikut terkumpul.`
-          : `Semua unit ${first} dan ${city} Unit 1 sampai ${code} ditandai selesai di peta, keping puzzle-nya ikut terkumpul.`,
+          ? `Semua unit ${first} dan ${city} Unit 1 ditandai selesai di peta.`
+          : `Semua unit ${first} dan ${city} Unit 1 sampai ${code} ditandai selesai di peta.`,
     unitPart: (code: string) => `Kalimat · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -244,8 +244,8 @@ export const t = {
       `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
     skipped: (code: string) =>
       code === '1'
-        ? 'Unit 1 ditandai selesai di peta, keping puzzle-nya ikut terkumpul.'
-        : `Unit 1 sampai ${code} ditandai selesai di peta, keping puzzle-nya ikut terkumpul.`,
+        ? 'Unit 1 ditandai selesai di peta.'
+        : `Unit 1 sampai ${code} ditandai selesai di peta.`,
     fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
   },
@@ -256,8 +256,6 @@ export const t = {
     body: 'Dasar-dasarnya udah kamu kuasai. Ini hadiah khusus buat kamu.',
     rare: 'Kostum langka',
     rareNote: 'Cuma bisa didapat dari tes awal',
-    bonus: (count: number) => `+${count} kostum lain juga masuk lemari`,
-    bonusMore: (count: number) => `+${count} lagi`,
     wear: (name: string) => `Pakai ${name} dan mulai`,
     start: 'Mulai tanpa kostum',
   },
@@ -1405,10 +1403,6 @@ export const t = {
     combo: 'Pop kombo',
     comboBody: 'Putar pop kombo dengan kucingmu, kostum, dan bentuk yang dipilih di atas.',
     comboPlay: (count: number) => `Putar kombo x${count}`,
-    puzzle: 'Pop keping puzzle',
-    puzzleBody: 'Putar popup keping di akhir sesi dengan kostum yang dipilih di atas.',
-    puzzleFirst: 'Keping pertama',
-    puzzleLast: 'Keping terakhir',
   },
 
   mascots: {
@@ -1510,33 +1504,15 @@ export const t = {
   wardrobe: {
     title: 'Lemari',
     back: 'Kembali ke Profil',
-    intro:
-      'Tiap tahap punya 3 kostum. Keping puzzle muncul di akhir sebagian besar sesi pelajaran, dan kostum terbuka begitu 6 kepingnya lengkap.',
+    intro: 'Ketuk kostum untuk memakainya.',
+    empty: 'Kamu belum punya kostum.',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
-    shelf: (stage: number, title: string) => `Tahap ${stage} · ${title}`,
-    count: (owned: number, total: number) => `${owned} dari ${total}`,
-    secret: 'Rahasia',
     placement: 'Lolos tes awal',
-    pieces: (count: number, total: number) => `${count}/${total} keping`,
     wear: (name: string) => `Pakai kostum ${name}`,
     wearing: (name: string) => `Kostum ${name}, sedang dipakai`,
-    lockedLabel: (where: string) => `Kostum rahasia, ${where}`,
     entry: 'Lemari kostum',
-  },
-
-  puzzle: {
-    title: (count: number) => `Dapat ${count} keping puzzle`,
-    complete: 'Kostum lengkap!',
-    subtitle: (stage: number) => `Kostum Tahap ${stage}`,
-    full: 'Kostum lengkap! Sudah masuk lemari.',
-    alt: (count: number, total: number) => `Puzzle kostum, ${count} dari ${total} keping terpasang`,
-    reward: 'Kostum tahap ini',
-    secret: 'Masih rahasia',
-    progress: (count: number, total: number) => `${count} dari ${total} keping`,
-    owned: 'Sudah ada di lemari',
-    skipHint: 'Lulus tes lompat langsung dapat semua keping unit ini.',
   },
 
   costumeReward: {

@@ -25,7 +25,7 @@ interface SummaryProps {
   outcome: Outcome
   stats: SummaryStat[]
   items?: ReactNode
-  /** Kartu tambahan setelah lencana, misalnya keping puzzle kostum. */
+  /** Kartu tambahan setelah lencana, misalnya ajakan santai. */
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
   perfect?: boolean

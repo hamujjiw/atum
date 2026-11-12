@@ -195,10 +195,10 @@ export const t: Strings = {
       `You start in ${city}, Unit ${code}: ${title}`,
     skippedCity: (first: string, city: string, code: string) =>
       code === ''
-        ? `Every ${first} unit is marked done on the map, and its puzzle pieces are yours.`
+        ? `Every ${first} unit is marked done on the map.`
         : code === '1'
-          ? `Every ${first} unit and ${city} Unit 1 are marked done on the map, and their puzzle pieces are yours.`
-          : `Every ${first} unit and ${city} Units 1 to ${code} are marked done on the map, and their puzzle pieces are yours.`,
+          ? `Every ${first} unit and ${city} Unit 1 are marked done on the map.`
+          : `Every ${first} unit and ${city} Units 1 to ${code} are marked done on the map.`,
     unitPart: (code: string) => `Sentences · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -226,8 +226,8 @@ export const t: Strings = {
       `The ${count} ${script} characters you got right are marked as learned. Learn the rest in the Characters tab.`,
     skipped: (code: string) =>
       code === '1'
-        ? 'Unit 1 is marked as done on the map, and its puzzle pieces are yours too.'
-        : `Units 1 to ${code} are marked as done on the map, and their puzzle pieces are yours too.`,
+        ? 'Unit 1 is marked as done on the map.'
+        : `Units 1 to ${code} are marked as done on the map.`,
     fromStart: 'Just start from the beginning',
     exit: 'Close test',
   },
@@ -238,9 +238,6 @@ export const t: Strings = {
     body: 'You’ve got the basics down. Here’s a special gift for you.',
     rare: 'Rare costume',
     rareNote: 'Only available from the placement test',
-    bonus: (count: number) =>
-      `+${count} more ${plural(count, 'costume', 'costumes')} added to your wardrobe`,
-    bonusMore: (count: number) => `+${count} more`,
     wear: (name: string) => `Wear ${name} and start`,
     start: 'Start without a costume',
   },
@@ -1368,10 +1365,6 @@ export const t: Strings = {
     combo: 'Combo pop',
     comboBody: 'Play the combo pop with your cat and the costume and stage picked above.',
     comboPlay: (count: number) => `Play combo x${count}`,
-    puzzle: 'Puzzle piece pop',
-    puzzleBody: 'Play the end-of-session piece popup with the costume picked above.',
-    puzzleFirst: 'First piece',
-    puzzleLast: 'Last piece',
   },
 
   mascots: {
@@ -1479,33 +1472,15 @@ export const t: Strings = {
   wardrobe: {
     title: 'Wardrobe',
     back: 'Back to Profile',
-    intro:
-      'Each stage has 3 costumes. Puzzle pieces show up at the end of most lesson sessions, and a costume unlocks once all 6 pieces are in.',
+    intro: 'Tap a costume to wear it.',
+    empty: 'You don’t have any costumes yet.',
     worn: (name: string) => `Wearing: ${name}`,
     none: 'No costume',
     takeOff: 'Take off costume',
-    shelf: (stage: number, title: string) => `Stage ${stage} · ${title}`,
-    count: (owned: number, total: number) => `${owned} of ${total}`,
-    secret: 'Secret',
     placement: 'Passed the placement test',
-    pieces: (count: number, total: number) => `${count}/${total} pieces`,
     wear: (name: string) => `Wear ${name} costume`,
     wearing: (name: string) => `${name} costume, currently worn`,
-    lockedLabel: (where: string) => `Secret costume, ${where}`,
     entry: 'Costume wardrobe',
-  },
-
-  puzzle: {
-    title: (count: number) => `Got ${count} puzzle ${count === 1 ? 'piece' : 'pieces'}`,
-    complete: 'Costume complete!',
-    subtitle: (stage: number) => `Stage ${stage} costume`,
-    full: 'Costume complete! It’s in your wardrobe.',
-    alt: (count: number, total: number) => `Costume puzzle, ${count} of ${total} pieces placed`,
-    reward: 'This stage’s costume',
-    secret: 'Still a secret',
-    progress: (count: number, total: number) => `${count} of ${total} pieces`,
-    owned: 'Already in your wardrobe',
-    skipHint: 'Pass the skip test and you get every piece from this unit.',
   },
 
   costumeReward: {

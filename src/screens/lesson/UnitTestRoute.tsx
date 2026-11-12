@@ -2,12 +2,9 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { completedBetween } from '@/domain/costume'
 import { findUnit, nextUnit } from '@/domain/courseView'
 import { varyTest } from '@/domain/sessionVariety'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { usePuzzleSeed } from '@/hooks/useMascot'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
@@ -26,10 +23,6 @@ export function UnitTestRoute() {
   const navigate = useNavigate()
   const meta = findUnit(course, unitId)
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
-  const { progress } = useAppState()
-  const seed = usePuzzleSeed()
-  // Progres sebelum tes: lulus tes lompat menghitung semua sesi unit, jadi bisa melengkapi kostum.
-  const [before] = useState(() => progress)
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
@@ -82,10 +75,8 @@ export function UnitTestRoute() {
   if (!outcome) return <Loading />
 
   if (outcome.passed) {
-    const costume = completedBetween(course, before, progress, seed)[0]
     return (
       <UnitPassed
-        costume={costume ? { id: costume, special: false } : undefined}
         label={t.unitPassed.label}
         title={t.unitPassed.title(meta.code)}
         canDo={meta.goal}

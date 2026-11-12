@@ -1,6 +1,12 @@
 import { buildCourseView } from './courseView'
-import type { Course } from './content'
-import { COSTUMES, isCostume, ownedCostumes, placementCostumes, type CostumeId } from './costume'
+import type { Course, StageMeta, UnitMeta } from './content'
+import {
+  COSTUMES,
+  isCostume,
+  PLACEMENT_COSTUMES,
+  placementCostumes,
+  type CostumeId,
+} from './costume'
 import type { ProgressDoc } from './progressModel'
 
 /** Katalog kostum dan ekonomi koban (docs/PRD_Kostum_atum.md Bagian 6, 8, dan 9.2). Logika murni tanpa React. */
@@ -217,8 +223,147 @@ export function migrateLegacy(
 }
 
 /**
- * Menjalankan migrasi dari progres yang ada: kostum lama dihitung dengan sistem keping sebelum kodenya dihapus
- * (`ownedCostumes` dan `placementCostumes`). `worn` yang tidak ada di lemari baru dilepas.
+ * Sistem keping lama, dipertahankan hanya supaya migrasi bisa menghitung kostum yang sudah dimiliki pengguna
+ * lama (PRD Bagian 8). Tidak dipakai di tempat lain: kostum baru dibeli lewat `buy`.
+ */
+
+/** Tiga kostum tiap tahap di sistem lama, sama untuk semua akun. Yang berbeda hanya urutan kepingnya. */
+const LEGACY_STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, CostumeId]> = {
+  // Fukuoka
+  1: ['onigiri', 'katak', 'maneki'],
+  17: ['panda', 'mentaiko', 'taiyaki'],
+  18: ['usagi', 'dango', 'kappa'],
+  19: ['koi', 'chochin', 'lebah'],
+  // Hiroshima
+  2: ['jam-weker', 'bebek', 'daruma'],
+  3: ['shinkansen', 'shiba', 'happi'],
+  4: ['sakura', 'tanuki', 'teru-teru'],
+  5: ['okonomiyaki', 'rusa', 'momiji'],
+  6: ['ramen', 'pinguin', 'ninja'],
+  7: ['dokter', 'koki', 'naga'],
+  8: ['kado', 'unicorn', 'kitsune'],
+  20: ['kuma', 'tako', 'sushi'],
+  21: ['wisuda', 'penyihir', 'raja'],
+  // Okayama
+  9: ['momotaro', 'momo', 'kiji'],
+  10: ['inu', 'saru', 'oni'],
+  11: ['anggur', 'denim', 'tsuru'],
+  12: ['matahari', 'awan', 'pelangi'],
+  13: ['semangka', 'karasu', 'kura'],
+  14: ['pemadam', 'polisi', 'pilot'],
+  15: ['yukata', 'pelukis', 'astronot'],
+  16: ['bajak-laut', 'kapten', 'harimau'],
+}
+
+/** Keping tiap kostum di sistem lama: papan 3 x 2. */
+export const LEGACY_PIECES_PER_COSTUME = 6
+const LEGACY_STAGE_PIECES = LEGACY_PIECES_PER_COSTUME * 3
+
+const sessionsOf = (unit: UnitMeta) =>
+  unit.lessons.reduce((sum, lesson) => sum + lesson.sessions, 0)
+
+/** Sesi pelajaran yang sudah selesai di satu tahap. Unit yang sudah lulus (termasuk lewat tes lompat dan tes awal) dihitung penuh. */
+function sessionsDone(stage: StageMeta, progress: ProgressDoc) {
+  return stage.units.reduce((sum, unit) => {
+    if (progress.units[unit.id]?.status === 'completed') return sum + sessionsOf(unit)
+    return (
+      sum +
+      unit.lessons.reduce(
+        (inner, lesson) =>
+          inner + Math.min(progress.lessons[lesson.id]?.sessionsDone ?? 0, lesson.sessions),
+        0,
+      )
+    )
+  }, 0)
+}
+
+/** Bilangan acak berbiji (mulberry32), supaya hasilnya tetap sama untuk akun yang sama. */
+function random(seed: number) {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let value = state
+    value = Math.imul(value ^ (value >>> 15), value | 1)
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function shuffled<T>(list: readonly T[], next: () => number): T[] {
+  const copy = [...list]
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(next() * (index + 1))
+    const held = copy[index] as T
+    copy[index] = copy[other] as T
+    copy[other] = held
+  }
+  return copy
+}
+
+/**
+ * Sesi (urutan ke-n di tahap itu, mulai 0) yang memberi keping untuk satu akun. Sesi pertama tahap itu selalu
+ * memberi keping. Sisanya: sesi tahap dibagi rata jadi 17 bagian dan di tiap bagian satu sesi acak memberi
+ * keping, jadi ketiga kostum lengkap tepat saat semua sesi tahap itu selesai.
+ */
+export function legacyPieceSessions(stage: StageMeta, seed: number): number[] {
+  const total = stage.units.reduce((sum, unit) => sum + sessionsOf(unit), 0)
+  if (total === 0) return []
+  const next = random(seed ^ Math.imul(stage.id, 0x85ebca6b))
+  const rest = Math.max(1, total - 1)
+  return Array.from({ length: LEGACY_STAGE_PIECES }, (_, index) => {
+    if (index === 0) return 0
+    const start = 1 + Math.floor(((index - 1) * rest) / (LEGACY_STAGE_PIECES - 1))
+    const end = 1 + Math.floor((index * rest) / (LEGACY_STAGE_PIECES - 1))
+    return Math.min(total - 1, start + Math.floor(next() * Math.max(1, end - start)))
+  })
+}
+
+/** Jumlah keping yang sudah didapat di satu tahap. */
+export function legacyStagePieces(stage: StageMeta, progress: ProgressDoc, seed: number): number {
+  const done = sessionsDone(stage, progress)
+  return legacyPieceSessions(stage, seed).filter((session) => session < done).length
+}
+
+/**
+ * Urutan keping satu tahap untuk satu akun: urutan ketiga kostum dan urutan keping di tiap kostum diacak
+ * dari `seed` (waktu akun dibuat), jadi tiap akun mendapat keping berbeda tapi kostumnya sama.
+ */
+export function legacyPieceOrder(stage: StageMeta, seed: number) {
+  const set = LEGACY_STAGE_COSTUMES[stage.id]
+  if (!set) return []
+  const next = random(seed ^ Math.imul(stage.id, 0x9e3779b1))
+  const pieces = Array.from({ length: LEGACY_PIECES_PER_COSTUME }, (_, index) => index)
+  return shuffled(set, next).flatMap((costume) =>
+    shuffled(pieces, next).map((piece) => ({ costume, piece })),
+  )
+}
+
+/**
+ * Kostum yang dimiliki di sistem keping: kostum tes awal (kalau ada) dan tiap kostum tahap yang kepingnya
+ * lengkap, urut per tahap di kursus.
+ */
+export function legacyOwnedCostumes(
+  course: Course,
+  progress: ProgressDoc,
+  seed: number,
+): CostumeId[] {
+  const fromPlacement = placementCostumes(course, progress.placement?.result)
+  return course.stages.flatMap((stage) => {
+    if (!LEGACY_STAGE_COSTUMES[stage.id]) return []
+    const order = legacyPieceOrder(stage, seed)
+    const got = order.slice(0, legacyStagePieces(stage, progress, seed))
+    const done = [...new Set(order.map((slot) => slot.costume))].filter(
+      (costume) =>
+        got.filter((slot) => slot.costume === costume).length >= LEGACY_PIECES_PER_COSTUME,
+    )
+    const rare = PLACEMENT_COSTUMES[stage.id]
+    return rare && fromPlacement.includes(rare) ? [rare, ...done] : done
+  })
+}
+
+/**
+ * Menjalankan migrasi dari progres yang ada: kostum lama dihitung dengan sistem keping
+ * (`legacyOwnedCostumes` dan `placementCostumes`). `worn` yang tidak ada di lemari baru dilepas.
  */
 export function legacyCloset(
   course: Course,
@@ -227,7 +372,7 @@ export function legacyCloset(
   worn: CostumeId | null | undefined,
   now: number,
 ): { closet: Closet; costume: CostumeId | null; refunded: number } {
-  const old = ownedCostumes(course, progress, seed)
+  const old = legacyOwnedCostumes(course, progress, seed)
   const closet = migrateLegacy(old, {
     fromPlacement: placementCostumes(course, progress.placement?.result),
     now,

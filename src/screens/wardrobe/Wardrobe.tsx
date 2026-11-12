@@ -1,79 +1,49 @@
-import { Fragment } from 'react'
 import { useNavigate } from 'react-router'
-import { CostumeFigure } from '@/components/app/CostumeReward'
-import { Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
-import { citiesOf, cityOfStage, stageNumber } from '@/domain/city'
-import { costumeShelves, type CostumeSlot } from '@/domain/costume'
-import { useAppState } from '@/hooks/useAppState'
-import { useCostume, usePuzzleSeed } from '@/hooks/useMascot'
+import { Cat, Icon, IconButton } from '@/components/ui'
+import { COSTUMES, type CostumeId } from '@/domain/costume'
+import { useCloset } from '@/hooks/useCloset'
+import { useCostume } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
-import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Wardrobe.module.css'
 
-function where(slot: CostumeSlot) {
-  return slot.kind === 'placement'
-    ? t.wardrobe.placement
-    : t.wardrobe.pieces(slot.pieces.length, slot.total)
-}
-
-function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
-  const name = t.costumes[slot.costume].name
-  if (slot.owned) {
-    return (
-      <button
-        type="button"
-        className={cx(
-          styles.tile,
-          worn && styles.worn,
-          !worn && slot.kind === 'placement' && styles.rare,
-        )}
-        aria-pressed={worn}
-        aria-label={worn ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
-        onClick={() => void progressService.setCostume(worn ? null : slot.costume)}
-      >
-        {worn && (
-          <span className={styles.check} aria-hidden="true">
-            <Icon name="check" size={16} strokeWidth={3} />
-          </span>
-        )}
-        <Cat costume={slot.costume} animated={false} size={92} label="" />
-        <span className={styles.name}>{name}</span>
-        <span className={styles.sub}>{where(slot)}</span>
-      </button>
-    )
-  }
-  const pieces = slot.kind === 'stage' ? slot.pieces.length : 0
-  const total = slot.kind === 'stage' ? slot.total : 1
-  const status = where(slot)
+function Slot({
+  costume,
+  placement,
+  worn,
+}: {
+  costume: CostumeId
+  placement: boolean
+  worn: boolean
+}) {
+  const name = t.costumes[costume].name
   return (
-    <div
-      className={cx(styles.tile, styles.locked, pieces === 0 && styles.empty)}
-      role="img"
-      aria-label={t.wardrobe.lockedLabel(status)}
+    <button
+      type="button"
+      className={cx(styles.tile, worn && styles.worn, !worn && placement && styles.rare)}
+      aria-pressed={worn}
+      aria-label={worn ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
+      onClick={() => void progressService.setCostume(worn ? null : costume)}
     >
-      {pieces > 0 ? (
-        <CostumeFigure costume={slot.costume} owned={false} size={92} />
-      ) : (
-        <span className={styles.lock}>
-          <Icon name="lock" size={26} />
+      {worn && (
+        <span className={styles.check} aria-hidden="true">
+          <Icon name="check" size={16} strokeWidth={3} />
         </span>
       )}
-      <span className={styles.name}>{t.wardrobe.secret}</span>
-      {pieces > 0 && (
-        <ProgressBar value={pieces / total} label={status} tone="gold" className={styles.bar} />
-      )}
-      <span className={styles.sub}>{status}</span>
-    </div>
+      <Cat costume={costume} animated={false} size={92} label="" />
+      <span className={styles.name}>{name}</span>
+      {placement && <span className={styles.sub}>{t.wardrobe.placement}</span>}
+    </button>
   )
 }
 
 export function Wardrobe() {
   const navigate = useNavigate()
-  const { progress } = useAppState()
   const worn = useCostume()
-  const shelves = costumeShelves(course, progress, usePuzzleSeed())
+  const { owned } = useCloset()
+  // Sementara sampai Toko ada (PRD Kostum langkah 4): hanya kostum yang sudah dimiliki.
+  const mine = COSTUMES.filter((id) => owned[id])
   return (
     <div className={styles.screen}>
       <header className={styles.top}>
@@ -102,35 +72,21 @@ export function Wardrobe() {
             )}
           </div>
         </section>
-        <p className={styles.intro}>{t.wardrobe.intro}</p>
-        {shelves.map(({ stage, slots }, index) => {
-          const city = cityOfStage(course, stage)
-          const firstOfCity = index === 0 || cityOfStage(course, shelves[index - 1]!.stage) !== city
-          return (
-            <Fragment key={stage.id}>
-              {firstOfCity && (
-                <h2 className={styles.city}>
-                  {citiesOf(course).find((meta) => meta.id === city)?.name}
-                </h2>
-              )}
-              <section className={styles.shelf} aria-labelledby={`rak-${stage.id}`}>
-                <div className={styles.shelfHead}>
-                  <h3 id={`rak-${stage.id}`} className={styles.shelfTitle}>
-                    {t.wardrobe.shelf(stageNumber(stage), stage.title)}
-                  </h3>
-                  <span className={styles.sub}>
-                    {t.wardrobe.count(slots.filter((slot) => slot.owned).length, slots.length)}
-                  </span>
-                </div>
-                <div className={styles.grid}>
-                  {slots.map((slot) => (
-                    <Slot key={slot.costume} slot={slot} worn={worn === slot.costume} />
-                  ))}
-                </div>
-              </section>
-            </Fragment>
-          )
-        })}
+        {mine.length > 0 && <p className={styles.intro}>{t.wardrobe.intro}</p>}
+        {mine.length === 0 ? (
+          <p className={styles.intro}>{t.wardrobe.empty}</p>
+        ) : (
+          <div className={styles.grid}>
+            {mine.map((id) => (
+              <Slot
+                key={id}
+                costume={id}
+                placement={owned[id]?.from === 'placement'}
+                worn={worn === id}
+              />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   )

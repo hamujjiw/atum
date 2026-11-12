@@ -13,11 +13,6 @@ export function useCostume(): CostumeId | null {
   return useAppState().user?.costume ?? null
 }
 
-/** Biji urutan keping puzzle: waktu akun dibuat, jadi tiap akun mendapat urutan keping sendiri. */
-export function usePuzzleSeed(): number {
-  return useAppState().user?.createdAt ?? 0
-}
-
 /** Penampilan kucing pengguna: corak, warna, mata, dan bentuk. */
 export function useCatLook(): CatLook {
   return normalizeLook(useAppState().user?.settings.look)

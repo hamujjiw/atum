@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Cat, ProgressBar } from '@/components/ui'
+import { Button, Cat } from '@/components/ui'
 import type { CostumeId } from '@/domain/costume'
 import { useCostume } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
@@ -7,73 +7,7 @@ import { progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './CostumeReward.module.css'
 
-/** Gambar kucing pengguna memakai kostum; siluet kalau kostumnya masih rahasia. */
-export function CostumeFigure({
-  costume,
-  owned,
-  size,
-}: {
-  costume: CostumeId
-  owned: boolean
-  size: number
-}) {
-  return (
-    <span className={styles.figure} style={{ width: size }}>
-      <Cat
-        costume={costume}
-        animated={false}
-        size={size}
-        label=""
-        className={cx(!owned && styles.silhouette)}
-      />
-      {!owned && (
-        <span className={styles.secret} aria-hidden="true">
-          ?
-        </span>
-      )}
-    </span>
-  )
-}
-
-/** Kartu kostum yang sedang dikumpulkan di tahap ini: rahasia dengan jumlah keping, atau sudah dimiliki. */
-export function StageCostumeCard({
-  costume,
-  pieces,
-  total,
-  owned,
-}: {
-  costume: CostumeId
-  pieces: number
-  total: number
-  owned: boolean
-}) {
-  return (
-    <div className={styles.unitCard}>
-      <span className={styles.frame}>
-        <CostumeFigure costume={costume} owned={owned} size={68} />
-      </span>
-      <span className={styles.text}>
-        <span className={styles.label}>{t.puzzle.reward}</span>
-        <span className={styles.name}>{owned ? t.costumes[costume].name : t.puzzle.secret}</span>
-        {owned ? (
-          <span className={styles.small}>{t.puzzle.owned}</span>
-        ) : (
-          <>
-            <ProgressBar
-              value={pieces / total}
-              label={t.puzzle.progress(pieces, total)}
-              tone="gold"
-              className={styles.bar}
-            />
-            <span className={styles.small}>{t.puzzle.progress(pieces, total)}</span>
-          </>
-        )}
-      </span>
-    </div>
-  )
-}
-
-/** Kostum yang baru lengkap (misalnya setelah lulus tes lompat), dengan tombol pakai. */
+/** Kostum yang baru didapat, dengan tombol pakai. */
 export function CostumeUnlocked({ costume, special }: { costume: CostumeId; special: boolean }) {
   const worn = useCostume()
   const [busy, setBusy] = useState(false)
@@ -81,7 +15,7 @@ export function CostumeUnlocked({ costume, special }: { costume: CostumeId; spec
   return (
     <div className={cx(styles.unlocked, special && styles.special)}>
       <span className={cx(styles.frame, styles.frameLarge)}>
-        <CostumeFigure costume={costume} owned size={92} />
+        <Cat costume={costume} animated={false} size={92} label="" />
       </span>
       <span className={styles.text}>
         <span className={styles.label}>

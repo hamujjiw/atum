@@ -4,7 +4,7 @@ import { arrivalPath, citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/do
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
-import { ownedCostumes, placementCostumes, type CostumeId } from '@/domain/costume'
+import { placementCostumes, type CostumeId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import {
   canTakeVocab,
@@ -35,7 +35,6 @@ import {
   type TierScore,
 } from '@/domain/placement'
 import { kanaTierQuestions, tierCells } from '@/domain/placementKana'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
 import { contentService, progressService } from '@/services'
@@ -123,7 +122,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       .filter((rank) => rank > 0 && rank <= MAX_SKIP_STAGE)
       .sort((a, b) => a - b)
   const navigate = useNavigate()
-  const { user, progress } = useAppState()
   const kanaStep = (script: KanaScript, tier: KanaTier, round: number): Step => ({
     part: 'kana',
     script,
@@ -345,9 +343,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       <SkipCelebration
         costume={step.costume}
-        bonus={ownedCostumes(course, progress, user?.createdAt ?? 0).filter(
-          (costume) => costume !== step.costume,
-        )}
         unit={startUnit}
         onStart={async (wear) => {
           if (wear) await progressService.setCostume(step.costume)

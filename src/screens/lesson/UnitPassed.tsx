@@ -1,7 +1,5 @@
-import { CostumeUnlocked } from '@/components/app/CostumeReward'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
 import { tahapOf } from '@/domain/city'
-import type { CostumeId } from '@/domain/costume'
 import type { UnitMeta } from '@/domain/content'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
@@ -27,8 +25,6 @@ interface UnitPassedProps {
   nextLabel: string
   /** Tujuan unit yang baru dilewati, ditampilkan sebagai kemampuan baru. */
   canDo?: string
-  /** Kostum yang baru terbuka karena lulus kali ini. */
-  costume?: { id: CostumeId; special: boolean }
   onNext: () => void
   onMap: () => void
 }
@@ -41,7 +37,6 @@ export function UnitPassed({
   outcome,
   nextLabel,
   canDo,
-  costume,
   onNext,
   onMap,
 }: UnitPassedProps) {
@@ -90,11 +85,6 @@ export function UnitPassed({
           />
         </div>
         <BadgeRow badges={outcome.badges} />
-        {costume && (
-          <div className={cx(styles.extra, styles.rise)} style={delay(820)}>
-            <CostumeUnlocked costume={costume.id} special={costume.special} />
-          </div>
-        )}
         {next && (
           <div
             className={cx(styles.nextCard, styles.rise)}
