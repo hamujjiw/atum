@@ -17,7 +17,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 ## Cara menjalankan
 
 1. **Sesi baru mulai dari branch default `claude/new-session-2823kr`.** Repo ini tidak punya `main`. Setiap sesi yang selesai harus digabung kembali ke branch default supaya sesi berikutnya membaca dokumen dan kode terbaru.
-2. **Satu langkah, satu sesi baru.** Tempel satu prompt, selesai, tutup. Konteks yang menumpuk membuat setiap putaran lebih mahal.
+2. **Satu sesi untuk satu langkah atau satu paket langkah.** Langkah yang berurutan boleh digabung, dan jalur Kostum serta Tegami boleh jalan bersamaan di dua sesi (lihat "Menjalankan beberapa langkah dalam satu sesi" di `docs/Prompt_Sonnet_atum.md`). Jangan menumpuk banyak paket di satu sesi: konteks yang menumpuk membuat setiap putaran lebih mahal.
 3. **Pilih model sesuai kolom Model** di tabel di bawah.
 
 ## Urutan
@@ -28,8 +28,8 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | P1 ✓ | Sonnet | Suara partikel | |
 | P2 ✓ | Sonnet | Perbaikan お町 | |
 | K1 ✓ | Sonnet | Kucing tanpa tumbuh | |
-| K2 | Sonnet | Koban dan koleksi, migrasi Supabase | K1 |
-| K3 | Sonnet | Hapus puzzle | K2 |
+| K2 ✓ | Sonnet | Koban dan koleksi, migrasi Supabase | K1 |
+| K3 ✓ | Sonnet | Hapus puzzle | K2 |
 | K4 | Sonnet | Lemari dan Toko (gambar lama) | K3 |
 | O1 | **Opus** | Desain kostum, satu batch per sesi | bisa kapan saja |
 | K6 | Sonnet | Aset kostum per batch | K4 dan O1 batch itu disetujui |
