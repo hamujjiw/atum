@@ -70,27 +70,14 @@ Angka dibaca lewat kueri admin yang sudah ada untuk retensi (tidak perlu layanan
 
 ### 5.2 Daftar surat
 
-Panjang dihitung tanpa tanda baca. Lembar dihitung otomatis dari panjang (Bagian 6.4). Pengirim bergiliran supaya keempat kucing punya suara dan kertasnya sendiri. Isi tiap surat memakai pola utama tahap yang baru selesai.
+Naskah final ke-15 surat sudah ditulis dan diperiksa: **`docs/Naskah_Surat_atum.md`** (tampilan) dengan sumber data **`tools/content-generator/tegami/naskah.py`**. Isinya teks Jepang per paragraf, terjemahan Indonesia dan Inggris, pembagian lembar, kata baru, 3 soal paham, dan balasan (kerangka, contoh utama, dan balasan lain yang diterima).
 
-| Id | Setelah ujian | Pengirim, dari | Kira-kira | Isi dan pola yang dipakai |
-| --- | --- | --- | --- | --- |
-| `surat-h3` | Hiroshima Tahap 3 Memberi (stage 4) | Atum, Fukuoka | 150 | Kabar, pergi ke yatai bersama Miko, kirim oleh-oleh (ました, へ行きます, で, と, あげます, kata sifat). Contoh lengkap di Lampiran A |
-| `surat-h4` | Tahap 4 Suka (stage 5) | Miko, Fukuoka | 180 | Hobi dan yang disukai, kafe baru, ada di mana (が好きです, があります, にあります) |
-| `surat-h5` | Tahap 5 Hitung (stage 6) | Ace, Fukuoka | 200 | Membandingkan dua yatai, harga, kemarin ramai (より, いちばん, かったです) |
-| `surat-h6` | Tahap 6 Ingin dan Minta Tolong (stage 7) | Mochi, Fukuoka | 230 | Ingin berkunjung ke Hiroshima, minta tolong ditemani (たいです, てください, ています) |
-| `surat-h7` | Tahap 7 Bentuk Kata Kerja (stage 8) | Atum, Fukuoka | 260 | Pernah ke mana, harus kerja, bisa libur (たことがあります, なければなりません, ことができます) |
-| `surat-h8` | Tahap 8 Pendapat dan Cerita (stage 20) | Miko, Fukuoka | 300 | Festival kecil di kota, pendapat (と思います, とき) |
-| `surat-h9` | Tahap 9 Saling Membantu (stage 21) | Ace dan Mochi, Fukuoka | 330 | Ucapan tamat Hiroshima, ajakan ke Okayama (てくれます, たら, ても) |
-| `surat-o1` | Okayama Tahap 1 (stage 9) | Atum | 350 | Bertanya kabar di kota baru (んです, bentuk bisa) |
-| `surat-o2` | Okayama Tahap 2 (stage 10) | Miko | 380 | Sambil dan juga (ながら, し) |
-| `surat-o3` | Okayama Tahap 3 (stage 11) | Ace | 410 | Rencana liburan bersama (ようと思っています, つもり) |
-| `surat-o4` | Okayama Tahap 4 (stage 12) | Mochi | 440 | Kalau dan supaya (ば, なら, ように) |
-| `surat-o5` | Okayama Tahap 5 (stage 13) | Atum | 470 | Kabar dan dugaan (そうです, らしい) |
-| `surat-o6` | Okayama Tahap 6 (stage 14) | Miko | 500 | Kejadian lucu yang menimpa (pasif, kausatif) |
-| `surat-o7` | Okayama Tahap 7 (stage 15) | Mochi | 530 | Surat sopan berbahasa hormat (いらっしゃいます, お〜ください) |
-| `surat-o8` | Okayama Tahap 8 (stage 16) | Keempatnya | 550 | Surat perpisahan rendah hati (おります, いたします, ところ) |
+| Surat | Setelah ujian | Pengirim |
+| --- | --- | --- |
+| `surat-h3` sampai `surat-h9` | Hiroshima Tahap 3 sampai 9 (stage 4, 5, 6, 7, 8, 20, 21) | Atum, Miko, Ace, Mochi, Atum, Miko, Ace dan Mochi |
+| `surat-o1` sampai `surat-o8` | Okayama Tahap 1 sampai 8 (stage 9 sampai 16) | Atum, Miko, Ace, Mochi, Atum, Miko, Mochi, keempatnya |
 
-Isi tiap surat ditulis bersama pemilik proyek saat langkah konten (Bagian 13, langkah 7). Tabel di atas adalah arah, bukan naskah.
+Panjang surat 125 sampai 176 karakter (2 lembar). Tingkat kesulitan naik lewat pola kalimat, bukan panjang, karena aturan 98% kata dikenal. `tools/content-generator/tegami/check_naskah.py` memeriksa setiap token surat dan balasan terhadap konten pelajaran sampai unit batas; hasilnya 0 masalah.
 
 ### 5.3 Ritme kegiatan per tahap
 
@@ -402,14 +389,14 @@ Ditulis di `src/strings/id.ts` dan `en.ts` (kunci `letters`). Contoh:
 
 Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:content`, `build`, dan tes yang relevan, lalu commit dan tunggu persetujuan.
 
-1. **Generator dan data untuk satu surat.** `letters.py`, `letter()`/`para()`/`nw()`/`ask()`/`reply()`, pemotongan token, pembagian lembar, `content/letters.json`, pemeriksaan Bagian 7.3, terjemahan Inggris. Isi hanya `surat-h3` (Lampiran A). *Selesai kalau:* `check:content` lulus, dan mengubah satu kata di surat menjadi kata yang belum diajarkan membuat generator gagal.
+1. **Generator dan data untuk satu surat.** `letters.py`, `letter()`/`para()`/`nw()`/`ask()`/`reply()`, pemotongan token, pembagian lembar, `content/letters.json`, pemeriksaan Bagian 7.3, terjemahan Inggris. Data surat diambil dari `tools/content-generator/tegami/naskah.py` (bentuk `LETTERS`); generator mengubahnya ke skema Bagian 7.2. Mulai dengan `surat-h3` saja. *Selesai kalau:* `check:content` lulus, dan mengubah satu kata di surat menjadi kata yang belum diajarkan membuat generator gagal.
 2. **Domain dan layanan.** `letters.ts`, `contentService.letters`, `progressService.openLetter/completeLetter/saveWord`, hook. Tes domain di `tests/e2e/domain.spec.ts` (terbuka setelah ujian, satu tawaran, kpm).
 3. **Pembaca surat.** `LetterReader`, kertas, lembar, garis yang menempel pada teks, arti ketuk dengan Simpan, rute `/surat/:id`. *Selesai kalau:* tiap lembar `surat-h3` muat tanpa gulir di semua ukuran `screens.spec.ts`, dan teks menempel pada garis.
 4. **Amplop dan popup.** `Envelope`, animasi buka, popup di Belajar dengan aturan Bagian 5.1, `letterOfferState`, titik di tab Profil. Tambahkan pengecualian gerak ke `CLAUDE.md`.
 5. **Soal paham, balasan, dan selesai.** Termasuk XP dan waktu baca.
 6. **Profil.** Kartu Surat, lembar daftar, baca ulang dengan waktu terbaik, daftar di Admin, preset demo "Siap surat".
 7. **Ritme ngobrol dan cerita** (Bagian 5.3): tanda `offered=False`, pemeriksaan ritme di `check:content`, dan pastikan `chat.ts` dan lembar unit membaca daftar naskah. *Selesai kalau:* tidak ada tawaran ngobrol di unit kedua tahap Hiroshima Tahap 3 ke atas.
-8. **Konten surat.** 14 surat lain, satu kota per langkah (Hiroshima dulu, lalu Okayama). Naskah tiap surat ditunjukkan ke pemilik proyek sebelum dibangun.
+8. **Konten surat.** Naskah 14 surat lain sudah ada di `naskah.py`; langkah ini hanya memasukkan semuanya ke generator dan memastikan `check:content` lulus. Jangan mengubah teks Jepang tanpa menjalankan `check_naskah.py` dan menunjukkan perubahannya ke pemilik proyek.
 9. **Cerita Okayama.** 8 cerita baru di `kota2/stories2.py`, naskahnya ditunjukkan ke pemilik proyek sebelum dibangun.
 10. **Suara.** `texts.mjs`, `npm run voice`, tombol Dengar dengan sorotan.
 11. **Tes dan dokumen.** `tests/e2e/letters.spec.ts` (popup muncul sekali, buka, ketuk kata, simpan, soal paham, balasan dilewati, tersimpan di Profil, baca ulang dengan waktu terbaik), ukuran layar di `screens.spec.ts`, desktop di `desktop.spec.ts`. Perbarui `CLAUDE.md` (struktur folder, keputusan, rute) dan terbitkan ulang artifact pratinjau atum.
@@ -421,26 +408,12 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 3. **Ngobrol dan cerita** tidak dibekukan, tetapi volumenya disesuaikan dengan ritme per tahap (Bagian 5.3); Okayama mendapat 8 cerita baru.
 4. **Indikator membaca** untuk pengguna: soal paham di akhir surat dan waktu baca dalam kalimat biasa. Angka karakter per menit hanya disimpan. Baca lancar untuk Fukuoka dibuat PRD terpisah nanti dan memakai pencatatan waktu yang sama.
 
-## Lampiran A: Surat pertama (`surat-h3`)
+## Lampiran A: Naskah surat
 
-Setelah ujian Hiroshima Tahap 3 (Memberi). 156 karakter termasuk tanda baca. Semua butir sudah diajarkan sampai Hiroshima Unit 6 (`u6`), kecuali `へ` sebagai pembuka (arti baru) dan `より` (kata baru). Nama kota ditulis kana karena kanjinya belum diajarkan.
-
-| Lembar | Teks | Arti |
-| --- | --- | --- |
-| 1 | クロさんへ | Untuk Kuro |
-| 1 | こんにちは。げんきですか。 | Halo, apa kabar? |
-| 1 | わたしは毎日はたらきます。たいへんです。 | Aku kerja setiap hari. Capek. |
-| 1 | きのうは日曜日でした。ミコさんといっしょにやたいへ行きました。やたいでラーメンを食べました。とてもおいしいですよ。 | Kemarin hari Minggu. Aku pergi ke yatai bareng Miko. Di yatai kami makan ramen. Enak banget, lho. |
-| 2 | クロさんは日曜日に何をしましたか。ひろしまはどうですか。にぎやかですか。 | Kuro, hari Minggu kamu ngapain? Hiroshima gimana? Ramai? |
-| 2 | ふくおかのおみやげをおくります。またね。 | Aku kirim oleh-oleh dari Fukuoka. Sampai nanti. |
-| 2 | アトムより | Dari Atum |
-
-Soal paham:
-1. Kemarin Atum pergi ke yatai dengan siapa? (Miko · Ace · Mochi · Sendirian)
-2. Apa yang Atum makan di yatai? (Ramen · Sushi · Okonomiyaki · Onigiri)
-3. Apa yang akan Atum kirim? (Oleh-oleh dari Fukuoka · Foto yatai · Ramen · Buku)
-
-Balasan: `アトムさんへ` lalu menjawab "hari Minggu kamu ngapain?", contoh `日曜日にえいがを見ました。`, `accept` antara lain `日曜日にともだちに会いました。` dan `日曜日はうちで休みました。`
+Dipindah ke `docs/Naskah_Surat_atum.md`. Catatan dari penulisan naskah:
+- Contoh `surat-h3` di versi awal PRD memakai 毎日; pemeriksa menemukan 毎日 baru ditulis kanji mulai Hiroshima Unit 11, jadi naskah final memakai まいにち.
+- Terjemahan kalimat bentuk sopan memakai "Saya" dan "Apakah" sesuai aturan 3 di `CLAUDE.md`.
+- Beberapa kata yang terasa wajar ternyata belum diajarkan di Hiroshima (おこのみやき, しんかんせん, らいねん, おきゃくさん) dan diganti.
 
 ## Lampiran B: Sumber riset
 
