@@ -4,6 +4,21 @@ Langkah kode yang sudah lengkap direncanakan. Tempel satu prompt ke **satu sesi 
 
 Setiap prompt sudah berisi pembuka yang sama (aturan kerja, tes, commit, dan izin untuk tindakan produksi), jadi bisa ditempel apa adanya.
 
+## V0. Cache suara diisi dari paket (wajib sebelum npm run voice mana pun)
+
+`npm run voice` hanya melewati klip yang ada di `node_modules/.cache/atum-voice`, dan cache itu tidak ikut git. Di sesi baru, tanpa langkah ini semua 8.000-an klip direkam ulang ke Azure. Kerjakan V0 sebelum P2 (bagian suaranya) dan T10.
+
+```
+Baca CLAUDE.md. Kerjakan hanya langkah yang disebut di bawah, sesuai dokumen yang dirujuk; jangan mengerjakan langkah lain dan jangan mengubah rencana. Baca berkas yang disebut dulu; buka berkas lain hanya kalau perlu. Jalankan npm ci kalau node_modules belum ada. Sebelum commit jalankan npm run typecheck, npm run lint, npm run format:check, npm run check:content, npm run build, dan hanya tes e2e yang disebut (npx playwright test <berkas> --trace off). Commit dengan pesan berbahasa Indonesia, push, lalu beri ringkasan singkat dan cara mencobanya. Kalau dokumen bertentangan dengan kode, berhenti dan tanyakan, jangan menebak. Tindakan yang menyentuh produksi (menerapkan migrasi ke Supabase, deploy ke Vercel) hanya dilakukan setelah pemilik proyek menyetujuinya di chat.
+
+Langkah: jangan menjalankan npm run voice sampai butir 3.
+1. Tambahkan langkah "isi cache dari paket" di awal scripts/voice/synth.mjs (fungsi baru di scripts/voice/pack.mjs): untuk setiap entri di scripts/voice/texts.json, kalau berkas cache ${clipHash(entry)}.mp3 belum ada dan entry.key ada di src/assets/voice/index.json (clips[key] = [paket, offset, panjang]), salin potongan byte itu dari voice-<paket>.bin ke cache. Paket berisi MP3 yang sama persis dengan berkas cache (lihat writePacks). Cetak berapa klip diambil dari paket dan berapa yang benar-benar perlu dibuat.
+2. Tambahkan pengaman: kalau klip yang perlu dibuat lebih dari 300, berhenti dengan pesan yang menyebut jumlahnya, kecuali dijalankan dengan VOICE_ALLOW_MANY=1.
+3. Jalankan npm run voice. Yang dibuat seharusnya hanya kalimat yang berubah. Pastikan git diff hanya menyentuh paket yang memuat kalimat itu dan index.json.
+4. Perbarui docs/Keputusan_atum.md bagian Rekaman suara (cache diisi dari paket, pengaman 300 klip).
+Tes: tidak perlu e2e. Di ringkasan sebutkan berapa klip dibuat dan berapa karakter dikirim ke Azure.
+```
+
 ## P1. Perbaikan suara partikel
 
 ```
@@ -21,7 +36,7 @@ Baca CLAUDE.md. Kerjakan hanya langkah yang disebut di bawah, sesuai dokumen yan
 
 Langkah: seluruh docs/Perbaikan_Konten_atum.md.
 Berkas: tools/content-generator/core.py (render_text, segment, word), tools/content-generator/kota2/k7.py, tools/content-generator/kota2/k8.py, scripts/check-content.mjs.
-Setelah membangun ulang konten, pastikan grep -r "お町" content kosong. Jalankan npm run voice (kunci Azure sudah ada di environment) untuk paket suara Okayama yang berubah.
+Setelah membangun ulang konten, pastikan grep -r "お町" content kosong. Jalankan npm run voice hanya kalau V0 sudah selesai (kalau belum, lewati dan tulis di ringkasan); kunci Azure sudah ada di environment.
 Tes: tidak perlu e2e.
 ```
 
@@ -188,7 +203,7 @@ Baca CLAUDE.md. Kerjakan hanya langkah yang disebut di bawah, sesuai dokumen yan
 
 Langkah: docs/PRD_Tegami_atum.md Bagian 13 langkah 10 (isi di Bagian 12).
 Berkas: scripts/voice/texts.mjs, scripts/voice/synth.mjs, scripts/voice/pack.mjs, src/domain/voice.ts.
-Jalankan npm run voice; AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION sudah ada di environment. Klip yang sudah ada tidak dibuat ulang (cache), jadi yang ditagih hanya kalimat surat baru.
+Pastikan V0 sudah selesai (synth.mjs mengisi cache dari paket dan punya pengaman 300 klip), lalu jalankan npm run voice; AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION sudah ada di environment. Yang dibuat seharusnya hanya kalimat surat baru.
 Tes: tests/e2e/screens.spec.ts.
 ```
 

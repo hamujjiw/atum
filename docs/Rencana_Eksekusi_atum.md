@@ -24,6 +24,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026).
 
 | Langkah | Model | Isi | Butuh dulu |
 | --- | --- | --- | --- |
+| V0 | Sonnet | Cache suara diisi dari paket (wajib sebelum `npm run voice` mana pun) | |
 | P1 | Sonnet | Suara partikel | |
 | P2 | Sonnet | Perbaikan お町 | |
 | K1 | Sonnet | Kucing tanpa tumbuh | |
@@ -35,7 +36,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026).
 | T1 sampai T8 | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
 | O2 | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
 | T9 | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
-| T10 | Sonnet | Suara surat | T8 |
+| T10 | Sonnet | Suara surat | T8 dan V0 |
 | T11 | Sonnet | Tes dan dokumen Tegami | T1 sampai T10 |
 | D | Sonnet | Deploy | satu jalur selesai |
 
@@ -52,4 +53,4 @@ Agen menyiapkan semuanya; yang perlu kamu lakukan hanya keputusan dan izin:
 | K2 | Memberi izin menerapkan migrasi ke database Supabase produksi (agen yang menerapkan lewat konektor Supabase) |
 | D | Memberi izin deploy ke atumu.vercel.app (agen yang deploy lewat konektor Vercel) |
 
-Kunci Azure untuk `npm run voice` sudah ada di environment (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`), jadi rekaman suara dijalankan agen langsung.
+Kunci Azure untuk `npm run voice` sudah ada di environment (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`), jadi rekaman suara dijalankan agen langsung, **setelah V0**: tanpa V0, sesi baru merekam ulang semua 8.000-an klip karena cache klip tidak ikut git.
