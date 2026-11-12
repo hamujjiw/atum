@@ -14,7 +14,6 @@ import {
 } from '@/domain/flash'
 import type { ChoiceQuestion } from '@/domain/content'
 import { useAppState } from '@/hooks/useAppState'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
@@ -38,7 +37,6 @@ interface Run {
 export function FlashChallenge() {
   const navigate = useNavigate()
   const { srs, progress } = useAppState()
-  const { cat } = useStats()
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -109,7 +107,7 @@ export function FlashChallenge() {
     return (
       <div className={cx(player.screen, styles.result)}>
         <div className={styles.resultBody}>
-          <Cat stage={cat.stage} mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
+          <Cat mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
           <span className={styles.kicker}>
             {outcome.record ? t.review.flash.recordTitle : t.review.flash.doneTitle}
           </span>
@@ -204,7 +202,6 @@ export function FlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          stage={cat.stage}
           autoAudio={question.type === 'L02'}
         />
       </div>

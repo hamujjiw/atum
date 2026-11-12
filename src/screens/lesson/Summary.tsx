@@ -1,7 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { XpIcon } from '@/components/app/StatsBar'
-import { Button, Cat, Icon, Paw, ProgressBar, ProgressRing } from '@/components/ui'
-import { catGrowth, type CatStage } from '@/domain/catGrowth'
+import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -26,7 +25,6 @@ interface SummaryProps {
   items?: ReactNode
   /** Kartu tambahan setelah lencana, misalnya keping puzzle kostum. */
   extra?: ReactNode
-  stage: CatStage
   mood?: 'cheer' | 'sad'
   perfect?: boolean
   actions: ReactNode
@@ -105,7 +103,7 @@ export function Confetti() {
  * Spanduk selesai: pita biru miring dengan ujung terlipat menyapu masuk dari kiri sambil membawa kucing,
  * kucingnya melompat saat pita berhenti, lalu pita disapu kilau dan bintang berkelip di ujungnya.
  */
-function Banner({ stage }: { stage: CatStage }) {
+function Banner() {
   return (
     <div className={styles.banner} aria-hidden="true">
       <div className={styles.bannerTilt}>
@@ -121,9 +119,9 @@ function Banner({ stage }: { stage: CatStage }) {
         </span>
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
-        <span className={styles.bannerRider} data-stage={stage}>
+        <span className={styles.bannerRider}>
           <span className={styles.bannerJump}>
-            <Cat stage={stage} mood="cheer" size="100%" label="" />
+            <Cat mood="cheer" size="100%" label="" />
           </span>
         </span>
       </div>
@@ -165,18 +163,11 @@ export function Summary({
   stats,
   items,
   extra,
-  stage,
   mood = 'cheer',
   perfect = false,
   actions,
 }: SummaryProps) {
   useScrollTop()
-  const growth = catGrowth(outcome.xpTotal, outcome.cat.after)
-  const grew = outcome.cat.before !== outcome.cat.after
-  const before = catGrowth(outcome.xpTotal - outcome.xpGained, outcome.cat.before)
-  const leveled = growth.level > before.level
-  const after = grew ? 1 : growth.progressToLevel
-  const [bar, setBar] = useState(leveled ? 0 : before.progressToLevel)
   // Satu layar satu kabar: kucing, judul, dan nilai dulu; streak, target, kucing, dan hadiah di layar kedua.
   const [step, setStep] = useState<0 | 1>(0)
   const cheer = mood === 'cheer'
@@ -192,12 +183,6 @@ export function Summary({
   }, [title])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
-
-  useEffect(() => {
-    if (step === 0) return
-    const timer = window.setTimeout(() => setBar(after), 500)
-    return () => window.clearTimeout(timer)
-  }, [after, step])
 
   if (step === 1) {
     const streak = outcome.streak.increased
@@ -252,23 +237,9 @@ export function Summary({
               </div>
             )}
             <div className={styles.listRow}>
-              <Cat stage={outcome.cat.before} face size={30} animated={false} label="" />
+              <Cat face size={30} animated={false} label="" />
               <span className={styles.flex}>
-                <span className={styles.rowTop}>
-                  <span>
-                    {grew
-                      ? t.summary.catReady
-                      : leveled
-                        ? t.summary.levelUp(growth.level)
-                        : t.cat.toNextLevel(formatNumber(growth.xpToLevel), growth.level + 1)}
-                  </span>
-                </span>
-                <ProgressBar
-                  value={bar}
-                  label={t.cat.levelLabel(growth.level)}
-                  tone="primary"
-                  className={styles.thinBar}
-                />
+                {t.summary.xpTotal(formatNumber(outcome.xpTotal))}
               </span>
             </div>
           </div>
@@ -282,11 +253,11 @@ export function Summary({
       <div className={styles.summaryBody}>
         {cheer && <Confetti />}
         {cheer ? (
-          <Banner stage={stage} />
+          <Banner />
         ) : (
           <div className={cx(styles.burstWrap, styles.popIn)}>
             <span className={styles.burst} aria-hidden="true" />
-            <Cat stage={stage} mood={mood} size={170} label="" />
+            <Cat mood={mood} size={170} label="" />
           </div>
         )}
         <div className={styles.center}>

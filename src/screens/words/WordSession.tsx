@@ -3,12 +3,10 @@ import { Navigate, useNavigate } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planWordSession } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
-import { useStats } from '@/hooks/useStats'
 import { progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from '../lesson/CatGrew'
 import { newItemsText, resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { wordOrder } from './words'
@@ -19,10 +17,8 @@ type Mode = 'learn' | 'practice'
 export function WordSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const { cat } = useStats()
   const [plan] = useState(() => planWordSession(mode, srs.words ?? {}, wordOrder))
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
-  const [grew, setGrew] = useState(false)
 
   const back = () => navigate('/kata', { replace: true })
 
@@ -55,8 +51,6 @@ export function WordSession({ mode }: { mode: Mode }) {
   }
 
   const { outcome, result } = done
-  if (grew) return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={back} />
-
   return (
     <Summary
       title={
@@ -68,7 +62,6 @@ export function WordSession({ mode }: { mode: Mode }) {
       }
       subtitle={result.perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
-      stage={cat.stage}
       perfect={result.perfect}
       stats={resultStats({
         xp: outcome.xpGained,
@@ -83,11 +76,7 @@ export function WordSession({ mode }: { mode: Mode }) {
             : t.words.practiceCount(plan.questions.length)}
         </span>
       }
-      actions={
-        <SummaryButton
-          onClick={() => (outcome.cat.before !== outcome.cat.after ? setGrew(true) : back())}
-        />
-      }
+      actions={<SummaryButton onClick={back} />}
     />
   )
 }

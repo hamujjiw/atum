@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { catGrowth } from '@/domain/catGrowth'
 import { localDate } from '@/domain/dates'
 import { displayStreak } from '@/domain/goals'
 import { inCourse } from '@/domain/practice'
@@ -25,7 +24,6 @@ export function useStats() {
       lessonsCompleted: stats?.lessonsCompleted ?? 0,
       goal,
       goalDone: user?.history[today]?.lessons ?? 0,
-      cat: catGrowth(xp, stats?.catStage),
       due: dueItemIds(items, now),
       mastered: Object.values(items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,

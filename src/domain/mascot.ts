@@ -6,3 +6,6 @@ export const DEFAULT_MASCOT: MascotId = 'atum'
 
 export const isMascot = (value: unknown): value is MascotId =>
   typeof value === 'string' && (MASCOTS as readonly string[]).includes(value)
+
+export const CAT_MOODS = ['idle', 'happy', 'sad', 'sleep', 'cheer', 'walk', 'wave'] as const
+export type CatMood = (typeof CAT_MOODS)[number]

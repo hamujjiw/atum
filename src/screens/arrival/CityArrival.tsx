@@ -6,7 +6,6 @@ import hiroshimaArt from '@/assets/kota/hiroshima.svg'
 import okayamaArt from '@/assets/kota/okayama.jpg'
 import { Button, Cat } from '@/components/ui'
 import type { CityMeta } from '@/domain/content'
-import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService, progressService } from '@/services'
@@ -24,7 +23,6 @@ type Step = 'rush' | 'sign' | 'stamp' | 'done'
  */
 export function CityArrival({ city, next }: { city: CityMeta; next: string }) {
   const navigate = useNavigate()
-  const { user } = useAppState()
   const [calm] = useState(reducedMotion)
   const [step, setStep] = useState<Step>(calm ? 'done' : 'rush')
   const [fact, setFact] = useState(0)
@@ -115,7 +113,7 @@ export function CityArrival({ city, next }: { city: CityMeta; next: string }) {
             )}
             {stamped && (
               <span className={styles.cat}>
-                <Cat stage={user?.stats.catStage ?? 'bayi'} mood="cheer" size="100%" label="" />
+                <Cat mood="cheer" size="100%" label="" />
               </span>
             )}
           </div>

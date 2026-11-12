@@ -30,7 +30,7 @@ export function AuthCallback() {
   if (failed) {
     return (
       <main className={styles.callback}>
-        <Cat stage="remaja" mood="sad" size={140} label="" />
+        <Cat mood="sad" size={140} label="" />
         <h1 className={styles.title}>{t.authCallback.failedTitle}</h1>
         <p className={styles.muted} role="alert">
           {t.login.failed[failed]}
@@ -44,7 +44,7 @@ export function AuthCallback() {
 
   return (
     <main className={styles.callback} aria-busy="true">
-      <Cat stage="remaja" mood="happy" size={140} label="" />
+      <Cat mood="happy" size={140} label="" />
       <p className={styles.connecting}>
         {t.authCallback.connecting}
         <span className={styles.ellipsis} aria-hidden="true">

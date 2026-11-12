@@ -6,7 +6,6 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
-import type { CatStage } from '@/domain/catGrowth'
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { shuffle } from '@/domain/shuffle'
 import { useAid } from '@/hooks/useReadingAid'
@@ -26,7 +25,6 @@ interface OrderExerciseProps {
   correct?: boolean
   picked: number[]
   onChange: (picked: number[], words: string[]) => void
-  stage: CatStage
   autoAudio: boolean
   newIds?: string[]
   openIds?: string[]
@@ -39,7 +37,6 @@ export function OrderExercise({
   correct = false,
   picked,
   onChange,
-  stage,
   autoAudio,
   newIds = [],
   openIds = [],
@@ -126,7 +123,7 @@ export function OrderExercise({
             : t.questions.L06Kana
           : t.questions.L06}
       </h1>
-      <Speech stage={stage}>
+      <Speech>
         {'jp' in prompt ? (
           <>
             <ListenButton text={prompt.audioText ?? prompt.jp} />

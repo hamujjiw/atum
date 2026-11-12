@@ -283,7 +283,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       <main className={styles.screen}>
         <div className={styles.body}>
-          <Cat stage="bayi" mood="cheer" size={170} label="" />
+          <Cat mood="cheer" size={170} label="" />
           <span className={styles.micro}>{t.placement.bridgeChip}</span>
           <h1 className={styles.title}>{t.placement.bridgeTitle}</h1>
           <p className={styles.muted}>{t.placement.bridgeBody}</p>
@@ -396,7 +396,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     <main className={styles.screen}>
       <div className={styles.body}>
         <Cat
-          stage="bayi"
           mood={skipped.length > 0 || scripts.length > 0 ? 'cheer' : 'happy'}
           size={160}
           label=""

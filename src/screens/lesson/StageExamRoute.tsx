@@ -5,18 +5,16 @@ import { Button } from '@/components/ui'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAsync } from '@/hooks/useAsync'
-import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from './CatGrew'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
 import { UnitPassed } from './UnitPassed'
 
-type Phase = 'play' | 'result' | 'grew'
+type Phase = 'play' | 'result'
 
 const isBadge = (value: string | undefined): value is BadgeId =>
   (BADGE_IDS as readonly string[]).includes(value ?? '')
@@ -24,7 +22,6 @@ const isBadge = (value: string | undefined): value is BadgeId =>
 export function StageExamRoute() {
   const { stageId = '' } = useParams()
   const navigate = useNavigate()
-  const { cat } = useStats()
   const stage = course.stages.find((entry) => String(entry.id) === stageId)
   const examId = stage?.exam?.id ?? ''
   const exam = useAsync(() => contentService.getExam(examId), [examId])
@@ -78,16 +75,6 @@ export function StageExamRoute() {
 
   if (!outcome) return <Loading />
 
-  if (phase === 'grew') {
-    return (
-      <CatGrew
-        from={outcome.cat.before}
-        xp={outcome.xpTotal}
-        onContinue={() => navigate('/belajar')}
-      />
-    )
-  }
-
   if (outcome.passed) {
     return (
       <UnitPassed
@@ -97,10 +84,7 @@ export function StageExamRoute() {
         next={null}
         nextLabel={t.common.continue}
         outcome={outcome}
-        stage={cat.stage}
-        onNext={() =>
-          outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
-        }
+        onNext={() => navigate('/belajar')}
         onMap={() => navigate('/belajar')}
       />
     )
@@ -111,7 +95,6 @@ export function StageExamRoute() {
       title={t.summary.testFailed}
       subtitle={t.summary.testFailedBody(Math.round(outcome.score * 100))}
       outcome={outcome}
-      stage={cat.stage}
       mood="sad"
       stats={[
         { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },

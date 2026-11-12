@@ -8,25 +8,22 @@ import { varyTest } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { usePuzzleSeed } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from './CatGrew'
 import { Loading, NotReady } from './NotReady'
 import { formatDuration } from './format'
 import { Summary } from './Summary'
 import { UnitPassed } from './UnitPassed'
 
-type Phase = 'play' | 'result' | 'grew'
+type Phase = 'play' | 'result'
 
 export function UnitTestRoute() {
   const { unitId = '' } = useParams()
   const [search] = useSearchParams()
   const skip = search.get('lompat') === '1'
   const navigate = useNavigate()
-  const { cat } = useStats()
   const meta = findUnit(course, unitId)
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
   const { progress } = useAppState()
@@ -84,19 +81,6 @@ export function UnitTestRoute() {
 
   if (!outcome) return <Loading />
 
-  if (phase === 'grew') {
-    return (
-      <CatGrew
-        from={outcome.cat.before}
-        xp={outcome.xpTotal}
-        onContinue={() => navigate('/belajar')}
-      />
-    )
-  }
-
-  const afterPass = () =>
-    outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
-
   if (outcome.passed) {
     const costume = completedBetween(course, before, progress, seed)[0]
     return (
@@ -109,8 +93,7 @@ export function UnitTestRoute() {
         nextLabel={nextUnit(course, unitId) ? t.unitPassed.nextUnit : t.common.continue}
         next={nextUnit(course, unitId)}
         outcome={outcome}
-        stage={cat.stage}
-        onNext={afterPass}
+        onNext={() => navigate('/belajar')}
         onMap={() => navigate('/belajar')}
       />
     )
@@ -123,7 +106,6 @@ export function UnitTestRoute() {
         Math.round(outcome.score * 100),
       )}
       outcome={outcome}
-      stage={cat.stage}
       mood="sad"
       stats={[
         { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },

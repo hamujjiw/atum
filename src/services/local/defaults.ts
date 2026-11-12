@@ -16,7 +16,6 @@ export function newUser(now: number): UserDoc {
       streakCurrent: 0,
       streakLongest: 0,
       lastGoalDate: null,
-      catStage: 'bayi',
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     },
     history: {},

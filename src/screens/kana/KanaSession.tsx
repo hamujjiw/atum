@@ -4,12 +4,10 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { planKanaSession } from '@/domain/kanaSession'
 import { planKanjiSession } from '@/domain/kanjiSession'
 import { useAppState } from '@/hooks/useAppState'
-import { useStats } from '@/hooks/useStats'
 import { audioService, progressService } from '@/services'
 import { citySigns, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from '../lesson/CatGrew'
 import { newItemsText, resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { scriptOf } from './script'
@@ -20,7 +18,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
   const { script } = useParams()
   const { srs } = useAppState()
-  const { cat } = useStats()
   const kanaScript = scriptOf(script)
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
@@ -30,7 +27,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
       : null
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
-  const [grew, setGrew] = useState(false)
 
   const back = () => navigate('/kana', { replace: true, state: { script: kanaScript } })
 
@@ -65,8 +61,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
   }
 
   const { outcome, result } = done
-  if (grew) return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={back} />
-
   return (
     <Summary
       title={
@@ -80,7 +74,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
       }
       subtitle={result.perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
-      stage={cat.stage}
       perfect={result.perfect}
       stats={resultStats({
         xp: outcome.xpGained,
@@ -95,11 +88,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
             : t.kana.practiceCount(plan.questions.length)}
         </span>
       }
-      actions={
-        <SummaryButton
-          onClick={() => (outcome.cat.before !== outcome.cat.after ? setGrew(true) : back())}
-        />
-      }
+      actions={<SummaryButton onClick={back} />}
     />
   )
 }

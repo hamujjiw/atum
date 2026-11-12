@@ -33,7 +33,7 @@ export function NewPassword() {
   if (failed === 'linkExpired') {
     return (
       <main className={styles.callback}>
-        <Cat stage="remaja" mood="sad" size={140} label="" />
+        <Cat mood="sad" size={140} label="" />
         <h1 className={styles.title}>{t.login.reset.title}</h1>
         <p className={styles.muted} role="alert">
           {t.login.failed.linkExpired}
@@ -47,7 +47,7 @@ export function NewPassword() {
 
   return (
     <main className={styles.callback}>
-      <Cat stage="remaja" mood="happy" size={120} label="" />
+      <Cat mood="happy" size={120} label="" />
       <h1 className={styles.title}>{t.login.reset.newTitle}</h1>
       <p className={styles.muted}>{t.login.reset.newBody}</p>
       {failed && (

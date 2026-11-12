@@ -23,7 +23,7 @@ function whenText(at: number, now: number) {
 export function Review() {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const { due, now, cat } = useStats()
+  const { due, now } = useStats()
   const items = inCourse(srs.items, itemsById)
   const all = Object.values(items)
   const upcoming = nextReview(items, now)
@@ -45,7 +45,7 @@ export function Review() {
 
       {all.length === 0 ? (
         <section className={styles.empty}>
-          <Cat stage={cat.stage} mood="sleep" size={150} label="" />
+          <Cat mood="sleep" size={150} label="" />
           <p className={page.muted}>{t.review.nothingYet}</p>
           <Button onClick={() => navigate('/belajar')}>{t.review.startLearning}</Button>
         </section>
@@ -53,7 +53,7 @@ export function Review() {
         <section className={`${styles.hero} mizutama`}>
           <span className={styles.heroSub}>{t.review.readyNow}</span>
           <span className={styles.heroCount}>{t.review.count(due.length)}</span>
-          <Cat stage={cat.stage} mood="cheer" size={104} label="" className={styles.heroCat} />
+          <Cat mood="cheer" size={104} label="" className={styles.heroCat} />
           <Button
             variant="secondary"
             className={styles.heroButton}

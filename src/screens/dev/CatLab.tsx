@@ -8,11 +8,9 @@ import { Button, Cat, IconButton } from '@/components/ui'
 import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
 import { colorOptions, DEFAULT_LOOK, PATTERN_IDS, type CatLook } from '@/domain/catLook'
-import { CAT_STAGES, type CatMood, type CatStage } from '@/domain/catGrowth'
 import type { ComboPage } from '@/domain/combo'
 import { COSTUMES, PIECES_PER_COSTUME, STAGE_COSTUMES, type CostumeId } from '@/domain/costume'
-import { MASCOTS } from '@/domain/mascot'
-import { useStats } from '@/hooks/useStats'
+import { MASCOTS, type CatMood } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './CatLab.module.css'
@@ -24,8 +22,6 @@ const AUTOPLAY_MS = 3200
 /** Halaman tinjauan gerak kucing, tampil di mode demo. */
 export function CatLab() {
   const navigate = useNavigate()
-  const { cat } = useStats()
-  const [stage, setStage] = useState<CatStage>(cat.stage)
   const [mood, setMood] = useState<CatMood>('idle')
   const [costume, setCostume] = useState<CostumeId | null>(null)
   const [look, setLook] = useState<CatLook>(DEFAULT_LOOK)
@@ -74,7 +70,7 @@ export function CatLab() {
       {still && <p className={styles.notice}>{t.catLab.reducedMotion}</p>}
 
       <button type="button" className={styles.stageCat} onClick={pet} aria-label={t.catLab.petHint}>
-        <Cat stage={stage} mood={shown} size={210} costume={costume} label="" />
+        <Cat mood={shown} size={210} costume={costume} label="" />
       </button>
       <p className={styles.hint}>{t.catLab.petHint}</p>
 
@@ -97,15 +93,7 @@ export function CatLab() {
       <div className={styles.compare}>
         {MASCOTS.map((mascot) => (
           <figure key={mascot}>
-            <Cat
-              mascot={mascot}
-              stage={stage}
-              mood={shown}
-              size={104}
-              costume={costume}
-              look={look}
-              label=""
-            />
+            <Cat mascot={mascot} mood={shown} size={104} costume={costume} look={look} label="" />
             <figcaption>{t.mascots[mascot].name}</figcaption>
           </figure>
         ))}
@@ -114,7 +102,6 @@ export function CatLab() {
       <h2 className={page.section}>{t.look.title}</h2>
       <CatLooks
         mascot={MASCOTS[0]!}
-        stage={stage}
         look={look}
         name=""
         onLook={setLook}
@@ -131,7 +118,6 @@ export function CatLab() {
               <figure key={`${pattern}-${value}`} data-pattern={`${pattern}-${value}`}>
                 <Cat
                   mascot={mascot}
-                  stage={stage}
                   mood="idle"
                   animated={false}
                   size={104}
@@ -165,16 +151,6 @@ export function CatLab() {
           </button>
         ))}
       </div>
-      <h2 className={page.section}>{t.catLab.stages}</h2>
-      <div className={styles.stages}>
-        {CAT_STAGES.map((value) => (
-          <figure key={value}>
-            <Cat stage={value} mood={shown} size={120} costume={costume} label="" />
-            <figcaption>{t.cat.stage[value]}</figcaption>
-          </figure>
-        ))}
-      </div>
-
       <h2 className={page.section}>{t.catLab.combo}</h2>
       <p className={page.small}>{t.catLab.comboBody}</p>
       <div className={styles.comboButtons}>
@@ -189,13 +165,7 @@ export function CatLab() {
         ))}
       </div>
       {combo && (
-        <ComboPop
-          key={combo.key}
-          page={combo.page}
-          stage={stage}
-          costume={costume}
-          onDone={closeCombo}
-        />
+        <ComboPop key={combo.key} page={combo.page} costume={costume} onDone={closeCombo} />
       )}
 
       <h2 className={page.section}>{t.catLab.puzzle}</h2>
@@ -219,14 +189,6 @@ export function CatLab() {
           wait={0}
         />
       )}
-
-      <h2 className={page.section}>{t.catLab.stage}</h2>
-      <Segmented<CatStage>
-        label={t.catLab.stage}
-        value={stage}
-        options={CAT_STAGES.map((value) => ({ value, label: t.cat.stage[value] }))}
-        onChange={setStage}
-      />
     </main>
   )
 }

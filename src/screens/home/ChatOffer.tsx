@@ -4,7 +4,6 @@ import { nextChat } from '@/domain/chat'
 import { SCENES } from '@/domain/scene'
 import { useAppState } from '@/hooks/useAppState'
 import { useMascot } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -22,7 +21,6 @@ const POP_DELAY_MS = 600
 export function ChatOffer({ ready, onStart }: { ready: boolean; onStart: () => void }) {
   const { progress } = useAppState()
   const mascot = useMascot()
-  const { cat } = useStats()
   const [shown, setShown] = useState(false)
   const offer = nextChat(course, progress, mascot)
   const pending = offer !== null && !postponed.has(offer.number)
@@ -56,14 +54,8 @@ export function ChatOffer({ ready, onStart }: { ready: boolean; onStart: () => v
             {t.chat.offerChip}
           </span>
           <span className={styles.chatCats}>
-            <Cat
-              mascot={offer.partner}
-              stage="remaja"
-              mood="cheer"
-              size="var(--offer-cat)"
-              label=""
-            />
-            <Cat stage={cat.stage} mood="happy" size="var(--offer-cat)" label="" />
+            <Cat mascot={offer.partner} mood="cheer" size="var(--offer-cat)" label="" />
+            <Cat mood="happy" size="var(--offer-cat)" label="" />
           </span>
         </div>
       }

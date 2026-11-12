@@ -161,7 +161,6 @@ export function Welcome() {
               >
                 <Cat
                   mascot={mascot}
-                  stage="remaja"
                   mood={bouncing(mascot) ? 'happy' : 'idle'}
                   size="100%"
                   label=""

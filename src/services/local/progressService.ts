@@ -1,5 +1,4 @@
 import { cleanCatName } from '@/domain/catLook'
-import { catStageOf } from '@/domain/catGrowth'
 import { CHAT_KEY } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
@@ -105,11 +104,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const added = activity.newItemIds.filter((id) => !srsItems[id])
   for (const id of added) srsItems[id] = newSrsItem(now)
 
-  const catBefore = catStageOf(user.stats.xpTotal, user.stats.catStage)
-  const catAfter = catStageOf(stats.xpTotal, catBefore)
-  stats = { ...stats, catStage: catAfter }
   const earned: BadgeId[] = [...(activity.extraBadges ?? [])]
-  if (catBefore !== catAfter && catAfter === 'anak') earned.push('anak-kucing')
   if (stats.streakCurrent >= 7) earned.push('streak-7')
   const badges = { ...user.badges }
   const newBadges = earned.filter((badge) => !badges[badge])
@@ -132,7 +127,6 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     newItems: countNew(added),
     goal: { done: nextDay.lessons, target, reachedNow },
     streak: { current: streakAfter, increased: streakAfter > streakBefore },
-    cat: { before: catBefore, after: catAfter },
     badges: newBadges,
   }
   return { nextState, outcome }

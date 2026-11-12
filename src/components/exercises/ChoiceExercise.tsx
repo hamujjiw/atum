@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import type { ChoiceQuestion } from '@/domain/content'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
@@ -26,7 +25,6 @@ interface ChoiceExerciseProps {
   checked: boolean
   selected: string | null
   onSelect: (choice: string) => void
-  stage: CatStage
   autoAudio: boolean
   hintIds?: string[]
   newIds?: string[]
@@ -74,7 +72,6 @@ export function ChoiceExercise({
   checked,
   selected,
   onSelect,
-  stage,
   autoAudio,
   hintIds = [],
   newIds = [],
@@ -203,7 +200,7 @@ export function ChoiceExercise({
 
       {question.type === 'L02' && (
         <div className={styles.audioRow}>
-          <SpeakerCat stage={stage} />
+          <SpeakerCat />
           <button
             type="button"
             className={styles.speaker}
@@ -233,7 +230,7 @@ export function ChoiceExercise({
       )}
 
       {question.type === 'L03' && !question.sign && (
-        <Speech stage={stage}>
+        <Speech>
           <ListenButton text={question.prompt.audioText ?? question.prompt.jp} />
           <span className={styles.bubbleStack}>
             <HintText
@@ -252,7 +249,7 @@ export function ChoiceExercise({
       )}
 
       {question.type === 'L04' && !picture && !kanaPick && (
-        <Speech stage={stage}>
+        <Speech>
           {question.prompt.jp && !question.reading && <ListenButton text={question.prompt.jp} />}
           <span className={styles.bubbleStack}>
             <span className={question.prompt.jp ? styles.bubbleContext : styles.bubbleText}>
@@ -282,7 +279,7 @@ export function ChoiceExercise({
       )}
 
       {question.type === 'L09' && question.prompt.id && (
-        <Speech stage={stage}>
+        <Speech>
           <span className={styles.bubbleStack}>
             <span className={styles.bubbleText}>{question.prompt.id}</span>
           </span>

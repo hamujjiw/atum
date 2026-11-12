@@ -27,7 +27,7 @@ export function CatNap({ label }: { label: string }) {
             } as CSSProperties
           }
         >
-          <Cat mascot={cat.mascot} stage="remaja" mood="sleep" size={120} label="" />
+          <Cat mascot={cat.mascot} mood="sleep" size={120} label="" />
         </span>
       ))}
     </div>

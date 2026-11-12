@@ -7,25 +7,22 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from '../lesson/CatGrew'
 import { resultStats } from '../lesson/format'
 import { Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { ChatPlayer } from './ChatPlayer'
 
-type Phase = 'chat' | 'summary' | 'grew'
+type Phase = 'chat' | 'summary'
 
 /** Ngobrol dengan kucing lain di tempat yang sesuai situasinya, ditawarkan setelah pelajaran percakapan tiap unit. */
 export function ChatRoute() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const mascot = useMascot()
-  const { cat } = useStats()
   const [params] = useSearchParams()
   const admin = useAdmin()
   // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan. Admin bisa membuka
@@ -100,16 +97,11 @@ export function ChatRoute() {
     navigate('/belajar', { state: { rewards } })
   }
 
-  if (phase === 'grew') {
-    return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={home} />
-  }
-
   return (
     <Summary
       title={result.perfect ? t.summary.perfectTitle : t.chat.doneTitle}
       subtitle={t.chat.doneBody(name)}
       outcome={outcome}
-      stage={cat.stage}
       perfect={result.perfect}
       stats={resultStats({
         xp: outcome.xpGained,
@@ -117,11 +109,7 @@ export function ChatRoute() {
         durationMs: result.durationMs,
         questions: turns.length,
       })}
-      actions={
-        <SummaryButton
-          onClick={() => (outcome.cat.before !== outcome.cat.after ? setPhase('grew') : home())}
-        />
-      }
+      actions={<SummaryButton onClick={home} />}
     />
   )
 }

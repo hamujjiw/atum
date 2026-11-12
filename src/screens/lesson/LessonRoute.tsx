@@ -12,7 +12,6 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { usePuzzleSeed } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { LessonOutcome } from '@/services/types'
@@ -20,20 +19,18 @@ import { InviteCard } from '@/components/app/TabHost'
 import { pickInvite } from '@/domain/hosts'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
-import { CatGrew } from './CatGrew'
 import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
 import { RomajiNotice } from './RomajiNotice'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 
-type Phase = 'notice' | 'play' | 'summary' | 'grew' | 'finger' | 'login'
+type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
   const navigate = useNavigate()
   const { progress, srs, user } = useAppState()
-  const { cat } = useStats()
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
@@ -135,8 +132,7 @@ export function LessonRoute() {
 
   const afterSummary = () => {
     if (!outcome) return
-    if (outcome.cat.before !== outcome.cat.after) setPhase('grew')
-    else if (outcome.lessonCompleted) setPhase('finger')
+    if (outcome.lessonCompleted) setPhase('finger')
     else if (outcome.askToSignIn) setPhase('login')
     else home()
   }
@@ -180,17 +176,6 @@ export function LessonRoute() {
         done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
         xpTotal={outcome.xpTotal}
         xpGained={outcome.lessonXp}
-        stage={outcome.cat.after}
-        onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
-      />
-    )
-  }
-
-  if (phase === 'grew') {
-    return (
-      <CatGrew
-        from={outcome.cat.before}
-        xp={outcome.xpTotal}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )
@@ -209,10 +194,8 @@ export function LessonRoute() {
     result.answers.filter((answer) => !answer.correct).map((answer) => answer.questionId),
   ).size
   // Ajakan santai hanya tampil kalau tidak ada kartu keping (supaya ringkasan tetap muat satu layar) dan
-  // sesudah ringkasan langsung kembali ke peta, supaya layar kucing tumbuh, jari selesai, dan ajakan masuk
-  // tidak terlewat.
-  const quiet =
-    outcome.cat.before === outcome.cat.after && !outcome.lessonCompleted && !outcome.askToSignIn
+  // sesudah ringkasan langsung kembali ke peta, supaya layar jari selesai dan ajakan masuk tidak terlewat.
+  const quiet = !outcome.lessonCompleted && !outcome.askToSignIn
   const invite =
     piece && puzzle
       ? null
@@ -234,7 +217,6 @@ export function LessonRoute() {
               }`
         }
         outcome={outcome}
-        stage={cat.stage}
         perfect={result.perfect}
         stats={resultStats({
           xp: outcome.xpGained,

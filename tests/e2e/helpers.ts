@@ -147,8 +147,8 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(scrollWidth).toBeLessThanOrEqual(width)
 }
 
-/** Ringkasan sesi punya dua layar: tombol pertama membuka layar kedua (streak, target, dan level kucing). */
+/** Ringkasan sesi punya dua layar: tombol pertama membuka layar kedua (streak, target, dan total XP). */
 export async function summaryNext(page: Page, label = 'Lanjut') {
   await page.getByRole('button', { name: label, exact: true }).click()
-  await expect(page.getByRole('progressbar', { name: /^Level \d+$/ })).toBeVisible()
+  await expect(page.getByText(/^Total XP kamu: /)).toBeVisible()
 }

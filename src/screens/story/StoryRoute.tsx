@@ -9,7 +9,6 @@ import type { StoryLine } from '@/domain/story'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { storyOf } from '@/services/local/contentService'
@@ -31,7 +30,6 @@ export function StoryRoute() {
 
 function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void }) {
   const story = storyOf(unitId)
-  const { cat } = useStats()
   const myName = useCatName()
   const [index, setIndex] = useState(0)
   const [showMeaning, setShowMeaning] = useState(false)
@@ -103,11 +101,10 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
               {panel.cats.map((entry) => (
                 <div key={entry.who} className={styles.cat}>
                   {entry.who === 'me' ? (
-                    <Cat stage={cat.stage} mood={entry.mood} size="100%" label={myName} />
+                    <Cat mood={entry.mood} size="100%" label={myName} />
                   ) : (
                     <Cat
                       mascot={entry.who}
-                      stage="remaja"
                       mood={entry.mood}
                       outfit={isWearable(entry.outfit) ? entry.outfit : undefined}
                       size="100%"
@@ -165,7 +162,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
 
       {done && (
         <div className={styles.done}>
-          <Cat stage={cat.stage} mood="cheer" size={120} label="" />
+          <Cat mood="cheer" size={120} label="" />
           <h1 className={styles.prompt}>{t.story.doneTitle}</h1>
           <p className={styles.caption}>{t.story.score(correct, story.questions.length)}</p>
         </div>

@@ -1,7 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Cat, Icon, Paw } from '@/components/ui'
 import { colorLabel, patternLabel } from './catLookLabels'
-import type { CatStage } from '@/domain/catGrowth'
 import {
   CAT_NAME_MAX,
   COAT_IDS,
@@ -23,7 +22,6 @@ type Tab = 'trait' | 'pattern' | 'color' | 'eyes' | 'shape'
 
 interface CatLooksProps {
   mascot: MascotId
-  stage: CatStage
   look: CatLook
   name: string
   onLook: (look: CatLook) => void
@@ -55,7 +53,7 @@ const TAB_ICONS: Record<Tab, ReactNode> = {
 }
 
 /** Pratinjau kucing dengan pilihan sifat, corak, warna, mata, bentuk, dan nama, seperti lemari avatar. */
-export function CatLooks({ mascot, stage, look, name, onLook, onName, onMascot }: CatLooksProps) {
+export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLooksProps) {
   const inputId = useId()
   const tabs: Tab[] = onMascot
     ? ['trait', 'pattern', 'color', 'eyes', 'shape']
@@ -70,21 +68,11 @@ export function CatLooks({ mascot, stage, look, name, onLook, onName, onMascot }
   const asPattern = (pattern: PatternId) => withPattern({ ...look, color: preferred }, pattern)
 
   const face = (preview: CatLook, size = 64) => (
-    <Cat
-      mascot={mascot}
-      stage="remaja"
-      face
-      animated={false}
-      size={size}
-      look={preview}
-      costume={null}
-      label=""
-    />
+    <Cat mascot={mascot} face animated={false} size={size} look={preview} costume={null} label="" />
   )
   const body = (preview: CatLook, who = mascot, animated = false) => (
     <Cat
       mascot={who}
-      stage={stage}
       mood="idle"
       animated={animated}
       size={96}
@@ -102,7 +90,6 @@ export function CatLooks({ mascot, stage, look, name, onLook, onName, onMascot }
           <div className={styles.hero}>
             <Cat
               mascot={mascot}
-              stage={stage}
               mood="idle"
               size="var(--look-cat, 184px)"
               look={look}

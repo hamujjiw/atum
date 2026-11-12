@@ -5,7 +5,7 @@ import type { PlayerAnswer, PlayerResult } from '@/components/player/LessonPlaye
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import playerStyles from '@/components/player/Player.module.css'
 import { Button, Cat, ChoiceButton, Icon, Modal, type ChoiceState } from '@/components/ui'
-import type { CatMood } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import type { ChatTurn } from '@/domain/chat'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import type { MascotId } from '@/domain/mascot'
@@ -16,7 +16,6 @@ import { shuffle } from '@/domain/shuffle'
 import { useAppState } from '@/hooks/useAppState'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { useSpeaking } from '@/hooks/useSpeaking'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService, progressService } from '@/services'
@@ -53,7 +52,6 @@ const finePointer = () =>
  */
 export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: ChatPlayerProps) {
   const { user } = useAppState()
-  const { cat } = useStats()
   const inputId = useId()
   const autoAudio = user?.settings.autoAudio ?? true
   const [music, setMusic] = useState(user?.settings.music !== false)
@@ -313,7 +311,6 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
               <span className={styles.figure}>
                 <Cat
                   mascot={partner}
-                  stage="remaja"
                   outfit={wear(turn.outfits?.them)}
                   mood={entering ? 'cheer' : moodOf('them')}
                   talking={speaking && speaker === 'them' && phase === 'answering'}
@@ -333,7 +330,6 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
               )}
               <span className={styles.figure}>
                 <Cat
-                  stage={cat.stage}
                   outfit={wear(turn.outfits?.me)}
                   mood={moodOf('me')}
                   talking={speaking && speaker === 'me' && phase === 'answering'}
@@ -417,7 +413,6 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
             note={typing && grade?.level !== 'exact'}
             title={feedbackTitle()}
             detail={feedbackDetail()}
-            stage={cat.stage}
             peek={false}
             onContinue={next}
           />
@@ -429,7 +424,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           showClose={false}
           role="alertdialog"
           title={t.chat.exitTitle}
-          illustration={<Cat mascot={partner} stage="remaja" mood="sad" size={120} label="" />}
+          illustration={<Cat mascot={partner} mood="sad" size={120} label="" />}
           actions={
             <>
               <Button block onClick={() => setExitOpen(false)}>

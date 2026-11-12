@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react'
-import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import { isDefaultLook, type CatLook } from '@/domain/catLook'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
@@ -11,7 +11,6 @@ import styles from './CatRig.module.css'
 
 interface CatRigProps {
   mascot: MascotId
-  stage: CatStage
   mood: CatMood
   alt: string
   face: boolean
@@ -34,7 +33,6 @@ interface CatRigProps {
  */
 export function CatRig({
   mascot,
-  stage,
   mood,
   alt,
   face,
@@ -48,7 +46,7 @@ export function CatRig({
 }: CatRigProps) {
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
-    const original = rigs[`${mascot}-${stage}`] ?? ''
+    const original = rigs[mascot] ?? ''
     const base = look && !isDefaultLook(look) ? applyLook(original, mascot, look) : original
     let svg = !base
       ? base
@@ -68,7 +66,7 @@ export function CatRig({
       if (box) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`)
     }
     return svg
-  }, [mascot, stage, face, prefix, costume, outfit, headband, host, look])
+  }, [mascot, face, prefix, costume, outfit, headband, host, look])
   return (
     <span
       className={styles.rig}

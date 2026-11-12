@@ -1,4 +1,4 @@
-import type { CatMood } from './catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import type { MascotId } from './mascot'
 import type { OutfitId } from './outfit'
 import type { SceneId } from './scene'

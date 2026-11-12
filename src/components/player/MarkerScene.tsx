@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './MarkerScene.module.css'
@@ -8,7 +7,6 @@ import player from './Player.module.css'
 
 interface MarkerSceneProps {
   kind: 'bare' | 'retry'
-  stage: CatStage
   retries: number
   onContinue: () => void
 }
@@ -23,7 +21,7 @@ const PUFFS = [-1, 0, 1]
  * bawah, mendarat sambil menerbangkan debu, lalu bicara dengan teks yang muncul huruf demi huruf sementara
  * mulutnya bergerak. Selesai bicara, kucingnya bersorak.
  */
-export function MarkerScene({ kind, stage, retries, onContinue }: MarkerSceneProps) {
+export function MarkerScene({ kind, retries, onContinue }: MarkerSceneProps) {
   const title = kind === 'bare' ? t.lesson.bareTitle : t.feedback.retryMarker
   const body = kind === 'bare' ? t.lesson.bareBody : t.feedback.retryBody
   const [still] = useState(reducedMotion)
@@ -57,7 +55,7 @@ export function MarkerScene({ kind, stage, retries, onContinue }: MarkerScenePro
             {!done && <span className={styles.caret} aria-hidden="true" />}
           </h1>
         </div>
-        <div className={styles.catArea} data-stage={stage}>
+        <div className={styles.catArea}>
           <span className={styles.rays} aria-hidden="true" />
           <span className={styles.shadow} aria-hidden="true" />
           {PUFFS.map((side) => (
@@ -72,7 +70,6 @@ export function MarkerScene({ kind, stage, retries, onContinue }: MarkerScenePro
             <div className={styles.jumpY}>
               <div className={styles.land}>
                 <Cat
-                  stage={stage}
                   mood={done ? 'cheer' : 'idle'}
                   talking={!done && typed > 0}
                   size="100%"

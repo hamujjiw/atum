@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '@/components/ui'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
-import type { CatStage } from '@/domain/catGrowth'
 import type { TypeQuestion } from '@/domain/content'
 import { toKana } from '@/domain/romaji'
 import { t } from '@/strings'
@@ -16,7 +15,6 @@ interface TypeExerciseProps {
   correct: boolean | null
   value: string
   onChange: (value: string) => void
-  stage: CatStage
   intro?: ReactNode
 }
 
@@ -26,7 +24,6 @@ export function TypeExercise({
   correct,
   value,
   onChange,
-  stage,
   intro,
 }: TypeExerciseProps) {
   const { audio } = useAid()
@@ -52,7 +49,7 @@ export function TypeExercise({
             ? t.questions.L07Kata
             : t.questions.L07}
       </h1>
-      <Speech stage={stage}>
+      <Speech>
         {question.audioText && <ListenButton text={question.audioText} />}
         <span className={styles.bubbleText}>{question.prompt.id}</span>
       </Speech>

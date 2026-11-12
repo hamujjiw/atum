@@ -232,12 +232,7 @@ function FukuokaArrival({ next }: { next: string }) {
     >
       <span className={cx(styles.ground, spot.walking && styles.groundWalk)} />
       <span className={styles.flip}>
-        <Cat
-          stage={user?.stats.catStage ?? 'bayi'}
-          mood={spot.walking ? 'walk' : 'idle'}
-          size="100%"
-          label=""
-        />
+        <Cat mood={spot.walking ? 'walk' : 'idle'} size="100%" label="" />
       </span>
     </span>
   )
@@ -330,7 +325,6 @@ function FukuokaArrival({ next }: { next: string }) {
               >
                 <span className={styles.hostArt}>
                   <Cat
-                    stage="remaja"
                     mascot={spec.host.id}
                     host
                     mood={talking === spec.host.id ? 'wave' : 'idle'}

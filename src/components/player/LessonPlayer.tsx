@@ -26,7 +26,6 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { AidContext, FULL_AID, KANA_READER_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -103,7 +102,6 @@ export function LessonPlayer({
   passMark,
 }: LessonPlayerProps) {
   const { user, srs } = useAppState()
-  const { cat } = useStats()
   const autoAudio = user?.settings.autoAudio ?? true
   const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const teaches = mode === 'lesson' || mode === 'learn'
@@ -407,7 +405,6 @@ export function LessonPlayer({
             cards={cards}
             index={cardIndex}
             romajiMode={romajiMode}
-            stage={cat.stage}
             items={items}
             onNext={() =>
               cardIndex + 1 < cards.length
@@ -422,7 +419,6 @@ export function LessonPlayer({
           <MarkerScene
             key={run.position}
             kind={question?.bare && !entry?.retry ? 'bare' : 'retry'}
-            stage={cat.stage}
             retries={retryCount(run)}
             onContinue={() => setPhase('answering')}
           />
@@ -473,7 +469,6 @@ export function LessonPlayer({
                         checked={phase === 'checked'}
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
-                        stage={cat.stage}
                         autoAudio={autoAudio}
                         hintIds={hintIds}
                         newIds={newWordIds}
@@ -497,7 +492,6 @@ export function LessonPlayer({
                           setPicked(nextPicked)
                           setWords(nextWords)
                         }}
-                        stage={cat.stage}
                         autoAudio={autoAudio}
                         newIds={newWordIds}
                         openIds={freshWordIds}
@@ -511,7 +505,6 @@ export function LessonPlayer({
                         correct={lastCorrect}
                         value={typed}
                         onChange={setTyped}
-                        stage={cat.stage}
                         intro={intro}
                       />
                     )}
@@ -530,7 +523,6 @@ export function LessonPlayer({
                       : t.feedback.wrong
                   }
                   detail={feedbackDetail()}
-                  stage={cat.stage}
                   leaving={leaving}
                   onContinue={next}
                 />
@@ -565,7 +557,7 @@ export function LessonPlayer({
             </>
           )}
 
-        {pop && <ComboPop page={pop} stage={cat.stage} onDone={closePop} />}
+        {pop && <ComboPop page={pop} onDone={closePop} />}
 
         {question && (
           <ReportSheet
@@ -585,7 +577,7 @@ export function LessonPlayer({
           showClose={false}
           role="alertdialog"
           title={t.lesson.exitTitle}
-          illustration={<Cat stage={cat.stage} mood="sad" size={120} label="" />}
+          illustration={<Cat mood="sad" size={120} label="" />}
           actions={
             <>
               <Button block onClick={() => setExitOpen(false)}>

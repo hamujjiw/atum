@@ -4,7 +4,6 @@ import type { UnitMeta } from '@/domain/content'
 import type { CostumeId } from '@/domain/costume'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import { t } from '@/strings'
@@ -29,7 +28,6 @@ interface SkipCelebrationProps {
 export function SkipCelebration({ costume, bonus, unit, onStart }: SkipCelebrationProps) {
   useScrollTop()
   useCueOnMount('celebrate')
-  const { cat } = useStats()
   const [busy, setBusy] = useState<'wear' | 'plain' | null>(null)
   const name = t.costumes[costume].name
   const start = async (wear: boolean) => {
@@ -55,7 +53,7 @@ export function SkipCelebration({ costume, bonus, unit, onStart }: SkipCelebrati
             <span />
           </span>
           <span className={styles.drop}>
-            <Cat stage={cat.stage} costume={costume} mood="cheer" size={250} label="" />
+            <Cat costume={costume} mood="cheer" size={250} label="" />
           </span>
         </span>
       </section>
@@ -83,14 +81,7 @@ export function SkipCelebration({ costume, bonus, unit, onStart }: SkipCelebrati
             <ul className={styles.minis}>
               {bonus.slice(0, MINI_MAX).map((id, index) => (
                 <li key={id} className={styles.mini} style={delay(MINI_START + index * MINI_STEP)}>
-                  <Cat
-                    stage={cat.stage}
-                    costume={id}
-                    face
-                    animated={false}
-                    size={52}
-                    label={t.costumes[id].name}
-                  />
+                  <Cat costume={id} face animated={false} size={52} label={t.costumes[id].name} />
                 </li>
               ))}
               {bonus.length > MINI_MAX && (

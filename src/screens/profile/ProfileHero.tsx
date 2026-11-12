@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { Cat, Icon, IconButton, Jp } from '@/components/ui'
-import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
 import type { SrsItem } from '@/domain/srs'
 import { useMascot } from '@/hooks/useMascot'
@@ -35,7 +35,6 @@ function floatersOf(srs: Record<string, SrsItem>): string[] {
 }
 
 interface ProfileHeroProps {
-  stage: CatStage
   catLabel: string
   name: string | null
   now: number
@@ -43,16 +42,10 @@ interface ProfileHeroProps {
   srs: Record<string, SrsItem>
 }
 
-/** Jarak puncak kepala kucing (ukuran 200) dari tepi bawah pita, per bentuk, untuk menaruh gelembung sapaan. */
-const CAT_HEAD: Record<CatStage, number> = {
-  bayi: 119,
-  anak: 135,
-  remaja: 151,
-  muda: 168,
-  dewasa: 186,
-}
+/** Jarak puncak kepala kucing (ukuran 200) dari tepi bawah pita, untuk menaruh gelembung sapaan. */
+const CAT_HEAD = 151
 
-export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
+export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
   const reactions = t.profile.reactions[useMascot()]
   const navigate = useNavigate()
   const [taps, setTaps] = useState(0)
@@ -113,7 +106,7 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
   return (
     <div
       className={cx(styles.band, 'mizutama')}
-      style={{ '--cat-head': `${CAT_HEAD[stage]}px` } as CSSProperties}
+      style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}
     >
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
@@ -153,7 +146,7 @@ export function ProfileHero({ stage, catLabel, name, now, goalDone, srs }: Profi
         onClick={pet}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
-          <Cat stage={stage} mood={mood} size={200} label="" />
+          <Cat mood={mood} size={200} label="" />
         </span>
         {hearts.map((heart) => (
           <span

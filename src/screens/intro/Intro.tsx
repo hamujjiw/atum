@@ -21,8 +21,6 @@ const RESUME = 'kenalan'
 const slideOf = (step: number) => (step < LANGUAGE ? step : step - 1)
 const otherLocale = LOCALES.find((locale) => locale !== localeService.locale) ?? 'en'
 const KANA = ['あ', 'い', 'う', 'え', 'お']
-const GROWTH = ['bayi', 'remaja', 'dewasa'] as const
-const GROWTH_SIZE = [100, 120, 132]
 
 function Scene({ index }: { index: number }) {
   if (index === 0) {
@@ -82,12 +80,10 @@ function Scene({ index }: { index: number }) {
   }
   return (
     <div className={styles.scene}>
-      <div className={styles.growth} aria-hidden="true">
-        {GROWTH.map((stage, order) => (
-          <span key={stage} className={styles.pop} style={delay(order * 450)}>
-            <Cat mascot="atum" stage={stage} mood="happy" size={GROWTH_SIZE[order]} label="" />
-          </span>
-        ))}
+      <div className={styles.buddy} aria-hidden="true">
+        <span className={styles.pop}>
+          <Cat mascot="atum" mood="happy" size={140} label="" />
+        </span>
       </div>
     </div>
   )
@@ -202,7 +198,6 @@ export function Intro() {
           </div>
           <CatLooks
             mascot={mascot}
-            stage="remaja"
             look={look}
             name={catName}
             onLook={setLook}

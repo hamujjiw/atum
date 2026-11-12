@@ -24,7 +24,6 @@ export interface ProgressDoc {
 export const BADGE_IDS = [
   'langkah-pertama',
   'unit-pertama',
-  'anak-kucing',
   'streak-7',
   'penakluk-kana',
   'siap-ke-jepang',

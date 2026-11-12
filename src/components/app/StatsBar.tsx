@@ -23,13 +23,12 @@ export function StatsBar({
   showLogo?: boolean
 }) {
   const stats = useStats()
-  const { cat, goal, goalDone } = stats
+  const { goal, goalDone } = stats
   const hold = useRewardHold()
   const streak = stats.streak - hold.streak
   const xp = stats.xp - hold.xp
   const catName = useCatName()
   const goalReached = goalDone >= goal
-  const stage = t.cat.stageLong[cat.stage]
   return (
     <header className={styles.topbar}>
       {showLogo ? (
@@ -38,10 +37,9 @@ export function StatsBar({
         <Link
           to="/profil"
           className={cx(styles.stat, styles.statCat)}
-          aria-label={t.home.catLabel(catName, stage, t.cat.age(cat.ageMonths))}
+          aria-label={t.home.catLabel(catName)}
         >
-          <Cat stage={cat.stage} face size={32} animated={false} label="" />
-          {t.home.catShort(cat.ageMonths)}
+          <Cat face size={32} animated={false} label="" />
         </Link>
       )}
       <div className={styles.statGroup}>

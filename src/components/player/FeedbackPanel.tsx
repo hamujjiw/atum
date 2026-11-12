@@ -1,6 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Button, Cat, Icon } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Player.module.css'
@@ -9,7 +8,6 @@ interface FeedbackPanelProps {
   correct: boolean
   title: string
   detail?: ReactNode
-  stage: CatStage
   /** Lembar turun karena soal sedang berganti. */
   leaving?: boolean
   /** Kucing yang mengintip di balik lembar; dimatikan kalau kucingnya sudah tampil di layar. */
@@ -23,7 +21,6 @@ export function FeedbackPanel({
   correct,
   title,
   detail,
-  stage,
   leaving = false,
   peek = true,
   note = false,
@@ -46,8 +43,8 @@ export function FeedbackPanel({
     >
       {/* Kucing berdiri di balik lembar: kepala, kostum, dan tangannya terlihat di atas tepi. */}
       {peek && (
-        <span className={styles.fbPeek} data-stage={stage} aria-hidden="true">
-          <Cat stage={stage} mood={correct ? 'happy' : 'sad'} size="var(--peek-size)" label="" />
+        <span className={styles.fbPeek} aria-hidden="true">
+          <Cat mood={correct ? 'happy' : 'sad'} size="var(--peek-size)" label="" />
         </span>
       )}
       <div className={styles.fbHead}>

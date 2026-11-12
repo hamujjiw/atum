@@ -1,4 +1,3 @@
-import type { CatStage } from '@/domain/catGrowth'
 import type {
   Course,
   ExamContent,
@@ -129,7 +128,6 @@ export interface Outcome {
   newItems: NewItemCount
   goal: { done: number; target: number; reachedNow: boolean }
   streak: { current: number; increased: boolean }
-  cat: { before: CatStage; after: CatStage }
   badges: BadgeId[]
 }
 

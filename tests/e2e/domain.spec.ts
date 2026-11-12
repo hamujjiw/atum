@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
+import { initialState, migrate } from '../../src/services/local/store.ts'
 import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
 import { moraLetter, voiceKey } from '../../src/domain/voice.ts'
 import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
@@ -7,6 +7,7 @@ import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
+import { BADGE_IDS } from '../../src/domain/progressModel.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import {
@@ -183,31 +184,33 @@ test('kostum: 3 per tahap, 6 keping, keping dari sebagian sesi secara acak per a
   }
 })
 
-test('kucing tumbuh: anak Lv 3, remaja Lv 8, muda Lv 17, dewasa Lv 24', () => {
-  expect(catGrowth(0)).toMatchObject({ stage: 'bayi', level: 1, levelTo: 30 })
-  expect(catGrowth(64).stage).toBe('bayi')
-  expect(catGrowth(65)).toMatchObject({ stage: 'anak', level: 3 })
-  expect(catGrowth(315)).toMatchObject({ stage: 'remaja', level: 8 })
-  expect(catGrowth(1075)).toMatchObject({ stage: 'muda', level: 17 })
-  expect(catGrowth(1775)).toMatchObject({
-    stage: 'dewasa',
-    level: 24,
-    next: null,
-    progressToNext: 1,
-  })
-  // Biaya per level naik 5 sampai paling banyak 100.
-  expect(catGrowth(605)).toMatchObject({ level: 12, levelFrom: 605, levelTo: 690 })
-  expect(catGrowth(1025)).toMatchObject({ level: 16, xpToLevel: 50, progressToLevel: 0.5 })
-})
-
-test('kucing tidak mengecil walau XP-nya di bawah batas bentuk yang sudah dicapai', () => {
-  expect(legacyStageForXp(1500)).toBe('muda')
-  expect(catGrowth(100, 'muda')).toMatchObject({
-    stage: 'muda',
-    next: 'dewasa',
-    progressToNext: 0,
-  })
-  expect(catGrowth(5000, 'anak').stage).toBe('dewasa')
+test('kucing tidak tumbuh: data lama dengan catStage dan lencana anak-kucing dimuat tanpa lencana itu', () => {
+  const base = initialState()
+  const old = {
+    ...base,
+    user: {
+      displayName: null,
+      provider: null,
+      contentVersion: 1,
+      onboarding: null,
+      settings: {},
+      stats: {
+        xpTotal: 900,
+        lessonsCompleted: 12,
+        streakCurrent: 0,
+        streakLongest: 0,
+        lastGoalDate: null,
+        catStage: 'muda',
+        timezone: 'UTC',
+      },
+      history: {},
+      badges: { 'langkah-pertama': 1, 'anak-kucing': 2 },
+    },
+  } as unknown as Parameters<typeof migrate>[0]
+  const loaded = migrate(old)
+  expect(Object.keys(loaded.user?.badges ?? {})).toEqual(['langkah-pertama'])
+  expect(loaded.user?.stats.xpTotal).toBe(900)
+  expect(BADGE_IDS as readonly string[]).not.toContain('anak-kucing')
 })
 
 test('tes penempatan: lompat dua tahap kalau lulus, mundur satu tahap kalau gagal', () => {

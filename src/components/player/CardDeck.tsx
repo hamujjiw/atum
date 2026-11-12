@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { Button, Cat, Jp } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -12,7 +11,6 @@ interface CardDeckProps {
   cards: Card[]
   index: number
   romajiMode: RomajiMode
-  stage: CatStage
   items: Record<string, Item>
   onNext: () => void
 }
@@ -34,7 +32,6 @@ const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 function CardView({
   card,
   romajiMode,
-  stage,
   items,
   position,
 }: Omit<CardDeckProps, 'cards' | 'index' | 'onNext'> & { card: Card; position: string }) {
@@ -111,7 +108,7 @@ function CardView({
   return (
     <section className={styles.card}>
       <div className={styles.textCard}>
-        <Cat stage={stage} mood="happy" size={130} label="" />
+        <Cat mood="happy" size={130} label="" />
         <h1 className={styles.cardTitle}>{card.title}</h1>
         <p className={styles.muted}>{card.body}</p>
       </div>
@@ -132,7 +129,7 @@ function CardDots({ total, index }: { total: number; index: number }) {
   )
 }
 
-export function CardDeck({ cards, index, romajiMode, stage, items, onNext }: CardDeckProps) {
+export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckProps) {
   const card = cards[index]
   if (!card) return null
   return (
@@ -142,7 +139,6 @@ export function CardDeck({ cards, index, romajiMode, stage, items, onNext }: Car
           key={index}
           card={card}
           romajiMode={romajiMode}
-          stage={stage}
           items={items}
           position={
             cards.length > 1

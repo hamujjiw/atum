@@ -47,38 +47,16 @@
   background: var(--color-surface);
 }
 
-.ringWrap {
+.catWrap {
   position: relative;
   display: grid;
   place-items: center;
   margin-bottom: var(--space-2);
 }
 
-.ring {
-  display: block;
-}
-
-.track {
-  fill: none;
-  stroke: var(--color-done-soft);
-}
-
-.arc {
-  fill: none;
-  stroke: var(--color-done);
-  transition: stroke-dashoffset 1400ms cubic-bezier(0.3, 0.7, 0.3, 1);
-}
-
-.cat {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
 .gain {
   position: absolute;
-  right: -6px;
+  right: -18px;
   bottom: 14px;
   padding: 4px 10px;
   border: 2px solid var(--color-surface);
@@ -101,12 +79,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hint {
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
-  text-align: center;
-}
-
 @keyframes toe {
   0% {
     fill: var(--color-locked);
@@ -127,9 +99,5 @@
 @media (prefers-reduced-motion: reduce) {
   .toeNew {
     animation: none;
-  }
-
-  .arc {
-    transition: none;
   }
 }

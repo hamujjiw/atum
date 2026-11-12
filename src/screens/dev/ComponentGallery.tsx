@@ -16,7 +16,7 @@ import {
   Skeleton,
   type ChoiceState,
 } from '@/components/ui'
-import { CAT_MOODS, CAT_STAGES, catGrowth, type CatMood, type CatStage } from '@/domain/catGrowth'
+import { CAT_MOODS, type CatMood } from '@/domain/mascot'
 import { t } from '@/strings'
 import styles from './ComponentGallery.module.css'
 
@@ -39,14 +39,6 @@ const stages = [
   { tahap: 3, name: 'Menuju N5', color: 'fuji' },
 ]
 
-const catSizes: Record<CatStage, number> = {
-  bayi: 44,
-  anak: 54,
-  remaja: 62,
-  muda: 68,
-  dewasa: 76,
-}
-
 const moodNames: Record<CatMood, string> = {
   idle: 'Diam',
   happy: 'Senang',
@@ -58,7 +50,6 @@ const moodNames: Record<CatMood, string> = {
 }
 
 const kanaChoices = ['a', 'i', 'u', 'o']
-const xpFormat = new Intl.NumberFormat('id-ID')
 
 export function ComponentGallery() {
   return (
@@ -218,16 +209,7 @@ export function ComponentGallery() {
       </Section>
 
       <Section title="Kucing">
-        <div className={styles.catLineup}>
-          {CAT_STAGES.map((stage) => (
-            <figure key={stage} className={styles.catFigure}>
-              <Cat stage={stage} size={catSizes[stage]} label={t.cat.stageLong[stage]} />
-              <figcaption>{t.cat.stage[stage]}</figcaption>
-            </figure>
-          ))}
-        </div>
         <MoodDemo />
-        <GrowthDemo />
       </Section>
 
       <Section title="Kartu">
@@ -369,66 +351,16 @@ function ProgressDemo() {
 }
 
 function MoodDemo() {
-  const [stage, setStage] = useState<CatStage>('anak')
   return (
     <Card>
       <div className={styles.moodRow}>
         {CAT_MOODS.map((mood) => (
           <figure key={mood} className={styles.catFigure}>
-            <Cat stage={stage} mood={mood} size={60} />
+            <Cat mood={mood} size={60} />
             <figcaption>{moodNames[mood]}</figcaption>
           </figure>
         ))}
       </div>
-      <div className={styles.chips} role="group" aria-label="Pilih bentuk kucing">
-        {CAT_STAGES.map((item) => (
-          <button
-            key={item}
-            type="button"
-            className={styles.chip}
-            aria-pressed={item === stage}
-            onClick={() => setStage(item)}
-          >
-            <Cat stage={item} face size={22} animated={false} label="" />
-            {t.cat.stage[item]}
-          </button>
-        ))}
-      </div>
-    </Card>
-  )
-}
-
-function GrowthDemo() {
-  const [xp, setXp] = useState(1240)
-  const growth = catGrowth(xp)
-  return (
-    <Card className={styles.growth}>
-      <div className={styles.growthTop}>
-        <Cat stage={growth.stage} size={120} />
-        <div className={styles.stack}>
-          <span className={styles.typeHeading}>
-            {t.cat.stageLong[growth.stage]} · {t.cat.age(growth.ageMonths)}
-          </span>
-          <span className={styles.muted}>{xpFormat.format(xp)} XP</span>
-        </div>
-      </div>
-      <ProgressBar value={growth.progressToNext} label="Menuju bentuk berikutnya" tone="primary" />
-      <span className={styles.typeSmall}>
-        {growth.next
-          ? t.cat.toNextStage(xpFormat.format(growth.xpToNext), t.cat.stageLong[growth.next])
-          : t.cat.maxStage}
-      </span>
-      <label className={styles.slider}>
-        <span className={styles.caption}>Coba geser XP</span>
-        <input
-          type="range"
-          min={0}
-          max={36000}
-          step={20}
-          value={xp}
-          onChange={(event) => setXp(Number(event.target.value))}
-        />
-      </label>
     </Card>
   )
 }
@@ -496,7 +428,7 @@ function OverlayDemo() {
         }
       >
         <div className={styles.modalCat}>
-          <Cat stage="anak" mood="sad" size={110} />
+          <Cat mood="sad" size={110} />
         </div>
         <p>{t.lesson.exitBody}</p>
       </Modal>

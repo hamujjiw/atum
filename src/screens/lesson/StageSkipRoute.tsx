@@ -11,18 +11,16 @@ import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
 import { usePuzzleSeed } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from './CatGrew'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
 import { UnitPassed } from './UnitPassed'
 
-type Phase = 'play' | 'result' | 'grew'
+type Phase = 'play' | 'result'
 
 const PASS_SCORE = 0.8
 
@@ -34,7 +32,6 @@ export function StageSkipRoute() {
   const { stageId = '' } = useParams()
   const target = Number(stageId)
   const navigate = useNavigate()
-  const { cat } = useStats()
   const { progress } = useAppState()
   const seed = usePuzzleSeed()
   const view = useCourseView()
@@ -102,16 +99,6 @@ export function StageSkipRoute() {
 
   if (!outcome) return <Loading />
 
-  if (phase === 'grew') {
-    return (
-      <CatGrew
-        from={outcome.cat.before}
-        xp={outcome.xpTotal}
-        onContinue={() => navigate('/belajar')}
-      />
-    )
-  }
-
   if (outcome.passed) {
     const costume = completedBetween(course, before, progress, seed)[0]
     return (
@@ -123,10 +110,7 @@ export function StageSkipRoute() {
         next={goal.units[0] ?? null}
         nextLabel={t.common.continue}
         outcome={outcome}
-        stage={cat.stage}
-        onNext={() =>
-          outcome.cat.before !== outcome.cat.after ? setPhase('grew') : navigate('/belajar')
-        }
+        onNext={() => navigate('/belajar')}
         onMap={() => navigate('/belajar')}
       />
     )
@@ -137,7 +121,6 @@ export function StageSkipRoute() {
       title={t.summary.testFailed}
       subtitle={t.skipStage.failedBody(Math.round(outcome.score * 100))}
       outcome={outcome}
-      stage={cat.stage}
       mood="sad"
       stats={[
         { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },

@@ -1,4 +1,3 @@
-import { legacyStageForXp } from '@/domain/catGrowth'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
@@ -127,9 +126,12 @@ export function migrate(input: AppState): AppState {
   const costume: unknown = user.costume
   if (costume !== undefined && costume !== null && !isCostume(costume))
     user = { ...user, costume: null }
-  // Data dari sebelum kursus diperluas: bentuk kucingnya dihitung dengan batas lama supaya tidak mengecil.
-  if (!user.stats.catStage)
-    user = { ...user, stats: { ...user.stats, catStage: legacyStageForXp(user.stats.xpTotal) } }
+  // Lencana yang sudah dihapus tetap tersimpan di data lama, tapi tidak dipakai lagi.
+  const badges: Record<string, number | undefined> = { ...user.badges }
+  if ('anak-kucing' in badges) {
+    delete badges['anak-kucing']
+    user = { ...user, badges }
+  }
   return user === state.user ? state : { ...state, user }
 }
 

@@ -18,7 +18,7 @@ export function NavItems({
   /** Di HP Pengaturan dibuka dari Profil, jadi tab Profil ikut menyala. */
   settingsInProfile?: boolean
 }) {
-  const { cat, due } = useStats()
+  const { due } = useStats()
   const { srs } = useAppState()
   const { pathname } = useLocation()
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
@@ -67,7 +67,7 @@ export function NavItems({
           })
         }
       >
-        <Cat stage={cat.stage} face size={32} animated={false} label="" />
+        <Cat face size={32} animated={false} label="" />
         {t.nav.profile}
       </NavLink>
     </>

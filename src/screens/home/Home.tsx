@@ -194,7 +194,7 @@ export function Home() {
           </main>
         ) : (
           <main className={styles.failed}>
-            <Cat stage={stats.cat.stage} mood="sleep" size={150} label="" />
+            <Cat mood="sleep" size={150} label="" />
             <h1 className={styles.failedTitle}>{t.home.loadFailed}</h1>
             <Button
               onClick={() => {
@@ -265,7 +265,6 @@ export function Home() {
         <PawMap
           stages={cityStages}
           slots={slots}
-          catStage={stats.cat.stage}
           openLessonId={open?.lesson.meta.id ?? null}
           currentRef={currentRef}
           onToe={onToe}

@@ -1,6 +1,5 @@
 import { Button, Cat } from '@/components/ui'
 import { useScrollTop } from '@/hooks/useScrollTop'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import { t } from '@/strings'
@@ -15,7 +14,6 @@ interface RomajiNoticeProps {
 
 /** Sekali saja, sebelum pelajaran pertama di unit tanpa romaji (setelah kana tamat). */
 export function RomajiNotice({ onReady, onKeepRomaji }: RomajiNoticeProps) {
-  const { cat } = useStats()
   useScrollTop()
   return (
     <main className={styles.screen}>
@@ -23,7 +21,7 @@ export function RomajiNotice({ onReady, onKeepRomaji }: RomajiNoticeProps) {
         <div className={cx(styles.cat, lesson.popIn)}>
           <span className={cx(lesson.burst, lesson.burstLight)} aria-hidden="true" />
           <Sparkburst />
-          <Cat stage={cat.stage} mood="cheer" size={180} label="" />
+          <Cat mood="cheer" size={180} label="" />
         </div>
       </div>
       <div className={cx(styles.text, lesson.rise)} style={delay(250)}>

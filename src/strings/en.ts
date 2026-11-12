@@ -112,8 +112,8 @@ export const t: Strings = {
         body: 'One unit, one paw print. Sentence patterns build up step by step, with sentences and practice made by atum.',
       },
       {
-        title: 'Your buddy grows with you',
-        body: 'Every time you study, your cat grows a little. Don’t forget to give it pets.',
+        title: 'Someone to keep you company',
+        body: 'Every time you study, your cat gets happier. Don’t forget to give it pets.',
       },
     ],
     adopt: (name: string) => `Adopt ${name}`,
@@ -392,8 +392,7 @@ export const t: Strings = {
     goalReached: "Today's goal is done!",
     streakUp: (days: number) => `${days}-day streak`,
     sessionProgress: (done: number, total: number) => `Session ${done} of ${total} done`,
-    catReady: 'Your cat is ready to grow! Tap Continue.',
-    levelUp: (level: number) => `Your cat reached Lv ${level}!`,
+    xpTotal: (xp: string) => `Your total XP: ${xp}`,
     badge: 'New badge',
     retryTest: 'Try again',
     backToMap: 'Back to the map',
@@ -542,8 +541,8 @@ export const t: Strings = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · paw toe done`,
     title: (finger: number) => `Toe ${finger} done!`,
-    of: (xp: string, target: string) => `${xp} / ${target} XP`,
-    levelUp: (level: number) => `Up to Lv ${level}!`,
+    total: 'Your total XP',
+    xp: (xp: string) => `${xp} XP`,
   },
 
   romajiNotice: {
@@ -551,19 +550,6 @@ export const t: Strings = {
     body: 'From here on, sentences show without romaji. Kanji still get furigana on top.',
     ready: "I'm ready",
     keep: 'Keep romaji',
-  },
-  catGrew: {
-    chip: (level: number) => `Your cat grew! · Lv ${level}`,
-    from: (from: string, to: string) => `${from} → ${to}`,
-    title: (age: string) => `Now ${age} old`,
-    body: {
-      bayi: 'Still tiny and curious about everything.',
-      anak: 'Bigger ears, and the tail is getting longer.',
-      remaja: 'A long tail held up high. Faster than ever!',
-      muda: 'Chubbier cheeks and a fluffy chest.',
-      dewasa: 'All grown up and looking sharp. Thanks for studying together.',
-    },
-    toNext: (stage: string) => `On the way to ${stage.toLowerCase()}`,
   },
 
   loginPrompt: {
@@ -647,9 +633,7 @@ export const t: Strings = {
     reviewEmpty: 'Reviews done',
     streakLabel: (days: number) => `${days}-day streak`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
-    catLabel: (name: string, stage: string, age: string) =>
-      `${name}, ${stage.toLowerCase()}, ${age} old`,
-    catShort: (months: number) => (months < 12 ? `${months} mo` : `${Math.floor(months / 12)} yr`),
+    catLabel: (name: string) => name,
     stageBanner: (id: number) => `Stage ${id}`,
     unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
@@ -851,7 +835,6 @@ export const t: Strings = {
   badges: {
     'langkah-pertama': { name: 'First Step', requirement: 'Finish your first lesson' },
     'unit-pertama': { name: 'First Unit', requirement: 'Pass your first unit test' },
-    'anak-kucing': { name: 'Kitten', requirement: 'Your cat grows into a kitten (Lv 3)' },
     'streak-7': { name: 'Full Week', requirement: '7-day streak' },
     'penakluk-kana': { name: 'Kana Conqueror', requirement: 'Learn every hiragana and katakana' },
     'siap-ke-jepang': { name: 'Ready for Japan', requirement: 'Pass the Fukuoka Stage 1 exam' },
@@ -1024,10 +1007,6 @@ export const t: Strings = {
       ulanganKosong: {
         name: 'Empty reviews',
         detail: 'Like the active learner, with an empty review queue',
-      },
-      hampirTumbuh: {
-        name: 'Cat about to grow',
-        detail: '60 XP, finish one session to watch the cat grow',
       },
       siapUjian: {
         name: 'Ready for stage exam',
@@ -1380,10 +1359,8 @@ export const t: Strings = {
       wave: 'Waving',
     },
     compare: 'All four cats',
-    stage: 'Stage',
     costume: 'Costume',
     noCostume: 'No costume',
-    stages: 'Every stage',
     patterns: 'Every pattern and color',
     combo: 'Combo pop',
     comboBody: 'Play the combo pop with your cat and the costume and stage picked above.',
@@ -1536,20 +1513,6 @@ export const t: Strings = {
   },
 
   cat: {
-    stage: {
-      bayi: 'Baby',
-      anak: 'Kitten',
-      remaja: 'Teen',
-      muda: 'Young',
-      dewasa: 'Adult',
-    },
-    stageLong: {
-      bayi: 'Baby cat',
-      anak: 'Kitten',
-      remaja: 'Teen cat',
-      muda: 'Young cat',
-      dewasa: 'Adult cat',
-    },
     mood: {
       idle: 'Your cat',
       happy: 'Your cat is happy',
@@ -1559,18 +1522,5 @@ export const t: Strings = {
       walk: 'Your cat is walking',
       wave: 'Your cat is waving',
     },
-    age: (months: number) => {
-      if (months < 12) return `${months} ${plural(months, 'month', 'months')}`
-      const years = Math.floor(months / 12)
-      const rest = months % 12
-      const yearText = `${years} ${plural(years, 'year', 'years')}`
-      return rest ? `${yearText} ${rest} ${plural(rest, 'month', 'months')}` : yearText
-    },
-    toNextStage: (xp: string, stage: string) => `${xp} more XP to become ${stage.toLowerCase()}`,
-    maxStage: 'All grown up. Still getting older.',
-    level: (level: number) => `Lv ${level}`,
-    levelLabel: (level: number) => `Level ${level}`,
-    toNextLevel: (xp: string, level: number) => `${xp} more XP to Lv ${level}`,
-    stageAt: (stage: string, level: number) => `Becomes ${stage.toLowerCase()} at Lv ${level}.`,
   },
 }

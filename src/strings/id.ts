@@ -1,4 +1,4 @@
-import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import type { ComboPage } from '@/domain/combo'
 import type { LessonKind } from '@/domain/content'
 import type { CostumeId } from '@/domain/costume'
@@ -130,8 +130,8 @@ export const t = {
         body: 'Satu unit, satu jejak kaki kucing. Pola kalimatnya naik pelan-pelan, dengan kalimat dan latihan khas atum.',
       },
       {
-        title: 'Temanmu ikut tumbuh',
-        body: 'Setiap kamu belajar, kucingmu ikut besar. Jangan lupa dielus juga.',
+        title: 'Ada yang menemanimu',
+        body: 'Setiap kamu belajar, kucingmu ikut senang. Jangan lupa dielus juga.',
       },
     ] as IntroSlide[],
     adopt: (name: string) => `Adopsi ${name}`,
@@ -413,8 +413,7 @@ export const t = {
     goalReached: 'Target hari ini tercapai!',
     streakUp: (days: number) => `Streak ${days} hari`,
     sessionProgress: (done: number, total: number) => `Sesi ${done} dari ${total} selesai`,
-    catReady: 'Kucingmu siap tumbuh! Ketuk Lanjut.',
-    levelUp: (level: number) => `Kucingmu naik ke Lv ${level}!`,
+    xpTotal: (xp: string) => `Total XP kamu: ${xp}`,
     badge: 'Lencana baru',
     retryTest: 'Coba lagi',
     backToMap: 'Kembali ke peta',
@@ -571,8 +570,8 @@ export const t = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · jari paw selesai`,
     title: (finger: number) => `Jari ke-${finger} selesai!`,
-    of: (xp: string, target: string) => `${xp} / ${target} XP`,
-    levelUp: (level: number) => `Naik ke Lv ${level}!`,
+    total: 'Total XP kamu',
+    xp: (xp: string) => `${xp} XP`,
   },
 
   romajiNotice: {
@@ -580,19 +579,6 @@ export const t = {
     body: 'Mulai sekarang kalimat tampil tanpa romaji. Kanji tetap dibantu furigana di atasnya.',
     ready: 'Siap!',
     keep: 'Tetap pakai romaji',
-  },
-  catGrew: {
-    chip: (level: number) => `Kucingmu tumbuh! · Lv ${level}`,
-    from: (from: string, to: string) => `${from} → ${to}`,
-    title: (age: string) => `Sekarang umurnya ${age}`,
-    body: {
-      bayi: 'Masih kecil dan penasaran sama semua hal.',
-      anak: 'Telinganya makin besar dan ekornya mulai panjang.',
-      remaja: 'Ekornya panjang dan tegak. Makin lincah!',
-      muda: 'Pipinya makin tembem dan bulu dadanya mulai lebat.',
-      dewasa: 'Sudah dewasa dan gagah. Makasih sudah setia belajar bareng.',
-    } satisfies Record<CatStage, string>,
-    toNext: (stage: string) => `Menuju ${stage.toLowerCase()}`,
   },
 
   loginPrompt: {
@@ -678,9 +664,7 @@ export const t = {
     reviewEmpty: 'Ulangan beres',
     streakLabel: (days: number) => `Streak ${days} hari`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
-    catLabel: (name: string, stage: string, age: string) =>
-      `${name}, ${stage.toLowerCase()} umur ${age}`,
-    catShort: (months: number) => (months < 12 ? `${months} bln` : `${Math.floor(months / 12)} th`),
+    catLabel: (name: string) => name,
     stageBanner: (id: number) => `Tahap ${id}`,
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
@@ -881,7 +865,6 @@ export const t = {
   badges: {
     'langkah-pertama': { name: 'Langkah Pertama', requirement: 'Selesaikan pelajaran pertama' },
     'unit-pertama': { name: 'Unit Pertama', requirement: 'Lulus ulangan unit pertama' },
-    'anak-kucing': { name: 'Anak Kucing', requirement: 'Kucingmu tumbuh jadi anak kucing (Lv 3)' },
     'streak-7': { name: 'Seminggu Penuh', requirement: 'Streak 7 hari' },
     'penakluk-kana': { name: 'Penakluk Kana', requirement: 'Pelajari semua hiragana dan katakana' },
     'siap-ke-jepang': { name: 'Siap ke Jepang', requirement: 'Lulus Ujian Tahap 1 Fukuoka' },
@@ -1053,10 +1036,6 @@ export const t = {
       ulanganKosong: {
         name: 'Ulangan kosong',
         detail: 'Seperti pelajar aktif, antrean ulangan kosong',
-      },
-      hampirTumbuh: {
-        name: 'Kucing hampir tumbuh',
-        detail: '60 XP, selesaikan satu sesi untuk melihat kucing tumbuh',
       },
       siapUjian: {
         name: 'Siap ujian tahap',
@@ -1415,10 +1394,8 @@ export const t = {
       wave: 'Melambai',
     } satisfies Record<CatMood, string>,
     compare: 'Empat kucing',
-    stage: 'Bentuk',
     costume: 'Kostum',
     noCostume: 'Tanpa kostum',
-    stages: 'Semua bentuk',
     patterns: 'Semua corak dan warna',
     combo: 'Pop kombo',
     comboBody: 'Putar pop kombo dengan kucingmu, kostum, dan bentuk yang dipilih di atas.',
@@ -1565,20 +1542,6 @@ export const t = {
   },
 
   cat: {
-    stage: {
-      bayi: 'Bayi',
-      anak: 'Anak',
-      remaja: 'Remaja',
-      muda: 'Muda',
-      dewasa: 'Dewasa',
-    } satisfies Record<CatStage, string>,
-    stageLong: {
-      bayi: 'Bayi kucing',
-      anak: 'Anak kucing',
-      remaja: 'Kucing remaja',
-      muda: 'Kucing muda',
-      dewasa: 'Kucing dewasa',
-    } satisfies Record<CatStage, string>,
     mood: {
       idle: 'Kucingmu',
       happy: 'Kucingmu senang',
@@ -1588,18 +1551,6 @@ export const t = {
       walk: 'Kucingmu berjalan',
       wave: 'Kucingmu melambai',
     } satisfies Record<CatMood, string>,
-    age: (months: number) => {
-      if (months < 12) return `${months} bulan`
-      const years = Math.floor(months / 12)
-      const rest = months % 12
-      return rest ? `${years} tahun ${rest} bulan` : `${years} tahun`
-    },
-    toNextStage: (xp: string, stage: string) => `${xp} XP lagi jadi ${stage.toLowerCase()}`,
-    maxStage: 'Sudah dewasa. Umurnya terus bertambah.',
-    level: (level: number) => `Lv ${level}`,
-    levelLabel: (level: number) => `Level ${level}`,
-    toNextLevel: (xp: string, level: number) => `${xp} XP lagi ke Lv ${level}`,
-    stageAt: (stage: string, level: number) => `Jadi ${stage.toLowerCase()} di Lv ${level}.`,
   },
 } as const
 

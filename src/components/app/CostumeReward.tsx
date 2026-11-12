@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Button, Cat, ProgressBar } from '@/components/ui'
 import type { CostumeId } from '@/domain/costume'
 import { useCostume } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
@@ -18,11 +17,9 @@ export function CostumeFigure({
   owned: boolean
   size: number
 }) {
-  const { cat } = useStats()
   return (
     <span className={styles.figure} style={{ width: size }}>
       <Cat
-        stage={cat.stage}
         costume={costume}
         animated={false}
         size={size}

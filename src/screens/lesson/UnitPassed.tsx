@@ -1,6 +1,5 @@
 import { CostumeUnlocked } from '@/components/app/CostumeReward'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import { tahapOf } from '@/domain/city'
 import type { CostumeId } from '@/domain/costume'
 import type { UnitMeta } from '@/domain/content'
@@ -25,7 +24,6 @@ interface UnitPassedProps {
   count: { label: string; value: number }
   next: UnitMeta | null
   outcome: TestOutcome
-  stage: CatStage
   nextLabel: string
   /** Tujuan unit yang baru dilewati, ditampilkan sebagai kemampuan baru. */
   canDo?: string
@@ -41,7 +39,6 @@ export function UnitPassed({
   count,
   next,
   outcome,
-  stage,
   nextLabel,
   canDo,
   costume,
@@ -67,7 +64,7 @@ export function UnitPassed({
             <rect x="20" y="44" width="24" height="8" rx="3" className={styles.trophyCup} />
             <rect x="16" y="52" width="32" height="6" rx="3" className={styles.trophyBase} />
           </svg>
-          <Cat stage={stage} mood="cheer" size={110} label="" className={styles.trophyCat} />
+          <Cat mood="cheer" size={110} label="" className={styles.trophyCat} />
         </div>
         <div className={cx(styles.center, styles.rise)} style={delay(200)}>
           <span className={styles.microGold}>{label}</span>

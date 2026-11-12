@@ -1,4 +1,4 @@
-import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
@@ -10,7 +10,6 @@ import { CatRig } from './CatRig'
 import styles from './Cat.module.css'
 
 interface CatProps {
-  stage: CatStage
   mood?: CatMood
   /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
   mascot?: MascotId
@@ -34,7 +33,6 @@ interface CatProps {
 }
 
 export function Cat({
-  stage,
   mood = 'idle',
   mascot,
   costume,
@@ -58,7 +56,6 @@ export function Cat({
     <span className={cx(styles.cat, className)} style={{ width: size }}>
       <CatRig
         mascot={mascot ?? adopted}
-        stage={stage}
         mood={mood}
         look={applied}
         alt={label ?? t.cat.mood[mood]}

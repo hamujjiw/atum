@@ -1,6 +1,5 @@
 import { Cat } from '@/components/ui'
 import type { CostumeId } from '@/domain/costume'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import { t } from '@/strings'
@@ -19,10 +18,9 @@ interface CostumePuzzleProps {
 
 /** Gambar di balik papan: kucing pengguna memakai kostum itu, di depan sinar yang mengarah ke tengah. */
 export function PuzzlePicture({ costume }: { costume: CostumeId }) {
-  const { cat } = useStats()
   return (
     <div className={styles.picture}>
-      <Cat stage={cat.stage} costume={costume} animated={false} size="100%" label="" />
+      <Cat costume={costume} animated={false} size="100%" label="" />
     </div>
   )
 }

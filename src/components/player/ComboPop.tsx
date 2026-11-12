@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Cat, Jp } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import type { ComboPage } from '@/domain/combo'
 import type { CostumeId } from '@/domain/costume'
 import { useCostume } from '@/hooks/useMascot'
@@ -22,7 +21,6 @@ const SPARKS = [
 
 interface ComboPopProps {
   page: ComboPage
-  stage: CatStage
   /** Kostum tertentu untuk halaman tinjauan. Tanpa ini, dipakai kostum pengguna. */
   costume?: CostumeId | null
   onDone: () => void
@@ -32,7 +30,7 @@ interface ComboPopProps {
  * Perayaan kombo 5 dan 10: kucing pengguna melompat masuk di bawah lencana emas, lalu pop menutup sendiri.
  * Soal berikutnya sudah tampil di belakangnya; ketuk di mana saja untuk menutup lebih cepat.
  */
-export function ComboPop({ page, stage, costume: shown, onDone }: ComboPopProps) {
+export function ComboPop({ page, costume: shown, onDone }: ComboPopProps) {
   const worn = useCostume()
   const costume = shown === undefined ? worn : shown
   const [leaving, setLeaving] = useState(false)
@@ -81,16 +79,9 @@ export function ComboPop({ page, stage, costume: shown, onDone }: ComboPopProps)
             />
           ))}
         </span>
-        <span className={styles.cat} data-stage={stage}>
+        <span className={styles.cat}>
           <span className={styles.jump}>
-            <Cat
-              costume={costume}
-              stage={stage}
-              mood="cheer"
-              size="100%"
-              headband={!costume}
-              label=""
-            />
+            <Cat costume={costume} mood="cheer" size="100%" headband={!costume} label="" />
           </span>
         </span>
       </div>

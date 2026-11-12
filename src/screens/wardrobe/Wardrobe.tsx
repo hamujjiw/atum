@@ -6,7 +6,6 @@ import { citiesOf, cityOfStage, stageNumber } from '@/domain/city'
 import { costumeShelves, type CostumeSlot } from '@/domain/costume'
 import { useAppState } from '@/hooks/useAppState'
 import { useCostume, usePuzzleSeed } from '@/hooks/useMascot'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course } from '@/services/local/contentService'
@@ -20,7 +19,6 @@ function where(slot: CostumeSlot) {
 }
 
 function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
-  const { cat } = useStats()
   const name = t.costumes[slot.costume].name
   if (slot.owned) {
     return (
@@ -40,7 +38,7 @@ function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
             <Icon name="check" size={16} strokeWidth={3} />
           </span>
         )}
-        <Cat stage={cat.stage} costume={slot.costume} animated={false} size={92} label="" />
+        <Cat costume={slot.costume} animated={false} size={92} label="" />
         <span className={styles.name}>{name}</span>
         <span className={styles.sub}>{where(slot)}</span>
       </button>
@@ -74,7 +72,6 @@ function Slot({ slot, worn }: { slot: CostumeSlot; worn: boolean }) {
 export function Wardrobe() {
   const navigate = useNavigate()
   const { progress } = useAppState()
-  const { cat } = useStats()
   const worn = useCostume()
   const shelves = costumeShelves(course, progress, usePuzzleSeed())
   return (
@@ -89,11 +86,7 @@ export function Wardrobe() {
       </header>
       <main className={styles.body}>
         <section className={cx(styles.preview, 'mizutama')}>
-          <Cat
-            stage={cat.stage}
-            size={180}
-            label={worn ? t.costumes[worn].name : t.wardrobe.none}
-          />
+          <Cat size={180} label={worn ? t.costumes[worn].name : t.wardrobe.none} />
           <div className={styles.previewRow}>
             <span className={styles.chip}>
               {worn ? t.wardrobe.worn(t.costumes[worn].name) : t.wardrobe.none}

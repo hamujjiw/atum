@@ -30,7 +30,7 @@ export function TabHost({ tab, lines }: { tab: HostTab; lines: string[] }) {
           timer.current = window.setTimeout(() => setHappy(false), 1200)
         }}
       >
-        <Cat mascot={host} stage="remaja" mood={happy ? 'happy' : 'idle'} size={64} label="" />
+        <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={64} label="" />
       </button>
       <p className={styles.bubble} role="status">
         <span className={styles.plate}>
@@ -54,7 +54,7 @@ export function InviteCard({ invite, onGo }: { invite: Invite; onGo: () => void 
         : t.invite.words(invite.count)
   return (
     <div className={styles.invite}>
-      <Cat mascot={invite.host} stage="remaja" face mood="happy" size={40} label="" />
+      <Cat mascot={invite.host} face mood="happy" size={40} label="" />
       <p className={styles.inviteText}>
         <b className={styles.inviteName}>{t.mascots[invite.host].name}</b>
         {text}

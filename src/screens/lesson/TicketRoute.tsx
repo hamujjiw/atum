@@ -13,18 +13,17 @@ import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { CatGrew } from './CatGrew'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
 
-type Phase = 'play' | 'result' | 'grew'
+type Phase = 'play' | 'result'
 
 /** Tes tiket ke kota berikutnya: soal dari semua tahap kota sebelumnya, lulus 85%, jeda 24 jam kalau gagal. */
 export function TicketRoute() {
   const { city: target = '' } = useParams()
   const navigate = useNavigate()
-  const { cat, now } = useStats()
+  const { now } = useStats()
   const { user } = useAppState()
   const view = useCourseView()
   const index = view.cities.findIndex((city) => city.meta.id === target)
@@ -87,10 +86,6 @@ export function TicketRoute() {
 
   if (!outcome) return <Loading />
 
-  if (phase === 'grew') {
-    return <CatGrew from={outcome.cat.before} xp={outcome.xpTotal} onContinue={board} />
-  }
-
   const stats = [
     { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' as const },
     { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' as const },
@@ -103,15 +98,10 @@ export function TicketRoute() {
         title={t.ticket.passedTitle(to.meta.name)}
         subtitle={t.ticket.passedLabel}
         outcome={outcome}
-        stage={cat.stage}
         mood="cheer"
         stats={stats}
         actions={
-          <Button
-            block
-            autoFocus
-            onClick={() => (outcome.cat.before !== outcome.cat.after ? setPhase('grew') : board())}
-          >
+          <Button block autoFocus onClick={board}>
             {t.ticket.board}
           </Button>
         }
@@ -124,7 +114,6 @@ export function TicketRoute() {
       title={t.summary.testFailed}
       subtitle={t.ticket.failedBody(Math.round(outcome.score * 100))}
       outcome={outcome}
-      stage={cat.stage}
       mood="sad"
       stats={stats}
       actions={

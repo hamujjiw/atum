@@ -1,6 +1,5 @@
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
-import type { CatStage } from '@/domain/catGrowth'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
@@ -36,7 +35,6 @@ interface MapHandlers {
 
 interface PawMapProps extends MapHandlers {
   stages: StageView[]
-  catStage: CatStage
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
@@ -46,7 +44,6 @@ interface PawMapProps extends MapHandlers {
 
 export function PawMap({
   stages,
-  catStage,
   openLessonId,
   popover,
   currentRef,
@@ -157,7 +154,6 @@ export function PawMap({
                   unit={unit}
                   first={unitIndex === 0}
                   side={step % 2 === 0 ? 'right' : 'left'}
-                  catStage={catStage}
                   openLessonId={openLessonId}
                   popover={popover}
                   currentRef={currentRef}
@@ -284,7 +280,6 @@ interface UnitBlockProps extends MapHandlers {
   first: boolean
   unit: UnitView
   side: 'left' | 'right'
-  catStage: CatStage
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
@@ -294,7 +289,6 @@ function UnitBlock({
   unit,
   first,
   side,
-  catStage,
   openLessonId,
   popover,
   currentRef,
@@ -415,7 +409,7 @@ function UnitBlock({
 
         {unit.status === 'current' && (
           <div className={styles.mapCat}>
-            <Cat stage={catStage} size="100%" label={t.home.catOnMap} />
+            <Cat size="100%" label={t.home.catOnMap} />
           </div>
         )}
 

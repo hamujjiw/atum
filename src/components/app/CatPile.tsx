@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Cat } from '@/components/ui'
-import type { CatMood } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import type { MascotId } from '@/domain/mascot'
 import styles from './CatPile.module.css'
 
@@ -58,7 +58,6 @@ export function CatPile({ label, scale = 1 }: { label: string; scale?: number })
             <span className={styles.react} data-squish={slot.squish !== undefined || undefined}>
               <Cat
                 mascot={slot.mascot}
-                stage="remaja"
                 mood={slot.mood}
                 face={slot.face}
                 size={slot.size * scale}

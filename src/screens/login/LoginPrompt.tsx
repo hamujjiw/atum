@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
-import { useStats } from '@/hooks/useStats'
 import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Login.module.css'
@@ -24,7 +23,6 @@ export function LoginPrompt({
   onLinked,
 }: LoginPromptProps) {
   const navigate = useNavigate()
-  const { cat } = useStats()
   const [loading, setLoading] = useState(false)
   const toLogin = () => navigate(`/masuk?mode=daftar&dari=${encodeURIComponent(returnTo)}`)
 
@@ -34,7 +32,7 @@ export function LoginPrompt({
       onClose={required ? onClose : undefined}
       showClose={required}
       title={t.loginPrompt.title}
-      illustration={<Cat stage={cat.stage} mood="happy" size={120} label="" />}
+      illustration={<Cat mood="happy" size={120} label="" />}
       actions={
         <>
           <Button

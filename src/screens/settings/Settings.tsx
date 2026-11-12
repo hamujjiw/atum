@@ -14,7 +14,6 @@ import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { furiganaMode } from '@/hooks/useReadingAid'
-import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import {
   audioService,
@@ -51,7 +50,6 @@ const TOGGLES: {
 export function Settings() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
-  const { cat } = useStats()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const settings = user?.settings
@@ -190,7 +188,7 @@ export function Settings() {
         <div className={page.list}>
           {linked ? (
             <div className={page.row}>
-              <Cat stage={cat.stage} face size={36} animated={false} label="" />
+              <Cat face size={36} animated={false} label="" />
               <span className={page.grow}>
                 <span>
                   {t.settings.accountLinked(t.profile.provider[linked], user.displayName ?? '')}

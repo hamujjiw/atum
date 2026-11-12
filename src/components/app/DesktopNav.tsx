@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { Button, Cat, Icon, Logo, Paw, ProgressBar, ProgressRing } from '@/components/ui'
+import { Button, Cat, Icon, Logo, Paw, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
@@ -13,19 +13,13 @@ import styles from './Desktop.module.css'
 function StatRow() {
   const stats = useStats()
   const hold = useRewardHold()
-  const { cat } = stats
   const streak = stats.streak - hold.streak
   const xp = stats.xp - hold.xp
   const catName = useCatName()
   return (
     <div className={styles.statRow}>
-      <Link
-        to="/profil"
-        className={styles.stat}
-        aria-label={t.home.catLabel(catName, t.cat.stageLong[cat.stage], t.cat.age(cat.ageMonths))}
-      >
-        <Cat stage={cat.stage} face size={30} animated={false} label="" />
-        {t.home.catShort(cat.ageMonths)}
+      <Link to="/profil" className={styles.stat} aria-label={t.home.catLabel(catName)}>
+        <Cat face size={30} animated={false} label="" />
       </Link>
       <span
         className={cx(styles.stat, streak > 0 ? styles.streak : styles.off)}
@@ -80,7 +74,6 @@ export function DesktopRail() {
   const stats = useStats()
   const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
-  const { cat } = stats
   const due = stats.due.length
   const goalReached = stats.goalDone >= stats.goal
   return (
@@ -111,17 +104,9 @@ export function DesktopRail() {
       </section>
       {!onProfile && (
         <section className={cx(styles.card, styles.column, styles.catCard)}>
-          <Cat stage={cat.stage} size={120} label={t.cat.stageLong[cat.stage]} />
+          <Cat size={120} label={t.cat.mood.idle} />
           <span className={styles.cardTitle}>{catName}</span>
-          <span className={styles.levelChip}>{t.cat.level(cat.level)}</span>
-          <ProgressBar
-            value={cat.progressToLevel}
-            tone="primary"
-            label={t.cat.levelLabel(cat.level)}
-          />
-          <span className={styles.muted}>
-            {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
-          </span>
+          <span className={styles.muted}>{t.home.xpLabel(stats.xp)}</span>
         </section>
       )}
       {auth.status !== 'linked' && !onProfile && (

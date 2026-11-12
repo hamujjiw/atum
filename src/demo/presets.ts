@@ -15,7 +15,6 @@ export const PRESETS = [
   'tamu',
   'aktif',
   'ulanganKosong',
-  'hampirTumbuh',
   'siapUjian',
   'mulaiKanji',
   'mulaiTahap3',
@@ -117,7 +116,6 @@ function activeLearner(
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,
-    'anak-kucing': now - 6 * DAY,
   }
 
   const units: ProgressDoc['units'] = {
@@ -210,38 +208,11 @@ function guestAfterFirstSession(now: number): AppState {
   }
 }
 
-function almostGrowing(now: number): AppState {
-  const user = linkedUser(now, 'Qiyala', 'google', 60)
-  user.stats = { ...user.stats, streakCurrent: 3, streakLongest: 3 }
-  user.badges = { 'langkah-pertama': now - 20 * DAY }
-  const lessons: Record<string, LessonProgress> = {}
-  for (const id of ['k1-u1-l1', 'k1-u1-l2', 'k1-u1-l3']) {
-    lessons[id] = { completedAt: now - DAY, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
-  }
-  lessons['k1-u1-l4'] = { completedAt: null, bestAccuracy: 0.9, timesCompleted: 0, sessionsDone: 2 }
-  const items: Record<string, SrsItem> = {}
-  learnItems(items, U1_ITEMS, now, () => 2)
-  learnItems(items, HIRAGANA.slice(0, 10), now, () => 2)
-  return {
-    auth: { status: 'linked', provider: 'google' },
-    user,
-    progress: {
-      lessons,
-      units: { 'k1-u1': { status: 'inProgress' } },
-      placement: null,
-      guestLessonUsed: false,
-    },
-    srs: { items },
-    demo: { homeStatus: 'normal' },
-  }
-}
-
 function readyForExam(now: number): AppState {
   const user = linkedUser(now, 'Qiyala', 'google', 360)
   user.badges = {
     'langkah-pertama': now - 24 * DAY,
     'unit-pertama': now - 20 * DAY,
-    'anak-kucing': now - 12 * DAY,
     'penakluk-kana': now - 2 * DAY,
   }
   const unitIds = STAGE_1_UNITS
@@ -332,8 +303,6 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
       return activeLearner(now, true)
     case 'ulanganKosong':
       return activeLearner(now, false)
-    case 'hampirTumbuh':
-      return withMascot(almostGrowing(now), 'miko')
     case 'siapUjian':
       return withMascot(readyForExam(now), 'ace')
     case 'mulaiKanji':

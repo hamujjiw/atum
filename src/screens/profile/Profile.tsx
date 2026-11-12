@@ -92,10 +92,7 @@ export function Profile() {
   const [draftLook, setDraftLook] = useState<CatLook>(savedLook)
   const [draftName, setDraftName] = useState('')
   const [draftMascot, setDraftMascot] = useState(mascot)
-  const { cat } = stats
   const guest = auth.status !== 'linked'
-  const stageName = t.cat.stageLong[cat.stage]
-  const age = t.cat.age(cat.ageMonths)
 
   const days = lastDays(stats.today, 7)
   const bars = days.map((day) => {
@@ -127,8 +124,7 @@ export function Profile() {
   return (
     <main className={styles.profile}>
       <ProfileHero
-        stage={cat.stage}
-        catLabel={t.home.catLabel(catName, stageName, age)}
+        catLabel={t.home.catLabel(catName)}
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
@@ -238,20 +234,10 @@ export function Profile() {
 
         <section className={page.card}>
           <div className={styles.catRow}>
-            <Cat stage={cat.stage} size={64} animated={false} label="" />
+            <Cat size={64} animated={false} label="" />
             <div className={styles.catText}>
-              <div className={page.between}>
-                <h2 className={styles.cardTitle}>{catName}</h2>
-                <span className={styles.stageChip}>{t.cat.level(cat.level)}</span>
-              </div>
-              <ProgressBar
-                value={cat.progressToLevel}
-                tone="primary"
-                label={t.cat.levelLabel(cat.level)}
-              />
-              <span className={page.micro}>
-                {t.cat.toNextLevel(formatNumber(cat.xpToLevel), cat.level + 1)}
-              </span>
+              <h2 className={styles.cardTitle}>{catName}</h2>
+              <span className={page.micro}>{t.home.xpLabel(stats.xp)}</span>
             </div>
           </div>
           <button
@@ -362,7 +348,6 @@ export function Profile() {
         <div className={styles.sheet}>
           <CatLooks
             mascot={draftMascot}
-            stage={cat.stage}
             look={draftLook}
             name={draftName}
             onLook={setDraftLook}

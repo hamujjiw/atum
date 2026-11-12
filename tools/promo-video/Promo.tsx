@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Button, Cat, ChoiceButton, Icon, PAW_PAD, PAW_TOES, Paw } from '@/components/ui'
-import type { CatMood, CatStage } from '@/domain/catGrowth'
+import type { CatMood } from '@/domain/mascot'
 import { DEFAULT_LOOK, type CatLook } from '@/domain/catLook'
 import type { CostumeId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
@@ -114,7 +114,6 @@ function Tap({ x, y, at }: { x: number; y: number; at: number }) {
 
 interface CatLook {
   mascot: MascotId
-  stage: CatStage
   size: number
   mood?: CatMood
   costume?: CostumeId | null
@@ -317,7 +316,7 @@ function Intro() {
         atum
       </div>
       <div className="introCat" style={play(['hopIn', 1.7, 0.7, SPRING])}>
-        <Cat mascot="atum" stage="remaja" mood="happy" size={230} label="" />
+        <Cat mascot="atum" mood="happy" size={230} label="" />
       </div>
     </Shot>
   )
@@ -369,14 +368,7 @@ function Crew() {
           }}
         >
           <div className="crewCat" data-clock={CREW[index]?.clock ?? 0}>
-            <Cat
-              mascot={CREW[index]?.mascot}
-              look={entry.look}
-              stage="remaja"
-              mood="idle"
-              size={200}
-              label=""
-            />
+            <Cat mascot={CREW[index]?.mascot} look={entry.look} mood="idle" size={200} label="" />
           </div>
           <b>{entry.label}</b>
           <span className="trait">{['Rajin', 'Mager', 'Lincah', 'Manja'][index]}</span>
@@ -488,7 +480,7 @@ function Journey() {
             ]}
           />
           <div className={map.mapCat}>
-            <Cat mascot="atum" stage="anak" mood="happy" size="100%" label="" />
+            <Cat mascot="atum" mood="happy" size="100%" label="" />
           </div>
           {TOE_TAPS.map((at, index) => (
             <Tap key={at} x={TOE_POINTS[index + 1]!.x} y={TOE_POINTS[index + 1]!.y} at={at} />
@@ -589,11 +581,7 @@ function Learn() {
 
         <Screen from={11.75} to={14.45}>
           <h3 className="qTitle">Apa artinya?</h3>
-          <Speaker
-            ja
-            text="これは ほんです。"
-            cat={<Cat mascot="atum" stage="anak" size={78} label="" />}
-          />
+          <Speaker ja text="これは ほんです。" cat={<Cat mascot="atum" size={78} label="" />} />
           <div className="choices">
             {CHOICES_Q1.map((choice, index) => (
               <Swap
@@ -644,7 +632,7 @@ function Learn() {
           <h3 className="qTitle">Terjemahkan kalimat ini</h3>
           <Speaker
             text="Apakah ini satu?"
-            cat={<TalkCat mascot="atum" stage="anak" size={78} spans={[say(16.85, 1.24)]} />}
+            cat={<TalkCat mascot="atum" size={78} spans={[say(16.85, 1.24)]} />}
           />
           <span className="line" style={{ top: 292 }} />
           <span className="line" style={{ top: 354 }} />
@@ -957,11 +945,11 @@ function ChatSim() {
             </div>
           </div>
           <div className="chatCat them">
-            <TalkCat mascot="miko" stage="remaja" size={150} mood="happy" spans={[MIKO_LINE]} />
+            <TalkCat mascot="miko" size={150} mood="happy" spans={[MIKO_LINE]} />
             <span className={chat.nameplate}>Miko</span>
           </div>
           <div className="chatCat me" style={play(['walkIn', 25.1, 0.9])}>
-            <TalkCat mascot="atum" stage="remaja" size={150} spans={[ATUM_LINE]} />
+            <TalkCat mascot="atum" size={150} spans={[ATUM_LINE]} />
           </div>
         </div>
         <div className="chatPanel">
@@ -1057,7 +1045,8 @@ function ChatSim() {
 }
 
 /* ---------- 8. kucing tumbuh dan berkostum ---------- */
-const STAGES: { stage: CatStage; at: number }[] = [
+/** Tanda waktu saja: kucing tidak lagi berganti bentuk, jadi adegan ini perlu dirancang ulang. */
+const STAGES: { stage: string; at: number }[] = [
   { stage: 'bayi', at: 31.85 },
   { stage: 'anak', at: 32.25 },
   { stage: 'remaja', at: 32.65 },
@@ -1078,7 +1067,7 @@ function Grow() {
       stage: item.stage,
       costume: null as CostumeId | null,
     })),
-    ...OUTFITS.map((item) => ({ at: item.at, stage: 'dewasa' as CatStage, costume: item.costume })),
+    ...OUTFITS.map((item) => ({ at: item.at, stage: 'remaja', costume: item.costume })),
   ]
   return (
     <Shot start={31.6} end={GROW_END}>
@@ -1114,7 +1103,6 @@ function Grow() {
           >
             <Cat
               mascot="atum"
-              stage={look.stage}
               costume={look.costume}
               mood={look.costume ? 'cheer' : 'happy'}
               size={290}
@@ -1260,7 +1248,7 @@ function Finale() {
       <div className="finaleCrew">
         {CREW.map((cat, index) => (
           <span key={cat.mascot} style={play(['hopIn', 39.95 + index * 0.1, 0.6, SPRING])}>
-            <Cat mascot={cat.mascot} stage="remaja" mood="happy" size={124} label="" />
+            <Cat mascot={cat.mascot} mood="happy" size={124} label="" />
           </span>
         ))}
       </div>
