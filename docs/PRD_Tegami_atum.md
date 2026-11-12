@@ -45,7 +45,7 @@ Angka dibaca lewat kueri admin yang sudah ada untuk retensi (tidak perlu layanan
 **Masuk:**
 - 15 surat: Hiroshima Tahap 3 sampai 9 (7 surat) dan Okayama Tahap 1 sampai 8 (8 surat).
 - Generator surat, skema `content/letters.json`, pemeriksaan di `check:content`, dan terjemahan Inggris.
-- Popup amplop di peta Belajar, pembaca surat per lembar, arti ketuk dengan Simpan, pilihan tulisan mendatar (横) dan tegak (縦).
+- Popup amplop di peta Belajar, pembaca surat per lembar, arti ketuk dengan Simpan. Surat selalu ditulis mendatar.
 - Soal paham, balasan singkat yang diketik, dan layar selesai.
 - Koleksi Surat di Profil, baca ulang, dan pencatatan waktu baca.
 - Ritme baru kegiatan per tahap: ngobrol, cerita bergambar, dan surat (Bagian 5.3), termasuk 8 cerita baru untuk Okayama.
@@ -151,7 +151,7 @@ Setiap surat memakai bentuk surat Jepang yang sederhana dan sama:
 
 ### 6.4 Lembar
 
-- Surat dibagi jadi lembar. Satu lembar berisi paragraf utuh, **paling banyak 110 karakter** (tanpa tanda baca), supaya muat tanpa gulir di 375 x 660 dalam tulisan mendatar maupun tegak.
+- Surat dibagi jadi lembar. Satu lembar berisi paragraf utuh, **paling banyak 110 karakter** (tanpa tanda baca), supaya muat tanpa gulir di 375 x 660.
 - Pembagian lembar dihitung generator (paragraf tidak dipotong; paragraf di atas 110 karakter ditolak dan harus dipecah penulis).
 - Tanda tangan dan hanko selalu di lembar terakhir.
 
@@ -266,14 +266,14 @@ Animasi ini ditambahkan ke daftar pengecualian gerak di aturan 7 `CLAUDE.md`.
 
 Satu komponen `LetterReader` dipakai untuk popup dan untuk baca ulang (`/surat/:id`).
 
-- **Kepala kartu**: judul "Surat dari {pengirim}" dan "Lembar N dari M", tombol segmen **横 / 縦** (label pembaca layar "Tulisan mendatar" dan "Tulisan tegak", `lang="ja"`), dan tombol tutup.
+- **Kepala kartu**: judul "Surat dari {pengirim}" dan "Lembar N dari M", dan tombol tutup.
 - **Kertas**: tetap krem terang di mode terang dan gelap (token kertas tidak ikut tema, Bagian 10). Isinya:
   - Pita kepala berwarna pengirim dengan motif (Bagian 6.6), tepi bawah bergelombang, wajah pengirim (mode wajah `Cat`, utuh dengan telinga, tanpa lingkaran), nama pengirim dan kotanya, dan logo paw putih.
-  - Garis tulis tipis yang mengikuti tinggi baris (mendatar) atau lebar kolom (tegak).
+  - Garis tulis tipis setiap 34 px (sama dengan tinggi baris), **diletakkan tepat di bawah huruf**, bukan di dasar kotak baris: huruf duduk di atas garis dengan jarak 1 sampai 3 px, supaya mata mudah mengikuti baris. Di pratinjau ini dicapai dengan `repeating-linear-gradient` (garis 1,5 px di akhir tiap 34 px) yang digeser naik 6 px (`background-position: 0 -6px`) untuk huruf 17 px; kalau ukuran huruf atau tinggi baris diubah, geserannya dihitung ulang dari posisi dasar huruf. Furigana tidak boleh memperbesar tinggi baris (tinggi baris tetap 34 px), supaya garis tidak bergeser. *Diperiksa di tes:* untuk setiap baris, jarak antara dasar kotak huruf dan garis di bawahnya 0 sampai 3 px.
   - Jejak paw samar di pojok kanan bawah.
-  - Teks Jepang: `--font-jp`, 17 px, tinggi baris 34 px, paragraf menjorok satu huruf, pembuka tebal, tanda tangan rata kanan (tegak: rata bawah) dengan **hanko paw** berwarna `--hanko` yang sedikit miring.
-- **Arah tulisan**: bawaan mendatar. Pilihan disimpan di `settings.letterDir` (`'yoko' | 'tate'`, jsonb, tanpa migrasi). Tegak memakai `writing-mode: vertical-rl`, dibaca dari kanan.
-- **Lembar**: titik penanda di bawah kertas (bisa diketuk), tombol **Lanjut** di lembar selain terakhir dan **Selesai membaca** di lembar terakhir. Lembar bisa digeser: mendatar geser ke kiri untuk lanjut, tegak geser ke kanan (arah baca). Pergantian lembar bergeser sesuai arah baca (240 ms).
+  - Teks Jepang: `--font-jp`, 17 px, tinggi baris 34 px, paragraf menjorok satu huruf, pembuka tebal, tanda tangan rata kanan dengan **hanko paw** berwarna `--hanko` yang sedikit miring.
+- **Arah tulisan**: selalu mendatar. Tidak ada pilihan tulisan tegak.
+- **Lembar**: titik penanda di bawah kertas (bisa diketuk), tombol **Lanjut** di lembar selain terakhir dan **Selesai membaca** di lembar terakhir. Lembar bisa digeser ke kiri untuk lanjut dan ke kanan untuk kembali. Lembar baru masuk dari kanan (240 ms).
 - **Dengar**: tombol sekunder berikon speaker. Memutar kalimat di lembar itu satu per satu dengan suara pengirim, dan kalimat yang sedang dibaca diberi sorotan lembut. Ketuk lagi untuk berhenti.
 - Tidak ada romaji di mana pun di surat.
 
@@ -281,7 +281,7 @@ Satu komponen `LetterReader` dipakai untuk popup dan untuk baca ulang (`/surat/:
 
 Sama dengan arti ketuk di pelajaran, ditambah tombol simpan:
 
-- Semua token bisa diketuk, termasuk partikel dan ungkapan surat. Kata baru diberi garis titik ungu (`--color-accent`) di bawahnya (tegak: di sampingnya). Kata dikenal tampil polos.
+- Semua token bisa diketuk, termasuk partikel dan ungkapan surat. Kata baru diberi garis titik ungu (`--color-accent`) di bawahnya. Kata dikenal tampil polos.
 - Popover di atas kata (di bawah kalau tidak muat), berpanah ke kata: kata dan bacaannya, arti, jenis kata, chip asal ("Kata baru", "Arti baru", atau "Hiroshima · Unit 5"), tombol dengar kata, dan tombol **Simpan** (tidak ada untuk partikel).
 - **Simpan**: butir masuk ulangan. Butir yang sudah ada di `srs.items` dijadikan jatuh tempo sekarang tanpa menurunkan level; kata baru dari surat ditambahkan di level 1, jatuh tempo sekarang. Kata yang disimpan diberi garis emas di surat. Simpan bisa dibatalkan selama surat masih terbuka.
 - Ketuk di luar popover atau Esc menutupnya.
@@ -323,7 +323,6 @@ Popup dan pembaca surat tampil sebagai kartu di tengah layar, lebar paling banya
 | Surat selesai | `progress.lessons['surat-h3']` (`LessonProgress`) | `completedAt`, `timesCompleted`, `bestAccuracy` dari soal paham. Pola yang sama dengan obrolan dan cerita, tanpa migrasi |
 | Waktu baca | `LessonProgress` ditambah `readMsBest?`, `readMsLast?`, dan `cpmBest?` | Kolom jsonb, tanpa migrasi. `cpmBest` hanya untuk analisis dan Baca lancar nanti |
 | Surat sudah dibuka (meski belum selesai) | `LessonProgress.openedAt?` | Supaya segel di Profil terbuka dan popup tidak muncul lagi |
-| Arah tulisan | `settings.letterDir` | |
 | Kata disimpan | `srs.items` | Lewat `applyAnswers` atau fungsi baru `markDue` di `src/domain/srs.ts` |
 
 Layanan dan domain:
@@ -376,7 +375,6 @@ Ditulis di `src/strings/id.ts` dan `en.ts` (kunci `letters`). Contoh:
 | `next` | Lanjut | Next |
 | `doneReading` | Selesai membaca | Done reading |
 | `listen` | Dengarkan lembar ini | Listen to this page |
-| `dirYoko` / `dirTate` | Tulisan mendatar / Tulisan tegak | Horizontal / Vertical |
 | `save` / `saved` | Simpan / Disimpan | Save / Saved |
 | `newWord` / `newSense` | Kata baru / Arti baru | New word / New meaning |
 | `rereadLetter` | Lihat surat lagi | See the letter again |
@@ -406,7 +404,7 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 
 1. **Generator dan data untuk satu surat.** `letters.py`, `letter()`/`para()`/`nw()`/`ask()`/`reply()`, pemotongan token, pembagian lembar, `content/letters.json`, pemeriksaan Bagian 7.3, terjemahan Inggris. Isi hanya `surat-h3` (Lampiran A). *Selesai kalau:* `check:content` lulus, dan mengubah satu kata di surat menjadi kata yang belum diajarkan membuat generator gagal.
 2. **Domain dan layanan.** `letters.ts`, `contentService.letters`, `progressService.openLetter/completeLetter/saveWord`, hook. Tes domain di `tests/e2e/domain.spec.ts` (terbuka setelah ujian, satu tawaran, kpm).
-3. **Pembaca surat.** `LetterReader`, kertas, lembar, 横/縦, arti ketuk dengan Simpan, rute `/surat/:id`. *Selesai kalau:* tiap lembar `surat-h3` muat tanpa gulir di semua ukuran `screens.spec.ts`, dalam dua arah tulisan.
+3. **Pembaca surat.** `LetterReader`, kertas, lembar, garis yang menempel pada teks, arti ketuk dengan Simpan, rute `/surat/:id`. *Selesai kalau:* tiap lembar `surat-h3` muat tanpa gulir di semua ukuran `screens.spec.ts`, dan teks menempel pada garis.
 4. **Amplop dan popup.** `Envelope`, animasi buka, popup di Belajar dengan aturan Bagian 5.1, `letterOfferState`, titik di tab Profil. Tambahkan pengecualian gerak ke `CLAUDE.md`.
 5. **Soal paham, balasan, dan selesai.** Termasuk XP dan waktu baca.
 6. **Profil.** Kartu Surat, lembar daftar, baca ulang dengan waktu terbaik, daftar di Admin, preset demo "Siap surat".
