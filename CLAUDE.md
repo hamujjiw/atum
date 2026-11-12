@@ -11,7 +11,7 @@ Dokumen acuan (baca bila perlu detail):
 - `docs/Silabus_N5_atum.md`: silabus N5 lama (56 unit). Kurikulumnya sudah diganti, tapi ritme sesi dan algoritma soal di sana masih jadi latar.
 - `docs/Catatan_Sistem_Fase2_Manabi.md`: **hanya konteks**, supaya kode siap untuk Fase 2. Jangan dikerjakan.
 - `docs/Keputusan_atum.md`: semua keputusan produk dan teknis yang sudah diambil, per topik (lihat bagian Keputusan di bawah).
-- `docs/PRD_Tegami_atum.md`, `docs/PRD_Kostum_atum.md`, `docs/Perbaikan_Suara_Partikel_atum.md`: rencana kerja yang sedang dieksekusi.
+- `docs/Rencana_Eksekusi_atum.md`: indeks rencana kerja yang sedang dieksekusi (PRD Tegami, PRD Kostum, dokumen perbaikan) beserta prompt per langkah untuk Sonnet dan Opus.
 - Desain acuan (layar, eksplorasi, keputusan visual): kanvas claude.ai https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG
 
 ## Perintah

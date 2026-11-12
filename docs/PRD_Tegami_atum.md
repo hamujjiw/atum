@@ -397,7 +397,7 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 6. **Profil.** Kartu Surat, lembar daftar, baca ulang dengan waktu terbaik, daftar di Admin, preset demo "Siap surat".
 7. **Ritme ngobrol dan cerita** (Bagian 5.3): tanda `offered=False`, pemeriksaan ritme di `check:content`, dan pastikan `chat.ts` dan lembar unit membaca daftar naskah. *Selesai kalau:* tidak ada tawaran ngobrol di unit kedua tahap Hiroshima Tahap 3 ke atas.
 8. **Konten surat.** Naskah 14 surat lain sudah ada di `naskah.py`; langkah ini hanya memasukkan semuanya ke generator dan memastikan `check:content` lulus. Jangan mengubah teks Jepang tanpa menjalankan `check_naskah.py` dan menunjukkan perubahannya ke pemilik proyek.
-9. **Cerita Okayama.** 8 cerita baru di `kota2/stories2.py`, naskahnya ditunjukkan ke pemilik proyek sebelum dibangun.
+9. **Cerita Okayama.** Naskah 8 cerita ditulis Opus dan disetujui pemilik proyek (O2 di `docs/Prompt_Opus_atum.md`), lalu dibangun di `kota2/stories2.py`.
 10. **Suara.** `texts.mjs`, `npm run voice`, tombol Dengar dengan sorotan.
 11. **Tes dan dokumen.** `tests/e2e/letters.spec.ts` (popup muncul sekali, buka, ketuk kata, simpan, soal paham, balasan dilewati, tersimpan di Profil, baca ulang dengan waktu terbaik), ukuran layar di `screens.spec.ts`, desktop di `desktop.spec.ts`. Perbarui `CLAUDE.md` (struktur folder, keputusan, rute) dan terbitkan ulang artifact pratinjau atum.
 
