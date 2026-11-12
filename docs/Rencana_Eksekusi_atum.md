@@ -27,7 +27,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | V0 ✓ | Sonnet | Cache suara diisi dari paket (wajib sebelum `npm run voice` mana pun) | |
 | P1 ✓ | Sonnet | Suara partikel | |
 | P2 ✓ | Sonnet | Perbaikan お町 | |
-| K1 | Sonnet | Kucing tanpa tumbuh | |
+| K1 ✓ | Sonnet | Kucing tanpa tumbuh | |
 | K2 | Sonnet | Koban dan koleksi, migrasi Supabase | K1 |
 | K3 | Sonnet | Hapus puzzle | K2 |
 | K4 | Sonnet | Lemari dan Toko (gambar lama) | K3 |
