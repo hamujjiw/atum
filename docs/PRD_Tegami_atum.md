@@ -1,6 +1,6 @@
 # PRD Tegami: Surat dari Teman Kucing
 
-Status: **rancangan untuk dieksekusi**, disusun 12 November 2026 dari diskusi dengan pemilik proyek. Pratinjau interaktif yang sudah disetujui arahnya: https://claude.ai/artifact/4wRL3GZXR7g1R5rX7M7XMC
+Status: **siap dieksekusi** (semua keputusan dikunci, Bagian 14), disusun 12 November 2026 dari diskusi dengan pemilik proyek. Pratinjau interaktif yang sudah disetujui arahnya: https://claude.ai/artifact/4wRL3GZXR7g1R5rX7M7XMC
 
 Dokumen ini ditulis untuk sesi Claude Code yang mengerjakan kodenya. Semua aturan di `CLAUDE.md` tetap berlaku (layanan, teks di `src/strings`, token di `tokens.css`, ukuran layar, aksesibilitas, generator konten). Kerjakan per langkah di Bagian 13; setelah tiap langkah: commit, beri ringkasan dan cara mencobanya, lalu tunggu persetujuan.
 
@@ -34,7 +34,7 @@ Surat ditulis lewat generator dan hanya memakai kata, pola, dan kanji yang sudah
 | Tujuan | Ukuran |
 | --- | --- |
 | Pengguna membaca teks utuh secara rutin | Persentase pengguna yang membuka surat dalam 3 hari setelah ujian tahap lulus |
-| Kelancaran naik | kpm baca ulang lebih tinggi dari baca pertama; kpm surat berikutnya naik dibanding surat sebelumnya pada panjang yang sebanding |
+| Kelancaran naik | Waktu baca ulang lebih singkat dari baca pertama; kecepatan baca (karakter per menit, hanya di data) naik dari surat ke surat |
 | Surat bisa dipahami | Rata-rata benar soal paham di atas 80% |
 | Kosakata bertambah | Jumlah kata yang disimpan dari surat dan masuk ulangan |
 
@@ -47,14 +47,15 @@ Angka dibaca lewat kueri admin yang sudah ada untuk retensi (tidak perlu layanan
 - Generator surat, skema `content/letters.json`, pemeriksaan di `check:content`, dan terjemahan Inggris.
 - Popup amplop di peta Belajar, pembaca surat per lembar, arti ketuk dengan Simpan, pilihan tulisan mendatar (横) dan tegak (縦).
 - Soal paham, balasan singkat yang diketik, dan layar selesai.
-- Koleksi Surat di Profil, baca ulang, dan kpm.
+- Koleksi Surat di Profil, baca ulang, dan pencatatan waktu baca.
+- Ritme baru kegiatan per tahap: ngobrol, cerita bergambar, dan surat (Bagian 5.3), termasuk 8 cerita baru untuk Okayama.
 - Rekaman suara pengirim per kalimat.
 
 **Di luar lingkup (dicatat untuk nanti):**
 - Surat untuk Fukuoka dan Hiroshima Tahap 1 dan 2. Pengguna di sana masih terlalu pemula; latihan kelancaran untuk mereka direncanakan terpisah sebagai **Baca lancar** (teks pendek dari kalimat pelajaran, dibaca berulang dengan timer).
 - Pesan suara (留守電) sebagai pasangan dengar.
 - Mencatat kata yang sering diketuk sebagai sinyal SRS otomatis.
-- Mengganti cerita bergambar. Cerita tetap ada; keputusan menghentikan atau melebur cerita ke Tegami diambil setelah Tegami dipakai.
+- Menampilkan angka kecepatan baca (karakter per menit) kepada pengguna. Angkanya disimpan untuk analisis dan untuk Baca lancar nanti.
 
 ## 5. Kapan surat datang
 
@@ -91,6 +92,32 @@ Panjang dihitung tanpa tanda baca. Lembar dihitung otomatis dari panjang (Bagian
 
 Isi tiap surat ditulis bersama pemilik proyek saat langkah konten (Bagian 13, langkah 7). Tabel di atas adalah arah, bukan naskah.
 
+### 5.3 Ritme kegiatan per tahap
+
+Dengan adanya surat, ngobrol dan cerita bergambar dikurangi supaya tiap tahap punya tiga kegiatan yang berbeda jenis, bukan empat yang mirip:
+
+| Kota dan tahap | Unit pertama tahap | Unit kedua tahap | Setelah ujian tahap |
+| --- | --- | --- | --- |
+| Fukuoka (semua tahap) | Ngobrol + cerita | Ngobrol + cerita | |
+| Hiroshima Tahap 1 dan 2 | Ngobrol + cerita | Ngobrol + cerita | |
+| Hiroshima Tahap 3 sampai 9 | **Ngobrol** | **Cerita** | **Surat** |
+| Okayama Tahap 1 sampai 8 | **Ngobrol** | **Cerita** (baru) | **Surat** |
+
+- Fukuoka dan Hiroshima Tahap 1 dan 2 tetap seperti sekarang karena belum ada surat.
+- **Ngobrol dan cerita yang keluar dari ritme tidak dihapus dari spesifikasi.** Di `mnn1/chats.py`, `mnn1/stories.py`, dan `kota2/chats2.py`, naskahnya diberi tanda `offered=False` sehingga generator tidak menulisnya ke `content/chats.json` dan `content/stories.json`. Tanda itu bisa dibalik kapan saja.
+  - Hiroshima: ngobrol unit kedua (`u6`, `u7`, `u8b`, `u10`, `u12`, `u14`, `u16`) dan cerita unit pertama (`u5`, `u6b`, `u8`, `u9`, `u11`, `u13`, `u15`) tidak ditawarkan.
+  - Okayama: ngobrol unit genap (`k2-u2`, `k2-u4`, …, `k2-u16`) tidak ditawarkan.
+- **8 cerita baru untuk Okayama** di unit kedua tiap tahap (`k2-u2`, `k2-u4`, …, `k2-u16`), ditulis di `tools/content-generator/kota2/stories2.py` dengan aturan cerita yang sudah ada (4 sampai 6 panel, 2 sampai 3 soal, kalimat diambil dari pelajaran). Ceritanya menyambung dengan kehidupan kucingmu di Okayama, dan surat di tahap yang sama boleh menyinggung kejadian di cerita.
+- **Urutan obrolan harus diubah** (`src/domain/chat.ts`). Sekarang `nextChat` memakai satu penghitung (`progress.lessons.ngobrol.timesCompleted`) sebagai indeks ke daftar semua unit yang pelajaran percakapannya selesai, jadi menganggap setiap unit punya obrolan. Setelah ritme ini, penghitung itu meleset. Ubah jadi:
+  - Penyelesaian obrolan dicatat per unit: `progress.lessons['ngobrol-<unitId>']` (`LessonProgress`, tanpa migrasi Supabase). `progress.lessons.ngobrol.timesCompleted` tetap ditambah supaya statistik lama dan lencana yang membacanya tidak berubah.
+  - `nextChat` = unit pertama (urutan kursus) yang punya naskah di `chats.json`, pelajaran percakapannya selesai, dan belum punya `ngobrol-<unitId>`.
+  - **Migrasi data lama** (sekali, di `store.ts` saat memuat): kalau `ngobrol.timesCompleted = N` dan belum ada kunci `ngobrol-<unitId>`, tandai N unit pertama di `units(course)` (urutan lama, semua unit) sebagai selesai. Ini sama persis dengan arti penghitung lama.
+  - Lawan bicara dipilih dari nomor unit, bukan nomor urut obrolan: ``chatPartner(own, `${CHAT_KEY}-${indexUnit + 1}`)``, sama dengan `chatFor`, supaya lawan bicara satu unit selalu sama walaupun urutan berubah.
+  - Tes domain: pengguna lama dengan penghitung 5 mendapat tawaran obrolan unit keenam yang punya naskah; unit tanpa naskah dilompati.
+- Tombol "Baca cerita unit ini" di lembar unit hanya tampil di unit yang punya cerita (sudah begitu kalau logikanya membaca `stories.json`).
+- `check:content`: aturan "tiap unit punya naskah obrolan" dan "unit 1 sampai 16 punya cerita" diganti dengan ritme di tabel di atas. Unit yang menurut ritme harus punya ngobrol atau cerita tetapi tidak punya membuat pemeriksaan gagal; unit yang tidak seharusnya punya tetapi punya juga gagal.
+- Progres obrolan dan cerita yang sudah tercatat untuk unit yang tidak lagi ditawarkan tetap tersimpan dan tidak dihapus.
+
 ## 6. Aturan konten
 
 ### 6.1 Bentuk surat
@@ -105,7 +132,7 @@ Setiap surat memakai bentuk surat Jepang yang sederhana dan sama:
 
 `へ` sebagai pembuka surat dan `より` sebagai penutup dikenalkan di surat pertama sebagai kata baru, lalu dianggap dikenal di surat berikutnya.
 
-`{nama}` diganti nama kucing pengguna (`settings.catName`) apa adanya, termasuk huruf Latin. Keputusan terbuka: menulis nama Latin dalam katakana otomatis (Bagian 14).
+`{nama}` diganti nama kucing pengguna (`settings.catName`) apa adanya, termasuk huruf Latin ("Kuroさんへ").
 
 ### 6.2 Takaran kata
 
@@ -269,14 +296,14 @@ Kerangka `{pengirim}さんへ` tampil, pengguna mengetik romaji yang jadi kana (
 
 ### 8.7 Selesai
 
-Kartu ringkas: hanko paw dicap (satu gerak 200 ms), "Surat disimpan di Profil", lalu tiga angka: **waktu baca**, **karakter per menit**, dan **kata disimpan**. Pada baca ulang, tampil juga rekor kpm sebelumnya dan "Rekor baru!" kalau terpecahkan. Tombol **Kembali ke peta** (atau ke Profil kalau dibuka dari sana).
+Kartu ringkas: hanko paw dicap (satu gerak 200 ms), "Surat disimpan di Profil", lalu dua angka: **soal paham** ("2 dari 3 benar") dan **kata disimpan**, dan satu kalimat waktu baca dengan bahasa biasa: "Kamu baca surat ini dalam 1 menit 20 detik." Tidak ada timer selama membaca, dan angka karakter per menit tidak ditampilkan. Pada baca ulang, kalimatnya membandingkan dengan waktu terbaik sebelumnya: "15 detik lebih cepat dari sebelumnya!" (dengan bunyi `celebrate`) atau "Waktu terbaikmu 1 menit 5 detik." Tombol **Kembali ke peta** (atau ke Profil kalau dibuka dari sana).
 
 XP: surat pertama kali selesai memberi XP seperti sesi pelajaran (`lessonXp`, tanpa bonus sempurna) dan dihitung ke target harian. Baca ulang tidak memberi XP.
 
 ### 8.8 Surat di Profil
 
 - Kartu **Surat** di Profil di bawah kartu Lencana: baris amplop kecil berwarna kertas pengirim. Amplop surat baru masih bersegel dengan titik; surat yang sudah dibaca terbuka dengan wajah pengirim. Hitungan "N surat".
-- Tombol "Lihat semua surat" membuka lembar bawah berisi daftar: judul, pengirim, tahap, dan kpm terbaik. Surat yang belum terbuka tampil sebagai amplop abu-abu bergembok dengan "Setelah ujian Tahap N".
+- Tombol "Lihat semua surat" membuka lembar bawah berisi daftar: judul, pengirim, tahap, dan waktu baca terbaik. Surat yang belum terbuka tampil sebagai amplop abu-abu bergembok dengan "Setelah ujian Tahap N".
 - Mengetuk surat membuka `/surat/:id` (`LetterReader` di atas latar Profil). Surat yang belum terbuka tidak bisa dibuka, kecuali untuk admin.
 
 ### 8.9 Pengguna lain
@@ -294,7 +321,7 @@ Popup dan pembaca surat tampil sebagai kartu di tengah layar, lebar paling banya
 | Data | Tempat | Catatan |
 | --- | --- | --- |
 | Surat selesai | `progress.lessons['surat-h3']` (`LessonProgress`) | `completedAt`, `timesCompleted`, `bestAccuracy` dari soal paham. Pola yang sama dengan obrolan dan cerita, tanpa migrasi |
-| kpm | `LessonProgress` ditambah `cpmBest?` dan `cpmLast?` | Kolom jsonb, tanpa migrasi |
+| Waktu baca | `LessonProgress` ditambah `readMsBest?`, `readMsLast?`, dan `cpmBest?` | Kolom jsonb, tanpa migrasi. `cpmBest` hanya untuk analisis dan Baca lancar nanti |
 | Surat sudah dibuka (meski belum selesai) | `LessonProgress.openedAt?` | Supaya segel di Profil terbuka dan popup tidak muncul lagi |
 | Arah tulisan | `settings.letterDir` | |
 | Kata disimpan | `srs.items` | Lewat `applyAnswers` atau fungsi baru `markDue` di `src/domain/srs.ts` |
@@ -302,11 +329,11 @@ Popup dan pembaca surat tampil sebagai kartu di tengah layar, lebar paling banya
 Layanan dan domain:
 - `src/domain/letters.ts`: `unlockedLetters(course, progress)`, `newLetters`, `letterToOffer`, `sheetChars`, `cpm(chars, ms)`.
 - `contentService.letters()` membaca `content/letters.json` (dan terjemahan lewat `contentTranslator`).
-- `progressService.openLetter(id)`, `progressService.completeLetter(result)` (XP, target harian, kpm, soal paham), `progressService.saveWord(itemId)`.
+- `progressService.openLetter(id)`, `progressService.completeLetter(result)` (XP, target harian, waktu baca, soal paham), `progressService.saveWord(itemId)`.
 - Hook `useLetters`, `useLetterOffer`.
 - Rute `/surat/:id` di router, dijaga seperti rute pelajaran.
 
-**kpm**: karakter surat (tanpa tanda baca dan spasi) dibagi waktu dari lembar pertama tampil sampai Selesai membaca, dikurangi waktu saat popover arti atau suara terbuka. Ditampilkan sebagai bilangan bulat.
+**Waktu baca**: dari lembar pertama tampil sampai Selesai membaca, dikurangi waktu saat popover arti terbuka, suara diputar, atau halaman tersembunyi (`visibilitychange`). Waktu di atas 30 menit dianggap tidak sah dan tidak dicatat sebagai rekor. **Karakter per menit** = karakter surat tanpa tanda baca dan spasi dibagi waktu baca dalam menit, dibulatkan.
 
 ## 10. Desain visual dan token
 
@@ -356,7 +383,10 @@ Ditulis di `src/strings/id.ts` dan `en.ts` (kunci `letters`). Contoh:
 | `reply` | Balas surat | Write back |
 | `send` / `skip` | Kirim / Lewati | Send / Skip |
 | `stored` | Surat disimpan di Profil | Saved to your Profile |
-| `time` / `cpm` / `wordsSaved` | Waktu baca / Karakter per menit / Kata disimpan | Reading time / Characters per minute / Words saved |
+| `readIn` | Kamu baca surat ini dalam {time}. | You read this letter in {time}. |
+| `faster` | {time} lebih cepat dari sebelumnya! | {time} faster than last time! |
+| `bestTime` | Waktu terbaikmu {time}. | Your best time is {time}. |
+| `quizScore` / `wordsSaved` | {n} dari {total} benar / Kata disimpan | {n} of {total} correct / Words saved |
 | `record` | Rekor baru! | New record! |
 | `profileTitle` | Surat | Letters |
 | `count` | {n} surat | {n} letters |
@@ -378,18 +408,20 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 2. **Domain dan layanan.** `letters.ts`, `contentService.letters`, `progressService.openLetter/completeLetter/saveWord`, hook. Tes domain di `tests/e2e/domain.spec.ts` (terbuka setelah ujian, satu tawaran, kpm).
 3. **Pembaca surat.** `LetterReader`, kertas, lembar, 横/縦, arti ketuk dengan Simpan, rute `/surat/:id`. *Selesai kalau:* tiap lembar `surat-h3` muat tanpa gulir di semua ukuran `screens.spec.ts`, dalam dua arah tulisan.
 4. **Amplop dan popup.** `Envelope`, animasi buka, popup di Belajar dengan aturan Bagian 5.1, `letterOfferState`, titik di tab Profil. Tambahkan pengecualian gerak ke `CLAUDE.md`.
-5. **Soal paham, balasan, dan selesai.** Termasuk XP dan kpm.
-6. **Profil.** Kartu Surat, lembar daftar, baca ulang dengan rekor kpm, daftar di Admin, preset demo "Siap surat".
-7. **Konten.** 14 surat lain, satu kota per langkah (Hiroshima dulu, lalu Okayama). Naskah tiap surat ditunjukkan ke pemilik proyek sebelum dibangun.
-8. **Suara.** `texts.mjs`, `npm run voice`, tombol Dengar dengan sorotan.
-9. **Tes dan dokumen.** `tests/e2e/letters.spec.ts` (popup muncul sekali, buka, ketuk kata, simpan, soal paham, balasan dilewati, tersimpan di Profil, baca ulang dengan rekor), ukuran layar di `screens.spec.ts`, desktop di `desktop.spec.ts`. Perbarui `CLAUDE.md` (struktur folder, keputusan, rute) dan terbitkan ulang artifact pratinjau atum.
+5. **Soal paham, balasan, dan selesai.** Termasuk XP dan waktu baca.
+6. **Profil.** Kartu Surat, lembar daftar, baca ulang dengan waktu terbaik, daftar di Admin, preset demo "Siap surat".
+7. **Ritme ngobrol dan cerita** (Bagian 5.3): tanda `offered=False`, pemeriksaan ritme di `check:content`, dan pastikan `chat.ts` dan lembar unit membaca daftar naskah. *Selesai kalau:* tidak ada tawaran ngobrol di unit kedua tahap Hiroshima Tahap 3 ke atas.
+8. **Konten surat.** 14 surat lain, satu kota per langkah (Hiroshima dulu, lalu Okayama). Naskah tiap surat ditunjukkan ke pemilik proyek sebelum dibangun.
+9. **Cerita Okayama.** 8 cerita baru di `kota2/stories2.py`, naskahnya ditunjukkan ke pemilik proyek sebelum dibangun.
+10. **Suara.** `texts.mjs`, `npm run voice`, tombol Dengar dengan sorotan.
+11. **Tes dan dokumen.** `tests/e2e/letters.spec.ts` (popup muncul sekali, buka, ketuk kata, simpan, soal paham, balasan dilewati, tersimpan di Profil, baca ulang dengan waktu terbaik), ukuran layar di `screens.spec.ts`, desktop di `desktop.spec.ts`. Perbarui `CLAUDE.md` (struktur folder, keputusan, rute) dan terbitkan ulang artifact pratinjau atum.
 
-## 14. Keputusan yang masih terbuka
+## 14. Keputusan yang sudah dikunci (12 November 2026)
 
-1. **Nama kucing berhuruf Latin di surat**: ditulis apa adanya ("Kuroさんへ"), atau ditambah kolom nama katakana di pembuat kucing? Saran: apa adanya dulu.
-2. **Balasan**: tetap boleh dilewati, atau wajib supaya surat dihitung selesai? Saran: boleh dilewati.
-3. **Cerita bergambar**: dihentikan, digabung, atau tetap jalan setelah Tegami dipakai?
-4. **Baca lancar untuk Fukuoka**: dibuat PRD sendiri setelah Tegami selesai?
+1. **Nama kucing berhuruf Latin** ditulis apa adanya di surat ("Kuroさんへ").
+2. **Balasan** boleh dilewati.
+3. **Ngobrol dan cerita** tidak dibekukan, tetapi volumenya disesuaikan dengan ritme per tahap (Bagian 5.3); Okayama mendapat 8 cerita baru.
+4. **Indikator membaca** untuk pengguna: soal paham di akhir surat dan waktu baca dalam kalimat biasa. Angka karakter per menit hanya disimpan. Baca lancar untuk Fukuoka dibuat PRD terpisah nanti dan memakai pencatatan waktu yang sama.
 
 ## Lampiran A: Surat pertama (`surat-h3`)
 

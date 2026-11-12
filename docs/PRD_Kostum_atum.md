@@ -1,6 +1,6 @@
 # PRD Kostum: Kucing Tetap, Koban, dan Toko Kostum
 
-Status: **rancangan untuk dieksekusi**, disusun 12 November 2026 dari diskusi dengan pemilik proyek. Keputusan yang masih perlu dikonfirmasi ditandai **(konfirmasi)** dan dirangkum di Bagian 12.
+Status: **siap dieksekusi**, disusun 12 November 2026 dari diskusi dengan pemilik proyek. Semua keputusan sudah dikunci (Bagian 12). **Katalog kostum dan setiap gambar kostum wajib disetujui pemilik proyek sebelum dikode** (Bagian 9.4).
 
 Dokumen ini ditulis untuk sesi Claude Code yang mengerjakan kodenya. Semua aturan di `CLAUDE.md` tetap berlaku. Kerjakan per langkah di Bagian 11; setelah tiap langkah: commit, beri ringkasan dan cara mencobanya, lalu tunggu persetujuan. PRD surat ada di `docs/PRD_Tegami_atum.md` dan tidak bergantung pada dokumen ini.
 
@@ -56,7 +56,7 @@ Tiga perubahan besar:
 | Ringkasan sesi (`Summary.tsx`) | Baris "level kucing" diganti **"+N koban"**, berdampingan dengan target harian |
 | Profil | Kartu kucing tanpa Lv dan bilah level; isinya nama, saldo koban, tombol Ubah penampilan, dan tombol Lemari |
 | Panel kanan desktop (`DesktopRail`) | Kartu kucing ikut berubah sama |
-| Lencana `anak-kucing` | Tidak diberikan lagi. Tetap tersimpan dan tampil bagi yang sudah punya; disembunyikan dari daftar bagi yang belum |
+| Lencana `anak-kucing` | Dihapus seluruhnya: dari `BADGE_IDS`, `t.badges` (id dan en), pemberiannya di `progressService`, dan preset demo. Data lama yang masih menyimpannya diabaikan saat dimuat |
 | Ukuran kucing per bentuk (lembar umpan balik, pop kombo, layar penanda) | Disederhanakan ke ukuran remaja |
 | Tes awal (`Placement.tsx`), galeri komponen, `/gerak-kucing` | `stage="bayi"`/`"anak"` diganti remaja; pilihan bentuk di `/gerak-kucing` dihapus |
 | Preset demo `hampirTumbuh` | Dihapus |
@@ -76,18 +76,18 @@ XP dipakai untuk streak, target harian, grafik, dan rasa kemajuan. Kalau XP diku
   - `kobanBonus`: koban tambahan dari migrasi (Bagian 8) dan hadiah khusus di masa depan.
   - `kobanSpent`: jumlah harga semua kostum yang dibeli.
 - Saldo tidak pernah negatif; tombol Beli mati kalau saldo kurang.
-- **Harga** (konfirmasi):
+- **Harga:**
 
 | Tingkat | Harga | Kira-kira setara |
 | --- | --- | --- |
-| Biasa | 300 koban | 2 unit (satu unit sekitar 170 XP) |
-| Spesial | 600 koban | 1 tahap lebih sedikit |
-| Langka | 1.200 koban | 3 sampai 4 tahap |
+| Biasa | 150 koban | 10 sesi sempurna (15 XP), sekitar satu unit |
+| Spesial | 300 koban | 20 sesi sempurna, sekitar satu tahap |
+| Langka | 600 koban | sekitar dua tahap |
 
-  Dengan harga ini, kecepatan mendapat kostum Biasa mirip sistem lama (3 kostum per tahap), tapi pengguna memilih sendiri.
+  Satu unit penuh memberi sekitar 140 sampai 200 XP, dan seluruh Hiroshima dan Okayama sekitar 8.000 sampai 9.000 XP. Katalog peluncuran (Bagian 9.2) seharga sekitar 6.900 koban, jadi pengguna yang tamat Okayama bisa mengoleksi hampir semuanya. Sistem lama memberi satu kostum tiap sekitar 8 sesi; yang baru sedikit lebih lambat, tetapi pengguna memilih sendiri.
 
 - **Kostum eksklusif** tidak dijual: Samurai tetap hadiah tes awal yang melewati seluruh Tahap 1 Fukuoka (`placementCostumes`), dan langsung masuk koleksi.
-- **Kostum kota** (konfirmasi): kostum bertema kota (misalnya momiji untuk Hiroshima, persik untuk Okayama) baru muncul di Toko setelah kota itu terbuka, supaya toko ikut bertambah sepanjang perjalanan.
+- **Kostum kota:** kostum bertema kota (misalnya momiji untuk Hiroshima, persik untuk Okayama) baru muncul di Toko setelah kota itu terbuka, supaya toko ikut bertambah sepanjang perjalanan.
 
 ### 6.3 Tampilan koban
 
@@ -131,10 +131,10 @@ Dijalankan sekali saat state dimuat (`store.ts`), ditandai `closet.migrated = 1`
 1. Hitung kostum yang dimiliki dengan sistem lama (`ownedCostumes` dan `placementCostumes`, dijalankan sebelum kodenya dihapus; simpan hasil fungsinya di langkah migrasi).
 2. Untuk tiap kostum lama:
    - Kalau id-nya ada di katalog baru (gambar baru, konsep sama): masuk koleksi gratis.
-   - Kalau tidak ada: **pengembalian** sebesar harga tingkat Biasa (300 koban) ke `kobanBonus`.
+   - Kalau tidak ada: **pengembalian** sebesar harga tingkat Biasa (150 koban) ke `kobanBonus`.
 3. Kostum yang sedang dipakai tetap dipakai kalau masih ada di katalog; kalau tidak, dilepas.
 4. Pengguna mendapat saldo awal dari XP total mereka (otomatis dari rumus saldo). Ini disengaja: pengguna lama langsung bisa belanja.
-5. Satu kali tampil kartu pemberitahuan di Lemari: "Kostum sekarang dibeli dengan koban. Kostum lamamu sudah dipindah, dan {n} koban dikembalikan." **(konfirmasi teks)**
+5. Satu kali tampil kartu pemberitahuan di Lemari: "Kostum sekarang dibeli dengan koban. Kostum lamamu sudah dipindah, dan {n} koban dikembalikan."
 
 Preset demo diperbarui: punya beberapa kostum dan saldo yang cukup untuk mencoba membeli.
 
@@ -152,9 +152,9 @@ Acuan dari pemilik proyek berupa gambar gaya anime Chiikawa (tudung kucing denga
 6. **Topi di atas kepala** untuk profesi (topi koki, topi kondektur, topi jerami). Telinga kucing boleh mencuat lewat topi seperti telinga kelinci di acuan.
 7. **Wajah kucing tidak pernah tertutup**, dan kostum tidak boleh memotong pipi atau mata.
 
-### 9.2 Katalog peluncuran (sekitar 28 kostum, konfirmasi)
+### 9.2 Katalog peluncuran (sekitar 28 kostum, rancangan)
 
-Id lama dipakai lagi kalau konsepnya sama, supaya migrasi memindahkannya ke koleksi.
+Daftar ini **rancangan**: pemilik proyek mengauditnya di langkah desain (Bagian 9.4) dan boleh menambah, membuang, atau memindah tingkat. Id lama dipakai lagi kalau konsepnya sama, supaya migrasi memindahkannya ke koleksi.
 
 | Kategori | Kostum (id) | Tingkat |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ Nama dan kalimat tiap kostum ditulis di `t.costumes` (Indonesia dan Inggris), ga
 
 ### 9.4 Alur desain
 
-Sesi pengode tidak menggambar kostum dari nol tanpa persetujuan:
+**Gerbang wajib:** sesi pengode tidak boleh menulis berkas aset untuk kostum yang belum disetujui pemilik proyek, dan tidak boleh mengubah katalog di luar yang disetujui. Kalau persetujuan belum ada, langkah berhenti dan menunggu.
 
 1. Per batch 6 kostum, buat lembar desain di kanvas claude.ai (artifact): kucing remaja asli memakai kostum, tampak diam dan senang, di latar terang dan gelap, plus ukuran petak toko.
 2. Pemilik proyek memberi persetujuan atau revisi.
@@ -241,11 +241,11 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 6. **Pipeline aset dan gambar baru** (Bagian 9.3), batch demi batch; `costumeArt.ts` dihapus setelah semua kostum katalog punya aset.
 7. **Tes dan dokumen.** `costume.spec.ts` baru (beli dengan saldo cukup, saldo kurang, pakai, lepas, migrasi pengguna lama), `cloud.spec.ts` untuk kolom `closet`, `desktop.spec.ts` untuk Lemari. Perbarui `CLAUDE.md`: hapus bagian kucing tumbuh, keping puzzle, popup keping, dan kostum per tahap; tambahkan koban, Toko, katalog, dan alur desain kostum. Terbitkan ulang artifact pratinjau atum.
 
-## 12. Keputusan yang perlu dikonfirmasi
+## 12. Keputusan yang sudah dikunci (12 November 2026)
 
-1. **Koban** sebagai mata uang terpisah dari XP (saran), atau XP langsung dikurangi saat membeli?
-2. **Harga** 300, 600, dan 1.200.
-3. **Kostum kota** baru muncul di Toko setelah kota terbuka?
-4. **Pengembalian** 300 koban untuk tiap kostum lama yang pensiun, dan teks kartu pemberitahuannya.
-5. **Katalog peluncuran** di Bagian 9.2: ada yang mau ditambah, dibuang, atau dipindah tingkatnya?
-6. **Lencana Anak Kucing**: disimpan bagi yang sudah punya (saran), atau dihapus seluruhnya?
+1. **Koban** sebagai mata uang terpisah; 1 XP = 1 koban; XP tidak pernah berkurang.
+2. **Harga** Biasa 150, Spesial 300, Langka 600.
+3. **Kostum kota** baru muncul di Toko setelah kota itu terbuka.
+4. **Pengembalian** 150 koban untuk tiap kostum lama yang pensiun.
+5. **Katalog** di Bagian 9.2 masih rancangan; daftar dan gambar diaudit pemilik proyek per batch sebelum dikode.
+6. **Lencana Anak Kucing** dihapus seluruhnya.
