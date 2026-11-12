@@ -3,6 +3,7 @@ import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
 import type { CatStage } from '@/domain/catGrowth'
 import type { ChoiceQuestion } from '@/domain/content'
 import { shuffle } from '@/domain/shuffle'
+import { isOneMora } from '@/domain/voice'
 import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
@@ -134,11 +135,14 @@ export function ChoiceExercise({
 
   // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
   // dan pilihan romaji di soal baca huruf dibacakan lewat hurufnya.
+  // Soal pilih partikel: semua pilihannya satu suku kata, dan は dibacakan sebagai "wa", bukan "ha".
+  const particleDrill = question.type === 'L09' && question.choices.every((c) => isOneMora(c))
   const choose = (choice: string) => {
     if (checked) return
     if (sound && question.type !== 'L02') {
       if (isJapanese(choice)) {
-        if (kanaTexts.has(choice)) audioService.play(choice, { speaker: 'kana' })
+        if (particleDrill) audioService.play(choice)
+        else if (kanaTexts.has(choice)) audioService.play(choice, { speaker: 'kana' })
         else if (speaksChoices || question.type === 'L01') audioService.play(choice)
       } else if (question.type === 'L01' && kanaTexts.has(question.prompt.jp)) {
         const kana = kanaOfRomaji(choice, question.prompt.jp)

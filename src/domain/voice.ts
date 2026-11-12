@@ -29,10 +29,22 @@ export function isOneMora(text: string): boolean {
 const LONE_KANJI = /^[一-鿿]$/
 
 /**
- * Teks yang tanpa suara kalau diputar sebagai kata, dinilai dari bacaan kananya: satu suku kata (partikel seperti は
- * akan terbaca "ha") dan kanji tunggal tanpa bacaan (mesin suara menebak bacaannya dan sering salah). Huruf di tab
- * Huruf punya klip sendiri lewat pembicara `kana`.
+ * Teks tanpa rekaman kata, dinilai dari bacaan kananya: satu suku kata (mesin suara membaca は sebagai "ha") dan kanji
+ * tunggal tanpa bacaan (mesin suara menebak bacaannya dan sering salah). Dipakai `hasVoice` dan pembuat klip, jadi
+ * soal dengar dan rekaman tidak dibuat untuknya. Kata satu suku kata tetap bisa diputar lewat klip huruf (`moraLetter`).
  */
 export function isSilent(reading: string): boolean {
   return isOneMora(reading) || LONE_KANJI.test(reading.replace(/[。、？！?!\s]/g, ''))
+}
+
+/** Bunyi partikel yang berbeda dari hurufnya. */
+const PARTICLE_SOUND: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
+
+/**
+ * Huruf yang klipnya diputar untuk teks satu suku kata. `particle` true kalau teks itu dipakai sebagai partikel
+ * (di pelajaran), sehingga は berbunyi わ.
+ */
+export function moraLetter(reading: string, particle: boolean): string {
+  const clean = reading.replace(/[。、？！?!\s]/g, '')
+  return particle ? (PARTICLE_SOUND[clean] ?? clean) : clean
 }

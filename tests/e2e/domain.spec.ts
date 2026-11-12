@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { catGrowth, legacyStageForXp } from '../../src/domain/catGrowth.ts'
 import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
-import { voiceKey } from '../../src/domain/voice.ts'
+import { moraLetter, voiceKey } from '../../src/domain/voice.ts'
 import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
@@ -40,6 +40,16 @@ import stagesJson from '../../content/stages.json' with { type: 'json' }
 
 const upcoming = (run: ReturnType<typeof createRun>) =>
   run.entries.slice(run.position).map((entry) => entry.index)
+
+test('suara satu suku kata: partikel berbunyi sesuai pemakaiannya', () => {
+  expect(moraLetter('は', true)).toBe('わ')
+  expect(moraLetter('へ', true)).toBe('え')
+  expect(moraLetter('を', true)).toBe('お')
+  expect(moraLetter('か', true)).toBe('か')
+  expect(moraLetter('に', true)).toBe('に')
+  expect(moraLetter('は', false)).toBe('は')
+  expect(moraLetter('を。', true)).toBe('お')
+})
 
 test('antrean: soal yang salah diulang sebelum bagian tanpa bantuan', () => {
   let run = createRun(5, [false, false, false, true, true])

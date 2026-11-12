@@ -1,5 +1,5 @@
 import { slowSpeechText } from '@/domain/slowSpeech'
-import { isSilent } from '@/domain/voice'
+import { isOneMora, isSilent, moraLetter, type VoiceSpeaker } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
 import { kanaOf, plainOf, speechGlossary } from './contentService'
 import { createMusic, type Music } from './music'
@@ -216,12 +216,33 @@ if (webAudio) {
   })
 }
 
+// Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan.
+function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
+  const token = playToken
+  const ctx = audioContext()
+  void clipBuffer(ctx, text, slow, speaker).then((buffer) => {
+    if (token !== playToken) return
+    if (!buffer) {
+      speak(text, slow, false)
+      return
+    }
+    voiceOut ??= louder(ctx, 1.4, -8)
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.connect(voiceOut)
+    source.onended = () => currentSource === source && setSpeaking(false)
+    source.start()
+    currentSource = source
+    setSpeaking(true)
+  })
+}
+
 export const audioService: AudioService = {
   supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
   hapticsSupported,
   voiceCredit: voiceSpeaker,
 
-  // Kata satu suku kata dan kanji tunggal tanpa bacaan selalu tanpa suara (isSilent).
+  // hasVoice tetap false untuk satu suku kata dan kanji tunggal (isSilent), jadi soal dengar tidak dibuat untuknya.
   hasLetter: (kana) => hasClip(kana, false, 'kana'),
 
   hasVoice: (text) =>
@@ -244,8 +265,16 @@ export const audioService: AudioService = {
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
     const letter = options?.speaker === 'kana'
+    const reading = kanaOf(original)
+    if (!letter && isOneMora(reading)) {
+      // Kata satu suku kata diputar lewat klip hurufnya, dengan bunyi partikel (は menjadi わ). Klip huruf tidak
+      // punya versi pelan dan tidak pernah jatuh ke suara perangkat.
+      const sound = moraLetter(reading, true)
+      if (webAudio && hasClip(sound, false, 'kana')) playClip(sound, false, 'kana')
+      return
+    }
     // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
-    if (letter ? !hasClip(original, false, 'kana') : isSilent(kanaOf(original))) return
+    if (letter ? !hasClip(original, false, 'kana') : isSilent(reading)) return
     // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
     // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.
     // Suara kucing yang bicara didahulukan; kalau tidak ada, dipakai suara soal pelajaran.
@@ -260,24 +289,7 @@ export const audioService: AudioService = {
       if (!letter) speak(kanaOf(original), slow, busy)
       return
     }
-    // Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan.
-    const token = playToken
-    const ctx = audioContext()
-    void clipBuffer(ctx, text, slow, speaker).then((buffer) => {
-      if (token !== playToken) return
-      if (!buffer) {
-        speak(text, slow, false)
-        return
-      }
-      voiceOut ??= louder(ctx, 1.4, -8)
-      const source = ctx.createBufferSource()
-      source.buffer = buffer
-      source.connect(voiceOut)
-      source.onended = () => currentSource === source && setSpeaking(false)
-      source.start()
-      currentSource = source
-      setSpeaking(true)
-    })
+    playClip(text, slow, speaker)
   },
 
   stop() {
