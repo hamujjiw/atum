@@ -24,19 +24,52 @@
   border-radius: 14px;
   color: var(--color-text-2);
   font-size: var(--type-body);
-  font-weight: var(--type-body-weight);
+  font-weight: var(--font-weight-strong);
   line-height: var(--type-body-leading);
 }
 
-.item:hover {
-  background: var(--color-primary-faint);
+.item > :first-child {
+  transition: scale var(--duration-base) var(--ease-spring);
 }
 
+.item:active > :first-child {
+  transform: translateY(4px);
+}
+
+.item[data-jelly] > :first-child {
+  animation: tab-jelly 420ms var(--ease-out);
+}
+
+.item:hover {
+  background: var(--color-background-2);
+}
+
+/* Aktif: kartu bertepi di belakang ikon dan label, ikon sedikit membesar. */
 .itemActive,
 .itemActive:hover {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-faint);
-  color: var(--color-primary-ink);
+  --tab-cat-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary-ink);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.itemActive > :first-child {
+  scale: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item > :first-child {
+    transition: none;
+  }
+
+  .item:active > :first-child {
+    transform: none;
+  }
+
+  .item[data-jelly] > :first-child {
+    animation: none;
+  }
 }
 
 .item > :first-child {
@@ -161,5 +194,27 @@
     gap: var(--space-4);
     align-self: flex-start;
     padding: 20px 0 32px;
+  }
+}
+
+@keyframes tab-jelly {
+  0% {
+    transform: translateY(4px) scale(1.12, 0.86);
+  }
+
+  35% {
+    transform: scale(0.92, 1.1);
+  }
+
+  60% {
+    transform: scale(1.05, 0.96);
+  }
+
+  80% {
+    transform: scale(0.99, 1.02);
+  }
+
+  100% {
+    transform: none;
   }
 }

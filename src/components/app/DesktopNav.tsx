@@ -6,6 +6,7 @@ import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
+import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
 import { KobanAmount } from './KobanIcon'
 import { XpIcon } from './StatsBar'
@@ -60,8 +61,13 @@ export function DesktopNav() {
       <NavLink
         to="/pengaturan"
         className={({ isActive }) => cx(styles.item, isActive && styles.itemActive)}
+        onClick={(event) => jelly(event.currentTarget)}
+        onAnimationEnd={(event) => {
+          if (event.animationName.includes('jelly'))
+            event.currentTarget.removeAttribute('data-jelly')
+        }}
       >
-        <Icon name="settings" size={26} />
+        <Icon name="settings" size={28} />
         {t.profile.settings}
       </NavLink>
     </nav>

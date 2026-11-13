@@ -1,9 +1,11 @@
+import type { AnimationEvent, MouseEvent } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Cat } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
+import { jelly } from '@/lib/jelly'
 import { t } from '@/strings'
 import styles from './App.module.css'
 import { KanaIcon, LearnIcon, ReviewIcon, WordsIcon } from './TabIcons'
@@ -25,16 +27,25 @@ export function NavItems({
   const hasNewLetter = useLetters().fresh.length > 0
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
   const link = ({ isActive }: { isActive: boolean }) => cx(itemClass, isActive && activeClass)
+  const jellyProps = {
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => jelly(event.currentTarget),
+    onAnimationEnd: (event: AnimationEvent<HTMLAnchorElement>) => {
+      if (event.animationName.includes('jelly')) event.currentTarget.removeAttribute('data-jelly')
+    },
+  }
   return (
     <>
       <NavLink
         to="/belajar"
         className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
+        {...jellyProps}
       >
-        <LearnIcon />
-        {t.nav.learn}
+        <span className={styles.iconWrap}>
+          <LearnIcon />
+        </span>
+        <span className={styles.navLabel}>{t.nav.learn}</span>
       </NavLink>
-      <NavLink to="/ulangan" className={link}>
+      <NavLink to="/ulangan" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
           <ReviewIcon />
           {due.length > 0 && (
@@ -43,20 +54,22 @@ export function NavItems({
             </span>
           )}
         </span>
-        {t.nav.review}
+        <span className={styles.navLabel}>{t.nav.review}</span>
         {due.length > 0 && <span className="sr-only">, {t.nav.reviewBadge(due.length)}</span>}
       </NavLink>
-      <NavLink to="/kana" className={link}>
+      <NavLink to="/kana" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
           <KanaIcon />
           {!kanaStarted && <span className={styles.dot} aria-hidden="true" />}
         </span>
-        {t.nav.kana}
+        <span className={styles.navLabel}>{t.nav.kana}</span>
         {!kanaStarted && <span className="sr-only">, {t.nav.kanaBadge.toLowerCase()}</span>}
       </NavLink>
-      <NavLink to="/kata" className={link}>
-        <WordsIcon />
-        {t.nav.words}
+      <NavLink to="/kata" className={link} {...jellyProps}>
+        <span className={styles.iconWrap}>
+          <WordsIcon />
+        </span>
+        <span className={styles.navLabel}>{t.nav.words}</span>
       </NavLink>
       <NavLink
         to="/profil"
@@ -68,12 +81,13 @@ export function NavItems({
               (settingsInProfile && pathname.startsWith('/pengaturan')),
           })
         }
+        {...jellyProps}
       >
-        <span className={styles.iconWrap}>
-          <Cat face size={32} animated={false} label="" />
+        <span className={cx(styles.iconWrap, styles.catWrap)}>
+          <Cat face size={30} animated={false} label="" />
           {hasNewLetter && <span className={styles.dot} aria-hidden="true" />}
         </span>
-        {t.nav.profile}
+        <span className={styles.navLabel}>{t.nav.profile}</span>
         {hasNewLetter && <span className="sr-only">, {t.nav.letterBadge.toLowerCase()}</span>}
       </NavLink>
     </>

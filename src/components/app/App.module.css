@@ -68,31 +68,108 @@
   z-index: var(--z-nav);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
   border-top: 2px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-background);
 }
 
+/* Ikon ilustrasi tanpa kotak; tab aktif sedikit membesar dan bertitik, ikon bergoyang kenyal saat ditekan. */
 .tab {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-height: 56px;
-  padding: 6px 0 4px;
-  border: 2px solid transparent;
-  border-radius: 16px;
-  color: var(--color-text-muted);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
+  justify-content: center;
+  min-height: 58px;
+  color: var(--color-text-2);
+}
+
+.tab > :first-child {
+  scale: 0.9;
+  transition: scale var(--duration-base) var(--ease-spring);
+}
+
+.tab:active > :first-child {
+  transform: translateY(4px);
+}
+
+/* Jelly sama dengan jari peta (toe-jelly): memipih lalu memantul kenyal setelah diketuk. */
+.tab[data-jelly] > :first-child {
+  animation: tab-jelly 420ms var(--ease-out);
+}
+
+.tab::after {
+  position: absolute;
+  bottom: 3px;
+  width: var(--tab-dot);
+  height: var(--tab-dot);
+  border-radius: 50%;
+  content: '';
 }
 
 .tabActive {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-faint);
-  color: var(--color-primary-ink);
+  --tab-cat-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary-ink);
+  color: var(--color-text);
+}
+
+.tabActive > :first-child {
+  scale: 1.1;
+}
+
+.tabActive::after {
+  background: var(--color-text);
+}
+
+@keyframes tab-jelly {
+  0% {
+    transform: translateY(4px) scale(1.12, 0.86);
+  }
+
+  35% {
+    transform: scale(0.92, 1.1);
+  }
+
+  60% {
+    transform: scale(1.05, 0.96);
+  }
+
+  80% {
+    transform: scale(0.99, 1.02);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab > :first-child {
+    transition: none;
+  }
+
+  .tab:active > :first-child {
+    transform: none;
+  }
+
+  .tab[data-jelly] > :first-child {
+    animation: none;
+  }
+}
+
+/* Di HP tab hanya ikon; namanya tetap dibaca pembaca layar. Di desktop tampil di samping ikon. */
+@media (max-width: 1023px) {
+  .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.catWrap {
+  border-radius: 50%;
+  box-shadow: var(--tab-cat-ring, none);
 }
 
 .toastRegion {
@@ -211,7 +288,7 @@
   min-width: 22px;
   height: 20px;
   padding: 0 5px;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--color-background);
   border-radius: var(--radius-pill);
   background: var(--color-error-strong);
   color: var(--color-on-color);
@@ -226,7 +303,7 @@
   right: -5px;
   width: 12px;
   height: 12px;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--color-background);
   border-radius: 50%;
   background: var(--color-error-strong);
 }

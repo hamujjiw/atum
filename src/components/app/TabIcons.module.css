@@ -1,66 +1,71 @@
-/* Warna ikon tab tetap sama di mode terang dan gelap, seperti logo. */
+/* Warna dari token --tab-* di tokens.css (terang dan gelap). */
 .icon {
-  width: 32px;
-  height: 32px;
+  width: var(--tab-icon);
+  height: var(--tab-icon);
   overflow: visible;
 }
 
 .icon[data-tone='learn'] {
-  --tile: var(--ai-500);
-  --tile-edge: var(--ai-700);
+  --tone: var(--tab-learn);
+  --tone-edge: var(--tab-learn-edge);
+  --tone-ink: var(--tab-learn-ink);
 }
 
 .icon[data-tone='review'] {
-  --tile: var(--matcha);
-  --tile-edge: var(--matcha-700);
+  --tone: var(--tab-review);
+  --tone-edge: var(--tab-review-edge);
+  --tone-ink: var(--tab-review-ink);
 }
 
 .icon[data-tone='kana'] {
-  --tile: var(--yama);
-  --tile-edge: var(--yama-edge);
+  --tone: var(--tab-kana);
+  --tone-edge: var(--tab-kana-edge);
+  --tone-ink: var(--tab-kana-ink);
 }
 
 .icon[data-tone='words'] {
-  --tile: var(--beni);
-  --tile-edge: var(--beni-600);
+  --tone: var(--tab-words);
+  --tone-edge: var(--tab-words-edge);
+  --tone-ink: var(--tab-words-ink);
 }
 
-.face {
-  fill: var(--tile);
+/* Tepi bawah tebal: bentuk yang sama digeser sedikit ke bawah. */
+.depth,
+.depth * {
+  fill: var(--tone-edge);
 }
 
-.edge {
-  fill: var(--tile-edge);
+/* Muka pastel dengan garis luar lembut; non-scaling supaya tebal garis sama di paw yang diskalakan. */
+.face,
+.face * {
+  fill: var(--tone);
+  stroke: var(--tone-edge);
+  stroke-opacity: 0.7;
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
 }
 
-.glyph {
-  fill: var(--color-on-color);
+.highlight,
+.highlight * {
+  fill: #fff;
+  opacity: var(--tab-highlight);
 }
 
-.loop {
+.detailLine {
   fill: none;
-  stroke: var(--color-on-color);
+  stroke: var(--tone-ink);
+  stroke-width: 2.2px;
   stroke-linecap: round;
-  stroke-width: 3.4;
-}
-
-.loopHead {
-  fill: var(--color-on-color);
-  stroke: var(--color-on-color);
   stroke-linejoin: round;
-  stroke-width: 1.6;
 }
 
-.kanaGlyph {
-  fill: var(--yama-900);
+.detailFill,
+.detailText {
+  fill: var(--tone-ink);
+}
+
+.detailText {
   font-family: var(--font-jp);
-  font-size: 17px;
+  font-size: 13.5px;
   font-weight: var(--font-weight-heavy);
-  paint-order: stroke;
-  stroke: var(--yama-900);
-  stroke-width: 0.6;
-}
-
-.nori {
-  fill: var(--sumi);
 }

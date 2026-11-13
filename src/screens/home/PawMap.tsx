@@ -5,6 +5,7 @@ import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
+import { jelly } from '@/lib/jelly'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import { toePosition } from './mapLayout'
@@ -283,14 +284,6 @@ interface UnitBlockProps extends MapHandlers {
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
-}
-
-/** Jari bergoyang kenyal setiap diketuk; atributnya dipasang ulang supaya animasinya mulai lagi. */
-function jelly(toe: HTMLElement) {
-  if (reducedMotion()) return
-  toe.removeAttribute('data-jelly')
-  void toe.offsetWidth
-  toe.setAttribute('data-jelly', '')
 }
 
 function UnitBlock({
