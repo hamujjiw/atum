@@ -99,6 +99,66 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Okayama: kastel gagak hitam bertingkat di tepi Sungai Asahi, pepohonan Kōrakuen, paviliun taman di depan matahari.
+  okayama: {
+    left: (
+      <>
+        <g className={styles.skyBack}>
+          <rect x="0" y="38" width="16" height="26" />
+          <rect x="116" y="34" width="14" height="30" />
+        </g>
+        <g className={styles.skyHill}>
+          <circle cx="12" cy="55" r="9" />
+          <circle cx="26" cy="57" r="7" />
+          <circle cx="110" cy="56" r="8" />
+          <circle cx="126" cy="54" r="9" />
+        </g>
+        <path className={styles.skyStone} d="M38 62L44 49H88L94 62Z" />
+        <path
+          className={styles.skyCity}
+          d="M46 49V40H38L49 34H83L94 40H86V49ZM52 42H56V46H52ZM64 42H68V46H64ZM76 42H80V46H76Z
+             M50 34V28H44L55 23H77L88 28H82V34Z
+             M60 23L66 18L72 23Z
+             M55 23V17H49L59 11H73L83 17H77V23Z
+             M60 11V7H72V11Z"
+          fillRule="evenodd"
+        />
+        <g className={styles.skySun}>
+          <rect x="58" y="4" width="3" height="4" rx="1" />
+          <rect x="71" y="4" width="3" height="4" rx="1" />
+        </g>
+        <rect className={styles.skySea} x="0" y="60" width="140" height="4" />
+      </>
+    ),
+    middle: (
+      <>
+        <path
+          className={styles.skyBack}
+          d="M0 64V44H16V38H30V46H48V36H62V44H200V64ZM120 64V40H136V34H150V42H170V38H186V46H200V64Z"
+        />
+        <path
+          className={styles.skyHill}
+          d="M0 64V52Q8 42 18 48Q28 38 40 46Q50 40 58 48Q72 30 90 44Q104 38 114 48Q126 40 138 47Q150 36 164 46Q176 42 186 49Q194 44 200 50V64Z"
+        />
+        <path className={styles.skySea} d="M0 64V57Q50 54 100 57T200 57V64Z" />
+      </>
+    ),
+    right: (
+      <>
+        <circle className={styles.skySun} cx="54" cy="28" r="13" />
+        <circle className={styles.skyHill} cx="86" cy="50" r="10" />
+        <g className={styles.skyStone}>
+          <path d="M4 38L18 30H46L60 38Z" />
+          <rect x="10" y="38" width="4" height="16" />
+          <rect x="30" y="38" width="4" height="16" />
+          <rect x="50" y="38" width="4" height="16" />
+          <rect x="6" y="52" width="52" height="4" />
+          <path d="M62 58Q72 46 82 58" fill="none" stroke="currentColor" strokeWidth="3" />
+        </g>
+        <rect className={styles.skySea} x="0" y="58" width="96" height="6" />
+      </>
+    ),
+  },
 }
 
 function Skyline({ city }: { city: string }) {
