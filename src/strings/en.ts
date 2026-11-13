@@ -498,6 +498,30 @@ export const t: Strings = {
     tapHint: 'Tap a word to see what it means.',
     paper: (sender: string) => `Stationery from ${sender}`,
     notFound: 'This letter can’t be opened yet.',
+    quizTitle: 'Did you get the letter?',
+    quizStep: (n: number, total: number) => `Question ${n} of ${total}`,
+    rereadLetter: 'See the letter again',
+    backToQuiz: 'Back to the questions',
+    reply: 'Write back',
+    replyLabel: 'Type your reply',
+    send: 'Send',
+    skip: 'Skip',
+    stored: 'Saved to your Profile',
+    quizScore: (n: number, total: number) => `${n} of ${total} correct`,
+    wordsSaved: 'Words saved',
+    record: 'New record!',
+    readIn: (time: string) => `You read this letter in ${time}.`,
+    faster: (time: string) => `${time} faster than last time!`,
+    bestTime: (time: string) => `Your best time is ${time}.`,
+    duration: (ms: number) => {
+      const total = Math.max(1, Math.round(ms / 1000))
+      const minutes = Math.floor(total / 60)
+      const seconds = total % 60
+      if (minutes === 0) return `${seconds} sec`
+      return seconds === 0 ? `${minutes} min` : `${minutes} min ${seconds} sec`
+    },
+    toMap: 'Back to the map',
+    toProfile: 'Back to your Profile',
   },
 
   story: {

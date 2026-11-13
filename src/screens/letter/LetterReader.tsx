@@ -66,22 +66,68 @@ function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
   )
 }
 
+/**
+ * Waktu baca bersih sejak kartu tampil, tanpa waktu saat `paused` (popover arti terbuka) dan saat
+ * halaman tersembunyi. Mengembalikan fungsi yang menghitung waktunya sekarang.
+ */
+function useReadClock(paused: boolean): () => number {
+  const [hidden, setHidden] = useState(() => document.hidden)
+  const [start] = useState(() => Date.now())
+  const clock = useRef({ start, idle: 0, since: null as number | null })
+  useEffect(() => {
+    const sync = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', sync)
+    return () => document.removeEventListener('visibilitychange', sync)
+  }, [])
+  const stopped = paused || hidden
+  useEffect(() => {
+    const state = clock.current
+    const now = Date.now()
+    if (stopped && state.since === null) state.since = now
+    else if (!stopped && state.since !== null) {
+      state.idle += now - state.since
+      state.since = null
+    }
+  }, [stopped])
+  return () => {
+    const state = clock.current
+    const now = Date.now()
+    return Math.max(
+      0,
+      now - state.start - state.idle - (state.since === null ? 0 : now - state.since),
+    )
+  }
+}
+
 interface LetterReaderProps {
   letter: LetterScript
   /** Menutup surat tanpa menyelesaikannya (tombol tutup). */
   onClose: () => void
-  /** Ketuk Selesai membaca di lembar terakhir. */
-  onDoneReading: () => void
+  /** Ketuk Selesai membaca di lembar terakhir, dengan waktu baca bersih dan jumlah kata yang disimpan. */
+  onDoneReading: (info: { readMs: number; saved: number }) => void
+  /** Mulai dari lembar ini (baca lagi dari soal paham membuka lembar terakhir). */
+  initialSheet?: number
+  /** Teks tombol di lembar terakhir; bawaannya Selesai membaca. */
+  doneLabel?: string
   /** Kartu membesar dari tengah setelah amplop dibuka (gerak yang terdaftar di Keputusan bagian 10). */
   entrance?: 'unfold'
 }
 
 /** Pembaca surat: kertas dengan pita pengirim, lembar yang digeser, dan arti ketuk dengan Simpan. */
-export function LetterReader({ letter, onClose, onDoneReading, entrance }: LetterReaderProps) {
+export function LetterReader({
+  letter,
+  onClose,
+  onDoneReading,
+  initialSheet = 0,
+  doneLabel,
+  entrance,
+}: LetterReaderProps) {
   const catName = useCatName()
   const { srs } = useAppState()
   const needsFurigana = useFurigana()
-  const [sheetIndex, setSheetIndex] = useState(0)
+  const [sheetIndex, setSheetIndex] = useState(() =>
+    Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
+  )
   const [direction, setDirection] = useState(1)
   const [turned, setTurned] = useState(false)
   const [pop, setPop] = useState<PopState | null>(null)
@@ -92,6 +138,7 @@ export function LetterReader({ letter, onClose, onDoneReading, entrance }: Lette
   const text = useRef<HTMLDivElement>(null)
   const swipe = useRef<number | null>(null)
   const [ruleShift, setRuleShift] = useState<number | null>(null)
+  const readMs = useReadClock(pop !== null)
 
   const total = letter.sheets.length
   const sheet = letter.sheets[sheetIndex]
@@ -394,8 +441,13 @@ export function LetterReader({ letter, onClose, onDoneReading, entrance }: Lette
         ))}
       </div>
       <div className={styles.foot}>
-        <Button block onClick={() => (last ? onDoneReading() : go(sheetIndex + 1))}>
-          {last ? t.letters.doneReading : t.letters.next}
+        <Button
+          block
+          onClick={() =>
+            last ? onDoneReading({ readMs: readMs(), saved: saved.size }) : go(sheetIndex + 1)
+          }
+        >
+          {last ? (doneLabel ?? t.letters.doneReading) : t.letters.next}
         </Button>
       </div>
     </div>

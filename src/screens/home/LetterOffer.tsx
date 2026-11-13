@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { Button, Modal } from '@/components/ui'
 import type { LetterScript } from '@/domain/letters'
 import { useLetterOffer } from '@/hooks/useLetters'
@@ -6,7 +7,7 @@ import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
 import { t } from '@/strings'
 import { Envelope } from '../letter/Envelope'
-import { LetterReader } from '../letter/LetterReader'
+import { LetterFlow } from '../letter/LetterFlow'
 import letter from '../letter/Letter.module.css'
 import { postponedLetters as postponed } from './letterOfferState'
 import styles from './Home.module.css'
@@ -24,6 +25,7 @@ type Stage = 'offer' | 'opening' | 'reading'
  */
 export function LetterOffer({ ready, onShown }: { ready: boolean; onShown: () => void }) {
   const offer = useLetterOffer()
+  const navigate = useNavigate()
   const [shown, setShown] = useState(false)
   const [stage, setStage] = useState<Stage>('offer')
   // Surat yang sedang dibuka tetap dipegang di sini: begitu `openLetter` dipanggil, tawarannya hilang.
@@ -76,7 +78,15 @@ export function LetterOffer({ ready, onShown }: { ready: boolean; onShown: () =>
   if (stage === 'reading' && current) {
     return (
       <div className={letter.overlay}>
-        <LetterReader letter={current} entrance="unfold" onClose={finish} onDoneReading={finish} />
+        <LetterFlow
+          letter={current}
+          entrance="unfold"
+          onClose={finish}
+          onFinish={(rewards) => {
+            finish()
+            navigate('/belajar', { state: { rewards } })
+          }}
+        />
       </div>
     )
   }

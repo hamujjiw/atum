@@ -489,11 +489,13 @@ export const progressService: ProgressService = {
   async completeLetter(result) {
     const now = Date.now()
     const state = store.getState()
+    // XP dan target harian hanya untuk selesai pertama kali, tanpa bonus sempurna; baca ulang tidak memberi.
+    const first = state.progress.lessons[letterKey(result.letterId)]?.completedAt == null
     const { nextState, outcome } = applyActivity(
       state,
       {
-        xp: lessonXp(result.correct === result.total),
-        lessons: 1,
+        xp: first ? lessonXp(false) : 0,
+        lessons: first ? 1 : 0,
         reviews: 0,
         newItemIds: [],
       },

@@ -39,6 +39,7 @@ import { newUser } from '../../src/services/local/defaults.ts'
 import type { Course } from '../../src/domain/content.ts'
 import {
   cpm,
+  readVerdict,
   letterToOffer,
   newLetters,
   READ_MAX_MS,
@@ -887,4 +888,12 @@ test('surat: simpan kata menandai butir jatuh tempo', () => {
   expect(markDue({ a: known }, 'a', now)).toEqual({ ...known, due: now })
   const overdue = { ...known, due: now - 5 }
   expect(markDue({ a: overdue }, 'a', now).due).toBe(now - 5)
+})
+
+test('surat: waktu baca dibandingkan dengan waktu terbaik', () => {
+  expect(readVerdict(undefined, 80_000)).toEqual({ kind: 'first', ms: 80_000 })
+  expect(readVerdict(80_000, 65_000)).toEqual({ kind: 'faster', ms: 65_000, by: 15_000 })
+  expect(readVerdict(65_000, 80_000)).toEqual({ kind: 'best', ms: 80_000, best: 65_000 })
+  expect(readVerdict(65_000, null)).toEqual({ kind: 'none' })
+  expect(readVerdict(65_000, READ_MAX_MS + 1)).toEqual({ kind: 'none' })
 })

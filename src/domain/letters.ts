@@ -115,3 +115,17 @@ export function cpm(chars: number, ms: number): number | null {
   if (!(ms > 0) || ms > READ_MAX_MS || chars <= 0) return null
   return Math.round(chars / (ms / 60000))
 }
+
+export type ReadVerdict =
+  | { kind: 'none' }
+  | { kind: 'first'; ms: number }
+  | { kind: 'faster'; ms: number; by: number }
+  | { kind: 'best'; ms: number; best: number }
+
+/** Membandingkan waktu baca dengan waktu terbaik sebelumnya (kosong untuk bacaan pertama). */
+export function readVerdict(previousBest: number | undefined, ms: number | null): ReadVerdict {
+  if (ms === null || !(ms > 0) || ms > READ_MAX_MS) return { kind: 'none' }
+  if (previousBest === undefined) return { kind: 'first', ms }
+  if (ms < previousBest) return { kind: 'faster', ms, by: previousBest - ms }
+  return { kind: 'best', ms, best: previousBest }
+}

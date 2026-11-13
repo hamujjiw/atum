@@ -83,7 +83,43 @@ async function openLetter(page: Page, letterId: string) {
   await page.goto(`/surat/${letterId}`)
 }
 
+/** Soal paham (pilihan pertama), balasan dilewati, sampai kartu selesai; `fit` memeriksa tiap layar muat. */
+async function answerLetter(page: Page, fit: boolean) {
+  const heading = page.getByText('Paham suratnya?')
+  await expect(heading).toBeVisible()
+  for (let n = 1; n <= 3; n += 1) {
+    if (fit) await expectFits(page, `soal paham ${n}`, 450)
+    await page.getByRole('group').last().getByRole('button').first().click()
+    if (fit) await expectFits(page, `soal paham ${n} dijawab`, 450)
+    await button(page, 'Lanjut').click()
+  }
+  await expect(page.getByText('Balas surat').first()).toBeVisible()
+  if (fit) await expectFits(page, 'balasan', 450)
+  await page.getByRole('textbox').fill('nichiyoubi ni eiga wo mimashita')
+  await button(page, 'Kirim').click()
+  if (fit) await expectFits(page, 'balasan dinilai', 450)
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Surat disimpan di Profil').first()).toBeVisible()
+  await expect(page.getByText(/Kamu baca surat ini dalam/)).toBeVisible()
+  if (fit) await expectFits(page, 'surat selesai', 450)
+}
+
 for (const [width, height] of SIZES) {
+  test(`surat-h3: soal paham, balasan, dan selesai muat di ${width} x ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await openLetter(page, 'surat-h3')
+    const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
+    await expect(dialog).toBeVisible()
+    const sheets = await dialog.getByRole('button', { name: /^Ke lembar/ }).count()
+    await dialog.getByRole('button', { name: `Ke lembar ${sheets}` }).click()
+    await button(page, 'Selesai membaca').click()
+    await answerLetter(page, true)
+    await button(page, 'Kembali ke peta').click()
+    await expect(page).toHaveURL(/\/belajar/)
+  })
+
   test(`surat-h3: tiap lembar muat tanpa gulir di ${width} x ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await openLetter(page, 'surat-h3')
@@ -197,6 +233,8 @@ test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di t
   await expect(page.getByText('Lembar 1 dari 2')).toBeVisible({ timeout: 4000 })
   await button(page, 'Lanjut').click()
   await button(page, 'Selesai membaca').click()
+  await answerLetter(page, false)
+  await button(page, 'Kembali ke peta').click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   // Sudah dibuka: tidak ditawarkan lagi dan titik di Profil hilang.
   await expect(page.getByRole('link', { name: /Profil.*ada surat baru/i })).toHaveCount(0)

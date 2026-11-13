@@ -528,6 +528,30 @@ export const t = {
     tapHint: 'Ketuk kata untuk lihat artinya.',
     paper: (sender: string) => `Kertas surat dari ${sender}`,
     notFound: 'Surat ini belum bisa dibuka.',
+    quizTitle: 'Paham suratnya?',
+    quizStep: (n: number, total: number) => `Soal ${n} dari ${total}`,
+    rereadLetter: 'Lihat surat lagi',
+    backToQuiz: 'Kembali ke soal',
+    reply: 'Balas surat',
+    replyLabel: 'Ketik balasanmu',
+    send: 'Kirim',
+    skip: 'Lewati',
+    stored: 'Surat disimpan di Profil',
+    quizScore: (n: number, total: number) => `${n} dari ${total} benar`,
+    wordsSaved: 'Kata disimpan',
+    record: 'Rekor baru!',
+    readIn: (time: string) => `Kamu baca surat ini dalam ${time}.`,
+    faster: (time: string) => `${time} lebih cepat dari sebelumnya!`,
+    bestTime: (time: string) => `Waktu terbaikmu ${time}.`,
+    duration: (ms: number) => {
+      const total = Math.max(1, Math.round(ms / 1000))
+      const minutes = Math.floor(total / 60)
+      const seconds = total % 60
+      if (minutes === 0) return `${seconds} detik`
+      return seconds === 0 ? `${minutes} menit` : `${minutes} menit ${seconds} detik`
+    },
+    toMap: 'Kembali ke peta',
+    toProfile: 'Kembali ke Profil',
   },
 
   story: {
