@@ -123,6 +123,15 @@
   animation: bob 3.8s ease-in-out infinite;
 }
 
+/* Lengan bergoyang sedikit ikut napas. */
+.rig :global(.arm-l-move) {
+  animation: arm-sway-l 3.8s ease-in-out infinite;
+}
+
+.rig :global(.arm-r-move) {
+  animation: arm-sway-r 3.8s ease-in-out infinite;
+}
+
 .rig :global(.tail-move) {
   animation: sway 1.9s ease-in-out infinite alternate;
 }
@@ -166,6 +175,19 @@
 
 .rig[data-mood='idle'] :global(.ear-l-move) {
   animation: twitch-l 5.7s ease-in-out 1.8s infinite;
+}
+
+/* Senang, sedih, dan tidur: lengan turun dan sedikit merapat ke badan. */
+.rig[data-mood='happy'] :global(.arm-l),
+.rig[data-mood='sad'] :global(.arm-l),
+.rig[data-mood='sleep'] :global(.arm-l) {
+  transform: rotate(-9deg);
+}
+
+.rig[data-mood='happy'] :global(.arm-r),
+.rig[data-mood='sad'] :global(.arm-r),
+.rig[data-mood='sleep'] :global(.arm-r) {
+  transform: rotate(9deg);
 }
 
 /* Senang */
@@ -232,11 +254,11 @@
 }
 
 .rig[data-mood='cheer'] :global(.arm-l-move) {
-  animation: wave-l 0.375s ease-in-out infinite alternate;
+  animation: cheer-l 0.375s ease-in-out infinite alternate;
 }
 
 .rig[data-mood='cheer'] :global(.arm-r-move) {
-  animation: wave-r 0.375s ease-in-out infinite alternate;
+  animation: cheer-r 0.375s ease-in-out infinite alternate;
 }
 
 .rig[data-mood='cheer'] :global(.ear-l) {
@@ -1060,23 +1082,46 @@
   }
 }
 
-@keyframes wave-l {
+/* Lengan terangkat di samping kepala: ayunan kecil supaya tidak masuk ke belakang kepala. */
+@keyframes cheer-l {
   from {
-    transform: rotate(-12deg);
+    transform: rotate(-16deg);
   }
 
   to {
-    transform: rotate(28deg);
+    transform: rotate(8deg);
   }
 }
 
-@keyframes wave-r {
+@keyframes cheer-r {
   from {
-    transform: rotate(12deg);
+    transform: rotate(16deg);
   }
 
   to {
-    transform: rotate(-28deg);
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes wave-hi {
+  from {
+    transform: rotate(16deg);
+  }
+
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes arm-sway-l {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes arm-sway-r {
+  50% {
+    transform: rotate(-4deg);
   }
 }
 
@@ -1189,7 +1234,7 @@
 }
 
 .rig[data-mood='wave'] :global(.arm-r-move) {
-  animation: wave-r 0.34s ease-in-out infinite alternate;
+  animation: wave-hi 0.34s ease-in-out infinite alternate;
 }
 
 .rig[data-mood='wave'] :global(.tail-move) {
