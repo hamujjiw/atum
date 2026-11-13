@@ -755,11 +755,13 @@ Masukan pemilik: tiap kartu kota di `/kota` terbuka penuh (gambar kota, plang, d
 
 ### 7.1 Desain
 
-- **Tampilan awal tiap kota hanya plang stasiun** (`StationSign`): kana, kanji, romaji, siluet kota, panah ke stasiun sebelum dan sesudahnya, ditambah satu baris status di atas plang: nomor kota ("Kota 2 · Dasar") di kiri dan penanda di kanan ("Kamu di sini", "Terkunci" dengan ikon gembok, atau "Selesai" dengan centang emas), lalu bilah progres tipis di bawah plang.
-- **Plang adalah tombol buka-tutup** (`<button aria-expanded aria-controls>` membungkus baris status dan plang; nama aksesibel dari label plang yang sudah ada, `t.city.sign`). Isi yang terbuka: gambar kota, daftar bisa apa, progres dengan angka, Masuk ke kota, Putar lagi animasi tiba, atau syarat buka dan Ambil tes tiket untuk kota terkunci.
-- **Buka-tutup di tempat**, bukan lembar bawah: konteks kota lain tetap terlihat dan urutan kota terbaca sebagai rute. Satu terbuka sekaligus (membuka kota lain menutup yang tadi). Saat halaman dibuka, kota sekarang terbuka.
-- **Gerak:** tinggi isi lewat `grid-template-rows: 0fr` ke `1fr` dengan `transition` 200 ms (`--duration-base`), panah kecil berputar 180°; tanpa gerak di `prefers-reduced-motion`. Saat terbuka, kartu digulir ke layar dengan `scrollIntoView({ block: 'nearest' })`.
-- **Desktop:** kolom tengah sama; plang tertutup berjajar satu kolom (rute dibaca dari atas ke bawah).
+Revisi pemilik (setelah L2f pertama): kartu terbuka terlalu ramai, jadi dibersihkan.
+
+- **Tertutup: hanya plang stasiun** (`StationSign`: kana, kanji, romaji, siluet, strip kota berikutnya). Penanda "Kamu di sini", "Terkunci" (ikon gembok), atau "Selesai" (centang) berupa chip kecil yang menempel di pojok kanan atas plang. Tanpa baris kepala nomor kota dan tanpa panah.
+- **Plang adalah tombol buka-tutup** (`<button aria-expanded aria-controls>`; nama aksesibel dari label plang `t.city.sign`).
+- **Terbuka, berurutan di bawah plang:** (1) satu baris progres: bilah tipis dan teks "3 dari 8 unit"; (2) tujuan kota, paling banyak 3 butir pertama dari data (`canDo`, data tidak diubah), teks biasa dengan titik kecil tanpa ikon centang dan tanpa judul seksi; (3) tombol Masuk ke kota, lalu tautan teks kecil "Putar lagi animasi tiba" di bawahnya, hanya untuk kota yang pernah dikunjungi. Kota terkunci: syarat buka dan Ambil tes tiket. Tanpa gambar adegan besar dan tanpa bilah progres kedua.
+- **Buka-tutup di tempat**, satu terbuka sekaligus, kota sekarang terbuka saat halaman dibuka. Tinggi isi lewat `grid-template-rows: 0fr` ke `1fr` 200 ms; isi tertutup `visibility: hidden` setelah transisi; tanpa gerak di `prefers-reduced-motion`. Saat terbuka kartu digulir ke layar (`scrollIntoView({ block: 'nearest' })`).
+- **Desktop:** kolom tengah sama; plang tertutup berjajar satu kolom.
 
 ### 7.2 Berkas
 

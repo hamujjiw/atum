@@ -147,7 +147,7 @@ Cerita bergambar (tugas 22, `/cerita/:unitId`, `src/screens/story/`): satu per u
 
 Papan stasiun (`StationSign` di `CityBoard.tsx`) punya siluet kota samar di belakang tulisan (`SKYLINES`: Fukuoka Tower dan PayPay Dome, Kubah Genbaku dan torii Miyajima), berwarna khas lewat token `--skyline-*` dengan opacity `--skyline-opacity`.
 
-Daftar kota (`/kota`, `CityPicker`): tampilan awal tiap kota hanya plang stasiun dengan baris status (nomor kota, Kamu di sini, Terkunci, atau Selesai) dan bilah progres tipis. Plangnya tombol buka-tutup (`aria-expanded`); isinya (gambar kota, daftar bisa apa, progres dengan angka, Masuk, Putar lagi animasi tiba, atau syarat buka dan tes tiket) terbuka di tempat lewat tinggi baris grid 200 ms, satu kota terbuka sekaligus, dan kota sekarang terbuka saat halaman dibuka.
+Daftar kota (`/kota`, `CityPicker`): tampilan awal tiap kota hanya plang stasiun dengan chip status (Kamu di sini, Terkunci, atau Selesai) di pojoknya. Plangnya tombol buka-tutup (`aria-expanded`); isinya (satu baris progres, paling banyak 3 tujuan kota, Masuk dan tautan Putar lagi animasi tiba, atau syarat buka dan tes tiket) terbuka di tempat lewat tinggi baris grid 200 ms, satu kota terbuka sekaligus, dan kota sekarang terbuka saat halaman dibuka.
 
 ## 5. Maskot, kucing, dan kostum
 
