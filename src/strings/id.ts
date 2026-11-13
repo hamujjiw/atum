@@ -519,6 +519,8 @@ export const t = {
     sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
     sheetDot: (n: number) => `Ke lembar ${n}`,
     next: 'Lanjut',
+    listen: 'Dengarkan surat',
+    stopListening: 'Berhenti mendengarkan',
     doneReading: 'Selesai membaca',
     save: 'Simpan',
     saved: 'Disimpan',

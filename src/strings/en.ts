@@ -489,6 +489,8 @@ export const t: Strings = {
     sheet: (n: number, total: number) => `Page ${n} of ${total}`,
     sheetDot: (n: number) => `Go to page ${n}`,
     next: 'Next',
+    listen: 'Listen to the letter',
+    stopListening: 'Stop listening',
     doneReading: 'Done reading',
     save: 'Save',
     saved: 'Saved',

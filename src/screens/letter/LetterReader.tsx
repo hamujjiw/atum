@@ -23,6 +23,8 @@ import { t } from '@/strings'
 import styles from './Letter.module.css'
 
 const NAME = '{nama}'
+const SENTENCE = /[^。？！]+[。？！]?/g
+const TERMINATOR = /[。？！]/g
 
 interface PopState {
   /** Kunci kata yang terbuka: lembar, paragraf, dan urutan kata. */
@@ -142,6 +144,21 @@ export function LetterReader({
 
   const total = letter.sheets.length
   const sheet = letter.sheets[sheetIndex]
+  // Dengar: kalimat di lembar ini diputar satu per satu dengan suara pengirim. Kalimat yang memuat {nama} dan pembuka
+  // tidak punya rekaman, jadi dilompati. `hear` adalah urutan kalimat yang sedang dibacakan.
+  const [hear, setHear] = useState<number | null>(null)
+  const sentences = useMemo(
+    () =>
+      (sheet?.paras ?? []).flatMap((para: LetterPara, paraIndex: number) =>
+        para.kind !== 'body'
+          ? []
+          : (para.jp.match(SENTENCE) ?? []).flatMap((jp, index) =>
+              jp.includes(NAME) ? [] : [{ paraIndex, index, jp }],
+            ),
+      ),
+    [sheet],
+  )
+  const speaker = letter.sender === 'bersama' ? 'atum' : letter.sender
   const last = sheetIndex === total - 1
   const name = senderName(letter)
   const newIds = useMemo(() => new Set(letter.newItems), [letter.newItems])
@@ -203,8 +220,43 @@ export function LetterReader({
     }
   }, [pop])
 
+  useEffect(() => {
+    if (hear === null) return
+    const at = hear
+    const current = sentences[at]
+    if (!current) return
+    let started = false
+    const timer = window.setTimeout(next, 1800)
+    function next() {
+      window.clearTimeout(timer)
+      setHear((value) => (value === at ? (at + 1 < sentences.length ? at + 1 : null) : value))
+    }
+    const off = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) {
+        started = true
+        window.clearTimeout(timer)
+      } else if (started) next()
+    })
+    audioService.play(current.jp, { speaker })
+    return () => {
+      window.clearTimeout(timer)
+      off()
+    }
+  }, [hear, sentences, speaker])
+
+  useEffect(() => () => audioService.stop(), [])
+
+  const toggleHear = () => {
+    if (hear !== null) {
+      audioService.stop()
+      setHear(null)
+    } else if (sentences.length > 0) setHear(0)
+  }
+
   const go = (to: number) => {
     if (to < 0 || to >= total || to === sheetIndex) return
+    audioService.stop()
+    setHear(null)
     setDirection(to > sheetIndex ? 1 : -1)
     setTurned(true)
     setPop(null)
@@ -274,6 +326,14 @@ export function LetterReader({
           <b>{t.letters.from(name)}</b>
           <span>{t.letters.sheet(sheetIndex + 1, total)}</span>
         </div>
+        {sentences.length > 0 && (
+          <IconButton
+            icon="volume"
+            label={hear === null ? t.letters.listen : t.letters.stopListening}
+            aria-pressed={hear !== null}
+            onClick={toggleHear}
+          />
+        )}
         <IconButton icon="close" label={t.common.close} onClick={onClose} />
       </div>
 
@@ -327,9 +387,21 @@ export function LetterReader({
                   {paraIndex === 0 && (
                     <span data-probe className={styles.probe} aria-hidden="true" />
                   )}
-                  {tokens[paraIndex]?.map((segment, segIndex) => {
+                  {tokens[paraIndex]?.map((segment, segIndex, all) => {
                     const gloss = segment.gloss
-                    if (!gloss) return <span key={segIndex}>{segment.text}</span>
+                    const before = all
+                      .slice(0, segIndex)
+                      .reduce((sum, item) => sum + (item.text.match(TERMINATOR)?.length ?? 0), 0)
+                    const heard =
+                      hear !== null &&
+                      sentences[hear]?.paraIndex === paraIndex &&
+                      sentences[hear]?.index === before
+                    if (!gloss)
+                      return (
+                        <span key={segIndex} className={heard ? styles.heard : undefined}>
+                          {segment.text}
+                        </span>
+                      )
                     const key = `${sheetIndex}-${paraIndex}-${segIndex}`
                     const isNew = gloss.id !== undefined && newIds.has(gloss.id)
                     const isSaved = gloss.id !== undefined && saved.has(gloss.id)
@@ -343,6 +415,7 @@ export function LetterReader({
                           styles.w,
                           isNew && styles.wNew,
                           isSaved && styles.wSaved,
+                          heard && styles.heard,
                           pop?.key === key && styles.wOn,
                         )}
                         aria-expanded={pop?.key === key}
