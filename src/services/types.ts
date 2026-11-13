@@ -389,8 +389,8 @@ export interface AudioService {
   deviceVoiceName(): string | null
   /** Daftar suara perangkat dimuat belakangan oleh browser; dipanggil setiap daftarnya berubah. */
   onVoicesChange(listener: () => void): () => void
-  /** Mulai mengunduh rekaman untuk teks-teks ini, misalnya semua teks di satu sesi. */
-  preload(texts: Iterable<string>): void
+  /** Mulai mengunduh rekaman untuk teks-teks ini (misalnya semua teks di satu sesi atau kata yang tampil), sesuai urutannya. */
+  preload(texts: Iterable<string | { text: string; speaker?: VoiceSpeaker }>): void
   /** `speaker` memilih suara kucing di obrolan dan cerita; tanpa rekamannya dipakai suara soal pelajaran. */
   play(text: string, options?: { slow?: boolean; speaker?: VoiceSpeaker }): void
   stop(): void

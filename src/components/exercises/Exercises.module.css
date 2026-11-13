@@ -23,16 +23,23 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: 0 5px 0 var(--color-border);
-  font-size: 96px;
   line-height: 1;
+  /* Ukuran huruf lewat Jp glyph: kata panjang mengecil supaya tetap satu baris di dalam kartu. */
+  --glyph-size: 96px;
+  --glyph-room: min(380px, 100vw - 80px);
 }
 
 .kanaCardSmall {
   min-height: 120px;
-  font-size: 80px;
+
+  --glyph-size: 80px;
 }
 
 .kanaCardWord {
+  --glyph-size: 64px;
+}
+
+.kanaCardLatin {
   font-size: 64px;
 }
 
@@ -700,7 +707,8 @@
 }
 
 .traceKana {
-  font-size: 40px;
+  --glyph-size: 40px;
+
   line-height: 1;
 }
 

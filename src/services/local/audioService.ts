@@ -4,7 +4,7 @@ import type { AudioService, CueKind } from '../types'
 import { kanaOf, plainOf, speechGlossary } from './contentService'
 import { createMusic, type Music } from './music'
 import { store } from './store'
-import { clipBuffer, hasClip, preloadVoice, voiceSpeaker } from './voicePack'
+import { clipBuffer, hasClip, preloadVoice, voiceSpeaker, type ClipRef } from './voicePack'
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 let context: AudioContext | null = null
@@ -198,21 +198,31 @@ function silence() {
 const webAudio = typeof window !== 'undefined' && 'AudioContext' in window
 if (webAudio) music = createMusic(audioContext)
 
-// iPhone baru mengizinkan suara setelah ketukan pertama.
+// Browser baru mengizinkan suara di dalam gesture yang sah. Untuk sentuhan itu pointerup, touchend, dan click, bukan
+// pointerdown, jadi pembuka di pointerdown saja tidak pernah berhasil di HP. Ketukan pertama juga memutar buffer hening
+// supaya iPhone benar-benar menyalakan Web Audio. Setiap ketukan dan setiap kali halaman terlihat lagi, audio yang
+// sempat terputus (iPhone memakai status "interrupted" setelah pindah aplikasi) dinyalakan kembali.
 if (webAudio) {
-  const unlock = () => {
-    audioContext()
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
-    if (session) session.type = 'playback'
-  }
-  window.addEventListener('pointerdown', unlock, { once: true, capture: true })
-  // Setiap ketukan dan setiap kali halaman terlihat lagi, audio yang sempat terputus dinyalakan kembali.
+  let unlocked = false
   const wake = () => {
-    if (context && context.state !== 'running') audioContext()
+    if (unlocked && context?.state === 'running') return
+    const ctx = audioContext()
+    if (!unlocked) {
+      unlocked = true
+      try {
+        const source = ctx.createBufferSource()
+        source.buffer = ctx.createBuffer(1, 1, ctx.sampleRate)
+        source.connect(ctx.destination)
+        source.start()
+      } catch {
+        // Tanpa buffer hening resume() tetap dicoba.
+      }
+    }
   }
-  window.addEventListener('pointerdown', wake, { capture: true })
+  for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
+    window.addEventListener(type, wake, { capture: true, passive: true })
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') wake()
+    if (document.visibilityState === 'visible' && context) audioContext()
   })
 }
 
@@ -237,6 +247,37 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   })
 }
 
+/**
+ * Rekaman yang diputar untuk teks ini: `silent` kalau sengaja tanpa suara, `device` kalau tidak ada rekamannya
+ * (dibacakan suara perangkat). Dipakai `play` dan `preload`, jadi preload mengambil klip yang memang akan diputar.
+ */
+function clipFor(
+  original: string,
+  slow: boolean,
+  own?: VoiceSpeaker,
+): ClipRef | 'silent' | 'device' {
+  const letter = own === 'kana'
+  const reading = kanaOf(original)
+  if (!letter && isOneMora(reading)) {
+    // Kata satu suku kata diputar lewat klip hurufnya, dengan bunyi partikel (は menjadi わ). Klip huruf tidak
+    // punya versi pelan dan tidak pernah jatuh ke suara perangkat.
+    const sound = moraLetter(reading, true)
+    return hasClip(sound, false, 'kana') ? { text: sound, speaker: 'kana' } : 'silent'
+  }
+  // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
+  if (letter)
+    return hasClip(original, false, 'kana') ? { text: original, speaker: 'kana' } : 'silent'
+  if (isSilent(reading)) return 'silent'
+  // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
+  // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.
+  // Suara kucing yang bicara didahulukan; kalau tidak ada, dipakai suara soal pelajaran.
+  const candidates = [original, plainOf(original), kanaOf(original)]
+  const ownText = own && candidates.find((candidate) => hasClip(candidate, slow, own))
+  if (ownText) return { text: ownText, slow, speaker: own }
+  const text = candidates.find((candidate) => hasClip(candidate, slow))
+  return text ? { text, slow } : 'device'
+}
+
 export const audioService: AudioService = {
   supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
   hapticsSupported,
@@ -256,40 +297,31 @@ export const audioService: AudioService = {
     return () => voicesListeners.delete(listener)
   },
 
-  preload(texts) {
-    if (webAudio && !preferDevice()) preloadVoice(texts)
+  preload(entries) {
+    if (!webAudio) return
+    const device = preferDevice()
+    const clips: ClipRef[] = []
+    for (const entry of entries) {
+      const { text, speaker } = typeof entry === 'string' ? { text: entry } : entry
+      const clip = clipFor(text, false, speaker)
+      if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) clips.push(clip)
+    }
+    preloadVoice(clips)
   },
 
   play(original, options) {
     const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
-    const letter = options?.speaker === 'kana'
-    const reading = kanaOf(original)
-    if (!letter && isOneMora(reading)) {
-      // Kata satu suku kata diputar lewat klip hurufnya, dengan bunyi partikel (は menjadi わ). Klip huruf tidak
-      // punya versi pelan dan tidak pernah jatuh ke suara perangkat.
-      const sound = moraLetter(reading, true)
-      if (webAudio && hasClip(sound, false, 'kana')) playClip(sound, false, 'kana')
+    const clip = clipFor(original, slow, options?.speaker)
+    if (clip === 'silent') return
+    const letter = clip !== 'device' && clip.speaker === 'kana'
+    // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat. Klip huruf tidak.
+    if (webAudio && clip !== 'device' && (letter || !preferDevice())) {
+      playClip(clip.text, clip.slow ?? false, clip.speaker)
       return
     }
-    // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
-    if (letter ? !hasClip(original, false, 'kana') : isSilent(reading)) return
-    // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
-    // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.
-    // Suara kucing yang bicara didahulukan; kalau tidak ada, dipakai suara soal pelajaran.
-    const candidates = [original, plainOf(original), kanaOf(original)]
-    const own = options?.speaker
-    const ownText = own && candidates.find((candidate) => hasClip(candidate, slow, own))
-    const speaker = ownText ? own : undefined
-    const text =
-      ownText || candidates.find((candidate) => hasClip(candidate, slow)) || kanaOf(original)
-    // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat.
-    if (!webAudio || !hasClip(text, slow, speaker) || (preferDevice() && !letter)) {
-      if (!letter) speak(kanaOf(original), slow, busy)
-      return
-    }
-    playClip(text, slow, speaker)
+    if (!letter) speak(kanaOf(original), slow, busy)
   },
 
   stop() {

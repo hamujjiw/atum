@@ -285,6 +285,14 @@ interface UnitBlockProps extends MapHandlers {
   currentRef: Ref<HTMLButtonElement>
 }
 
+/** Jari bergoyang kenyal setiap diketuk; atributnya dipasang ulang supaya animasinya mulai lagi. */
+function jelly(toe: HTMLElement) {
+  if (reducedMotion()) return
+  toe.removeAttribute('data-jelly')
+  void toe.offsetWidth
+  toe.setAttribute('data-jelly', '')
+}
+
 function UnitBlock({
   unit,
   first,
@@ -341,7 +349,15 @@ function UnitBlock({
                 t.home.status[lesson.status],
               )}
               aria-expanded={isOpen || undefined}
-              onClick={() => onToe(unit, lesson)}
+              data-toe=""
+              onClick={(event) => {
+                jelly(event.currentTarget)
+                onToe(unit, lesson)
+              }}
+              onAnimationEnd={(event) => {
+                if (event.animationName.includes('jelly'))
+                  event.currentTarget.removeAttribute('data-jelly')
+              }}
             >
               {lesson.status !== 'done' && <LessonIcon lesson={lesson} />}
               {lesson.meta.sessions > 1 && lesson.status !== 'done' && (

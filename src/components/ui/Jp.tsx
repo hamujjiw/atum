@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './Jp.module.css'
 
@@ -9,11 +9,22 @@ interface JpProps {
   size?: JpSize
   as?: 'span' | 'p' | 'div'
   className?: string
+  /**
+   * Huruf tunggal atau gabungan (きょ) di kotak berukuran tetap: tidak patah baris, dan ukurannya mengecil sesuai
+   * jumlah karakternya. Kotaknya mengatur `--glyph-size` (ukuran satu huruf) dan `--glyph-room` (lebar yang boleh
+   * dipakai), bukan `font-size`.
+   */
+  glyph?: boolean
 }
 
-export function Jp({ children, size = 'inherit', as: Tag = 'span', className }: JpProps) {
+export function Jp({ children, size = 'inherit', as: Tag = 'span', className, glyph }: JpProps) {
+  const chars = glyph && typeof children === 'string' ? [...children].length : 1
   return (
-    <Tag lang="ja" className={cx(styles[size], className)}>
+    <Tag
+      lang="ja"
+      className={cx(glyph ? styles.glyph : styles[size], className)}
+      style={glyph ? ({ '--glyph-chars': chars } as CSSProperties) : undefined}
+    >
       {children}
     </Tag>
   )

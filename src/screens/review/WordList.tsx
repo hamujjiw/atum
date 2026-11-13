@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
 import { Icon, Jp, Paw } from '@/components/ui'
@@ -20,6 +20,8 @@ const courseOrder = new Map(
     .map((id, index) => [id, index]),
 )
 
+const PRELOADED = 40
+
 export function WordList() {
   const { srs } = useAppState()
   const [filter, setFilter] = useState<Filter>('all')
@@ -38,6 +40,10 @@ export function WordList() {
         ),
     [srs],
   )
+  // Kata di bagian atas daftar diunduh suaranya lebih awal supaya tombol dengar langsung berbunyi.
+  useEffect(() => {
+    audioService.preload(words.slice(0, PRELOADED).map(({ item }) => item.audioText))
+  }, [words])
   if (words.length === 0) return null
 
   const shown = words.filter(({ item, level }) =>

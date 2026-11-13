@@ -48,7 +48,9 @@ function CardView({
         </span>
         <section className={styles.card}>
           <div className={styles.cardHero}>
-            <Jp className={styles.bigKana}>{item.jp}</Jp>
+            <Jp glyph className={styles.bigKana}>
+              {item.jp}
+            </Jp>
             {romajiMode === 'always' && <span className={styles.cardRomaji}>{item.romaji}</span>}
             {romajiMode === 'tap' &&
               (showRomaji ? (

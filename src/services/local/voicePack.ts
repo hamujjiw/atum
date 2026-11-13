@@ -36,9 +36,12 @@ const packUrls = new Map<number, string>(
 
 const packs = new Map<number, Promise<ArrayBuffer | null>>()
 const ready = new Set<number>()
+const bytes = new Map<string, Promise<ArrayBuffer | null>>()
 const decoded = new Map<string, Promise<AudioBuffer | null>>()
-// Klip yang paketnya belum selesai diunduh diambil sendiri lewat HTTP Range, selama server mendukungnya.
-let ranges = true
+// Klip diambil sendiri lewat HTTP Range selama server mendukungnya. Permintaan pertama menguji dukungannya; yang
+// lain menunggu hasilnya supaya server yang mengabaikan Range tidak mengirim paket utuh berkali-kali.
+let ranges: boolean | null = null
+let probe: Promise<unknown> | null = null
 
 export const voiceSpeaker = index?.speaker ?? null
 
@@ -76,14 +79,17 @@ async function clipBytes(
   length: number,
 ): Promise<ArrayBuffer | null> {
   const url = packUrls.get(pack)
-  if (ready.has(pack) || !ranges || !url || url.startsWith('data:')) {
-    return (await loadPack(pack))?.slice(offset, offset + length) ?? null
-  }
+  if (ranges === null && probe) await probe
+  const whole = () => loadPack(pack).then((data) => data?.slice(offset, offset + length) ?? null)
+  if (ready.has(pack) || ranges === false || !url || url.startsWith('data:')) return whole()
+  const request = fetch(url, { headers: { Range: `bytes=${offset}-${offset + length - 1}` } })
+  if (ranges === null) probe ??= request.catch(() => null)
   try {
-    const response = await fetch(url, {
-      headers: { Range: `bytes=${offset}-${offset + length - 1}` },
-    })
-    if (response.status === 206) return await response.arrayBuffer()
+    const response = await request
+    if (response.status === 206) {
+      ranges = true
+      return await response.arrayBuffer()
+    }
     if (!response.ok) return null
     // Server mengabaikan Range dan mengirim seluruh paket: simpan supaya tidak diunduh ulang.
     ranges = false
@@ -91,31 +97,77 @@ async function clipBytes(
     if (!ready.has(pack)) remember(pack, data)
     return (await data)?.slice(offset, offset + length) ?? null
   } catch {
-    return (await loadPack(pack))?.slice(offset, offset + length) ?? null
+    return whole()
   }
 }
 
-const queue: number[] = []
-let draining = false
+/** Isi klip menurut kuncinya; satu unduhan dipakai bersama oleh preload dan pemutar. */
+function clipData(key: string): Promise<ArrayBuffer | null> {
+  const range = index?.clips[key]
+  if (!range) return Promise.resolve(null)
+  let data = bytes.get(key)
+  if (!data) {
+    data = clipBytes(...range)
+    bytes.set(key, data)
+    void data.then((result) => {
+      if (!result) bytes.delete(key)
+    })
+  }
+  return data
+}
 
-async function drain() {
-  if (draining) return
-  draining = true
-  for (let pack = queue.shift(); pack !== undefined; pack = queue.shift()) await loadPack(pack)
-  draining = false
+export interface ClipRef {
+  text: string
+  slow?: boolean
+  speaker?: VoiceSpeaker
+}
+
+const PARALLEL = 4
+const waiting: string[] = []
+let active = 0
+
+function pump() {
+  while (active < PARALLEL && waiting.length > 0) {
+    const key = waiting.shift() as string
+    if (bytes.has(key)) continue
+    active += 1
+    void clipData(key).finally(() => {
+      active -= 1
+      pump()
+    })
+  }
 }
 
 /**
- * Mengunduh lebih awal paket yang memuat teks-teks ini, satu per satu sesuai urutan teksnya, supaya paket untuk
- * soal pertama tidak berebut koneksi dengan paket lain. Klip yang diputar sebelum paketnya giliran langsung
- * diunduh sendiri.
+ * Mengunduh lebih awal klip-klip ini, sesuai urutannya dan paling banyak empat sekaligus, supaya klip sudah ada saat
+ * diketuk. Hanya klipnya yang diambil, bukan paket utuh, jadi sesi yang katanya tersebar di banyak unit (tab Kata)
+ * tidak mengunduh berpuluh megabita yang berebut koneksi dengan klip yang sedang diputar.
  */
-export function preloadVoice(texts: Iterable<string>) {
-  for (const text of texts) {
-    const pack = index?.clips[voiceKey(text, false)]?.[0]
-    if (pack !== undefined && !packs.has(pack) && !queue.includes(pack)) queue.push(pack)
+export function preloadVoice(clips: Iterable<ClipRef>) {
+  const wanted = new Map<number, number>()
+  const keys: string[] = []
+  for (const { text, slow = false, speaker } of clips) {
+    const key = voiceKey(text, slow, speaker)
+    const range = index?.clips[key]
+    if (!range || bytes.has(key) || waiting.includes(key) || keys.includes(key)) continue
+    keys.push(key)
+    wanted.set(range[0], (wanted.get(range[0]) ?? 0) + range[2])
   }
-  void drain()
+  // Kalau yang diminta sebagian besar isi satu paket (misalnya semua huruf di tab Huruf), satu unduhan paket lebih
+  // hemat daripada ratusan permintaan kecil.
+  for (const [pack, size] of wanted) if (size >= packSize(pack) * WHOLE_SHARE) void loadPack(pack)
+  waiting.push(...keys.filter((key) => !packs.has(index?.clips[key]?.[0] ?? -1)))
+  pump()
+}
+
+const WHOLE_SHARE = 0.4
+const sizes = new Map<number, number>()
+
+function packSize(pack: number): number {
+  if (sizes.size === 0)
+    for (const [at, offset, length] of Object.values(index?.clips ?? {}))
+      sizes.set(at, Math.max(sizes.get(at) ?? 0, offset + length))
+  return sizes.get(pack) ?? Infinity
 }
 
 export function clipBuffer(
@@ -125,13 +177,12 @@ export function clipBuffer(
   speaker?: VoiceSpeaker,
 ): Promise<AudioBuffer | null> {
   const key = voiceKey(text, slow, speaker)
-  const range = index?.clips[key]
-  if (!range) return Promise.resolve(null)
+  if (!index?.clips[key]) return Promise.resolve(null)
   let buffer = decoded.get(key)
   if (!buffer) {
-    const [pack, offset, length] = range
-    buffer = clipBytes(pack, offset, length).then((data) =>
-      data ? context.decodeAudioData(data).catch(() => null) : null,
+    // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
+    buffer = clipData(key).then((data) =>
+      data ? context.decodeAudioData(data.slice(0)).catch(() => null) : null,
     )
     decoded.set(key, buffer)
     void buffer.then((result) => {

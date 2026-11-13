@@ -151,7 +151,9 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
     <>
       <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
       <div className={styles.traceHead}>
-        <Jp className={styles.traceKana}>{question.kana}</Jp>
+        <Jp glyph className={styles.traceKana}>
+          {question.kana}
+        </Jp>
         <span className={styles.traceRomaji}>{question.label ?? romajiOf(question.kana)}</span>
       </div>
       <p className={styles.traceHelp}>

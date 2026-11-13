@@ -189,7 +189,9 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.emoji}
             </span>
           )}
-          <Jp className={glyph ? styles.kana : styles.word}>{item.jp}</Jp>
+          <Jp glyph={glyph} className={glyph ? styles.kana : styles.word}>
+            {item.jp}
+          </Jp>
           {item.type === 'kanji' ? (
             <KanjiFacts item={item} />
           ) : item.type === 'kana' ? (

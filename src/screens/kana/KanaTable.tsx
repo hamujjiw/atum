@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
@@ -79,6 +79,13 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const openLevel = open ? level(open.id) : 0
   const example = open && openLevel > 0 ? exampleFor(open.kana, srs.items) : undefined
 
+  // Klip huruf diunduh begitu papan tampil, supaya petak yang diketuk langsung berbunyi.
+  useEffect(() => {
+    audioService.preload(
+      kanaOrder(kanaTable, script).map((cell) => ({ text: cell.kana, speaker: 'kana' as const })),
+    )
+  }, [script])
+
   const tap = (cell: KanaCell) => {
     audioService.play(cell.kana, { speaker: 'kana' })
     setOpen(cell)
@@ -131,7 +138,9 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   aria-label={t.kana.cellLabel(cell.kana, cell.romaji, levelText(level(cell.id)))}
                   onClick={() => tap(cell)}
                 >
-                  <Jp className={styles.kana}>{cell.kana}</Jp>
+                  <Jp glyph className={styles.kana}>
+                    {cell.kana}
+                  </Jp>
                   <span className={styles.romaji}>{cell.romaji}</span>
                   {level(cell.id) > 0 && (
                     <Paw size={18} filled={level(cell.id) - 1} className={styles.cellPaw} />
@@ -155,7 +164,9 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 aria-label={`${t.common.listen} ${open.kana}`}
                 onClick={() => audioService.play(open.kana, { speaker: 'kana' })}
               >
-                <Jp className={styles.sheetKana}>{open.kana}</Jp>
+                <Jp glyph className={styles.sheetKana}>
+                  {open.kana}
+                </Jp>
               </button>
               <span className={styles.sheetText}>
                 <span className={styles.sheetRomaji}>{open.romaji}</span>

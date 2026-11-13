@@ -188,6 +188,7 @@ export function ChoiceExercise({
       {question.type === 'L01' && (
         <Jp
           as="div"
+          glyph
           className={cx(
             styles.kanaCard,
             introducing && styles.kanaCardSmall,
@@ -245,7 +246,7 @@ export function ChoiceExercise({
       )}
 
       {kanaPick && question.type === 'L04' && (
-        <div className={cx(styles.kanaCard, styles.kanaCardWord)}>{question.prompt.id}</div>
+        <div className={cx(styles.kanaCard, styles.kanaCardLatin)}>{question.prompt.id}</div>
       )}
 
       {question.type === 'L04' && !picture && !kanaPick && (

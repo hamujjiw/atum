@@ -71,8 +71,9 @@
 }
 
 .kana {
-  font-size: 22px;
   line-height: 1.25;
+
+  --glyph-size: 22px;
 }
 
 .kanji {
@@ -116,7 +117,11 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  font-size: 56px;
+  line-height: 1;
+
+  /* Huruf gabungan (きょ) mengecil supaya tetap satu baris di dalam kotak 96 px. */
+  --glyph-size: 56px;
+  --glyph-room: 80px;
 }
 
 .sheetText {

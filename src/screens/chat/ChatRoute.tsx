@@ -46,9 +46,14 @@ export function ChatRoute() {
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 
   useEffect(() => {
-    if (turns.length > 0)
-      audioService.preload(turns.flatMap((turn) => [turn.prompt.jp, ...turn.choices]))
-  }, [turns])
+    if (turns.length > 0 && offer)
+      audioService.preload(
+        turns.flatMap((turn) => [
+          { text: turn.prompt.jp, speaker: offer.partner },
+          ...turn.choices.map((choice) => ({ text: choice, speaker: 'me' as const })),
+        ]),
+      )
+  }, [turns, offer])
 
   // Musik mulai pelan begitu obrolan siap, dan berhenti saat halaman ditinggalkan.
   useEffect(() => {

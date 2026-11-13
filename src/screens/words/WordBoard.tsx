@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
@@ -76,6 +76,15 @@ export function WordBoard() {
   const shownCount =
     showAll || nextSection < 0 ? sections.length : Math.max(nextSection, lastLearned) + 1
   const hidden = sections.length - shownCount
+
+  // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
+  useEffect(() => {
+    audioService.preload(
+      sections
+        .slice(0, shownCount)
+        .flatMap((section) => section.words.map((item) => item.audioText)),
+    )
+  }, [shownCount])
 
   const tap = (item: Item) => {
     audioService.play(item.audioText)

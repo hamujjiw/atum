@@ -293,6 +293,7 @@ export function Home() {
           popover={
             open && (
               <LessonPopover
+                key={open.lesson.meta.id}
                 unit={open.unit}
                 lesson={open.lesson}
                 admin={admin}

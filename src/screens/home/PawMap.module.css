@@ -345,10 +345,13 @@
   transform: translateX(calc(var(--u) * 8));
 }
 
+/* Jari di atas bantalan: kotak tombol bantalan menutupi bagian bawah jari 1 dan 4, jadi ketukan di sana dulu
+   membuka ulangan unit (atau toast terkunci) dan jarinya harus diketuk lagi. */
 .toe {
   --r: 0deg;
 
   position: absolute;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -377,6 +380,11 @@
 .toe:active {
   transform: translate(-50%, calc(-50% + 5px)) rotate(var(--r));
   box-shadow: 0 0 0 var(--tahap-edge);
+}
+
+/* Jelly: jari memipih lalu memantul kenyal setelah diketuk, pola squish yang sama dengan kucing di Profil. */
+.toe[data-jelly] {
+  animation: toe-jelly 420ms var(--ease-out);
 }
 
 .toe [lang='ja'] {
@@ -441,6 +449,16 @@
   animation: none;
 }
 
+.toeCurrent[data-jelly] {
+  animation:
+    toe-jelly 420ms var(--ease-out),
+    glow 2.2s ease-in-out infinite;
+}
+
+.toeOpen[data-jelly] {
+  animation: toe-jelly 420ms var(--ease-out);
+}
+
 .sessionDots {
   position: absolute;
   bottom: 9px;
@@ -463,7 +481,7 @@
 
 .tip {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   height: 40px;
@@ -604,13 +622,6 @@
   color: var(--color-on-color);
 }
 
-.popoverBackdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  cursor: default;
-}
-
 .popover {
   position: absolute;
   z-index: 3;
@@ -627,6 +638,16 @@
     var(--shadow-float);
   color: var(--color-on-color);
   animation: pop var(--duration-base) var(--ease-out);
+  /* Ruang yang dijaga saat kartu digulir ke layar: bar atas dan kartu unit di atas, bar tab di bawah. */
+  scroll-margin-top: 150px;
+  scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .popover {
+    scroll-margin-top: 110px;
+    scroll-margin-bottom: var(--space-5);
+  }
 }
 
 /* Kartu aksi berwarna tahap: tombol mulai berisi putih dengan teks warna tahap. */
@@ -751,6 +772,28 @@
 
   50% {
     transform: translate(-50%, calc(-100% - 6px));
+  }
+}
+
+@keyframes toe-jelly {
+  0% {
+    transform: translate(-50%, calc(-50% + 4px)) rotate(var(--r)) scale(1.12, 0.86);
+  }
+
+  35% {
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(0.92, 1.1);
+  }
+
+  60% {
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(1.05, 0.96);
+  }
+
+  80% {
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(0.99, 1.02);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--r));
   }
 }
 
