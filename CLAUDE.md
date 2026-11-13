@@ -33,6 +33,7 @@ python3 tools/scene-generator/kota.py src/assets/kota   # gambar ulang peron Hak
 python3 tools/scene-generator/walk.py src/assets/kota   # gambar ulang plaza, yatai, Momochi beserta lapisan depannya, dan kartu kota (Hiroshima dan Okayama dari kartu_kota.py)
 PW_CHROMIUM=/opt/pw-browsers/chromium node tools/scene-generator/raster.mjs src/assets/kota/okayama.svg   # kartu Okayama (ribuan titik bunga) dijadikan JPG ringan; PW_CHROMIUM hanya perlu kalau Chromium Playwright terpasang terpisah
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
+node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json
 ```
 
 Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, `check:content`, dan `build`. Jalankan `test:e2e` setelah mengubah alur atau konten.
