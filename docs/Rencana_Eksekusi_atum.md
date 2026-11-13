@@ -12,7 +12,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/Perbaikan_Konten_atum.md` | お待ち tertulis お町 di Okayama |
 | `docs/PRD_Kostum_atum.md` | Kucing tanpa tumbuh, koban, Toko, migrasi |
 | `docs/PRD_Kostum_Aksesori_atum.md` | Tangan di samping, aksesori tiga tempat, katalog 25 barang (menggantikan bagian gambar kostum di PRD Kostum)  Bagian 3 sampai 5 diganti PRD Kostum Set |
-| `docs/PRD_Kostum_Set_atum.md` | Kostum satu set (kepala dan badan), tanpa tempat tangan, katalog 16 set, ikon Toko di bar statistik, migrasi versi 3, aturan gambar; lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8 |
+| `docs/PRD_Kostum_Set_atum.md` | Kostum satu set (kepala dan badan), tanpa tempat tangan, katalog 16 tema, ikon Toko di bar statistik, migrasi versi 3, aturan gambar; lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8 |
 | `docs/PRD_Tegami_atum.md` | Surat, ritme ngobrol dan cerita |
 | `docs/PRD_Tata_Letak_atum.md` | Perataan tengah, skala tipografi enam peran, bar tab berwarna lembut, layar satu langkah dan adegan di desktop, daftar kota buka-tutup; pratinjau https://claude.ai/artifact/X1WpB1vwsnPJsYYikwhks8 |
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
@@ -38,7 +38,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | A1 ✓ | **Opus** | Tangan kucing di samping badan | |
 | A2 ✓ | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko (gambar sementara di `accessoryArt.ts`) | |
 | A3 ✓ | **Opus** | PRD Kostum Set dan lembar gaya tiga arah (kostum satu set, menggantikan aksesori tiga tempat) | A1 |
-| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan persetujuan Revisi 2 (topi dan baju penuh berlengan) |
+| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan persetujuan tema (Revisi 2, gaya gemes) |
 | A5 | **Opus** | Gambar semua set di arah terpilih, dua batch, lalu sambungkan aset dan hapus kode kostum lama | A4 |
 | T1 sampai T8 ✓ | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
 | O2 ✓ | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
@@ -58,7 +58,7 @@ Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan kont
 
 | Kapan | Yang kamu lakukan |
 | --- | --- |
-| A3 | Memilih potongan Koki dan menyetujui set di lembar gaya kostum, Revisi 2 ("1B, set 2 dan 4 pas, Pelaut kurang ramai") |
+| A3 | Menyetujui tema di lembar gaya kostum, Revisi 2 per tema ("T1, T3, T6 pas; Ninja kurang gemes") |
 | A5, tiap batch | Mengaudit dan menyetujui gambar set |
 | O2 | Menyetujui naskah cerita Okayama |
 | L1 | Menyetujui artifact Tata Letak, dan memeriksa keputusan PRD Tata Letak bagian 11 (sudah diambil pilot, boleh dibatalkan) |
