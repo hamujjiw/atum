@@ -5,7 +5,9 @@
 //   ln  garis maskot (lapisan ol rig) dan garis tepi tebal baju (.olx, atau garis 3,6 warna garis maskot di
 //       set-body) diganti magenta;
 //   fur isian dan corak bulu badan, lengan, dan ekor diganti hijau;
-//   mk  hanya topeng siluet baju (elemen .mk: badan baju dan tabung lengan baju), putih di atas hitam.
+//   mk  hanya topeng siluet baju (elemen .mk: badan baju dan tabung lengan baju), putih di atas hitam;
+//   seam jahitan bahu (.seam) sian, garis siluet merah: per sisi satu komponen terhubung, ujungnya menyentuh
+//       siluet, dan kiri-kanan cerminan di frame pertama (hanya diam dan jalan, SEAM_MOODS).
 // Piksel magenta atau hijau di dalam topeng yang dikikis 2 px harus nol. Telapak di ujung manset dan kaki di
 // bawah kelim ada di luar topeng, jadi boleh terlihat.
 //
@@ -66,7 +68,13 @@ body { margin: 0; background: #000; }
 .v-mk svg .mk { visibility: visible; fill: #fff !important; stroke: none !important; }
 /* Telapak yang menyembul di atas baju boleh terlihat: salinan lengan (sebelum tabung) dikeluarkan dari topeng. */
 .v-mk svg [data-arm] * { visibility: visible; fill: #000 !important; stroke: #000 !important; }
-.v-mk svg [data-arm] clipPath * { visibility: hidden; }
+/* Isi clipPath tidak digambar langsung, tapi harus tetap terlihat supaya potongannya bekerja. */
+.v-mk svg clipPath, .v-mk svg clipPath * { visibility: visible; }
+/* Jahitan bahu (.seam) sian; garis siluet, garis maskot, dan kepala merah. */
+.v-seam .seam { stroke: #00ffff !important; }
+.v-seam .olx, .v-seam .ol path, .v-seam .ol * { stroke: #ff0000 !important; }
+/* Siluet kepala juga dihitung sebagai siluet: ujung jahitan boleh masuk ke bawah kepala. */
+.v-seam .whole > .head path { fill: #ff0000 !important; }
 .v-mk .shadow { display: none; }
 </style></head><body><div id="grid"></div></body></html>`
 
@@ -113,7 +121,8 @@ await tab.setContent(page)
 await tab.addScriptTag({ content: dressSource() })
 fs.mkdirSync(outDir, { recursive: true })
 
-const VARIANTS = ['ln', 'fur', 'mk', 'plain']
+const VARIANTS = ['ln', 'fur', 'mk', 'plain', 'seam']
+const SEAM_MOODS = (process.env.SEAM_MOODS ?? 'idle,walk').split(',')
 const results = []
 for (const mood of MOODS) {
   // Satu sel per set x kucing x varian, semua dalam satu kisi supaya satu tangkapan layar per titik waktu.
@@ -147,7 +156,7 @@ for (const mood of MOODS) {
     const shot = await tab.locator('#grid').screenshot()
     if (process.env.DEBUG && f === 0) fs.writeFileSync(path.join(outDir, `grid-${mood}.png`), shot)
     const counts = await tab.evaluate(
-      async ({ b64, n, W, H, VARIANTS, debug, ER }) => {
+      async ({ b64, n, W, H, VARIANTS, debug, ER, seamCheck, first }) => {
         const img = await createImageBitmap(
           await (await fetch('data:image/png;base64,' + b64)).blob(),
         )
@@ -194,6 +203,86 @@ for (const mood of MOODS) {
             line: count(VARIANTS.indexOf('ln'), (r, gg, b) => r > 180 && b > 180 && gg < 90),
             fur: count(VARIANTS.indexOf('fur'), (r, gg, b) => gg > 180 && r < 90 && b < 90),
           }
+          if (seamCheck) {
+            // Jahitan: per sisi tepat satu komponen terhubung, ujungnya menyentuh garis siluet (merah dalam 2 px),
+            // dan di frame pertama (tanpa rotasi badan) kiri dan kanan cerminan satu sama lain.
+            const [sx, sy] = cellAt(VARIANTS.indexOf('seam'))
+            const cyan = new Uint8Array(W * H)
+            const red = new Uint8Array(W * H)
+            for (let y = 0; y < H; y++)
+              for (let x = 0; x < W; x++) {
+                const i = px(sx + x, sy + y)
+                const r = data[i],
+                  gg = data[i + 1],
+                  b = data[i + 2]
+                if (r < 90 && gg > 180 && b > 180) cyan[y * W + x] = 1
+                if (r > 180 && gg < 90 && b < 90) red[y * W + x] = 1
+              }
+            const half = W / 2
+            const side = (lo, hi) => {
+              const seen = new Uint8Array(W * H)
+              let comps = 0
+              let touch = false
+              for (let y = 0; y < H; y++)
+                for (let x = lo; x < hi; x++) {
+                  const k = y * W + x
+                  if (!cyan[k] || seen[k]) continue
+                  let size = 0
+                  const st = [k]
+                  seen[k] = 1
+                  while (st.length) {
+                    const q = st.pop()
+                    size++
+                    const qx = q % W,
+                      qy = (q - qx) / W
+                    for (let dy = -2; dy <= 2; dy++)
+                      for (let dx = -2; dx <= 2; dx++) {
+                        const nx = qx + dx,
+                          ny = qy + dy
+                        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue
+                        const nk = ny * W + nx
+                        if (red[nk]) touch = true
+                        if (
+                          Math.abs(dx) <= 1 &&
+                          Math.abs(dy) <= 1 &&
+                          nx >= lo &&
+                          nx < hi &&
+                          cyan[nk] &&
+                          !seen[nk]
+                        ) {
+                          seen[nk] = 1
+                          st.push(nk)
+                        }
+                      }
+                  }
+                  if (size >= 4) comps++
+                }
+              return { comps, touch }
+            }
+            const L = side(0, half)
+            const R = side(half, W)
+            let inter = 0,
+              uni = 0
+            for (let y = 0; y < H; y++)
+              for (let x = 0; x < half; x++) {
+                const a = cyan[y * W + x],
+                  b = cyan[y * W + (W - 1 - x)]
+                if (a || b) uni++
+                if (a && b) inter++
+              }
+            const sym = uni ? 1 - inter / uni : 0
+            const any = L.comps + R.comps > 0
+            item.seam = {
+              compL: L.comps,
+              compR: R.comps,
+              touchL: L.touch,
+              touchR: R.touch,
+              sym: +sym.toFixed(3),
+            }
+            item.seamFail =
+              any &&
+              (L.comps !== 1 || R.comps !== 1 || !L.touch || !R.touch || (first && sym > 0.25))
+          }
           if (debug && g === 0) {
             // Peta piksel terhitung (sian) di atas sel garis, untuk mencari sumber kegagalan.
             const [ox, oy] = cellAt(VARIANTS.indexOf('ln'))
@@ -229,6 +318,8 @@ for (const mood of MOODS) {
         VARIANTS,
         debug: !!process.env.DEBUG && f === 0,
         ER: Number(process.env.ERODE ?? 2),
+        seamCheck: SEAM_MOODS.includes(mood),
+        first: f === 0,
       },
     )
     if (counts[0].debug)
@@ -240,7 +331,7 @@ for (const mood of MOODS) {
     for (const set of sets)
       for (const cat of CATS) {
         const c = counts[g++]
-        if (c.line || c.fur) {
+        if (c.line || c.fur || c.seamFail) {
           const key = `${set.id}|${cat}`
           const list = fails.get(key) ?? []
           list.push({ t: +(t / 1000).toFixed(2), ...c })
@@ -272,6 +363,8 @@ for (const mood of MOODS) {
         failed: list.length,
         maxLine: Math.max(0, ...list.map((x) => x.line)),
         maxFur: Math.max(0, ...list.map((x) => x.fur)),
+        seamFailed: list.filter((x) => x.seamFail).length,
+        seamSample: list.find((x) => x.seamFail)?.seam ?? null,
         times: list.slice(0, 12).map((x) => x.t),
       })
     }
@@ -284,6 +377,6 @@ console.log(`${failed} dari ${total} frame gagal`)
 for (const r of results)
   if (r.failed)
     console.log(
-      `  ${r.set} ${r.cat} ${r.mood}: ${r.failed}/${r.frames} frame, garis ${r.maxLine} px, bulu ${r.maxFur} px`,
+      `  ${r.set} ${r.cat} ${r.mood}: ${r.failed}/${r.frames} frame, garis ${r.maxLine} px, bulu ${r.maxFur} px, jahitan ${r.seamFailed} frame ${r.seamSample ? JSON.stringify(r.seamSample) : ''}`,
     )
 process.exit(failed ? 2 : 0)
