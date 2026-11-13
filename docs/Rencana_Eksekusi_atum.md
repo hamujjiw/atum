@@ -13,6 +13,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/PRD_Kostum_atum.md` | Kucing tanpa tumbuh, koban, Toko, migrasi |
 | `docs/PRD_Kostum_Aksesori_atum.md` | Tangan di samping, aksesori tiga tempat, katalog 25 barang (menggantikan bagian gambar kostum di PRD Kostum) |
 | `docs/PRD_Tegami_atum.md` | Surat, ritme ngobrol dan cerita |
+| `docs/PRD_Tata_Letak_atum.md` | Perataan tengah, skala tipografi enam peran, bar tab garis; pratinjau https://claude.ai/artifact/X1WpB1vwsnPJsYYikwhks8 |
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
 
 ## Cara menjalankan
@@ -42,6 +43,8 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | T9 ✓ | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
 | T10 ✓ | Sonnet | Suara surat | T8 dan V0 |
 | T11 | Sonnet | Tes dan dokumen Tegami | T1 sampai T10 |
+| L1 ✓ | **Opus** | Audit tata letak dan PRD Tata Letak, artifact pratinjau | |
+| L2a sampai L2d | Sonnet | Tipografi, bar tab, perataan, bersih-bersih (`docs/PRD_Tata_Letak_atum.md` bagian 6) | L1 disetujui |
 | D | Sonnet | Deploy | satu jalur selesai |
 
 Jalur Kostum dan Tegami tidak saling bergantung. Kalau K2 selesai sebelum T5, surat otomatis ikut memberi koban (1 XP = 1 koban).
@@ -54,6 +57,7 @@ Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan kont
 | --- | --- |
 | O1, tiap batch | Mengaudit dan menyetujui desain kostum |
 | O2 | Menyetujui naskah cerita Okayama |
+| L1 | Menyetujui artifact Tata Letak dan menjawab empat keputusan di PRD Tata Letak bagian 8 |
 | K2 | Memberi izin menerapkan migrasi ke database Supabase produksi (agen yang menerapkan lewat konektor Supabase) |
 | D | Memberi izin deploy ke atumu.vercel.app (agen yang deploy lewat konektor Vercel) |
 
