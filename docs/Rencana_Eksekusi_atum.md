@@ -38,7 +38,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | A1 ✓ | **Opus** | Tangan kucing di samping badan | |
 | A2 ✓ | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko (gambar sementara di `accessoryArt.ts`) | |
 | A3 ✓ | **Opus** | PRD Kostum Set dan lembar gaya tiga arah (kostum satu set, menggantikan aksesori tiga tempat) | A1 |
-| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan pilihan arah gaya |
+| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan pilihan varian (kepala saja, atau kepala dan aksen leher) |
 | A5 | **Opus** | Gambar semua set di arah terpilih, dua batch, lalu sambungkan aset dan hapus kode kostum lama | A4 |
 | T1 sampai T8 ✓ | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
 | O2 ✓ | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
@@ -58,7 +58,7 @@ Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan kont
 
 | Kapan | Yang kamu lakukan |
 | --- | --- |
-| A3 | Memilih arah gaya dan set di lembar gaya kostum ("Arah B, set B2 dan B4") |
+| A3 | Memilih varian dan set di lembar gaya kostum, Revisi 1 ("Varian 2, set 1, 2, dan 4") |
 | A5, tiap batch | Mengaudit dan menyetujui gambar set |
 | O2 | Menyetujui naskah cerita Okayama |
 | L1 | Menyetujui artifact Tata Letak, dan memeriksa keputusan PRD Tata Letak bagian 11 (sudah diambil pilot, boleh dibatalkan) |
