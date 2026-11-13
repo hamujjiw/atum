@@ -244,13 +244,15 @@ Riwayat: versi garis abu ditolak ("tetep harus berwarna"), versi pastel bergaris
 - **Tidak aktif:** berwarna penuh, skala 0,9, tanpa titik.
 - **Aktif:** skala 1,1 dengan sedikit pantulan (`scale` dengan `transition: scale var(--duration-base) var(--ease-spring)`) dan **titik 5 px** `--color-text` di bawah ikon. Titik netral karena tiap ikon punya warna sendiri.
 - **Jelly = efek saat ditekan, bukan bentuk.** Sama persis dengan jari paw di peta (`toe-jelly`, keputusan B1): saat ditekan ikon turun 4 px (`:active`), lalu setelah diketuk memipih dan memantul kenyal dengan keyframe yang sama (`scale(1.12, 0.86)` turun 4 px, lalu `0.92, 1.1`, `1.05, 0.96`, `0.99, 1.02`, selesai) selama 420 ms `var(--ease-out)`. Dipicu fungsi `jelly()` yang sama dengan peta (dipindah dari `PawMap.tsx` ke `src/lib/jelly.ts` dan dipakai keduanya) lewat `data-jelly` di `onClick`, dan dilepas di `onAnimationEnd`. Mati di `prefers-reduced-motion` (`jelly()` sudah memeriksa `reducedMotion()`, CSS juga mematikan animasi dan gerak turun). Berlaku di bar tab HP dan menu desktop. Didaftarkan di Keputusan bagian 10 (Pengecualian gerak).
-- **Profil:** wajah kucing pengguna 30 px tanpa bingkai, ikut skala, jelly, dan titik; aktif juga diberi lingkaran tipis 2 px `--color-primary-ink` dengan celah 2 px warna latar.
+- **Profil:** wajah kucing pengguna 30 px tanpa bingkai, ikut skala, jelly, dan titik; **tanpa lingkaran atau bingkai**, aktif maupun tidak (keputusan pemilik, mengganti revisi 3): penanda aktif sama dengan tab lain (titik di HP, kartu bertepi di desktop). Saat tab ditekan, wajah kucing bereaksi seperti kucing di header Profil saat diketuk (squish 250 ms dan wajah `happy` 1,6 detik), bukan jelly ikon biasa; mati di `prefers-reduced-motion`.
 - **Lencana tetap:** angka Ulangan dan titik merah Huruf dan Profil di posisi yang sama; tepinya `--color-background`.
 - **Bar:** latar `--color-background`, garis atas 2 px `--color-border`. Tinggi tab 58 px.
 - **HP (< 1024 px): tanpa tulisan**; nama tetap untuk pembaca layar (`.navLabel`).
 - **Desktop (menu kiri):** ikon yang sama dengan label tebal (16 px, 700) di sampingnya. Tidak aktif: label `--color-text-2`, tanpa kotak. Aktif: **kartu bertepi** di belakang ikon dan label (latar `--color-surface`, garis 2 px `--color-border`, tepi bawah 3 px `--color-border-strong`, sudut 14 px), label `--color-text`, ikon skala 1,1. Arahkan kursor: latar `--color-background-2`. Ikon Pengaturan 28 px.
 
 ### 4.2 Kode
+
+> Revisi pemilik (L2b): kode di bawah yang menyebut `--tab-cat-ring` dan `.catWrap` (lingkaran Profil) tidak dipakai; tab Profil tanpa bingkai dan bereaksi squish seperti kucing header Profil (lihat 4.1 dan `.catSquish` di `App.module.css`).
 
 `src/components/app/TabIcons.tsx` (ganti seluruhnya; sudah lolos typecheck, lint, dan Prettier saat L1):
 
@@ -462,7 +464,7 @@ export function WordsIcon() {
 `src/components/app/TabBar.tsx`:
 
 - Setiap nama tab dibungkus `<span className={styles.navLabel}>{t.nav.learn}</span>` (lima tempat).
-- Pembungkus wajah kucing Profil menjadi `<span className={cx(styles.iconWrap, styles.catWrap)}>` dengan `<Cat face size={30} animated={false} label="" />`.
+- Wajah kucing Profil: `<span className={styles.iconWrap}>` berisi `<span className={styles.catSquish}>` (hanya setelah diketuk) dan `<Cat face mood size={30} animated={false} label="" />`, tanpa bingkai. Tautan Profil tidak memakai `jelly()`.
 - Ikon Belajar dan Kata juga dibungkus `<span className={styles.iconWrap}>` supaya kelima tab punya satu anak pertama yang sama untuk `scale` dan jelly.
 - Jelly saat ditekan, sama dengan jari peta: pindahkan `jelly()` dari `src/screens/home/PawMap.tsx` ke `src/lib/jelly.ts` (ekspor; isinya tidak berubah: periksa `reducedMotion()`, lepas `data-jelly`, `void el.offsetWidth`, pasang lagi), lalu impor di `PawMap.tsx` dan `TabBar.tsx`. Di kelima `NavLink`:
 

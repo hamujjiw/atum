@@ -108,7 +108,6 @@
 }
 
 .tabActive {
-  --tab-cat-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary-ink);
   color: var(--color-text);
 }
 
@@ -167,9 +166,27 @@
     white-space: nowrap;
   }
 }
-.catWrap {
-  border-radius: 50%;
-  box-shadow: var(--tab-cat-ring, none);
+
+/* Wajah kucing di tab Profil bereaksi seperti kucing di header Profil saat diketuk. */
+.catSquish {
+  display: inline-flex;
+  animation: tab-squish 250ms var(--ease-spring);
+}
+
+@keyframes tab-squish {
+  40% {
+    transform: scale(1.08, 0.92);
+  }
+
+  70% {
+    transform: scale(0.96, 1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catSquish {
+    animation: none;
+  }
 }
 
 .toastRegion {
