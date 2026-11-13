@@ -230,7 +230,7 @@ Riwayat: versi garis abu ditolak ("tetep harus berwarna"), versi pastel bergaris
 
 - **Gaya ilustrasi mini.** Satu bentuk per tab di kotak 28 x 28 (digambar 30 px, `--tab-icon`): isian pastel keluarga warna tab, **tepi bawah tebal** (bentuk yang sama digeser 1,4 sampai 1,6 satuan ke bawah, warna `--tab-x-edge`, seperti tombol mochi atum), **garis luar lembut** 1,2 px warna `--tab-x-edge` dengan opasitas 0,7, **sorotan putih kecil** di kiri atas (opasitas `--tab-highlight`), dan detail warna tua `--tab-x-ink` (panah, あ, nori). Tanpa ubin atau kotak di belakang.
 - **Paw diturunkan dari paw resmi**, tidak digambar baru: jari memakai `PAW_TOES` dari `src/components/ui/pawShape.ts` apa adanya (empat oval terpisah dengan jarak yang sama seperti logo dan komponen `Paw`). Bantalan memakai `PAW_PAD` dengan sisi bawah dihaluskan (`TAB_PAW_PAD`: tiga lekuk di bawah diganti satu lengkung landai), karena lekuk itulah yang membuat bantalan terlihat aneh dan jadi gumpalan di 24 sampai 30 px. Sorotan kecil di tiap jari dan di bantalan.
-- **Varian paw** (artifact, ukuran asli 24, 28, dan 44 px, terang dan gelap): A pastel bertepi tua, C gaya mochi tanpa garis luar, **E gaya mochi dengan garis luar lembut (usul, dipakai di kode di bawah)**. Varian dengan tanda di tengah bantalan dibuang karena terbaca seperti mulut. Kalau pemilik memilih A atau C, cukup ubah `.face` dan `.depth` di CSS (A: tanpa `.depth`, garis luar `--tab-x-ink` 1,4 px; C: tanpa garis luar).
+- **Paw:** varian E (gaya mochi dengan garis luar lembut), dipilih pemilik pada revisi 3. Varian A dan C hanya tercatat di artifact. Arah datar tanpa kilap (revisi 4) dicoba dan ditolak pemilik.
 - **Warna per tab** (`tokens.css`, sudah di-commit):
 
   | Tab | Isian terang | Tepi terang | Detail terang | Isian gelap | Tepi gelap | Detail gelap |
@@ -243,7 +243,7 @@ Riwayat: versi garis abu ditolak ("tetep harus berwarna"), versi pastel bergaris
   Sorotan `--tab-highlight` 0,8 di terang dan 0,55 di gelap supaya tidak menyala.
 - **Tidak aktif:** berwarna penuh, skala 0,9, tanpa titik.
 - **Aktif:** skala 1,1 dengan sedikit pantulan (`scale` dengan `transition: scale var(--duration-base) var(--ease-spring)`) dan **titik 5 px** `--color-text` di bawah ikon. Titik netral karena tiap ikon punya warna sendiri.
-- **Jelly saat ditekan:** setiap ketukan atau klik tab membuat ikon bergoyang kenyal, pola yang sama dengan jari peta (`toe-jelly`) dan kucing di Profil (`squish`): animasi `tab-jelly` 420 ms di `transform` (terpisah dari `scale` aktif, jadi keduanya bergabung). Dipicu `pointerdown` lewat atribut `data-jelly`, juga di menu desktop. Mati di `prefers-reduced-motion`. Didaftarkan di Keputusan bagian 10 (Pengecualian gerak).
+- **Jelly = efek saat ditekan, bukan bentuk.** Sama persis dengan jari paw di peta (`toe-jelly`, keputusan B1): saat ditekan ikon turun 4 px (`:active`), lalu setelah diketuk memipih dan memantul kenyal dengan keyframe yang sama (`scale(1.12, 0.86)` turun 4 px, lalu `0.92, 1.1`, `1.05, 0.96`, `0.99, 1.02`, selesai) selama 420 ms `var(--ease-out)`. Dipicu fungsi `jelly()` yang sama dengan peta (dipindah dari `PawMap.tsx` ke `src/lib/jelly.ts` dan dipakai keduanya) lewat `data-jelly` di `onClick`, dan dilepas di `onAnimationEnd`. Mati di `prefers-reduced-motion` (`jelly()` sudah memeriksa `reducedMotion()`, CSS juga mematikan animasi dan gerak turun). Berlaku di bar tab HP dan menu desktop. Didaftarkan di Keputusan bagian 10 (Pengecualian gerak).
 - **Profil:** wajah kucing pengguna 30 px tanpa bingkai, ikut skala, jelly, dan titik; aktif juga diberi lingkaran tipis 2 px `--color-primary-ink` dengan celah 2 px warna latar.
 - **Lencana tetap:** angka Ulangan dan titik merah Huruf dan Profil di posisi yang sama; tepinya `--color-background`.
 - **Bar:** latar `--color-background`, garis atas 2 px `--color-border`. Tinggi tab 58 px.
@@ -464,20 +464,13 @@ export function WordsIcon() {
 - Setiap nama tab dibungkus `<span className={styles.navLabel}>{t.nav.learn}</span>` (lima tempat).
 - Pembungkus wajah kucing Profil menjadi `<span className={cx(styles.iconWrap, styles.catWrap)}>` dengan `<Cat face size={30} animated={false} label="" />`.
 - Ikon Belajar dan Kata juga dibungkus `<span className={styles.iconWrap}>` supaya kelima tab punya satu anak pertama yang sama untuk `scale` dan jelly.
-- Jelly saat ditekan, dipasang di kelima `NavLink`:
+- Jelly saat ditekan, sama dengan jari peta: pindahkan `jelly()` dari `src/screens/home/PawMap.tsx` ke `src/lib/jelly.ts` (ekspor; isinya tidak berubah: periksa `reducedMotion()`, lepas `data-jelly`, `void el.offsetWidth`, pasang lagi), lalu impor di `PawMap.tsx` dan `TabBar.tsx`. Di kelima `NavLink`:
 
 ```tsx
-/** Ikon tab bergoyang kenyal saat ditekan (tab-jelly di App.module.css dan Desktop.module.css). */
-function jelly(event: PointerEvent<HTMLElement>) {
-  const link = event.currentTarget
-  delete link.dataset.jelly
-  void link.offsetWidth
-  link.dataset.jelly = 'on'
-}
-
-// di tiap NavLink:
-// onPointerDown={jelly}
-// onAnimationEnd={(event) => delete event.currentTarget.dataset.jelly}
+onClick={(event) => jelly(event.currentTarget)}
+onAnimationEnd={(event) => {
+  if (event.animationName.includes('jelly')) event.currentTarget.removeAttribute('data-jelly')
+}}
 ```
 
 `src/components/app/App.module.css`: ganti blok `.tabbar`, `.tab`, `.tabActive` dengan berikut; tepi `.badge` dan `.dot` jadi `var(--color-background)`.
@@ -510,7 +503,12 @@ function jelly(event: PointerEvent<HTMLElement>) {
   transition: scale var(--duration-base) var(--ease-spring);
 }
 
-.tab[data-jelly='on'] > :first-child {
+.tab:active > :first-child {
+  transform: translateY(4px);
+}
+
+/* Jelly sama dengan jari peta (toe-jelly): memipih lalu memantul kenyal setelah diketuk. */
+.tab[data-jelly] > :first-child {
   animation: tab-jelly 420ms var(--ease-out);
 }
 
@@ -538,7 +536,7 @@ function jelly(event: PointerEvent<HTMLElement>) {
 
 @keyframes tab-jelly {
   0% {
-    transform: translateY(2px) scale(1.12, 0.86);
+    transform: translateY(4px) scale(1.12, 0.86);
   }
 
   35% {
@@ -552,6 +550,10 @@ function jelly(event: PointerEvent<HTMLElement>) {
   80% {
     transform: scale(0.99, 1.02);
   }
+
+  100% {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -559,7 +561,11 @@ function jelly(event: PointerEvent<HTMLElement>) {
     transition: none;
   }
 
-  .tab[data-jelly='on'] > :first-child {
+  .tab:active > :first-child {
+    transform: none;
+  }
+
+  .tab[data-jelly] > :first-child {
     animation: none;
   }
 }
@@ -604,7 +610,11 @@ function jelly(event: PointerEvent<HTMLElement>) {
   transition: scale var(--duration-base) var(--ease-spring);
 }
 
-.item[data-jelly='on'] > :first-child {
+.item:active > :first-child {
+  transform: translateY(4px);
+}
+
+.item[data-jelly] > :first-child {
   animation: tab-jelly 420ms var(--ease-out);
 }
 
@@ -631,7 +641,11 @@ function jelly(event: PointerEvent<HTMLElement>) {
     transition: none;
   }
 
-  .item[data-jelly='on'] > :first-child {
+  .item:active > :first-child {
+    transform: none;
+  }
+
+  .item[data-jelly] > :first-child {
     animation: none;
   }
 }
@@ -642,11 +656,13 @@ function jelly(event: PointerEvent<HTMLElement>) {
 - Nama aksesibel tautan tidak berubah, jadi `flows.spec.ts` dan `desktop.spec.ts` tetap lulus.
 - Area ketuk: seperlima bar, 58 px tinggi.
 - Aktif tidak hanya warna: ukuran, titik (HP), dan kartu bertepi (desktop).
+- Efek jelly dan gerak turun saat ditekan mati di `prefers-reduced-motion`.
+- Wajah kucing Profil tetap komponen `Cat` (SVG), jadi tajam di semua skala; jangan diganti gambar raster.
 - Kontras unsur grafis (minimal 3:1): di terang, tepi bawah dan garis luar (ai-500, matcha-600, yama-edge, beni-600) memisahkan isian pastel dari latar washi, dan detail warna tua di atas pastel di atas 4,5:1. Di gelap, isian pastel di atas latar malam di atas 7:1 dan detail tua di atas pastel di atas 6:1.
 
 ### 4.4 Dokumen
 
-- `docs/Keputusan_atum.md` bagian 6 "Identitas": "Ikon bar tab dan menu desktop (`TabIcons.tsx`) berupa ilustrasi mini berwarna lembut tanpa ubin: isian pastel keluarga warna tab, tepi bawah tebal dan garis luar lembut warna tepi, sorotan putih kecil, dan detail warna tua (token `--tab-*`, terang dan gelap). Belajar paw (jari `PAW_TOES` resmi, bantalan `PAW_PAD` yang dihaluskan), Ulangan lingkaran panah putar, Huruf ubin あ, Kata onigiri. Tidak aktif sedikit lebih kecil; aktif membesar, bertitik di HP dan berkartu bertepi di desktop; ikon bergoyang kenyal saat ditekan (`tab-jelly`). Di HP tanpa tulisan, di desktop label tebal di samping ikon. Profil tetap wajah kucingmu, aktif ditandai lingkaran tipis."
+- `docs/Keputusan_atum.md` bagian 6 "Identitas": "Ikon bar tab dan menu desktop (`TabIcons.tsx`) berupa ilustrasi mini berwarna lembut tanpa ubin: isian pastel keluarga warna tab, tepi bawah tebal dan garis luar lembut warna tepi, sorotan putih kecil, dan detail warna tua (token `--tab-*`, terang dan gelap). Belajar paw (jari `PAW_TOES` resmi, bantalan `PAW_PAD` yang dihaluskan), Ulangan lingkaran panah putar, Huruf ubin あ, Kata onigiri. Tidak aktif sedikit lebih kecil; aktif membesar, bertitik di HP dan berkartu bertepi di desktop; saat ditekan ikon bergoyang kenyal dengan efek yang sama dengan jari peta (`jelly()` di `src/lib/jelly.ts`, `tab-jelly`). Di HP tanpa tulisan, di desktop label tebal di samping ikon. Profil tetap wajah kucingmu, aktif ditandai lingkaran tipis."
 - Bagian 10 Pengecualian gerak: tambah "ikon tab yang bergoyang kenyal saat ditekan (`tab-jelly`, 420 ms)".
 - Bagian 6 tambahan "Tipografi dan perataan": ringkasan bagian 2, 3, dan 5.
 - CLAUDE.md aturan 5 (bagian 2.1) dan aturan 9 (bagian 5), serta tabel Keputusan bagian 6.
@@ -857,7 +873,7 @@ Diambil sesi pilot atas nama pemilik pada revisi 3 (pemilik boleh membatalkan):
 6. **Panel tiba:** di samping adegan (6.1).
 7. **Adegan lebar:** tidak dikerjakan (6.2 tetap sebagai catatan biaya).
 
-Paw tab: varian E (gaya mochi dengan garis luar lembut) dipakai sebagai usul; pemilik memilih dari varian di artifact, dan pilihan lain hanya mengubah CSS ikon (4.1).
+Ikon tab: gaya ilustrasi mini revisi 3 dengan paw varian E, dipilih pemilik. Versi datar tanpa kilap (revisi 4) dicoba dan ditolak.
 
 ## Lampiran A. Pemetaan per aturan
 

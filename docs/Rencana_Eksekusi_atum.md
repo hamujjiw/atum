@@ -58,7 +58,7 @@ Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan kont
 | --- | --- |
 | O1, tiap batch | Mengaudit dan menyetujui desain kostum |
 | O2 | Menyetujui naskah cerita Okayama |
-| L1 | Menyetujui artifact Tata Letak, memilih varian paw tab, dan memeriksa keputusan PRD Tata Letak bagian 11 (sudah diambil pilot, boleh dibatalkan) |
+| L1 | Menyetujui artifact Tata Letak, dan memeriksa keputusan PRD Tata Letak bagian 11 (sudah diambil pilot, boleh dibatalkan) |
 | K2 | Memberi izin menerapkan migrasi ke database Supabase produksi (agen yang menerapkan lewat konektor Supabase) |
 | D | Memberi izin deploy ke atumu.vercel.app (agen yang deploy lewat konektor Vercel) |
 
