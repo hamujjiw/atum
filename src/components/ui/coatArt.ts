@@ -297,6 +297,8 @@ interface Coat {
   /** Warna bulu pipi dan sisi badan untuk bulu panjang: kiri, kanan. */
   cheeks: [string, string]
   sides: [string, string]
+  /** Corak di lengan, digambar di koordinat lokal lengan dan dipotong bentuk lengan. */
+  armMarks?: { kind: 'stripes' | 'spot'; color: string }
   head: (rig: Rig) => string
   body: (rig: Rig) => string
   /** Garis di ekor; `along` memakai panjang ekor 100 supaya bisa menandai ujungnya. */
@@ -404,6 +406,7 @@ function coatOf(pattern: Exclude<PatternId, 'asli'>, color: ColorId): Coat {
         ...plain(shade.main),
         head: (rig) => muzzle(rig, shade.light) + tabbyHead(rig, shade.dark),
         body: (rig) => tabbyBody(rig, shade.dark, shade.light),
+        armMarks: { kind: 'stripes', color: shade.dark },
         tailMarks: [{ color: shade.dark, dash: '4 9' }],
         darkFace: false,
       }
@@ -412,6 +415,7 @@ function coatOf(pattern: Exclude<PatternId, 'asli'>, color: ColorId): Coat {
         ...plain(shade.main),
         head: (rig) => muzzle(rig, shade.light) + tabbyHead(rig, shade.dark, true),
         body: (rig) => tabbyBody(rig, shade.dark, shade.light, true),
+        armMarks: { kind: 'spot', color: shade.dark },
         tailMarks: [
           { color: shade.dark, dash: '4 9' },
           { color: shade.dark, dash: '0 84 16', along: true },
@@ -521,6 +525,7 @@ function clearMarks(rig: Rig) {
     if (el.getAttribute('stroke') !== ink) el.remove()
     el = next
   }
+  for (const el of byClass(root, 'arm-mark')) el.remove()
   // Badan: perut dan totol yang dipotong bentuk badan.
   for (const el of [...bodyGroup.children]) {
     if (el.hasAttribute('clip-path')) el.remove()
@@ -565,6 +570,15 @@ function tailLines(rig: Rig) {
   ]
 }
 
+/** Garis belang di sisi luar lengan, atau satu totol di lengan kanan. Koordinat lokal lengan rig. */
+function armMarks(coat: Coat, side: number) {
+  const mark = coat.armMarks
+  if (!mark) return ''
+  if (mark.kind === 'stripes')
+    return `<path d="M9.8 6.5Q4.5 7.6 -0.5 10.4M10 11.6Q5 12.6 0.5 15.4" fill="none" stroke="${mark.color}" stroke-width="3" stroke-linecap="round"/>`
+  return side === 1 ? ellipse(3.4, 12.6, 3.4, 2.8, mark.color) : ''
+}
+
 function paintCoat(rig: Rig, mascot: MascotId, coat: Coat) {
   const { doc, root, head, body, bodyGroup, headD, bodyD } = rig
   const original = ORIGINAL[mascot]
@@ -587,8 +601,13 @@ function paintCoat(rig: Rig, mascot: MascotId, coat: Coat) {
   })
 
   ;(['arm-l', 'arm-r'] as const).forEach((name, side) => {
-    for (const el of fillPart(root, name)?.querySelectorAll('path') ?? [])
+    const arm = fillPart(root, name)
+    for (const el of arm?.querySelectorAll('path') ?? [])
       if (filled(el)) el.setAttribute('fill', coat.arms[side]!)
+    const marks = armMarks(coat, side)
+    const local = arm?.querySelector('g[transform]')
+    if (marks && local)
+      local.append(...nodes(doc, `<g class="arm-mark" clip-path="url(#armclip)">${marks}</g>`))
   })
 
   for (const el of byClass(root, 'lids'))

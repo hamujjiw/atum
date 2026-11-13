@@ -2613,9 +2613,18 @@ function applyArt(svg: string, art: Art, crownTop: number, face: boolean): strin
   ))
     body.insertBefore(node, frontTail[0] ?? armAt)
 
-  for (const arm of [...byClass(root, 'arm-l'), ...byClass(root, 'arm-r')])
-    for (const path of arm.querySelectorAll('path'))
-      if ((path.getAttribute('fill') ?? 'none') !== 'none') path.setAttribute('fill', art.sleeve)
+  // Lengan baju menutup pangkal lengan; telapak tetap warna bulu.
+  for (const name of ['arm-l', 'arm-r']) {
+    const local = part(root, name)?.querySelector('g[transform]')
+    if (!local) continue
+    local.append(
+      ...fragment(
+        doc,
+        `<g clip-path="url(#armclip)"><rect x="-14" y="-16" width="28" height="24" fill="${art.sleeve}"/>` +
+          `<path d="M-11 8Q0 10.5 11 8" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/></g>`,
+      ),
+    )
+  }
 
   if (art.tail) {
     const tails = [
