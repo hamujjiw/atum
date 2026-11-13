@@ -504,6 +504,28 @@ export const t = {
     } as Partial<Record<string, string[]>>,
   },
 
+  letters: {
+    from: (name: string) => `Surat dari ${name}`,
+    together: 'teman-temanmu',
+    sentFrom: (place: string) => `Dikirim dari ${place}`,
+    places: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama' } as Record<
+      string,
+      string
+    >,
+    sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
+    sheetDot: (n: number) => `Ke lembar ${n}`,
+    next: 'Lanjut',
+    doneReading: 'Selesai membaca',
+    save: 'Simpan',
+    saved: 'Disimpan',
+    listenWord: 'Dengar kata',
+    newWord: 'Kata baru',
+    origin: (city: string, unit: string) => `${city} · Unit ${unit}`,
+    tapHint: 'Ketuk kata untuk lihat artinya.',
+    paper: (sender: string) => `Kertas surat dari ${sender}`,
+    notFound: 'Surat ini belum bisa dibuka.',
+  },
+
   story: {
     open: 'Baca cerita unit ini',
     progress: (now: number, total: number) => `Bagian ${now} dari ${total}`,

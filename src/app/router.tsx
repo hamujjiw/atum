@@ -7,6 +7,7 @@ import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
 import { KanaSession } from '@/screens/kana/KanaSession'
 import { KanaTable } from '@/screens/kana/KanaTable'
+import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
@@ -83,6 +84,7 @@ const routes: RouteObject[] = [
           { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
           { path: 'tiket/:city', element: <TicketRoute /> },
           { path: 'ngobrol', element: <ChatRoute /> },
+          { path: 'surat/:id', element: <LetterRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'ulangan/kilat', element: <FlashChallenge /> },
           { path: 'cerita/:unitId', element: <StoryRoute /> },

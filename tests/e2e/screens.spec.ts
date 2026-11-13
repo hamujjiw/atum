@@ -69,3 +69,84 @@ for (const [width, height] of SIZES) {
     await expectFits(page, 'soal pertama')
   })
 }
+
+/** Surat dibuka dengan menandai ujian tahap pemicunya lulus, lalu membuka rutenya langsung. */
+async function openLetter(page: Page, letterId: string) {
+  await freshStart(page)
+  await page.getByRole('button', { name: 'Coba mode demo' }).click()
+  await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+    state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto(`/surat/${letterId}`)
+}
+
+for (const [width, height] of SIZES) {
+  test(`surat-h3: tiap lembar muat tanpa gulir di ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await openLetter(page, 'surat-h3')
+    const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
+    await expect(dialog).toBeVisible()
+    const sheets = await dialog.getByRole('button', { name: /^Ke lembar/ }).count()
+    expect(sheets).toBeGreaterThan(1)
+    for (let index = 0; index < sheets; index += 1) {
+      await dialog.getByRole('button', { name: `Ke lembar ${index + 1}` }).click()
+      await expectFits(page, `surat lembar ${index + 1}`, 450)
+      const measure = await page.evaluate(() => {
+        const text = document.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
+        const probe = text?.querySelector<HTMLElement>('[data-probe]')
+        if (!text || !probe) return null
+        const lineHeight = 34
+        const top = text.getBoundingClientRect().top
+        const baseline = probe.getBoundingClientRect().bottom - top
+        const shift = parseFloat(getComputedStyle(text).getPropertyValue('--rule-shift'))
+        const paras = [...text.querySelectorAll('p')].map((p) => p.getBoundingClientRect().height)
+        return {
+          overflow: text.scrollHeight - text.clientHeight,
+          // Garis ada di tiap 34 px mulai 32,5 px, digeser sebesar --rule-shift.
+          gap: shift + (lineHeight - 1.5) - baseline,
+          lineMultiples: paras.every(
+            (h) => Math.abs(h / lineHeight - Math.round(h / lineHeight)) < 0.02,
+          ),
+        }
+      })
+      expect(measure, 'teks surat ada').not.toBeNull()
+      expect(measure?.overflow, `lembar ${index + 1} meluap`).toBeLessThanOrEqual(0)
+      expect(measure?.lineMultiples, 'tinggi baris tetap 34 px').toBe(true)
+      expect(measure?.gap, 'garis menempel di bawah huruf').toBeGreaterThanOrEqual(0)
+      expect(measure?.gap).toBeLessThanOrEqual(3)
+    }
+  })
+}
+
+test('surat-h3: ketuk kata membuka arti, Simpan dan batal Simpan', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h3')
+  const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
+  // Pembuka surat: へ kata baru dari surat.
+  await dialog.getByRole('button', { name: 'へ', exact: true }).first().click()
+  const pop = page.getByRole('dialog', { name: 'へ' })
+  await expect(pop).toContainText('untuk, kepada')
+  await expect(pop).toContainText('Kata baru')
+  await pop.getByRole('button', { name: 'Simpan' }).click()
+  await expect(pop.getByRole('button', { name: 'Disimpan' })).toBeVisible()
+  const due = () =>
+    page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs.items['vocab:letter-he'],
+    )
+  expect((await due())?.lvl).toBe(1)
+  await pop.getByRole('button', { name: 'Disimpan' }).click()
+  expect(await due()).toBeUndefined()
+  await page.keyboard.press('Escape')
+  await expect(pop).toHaveCount(0)
+})
+
+test('surat: belum terbuka dialihkan ke peta', async ({ page }) => {
+  await freshStart(page)
+  await page.getByRole('button', { name: 'Coba mode demo' }).click()
+  await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
+  await page.goto('/surat/surat-h3')
+  await expect(page).toHaveURL(/\/belajar/)
+})

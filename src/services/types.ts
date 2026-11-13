@@ -354,6 +354,8 @@ export interface ProgressService {
   completeLetter(result: LetterResult): Promise<Outcome>
   /** Simpan kata dari surat: butirnya jatuh tempo sekarang di SRS. */
   saveWord(itemId: string): Promise<void>
+  /** Membatalkan Simpan selama surat masih terbuka: butir kembali ke keadaan sebelumnya (null berarti dihapus). */
+  restoreWord(itemId: string, previous: SrsItem | null): Promise<void>
   updateSettings(settings: Partial<Settings>): Promise<void>
   setDailyGoal(goal: DailyGoal): Promise<void>
   setReason(reason: Reason): Promise<void>

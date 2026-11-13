@@ -1,0 +1,397 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
+import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
+import { furiganaParts, hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
+import type { LetterPara, LetterScript } from '@/domain/letters'
+import { useAppState } from '@/hooks/useAppState'
+import { useCatName } from '@/hooks/useMascot'
+import { useFurigana } from '@/hooks/useReadingAid'
+import { cx } from '@/lib/cx'
+import { audioService, progressService } from '@/services'
+import { course, displayGlossary, itemsById } from '@/services/local/contentService'
+import { allUnits } from '@/domain/courseView'
+import { cityOfStage, citiesOf } from '@/domain/city'
+import type { SrsItem } from '@/domain/srs'
+import { t } from '@/strings'
+import styles from './Letter.module.css'
+
+const NAME = '{nama}'
+
+interface PopState {
+  /** Kunci kata yang terbuka: lembar, paragraf, dan urutan kata. */
+  key: string
+  segment: Segment
+  left: number
+  top: number
+  arrow: number
+  below: boolean
+}
+
+const senderName = (letter: LetterScript) =>
+  letter.sender === 'bersama' ? t.letters.together : t.mascots[letter.sender].name
+
+function originOf(itemId: string): string | null {
+  const unit = allUnits(course).find((candidate) => candidate.items.includes(itemId))
+  if (!unit) return null
+  const stage = course.stages.find((candidate) => candidate.id === unit.stage)
+  if (!stage) return null
+  const city = citiesOf(course).find((candidate) => candidate.id === cityOfStage(course, stage))
+  return t.letters.origin(city?.name ?? '', unit.code)
+}
+
+/** Kata berkanji dengan furigana di atasnya; yang tidak berkanji tampil biasa. */
+function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
+  const reading = segment.gloss?.kana
+  if (!furigana || !reading || !hasKanji(segment.text)) return <>{segment.text}</>
+  return (
+    <>
+      {furiganaParts(segment.text, reading).map((part, index) =>
+        part.reading ? (
+          <ruby key={index}>
+            {part.text}
+            <rt>{part.reading}</rt>
+          </ruby>
+        ) : (
+          <span key={index}>{part.text}</span>
+        ),
+      )}
+    </>
+  )
+}
+
+interface LetterReaderProps {
+  letter: LetterScript
+  /** Menutup surat tanpa menyelesaikannya (tombol tutup). */
+  onClose: () => void
+  /** Ketuk Selesai membaca di lembar terakhir. */
+  onDoneReading: () => void
+}
+
+/** Pembaca surat: kertas dengan pita pengirim, lembar yang digeser, dan arti ketuk dengan Simpan. */
+export function LetterReader({ letter, onClose, onDoneReading }: LetterReaderProps) {
+  const catName = useCatName()
+  const { srs } = useAppState()
+  const needsFurigana = useFurigana()
+  const [sheetIndex, setSheetIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const [turned, setTurned] = useState(false)
+  const [pop, setPop] = useState<PopState | null>(null)
+  /** Kata yang disimpan selama surat terbuka, dengan keadaan SRS sebelumnya untuk pembatalan. */
+  const [saved, setSaved] = useState<ReadonlyMap<string, SrsItem | null>>(new Map())
+  const wrap = useRef<HTMLDivElement>(null)
+  const popover = useRef<HTMLDivElement>(null)
+  const text = useRef<HTMLDivElement>(null)
+  const swipe = useRef<number | null>(null)
+  const [ruleShift, setRuleShift] = useState<number | null>(null)
+
+  const total = letter.sheets.length
+  const sheet = letter.sheets[sheetIndex]
+  const last = sheetIndex === total - 1
+  const name = senderName(letter)
+  const newIds = useMemo(() => new Set(letter.newItems), [letter.newItems])
+  const place = t.letters.places[letter.place] ?? letter.place
+
+  // Kata baru surat tidak ada di kamus pelajaran. Pembuka (へ) dan penutup (より) dipakai khusus di
+  // baris pembuka dan tanda tangan; di isi surat へ tetap berarti "ke".
+  const dictionaries = useMemo(() => {
+    const body = new Map(displayGlossary)
+    const framed = new Map(displayGlossary)
+    for (const id of letter.newItems) {
+      const item = itemsById[id]
+      if (!item) continue
+      const gloss: Gloss = {
+        romaji: item.romaji ?? '',
+        meaning: item.meaning ?? '',
+        id: item.id,
+        ...(item.kana && item.kana !== item.jp ? { kana: item.kana } : {}),
+      }
+      framed.set(item.jp, gloss)
+      if (!displayGlossary.has(item.jp)) body.set(item.jp, gloss)
+    }
+    return { body, framed }
+  }, [letter.newItems])
+
+  const tokens = useMemo(
+    () =>
+      sheet?.paras.map((para: LetterPara) =>
+        tokenize(
+          para.jp.replaceAll(NAME, catName),
+          para.kind === 'body' ? dictionaries.body : dictionaries.framed,
+        ),
+      ) ?? [],
+    [sheet, catName, dictionaries],
+  )
+
+  // Garis tulis diletakkan 1,5 px di bawah dasar huruf, dihitung dari dasar huruf yang sebenarnya.
+  useLayoutEffect(() => {
+    const probe = text.current?.querySelector<HTMLElement>('[data-probe]')
+    const box = text.current
+    if (!probe || !box) return
+    const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
+    setRuleShift(Math.round((baseline - 31) * 10) / 10)
+  }, [sheetIndex, catName])
+
+  useEffect(() => {
+    if (!pop) return
+    const close = (event: PointerEvent) => {
+      const target = event.target as Element
+      if (popover.current?.contains(target) || target.closest('[data-word]')) return
+      setPop(null)
+    }
+    const key = (event: KeyboardEvent) => event.key === 'Escape' && setPop(null)
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', key)
+    }
+  }, [pop])
+
+  const go = (to: number) => {
+    if (to < 0 || to >= total || to === sheetIndex) return
+    setDirection(to > sheetIndex ? 1 : -1)
+    setTurned(true)
+    setPop(null)
+    setSheetIndex(to)
+  }
+
+  const openWord = (key: string, segment: Segment, element: HTMLElement) => {
+    if (pop?.key === key) {
+      setPop(null)
+      return
+    }
+    const holder = wrap.current?.getBoundingClientRect()
+    if (!holder) return
+    const rect = element.getBoundingClientRect()
+    const width = 236
+    const center = rect.left + rect.width / 2 - holder.left
+    const left = Math.min(Math.max(center - width / 2, 8), holder.width - width - 8)
+    const below = rect.top - holder.top < 150
+    setPop({
+      key,
+      segment,
+      left,
+      top: below ? rect.bottom - holder.top + 10 : rect.top - holder.top - 10,
+      arrow: Math.min(Math.max(center - left, 16), width - 16),
+      below,
+    })
+  }
+
+  const toggleSave = (id: string) => {
+    const next = new Map(saved)
+    if (saved.has(id)) {
+      void progressService.restoreWord(id, saved.get(id) ?? null)
+      next.delete(id)
+    } else {
+      next.set(id, srs.items[id] ?? null)
+      void progressService.saveWord(id)
+    }
+    setSaved(next)
+  }
+
+  const onPointerDown = (event: ReactPointerEvent) => {
+    swipe.current = event.clientX
+  }
+  const onPointerUp = (event: ReactPointerEvent) => {
+    if (swipe.current === null) return
+    const dx = event.clientX - swipe.current
+    swipe.current = null
+    if (Math.abs(dx) > 56) go(sheetIndex + (dx < 0 ? 1 : -1))
+  }
+
+  const popGloss = pop?.segment.gloss
+  const popId = popGloss?.id
+  const popItem = popId ? itemsById[popId] : undefined
+  const popIsNew = popId !== undefined && newIds.has(popId)
+  const popOrigin = popId && !popIsNew ? originOf(popId) : null
+  const popSaveable = popId !== undefined
+  const popSaved = popId !== undefined && saved.has(popId)
+
+  return (
+    <div className={styles.card} role="dialog" aria-label={t.letters.from(name)}>
+      <div className={styles.head}>
+        <div className={styles.who}>
+          <b>{t.letters.from(name)}</b>
+          <span>{t.letters.sheet(sheetIndex + 1, total)}</span>
+        </div>
+        <IconButton icon="close" label={t.common.close} onClick={onClose} />
+      </div>
+
+      <div className={styles.paperWrap} ref={wrap}>
+        <div
+          className={styles.paper}
+          data-paper={letter.paper}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (swipe.current = null)}
+        >
+          <div className={styles.band}>
+            <span className={styles.avatar} aria-hidden="true">
+              {letter.sender === 'bersama' ? (
+                <Paw size={30} />
+              ) : (
+                <Cat mascot={letter.sender} face size={42} animated={false} />
+              )}
+            </span>
+            <span className={styles.bandTitle}>
+              <b>{name}</b>
+              <span>{place}</span>
+            </span>
+            <Paw size={22} className={styles.logo} />
+          </div>
+          <div className={styles.sheetBody}>
+            <Paw size={86} className={styles.trail} />
+            <div
+              key={sheetIndex}
+              ref={text}
+              lang="ja"
+              className={cx(styles.text, turned && styles.pageIn)}
+              style={
+                {
+                  '--from': `${direction * 24}px`,
+                  ...(ruleShift === null ? {} : { '--rule-shift': `${ruleShift}px` }),
+                } as CSSProperties
+              }
+            >
+              {sheet?.paras.map((para, paraIndex) => (
+                <p
+                  key={paraIndex}
+                  className={
+                    para.kind === 'to'
+                      ? styles.toLine
+                      : para.kind === 'from'
+                        ? styles.fromLine
+                        : undefined
+                  }
+                >
+                  {paraIndex === 0 && (
+                    <span data-probe className={styles.probe} aria-hidden="true" />
+                  )}
+                  {tokens[paraIndex]?.map((segment, segIndex) => {
+                    const gloss = segment.gloss
+                    if (!gloss) return <span key={segIndex}>{segment.text}</span>
+                    const key = `${sheetIndex}-${paraIndex}-${segIndex}`
+                    const isNew = gloss.id !== undefined && newIds.has(gloss.id)
+                    const isSaved = gloss.id !== undefined && saved.has(gloss.id)
+                    return (
+                      <span
+                        key={segIndex}
+                        role="button"
+                        tabIndex={0}
+                        data-word
+                        className={cx(
+                          styles.w,
+                          isNew && styles.wNew,
+                          isSaved && styles.wSaved,
+                          pop?.key === key && styles.wOn,
+                        )}
+                        aria-expanded={pop?.key === key}
+                        onClick={(event) => openWord(key, segment, event.currentTarget)}
+                        onKeyDown={(event) => {
+                          if (event.key !== 'Enter' && event.key !== ' ') return
+                          event.preventDefault()
+                          openWord(key, segment, event.currentTarget)
+                        }}
+                      >
+                        <Word segment={segment} furigana={needsFurigana(segment.text)} />
+                      </span>
+                    )
+                  })}
+                  {para.kind === 'from' && (
+                    <span className={styles.hanko} aria-hidden="true">
+                      <Paw size={20} />
+                    </span>
+                  )}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {pop && popGloss && (
+          <div
+            ref={popover}
+            role="dialog"
+            lang="id"
+            aria-label={pop.segment.text}
+            className={cx(styles.pop, pop.below ? styles.popBelow : styles.popAbove)}
+            style={
+              {
+                left: pop.left,
+                top: pop.top,
+                '--ax': `${pop.arrow}px`,
+              } as CSSProperties
+            }
+          >
+            <div className={styles.popHead}>
+              <span lang="ja" className={styles.popJp}>
+                {pop.segment.text}
+              </span>
+              {popGloss.kana && hasKanji(pop.segment.text) && (
+                <span lang="ja" className={styles.popReading}>
+                  {popGloss.kana}
+                </span>
+              )}
+            </div>
+            <p className={styles.popMean}>{popGloss.meaning}</p>
+            <div className={styles.popKind}>
+              {popIsNew ? (
+                <span className={cx(styles.chip, styles.chipNew)}>{t.letters.newWord}</span>
+              ) : popOrigin ? (
+                <span className={cx(styles.chip, styles.chipKnown)}>{popOrigin}</span>
+              ) : null}
+            </div>
+            <div className={styles.popActs}>
+              <button
+                type="button"
+                className={styles.mini}
+                onClick={() =>
+                  audioService.play(popItem?.audioText ?? popGloss.kana ?? pop.segment.text)
+                }
+              >
+                <Icon name="volume" size={18} />
+                {t.letters.listenWord}
+              </button>
+              {popSaveable && popId && (
+                <button
+                  type="button"
+                  className={styles.mini}
+                  aria-pressed={popSaved}
+                  onClick={() => toggleSave(popId)}
+                >
+                  <Icon name={popSaved ? 'check' : 'star'} size={18} />
+                  {popSaved ? t.letters.saved : t.letters.save}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className={styles.dots} role="group">
+        {letter.sheets.map((_, index) => (
+          <button
+            key={index}
+            type="button"
+            className={styles.dot}
+            aria-label={t.letters.sheetDot(index + 1)}
+            aria-current={index === sheetIndex ? 'true' : undefined}
+            onClick={() => go(index)}
+          />
+        ))}
+      </div>
+      <div className={styles.foot}>
+        <Button block onClick={() => (last ? onDoneReading() : go(sheetIndex + 1))}>
+          {last ? t.letters.doneReading : t.letters.next}
+        </Button>
+      </div>
+    </div>
+  )
+}

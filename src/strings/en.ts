@@ -474,6 +474,28 @@ export const t: Strings = {
     },
   },
 
+  letters: {
+    from: (name: string) => `A letter from ${name}`,
+    together: 'your friends',
+    sentFrom: (place: string) => `Sent from ${place}`,
+    places: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama' } as Record<
+      string,
+      string
+    >,
+    sheet: (n: number, total: number) => `Page ${n} of ${total}`,
+    sheetDot: (n: number) => `Go to page ${n}`,
+    next: 'Next',
+    doneReading: 'Done reading',
+    save: 'Save',
+    saved: 'Saved',
+    listenWord: 'Hear the word',
+    newWord: 'New word',
+    origin: (city: string, unit: string) => `${city} · Unit ${unit}`,
+    tapHint: 'Tap a word to see what it means.',
+    paper: (sender: string) => `Stationery from ${sender}`,
+    notFound: 'This letter can’t be opened yet.',
+  },
+
   story: {
     open: 'Read this unit’s story',
     progress: (now: number, total: number) => `Part ${now} of ${total}`,
