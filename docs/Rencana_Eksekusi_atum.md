@@ -10,7 +10,8 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/Prompt_Opus_atum.md` | Prompt untuk desain kostum dan naskah cerita (Opus) |
 | `docs/Perbaikan_Suara_Partikel_atum.md` | Kata satu suku kata (partikel, angka) diam di pelajaran |
 | `docs/Perbaikan_Konten_atum.md` | お待ち tertulis お町 di Okayama |
-| `docs/PRD_Kostum_atum.md` | Kucing tanpa tumbuh, koban, Toko, migrasi, kostum baru |
+| `docs/PRD_Kostum_atum.md` | Kucing tanpa tumbuh, koban, Toko, migrasi |
+| `docs/PRD_Kostum_Aksesori_atum.md` | Tangan di samping, aksesori tiga tempat, katalog 25 barang (menggantikan bagian gambar kostum di PRD Kostum) |
 | `docs/PRD_Tegami_atum.md` | Surat, ritme ngobrol dan cerita |
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
 
@@ -30,10 +31,13 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | K1 ✓ | Sonnet | Kucing tanpa tumbuh | |
 | K2 ✓ | Sonnet | Koban dan koleksi, migrasi Supabase | K1 |
 | K3 ✓ | Sonnet | Hapus puzzle | K2 |
-| K4 | Sonnet | Lemari dan Toko (gambar lama) | K3 |
-| O1 | **Opus** | Desain kostum, satu batch per sesi | bisa kapan saja |
-| K6 | Sonnet | Aset kostum per batch | K4 dan O1 batch itu disetujui |
-| T1 sampai T8 | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
+| K4 ✓ | Sonnet | Lemari dan Toko (gambar lama) | K3 |
+| ~~O1, K6~~ | | Diganti A1 sampai A4 di `docs/PRD_Kostum_Aksesori_atum.md` (13 November) | |
+| A1 | **Opus** | Tangan kucing di samping badan | |
+| A2 | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko | |
+| A3 | **Opus** | Gambar 25 aksesori, tiga batch | A1 |
+| A4 | Sonnet | Sambungkan aset, hapus kode kostum set | A2 dan A3 |
+| T1 ✓, T2 ✓, T3 sampai T8 | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
 | O2 | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
 | T9 | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
 | T10 | Sonnet | Suara surat | T8 dan V0 |
@@ -44,7 +48,7 @@ Jalur Kostum dan Tegami tidak saling bergantung. Kalau K2 selesai sebelum T5, su
 
 ## Bagian pemilik proyek
 
-Agen menyiapkan semuanya; yang perlu kamu lakukan hanya keputusan dan izin:
+Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan konten; pemilik proyek boleh membatalkan kapan saja. Izin produksi tetap dari pemilik proyek:
 
 | Kapan | Yang kamu lakukan |
 | --- | --- |
