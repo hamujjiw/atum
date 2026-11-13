@@ -14,8 +14,6 @@ import core
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tegami'))
 import naskah  # noqa: E402
 
-# Surat yang sudah dimasukkan. Langkah T8 menambah sisanya (daftar lengkap ada di naskah.LETTERS).
-INCLUDED = ('surat-h3',)
 
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
 PAPERS = SENDERS
@@ -86,8 +84,7 @@ def register_names():
 def define_all():
     LETTERS.clear()
     for d in naskah.LETTERS:
-        if d['id'] in INCLUDED:
-            letter(**from_naskah(d))
+        letter(**from_naskah(d))
 
 
 def _fail(letter_id, message):
