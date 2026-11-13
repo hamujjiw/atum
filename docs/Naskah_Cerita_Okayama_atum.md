@@ -1,6 +1,6 @@
 # Naskah Cerita Okayama
 
-Naskah 8 cerita bergambar untuk unit kedua tiap tahap Okayama (`docs/PRD_Tegami_atum.md` Bagian 5.3), ditulis 13 November 2026 dan **belum disetujui**. **Sumber datanya `tools/content-generator/tegami/cerita_okayama.py`**; dokumen ini hanya tampilan untuk dibaca dan ditinjau. Setelah disetujui, langkah T9 di `docs/Prompt_Sonnet_atum.md` menyalinnya ke `tools/content-generator/kota2/stories2.py`. Kalau naskah diubah, ubah berkas Python itu lalu jalankan:
+Naskah 8 cerita bergambar untuk unit kedua tiap tahap Okayama (`docs/PRD_Tegami_atum.md` Bagian 5.3), ditulis 13 November 2026 dan **disetujui pilot** pada hari yang sama, dengan satu syarat: waktu dibangun (T9), arti setiap baris diambil dari terjemahan kalimat pelajarannya (gaya "Saya", "Anda", "Apakah" seperti 26 cerita lain dan kamus Inggris), bukan dari terjemahan santai di kolom Arti naskah ini. **Sumber datanya `tools/content-generator/tegami/cerita_okayama.py`**; dokumen ini hanya tampilan untuk dibaca dan ditinjau. Setelah disetujui, langkah T9 di `docs/Prompt_Sonnet_atum.md` menyalinnya ke `tools/content-generator/kota2/stories2.py`. Kalau naskah diubah, ubah berkas Python itu lalu jalankan:
 
 ```sh
 python3 tools/content-generator/tegami/check_cerita.py
