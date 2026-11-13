@@ -123,7 +123,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
 
       {SECTIONS.map((section) => (
         <section key={section} className={styles.section}>
-          <h2 className={page.micro}>{t.kana.sections[section]}</h2>
+          <h2 className={page.sectionLabel}>{t.kana.sections[section]}</h2>
           <div className={cx(styles.grid, section === 'yoon' && styles.grid3)}>
             {kanaTable[script][section].flat().map((cell, index) =>
               cell ? (

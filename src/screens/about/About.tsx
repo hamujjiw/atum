@@ -30,9 +30,10 @@ function AboutLayout({ title, children }: { title: string; children: ReactNode }
   const navigate = useNavigate()
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={page.topBar}>
         <IconButton icon="chevronLeft" label={t.about.back} onClick={() => navigate(-1)} />
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={page.topTitle}>{title}</h1>
+        <span aria-hidden="true" />
       </header>
       <main className={styles.body}>{children}</main>
     </div>

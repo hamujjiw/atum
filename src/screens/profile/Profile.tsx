@@ -182,8 +182,8 @@ export function Profile() {
         </div>
 
         <section className={page.card} aria-labelledby="perjalanan">
-          <div className={page.between}>
-            <h2 id="perjalanan" className={styles.cardTitle}>
+          <div className={page.cardHead}>
+            <h2 id="perjalanan" className={page.cardTitle}>
               {t.profile.journeyTitle}
             </h2>
             <span className={styles.stageChip}>
@@ -194,7 +194,7 @@ export function Profile() {
             value={journey.unitsDone / Math.max(1, journey.unitsTotal)}
             label={t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal)}
           />
-          <p className={page.small}>
+          <p className={cx(page.small, styles.center)}>
             {[
               t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal),
               t.profile.journeyKana(counts.kana),
@@ -208,8 +208,8 @@ export function Profile() {
         </section>
 
         <section className={page.card} aria-labelledby="cap-stasiun">
-          <div className={page.between}>
-            <h2 id="cap-stasiun" className={styles.cardTitle}>
+          <div className={page.cardHead}>
+            <h2 id="cap-stasiun" className={page.cardTitle}>
               {t.city.stampsTitle}
             </h2>
             <span className={styles.stageChip}>
@@ -270,8 +270,8 @@ export function Profile() {
         </section>
 
         <section className={page.card} aria-labelledby="aktivitas">
-          <div className={page.between}>
-            <h2 id="aktivitas" className={styles.cardTitle}>
+          <div className={page.cardHead}>
+            <h2 id="aktivitas" className={page.cardTitle}>
               {t.profile.activityTitle}
             </h2>
             <span className={page.small}>{t.profile.weekCount(week.filter(active).length)}</span>
@@ -283,8 +283,8 @@ export function Profile() {
         </section>
 
         <section className={page.card} aria-labelledby="lencana">
-          <div className={page.between}>
-            <h2 id="lencana" className={styles.cardTitle}>
+          <div className={page.cardHead}>
+            <h2 id="lencana" className={page.cardTitle}>
               {t.profile.badgesTitle}
             </h2>
             <span className={page.small}>

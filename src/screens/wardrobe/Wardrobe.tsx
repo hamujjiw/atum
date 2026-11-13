@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
@@ -129,13 +130,14 @@ export function Wardrobe() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={page.topBar}>
         <IconButton
           icon="chevronLeft"
           label={t.wardrobe.back}
           onClick={() => navigate('/profil')}
         />
-        <h1 className={styles.title}>{t.wardrobe.title}</h1>
+        <h1 className={page.topTitle}>{t.wardrobe.title}</h1>
+        <span aria-hidden="true" />
       </header>
       <main className={styles.body}>
         <div className={styles.shell}>

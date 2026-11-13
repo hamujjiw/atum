@@ -128,7 +128,7 @@ export function WordBoard() {
               {cityOf(section.city)?.name}
             </h2>
           )}
-          <h3 className={page.micro}>{t.words.section(section.code, section.title)}</h3>
+          <h3 className={page.sectionLabel}>{t.words.section(section.code, section.title)}</h3>
           <div className={styles.grid}>
             {section.words.map((item) => (
               <button

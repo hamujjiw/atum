@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import page from '@/components/app/Page.module.css'
 import { Icon, type IconName } from '@/components/ui'
 import { FLASH_KEY, FLASH_MIN_WORDS, flashAvailable } from '@/domain/flash'
 import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
@@ -23,9 +24,11 @@ export function PracticeModes({ now }: { now: number }) {
 
   return (
     <section className={styles.modes} aria-labelledby="practice-title">
-      <h2 id="practice-title" className={styles.sectionTitle}>
-        {t.review.practiceTitle}
-      </h2>
+      <div className={page.cardHead}>
+        <h2 id="practice-title" className={page.cardTitle}>
+          {t.review.practiceTitle}
+        </h2>
+      </div>
       <div className={styles.modeGrid}>
         {MODES.map((mode) => {
           const size = practiceSize(mode.kind, srs.items, itemsById, now)

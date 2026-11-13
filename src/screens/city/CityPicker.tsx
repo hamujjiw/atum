@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import fukuokaArt from '@/assets/kota/fukuoka.svg'
 import hiroshimaArt from '@/assets/kota/hiroshima.svg'
 import okayamaArt from '@/assets/kota/okayama.jpg'
+import page from '@/components/app/Page.module.css'
 import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { arrivalPath, FIRST_CITY, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
@@ -40,9 +41,10 @@ export function CityPicker() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={page.topBar}>
         <IconButton icon="chevronLeft" label={t.common.back} onClick={() => navigate('/belajar')} />
-        <h1 className={styles.title}>{t.city.pickerTitle}</h1>
+        <h1 className={page.topTitle}>{t.city.pickerTitle}</h1>
+        <span aria-hidden="true" />
       </header>
       <main className={styles.body}>
         <p className={styles.lead}>{t.city.pickerBody}</p>

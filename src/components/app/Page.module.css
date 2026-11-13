@@ -16,6 +16,7 @@
   font-size: var(--type-title);
   font-weight: var(--type-title-weight);
   line-height: var(--type-title-leading);
+  text-align: center;
 }
 
 .muted {
@@ -119,4 +120,60 @@
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
+}
+
+/* Bar atas dengan tombol kembali: judul di tengah, kolom kanan kosong seukuran tombol supaya judul benar-benar di tengah. */
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: var(--tap-min) 1fr var(--tap-min);
+  align-items: center;
+  gap: var(--space-1);
+  height: 64px;
+  padding: 0 var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.topTitle {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-align: center;
+}
+
+/* Label kelompok di atas kisi: tengah dengan garis tipis di kedua sisi, seperti garis unit di peta. */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.sectionLabel::before,
+.sectionLabel::after {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border);
+  content: '';
+}
+
+/* Kepala kartu atau bagian: judul di tengah, chip atau hitungan di bawahnya. */
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.cardTitle {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }

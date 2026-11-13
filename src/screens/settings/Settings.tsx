@@ -64,13 +64,14 @@ export function Settings() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={page.topBar}>
         <IconButton
           icon="chevronLeft"
           label={t.settings.back}
           onClick={() => navigate('/profil')}
         />
-        <h1 className={styles.title}>{t.settings.title}</h1>
+        <h1 className={page.topTitle}>{t.settings.title}</h1>
+        <span aria-hidden="true" />
       </header>
 
       <main className={styles.body}>

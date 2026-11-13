@@ -44,8 +44,8 @@ export function LettersCard() {
   return (
     <>
       <section className={page.card} aria-labelledby="surat">
-        <div className={page.between}>
-          <h2 id="surat" className={styles.cardTitle}>
+        <div className={page.cardHead}>
+          <h2 id="surat" className={page.cardTitle}>
             {t.letters.profileTitle}
           </h2>
           <span className={page.small}>{t.letters.count(unlocked.length)}</span>

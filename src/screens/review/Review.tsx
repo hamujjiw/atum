@@ -88,7 +88,9 @@ export function Review() {
 
       {all.length > 0 && (
         <section className={page.card}>
-          <h2 className={styles.cardTitle}>{t.review.levels}</h2>
+          <div className={page.cardHead}>
+            <h2 className={page.cardTitle}>{t.review.levels}</h2>
+          </div>
           <BarChart bars={levels} caption={t.review.levels} />
         </section>
       )}

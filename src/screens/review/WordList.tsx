@@ -53,8 +53,8 @@ export function WordList() {
 
   return (
     <section className={styles.words} aria-labelledby="words-title">
-      <div className={page.between}>
-        <h2 id="words-title" className={styles.sectionTitle}>
+      <div className={page.cardHead}>
+        <h2 id="words-title" className={page.cardTitle}>
           {t.review.wordsTitle}
         </h2>
         <span className={page.small}>{t.review.wordsCount(words.length)}</span>
