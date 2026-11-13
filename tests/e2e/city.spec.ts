@@ -24,7 +24,15 @@ test('kota: layar pilih kota menampilkan Fukuoka dan Hiroshima yang masih terkun
   await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
   await expect(page.getByText('Terkunci').first()).toBeVisible()
+  // Tampilan awal hanya plang; kota sekarang terbuka, kota terkunci terbuka lewat plangnya.
+  const fukuoka = page.getByRole('button', { name: /Papan stasiun Fukuoka/ })
+  const hiroshima = page.getByRole('button', { name: /Papan stasiun Hiroshima/ })
+  await expect(fukuoka).toHaveAttribute('aria-expanded', 'true')
+  await expect(hiroshima).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByText(/Tamatkan semua unit Fukuoka, atau lulus tes tiket/)).toBeHidden()
+  await hiroshima.click()
   await expect(page.getByText(/Tamatkan semua unit Fukuoka, atau lulus tes tiket/)).toBeVisible()
+  await expect(fukuoka).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka', async ({

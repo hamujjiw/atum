@@ -425,6 +425,7 @@ export const t: Strings = {
     canDoTitle: 'After this city you can',
     units: (done: number, total: number) => `${done} of ${total} units`,
     here: "You're here",
+    done: 'Done',
     enter: (name: string) => `Go to ${name}`,
     locked: 'Locked',
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,

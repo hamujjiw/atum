@@ -449,6 +449,7 @@ export const t = {
     canDoTitle: 'Setelah kota ini kamu bisa',
     units: (done: number, total: number) => `${done} dari ${total} unit`,
     here: 'Kamu di sini',
+    done: 'Selesai',
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
