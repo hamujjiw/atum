@@ -174,10 +174,13 @@
   --jp-sentence: 24px;
 
   /*
-   * Skala tipografi tetap (PRD Tata Letak). Teks Latin hanya memakai enam peran ini, masing-masing dengan ukuran,
+   * Skala tipografi tetap (PRD Tata Letak). Teks Latin hanya memakai tujuh peran ini, masing-masing dengan ukuran,
    * ketebalan, dan tinggi baris. Token --text-* dan --jp-kana/word/sentence di atas dihapus setelah semua
    * pemakaian pindah ke sini (langkah L2).
    */
+  --type-hero: 48px;
+  --type-hero-weight: var(--font-weight-heavy);
+  --type-hero-leading: 1;
   --type-display: 36px;
   --type-display-weight: var(--font-weight-heavy);
   --type-display-leading: 1.1;
@@ -185,7 +188,7 @@
   --type-title-weight: var(--font-weight-heavy);
   --type-title-leading: 1.2;
   --type-heading: 18px;
-  --type-heading-weight: var(--font-weight-heavy);
+  --type-heading-weight: var(--font-weight-strong);
   --type-heading-leading: 1.3;
   --type-body: 16px;
   --type-body-weight: var(--font-weight);
@@ -208,23 +211,23 @@
   --emoji-md: 44px;
   --emoji-lg: 64px;
   /*
-   * Bar tab: ikon berwarna lembut tanpa ubin. Tiap tab punya isian pastel (--tab-x), garis tepi (--tab-x-line,
-   * di mode gelap sama dengan isian), dan detail di dalamnya (--tab-x-ink) dari keluarga warna yang sama.
+   * Bar tab: ikon ilustrasi mini berwarna lembut tanpa ubin. Tiap tab punya isian pastel (--tab-x), tepi bawah dan
+   * garis luar lembut (--tab-x-edge), dan detail di dalamnya (--tab-x-ink) dari keluarga warna yang sama.
    */
   --tab-icon: 30px;
-  --tab-icon-line: 2px;
   --tab-dot: 5px;
-  --tab-learn: #c7d4fb;
-  --tab-learn-line: var(--ai-700);
+  --tab-highlight: 0.8;
+  --tab-learn: #b3c4f8;
+  --tab-learn-edge: var(--ai-500);
   --tab-learn-ink: var(--ai-700);
-  --tab-review: #c4ecd4;
-  --tab-review-line: var(--matcha-700);
-  --tab-review-ink: var(--matcha-700);
-  --tab-kana: #fde4a6;
-  --tab-kana-line: var(--yama-800);
-  --tab-kana-ink: var(--yama-800);
-  --tab-words: #ffd0c2;
-  --tab-words-line: var(--beni-800);
+  --tab-review: #a8e2c0;
+  --tab-review-edge: var(--matcha-600);
+  --tab-review-ink: var(--matcha-800);
+  --tab-kana: #fcd982;
+  --tab-kana-edge: var(--yama-edge);
+  --tab-kana-ink: var(--yama-900);
+  --tab-words: #ffbfab;
+  --tab-words-edge: var(--beni-600);
   --tab-words-ink: var(--beni-800);
 
   --space-1: 4px;
@@ -359,17 +362,18 @@
     --color-primary-dark: #3550b8;
     --color-primary-ink: var(--ai-300);
     --tab-learn: #9fb3f3;
-    --tab-learn-line: #9fb3f3;
+    --tab-learn-edge: #4a64c9;
     --tab-learn-ink: var(--ai-900);
     --tab-review: #8fd6ad;
-    --tab-review-line: #8fd6ad;
+    --tab-review-edge: #2f9a5c;
     --tab-review-ink: var(--matcha-800);
     --tab-kana: #f5cf6e;
-    --tab-kana-line: #f5cf6e;
+    --tab-kana-edge: var(--yama-edge);
     --tab-kana-ink: var(--yama-900);
     --tab-words: #f7a690;
-    --tab-words-line: #f7a690;
+    --tab-words-edge: var(--beni-600);
     --tab-words-ink: var(--beni-900);
+    --tab-highlight: 0.55;
     --color-primary-soft: #1f3a5e;
     --color-primary-faint: #152a3a;
     --color-primary-border: #3f5fa8;
@@ -443,17 +447,18 @@
 
   --color-primary-ink: var(--ai-300);
   --tab-learn: #9fb3f3;
-  --tab-learn-line: #9fb3f3;
+  --tab-learn-edge: #4a64c9;
   --tab-learn-ink: var(--ai-900);
   --tab-review: #8fd6ad;
-  --tab-review-line: #8fd6ad;
+  --tab-review-edge: #2f9a5c;
   --tab-review-ink: var(--matcha-800);
   --tab-kana: #f5cf6e;
-  --tab-kana-line: #f5cf6e;
+  --tab-kana-edge: var(--yama-edge);
   --tab-kana-ink: var(--yama-900);
   --tab-words: #f7a690;
-  --tab-words-line: #f7a690;
+  --tab-words-edge: var(--beni-600);
   --tab-words-ink: var(--beni-900);
+  --tab-highlight: 0.55;
   --color-primary-soft: #1f3a5e;
   --color-primary-faint: #152a3a;
   --color-primary-border: #3f5fa8;
