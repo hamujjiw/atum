@@ -12,6 +12,7 @@ import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useLetterOffer } from '@/hooks/useLetters'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { useArrivalSeen } from '@/hooks/useArrival'
 import { useAppState } from '@/hooks/useAppState'
@@ -24,8 +25,10 @@ import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { ChatOffer } from './ChatOffer'
+import { LetterOffer } from './LetterOffer'
 import { CityGate, CityHeader } from './CityBoard'
 import { offerChatAgain } from './chatOfferState'
+import { offerLetterAgain, postponedLetters } from './letterOfferState'
 import { FocusCard } from './FocusCard'
 import { LessonPopover } from './LessonPopover'
 import { nextSessionIndex } from './mapLayout'
@@ -70,6 +73,10 @@ export function Home() {
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const splashDone = useSplashDone()
+  // Surat didahulukan dari tawaran ngobrol, dan satu kali buka peta paling banyak satu pop-up.
+  const letterOffer = useLetterOffer()
+  const [letterShown, setLetterShown] = useState(false)
+  const letterPending = letterOffer !== null && !postponedLetters.has(letterOffer.id)
   const [status, setStatus] = useState<Status>(
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
   )
@@ -83,6 +90,7 @@ export function Home() {
     if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
     // Baru selesai satu sesi: obrolan yang tadi ditunda boleh ditawarkan lagi.
     offerChatAgain()
+    offerLetterAgain()
     navigate(location.pathname, { replace: true, state: null })
   }, [location, navigate])
 
@@ -249,6 +257,16 @@ export function Home() {
     window.scrollTo({ top: 0 })
   }
 
+  const popupsReady =
+    rewards === null &&
+    open === null &&
+    sheetUnit === null &&
+    skipTarget === null &&
+    ticketTo === null &&
+    !streakOpen &&
+    loginFor === null &&
+    splashDone
+
   return (
     <div className={styles.screen}>
       <StatsBar onStreak={() => setStreakOpen(true)} />
@@ -345,17 +363,9 @@ export function Home() {
         returnTo={loginFor ?? '/belajar'}
         onClose={() => setLoginFor(null)}
       />
+      <LetterOffer ready={popupsReady} onShown={() => setLetterShown(true)} />
       <ChatOffer
-        ready={
-          rewards === null &&
-          open === null &&
-          sheetUnit === null &&
-          skipTarget === null &&
-          ticketTo === null &&
-          !streakOpen &&
-          loginFor === null &&
-          splashDone
-        }
+        ready={popupsReady && !letterPending && !letterShown}
         onStart={() => navigate('/ngobrol')}
       />
       {toast}

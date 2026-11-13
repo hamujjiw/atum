@@ -53,6 +53,7 @@ export const t: Strings = {
     label: 'Main navigation',
     reviewBadge: (count: number) => `${count} ${plural(count, 'review', 'reviews')} waiting`,
     kanaBadge: "You haven't started the characters yet",
+    letterBadge: 'You have a new letter',
     learn: 'Learn',
     review: 'Review',
     kana: 'Characters',
@@ -475,6 +476,9 @@ export const t: Strings = {
   },
 
   letters: {
+    newLetter: 'New letter',
+    open: 'Open letter',
+    later: 'Later',
     from: (name: string) => `A letter from ${name}`,
     together: 'your friends',
     sentFrom: (place: string) => `Sent from ${place}`,

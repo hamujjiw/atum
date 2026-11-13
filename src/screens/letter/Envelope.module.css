@@ -1,0 +1,193 @@
+/* Amplop Tegami. Gerak buka (±1,1 dtk) terdaftar di Keputusan bagian 10 dan mati di prefers-reduced-motion. */
+.envelope {
+  position: relative;
+  display: block;
+  width: var(--w, 248px);
+  aspect-ratio: 248 / 166;
+  perspective: 900px;
+}
+
+.envelope > * {
+  position: absolute;
+}
+
+.envelope svg {
+  display: block;
+  overflow: visible;
+}
+
+.float {
+  animation:
+    env-in 420ms var(--ease-spring) both,
+    env-bob 2.8s ease-in-out 600ms infinite;
+}
+
+.back,
+.front {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.back {
+  z-index: 0;
+}
+
+.front {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.paper {
+  top: 7%;
+  right: 8%;
+  left: 8%;
+  z-index: 2;
+  height: 77%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--letter-paper);
+  box-shadow: 0 0 0 2px var(--letter-edge);
+  opacity: 0;
+  transition:
+    transform 460ms var(--ease-spring) 380ms,
+    opacity 1ms 140ms;
+}
+
+.paperBand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 20%;
+  background: var(--band);
+}
+
+.paperLines {
+  position: absolute;
+  inset: 28% 6% 6%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    var(--letter-line) 10px 12px
+  );
+}
+
+.flap {
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 4;
+  height: 67.5%;
+  transform-origin: 50% 1.8px;
+  transform-style: preserve-3d;
+  transition:
+    transform 420ms var(--ease-out) 140ms,
+    z-index 0s 340ms;
+  filter: drop-shadow(0 3px 0 rgb(31 36 48 / 9%));
+}
+
+.flap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.flapIn {
+  transform: rotateY(180deg);
+}
+
+.stamp {
+  top: 31%;
+  right: 9%;
+  z-index: 5;
+  width: 40px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 3px;
+  background: var(--letter-paper);
+  transform: rotate(6deg);
+  -webkit-mask:
+    radial-gradient(circle at 3px 3px, transparent 2.4px, #000 2.6px) -3px -3px / 6px 6px,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(circle at 3px 3px, transparent 2.4px, #000 2.6px) -3px -3px / 6px 6px,
+    linear-gradient(#000 0 0) content-box;
+}
+
+.stampFace {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.seal {
+  top: 62.7%;
+  left: 50%;
+  z-index: 6;
+  width: 50px;
+  height: 50px;
+  margin: -25px 0 0 -25px;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms ease;
+}
+
+.opening {
+  animation: none;
+}
+
+.opening .seal {
+  opacity: 0;
+  transform: scale(1.35) rotate(-20deg);
+}
+
+.opening .flap,
+.opened .flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+}
+
+.opening .paper {
+  opacity: 1;
+  transform: translateY(-47%);
+}
+
+.opened .seal {
+  display: none;
+}
+
+@keyframes env-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86) rotate(-4deg);
+  }
+}
+
+@keyframes env-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .paper,
+  .flap,
+  .seal {
+    animation: none;
+    transition: none;
+  }
+}

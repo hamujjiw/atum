@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from 'react-router'
 import { Cat } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
+import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -21,6 +22,7 @@ export function NavItems({
   const { due } = useStats()
   const { srs } = useAppState()
   const { pathname } = useLocation()
+  const hasNewLetter = useLetters().fresh.length > 0
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
   const link = ({ isActive }: { isActive: boolean }) => cx(itemClass, isActive && activeClass)
   return (
@@ -67,8 +69,12 @@ export function NavItems({
           })
         }
       >
-        <Cat face size={32} animated={false} label="" />
+        <span className={styles.iconWrap}>
+          <Cat face size={32} animated={false} label="" />
+          {hasNewLetter && <span className={styles.dot} aria-hidden="true" />}
+        </span>
         {t.nav.profile}
+        {hasNewLetter && <span className="sr-only">, {t.nav.letterBadge.toLowerCase()}</span>}
       </NavLink>
     </>
   )

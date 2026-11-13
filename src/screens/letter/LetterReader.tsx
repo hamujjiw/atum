@@ -72,10 +72,12 @@ interface LetterReaderProps {
   onClose: () => void
   /** Ketuk Selesai membaca di lembar terakhir. */
   onDoneReading: () => void
+  /** Kartu membesar dari tengah setelah amplop dibuka (gerak yang terdaftar di Keputusan bagian 10). */
+  entrance?: 'unfold'
 }
 
 /** Pembaca surat: kertas dengan pita pengirim, lembar yang digeser, dan arti ketuk dengan Simpan. */
-export function LetterReader({ letter, onClose, onDoneReading }: LetterReaderProps) {
+export function LetterReader({ letter, onClose, onDoneReading, entrance }: LetterReaderProps) {
   const catName = useCatName()
   const { srs } = useAppState()
   const needsFurigana = useFurigana()
@@ -215,7 +217,11 @@ export function LetterReader({ letter, onClose, onDoneReading }: LetterReaderPro
   const popSaved = popId !== undefined && saved.has(popId)
 
   return (
-    <div className={styles.card} role="dialog" aria-label={t.letters.from(name)}>
+    <div
+      className={cx(styles.card, entrance === 'unfold' && styles.unfold)}
+      role="dialog"
+      aria-label={t.letters.from(name)}
+    >
       <div className={styles.head}>
         <div className={styles.who}>
           <b>{t.letters.from(name)}</b>

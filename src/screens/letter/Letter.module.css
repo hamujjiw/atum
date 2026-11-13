@@ -24,6 +24,10 @@
   animation: card-in var(--duration-base) var(--ease-out) both;
 }
 
+.unfold {
+  animation: unfold 440ms var(--ease-spring) both;
+}
+
 .head {
   display: flex;
   align-items: center;
@@ -459,6 +463,13 @@
   }
 }
 
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.62);
+  }
+}
+
 @keyframes card-in {
   from {
     opacity: 0;
@@ -493,6 +504,7 @@
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .card,
+  .unfold,
   .pageIn,
   .pop {
     animation: none;

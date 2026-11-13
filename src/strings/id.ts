@@ -72,6 +72,7 @@ export const t = {
     label: 'Navigasi utama',
     reviewBadge: (count: number) => `${count} ulangan menunggu`,
     kanaBadge: 'Belum mulai belajar huruf',
+    letterBadge: 'Ada surat baru',
     learn: 'Belajar',
     review: 'Ulangan',
     kana: 'Huruf',
@@ -505,6 +506,9 @@ export const t = {
   },
 
   letters: {
+    newLetter: 'Surat baru',
+    open: 'Buka surat',
+    later: 'Nanti saja',
     from: (name: string) => `Surat dari ${name}`,
     together: 'teman-temanmu',
     sentFrom: (place: string) => `Dikirim dari ${place}`,

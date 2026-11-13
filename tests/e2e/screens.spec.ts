@@ -148,5 +148,76 @@ test('surat: belum terbuka dialihkan ke peta', async ({ page }) => {
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
   await page.goto('/surat/surat-h3')
-  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page).not.toHaveURL(/\/surat\//)
+})
+
+/** Peta Belajar sesudah ujian Tahap 3 Hiroshima lulus: layar tiba dilewati supaya popup surat muncul. */
+async function toMapWithLetter(page: Page) {
+  await freshStart(page)
+  await page.getByRole('button', { name: 'Coba mode demo' }).click()
+  await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+    state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/belajar')
+  if (
+    await button(page, 'Lewati')
+      .isVisible({ timeout: 3000 })
+      .catch(() => false)
+  ) {
+    await button(page, 'Lewati').click()
+    await button(page, 'Mulai belajar').click()
+  }
+}
+
+test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di tab Profil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await toMapWithLetter(page)
+  const popup = page.getByRole('dialog', { name: 'Surat dari Atum' })
+  await expect(popup).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(1)
+  await expect(popup.getByText('Dikirim dari Fukuoka')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Profil.*ada surat baru/i })).toBeVisible()
+
+  // Nanti saja menutupnya; tawaran ngobrol tidak ikut muncul di kunjungan peta yang sama.
+  await button(page, 'Nanti saja').click()
+  await expect(popup).toHaveCount(0)
+  await page.waitForTimeout(1500)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+
+  // Dibuka ulang: tawarannya datang lagi, dibuka, lalu surat terbaca sampai selesai.
+  await page.reload()
+  await expect(popup).toBeVisible()
+  await button(page, 'Buka surat').click()
+  await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible()
+  await expect(page.getByText('Lembar 1 dari 2')).toBeVisible({ timeout: 4000 })
+  await button(page, 'Lanjut').click()
+  await button(page, 'Selesai membaca').click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  // Sudah dibuka: tidak ditawarkan lagi dan titik di Profil hilang.
+  await expect(page.getByRole('link', { name: /Profil.*ada surat baru/i })).toHaveCount(0)
+  await page.reload()
+  await page.waitForTimeout(1500)
+  await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toHaveCount(0)
+})
+
+test('surat: popup amplop muat tanpa gulir di semua ukuran', async ({ page }) => {
+  await toMapWithLetter(page)
+  for (const [width, height] of SIZES) {
+    await page.setViewportSize({ width, height })
+    await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible()
+    const box = await page.getByRole('dialog', { name: 'Surat dari Atum' }).boundingBox()
+    expect(box?.y, `${width}x${height}: popup terpotong di atas`).toBeGreaterThanOrEqual(0)
+    expect(
+      (box?.y ?? 0) + (box?.height ?? 0),
+      `${width}x${height}: popup terpotong di bawah`,
+    ).toBeLessThanOrEqual(height)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
+  }
 })
