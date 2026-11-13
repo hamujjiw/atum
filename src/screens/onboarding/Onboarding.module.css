@@ -245,14 +245,16 @@
     height: 80px;
   }
 
-  .body {
+  /* Isi dan tombol utama satu blok di tengah layar; tinggi blok mengikuti langkahnya. */
+  .screen > .body {
+    flex: 0 0 auto;
+    margin-top: auto;
     padding-top: var(--space-6);
   }
 
   .body[data-grid] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-content: start;
   }
 
   .body[data-grid] .title {
@@ -265,15 +267,18 @@
     line-height: var(--type-display-leading);
   }
 
-  .foot {
+  .screen > .foot {
+    position: static;
     display: flex;
-    justify-content: flex-end;
-    padding: var(--space-6) max(20px, calc((100% - 640px) / 2));
-    border-top: 2px solid var(--color-border);
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: auto;
+    padding: var(--space-6) var(--space-5) var(--space-8);
+    border-top: 0;
   }
 
-  .foot > button {
-    width: auto;
-    min-width: 200px;
+  .screen > .foot > button {
+    width: min(100%, 360px);
   }
 }

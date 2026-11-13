@@ -512,48 +512,50 @@ export function LessonPlayer({
                 </SpeakerMood>
               </AidContext>
 
-              {phase === 'checked' && lastCorrect !== null && (
-                <FeedbackPanel
-                  correct={lastCorrect}
-                  title={
-                    lastCorrect
-                      ? question.type === 'L05'
-                        ? t.feedback.sweep
-                        : praise
-                      : t.feedback.wrong
-                  }
-                  detail={feedbackDetail()}
-                  leaving={leaving}
-                  onContinue={next}
-                />
-              )}
-              {/* Bar bawah tetap memakan tempat saat lembar umpan balik tampil, supaya pilihan tidak bergeser. */}
-              {question.type === 'L08' ? (
-                <div
-                  className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
-                  aria-hidden={phase === 'checked' || undefined}
-                >
-                  <Button block variant="ghost" onClick={() => onMatchDone(false)}>
-                    {t.questions.traceSkip}
-                  </Button>
-                </div>
-              ) : (
-                question.type !== 'L05' && (
+              <div className={styles.dock}>
+                {phase === 'checked' && lastCorrect !== null && (
+                  <FeedbackPanel
+                    correct={lastCorrect}
+                    title={
+                      lastCorrect
+                        ? question.type === 'L05'
+                          ? t.feedback.sweep
+                          : praise
+                        : t.feedback.wrong
+                    }
+                    detail={feedbackDetail()}
+                    leaving={leaving}
+                    onContinue={next}
+                  />
+                )}
+                {/* Bar bawah tetap memakan tempat saat lembar umpan balik tampil, supaya pilihan tidak bergeser. */}
+                {question.type === 'L08' ? (
                   <div
                     className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
                     aria-hidden={phase === 'checked' || undefined}
                   >
-                    <Button block disabled={!canCheck} onClick={check}>
-                      {silent ? t.common.continue : t.common.check}
+                    <Button block variant="ghost" onClick={() => onMatchDone(false)}>
+                      {t.questions.traceSkip}
                     </Button>
-                    {silent && (
-                      <Button block variant="ghost" onClick={() => grade(false)}>
-                        {t.placement.dontKnow}
-                      </Button>
-                    )}
                   </div>
-                )
-              )}
+                ) : (
+                  question.type !== 'L05' && (
+                    <div
+                      className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
+                      aria-hidden={phase === 'checked' || undefined}
+                    >
+                      <Button block disabled={!canCheck} onClick={check}>
+                        {silent ? t.common.continue : t.common.check}
+                      </Button>
+                      {silent && (
+                        <Button block variant="ghost" onClick={() => grade(false)}>
+                          {t.placement.dontKnow}
+                        </Button>
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
             </>
           )}
 

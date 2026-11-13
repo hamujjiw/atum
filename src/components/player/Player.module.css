@@ -606,41 +606,69 @@
   }
 }
 
-/* Desktop: soal di kolom tengah, bar bawah selebar layar dengan tombol di kanan. */
+/* Di HP bar bawah dan lembar umpan balik punya posisi sendiri; pembungkusnya tidak ikut. */
+.dock {
+  display: contents;
+}
+
+/*
+ * Desktop: soal, tombol Periksa, dan umpan balik satu blok di tengah layar. Lembar umpan balik muncul
+ * di tempat tombol (satu sel grid dengan bar bawah yang disembunyikan), jadi Lanjut ada di tempat Periksa.
+ */
 @media (min-width: 1024px) {
   .top,
-  .body {
+  .body,
+  .dock {
     width: 100%;
     max-width: 680px;
     margin-inline: auto;
   }
 
-  .foot,
-  .feedback {
-    padding-inline: max(20px, calc((100% - 640px) / 2));
+  .screen > .body {
+    flex: 0 0 auto;
+    margin-top: auto;
+    gap: var(--space-6);
   }
 
-  .feedback {
+  .dock {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    padding-block: 28px;
-    border-radius: 0;
+    margin-bottom: auto;
+  }
+
+  .dock > * {
+    grid-area: 1 / 1;
   }
 
   .foot {
+    position: static;
     flex-direction: row-reverse;
-    justify-content: flex-start;
-    padding-block: 24px;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-5);
   }
 
-  .foot > button,
+  .foot > button {
+    width: min(100%, 360px);
+  }
+
+  /* Menimpa bar bawah tanpa menambah tinggi blok, jadi pilihan tidak bergeser saat umpan balik muncul. */
+  .feedback {
+    position: absolute;
+    inset: var(--space-4) 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: var(--space-5);
+    border-radius: var(--radius-card);
+  }
+
   .feedback > button {
     width: auto;
-    min-width: 200px;
+    min-width: 160px;
   }
 
   .fbPeek {
-    right: max(26px, calc((100% - 640px) / 2 + 6px));
+    display: none;
   }
 }

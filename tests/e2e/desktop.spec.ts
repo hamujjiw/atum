@@ -40,6 +40,18 @@ test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ pa
   const [budaya, kerja] = [await reasons.nth(0).boundingBox(), await reasons.nth(1).boundingBox()]
   expect(kerja?.y).toBe(budaya?.y)
   await expectNoHorizontalScroll(page)
+
+  // Tombol Lanjut menempel di bawah pilihan terakhir dan berada di tengah kolom isi.
+  const options = page.getByRole('radio')
+  let lowest = 0
+  for (let index = 0; index < (await options.count()); index += 1) {
+    const rect = await options.nth(index).boundingBox()
+    lowest = Math.max(lowest, (rect?.y ?? 0) + (rect?.height ?? 0))
+  }
+  const next = await box(page, 'main button:has-text("Lanjut")')
+  expect(next.y - lowest).toBeLessThanOrEqual(80)
+  const column = await box(page, 'main > div:has(h1)')
+  expect(Math.abs(next.x + next.width / 2 - (column.x + column.width / 2))).toBeLessThanOrEqual(40)
 })
 
 test('desktop: Pengaturan tampil di kolom tengah dengan menu dan panel kanan', async ({ page }) => {
