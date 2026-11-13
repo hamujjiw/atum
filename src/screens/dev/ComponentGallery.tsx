@@ -94,19 +94,25 @@ export function ComponentGallery() {
       </Section>
 
       <Section title="Tipografi">
-        <p className={styles.typeDisplay}>Judul besar 34</p>
-        <p className={styles.typeTitle}>Judul layar 26</p>
-        <p className={styles.typeHeading}>Subjudul 20</p>
-        <p>Teks isi 16 untuk penjelasan singkat.</p>
-        <p className={styles.typeSmall}>Teks kecil 14</p>
-        <p className={styles.typeMicro}>Label 13</p>
+        <p className={styles.typeHero}>Angka pahlawan 48 · --type-hero</p>
+        <p className={styles.typeDisplay}>Angka besar 36 · --type-display</p>
+        <p className={styles.typeTitle}>Judul layar 24 · --type-title</p>
+        <p className={styles.typeHeading}>Judul kartu 18 · --type-heading</p>
+        <p className={styles.typeBody}>Isi 16 untuk penjelasan singkat · --type-body</p>
+        <p className={styles.typeCaption}>Keterangan 14 · --type-caption</p>
+        <p className={styles.typeLabel}>Label 13 · --type-label</p>
         <div className={styles.jpRow}>
-          <Jp size="kana">あ</Jp>
-          <Jp size="word">ほん</Jp>
+          <Jp className={styles.jpSm}>ほん</Jp>
+          <span className={styles.typeLabel}>--jp-sm</span>
+          <Jp className={styles.jpMd}>これは</Jp>
+          <span className={styles.typeLabel}>--jp-md</span>
+          <Jp className={styles.jpLg}>ほん</Jp>
+          <span className={styles.typeLabel}>--jp-lg</span>
+          <Jp className={styles.jpXl}>ほん</Jp>
+          <span className={styles.typeLabel}>--jp-xl</span>
+          <Jp className={styles.jpHero}>あ</Jp>
+          <span className={styles.typeLabel}>--jp-hero</span>
         </div>
-        <Jp size="sentence" as="p">
-          これはほんです。
-        </Jp>
       </Section>
 
       <Section title="Tombol">

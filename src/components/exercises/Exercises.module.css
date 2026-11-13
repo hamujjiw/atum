@@ -1,6 +1,7 @@
 .title {
-  font-size: 24px;
-  line-height: 1.25;
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
   letter-spacing: -0.015em;
 }
 
@@ -9,7 +10,9 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--color-accent-text);
-  font-size: var(--text-micro);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -40,14 +43,15 @@
 }
 
 .kanaCardLatin {
-  font-size: 64px;
+  font-size: var(--jp-hero);
 }
 
 .choiceHint {
   display: block;
   color: var(--color-text-muted);
-  font-size: var(--text-small);
-  line-height: 1.2;
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 /*
@@ -88,16 +92,18 @@
 }
 
 .romaji {
-  font-size: 24px;
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
 }
 
 .kanaChoice {
-  font-size: 36px;
+  font-size: var(--jp-lg);
   line-height: 1.2;
 }
 
 .jpChoice {
-  font-size: 20px;
+  font-size: var(--jp-sm);
 }
 
 /*
@@ -155,17 +161,17 @@
 }
 
 .pictureEmoji {
-  font-size: 60px;
+  font-size: var(--emoji-lg);
   line-height: 1;
 }
 
 .pictureWord {
-  font-size: 20px;
+  font-size: var(--jp-sm);
 }
 
 .fillSentence {
   margin: var(--space-1) 0;
-  font-size: 22px;
+  font-size: var(--jp-md);
   line-height: 1.6;
 }
 
@@ -275,12 +281,12 @@
 }
 
 .bubbleJp {
-  font-size: 21px;
+  font-size: var(--jp-sm);
   line-height: 1.4;
 }
 
 .bubbleKanji {
-  font-size: 44px;
+  font-size: var(--jp-xl);
   line-height: 1.2;
 }
 
@@ -304,19 +310,20 @@
   padding: var(--space-1) var(--space-3);
   background: var(--color-primary);
   color: var(--color-on-color);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
   text-align: center;
 }
 
 .signText {
-  font-size: 52px;
+  font-size: var(--jp-xl);
   line-height: 1.2;
   letter-spacing: 0.08em;
 }
 
 .bubbleText {
-  font-size: var(--text-heading);
+  font-size: var(--jp-sm);
   line-height: 1.3;
 }
 
@@ -349,8 +356,9 @@
   border-radius: var(--radius-choice);
   background: transparent;
   box-shadow: 0 4px 0 var(--color-border-strong);
-  font-size: var(--text-body);
-  line-height: 1.25;
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
   text-align: center;
   transition:
     border-color var(--duration-fast) var(--ease-out),
@@ -364,7 +372,7 @@
 }
 
 .matchTile[lang='ja'] {
-  font-size: 22px;
+  font-size: var(--jp-sm);
 }
 
 .matchSelected {
@@ -442,7 +450,7 @@
   border-radius: var(--radius-choice);
   background: transparent;
   box-shadow: 0 4px 0 var(--color-border-strong);
-  font-size: 22px;
+  font-size: var(--jp-sm);
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -452,7 +460,7 @@
 }
 
 .tokenWord {
-  font-size: var(--text-card-title);
+  font-size: var(--jp-sm);
 }
 
 .tokenEmpty {
@@ -474,7 +482,9 @@
 
 .typeLabel {
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .typeInput {
@@ -484,7 +494,7 @@
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  font-size: 28px;
+  font-size: var(--jp-md);
   outline: none;
   transition:
     border-color var(--duration-fast) var(--ease-out),
@@ -517,7 +527,9 @@
   border-radius: var(--radius-pill);
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .chipRow {
@@ -536,7 +548,9 @@
   border-radius: var(--radius-card);
   background: var(--color-background-2);
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .muted {
@@ -671,7 +685,9 @@
 
 .bubbleContext {
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .blank {
@@ -715,12 +731,16 @@
 .traceRomaji {
   flex: 1;
   color: var(--color-primary-ink);
-  font-size: var(--text-heading);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }
 
 .traceHelp {
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .traceWrap {
@@ -789,7 +809,9 @@
 .traceStatus {
   min-height: 1.5em;
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
   text-align: center;
 }
 
@@ -859,8 +881,9 @@
   align-items: center;
   gap: var(--space-1);
   color: var(--color-accent-text);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
 }
 
 .wordSay {
@@ -870,29 +893,31 @@
 }
 
 .wordEmoji {
-  font-size: 60px;
+  font-size: var(--emoji-lg);
   line-height: 1.1;
 }
 
 .wordEmojiSmall {
-  font-size: 40px;
+  font-size: var(--emoji-md);
   line-height: 1.1;
 }
 
 .wordJp {
-  font-size: 30px;
+  font-size: var(--jp-lg);
   line-height: 1.5;
 }
 
 .wordRomaji {
   color: var(--color-text-2);
-  font-size: var(--text-small);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .wordMeaning {
-  font-size: 22px;
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.3;
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
   text-wrap: balance;
 }
 
@@ -916,7 +941,9 @@
 /* HP pendek (misalnya iPhone mini di Safari): soal dirapatkan lagi supaya tetap muat satu layar. */
 @media (max-height: 720px) {
   .title {
-    font-size: 21px;
+    font-size: var(--type-heading);
+    font-weight: var(--type-heading-weight);
+    line-height: var(--type-heading-leading);
   }
 
   .speech {
@@ -946,15 +973,11 @@
   }
 
   .wordEmoji {
-    font-size: 50px;
+    font-size: var(--emoji-md);
   }
 
   .wordJp {
-    font-size: 26px;
-  }
-
-  .bubbleJp {
-    font-size: 19px;
+    font-size: var(--jp-md);
   }
 
   .bubble {
