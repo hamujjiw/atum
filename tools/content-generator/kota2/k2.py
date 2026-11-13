@@ -33,6 +33,8 @@ SORENI = pattern('soreni', 'それに', 'selain itu', 'besides', 'それに、�
 KARA_F = pattern('kara-futsuu', '(biasa)から、〜', 'karena ~ (bentuk biasa)', 'because ~ (plain form)',
                  'つかれたから、かえる')
 spare('ながら', NAGARA)
+# Ubin cadangan ながら berdiri sendiri di bank kata, jadi perlu bacaan dan arti ketuk.
+gloss('ながら', 'ながら', 'sambil', 'while', always=True)
 
 VERBS['vocab:shimasu'].setdefault('stem', ('し', 'し'))
 

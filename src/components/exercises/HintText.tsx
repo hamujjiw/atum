@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { furiganaParts, hasKanji, tokenize, type Segment } from '@/domain/hints'
 import { wordMora } from '@/domain/ruby'
+import { kanaToRomaji } from '@/domain/romaji'
 import { useAid, useFurigana, useReadingAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { displayGlossary } from '@/services/local/contentService'
@@ -18,62 +19,53 @@ interface HintTextProps {
 
 const isKanjiWord = (segment: Segment) => Boolean(segment.gloss?.kana) && hasKanji(segment.text)
 
-const romajiOfKana = (kana: string) =>
-  wordMora(kana)
-    .map((unit) => unit.romaji ?? '')
-    .join('')
+const SPACE = /^\s+$/
+const PIECES = /[。、？！?!.,\s]+|[^。、？！?!.,\s]+/g
+const isWord = (text: string) => !/^[。、？！?!.,\s]+$/.test(text)
+
+/** Romaji satu kata utuh, termasuk okurigana dan konjugasinya (行きました jadi ikimashita). */
+function romajiOf(segment: Segment): string {
+  const { gloss } = segment
+  if (gloss?.romaji) return gloss.romaji
+  return kanaToRomaji(gloss?.kana ?? segment.text)
+}
 
 /**
- * Furigana di atas bagian kanji; bagian kana di kata yang sama tampil biasa. Kalau kalimatnya sedang memakai
- * romaji, bacaannya juga ditulis dalam romaji supaya satu kalimat tidak mencampur dua jenis bantuan.
+ * Potongan yang tampil: kata dari kamus utuh, sedangkan huruf di luar kamus dipisah jadi tanda baca dan
+ * kata supaya tanda baca tidak ikut diberi bacaan.
  */
-function Furigana({
-  segment,
-  visible,
-  romaji,
-}: {
-  segment: Segment
-  visible: boolean
-  romaji: boolean
-}) {
+function pieces(segments: Segment[]): Segment[] {
+  return segments.flatMap((segment) =>
+    segment.gloss
+      ? [segment]
+      : (segment.text.match(PIECES) ?? []).map((text): Segment => ({ text })),
+  )
+}
+
+/** Romaji di tengah atas satu kata utuh. */
+function WordRomaji({ segment, hidden }: { segment: Segment; hidden: boolean }) {
+  return (
+    <ruby>
+      {segment.text}
+      <rt lang="ja-Latn" className={cx(hidden && styles.rtHidden)}>
+        {romajiOf(segment)}
+      </rt>
+    </ruby>
+  )
+}
+
+/** Furigana di atas bagian kanji; okurigana di kata yang sama tampil biasa, seperti furigana di buku. */
+function Furigana({ segment }: { segment: Segment }) {
   return (
     <>
       {furiganaParts(segment.text, segment.gloss?.kana ?? '').map((part, index) =>
         part.reading ? (
           <ruby key={index}>
             {part.text}
-            {romaji ? (
-              <rt lang="ja-Latn" className={cx(!visible && styles.rtHidden)}>
-                {romajiOfKana(part.reading)}
-              </rt>
-            ) : (
-              <rt className={cx(styles.furigana, !visible && styles.rtHidden)}>{part.reading}</rt>
-            )}
+            <rt className={styles.furigana}>{part.reading}</rt>
           </ruby>
         ) : (
           <span key={index}>{part.text}</span>
-        ),
-      )}
-    </>
-  )
-}
-
-/** Romaji tampil untuk seluruh kata bila ada satu suku kata yang hurufnya belum dikuasai. */
-function Ruby({ segment, withRuby }: { segment: Segment; withRuby: (mora: string) => boolean }) {
-  const units = wordMora(segment.text, segment.gloss?.romaji)
-  const visible = units.some((unit) => withRuby(unit.text))
-  return (
-    <>
-      {units.map((unit, index) =>
-        unit.romaji ? (
-          <ruby key={index}>
-            {unit.text}
-            <rt lang="ja-Latn" className={cx(!visible && styles.rtHidden)}>
-              {unit.romaji}
-            </rt>
-          </ruby>
-        ) : (
-          <span key={index}>{unit.text}</span>
         ),
       )}
     </>
@@ -91,7 +83,7 @@ export function HintText({
 }: HintTextProps) {
   const { taps } = useAid()
   const hints = hintsProp && taps
-  const segments = useMemo(() => tokenize(text, displayGlossary), [text])
+  const segments = useMemo(() => pieces(tokenize(text, displayGlossary)), [text])
   const needsRomaji = useReadingAid()
   const needsFurigana = useFurigana()
   const withFurigana = (segment: Segment) =>
@@ -101,8 +93,10 @@ export function HintText({
       !isKanjiWord(segment) &&
       wordMora(segment.text, segment.gloss?.romaji).some((unit) => needsRomaji(unit.text)),
   )
-  const showRuby = romajiShown || segments.some(withFurigana)
-  const withRuby = (mora: string) => showRuby && needsRomaji(mora)
+  // Bacaan berlaku untuk seluruh kalimat: begitu satu kata perlu bantuan, semua kata diberi bacaan supaya
+  // tidak ada kata yang bolong di tengah kalimat.
+  const furiganaShown = !romajiShown && segments.some(withFurigana)
+  const showRuby = romajiShown || furiganaShown
   const [open, setOpen] = useState<number | null>(() => {
     if (!hints) return null
     const index = segments.findIndex((segment) => openIds.includes(segment.gloss?.id ?? ''))
@@ -130,19 +124,22 @@ export function HintText({
   }, [open])
 
   const content = (segment: Segment) => {
-    if (!showRuby) return segment.text
-    if (isKanjiWord(segment))
-      return <Furigana segment={segment} visible={withFurigana(segment)} romaji={romajiShown} />
-    return <Ruby segment={segment} withRuby={withRuby} />
+    if (!showRuby || !isWord(segment.text)) return segment.text
+    // Soal cara baca kanji: bacaan kata berkanji tidak boleh tampil.
+    const hidden = !furigana && hasKanji(segment.text)
+    if (romajiShown) return <WordRomaji segment={segment} hidden={hidden} />
+    if (isKanjiWord(segment) && !hidden) return <Furigana segment={segment} />
+    return segment.text
   }
 
   return (
     <span ref={root} lang="ja" className={cx(styles.text, showRuby && styles.withRuby, className)}>
       {segments.map((segment, index) => {
         const { gloss } = segment
+        if (showRuby && SPACE.test(segment.text)) return null
         if (!gloss || !hints) {
           return (
-            <span key={index} className={cx(gloss && styles.plainWord)}>
+            <span key={index} className={cx(isWord(segment.text) && styles.plainWord)}>
               {content(segment)}
             </span>
           )
@@ -170,8 +167,8 @@ export function HintText({
                 style={{ '--shift': `${shift}px` } as CSSProperties}
               >
                 {gloss.meaning}
-                {/* Cara baca hanya untuk kata berkanji yang furigananya sudah tidak tampil. */}
-                {isKanjiWord(segment) && !withFurigana(segment) && (
+                {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
+                {isKanjiWord(segment) && !showRuby && (
                   <span className={styles.reading} lang="ja">
                     {gloss.kana}
                   </span>

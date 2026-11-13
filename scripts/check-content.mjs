@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { checkLocale } from './i18n/check.mjs'
+import { readingGaps } from './reading-audit.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -391,6 +392,12 @@ const contentFiles = (dir) =>
 for (const file of contentFiles('')) findOMachi(read(file), '', file)
 
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
+
+// Setiap kata di teks yang tampil dengan bacaan harus punya bacaan (docs/Perbaikan_Bacaan_atum.md).
+for (const gap of readingGaps())
+  problems.push(
+    `${gap.where}: 「${gap.piece}」 di 「${gap.text}」 tanpa bacaan (tambahkan ke kamus generator)`,
+  )
 
 if (problems.length) {
   console.error(problems.join('\n'))

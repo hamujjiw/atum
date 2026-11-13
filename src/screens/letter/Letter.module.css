@@ -260,14 +260,24 @@
   opacity: 0.92;
 }
 
+.text ruby {
+  position: relative;
+}
+
+/* Furigana 11 px (pengecualian di Keputusan bagian 6) diletakkan di atas kanji tanpa ikut tata letak ruby,
+   supaya tinggi baris kertas tetap 34 px. */
 .text ruby rt {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
   font-family: var(--font-jp);
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 400;
-  /* Tinggi kotaknya kecil supaya furigana tidak membesarkan tinggi baris (tetap 34 px). */
-  line-height: 0;
+  line-height: 1;
   letter-spacing: 0;
+  white-space: nowrap;
   color: var(--letter-muted);
+  transform: translate(-50%, 1px);
 }
 
 .w {

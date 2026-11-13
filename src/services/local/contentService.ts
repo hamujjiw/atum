@@ -84,6 +84,15 @@ const glossary = new Map<string, Gloss>([
     ),
 ])
 
+// Kata yang kini ditulis dengan kanji tetap muncul dalam kana di unit sebelum kanjinya diajarkan
+// (げつようび untuk 月曜日), jadi bentuk kananya juga dikenali sebagai kata. Satu huruf dilewati karena
+// bentrok dengan partikel.
+for (const item of itemList) {
+  if (item.type !== 'vocab' || item.letter || !item.kana || item.kana.length < 2) continue
+  if (glossary.has(item.kana) || !hasKanji(item.jp)) continue
+  glossary.set(item.kana, { romaji: item.romaji ?? '', meaning: item.meaning ?? '', id: item.id })
+}
+
 /**
  * Bentuk kanji dari kata yang dikenalkan dalam kana (今日 dari きょう, 好きです dari すきです), panjang dulu.
  * Rekaman suara dibuat dari teks aslinya, jadi teks berkanji dicari lagi lewat bentuk kananya.

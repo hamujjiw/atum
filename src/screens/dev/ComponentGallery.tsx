@@ -16,7 +16,9 @@ import {
   Skeleton,
   type ChoiceState,
 } from '@/components/ui'
+import { HintText } from '@/components/exercises/HintText'
 import { CAT_MOODS, type CatMood } from '@/domain/mascot'
+import { AidContext, FULL_AID, KANA_READER_AID } from '@/hooks/useReadingAid'
 import { t } from '@/strings'
 import styles from './ComponentGallery.module.css'
 
@@ -162,6 +164,18 @@ export function ComponentGallery() {
         <ChoiceDemo />
       </Section>
 
+      <Section title="Bacaan kalimat (romaji)">
+        <AidContext value={FULL_AID}>
+          <ReadingSamples />
+        </AidContext>
+      </Section>
+
+      <Section title="Bacaan kalimat (furigana)">
+        <AidContext value={KANA_READER_AID}>
+          <ReadingSamples />
+        </AidContext>
+      </Section>
+
       <Section title="Pilihan vertikal (L03)">
         <div className={styles.stack}>
           <ChoiceButton state="idle">Itu payung.</ChoiceButton>
@@ -247,6 +261,26 @@ export function ComponentGallery() {
         <OverlayDemo />
       </Section>
     </main>
+  )
+}
+
+const READING_SAMPLES = [
+  'はい、うみへ行きました。',
+  'いいえ、何も食べませんでした。',
+  'はい、こうえんへさんぽに行きます。',
+]
+
+/** Contoh audit bacaan B2: pilihan kalimat dan kalimat soal terjemahan. */
+function ReadingSamples() {
+  return (
+    <div className={styles.stack}>
+      <HintText text="白いスカートをはいている人はだれですか。" />
+      {READING_SAMPLES.map((text) => (
+        <ChoiceButton key={text} state="idle">
+          <HintText text={text} hints={false} />
+        </ChoiceButton>
+      ))}
+    </div>
   )
 }
 
