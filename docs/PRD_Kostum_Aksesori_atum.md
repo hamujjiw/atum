@@ -1,5 +1,7 @@
 # PRD Kostum v2: Tangan di Samping dan Aksesori Tiga Tempat
 
+> **Bagian 3 sampai 5 diganti** `docs/PRD_Kostum_Set_atum.md` (13 November 2026): kostum kembali satu set (kepala dan badan), tempat tangan dihapus. Bagian 2 (tangan di samping) tetap berlaku.
+
 Status: **siap dieksekusi**, diputuskan 13 November 2026. Dokumen ini **menggantikan** bagian berikut di `docs/PRD_Kostum_atum.md`: Bagian 7 (Lemari dan Toko, sebagian), Bagian 8 butir 2 (pemetaan kostum lama), Bagian 9 (perombakan gambar), dan Bagian 11 langkah 5 dan 6. Bagian lain (kucing tanpa tumbuh, koban, harga per tingkat, kolom `closet`) tetap berlaku dan sudah dikerjakan (K1 sampai K4).
 
 ## 1. Keputusan
