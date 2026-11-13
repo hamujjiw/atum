@@ -1,17 +1,18 @@
 # PRD Kostum v3: Kostum Satu Set dan Toko yang Menonjol
 
-Status: **menunggu pilihan gaya dari pemilik proyek**, ditulis 13 November 2026 (langkah A3), direvisi hari yang sama setelah pemilik menolak bagian badan (Revisi 1, Bagian 4.4). **Keputusan final antara Varian 1 dan Varian 2 menunggu pemilik.** Dokumen ini **menggantikan** `docs/PRD_Kostum_Aksesori_atum.md` (PRD Kostum v2) Bagian 3 sampai 5: aksesori tiga tempat, katalog 25 barang, dan urutan A3 sampai A4. Bagian 2 v2 (tangan di samping, langkah A1) tetap berlaku dan sudah dikerjakan. Dari `docs/PRD_Kostum_atum.md` tetap berlaku: kucing tanpa tumbuh, koban (1 XP = 1 koban), harga per tingkat, dan kolom `closet`.
+Status: **menunggu pilihan gaya dari pemilik proyek**, ditulis 13 November 2026 (langkah A3), direvisi dua kali di hari yang sama (Revisi 1 tanpa baju, Bagian 4.4; Revisi 2 topi dan baju penuh, Bagian 4.5). **Arah sekarang: topi gaya A (tanpa bando) dan baju penuh berlengan. Potongan Koki (1A atau 1B) dan persetujuan tiap set menunggu pemilik.** Dokumen ini **menggantikan** `docs/PRD_Kostum_Aksesori_atum.md` (PRD Kostum v2) Bagian 3 sampai 5: aksesori tiga tempat, katalog 25 barang, dan urutan A3 sampai A4. Bagian 2 v2 (tangan di samping, langkah A1) tetap berlaku dan sudah dikerjakan. Dari `docs/PRD_Kostum_atum.md` tetap berlaku: kucing tanpa tumbuh, koban (1 XP = 1 koban), harga per tingkat, dan kolom `closet`.
 
 Lembar gaya untuk dipilih: https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8
 
 ## 1. Keputusan pemilik proyek
 
-1. **Kostum dijual dan dipakai sebagai satu set**, satu set per kucing. Semula set berisi hiasan kepala dan pakaian badan; setelah lembar gaya pertama pemilik menolak semua pakaian badan (jaket, rompi, celemek, jubah, kerah besar). Set sekarang berisi hiasan kepala dan **paling banyak satu aksen leher kecil** (Varian 2) atau **hiasan kepala saja** (Varian 1); pilihan menunggu pemilik.
-2. **Bukan kigurumi.** Tidak ada kostum yang membungkus kepala sampai badan (onigiri, katak, kelinci). Corak, warna, dan mata kucing buatan pengguna harus tetap terlihat.
-3. **Tempat tangan dihapus seluruhnya.** Tidak ada cangkir, payung, tongkat, atau barang lain di tangan.
-4. **Gambar sementara A2 ditolak** (kaku, sisi runcing, warna jelek, terlalu banyak elemen, pilihan biasa). Aturan gaya baru di Bagian 4.
-5. **Toko harus lebih menonjol**: ikon toko di pojok kanan atas bar statistik dengan angka koban (Bagian 5).
-6. Perubahan K2 sampai A2 **belum pernah dideploy**, jadi bentuk data dan migrasinya boleh diubah tanpa menjaga data produksi.
+1. **Kostum dijual dan dipakai sebagai satu set**, satu set per kucing: **topi sungguhan dan baju penuh berlengan** yang serasi. Riwayat: putaran pertama punya pakaian badan seadanya (rompi, kerah tipis, celemek kecil) dan ditolak; Revisi 1 tanpa baju juga tidak dipilih. Jawaban pemilik atas Revisi 1: topi gaya A diterima kecuali bando dan ikat kepala, dan baju harus ada dengan desain yang niat, "jangan pelit-pelit".
+2. **Tanpa bando, ikat kepala, atau hiasan yang dijepit di samping kepala** (hachimaki, topeng di sisi kepala, mahkota bunga): semuanya diganti topi sungguhan.
+3. **Bukan kigurumi.** Tidak ada kostum yang membungkus kepala sampai badan (onigiri, katak, kelinci). Corak, warna, dan mata kucing buatan pengguna harus tetap terlihat.
+4. **Tempat tangan dihapus seluruhnya.** Tidak ada cangkir, payung, tongkat, atau barang lain di tangan.
+5. **Gambar sementara A2 ditolak** (kaku, sisi runcing, warna jelek, terlalu banyak elemen, pilihan biasa). Aturan gaya baru di Bagian 4.
+6. **Toko harus lebih menonjol**: ikon toko di pojok kanan atas bar statistik dengan angka koban (Bagian 5).
+7. Perubahan K2 sampai A2 **belum pernah dideploy**, jadi bentuk data dan migrasinya boleh diubah tanpa menjaga data produksi.
 
 ## 2. Model data
 
@@ -60,28 +61,28 @@ Berjalan di `store.migrate` untuk data lokal dan data akun, seperti migrasi vers
 
 ## 3. Katalog usulan (15 dijual dan 1 eksklusif)
 
-> Kolom Badan di bawah berasal dari putaran pertama dan **tidak dipakai lagi**. Kalau Varian 2 dipilih, tiap set mendapat satu aksen leher (contoh di Bagian 4.4); kalau Varian 1, kolom itu dihapus. Set Raja tidak lagi punya jubah belakang.
+> Diperbarui untuk Revisi 2: kolom Kepala tanpa bando, kolom Baju berisi baju penuh berlengan. Enam set bertanda * sudah digambar di lembar gaya.
 
 Nama set adalah nama tampilannya; isi set menjadi kalimat di `t.costumes` (id dan en) dengan gaya lama ("Topi koki dan celemek. Masakan pertama: nasi telur.").
 
-| Id | Set | Kepala | Badan | Tingkat | Harga |
+| Id | Set | Kepala | Baju | Tingkat | Harga |
 | --- | --- | --- | --- | --- | --- |
-| `koki` | Koki | Topi koki | Celemek pinggang | Biasa | 150 |
-| `kondektur` | Kondektur | Topi kondektur berlambang paw | Dasi kupu-kupu | Biasa | 150 |
-| `onsen` | Onsen | Handuk lipat | Yukata pendek dan obi | Biasa | 150 |
-| `pelaut` | Pelaut | Topi pelaut | Kerah pelaut berpita | Biasa | 150 |
-| `rajut` | Rajut | Beanie berpompom, telinga mencuat lewat lubang | Syal rajut | Biasa | 150 |
-| `matsuri` | Matsuri | Hachimaki | Happi | Biasa | 150 |
-| `pelukis` | Pelukis | Baret | Syal pita | Biasa | 150 |
-| `hujan` | Hari Hujan | Topi hujan | Ponco pendek | Spesial | 300 |
-| `detektif` | Detektif | Topi pemburu | Jubah bahu | Spesial | 300 |
-| `pilot` | Pilot | Topi pilot dengan kacamata di dahi | Syal terbang | Spesial | 300 |
-| `hanami` | Hanami | Mahkota sakura | Haori pendek | Spesial | 300 |
-| `penyihir` | Penyihir Bintang | Topi penyihir | Jubah bahu berbintang | Spesial | 300 |
-| `raja` | Raja | Mahkota | Kerah bulu dan jubah belakang | Langka | 600 |
-| `kitsune` | Kitsune Matsuri | Topeng rubah di sisi kepala | Kerah syal | Langka | 600 |
-| `naga` | Naga Tahun Baru | Tanduk naga bulat | Kerah sisik | Langka | 600 |
-| `samurai` | Samurai | Kabuto kecil | Jinbaori | Eksklusif, hadiah tes awal | tidak dijual |
+| `koki` | Koki* | Topi koki | Jas koki berkancing ganda (1A) atau kemeja bergaris dan celemek penuh (1B), menunggu pilihan | Biasa | 150 |
+| `kondektur` | Kondektur* | Topi kondektur berlambang | Jas seragam berkerah, dasi, kancing emas, saku | Biasa | 150 |
+| `onsen` | Onsen | Topi handuk lipat (bentuk topi, bukan ikat) | Yukata pendek bermotif dan obi | Biasa | 150 |
+| `pelaut` | Pelaut* | Topi pelaut | Baju pelaut berkerah lebar, pita, kelim bergaris | Biasa | 150 |
+| `rajut` | Rajut | Beanie berpompom, telinga mencuat lewat lubang | Sweter rajut bergaris | Biasa | 150 |
+| `matsuri` | Matsuri* | Topi jerami festival berpita dan bunga | Happi mizutama dan obi | Biasa | 150 |
+| `pelukis` | Pelukis | Baret | Kemeja smok bernoda cat dan dasi pita | Biasa | 150 |
+| `hujan` | Hari Hujan | Topi hujan | Jas hujan berkancing dengan saku | Spesial | 300 |
+| `detektif` | Detektif | Topi pemburu | Mantel kotak-kotak berkerah dan sabuk | Spesial | 300 |
+| `pilot` | Pilot | Topi pilot dengan kacamata di dahi | Jaket penerbang berkerah bulu | Spesial | 300 |
+| `hanami` | Hanami | Topi jerami berhias sakura | Haori sakura dan obi | Spesial | 300 |
+| `penyihir` | Penyihir Bintang* | Topi penyihir | Jubah pendek berkerah bulat bermotif bintang | Spesial | 300 |
+| `raja` | Raja | Mahkota | Jubah kerajaan berkerah bulu dan kancing emas | Langka | 600 |
+| `kitsune` | Kitsune Matsuri | Topi kasa bertali dengan hiasan rubah | Kimono pendek merah putih dan obi | Langka | 600 |
+| `naga` | Naga Tahun Baru | Topi naga bertanduk bulat | Jaket mandarin bermotif sisik | Langka | 600 |
+| `samurai` | Samurai* | Kabuto kecil bersabit | Kimono pendek bermotif kotak dan obi | Eksklusif, hadiah tes awal | tidak dijual |
 
 - Total yang dijual 4.350 koban (7 x 150, 5 x 300, 3 x 600). Lebih sedikit dari 5.850 di v2 karena satu set lebih banyak gambar daripada satu barang; set baru ditambah per kota (`city`), misalnya satu set Hiroshima dan satu set Okayama, setelah peluncuran.
 - Set dengan `city` baru muncul di Toko setelah kotanya terbuka (aturan lama `inShop`); sebelum itu tampil sebagai petak terkunci "Buka di kotanya".
@@ -97,8 +98,8 @@ Berlaku untuk semua arah gaya; arah yang dipilih menambah aturannya sendiri (Bag
 - **Membulat**: semua sudut dan ujung dibulatkan (`stroke-linejoin` dan `stroke-linecap` round, sudut lancip diganti lengkung). Mahkota dan tanduk pun berujung bola.
 - **Garis luar** sama dengan maskot: warna garis rig (`#4B4146`, dibaca dari garis kepala rig) dan tebal 3,6 satuan rig; detail dalam 2,4. Tanpa gradasi, bayangan buram, atau filter.
 - **Warna pastel rata** dari palet atum (tint dari `ai`, `yama`, `beni`, `matcha`, dan warna tahap). Satu set memakai paling banyak tiga warna isian ditambah garis.
-- **Elemen sesedikit mungkin**: kepala satu atau dua bentuk ditambah paling banyak satu detail; badan satu atau dua bentuk ditambah paling banyak satu detail.
-- **Siluet jelas** di 96 px (petak Toko) dan di ukuran besar: set harus dikenali dari siluet kepalanya saja.
+- **Topi sederhana, baju lengkap**: topi satu atau dua bentuk ditambah paling banyak satu detail. Baju dibuat niat (Bagian 4.5): badan penuh, lengan baju, kerah, kancing atau tali, saku, kelim, motif kain; tetap rapi, detail terkecil sekitar 3 satuan rig supaya terbaca di 96 px.
+- **Siluet jelas** di 96 px (petak Toko) dan di ukuran besar: set dikenali dari topi dan warna bajunya.
 - Aset final berupa SVG dengan warna hex (seperti rig), jadi aturan token CSS tidak berlaku di dalam berkas aset; warnanya dicatat di bagian atas berkas.
 
 ### 4.2 Lapisan dan koordinat
@@ -108,9 +109,10 @@ Digambar di koordinat rig remaja (kepala 43,8 sampai 196,2 x 56 sampai 178; bada
 | Lapisan | Tempat di rig | Kelas | Catatan |
 | --- | --- | --- | --- |
 | Kepala | Akhir `head-move` (isian), di atas wajah | `set-head` | Ikut semua gerak kepala. Telinga tetap terlihat; `hideEars` tidak dipakai. Boleh menutup sebagian pangkal telinga. |
-| Leher (opsional, hanya Varian 2) | Di grup `body` isian, sesudah corak dada dan sebelum `arm-l`, tanpa `clipPath` | `set-neck` | Satu aksen kecil tepat di bawah dagu, di dalam kotak x 84 sampai 156, y 176 sampai 200 (bagian di atas y 178 tertutup kepala). Tidak menutup lebih dari sepertiga atas corak dada; tanpa lengan baju dan tanpa kain di badan. |
+| Badan baju | Di grup `body` isian, sesudah corak dada dan sebelum `arm-l` | `set-body` | Dipotong siluet badan (`clipPath` dari path isian badan), jadi garis tepi baju di samping adalah garis siluet kucing. Badan baju menutup dari bawah dagu sampai kelim melengkung di y 205 sampai 212; kaki di bawah kelim tetap memperlihatkan corak. Perut boleh tertutup. |
+| Lengan baju | Di grup bertransformasi tiap lengan (`arm-l` dan `arm-r` > `*-move` > `g[transform]`), sesudah isian lengan dan `arm-mark` | `set-sleeve` | Koordinat lokal lengan (pangkal y -12, telapak y 11 sampai 20), dipotong `#armclip`. Kain dari pangkal sampai manset (y 5 sampai 10,5, dua garis 2,2); ujung telapak di bawah manset tetap warna bulu. Karena di dalam grup gerak lengan, lengan baju ikut diam, bersorak, melambai, dan jalan tanpa CSS tambahan. Lengan kiri dicerminkan rig (`scale(-1 1)`), jadi gambar lengan baju harus simetris atau motifnya boleh terbalik. |
 
-Lapisan `set-body` (pakaian badan) dan `set-back` (jubah) dari putaran pertama **dihapus**.
+Lapisan `set-neck` (Revisi 1) dan `set-back` (jubah, putaran pertama) **tidak dipakai**. Satu berkas aset per set berisi tiga grup: `head`, `body`, dan `sleeve`; `setArt.ts` menyisipkan `sleeve` dua kali.
 
 - Pop kombo memakai ikat kepala hanya kalau kucing tidak memakai set.
 - Pakaian obrolan dan penampilan tuan rumah tetap menggantikan set.
@@ -142,6 +144,28 @@ Enam set yang sama (1 Koki, 2 Kondektur, 3 Pelaut, 4 Matsuri, 5 Penyihir Bintang
 | Samurai | Kabuto kecil bersabit | Tali dengan lambang bulat kecil |
 
 Pemilik menjawab misalnya "Varian 2, set 1, 2, dan 4". **Belum diputuskan.** Catatan untuk A5: aksen leher sebagian tertutup dagu, jadi di ukuran 96 px bandana dan syal tipis nyaris tak terlihat; dasi kupu, pita, dan lonceng paling terbaca. Kalau Varian 2 dipilih, aksen digambar sedikit lebih rendah (pusat sekitar y 188).
+
+### 4.5 Revisi 2: topi dan baju penuh
+
+Arah yang sedang dikejar. Enam set di lembar gaya, dengan empat pose bergerak (diam, bersorak, melambai, jalan) untuk mengecek lengan baju, di Atum loreng abu dan Miko oranye, 96 px dan besar, terang dan gelap:
+
+| Set | Topi | Baju | Warna | Motif |
+| --- | --- | --- | --- | --- |
+| 1A Koki | Topi koki | Jas koki berkancing ganda, kerah mandarin, empat kancing, garis tumpuk depan | krem, persik | polos |
+| 1B Koki | Topi koki | Kemeja bergaris, celemek penuh dengan saku dan tali pinggang, kerah kemeja | biru langit, krem, persik | garis |
+| 2 Kondektur | Topi kondektur | Jas seragam, kerah lebar, kemeja putih dan dasi, kancing emas, saku berpenutup, garis kelim emas, manset bergaris emas | biru, biru tua, mentega | polos |
+| 3 Pelaut | Topi pelaut | Baju putih, kerah pelaut lebar bergaris, pita koral, kelim biru, manset biru bergaris | putih, biru, koral | garis tepi |
+| 4 Matsuri | Topi jerami festival berpita dan bunga (pengganti hachimaki) | Happi dengan pita kerah depan, kaos dalam putih, obi dan simpul | asagi, momo, putih | mizutama |
+| 5 Penyihir Bintang | Topi penyihir | Jubah pendek, kerah bulat putih dengan bros, tiga bintang, kelim mentega | lila, putih, mentega | bintang |
+| 6 Samurai | Kabuto kecil | Kimono pendek kerah silang putih, obi mentega, lambang keluarga di dada | kaki, putih, mentega | kotak (ichimatsu) |
+
+Koki ditampilkan dalam dua potongan (1A rapi dan sederhana, 1B lebih ramai) supaya pemilik memilih tingkat detail yang dipakai untuk semua set. Contoh jawaban: "1B, set 2 dan 4 pas, Pelaut kurang ramai".
+
+Catatan gambar dari lembar gaya:
+
+- Bagian badan yang terlihat hanya sekitar 30 satuan tinggi (y 178 sampai 212), jadi kerah dan kancing harus besar dan sedikit; saku dan jahitan halus hilang di 96 px.
+- Lengan baju menutup sebagian besar lengan nub; hanya ujung telapak yang memperlihatkan corak. Pemilik bisa minta manset lebih pendek kalau corak lengan ingin terlihat.
+- Gerak tidak perlu diubah: badan baju ikut grup `body`, lengan baju ikut grup lengan.
 
 ## 5. Ikon Toko dan pemberitahuannya
 
@@ -179,16 +203,16 @@ Pemilik menjawab misalnya "Varian 2, set 1, 2, dan 4". **Belum diputuskan.** Cat
 
 | Langkah | Model | Isi | Selesai kalau | Butuh dulu |
 | --- | --- | --- | --- | --- |
-| A3 ✓ | Opus | Dokumen ini dan lembar gaya (putaran pertama dan Revisi 1) | Pemilik memilih varian dan set | |
-| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko tanpa chip tempat, `ShopButton` di HP dan desktop, titik merah dan pantulan, item Toko di menu samping; gambar set sementara diambil dari contoh Revisi 1 di lembar gaya (`src/components/ui/setArt.ts`), tempat tangan dan `accessoryArt.ts` dihapus | Tes domain (`closet`, migrasi, saldo), `costume.spec.ts`, `desktop.spec.ts`, `cloud.spec.ts`, `screens.spec.ts` lulus; `Keputusan_atum.md` bagian 5 dan 10 diperbarui | Pilihan varian dari pemilik |
-| A5 | Opus | Menggambar semua set di arah terpilih ke `src/assets/costume/<id>.svg` (lapisan `head`, `body`, `back` sebagai grup berkelas di satu berkas), lembar desain per batch (Biasa, lalu Spesial dan Langka), memeriksa keempat rig dalam semua suasana hati di `/gerak-kucing`, lalu menyambungkan aset dan menghapus kode kostum set lama di `costumeArt.ts` | Pemilik menyetujui tiap batch; `screens.spec.ts` dan `costume.spec.ts` lulus | A4 dan pilihan gaya |
+| A3 ✓ | Opus | Dokumen ini dan lembar gaya (putaran pertama, Revisi 1, Revisi 2) | Pemilik memilih potongan Koki dan menyetujui set | |
+| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko tanpa chip tempat, `ShopButton` di HP dan desktop, titik merah dan pantulan, item Toko di menu samping; gambar set sementara diambil dari contoh Revisi 2 di lembar gaya, termasuk lengan baju (`src/components/ui/setArt.ts`), tempat tangan dan `accessoryArt.ts` dihapus | Tes domain (`closet`, migrasi, saldo), `costume.spec.ts`, `desktop.spec.ts`, `cloud.spec.ts`, `screens.spec.ts` lulus; `Keputusan_atum.md` bagian 5 dan 10 diperbarui | Persetujuan Revisi 2 dari pemilik |
+| A5 | Opus | Menggambar semua set di arah terpilih ke `src/assets/costume/<id>.svg` (grup `head`, `body`, `sleeve` di satu berkas), lembar desain per batch (Biasa, lalu Spesial dan Langka), memeriksa keempat rig dalam semua suasana hati di `/gerak-kucing`, lalu menyambungkan aset dan menghapus kode kostum set lama di `costumeArt.ts` | Pemilik menyetujui tiap batch; `screens.spec.ts` dan `costume.spec.ts` lulus | A4 dan pilihan gaya |
 
 A4 boleh jalan sebelum gambar final ada karena bentuk data tidak bergantung pada gambar. A4 mengambil gambar dari contoh lembar gaya (`art.js` di artifact) hanya untuk set yang sudah digambar; set lain memakai gambar contoh terdekat sampai A5.
 
 ### Prompt A4 (Sonnet)
 
-> Langkah A4 proyek atum. Baca `CLAUDE.md`, `docs/PRD_Kostum_Set_atum.md` (seluruhnya), dan `docs/Keputusan_atum.md` bagian 5. Pemilik memilih varian [ISI: 1 kepala saja, atau 2 kepala dan aksen leher], set [ISI]. Kerjakan Bagian 2 (data dan migrasi versi 3), Bagian 5 (`ShopButton`, titik merah, pantulan, item Toko di menu samping, `?tab=toko`), dan Bagian 6 (Lemari dan Toko model set). Gambar set sementara di `src/components/ui/setArt.ts` disalin dari contoh Revisi 1 (`REV_HEAD`, `REV_NECK`) di lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8 (baca lewat Artifact `read`). Hapus tempat tangan, `accessoryArt.ts`, dan chip tempat. Teks baru di `id.ts` dan `en.ts`. Perbarui `Keputusan_atum.md` bagian 5 dan 10. Jalankan typecheck, lint, format:check, check:content, build, lalu `costume.spec.ts`, `desktop.spec.ts`, `cloud.spec.ts`, `screens.spec.ts`. Commit tanpa nama model, gabung ke branch default, terbitkan ulang pratinjau artifact.
+> Langkah A4 proyek atum. Baca `CLAUDE.md`, `docs/PRD_Kostum_Set_atum.md` (seluruhnya), dan `docs/Keputusan_atum.md` bagian 5. Pemilik memilih potongan Koki [ISI: 1A atau 1B] dan menyetujui set [ISI] dari Revisi 2. Kerjakan Bagian 2 (data dan migrasi versi 3), Bagian 5 (`ShopButton`, titik merah, pantulan, item Toko di menu samping, `?tab=toko`), dan Bagian 6 (Lemari dan Toko model set). Gambar set sementara di `src/components/ui/setArt.ts` disalin dari contoh Revisi 2 (`REV2`, termasuk `sleeve` yang disisipkan di kedua lengan) di lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8 (baca lewat Artifact `read`). Hapus tempat tangan, `accessoryArt.ts`, dan chip tempat. Teks baru di `id.ts` dan `en.ts`. Perbarui `Keputusan_atum.md` bagian 5 dan 10. Jalankan typecheck, lint, format:check, check:content, build, lalu `costume.spec.ts`, `desktop.spec.ts`, `cloud.spec.ts`, `screens.spec.ts`. Commit tanpa nama model, gabung ke branch default, terbitkan ulang pratinjau artifact.
 
 ### Prompt A5 (Opus)
 
-> Langkah A5 proyek atum. Baca `CLAUDE.md`, `docs/PRD_Kostum_Set_atum.md` Bagian 3, 4, dan 7, dan lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8. Varian terpilih [ISI]. Gambar semua set di Bagian 3 dalam dua batch (Biasa; Spesial, Langka, dan Samurai) di rig remaja asli keempat maskot dan dua corak pengguna (loreng abu dan satu warna terang), tanpa pakaian badan, pose diam dan bersorak, 96 px dan besar, terang dan gelap, sebagai artifact untuk persetujuan. Setelah disetujui, tulis `src/assets/costume/<id>.svg`, sambungkan di `setArt.ts`, hapus kode kostum set lama di `costumeArt.ts` (sisakan `applyOutfit`, `applyHostLook`, `applyHeadband`), periksa `/gerak-kucing`, jalankan `screens.spec.ts` dan `costume.spec.ts`, perbarui Keputusan bagian 5, commit, dan gabung.
+> Langkah A5 proyek atum. Baca `CLAUDE.md`, `docs/PRD_Kostum_Set_atum.md` Bagian 3, 4, dan 7, dan lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8. Potongan terpilih [ISI], catatan pemilik [ISI]. Gambar semua set di Bagian 3 dalam dua batch (Biasa; Spesial, Langka, dan Samurai) di rig remaja asli keempat maskot dan dua corak pengguna (loreng abu dan satu warna terang), dengan topi dan baju penuh berlengan sesuai Bagian 4.2 dan 4.5, pose diam, bersorak, melambai, dan jalan, 96 px dan besar, terang dan gelap, sebagai artifact untuk persetujuan. Setelah disetujui, tulis `src/assets/costume/<id>.svg`, sambungkan di `setArt.ts`, hapus kode kostum set lama di `costumeArt.ts` (sisakan `applyOutfit`, `applyHostLook`, `applyHeadband`), periksa `/gerak-kucing`, jalankan `screens.spec.ts` dan `costume.spec.ts`, perbarui Keputusan bagian 5, commit, dan gabung.
