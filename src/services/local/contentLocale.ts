@@ -11,6 +11,7 @@ import type {
   UnitMeta,
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
+import type { LetterScript } from '@/domain/letters'
 import type { Story } from '@/domain/story'
 import type { FocusMeta } from '@/domain/focus'
 
@@ -213,6 +214,23 @@ export function contentTranslator(dictionary: Dictionary) {
           ...turn,
           prompt: { ...turn.prompt, ...(turn.prompt.id ? { id: tr(turn.prompt.id) } : {}) },
         })),
+      }
+    },
+    letter(source: LetterScript): LetterScript {
+      return {
+        ...source,
+        title: tr(source.title),
+        sheets: source.sheets.map((sheet) => ({
+          paras: sheet.paras.map((para) =>
+            para.meaning ? { ...para, meaning: tr(para.meaning) } : para,
+          ),
+        })),
+        questions: source.questions.map((question) => ({
+          ...question,
+          prompt: tr(question.prompt),
+          choices: question.choices.map(tr),
+        })),
+        ...(source.reply ? { reply: { ...source.reply, prompt: tr(source.reply.prompt) } } : {}),
       }
     },
     placement(source: PlacementContent): PlacementContent {

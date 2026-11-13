@@ -1,0 +1,117 @@
+import type { Course, StageMeta } from './content'
+import type { MascotId } from './mascot'
+import type { LessonProgress, ProgressDoc } from './progressModel'
+
+/** Surat dari kucing teman (Tegami), satu per tahap pemicu (content/letters.json). */
+export type LetterSender = MascotId | 'bersama'
+
+export interface LetterPara {
+  kind: 'to' | 'body' | 'from'
+  /** Teks Jepang sesuai bentuk kanji unit pemicu; `{nama}` diganti nama kucing pengguna. */
+  jp: string
+  audioText: string
+  meaning?: string
+  items: string[]
+}
+
+export interface LetterSheet {
+  paras: LetterPara[]
+}
+
+export interface LetterReplyText {
+  text: string
+  reading: string
+}
+
+export interface LetterQuestion {
+  prompt: string
+  choices: string[]
+  /** Indeks pilihan yang benar. */
+  answer: number
+}
+
+export interface LetterScript {
+  id: string
+  stage: number
+  sender: LetterSender
+  place: string
+  paper: string
+  title: string
+  sheets: LetterSheet[]
+  newItems: string[]
+  questions: LetterQuestion[]
+  reply?: {
+    frame: string
+    /** Petunjuk balasan dalam bahasa Indonesia. */
+    prompt: string
+    model: LetterReplyText
+    accept: LetterReplyText[]
+  }
+  /** Panjang surat tanpa tanda baca, untuk karakter per menit. */
+  chars: number
+}
+
+/** Waktu baca di atas ini dianggap tidak sah dan tidak dicatat sebagai rekor. */
+export const READ_MAX_MS = 30 * 60 * 1000
+
+/** Surat disimpan di `progress.lessons[<id surat>]`, tanpa migrasi. */
+export const letterKey = (letterId: string) => letterId
+
+const stageOf = (course: Course, letter: LetterScript): StageMeta | undefined =>
+  course.stages.find((stage) => stage.id === letter.stage)
+
+/** Surat terbuka begitu ujian tahapnya lulus (juga lewat lompat tahap dan tes awal, yang menandai ujiannya lulus). */
+export function unlockedLetters(
+  course: Course,
+  progress: ProgressDoc,
+  letters: LetterScript[],
+): LetterScript[] {
+  return letters.filter((letter) => {
+    const examId = stageOf(course, letter)?.exam?.id
+    return examId !== undefined && progress.units[examId]?.status === 'completed'
+  })
+}
+
+/** Surat terbuka yang belum pernah dibuka. */
+export function newLetters(
+  course: Course,
+  progress: ProgressDoc,
+  letters: LetterScript[],
+): LetterScript[] {
+  return unlockedLetters(course, progress, letters).filter(
+    (letter) => progress.lessons[letterKey(letter.id)]?.openedAt === undefined,
+  )
+}
+
+/** Satu surat yang ditawarkan di popup: surat baru dengan tahap paling akhir di kursus. */
+export function letterToOffer(
+  course: Course,
+  progress: ProgressDoc,
+  letters: LetterScript[],
+): LetterScript | null {
+  const order = (letter: LetterScript) =>
+    course.stages.findIndex((stage) => stage.id === letter.stage)
+  return newLetters(course, progress, letters).reduce<LetterScript | null>(
+    (best, letter) => (best === null || order(letter) > order(best) ? letter : best),
+    null,
+  )
+}
+
+export const letterProgress = (
+  progress: ProgressDoc,
+  letterId: string,
+): LessonProgress | undefined => progress.lessons[letterKey(letterId)]
+
+/** Karakter satu lembar tanpa tanda baca, spasi, dan `{nama}`. */
+export function sheetChars(sheet: LetterSheet): number {
+  return sheet.paras.reduce(
+    (sum, para) => sum + para.jp.replace(/[。、？！「」…\s]|\{nama\}/g, '').length,
+    0,
+  )
+}
+
+/** Karakter per menit, dibulatkan; null kalau waktunya tidak sah. */
+export function cpm(chars: number, ms: number): number | null {
+  if (!(ms > 0) || ms > READ_MAX_MS || chars <= 0) return null
+  return Math.round(chars / (ms / 60000))
+}

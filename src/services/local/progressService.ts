@@ -4,6 +4,7 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
+import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
@@ -19,7 +20,7 @@ import {
 import { kanaOrder } from '@/domain/kanaSession'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
-import { applyAnswers, newSrsItem, type SrsItem } from '@/domain/srs'
+import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -459,6 +460,92 @@ export const progressService: ProgressService = {
       },
     })
     return outcome
+  },
+
+  async openLetter(letterId) {
+    const state = store.getState()
+    const key = letterKey(letterId)
+    const previous = state.progress.lessons[key]
+    if (previous?.openedAt !== undefined) return
+    store.replace({
+      ...state,
+      progress: {
+        ...state.progress,
+        lessons: {
+          ...state.progress.lessons,
+          [key]: {
+            completedAt: null,
+            bestAccuracy: 0,
+            timesCompleted: 0,
+            sessionsDone: 0,
+            ...previous,
+            openedAt: Date.now(),
+          },
+        },
+      },
+    })
+  },
+
+  async completeLetter(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const { nextState, outcome } = applyActivity(
+      state,
+      {
+        xp: lessonXp(result.correct === result.total),
+        lessons: 1,
+        reviews: 0,
+        newItemIds: [],
+      },
+      now,
+    )
+    const key = letterKey(result.letterId)
+    const previous = state.progress.lessons[key]
+    const valid =
+      result.readMs !== null && result.readMs > 0 && result.readMs <= READ_MAX_MS
+        ? result.readMs
+        : null
+    const speed = valid === null ? null : cpm(result.chars, valid)
+    store.replace({
+      ...nextState,
+      progress: {
+        ...nextState.progress,
+        lessons: {
+          ...nextState.progress.lessons,
+          [key]: {
+            ...previous,
+            completedAt: now,
+            bestAccuracy: Math.max(
+              previous?.bestAccuracy ?? 0,
+              result.correct / Math.max(1, result.total),
+            ),
+            timesCompleted: (previous?.timesCompleted ?? 0) + 1,
+            sessionsDone: 0,
+            openedAt: previous?.openedAt ?? now,
+            ...(valid === null
+              ? {}
+              : {
+                  readMsLast: valid,
+                  readMsBest: Math.min(previous?.readMsBest ?? valid, valid),
+                }),
+            ...(speed === null ? {} : { cpmBest: Math.max(previous?.cpmBest ?? 0, speed) }),
+          },
+        },
+      },
+    })
+    return outcome
+  },
+
+  async saveWord(itemId) {
+    const now = Date.now()
+    const state = store.getState()
+    store.replace({
+      ...state,
+      srs: {
+        ...state.srs,
+        items: { ...state.srs.items, [itemId]: markDue(state.srs.items, itemId, now) },
+      },
+    })
   },
 
   async completeStageExam(result) {

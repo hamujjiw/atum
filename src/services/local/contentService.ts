@@ -19,6 +19,7 @@ import kanaJson from '../../../content/kana.json'
 import placementJson from '../../../content/placement.json'
 import signsJson from '../../../content/signs.json'
 import storiesJson from '../../../content/stories.json'
+import type { LetterScript } from '@/domain/letters'
 import type { ContentService } from '../types'
 import { contentTranslator, type ContentTranslator, type Dictionary } from './contentLocale'
 import { localeService } from './localeService'
@@ -233,5 +234,11 @@ export const contentService: ContentService = {
       chats: ChatScript[]
     }
     return translator ? chats.map(translator.chat) : chats
+  },
+  async getLetters() {
+    const { letters } = (await import('../../../content/letters.json')).default as unknown as {
+      letters: LetterScript[]
+    }
+    return translator ? letters.map(translator.letter) : letters
   },
 }

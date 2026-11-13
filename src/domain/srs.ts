@@ -39,6 +39,12 @@ function answerItem(item: SrsItem, correct: boolean, now: number): SrsItem {
   return { ...item, ok: item.ok + 1, last: now }
 }
 
+/** Menandai butir jatuh tempo sekarang (Simpan kata dari surat): butir baru dimulai dari level 1, yang lama tetap levelnya. */
+export function markDue(items: Record<string, SrsItem>, id: string, now: number): SrsItem {
+  const item = items[id]
+  return item ? { ...item, due: Math.min(item.due, now) } : { ...newSrsItem(now), due: now }
+}
+
 /** Menerapkan jawaban pertama tiap butir. Butir yang belum ada di SRS dilewati. */
 export function applyAnswers(
   items: Record<string, SrsItem>,

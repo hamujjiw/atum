@@ -37,6 +37,17 @@ import {
 import { COSTUMES, isCostume } from '../../src/domain/costume.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import type { Course } from '../../src/domain/content.ts'
+import {
+  cpm,
+  letterToOffer,
+  newLetters,
+  READ_MAX_MS,
+  sheetChars,
+  unlockedLetters,
+  type LetterScript,
+} from '../../src/domain/letters.ts'
+import { markDue } from '../../src/domain/srs.ts'
+import lettersJson from '../../content/letters.json' with { type: 'json' }
 import { pickInvite } from '../../src/domain/hosts.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
 import { matchesSamples, toleranceScale } from '../../src/domain/strokeMatch.ts'
@@ -823,4 +834,57 @@ test('gerbang kana: tahap tempat kanji mulai menunggu ujian tahap sebelumnya', (
   expect(u4(buildCourseView(course, progress, true))?.status).toBe('current')
   progress.units[gate?.kanaGate ?? ''] = { status: 'completed' }
   expect(u4(buildCourseView(course, progress))?.status).toBe('current')
+})
+
+test('surat: terbuka setelah ujian tahap lulus, satu tawaran, kpm', () => {
+  const course = stagesJson as unknown as Course
+  const base = lettersJson.letters as unknown as LetterScript[]
+  const first = base[0] as LetterScript
+  // Surat kedua tiruan di tahap sesudahnya, untuk memeriksa bahwa hanya satu yang ditawarkan.
+  const later = course.stages.find((stage) => stage.id === 5)
+  const second = { ...first, id: 'surat-tes', stage: later?.id ?? 5 }
+  const letters = [first, second]
+  const progress = emptyProgress()
+  expect(unlockedLetters(course, progress, letters)).toHaveLength(0)
+  expect(letterToOffer(course, progress, letters)).toBeNull()
+
+  const exam = (id: number) => course.stages.find((stage) => stage.id === id)?.exam?.id ?? ''
+  progress.units[exam(first.stage)] = { status: 'completed' }
+  expect(unlockedLetters(course, progress, letters).map((l) => l.id)).toEqual([first.id])
+  expect(letterToOffer(course, progress, letters)?.id).toBe(first.id)
+
+  // Dua surat terbuka (lompat tahap): hanya tahap paling akhir yang ditawarkan, yang lain menunggu.
+  progress.units[exam(second.stage)] = { status: 'completed' }
+  expect(newLetters(course, progress, letters)).toHaveLength(2)
+  expect(letterToOffer(course, progress, letters)?.id).toBe('surat-tes')
+
+  // Sudah dibuka: tidak lagi baru, tidak ditawarkan.
+  progress.lessons['surat-tes'] = {
+    completedAt: null,
+    bestAccuracy: 0,
+    timesCompleted: 0,
+    sessionsDone: 0,
+    openedAt: 1,
+  }
+  expect(letterToOffer(course, progress, letters)?.id).toBe(first.id)
+  progress.lessons[first.id] = { ...progress.lessons['surat-tes'] }
+  expect(letterToOffer(course, progress, letters)).toBeNull()
+  expect(unlockedLetters(course, progress, letters)).toHaveLength(2)
+
+  expect(first.sheets.reduce((sum, sheet) => sum + sheetChars(sheet), 0)).toBe(first.chars)
+  expect(cpm(120, 60000)).toBe(120)
+  expect(cpm(139, 90000)).toBe(93)
+  expect(cpm(120, READ_MAX_MS + 1)).toBeNull()
+  expect(cpm(120, 0)).toBeNull()
+})
+
+test('surat: simpan kata menandai butir jatuh tempo', () => {
+  const now = 1_000_000
+  const fresh = markDue({}, 'vocab:letter-he', now)
+  expect(fresh.due).toBe(now)
+  expect(fresh.lvl).toBe(1)
+  const known = { lvl: 4, due: now + 99999, ok: 5, ng: 1, last: 5 }
+  expect(markDue({ a: known }, 'a', now)).toEqual({ ...known, due: now })
+  const overdue = { ...known, due: now - 5 }
+  expect(markDue({ a: overdue }, 'a', now).due).toBe(now - 5)
 })

@@ -5,6 +5,11 @@ export interface LessonProgress {
   sessionsDone: number
   /** XP dari sesi-sesi putaran yang sedang berjalan, untuk layar jari paw selesai. */
   xpEarned?: number
+  /** Surat Tegami: kapan pertama dibuka (meski belum selesai), waktu baca tercepat dan terakhir (ms), dan karakter per menit terbaik. */
+  openedAt?: number
+  readMsBest?: number
+  readMsLast?: number
+  cpmBest?: number
 }
 
 export interface UnitProgress {

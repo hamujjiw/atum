@@ -11,6 +11,7 @@ import type {
 import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { ChatScript } from '@/domain/chat'
+import type { LetterScript } from '@/domain/letters'
 import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
@@ -214,6 +215,15 @@ export interface TicketResult {
   answers: { itemIds: string[]; correct: boolean }[]
 }
 
+/** Surat selesai: `readMs` waktu baca bersih (null kalau tidak diukur), `chars` panjang surat. */
+export interface LetterResult {
+  letterId: string
+  correct: number
+  total: number
+  readMs: number | null
+  chars: number
+}
+
 /** Obrolan dengan kucing lain (`/ngobrol`): jawabannya dicatat ke SRS seperti sesi pelajaran. */
 export interface ChatResult {
   answers: { itemIds: string[]; correct: boolean }[]
@@ -338,6 +348,12 @@ export interface ProgressService {
   completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Menambah hitungan obrolan selesai di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>
+  /** Mencatat surat sudah dibuka (`openedAt`), sekali saja; surat itu tidak lagi ditawarkan sebagai surat baru. */
+  openLetter(letterId: string): Promise<void>
+  /** Surat selesai dibaca: XP, target harian, nilai soal paham, dan waktu baca di `progress.lessons[<id surat>]`. */
+  completeLetter(result: LetterResult): Promise<Outcome>
+  /** Simpan kata dari surat: butirnya jatuh tempo sekarang di SRS. */
+  saveWord(itemId: string): Promise<void>
   updateSettings(settings: Partial<Settings>): Promise<void>
   setDailyGoal(goal: DailyGoal): Promise<void>
   setReason(reason: Reason): Promise<void>
@@ -399,4 +415,6 @@ export interface ContentService {
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Naskah obrolan kucing, satu per unit. */
   getChats(): Promise<ChatScript[]>
+  /** Surat Tegami, satu per tahap pemicu. */
+  getLetters(): Promise<LetterScript[]>
 }
