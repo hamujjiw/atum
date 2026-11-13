@@ -14,7 +14,7 @@ Status: **siap dieksekusi**, diputuskan 13 November 2026. Dokumen ini **menggant
 
 ### Bentuk
 
-- Pangkal lengan di sisi badan, tepat di bawah tepi bawah kepala. Lengan pendek (sekitar 28 sampai 34 satuan rig), membulat di ujung, mengarah ke bawah dan sedikit ke luar (sekitar 20 sampai 30 derajat dari vertikal).
+- **Sudah dikerjakan (A1, commit `1f040ce`), pilihan A dipilih pemilik proyek.** Lengan tonjolan bulat sepanjang 20 satuan rig (pangkal 17, telapak 18), miring 38 derajat keluar, pangkal di (77,181) dan (163,181) tepat di bawah tepi kepala. Saat bersorak dan melambai lengan diangkat hampir mendatar (58 derajat), karena kepala lebih lebar dari badan. Corak lengan mengikuti corak bulu (belang, tutul, dua warna, tuksedo, kembang).
 - Lengan **di luar siluet badan**: garis tepinya bagian dari siluet luar, digambar di lapisan `ol` seperti kepala dan badan. Garis antara lengan dan badan tidak ada.
 - Perut dan corak dada sekarang terlihat penuh, tidak tertutup tangan.
 - Berlaku untuk keempat rig: `src/assets/cat/rig/{atum,miko,ace,mochi}-remaja.svg`.

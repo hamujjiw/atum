@@ -33,14 +33,14 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | K3 ✓ | Sonnet | Hapus puzzle | K2 |
 | K4 ✓ | Sonnet | Lemari dan Toko (gambar lama) | K3 |
 | ~~O1, K6~~ | | Diganti A1 sampai A4 di `docs/PRD_Kostum_Aksesori_atum.md` (13 November) | |
-| A1 | **Opus** | Tangan kucing di samping badan | |
+| A1 ✓ | **Opus** | Tangan kucing di samping badan | |
 | A2 | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko | |
 | A3 | **Opus** | Gambar 25 aksesori, tiga batch | A1 |
 | A4 | Sonnet | Sambungkan aset, hapus kode kostum set | A2 dan A3 |
-| T1 ✓, T2 ✓, T3 sampai T8 | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
-| O2 | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
-| T9 | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
-| T10 | Sonnet | Suara surat | T8 dan V0 |
+| T1 sampai T8 ✓ | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
+| O2 ✓ | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
+| T9 ✓ | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
+| T10 ✓ | Sonnet | Suara surat | T8 dan V0 |
 | T11 | Sonnet | Tes dan dokumen Tegami | T1 sampai T10 |
 | D | Sonnet | Deploy | satu jalur selesai |
 
