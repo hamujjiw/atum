@@ -517,7 +517,7 @@ STORIES = [
              'wrong': [('Baru saja makan', 'They just ate'), ('Sedang demam', 'They have a fever')]},
             {'prompt': 'Apa yang baru saja dibeli kucingmu?', 'prompt_en': 'What did your cat just buy?',
              'answer': ('Sepatu', 'Shoes'),
-             'wrong': [('Tas', 'Bag'), ('Tiket', 'A ticket')]},
+             'wrong': [('Tas', 'Bag'), ('Tiket', 'Tickets')]},
             {'prompt': 'Kata Mochi, Okayama itu seperti apa?', 'prompt_en': 'What does Mochi say Okayama is like?',
              'answer': ('Tenang dan indah', 'Quiet and pretty'),
              'wrong': [('Ramai dan mahal', 'Busy and expensive'), ('Jauh dari stasiun', 'Far from the station')]},

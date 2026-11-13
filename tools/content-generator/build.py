@@ -48,6 +48,7 @@ def run_specs():
         importlib.import_module(name)
     importlib.import_module('chats2')
     importlib.import_module('stories')
+    importlib.import_module('stories2')
 
 
 def dump(path, data):

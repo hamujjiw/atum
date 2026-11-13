@@ -273,10 +273,8 @@ for (const chat of read('chats.json').chats) {
   }
 }
 // Ritme kegiatan per tahap (PRD Tegami 5.3): Fukuoka dan Hiroshima Tahap 1-2 punya ngobrol dan cerita di tiap
-// unit; sesudahnya unit pertama tahap hanya ngobrol dan unit kedua hanya cerita. Cerita Okayama baru ada setelah
-// T9, jadi kekurangannya cuma peringatan.
+// unit; sesudahnya unit pertama tahap hanya ngobrol dan unit kedua hanya cerita.
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
-const missingOkayamaStories = []
 for (const stage of stagesJson.stages) {
   const both = stage.city === 'fukuoka' || (stage.city === 'hiroshima' && stage.number <= 2)
   stage.units.forEach((unit, index) => {
@@ -286,19 +284,12 @@ for (const stage of stagesJson.stages) {
       problems.push(
         `ritme: unit ${unit.id} ${wantChat ? 'harus punya' : 'tidak boleh punya'} naskah obrolan`,
       )
-    if (wantStory !== storyUnits.has(unit.id)) {
-      if (wantStory && stage.city === 'okayama') missingOkayamaStories.push(unit.id)
-      else
-        problems.push(
-          `ritme: unit ${unit.id} ${wantStory ? 'harus punya' : 'tidak boleh punya'} cerita`,
-        )
-    }
+    if (wantStory !== storyUnits.has(unit.id))
+      problems.push(
+        `ritme: unit ${unit.id} ${wantStory ? 'harus punya' : 'tidak boleh punya'} cerita`,
+      )
   })
 }
-if (missingOkayamaStories.length > 0)
-  console.warn(
-    `peringatan ritme: cerita Okayama belum ada (T9): ${missingOkayamaStories.join(', ')}`,
-  )
 
 // Cerita bergambar (tugas 22): 4-6 panel, 2-3 pertanyaan dengan tepat satu jawaban, butirnya sudah diajarkan.
 const STORY_CATS = new Set(['me', 'atum', 'miko', 'ace', 'mochi'])
