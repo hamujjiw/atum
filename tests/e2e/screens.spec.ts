@@ -84,7 +84,7 @@ async function openLetter(page: Page, letterId: string) {
 }
 
 /** Soal paham (pilihan pertama), balasan dilewati, sampai kartu selesai; `fit` memeriksa tiap layar muat. */
-async function answerLetter(page: Page, fit: boolean) {
+async function answerLetter(page: Page, fit: boolean, reread = false) {
   const heading = page.getByText('Paham suratnya?')
   await expect(heading).toBeVisible()
   for (let n = 1; n <= 3; n += 1) {
@@ -100,7 +100,11 @@ async function answerLetter(page: Page, fit: boolean) {
   if (fit) await expectFits(page, 'balasan dinilai', 450)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Surat disimpan di Profil').first()).toBeVisible()
-  await expect(page.getByText(/Kamu baca surat ini dalam/)).toBeVisible()
+  await expect(
+    page.getByText(
+      reread ? /lebih cepat dari sebelumnya|Waktu terbaikmu/ : /Kamu baca surat ini dalam/,
+    ),
+  ).toBeVisible()
   if (fit) await expectFits(page, 'surat selesai', 450)
 }
 
@@ -258,4 +262,47 @@ test('surat: popup amplop muat tanpa gulir di semua ukuran', async ({ page }) =>
       width,
     )
   }
+})
+
+test('surat: kartu Surat di Profil, baca ulang dengan waktu terbaik, daftar lembar bawah', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await toMapWithLetter(page)
+  await button(page, 'Nanti saja').click()
+  await page.getByRole('link', { name: /Profil/ }).click()
+  await expect(page.getByRole('heading', { name: 'Surat', exact: true })).toBeVisible()
+  await expect(page.getByText('1 surat', { exact: true })).toBeVisible()
+
+  // Amplop baru masih bersegel; dibuka dari Profil, selesai kembali ke Profil.
+  await page.getByRole('button', { name: /Surat dari Atum, Surat baru/ }).click()
+  await expect(page).toHaveURL(/\/surat\/surat-h3/)
+  await button(page, 'Lanjut').click()
+  await button(page, 'Selesai membaca').click()
+  await answerLetter(page, false)
+  await button(page, 'Kembali ke Profil').click()
+  await expect(page).toHaveURL(/\/profil/)
+
+  // Sudah dibuka: tanpa titik baru; baca ulang membandingkan dengan waktu terbaik.
+  await page.getByRole('button', { name: 'Surat dari Atum', exact: true }).click()
+  await button(page, 'Lanjut').click()
+  await button(page, 'Selesai membaca').click()
+  await answerLetter(page, false, true)
+  await button(page, 'Kembali ke Profil').click()
+
+  await button(page, 'Lihat semua surat').click()
+  const sheet = page.getByRole('dialog')
+  await expect(sheet.getByText(/Terbaik \d/)).toBeVisible()
+  await sheet.getByRole('button', { name: /Surat dari Atum/ }).click()
+  await expect(page).toHaveURL(/\/surat\/surat-h3/)
+})
+
+test('surat: preset demo Siap surat menawarkan surat pertama', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await freshStart(page)
+  await page.getByRole('button', { name: 'Coba mode demo' }).click()
+  await page.getByRole('button', { name: /Siap surat/ }).click()
+  await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible({
+    timeout: 8000,
+  })
 })

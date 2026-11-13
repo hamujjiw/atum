@@ -522,6 +522,12 @@ export const t: Strings = {
     },
     toMap: 'Back to the map',
     toProfile: 'Back to your Profile',
+    profileTitle: 'Letters',
+    count: (n: number) => (n === 1 ? '1 letter' : `${n} letters`),
+    seeAll: 'See all letters',
+    locked: (n: number) => `After the Stage ${n} exam`,
+    stageLabel: (n: number) => `Stage ${n}`,
+    bestShort: (time: string) => `Best ${time}`,
   },
 
   story: {
@@ -1021,6 +1027,7 @@ export const t: Strings = {
     demoActive: (name: string) => `You're using demo data (${name}). Your account is safe.`,
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
+    adminLetters: 'Letters',
     retention: {
       title: 'Retention',
       load: 'Show retention numbers',
@@ -1081,6 +1088,10 @@ export const t: Strings = {
       mulaiHiroshima: {
         name: 'Start Hiroshima',
         detail: 'Every Fukuoka unit done, your cat just arrived in Hiroshima',
+      },
+      siapSurat: {
+        name: 'Letter ready',
+        detail: 'Hiroshima Stage 3 exam just passed, your first letter is still sealed',
       },
       ujiStatus: { name: 'Status test', detail: 'Home loads, then fails' },
     },

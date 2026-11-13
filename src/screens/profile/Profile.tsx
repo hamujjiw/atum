@@ -22,6 +22,7 @@ import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { formatMonth, formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
+import { LettersCard } from './LettersCard'
 import { ProfileHero } from './ProfileHero'
 
 /** Lencana yang tampil di kartu; sisanya di lembar "Lihat semua lencana". */
@@ -299,6 +300,8 @@ export function Profile() {
             {t.profile.seeBadges}
           </Button>
         </section>
+
+        <LettersCard />
 
         <div className={cx(page.list, styles.menu)}>
           <button

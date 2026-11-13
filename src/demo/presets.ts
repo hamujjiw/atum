@@ -23,6 +23,7 @@ export const PRESETS = [
   'mulaiTahap8',
   'siapTiket',
   'mulaiHiroshima',
+  'siapSurat',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -325,6 +326,9 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
       return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':
       return withMascot(arriving(stagesDone(now, KOTA1_LAST, 1300), 'hiroshima'), 'mochi')
+    case 'siapSurat':
+      // Ujian tahap pemicu surat-h3 lulus, tapi suratnya belum dibuka.
+      return withMascot(stagesDone(now, 4, 900), 'atum')
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

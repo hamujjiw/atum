@@ -13,6 +13,7 @@ import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
+import { useLetters } from '@/hooks/useLetters'
 import { furiganaMode } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import {
@@ -58,6 +59,7 @@ export function Settings() {
   const linked = auth.status === 'linked' && user?.provider
   const deviceVoice = useDeviceVoice()
   const admin = useAdmin()
+  const { letters } = useLetters()
   const demoTools = useDemoTools()
 
   return (
@@ -247,6 +249,19 @@ export function Settings() {
                       {t.settings.adminChatUnit(unit.code)}
                     </button>
                   ))}
+              </div>
+              <h3 className={styles.adminTitle}>{t.settings.adminLetters}</h3>
+              <div className={styles.adminChats}>
+                {letters.map((letter) => (
+                  <button
+                    key={letter.id}
+                    type="button"
+                    className={styles.adminChat}
+                    onClick={() => navigate(`/surat/${letter.id}`)}
+                  >
+                    {letter.id}
+                  </button>
+                ))}
               </div>
               <AdminRetention />
             </section>

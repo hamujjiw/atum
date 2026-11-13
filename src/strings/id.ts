@@ -552,6 +552,12 @@ export const t = {
     },
     toMap: 'Kembali ke peta',
     toProfile: 'Kembali ke Profil',
+    profileTitle: 'Surat',
+    count: (n: number) => `${n} surat`,
+    seeAll: 'Lihat semua surat',
+    locked: (n: number) => `Setelah ujian Tahap ${n}`,
+    stageLabel: (n: number) => `Tahap ${n}`,
+    bestShort: (time: string) => `Terbaik ${time}`,
   },
 
   story: {
@@ -1052,6 +1058,7 @@ export const t = {
     demoActive: (name: string) => `Kamu sedang memakai data demo (${name}). Akunmu tetap aman.`,
     backToAccount: 'Kembali ke akunku',
     adminChatUnit: (code: string) => `Unit ${code}`,
+    adminLetters: 'Surat',
     retention: {
       title: 'Retensi',
       load: 'Lihat angka retensi',
@@ -1113,6 +1120,10 @@ export const t = {
       mulaiHiroshima: {
         name: 'Mulai Hiroshima',
         detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
+      },
+      siapSurat: {
+        name: 'Siap surat',
+        detail: 'Ujian Hiroshima Tahap 3 baru lulus, surat pertamamu belum dibuka',
       },
       ujiStatus: { name: 'Uji status', detail: 'Beranda memuat lalu gagal' },
     },
