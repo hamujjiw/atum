@@ -1,4 +1,4 @@
-# PRD Tata Letak atum: perataan tengah, skala tipografi, dan bar tab garis
+# PRD Tata Letak atum: perataan tengah, skala tipografi, bar tab, dan tata letak desktop
 
 Status: **L1 (audit dan rencana) selesai, menunggu persetujuan pemilik.** L2 mengerjakan dokumen ini tanpa menebak.
 Pratinjau sebelum dan sesudah: artifact "Tata Letak atum", https://claude.ai/artifact/X1WpB1vwsnPJsYYikwhks8 (gambar "sesudah" diambil dari prototipe sementara di aplikasi asli, tidak di-commit).
@@ -7,7 +7,10 @@ Permintaan pemilik proyek, berlaku di semua layar:
 
 1. Tata letak berorientasi tengah yang konsisten, dengan aturan jelas kapan rata kiri.
 2. Skala tipografi kecil dan tetap sebagai token, dengan ketebalan dan tinggi baris per peran, dan setiap `font-size` sekarang dipetakan ke token itu. Minimum 13 px tetap.
-3. Bar tab tanpa bentuk tombol: ikon garis menyatu dengan latar, tab aktif terisi warna utama plus titik, di HP tanpa tulisan, Profil tetap wajah kucing.
+3. Bar tab tanpa bentuk tombol: ikon tetap berwarna (versi lembut) tanpa ubin di belakangnya, tab aktif ditandai titik dan sedikit membesar, di HP tanpa tulisan, Profil tetap wajah kucing.
+4. Layar satu langkah di desktop: isi dan tombol utama satu blok di tengah layar, tombol dekat pilihan (bagian 5).
+5. Layar beradegan penuh (tiba, jalan-jalan kota) punya tata letak desktop sungguhan (bagian 6).
+6. Daftar kota hanya menampilkan plang stasiun; rinciannya terbuka saat plang diketuk, dan Okayama mendapat siluet (bagian 7).
 
 ## 1. Temuan audit
 
@@ -145,7 +148,7 @@ Prinsip: **satu sumbu tengah per layar.** Judul, isi utama, dan tombol berbaris 
 | Jenis layar                                              | Aturan                                                                                                       |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Tab (Belajar, Ulangan, Huruf, Kata, Profil)              | judul tengah, kartu ringkas tengah, label kelompok bergaris tengah, daftar kiri                              |
-| Satu langkah (soal, ringkasan, kenalan, adopsi, onboarding, tes, masuk, tiba, modal) | semuanya tengah kecuali daftar opsi, gelembung, dan lembar umpan balik                       |
+| Satu langkah (soal, ringkasan, kenalan, adopsi, onboarding, tes, masuk, tiba, modal) | semuanya tengah kecuali daftar opsi, gelembung, dan lembar umpan balik; di desktop isi dan tombol utama satu blok di tengah layar (bagian 5) |
 | Halaman dengan bar atas (Pengaturan, Lemari, Pilih kota, Tentang) | judul tengah di bar atas; isi mengikuti jenisnya (Pengaturan dan Tentang kiri, Lemari dan Pilih kota tengah) |
 | Desktop                                                  | aturan yang sama di kolom tengah; menu kiri dan panel kanan tetap daftar rata kiri                           |
 
@@ -220,17 +223,28 @@ Prinsip: **satu sumbu tengah per layar.** Judul, isi utama, dan tombol berbaris 
 
 ## 4. Bar tab baru
 
+Revisi setelah pemilik melihat versi garis abu ("tetep harus berwarna, jangan abu polos", warnanya yang soft): ikon tetap berwarna sesuai identitas tiap tab, hanya ubin tombol di belakangnya yang dihapus.
+
 ### 4.1 Desain
 
-- **Ikon garis seragam.** Kotak 28 x 28 (`--tab-icon`), garis 2 px (`--tab-icon-stroke`), ujung dan sudut membulat, satu bentuk tertutup per tab supaya bisa "terisi" saat aktif: Belajar paw (bentuk paw logo), Ulangan lingkaran dengan panah putar di dalam, Huruf ubin bersudut bulat dengan あ, Kata onigiri dengan nori. Ukuran optik disamakan: lingkaran diameter 22, ubin 22 x 22, onigiri 22 lebar, paw 22,8 x 22.
-- **Tidak aktif:** garis warna `--color-text` (sumi; di mode gelap teks terang), tanpa isian, tanpa kotak, tanpa sorotan.
-- **Aktif:** bentuk terisi `--color-primary-ink`, detail di dalamnya (panah, あ, nori) berwarna `--color-background`, dan **titik 5 px** (`--tab-dot`) warna yang sama di bawah ikon. Jadi aktif dibedakan oleh isian dan titik, bukan hanya warna. `--color-primary-ink` (ai-700 terang, ai-300 gelap) dipakai, bukan `--color-primary`, karena `--color-primary` gelap (#4a6be0) di atas latar malam hanya sekitar 3,9:1.
-- **Profil:** wajah kucing pengguna 30 px tanpa bingkai. Aktif: lingkaran tipis 2 px `--color-primary-ink` dengan celah 2 px warna latar, plus titik yang sama dengan tab lain.
-- **Lencana tetap:** angka Ulangan dan titik merah Huruf dan Profil (surat baru) tidak berubah posisinya; tepinya pindah dari `--color-surface` ke `--color-background` karena latar bar sekarang latar halaman.
-- **Bar:** latar `--color-background` (menyatu dengan halaman), garis atas 2 px `--color-border` tetap supaya isi yang bergulir di belakangnya terpisah. Tinggi tab 56 px, area ketuk penuh selebar seperlima layar (lebih dari 44 x 44).
-- **HP (< 1024 px): tanpa tulisan.** Nama tab tetap di dalam tautan sebagai teks tersembunyi visual (`.navLabel`), jadi nama aksesibel tetap "Belajar", "Ulangan, 3 kata siap diulang", dan seterusnya. Tes yang mencari tautan lewat nama tidak berubah.
-- **Desktop (menu kiri):** ikon 28 px dan nama di sampingnya (16 px, 700, warna `--color-text`), tanpa kotak bergaris. Aktif: ikon terisi, nama `--color-primary-ink`, titik 5 px di sisi kiri butir. Arahkan kursor: latar `--color-background-2` (bukan sorotan aktif). Ikon Pengaturan di menu (`Icon name="settings"`) ikut 28 px.
-- Warna ikon tidak lagi tetap di kedua mode: ikut token teks, jadi Keputusan bagian 6 "Identitas" diperbarui (4.4).
+- **Ikon berwarna lembut tanpa ubin.** Kotak 28 x 28 (digambar 30 px, `--tab-icon`), satu bentuk per tab: Belajar paw (bentuk paw logo), Ulangan lingkaran dengan panah putar, Huruf ubin bersudut bulat dengan あ, Kata onigiri dengan nori. Ukuran optik disamakan (lingkaran diameter 23, ubin 23 x 23, onigiri 23 lebar, paw 23,2 x 22,4).
+- **Warna per tab dari token baru** (`tokens.css`, sudah di-commit di L1). Isian pastel dari keluarga warna lama tab, tepi 2 px dan detail di dalamnya warna tua dari keluarga yang sama (bukan putih di atas pastel):
+
+  | Tab | Isian terang | Tepi dan detail terang | Isian gelap | Detail gelap |
+  | --- | --- | --- | --- | --- |
+  | Belajar (ai) | `--tab-learn` #c7d4fb | ai-700 #2e4aa6 | #9fb3f3 | ai-900 #1b2b57 |
+  | Ulangan (matcha) | `--tab-review` #c4ecd4 | matcha-700 #1b7a4b | #8fd6ad | matcha-800 #135c38 |
+  | Huruf (yama) | `--tab-kana` #fde4a6 | yama-800 #8a5a12 | #f5cf6e | yama-900 #3d2a00 |
+  | Kata (beni) | `--tab-words` #ffd0c2 | beni-800 #9a2f1e | #f7a690 | beni-900 #3a120a |
+
+  Di mode gelap ikon tanpa tepi (`--tab-*-line` sama dengan isian): pastel yang sedikit lebih tua sudah kontras di atas latar malam, dan tepi tua akan hilang di latar gelap.
+- **Tidak aktif:** berwarna penuh, skala 0,9, tanpa titik.
+- **Aktif:** ikon membesar ke skala 1,1 dengan sedikit pantulan (`transition: transform var(--duration-base) var(--ease-spring)`, 200 ms, mati di `prefers-reduced-motion`) dan **titik 5 px** (`--tab-dot`) warna `--color-text` di bawahnya. Titik netral karena tiap ikon punya warna sendiri. Aktif dibedakan oleh ukuran dan titik, bukan oleh perubahan warna.
+- **Profil:** wajah kucing pengguna 30 px tanpa bingkai. Aktif: lingkaran tipis 2 px `--color-primary-ink` dengan celah 2 px warna latar, ditambah titik yang sama.
+- **Lencana tetap:** angka Ulangan dan titik merah Huruf dan Profil tidak berubah posisinya; tepinya pindah dari `--color-surface` ke `--color-background`.
+- **Bar:** latar `--color-background` (menyatu dengan halaman), garis atas 2 px `--color-border` tetap. Tinggi tab 58 px, area ketuk selebar seperlima layar.
+- **HP (< 1024 px): tanpa tulisan.** Nama tab tetap di dalam tautan sebagai teks tersembunyi visual (`.navLabel`), jadi nama aksesibel tidak berubah dan tes yang mencari tautan lewat nama tetap lulus.
+- **Desktop (menu kiri):** ikon yang sama dan nama di sampingnya (16 px, 700), tanpa kotak bergaris. Tidak aktif: nama `--color-text-2`. Aktif: ikon skala 1,1, nama `--color-text`, titik 5 px di sisi kiri butir. Arahkan kursor: latar `--color-background-2`. Ikon Pengaturan (`Icon name="settings"`) 28 px.
 
 ### 4.2 Kode
 
@@ -241,14 +255,15 @@ import type { ReactNode } from 'react'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
 import styles from './TabIcons.module.css'
 
+type Tone = 'learn' | 'review' | 'kana' | 'words'
+
 /*
- * Ikon tab bergaya garis: satu bentuk tertutup per tab (paw, lingkaran, ubin, onigiri) di kotak 28 x 28 dengan
- * garis 2 px bersudut bulat. Kelas aktif di bar tab dan menu desktop mengisi bentuknya lewat --tab-icon-fill dan
- * mewarnai detail di dalamnya lewat --tab-icon-detail.
+ * Ikon tab berwarna lembut tanpa ubin: satu bentuk per tab (paw, lingkaran, ubin, onigiri) berisi warna pastel
+ * keluarga warnanya, bertepi warna yang lebih tua (di mode gelap tanpa tepi), dengan detail warna tua di dalamnya.
  */
-function Frame({ children }: { children: ReactNode }) {
+function Frame({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <svg viewBox="0 0 28 28" aria-hidden="true" className={styles.icon}>
+    <svg viewBox="0 0 28 28" aria-hidden="true" className={styles.icon} data-tone={tone}>
       {children}
     </svg>
   )
@@ -256,8 +271,8 @@ function Frame({ children }: { children: ReactNode }) {
 
 export function LearnIcon() {
   return (
-    <Frame>
-      <svg x="2.6" y="3" width="22.8" height="22" viewBox="6 9 52 50" overflow="visible">
+    <Frame tone="learn">
+      <svg x="2.4" y="2.8" width="23.2" height="22.4" viewBox="6 9 52 50" overflow="visible">
         <path d={PAW_PAD} className={styles.shape} vectorEffect="non-scaling-stroke" />
         {PAW_TOES.map((toe) => (
           <ellipse
@@ -278,8 +293,8 @@ export function LearnIcon() {
 
 export function ReviewIcon() {
   return (
-    <Frame>
-      <circle cx="14" cy="14" r="11" className={styles.shape} />
+    <Frame tone="review">
+      <circle cx="14" cy="14" r="11.5" className={styles.shape} />
       <path d="M14 8.4a5.6 5.6 0 1 1-5.6 5.6" className={styles.detailLine} />
       <path d="M6.2 13.9l2.2-2.4 2.2 2.4" className={styles.detailLine} />
     </Frame>
@@ -288,9 +303,9 @@ export function ReviewIcon() {
 
 export function KanaIcon() {
   return (
-    <Frame>
-      <rect x="3" y="3" width="22" height="22" rx="6.5" className={styles.shape} />
-      <text x="14" y="19.2" textAnchor="middle" lang="ja" className={styles.detailText}>
+    <Frame tone="kana">
+      <rect x="2.5" y="2.5" width="23" height="23" rx="7" className={styles.shape} />
+      <text x="14" y="19.4" textAnchor="middle" lang="ja" className={styles.detailText}>
         あ
       </text>
     </Frame>
@@ -299,12 +314,12 @@ export function KanaIcon() {
 
 export function WordsIcon() {
   return (
-    <Frame>
+    <Frame tone="words">
       <path
-        d="M14 3.6c1.9 0 2.9 1.1 4.1 3.1l5.4 9.3c1.9 3.3 1 7.6-3.2 7.8H7.7c-4.2-.2-5.1-4.5-3.2-7.8l5.4-9.3c1.2-2 2.2-3.1 4.1-3.1z"
+        d="M14 3.2c1.9 0 2.9 1.1 4.1 3.1l5.6 9.6c1.9 3.3 1 7.6-3.2 7.8H7.5c-4.2-.2-5.1-4.5-3.2-7.8l5.6-9.6c1.2-2 2.2-3.1 4.1-3.1z"
         className={styles.shape}
       />
-      <path d="M10.2 16.4h7.6v7.4h-7.6z" className={styles.detailFill} />
+      <path d="M10.2 16.2h7.6v7.4h-7.6z" className={styles.detailFill} />
     </Frame>
   )
 }
@@ -313,41 +328,61 @@ export function WordsIcon() {
 `src/components/app/TabIcons.module.css` (ganti seluruhnya):
 
 ```css
-/*
- * Warna ikon ikut warna teks tautan tab. Kelas aktif mengisi bentuknya lewat --tab-icon-fill dan mewarnai detail
- * di dalamnya dengan --tab-icon-detail.
- */
+/* Warna tiap ikon dari token --tab-* (pastel, tepi, dan detail) di tokens.css, terang dan gelap. */
 .icon {
   width: var(--tab-icon);
   height: var(--tab-icon);
   overflow: visible;
 }
 
+.icon[data-tone='learn'] {
+  --tone: var(--tab-learn);
+  --tone-line: var(--tab-learn-line);
+  --tone-ink: var(--tab-learn-ink);
+}
+
+.icon[data-tone='review'] {
+  --tone: var(--tab-review);
+  --tone-line: var(--tab-review-line);
+  --tone-ink: var(--tab-review-ink);
+}
+
+.icon[data-tone='kana'] {
+  --tone: var(--tab-kana);
+  --tone-line: var(--tab-kana-line);
+  --tone-ink: var(--tab-kana-ink);
+}
+
+.icon[data-tone='words'] {
+  --tone: var(--tab-words);
+  --tone-line: var(--tab-words-line);
+  --tone-ink: var(--tab-words-ink);
+}
+
 .shape {
-  fill: var(--tab-icon-fill, none);
-  stroke: currentColor;
-  stroke-width: var(--tab-icon-stroke);
+  fill: var(--tone);
+  stroke: var(--tone-line);
+  stroke-width: var(--tab-icon-line);
   stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
 .detailLine {
   fill: none;
-  stroke: var(--tab-icon-detail, currentColor);
-  stroke-width: var(--tab-icon-stroke);
+  stroke: var(--tone-ink);
+  stroke-width: 2.2px;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .detailFill,
 .detailText {
-  fill: var(--tab-icon-detail, currentColor);
+  fill: var(--tone-ink);
 }
 
 .detailText {
   font-family: var(--font-jp);
   font-size: 14px;
-  font-weight: var(--font-weight-strong);
+  font-weight: var(--font-weight-heavy);
 }
 ```
 
@@ -367,20 +402,25 @@ export function WordsIcon() {
   background: var(--color-background);
 }
 
-/* Tanpa kotak atau sorotan: ikon garis di atas latar, tab aktif terisi warna utama dengan titik di bawahnya. */
+/* Ikon berwarna tanpa kotak; tab aktif sedikit membesar (dengan pantulan) dan bertitik di bawahnya. */
 .tab {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  color: var(--color-text);
+  min-height: 58px;
+  color: var(--color-text-2);
+}
+
+.tab > :first-child {
+  transform: scale(0.9);
+  transition: transform var(--duration-base) var(--ease-spring);
 }
 
 .tab::after {
   position: absolute;
-  bottom: 4px;
+  bottom: 3px;
   width: var(--tab-dot);
   height: var(--tab-dot);
   border-radius: 50%;
@@ -389,13 +429,21 @@ export function WordsIcon() {
 
 .tabActive {
   --tab-cat-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary-ink);
-  --tab-icon-fill: currentColor;
-  --tab-icon-detail: var(--color-background);
-  color: var(--color-primary-ink);
+  color: var(--color-text);
+}
+
+.tabActive > :first-child {
+  transform: scale(1.1);
 }
 
 .tabActive::after {
-  background: var(--color-primary-ink);
+  background: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab > :first-child {
+    transition: none;
+  }
 }
 
 /* Di HP tab hanya ikon; namanya tetap dibaca pembaca layar. Di desktop tampil di samping ikon. */
@@ -417,7 +465,7 @@ export function WordsIcon() {
 }
 ```
 
-`src/components/app/Desktop.module.css`: ganti `.item`, `.item:hover`, dan `.itemActive` dengan berikut. `DesktopNav.tsx`: ikon Pengaturan `size={28}`.
+`src/components/app/Desktop.module.css`: ganti `.item`, `.item:hover`, dan `.itemActive` dengan berikut (aturan `.item > :first-child { flex-shrink: 0 }` yang sudah ada tetap). `DesktopNav.tsx`: ikon Pengaturan `size={28}`.
 
 ```css
 .item {
@@ -428,7 +476,7 @@ export function WordsIcon() {
   min-height: 52px;
   padding: 6px 14px 6px 22px;
   border-radius: 14px;
-  color: var(--color-text);
+  color: var(--color-text-2);
   font-size: var(--type-body);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-body-leading);
@@ -443,37 +491,162 @@ export function WordsIcon() {
   content: '';
 }
 
+.item > :first-child {
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
 .item:hover {
   background: var(--color-background-2);
 }
 
 .itemActive {
   --tab-cat-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary-ink);
-  --tab-icon-fill: currentColor;
-  --tab-icon-detail: var(--color-background);
-  color: var(--color-primary-ink);
+  color: var(--color-text);
+}
+
+.itemActive > :first-child {
+  transform: scale(1.1);
 }
 
 .itemActive::before {
-  background: var(--color-primary-ink);
+  background: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item > :first-child {
+    transition: none;
+  }
 }
 ```
 
 ### 4.3 Aksesibilitas
 
 - Nama aksesibel tautan tidak berubah (teks tersembunyi visual, bukan `aria-label` baru), jadi `flows.spec.ts` (`getByRole('link', { name: /^Huruf/ })`) dan `desktop.spec.ts` tetap lulus.
-- Area ketuk: tiap tab selebar seperlima bar dan 56 px tinggi.
-- Aktif tidak hanya warna: bentuk terisi dan titik.
-- Kontras: garis tidak aktif `--color-text` di atas latar (lebih dari 12:1), isian aktif `--color-primary-ink` (ai-700 di atas washi sekitar 7:1, ai-300 di atas malam sekitar 9:1), detail berwarna latar di atas isian itu sama kontrasnya.
+- Area ketuk: tiap tab selebar seperlima bar dan 58 px tinggi.
+- Aktif tidak hanya warna: ukuran ikon dan titik.
+- Kontras (unsur grafis, minimal 3:1): di mode terang tepi ai-700, matcha-700, yama-800, dan beni-800 di atas washi semuanya di atas 5:1, dan detail warna tua di atas isian pastelnya di atas 4:1. Di mode gelap isian pastel di atas latar malam di atas 7:1, dan detail tua di atas pastel di atas 6:1. Titik `--color-text` di atas latar lebih dari 12:1.
 
 ### 4.4 Dokumen
 
-- `docs/Keputusan_atum.md` bagian 6 "Identitas": ganti kalimat ikon bar tab menjadi: "Ikon bar tab dan menu desktop (`TabIcons.tsx`) bergaya garis 2 px bersudut bulat di kotak 28 px, satu bentuk tertutup per tab: Belajar paw (bentuk paw logo), Ulangan lingkaran dengan panah putar, Huruf ubin dengan あ, Kata onigiri dengan nori. Tidak aktif bergaris warna teks tanpa kotak atau sorotan; aktif terisi `--color-primary-ink` dengan detail warna latar dan titik 5 px di bawah ikon (di desktop di kiri butir). Di HP tanpa tulisan (nama tetap untuk pembaca layar), di desktop nama di samping ikon. Profil tetap wajah kucingmu tanpa bingkai, aktif ditandai lingkaran tipis dan titik."
-- Bagian 6 "Pemakaian paw": "ikon bar tab" tetap benar.
-- Bagian 6 tambahan "Tipografi dan perataan": ringkasan bagian 2 dan 3 dokumen ini (enam peran, skala Jepang, aturan tengah dan pengecualian rata kiri).
-- CLAUDE.md aturan 5 (bagian 2.1) dan tabel Keputusan bagian 6 menyebut tipografi dan perataan.
+- `docs/Keputusan_atum.md` bagian 6 "Identitas": ganti kalimat ikon bar tab menjadi: "Ikon bar tab dan menu desktop (`TabIcons.tsx`) berwarna lembut tanpa ubin: satu bentuk per tab berisi pastel keluarga warnanya dengan tepi dan detail warna tua dari keluarga yang sama (token `--tab-*`, terang dan gelap): Belajar paw ai, Ulangan lingkaran panah putar matcha, Huruf ubin あ yama, Kata onigiri beni. Tab tidak aktif tetap berwarna penuh sedikit lebih kecil; tab aktif membesar dengan sedikit pantulan dan bertitik 5 px di bawah ikon (di desktop di kiri butir). Di HP tanpa tulisan (nama tetap untuk pembaca layar), di desktop nama di samping ikon. Profil tetap wajah kucingmu tanpa bingkai, aktif ditandai lingkaran tipis dan titik."
+- Bagian 10 Pengecualian gerak: tidak perlu entri baru (pantulan 200 ms).
+- Bagian 6 tambahan "Tipografi dan perataan": ringkasan bagian 2, 3, dan 5 dokumen ini.
+- CLAUDE.md aturan 5 (bagian 2.1) dan aturan 9 (layar satu langkah di desktop, bagian 5), serta tabel Keputusan bagian 6, menyebut tipografi dan perataan.
 
-## 5. Daftar perubahan per berkas
+## 5. Layar satu langkah di desktop
+
+Masukan pemilik (monitor tinggi sekitar 1300 px): di "Buat kucingmu" dan onboarding 1/3 isinya menempel di atas dengan ruang kosong panjang, dan tombol utama ada di bar bawah terpisah di pojok kanan bawah. Onboarding 2/3 sudah di tengah, tapi tombol Lanjut tetap sekitar 450 px di bawah pilihan terakhir. Alasan pemilik: jangkauan mouse dari pilihan ke tombol harus dekat.
+
+### 5.1 Aturan (desktop, mulai 1024 px)
+
+- **Grup isi satu blok di tengah.** Judul, pilihan, keterangan, dan tombol utama membentuk satu blok yang dipusatkan vertikal dan horizontal di ruang di bawah bar atas. Bar progres dan tombol kembali tetap di atas.
+- **Tombol utama menempel di grup isi**, tepat di bawah pilihan dengan jarak `--space-6`, bukan di bar bawah layar. Tombol di tengah kolom, lebar `min(100%, 360px)`. Tombol kedua (Aku belum tahu, Kembali) di sebelah kiri tombol utama dalam baris yang sama dan baris itu di tengah.
+- **Tanpa garis atas bar bawah** dan tanpa `position: sticky` di desktop.
+- **Isi tinggi:** kalau blok lebih tinggi dari layar, blok mulai dari atas dan halaman bergulir (pola `margin-block: auto` di dalam kolom flex, sama dengan `justify-content: safe center`), jadi tidak pernah terpotong.
+- **Isi pendek dan tinggi berbeda antar langkah** (onboarding 1/3, 2/3, 3/3): semua langkah memakai pola yang sama, jadi posisi blok mengikuti tingginya sendiri dan tombol selalu tepat di bawah pilihan. Bar atas tidak bergerak antar langkah.
+
+Pola CSS (salin di blok `@media (min-width: 1024px)` tiap layar, dengan nama kelas layar itu):
+
+```css
+/* Grup isi + tombol utama satu blok di tengah layar desktop. */
+.screen > .body {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+.screen > .foot {
+  position: static;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+  border-top: 0;
+}
+
+.screen > .foot > button {
+  width: min(100%, 360px);
+}
+```
+
+Ganti aturan lama di blok desktop yang sama: `.foot { justify-content: flex-end; padding: var(--space-6) max(20px, calc((100% - 640px) / 2)); border-top: 2px solid var(--color-border); }` dan `.foot > button { width: auto; min-width: 200px; }`. `Onboarding .body[data-grid] { align-content: start }` dihapus.
+
+### 5.2 Per layar
+
+| Layar | Berkas | Kelas (isi / tombol) | Perubahan |
+| --- | --- | --- | --- |
+| Kenalan (sapaan, bahasa, cerita) dan Buat kucingmu | `screens/intro/Intro.module.css` | anak tengah `.screen` / `.foot` | pola 5.1 dengan `.screen > :not(.top):not(.foot)` sebagai isi. Buat kucingmu: panggung kucing dan panel pilihan sama tinggi (`align-items: stretch` di grid dua kolom, panggung `height: 100%`), kartu sifat 2 x 2 dengan isi di tengah kartu (`justify-content: center` dan padding sama di empat sisi) |
+| Onboarding 1/3, 2/3, 3/3 | `screens/onboarding/Onboarding.module.css` | `.body` / `.foot` | pola 5.1; judul tengah (bagian 3) |
+| Tes awal (pengantar dan hasil) | `screens/placement/Placement.module.css` | `.body` / `.foot` | pola 5.1 |
+| Soal tes awal dan soal pelajaran | `components/player/Player.module.css` | `.body` / `.foot` | pola 5.1 (Periksa dan Aku belum tahu tepat di bawah pilihan). Lembar umpan balik di desktop pindah ke tempat bar tombol (panel di bawah pilihan selebar kolom, bukan bar selebar layar di dasar), supaya Lanjut berada di tempat Periksa tadi. Lihat keputusan di bagian 11 |
+| Ringkasan sesi | `screens/lesson/Lesson.module.css` | `.summaryBody` / `.footer` | pola 5.1 |
+| Masuk | `screens/login/Login.module.css` | | sudah dua panel dengan tombol di dalam panel kanan; tidak berubah |
+| Sambutan (`/mulai`) | `screens/welcome/Welcome.module.css` | | sudah satu blok di tengah dengan tombol menempel; tidak berubah |
+| Tiba | bagian 6 | | |
+
+### 5.3 HP
+
+Di HP (< 1024 px) tombol utama **tetap lengket di bawah**. Alasannya: aturan muat tanpa gulir di 360 x 640 sampai 430 x 932 (CLAUDE.md aturan 9) lebih mudah dipenuhi kalau tombol di tempat tetap, ibu jari menjangkau dasar layar paling mudah, dan isi sudah dipusatkan di ruang di atas tombol (`justify-content: safe center`, tingkat HP tinggi `min-height: 820px`). Jangkauan mouse yang menjadi alasan pemilik tidak berlaku di layar sentuh.
+
+## 6. Adegan penuh di desktop
+
+Masukan pemilik untuk layar tiba (`/tiba`, Fukuoka, "Kamu sudah tiba!") di 1800 x 1320: adegan dipaku di kolom HP sekitar 480 x 730 di atas, ruang kosong sekitar 430 px, lalu panel teks dan tombol di dasar layar; kiri dan kanan kosong.
+
+### 6.1 Usul (dipilih untuk L2): adegan setinggi layar, panel di samping
+
+- Adegan (gambar 400 x 616 berdiri) diperbesar setinggi layar dengan rasio terjaga: `height: min(calc(100dvh - 48px), 980px); aspect-ratio: 400 / 600`, sudut `--radius-card` besar (28 px) dan garis `--color-border`.
+- Panel teks dan tombol menjadi kartu 360 px **di samping kanan adegan**, dipusatkan vertikal terhadap adegan. Adegan dan panel satu blok di tengah layar (`flex-direction: row; justify-content: center; align-items: center; gap: var(--space-6)`).
+- Di layar desktop yang pendek (1024 x 700) adegan sekitar 420 x 650 dan panel tetap di samping, jadi tidak ada gulir.
+- Tanpa aset baru: satuan `--u` adegan sudah mengikuti ukuran wadahnya (`container-type: size`), jadi kucing, tuan rumah, dan gelembung ikut membesar.
+
+Berlaku untuk semua layar beradegan penuh:
+
+| Layar | Berkas | Catatan |
+| --- | --- | --- |
+| Tiba dan jalan-jalan kota (plaza, yatai, Momochi, peron) | `screens/arrival/Arrival.module.css` | `.root` jadi baris, `.view` setinggi layar, `.panel` kartu di samping (maket di artifact) |
+| Klip tiba Shinkansen | `screens/arrival/CityArrival.module.css` | `.root` sama; gambar 3D 1200 x 1848 sudah cukup tajam sampai tinggi sekitar 1300 px |
+| Obrolan kucing | `screens/chat/Chat.module.css` | latar 400 x 260 dipakai di kolom 680 px; tidak berubah di L2 (sudah desktop), hanya diperiksa |
+| Cerita bergambar | `screens/story/Story.module.css` | gambar di kolom tengah; tidak berubah, hanya diperiksa |
+
+### 6.2 Alternatif: adegan lebar (langkah terpisah, tidak di L2)
+
+Latar diperluas ke samping (misalnya 1000 x 616) sehingga adegan mengisi layar lebar dan panel bisa di bawah. Biayanya:
+
+| Aset | Generator | Biaya |
+| --- | --- | --- |
+| Plaza, yatai, Momochi, beserta lapisan depan (`*-fg.svg`) | `walk.py` (783 baris), satuan gambar 400 x 616 | sedang sampai besar: tiap adegan perlu isi tambahan di kiri dan kanan (bangunan, pohon, orang) dan titik jalan kucing ditata ulang |
+| Peron Hakata | `kota.py` (221 baris) | sedang: peron dan kereta diperpanjang |
+| Klip tiba 3D (5 gambar) | `shinkansen3d/render.mjs` | kecil sampai sedang: kamera dirender ulang dengan rasio lebar, tapi model stasiun mungkin perlu diperpanjang supaya tepinya tidak terlihat; butuh three.js |
+| Latar obrolan (11 tempat) | `scenes.py` | tidak perlu (sudah 400 x 260 dan `slice`) |
+
+Saran: kerjakan 6.1 dulu di L2. Adegan lebar baru dipertimbangkan kalau pemilik masih merasa kosong di monitor sangat lebar; kalau ya, jadikan langkah gambar tersendiri (Opus) per adegan.
+
+## 7. Daftar kota
+
+Masukan pemilik: tiap kartu kota di `/kota` terbuka penuh (gambar kota, plang, daftar "Setelah kota ini kamu bisa", progres, Masuk, Putar lagi animasi tiba), jadi halaman terlalu panjang.
+
+### 7.1 Desain
+
+- **Tampilan awal tiap kota hanya plang stasiun** (`StationSign`): kana, kanji, romaji, siluet kota, panah ke stasiun sebelum dan sesudahnya, ditambah satu baris status di atas plang: nomor kota ("Kota 2 · Dasar") di kiri dan penanda di kanan ("Kamu di sini", "Terkunci" dengan ikon gembok, atau "Selesai" dengan centang emas), lalu bilah progres tipis di bawah plang.
+- **Plang adalah tombol buka-tutup** (`<button aria-expanded aria-controls>` membungkus baris status dan plang; nama aksesibel dari label plang yang sudah ada, `t.city.sign`). Isi yang terbuka: gambar kota, daftar bisa apa, progres dengan angka, Masuk ke kota, Putar lagi animasi tiba, atau syarat buka dan Ambil tes tiket untuk kota terkunci.
+- **Buka-tutup di tempat**, bukan lembar bawah: konteks kota lain tetap terlihat dan urutan kota terbaca sebagai rute. Satu terbuka sekaligus (membuka kota lain menutup yang tadi). Saat halaman dibuka, kota sekarang terbuka.
+- **Gerak:** tinggi isi lewat `grid-template-rows: 0fr` ke `1fr` dengan `transition` 200 ms (`--duration-base`), panah kecil berputar 180°; tanpa gerak di `prefers-reduced-motion`. Saat terbuka, kartu digulir ke layar dengan `scrollIntoView({ block: 'nearest' })`.
+- **Desktop:** kolom tengah sama; plang tertutup berjajar satu kolom (rute dibaca dari atas ke bawah).
+
+### 7.2 Berkas
+
+| Berkas | Perubahan |
+| --- | --- |
+| `screens/city/CityPicker.tsx` | state `open` (id kota, awalnya kota sekarang); kartu dipecah jadi kepala (tombol: status + `StationSign` + bilah tipis) dan isi (`id` untuk `aria-controls`, `hidden` saat tertutup setelah transisi atau `inert`); label "Selesai" baru di `t.city` (id dan en) kalau `unitsDone === unitsTotal` |
+| `screens/city/CityPicker.module.css` | `.number`, `.chip`, `.lockBadge` pindah dari atas gambar ke baris status (tidak `position: absolute`); isi memakai grid `0fr`/`1fr`; bar atas `page.topBar` (bagian 3) |
+| `src/strings/id.ts`, `en.ts` | `t.city.done` ("Selesai", "Done"), `t.city.toggle(name)` bila perlu |
+| `tests/e2e/city.spec.ts` | tes yang memeriksa isi kartu kota (gambar, daftar bisa apa, Masuk) membuka plang kota itu dulu; pemeriksaan `getByRole('img', { name: /Papan stasiun/ })` tetap jalan karena plang tetap `role="img"` di dalam tombol |
+
+### 7.3 Siluet Okayama (tugas gambar)
+
+Plang Okayama belum punya siluet (`SKYLINES` di `src/screens/home/CityBoard.tsx` hanya punya `fukuoka` dan `hiroshima`; siluet digambar tangan di berkas itu, bukan di `tools/scene-generator`). Tambahkan `okayama` dengan gaya yang sama (tiga bagian kiri, tengah yang diregangkan, kanan; kelas `skyBack`, `skyHill`, `skyStone`, `skySea`, `skySun`): Kastel Okayama hitam bertingkat (kastel gagak) di kiri, bukit dan pepohonan Kōrakuen di tengah dengan Sungai Asahi, dan rumah teh atau jembatan taman di kanan dengan matahari. Kalau perlu warna baru, daftarkan `--skyline-*` di `tokens.css` (terang dan gelap). Langkah terpisah (Opus) karena butuh gambar.
+
+## 8. Daftar perubahan per berkas
 
 Kolom "Tipografi" berarti: ganti setiap `font-size` sesuai Lampiran A, tambahkan `font-weight` dan `line-height` token peran yang sama, dan hapus `font-weight`/`line-height` lama di aturan itu kecuali pengecualian di 2.1. Jumlah dalam kurung = jumlah aturan.
 
@@ -482,10 +655,10 @@ Kolom "Tipografi" berarti: ganti setiap `font-size` sesuai Lampiran A, tambahkan
 | `styles/tokens.css` | | L1 menambah token `--type-*`, `--jp-sm` sampai `--jp-hero`, `--emoji-*`, `--tab-*`. L2 terakhir menghapus `--text-*`, `--jp-kana`, `--jp-word`, `--jp-sentence` |
 | `styles/global.css` | `body` ke `--type-body` (1) | |
 | `components/app/Page.module.css` | (5) | `.title` tengah; tambah `.topBar`, `.topTitle`, `.sectionLabel`, `.cardHead`, `.cardTitle` (3.3) |
-| `components/app/TabIcons.tsx`, `TabIcons.module.css` | | ganti seluruhnya (4.2) |
+| `components/app/TabIcons.tsx`, `TabIcons.module.css` | | ganti seluruhnya (4.2); token warna `--tab-*` sudah ada di `tokens.css` |
 | `components/app/TabBar.tsx` | | `navLabel`, `catWrap`, `Cat` 30 px (4.2) |
 | `components/app/App.module.css` | (5); `.tab` tidak lagi punya `font-size` | blok bar tab baru, tepi lencana (4.2) |
-| `components/app/Desktop.module.css`, `DesktopNav.tsx` | (5); `.cardTitle` ke `--type-heading` | menu tanpa kotak, titik kiri, ikon Pengaturan 28 (4.2) |
+| `components/app/Desktop.module.css`, `DesktopNav.tsx` | (5); `.cardTitle` ke `--type-heading` | menu tanpa kotak, ikon membesar dan titik kiri saat aktif, ikon Pengaturan 28 (4.2) |
 | `components/app/` lain (`BarChart`, `CatLooks`, `CostumeReward`, `RewardFly`, `CatPile`, `Splash`, `KobanIcon`, `TabHost`) | sesuai Lampiran A | `TabHost` gelembung tetap kiri |
 | `components/ui/Button.module.css` | `--type-body`, ketebalan tetap 700 | |
 | `components/ui/Card.module.css` | `.title` ke `--type-heading` | |
@@ -495,7 +668,7 @@ Kolom "Tipografi" berarti: ganti setiap `font-size` sesuai Lampiran A, tambahkan
 | `components/ui/ChoiceButton.module.css`, `ProgressBar`, `Skeleton`, dll. | sesuai Lampiran A | `ChoiceButton` rata kiri tetap (pilihan berikon panjang) |
 | `components/exercises/Exercises.module.css` | (37) | `.title` tengah; aturan `@media (max-height: 720px)` `.title` turun ke `--type-heading`, `.bubbleJp` dihapus |
 | `components/exercises/Hint.module.css` | (7) | |
-| `components/player/Player.module.css` | (13) | lembar umpan balik tetap baris kiri (ikon + teks + lapor); `.cardTitle` kartu penjelasan tengah, paragrafnya kiri |
+| `components/player/Player.module.css` | (13) | lembar umpan balik tetap baris kiri (ikon + teks + lapor); `.cardTitle` kartu penjelasan tengah, paragrafnya kiri; desktop: pola 5.1 dan lembar umpan balik di tempat bar tombol (5.2) |
 | `components/player/Teach.module.css`, `MarkerScene`, `ComboPop`, `ReportSheet` | sesuai Lampiran A | `MarkerScene .bubble` rata kiri tetap (gelembung) |
 | `screens/home/Home.module.css`, `PawMap.module.css`, `CityBoard.module.css` | (9, 16, 11) | tidak berubah: baris kota, banner tahap, kartu unit memakai pola baris dengan aksi |
 | `screens/review/Review.tsx`, `Review.module.css`, `PracticeModes.tsx`, `WordList.tsx`, `Flash.module.css` | (9, 10) | judul tengah lewat `page.title`; `.sectionTitle` ke `page.cardHead` + `page.cardTitle` (Latihan pilihan); `WordList` ganti `page.between` dengan `page.cardHead`, hitungan di bawah judul; `.mode` jadi kolom tengah (`align-items: center; justify-content: center; text-align: center; min-height: 112px`); `.cardTitle` lokal diganti `page.cardTitle`; Tantangan kilat (kartu lebar) tetap ikon di kiri nama, tapi isinya `justify-content: center`; kartu pahlawan tidak berubah; `Flash` `.text-align: right` (jam) tetap |
@@ -504,23 +677,29 @@ Kolom "Tipografi" berarti: ganti setiap `font-size` sesuai Lampiran A, tambahkan
 | `screens/profile/Profile.tsx`, `LettersCard.tsx`, `Profile.module.css` | (14) | empat kepala kartu (`perjalanan`, `cap-stasiun`, `aktivitas`, `lencana`) dan `LettersCard` ganti `page.between` dengan `page.cardHead`, `styles.cardTitle` dengan `page.cardTitle`; paragraf ringkas Perjalanan (`page.small`) `text-align: center`; kartu kucing (wajah + nama + level) tetap baris; `.wardrobe` (tombol Lemari) dan `.letterRow` (daftar surat) tetap rata kiri |
 | `screens/settings/Settings.tsx`, `Settings.module.css` | (5) | `header` pakai `page.topBar`, `h1` pakai `page.topTitle`, tambah `<span aria-hidden="true" />` sebagai kolom kanan; hapus `.top`, `.title` lokal; isi tetap kiri |
 | `screens/wardrobe/Wardrobe.*`, `screens/about/About.*` (tiga halaman), `screens/city/CityPicker.*` | (12, 13, 9) | bar atas sama dengan Pengaturan (`page.topBar`, `page.topTitle`); paragraf Tentang kiri, isi Lemari dan Pilih kota tengah |
-| `screens/lesson/Lesson.module.css`, `FingerDone`, `RomajiNotice`, `NotReady` | (16, 3, 1, 0) | ringkasan sudah tengah; `@media (max-height: 760px) .display` ke `--type-title` |
-| `screens/intro/Intro.module.css`, `screens/onboarding/Onboarding.module.css`, `screens/placement/*`, `screens/login/Login.module.css`, `screens/welcome/Welcome.module.css` | (12, 13, 10, 14, 6) | judul dan isi tengah (sudah); opsi onboarding dan tes penempatan rata kiri tetap (daftar); `Onboarding` aturan `@media (max-height: 760px) .title` dihapus, aturan 680 px ke `--type-heading`; `.optionIcon` pakai ukuran ikon |
-| `screens/arrival/*`, `screens/chat/*`, `screens/story/*`, `screens/letter/*` | (15, 8, 9, 18) | gelembung obrolan dan surat tetap kiri; `.title` Tiba dan Tiba di kota ke `--type-title`, tengah |
+| `screens/lesson/Lesson.module.css`, `FingerDone`, `RomajiNotice`, `NotReady` | (16, 3, 1, 0) | ringkasan sudah tengah; desktop pola 5.1 (`.summaryBody` / `.footer`); `@media (max-height: 760px) .display` ke `--type-title` |
+| `screens/intro/Intro.module.css`, `screens/onboarding/Onboarding.module.css`, `screens/placement/*`, `screens/login/Login.module.css`, `screens/welcome/Welcome.module.css` | (12, 13, 10, 14, 6) | desktop: pola 5.1 untuk Intro, Onboarding, Placement (5.2), Buat kucingmu panggung dan panel sama tinggi; judul dan isi tengah (`Onboarding .title` diberi `text-align: center`); opsi onboarding dan tes penempatan rata kiri tetap (daftar); `Onboarding` aturan `@media (max-height: 760px) .title` dihapus, aturan 680 px ke `--type-heading`; `.optionIcon` pakai ukuran ikon |
+| `screens/arrival/*`, `screens/chat/*`, `screens/story/*`, `screens/letter/*` | (15, 8, 9, 18) | gelembung obrolan dan surat tetap kiri; `.title` Tiba dan Tiba di kota ke `--type-title`, tengah; desktop Tiba dan klip tiba: adegan setinggi layar dan panel di samping (6.1) |
+| `screens/city/CityPicker.tsx`, `CityPicker.module.css`, `strings` | | plang buka-tutup (7.1, 7.2) |
+| `screens/home/CityBoard.tsx` | | siluet `okayama` (7.3, langkah gambar) |
 | `screens/dev/ComponentGallery.*` | | contoh tipografi menampilkan enam peran dan lima ukuran Jepang dengan nama tokennya |
 | `demo/Demo.module.css` | sesuai Lampiran A | daftar preset tetap kiri |
-| `docs/Keputusan_atum.md`, `CLAUDE.md` | | bagian 4.4 |
+| `docs/Keputusan_atum.md`, `CLAUDE.md` | | bagian 4.4; Keputusan bagian 6 "Desktop" diganti: bar bawah dengan tombol di kanan tidak dipakai lagi untuk kenalan, onboarding, tes penempatan, ringkasan, dan pemutar; adegan penuh memakai panel di samping; bagian 4 "Tiba di kota" dan daftar kota menyebut plang buka-tutup |
 
-## 6. Urutan L2
+## 9. Urutan L2
 
 Satu commit per langkah, semua pemeriksaan lulus di setiap commit.
 
 1. **L2a Token dan pemetaan tipografi.** Ikuti Lampiran A berkas demi berkas (mulai dari `components/ui`, `components/app`, lalu `components/player`, `components/exercises`, lalu `screens/*`). Belum menghapus token lama. Galeri komponen diperbarui.
 2. **L2b Bar tab.** Bagian 4.2 persis. Tidak mengubah tes.
-3. **L2c Perataan.** Kelas bersama di `Page.module.css`, lalu berkas di bagian 5 kolom kanan.
-4. **L2d Bersih-bersih.** Hapus token lama dari `tokens.css`; jalankan pemeriksaan grep (bagian 7); perbarui `Keputusan_atum.md` dan `CLAUDE.md`; terbitkan ulang artifact pratinjau aplikasi (`npm run build:artifact`).
+3. **L2c Perataan.** Kelas bersama di `Page.module.css`, lalu berkas di bagian 8 kolom kanan.
+4. **L2d Layar satu langkah di desktop.** Bagian 5: Intro, Onboarding, Placement, ringkasan, lalu pemutar (pemutar terakhir karena lembar umpan baliknya ikut pindah; kalau pemilik memilih bar lama untuk pemutar, lewati).
+5. **L2e Adegan desktop.** Bagian 6.1 untuk Tiba dan klip tiba.
+6. **L2f Daftar kota.** Bagian 7.1 dan 7.2.
+7. **L2g Bersih-bersih.** Hapus token lama dari `tokens.css`; jalankan pemeriksaan grep (bagian 10); perbarui `Keputusan_atum.md` dan `CLAUDE.md`; terbitkan ulang artifact pratinjau aplikasi (`npm run build:artifact`).
+8. **L3 (Opus, terpisah).** Siluet Okayama (7.3). Adegan lebar (6.2) hanya kalau pemilik memintanya.
 
-## 7. Cara memeriksa
+## 10. Cara memeriksa
 
 Setiap commit:
 
@@ -529,29 +708,34 @@ npm run typecheck && npm run lint && npm run format:check && npm run check:conte
 PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test -c tests/playwright.config.ts tests/e2e/screens.spec.ts tests/e2e/desktop.spec.ts --trace off
 ```
 
-Setelah L2b dan L2d juga `flows.spec.ts` (tab dicari lewat nama) dan `costume.spec.ts` (tautan Profil). Sebelum L2 ditutup: seluruh e2e sekali.
+Setelah L2b dan L2g juga `flows.spec.ts` (tab dicari lewat nama) dan `costume.spec.ts` (tautan Profil); setelah L2d `flows.spec.ts` dan `english.spec.ts` (alur onboarding dan pemutar); setelah L2f `city.spec.ts`. Sebelum L2 ditutup: seluruh e2e sekali.
 
-Pemeriksaan grep setelah L2d (harus kosong):
+Pemeriksaan grep setelah L2g (harus kosong):
 
 ```sh
 grep -rn "var(--text-\(display\|title\|heading\|card-title\|body\|small\|micro\))\|var(--jp-\(kana\|word\|sentence\))" src
 grep -rnE "font-size:\s*[0-9.]+px" src --include=*.css | grep -v "screens/dev/\|Letter.module.css\|TabIcons.module.css"
 ```
 
-Pemeriksaan mata (tangkapan 390 x 844, 375 x 660, 1280 x 800, terang dan gelap, preset "Pelajar aktif" dan "Pengguna baru"): judul semua tab di sumbu tengah; tidak ada judul kartu yang patah karena chip; bar tab tanpa tulisan di HP dan dengan tulisan di desktop; tab aktif terisi dengan titik; lingkaran Profil tidak terpotong bar.
+Pemeriksaan mata (tangkapan 390 x 844, 375 x 660, 1280 x 800, terang dan gelap, preset "Pelajar aktif" dan "Pengguna baru"): judul semua tab di sumbu tengah; tidak ada judul kartu yang patah karena chip; bar tab tanpa tulisan di HP dan dengan tulisan di desktop; tab aktif membesar dengan titik dan semua ikon tetap berwarna di terang dan gelap; lingkaran Profil tidak terpotong bar. Desktop 1440 x 1200 dan 1280 x 800 (gelap): Buat kucingmu, onboarding 1/3 sampai 3/3, tes awal, kenalan, dan ringkasan sesi berupa satu blok di tengah dengan tombol tepat di bawah pilihan; Tiba berupa adegan setinggi layar dengan panel di samping; daftar kota hanya plang dengan kota sekarang terbuka.
 
 Risiko yang perlu diawasi:
 
 - **Muat tanpa gulir.** Judul soal tetap 24 px (sebelumnya 24, rapat 21 jadi 18), judul onboarding 26 jadi 24, opsi onboarding 18 tetap. Kalau `screens.spec.ts` gagal di 360 x 640, turunkan peran di tingkat rapat (bukan menambah ukuran baru).
 - **Bar tab lebih pendek** sekitar 6 px (tanpa tulisan) sehingga layar tab sedikit lebih lega; `scroll-margin` peta yang memperhitungkan tinggi bar tab (`PawMap`) diperiksa ulang.
-- **Ikon menu desktop** sekarang garis; panel kanan tidak berubah.
+- **Ikon menu desktop** sekarang berwarna lembut tanpa ubin; panel kanan tidak berubah.
+- **Pemutar di desktop:** lembar umpan balik yang pindah ke tempat bar tombol tidak boleh menutupi pilihan; periksa soal yang tinggi (pasangkan, bank kata) di 1024 x 700.
+- **`desktop.spec.ts`** belum memeriksa posisi tombol utama. L2d menambah asersi di tes onboarding desktop: jarak atas tombol Lanjut ke bawah pilihan terakhir paling banyak 80 px, dan tengah tombol berada dalam 40 px dari tengah kolom isi. Ini menjaga aturan 5.1 tetap berlaku.
 
-## 8. Butuh keputusan pemilik
+## 11. Butuh keputusan pemilik
 
 1. **Angka pahlawan turun ke 36 px.** "3 item" di Ulangan (44), skor Tantangan kilat (64), angka streak (48), dan hitungan pelajaran berikut (56) ikut `--type-display` 36 px. Kalau ingin lebih besar, tambahkan satu peran `--type-hero` 48 px (jadi tujuh ukuran Latin).
 2. **Furigana surat 8,5 px** di bawah batas 13 px. Usul: jadikan pengecualian terdaftar (furigana kertas surat selalu setengah ukuran huruf supaya baris bergaris 34 px tidak bergeser), atau ganti furigana dengan ketuk untuk melihat bacaan seperti di tempat lain.
 3. **Judul kartu 800.** Judul kartu (h3) ikut 800 seperti h2. Kalau ingin tetap 700, cukup ubah `--type-heading-weight`.
 4. **Kartu Tantangan kilat** yang lebar: usul ikon tetap di kiri nama (satu baris) tapi isinya di tengah kartu. Alternatif: ikon di atas nama seperti empat kartu lain (kartu lebih tinggi).
+5. **Pemutar soal di desktop.** Usul: ikut pola 5.1 (Periksa tepat di bawah pilihan) dan lembar umpan balik muncul di tempat bar tombol sebagai panel selebar kolom, sehingga Lanjut ada di tempat Periksa. Alternatif: pemutar tetap memakai bar bawah selebar layar seperti sekarang (lembar umpan balik tidak berubah).
+6. **Panel tiba di samping atau di bawah adegan.** Usul: di samping (adegan bisa setinggi layar). Alternatif: di bawah adegan sebagai satu kolom (adegan lebih kecil supaya panel muat).
+7. **Adegan lebar** (6.2): tidak dikerjakan sekarang kecuali pemilik memintanya.
 
 ## Lampiran A. Pemetaan per aturan
 
