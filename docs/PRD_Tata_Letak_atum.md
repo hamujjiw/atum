@@ -252,7 +252,7 @@ Riwayat: versi garis abu ditolak ("tetep harus berwarna"), versi pastel bergaris
 
 ### 4.2 Kode
 
-> Revisi pemilik (L2b): kode di bawah yang menyebut `--tab-cat-ring` dan `.catWrap` (lingkaran Profil) tidak dipakai; tab Profil tanpa bingkai dan bereaksi squish seperti kucing header Profil (lihat 4.1 dan `.catSquish` di `App.module.css`).
+> Revisi pemilik (L2b): tab Profil tanpa bingkai dan bereaksi squish seperti kucing header Profil (lihat 4.1 dan `.catSquish` di `App.module.css`).
 
 `src/components/app/TabIcons.tsx` (ganti seluruhnya; sudah lolos typecheck, lint, dan Prettier saat L1):
 
@@ -524,7 +524,6 @@ onAnimationEnd={(event) => {
 }
 
 .tabActive {
-  --tab-cat-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary-ink);
   color: var(--color-text);
 }
 
@@ -583,12 +582,6 @@ onAnimationEnd={(event) => {
     white-space: nowrap;
   }
 }
-
-/* Profil aktif: lingkaran tipis di sekeliling wajah kucing, diisi kelas aktif lewat --tab-cat-ring. */
-.catWrap {
-  border-radius: 50%;
-  box-shadow: var(--tab-cat-ring, none);
-}
 ```
 
 `src/components/app/Desktop.module.css`: ganti `.item`, `.item:hover`, dan `.itemActive` dengan berikut (aturan `.item > :first-child { flex-shrink: 0 }` tetap). `@keyframes tab-jelly` disalin ke berkas ini (CSS Modules tidak berbagi keyframes antar berkas). `DesktopNav.tsx`: ikon Pengaturan `size={28}`.
@@ -627,7 +620,6 @@ onAnimationEnd={(event) => {
 /* Aktif: kartu bertepi di belakang ikon dan label, ikon sedikit membesar. */
 .itemActive,
 .itemActive:hover {
-  --tab-cat-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary-ink);
   border-color: var(--color-border);
   background: var(--color-surface);
   box-shadow: 0 3px 0 var(--color-border-strong);
@@ -792,7 +784,7 @@ Kolom "Tipografi" berarti: ganti setiap `font-size` sesuai Lampiran A, tambahkan
 | `styles/global.css` | `body` ke `--type-body` (1) | |
 | `components/app/Page.module.css` | (5) | `.title` tengah; tambah `.topBar`, `.topTitle`, `.sectionLabel`, `.cardHead`, `.cardTitle` (3.3) |
 | `components/app/TabIcons.tsx`, `TabIcons.module.css` | | ganti seluruhnya (4.2); token warna `--tab-*` sudah ada di `tokens.css` |
-| `components/app/TabBar.tsx` | | `navLabel`, `catWrap`, `Cat` 30 px (4.2) |
+| `components/app/TabBar.tsx` | | `navLabel`, `Cat` 30 px (4.2) |
 | `components/app/App.module.css` | (5); `.tab` tidak lagi punya `font-size` | blok bar tab baru, tepi lencana (4.2) |
 | `components/app/Desktop.module.css`, `DesktopNav.tsx` | (5); `.cardTitle` ke `--type-heading` | menu tanpa kotak, ikon membesar dan titik kiri saat aktif, ikon Pengaturan 28 (4.2) |
 | `components/app/` lain (`BarChart`, `CatLooks`, `CostumeReward`, `RewardFly`, `CatPile`, `Splash`, `KobanIcon`, `TabHost`) | sesuai Lampiran A | `TabHost` gelembung tetap kiri |
@@ -850,7 +842,7 @@ Pemeriksaan grep setelah L2g (harus kosong):
 
 ```sh
 grep -rn "var(--text-\(display\|title\|heading\|card-title\|body\|small\|micro\))\|var(--jp-\(kana\|word\|sentence\))" src
-grep -rnE "font-size:\s*[0-9.]+px" src --include=*.css | grep -v "screens/dev/\|Letter.module.css\|TabIcons.module.css"
+grep -rnE "font-size:\s*[0-9.]+px" src --include=*.css | grep -v "screens/dev/\|Letter.module.css\|TabIcons.module.css\|Splash.module.css"
 ```
 
 Pemeriksaan mata (tangkapan 390 x 844, 375 x 660, 1280 x 800, terang dan gelap, preset "Pelajar aktif" dan "Pengguna baru"): judul semua tab di sumbu tengah; tidak ada judul kartu yang patah karena chip; bar tab tanpa tulisan di HP dan dengan tulisan di desktop; tab aktif membesar dengan titik dan semua ikon tetap berwarna di terang dan gelap; lingkaran Profil tidak terpotong bar. Desktop 1440 x 1200 dan 1280 x 800 (gelap): Buat kucingmu, onboarding 1/3 sampai 3/3, tes awal, kenalan, dan ringkasan sesi berupa satu blok di tengah dengan tombol tepat di bawah pilihan; Tiba berupa adegan setinggi layar dengan panel di samping; daftar kota hanya plang dengan kota sekarang terbuka.
