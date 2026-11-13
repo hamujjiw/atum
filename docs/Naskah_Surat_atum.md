@@ -6,7 +6,7 @@ Naskah final 15 surat untuk `docs/PRD_Tegami_atum.md`, ditulis dan diperiksa 12 
 python3 tools/content-generator/tegami/check_naskah.py
 ```
 
-Pemeriksa itu memastikan setiap token surat dan setiap contoh balasan sudah muncul di konten pelajaran sampai unit batas surat (bentuk persisnya, termasuk bentuk kanji dan ubahan). Hasil saat ditulis: **0 masalah** di 15 surat dan 15 balasan.
+Pemeriksa itu memastikan setiap token surat dan setiap contoh balasan sudah muncul di konten pelajaran sampai unit batas surat (bentuk persisnya, termasuk bentuk kanji dan ubahan). Hasil saat ditulis: **0 masalah** di 15 surat dan 15 balasan. Pada 13 November naskah juga dijalankan lewat generator surat (`tools/content-generator/letters.py`), yang lebih ketat karena memotong teks per token: tujuh kalimat diganti (misalnya 二十人, でも, また, おわった, おまちしております, ございました) dan terjemahan Inggris pilihan disamakan dengan kamus yang sudah ada. Ke-15 surat lolos generator.
 
 ## Aturan yang dipakai
 
@@ -25,19 +25,19 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | --- | --- | --- | --- | --- |
 | `surat-h3` | Hiroshima Tahap 3 (Memberi) | Atum | 135 | 2 |
 | `surat-h4` | Hiroshima Tahap 4 (Suka) | Miko | 128 | 2 |
-| `surat-h5` | Hiroshima Tahap 5 (Hitung) | Ace | 155 | 2 |
+| `surat-h5` | Hiroshima Tahap 5 (Hitung) | Ace | 144 | 2 |
 | `surat-h6` | Hiroshima Tahap 6 (Ingin dan Minta Tolong) | Mochi | 132 | 2 |
-| `surat-h7` | Hiroshima Tahap 7 (Bentuk Kata Kerja) | Atum | 136 | 2 |
+| `surat-h7` | Hiroshima Tahap 7 (Bentuk Kata Kerja) | Atum | 126 | 2 |
 | `surat-h8` | Hiroshima Tahap 8 (Pendapat dan Cerita) | Miko | 155 | 2 |
-| `surat-h9` | Hiroshima Tahap 9 (Saling Membantu) | Bersama | 143 | 2 |
-| `surat-o1` | Okayama Tahap 1 (Jalan-jalan di Kota) | Atum | 176 | 2 |
+| `surat-h9` | Hiroshima Tahap 9 (Saling Membantu) | Bersama | 145 | 2 |
+| `surat-o1` | Okayama Tahap 1 (Jalan-jalan di Kota) | Atum | 175 | 2 |
 | `surat-o2` | Okayama Tahap 2 (Sambil dan Juga) | Miko | 148 | 2 |
 | `surat-o3` | Okayama Tahap 3 (Rencana) | Ace | 137 | 2 |
-| `surat-o4` | Okayama Tahap 4 (Kalau dan Supaya) | Mochi | 125 | 2 |
+| `surat-o4` | Okayama Tahap 4 (Kalau dan Supaya) | Mochi | 109 | 2 |
 | `surat-o5` | Okayama Tahap 5 (Kelihatannya) | Atum | 154 | 2 |
-| `surat-o6` | Okayama Tahap 6 (Dikenai dan Disuruh) | Miko | 137 | 2 |
+| `surat-o6` | Okayama Tahap 6 (Dikenai dan Disuruh) | Miko | 131 | 2 |
 | `surat-o7` | Okayama Tahap 7 (Sopan untuk Tamu) | Mochi | 134 | 2 |
-| `surat-o8` | Okayama Tahap 8 (Sampai Jumpa, Okayama) | Bersama | 143 | 2 |
+| `surat-o8` | Okayama Tahap 8 (Sampai Jumpa, Okayama) | Bersama | 135 | 2 |
 
 ## `surat-h3`: Oleh-oleh dari Fukuoka
 
@@ -55,7 +55,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | きのうは日曜日でした。ミコさんといっしょにやたいへ行きました。やたいでラーメンを食べました。とてもおいしいですよ。 | Kemarin hari Minggu. Saya pergi ke yatai bersama Miko. Di yatai saya makan ramen. Enak sekali, lho. | Yesterday was Sunday. I went to a yatai with Miko. We ate ramen at the yatai. It is really good. |
 | 2 | クロさんは日曜日に何をしましたか。ひろしまはどうですか。にぎやかですか。 | Kuro, apa yang kamu lakukan hari Minggu? Bagaimana Hiroshima? Apakah ramai? | Kuro, what did you do on Sunday? How is Hiroshima? Is it lively? |
 | 2 | ふくおかのおみやげをおくります。またね。 | Saya kirim oleh-oleh dari Fukuoka. Sampai nanti. | I am sending you a gift from Fukuoka. See you. |
-| 2 | アトムより | Dari Atum | From Atum |
+| 2 | アトムより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -67,7 +67,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Pengecoh: Sushi (Sushi); Onigiri (Onigiri); Kue (Cake)
 3. Apa yang akan Atum kirim? *(What is Atum going to send?)*
    - Benar: **Oleh-oleh dari Fukuoka** (A gift from Fukuoka)
-   - Pengecoh: Foto yatai (A photo of the yatai); Buku (A book); Payung (An umbrella)
+   - Pengecoh: Foto yatai (A photo of the yatai); Buku (A book); Payung (Umbrella)
 
 **Balasan:** kerangka `アトムさんへ`. Petunjuk: Jawab: apa yang kamu lakukan hari Minggu? *(Answer: what did you do on Sunday?)*
 - Contoh utama: `日曜日にえいがを見ました。`
@@ -87,7 +87,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | きのう、新しいみせへ行きました。みせは駅の前にあります。みせにねこがいます。とてもしずかなみせです。 | Kemarin saya pergi ke toko baru. Tokonya ada di depan stasiun. Di toko itu ada kucing. Tokonya sangat tenang. | Yesterday I went to a new shop. The shop is in front of the station. There is a cat in the shop. It is a very quiet shop. |
 | 2 | クロさんはどんなおんがくが好きですか。ひろしまに、どんなみせがありますか。 | Kuro, kamu suka musik seperti apa? Di Hiroshima ada toko seperti apa? | Kuro, what kind of music do you like? What kind of shops are there in Hiroshima? |
 | 2 | じゃ、またね。 | Sampai nanti, ya. | Well, see you. |
-| 2 | ミコより | Dari Miko | From Miko |
+| 2 | ミコより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -99,7 +99,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Pengecoh: Di dalam rumah Miko (In Miko's house); Di dekat sekolah (Near the school); Di Hiroshima (In Hiroshima)
 3. Apa yang ada di toko itu? *(What is in the shop?)*
    - Benar: **Kucing** (A cat)
-   - Pengecoh: Anjing (A dog); Taman (A garden); Televisi besar (A big TV)
+   - Pengecoh: Anjing (A dog); Taman (A park); Televisi besar (A big TV)
 
 **Balasan:** kerangka `ミコさんへ`. Petunjuk: Jawab: kamu suka musik seperti apa? *(Answer: what kind of music do you like?)*
 - Contoh utama: `アニメのおんがくが好きです。`
@@ -115,11 +115,11 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | --- | --- | --- | --- |
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。エースです。 | Halo. Saya Ace. | Hello. It is Ace. |
-| 1 | きのうはさむかったですが、私のやたいはにぎやかでした。人が二十人来ました。 | Kemarin dingin, tetapi yatai saya ramai. Dua puluh orang datang. | Yesterday was cold, but my yatai was busy. Twenty people came. |
+| 1 | きのうはさむかったですが、私のやたいはにぎやかでした。 | Kemarin dingin, tetapi yatai saya ramai. | Yesterday was cold, but my yatai was busy. |
 | 1 | ふゆはなつよりさむいですが、ラーメンはふゆのほうがおいしいです。私のやたいでは、ラーメンがいちばんおいしいです。 | Musim dingin lebih dingin daripada musim panas, tetapi ramen lebih enak di musim dingin. Di yatai saya, ramen yang paling enak. | Winter is colder than summer, but ramen tastes better in winter. At my yatai, the ramen is the best. |
-| 2 | クロさんはラーメンとすしとどちらが好きですか。 | Kuro, kamu lebih suka ramen atau sushi? | Kuro, which do you like more, ramen or sushi? |
-| 2 | ひろしまからふくおかまで、でんしゃで二時間かかります。また、やたいで会いましょう。 | Dari Hiroshima ke Fukuoka butuh dua jam naik kereta. Ayo bertemu lagi di yatai. | It takes two hours by train from Hiroshima to Fukuoka. Let us meet at the yatai again. |
-| 2 | エースより | Dari Ace | From Ace |
+| 1 | クロさんはラーメンとすしとどちらが好きですか。 | Kuro, kamu lebih suka ramen atau sushi? | Kuro, which do you like more, ramen or sushi? |
+| 2 | ひろしまからふくおかまで、でんしゃで二時間かかります。やたいで会いましょう。 | Dari Hiroshima ke Fukuoka butuh dua jam naik kereta. Ayo bertemu di yatai. | It takes two hours by train from Hiroshima to Fukuoka. Let us meet at the yatai. |
+| 2 | エースより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -127,8 +127,8 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Benar: **Ramai** (Busy)
    - Pengecoh: Tutup (Closed); Sepi (Empty); Basah karena hujan (Wet from the rain)
 2. Menurut Ace, kapan ramen paling enak? *(According to Ace, when does ramen taste best?)*
-   - Benar: **Musim dingin** (In winter)
-   - Pengecoh: Musim panas (In summer); Pagi hari (In the morning); Hari Minggu (On Sundays)
+   - Benar: **Musim dingin** (Winter)
+   - Pengecoh: Musim panas (Summer); Pagi hari (In the morning); Hari Minggu (On Sundays)
 3. Berapa lama naik kereta dari Hiroshima ke Fukuoka? *(How long is the train from Hiroshima to Fukuoka?)*
    - Benar: **Dua jam** (Two hours)
    - Pengecoh: Sepuluh menit (Ten minutes); Satu hari (One day); Dua puluh jam (Twenty hours)
@@ -151,19 +151,19 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 2 | らいしゅう、休みがあります。私もひろしまへ行きたいです。ひろしまのラーメンが食べたいです。それから、うみへおよぎに行きたいです。 | Minggu depan saya libur. Saya juga ingin pergi ke Hiroshima. Saya ingin makan ramen Hiroshima. Lalu saya ingin pergi berenang ke laut. | I have a day off next week. I want to go to Hiroshima too. I want to eat Hiroshima ramen. Then I want to go swimming in the sea. |
 | 2 | クロさん、ひろしまの駅でまってください。 | Kuro, tolong tunggu saya di stasiun Hiroshima. | Kuro, please wait for me at Hiroshima station. |
 | 2 | またね。 | Sampai nanti. | See you. |
-| 2 | モチより | Dari Mochi | From Mochi |
+| 2 | モチより | Tanda tangan | Signature |
 
 **Soal paham:**
 
 1. Mochi bekerja di mana? *(Where does Mochi work?)*
    - Benar: **Di toserba** (At a department store)
-   - Pengecoh: Di yatai (At a yatai); Di stasiun (At the station); Di sekolah (At a school)
+   - Pengecoh: Di yatai (At a food stall); Di stasiun (At the station); Di sekolah (At school)
 2. Apa yang ingin Mochi lakukan di Hiroshima? *(What does Mochi want to do in Hiroshima?)*
    - Benar: **Makan ramen dan berenang di laut** (Eat ramen and swim in the sea)
-   - Pengecoh: Bekerja di toserba (Work at a department store); Menonton film (Watch a movie); Belajar kanji (Study kanji)
+   - Pengecoh: Bekerja di toserba (Work at a department store); Menonton film (Watch a movie); Belajar kanji (Studying kanji)
 3. Mochi minta Kuro menunggu di mana? *(Where does Mochi ask Kuro to wait?)*
    - Benar: **Di stasiun Hiroshima** (At Hiroshima station)
-   - Pengecoh: Di laut (At the sea); Di toserba (At the department store); Di rumah Kuro (At Kuro's home)
+   - Pengecoh: Di laut (At the sea); Di toserba (At a department store); Di rumah Kuro (At Kuro's home)
 
 **Balasan:** kerangka `モチさんへ`. Petunjuk: Jawab: tulis bahwa kamu akan menunggu di stasiun. *(Answer: say that you will wait at the station.)*
 - Contoh utama: `はい、駅でまっています。`
@@ -179,16 +179,16 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | --- | --- | --- | --- |
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。アトムです。ふくおかはさむくなりました。 | Halo. Saya Atum. Fukuoka sudah jadi dingin. | Hello. It is Atum. It has gotten cold in Fukuoka. |
-| 1 | 私はまいにちしごとです。あしたもはたらかなければなりません。でも、日曜日は休みです。休みの日は、そうじしたり、本を読んだりします。 | Saya bekerja setiap hari. Besok juga saya harus bekerja. Tetapi hari Minggu saya libur. Di hari libur, saya bersih-bersih, membaca buku, dan lain-lain. | I work every day. I have to work tomorrow too. But Sunday is my day off. On my days off, I clean, read books, and so on. |
-| 2 | クロさんは、ひろしまで、すしを食べたことがありますか。私は一度もありません。 | Kuro, apakah kamu pernah makan sushi di Hiroshima? Saya belum pernah sekali pun. | Kuro, have you ever eaten sushi in Hiroshima? I never have. |
+| 1 | 私はまいにちしごとです。あしたもしごとです。日曜日は休みです。休みの日は、そうじしたり、本を読んだりします。 | Saya bekerja setiap hari. Besok juga bekerja. Hari Minggu saya libur. Di hari libur, saya bersih-bersih, membaca buku, dan lain-lain. | I work every day. I work tomorrow too. Sunday is my day off. On my days off, I clean, read books, and so on. |
+| 1 | クロさんは、ひろしまで、すしを食べたことがありますか。私は一度もありません。 | Kuro, apakah kamu pernah makan sushi di Hiroshima? Saya belum pernah sekali pun. | Kuro, have you ever eaten sushi in Hiroshima? I never have. |
 | 2 | 私もいつかひろしまへ行きたいです。 | Suatu hari saya juga ingin pergi ke Hiroshima. | I want to go to Hiroshima someday too. |
 | 2 | じゃ、またね。 | Sampai nanti, ya. | Well, see you. |
-| 2 | アトムより | Dari Atum | From Atum |
+| 2 | アトムより | Tanda tangan | Signature |
 
 **Soal paham:**
 
 1. Kapan Atum libur? *(When is Atum off?)*
-   - Benar: **Hari Minggu** (On Sunday)
+   - Benar: **Hari Minggu** (On Sundays)
    - Pengecoh: Besok (Tomorrow); Setiap hari (Every day); Hari Senin (On Monday)
 2. Apa yang Atum lakukan di hari libur? *(What does Atum do on his days off?)*
    - Benar: **Bersih-bersih dan membaca buku** (Cleans and reads books)
@@ -215,7 +215,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 2 | 私は花火がいちばんきれいだと思います。子どものとき、かぞくと花火を見ました。 | Menurut saya kembang api yang paling indah. Waktu kecil, saya menonton kembang api bersama keluarga. | I think fireworks are the most beautiful. When I was a child, I watched fireworks with my family. |
 | 2 | ひろしまはどんな町ですか。クロさんがすんでいる町のしゃしんがほしいです。 | Hiroshima itu kota seperti apa? Saya ingin foto kota tempat kamu tinggal. | What kind of town is Hiroshima? I want a photo of the town where you live. |
 | 2 | またね。 | Sampai nanti. | See you. |
-| 2 | ミコより | Dari Miko | From Miko |
+| 2 | ミコより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -227,7 +227,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Pengecoh: Dia sakit (He is sick); Dia ada di Hiroshima (He is in Hiroshima); Dia tidak suka kembang api (He does not like fireworks)
 3. Apa yang Miko minta dari Kuro? *(What does Miko ask Kuro for?)*
    - Benar: **Foto kota tempat Kuro tinggal** (A photo of the town where Kuro lives)
-   - Pengecoh: Oleh-oleh (A souvenir); Tiket kereta (A train ticket); Kembang api (Fireworks)
+   - Pengecoh: Oleh-oleh (Souvenirs); Tiket kereta (A train ticket); Kembang api (Fireworks)
 
 **Balasan:** kerangka `ミコさんへ`. Petunjuk: Jawab: Hiroshima itu kota seperti apa menurutmu? *(Answer: what kind of town do you think Hiroshima is?)*
 - Contoh utama: `ひろしまはきれいな町だと思います。`
@@ -245,14 +245,14 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | こんにちは。エースとモチです。 | Halo. Kami Ace dan Mochi. | Hello. It is Ace and Mochi. |
 | 1 | クロさんがおかしをくれました。エースさんといっしょに食べました。ありがとうございます。 | Kuro memberi kami kue. Saya memakannya bersama Ace. Terima kasih. | Kuro gave us sweets. I ate them with Ace. Thank you. |
 | 1 | エースさんのやたいのしごとを、私がてつだってあげました。 | Saya membantu pekerjaan Ace di yatai. | I helped Ace with his work at the yatai. |
-| 2 | クロさんは、つぎはおかやまへ行きますね。おかやまについたら、れんらくしてください。むずかしくても、あきらめないでください。 | Berikutnya Kuro pergi ke Okayama, ya. Kalau sudah sampai di Okayama, tolong kabari kami. Walaupun sulit, jangan menyerah. | Next you are going to Okayama, right? When you arrive in Okayama, please get in touch. Even if it is hard, do not give up. |
-| 2 | がんばってください。 | Semangat, ya. | Good luck. |
-| 2 | エースとモチより | Dari Ace, Mochi | From Ace, Mochi |
+| 2 | クロさんは、らいしゅうおかやまへ行きますね。おかやまについたら、れんらくしてください。むずかしくても、あきらめないでください。 | Minggu depan Kuro pergi ke Okayama, ya. Kalau sudah sampai di Okayama, tolong kabari kami. Walaupun sulit, jangan menyerah. | You are going to Okayama next week, right? When you arrive in Okayama, please get in touch. Even if it is hard, do not give up. |
+| 2 | がんばってください。 | Semangat, ya. | Do your best. |
+| 2 | エースとモチより | Tanda tangan | Signature |
 
 **Soal paham:**
 
 1. Apa yang Kuro berikan kepada Ace dan Mochi? *(What did Kuro give Ace and Mochi?)*
-   - Benar: **Kue** (Sweets)
+   - Benar: **Kue** (Cake)
    - Pengecoh: Foto (A photo); Ramen (Ramen); Buku (A book)
 2. Siapa yang membantu pekerjaan di yatai? *(Who helped with the work at the yatai?)*
    - Benar: **Mochi** (Mochi)
@@ -275,17 +275,17 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | --- | --- | --- | --- |
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。アトムです。げんきですか。 | Halo. Saya Atum. Apakah kamu sehat? | Hello. It is Atum. How are you? |
-| 1 | おかやまについたんですか。おかやまはどんな町ですか。おかやまでは、何が食べられますか。クロさんは、もうおかやまの電車に乗れますか。 | Kamu sudah sampai di Okayama? Okayama itu kota seperti apa? Di Okayama, apa yang bisa dimakan? Kuro, apakah kamu sudah bisa naik kereta di Okayama? | So you have arrived in Okayama? What kind of town is it? What can you eat there? Kuro, can you ride the trains in Okayama yet? |
+| 1 | 今、おかやまにすんでいますか。おかやまはどんな町ですか。おかやまでは、何が食べられますか。クロさんは、もうおかやまの電車に乗れますか。 | Apakah sekarang kamu tinggal di Okayama? Okayama itu kota seperti apa? Di Okayama, apa yang bisa dimakan? Kuro, apakah kamu sudah bisa naik kereta di Okayama? | Do you live in Okayama now? What kind of town is it? What can you eat there? Kuro, can you ride the trains in Okayama yet? |
 | 1 | 私は今も、駅ではたらいているんです。毎日、いそがしいです。でも、たのしいです。 | Saya masih bekerja di stasiun. Setiap hari sibuk. Tetapi menyenangkan. | I am still working at the station. I am busy every day. But it is fun. |
 | 2 | きのう、エースさんのやたいへ行きました。ふくおかでは、いつでもエースさんのラーメンが食べられます。 | Kemarin saya pergi ke yatai Ace. Di Fukuoka, ramen Ace bisa dimakan kapan saja. | Yesterday I went to Ace's yatai. In Fukuoka, you can eat Ace's ramen any time. |
-| 2 | クロさんも、またふくおかへ来られますか。じゃ、またね。 | Apakah Kuro juga bisa datang ke Fukuoka lagi? Sampai nanti, ya. | Can you come to Fukuoka again too? Well, see you. |
-| 2 | アトムより | Dari Atum | From Atum |
+| 2 | クロさんも、ふくおかへ来られますか。じゃ、またね。 | Apakah Kuro juga bisa datang ke Fukuoka? Sampai nanti, ya. | Can you come to Fukuoka too? Well, see you. |
+| 2 | アトムより | Tanda tangan | Signature |
 
 **Soal paham:**
 
 1. Di mana Atum bekerja? *(Where does Atum work?)*
    - Benar: **Di stasiun** (At the station)
-   - Pengecoh: Di yatai (At a yatai); Di toserba (At a department store); Di hotel (At a hotel)
+   - Pengecoh: Di yatai (At a food stall); Di toserba (At a department store); Di hotel (At a hotel)
 2. Apa yang bisa dimakan kapan saja di Fukuoka? *(What can you eat any time in Fukuoka?)*
    - Benar: **Ramen Ace** (Ace's ramen)
    - Pengecoh: Kue Mochi (Mochi's cake); Kibidango (Kibidango); Persik (Peaches)
@@ -311,7 +311,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | クロさんのしゃしんは、つくえの上においてあります。 | Foto Kuro saya taruh di atas meja. | Your photo is sitting on my desk. |
 | 2 | らいしゅう、エースさんとおかやまへ行きます。きっぷはもう買っておきました。道をしらべておきます。 | Minggu depan saya pergi ke Okayama bersama Ace. Tiketnya sudah saya beli. Jalannya akan saya cari tahu dulu. | Next week I am going to Okayama with Ace. I already bought the tickets. I will look up the way beforehand. |
 | 2 | じゃ、またね。 | Sampai nanti, ya. | Well, see you. |
-| 2 | ミコより | Dari Miko | From Miko |
+| 2 | ミコより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -320,10 +320,10 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Pengecoh: Karena bekerja di sana (Because she works there); Karena menunggu Ace (Because she is waiting for Ace); Karena kafenya baru (Because the cafe is new)
 2. Miko menulis surat sambil melakukan apa? *(What is Miko doing while writing?)*
    - Benar: **Mendengarkan musik** (Listening to music)
-   - Pengecoh: Makan kue (Eating cake); Menonton film (Watching a movie); Naik kereta (Riding a train)
+   - Pengecoh: Makan kue (Eating cake); Menonton film (Watch a movie); Naik kereta (Riding a train)
 3. Apa yang sudah Miko siapkan untuk minggu depan? *(What has Miko already prepared for next week?)*
    - Benar: **Tiket** (Tickets)
-   - Pengecoh: Kue (Cake); Foto (Photos); Hotel (A hotel)
+   - Pengecoh: Kue (Cake); Foto (A photo); Hotel (A hotel)
 
 **Balasan:** kerangka `ミコさんへ`. Petunjuk: Jawab: apa yang kamu lakukan sambil belajar? *(Answer: what do you do while studying?)*
 - Contoh utama: `おんがくを聞きながら、べんきょうします。`
@@ -343,7 +343,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | クロさん、いっしょにくらしきへ行こう。くらしきで、しゃしんをたくさんとろう。 | Kuro, ayo ke Kurashiki bareng. Di Kurashiki, ayo ambil banyak foto. | Kuro, let's go to Kurashiki together. Let's take lots of photos there. |
 | 2 | でも、雨がふるかもしれません。かさを持って行ったほうがいいでしょう。 | Tetapi mungkin akan hujan. Sebaiknya membawa payung. | But it might rain. It would be better to bring an umbrella. |
 | 2 | クロさんは、どこがいいと思いますか。じゃ、またね。 | Kuro, menurutmu tempat mana yang bagus? Sampai nanti, ya. | Kuro, where do you think would be good? Well, see you. |
-| 2 | エースより | Dari Ace | From Ace |
+| 2 | エースより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -365,22 +365,22 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 
 - **Setelah ujian:** Okayama Tahap 4 (Kalau dan Supaya) (stage 12); batas kosakata sampai unit `k2-u8`.
 - **Pengirim:** Mochi, dari Fukuoka. Kertas `mochi`.
-- **Judul Inggris:** Peach cake
+- **Judul Inggris:** A peach cake
 
 | Lembar | Jepang | Indonesia | Inggris |
 | --- | --- | --- | --- |
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。モチです。 | Halo. Saya Mochi. | Hello. It is Mochi. |
-| 1 | 私は今、りょうりのべんきょうをしています。りょうりが上手になるように、毎日れんしゅうしています。 | Sekarang saya sedang belajar memasak. Supaya pandai memasak, saya berlatih setiap hari. | I am studying cooking now. I practice every day so I can get good at it. |
+| 1 | 私は今、りょうりが上手になるように、毎日れんしゅうしています。 | Sekarang, supaya pandai memasak, saya berlatih setiap hari. | I practice every day now so I can get good at cooking. |
 | 1 | おかやまなら、ももがおいしいですね。ももがあれば、ももケーキをつくります。 | Kalau Okayama, persiknya enak, ya. Kalau ada persik, saya akan membuat kue persik. | Okayama has delicious peaches, right? If I have peaches, I will make a peach cake. |
-| 2 | 時間があれば、私もおかやまへ行きたいです。りょこうのために、お金をためています。 | Kalau ada waktu, saya juga ingin pergi ke Okayama. Saya menabung untuk perjalanan. | If I have time, I want to go to Okayama too. I am saving money for the trip. |
-| 2 | またね。 | Sampai nanti. | See you. |
-| 2 | モチより | Dari Mochi | From Mochi |
+| 1 | 時間があれば、私もおかやまへ行きたいです。りょこうのために、お金をためています。 | Kalau ada waktu, saya juga ingin pergi ke Okayama. Saya menabung untuk perjalanan. | If I have time, I want to go to Okayama too. I am saving money for the trip. |
+| 1 | またね。 | Sampai nanti. | See you. |
+| 1 | モチより | Tanda tangan | Signature |
 
 **Soal paham:**
 
-1. Mochi sedang belajar apa? *(What is Mochi studying?)*
-   - Benar: **Memasak** (Cooking)
+1. Mochi berlatih apa setiap hari? *(What does Mochi practice every day?)*
+   - Benar: **Memasak** (Cook)
    - Pengecoh: Bahasa Inggris (English); Menyanyi (Singing); Kanji (Kanji)
 2. Apa yang akan Mochi buat kalau ada persik? *(What will Mochi make if she has peaches?)*
    - Benar: **Kue persik** (A peach cake)
@@ -407,7 +407,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | エースさんは、とてもいそがしそうです。きのう、エースさんのラーメンを食べすぎました。 | Ace kelihatannya sangat sibuk. Kemarin saya makan ramen Ace terlalu banyak. | Ace looks very busy. Yesterday I ate too much of Ace's ramen. |
 | 2 | ミコさんは、毎日ねむいみたいです。カフェのしごとがいそがしいらしいです。 | Miko sepertinya mengantuk setiap hari. Katanya pekerjaan di kafe sibuk. | Miko seems sleepy every day. Apparently the cafe work keeps her busy. |
 | 2 | おかやまのももは、とてもおいしいらしいですね。またね。 | Katanya persik Okayama sangat enak, ya. Sampai nanti. | I hear Okayama peaches are really good. See you. |
-| 2 | アトムより | Dari Atum | From Atum |
+| 2 | アトムより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -436,9 +436,9 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。ミコです。 | Halo. Saya Miko. | Hello. It is Miko. |
 | 1 | きのうは、たいへんでした。カフェで、ねこにケーキを食べられました。それから、雨にふられました。つかれたから、てんちょうに「少し休ませてください」と言いました。 | Kemarin berat sekali. Di kafe, kue saya dimakan kucing. Lalu saya kehujanan. Karena capek, saya bilang ke manajer, "Tolong izinkan saya istirahat sebentar." | Yesterday was rough. At the cafe, a cat ate my cake. Then I got caught in the rain. I was tired, so I told the manager, "Please let me rest a little." |
-| 2 | でも、カフェのてんちょうにほめられました。てんちょうは、私に好きなことをさせてくれます。 | Tetapi saya dipuji manajer kafe. Manajernya membiarkan saya melakukan hal yang saya suka. | But the cafe manager praised me. The manager lets me do what I like. |
+| 2 | でも、カフェのてんちょうにほめられました。てんちょうは、とてもしんせつです。 | Tetapi saya dipuji manajer kafe. Manajernya sangat baik hati. | But the cafe manager praised me. The manager is very kind. |
 | 2 | クロさんは、先生にほめられましたか。またね。 | Kuro, apakah kamu dipuji guru? Sampai nanti. | Kuro, did your teacher praise you? See you. |
-| 2 | ミコより | Dari Miko | From Miko |
+| 2 | ミコより | Tanda tangan | Signature |
 
 **Soal paham:**
 
@@ -447,7 +447,7 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
    - Pengecoh: Jatuh (It fell); Kehujanan (It got rained on); Dibawa pulang Ace (Ace took it home)
 2. Apa yang Miko minta kepada manajer? *(What did Miko ask the manager?)*
    - Benar: **Istirahat sebentar** (To rest a little)
-   - Pengecoh: Pulang cepat (To go home early); Kue baru (A new cake); Payung (An umbrella)
+   - Pengecoh: Pulang cepat (To go home early); Kue baru (A new cake); Payung (Umbrella)
 3. Apa yang dilakukan manajer? *(What did the manager do?)*
    - Benar: **Memuji Miko** (Praised Miko)
    - Pengecoh: Memarahi Miko (Scolded Miko); Menutup kafe (Closed the cafe); Memberi Miko kue (Gave Miko a cake)
@@ -469,13 +469,13 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | 1 | 私は今、ホテルではたらいています。ホテルのしごとははじめてなので、よくわかりません。「どうぞ、おかけください」は、まだむずかしいです。 | Sekarang saya bekerja di hotel. Karena ini pertama kali saya bekerja di hotel, saya belum terlalu paham. "Silakan duduk" masih sulit bagi saya. | I work at a hotel now. It is my first hotel job, so I do not understand much yet. Saying "Please have a seat" is still hard. |
 | 1 | てんちょうは、毎朝早くいらっしゃいます。 | Manajer datang pagi-pagi setiap hari. | The manager comes in early every morning. |
 | 2 | らいしゅう、私はおかやまへ行くので、クロさんに会いたいです。クロさんがひまかどうか、おしえてください。またね。 | Minggu depan saya pergi ke Okayama, jadi saya ingin bertemu Kuro. Tolong beri tahu saya apakah kamu senggang. Sampai nanti. | I am going to Okayama next week, so I want to see you. Please tell me whether you are free. See you. |
-| 2 | モチより | Dari Mochi | From Mochi |
+| 2 | モチより | Tanda tangan | Signature |
 
 **Soal paham:**
 
 1. Di mana Mochi bekerja sekarang? *(Where does Mochi work now?)*
    - Benar: **Di hotel** (At a hotel)
-   - Pengecoh: Di toserba (At a department store); Di kafe (At a cafe); Di stasiun (At the station)
+   - Pengecoh: Di toserba (At a department store); Di kafe (At the cafe); Di stasiun (At the station)
 2. Ungkapan apa yang masih sulit bagi Mochi? *(Which phrase is still hard for Mochi?)*
    - Benar: **"Silakan duduk"** ("Please have a seat")
    - Pengecoh: "Selamat datang" ("Welcome"); "Terima kasih" ("Thank you"); "Selamat makan" ("Let's eat")
@@ -497,24 +497,24 @@ Surat 125 sampai 176 karakter (tanpa tanda baca, pembuka, dan tanda tangan). Leb
 | --- | --- | --- | --- |
 | 1 | クロさんへ | Untuk Kuro | Dear Kuro |
 | 1 | こんにちは。アトムとミコとエースとモチです。 | Halo. Kami Atum, Miko, Ace, dan Mochi. | Hello. It is Atum, Miko, Ace, and Mochi. |
-| 1 | クロさんは、おかやまのべんきょうがおわったばかりですね。 | Kuro baru saja menyelesaikan belajar di Okayama, ya. | You have just finished your studies in Okayama, right? |
+| 1 | クロさんは、今からおかやまを出るところですね。 | Kuro sekarang mau berangkat dari Okayama, ya. | You are about to leave Okayama now, right? |
 | 1 | クロさんがいないあいだに、ふくおかはさむくなりました。エースさんのやたいは、今もにぎやかです。ミコさんは、カフェで毎日がんばっています。 | Selama Kuro tidak ada, Fukuoka sudah jadi dingin. Yatai Ace masih ramai. Miko berusaha keras setiap hari di kafe. | While you were away, it got cold in Fukuoka. Ace's yatai is still busy. Miko works hard at the cafe every day. |
-| 2 | ふくおかでおまちしております。 | Kami menunggu kamu di Fukuoka. | We will be waiting for you in Fukuoka. |
+| 2 | ふくおかでまっています。 | Kami menunggu di Fukuoka. | We are waiting in Fukuoka. |
 | 2 | いろいろおせわになりました。また会いましょう。 | Terima kasih atas semuanya. Sampai bertemu lagi. | Thank you for everything. Let us meet again. |
-| 2 | アトムとミコとエースとモチより | Dari Atum, Miko, Ace, Mochi | From Atum, Miko, Ace, Mochi |
+| 2 | アトムとミコとエースとモチより | Tanda tangan | Signature |
 
 **Soal paham:**
 
-1. Kuro baru saja menyelesaikan apa? *(What has Kuro just finished?)*
-   - Benar: **Belajar di Okayama** (Studying in Okayama)
-   - Pengecoh: Bekerja di hotel (Working at a hotel); Perjalanan ke Hiroshima (A trip to Hiroshima); Festival (A festival)
+1. Kuro sekarang mau apa? *(What is Kuro about to do?)*
+   - Benar: **Berangkat dari Okayama** (Leave Okayama)
+   - Pengecoh: Bekerja di hotel (Working at a hotel); Pergi ke Hiroshima (Going to Hiroshima); Menonton festival (Watching a festival)
 2. Bagaimana yatai Ace sekarang? *(How is Ace's yatai now?)*
    - Benar: **Masih ramai** (Still busy)
-   - Pengecoh: Sudah tutup (Closed); Pindah ke Okayama (Moved to Okayama); Sepi (Quiet)
+   - Pengecoh: Sudah tutup (Closed); Pindah ke Okayama (Moved to Okayama); Sepi (Empty)
 3. Di mana mereka menunggu Kuro? *(Where are they waiting for Kuro?)*
    - Benar: **Di Fukuoka** (In Fukuoka)
    - Pengecoh: Di Okayama (In Okayama); Di Hiroshima (In Hiroshima); Di Kurashiki (In Kurashiki)
 
-**Balasan:** kerangka `みなさんへ`. Petunjuk: Jawab: tulis bahwa kamu akan segera datang ke Fukuoka. *(Answer: say that you will come to Fukuoka.)*
+**Balasan:** kerangka `アトムさんへ`. Petunjuk: Jawab: tulis bahwa kamu akan segera datang ke Fukuoka. *(Answer: say that you will come to Fukuoka.)*
 - Contoh utama: `ふくおかへ行きます。また会いましょう。`
-- Juga diterima: `ありがとうございました。また会いましょう。`, `いろいろおせわになりました。`
+- Juga diterima: `ありがとうございます。また会いましょう。`, `いろいろおせわになりました。`
