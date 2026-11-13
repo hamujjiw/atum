@@ -263,6 +263,34 @@
   }
 }
 
+/* Desktop: adegan setinggi layar dan panel teks di sampingnya, satu blok di tengah. */
+@media (min-width: 1024px) {
+  .root {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    max-width: none;
+    padding: var(--space-6);
+  }
+
+  .view {
+    flex: none;
+    height: min(calc(100dvh - 48px), 980px);
+    aspect-ratio: 400 / 616;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .panel {
+    flex: none;
+    width: 360px;
+    padding: var(--space-5);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layer {
     transition: none;
