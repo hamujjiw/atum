@@ -599,7 +599,6 @@ function paintCoat(rig: Rig, mascot: MascotId, coat: Coat) {
     for (const el of ear?.querySelectorAll('path') ?? [])
       if (!el.classList.contains('ear-in')) el.setAttribute('fill', coat.ears[side]!)
   })
-
   ;(['arm-l', 'arm-r'] as const).forEach((name, side) => {
     const arm = fillPart(root, name)
     for (const el of arm?.querySelectorAll('path') ?? [])

@@ -4,7 +4,8 @@ import { arrivalPath, citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/do
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon, type IconName } from '@/components/ui'
 import type { KanaScript, PlacementContent, Question } from '@/domain/content'
-import { placementCostumes, type CostumeId } from '@/domain/costume'
+import { catalogEntry } from '@/domain/closet'
+import { placementCostumes, type ItemId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import {
   canTakeVocab,
@@ -54,7 +55,7 @@ type Step =
   | { part: 'unit'; city: Part; unit: string; questions: Question[]; round: number }
   | { part: 'loading' }
   | { part: 'result' }
-  | { part: 'celebrate'; costume: CostumeId }
+  | { part: 'celebrate'; item: ItemId }
 
 /** Perkiraan soal kosakata untuk bilah kemajuan: biasanya tiga pos tahap, lalu dua atau tiga unit. */
 const VOCAB_ESTIMATE = 3 * STAGE_SIZE
@@ -335,17 +336,18 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       knownKanaIds: uniqueKana,
     })
     const [rare] = placementCostumes(course, startUnitId)
-    if (rare) setStep({ part: 'celebrate', costume: rare })
+    if (rare) setStep({ part: 'celebrate', item: rare })
     else navigate(arriveAt(startUnitId), { replace: true })
   }
 
   if (step.part === 'celebrate') {
     return (
       <SkipCelebration
-        costume={step.costume}
+        item={step.item}
         unit={startUnit}
         onStart={async (wear) => {
-          if (wear) await progressService.setCostume(step.costume)
+          const slot = catalogEntry(step.item)?.slot
+          if (wear && slot) await progressService.setWear(slot, step.item)
           navigate(arriveAt(startUnitId), { replace: true })
         }}
       />

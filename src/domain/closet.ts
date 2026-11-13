@@ -1,99 +1,87 @@
 import { buildCourseView } from './courseView'
 import type { Course, StageMeta, UnitMeta } from './content'
 import {
-  COSTUMES,
-  isCostume,
-  PLACEMENT_COSTUMES,
+  isItem,
+  PLACEMENT_ITEMS,
   placementCostumes,
+  SLOTS,
   type CostumeId,
+  type ItemId,
+  type Slot,
+  type Wear,
 } from './costume'
 import type { ProgressDoc } from './progressModel'
 
-/** Katalog kostum dan ekonomi koban (docs/PRD_Kostum_atum.md Bagian 6, 8, dan 9.2). Logika murni tanpa React. */
+/** Katalog aksesori dan ekonomi koban (docs/PRD_Kostum_Aksesori_atum.md Bagian 3 dan 4). Logika murni tanpa React. */
 
-export type CostumeTier = 'biasa' | 'spesial' | 'langka' | 'eksklusif'
-export type CostumeCategory = 'hewan' | 'makanan' | 'profesi' | 'musim' | 'spesial'
+export type ItemTier = 'biasa' | 'spesial' | 'langka' | 'eksklusif'
 
 /** Harga per tingkat dalam koban. Tingkat eksklusif tidak dijual. */
 export const PRICES = { biasa: 150, spesial: 300, langka: 600 } as const
 
-/** Pengembalian untuk tiap kostum lama yang pensiun: harga tingkat Biasa. */
+/** Pengembalian untuk tiap kostum set lama yang pensiun: harga tingkat Biasa. */
 export const LEGACY_REFUND = PRICES.biasa
 
-/** Kostum rancangan katalog yang gambarnya belum ada, jadi belum bisa dimiliki maupun dipakai. */
-export type PlannedCostumeId = 'es-krim' | 'kondektur' | 'tukang-pos' | 'syal' | 'tuan'
+/** Versi migrasi lemari. Naik tiap kali bentuk lemari berubah, supaya migrasi diulang di perangkat yang sudah menjalankan versi lama. */
+export const CLOSET_VERSION = 2
 
-interface CatalogBase {
-  category: CostumeCategory
-  tier: CostumeTier
-  /** Id kota yang harus sudah terbuka sebelum kostum ini muncul di Toko. */
+export interface CatalogEntry {
+  id: ItemId
+  slot: Slot
+  tier: ItemTier
+  /** Gambarnya sudah ada, jadi bisa dimiliki dan dipakai. */
+  available: boolean
+  /** Id kota yang harus sudah terbuka sebelum barang ini muncul di Toko. */
   city?: string
 }
 
-/** Kostum yang gambarnya sudah ada (`CostumeId`) bisa dibeli; yang masih rancangan hanya tercatat. */
-export type CatalogEntry = CatalogBase &
-  ({ id: CostumeId; available: true } | { id: PlannedCostumeId; available: false })
+const item = (id: ItemId, slot: Slot, tier: ItemTier, city?: string): CatalogEntry => ({
+  id,
+  slot,
+  tier,
+  available: true,
+  ...(city ? { city } : {}),
+})
 
-const ready = (
-  id: CostumeId,
-  category: CostumeCategory,
-  tier: CostumeTier,
-  city?: string,
-): CatalogEntry => ({ id, category, tier, available: true, ...(city ? { city } : {}) })
-
-const planned = (
-  id: PlannedCostumeId,
-  category: CostumeCategory,
-  tier: CostumeTier,
-): CatalogEntry => ({ id, category, tier, available: false })
-
-/**
- * Katalog peluncuran, mengikuti rancangan PRD Bagian 9.2 apa adanya. Kostum baru (es-krim, kondektur, tukang-pos,
- * syal, tuan) belum punya gambar: ubah ke `ready` dan tambahkan id-nya ke `COSTUMES` kalau asetnya sudah ada.
- */
+/** Katalog peluncuran: 24 barang dijual ditambah satu barang eksklusif (PRD Bagian 4). */
 export const CATALOG: readonly CatalogEntry[] = [
-  ready('katak', 'hewan', 'biasa'),
-  ready('usagi', 'hewan', 'biasa'),
-  ready('kuma', 'hewan', 'biasa'),
-  ready('pinguin', 'hewan', 'biasa'),
-  ready('shiba', 'hewan', 'biasa'),
-  ready('panda', 'hewan', 'biasa'),
-  ready('rusa', 'hewan', 'biasa'),
-  ready('kitsune', 'hewan', 'spesial'),
-  ready('onigiri', 'makanan', 'biasa'),
-  ready('taiyaki', 'makanan', 'biasa'),
-  ready('dango', 'makanan', 'biasa'),
-  ready('momo', 'makanan', 'biasa', 'okayama'),
-  planned('es-krim', 'makanan', 'spesial'),
-  ready('okonomiyaki', 'makanan', 'spesial'),
-  ready('ramen', 'makanan', 'spesial'),
-  ready('koki', 'profesi', 'biasa'),
-  ready('dokter', 'profesi', 'biasa'),
-  ready('pelukis', 'profesi', 'biasa'),
-  planned('kondektur', 'profesi', 'spesial'),
-  planned('tukang-pos', 'profesi', 'spesial'),
-  planned('syal', 'musim', 'biasa'),
-  ready('yukata', 'musim', 'biasa'),
-  ready('happi', 'musim', 'biasa'),
-  ready('sakura', 'musim', 'biasa'),
-  ready('teru-teru', 'musim', 'biasa'),
-  ready('raja', 'spesial', 'langka'),
-  ready('penyihir', 'spesial', 'langka'),
-  planned('tuan', 'spesial', 'langka'),
-  ready('maneki', 'spesial', 'langka'),
-  ready('samurai', 'spesial', 'eksklusif'),
+  item('topi-kondektur', 'head', 'biasa'),
+  item('topi-jerami', 'head', 'biasa'),
+  item('baret', 'head', 'biasa'),
+  item('beanie', 'head', 'biasa'),
+  item('topi-koki', 'head', 'biasa'),
+  item('mahkota-sakura', 'head', 'biasa'),
+  item('topi-detektif', 'head', 'spesial'),
+  item('topi-penyihir', 'head', 'spesial'),
+  item('mahkota', 'head', 'langka'),
+  item('kabuto', 'head', 'eksklusif'),
+  item('celemek', 'body', 'biasa'),
+  item('syal', 'body', 'biasa'),
+  item('kerah-pelaut', 'body', 'biasa'),
+  item('happi', 'body', 'biasa'),
+  item('jas-hujan', 'body', 'spesial'),
+  item('rompi-detektif', 'body', 'spesial'),
+  item('haori', 'body', 'spesial'),
+  item('jubah', 'body', 'langka'),
+  item('cangkir', 'hand', 'biasa'),
+  item('onigiri', 'hand', 'biasa'),
+  item('dango', 'hand', 'biasa'),
+  item('uchiwa', 'hand', 'biasa'),
+  item('surat', 'hand', 'biasa'),
+  item('wagasa', 'hand', 'spesial'),
+  item('tongkat-bintang', 'hand', 'langka'),
 ]
 
 export const catalogEntry = (id: string): CatalogEntry | undefined =>
   CATALOG.find((entry) => entry.id === id)
 
-/** Harga dalam koban; 0 untuk kostum yang tidak dijual. */
+/** Harga dalam koban; 0 untuk barang yang tidak dijual. */
 export const priceOf = (entry: CatalogEntry): number =>
   entry.tier === 'eksklusif' ? 0 : PRICES[entry.tier]
 
 export type OwnedFrom = 'shop' | 'legacy' | 'placement'
 
-export interface OwnedCostume {
+export interface OwnedItem {
   at: number
   price: number
   from: OwnedFrom
@@ -101,35 +89,62 @@ export interface OwnedCostume {
 
 /** Lemari satu akun (`UserDoc.closet`). Saldo koban dihitung dari ini dan XP total, bukan disimpan. */
 export interface Closet {
-  owned: Partial<Record<CostumeId, OwnedCostume>>
-  /** Jumlah harga semua kostum yang dibeli, disimpan supaya tidak dihitung ulang dari harga yang bisa berubah. */
+  owned: Partial<Record<ItemId, OwnedItem>>
+  /** Barang yang sedang dipakai, satu per tempat. */
+  wear: Wear
+  /** Jumlah harga semua barang yang dibeli, disimpan supaya tidak dihitung ulang dari harga yang bisa berubah. */
   spent: number
   /** Koban tambahan dari migrasi dan hadiah khusus. */
   bonus: number
-  /** 1 kalau migrasi dari sistem keping sudah jalan. */
+  /** Versi migrasi lemari (`CLOSET_VERSION`); 0 berarti belum dimigrasi. */
   migrated: number
   /** 1 kalau kartu pemberitahuan migrasi di Lemari sudah dibaca. */
   seen?: number
 }
 
-export const emptyCloset = (migrated = 0): Closet => ({ owned: {}, spent: 0, bonus: 0, migrated })
+export const emptyCloset = (migrated = 0): Closet => ({
+  owned: {},
+  wear: {},
+  spent: 0,
+  bonus: 0,
+  migrated,
+})
 
 /** Bentuk data dari penyimpanan lama atau server (kolom kosong `{}`) dirapikan jadi `Closet`. */
 export function normalizeCloset(input: unknown): Closet {
   const raw = (input && typeof input === 'object' ? input : {}) as Partial<Closet>
   const owned: Closet['owned'] = {}
   for (const [id, value] of Object.entries(raw.owned ?? {})) {
-    if (isCostume(id) && value && typeof value === 'object') owned[id] = value
+    if (isItem(id) && value && typeof value === 'object') owned[id] = value
+  }
+  const wear: Wear = {}
+  const rawWear = (raw.wear && typeof raw.wear === 'object' ? raw.wear : {}) as Record<
+    string,
+    unknown
+  >
+  for (const slot of SLOTS) {
+    const id = rawWear[slot]
+    if (isItem(id) && owned[id] && catalogEntry(id)?.slot === slot) wear[slot] = id
   }
   const count = (value: unknown) =>
     typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
   return {
     owned,
+    wear,
     spent: count(raw.spent),
     bonus: count(raw.bonus),
-    migrated: raw.migrated ? 1 : 0,
+    migrated: count(raw.migrated),
     ...(raw.seen ? { seen: 1 } : {}),
   }
+}
+
+/** Memakai (atau melepas, dengan `null`) satu barang di tempatnya. Barang yang belum dimiliki atau salah tempat ditolak. */
+export function setWear(closet: Closet, slot: Slot, id: ItemId | null): Closet {
+  const wear: Wear = { ...closet.wear }
+  if (id === null) delete wear[slot]
+  else if (closet.owned[id] && catalogEntry(id)?.slot === slot) wear[slot] = id
+  else return closet
+  return { ...closet, wear }
 }
 
 /** Setiap 1 XP yang didapat memberi 1 koban. */
@@ -145,14 +160,14 @@ export type BuyFailure = 'unknown' | 'unavailable' | 'notForSale' | 'locked' | '
 export type BuyCheck =
   { ok: true; price: number } | { ok: false; reason: BuyFailure; short?: number }
 
-/** Kota yang sudah terbuka di peta, dipakai untuk kostum kota di Toko. */
+/** Kota yang sudah terbuka di peta, dipakai untuk barang kota di Toko. */
 export function openCities(course: Course, progress: ProgressDoc): string[] {
   return buildCourseView(course, progress)
     .cities.filter((city) => city.unlocked)
     .map((city) => city.meta.id)
 }
 
-/** Kostum ini tampil di Toko: bisa dijual, gambarnya ada, dan kotanya (kalau ada) sudah terbuka. */
+/** Barang ini tampil di Toko: bisa dijual, gambarnya ada, dan kotanya (kalau ada) sudah terbuka. */
 export function inShop(entry: CatalogEntry, cities: readonly string[]): boolean {
   return (
     entry.available && entry.tier !== 'eksklusif' && (!entry.city || cities.includes(entry.city))
@@ -181,7 +196,7 @@ export type BuyResult =
   | { ok: true; closet: Closet; price: number; balance: number }
   | { ok: false; reason: BuyFailure; short?: number }
 
-/** Membeli satu kostum: koban bertambah di `spent`, XP tidak pernah berkurang. */
+/** Membeli satu barang: koban bertambah di `spent`, XP tidak pernah berkurang. */
 export function buy(
   stats: { xpTotal: number },
   closet: Closet,
@@ -193,35 +208,26 @@ export function buy(
   if (!check.ok) return check
   const next: Closet = {
     ...closet,
-    owned: { ...closet.owned, [id as CostumeId]: { at: now, price: check.price, from: 'shop' } },
+    owned: { ...closet.owned, [id as ItemId]: { at: now, price: check.price, from: 'shop' } },
     spent: closet.spent + check.price,
   }
   return { ok: true, closet: next, price: check.price, balance: balance(stats, next) }
 }
 
-/** Kostum lama di luar katalog yang pensiun: dikembalikan sebagai koban, bukan masuk lemari. */
-export function retiredCount(owned: readonly CostumeId[]): number {
-  return owned.filter((id) => !catalogEntry(id)).length
-}
+/** Kostum set lama yang diganti barang eksklusif: Samurai jadi Kabuto. */
+const LEGACY_REPLACED: Partial<Record<CostumeId, ItemId>> = { samurai: 'kabuto' }
 
 /**
- * Migrasi dari sistem keping (PRD Bagian 8). Kostum lama yang ada di katalog baru masuk lemari gratis, yang
- * tidak ada diganti `LEGACY_REFUND` koban per kostum. `fromPlacement` menandai kostum hadiah tes awal.
+ * Migrasi dari kostum set lama (PRD Bagian 3). Semua kostum lama dikembalikan `LEGACY_REFUND` koban per
+ * kostum; Samurai diganti Kabuto, barang eksklusif hadiah tes awal.
  */
-export function migrateLegacy(
-  oldOwned: readonly CostumeId[],
-  options: { fromPlacement?: readonly CostumeId[]; now: number },
-): Closet {
-  const closet = emptyCloset(1)
+export function migrateLegacy(oldOwned: readonly CostumeId[], options: { now: number }): Closet {
+  const closet = emptyCloset(CLOSET_VERSION)
   for (const id of new Set(oldOwned)) {
-    if (!catalogEntry(id)) continue
-    closet.owned[id] = {
-      at: options.now,
-      price: 0,
-      from: options.fromPlacement?.includes(id) ? 'placement' : 'legacy',
-    }
+    const replacement = LEGACY_REPLACED[id]
+    if (replacement) closet.owned[replacement] = { at: options.now, price: 0, from: 'placement' }
+    else closet.bonus += LEGACY_REFUND
   }
-  closet.bonus = retiredCount([...new Set(oldOwned)]) * LEGACY_REFUND
   return closet
 }
 
@@ -257,6 +263,9 @@ const LEGACY_STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, Cost
   15: ['yukata', 'pelukis', 'astronot'],
   16: ['bajak-laut', 'kapten', 'harimau'],
 }
+
+/** Kostum langka tes awal di sistem lama; sekarang diganti barang eksklusif di `PLACEMENT_ITEMS`. */
+const LEGACY_RARE: Record<number, CostumeId> = { 1: 'samurai' }
 
 /** Keping tiap kostum di sistem lama: papan 3 x 2. */
 export const LEGACY_PIECES_PER_COSTUME = 6
@@ -359,41 +368,38 @@ export function legacyOwnedCostumes(
       (costume) =>
         got.filter((slot) => slot.costume === costume).length >= LEGACY_PIECES_PER_COSTUME,
     )
-    const rare = PLACEMENT_COSTUMES[stage.id]
-    return rare && fromPlacement.includes(rare) ? [rare, ...done] : done
+    const rare = PLACEMENT_ITEMS[stage.id]
+    return rare && fromPlacement.includes(rare) ? [LEGACY_RARE[stage.id]!, ...done] : done
   })
 }
 
 /**
  * Menjalankan migrasi dari progres yang ada: kostum lama dihitung dengan sistem keping
- * (`legacyOwnedCostumes` dan `placementCostumes`). `worn` yang tidak ada di lemari baru dilepas.
+ * (`legacyOwnedCostumes`), lalu dikembalikan sebagai koban (Samurai diganti Kabuto).
  */
 export function legacyCloset(
   course: Course,
   progress: ProgressDoc,
   seed: number,
-  worn: CostumeId | null | undefined,
   now: number,
-): { closet: Closet; costume: CostumeId | null; refunded: number } {
-  const old = legacyOwnedCostumes(course, progress, seed)
-  const closet = migrateLegacy(old, {
-    fromPlacement: placementCostumes(course, progress.placement?.result),
-    now,
-  })
-  const costume = worn && closet.owned[worn] ? worn : null
-  return { closet, costume, refunded: closet.bonus }
+): { closet: Closet; refunded: number } {
+  const closet = migrateLegacy(legacyOwnedCostumes(course, progress, seed), { now })
+  return { closet, refunded: closet.bonus }
 }
 
-/** Kostum hadiah tes awal langsung masuk lemari. */
-export function grantPlacement(closet: Closet, ids: readonly CostumeId[], now: number): Closet {
+/** Barang hadiah tes awal langsung masuk lemari. */
+export function grantPlacement(closet: Closet, ids: readonly ItemId[], now: number): Closet {
   const owned = { ...closet.owned }
   for (const id of ids) owned[id] ??= { at: now, price: 0, from: 'placement' }
   return { ...closet, owned }
 }
 
-/** Id kostum dalam katalog yang gambarnya ada, sebagai pegangan tes. */
-export const availableIds = (): CostumeId[] =>
+/** Id barang yang gambarnya ada, sebagai pegangan tes. */
+export const availableIds = (): ItemId[] =>
   CATALOG.flatMap((entry) => (entry.available ? [entry.id] : []))
 
-/** Semua id kostum yang masih punya gambar tetapi tidak ada di katalog baru (pensiun). */
-export const retiredIds = (): CostumeId[] => COSTUMES.filter((id) => !catalogEntry(id))
+/** Satu barang saja yang dipakai, untuk pratinjau di Toko, layar hadiah, dan perayaan. */
+export function soloWear(id: ItemId): Wear {
+  const slot = catalogEntry(id)?.slot
+  return slot ? { [slot]: id } : {}
+}

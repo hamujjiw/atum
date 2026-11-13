@@ -1,5 +1,12 @@
 import { cleanCatName } from '@/domain/catLook'
-import { buy, emptyCloset, grantPlacement, openCities } from '@/domain/closet'
+import {
+  buy,
+  CLOSET_VERSION,
+  emptyCloset,
+  grantPlacement,
+  openCities,
+  setWear,
+} from '@/domain/closet'
 import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
@@ -179,9 +186,9 @@ export const progressService: ProgressService = {
       })
       const badges = { ...user.badges }
       for (const badge of kanaBadge(srsItems)) badges[badge] ??= now
-      // Kostum hadiah tes awal (Samurai) langsung masuk lemari.
+      // Barang hadiah tes awal (Kabuto) langsung masuk lemari.
       const closet = grantPlacement(
-        user.closet ?? emptyCloset(1),
+        user.closet ?? emptyCloset(CLOSET_VERSION),
         placementCostumes(course, startUnit),
         now,
       )
@@ -702,17 +709,22 @@ export const progressService: ProgressService = {
     })
   },
 
-  async setCostume(costume) {
-    store.setState((state) => (state.user ? { ...state, user: { ...state.user, costume } } : state))
+  async setWear(slot, id) {
+    store.setState((state) => {
+      const closet = state.user?.closet
+      if (!state.user || !closet) return state
+      const next = setWear(closet, slot, id)
+      return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
+    })
   },
 
-  async buyCostume(id) {
+  async buyItem(id) {
     const state = store.getState()
     const user = state.user
     if (!user) return { ok: false, reason: 'noUser' }
     const result = buy(
       user.stats,
-      user.closet ?? emptyCloset(1),
+      user.closet ?? emptyCloset(CLOSET_VERSION),
       id,
       openCities(course, state.progress),
       Date.now(),
@@ -728,7 +740,7 @@ export const progressService: ProgressService = {
             ...state,
             user: {
               ...state.user,
-              closet: { ...(state.user.closet ?? emptyCloset(1)), seen: 1 },
+              closet: { ...(state.user.closet ?? emptyCloset(CLOSET_VERSION)), seen: 1 },
             },
           }
         : state,

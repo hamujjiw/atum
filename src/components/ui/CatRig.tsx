@@ -1,12 +1,13 @@
 import { useId, useMemo } from 'react'
 import type { CatMood } from '@/domain/mascot'
 import { isDefaultLook, type CatLook } from '@/domain/catLook'
-import type { CostumeId } from '@/domain/costume'
+import type { Wear } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import { rigs } from './catRigs'
 import { applyLook } from './coatArt'
-import { applyCostume, applyHeadband, applyHostLook, applyOutfit } from './costumeArt'
+import { applyAccessories } from './accessoryArt'
+import { applyHeadband, applyHostLook, applyOutfit } from './costumeArt'
 import styles from './CatRig.module.css'
 
 interface CatRigProps {
@@ -18,17 +19,18 @@ interface CatRigProps {
   talking?: boolean
   /** Warna bulu dan mata; kosong berarti warna asli karakternya. */
   look?: CatLook | null
-  costume: CostumeId | null
-  /** Pakaian obrolan; kalau ada, menggantikan kostum. */
+  /** Aksesori kepala, badan, dan tangan. */
+  wear: Wear | null
+  /** Pakaian obrolan; kalau ada, menggantikan aksesori. */
   outfit?: WearableOutfit | null
-  /** Ikat kepala untuk kucing tanpa kostum. */
+  /** Ikat kepala untuk kucing tanpa aksesori kepala. */
   headband?: boolean
-  /** Penampilan khas kucing tuan rumah; menggantikan kostum dan pakaian. */
+  /** Penampilan khas kucing tuan rumah; menggantikan aksesori dan pakaian. */
   host?: boolean
 }
 
 /**
- * Kucing SVG yang bagian tubuhnya digerakkan CSS. Kostum ditambahkan lebih dulu, lalu id di dalam SVG
+ * Kucing SVG yang bagian tubuhnya digerakkan CSS. Aksesori ditambahkan lebih dulu, lalu id di dalam SVG
  * diberi awalan per instans. Mode wajah memakai kotak pandang kepala dari atribut data-face-box.
  */
 export function CatRig({
@@ -39,7 +41,7 @@ export function CatRig({
   still,
   talking = false,
   look = null,
-  costume,
+  wear,
   outfit = null,
   headband = false,
   host = false,
@@ -54,10 +56,10 @@ export function CatRig({
         ? applyHostLook(base, mascot, face)
         : outfit
           ? applyOutfit(base, outfit, face)
-          : costume
-            ? applyCostume(base, costume, face)
+          : wear
+            ? applyAccessories(base, wear, face)
             : base
-    if (headband && !host && !costume && !outfit && base) svg = applyHeadband(svg)
+    if (headband && !host && !wear?.head && !outfit && base) svg = applyHeadband(svg)
     svg = svg
       .replace(/id="([^"]+)"/g, `id="${prefix}-$1"`)
       .replace(/url\(#([^)]+)\)/g, `url(#${prefix}-$1)`)
@@ -66,12 +68,11 @@ export function CatRig({
       if (box) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`)
     }
     return svg
-  }, [mascot, face, prefix, costume, outfit, headband, host, look])
+  }, [mascot, face, prefix, wear, outfit, headband, host, look])
   return (
     <span
       className={styles.rig}
       data-cat={mascot}
-      data-costume={outfit || host ? undefined : (costume ?? undefined)}
       data-mood={mood}
       data-face={face || undefined}
       data-still={still || undefined}

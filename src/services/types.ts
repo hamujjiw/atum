@@ -16,7 +16,7 @@ import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
 import type { BuyResult, Closet } from '@/domain/closet'
-import type { CostumeId } from '@/domain/costume'
+import type { ItemId, Slot } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
@@ -77,9 +77,7 @@ export interface UserDoc {
   onboarding: Onboarding | null
   /** Kucing yang diadopsi saat pertama kali memulai. Kosong berarti Atum. */
   mascot?: MascotId
-  /** Kostum yang sedang dipakai. Kosong berarti tanpa kostum. */
-  costume?: CostumeId | null
-  /** Kostum yang dimiliki, koban yang dibelanjakan, dan koban bonus. Kosong berarti belum dimigrasi dari sistem keping. */
+  /** Barang yang dimiliki dan dipakai, koban yang dibelanjakan, dan koban bonus. Kosong berarti belum dimigrasi. */
   closet?: Closet
   settings: Settings
   stats: Stats & { timezone: string }
@@ -364,11 +362,11 @@ export interface ProgressService {
   setMascot(mascot: MascotId): Promise<void>
   /** Menyimpan warna bulu, warna mata, dan nama kucing. Nama kosong berarti memakai nama karakternya. */
   setCatLook(look: CatLook, name: string): Promise<void>
-  /** Memakai kostum yang sudah dimiliki, atau null untuk melepasnya. */
-  setCostume(costume: CostumeId | null): Promise<void>
-  /** Membeli kostum dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
-  buyCostume(id: string): Promise<BuyResult | { ok: false; reason: 'noUser' }>
-  /** Menandai kartu pemberitahuan migrasi kostum di Lemari sebagai sudah dibaca. */
+  /** Memakai barang yang sudah dimiliki di tempatnya, atau null untuk melepas tempat itu. */
+  setWear(slot: Slot, id: ItemId | null): Promise<void>
+  /** Membeli barang dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
+  buyItem(id: string): Promise<BuyResult | { ok: false; reason: 'noUser' }>
+  /** Menandai kartu pemberitahuan migrasi lemari di Lemari sebagai sudah dibaca. */
   dismissClosetNotice(): Promise<void>
 }
 

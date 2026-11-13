@@ -1,6 +1,5 @@
 import type { Session, User } from '@supabase/supabase-js'
 import { normalizeCloset } from '@/domain/closet'
-import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
@@ -107,7 +106,6 @@ export function createSync(supabase: SupabaseClient) {
         onboarding,
         // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
         mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
-        costume: isCostume(row.costume) ? row.costume : null,
         // Kolom kosong (`{}`) berarti akun ini belum dimigrasi dari sistem keping: migrate() yang mengisinya.
         closet: normalizeCloset(row.closet),
         settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
@@ -156,7 +154,7 @@ export function createSync(supabase: SupabaseClient) {
         provider: user.provider,
         content_version: user.contentVersion,
         mascot: user.mascot ?? DEFAULT_MASCOT,
-        costume: user.costume ?? null,
+        costume: null,
         closet: json(user.closet ?? {}),
         onboarding: json(user.onboarding),
         settings: json(user.settings),

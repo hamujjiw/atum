@@ -1,39 +1,40 @@
 import { useEffect } from 'react'
 import { Button, Cat, Modal } from '@/components/ui'
-import type { CostumeId } from '@/domain/costume'
+import { soloWear } from '@/domain/closet'
+import type { ItemId } from '@/domain/costume'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './CostumeReward.module.css'
 
-/** Layar hadiah setelah membeli kostum: dipakai sekarang atau nanti. */
+/** Layar hadiah setelah membeli barang: dipakai sekarang atau nanti. */
 export function CostumeReward({
-  costume,
+  item,
   onWear,
   onClose,
 }: {
-  costume: CostumeId | null
-  onWear: (costume: CostumeId) => void
+  item: ItemId | null
+  onWear: (item: ItemId) => void
   onClose: () => void
 }) {
   useEffect(() => {
-    if (costume) audioService.cue('celebrate')
-  }, [costume])
+    if (item) audioService.cue('celebrate')
+  }, [item])
   return (
     <Modal
-      open={costume !== null}
+      open={item !== null}
       onClose={onClose}
       title={t.costumeReward.title}
       illustration={
-        costume ? (
+        item ? (
           <span className={styles.frame}>
-            <Cat costume={costume} animated={false} size={160} label="" />
+            <Cat wear={soloWear(item)} animated={false} size={160} label="" />
           </span>
         ) : undefined
       }
       actions={
-        costume ? (
+        item ? (
           <>
-            <Button block onClick={() => onWear(costume)}>
+            <Button block onClick={() => onWear(item)}>
               {t.costumeReward.wear}
             </Button>
             <Button block variant="ghost" onClick={onClose}>
@@ -43,10 +44,10 @@ export function CostumeReward({
         ) : undefined
       }
     >
-      {costume && (
+      {item && (
         <>
-          <strong className={styles.name}>{t.costumes[costume].name}</strong>
-          <span className={styles.line}>{t.costumes[costume].line}</span>
+          <strong className={styles.name}>{t.items[item].name}</strong>
+          <span className={styles.line}>{t.items[item].line}</span>
         </>
       )}
     </Modal>

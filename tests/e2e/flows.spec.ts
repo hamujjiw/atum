@@ -214,19 +214,22 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await expect(page.getByRole('heading', { name: /Hiroshima, Unit 9:/ })).toBeVisible()
   await expect(page.getByText(/Semua unit Fukuoka dan Hiroshima Unit 1 sampai 8/)).toBeVisible()
   await button(page, 'Mulai').click()
-  // Lolos melewati Tahap 1: perayaan dengan kostum langka Samurai.
+  // Lolos melewati Tahap 1: perayaan dengan barang langka Kabuto.
   await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
-  await button(page, 'Pakai Samurai dan mulai').click()
+  await button(page, 'Pakai Kabuto samurai dan mulai').click()
   await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*u8-l1/)
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/u8-l1/)
   const saved = await page.evaluate(
     () =>
-      (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { user?: { costume?: string } }).user
-        ?.costume,
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          user?: { closet?: { wear?: { head?: string } } }
+        }
+      ).user?.closet?.wear?.head,
   )
-  expect(saved).toBe('samurai')
+  expect(saved).toBe('kabuto')
 })
 
 test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {

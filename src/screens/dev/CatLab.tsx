@@ -8,7 +8,8 @@ import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
 import { colorOptions, DEFAULT_LOOK, PATTERN_IDS, type CatLook } from '@/domain/catLook'
 import type { ComboPage } from '@/domain/combo'
-import { COSTUMES, type CostumeId } from '@/domain/costume'
+import { catalogEntry } from '@/domain/closet'
+import { ITEMS, type ItemId, type Wear } from '@/domain/costume'
 import { MASCOTS, type CatMood } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
@@ -22,7 +23,7 @@ const AUTOPLAY_MS = 3200
 export function CatLab() {
   const navigate = useNavigate()
   const [mood, setMood] = useState<CatMood>('idle')
-  const [costume, setCostume] = useState<CostumeId | null>(null)
+  const [wear, setWear] = useState<Wear>({})
   const [look, setLook] = useState<CatLook>(DEFAULT_LOOK)
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
@@ -60,7 +61,7 @@ export function CatLab() {
       {still && <p className={styles.notice}>{t.catLab.reducedMotion}</p>}
 
       <button type="button" className={styles.stageCat} onClick={pet} aria-label={t.catLab.petHint}>
-        <Cat mood={shown} size={210} costume={costume} label="" />
+        <Cat mood={shown} size={210} wear={wear} label="" />
       </button>
       <p className={styles.hint}>{t.catLab.petHint}</p>
 
@@ -83,7 +84,7 @@ export function CatLab() {
       <div className={styles.compare}>
         {MASCOTS.map((mascot) => (
           <figure key={mascot}>
-            <Cat mascot={mascot} mood={shown} size={104} costume={costume} look={look} label="" />
+            <Cat mascot={mascot} mood={shown} size={104} wear={wear} look={look} label="" />
             <figcaption>{t.mascots[mascot].name}</figcaption>
           </figure>
         ))}
@@ -111,7 +112,7 @@ export function CatLab() {
                   mood="idle"
                   animated={false}
                   size={104}
-                  costume={costume}
+                  wear={wear}
                   look={shown}
                   label=""
                 />
@@ -128,18 +129,33 @@ export function CatLab() {
 
       <h2 className={page.section}>{t.catLab.costume}</h2>
       <div className={styles.chips} role="radiogroup" aria-label={t.catLab.costume}>
-        {[null, ...COSTUMES].map((value) => (
-          <button
-            key={value ?? 'none'}
-            type="button"
-            role="radio"
-            aria-checked={costume === value}
-            className={styles.costumeChip}
-            onClick={() => setCostume(value)}
-          >
-            {value ? t.costumes[value].name : t.catLab.noCostume}
-          </button>
-        ))}
+        {[null, ...ITEMS].map((value: ItemId | null) => {
+          const slot = value ? catalogEntry(value)?.slot : undefined
+          return (
+            <button
+              key={value ?? 'none'}
+              type="button"
+              role="radio"
+              aria-checked={
+                value === null
+                  ? !wear.head && !wear.body && !wear.hand
+                  : slot
+                    ? wear[slot] === value
+                    : false
+              }
+              className={styles.costumeChip}
+              onClick={() =>
+                setWear((current) =>
+                  value === null || !slot
+                    ? {}
+                    : { ...current, [slot]: current[slot] === value ? undefined : value },
+                )
+              }
+            >
+              {value ? t.items[value].name : t.catLab.noCostume}
+            </button>
+          )
+        })}
       </div>
       <h2 className={page.section}>{t.catLab.combo}</h2>
       <p className={page.small}>{t.catLab.comboBody}</p>
@@ -154,9 +170,7 @@ export function CatLab() {
           </Button>
         ))}
       </div>
-      {combo && (
-        <ComboPop key={combo.key} page={combo.page} costume={costume} onDone={closeCombo} />
-      )}
+      {combo && <ComboPop key={combo.key} page={combo.page} wear={wear} onDone={closeCombo} />}
     </main>
   )
 }

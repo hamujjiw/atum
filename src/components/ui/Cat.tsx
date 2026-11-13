@@ -1,9 +1,9 @@
 import type { CatMood } from '@/domain/mascot'
-import type { CostumeId } from '@/domain/costume'
+import type { Wear } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import type { CatLook } from '@/domain/catLook'
-import { useCatLook, useCostume, useMascot } from '@/hooks/useMascot'
+import { useCatLook, useMascot, useWear } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import { CatRig } from './CatRig'
@@ -11,11 +11,11 @@ import styles from './Cat.module.css'
 
 interface CatProps {
   mood?: CatMood
-  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
+  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta aksesorinya. */
   mascot?: MascotId
-  /** Kostum tertentu, atau null tanpa kostum. Tanpa ini, kucing pengguna memakai kostum pilihannya. */
-  costume?: CostumeId | null
-  /** Pakaian obrolan sesuai tempat dan peran; menggantikan kostum selama dipakai. */
+  /** Aksesori tertentu, atau null tanpa aksesori. Tanpa ini, kucing pengguna memakai aksesori pilihannya. */
+  wear?: Wear | null
+  /** Pakaian obrolan sesuai tempat dan peran; menggantikan aksesori selama dipakai. */
   outfit?: WearableOutfit
   /** Warna bulu dan mata. Tanpa ini, kucing pengguna memakai pilihannya; null berarti warna asli. */
   look?: CatLook | null
@@ -24,7 +24,7 @@ interface CatProps {
   animated?: boolean
   /** Mulut bergerak seperti berbicara, misalnya selama suara diputar. */
   talking?: boolean
-  /** Ikat kepala, dipakai halaman kombo saat kucing tanpa kostum. */
+  /** Ikat kepala, dipakai halaman kombo saat kucing tanpa aksesori kepala. */
   headband?: boolean
   /** Penampilan khas kucing tuan rumah (layar tiba), dengan warna asli karakternya. */
   host?: boolean
@@ -35,7 +35,7 @@ interface CatProps {
 export function Cat({
   mood = 'idle',
   mascot,
-  costume,
+  wear,
   outfit,
   look,
   face = false,
@@ -48,7 +48,7 @@ export function Cat({
   className,
 }: CatProps) {
   const adopted = useMascot()
-  const worn = useCostume()
+  const worn = useWear()
   const chosen = useCatLook()
   // Penampilan pilihan pengguna hanya untuk kucingnya sendiri; maskot yang disebut lewat `mascot` tampil asli.
   const applied = host ? null : look !== undefined ? look : mascot ? null : chosen
@@ -64,7 +64,7 @@ export function Cat({
         talking={talking}
         headband={headband}
         host={host}
-        costume={costume !== undefined ? costume : mascot ? null : worn}
+        wear={wear !== undefined ? wear : mascot ? null : worn}
         outfit={outfit}
       />
     </span>

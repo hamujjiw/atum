@@ -1,7 +1,6 @@
 import type { Course } from '@/domain/content'
 import { migrateChatCounter } from '@/domain/chat'
-import { legacyCloset } from '@/domain/closet'
-import { isCostume } from '@/domain/costume'
+import { CLOSET_VERSION, legacyCloset } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
@@ -35,7 +34,6 @@ function resetCurriculum(state: AppState): AppState {
     user: {
       ...user,
       contentVersion: CURRICULUM_VERSION,
-      costume: null,
       onboarding: null,
     },
     progress: { ...emptyProgress(), guestLessonUsed: state.progress.guestLessonUsed },
@@ -119,21 +117,20 @@ function splitUnits(state: AppState): AppState {
 }
 
 /**
- * Kostum dari sistem keping pindah ke lemari sekali saja (`closet.migrated`): yang ada di katalog baru masuk gratis,
- * sisanya dikembalikan sebagai koban. Kostum yang dipakai dilepas kalau sudah pensiun. Hasilnya ikut terkirim ke
+ * Kostum set lama dikembalikan sebagai koban (Samurai jadi Kabuto) sekali per `CLOSET_VERSION`. Lemari dari versi
+ * migrasi sebelumnya ikut diulang dari progres. Hasilnya ikut terkirim ke
  * akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
  */
 function migrateCloset(state: AppState, now: number): AppState {
   const user = state.user
-  if (!user || user.closet?.migrated) return state
-  const { closet, costume } = legacyCloset(
+  if (!user || (user.closet?.migrated ?? 0) >= CLOSET_VERSION) return state
+  const { closet } = legacyCloset(
     courseJson as unknown as Course,
     state.progress,
     user.createdAt,
-    user.costume,
     now,
   )
-  return { ...state, user: { ...user, closet, costume } }
+  return { ...state, user: { ...user, closet } }
 }
 
 export function migrate(input: AppState, now = Date.now()): AppState {
@@ -147,9 +144,11 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined
     user = { ...user, mascot: renamed ?? DEFAULT_MASCOT }
   }
-  const costume: unknown = user.costume
-  if (costume !== undefined && costume !== null && !isCostume(costume))
-    user = { ...user, costume: null }
+  // Kolom costume dari kostum set lama tidak dipakai lagi.
+  if ('costume' in user) {
+    user = { ...user }
+    delete (user as { costume?: unknown }).costume
+  }
   // Lencana yang sudah dihapus tetap tersimpan di data lama, tapi tidak dipakai lagi.
   const badges: Record<string, number | undefined> = { ...user.badges }
   if ('anak-kucing' in badges) {

@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import { Button, Cat } from '@/components/ui'
 import type { UnitMeta } from '@/domain/content'
-import type { CostumeId } from '@/domain/costume'
+import { soloWear } from '@/domain/closet'
+import type { ItemId } from '@/domain/costume'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
@@ -12,18 +13,18 @@ import styles from './SkipCelebration.module.css'
 const CONFETTI = 24
 
 interface SkipCelebrationProps {
-  /** Kostum langka dari tes awal. */
-  costume: CostumeId
+  /** Barang langka dari tes awal. */
+  item: ItemId
   unit: UnitMeta | undefined
   onStart: (wear: boolean) => Promise<void> | void
 }
 
-/** Perayaan untuk yang lolos tes awal sampai melewati satu tahap penuh, dengan kostum langka. */
-export function SkipCelebration({ costume, unit, onStart }: SkipCelebrationProps) {
+/** Perayaan untuk yang lolos tes awal sampai melewati satu tahap penuh, dengan barang langka. */
+export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
   useScrollTop()
   useCueOnMount('celebrate')
   const [busy, setBusy] = useState<'wear' | 'plain' | null>(null)
-  const name = t.costumes[costume].name
+  const name = t.items[item].name
   const start = async (wear: boolean) => {
     setBusy(wear ? 'wear' : 'plain')
     await onStart(wear)
@@ -47,7 +48,7 @@ export function SkipCelebration({ costume, unit, onStart }: SkipCelebrationProps
             <span />
           </span>
           <span className={styles.drop}>
-            <Cat costume={costume} mood="cheer" size={250} label="" />
+            <Cat wear={soloWear(item)} mood="cheer" size={250} label="" />
           </span>
         </span>
       </section>

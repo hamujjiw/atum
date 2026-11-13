@@ -4,23 +4,30 @@ import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
-import { CATALOG, catalogEntry, inShop, priceOf, type CostumeCategory } from '@/domain/closet'
-import { COSTUMES, type CostumeId } from '@/domain/costume'
+import { CATALOG, catalogEntry, CLOSET_VERSION, inShop, priceOf, soloWear } from '@/domain/closet'
+import { ITEMS, SLOTS, type ItemId, type Slot, type Wear } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useCostume } from '@/hooks/useMascot'
+import { useWear } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './Wardrobe.module.css'
 
 type Tab = 'mine' | 'shop'
-type Filter = 'semua' | CostumeCategory
+const NO_WEAR: Wear = {}
 
-const FILTERS: Filter[] = ['semua', 'hewan', 'makanan', 'profesi', 'musim', 'spesial']
+/** Kucing memakai barang yang sedang dipakai, dengan `id` menggantikan barang di tempatnya (atau melepasnya). */
+const withItem = (worn: Wear, slot: Slot, id: ItemId | null): Wear => {
+  const next = { ...worn }
+  if (id) next[slot] = id
+  else delete next[slot]
+  return next
+}
 
 function Tile({
-  costume,
+  wear,
+  name,
   label,
   active,
   owned,
@@ -29,7 +36,8 @@ function Tile({
   onClick,
   sub,
 }: {
-  costume: CostumeId | null
+  wear: Wear
+  name: string
   label: string
   active: boolean
   owned?: boolean
@@ -51,12 +59,8 @@ function Tile({
           <Icon name="check" size={16} strokeWidth={3} />
         </span>
       )}
-      {costume ? (
-        <Cat costume={costume} animated={false} size={92} label="" />
-      ) : (
-        <Cat animated={false} size={92} label="" />
-      )}
-      <span className={styles.name}>{costume ? t.costumes[costume].name : t.wardrobe.none}</span>
+      <Cat wear={wear} animated={false} size={92} label="" />
+      <span className={styles.name}>{name}</span>
       {sub && <span className={styles.sub}>{sub}</span>}
       {price !== undefined && (
         <span className={styles.price}>
@@ -70,7 +74,7 @@ function Tile({
 
 export function Wardrobe() {
   const navigate = useNavigate()
-  const worn = useCostume()
+  const worn = useWear() ?? NO_WEAR
   const closet = useCloset()
   const koban = useKoban()
   const view = useCourseView()
@@ -80,27 +84,32 @@ export function Wardrobe() {
   )
   const owned = closet.owned
   const [tab, setTab] = useState<Tab>('mine')
-  const [filter, setFilter] = useState<Filter>('semua')
-  const [preview, setPreview] = useState<CostumeId | null>(null)
+  const [slot, setSlot] = useState<Slot>('head')
+  const [preview, setPreview] = useState<ItemId | null>(null)
   const [confirming, setConfirming] = useState(false)
-  const [reward, setReward] = useState<CostumeId | null>(null)
+  const [reward, setReward] = useState<ItemId | null>(null)
   const [failed, setFailed] = useState(false)
 
-  const mine = COSTUMES.filter((id) => owned[id])
+  const mine = ITEMS.filter((id) => owned[id] && catalogEntry(id)?.slot === slot)
+  const anyOwned = ITEMS.some((id) => owned[id])
   const shop = useMemo(() => {
-    const list = CATALOG.filter((entry) => inShop(entry, cities)).filter(
-      (entry) => filter === 'semua' || entry.category === filter,
-    )
-    const has = (id: string) => (owned[id as CostumeId] ? 1 : 0)
+    const list = CATALOG.filter((entry) => inShop(entry, cities) && entry.slot === slot)
+    const has = (id: string) => (owned[id as ItemId] ? 1 : 0)
     return [...list].sort((a, b) => has(a.id) - has(b.id))
-  }, [cities, filter, owned])
+  }, [cities, slot, owned])
 
   const selected = preview ? catalogEntry(preview) : undefined
   const price = selected ? priceOf(selected) : 0
   const canAfford = koban >= price
-  const staged = tab === 'shop' && preview ? preview : worn
-  const stagedName = staged ? t.costumes[staged].name : t.wardrobe.none
-  const showNotice = closet.migrated === 1 && !closet.seen && (mine.length > 0 || closet.bonus > 0)
+  const stagedWear =
+    tab === 'shop' && preview && selected ? withItem(worn, selected.slot, preview) : worn
+  const stagedNames = SLOTS.flatMap((place) => {
+    const id = stagedWear[place]
+    return id ? [t.items[id].name] : []
+  })
+  const stagedName = stagedNames.length > 0 ? stagedNames.join(', ') : t.wardrobe.nothing
+  const showNotice =
+    closet.migrated === CLOSET_VERSION && !closet.seen && (anyOwned || closet.bonus > 0)
 
   const pick = (next: Tab) => {
     setTab(next)
@@ -109,7 +118,7 @@ export function Wardrobe() {
 
   const buy = async () => {
     if (!preview) return
-    const result = await progressService.buyCostume(preview)
+    const result = await progressService.buyItem(preview)
     setConfirming(false)
     if (result.ok) {
       setFailed(false)
@@ -135,20 +144,11 @@ export function Wardrobe() {
               <span className={styles.balance} aria-label={t.wardrobe.balance(koban)}>
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
-              <Cat costume={staged} size={170} label={stagedName} />
+              <Cat wear={stagedWear} size={170} label={stagedName} />
               <div className={styles.previewRow}>
                 <span className={styles.chip}>
-                  {staged ? t.wardrobe.worn(stagedName) : t.wardrobe.none}
+                  {stagedNames.length > 0 ? t.wardrobe.worn(stagedName) : t.wardrobe.nothing}
                 </span>
-                {tab === 'mine' && worn && (
-                  <button
-                    type="button"
-                    className={styles.takeOff}
-                    onClick={() => void progressService.setCostume(null)}
-                  >
-                    {t.wardrobe.takeOff}
-                  </button>
-                )}
               </div>
             </section>
             <div className={styles.side}>
@@ -174,6 +174,19 @@ export function Wardrobe() {
                 ]}
                 onChange={pick}
               />
+              <div className={styles.chips} role="group" aria-label={t.wardrobe.slots}>
+                {SLOTS.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={cx(styles.filter, slot === id && styles.filterOn)}
+                    aria-pressed={slot === id}
+                    onClick={() => setSlot(id)}
+                  >
+                    {t.wardrobe.slot[id]}
+                  </button>
+                ))}
+              </div>
               {tab === 'mine' ? (
                 mine.length === 0 ? (
                   <div className={styles.empty}>
@@ -187,18 +200,20 @@ export function Wardrobe() {
                     <p className={styles.intro}>{t.wardrobe.intro}</p>
                     <div className={styles.grid}>
                       <Tile
-                        costume={null}
-                        label={t.wardrobe.takeOff}
-                        active={worn === null}
-                        onClick={() => void progressService.setCostume(null)}
+                        wear={withItem(worn, slot, null)}
+                        name={t.wardrobe.none}
+                        label={t.wardrobe.takeOff(t.wardrobe.slot[slot])}
+                        active={!worn[slot]}
+                        onClick={() => void progressService.setWear(slot, null)}
                       />
                       {mine.map((id) => {
-                        const name = t.costumes[id].name
-                        const on = worn === id
+                        const name = t.items[id].name
+                        const on = worn[slot] === id
                         return (
                           <Tile
                             key={id}
-                            costume={id}
+                            wear={withItem(worn, slot, id)}
+                            name={name}
                             label={on ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
                             active={on}
                             rare={owned[id]?.from === 'placement'}
@@ -209,7 +224,7 @@ export function Wardrobe() {
                                   ? t.wardrobe.placement
                                   : undefined
                             }
-                            onClick={() => void progressService.setCostume(on ? null : id)}
+                            onClick={() => void progressService.setWear(slot, on ? null : id)}
                           />
                         )
                       })}
@@ -217,42 +232,28 @@ export function Wardrobe() {
                   </>
                 )
               ) : (
-                <>
-                  <div className={styles.chips} role="group" aria-label={t.wardrobe.categories}>
-                    {FILTERS.map((id) => (
-                      <button
+                <div className={styles.grid}>
+                  {shop.map((entry) => {
+                    const id = entry.id
+                    const name = t.items[id].name
+                    const have = Boolean(owned[id])
+                    return (
+                      <Tile
                         key={id}
-                        type="button"
-                        className={cx(styles.filter, filter === id && styles.filterOn)}
-                        aria-pressed={filter === id}
-                        onClick={() => setFilter(id)}
-                      >
-                        {t.wardrobe.category[id]}
-                      </button>
-                    ))}
-                  </div>
-                  <div className={styles.grid}>
-                    {shop.map((entry) => {
-                      const id = entry.id as CostumeId
-                      const name = t.costumes[id].name
-                      const have = Boolean(owned[id])
-                      return (
-                        <Tile
-                          key={id}
-                          costume={id}
-                          label={
-                            preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
-                          }
-                          active={preview === id}
-                          owned={have}
-                          price={have ? undefined : priceOf(entry)}
-                          sub={have ? t.wardrobe.owned : undefined}
-                          onClick={() => setPreview(preview === id ? null : id)}
-                        />
-                      )
-                    })}
-                  </div>
-                </>
+                        wear={withItem(worn, entry.slot, id)}
+                        name={name}
+                        label={
+                          preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
+                        }
+                        active={preview === id}
+                        owned={have}
+                        price={have ? undefined : priceOf(entry)}
+                        sub={have ? t.wardrobe.owned : undefined}
+                        onClick={() => setPreview(preview === id ? null : id)}
+                      />
+                    )
+                  })}
+                </div>
               )}
             </div>
           </div>
@@ -277,7 +278,7 @@ export function Wardrobe() {
       <BottomSheet
         open={confirming && preview !== null}
         onClose={() => setConfirming(false)}
-        title={preview ? t.wardrobe.confirmTitle(t.costumes[preview].name) : ''}
+        title={preview ? t.wardrobe.confirmTitle(t.items[preview].name) : ''}
         footer={
           <div className={styles.confirmActions}>
             <Button block onClick={() => void buy()}>
@@ -291,17 +292,18 @@ export function Wardrobe() {
       >
         {preview && (
           <div className={styles.confirm}>
-            <Cat costume={preview} animated={false} size={120} label="" />
+            <Cat wear={soloWear(preview)} animated={false} size={120} label="" />
             <p>{t.wardrobe.confirmPrice(price)}</p>
             <p className={styles.sub}>{t.wardrobe.confirmAfter(koban - price)}</p>
           </div>
         )}
       </BottomSheet>
       <CostumeReward
-        costume={reward}
+        item={reward}
         onClose={() => setReward(null)}
         onWear={(id) => {
-          void progressService.setCostume(id)
+          const place = catalogEntry(id)?.slot
+          if (place) void progressService.setWear(place, id)
           setReward(null)
         }}
       />

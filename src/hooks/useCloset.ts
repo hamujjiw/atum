@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import { balance, emptyCloset, type Closet } from '@/domain/closet'
+import { balance, CLOSET_VERSION, emptyCloset, type Closet } from '@/domain/closet'
 import { useAppState } from './useAppState'
 
-const EMPTY = emptyCloset(1)
+const EMPTY = emptyCloset(CLOSET_VERSION)
 
 /** Kostum yang dimiliki, koban yang dibelanjakan, dan koban bonus. */
 export function useCloset(): Closet {

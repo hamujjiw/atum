@@ -68,7 +68,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
   const asPattern = (pattern: PatternId) => withPattern({ ...look, color: preferred }, pattern)
 
   const face = (preview: CatLook, size = 64) => (
-    <Cat mascot={mascot} face animated={false} size={size} look={preview} costume={null} label="" />
+    <Cat mascot={mascot} face animated={false} size={size} look={preview} wear={null} label="" />
   )
   const body = (preview: CatLook, who = mascot, animated = false) => (
     <Cat
@@ -77,7 +77,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
       animated={animated}
       size={96}
       look={preview}
-      costume={null}
+      wear={null}
       label=""
     />
   )
@@ -93,7 +93,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
               mood="idle"
               size="var(--look-cat, 184px)"
               look={look}
-              costume={null}
+              wear={null}
               label={t.look.preview}
             />
           </div>

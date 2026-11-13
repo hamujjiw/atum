@@ -34,7 +34,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | K4 ✓ | Sonnet | Lemari dan Toko (gambar lama) | K3 |
 | ~~O1, K6~~ | | Diganti A1 sampai A4 di `docs/PRD_Kostum_Aksesori_atum.md` (13 November) | |
 | A1 ✓ | **Opus** | Tangan kucing di samping badan | |
-| A2 | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko | |
+| A2 ✓ | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko (gambar sementara di `accessoryArt.ts`) | |
 | A3 | **Opus** | Gambar 25 aksesori, tiga batch | A1 |
 | A4 | Sonnet | Sambungkan aset, hapus kode kostum set | A2 dan A3 |
 | T1 sampai T8 ✓ | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |

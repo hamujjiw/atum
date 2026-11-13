@@ -103,7 +103,6 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   expect(pulled.user).toMatchObject({
     displayName: 'Rina',
     mascot: 'miko',
-    costume: 'katak',
     email: RINA.email,
   })
   expect(pulled.user.stats.xpTotal).toBe(250)
@@ -115,14 +114,15 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
       () => (server.tables.profiles.get(RINA.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
     )
     .toBe(4)
-  expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
+  // Kolom costume lama tidak dipakai lagi: ditulis null.
+  expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
 })
 
-test('akun: kostum sistem keping dipindah ke lemari saat masuk lalu terkirim ke kolom closet', async ({
+test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke kolom closet', async ({
   page,
 }) => {
   const server = await fakeSupabase(page, [RINA])
-  // Kolom closet masih kosong (baris lama). Tahap 1 (katak, onigiri, maneki) dan tahap 2 (kostum pensiun) tamat.
+  // Kolom closet masih kosong (baris lama). Tahap 1 dan tahap 2 tamat: enam kostum set lama.
   seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet: {} })
   server.seed('progress', {
     user_id: RINA.id,
@@ -133,28 +133,31 @@ test('akun: kostum sistem keping dipindah ke lemari saat masuk lalu terkirim ke 
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  // Akun dengan Hiroshima terbuka bisa langsung dialihkan ke animasi tiba.
+  await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
   const local = (await localState(page)).user
-  expect(local.closet.migrated).toBe(1)
-  expect(Object.keys(local.closet.owned).sort()).toEqual(['katak', 'maneki', 'onigiri'])
-  expect(local.closet.bonus).toBe(450)
-  expect(local.costume).toBe('katak')
+  expect(local.closet.migrated).toBe(2)
+  expect(local.closet.owned).toEqual({})
+  expect(local.closet.wear).toEqual({})
+  expect(local.closet.bonus).toBe(900)
+  expect('costume' in local).toBe(false)
 
   // Hasil migrasi dikirim balik ke akun tanpa menunggu perubahan lain.
   await expect
     .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
-    .toBe(1)
+    .toBe(2)
   const sent = server.tables.profiles.get(RINA.id)?.closet as {
-    owned: Record<string, { from: string }>
+    owned: Record<string, unknown>
+    wear: Record<string, string>
     bonus: number
     spent: number
   }
-  expect(Object.keys(sent.owned).sort()).toEqual(['katak', 'maneki', 'onigiri'])
-  expect(sent.owned.katak?.from).toBe('legacy')
-  expect(sent.bonus).toBe(450)
+  expect(sent.owned).toEqual({})
+  expect(sent.wear).toEqual({})
+  expect(sent.bonus).toBe(900)
   expect(sent.spent).toBe(0)
-  expect(server.tables.profiles.get(RINA.id)?.costume).toBe('katak')
+  expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
 })
 
 test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi lagi', async ({
@@ -162,12 +165,13 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
 }) => {
   const server = await fakeSupabase(page, [RINA])
   const closet = {
-    owned: { raja: { at: 5, price: 600, from: 'shop' } },
+    owned: { mahkota: { at: 5, price: 600, from: 'shop' } },
+    wear: { head: 'mahkota' },
     spent: 600,
     bonus: 0,
-    migrated: 1,
+    migrated: 2,
   }
-  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet, costume: 'raja' })
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet })
   server.seed('progress', {
     user_id: RINA.id,
     lessons: {},
@@ -177,13 +181,13 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  // Akun dengan Hiroshima terbuka bisa langsung dialihkan ke animasi tiba.
+  await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
   const local = (await localState(page)).user
   expect(local.closet).toEqual(closet)
-  expect(local.costume).toBe('raja')
 
-  // Perubahan lain mengirim lemari yang sama, tanpa kostum lama atau pengembalian.
+  // Perubahan lain mengirim lemari yang sama, tanpa pengembalian.
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'Serius' }).click()
   await expect
@@ -399,7 +403,6 @@ test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', asy
   const pulled = await localState(page)
   expect(pulled.user).toMatchObject({
     displayName: 'Rina',
-    costume: null,
     onboarding: null,
     contentVersion: CURRICULUM_VERSION,
   })
