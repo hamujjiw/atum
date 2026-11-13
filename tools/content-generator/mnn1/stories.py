@@ -146,7 +146,7 @@ story('u5', 'Oleh-oleh di yatai', 'A souvenir at the food stall', [
         'Ramen', 'Ramen', [('Sushi', 'Sushi'), ('Kari', 'Curry')]),
     ask('Kucingmu makan ramen pakai apa?', 'What does your cat eat ramen with?',
         'Sumpit', 'Chopsticks', [('Sendok', 'A spoon'), ('Garpu', 'A fork')]),
-])
+], offered=False)
 
 story('u6', 'Toko jam Mochi', "Mochi's watch shop", [
     panel('toko', 'Kucingmu mampir ke toko kecil tempat Mochi bekerja. Tokonya sepi dan nyaman.',
@@ -203,7 +203,7 @@ story('u6b', 'Jalan-jalan sore', 'An evening stroll', [
     ask('Kenapa kucingmu tidak main bola hari ini?', "Why doesn't your cat play soccer today?",
         'Tidak punya waktu', 'No time', [('Tidak suka sepak bola', "Doesn't like soccer"),
                                           ('Bolanya hilang', 'The ball is lost')]),
-])
+], offered=False)
 
 story('u7', 'Kunci Mochi', "Mochi's keys", [
     panel('rumah', 'Mochi menginap di rumah kucingmu. Paginya dia panik mencari kunci.',
@@ -255,7 +255,7 @@ story('u8', 'Tenis di taman', 'Tennis in the park', [
                                                     ('Satu jam naik bus', 'One hour by bus')]),
     ask('Kucingmu mau berapa jeruk?', 'How many mandarins does your cat want?',
         'Tiga', 'Three', [('Satu', 'One'), ('Dua', 'Two')]),
-])
+], offered=False)
 
 story('u8b', 'Buah di toko Mochi', "Fruit at Mochi's shop", [
     panel('toko', 'Kucingmu mampir lagi ke toko. Hari ini Mochi menjaga rak buah.',
@@ -309,7 +309,7 @@ story('u9', 'Koper yang berat', 'A heavy suitcase', [
         'Ramen', 'Ramen', [('Sushi', 'Sushi'), ('Roti', 'Bread')]),
     ask('Akhir pekan kucingmu ingin ke mana?', 'Where does your cat want to go this weekend?',
         'Pantai', 'The beach', [('Gunung', 'The mountains'), ('Bioskop', 'The cinema')]),
-])
+], offered=False)
 
 story('u10', 'Di museum', 'At the museum', [
     panel('museum', 'Ace kerja paruh waktu sebagai petugas museum.',
@@ -368,7 +368,7 @@ story('u11', 'Ke klinik', 'To the clinic', [
         'Tiga hari', 'Three days', [('Satu hari', 'One day'), ('Seminggu', 'A week')]),
     ask('Apakah besok kucingmu perlu datang lagi?', 'Does your cat need to come back tomorrow?',
         'Tidak perlu', 'No need', [('Harus datang', 'Has to come'), ('Datang pagi-pagi', 'Come early')]),
-])
+], offered=False)
 
 story('u12', 'Hari libur', 'A day off', [
     panel('taman', 'Sore di taman. Ace bertanya apa yang kucingmu lakukan saat libur.',
@@ -418,7 +418,7 @@ story('u13', 'Festival musim panas', 'The summer festival', [
         'Sabtu malam', 'Saturday night', [('Minggu pagi', 'Sunday morning'), ('Jumat malam', 'Friday night')]),
     ask('Menurut mereka, festivalnya bagaimana?', 'What do they think of the festival?',
         'Menyenangkan', 'Fun', [('Membosankan', 'Boring'), ('Terlalu sepi', 'Too quiet')]),
-])
+], offered=False)
 
 story('u14', 'Miko tersesat', 'Miko gets lost', [
     panel('jalan', 'Miko tersesat di jalan dekat rumah. Dia mau ke stasiun.',
@@ -466,7 +466,7 @@ story('u15', 'Kejutan untuk nenek', 'A surprise for Grandma', [
         'Bunga', 'Flowers', [('Kue', 'Cake'), ('Jam', 'A watch')]),
     ask('Siapa yang memberi camilan di meja?', 'Who gave the snacks on the table?',
         'Nenek', 'Grandma', [('Ibu Mochi', "Mochi's mom"), ('Kucingmu', 'Your cat')]),
-])
+], offered=False)
 
 story('u16', 'Sampai jumpa, Ace', 'See you, Ace', [
     panel('bandara', 'Ace akan kuliah ke luar negeri. Kucingmu dan Atum mengantarnya ke bandara.',

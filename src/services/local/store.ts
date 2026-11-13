@@ -1,4 +1,5 @@
 import type { Course } from '@/domain/content'
+import { migrateChatCounter } from '@/domain/chat'
 import { legacyCloset } from '@/domain/closet'
 import { isCostume } from '@/domain/costume'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
@@ -136,7 +137,9 @@ function migrateCloset(state: AppState, now: number): AppState {
 }
 
 export function migrate(input: AppState, now = Date.now()): AppState {
-  const state = migrateCloset(splitUnits(shiftCities(resetCurriculum(input))), now)
+  const base = migrateCloset(splitUnits(shiftCities(resetCurriculum(input))), now)
+  const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
+  const state = progress === base.progress ? base : { ...base, progress }
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

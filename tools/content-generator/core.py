@@ -1263,11 +1263,12 @@ def turn(line, answer, wrong, note=None, english=None, typed=False, also=()):
             'note': note, 'english': english, 'typed': typed, 'also': [pick(a) for a in also]}
 
 
-def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
+def chat(uid, scene, intro, english_intro, turns, me=None, them=None, offered=True):
     """Naskah obrolan unit `uid`: satu tempat, satu peran lawan bicara, dan giliran yang saling menyambung.
     `intro` menjelaskan tempat dan peranmu; catatan tiap giliran (`note`) hanya fakta yang perlu untuk menjawab
     giliran itu. `{nama}` di teks diganti nama kucing lawan bicara. Kalimatnya hanya boleh memakai butir unit ini dan
-    sebelumnya, karena obrolan baru terbuka setelah pelajaran percakapan unit ini selesai."""
+    sebelumnya, karena obrolan baru terbuka setelah pelajaran percakapan unit ini selesai. `offered=False` menyimpan
+    naskah di spesifikasi tapi tidak menulisnya ke content/chats.json (ritme kegiatan, PRD Tegami 5.3)."""
     if scene not in SCENES:
         raise SystemExit(f'{uid}: latar {scene} tidak dikenal')
     for outfit in (me, them):
@@ -1297,6 +1298,8 @@ def chat(uid, scene, intro, english_intro, turns, me=None, them=None):
         out.append(q)
     en(intro, english_intro)
     outfits = {k: v for k, v in (('me', me), ('them', them)) if v}
+    if not offered:
+        return
     CHATS.append({'unit': uid, 'scene': scene, 'intro': intro, **({'outfits': outfits} if outfits else {}),
                   'turns': out})
 
@@ -1345,7 +1348,7 @@ def ask(prompt, english, answer, english_answer, wrong):
     return {'prompt': prompt, 'choices': choices, 'answer': answer}
 
 
-def story(uid, title, english_title, panels, questions):
+def story(uid, title, english_title, panels, questions, offered=True):
     """Cerita unit `uid`: 4 sampai 6 panel dan 2 sampai 3 pertanyaan. Hanya memakai butir unit ini dan
     sebelumnya, karena cerita terbuka setelah ulangan unitnya lulus."""
     if not 4 <= len(panels) <= 6 or not 2 <= len(questions) <= 3:
@@ -1364,7 +1367,8 @@ def story(uid, title, english_title, panels, questions):
         cats = [{'who': who, 'mood': mood, **({'outfit': p['outfits'][who]} if who in p['outfits'] else {})}
                 for who, mood in p['cats'].items()]
         out.append({'scene': p['scene'], 'caption': p['caption'], 'cats': cats, 'lines': lines_out})
-    STORIES.append({'unit': uid, 'title': title, 'panels': out, 'questions': questions})
+    if offered:
+        STORIES.append({'unit': uid, 'title': title, 'panels': out, 'questions': questions})
 
 
 def reply(s, who, english, line, answer, wrong):

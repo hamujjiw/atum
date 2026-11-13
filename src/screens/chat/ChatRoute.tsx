@@ -8,7 +8,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
 import { audioService, contentService, progressService } from '@/services'
-import { course } from '@/services/local/contentService'
+import { chatUnitIds, course } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { resultStats } from '../lesson/format'
@@ -29,7 +29,9 @@ export function ChatRoute() {
   // obrolan unit mana pun lewat ?unit=u5.
   const [offer] = useState(() => {
     const picked = admin ? params.get('unit') : null
-    return picked ? chatFor(course, picked, mascot) : nextChat(course, progress, mascot)
+    return picked
+      ? chatFor(course, picked, mascot)
+      : nextChat(course, progress, mascot, chatUnitIds)
   })
   const scripts = useAsync(() => contentService.getChats(), [])
   const turns = useMemo(
@@ -75,6 +77,7 @@ export function ChatRoute() {
         onFinish={async (result) => {
           audioService.stopMusic()
           const outcome = await progressService.completeChat({
+            unitId: offer.unit.id,
             answers: result.answers.map((answer) => ({
               itemIds: answer.itemIds,
               correct: answer.correct,

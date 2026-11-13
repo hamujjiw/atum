@@ -36,6 +36,8 @@ import {
 } from '../../src/domain/closet.ts'
 import { COSTUMES, isCostume } from '../../src/domain/costume.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
+import { chatFor, chatKey, migrateChatCounter, nextChat } from '../../src/domain/chat.ts'
+import type { LessonProgress } from '../../src/domain/progressModel.ts'
 import type { Course } from '../../src/domain/content.ts'
 import {
   cpm,
@@ -896,4 +898,39 @@ test('surat: waktu baca dibandingkan dengan waktu terbaik', () => {
   expect(readVerdict(65_000, 80_000)).toEqual({ kind: 'best', ms: 80_000, best: 65_000 })
   expect(readVerdict(65_000, null)).toEqual({ kind: 'none' })
   expect(readVerdict(65_000, READ_MAX_MS + 1)).toEqual({ kind: 'none' })
+})
+
+test('ngobrol: penghitung lama dimigrasi per unit, unit tanpa naskah dilompati', () => {
+  const course = stagesJson as unknown as Course
+  const all = course.stages.flatMap((stage) => stage.units)
+  const lessons: Record<string, LessonProgress> = {
+    ngobrol: { completedAt: 1, bestAccuracy: 1, timesCompleted: 5, sessionsDone: 0 },
+  }
+  for (const unit of all) {
+    const last = unit.lessons.at(-1)!
+    lessons[last.id] = {
+      completedAt: 1,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: last.sessions,
+    }
+  }
+  const state = initialState()
+  state.user = newUser(7)
+  state.progress = { ...state.progress, lessons }
+  const migrated = migrate(state).progress
+  // N unit pertama (urutan lama, semua unit) ditandai selesai, dan migrasi tidak mengulang.
+  for (const unit of all.slice(0, 5)) expect(migrated.lessons[chatKey(unit.id)]).toBeDefined()
+  expect(migrated.lessons[chatKey(all[5]!.id)]).toBeUndefined()
+  expect(migrateChatCounter(course, migrated)).toBe(migrated)
+
+  const mascot = 'atum' as const
+  const every = new Set(all.map((unit) => unit.id))
+  expect(nextChat(course, migrated, mascot, every)?.unit.id).toBe(all[5]!.id)
+  const without = new Set([...every].filter((id) => id !== all[5]!.id))
+  expect(nextChat(course, migrated, mascot, without)?.unit.id).toBe(all[6]!.id)
+  // Lawan bicara ditentukan nomor unit, bukan urutan tawaran.
+  expect(nextChat(course, migrated, mascot, without)?.partner).toBe(
+    chatFor(course, all[6]!.id, mascot)?.partner,
+  )
 })

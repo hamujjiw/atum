@@ -31,7 +31,7 @@ chat('k2-u2', 'restoran',
               'Kamu setuju, rasanya enak sekali.', 'You agree, it tastes great.'),
          turn('よかったら、どうぞ。', 'もう食べられません。', ['すしが食べられますか。', 'どこで買えますか。'],
               'Kamu sudah kenyang sekali.', "You're completely full.", typed=True),
-     ])
+     ], offered=False)
 
 chat('k2-u3', 'restoran',
      'Kamu dan {nama} duduk di kafe dekat Stasiun Okayama sambil mencari penginapan.',
@@ -61,7 +61,7 @@ chat('k2-u4', 'rumah',
               'Jendelanya tertutup.', 'The window is closed.', typed=True),
          turn('どうしたんですか。', 'かぎをなくしてしまいました。', ['じゅんびをしておきます。', 'まどがあけてあります。'],
               'Kamu tidak menemukan kuncimu.', "You can't find your key."),
-     ])
+     ], offered=False)
 
 chat('k2-u5', 'taman',
      'Kamu dan {nama} duduk di taman, merencanakan jalan-jalan besok.',
@@ -88,7 +88,7 @@ chat('k2-u6', 'klinik',
          turn('くすりを飲んだほうがいいです。', 'のどがいたいんです。', ['かぜかもしれません。', 'あしたはくもりでしょう。'],
               'Tenggorokanmu juga sakit.', 'Your throat hurts too.', typed=True),
          turn('おだいじに。', 'ありがとうございます。', ['のどがいたいんです。', '天気よほうで見ました。']),
-     ], them='jas-putih')
+     ], them='jas-putih', offered=False)
 
 chat('k2-u7', 'jalan',
      'Kamu ingin ke Korakuen dan bertanya ke {nama} di jalan.',
@@ -117,7 +117,7 @@ chat('k2-u8', 'sekolah',
               'Kamu berlatih setiap hari supaya bisa bicara.', 'You practice every day so you can speak.'),
          turn('がんばってください。', 'はい、がんばります。', ['よく見えるように、前にすわりましょう。', 'すごいですね。'],
               typed=True),
-     ], them='kemeja')
+     ], them='kemeja', offered=False)
 
 chat('k2-u9', 'toko',
      'Kamu dan {nama} memilih oleh-oleh di toko dekat Stasiun Okayama.',
@@ -144,7 +144,7 @@ chat('k2-u10', 'stasiun',
          turn('あしたの天気はどうでしょう。', '天気よほうによると、あしたは雨だそうです。',
               ['あのみせのラーメンはおいしいらしいです。', 'ここに新しい駅ができるらしいです。'],
               'Prakiraan cuaca bilang besok hujan.', 'The forecast says rain tomorrow.'),
-     ], them='petugas')
+     ], them='petugas', offered=False)
 
 chat('k2-u11', 'rumah',
      '{nama} mampir ke rumahmu sore ini. Hari ini kamu sial sekali.',
@@ -171,7 +171,7 @@ chat('k2-u12', 'toko',
               typed=True),
          turn('子どもに何をさせますか。', 'しゅくだいをさせます。', ['今日は早く帰らせてください。', 'ここでしゃしんをとらせてもらいました。'],
               'Kamu menyuruh anakmu mengerjakan PR.', 'You have your kids do homework.'),
-     ], them='celemek', me='celemek')
+     ], them='celemek', me='celemek', offered=False)
 
 chat('k2-u13', 'museum',
      'Kamu dan {nama} berkunjung ke museum seni di Okayama.',
@@ -199,7 +199,7 @@ chat('k2-u14', 'toko',
               'Kamu menerima teh dan kuenya.', 'You accept the tea and sweets.', typed=True),
          turn('この本をお読みになりましたか。', 'いいえ、まだです。', ['こちらでおまちください。', '先生は何とおっしゃいましたか。'],
               'Kamu belum membacanya.', "You haven't read it yet."),
-     ])
+     ], offered=False)
 
 chat('k2-u15', 'rumah',
      'Kamu datang ke acara di rumah warga Okayama. {nama} tuan rumahnya.',
@@ -226,4 +226,4 @@ chat('k2-u16', 'bandara',
               'Kamu ingin bertemu lagi.', 'You want to meet again.', typed=True),
          turn('また会いましょう。', '気をつけて。', ['いろいろおせわになりました。', '今から出るところです。'],
               typed=True),
-     ], me='koper')
+     ], me='koper', offered=False)

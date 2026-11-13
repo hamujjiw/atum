@@ -226,6 +226,8 @@ export interface LetterResult {
 
 /** Obrolan dengan kucing lain (`/ngobrol`): jawabannya dicatat ke SRS seperti sesi pelajaran. */
 export interface ChatResult {
+  /** Unit yang obrolannya selesai, dicatat di `progress.lessons['ngobrol-<unit>']`. */
+  unitId: string
   answers: { itemIds: string[]; correct: boolean }[]
   accuracy: number
   perfect: boolean
@@ -346,7 +348,7 @@ export interface ProgressService {
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
   completeTicket(result: TicketResult): Promise<TestOutcome>
-  /** Menambah hitungan obrolan selesai di `progress.lessons.ngobrol`. */
+  /** Mencatat obrolan unit selesai, dan menambah hitungan di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>
   /** Mencatat surat sudah dibuka (`openedAt`), sekali saja; surat itu tidak lagi ditawarkan sebagai surat baru. */
   openLetter(letterId: string): Promise<void>

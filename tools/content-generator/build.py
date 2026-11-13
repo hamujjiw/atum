@@ -232,6 +232,8 @@ def write(root):
 
     # Naskah obrolan kucing, satu per unit.
     dump(f'{root}/chats.json', {'chats': chats})
+    # Daftar unit yang punya naskah obrolan, kecil supaya bisa dimuat langsung oleh nextChat.
+    dump(f'{root}/chat-units.json', {'units': [c['unit'] for c in chats]})
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)

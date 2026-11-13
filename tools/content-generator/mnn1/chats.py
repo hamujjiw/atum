@@ -92,7 +92,7 @@ chat('u6', 'toko',
               'Menurutmu bahasa Jepang sangat menarik.', 'You think Japanese is really interesting.'),
          turn('まちはどうですか。', 'このまちはとてもきれいです。', ['このまちはしずかじゃないです。', '大きい駅ですね。'],
               'Menurutmu Hiroshima kota yang sangat cantik.', 'You think Hiroshima is a really pretty town.', typed=True),
-     ])
+     ], offered=False)
 
 chat('u6b', 'jalan',
      'Kamu dan {nama} jalan-jalan keliling kota sambil mengobrol.',
@@ -124,7 +124,7 @@ chat('u7', 'rumah',
          turn('スーパーはどこにありますか。', 'びょういんのとなりにあります。', ['駅の左にこうえんがあります。', 'みせの中にいます。'],
               'Dia mau belanja di jalan pulang. Supermarketnya di sebelah rumah sakit.',
               'They want to shop on the way home. The supermarket is next to the hospital.', typed=True),
-     ])
+     ], offered=False)
 
 chat('u8', 'taman',
      'Kamu dan {nama} duduk-duduk di taman sambil mengobrol soal keluarga dan kebiasaan.',
@@ -151,7 +151,7 @@ chat('u8b', 'toko',
               'Kamu paling suka apel.', 'Apples are your favorite.'),
          turn('なつとふゆとどちらがすきですか。', 'なつのほうがすきです。', ['ふゆはなつよりさむいです。', 'きのうはさむかったです。'],
               'Kamu lebih suka musim panas.', 'You prefer summer.', typed=True),
-     ], them='celemek')
+     ], them='celemek', offered=False)
 
 chat('u9', 'stasiun',
      'Kamu baru tiba di stasiun dengan koper besar. {nama} datang menjemputmu.',
@@ -182,7 +182,7 @@ chat('u10', 'museum',
          turn('たなかさんをしっていますか。', 'いいえ、しりません。', ['はい、しっています。', 'やまださんはけっこんしています。'],
               'Dia menunjuk lukisan karya Pak Tanaka. Kamu belum pernah dengar namanya.',
               "They point at a painting by Mr. Tanaka. You've never heard of him.", typed=True),
-     ], them='petugas')
+     ], them='petugas', offered=False)
 
 chat('u11', 'klinik',
      'Kamu sedang tidak enak badan dan periksa ke klinik. {nama} dokternya.',
@@ -213,7 +213,7 @@ chat('u12', 'taman',
               "You're getting close, so they switch to casual talk. You're free tomorrow."),
          turn('いっしょにえいが見ない？', 'うん、見る。', ['ううん、行かない。', 'えいがを見た。'],
               'Kamu mau ikut.', 'You want to go.', typed=True),
-     ])
+     ], offered=False)
 
 chat('u13', 'taman',
      'Minggu ini ada festival di taman. {nama} mengajakmu.',
@@ -242,7 +242,7 @@ chat('u14', 'jalan',
               'Saat senggang kamu main gim.', 'In your free time you play games.', typed=True),
          turn('道をわたるとき、気をつけてください。', 'ありがとうございます。', ['子どものとき、とうきょうにすんでいました。', 'あかいくつがほしいです。'],
               'Kalian mau menyeberang jalan.', 'You are about to cross the street.', typed=True),
-     ])
+     ], offered=False)
 
 chat('u15', 'rumah',
      'Hari ini ulang tahun nenek. Kamu dan {nama} menyiapkan kejutan.',
@@ -270,4 +270,4 @@ chat('u16', 'bandara',
          turn('くうこうについたら、電話してください。', 'はい、ついたら電話します。', ['駅についたら、れんらくします。', 'うちへ帰ったら、シャワーをあびます。']),
          turn('むずかしくても、あきらめないでください。', 'ありがとうございます。', ['雨がふったら、行きません。', '高くても、買います。'],
               typed=True),
-     ], me='koper')
+     ], me='koper', offered=False)

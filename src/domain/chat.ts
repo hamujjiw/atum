@@ -4,7 +4,7 @@ import type { MascotId } from './mascot'
 import type { OutfitId } from './outfit'
 import { chatPartner, type SceneId } from './scene'
 
-/** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah obrolan yang selesai. */
+/** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah seluruh obrolan yang selesai (statistik lama). */
 export const CHAT_KEY = 'ngobrol'
 
 /** Giliran naskah: lawan bicara mengucapkan `prompt.jp`, `prompt.id` catatan situasi giliran ini (boleh kosong). */
@@ -39,36 +39,70 @@ const talked = (progress: ProgressDoc, unit: UnitMeta) => {
   return entry !== undefined && entry.sessionsDone >= (last?.sessions ?? 1)
 }
 
-/** Unit yang pelajaran percakapannya (pelajaran terakhir) sudah selesai dimainkan: tiap unit membuka satu obrolan. */
-function chatUnits(course: Course, progress: ProgressDoc): UnitMeta[] {
-  return units(course).filter((unit) => talked(progress, unit))
-}
+/** Kunci progres obrolan satu unit di `progress.lessons`. */
+export const chatKey = (unitId: string) => `${CHAT_KEY}-${unitId}`
 
-function chatsDone(progress: ProgressDoc): number {
-  return progress.lessons[CHAT_KEY]?.timesCompleted ?? 0
+/**
+ * Unit yang obrolannya bisa dibuka: punya naskah (`scripts` = id unit di content/chat-units.json) dan pelajaran
+ * percakapannya sudah selesai. Unit tanpa naskah dilompati, jadi ritme ngobrol per tahap tidak meleset.
+ */
+function chatUnits(
+  course: Course,
+  progress: ProgressDoc,
+  scripts: ReadonlySet<string>,
+): UnitMeta[] {
+  return units(course).filter((unit) => scripts.has(unit.id) && talked(progress, unit))
 }
 
 interface ChatOffer {
-  /** Urutan obrolan, mulai 1. */
+  /** Nomor unit di kursus, mulai 1 (tetap walau urutan tawaran berubah). */
   number: number
   unit: UnitMeta
   partner: MascotId
 }
 
-/** Obrolan berikutnya yang bisa diangkat, atau null kalau semua obrolan yang terbuka sudah selesai. */
-export function nextChat(course: Course, progress: ProgressDoc, own: MascotId): ChatOffer | null {
-  const done = chatsDone(progress)
-  const unit = chatUnits(course, progress)[done]
-  if (!unit) return null
-  return { number: done + 1, unit, partner: chatPartner(own, `${CHAT_KEY}-${done + 1}`) }
+const offerOf = (course: Course, unit: UnitMeta, own: MascotId): ChatOffer => {
+  const number = units(course).findIndex((entry) => entry.id === unit.id) + 1
+  return { number, unit, partner: chatPartner(own, `${CHAT_KEY}-${number}`) }
 }
 
-/** Obrolan unit tertentu, untuk admin yang memeriksa isinya. Lawan bicaranya sama dengan urutan obrolan itu. */
+/** Obrolan berikutnya yang bisa diangkat, atau null kalau semua obrolan yang terbuka sudah selesai. */
+export function nextChat(
+  course: Course,
+  progress: ProgressDoc,
+  own: MascotId,
+  scripts: ReadonlySet<string>,
+): ChatOffer | null {
+  const unit = chatUnits(course, progress, scripts).find(
+    (entry) => progress.lessons[chatKey(entry.id)] === undefined,
+  )
+  return unit ? offerOf(course, unit, own) : null
+}
+
+/** Obrolan unit tertentu, untuk admin yang memeriksa isinya. Lawan bicaranya sama dengan tawaran unit itu. */
 export function chatFor(course: Course, unitId: string, own: MascotId): ChatOffer | null {
-  const index = units(course).findIndex((unit) => unit.id === unitId)
-  const unit = units(course)[index]
-  if (!unit) return null
-  return { number: index + 1, unit, partner: chatPartner(own, `${CHAT_KEY}-${index + 1}`) }
+  const unit = units(course).find((entry) => entry.id === unitId)
+  return unit ? offerOf(course, unit, own) : null
+}
+
+/**
+ * Migrasi sekali: penghitung lama `ngobrol.timesCompleted = N` berarti N unit pertama (urutan kursus, semua unit)
+ * sudah punya obrolan selesai. Dicatat ke `ngobrol-<unit>` supaya urutan baru tidak mengulang obrolan.
+ */
+export function migrateChatCounter(course: Course, progress: ProgressDoc): ProgressDoc {
+  const count = progress.lessons[CHAT_KEY]?.timesCompleted ?? 0
+  if (count === 0) return progress
+  const all = units(course)
+  if (all.some((unit) => progress.lessons[chatKey(unit.id)] !== undefined)) return progress
+  const lessons = { ...progress.lessons }
+  for (const unit of all.slice(0, count))
+    lessons[chatKey(unit.id)] = {
+      completedAt: progress.lessons[CHAT_KEY]?.completedAt ?? null,
+      bestAccuracy: 0,
+      timesCompleted: 1,
+      sessionsDone: 0,
+    }
+  return { ...progress, lessons }
 }
 
 /**

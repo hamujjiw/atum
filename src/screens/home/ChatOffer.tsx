@@ -5,7 +5,7 @@ import { SCENES } from '@/domain/scene'
 import { useAppState } from '@/hooks/useAppState'
 import { useMascot } from '@/hooks/useMascot'
 import { reducedMotion } from '@/lib/motion'
-import { course } from '@/services/local/contentService'
+import { chatUnitIds, course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { sceneUrl } from '../chat/scenes'
 import { postponedChats as postponed } from './chatOfferState'
@@ -22,7 +22,7 @@ export function ChatOffer({ ready, onStart }: { ready: boolean; onStart: () => v
   const { progress } = useAppState()
   const mascot = useMascot()
   const [shown, setShown] = useState(false)
-  const offer = nextChat(course, progress, mascot)
+  const offer = nextChat(course, progress, mascot, chatUnitIds)
   const pending = offer !== null && !postponed.has(offer.number)
 
   useEffect(() => {

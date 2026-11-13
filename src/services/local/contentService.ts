@@ -19,6 +19,7 @@ import kanaJson from '../../../content/kana.json'
 import placementJson from '../../../content/placement.json'
 import signsJson from '../../../content/signs.json'
 import storiesJson from '../../../content/stories.json'
+import chatUnitsJson from '../../../content/chat-units.json'
 import type { LetterScript } from '@/domain/letters'
 import type { ContentService } from '../types'
 import { contentTranslator, type ContentTranslator, type Dictionary } from './contentLocale'
@@ -46,6 +47,9 @@ export const kanaTable = kanaJson as unknown as KanaTable
 const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
   translator ? translator.story(story) : story,
 )
+
+/** Id unit yang punya naskah obrolan (content/chat-units.json). */
+export const chatUnitIds: ReadonlySet<string> = new Set(chatUnitsJson.units)
 
 export function storyOf(unitId: string): Story | undefined {
   return stories.find((story) => story.unit === unitId)

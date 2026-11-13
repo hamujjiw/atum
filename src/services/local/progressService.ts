@@ -1,7 +1,7 @@
 import { cleanCatName } from '@/domain/catLook'
 import { buy, emptyCloset, grantPlacement, openCities } from '@/domain/closet'
 import { placementCostumes } from '@/domain/costume'
-import { CHAT_KEY } from '@/domain/chat'
+import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
@@ -444,6 +444,8 @@ export const progressService: ProgressService = {
       now,
     )
     const previous = state.progress.lessons[CHAT_KEY]
+    const unitKey = chatKey(result.unitId)
+    const unitPrevious = state.progress.lessons[unitKey]
     store.replace({
       ...nextState,
       progress: {
@@ -454,6 +456,12 @@ export const progressService: ProgressService = {
             completedAt: now,
             bestAccuracy: Math.max(previous?.bestAccuracy ?? 0, result.accuracy),
             timesCompleted: (previous?.timesCompleted ?? 0) + 1,
+            sessionsDone: 0,
+          },
+          [unitKey]: {
+            completedAt: now,
+            bestAccuracy: Math.max(unitPrevious?.bestAccuracy ?? 0, result.accuracy),
+            timesCompleted: (unitPrevious?.timesCompleted ?? 0) + 1,
             sessionsDone: 0,
           },
         },
