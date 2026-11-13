@@ -16,7 +16,7 @@ dict(id='surat-h3', limit='u6', stage=4, after='Hiroshima Tahap 3 (Memberi)', se
  new=[('へ', 'untuk, kepada (pembuka surat)', 'to (opening a letter)'), ('より', 'dari (penutup surat)', 'from (closing a letter)')],
  ask=[('Kemarin Atum pergi ke yatai dengan siapa?', 'Who did Atum go to the yatai with yesterday?', ['Miko', 'Ace', 'Mochi', 'Sendirian'], ['Miko', 'Ace', 'Mochi', 'Alone']),
       ('Apa yang Atum makan di yatai?', 'What did Atum eat at the yatai?', ['Ramen', 'Sushi', 'Onigiri', 'Kue'], ['Ramen', 'Sushi', 'Onigiri', 'Cake']),
-      ('Apa yang akan Atum kirim?', 'What is Atum going to send?', ['Oleh-oleh dari Fukuoka', 'Foto yatai', 'Buku', 'Payung'], ['A gift from Fukuoka', 'A photo of the yatai', 'A book', 'An umbrella'])],
+      ('Apa yang akan Atum kirim?', 'What is Atum going to send?', ['Oleh-oleh dari Fukuoka', 'Foto yatai', 'Buku', 'Payung'], ['A gift from Fukuoka', 'A photo of the yatai', 'A book', 'Umbrella'])],
  reply=('アトムさんへ', 'Jawab: apa yang kamu lakukan hari Minggu?', 'Answer: what did you do on Sunday?',
         '日曜日にえいがを見ました。', ['日曜日にともだちに会いました。', '日曜日はうちでテレビを見ました。', '日曜日にスーパーへ行きました。'])),
 

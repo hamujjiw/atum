@@ -19,6 +19,8 @@ export interface Item {
   /** Kata yang dikenalkan dalam kana: bentuk kanjinya dan unit mulai dipakai di soal (tugas 19). */
   kanji?: string
   kanjiFrom?: string
+  /** Kata baru dari surat Tegami (id surat). Tidak masuk unit mana pun dan tidak menggantikan petunjuk ketuk di pelajaran. */
+  letter?: string
   /** Kanji: kata-kata yang memakainya, urut sesuai waktu muncul (paling banyak 6). */
   words?: KanjiWord[]
 }

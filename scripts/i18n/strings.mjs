@@ -136,6 +136,18 @@ export function collectContentStrings(root = 'content') {
     for (const turn of chat.turns) add(turn.prompt.id, 'prompt')
   }
 
+  // Surat Tegami: judul, arti tiap paragraf, soal paham, dan petunjuk balasan.
+  for (const letter of read('letters.json').letters) {
+    add(letter.title, 'title')
+    for (const sheet of letter.sheets)
+      for (const entry of sheet.paras) add(entry.meaning, 'example')
+    for (const question of letter.questions) {
+      add(question.prompt, 'prompt')
+      question.choices.forEach(choice)
+    }
+    add(letter.reply?.prompt, 'prompt')
+  }
+
   return strings
 }
 

@@ -303,6 +303,51 @@ for (const story of read('stories.json').stories) {
       problems.push(`${at}: pertanyaan "${question.prompt}" harus punya tepat satu jawaban benar`)
 }
 
+// Surat Tegami: satu per tahap pemicu, butirnya ada, lembar muat, soal paham punya satu jawaban. Pemeriksaan butir yang
+// belum diajarkan dilakukan generator (tools/content-generator/letters.py).
+const LETTER_SENDERS = new Set(['atum', 'miko', 'ace', 'mochi', 'bersama'])
+const LETTER_SHEET_MAX = 110
+const letterChars = (text) => text.replace(/[。、？！「」…\s]|\{nama\}/g, '').length
+const lettersJson = read('letters.json').letters
+const letterStages = new Set()
+for (const letter of lettersJson) {
+  const at = `surat ${letter.id}`
+  const stage = stagesJson.stages.find((item) => item.id === letter.stage)
+  if (!stage) problems.push(`${at}: tahap ${letter.stage} tidak dikenal`)
+  if (letterStages.has(letter.stage)) problems.push(`${at}: dua surat untuk tahap ${letter.stage}`)
+  letterStages.add(letter.stage)
+  if (!LETTER_SENDERS.has(letter.sender))
+    problems.push(`${at}: pengirim ${letter.sender} tidak dikenal`)
+  if (!LETTER_SENDERS.has(letter.paper))
+    problems.push(`${at}: kertas ${letter.paper} tidak dikenal`)
+  if (!(stagesJson.cities ?? []).some((city) => city.id === letter.place))
+    problems.push(`${at}: kota pengirim ${letter.place} tidak dikenal`)
+  if ((letter.newItems ?? []).length > 5) problems.push(`${at}: lebih dari 5 kata baru`)
+  const last = letter.sheets.at(-1)?.paras.at(-1)
+  if (last?.kind !== 'from') problems.push(`${at}: tanda tangan harus di lembar terakhir`)
+  for (const sheet of letter.sheets) {
+    const size = sheet.paras.reduce((sum, entry) => sum + letterChars(entry.jp), 0)
+    if (size > LETTER_SHEET_MAX)
+      problems.push(`${at}: lembar ${size} karakter, lebih dari ${LETTER_SHEET_MAX}`)
+    for (const entry of sheet.paras)
+      for (const id of entry.items ?? [])
+        if (!items.has(id)) problems.push(`${at}: item ${id} tidak ada`)
+  }
+  for (const id of letter.newItems ?? []) {
+    if (!items.has(id)) problems.push(`${at}: kata baru ${id} tidak ada`)
+    else if (byId.get(id).letter !== letter.id)
+      problems.push(`${at}: ${id} bukan berasal dari surat ini`)
+  }
+  if (letter.questions.length < 2 || letter.questions.length > 3)
+    problems.push(`${at}: soal paham harus 2 sampai 3`)
+  for (const question of letter.questions) {
+    if (new Set(question.choices).size !== question.choices.length)
+      problems.push(`${at}: pilihan kembar di "${question.prompt}"`)
+    if (!Number.isInteger(question.answer) || !question.choices[question.answer])
+      problems.push(`${at}: jawaban di luar rentang di "${question.prompt}"`)
+  }
+}
+
 const english = checkLocale('en', fileURLToPath(new URL('../content', import.meta.url)))
 // お待ち (おまちください) pernah tertulis お町 karena まち (kota) punya bentuk kanji. Teks Jepang yang memuat お町 ditolak;
 // soal atau obrolannya disebut lewat id terdekat. Kamus terjemahan (i18n) tidak diperiksa.
@@ -336,6 +381,17 @@ if (problems.length) {
   process.exit(1)
 }
 console.log('Konten valid.')
+
+// Tahap Hiroshima 3 ke atas dan Okayama diharapkan punya surat; sisanya ditambah bertahap (PRD Tegami langkah 8).
+const noLetter = stagesJson.stages.filter(
+  (stage) =>
+    (stage.city === 'okayama' || (stage.city === 'hiroshima' && stage.number >= 3)) &&
+    !letterStages.has(stage.id),
+)
+if (noLetter.length)
+  console.warn(
+    `Peringatan: ${noLetter.length} tahap belum punya surat (${noLetter.map((stage) => stage.id).join(', ')}).`,
+  )
 
 // Teks yang belum diterjemahkan tetap tampil dalam bahasa Indonesia, jadi cukup peringatan.
 if (english.missing.length)

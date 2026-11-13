@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(HERE, 'kota2'))
 sys.path.insert(0, os.path.join(HERE, 'kota1'))
 
 import core  # noqa: E402
+import letters  # noqa: E402
 
 KOTA1 = ['f1', 'f2', 'f3', 'f4']
 TAHAP = [f't{n}' for n in range(2, 9)]
@@ -146,6 +147,7 @@ def rendered():
 def write(root):
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
+    letters_data = letters.compile_letters(units)
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
         core.UNIT_KANJI[last] += core.KANJI_CARRY
@@ -157,7 +159,8 @@ def write(root):
              + [core.ITEMS[k] for k in kanji_order])
     dump(f'{root}/items.json', items)
 
-    item_jp = {i['jp'] for i in core.ITEMS.values() if i['type'] == 'vocab'}
+    # Butir kata dari surat (へ, より) tidak menggantikan petunjuk ketuk partikel yang sama di pelajaran.
+    item_jp = {i['jp'] for i in core.ITEMS.values() if i['type'] == 'vocab' and not i.get('letter')}
     glossary = []
     for jp, e in core.DICT.items():
         if not e['gloss'] or jp in item_jp or (jp not in core.USED_TOKENS and jp not in core.ALWAYS_GLOSS):
@@ -229,6 +232,9 @@ def write(root):
 
     # Naskah obrolan kucing, satu per unit.
     dump(f'{root}/chats.json', {'chats': chats})
+
+    # Surat dari kucing teman (Tegami), satu per tahap pemicu.
+    dump(f'{root}/letters.json', letters_data)
 
     # Kamus Inggris: terjemahan dari spesifikasi, lalu kamus lama untuk teks yang sama.
     generated = f'{root}/i18n/.generated-en.json'

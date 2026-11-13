@@ -65,7 +65,7 @@ const glossary = new Map<string, Gloss>([
     translator ? translator.gloss(entry) : entry,
   ]),
   ...itemList
-    .filter((item) => item.type === 'vocab')
+    .filter((item) => item.type === 'vocab' && !item.letter)
     .flatMap((item): [string, Gloss][] =>
       [item.jp, ...(item.kanji ? [item.kanji] : [])].map((jp) => [
         jp,
