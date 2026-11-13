@@ -32,28 +32,19 @@ const SHADES: Record<ColorId, Shade> = {
   cokelat: { main: '#A07A58', dark: '#57402D', light: '#EBDCC8' },
   abu: { main: '#8D94A2', dark: '#585F6D', light: '#E2E5EC' },
   hitam: { main: '#3D3942', dark: '#26232A', light: '#5E5966' },
-  perak: { main: '#C9CED8', dark: '#646B79', light: '#F5F6FA' },
-  emas: { main: '#E8A450', dark: '#553528', light: '#FFF3E2' },
 }
 
-/** Warna titik siam: cokelat tua (seal), abu kebiruan, dan oranye (flame). */
+/** Warna titik siam: cokelat tua (seal) dan abu kebiruan (blue). */
 const POINTS: Partial<Record<ColorId, string>> = {
   cokelat: '#5A4338',
   abu: '#6F7689',
-  oranye: '#DA884A',
 }
 
-/** Pasangan warna telon dan kembang: klasik oranye dan hitam, pudar krem dan abu. */
-const PAIRS: Partial<Record<ColorId, { warm: string; cool: string }>> = {
-  oranye: { warm: '#EF9C4E', cool: '#3D3942' },
-  hitam: { warm: '#D98545', cool: '#3D3942' },
-  krem: { warm: '#F0D2A2', cool: '#8D94A2' },
-  abu: { warm: '#EBCB9C', cool: '#8D94A2' },
-}
+/** Belang tiga: bercak oranye dan hitam di atas putih. */
+const CALICO = { warm: '#EF9C4E', cool: '#3D3942' }
 
 const EYES: Record<Exclude<EyeId, 'asli'>, string> = {
-  tembaga: '#C56A2C',
-  emas: '#C99A1E',
+  kuning: '#C99A1E',
   hijau: '#3E8F5A',
   biru: '#3F7BC4',
 }
@@ -298,7 +289,7 @@ interface Coat {
   cheeks: [string, string]
   sides: [string, string]
   /** Corak di lengan, digambar di koordinat lokal lengan dan dipotong bentuk lengan. */
-  armMarks?: { kind: 'stripes' | 'spot'; color: string }
+  armMarks?: { color: string }
   head: (rig: Rig) => string
   body: (rig: Rig) => string
   /** Garis di ekor; `along` memakai panjang ekor 100 supaya bisa menandai ujungnya. */
@@ -313,7 +304,7 @@ const stroke = (d: string, color: string, width: number) =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${r(width)}" stroke-linecap="round" stroke-linejoin="round"/>`
 
 /** Garis dahi berbentuk M dan garis pipi khas kucing tabby. */
-function tabbyHead({ H, mid, eyeY }: Rig, color: string, spots = false) {
+function tabbyHead({ H, mid, eyeY }: Rig, color: string) {
   const w = H.w
   const sw = w * 0.026
   const top = H.y0 + H.h * 0.05
@@ -323,14 +314,6 @@ function tabbyHead({ H, mid, eyeY }: Rig, color: string, spots = false) {
     `M${pt([mid + w * 0.085, top + H.h * 0.02])}v${r(H.h * 0.11)}`,
   ].join('')
   let out = stroke(lines, color, sw)
-  if (spots) {
-    out +=
-      ellipse(mid - w * 0.25, H.y0 + H.h * 0.26, w * 0.068, H.h * 0.058, color, -30) +
-      ellipse(mid + w * 0.26, H.y0 + H.h * 0.24, w * 0.063, H.h * 0.054, color, 30) +
-      ellipse(H.x0 + w * 0.13, H.y0 + H.h * 0.44, w * 0.04, H.h * 0.034, color, -10) +
-      ellipse(H.x1 - w * 0.13, H.y0 + H.h * 0.42, w * 0.037, H.h * 0.032, color, 10)
-    return out
-  }
   for (const side of [-1, 1] as const) {
     const x = side < 0 ? H.x0 : H.x1
     const cheek = (y: number, len: number) =>
@@ -355,15 +338,8 @@ const muzzle = ({ mid, mouthY, H }: Rig, color: string) =>
 const belly = ({ B, mid }: Rig, color: string) =>
   ellipse(mid, B.y0 + B.h * 0.66, B.w * 0.26, B.h * 0.25, color)
 
-function tabbyBody({ B, mid }: Rig, color: string, light: string, spots = false) {
+function tabbyBody({ B, mid }: Rig, color: string, light: string) {
   let out = belly({ B, mid } as Rig, light)
-  if (spots) {
-    out +=
-      ellipse(B.x0 + B.w * 0.1, B.y0 + B.h * 0.6, B.w * 0.085, B.h * 0.11, color, -25) +
-      ellipse(B.x1 - B.w * 0.08, B.y0 + B.h * 0.5, B.w * 0.075, B.h * 0.1, color, 20) +
-      ellipse(B.x1 - B.w * 0.15, B.y0 + B.h * 0.92, B.w * 0.055, B.h * 0.07, color, 10)
-    return out
-  }
   const sw = B.w * 0.05
   for (const side of [-1, 1] as const) {
     const x = side < 0 ? B.x0 : B.x1
@@ -406,20 +382,8 @@ function coatOf(pattern: Exclude<PatternId, 'asli'>, color: ColorId): Coat {
         ...plain(shade.main),
         head: (rig) => muzzle(rig, shade.light) + tabbyHead(rig, shade.dark),
         body: (rig) => tabbyBody(rig, shade.dark, shade.light),
-        armMarks: { kind: 'stripes', color: shade.dark },
+        armMarks: { color: shade.dark },
         tailMarks: [{ color: shade.dark, dash: '4 9' }],
-        darkFace: false,
-      }
-    case 'tutul':
-      return {
-        ...plain(shade.main),
-        head: (rig) => muzzle(rig, shade.light) + tabbyHead(rig, shade.dark, true),
-        body: (rig) => tabbyBody(rig, shade.dark, shade.light, true),
-        armMarks: { kind: 'spot', color: shade.dark },
-        tailMarks: [
-          { color: shade.dark, dash: '4 9' },
-          { color: shade.dark, dash: '0 84 16', along: true },
-        ],
         darkFace: false,
       }
     case 'bicolor': {
@@ -452,8 +416,8 @@ function coatOf(pattern: Exclude<PatternId, 'asli'>, color: ColorId): Coat {
           ellipse(mid, H.y1, H.w * 0.24, H.h * 0.13, WHITE),
         body: ({ B, mid }) => ellipse(mid, B.y0 + B.h * 0.62, B.w * 0.3, B.h * 0.62, WHITE),
       }
-    case 'telon': {
-      const { warm, cool } = PAIRS[color]!
+    case 'calico': {
+      const { warm, cool } = CALICO
       return {
         ...plain(WHITE),
         lids: WHITE,
@@ -470,29 +434,6 @@ function coatOf(pattern: Exclude<PatternId, 'asli'>, color: ColorId): Coat {
           ellipse(B.x0 + B.w * 0.2, B.y0 + B.h * 0.95, B.w * 0.12, B.h * 0.12, warm),
         tailMarks: [{ color: cool, dash: '0 70 30', along: true }],
         darkFace: false,
-      }
-    }
-    case 'kembang': {
-      const { warm, cool } = PAIRS[color]!
-      return {
-        ...plain(cool),
-        lids: warm,
-        ears: [warm, cool],
-        arms: [warm, cool],
-        chest: warm,
-        cheeks: [warm, cool],
-        sides: [warm, cool],
-        head: ({ H, mid }) =>
-          `<path d="M${pt([H.x0 - 6, H.y0 - 6])}H${r(mid + H.w * 0.03)}Q${pt([mid - H.w * 0.04, H.y0 + H.h * 0.3])} ${pt([mid + H.w * 0.02, H.y0 + H.h * 0.55])}Q${pt([mid + H.w * 0.06, H.y0 + H.h * 0.8])} ${pt([mid - H.w * 0.02, H.y1 + 6])}H${r(H.x0 - 6)}Z" fill="${warm}"/>` +
-          ellipse(H.x1 - H.w * 0.16, H.y0 + H.h * 0.3, H.w * 0.07, H.h * 0.06, warm, 20) +
-          ellipse(H.x1 - H.w * 0.08, H.y0 + H.h * 0.72, H.w * 0.06, H.h * 0.05, warm) +
-          ellipse(H.x0 + H.w * 0.2, H.y0 + H.h * 0.62, H.w * 0.05, H.h * 0.045, cool),
-        body: ({ B, mid }) =>
-          ellipse(B.x0 + B.w * 0.08, B.y0 + B.h * 0.55, B.w * 0.26, B.h * 0.48, warm, 10) +
-          ellipse(mid + B.w * 0.18, B.y0 + B.h * 0.9, B.w * 0.12, B.h * 0.14, warm) +
-          ellipse(B.x1 - B.w * 0.06, B.y0 + B.h * 0.35, B.w * 0.09, B.h * 0.12, warm),
-        tailMarks: [{ color: warm, dash: '10 14' }],
-        darkFace: color === 'hitam',
       }
     }
     case 'siam': {
@@ -570,13 +511,11 @@ function tailLines(rig: Rig) {
   ]
 }
 
-/** Garis belang di sisi luar lengan, atau satu totol di lengan kanan. Koordinat lokal lengan rig. */
-function armMarks(coat: Coat, side: number) {
+/** Garis loreng di sisi luar lengan. Koordinat lokal lengan rig. */
+function armMarks(coat: Coat) {
   const mark = coat.armMarks
   if (!mark) return ''
-  if (mark.kind === 'stripes')
-    return `<path d="M9.8 6.5Q4.5 7.6 -0.5 10.4M10 11.6Q5 12.6 0.5 15.4" fill="none" stroke="${mark.color}" stroke-width="3" stroke-linecap="round"/>`
-  return side === 1 ? ellipse(3.4, 12.6, 3.4, 2.8, mark.color) : ''
+  return `<path d="M9.8 6.5Q4.5 7.6 -0.5 10.4M10 11.6Q5 12.6 0.5 15.4" fill="none" stroke="${mark.color}" stroke-width="3" stroke-linecap="round"/>`
 }
 
 function paintCoat(rig: Rig, mascot: MascotId, coat: Coat) {
@@ -603,7 +542,7 @@ function paintCoat(rig: Rig, mascot: MascotId, coat: Coat) {
     const arm = fillPart(root, name)
     for (const el of arm?.querySelectorAll('path') ?? [])
       if (filled(el)) el.setAttribute('fill', coat.arms[side]!)
-    const marks = armMarks(coat, side)
+    const marks = armMarks(coat)
     const local = arm?.querySelector('g[transform]')
     if (marks && local)
       local.append(...nodes(doc, `<g class="arm-mark" clip-path="url(#armclip)">${marks}</g>`))

@@ -6,7 +6,7 @@ import { ComboPop } from '@/components/player/ComboPop'
 import { Button, Cat, IconButton } from '@/components/ui'
 import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
-import { colorOptions, DEFAULT_LOOK, PATTERN_IDS, type CatLook } from '@/domain/catLook'
+import { colorOptions, DEFAULT_LOOK, eyeOptions, PATTERN_IDS, type CatLook } from '@/domain/catLook'
 import type { ComboPage } from '@/domain/combo'
 import { catalogEntry } from '@/domain/closet'
 import { ITEMS, type ItemId, type Wear } from '@/domain/costume'
@@ -101,29 +101,45 @@ export function CatLab() {
       <h2 className={page.section}>{t.catLab.patterns}</h2>
       <div className={styles.compare}>
         {PATTERN_IDS.flatMap((pattern) =>
-          (pattern === 'asli' ? MASCOTS : colorOptions(pattern)).map((value) => {
-            const mascot = pattern === 'asli' ? (value as (typeof MASCOTS)[number]) : MASCOTS[0]!
-            const shown =
-              pattern === 'asli' ? look : { ...look, pattern, color: value as CatLook['color'] }
-            return (
-              <figure key={`${pattern}-${value}`} data-pattern={`${pattern}-${value}`}>
-                <Cat
-                  mascot={mascot}
-                  mood="idle"
-                  animated={false}
-                  size={104}
-                  wear={wear}
-                  look={shown}
-                  label=""
-                />
-                <figcaption>
-                  {pattern === 'asli'
-                    ? patternLabel(mascot, pattern)
-                    : `${patternLabel(mascot, pattern)} · ${colorLabel(pattern, value as CatLook['color'])}`}
-                </figcaption>
-              </figure>
-            )
-          }),
+          pattern === 'asli'
+            ? MASCOTS.map((mascot) => (
+                <figure key={`asli-${mascot}`} data-pattern={`asli-${mascot}`}>
+                  <Cat
+                    mascot={mascot}
+                    mood="idle"
+                    animated={false}
+                    size={104}
+                    wear={wear}
+                    look={look}
+                    label=""
+                  />
+                  <figcaption>{patternLabel(mascot, pattern)}</figcaption>
+                </figure>
+              ))
+            : colorOptions(pattern).flatMap((color) =>
+                eyeOptions({ pattern, color }).map((eyes) => {
+                  const shown = { ...look, pattern, color, eyes }
+                  return (
+                    <figure
+                      key={`${pattern}-${color}-${eyes}`}
+                      data-pattern={`${pattern}-${color}-${eyes}`}
+                    >
+                      <Cat
+                        mascot={MASCOTS[0]!}
+                        mood="idle"
+                        animated={false}
+                        size={104}
+                        wear={wear}
+                        look={shown}
+                        label=""
+                      />
+                      <figcaption>
+                        {`${patternLabel(MASCOTS[0]!, pattern)} · ${colorLabel(pattern, color)} · ${t.look.eyeName[eyes]}`}
+                      </figcaption>
+                    </figure>
+                  )
+                }),
+              ),
         )}
       </div>
 

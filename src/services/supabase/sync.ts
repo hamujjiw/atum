@@ -255,11 +255,12 @@ export function createSync(supabase: SupabaseClient) {
       })
       apply(next)
       connectedUid = uid
-      // Progres akun dari kurikulum lama baru saja di-reset, atau kostumnya baru dipindah ke lemari: kirim balik
-      // supaya akun ikut berganti.
+      // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
+      // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.
       const reset =
         next.user?.contentVersion !== remote.user.contentVersion ||
-        next.user?.closet?.migrated !== remote.user.closet?.migrated
+        next.user?.closet?.migrated !== remote.user.closet?.migrated ||
+        next.user?.settings.look !== remote.user.settings?.look
       writeMeta({ uid, dirty: reset })
       if (reset) await flush()
       return

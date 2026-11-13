@@ -335,12 +335,12 @@ const CREW: { mascot: MascotId; name: string; trait: string; clock: number; tone
 const LOOKS: { look: CatLook; label: string; tone: string }[] = [
   { look: { ...DEFAULT_LOOK, pattern: 'tabby', color: 'abu' }, label: 'Belang macan', tone: 'ai' },
   {
-    look: { ...DEFAULT_LOOK, pattern: 'telon', color: 'oranye', eyes: 'hijau', ears: 'lipat' },
+    look: { ...DEFAULT_LOOK, pattern: 'calico', color: 'oranye', eyes: 'hijau', ears: 'lipat' },
     label: 'Telon',
     tone: 'kaki',
   },
   {
-    look: { ...DEFAULT_LOOK, pattern: 'tuxedo', color: 'hitam', eyes: 'emas', coat: 'panjang' },
+    look: { ...DEFAULT_LOOK, pattern: 'tuxedo', color: 'hitam', eyes: 'kuning', coat: 'panjang' },
     label: 'Tuksedo',
     tone: 'koke',
   },

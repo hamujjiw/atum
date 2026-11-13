@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { initialState, migrate } from '../../src/services/local/store.ts'
-import { STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
+import {
+  colorOptions,
+  eyeOptions,
+  normalizeLook,
+  STARTER_LOOK,
+  withColor,
+  withPattern,
+} from '../../src/domain/catLook.ts'
 import { moraLetter, voiceKey } from '../../src/domain/voice.ts'
 import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
@@ -404,6 +411,19 @@ test('migrasi lemari saat dimuat: dari kepemilikan sistem keping, sekali per ver
   legacyUser.user = { ...legacyUser.user!, costume: 'katak' } as never
   expect('costume' in migrate(legacyUser, 1).user!).toBe(false)
 
+  // Penampilan kucing dari pilihan lama dipetakan ke pilihan terdekat; yang sudah baru tidak berubah.
+  const oldLook = base()
+  oldLook.user = {
+    ...oldLook.user!,
+    settings: {
+      ...oldLook.user!.settings,
+      look: { ...STARTER_LOOK, pattern: 'telon', color: 'krem', eyes: 'tembaga' } as never,
+    },
+  }
+  const fitted = migrate(oldLook, 1).user!
+  expect(fitted.settings.look).toMatchObject({ pattern: 'calico', color: 'oranye', eyes: 'kuning' })
+  expect(migrate({ ...oldLook, user: fitted }, 1).user!.settings).toBe(fitted.settings)
+
   // Kabuto hadiah tes awal ikut dipindah dengan tanda `placement`.
   const placed = base()
   placed.progress.placement = { result: unitsOf(2)[0]!, takenAt: 1 }
@@ -789,9 +809,58 @@ test('tantangan kilat: deret soal dari kata yang dipelajari dan bonus waktu tiap
 test('ganti corak: warna tetap kalau ada, kalau tidak pakai warna terdekat', () => {
   const abu = { ...STARTER_LOOK, pattern: 'tabby' as const, color: 'abu' as const }
   expect(withPattern(abu, 'polos').color).toBe('abu')
-  expect(withPattern(abu, 'tutul').color).toBe('perak')
+  expect(withPattern({ ...abu, color: 'oranye' }, 'polos').color).toBe('hitam')
   expect(withPattern({ ...abu, color: 'oranye' }, 'tuxedo').color).toBe('hitam')
-  expect(withPattern({ ...abu, color: 'hitam' }, 'telon').color).toBe('oranye')
+  expect(withPattern({ ...abu, color: 'hitam' }, 'calico').color).toBe('oranye')
+  expect(withPattern({ ...abu, color: 'oranye' }, 'siam').color).toBe('cokelat')
+})
+
+test('penampilan kucing: belang tiga satu kombinasi, mata biru hanya siam dan putih polos', () => {
+  expect(colorOptions('calico')).toEqual(['oranye'])
+  expect(eyeOptions({ pattern: 'siam', color: 'abu' })).toEqual(['asli', 'biru'])
+  expect(eyeOptions({ pattern: 'polos', color: 'putih' })).toContain('biru')
+  expect(eyeOptions({ pattern: 'tabby', color: 'oranye' })).not.toContain('biru')
+  const kuning = { ...STARTER_LOOK, eyes: 'kuning' as const }
+  expect(withPattern(kuning, 'siam').eyes).toBe('biru')
+  const putih = {
+    ...STARTER_LOOK,
+    pattern: 'polos' as const,
+    color: 'putih' as const,
+    eyes: 'biru' as const,
+  }
+  expect(withColor(putih, 'hitam').eyes).toBe('kuning')
+  expect(withPattern(putih, 'tabby')).toMatchObject({ color: 'krem', eyes: 'kuning' })
+})
+
+test('penampilan kucing: pilihan lama dipetakan ke pilihan terdekat', () => {
+  const old = (look: Record<string, string>) => normalizeLook({ ...STARTER_LOOK, ...look })
+  expect(old({ pattern: 'tutul', color: 'emas', eyes: 'tembaga' })).toMatchObject({
+    pattern: 'tabby',
+    color: 'oranye',
+    eyes: 'kuning',
+  })
+  expect(old({ pattern: 'tabby', color: 'perak', eyes: 'emas' })).toMatchObject({
+    color: 'abu',
+    eyes: 'kuning',
+  })
+  expect(old({ pattern: 'telon', color: 'krem' })).toMatchObject({
+    pattern: 'calico',
+    color: 'oranye',
+  })
+  expect(old({ pattern: 'kembang', color: 'abu' })).toMatchObject({
+    pattern: 'calico',
+    color: 'oranye',
+  })
+  expect(old({ pattern: 'siam', color: 'oranye', eyes: 'hijau' })).toMatchObject({
+    color: 'cokelat',
+    eyes: 'biru',
+  })
+  expect(old({ pattern: 'tabby', color: 'oranye', eyes: 'biru' }).eyes).toBe('kuning')
+  expect(normalizeLook({ pattern: 'asli', eyes: 'biru' })).toMatchObject({
+    pattern: 'asli',
+    eyes: 'biru',
+  })
+  expect(normalizeLook(undefined)).toEqual(normalizeLook({}))
 })
 
 test('kunci suara: soal pelajaran tetap, suara kucing diberi awalan pembicara', () => {

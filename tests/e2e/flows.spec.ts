@@ -531,9 +531,9 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
   await page.getByRole('tab', { name: 'Corak' }).click()
-  await page.getByRole('radio', { name: 'Telon', exact: true }).click()
+  await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
-  await page.getByRole('radio', { name: 'Krem dan abu' }).click()
+  await page.getByRole('radio', { name: 'Krem' }).click()
   await page.getByRole('tab', { name: 'Mata' }).click()
   await page.getByRole('radio', { name: 'Hijau' }).click()
   await page.getByRole('tab', { name: 'Bentuk' }).click()
@@ -565,7 +565,7 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   )
   expect(saved?.mascot).toBe('atum')
   expect(saved?.settings?.look).toEqual({
-    pattern: 'telon',
+    pattern: 'tabby',
     color: 'krem',
     eyes: 'hijau',
     coat: 'panjang',
@@ -580,9 +580,9 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
   await tab(page, 'Profil').click()
   await button(page, /^Ubah penampilan/).click()
   await page.getByRole('tab', { name: 'Corak' }).click()
-  await page.getByRole('radio', { name: 'Belang macan', exact: true }).click()
+  await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
-  await page.getByRole('radio', { name: 'Perak' }).click()
+  await page.getByRole('radio', { name: 'Oranye' }).click()
   await page.getByLabel('Nama kucingmu').fill('Bubu')
   await button(page, 'Simpan').click()
   await expect(page.getByRole('heading', { name: /^Bubu/ })).toBeVisible()
@@ -594,7 +594,7 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
         }
       ).user,
   )
-  expect(saved?.settings?.look).toMatchObject({ pattern: 'tabby', color: 'perak', eyes: 'asli' })
+  expect(saved?.settings?.look).toMatchObject({ pattern: 'tabby', color: 'oranye', eyes: 'asli' })
   expect(saved?.settings?.catName).toBe('Bubu')
 })
 

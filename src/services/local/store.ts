@@ -1,4 +1,5 @@
 import type { Course } from '@/domain/content'
+import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
 import { CLOSET_VERSION, legacyCloset } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
@@ -148,6 +149,13 @@ export function migrate(input: AppState, now = Date.now()): AppState {
   if ('costume' in user) {
     user = { ...user }
     delete (user as { costume?: unknown }).costume
+  }
+  // Corak, warna, dan mata yang sudah dihapus (tutul, kembang asem, perak, emas, tembaga, telon) dipetakan ke
+  // pilihan terdekat, untuk data lokal maupun data akun.
+  const look = user.settings?.look
+  if (look) {
+    const fitted = normalizeLook(look)
+    if (!sameLook(look, fitted)) user = { ...user, settings: { ...user.settings, look: fitted } }
   }
   // Lencana yang sudah dihapus tetap tersimpan di data lama, tapi tidak dipakai lagi.
   const badges: Record<string, number | undefined> = { ...user.badges }

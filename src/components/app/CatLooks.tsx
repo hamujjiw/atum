@@ -6,9 +6,10 @@ import {
   COAT_IDS,
   colorOptions,
   EAR_IDS,
-  EYE_IDS,
+  eyeOptions,
   PATTERN_IDS,
   TAIL_IDS,
+  withColor,
   withPattern,
   type CatLook,
   type PatternId,
@@ -62,6 +63,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
   // Corak asli hanya untuk pengguna lama yang sudah memakainya; kucing baru dibuat dari corak umum.
   const patterns = PATTERN_IDS.filter((pattern) => pattern !== 'asli' || look.pattern === 'asli')
   const colors = colorOptions(look.pattern)
+  const eyes = eyeOptions(look)
   // Warna yang terakhir dipilih sendiri. Ganti corak tidak mengubahnya, jadi kembali ke corak yang punya
   // warna itu memakai warnanya lagi, dan semua contoh corak tampil dengan warna yang sama.
   const [preferred, setPreferred] = useState(look.color)
@@ -193,10 +195,10 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                       label={colorLabel(look.pattern, color)}
                       onSelect={() => {
                         setPreferred(color)
-                        onLook({ ...look, color })
+                        onLook(withColor(look, color))
                       }}
                     >
-                      {face({ ...look, color })}
+                      {face(withColor(look, color))}
                     </Tile>
                   ))}
                 </Group>
@@ -205,8 +207,8 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
               ))}
 
             {tab === 'eyes' && (
-              <Group label={t.look.eyes} columns={3}>
-                {EYE_IDS.map((eyes) => (
+              <Group label={t.look.eyes} columns={eyes.length % 4 === 0 ? 4 : 3}>
+                {eyes.map((eyes) => (
                   <Tile
                     key={eyes}
                     on={look.eyes === eyes}
