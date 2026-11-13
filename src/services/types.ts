@@ -348,6 +348,8 @@ export interface ProgressService {
   setCostume(costume: CostumeId | null): Promise<void>
   /** Membeli kostum dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
   buyCostume(id: string): Promise<BuyResult | { ok: false; reason: 'noUser' }>
+  /** Menandai kartu pemberitahuan migrasi kostum di Lemari sebagai sudah dibaca. */
+  dismissClosetNotice(): Promise<void>
 }
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'

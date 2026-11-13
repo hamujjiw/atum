@@ -69,3 +69,12 @@ test('desktop: menu kiri tetap terlihat saat lembar bawah terbuka', async ({ pag
   const nav = await box(page, 'nav[aria-label]')
   expect(nav.y).toBeGreaterThanOrEqual(0)
 })
+
+test('desktop: Lemari dan Toko tampil di kolom tengah tanpa gulir ke samping', async ({ page }) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await page.goto('/lemari')
+  await expect(page.getByRole('radiogroup', { name: 'Lemari atau Toko' })).toBeVisible()
+  await page.getByRole('radio', { name: 'Toko', exact: true }).click()
+  await expect(page.getByRole('button', { name: /^Lihat kostum/ }).first()).toBeVisible()
+  await expectNoHorizontalScroll(page)
+})

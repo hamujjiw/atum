@@ -616,6 +616,20 @@ export const progressService: ProgressService = {
     return result
   },
 
+  async dismissClosetNotice() {
+    store.setState((state) =>
+      state.user
+        ? {
+            ...state,
+            user: {
+              ...state.user,
+              closet: { ...(state.user.closet ?? emptyCloset(1)), seen: 1 },
+            },
+          }
+        : state,
+    )
+  },
+
   async setReason(reason) {
     store.setState((state) =>
       state.user?.onboarding

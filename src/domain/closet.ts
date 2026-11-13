@@ -108,6 +108,8 @@ export interface Closet {
   bonus: number
   /** 1 kalau migrasi dari sistem keping sudah jalan. */
   migrated: number
+  /** 1 kalau kartu pemberitahuan migrasi di Lemari sudah dibaca. */
+  seen?: number
 }
 
 export const emptyCloset = (migrated = 0): Closet => ({ owned: {}, spent: 0, bonus: 0, migrated })
@@ -126,6 +128,7 @@ export function normalizeCloset(input: unknown): Closet {
     spent: count(raw.spent),
     bonus: count(raw.bonus),
     migrated: raw.migrated ? 1 : 0,
+    ...(raw.seen ? { seen: 1 } : {}),
   }
 }
 

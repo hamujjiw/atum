@@ -1,3 +1,5 @@
+import { emptyCloset } from '@/domain/closet'
+import type { CostumeId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
@@ -293,6 +295,14 @@ function ticketReady(now: number): AppState {
 const withMascot = (state: AppState, mascot: MascotId): AppState =>
   state.user ? { ...state, user: { ...state.user, mascot } } : state
 
+/** Preset yang sudah punya beberapa kostum, supaya Lemari dan Toko bisa langsung dicoba (saldo = XP total). */
+const withCloset = (state: AppState, owned: CostumeId[], now: number): AppState => {
+  if (!state.user) return state
+  const closet = emptyCloset(1)
+  for (const id of owned) closet.owned[id] = { at: now, price: 150, from: 'shop' }
+  return { ...state, user: { ...state.user, closet: { ...closet, seen: 1 } } }
+}
+
 export function presetState(preset: Preset, now = Date.now()): AppState {
   switch (preset) {
     case 'baru':
@@ -304,7 +314,7 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
     case 'ulanganKosong':
       return activeLearner(now, false)
     case 'siapUjian':
-      return withMascot(readyForExam(now), 'ace')
+      return withCloset(withMascot(readyForExam(now), 'ace'), ['usagi'], now)
     case 'mulaiKanji':
       return withMascot(startingKanji(now), 'atum')
     case 'mulaiTahap3':
