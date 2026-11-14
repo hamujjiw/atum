@@ -86,8 +86,8 @@ Cerita besar kota: kucingmu **pindah dan tinggal** di apartemen dekat pelabuhan 
 
 **Unit 1 · Mulai Tinggal** (`k4-u1`). Can-do: menceritakan keputusanmu sendiri dan hal yang sudah ditentukan.
 - Pola: 〜ことにしました, 〜ことになりました, 〜ことにしています.
-- Kosakata (17): ひっこし⭐, アパート⭐, やちん⭐, けいやく⭐, くやくしょ⭐, じゅうしょ, きんじょ⭐, かぐ⭐, ひとりぐらし, うつります, なれます, あいさつ, まず, いよいよ, らく, ふべん, きまり, ふどうさんや.
-- Kanji: 住 引 越 部 屋 家 族 (住みます, 引っ越し, 部屋, 家, 家族 sudah dikenal dalam kana di Hiroshima, jadi kanji melekat ke kata lama).
+- Kosakata (18, dibangun B4): ひっこします (kata kerja, 🚚), アパート⭐, やちん⭐, けいやく⭐, くやくしょ⭐, じゅうしょ, きんじょ⭐, かぐ⭐, ひとりぐらし, さがします, なれます, あいさつ, まず, いよいよ, らく, ふべん, ふどうさんや, つまらないものですが (ungkapan). Penggantian B4: うつります jadi さがします (frekuensi), きまり dihapus (sama dengan ルール di Unit 2), ひっこし jadi kata kerja ひっこします supaya kalimat ことにしました alami; tab Kata Unit 1 jadi 6.
+- Kanji (dibangun B4, sesuai rencana): 住 引 越 部 屋 家 族 (引っ越します, 住みます, 引っ越し, 部屋, 家, 家族 sudah dikenal dalam kana di Hiroshima, jadi kanji melekat ke kata lama).
 - Contoh: 神戸にひっこすことにしました。 (Saya memutuskan pindah ke Kobe.) 来月からここに住むことになりました。
 - Situasi: memilih apartemen dan lapor alamat di kantor kecamatan. Latar: rumah.
 - Ngobrol: ya (unit pertama tahap).
@@ -95,7 +95,8 @@ Cerita besar kota: kucingmu **pindah dan tinggal** di apartemen dekat pelabuhan 
 **Unit 2 · Aturan Rumah** (`k4-u2`). Can-do: menjelaskan kebiasaan yang kamu jaga dan aturan di lingkungan.
 - Pola: 〜ようにしています, 〜ようにしてください, 〜ことになっています.
 - Kosakata (16): ごみ⭐, もえるごみ⭐, しげんごみ⭐, びん⭐, かん⭐, ルール, かいらんばん⭐, よる, おと, すてます, まもります, わけます, ぜったい, ちゅうい, ふくろ⭐, めいわく.
-- Kanji: 所 捨 夜 静 音 守 燃 (燃 dan 捨 karena papan sampah di jalan memakainya; **[Pemilik]** keduanya kanji tingkat atas, boleh diganti 曜 yang sudah ada dan 週).
+- Kosakata (16, dibangun B4, sesuai rencana): ごみ⭐ dan seterusnya; tab Kata 7.
+- Kanji (dibangun B4): 所 捨 夜 静 音 守 燃 (燃 dan 捨 karena papan sampah di jalan memakainya, keputusan 7). 所 melekat ke じゅうしょ dan きんじょ dari Unit 1 (住所, 近所); わけます ikut ditulis 分けます karena 分 sudah berkartu. Papan 燃えるごみ dan 静かに dibuat di tahap ini.
 - Contoh: ごみは朝8時までに出すことになっています。 夜はしずかにするようにしています。
 - Situasi: tetangga menjelaskan hari buang sampah. Latar: jalan.
 - Cerita: ya (unit kedua tahap). Surat `surat-k1` setelah ujian.
@@ -342,8 +343,8 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 
 | Unit | Kanji |
 | --- | --- |
-| 1 | 住 引 越 部 屋 家 族 |
-| 2 | 所 捨 夜 静 音 守 燃 |
+| 1 | 住 引 越 部 屋 家 族 (B4 selesai) |
+| 2 | 所 捨 夜 静 音 守 燃 (B4 selesai; 所 lewat 住所 dan 近所) |
 | 3 | 貸 借 返 送 伝 頼 隣 |
 | 4 | 届 荷 物 着* 遅 忘 思* |
 | 5 | 熱 冷 温 消 付 寝 窓 |
