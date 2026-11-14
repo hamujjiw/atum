@@ -1,0 +1,388 @@
+# Kurikulum Kota 4 (Kobe) atum
+
+Status: **rancangan pilot (14 November 2026), belum dibangun.** Ringkasan untuk pemilik: https://claude.ai/artifact/Tyq4KswRvATzJ3Q2jP3Q6p. Keputusan yang diambil pilot boleh dibatalkan pemilik proyek; yang ditandai **[Pemilik]** perlu jawaban sebelum langkah eksekusinya dimulai (daftar lengkap di bagian 11). Dokumen ini mengikuti `docs/Landasan_Kurikulum_atum.md` (P1 sampai P8, aturan per sesi, pelajaran, unit, dan kota) dan `docs/Kerangka_Kurikulum_atum.md` (satu kota, satu tingkat). Rencana langkah ada di `docs/Rencana_Eksekusi_atum.md` bagian Kobe.
+
+## 1. Posisi Kobe di tangga
+
+| Kota | Nama tingkat | Pola terakhir yang sudah diajarkan |
+| --- | --- | --- |
+| 1 Fukuoka | Mulai dari nol | kana, Nです, Nをください, どこですか |
+| 2 Hiroshima | Dasar | bentuk ます, て, ない, biasa; たら, ても, あげる・くれる・もらう |
+| 3 Okayama | Dasar lanjut | んです, potensial, ば, なら, ように, そう・よう・らしい, pasif, kausatif, hormat dan rendah hati, ところ, ばかり (baru saja), あいだに |
+| **4 Kobe** | **Menengah awal** | lanjutan langsung dari Okayama Tahap 8 (bagian 3) |
+
+Inventaris dihitung dari `content/stages.json` dan generator (14 November 2026):
+
+| | Fukuoka | Hiroshima | Okayama |
+| --- | --- | --- | --- |
+| Tahap, unit | 4, 8 | 9, 18 | 8, 16 |
+| Pola | 30-an | 100-an | 54 |
+| Kosakata baru | 130 | 331 | **91** (rata-rata 5,7 per unit; Unit 10 dan 12 hanya 2) |
+| Kata di tab Kata | 61 | 125 | **40** |
+| Kanji berkartu | 0 | 96 | **9** |
+
+Okayama tipis di kosakata dan kanji karena isinya dipusatkan pada pola. Kobe kembali ke takaran Hiroshima (bagian 2), dan bagian 8 serta 9 mengusulkan tambahan untuk Okayama.
+
+**Nama tingkat dan can-do kota** (tampil di kartu kota, `cities` di `stages.json`):
+
+- Nama tingkat: **Menengah awal**.
+- Ringkasan: "Menengah awal: hidup sebagai warga, aturan lingkungan, ke klinik, siaga bencana, dan ngobrol santai."
+- Setelah Kobe kamu bisa: (1) menceritakan keputusan dan kebiasaanmu; (2) mengikuti aturan lingkungan dan minta tolong ke tetangga; (3) menjelaskan gejala ke dokter; (4) menyebut sebab, akibat, dan apa yang sebaiknya dilakukan; (5) ngobrol santai seperti teman.
+
+## 2. Ukuran dan id
+
+**8 tahap, 16 unit, 64 pelajaran, 192 sesi**, sama dengan Okayama (Hiroshima 9 tahap karena empat unit lama dipecah). Kostum, lencana, ujian tahap, surat, dan ritme ngobrol/cerita bekerja per tahap, jadi ukuran yang sama membuat semua sistem ikut tanpa perubahan.
+
+| Hal | Usulan | Catatan |
+| --- | --- | --- |
+| Id kota | `kobe` | `ROUTE_KANA` sudah memuat こうべ |
+| Id tahap | 22 sampai 29 | nomor yang tampil Tahap 1 sampai 8 di kota; warna dari `tahapOf(stage)` |
+| Id unit | `k4-u1` sampai `k4-u16` | **[Pemilik]** Okayama memakai `k2-u*` (nama lama). Usulan: angka kota (`k4-`), supaya tidak ada lagi nama yang meleset |
+| Ujian | `tahap-22-ujian` sampai `tahap-29-ujian` | dibuat generator seperti biasa |
+| Spesifikasi | `tools/content-generator/kota4/` (`b1.py` sampai `b8.py`, `chats4.py`, `stories4.py`) | `build.py`: daftar `KOTA4` diimpor sesudah Okayama |
+| Tiket | `tiket-kobe` | tes tiket dibuat otomatis dari 8 tahap Okayama (5 soal per tahap, lulus 85%, `TICKET_PER_STAGE`) |
+| Lencana | `warga-kobe` (Tahap 1), `tamat-kobe` (Tahap 8), lainnya per tahap | `BADGE_IDS` dan teks lencana |
+| `contentVersion` | tetap 9 | menambah tahap tidak memindah id, jadi tanpa migrasi progres |
+
+**Takaran per unit** (Landasan P4 dan bagian 7):
+
+| | Okayama | Kobe |
+| --- | --- | --- |
+| Pola baru | 3 sampai 5 | 3 sampai 4 (satu kelompok per pelajaran 1 dan 2) |
+| Kosakata baru | 2 sampai 17 | **14 sampai 18** (batas 3 per sesi; sesi berkartu pola paling banyak 2) |
+| Kata benda bergambar (tab Kata) | 0 sampai 9 | **5 sampai 7** |
+| Kanji baru | 0 sampai 4 | **6 sampai 7** (bagian 9) |
+
+Aturan pertemuan kata (minimal 3 sesi, target 8 pertemuan) dan "kenalkan dulu, baru uji" tetap diperiksa `check:content`.
+
+## 3. Tangga tata bahasa Kobe
+
+Okayama menutup tingkat dasar lanjut (padanan internal kira-kira N4). Kobe memulai pola menengah (padanan internal kira-kira N3) yang paling sering muncul di percakapan sehari-hari. Pola yang sudah ada di generator dan **tidak** diajarkan lagi: ために (tujuan), ように (supaya), そうです, らしい (katanya), ばかり (baru saja), によると (sudah muncul sebagai kata di Okayama Unit 10, di Kobe naik jadi pola). Pengecekan dilakukan dengan mencari bentuknya di `tools/content-generator/` (ことにし, ようにし, はず, わけ, まま, てほしい, ほど, させられ, ようとし, 始め, 続け, おかげ, かわりに, たびに, っけ: semuanya 0 kemunculan).
+
+Urutan disusun dari yang paling mirip pola lama ke yang paling baru: keputusan dan kebiasaan (dari つもり dan ように), harapan dan dugaan (dari たい dan でしょう), keadaan dan waktu, derajat, aspek, sumber dan sebab, syarat dan kewajiban, kausatif-pasif (gabungan pasif dan kausatif Okayama Tahap 6), lalu ragam lisan dan penyesalan.
+
+## 4. Unit demi unit
+
+Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar untuk tab Kata. Kosakata dipilih dari kata yang paling sering di percakapan dan relevan untuk hidup sehari-hari (Landasan P6); kecocokan dengan daftar frekuensi BCCWJ atau Honda diperiksa skrip di langkah B0 (bagian 12), dan kata yang jatuh di luar 3.000 teratas diganti. Semua kata di daftar sudah dipastikan **belum** ada di `items.json`. Kalimat contoh adalah contoh arah, bukan kalimat final: penulis tahap memeriksanya terhadap kata yang sudah dikenalkan.
+
+Latar Kobe dipakai sebagai warna saja: pelabuhan, Gunung Rokko, rumah-rumah lama Kitano, Chinatown Nankinmachi, kue dan roti, sake Nada. Situasinya hidup sehari-hari sebagai warga (apartemen, tetangga, sampah, klinik, lingkungan, teman), bukan turis dan bukan kantor (kantor dan toko milik Osaka).
+
+Cerita besar kota: kucingmu **pindah dan tinggal** di apartemen dekat pelabuhan Kobe. Ia mengurus pindahan, belajar aturan sampah, berkenalan dengan tetangga (nenek Sato dan anaknya), sakit dan ke klinik, mendaki Rokko, ikut latihan siaga bencana, lalu berpamitan sebelum ke Osaka.
+
+### Tahap 1 · Pindahan (stage 22)
+
+**Unit 1 · Mulai Tinggal** (`k4-u1`). Can-do: menceritakan keputusanmu sendiri dan hal yang sudah ditentukan.
+- Pola: 〜ことにしました, 〜ことになりました, 〜ことにしています.
+- Kosakata (17): ひっこし⭐, アパート⭐, やちん⭐, けいやく⭐, くやくしょ⭐, じゅうしょ, きんじょ⭐, かぐ⭐, ひとりぐらし, うつります, なれます, あいさつ, まず, いよいよ, らく, ふべん, きまり, ふどうさんや.
+- Kanji: 住 引 越 部 屋 家 族 (住みます, 引っ越し, 部屋, 家, 家族 sudah dikenal dalam kana di Hiroshima, jadi kanji melekat ke kata lama).
+- Contoh: 神戸にひっこすことにしました。 (Saya memutuskan pindah ke Kobe.) 来月からここに住むことになりました。
+- Situasi: memilih apartemen dan lapor alamat di kantor kecamatan. Latar: rumah.
+- Ngobrol: ya (unit pertama tahap).
+
+**Unit 2 · Aturan Rumah** (`k4-u2`). Can-do: menjelaskan kebiasaan yang kamu jaga dan aturan di lingkungan.
+- Pola: 〜ようにしています, 〜ようにしてください, 〜ことになっています.
+- Kosakata (16): ごみ⭐, もえるごみ⭐, しげんごみ⭐, びん⭐, かん⭐, ルール, かいらんばん⭐, よる, おと, すてます, まもります, わけます, ぜったい, ちゅうい, ふくろ⭐, めいわく.
+- Kanji: 所 捨 夜 静 音 守 燃 (燃 dan 捨 karena papan sampah di jalan memakainya; **[Pemilik]** keduanya kanji tingkat atas, boleh diganti 曜 yang sudah ada dan 週).
+- Contoh: ごみは朝8時までに出すことになっています。 夜はしずかにするようにしています。
+- Situasi: tetangga menjelaskan hari buang sampah. Latar: jalan.
+- Cerita: ya (unit kedua tahap). Surat `surat-k1` setelah ujian.
+
+### Tahap 2 · Tetangga (stage 23)
+
+**Unit 3 · Tolong, Ya** (`k4-u3`). Can-do: bilang apa yang kamu harapkan dari orang lain dan menyampaikan pesan.
+- Pola: 〜てほしいです, 〜ないでほしいです, 〜てもらいたいです, 〜ように言われました・たのまれました.
+- Kosakata (15): るす, たくはいびん⭐, おれい⭐, おすそわけ⭐, ことづけ, ベランダ⭐, せんたくもの⭐, ちゅうしゃじょう⭐, うるさい, あずかります, とどけます, たのみます, つたえます, わざわざ, おたがいさま.
+- Kanji: 貸 借 返 送 伝 頼 隣 (貸します, 借ります, 返します, 送ります sudah dikenal).
+- Contoh: 夜はベランダでさわがないでほしいです。 るすのあいだ、にもつをあずかってもらいたいんですが。
+- Latar: rumah. Ngobrol.
+
+**Unit 4 · Pasti Begitu** (`k4-u4`). Can-do: menyimpulkan dengan yakin dan meluruskan salah paham.
+- Pola: 〜はずです, 〜はずがありません, 〜わけです, 〜わけではありません.
+- Kosakata (15): ゆうびんきょく⭐, ふざいひょう⭐, あてさき, さしだしにん, はいたつ, とどきます, まちがえます, たしか, どうりで, べつに, かならず, いがい, ねだん, ひょうじ, ふつう.
+- Kanji: 届 荷 物 着 遅 忘 思 (思 dan 着 sudah tampil di soal Okayama tanpa kartu; bagian 9).
+- Contoh: きのう送ったから、きょう届くはずです。 きらいなわけではありません。
+- Situasi: paket tidak datang, kertas pemberitahuan di pintu. Latar: toko (kantor pos). Cerita. Surat `surat-k2`.
+
+### Tahap 3 · Sakit dan Sehat (stage 24)
+
+**Unit 5 · Selagi Masih** (`k4-u5`). Can-do: bilang melakukan sesuatu selagi sempat, dan keadaan yang dibiarkan.
+- Pola: 〜うちに, 〜ないうちに, 〜まま, 〜っぱなし.
+- Kosakata (15): ふとん⭐, エアコン⭐, ストーブ⭐, もうふ⭐, ゆか, さめます, ひえます, つけっぱなし, あけっぱなし, よなか, ゆうべ, ねぶそく, ぐっすり, わかい, あたたかい.
+- Kanji: 熱 冷 温 消 付 寝 窓 (寝ます, まど, けします sudah dikenal).
+- Contoh: あたたかいうちに食べてください。 エアコンをつけたまま寝てしまいました。
+- Latar: rumah. Ngobrol.
+
+**Unit 6 · Di Klinik** (`k4-u6`). Can-do: menjelaskan gejala dan kebiasaan kepada dokter.
+- Pola: 〜ことがあります (kadang-kadang), 〜てばかりいます, 〜ずに, 〜ないで (tanpa).
+- Kosakata (17): ぐあい, せき⭐, はなみず⭐, ずつう⭐, しんさつ, ほけんしょう⭐, しょほうせん⭐, マスク⭐, たいおんけい⭐, はきけ, めまい, ほとんど, たまに, ときどき, すっきり, なおります, ちゅうしゃ⭐.
+- Kanji: 病 院 医 者 薬 痛 体 (びょういん, いしゃ, くすり, いたい sudah dikenal).
+- Contoh: ときどき夜にせきが出ることがあります。 朝ごはんを食べずに来ました。
+- Latar: klinik. Cerita. Surat `surat-k3`.
+
+### Tahap 4 · Makin Tinggi (stage 25)
+
+**Unit 7 · Makin… Makin** (`k4-u7`). Can-do: membandingkan derajat dan bilang "makin ... makin".
+- Pola: 〜ば〜ほど, 〜ほど〜ありません, 〜くらい・ぐらい (derajat), 〜ほどです.
+- Kosakata (15): みなと⭐, やけい⭐, ロープウェー⭐, ちょうじょう⭐, ハイキング⭐, けしき, すずしい, けわしい, きゅう (curam), いき (napas), ふもと, くらべます, へとへと, ずっと.
+- Kanji: 登 寒 暑 海 港 景 色 (のぼります, さむい, うみ sudah dikenal).
+- Contoh: 上に登れば登るほど、さむくなります。 神戸の夜景ほどきれいなけしきはありません。
+- Situasi: naik ke Gunung Rokko. Latar: taman. Ngobrol.
+
+**Unit 8 · Mulai dan Terus** (`k4-u8`). Can-do: menyebut awal, akhir, dan perubahan yang sedang berlangsung.
+- Pola: V(pangkal)はじめます・おわります・つづけます, V(pangkal)だします, 〜てきます・〜ていきます (perubahan).
+- Kosakata (15): かみなり⭐, たいふう⭐, にじ⭐, ゆうだち⭐, そら, ふえます, へります, ひろがります, やみます, だんだん, どんどん, きゅうに, ようやく, まだまだ, くらい (gelap).
+- Kanji: 始 終 続 変 動 空 暗 (始 kalau belum masuk Okayama; bagian 9).
+- Contoh: 急に雨がふりだしました。 これから寒くなっていきます。
+- Latar: jalan. Cerita. Surat `surat-k4`.
+
+### Tahap 5 · Kabar Lingkungan (stage 26)
+
+**Unit 9 · Tentang Itu** (`k4-u9`). Can-do: membicarakan suatu topik dan menyebut dari mana kabarnya.
+- Pola: Nについて, Nによると〜そうです (sebagai pola), Nによって (berbeda menurut), Nとして.
+- Kosakata (16): おしらせ⭐, けいじばん⭐, ちいき, じちかい, よてい, せつめい, あんない, ないよう, さんか, イベント⭐, ボランティア⭐, ちらし⭐, さんかひ, しめきり, ちがいます, それぞれ.
+- Kanji: 知 案 内 予 定 説 明.
+- Contoh: 町のおまつりについて、せつめいがありました。 ちいきによって、ごみの日がちがいます。
+- Latar: sekolah (balai warga). Ngobrol.
+
+**Unit 10 · Karena Siapa** (`k4-u10`). Can-do: bilang sebab yang baik dan yang buruk, dan hal yang hampir terjadi.
+- Pola: 〜おかげで, 〜せいで, 〜ために (sebab), 〜ところでした (hampir).
+- Kosakata (15): じこ⭐, じゅうたい⭐, ちこく, うんてん, おうだんほどう⭐, まにあいます, たすけます, のりおくれます, おとします, ぶつかります, すべります, あぶなく, ぎりぎり, ほっと, ねぼう.
+- Kanji: 事 故 合 助 運 転 落 (自転車 sudah dikenal: 転 melekat ke じてんしゃ).
+- Contoh: 友だちのおかげで、まにあいました。 雨のせいで、でんしゃがおくれました。 もう少しでのりおくれるところでした。
+- Latar: stasiun. Cerita. Surat `surat-k5`.
+
+### Tahap 6 · Siaga (stage 27)
+
+**[Pemilik]** Kobe identik dengan gempa 1995. Usulan pilot: Tahap 6 membahas **siaga bencana sehari-hari** (latihan di lingkungan, tas darurat, jalur evakuasi), tanpa menceritakan korban. Kalau pemilik ingin menghindarinya, temanya diganti "Hari Topan" dengan pola yang sama.
+
+**Unit 11 · Kalau Terjadi** (`k4-u11`). Can-do: membicarakan langkah kalau terjadi sesuatu dan apa yang sebaiknya dilakukan.
+- Pola: N・Vばあいは, 〜としたら, 〜べきです, 〜べきではありません.
+- Kosakata (16): じしん⭐, ひなんじょ⭐, ひじょうぐち⭐, ぼうさい, くんれん, かいだん⭐, かいちゅうでんとう⭐, ひじょうしょく⭐, ペットボトル⭐, あんぜん, きけん, ゆれます, にげます, かくれます, おちつきます, すぐに.
+- Kanji: 震 危 険 全 非 常 階.
+- Contoh: じしんのばあいは、つくえの下にかくれてください。 エレベーターをつかうべきではありません。
+- Latar: sekolah (titik evakuasi). Ngobrol.
+
+**Unit 12 · Terpaksa** (`k4-u12`). Can-do: menceritakan hal yang terpaksa kamu lakukan dan hal yang baru mau kamu lakukan.
+- Pola: bentuk kausatif-pasif (〜させられます, 〜(a)されます), Nに〜させられました, V(ajakan)とします・としたとき.
+- Kosakata (14): くさとり⭐, ごみひろい⭐, ラジオたいそう⭐, あとかたづけ, かたづけます, はこびます, ならびます, まかせます, いやいや, けっきょく, ちょうど, そのとき, でかけます, なかなか.
+- Kanji: 洗 掃 除 待 歌 起 働 (あらいます, そうじ, まちます, うたいます, おきます, はたらきます sudah dikenal).
+- Contoh: 日曜日の朝、くさとりをさせられました。 出かけようとしたとき、じしんがありました。
+- Latar: rumah. Cerita. Surat `surat-k6`.
+
+### Tahap 7 · Santai dengan Teman (stage 28)
+
+**Unit 13 · Bahasa Lisan** (`k4-u13`). Can-do: ngobrol santai, mengutip omongan orang, dan memastikan ingatan.
+- Pola: 〜って (kutipan dan "yang namanya"), 〜っけ, 〜とか〜とか, 〜なんか.
+- Kosakata (15): パンや⭐, ケーキや⭐, ちゅうかがい⭐, ぶたまん⭐, スイーツ⭐, おしゃべり, じつは, やっぱり, めっちゃ, なんか, まさか, まじめ, ひさしぶり, まあね.
+- Kanji: 写 真 映 画 楽 忙 有 (有名; 有 sudah tampil tanpa kartu).
+- Contoh: あの店、何て名前だっけ。 ケーキとかパンとか、おいしい店が多いって。
+- Catatan: めっちゃ ragam Kansai santai, sebagai warna lokal. **[Pemilik]** boleh dibuang.
+- Latar: restoran (kafe). Ngobrol.
+
+**Unit 14 · Seperti dan Khas** (`k4-u14`). Can-do: menggambarkan sifat orang dan benda, dan perasaan orang lain.
+- Pola: 〜みたいなN, 〜らしい (khas), 〜っぽい, 〜がります・〜たがります.
+- Kosakata (15): ようかん⭐, いじんかん⭐, かざみどり⭐, ふうりん⭐, にんぎょう⭐, おとなしい, こわがります, ほしがります, いやがります, はずかしがります, せいかく, やさしい, おしゃれ, はで, じみ.
+- Kanji: 春 夏 秋 冬 猫 弟 妹 (なつ, ふゆ, ねこ, おとうと, いもうと sudah dikenal).
+- Contoh: 子どもらしい絵ですね。 弟はねこをこわがっています。
+- Situasi: jalan-jalan di Kitano. Latar: taman. Cerita. Surat `surat-k7`.
+
+### Tahap 8 · Sampai Jumpa, Kobe (stage 29)
+
+**Unit 15 · Sekalian dan Gantian** (`k4-u15`). Can-do: bertukar tugas, menyebut "setiap kali", dan menitip sesuatu sekalian.
+- Pola: Nのかわりに・Vかわりに, Vたびに, Nのついでに・Vついでに.
+- Kosakata (15): とうばん⭐, おべんとう⭐, ざいりょう⭐, ちょうみりょう⭐, しょうゆ⭐, やさい, なべ⭐, まないた⭐, てつだい, こうたい, つくりかた, きります, やきます, にます, ついでに.
+- Kanji: 当 番 料 理 野 菜 肉 (りょうり, にく sudah dikenal).
+- Contoh: 買いものに行くついでに、しょうゆを買ってきてくれる？ 神戸に来るたびに、このパンを買います。
+- Latar: toko. Ngobrol.
+
+**Unit 16 · Kenangan** (`k4-u16`). Can-do: bilang menyesal, mengenang, dan berpamitan dengan hangat.
+- Pola: 〜ばよかったです, 〜なければよかったです, 〜ておけばよかったです, 〜のに (padahal).
+- Kosakata (14): おもいで⭐, きねんしゃしん⭐, よせがき⭐, おわかれかい⭐, ざんねん, しゅっぱつ, もどります, わかれます, あっというま, いっぱい, こんど, またいつか, げんきで, なつかしい.
+- Kanji: 別 残 念 戻 発 世 帰 (帰 sudah tampil 223 kali tanpa kartu; bagian 9).
+- Contoh: もっと早く来ればよかったです。 せっかく神戸になれたのに、もう行かなければなりません。
+- **[Pemilik]** のに pernah dihindari di Okayama Unit 8 karena tokenizer memotong の + に. Pilihan: (a) perbaiki `segment` supaya のに sesudah bentuk biasa satu token, lalu ajarkan; (b) Unit 16 cukup ばよかった dan ておけば. Usulan pilot: (a), dikerjakan di langkah B1.
+- Latar: stasiun. Cerita. Surat `surat-k8` (bersama).
+
+## 5. Ungkapan alami yang dikenalkan
+
+| Ungkapan | Arti | Unit |
+| --- | --- | --- |
+| これからよろしくおねがいします | mohon bantuannya mulai sekarang (tetangga baru) | 1 |
+| つまらないものですが | ini cuma sedikit (memberi oleh-oleh) | 1 |
+| おたがいさまです | sama-sama, kita saling (membantu) | 3 |
+| どうりで | pantas saja | 4 |
+| おだいじに | semoga lekas sembuh | 6 |
+| おつかれさま | capek ya, terima kasih kerja kerasnya | 7 |
+| たすかった | untung, tertolong | 10 |
+| まさか | masa sih | 11 |
+| まあね | yah, begitulah | 13 |
+| げんきでね | jaga diri ya | 16 |
+
+## 6. Ritme obrolan, cerita, dan surat
+
+Mengikuti PRD Tegami bagian 5.3, sama seperti Okayama:
+
+| Tahap | Unit pertama | Unit kedua | Setelah ujian |
+| --- | --- | --- | --- |
+| Kobe 1 sampai 8 | **Ngobrol** (`k4-u1`, `u3`, … `u15`) | **Cerita** (`k4-u2`, `u4`, … `u16`) | **Surat** `surat-k1` sampai `surat-k8` |
+
+- 8 obrolan di `kota4/chats4.py`, 8 cerita di `tegami/cerita_kobe.py` dipasang `kota4/stories4.py` (seperti `cerita_okayama.py` dan `stories2.py`).
+- Pengirim surat: **Atum, Miko, Ace, Mochi, Atum, Miko, Ace, keempatnya** (bergiliran seperti Okayama). Mereka tinggal di Hiroshima dan Okayama, jadi surat bercerita tentang kota lama dan bertanya tentang hidupmu di Kobe. **[Pemilik]** alternatif: tetangga baru (nenek Sato) jadi pengirim kelima dengan kertas sendiri; butuh warna kertas dan suara baru.
+- Bentuk dan takaran surat sama (PRD Tegami 6.1 sampai 6.5): 98% kata dikenal, paling banyak 5 kata baru, 2 sampai 3 soal paham, satu balasan. Ragam: santai di antara teman (bentuk biasa sudah dikenal), kecuali surat bersama yang sopan.
+- Ngobrol yang keluar dari ritme ditulis dengan `offered=False` hanya kalau pemilik ingin cadangan; usulan pilot tidak menulisnya.
+
+## 7. Ujian tahap dan tes tiket
+
+- **Ujian tahap** `tahap-22-ujian` sampai `tahap-29-ujian`: dibuat generator dari dua unit tahapnya, sama seperti Okayama (tanpa butir baru, lulus untuk lencana dan surat).
+- **Tes tiket masuk Kobe** (`tiket-kobe`): tidak perlu konten baru. `ticketQuestions` di `src/domain/ticket.ts` mengambil 5 soal dari tiap tahap kota sebelumnya (Okayama, 8 tahap = 40 soal), lulus 85%, tunggu 24 jam kalau gagal. Yang perlu: `CITY_IDS` memuat `kobe`, kartu kota Kobe di daftar kota, dan uji e2e tiket Kobe.
+- **Tes awal** tetap berhenti di Hiroshima Tahap 4; Okayama dan Kobe dicapai lewat Lompat tahap atau tes tiket.
+
+## 8. Tab Kata
+
+Kriteria yang berlaku (generator `unit_meta` di `build.py`): butir `vocab` berjenis kata benda (`pos='n'`) yang **punya emoji** dan dikenalkan di unit itu, urut waktu dikenalkan. Kata yang hanya muncul di surat, cerita, atau papan tidak masuk. Kata benda tanpa emoji hampir tidak ada (17 di semua kota: でぐち, いりぐち, お母さん, となり, もの, dll.), jadi tab Kata hanya bisa tumbuh lewat **kosakata baru di pelajaran**.
+
+| Kota | Sekarang | Target | Cara |
+| --- | --- | --- | --- |
+| Fukuoka | 61 | 61 | cukup (kata pendek pemula) |
+| Hiroshima | 125 | 125 + 4 | beri emoji ke kata yang bisa digambar: でぐち 🚪, いりぐち 🚪 (Fukuoka), となり, のど 😮 (pilihan) |
+| Okayama | **40** | **70** | **[Pemilik]** paket isi ulang Okayama: 2 kata benda bergambar per unit (30 kata) ditambahkan ke sesi yang belum berisi 3 kata baru, dipakai lagi di pelajaran 3 dan 4 unit itu |
+| Kobe | 0 | **sekitar 100** | 5 sampai 7 per unit (⭐ di bagian 4) |
+
+Catatan: `docs/Keputusan_atum.md` bagian 3 masih menyebut 183 kata; jumlah sekarang 226 dan diperbarui di langkah B0.
+
+Usulan 30 kata untuk paket isi ulang Okayama (semuanya belum ada di `items.json`, cocok dengan situasi unitnya):
+
+| Unit | Kata |
+| --- | --- |
+| 1 Ada Apa? | こうばん 👮, バスてい 🚏 |
+| 2 Bisa atau Tidak | なっとう 🫘, わさび 🌿 |
+| 3 Sambil | イヤホン 🎧, ざっし 📖 |
+| 4 Keadaan Barang | でんち 🔋, はさみ ✂️ |
+| 5 Ayo dan Niat | キャンプ 🏕️, つり 🎣 |
+| 6 Saran | マフラー 🧣, てぶくろ 🧤 |
+| 7 Kalau Begitu | コインロッカー 🔐, ちかてつ 🚇 |
+| 8 Supaya | ちょきんばこ 🐷, じしょ 📘 |
+| 9 Kelihatannya Enak | ドーナツ 🍩, アイス 🍨 |
+| 10 Katanya | ほしぞら 🌌, たきび 🔥 |
+| 11 Kena Juga | どろぼう 🦹, みつばち 🐝 |
+| 12 Menyuruh | レジ 🧾, エプロン 🦺 |
+| 13 Apakah dan Bahwa | えのぐ 🎨, ちょうこく 🗿 |
+| 14 Bahasa Hormat | おしぼり 🧻, ざぶとん 🟫 |
+| 15 Rendah Hati | めいし 📇, はなたば 💐 |
+| 16 Baru Saja | えきべん 🍱, スーツケース 🧳 |
+
+Penambahan ini memakai `word()` di spesifikasi `kota2/k1.py` sampai `k8.py` dan kalimat dari pola unit itu. Id butir lama tidak berubah; sesi Okayama yang sudah selesai tetap selesai.
+
+## 9. Kanji
+
+### Inventaris sekarang
+
+| | Fukuoka | Hiroshima | Okayama |
+| --- | --- | --- | --- |
+| Kanji berkartu (`items.json`) | 0 | 96 (4 sampai 8 per unit) | 9 |
+| Goresan KanjiVG (`content/strokes-kanji.json`, `scripts/kanji/build-strokes.mjs`) | | 96 dari 96 | 9 dari 9 |
+| Suara | | kata contoh dibacakan dari kana (`audioText`), bacaan on dan kun tidak diputar | sama |
+| Furigana | | selalu di pelajaran, mode Otomatis menyembunyikan kata yang kanjinya level 2 | sama |
+
+Temuan: **11 kanji tampil di soal tanpa kartu** (dihitung dari `content/`): 帰 (223 kali), 思 (216), 早 (76), 着 (59), 多 (34), 回 (33), 有 (20), 度 (20), 外 (19), 国 (13), 億 (11). Pengguna melihatnya terus dengan furigana tetapi tidak bisa mempelajarinya di tab Huruf. Dua kata juga masih kana padahal semua kanjinya sudah berkartu: でんき (電気) dan てんちょう (店長).
+
+### Target per kota
+
+| Kota | Sekarang | Target | Total berjalan |
+| --- | --- | --- | --- |
+| Fukuoka | 0 | 0 (keputusan Kerangka: kana dulu) | 0 |
+| Hiroshima | 96 | 101: tambah 回 度 外 国 億 (sudah tampil tanpa kartu) di unit tempat katanya dikenalkan | 101 |
+| Okayama | 9 | **38** | 139 |
+| Kobe | 0 | **112** (7 per unit) | 251 |
+
+Roadmap menargetkan sekitar 650 kanji sampai Tokyo; 251 setelah Kobe sejalan dengan itu (sisa 5 kota sekitar 80 per kota).
+
+### Paket kanji Okayama (29 kanji) **[Pemilik]**
+
+Tidak ada pola atau kata baru: kanji melekat ke kata yang sudah ada lewat `kanji_form` dan `kanji()` di unit tempat kata itu dikenalkan.
+
+| Unit | Kanji | Kata |
+| --- | --- | --- |
+| 1 | 地 図 場 | ちず, のりば |
+| 2 | 作 | つくります |
+| 3 | 歩 旅 館 | あるきます, りょかん |
+| 4 | 開 閉 調 | あきます, しまります, しらべます (+ 電気) |
+| 5 | 年 決 | らいねん, きめます |
+| 6 | 雪 晴 | ゆき, はれます |
+| 7 | 急 城 | いそぎます, おしろ |
+| 8 | 練 習 | れんしゅうします |
+| 9 | 重 軽 | おもい, かるい |
+| 10 | 多 思 | 多い, 思います (sudah tampil, diberi kartu) |
+| 11 | 帰 早 | 帰ります, 早い (sudah tampil) |
+| 12 | 考 着 | かんがえます, 着ます (+ 店長) |
+| 13 | 始 | はじまります |
+| 14 | 有 | 有名 (sudah tampil) |
+| 16 | 次 | つぎ |
+
+Kalau paket ini tidak disetujui, 帰 思 着 有 始 tetap diajarkan di Kobe (Unit 16, 4, 4, 13, 8) dan Okayama tetap 9.
+
+### Kanji baru Kobe (112)
+
+Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu** (住, 寝, 病, 待, 料 untuk kata Hiroshima yang masih kana), sehingga beban baca di unit itu kecil; (2) kanji yang tampil di **papan lingkungan Kobe** (燃, 捨, 非常, 階, 危険) diajarkan di unit yang memakai papannya.
+
+| Unit | Kanji |
+| --- | --- |
+| 1 | 住 引 越 部 屋 家 族 |
+| 2 | 所 捨 夜 静 音 守 燃 |
+| 3 | 貸 借 返 送 伝 頼 隣 |
+| 4 | 届 荷 物 着* 遅 忘 思* |
+| 5 | 熱 冷 温 消 付 寝 窓 |
+| 6 | 病 院 医 者 薬 痛 体 |
+| 7 | 登 寒 暑 海 港 景 色 |
+| 8 | 始* 終 続 変 動 空 暗 |
+| 9 | 知 案 内 予 定 説 明 |
+| 10 | 事 故 合 助 運 転 落 |
+| 11 | 震 危 険 全 非 常 階 |
+| 12 | 洗 掃 除 待 歌 起 働 |
+| 13 | 写 真 映 画 楽 忙 有* |
+| 14 | 春 夏 秋 冬 猫 弟 妹 |
+| 15 | 当 番 料 理 野 菜 肉 |
+| 16 | 別 残 念 戻 発 世 帰* |
+
+\* pindah ke Okayama kalau paket kanji Okayama disetujui. Penggantinya di Kobe: Unit 4 便 (ゆうびんきょく) dan 配 (はいたつ), Unit 8 晩 atau 曇 (dipilih dari kata yang benar-benar dipakai), Unit 13 喫 (きっさてん) kalau dipakai, Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
+
+Goresan: `scripts/kanji/build-strokes.mjs` dijalankan ulang setelah generator (butuh akses ke raw.githubusercontent.com; cache di `node_modules/.cache/atum-kanjivg`). Semua 146 kanji baru (5 Hiroshima, 29 Okayama, 112 Kobe) ada di KanjiVG.
+
+## 10. Aset Kobe
+
+| Aset | Isi | Alat | Model |
+| --- | --- | --- | --- |
+| Kartu kota | `src/assets/kota/kobe.jpg` atau `.svg`: pelabuhan senja, Port Tower merah, atap layar putih Museum Maritim, kapal, lampu bukit | `kartu_kota.py` (+ `raster.mjs` kalau berat) | Opus |
+| Siluet plang | `SKYLINES.kobe` di `CityBoard.tsx` (kiri: Gunung Rokko dengan lampu kota di lereng; tengah: Port Tower dan atap Museum Maritim; kanan: rumah Kitano dengan ayam penunjuk angin), token `--skyline-kobe` | tangan, SVG | Opus |
+| Adegan tiba | klip Shinkansen yang sama (`CityArrival`), `ART.kobe` = kartu kota, `t.cityArrival.facts.kobe` (3 fakta: pelabuhan tertua yang dibuka 1868, Rokko dan "pemandangan malam sepuluh juta dolar", Chinatown Nankinmachi) | | Sonnet |
+| Jalan-jalan | tidak ada (khusus Fukuoka) | | |
+| Latar obrolan dan cerita | 11 latar yang ada cukup (rumah, jalan, klinik, sekolah, taman, stasiun, restoran, toko). **[Pemilik]** latar baru `pelabuhan` (opsional, `scenes.py`) | `scenes.py` | Opus |
+| Papan kota | 10 papan lingkungan di `signs.py`: 燃えるごみ, 資源ごみ (kana しげんごみ di pelajaran), 非常口, 避難所 (furigana), 階段, 危険, 静かに, 駐車場 (kana), 港, 神戸 | `signs.py` | Sonnet |
+| Kostum | sistem Toko set tidak terikat tahap; tema baru opsional "Pelaut Kobe" lewat PRD Kostum Set | `costume-art` | Opus, terpisah |
+| Lencana | 8 lencana tahap (`warga-kobe` … `tamat-kobe`) | strings + `BADGE_IDS` | Sonnet |
+| Obrolan | 8 naskah, `chats4.py` | | Opus menulis, Sonnet memasang |
+| Cerita bergambar | 8 cerita, 4 sampai 6 panel | `tegami/cerita_kobe.py`, `check_cerita.py` | Opus |
+| Surat | 8 surat, `tegami/naskah.py` (`surat-k1` … `k8`), `check_naskah.py` | | Opus |
+| Suara | lihat di bawah | `npm run voice` | Sonnet |
+
+**Perkiraan suara.** Okayama menghasilkan sekitar 2.300 teks Jepang unik (21.000 karakter) di unit dan ujian. Kobe dengan kosakata tiga kali lebih banyak diperkirakan 2.600 teks; ditambah versi pelan untuk `audioText` (sekitar 40%) jadi **sekitar 3.600 klip, 45.000 karakter**. Obrolan, cerita, dan surat dengan suara kucing menambah sekitar **350 klip, 12.000 karakter**. Paket kanji Okayama mengubah tulisan kalimat Okayama yang memakai kata itu: kunci klip berubah, jadi sekitar **800 klip, 9.000 karakter** direkam ulang. Total sekitar **4.750 klip, 66.000 karakter**, jauh di bawah kuota gratis Azure 500.000 karakter per bulan. Paket suara per unit bertambah sekitar 16 berkas `voice-*.bin`.
+
+## 11. Keputusan untuk pemilik
+
+| No | Pertanyaan | Usulan pilot |
+| --- | --- | --- |
+| 1 | Id unit Kobe | `k4-u1` sampai `k4-u16`, tahap 22 sampai 29, folder `kota4/` |
+| 2 | Tema Tahap 6 (gempa 1995) | Siaga bencana sehari-hari tanpa cerita korban; alternatif "Hari Topan" |
+| 3 | Paket kanji Okayama (29 kanji, termasuk 6 yang sudah tampil tanpa kartu; 5 sisanya ke Hiroshima) | Ya, sebelum Kobe |
+| 4 | Paket kata Okayama (30 kata bergambar) | Ya, dikerjakan bersama paket kanji, satu tahap per sesi |
+| 5 | Takaran Kobe: 14 sampai 18 kata dan 7 kanji per unit | Ya (kembali ke takaran Hiroshima) |
+| 6 | のに (padahal) di Unit 16 | Perbaiki segmentasi lalu ajarkan |
+| 7 | 燃 dan 捨 (kanji tingkat atas) di Unit 2 | Ya, karena ada di papan sampah |
+| 8 | めっちゃ dan warna Kansai | Hanya di ngobrol dan Unit 13, sebagai warna |
+| 9 | Pengirim surat Kobe | Empat maskot bergiliran; nenek Sato tidak jadi pengirim |
+| 10 | Latar baru `pelabuhan` | Tidak dulu; pakai latar yang ada |
+| 11 | Penulis spesifikasi tahap | Opus menulis spesifikasi tahap (kalimat alami), Sonnet memasang dan memeriksa |
+
+## 12. Langkah
+
+Lihat `docs/Rencana_Eksekusi_atum.md` bagian "Kobe, Kata, dan Kanji" (B0 sampai B14).

@@ -16,6 +16,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/PRD_Tegami_atum.md` | Surat, ritme ngobrol dan cerita |
 | `docs/PRD_Tata_Letak_atum.md` | Perataan tengah, skala tipografi enam peran, bar tab berwarna lembut, layar satu langkah dan adegan di desktop, daftar kota buka-tutup; pratinjau https://claude.ai/artifact/X1WpB1vwsnPJsYYikwhks8 |
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
+| `docs/Kurikulum_Kota4_atum.md` | Rancangan Kota 4 Kobe, perluasan tab Kata dan kanji, aset dan suara; langkah B0 sampai B16 di bagian Kobe, Kata, dan Kanji |
 
 ## Cara menjalankan
 
@@ -68,3 +69,117 @@ Sejak 13 November pilot (sesi Opus pengatur) mengambil keputusan desain dan kont
 | D | Memberi izin deploy ke atumu.vercel.app (agen yang deploy lewat konektor Vercel) |
 
 Kunci Azure untuk `npm run voice` sudah ada di environment (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`), jadi rekaman suara dijalankan agen langsung, **setelah V0**: tanpa V0, sesi baru merekam ulang semua 8.000-an klip karena cache klip tidak ikut git.
+
+## Kobe, Kata, dan Kanji (rencana 14 November 2026)
+
+Perluasan kota, kata, dan kanji. Rancangan lengkap: **`docs/Kurikulum_Kota4_atum.md`** (tangga tata bahasa Kota 4 Kobe, kosakata dan kanji per unit, ritme ngobrol, cerita, dan surat, tab Kata, inventaris kanji, aset, suara, dan keputusan pemilik di bagian 11). Ringkasan untuk pemilik: https://claude.ai/artifact/Tyq4KswRvATzJ3Q2jP3Q6p
+
+Pilot memutuskan satu kota baru dulu (Kobe) sambil menambal Okayama yang tipis (9 kanji, 40 kata di tab Kata). Langkah B1 dan B2 bergantung pada keputusan pemilik no. 3 dan 4; kalau ditolak, lewati dan pakai catatan "pindah ke Okayama" di Kurikulum Kota 4 bagian 9.
+
+| Langkah | Model | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
+| --- | --- | --- | --- | --- | --- |
+| B0 | Sonnet | Skrip audit konten (kanji tanpa kartu, kata kana yang kanjinya sudah dikenal, kata dan kanji per kota), cek frekuensi kosakata Kobe, perbaikan segmentasi のに, angka di Keputusan | `tools/content-generator/audit.py`, `core.py` (`segment`), `docs/Keputusan_atum.md` | skrip mencetak 11 kanji tanpa kartu; generator membangun ulang tanpa diff konten selain yang disengaja | |
+| B1 | Sonnet | Paket kanji Hiroshima (5) dan Okayama (29) lewat `kanji()` dan `kanji_form`, goresan KanjiVG, suara ulang | `mnn1/t*.py`, `kota2/k1.py` sampai `k8.py`, `content/strokes-kanji.json` | `audit.py` melapor 0 kanji tanpa kartu; tab Huruf > Kanji menampilkan 139 | B0, keputusan 3, V0 |
+| B2a | Sonnet | Paket kata Okayama Tahap 1 sampai 4 (16 kata bergambar) | `kota2/k1.py` sampai `k4.py` | tab Kata Okayama 56; `check:content` tanpa peringatan pertemuan kata baru | B1, keputusan 4 |
+| B2b | Sonnet | Paket kata Okayama Tahap 5 sampai 8 (14 kata) dan suara | `kota2/k5.py` sampai `k8.py` | tab Kata Okayama 70 | B2a |
+| B3 | Sonnet | Kerangka kota Kobe di aplikasi: `CITY_IDS`, entri kota di generator, `KOTA4` di `build.py`, teks kota (tingkat, can-do, fakta tiba), 8 lencana, kota tampil terkunci | `src/domain/city.ts`, `build.py`, `kota4/__init__` atau `b0.py`, `src/strings/id.ts`, `en.ts`, `progressModel.ts` | daftar kota menampilkan Kobe terkunci dengan tes tiket; `tests/e2e/ticket*.spec.ts` (atau berkas tes tiket yang ada) | B0, keputusan 1 |
+| B4 sampai B11 | **Opus** | Spesifikasi Kobe Tahap 1 sampai 8, satu tahap per sesi (dua unit, pola, kosakata, kanji, papan kota yang dipakai tahap itu) | `kota4/b1.py` sampai `b8.py` | `build.py`, `check:content`, ringkasan generator (kata per unit 14 sampai 18, kanji 7); main sesi tahap itu di `npm run dev` | B3; berurutan |
+| B12a | **Opus** | Naskah obrolan dan cerita Kobe Tahap 1 sampai 4 (4 obrolan, 4 cerita) | `kota4/chats4.py`, `tegami/cerita_kobe.py` | `tegami/check_cerita.py` 0 masalah; naskah untuk persetujuan pemilik | B7 (Tahap 4 jadi) |
+| B12b | **Opus** | Naskah obrolan dan cerita Kobe Tahap 5 sampai 8 | sama | sama | B11, B12a |
+| B13 | **Opus** | Naskah 8 surat Kobe (`surat-k1` sampai `k8`) | `tegami/naskah.py`, `docs/Naskah_Surat_atum.md` | `tegami/check_naskah.py` 0 masalah | B11 |
+| B14 | Sonnet | Pasang obrolan, cerita, dan surat Kobe; ritme 5.3 di `check:content` mencakup Kobe | `kota4/stories4.py`, `build.py`, `letters.py`, `scripts/check-content.mjs` | `tests/e2e/letters.spec.ts`, tes obrolan dan cerita | B12b, B13, persetujuan naskah |
+| B15 | **Opus** | Aset Kobe: kartu kota, siluet plang `SKYLINES.kobe`, papan kota | `tools/scene-generator/kartu_kota.py`, `src/assets/kota/kobe.*`, `CityBoard.tsx`, `tokens.css`, `mnn1/signs.py` atau `kota4/signs4.py` | tangkapan layar plang dan kartu kota terang dan gelap | B3; bisa kapan saja |
+| B16 | Sonnet | Suara Kobe, kota dibuka, tes e2e penuh, dokumen, artifact | `src/assets/voice`, `docs/Keputusan_atum.md`, `CLAUDE.md` | `npm run test:e2e`; artifact diterbitkan ulang | B14, B15 |
+
+Jalur bersamaan: B15 (Opus, aset) boleh jalan di sesi lain kapan saja setelah B3. B1 sampai B2b tidak bergantung pada B4 dan seterusnya, jadi jalur Okayama dan jalur Kobe bisa jalan di dua sesi setelah B0 dan B3.
+
+**Suara:** rekaman Kobe sekitar 4.000 klip, di atas pengaman 300 klip di `synth.mjs`, jadi B16 menjalankan `VOICE_ALLOW_MANY=1 npm run voice`. Langkah B1 dan B2b merekam ulang kalimat Okayama yang berubah (sekitar 800 klip, juga perlu `VOICE_ALLOW_MANY=1`). Selalu setelah V0 di sesi itu.
+
+### Prompt Kobe, Kata, dan Kanji
+
+Setiap prompt dimulai dengan pembuka yang sama dengan prompt di `docs/Prompt_Sonnet_atum.md` (paragraf pertama prompt V0: aturan kerja, tes, commit, push ke branch default tanpa force push). Prompt di bawah sudah memuat rujukannya, jadi bisa ditempel apa adanya ke sesi baru.
+
+**B0 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B0 di docs/Rencana_Eksekusi_atum.md (bagian Kobe, Kata, dan Kanji). Rancangannya docs/Kurikulum_Kota4_atum.md bagian 4, 8, 9, dan 11.
+1. Buat tools/content-generator/audit.py yang menjalankan spesifikasi (build.run_specs(), tanpa menulis content/) lalu mencetak: kanji di soal yang belum punya kartu kanji (beserta jumlah dan unit pertama), kata yang masih ditulis kana padahal semua kanjinya sudah berkartu (contoh: でんき, てんちょう), jumlah kata tab Kata, kosakata, dan kanji per kota dan per unit. Tambahkan perintahnya ke CLAUDE.md bagian Perintah.
+2. Cek frekuensi kosakata Kobe di Kurikulum Kota 4 bagian 4 terhadap daftar frekuensi (BCCWJ NINJAL atau daftar Honda, Landasan P6). Kalau unduhan tidak bisa dari jaringan sesi ini, jangan memaksa: tulis di Kurikulum Kota 4 bagian 4 bahwa cek frekuensi belum dilakukan dan alasannya. Kalau bisa, tandai kata di luar 3.000 teratas dan usulkan penggantinya di dokumen itu (jangan ubah spesifikasi).
+3. Kalau keputusan pemilik no. 6 di Kurikulum Kota 4 bagian 11 masih "perbaiki segmentasi": ubah segment() di core.py supaya のに sesudah bentuk biasa dikenali sebagai satu token (sambungan "padahal"), tanpa mengubah の + に yang lain. Bangun ulang konten; diff content/ harus kosong. Kalau tidak kosong, berhenti dan laporkan.
+4. Perbarui docs/Keputusan_atum.md bagian 3 (jumlah kata tab Kata sekarang, dari audit.py).
+Tes: tidak perlu e2e. Di ringkasan, tempel keluaran audit.py.
+```
+
+**B1 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B1 di docs/Rencana_Eksekusi_atum.md: paket kanji di docs/Kurikulum_Kota4_atum.md bagian 9 (Hiroshima 回 度 外 国 億, dan tabel "Paket kanji Okayama"). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+1. Untuk tiap kanji, panggil kanji() di spesifikasi unit tempat kata contohnya pertama dipakai (mnn1/t*.py untuk Hiroshima, kota2/k1.py sampai k8.py untuk Okayama), dan kanji_form() untuk kata kana yang mulai ditulis dengan kanji (termasuk でんき → 電気 dan てんちょう → 店長). Arti Indonesia dan Inggris, on dan kun mengikuti format butir kanji yang ada. Jangan mengubah id butir.
+2. python3 tools/content-generator/build.py, npm run format, npm run check:content. Jalankan node scripts/kanji/build-strokes.mjs (NODE_USE_ENV_PROXY=1 kalau perlu) supaya content/strokes-kanji.json memuat semua kanji baru.
+3. python3 tools/content-generator/audit.py harus melapor 0 kanji tanpa kartu.
+4. Teks Jepang berubah, jadi jalankan VOICE_ALLOW_MANY=1 npm run voice dan laporkan jumlah klip dan karakter.
+5. Perbarui Kurikulum Kota 4 bagian 9 (status paket: selesai) dan pindahkan kanji bertanda * di tabel Kobe ke penggantinya.
+Tes: npx playwright test tests/e2e/kana.spec.ts --trace off (atau berkas tes tab Huruf yang ada).
+```
+
+**B2a dan B2b (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B2a (Okayama Tahap 1 sampai 4, kota2/k1.py sampai k4.py) [ganti dengan B2b: Tahap 5 sampai 8, k5.py sampai k8.py] di docs/Rencana_Eksekusi_atum.md: paket kata Okayama di docs/Kurikulum_Kota4_atum.md bagian 8.
+1. Tambahkan dua kata benda bergambar per unit dari tabel itu dengan word(..., emoji=...), dikenalkan di sesi yang kata barunya kurang dari 3, dan dipakai lagi di kalimat pelajaran 3 dan 4 unit itu (aturan pertemuan kata, Landasan bagian 7). Kalimat baru hanya memakai pola unit itu dan kata yang sudah dikenal; terjemahannya mengikuti aturan bahasa di CLAUDE.md. Kalau satu kata tidak bisa dipakai wajar di unitnya, ganti dengan kata bergambar lain yang cocok dan catat di dokumen.
+2. build.py, npm run format, check:content (tanpa peringatan pertemuan kata untuk kata baru), kamus content/i18n/en.json ikut terisi.
+3. B2b saja: VOICE_ALLOW_MANY=1 npm run voice untuk kalimat B2a dan B2b.
+Tes: npx playwright test tests/e2e/words.spec.ts --trace off (atau berkas tes tab Kata yang ada).
+```
+
+**B3 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B3 di docs/Rencana_Eksekusi_atum.md: kerangka kota Kobe sesuai docs/Kurikulum_Kota4_atum.md bagian 1, 2, 7, dan 10 (keputusan pemilik di bagian 11).
+1. Generator: folder tools/content-generator/kota4/, daftar KOTA4 di build.py yang diimpor sesudah Okayama (kosong dulu atau hanya entri kota), entri kota kobe di cities (神戸, こうべ, nama tingkat, ringkasan, 5 can-do) dengan stages 22 sampai 29. Lihat bagaimana Okayama dibangun bertahap dulu (git log -- tools/content-generator/kota2) dan pakai cara yang sama untuk tahap yang belum ditulis.
+2. Aplikasi: CITY_IDS memuat kobe, teks kota di src/strings/id.ts dan en.ts (places, cityArrival.facts.kobe dengan 3 fakta di bagian 10), 8 lencana Kobe di BADGE_IDS dan teksnya. ART.kobe di CityArrival boleh sementara memakai kartu Okayama sampai B15; SKYLINES.kobe boleh belum ada.
+3. Kobe tampil di daftar kota terkunci dengan tes tiket (tiket-kobe, 40 soal dari Okayama). Tambahkan Kobe ke preset demo kalau preset lain memuat semua kota.
+Tes: berkas e2e yang menguji daftar kota dan tes tiket (cari dengan grep tiket di tests/e2e), dan screens.spec.ts untuk daftar kota.
+```
+
+**B4 sampai B11 (Opus, satu tahap per sesi)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B<4+N-1>: spesifikasi Kobe Tahap <N> (stage <21+N>, unit k4-u<2N-1> dan k4-u<2N>) di tools/content-generator/kota4/b<N>.py, sesuai docs/Kurikulum_Kota4_atum.md bagian 3 sampai 5 dan 9, mengikuti docs/Landasan_Kurikulum_atum.md (aturan sesi, pelajaran, unit, pertemuan kata). Contoh gaya dan bentuk: tools/content-generator/kota2/k7.py dan k8.py (baca per bagian, jangan sekaligus).
+1. Tulis pola (pattern), kartu penjelasan (kontras dengan pola lama yang mirip, misalnya ことにする lawan つもり, はず lawan でしょう), kosakata dari daftar unit (14 sampai 18 kata baru, ⭐ diberi emoji), kanji unit dengan kanji() dan kanji_form(), kalimat pelajaran 1 sampai 4, dan ungkapan alami di bagian 5. Kalimat harus alami dan hanya memakai kata dan pola yang sudah dikenalkan; terjemahan mengikuti aturan bahasa di CLAUDE.md. Situasi hidup sehari-hari sebagai warga, warna Kobe secukupnya.
+2. Papan kota (sign()) yang dipakai tahap ini, kalau ada di bagian 10.
+3. Kata atau kanji di dokumen yang ternyata tidak cocok boleh diganti; catat penggantinya di Kurikulum Kota 4 bagian 4 dan 9.
+4. build.py, npm run format, check:content. Ringkasan generator untuk dua unit ini harus menunjukkan 14 sampai 18 kata dan sekitar 7 kanji per unit.
+5. Tahap <N> tampil di peta Kobe (tahap berikutnya tetap belum tersedia). Kobe Tahap 1 saja: Kobe Unit 1 bisa dimainkan di npm run dev setelah tes tiket atau lewat admin.
+Jangan menjalankan npm run voice (dikerjakan B16). Tes: npx playwright test tests/e2e/screens.spec.ts --trace off.
+```
+
+**B12a dan B12b (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B12a (Kobe Tahap 1 sampai 4) [atau B12b: Tahap 5 sampai 8] di docs/Rencana_Eksekusi_atum.md. Tulis naskah obrolan unit ganjil (k4-u1, u3, u5, u7) di tools/content-generator/kota4/chats4.py dan cerita unit genap (k4-u2, u4, u6, u8) di tools/content-generator/tegami/cerita_kobe.py, mengikuti ritme di docs/Kurikulum_Kota4_atum.md bagian 6 dan aturan di docs/PRD_Tegami_atum.md 5.3. Contoh bentuk: kota2/chats2.py dan tegami/cerita_okayama.py. Cerita besar Kobe di Kurikulum Kota 4 bagian 4 (kucingmu pindah ke apartemen dekat pelabuhan, tetangga nenek Sato). Kalimat diambil dari pelajaran unit itu atau sebelumnya. Jalankan tegami/check_cerita.py sampai 0 masalah. Belum dipasang ke generator (B14). Tulis ringkasan naskah untuk disetujui pemilik di docs/Naskah_Cerita_Kobe_atum.md, seperti Naskah_Cerita_Okayama_atum.md.
+```
+
+**B13 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B13 di docs/Rencana_Eksekusi_atum.md: naskah 8 surat Kobe (surat-k1 sampai surat-k8, setelah ujian stage 22 sampai 29) di tools/content-generator/tegami/naskah.py, dengan pengirim, bentuk, takaran kata, gaya, lembar, soal paham, dan balasan sesuai docs/Kurikulum_Kota4_atum.md bagian 6 dan docs/PRD_Tegami_atum.md bagian 6. Pengirim tinggal di Hiroshima dan Okayama dan bertanya tentang hidupmu di Kobe; surat boleh menyinggung cerita di tahap yang sama. Jalankan tegami/check_naskah.py sampai 0 masalah, lalu tambahkan naskahnya ke docs/Naskah_Surat_atum.md untuk disetujui pemilik. Belum dipasang ke generator (B14).
+```
+
+**B14 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B14 di docs/Rencana_Eksekusi_atum.md: pasang naskah Kobe yang sudah disetujui. Obrolan: impor kota4/chats4.py di build.py. Cerita: kota4/stories4.py yang memasang tegami/cerita_kobe.py seperti kota2/stories2.py. Surat: letters.py dan content/letters.json memuat surat-k1 sampai k8, letterSpeaker dan scripts/voice/texts.mjs mengikuti pengirimnya, kertas per pengirim tetap (PRD Tegami 6.6). Perbarui pemeriksaan ritme di scripts/check-content.mjs supaya Kobe ikut aturan PRD Tegami 5.3. build.py, format, check:content. Jangan menjalankan npm run voice. Tes: npx playwright test tests/e2e/letters.spec.ts --trace off dan tes obrolan dan cerita yang ada.
+```
+
+**B15 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B15 di docs/Rencana_Eksekusi_atum.md: aset Kobe di docs/Kurikulum_Kota4_atum.md bagian 10. (1) Kartu kota Kobe di tools/scene-generator/kartu_kota.py dengan gaya kartu Hiroshima dan Okayama (pelabuhan senja, Port Tower merah, atap layar Museum Maritim, kapal, lampu di lereng Rokko), keluaran src/assets/kota/kobe.svg atau .jpg lewat raster.mjs kalau berat, dipasang di ART.kobe. (2) Siluet plang SKYLINES.kobe di src/screens/home/CityBoard.tsx (kiri Gunung Rokko, tengah Port Tower dan Museum Maritim, kanan rumah Kitano dengan ayam penunjuk angin), token --skyline-kobe di tokens.css termasuk mode gelap, gaya dan opacity sama dengan kota lain. Jangan meniru logo atau gambar resmi. (3) Papan kota Kobe yang belum dibuat B4 sampai B11. Kirim tangkapan layar plang dan kartu kota (terang dan gelap, 375 px dan desktop). Tes: npx playwright test tests/e2e/screens.spec.ts --trace off.
+```
+
+**B16 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B16 di docs/Rencana_Eksekusi_atum.md. Kerjakan V0 dulu kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice dan laporkan jumlah klip dan karakter (perkiraan di Kurikulum Kota 4 bagian 10: sekitar 4.000 klip). Pastikan Kobe terbuka penuh (semua tahap tersedia), jalankan seluruh npm run test:e2e, perbarui docs/Keputusan_atum.md (bagian 2, 3, dan 4: kota Kobe, jumlah kata dan kanji), struktur folder di CLAUDE.md (kota4/, aset Kobe), Roadmap (Kota 4 selesai), dan status di Kurikulum Kota 4. Terbitkan ulang pratinjau (npm run build:artifact) ke artifact yang sama.
+```
