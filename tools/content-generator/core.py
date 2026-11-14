@@ -335,29 +335,34 @@ _CONJ = {
              'て': ('menyuruh {m} (bentuk te)', 'make (someone) {m} (te-form)'),
              'る': ('menyuruh {m} (bentuk kamus)', 'make (someone) {m} (plain)')},
     'ba': {'': ('kalau {m}', 'if (you) {m}')},
+    'cpass': {'ます': ('terpaksa {m} (disuruh)', 'be made to {m}'),
+              'ました': ('terpaksa {m} (disuruh, lampau)', 'was made to {m}'),
+              'た': ('terpaksa {m} (disuruh, bentuk ta)', 'was made to {m} (plain)'),
+              'て': ('terpaksa {m} (disuruh, bentuk te)', 'be made to {m} (te-form)')},
 }
 
 
 def conj(vid, *kinds):
-    """Bentuk ajakan biasa (行こう), pasif (読まれます), kausatif (読ませます), dan bentuk ば (読めば). Dipanggil
+    """Bentuk ajakan biasa (行こう), pasif (読まれます), kausatif (読ませます), kausatif-pasif (待たされます,
+    食べさせられます; kata kerja -u memakai bentuk pendek kecuali yang berakhir す), dan bentuk ば (読めば). Dipanggil
     hanya untuk kata kerja yang dipakai dalam bentuk itu, seperti potential()."""
     dj, dk = VERBS[vid]['dict']
     group = VERB_GROUP[vid]
     m, me = _sense(ITEMS[vid]['meaning']), _sense(EN[ITEMS[vid]['meaning']])
     for kind in kinds:
         if group == 'suru':
-            base = {'vol': 'しよう', 'pass': 'され', 'caus': 'させ', 'ba': 'すれば'}[kind]
+            base = {'vol': 'しよう', 'pass': 'され', 'caus': 'させ', 'cpass': 'させられ', 'ba': 'すれば'}[kind]
             pj, pk = dj[:-2] + base, dk[:-2] + base
         elif group == 'kuru':
-            kana = {'vol': 'こよう', 'pass': 'こられ', 'caus': 'こさせ', 'ba': 'くれば'}[kind]
+            kana = {'vol': 'こよう', 'pass': 'こられ', 'caus': 'こさせ', 'cpass': 'こさせられ', 'ba': 'くれば'}[kind]
             pj, pk = (dj[:-2] + '来' + kana[1:], dk[:-2] + kana) if dj.endswith('来る') else (dj[:-2] + kana, dk[:-2] + kana)
         elif group == 'ru':
-            tail = {'vol': 'よう', 'pass': 'られ', 'caus': 'させ', 'ba': 'れば'}[kind]
+            tail = {'vol': 'よう', 'pass': 'られ', 'caus': 'させ', 'cpass': 'させられ', 'ba': 'れば'}[kind]
             pj, pk = dj[:-1] + tail, dk[:-1] + tail
         else:
             last = dk[-1]
             tail = {'vol': _GO[last] + 'う', 'pass': _GA[last] + 'れ', 'caus': _GA[last] + 'せ',
-                    'ba': _GE[last] + 'ば'}[kind]
+                    'cpass': _GA[last] + ('せられ' if last == 'す' else 'され'), 'ba': _GE[last] + 'ば'}[kind]
             pj, pk = dj[:-1] + tail, dk[:-1] + tail
         for suffix, (mi, mie) in _CONJ[kind].items():
             fj, fk = pj + suffix, pk + suffix

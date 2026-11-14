@@ -757,7 +757,7 @@
             {
               "kind": "pattern",
               "title": "Nのために (sebab)",
-              "body": "ために yang sudah kamu kenal artinya untuk: にほんごをべんきょうするために、こうべに来ました. ために juga bisa berarti karena, terutama di pengumuman dan berita: 事故のために、でんしゃがとまっています. Kalau sesudahnya menyebut tujuan, artinya untuk. Kalau menyebut kejadian, artinya karena.",
+              "body": "ために yang sudah kamu kenal artinya untuk: にほんごをべんきょうするために、こうべに来ました. ために juga bisa berarti karena, terutama di pengumuman dan berita: 事故のために、でんしゃが動いていません. Kalau sesudahnya menyebut tujuan, artinya untuk. Kalau menyebut kejadian, artinya karena.",
               "examples": [
                 {
                   "jp": "日本語をべんきょうするために、こうべに来ました。",
@@ -765,9 +765,9 @@
                   "audioText": "にほんごをべんきょうするために こうべにきました"
                 },
                 {
-                  "jp": "事故のために、電車がとまっています。",
-                  "meaning": "Karena kecelakaan, keretanya berhenti.",
-                  "audioText": "じこのために でんしゃがとまっています"
+                  "jp": "事故のために、電車が動いていません。",
+                  "meaning": "Karena kecelakaan, keretanya tidak jalan.",
+                  "audioText": "じこのために でんしゃがうごいていません"
                 },
                 {
                   "jp": "じゅうたいのために、バスが遅れています。",
@@ -804,21 +804,21 @@
               "id": "q3",
               "type": "L03",
               "prompt": {
-                "jp": "事故のために、電車がとまっています。",
-                "audioText": "じこのために でんしゃがとまっています"
+                "jp": "事故のために、電車が動いていません。",
+                "audioText": "じこのために でんしゃがうごいていません"
               },
               "choices": [
-                "Karena kecelakaan, keretanya berhenti.",
-                "Gara-gara kecelakaan, jalanannya macet.",
-                "Karena kemacetan, busnya terlambat."
+                "Karena kecelakaan, keretanya tidak jalan.",
+                "Karena topan, keretanya tidak jalan.",
+                "Gara-gara hujan, keretanya terlambat."
               ],
-              "answer": "Karena kecelakaan, keretanya berhenti.",
+              "answer": "Karena kecelakaan, keretanya tidak jalan.",
               "items": [
                 "pattern:tameni-riyuu",
                 "pattern:te-imasu",
                 "vocab:jiko",
                 "vocab:densha",
-                "vocab:machimasu",
+                "vocab:ugokimasu",
                 "vocab:imasu"
               ]
             },
@@ -867,7 +867,7 @@
               "choices": [
                 "じゅうたいのために、バスが遅れています。",
                 "事故のせいで、道がじゅうたいしています。",
-                "事故のために、電車がとまっています。"
+                "じゅうたいで、バスが来ません。"
               ],
               "answer": "じゅうたいのために、バスが遅れています。",
               "items": [
@@ -935,7 +935,7 @@
               "choices": [
                 "Karena kemacetan, busnya terlambat.",
                 "Gara-gara kecelakaan, jalanannya macet.",
-                "Karena kecelakaan, keretanya berhenti."
+                "Karena kecelakaan, keretanya tidak jalan."
               ],
               "answer": "Karena kemacetan, busnya terlambat.",
               "items": [
@@ -967,16 +967,16 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Karena kecelakaan, keretanya berhenti."
+                "id": "Karena kecelakaan, keretanya tidak jalan."
               },
-              "tokens": ["事故", "の", "ために", "電車", "が", "と", "まって", "います"],
-              "distractors": ["ぎりぎり", "ね"],
+              "tokens": ["事故", "の", "ために", "電車", "が", "動いて", "いません"],
+              "distractors": ["おうだんほどう", "まで"],
               "items": [
                 "pattern:tameni-riyuu",
                 "pattern:te-imasu",
                 "vocab:jiko",
                 "vocab:densha",
-                "vocab:machimasu",
+                "vocab:ugokimasu",
                 "vocab:imasu"
               ]
             },
@@ -1482,7 +1482,7 @@
               "choices": [
                 "Mobil dan mobil bertabrakan.",
                 "Kamu bisa menyetir mobil?",
-                "Karena kecelakaan, keretanya berhenti."
+                "Mana yang lebih cepat, kereta atau bus?"
               ],
               "answer": "Mobil dan mobil bertabrakan.",
               "items": ["vocab:kuruma", "vocab:butsukarimasu"],
@@ -1613,7 +1613,7 @@
               },
               "choices": [
                 "Gara-gara hujan, keretanya terlambat.",
-                "Karena kecelakaan, keretanya berhenti.",
+                "Karena kecelakaan, keretanya tidak jalan.",
                 "Gara-gara kecelakaan, jalanannya macet."
               ],
               "answer": "Gara-gara hujan, keretanya terlambat.",
@@ -1927,8 +1927,8 @@
               "audioText": "じゅうたいのために バスがおくれています",
               "choices": [
                 "じゅうたいのために、バスが遅れています。",
-                "事故のために、電車がとまっています。",
-                "事故のせいで、道がじゅうたいしています。"
+                "事故のせいで、道がじゅうたいしています。",
+                "じゅうたいで、バスが来ません。"
               ],
               "answer": "じゅうたいのために、バスが遅れています。",
               "items": [
@@ -2272,7 +2272,7 @@
         "choices": [
           "雨のせいで、電車が遅れました。",
           "事故のせいで、道がじゅうたいしています。",
-          "事故のために、電車がとまっています。"
+          "事故のために、電車が動いていません。"
         ],
         "answer": "雨のせいで、電車が遅れました。",
         "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"]
@@ -2298,7 +2298,7 @@
         "choices": [
           "Ada kecelakaan di zebra cross.",
           "Ada kecelakaan di depan stasiun.",
-          "Karena kecelakaan, keretanya berhenti."
+          "Karena kecelakaan, keretanya tidak jalan."
         ],
         "answer": "Ada kecelakaan di zebra cross.",
         "items": ["vocab:oudanhodou", "vocab:jiko", "vocab:arimasu"]

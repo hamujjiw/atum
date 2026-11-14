@@ -281,7 +281,7 @@ gloss('ところでした', 'ところでした', 'hampir saja', 'almost')
 OKAGE = pattern('okagede', '〜おかげで、〜', 'berkat ~', 'thanks to ~', 'ともだちのおかげで、まにあいました')
 SEI = pattern('seide', '〜せいで、〜', 'gara-gara ~', 'because of ~ (bad result)', 'あめのせいで、でんしゃがおくれました')
 TAME_RIYUU = pattern('tameni-riyuu', 'Nのために・(biasa)ために (sebab)', 'karena ~ (resmi)', 'due to ~',
-                     'じこのために、でんしゃがとまっています')
+                     'じこのために、でんしゃがうごいていません')
 TOKORO_DESHITA = pattern('tokoro-deshita', 'V(kamus)ところでした', 'hampir saja V', 'almost V-ed',
                          'もうすこしでのりおくれるところでした')
 
@@ -372,14 +372,14 @@ CHIKOKU_NAIDE = S('あしたは、ちこくしないでください。', 'Besok 
 NEBOU_SHIMATTA = S('きょうは、ねぼうしてしまいました。', 'Hari ini saya kesiangan.', 'I overslept today.', [TESHIMAU])
 JUUTAI_TAME = S('じゅうたいのために、バスがおくれています。', 'Karena kemacetan, busnya terlambat.',
                 'The bus is delayed due to traffic.', [TAME_RIYUU, TE_IMASU])
-JIKO_TAME = S('事故のために、でんしゃがとまっています。', 'Karena kecelakaan, keretanya berhenti.',
-              'The trains are stopped due to an accident.', [TAME_RIYUU, TE_IMASU])
+JIKO_TAME = S('事故のために、でんしゃが動いていません。', 'Karena kecelakaan, keretanya tidak jalan.',
+              'The trains are not running due to an accident.', [TAME_RIYUU, TE_IMASU])
 BENKYOU_TAME = S('にほんごをべんきょうするために、こうべに来ました。', 'Saya datang ke Kobe untuk belajar bahasa Jepang.',
                  'I came to Kobe to study Japanese.', [TAMENI])
 
 CARD_TAME = card('Nのために (sebab)',
-                 'ために yang sudah kamu kenal artinya untuk: にほんごをべんきょうするために、こうべに来ました. ために juga bisa berarti karena, terutama di pengumuman dan berita: 事故のために、でんしゃがとまっています. Kalau sesudahnya menyebut tujuan, artinya untuk. Kalau menyebut kejadian, artinya karena.',
-                 'You already know ために as for, in order to: にほんごをべんきょうするために、こうべに来ました. ために can also mean because of, mostly in announcements and the news: 事故のために、でんしゃがとまっています. If what follows is a goal, it means for. If it is something that happened, it means because of.',
+                 'ために yang sudah kamu kenal artinya untuk: にほんごをべんきょうするために、こうべに来ました. ために juga bisa berarti karena, terutama di pengumuman dan berita: 事故のために、でんしゃが動いていません. Kalau sesudahnya menyebut tujuan, artinya untuk. Kalau menyebut kejadian, artinya karena.',
+                 'You already know ために as for, in order to: にほんごをべんきょうするために、こうべに来ました. ために can also mean because of, mostly in announcements and the news: 事故のために、でんしゃが動いていません. If what follows is a goal, it means for. If it is something that happened, it means because of.',
                  [BENKYOU_TAME, JIKO_TAME, JUUTAI_TAME])
 
 oudanhodou = word('oudanhodou', 'おうだんほどう', meaning='zebra cross, penyeberangan', english='crosswalk', emoji='🚸')
