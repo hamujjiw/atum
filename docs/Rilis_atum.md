@@ -8,8 +8,8 @@ Belum di-deploy. Berisi 80 commit sesudah deploy production terakhir (`723b8ec`,
 
 ### Yang baru untuk pengguna
 
-- **Kostum satu set dan Toko.** Aksesori dan puzzle keping diganti 16 set utuh (topi dan baju berlengan yang ikut bergerak): 6 Biasa (150 koban), 6 Spesial (300), 3 Langka (600), dan Samurai eksklusif sebagai hadiah tes awal. Semua set digambar final dengan gaya yang sama dan lolos pemeriksaan sambungan per frame. Lemari punya tab Punyaku dan Toko; di Toko set bisa dicoba dulu di panggung sebelum dibeli.
-- **Ikon Toko** di bar atas (HP) dan panel kanan serta menu samping (desktop), dengan angka koban, titik merah, dan pantulan sekali saat koban pertama kali cukup untuk set termurah.
+- **Kostum satu set dan Toko.** Aksesori dan puzzle keping diganti 16 set utuh (topi dan baju berlengan yang ikut bergerak): 6 Biasa (150 koban), 6 Spesial (300), 3 Langka (600), dan Samurai eksklusif sebagai hadiah tes awal. Semua set digambar final dengan gaya yang sama, masing-masing punya topi, potongan baju, dan motif khas yang terbaca di petak 96 px, dan lolos pemeriksaan sambungan per frame. Lemari punya tab Punyaku dan Toko; di Toko set bisa dicoba dulu di panggung sebelum dibeli.
+- **Ikon Toko** (kedai beratap biru dengan noren) di bar atas (HP) dan panel kanan serta menu samping (desktop), dengan angka koban, titik merah, dan pantulan sekali saat koban pertama kali cukup untuk set termurah.
 - **Surat (Tegami).** 15 surat dari teman kucing yang terbuka sambil belajar: amplop di peta, pembaca surat dengan arti per kata (bisa disimpan), soal paham, balasan, XP selesai pertama, dan tombol Dengarkan dengan suara pengirim per kalimat. Surat bisa dibaca ulang dari kartu Surat di Profil.
 - **Pilihan kucing baru.** Penampilan kucing buatan sendiri memakai pilihan warna dan corak umum yang lebih lengkap (berdasarkan riset). Kucing tidak tumbuh lagi: semua kucing berbentuk remaja, lengan di samping badan.
 - **Perbaikan bug HP.** Kana tidak patah baris, suara tanpa jeda, popover paw tidak terpotong, satu ketukan cukup, dan ikon tab bergoyang kenyal.
