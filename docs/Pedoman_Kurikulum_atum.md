@@ -1,12 +1,12 @@
 # Pedoman Kurikulum atum
 
-Status: **usulan, menunggu persetujuan pemilik** (14 November 2026). Setelah disetujui, dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
+Status: **usulan, menunggu persetujuan pemilik** (14 November 2026; bagian 13 sampai 16 tentang huruf, kanji, dan tab Kata ditambahkan di hari yang sama). Setelah disetujui, dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
 
 Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
 
 Ringkasan untuk pemilik (HP): artifact "Pedoman kurikulum atum" https://claude.ai/artifact/WnDD287UTyNf58yce3sFjL
 
-Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
+Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
 
 ## 0. Tanda kekuatan bukti
 
@@ -238,6 +238,11 @@ Sebelum spesifikasi unit di-commit, jawab semua dengan "ya":
 - [ ] Setiap soal bentuk punya `explanation` untuk lembar salah (G21).
 - [ ] Ulangan unit memuat 20 sampai 30% soal dari dua unit sebelumnya (mulai Unit 3) (G22).
 
+**Huruf, kanji, dan Kata** (bagian 14 sampai 16)
+- [ ] Huruf yang diuji di unit sudah dikenalkan; pasangan huruf mirip tidak dikenalkan di sesi yang sama (G24, G27).
+- [ ] Kanji baru unit paling banyak 8, masing-masing punya kata yang sudah dikenal pengguna, dan soal cara baca hanya menguji bacaan dalam kata (G32, G33, G35).
+- [ ] Kata benda bergambar yang keluar dari pelajaran menjadi kata koleksi, tidak hilang dari tab Kata (G39).
+
 **Bahasa dan aset**
 - [ ] Teks Indonesia mengikuti CLAUDE.md aturan 3; terjemahan Inggris di `content/i18n/en.json`.
 - [ ] Teks Jepang baru direkam (`npm run voice`).
@@ -251,3 +256,164 @@ Sebelum spesifikasi unit di-commit, jawab semua dengan "ya":
 - Cakupan teks 1.000 dan 2.000 kata bahasa Jepang dari BCCWJ: belum ditemukan angka yang bersumber jelas.
 - Studi bermutu tentang alasan pengguna aplikasi bahasa berhenti: belum ditemukan; yang ada tesis mahasiswa dan analisis forum.
 - Interleaving untuk tata bahasa bahasa kedua: belum ditemukan studi khusus; aturan G9 memakai temuan umum Brunmair dan Richter.
+- **Bagian 13 sampai 16 (huruf, kanji, Kata)**: teks lengkap tidak bisa dibuka dari lingkungan kerja (host diblokir): Manalo dan Mizutani 2004 dan Flaherty dan Noguchi 1998 (*JALT Journal*), Matsunaga 2003 (repositori JF), Guan dkk. 2011 (LRDC Pitt), Okuyama 2007 (*CALICO*), Seyll dan Content 2022 (*Frontiers*). Angkanya dari abstrak dan hasil pencarian. Hasil Manalo dan Mizutani 2004 belum diketahui.
+- Quackenbush dkk. 1989 dan Longcamp dkk. 2005, 2008, Tinkham 1993 dan 1997: hanya kutipan sekunder. Atribusi temuan "kelompok tematik membantu" ke Tinkham 1997 perlu dicek.
+- Mori 2002 (*Applied Psycholinguistics*, kanji dalam konteks lawan sendirian): hasilnya belum terbaca, jadi G33 bersandar pada pendapat praktisi dan Guan dkk.
+- Chikamatsu tentang urutan kanji untuk pemelajar asing: tidak ditemukan. Klaim blog bahwa metode radikal dan mnemonik "terbukti" untuk 2.000 kanji dalam setahun tidak bersumber dan tidak dipakai.
+- Klaim "studi Universitas Tokyo 2023: pengguna furigana lebih rendah ingatan kanjinya" tidak bisa diverifikasi dan tidak dipakai.
+
+## 13. Huruf, kanji, dan tab Kata: ringkasan riset
+
+Ditambahkan 14 November 2026 atas permintaan pemilik supaya Pedoman juga mencakup tab Huruf (kana dan kanji) dan tab Kata sebelum disetujui. Riset lewat pencarian web; teks lengkap sumber utama tidak bisa dibuka dari lingkungan kerja (host diblokir), jadi semua angka di bawah berasal dari abstrak atau kutipan sekunder dan diberi tanda **(abstrak)** atau **(sekunder)**. Daftar sumber yang belum terbaca ada di bagian 12.
+
+### 13.1 Bukti
+
+| Temuan | Sumber | Implikasi untuk atum |
+| --- | --- | --- |
+| **Mnemonik gambar untuk hiragana: hasilnya campuran.** Quackenbush dkk. 1989 menemukan kelompok mnemonik (gambar dan bunyi dari *Hiragana in 48 Minutes*) lebih baik di tes tunda daripada kelompok kartu. Matsunaga 2003 (66 pemula, 40 hiragana, empat tutorial komputer) tidak menemukan keunggulan gambar dan bunyi, baik segera maupun tunda. Kondo (petunjuk visual, kalimat mnemonik bahasa Inggris, keduanya, atau tanpa) tidak menemukan beda bermakna. Mnemonik yang dibuat sendiri disebut mungkin lebih kuat dari yang diberikan. | Quackenbush, Nakajo, Nagatomo, Ohso 1989 **[E]** (sekunder); Matsunaga 2003, *Sekai no Nihongo Kyōiku* 13 **[E]** ([CiNii](https://cir.nii.ac.jp/crid/1390009224882398592)) (abstrak); Kondo, presentasi Yale 2011 **[P]**; Manalo dan Mizutani 2004, *JALT Journal* 26(1) **[E]** (belum terbaca) | mnemonik boleh jadi petunjuk ringan, bukan inti; inti tetap mengingat berjarak (G25) |
+| **Menulis tangan membantu mengenali bentuk huruf baru**, lebih dari mengetik. Pada orang dewasa dan anak, huruf baru yang dipelajari dengan menulis lebih baik dikenali dan dibedakan arahnya. Seyll dan Content menemukan "menyusun" huruf dari potongan (analisis visual tanpa gerak menulis) sama baiknya dengan menulis, keduanya di atas mengetik: manfaatnya terutama dari memperhatikan bagian-bagian bentuk. | Longcamp dkk. 2005, 2008 **[E]** (sekunder); Seyll dan Content 2022, *Frontiers in Psychology* 12:726454 **[E]** (abstrak) | menulis dipandu untuk huruf baru dipertahankan; soal "susun dari bagian" setara untuk yang melewati menulis (G26) |
+| **Untuk aksara Tionghoa sebagai bahasa kedua**, menulis tangan menguatkan pengenalan bentuk dan hubungan bentuk dengan arti; mengetik lewat pinyin hanya menguatkan bunyi. Tinjauan Lyu dkk. sampai pada pola yang sama. | Guan, Liu, Chan, Ye, Perfetti 2011, *Journal of Educational Psychology* 103 **[E]** (abstrak); Lyu, Lai, Lin, Gong 2021, tinjauan sintesis **[M]** (abstrak) | menulis kanji berguna untuk mengingat bentuk, tetapi mahal waktu; opsional untuk pemula (G38) |
+| **Tampilkan aksaranya dulu, bantuan bunyinya sesudah.** Karakter yang ditampilkan 5 detik sebelum pinyin dan terjemahan dipelajari lebih cepat daripada yang ditampilkan bersamaan; bantuan yang datang bersamaan "menghalangi" perhatian ke bentuk. | Chung 2002, 2003, *Journal of Behavioral Education* 12(3) **[E]** (abstrak) | romaji per huruf dan furigana sebaiknya bisa datang sesudah pengguna mencoba membaca (G30, G36) |
+| **Romaji tidak menambah kosakata pemula.** Pemula yang diberi romaji di atas hiragana, gambar, dan suara tidak mempelajari lebih banyak kata daripada yang tanpa romaji. Pinyin di layar hanya membantu pemelajar yang sudah punya pengetahuan awal. | Okuyama 2007, *CALICO Journal* **[E]** (abstrak); tesis UNT tentang pinyin **[P]** | romaji per huruf adalah jembatan sementara, dengan saran mematikan yang jelas (G30) |
+| **Huruf mirip dan っ adalah kesalahan paling umum** pemelajar Indonesia dan lainnya untuk katakana (シ/ツ, チ/テ, bunyi panjang, sokuon); pemelajar mulai membedakan pasangan mirip setelah beberapa pertemuan. | Nakayama dan Morita, CATJ 30 **[P]**; studi kesalahan katakana siswa SMA dan mahasiswa Indonesia (UNESA, UNRI) **[P]** | latihan kontras pasangan mirip setelah keduanya dikenal (G27) |
+| **Analisis komponen kanji** menghasilkan ingatan lebih baik daripada kanji utuh (30 kanji, lima pertemuan, pemelajar dewasa di Jepang dan Irlandia). Radikal bermakna membantu pemula dari latar non-kanji (studi kuasi-eksperimen Indonesia, 116 mahasiswa Malaysia untuk kanji di atas 10 goresan). Kesadaran struktur pemelajar sering tidak konsisten. | Flaherty dan Noguchi 1998, *JALT Journal* 20(2) **[E]** (abstrak); studi Indonesia (*Japanedu*) dan Malaysia (*GEMA Online*) **[E]** (abstrak); EAJS 2026 **[P]** | komponen dikenalkan seperlunya di kartu kanji, bukan daftar radikal terpisah (G34) |
+| **Urutan kanji untuk orang dewasa**: urutan kelas sekolah Jepang dibuat untuk anak penutur asli; usulan untuk pemelajar asing menggabungkan frekuensi, tujuan belajar, dan "biaya belajar" (komponen yang sudah dikenal). | Librenjak 2021, 2022 (York St John) **[P]** | urutan atum: kebutuhan situasi, lalu frekuensi, lalu komponen (G31) |
+| **Furigana**: membantu menebak kata yang belum dikenal dan membaca segera, tidak menaikkan pemahaman teks pendek, dan pemakaian yang sering berkorelasi lemah dengan kemampuan baca kanji yang lebih rendah (mahasiswa Indonesia; penulisnya menyarankan furigana dikurangi bertahap). | tesis BYU **[E]** (abstrak); studi korelasional mahasiswa Indonesia (*Hikari*, UNESA) **[P]**; *Japanese Journal of Psychology* 50(2) **[E]** (abstrak) | furigana hilang per kata yang sudah dikuasai, bukan sekaligus (G36) |
+| **Gambar tidak otomatis lebih baik dari terjemahan.** Kata asing dari gambar tidak lebih diingat daripada dari terjemahan karena pemelajar terlalu yakin; begitu rasa terlalu yakin dihilangkan lewat latihan mengingat, gambar unggul. | Carpenter dan Olson 2012, *JEP: LMC* 38(1) **[E]** (abstrak); Carpenter dan Geller 2019 **[E]** | kartu bergambar selalu diikuti soal mengingat, bukan hanya dilihat (G41) |
+| **Kata yang maknanya sangat mirip (satu kategori sempit) lebih sulit dipelajari bersamaan**; kelompok tematik (satu situasi) tidak bermasalah atau membantu. Hasil studi baru campuran. | Tinkham 1993, 1997 **[E]** (sekunder); Nakata dan Suzuki 2019, *SSLA* 41 **[E]** (abstrak); Brunmair dan Richter 2019 **[M]** | tab Kata per topik situasi, tetapi satu sesi tidak berisi tiga kata sekategori sempit (G40) |
+| **Mengingat reseptif lebih cepat, produktif lebih kuat untuk produksi.** Format mengingat (bukan memilih) lebih baik untuk pengetahuan ejaan produktif; format mengenali lebih hemat untuk tahap awal. | tinjauan Nakata (Hawaii, *Language Learning & Technology*) **[P]**; studi *IRAL* 2015 **[E]** (abstrak) | latihan kata bergerak dari pilih ke susun atau ketik setelah kata dikenal (G41) |
+
+Bukti jarak dan mengingat di bagian 1.1 (Kim dan Webb, Cepeda dkk., Rawson dan Dunlosky) berlaku juga untuk huruf, kanji, dan kata: tidak ditemukan alasan untuk jadwal yang berbeda.
+
+### 13.2 Bukti yang tidak ditemukan
+
+- Studi tentang **ukuran kelompok kana per sesi** yang optimal: tidak ditemukan. Angka di G24 adalah pilihan desain, diarahkan oleh Nakata dan Webb 2016 (ukuran set tidak penentu ingatan) dan G10.
+- Patokan **kecepatan membaca kana** yang menandai "lancar" untuk pemelajar asing: tidak ditemukan. Angka di G29 pilihan desain.
+- Studi langsung **romaji per huruf lawan romaji per kata**: tidak ditemukan. G30 memakai temuan Chung (aksara dulu, bantuan sesudah) dan Okuyama.
+- Studi terkontrol **kanji lewat kata lawan kanji sendirian**: hanya Mori 2002 (*Applied Psycholinguistics*, menebak arti gabungan kanji dari konteks dan bagian kata, hasil belum terbaca) dan pendapat praktisi.
+- Jumlah **kanji baru per sesi atau minggu** yang optimal: tidak ditemukan.
+
+## 14. Hiragana dan katakana
+
+**G24. Urutan dan ukuran kelompok.** Hiragana dulu, lalu katakana; di dalam aksara: huruf dasar (gojūon) per baris tabel, lalu dakuten dan handakuten, lalu huruf gabungan (yōon), lalu っ dan bunyi panjang. Tab Huruf mengenalkan **satu baris (paling banyak 5 huruf)** per sesi, seperti sekarang (`nextKanaToLearn`). Di pelajaran kota pemula paling banyak **4 huruf baru per sesi** dan huruf diambil dari kata paw (G11). **(pilihan desain**, Nakata dan Webb **[E]**: ukuran set bukan penentu; batasnya untuk rasa mampu)
+
+**G25. Mnemonik gambar sebagai petunjuk, bukan inti.** Kartu huruf baru boleh memberi satu petunjuk bentuk singkat ("し seperti kail pancing") yang bisa diketuk, tidak dibacakan, dan tidak diuji. Mnemonik diutamakan untuk huruf yang masuk pasangan mirip (G27). Inti hafalan tetap soal mengingat berjarak. (Quackenbush dkk. **[E]** positif, Matsunaga dan Kondo **[E]** nihil: bukti campuran, jadi biayanya harus kecil)
+
+**G26. Kenali dulu, tulis untuk mengingat bentuk.** Urutan per huruf baru: lihat dan dengar, gores dipandu satu kali (L08), lalu soal mengenali (baca, dengar, pasangkan). Menulis tidak pernah menjadi syarat lulus sesi: tombol Lewati tetap ada, dan yang melewati menulis mendapat soal "susun hurufnya" atau soal pembeda bentuk sebagai pengganti analisis bentuk. Menulis dari ingatan dipakai di Latihan untuk huruf level 2 ke atas. (Longcamp dkk. **[E]**; Seyll dan Content **[E]**: analisis bentuk yang penting, bukan geraknya saja)
+
+**G27. Huruf mirip dilatih sebagai kontras setelah keduanya dikenal.** Pasangan dan kelompok yang sering tertukar: シ/ツ, ソ/ン, ノ/メ, チ/テ, ク/ケ/タ, ウ/ワ/フ, コ/ユ/ロ, ぬ/め, わ/れ/ね, る/ろ, は/ほ, さ/ち, き/さ, い/り, あ/お (daftar `confusable.ts` sudah ada). Aturannya:
+1. Dua anggota pasangan tidak dikenalkan di sesi yang sama (urutan baris tabel sudah memisahkannya; pemeriksa memastikan).
+2. Setelah anggota kedua dikenalkan, sesi berikutnya memuat satu kartu kontras (satu kalimat beda goresan: "シ goresannya naik dari kiri bawah, ツ turun dari atas") dan dua soal pembeda dengan pengecoh pasangannya. (G9; Brunmair dan Richter **[M]**: campuran paling berguna untuk kategori mirip)
+3. Pengecoh huruf mirip hanya dipakai kalau kedua huruf sudah dikenal (G20 no. 9).
+
+**G28. Waktu dakuten, huruf gabungan, dan っ.**
+- **Dakuten** (が) dikenalkan setelah baris dasarnya mencapai level 2; kartunya menunjukkan hubungan か + ゛ = が (sudah ada).
+- **Huruf gabungan** (きゃ) setelah huruf い-kolom barisnya dan baris や dikenal.
+- **っ dan bunyi panjang** (おかあさん, コーヒー, ー) dikenalkan lewat **kata**, bukan huruf sendirian, karena kesulitannya ada di bunyi kata (soal baca kata yang rawan, seperti di tes penempatan). Katakana ー bersama baris katakana pertama yang membutuhkannya.
+- Kata situasi di pelajaran boleh memakai bentuk ini sebelum dikenalkan, dengan suara dan romaji (G11, G12); yang diuji sebagai huruf hanya yang sudah dikenalkan.
+
+**G29. Pengulangan berjarak dan ukuran "bisa".** Huruf memakai jadwal SRS yang sama (G17). Di pelajaran paling banyak 3 soal huruf per sesi (G16); latihan huruf yang lebih banyak di tab Huruf. Tingkatan:
+
+| Status | Syarat | Dipakai untuk |
+| --- | --- | --- |
+| dikenal | level 2 (benar sekali setelah jeda 1 hari) | romaji Otomatis berhenti untuk kalimat yang semua hurufnya dikenal (sudah ada) |
+| lancar | level 4 (benar setelah jeda 7 hari) **dan** di Latihan terakhir benar dengan rata-rata di bawah 3 detik per huruf | saran mematikan romaji (G30), lencana Penakluk Kana |
+| dikuasai | level 6 | tanda di petak tab Huruf |
+
+Kecepatan dihitung dari soal baca huruf (L01) di tab Huruf saja, bukan soal kata. **(pilihan desain**: tidak ditemukan patokan kecepatan untuk pemelajar asing; 3 detik dipilih supaya membaca satu kata pendek tidak lebih dari beberapa detik)
+
+**G30. Romaji per huruf (Nyala/Mati) adalah jembatan dengan jalan keluar yang jelas.** Tampilan romaji per huruf yang sedang dibangun di sesi lain mengikuti aturan ini:
+1. **Nyala** menampilkan romaji di bawah huruf yang **belum dikenal** (level di bawah 2); huruf yang sudah dikenal tampil tanpa romaji walaupun pengaturan Nyala. Dengan begitu bantuan menyusut sendiri seiring hafalan, seperti mode Otomatis sekarang, tetapi per huruf, bukan per kalimat. (Chung **[E]**: bantuan yang datang bersamaan menghalangi perhatian ke bentuk)
+2. **Mati** tidak menampilkan romaji sama sekali; mengetuk kata tetap memberi bacaan (bantuan sesudah mencoba, Chung **[E]**).
+3. Soal yang menguji huruf (L01, susun huruf, tes penempatan) tidak pernah menampilkan romaji, apa pun pengaturannya (sudah berlaku).
+4. **Saran mematikan** muncul sekali sebagai kartu ringan (bukan pemberitahuan berulang) saat salah satu terpenuhi: semua hiragana **lancar** (G29), atau ujian gerbang kana lulus. Kartu yang sama untuk katakana. Pengguna boleh menolak; saran tidak muncul lagi sampai aksara berikutnya. (Okuyama **[E]**: romaji tidak menambah kata; Deci dkk. **[M]**: pilihan sendiri menjaga motivasi, jadi tidak dipaksa)
+5. Romaji tidak dipakai untuk kanji; kanji memakai furigana (G36). Dalam satu kalimat tidak ada huruf yang bercampur romaji dan furigana (keputusan B3 tetap).
+
+## 15. Kanji
+
+**Keadaan atum sekarang** (`audit.py`, 14 November 2026): 253 kartu kanji (Fukuoka 0, Hiroshima 103, Okayama 36, Kobe 114), 0 kanji tanpa kartu. Kanji mulai Hiroshima Tahap 2 (`KANJI_START = 'u4'`), paling banyak 8 per unit dengan ramp 4, 4, 6, 6 (`KANJI_PER_UNIT`, `KANJI_RAMP`), dikenalkan ke kalimat lewat `kanji_form()` untuk kata yang sudah dikenal dalam kana, dan kanji baru lewat `kanji()`. Tab Huruf > Kanji mengenalkan 2 kanji per sesi dengan urutan rak tema (`kanjiOrder`), dan hafalan dicatat per kanji (`kanji:X`) serta per pasangan kanji dan kata (`kanjiword:`). Furigana Otomatis hilang per kalimat bila semua kata berkanjinya sudah level 3.
+
+**G31. Urutan kanji: kebutuhan situasi, frekuensi, lalu komponen.** Urutan pertimbangan:
+1. Kanji yang dibutuhkan situasi kota (papan, harga, menu, stasiun, nama hari) dan muncul di kata unit itu.
+2. Di antara yang setara, **frekuensi** lebih tinggi lebih dulu (daftar frekuensi kanji koran atau BCCWJ **[K]**).
+3. Di antara yang setara, kanji yang menjadi **komponen** kanji berikutnya lebih dulu (人 sebelum 休, 木 sebelum 本).
+4. Urutan kelas sekolah Jepang **tidak** dipakai sebagai acuan. (Librenjak **[P]**; kelas sekolah dibuat untuk anak penutur asli)
+Rak tema di tab Huruf tetap; urutan di dalam rak mengikuti kemunculan di unit (sudah), dengan frekuensi sebagai pemecah seri. **Kanji tidak dimulai sebelum kana dasar tamat** (keputusan "Kana dulu, baru kanji" tetap).
+
+**G32. Jumlah kanji baru.** Paling banyak **8 per unit** dengan ramp di unit kanji pertama (sudah), dan **2 per sesi** Pelajari kanji di tab Huruf (sudah). Sesi Pelajari kanji boleh **3** kalau ketiganya sederhana (5 goresan atau kurang) dan salah satunya komponen yang lain. **(pilihan desain**; tidak ditemukan studi jumlah optimal; Nakata dan Webb **[E]**: ukuran set bukan penentu, jadi batasnya untuk beban dan rasa mampu)
+
+**G33. Kanji dikenalkan lewat kata yang sudah dikenal.** Kanji pertama kali tampil sebagai bentuk tulis kata yang sudah dikenal pengguna dalam kana atau suara (`kanji_form`, sudah). Kartu kenalan kanji dimulai dari **kata itu** (がっこう jadi 学校), lalu kanji sendirian dengan arti dan bacaan yang dipakai kata itu. Kanji yang belum punya kata yang dikenal pengguna tidak dikenalkan; ia menunggu katanya. (Guan dkk. **[E]**: hubungan bentuk dan arti yang dikuatkan; pengetahuan kata yang sudah ada memberi pengait, pendapat praktisi **[P]**)
+
+**G34. Komponen dan mnemonik seperlunya.** Kartu kanji menampilkan **satu** komponen bermakna kalau komponen itu muncul di minimal 3 kanji atum (亻 orang, 氵 air, 口 mulut, 木 pohon, 日 matahari, 言 kata), dengan satu kalimat pengait ("休: orang 亻 bersandar di pohon 木 = istirahat"). Tidak ada pelajaran radikal terpisah dan nama radikal tidak diuji. Pengait ditulis di spesifikasi `kanji(..., hint=...)`. (Flaherty dan Noguchi **[E]**, studi Indonesia dan Malaysia **[E]**: kecil tetapi searah; mnemonik kanji kata kunci ala Heisig adalah praktik umum **[P]**)
+
+**G35. Bacaan: yang dipakai kata dulu.** Yang diajarkan dan diuji adalah **bacaan yang muncul di kata yang sudah dikenal**. Kanji yang berdiri sendiri sebagai kata biasanya kun (山 やま, 水 みず); yang muncul di gabungan biasanya on (学校 がっこう). Kartu boleh menampilkan bacaan lain sebagai informasi kecil, tetapi soal cara baca (L04 `reading`) hanya menguji bacaan dalam kata, tidak pernah "on-yomi 学 apa". (G14 satu arti utama; pendapat pengajar **[P]**)
+
+**G36. Furigana menyusut per kata, bukan sekaligus.** Aturan sekarang (furigana Otomatis per kalimat, kata level 3 di `srs.kanji` tidak perlu furigana, tidak ada kata bolong di kalimat berfurigana) **dipertahankan**. Ditambah:
+1. Di sesi Pelajari kanji dan Latihan kanji, kanji tampil dulu tanpa furigana dan bacaannya muncul sebagai umpan balik sesudah dijawab (Chung **[E]**).
+2. Kanji yang pertama kali muncul di pelajaran sebelum dipelajari di tab Huruf selalu berfurigana; sesudah dipelajari, mengikuti Otomatis.
+3. Bawaan pengaturan Furigana tetap **Selalu** sampai pengguna mempelajari kanji pertamanya di tab Huruf, lalu ditawarkan sekali pindah ke Otomatis. (korelasi furigana dan baca kanji, studi Indonesia **[P]**; tidak ada bukti kuat untuk menghapus furigana lebih cepat)
+
+**G37. Pengulangan berjarak kanji.** Jadwal sama (G17). Yang dijadwalkan adalah **pasangan kanji dan kata** (`kanjiword:`), karena yang dibutuhkan adalah membaca kata; kartu kanji tunggal naik level kalau kata-katanya naik. Kanji dianggap **dikuasai** kalau minimal satu katanya level 4 (diingat setelah 7 hari). Sisipan kanji ke sesi pelajaran tetap tidak ada (kanji diulang di tab Huruf).
+
+**G38. Menulis kanji: opsional untuk pemula.** Menulis tangan menguatkan pengenalan bentuk (Guan dkk., Lyu dkk.), tetapi memakan waktu dan di HP dilakukan dengan jari. Aturannya: menggores kanji (`strokes` KanjiVG) tersedia sebagai **satu soal dipandu opsional** di sesi Pelajari kanji untuk kanji yang sederhana (paling banyak 8 goresan), bisa dilewati, tidak dihitung dalam kemajuan, dan tidak ada menulis kanji dari ingatan. Tab Huruf punya pengaturan "Latihan menulis kanji" (bawaan Mati) untuk yang ingin lebih. **(pilihan desain**; keputusan pemilik no. 3 di bagian 16)
+
+## 16. Kosakata dan tab Kata
+
+**Keadaan sekarang**: tab Kata berisi kata benda bergambar per unit (`words` di `stages.json`, dibuat `unit_meta` di `build.py` dari butir `vocab` `pos='n'` yang punya emoji dan dikenalkan di pelajaran unit itu): 344 kata (Fukuoka 61, Hiroshima 125, Okayama 71, Kobe 87). Progres di `srs.words` (kunci `vocab:...`), terpisah dari `srs.items` pelajaran. Pelajari kata mengenalkan 3 kata (kartu, tebak dari gambar, pasangkan, tebak arti tanpa gambar); bintang emas di papan pada level 6 (`MASTERED_LEVEL`).
+
+### 16.1 Dampak restrukturisasi Fukuoka ke tab Kata
+
+- **Unit berubah**: papan Fukuoka di tab Kata dikelompokkan menurut 16 unit baru (`f-u1` sampai `f-u16`) dengan judul topiknya, karena `words` per unit dibuat ulang generator dari unit tempat kata dikenalkan. Tidak perlu kode baru untuk pengelompokan.
+- **Id kata tetap** (Restrukturisasi 3.1), jadi **progres kata tetap**: `srs.words` berkunci id `vocab:*`, tidak berkunci unit. Migrasi `remapFukuoka` tidak menyentuh `srs.words`.
+- **Enam kata yang pindah ke Fukuoka** (`vocab:densha`, `vocab:raamen`, dan lainnya) pindah papan dari Hiroshima atau Okayama ke unit Fukuoka barunya; progresnya ikut.
+- **Celah yang harus ditutup**: Restrukturisasi 2.1 no. 3 memindahkan "kata benda bergambar yang tidak dibutuhkan situasinya ke tab Kata", padahal generator hanya memasukkan kata yang dikenalkan di pelajaran. Tanpa perubahan, kata itu **hilang dari papan** dan progres `srs.words`-nya menjadi yatim. Karena itu dibutuhkan butir "kata koleksi" (G39) dan pemeriksa yang gagal kalau ada id `vocab:*` yang dulu ada di `words` tetapi tidak ada lagi di papan mana pun.
+
+**G39. Kata yang masuk tab Kata.**
+1. **Inti**: kata benda bergambar yang dikenalkan di pelajaran (seperti sekarang).
+2. **Kata koleksi**: kata benda bergambar yang cocok dengan topik unit tetapi tidak dibutuhkan situasi paw, ditulis `collect('...', emoji, arti)` di spesifikasi unit, hanya muncul di tab Kata (tidak di pelajaran, tidak dihitung "kenalkan dulu" pelajaran). Paling banyak 4 per unit, dipilih dengan frekuensi (G11 no. 3). Kata Fukuoka lama yang keluar dari pelajaran menjadi kata koleksi unit yang topiknya paling dekat.
+3. **Kata kerja dan kata sifat** yang gambarnya tidak ambigu (🏃 はしります, 🔥 あつい) **belum** masuk; ditunda sampai tab Kata punya soal kalimat pendek, karena kata kerja tanpa bentuk kalimat mudah diingat sebagai benda. (Carpenter dan Olson **[E]**: gambar menipu rasa yakin; keputusan pemilik no. 4)
+4. **Ungkapan** (salam, わかりません) **tidak** masuk tab Kata: maknanya bergantung situasi dan sudah dilatih di pelajaran dan obrolan (G12).
+
+**G40. Pengelompokan per topik unit.** Papan per unit dengan judul topik unit (bukan nomor saja). Sesi Pelajari kata mengambil 3 kata dari unit yang sama, tetapi **tidak tiga kata dari kategori sempit yang sama** (tiga buah, tiga warna) kalau unit itu punya pilihan lain; Latihan mencampur lintas unit. (Tinkham **[E]**: kata sekategori sempit saling mengganggu, kelompok tematik tidak; Nakata dan Suzuki **[E]**: hasil campuran, jadi aturannya ringan)
+
+**G41. Latihan kata dan proporsinya.** Setiap kartu bergambar selalu diikuti soal mengingat (Carpenter dan Olson **[E]**). Proporsi **(pilihan desain**, diarahkan G19 dan temuan reseptif lawan produktif **[P]**):
+
+| Jenis | Sesi Pelajari kata | Latihan kata |
+| --- | --- | --- |
+| Kartu kenal (L10 `both`) | 1 per kata baru | 0 |
+| Pilih dari gambar atau arti (L10 `emoji`, `word`) | 40 sampai 50% | 30 sampai 40% |
+| Dengar lalu pilih (baru; tanpa gambar yang membocorkan) | 20 sampai 30% | 25 sampai 35% |
+| Pasangkan (L05) | 1 per sesi | 0 sampai 1 |
+| Susun hurufnya atau ketik (produktif) | 0 (kata baru) | 20 sampai 30%, hanya kata level 2 ke atas |
+
+Paling banyak 4 soal per kata per sesi (G16).
+
+**G42. Satu kata, satu jadwal hafalan.** Sekarang kata yang sama bisa dijadwalkan dua kali (`srs.items` dari pelajaran dan `srs.words` dari tab Kata), sehingga muncul di Ulangan, sisipan pelajaran, dan Latihan kata pada hari yang sama. Aturannya:
+1. Jawaban benar atas kata di jalur mana pun (pelajaran, Ulangan, tab Kata) **dicatat ke keduanya** kalau kata itu jatuh tempo di jalur lain; jawaban yang tidak jatuh tempo tidak menaikkan level (sama dengan aturan SRS sekarang).
+2. Kata yang sudah dijawab benar hari ini di satu jalur tidak diambil lagi oleh jalur lain hari itu. (Rawson dan Dunlosky **[E]**: satu ingatan benar per sesi berjarak cukup)
+3. `srs.words` dan `srs.items` tetap kolom terpisah (tanpa migrasi skema); yang berubah hanya cara mencatat dan memilih. **(pilihan desain**; keputusan pemilik no. 5)
+
+**G43. Ukuran kemajuan kata.** Yang ditampilkan adalah **kata yang diingat setelah 7 hari**: kata level 4 ke atas di `srs.words` atau `srs.items` (mana yang lebih tinggi), dihitung sekali per id (sama dengan G22 no. 2 dan langkah R10). Kepala papan tab Kata menulis "N kata kamu ingat" di samping "N dipelajari". Bintang emas tetap di level 6 (diingat setelah 30 hari) sebagai tanda dikuasai.
+
+### 16.2 Apa yang berubah di aplikasi (ringkas)
+
+| Area | Sekarang | Sesudah aturan | Aturan |
+| --- | --- | --- | --- |
+| Tab Huruf, kana | baris per sesi, menulis dipandu, pengecoh mirip | kartu kontras pasangan mirip, petunjuk bentuk opsional, status lancar (level 4 + kecepatan), saran mematikan romaji | G25, G27, G29, G30 |
+| Romaji per huruf | sedang dibangun (Nyala/Mati) | Nyala hanya untuk huruf yang belum dikenal; kartu saran Mati sekali | G30 |
+| Tab Huruf, kanji | 2 per sesi, urutan rak, kartu kanji dulu | kartu mulai dari kata, satu komponen dan pengait, frekuensi pemecah seri, bacaan muncul sesudah menjawab, menggores opsional | G31 sampai G38 |
+| Generator kanji | `kanji(char, arti, en, on, kun)` | tambah `hint=` dan pemeriksa "kanji tanpa kata yang dikenal" | G33, G34 |
+| Tab Kata | kata pelajaran saja, judul unit | kata koleksi, judul topik, dengar lalu pilih, soal produktif untuk kata level 2, "kata kamu ingat" | G39 sampai G43 |
+| SRS kata | dua jadwal terpisah | satu jadwal efektif per kata | G42 |
+
+### 16.3 Keputusan untuk pemilik (huruf, kanji, Kata)
+
+| No | Pertanyaan | Rekomendasi |
+| --- | --- | --- |
+| 1 | Romaji per huruf: Nyala hanya untuk huruf yang belum dikenal (menyusut sendiri), atau semua huruf selama Nyala? | **Hanya huruf yang belum dikenal** (G30 no. 1); yang ingin romaji penuh memakai pengaturan Romaji Selalu yang sudah ada |
+| 2 | Kartu saran mematikan romaji muncul sekali saat hiragana lancar atau gerbang kana lulus? | **Ya, sekali per aksara**, tanpa memaksa |
+| 3 | Menulis kanji: opsional (satu soal dipandu untuk kanji sederhana, pengaturan bawaan Mati), wajib, atau tidak ada? | **Opsional** (G38) |
+| 4 | Tab Kata: tetap kata benda bergambar plus kata koleksi; kata kerja dan sifat ditunda? | **Ya** (G39) |
+| 5 | Satu jadwal hafalan per kata di semua jalur (pelajaran, Ulangan, tab Kata)? | **Ya** (G42); mengurangi rasa "itu lagi itu lagi" tanpa migrasi skema |
+| 6 | Kartu kanji dimulai dari kata yang sudah dikenal, plus satu komponen dan kalimat pengait? | **Ya** (G33, G34); pengait ditulis Opus per kanji (253 kanji) |
+| 7 | Petunjuk bentuk kana (mnemonik gambar) ditulis untuk semua huruf atau hanya pasangan mirip? | **Hanya huruf di pasangan mirip** (sekitar 40 huruf); buktinya campuran, jadi biayanya dijaga kecil |
