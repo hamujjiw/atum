@@ -15,7 +15,7 @@ import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
-import { romajiModeFor } from '../../src/domain/hints.ts'
+import { romajiModeFor } from '../../src/domain/readingMode.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'

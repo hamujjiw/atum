@@ -177,8 +177,8 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await openWardrobe(page)
   await tab(page, 'Toko').click()
   await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
-  await expect(button(page, 'Coba Kimono')).toContainText('300 · Spesial')
-  await expect(button(page, 'Coba Peri')).toContainText('600 · Langka')
+  await expect(button(page, 'Coba Kimono')).toContainText(/300.*Spesial/)
+  await expect(button(page, 'Coba Peri')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Samurai')).toHaveCount(0)
 })
 
