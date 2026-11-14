@@ -10,7 +10,11 @@ export function useModalDialog(open: boolean, onDismiss?: () => void) {
 
     if (open) {
       delete dialog.dataset.closing
-      if (!dialog.open) dialog.showModal()
+      if (!dialog.open) {
+        dialog.showModal()
+        // Fokus awal ke judul, bukan tombol tutup, supaya tidak ada cincin fokus yang mengganggu.
+        dialog.querySelector<HTMLElement>('[data-initial-focus]')?.focus({ preventScroll: true })
+      }
       return
     }
 

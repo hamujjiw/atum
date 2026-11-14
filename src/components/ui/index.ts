@@ -1,4 +1,4 @@
-export { BottomSheet } from './BottomSheet'
+export { BottomSheet, SheetMessage } from './BottomSheet'
 export { Button } from './Button'
 export { Card } from './Card'
 export { Cat } from './Cat'

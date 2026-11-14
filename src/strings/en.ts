@@ -405,7 +405,7 @@ export const t: Strings = {
     title: (stage: number) => `Jump to Stage ${stage}?`,
     body: (from: number, to: number) =>
       from === to ? `Take a test on Stage ${from}.` : `Take a test on Stages ${from} to ${to}.`,
-    rule: 'Score 80% and every unit you skip is done, its costumes unlock, and its words join your review.',
+    rule: 'Score 80% and every unit you skip is done.',
     start: 'Start the test',
     later: 'Not now',
     label: (stage: number) => `Jump test to Stage ${stage}`,
@@ -447,8 +447,8 @@ export const t: Strings = {
   ticket: {
     title: (to: string) => `Ticket test to ${to}`,
     body: (from: string) =>
-      `About 40 questions from every stage of ${from}. Half of them have no hints, including typing and kanji readings.`,
-    rule: 'Pass with 85%: the next city opens, and you can still finish any units you skipped. Not yet: try again after 24 hours.',
+      `About 40 questions from every stage of ${from}, half of them without hints.`,
+    rule: 'Score 85% to open the next city. Not yet? Try again after 24 hours.',
     start: 'Start the test',
     later: 'Not now',
     label: (to: string) => `Ticket test to ${to}`,
