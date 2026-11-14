@@ -1,14 +1,24 @@
 .text {
   position: relative;
+  color: var(--color-text);
+  font-weight: var(--font-weight);
 }
 
 .withRuby {
-  line-height: 2;
+  line-height: 1.3;
 }
 
-/* Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). */
+/*
+ * Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). Ruby dibuat kolom flex supaya
+ * romaji selalu berpusat di atas hurufnya di semua browser, dan romaji yang lebih lebar dari hurufnya boleh
+ * menjorok sedikit ke kiri dan kanan (margin negatif) tanpa merenggangkan jarak antarhuruf.
+ */
 .text ruby {
-  ruby-align: center;
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  color: inherit;
+  font-weight: inherit;
 }
 
 /*
@@ -23,6 +33,8 @@
 
 .inner {
   white-space: normal;
+  /* Kalau kata terpaksa patah, barisnya seimbang (おはよう / ございます), tidak menyisakan satu huruf. */
+  text-wrap: balance;
 }
 
 .fit {
@@ -38,17 +50,19 @@
 }
 
 .text rt {
-  padding: 0 2px;
+  display: block;
+  margin: 0 -4px 1px;
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
+  font-weight: var(--font-weight);
   line-height: 1;
-  ruby-position: over;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .text rt.furigana {
-  padding: 0;
+  margin-inline: -2px;
   font-family: var(--font-jp);
   letter-spacing: 0;
 }
@@ -57,8 +71,9 @@
   visibility: hidden;
 }
 
-.spaced {
-  margin: 0 2px;
+/* Jarak kata hanya di antara kata, supaya kata tunggal di kartu mendapat seluruh lebarnya. */
+.spaced + .spaced {
+  margin-inline-start: 4px;
 }
 
 .word {

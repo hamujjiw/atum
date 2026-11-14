@@ -141,7 +141,11 @@ export function OrderExercise({
         )}
       </Speech>
       {intro}
-      <div className={styles.answerArea} aria-label={t.questions.answerArea} role="group">
+      <div
+        className={cx(styles.answerArea, translating && styles.answerWords)}
+        aria-label={t.questions.answerArea}
+        role="group"
+      >
         {picked.map((index, order) => (
           <button
             key={index}

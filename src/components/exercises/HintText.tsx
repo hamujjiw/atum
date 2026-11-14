@@ -14,7 +14,7 @@ interface HintTextProps {
   hints?: boolean
   /** false untuk soal cara baca kanji: bacaan kanji disembunyikan. */
   furigana?: boolean
-  /** Teks di kartu, ubin, atau pilihan: ukuran turun dalam skala --jp-* sampai --jp-sm kalau ada kata yang tidak muat. */
+  /** Teks di kartu, ubin, atau pilihan: ukuran turun dalam skala --jp-* sampai --jp-xs kalau ada kata yang tidak muat. */
   fit?: boolean
   className?: string
 }
