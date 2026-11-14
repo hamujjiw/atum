@@ -1133,8 +1133,8 @@ export const t: Strings = {
         body: 'Hiragana and katakana, complete with writing practice, plus kanji, are learned in the Characters tab.',
       },
       {
-        title: 'A buddy who grows with you',
-        body: 'The cat you pick grows a little every time you study.',
+        title: 'A study buddy you can dress up',
+        body: 'Your own cat keeps you company every session. Dress it up with sets from the Shop.',
       },
     ],
     curriculumTitle: 'How the lessons are ordered',

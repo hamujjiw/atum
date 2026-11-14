@@ -1164,8 +1164,8 @@ export const t = {
         body: 'Hiragana dan katakana, lengkap dengan latihan menulis, serta kanji, dipelajari di tab Huruf.',
       },
       {
-        title: 'Teman yang ikut tumbuh',
-        body: 'Kucing pilihanmu ikut besar setiap kali kamu belajar.',
+        title: 'Teman belajar yang bisa didandani',
+        body: 'Kucing buatanmu menemani tiap sesi. Dandani dengan set dari Toko.',
       },
     ],
     curriculumTitle: 'Urutan materi',
