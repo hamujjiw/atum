@@ -122,13 +122,13 @@ Satu paket membuka semua level yang tersedia, termasuk yang ditambah kemudian. A
 
 ## 10. Fase dan urutan
 
-Setiap langkah satu sesi, sesuai cara kerja di `docs/Rencana_Eksekusi_atum.md` (mulai dari branch default, gabung kembali, satu sesi per langkah). Prompt per langkah ditulis pilot saat fase dimulai.
+Setiap langkah satu sesi, sesuai cara kerja di `docs/Rencana_Eksekusi_atum.md` (mulai dari branch default, gabung kembali, satu sesi per langkah). Gambaran penuh, peta layar, ukuran, dan keputusan yang masih terbuka ada di `docs/Gambaran_Portal_JLPT_atum.md`; prompt siap tempel J1 sampai J14 ada di `docs/Rencana_Eksekusi_atum.md` bagian Portal JLPT.
 
 ### Fase 0: Persiapan (bisa disisipkan di akhir Kobe)
 
 | Langkah | Model | Isi | Selesai kalau |
 | --- | --- | --- | --- |
-| J0 | Opus | Maket 6 layar (lembar Lainnya, beranda portal, halaman level, latihan bergaya ujian, simulasi, rapor) di HP dan desktop, terang dan gelap | Pemilik menyetujui maket |
+| J0 | Opus | Maket layar kunci di HP dan desktop, terang dan gelap, gambaran penuh, dan roadmap. **Selesai, menunggu persetujuan (14 November 2026):** `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/portal-jlpt.html`, `docs/Roadmap_Portal_JLPT_atum.pdf` | Pemilik menyetujui maket dan keputusan D1 sampai D4 di Gambaran bagian 10 |
 | J1 | Sonnet | Bar bawah baru: Latihan (Ulangan dan Kata), Lainnya dengan lembar menu | e2e lulus, maket J0 diikuti |
 
 ### Fase 1: Uji minat (rilis kecil)
@@ -148,17 +148,19 @@ Gerbang: lanjut ke Fase 2 kalau pendaftar daftar tunggu cukup (angka target dite
 | J5 | Sonnet | Data portal (`jlpt` di progres, migrasi lokal dan Supabase dengan izin pemilik), penanda level per butir, SRS bersama |
 | J6 | Sonnet | Tab Huruf dan Kata portal (daftar per level, tanda dikuasai, bintang ke Ulangan) |
 | J7 | Sonnet | Ulangan portal: saringan level, batas harian, tata bahasa harian kalimat rumpang |
-| J8 | Sonnet | Pemutar mode `exam`: timer per bagian, lompat dan tanda soal, rapor, kesiapan |
+| J8a | Sonnet | Pemutar mode `exam`: timer per bagian, kisi nomor, lompat dan tanda soal; jenis soal baru susun kalimat ★ dan cari informasi |
+| J8b | Sonnet | Rapor (skor perkiraan per bagian) dan kesiapan |
 
 ### Fase 3: Konten N5 dan rilis berbayar
 
 | Langkah | Model | Isi |
 | --- | --- | --- |
-| J9 | Opus | Daftar N5 (kata, kanji, pola) dari sumber terbuka, pemetaan ke butir kota, unit topik N5 |
+| J9 | Opus | Daftar N5 (kata, kanji, pola) dari sumber terbuka, pemetaan ke butir kota, unit topik N5. Boleh dimulai selama gerbang Fase 1 (keputusan D11) |
 | J10 | Opus | Bank soal N5 bagian 文字・語彙 dan 文法, dengan pembahasan |
 | J11 | Opus | Bacaan dan naskah dengar N5, lalu suara |
 | J12 | Sonnet | Tiga simulasi N5, jalur Belajar N5, mini tes final |
-| J13 | Sonnet | Pembayaran web: Edge Function webhook, tabel `entitlements`, halaman paket, gerbang gratis dan berbayar, Privasi dan Syarat, aturan wajib 1 CLAUDE.md diperbarui |
+| J13a | Sonnet | Pembayaran sisi server di sandbox: tabel `entitlements`, Edge Function `create-checkout` dan `payment-webhook`, `entitlementService`, aturan wajib 1 CLAUDE.md diperbarui |
+| J13b | Sonnet | Halaman paket, lembar kunci, gerbang gratis dan berbayar, Privasi dan Syarat, teks "gratis sepenuhnya" di Sambutan dan Tentang |
 | J14 | Sonnet | Uji akhir (e2e penuh, uji pembayaran sandbox), catatan rilis, deploy dengan izin pemilik |
 
 ### Fase 4: N4
@@ -205,3 +207,8 @@ Pembelian di dalam aplikasi untuk App Store dan Play Store bersama rilis aplikas
 2. Payment gateway: Midtrans atau Xendit.
 3. Harga final dan masa promo.
 4. Sumber daftar level (lisensi) dan peninjau bahasa untuk bank soal.
+5. Pengecualian aturan 3 CLAUDE.md (tidak menyebut JLPT dan N5) untuk rute portal.
+6. Teks "Gratis sepenuhnya, tanpa langganan" di Sambutan dan "Semua materi gratis" di Tentang sebelum rilis berbayar.
+7. Paket sekali bayar tanpa perpanjangan otomatis ("Akses 30 hari" menggantikan Bulanan).
+
+Rekomendasi untuk tiap pertanyaan ada di `docs/Gambaran_Portal_JLPT_atum.md` bagian 10 (D1 sampai D12).
