@@ -5,10 +5,10 @@ import {
   isKanjiWord,
   isWord,
   pieces,
-  romajiModeFor,
   tokenize,
   type Segment,
 } from '@/domain/hints'
+import { romajiModeFor } from '@/domain/readingMode'
 import { kanaToRomaji } from '@/domain/romaji'
 import { useAid, useFurigana, useReadingAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
