@@ -8,8 +8,7 @@ import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
 import { colorOptions, DEFAULT_LOOK, eyeOptions, PATTERN_IDS, type CatLook } from '@/domain/catLook'
 import type { ComboPage } from '@/domain/combo'
-import { catalogEntry } from '@/domain/closet'
-import { ITEMS, type ItemId, type Wear } from '@/domain/costume'
+import { SETS, type SetId } from '@/domain/costume'
 import { MASCOTS, type CatMood } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
@@ -23,7 +22,7 @@ const AUTOPLAY_MS = 3200
 export function CatLab() {
   const navigate = useNavigate()
   const [mood, setMood] = useState<CatMood>('idle')
-  const [wear, setWear] = useState<Wear>({})
+  const [wear, setWear] = useState<SetId | null>(null)
   const [look, setLook] = useState<CatLook>(DEFAULT_LOOK)
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
@@ -145,33 +144,18 @@ export function CatLab() {
 
       <h2 className={page.section}>{t.catLab.costume}</h2>
       <div className={styles.chips} role="radiogroup" aria-label={t.catLab.costume}>
-        {[null, ...ITEMS].map((value: ItemId | null) => {
-          const slot = value ? catalogEntry(value)?.slot : undefined
-          return (
-            <button
-              key={value ?? 'none'}
-              type="button"
-              role="radio"
-              aria-checked={
-                value === null
-                  ? !wear.head && !wear.body && !wear.hand
-                  : slot
-                    ? wear[slot] === value
-                    : false
-              }
-              className={styles.costumeChip}
-              onClick={() =>
-                setWear((current) =>
-                  value === null || !slot
-                    ? {}
-                    : { ...current, [slot]: current[slot] === value ? undefined : value },
-                )
-              }
-            >
-              {value ? t.items[value].name : t.catLab.noCostume}
-            </button>
-          )
-        })}
+        {[null, ...SETS].map((value: SetId | null) => (
+          <button
+            key={value ?? 'none'}
+            type="button"
+            role="radio"
+            aria-checked={wear === value}
+            className={styles.costumeChip}
+            onClick={() => setWear(value)}
+          >
+            {value ? t.sets[value].name : t.catLab.noCostume}
+          </button>
+        ))}
       </div>
       <h2 className={page.section}>{t.catLab.combo}</h2>
       <p className={page.small}>{t.catLab.comboBody}</p>

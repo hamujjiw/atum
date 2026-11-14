@@ -5,6 +5,7 @@ import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { formatNumber, t } from '@/strings'
+import { ShopButton } from './ShopButton'
 import styles from './App.module.css'
 
 export function XpIcon() {
@@ -73,6 +74,7 @@ export function StatsBar({
           <XpIcon />
           {formatNumber(xp)}
         </span>
+        <ShopButton />
       </div>
     </header>
   )

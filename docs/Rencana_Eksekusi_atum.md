@@ -38,7 +38,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | A1 ✓ | **Opus** | Tangan kucing di samping badan | |
 | A2 ✓ | Sonnet | Aksesori tiga tempat: data, migrasi, Lemari, Toko (gambar sementara di `accessoryArt.ts`) | |
 | A3 ✓ | **Opus** | PRD Kostum Set dan lembar gaya tiga arah (kostum satu set, menggantikan aksesori tiga tempat) | A1 |
-| A4 | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan persetujuan tema (Revisi 2, gaya gemes) |
+| A4 ✓ | Sonnet | Data set, migrasi versi 3, Lemari dan Toko model set, ikon Toko dengan titik merah (prompt di `docs/PRD_Kostum_Set_atum.md` bagian 7) | A3 dan persetujuan tema (Revisi 2, gaya gemes) |
 | A5 | **Opus** | Gambar semua set di arah terpilih, dua batch, lalu sambungkan aset dan hapus kode kostum lama | A4 |
 | T1 sampai T8 ✓ | Sonnet | Surat: generator, layanan, pembaca, amplop, soal, Profil, ritme, konten | berurutan |
 | O2 ✓ | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |

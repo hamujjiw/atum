@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Cat, Jp } from '@/components/ui'
 import type { ComboPage } from '@/domain/combo'
-import type { Wear } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import { useWear } from '@/hooks/useMascot'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -21,8 +21,8 @@ const SPARKS = [
 
 interface ComboPopProps {
   page: ComboPage
-  /** Aksesori tertentu untuk halaman tinjauan. Tanpa ini, dipakai aksesori pengguna. */
-  wear?: Wear | null
+  /** Set tertentu untuk halaman tinjauan. Tanpa ini, dipakai set pengguna. */
+  wear?: SetId | null
   onDone: () => void
 }
 
@@ -81,7 +81,7 @@ export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
         </span>
         <span className={styles.cat}>
           <span className={styles.jump}>
-            <Cat wear={wear} mood="cheer" size="100%" headband={!wear?.head} label="" />
+            <Cat wear={wear} mood="cheer" size="100%" headband={!wear} label="" />
           </span>
         </span>
       </div>

@@ -214,9 +214,9 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await expect(page.getByRole('heading', { name: /Hiroshima, Unit 9:/ })).toBeVisible()
   await expect(page.getByText(/Semua unit Fukuoka dan Hiroshima Unit 1 sampai 8/)).toBeVisible()
   await button(page, 'Mulai').click()
-  // Lolos melewati Tahap 1: perayaan dengan barang langka Kabuto.
+  // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
   await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
-  await button(page, 'Pakai Kabuto samurai dan mulai').click()
+  await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*u8-l1/)
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
@@ -225,11 +225,11 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
     () =>
       (
         JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
-          user?: { closet?: { wear?: { head?: string } } }
+          user?: { closet?: { wear?: string } }
         }
-      ).user?.closet?.wear?.head,
+      ).user?.closet?.wear,
   )
-  expect(saved).toBe('kabuto')
+  expect(saved).toBe('samurai')
 })
 
 test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {

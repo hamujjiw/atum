@@ -137,27 +137,67 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
   await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
   const local = (await localState(page)).user
-  expect(local.closet.migrated).toBe(2)
+  expect(local.closet.migrated).toBe(3)
   expect(local.closet.owned).toEqual({})
-  expect(local.closet.wear).toEqual({})
+  expect(local.closet.wear).toBeUndefined()
   expect(local.closet.bonus).toBe(900)
   expect('costume' in local).toBe(false)
 
   // Hasil migrasi dikirim balik ke akun tanpa menunggu perubahan lain.
   await expect
     .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
-    .toBe(2)
+    .toBe(3)
   const sent = server.tables.profiles.get(RINA.id)?.closet as {
     owned: Record<string, unknown>
-    wear: Record<string, string>
+    wear?: string
     bonus: number
     spent: number
   }
   expect(sent.owned).toEqual({})
-  expect(sent.wear).toEqual({})
+  expect(sent.wear).toBeUndefined()
   expect(sent.bonus).toBe(900)
   expect(sent.spent).toBe(0)
   expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
+})
+
+test('akun: lemari versi 2 (aksesori) diubah jadi satu set, dikembalikan penuh, lalu terkirim', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, {
+    closet: {
+      owned: {
+        mahkota: { at: 5, price: 600, from: 'shop' },
+        kabuto: { at: 6, price: 0, from: 'placement' },
+      },
+      wear: { head: 'mahkota' },
+      spent: 600,
+      bonus: 0,
+      migrated: 2,
+      seen: 1,
+    },
+  })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: completedUnits(1, 2),
+    placement: null,
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/(belajar|tiba)/)
+
+  const local = (await localState(page)).user
+  expect(local.closet.migrated).toBe(3)
+  expect(Object.keys(local.closet.owned)).toEqual(['samurai'])
+  expect(local.closet.wear).toBeUndefined()
+  expect(local.closet.bonus).toBe(600)
+  expect(local.closet.spent).toBe(600)
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
+    .toBe(3)
+  expect((server.tables.profiles.get(RINA.id)?.closet as { bonus: number }).bonus).toBe(600)
 })
 
 test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi lagi', async ({
@@ -165,11 +205,11 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
 }) => {
   const server = await fakeSupabase(page, [RINA])
   const closet = {
-    owned: { mahkota: { at: 5, price: 600, from: 'shop' } },
-    wear: { head: 'mahkota' },
+    owned: { peri: { at: 5, price: 600, from: 'shop' } },
+    wear: 'peri',
     spent: 600,
     bonus: 0,
-    migrated: 2,
+    migrated: 3,
   }
   seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet })
   server.seed('progress', {

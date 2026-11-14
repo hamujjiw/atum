@@ -17,15 +17,19 @@ export function NavItems({
   itemClass,
   activeClass,
   settingsInProfile = true,
+  shopItem = false,
 }: {
   itemClass?: string
   activeClass?: string
   /** Di HP Pengaturan dibuka dari Profil, jadi tab Profil ikut menyala. */
   settingsInProfile?: boolean
+  /** Desktop punya item Toko sendiri, jadi Profil tidak ikut menyala di Toko. */
+  shopItem?: boolean
 }) {
   const { due } = useStats()
   const { srs } = useAppState()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const inShop = shopItem && search.includes('tab=toko')
   const [taps, setTaps] = useState(0)
   const [happy, setHappy] = useState(false)
   const reset = useRef(0)
@@ -90,7 +94,7 @@ export function NavItems({
           link({
             isActive:
               isActive ||
-              pathname.startsWith('/lemari') ||
+              (pathname.startsWith('/lemari') && !inShop) ||
               (settingsInProfile && pathname.startsWith('/pengaturan')),
           })
         }

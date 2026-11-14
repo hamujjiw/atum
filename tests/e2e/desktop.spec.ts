@@ -87,7 +87,7 @@ test('desktop: Lemari dan Toko tampil di kolom tengah tanpa gulir ke samping', a
   await page.goto('/lemari')
   await expect(page.getByRole('radiogroup', { name: 'Lemari atau Toko' })).toBeVisible()
   await page.getByRole('radio', { name: 'Toko', exact: true }).click()
-  await expect(page.getByRole('button', { name: /^Lihat / }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Coba / }).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
 })
 

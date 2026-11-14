@@ -1,0 +1,99 @@
+.shop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  color: var(--color-done-text);
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.iconWrap {
+  position: relative;
+  display: inline-grid;
+  transform-origin: 50% 100%;
+}
+
+.icon {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.roof {
+  fill: var(--color-primary);
+  stroke: var(--color-primary-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.noren {
+  fill: var(--ai-300);
+  stroke: var(--color-primary-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.dotMark {
+  fill: var(--color-surface);
+}
+
+.desk {
+  fill: var(--color-done-soft);
+  stroke: var(--color-done-edge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background: var(--color-error);
+}
+
+/* Pantulan sekali saat titik merah pertama muncul (daftar pengecualian gerak, Keputusan bagian 10). */
+.hop {
+  animation: shop-hop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) 1;
+}
+
+@keyframes shop-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  18% {
+    transform: translateY(0) scale(1.15, 0.85);
+  }
+
+  45% {
+    transform: translateY(-10px) scale(0.92, 1.1);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+
+  85% {
+    transform: translateY(-2px) scale(1, 1);
+  }
+
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hop {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 import type { Course } from './content'
 
-/** Id kostum set lama (pensiun). Hanya dipakai migrasi dan gambar lama di costumeArt.ts sampai langkah A4. Gambarnya ada di src/components/ui/costumeArt.ts; katalog dan harganya di closet.ts. */
+/** Id kostum set lama (pensiun). Hanya dipakai migrasi lemari (sistem keping) untuk menghitung kostum yang dulu dimiliki; tidak ada gambarnya lagi. */
 export const COSTUMES = [
   'onigiri',
   'katak',
@@ -72,58 +72,42 @@ export type CostumeId = (typeof COSTUMES)[number]
 export const isCostume = (value: unknown): value is CostumeId =>
   typeof value === 'string' && (COSTUMES as readonly string[]).includes(value)
 
-/** Tempat aksesori di tubuh kucing (docs/PRD_Kostum_Aksesori_atum.md). */
-export const SLOTS = ['head', 'body', 'hand'] as const
-export type Slot = (typeof SLOTS)[number]
-
-/** Barang aksesori, urut per tempat. Katalog, tingkat, dan harganya di closet.ts; gambarnya di accessoryArt.ts. */
-export const ITEMS = [
-  'topi-kondektur',
-  'topi-jerami',
-  'baret',
-  'beanie',
-  'topi-koki',
-  'mahkota-sakura',
-  'topi-detektif',
-  'topi-penyihir',
-  'mahkota',
-  'kabuto',
-  'celemek',
-  'syal',
-  'kerah-pelaut',
-  'happi',
-  'jas-hujan',
-  'rompi-detektif',
-  'haori',
-  'jubah',
-  'cangkir',
-  'onigiri',
-  'dango',
-  'uchiwa',
-  'surat',
-  'wagasa',
-  'tongkat-bintang',
+/** Kostum satu set (topi dan baju serasi), dijual per tema. Katalog, tingkat, dan harganya di closet.ts; gambarnya di setArt.ts. */
+export const SETS = [
+  'kerja',
+  'kondektur',
+  'ramen',
+  'sekolah',
+  'piyama',
+  'pelaut',
+  'kimono',
+  'ninja',
+  'yukata',
+  'dingin',
+  'parfait',
+  'penyihir',
+  'peri',
+  'kerajaan',
+  'bulan',
+  'samurai',
 ] as const
-export type ItemId = (typeof ITEMS)[number]
+export type SetId = (typeof SETS)[number]
 
-export const isItem = (value: unknown): value is ItemId =>
-  typeof value === 'string' && (ITEMS as readonly string[]).includes(value)
+export const isSet = (value: unknown): value is SetId =>
+  typeof value === 'string' && (SETS as readonly string[]).includes(value)
 
-/** Barang yang sedang dipakai kucing, satu per tempat. */
-export type Wear = Partial<Record<Slot, ItemId>>
+/** Set eksklusif untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
+export const PLACEMENT_SETS: Partial<Record<number, SetId>> = { 1: 'samurai' }
 
-/** Barang eksklusif untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
-export const PLACEMENT_ITEMS: Partial<Record<number, ItemId>> = { 1: 'kabuto' }
-
-/** Barang eksklusif yang didapat kalau tes awal menempatkan pengguna di `startUnit`. */
-export function placementCostumes(course: Course, startUnit: string | undefined): ItemId[] {
+/** Set eksklusif yang didapat kalau tes awal menempatkan pengguna di `startUnit`. */
+export function placementCostumes(course: Course, startUnit: string | undefined): SetId[] {
   const order = course.stages.flatMap((stage) => stage.units.map((unit) => unit.id))
   const start = startUnit ? order.indexOf(startUnit) : -1
   if (start < 0) return []
   return course.stages.flatMap((stage) => {
-    const item = PLACEMENT_ITEMS[stage.id]
+    const set = PLACEMENT_SETS[stage.id]
     const skipped =
       stage.units.length > 0 && stage.units.every((unit) => order.indexOf(unit.id) < start)
-    return item && skipped ? [item] : []
+    return set && skipped ? [set] : []
   })
 }

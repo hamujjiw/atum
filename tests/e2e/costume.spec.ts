@@ -9,12 +9,22 @@ const savedWear = (page: Page) =>
     () =>
       (
         JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
-          user?: { closet?: { wear?: Record<string, string> } }
+          user?: { closet?: { wear?: string } }
         }
-      ).user?.closet?.wear ?? {},
+      ).user?.closet?.wear ?? null,
   )
 
-// Aksesori tiga tempat (PRD Kostum v2 langkah A2): Lemari, Toko, dan migrasi.
+const savedCloset = (page: Page) =>
+  page.evaluate(
+    () =>
+      (
+        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
+          user?: { closet?: Record<string, unknown> }
+        }
+      ).user?.closet ?? {},
+  )
+
+// Kostum satu set (PRD Kostum Set langkah A4): Lemari, Toko, ikon Toko, dan migrasi.
 
 test('sesi pelajaran tidak lagi memberi keping puzzle dan lembar unit tanpa kartu kostum', async ({
   page,
@@ -57,7 +67,7 @@ test('tes lompat yang lulus tidak lagi membuka kostum', async ({ page }) => {
   await playUntil(page, /Unit 2 selesai/)
   await expect(page.getByText('Kostum baru!')).toHaveCount(0)
   await expect(button(page, 'Pakai sekarang')).toHaveCount(0)
-  expect(await savedWear(page)).toEqual({})
+  expect(await savedWear(page)).toBeNull()
 })
 
 const setUser = (page: Page, patch: string) =>
@@ -71,20 +81,18 @@ const setUser = (page: Page, patch: string) =>
 
 const openWardrobe = async (page: Page) => {
   await page.getByRole('navigation').getByRole('link', { name: 'Profil' }).first().click()
-  await page.getByRole('button', { name: /Lemari aksesori/ }).click()
+  await page.getByRole('button', { name: /Lemari kostum/ }).click()
   await expect(page).toHaveURL(/\/lemari/)
 }
 
 const tab = (page: Page, name: string) => page.getByRole('radio', { name, exact: true })
 
-const slot = (page: Page, name: string) => button(page, name)
-
 const OWN = `
   const own = (id) => (user.closet.owned[id] = { at: 1, price: 150, from: 'shop' })
-  own('topi-koki'); own('beanie'); own('celemek'); own('cangkir'); own('uchiwa')
+  own('ramen'); own('pelaut'); own('kimono')
 `
 
-test('lemari: kepala, badan, dan tangan dipakai bersama dan dilepas satu per satu', async ({
+test('lemari: satu set dipakai utuh di kucing, diganti, dan dilepas dengan Tanpa kostum', async ({
   page,
 }) => {
   await applyPreset(page, /^Siap ujian tahap/)
@@ -92,71 +100,63 @@ test('lemari: kepala, badan, dan tangan dipakai bersama dan dilepas satu per sat
   await page.reload()
   await openWardrobe(page)
   const cat = page.locator('main [data-cat]').first()
+  await expect(cat.locator('.set-head')).toHaveCount(0)
+  await expect(page.getByText('Tanpa kostum').first()).toBeVisible()
+  // Tidak ada lagi pilihan tempat Kepala, Badan, dan Tangan.
+  await expect(button(page, 'Kepala')).toHaveCount(0)
 
-  await button(page, 'Pakai Topi koki').click()
-  await expect(button(page, 'Topi koki, sedang dipakai')).toHaveAttribute('aria-pressed', 'true')
-  expect(await savedWear(page)).toEqual({ head: 'topi-koki' })
-  await slot(page, 'Badan').click()
-  await button(page, 'Pakai Celemek kafe').click()
-  await slot(page, 'Tangan').click()
-  await button(page, 'Pakai Cangkir hangat').click()
-  expect(await savedWear(page)).toEqual({
-    head: 'topi-koki',
-    body: 'celemek',
-    hand: 'cangkir',
-  })
-  await expect(page.getByText('Dipakai: Topi koki, Celemek kafe, Cangkir hangat')).toBeVisible()
-  // Ketiganya tergambar di kucing.
-  await expect(cat.locator('.acc-head')).toHaveCount(1)
-  await expect(cat.locator('.acc-body')).toHaveCount(1)
-  await expect(cat.locator('.acc-hand')).toHaveCount(1)
+  await button(page, 'Pakai Koki Ramen').click()
+  await expect(button(page, 'Koki Ramen, sedang dipakai')).toHaveAttribute('aria-pressed', 'true')
+  expect(await savedWear(page)).toBe('ramen')
+  await expect(page.getByText('Dipakai: Koki Ramen')).toBeVisible()
+  // Topi dan baju tergambar sebagai satu set.
+  await expect(cat.locator('.set-head')).toHaveCount(1)
+  await expect(cat.locator('.set-body')).toHaveCount(1)
 
-  // Mengganti di satu tempat tidak mengubah tempat lain.
-  await button(page, 'Pakai Kipas uchiwa').click()
-  expect(await savedWear(page)).toMatchObject({ body: 'celemek', hand: 'uchiwa' })
+  // Mengganti set mengganti seluruhnya.
+  await button(page, 'Pakai Pelaut').click()
+  expect(await savedWear(page)).toBe('pelaut')
+  await expect(cat.locator('.set-head')).toHaveCount(1)
 
-  // Petak "Tanpa" melepas satu tempat saja.
-  await button(page, 'Lepas aksesori Tangan').click()
-  expect(await savedWear(page)).toEqual({ head: 'topi-koki', body: 'celemek' })
-  await slot(page, 'Kepala').click()
-  await button(page, 'Lepas aksesori Kepala').click()
-  expect(await savedWear(page)).toEqual({ body: 'celemek' })
-  await expect(cat.locator('.acc-head')).toHaveCount(0)
+  // Petak "Tanpa kostum" melepas set.
+  await button(page, 'Lepas kostum').click()
+  expect(await savedWear(page)).toBeNull()
+  await expect(cat.locator('.set-head')).toHaveCount(0)
 })
 
-test('lemari: tempat tanpa barang menawarkan Toko', async ({ page }) => {
+test('lemari: tanpa set menawarkan Toko', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
-  await setUser(page, 'user.closet.owned = {}; user.closet.wear = {}')
+  await setUser(page, 'user.closet.owned = {}; delete user.closet.wear')
   await page.reload()
   await openWardrobe(page)
-  await expect(page.getByText('Kamu belum punya aksesori untuk tempat ini.')).toBeVisible()
+  await expect(page.getByText('Kamu belum punya set kostum.')).toBeVisible()
   await button(page, 'Lihat Toko').click()
-  await expect(button(page, 'Lihat Topi jerami')).toBeVisible()
+  await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
 })
 
-test('toko: pratinjau dipadukan dengan barang lain, beli, saldo berkurang tapi XP tetap, lalu pakai', async ({
+test('toko: coba set tanpa membeli, beli, saldo berkurang tapi XP tetap, lalu pakai', async ({
   page,
 }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await setUser(
     page,
-    "user.closet.owned.cangkir = { at: 1, price: 150, from: 'shop' }; user.closet.spent = 150; user.closet.wear = { hand: 'cangkir' }",
+    "user.closet.owned.pelaut = { at: 1, price: 150, from: 'shop' }; user.closet.spent = 150; user.closet.wear = 'pelaut'",
   )
   await page.reload()
   await openWardrobe(page)
   await expect(page.getByLabel('Saldo 210 koban')).toBeVisible()
   await tab(page, 'Toko').click()
-  await button(page, 'Lihat Topi koki').click()
-  await expect(button(page, 'Topi koki, sedang dilihat')).toBeVisible()
-  // Pratinjau memakaikan topi tanpa melepas cangkir.
-  await expect(page.getByText('Dipakai: Topi koki, Cangkir hangat')).toBeVisible()
-  expect(await savedWear(page)).toEqual({ hand: 'cangkir' })
+  await button(page, 'Coba Koki Ramen').click()
+  await expect(button(page, 'Koki Ramen, sedang dicoba')).toBeVisible()
+  // Pratinjau memakaikan set di panggung tanpa mengubah yang dipakai.
+  await expect(page.getByText('Mencoba: Koki Ramen')).toBeVisible()
+  expect(await savedWear(page)).toBe('pelaut')
   await button(page, 'Beli · 150').click()
   await expect(page.getByText('Saldo setelah beli: 60 koban')).toBeVisible()
   await button(page, 'Beli').click()
-  await expect(page.getByRole('heading', { name: 'Aksesori baru!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Set baru!' })).toBeVisible()
   await button(page, 'Pakai sekarang').click()
-  expect(await savedWear(page)).toEqual({ head: 'topi-koki', hand: 'cangkir' })
+  expect(await savedWear(page)).toBe('ramen')
   await expect(page.getByLabel('Saldo 60 koban')).toBeVisible()
   const saved = await page.evaluate(
     () =>
@@ -171,21 +171,14 @@ test('toko: pratinjau dipadukan dengan barang lain, beli, saldo berkurang tapi X
   await expect(button(page, 'Beli · 150')).toHaveCount(0)
 })
 
-test('toko: tiap tempat punya barangnya sendiri dan yang eksklusif tidak dijual', async ({
-  page,
-}) => {
+test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await openWardrobe(page)
   await tab(page, 'Toko').click()
-  await expect(button(page, 'Lihat Topi jerami')).toBeVisible()
-  await expect(button(page, 'Lihat Kabuto samurai')).toHaveCount(0)
-  await expect(button(page, 'Lihat Celemek kafe')).toHaveCount(0)
-  await slot(page, 'Badan').click()
-  await expect(button(page, 'Lihat Celemek kafe')).toBeVisible()
-  await expect(button(page, 'Lihat Jubah kerajaan')).toBeVisible()
-  await slot(page, 'Tangan').click()
-  await expect(button(page, 'Lihat Tongkat bintang')).toBeVisible()
-  await expect(button(page, 'Lihat Topi jerami')).toHaveCount(0)
+  await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
+  await expect(button(page, 'Coba Kimono')).toContainText('300 · Spesial')
+  await expect(button(page, 'Coba Peri')).toContainText('600 · Langka')
+  await expect(button(page, 'Coba Samurai')).toHaveCount(0)
 })
 
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
@@ -194,34 +187,63 @@ test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
   await page.reload()
   await openWardrobe(page)
   await tab(page, 'Toko').click()
-  await button(page, 'Lihat Topi jerami').click()
+  await button(page, 'Coba Kerja Mungil').click()
   await expect(button(page, 'Kurang 50 koban')).toBeDisabled()
 })
 
-test('lemari: pengguna lama dimigrasi sekali dan kartu pemberitahuan bisa ditutup', async ({
+test('lemari: lemari lama dimigrasi sekali, aksesori dikembalikan, dan kartu bisa ditutup', async ({
   page,
 }) => {
   await applyPreset(page, /^Siap ujian tahap/)
-  // Lemari versi lama (kostum set) dan kolom costume lama: diulang dari progres, kostum lama dikembalikan.
+  // Lemari versi 2 (aksesori tiga tempat): dikembalikan penuh dan wear dikosongkan.
   await setUser(
     page,
-    "user.closet = { owned: { katak: { at: 1, price: 0, from: 'legacy' } }, spent: 0, bonus: 0, migrated: 1 }; user.costume = 'jam-weker'",
+    "user.closet = { owned: { 'topi-koki': { at: 1, price: 150, from: 'shop' } }, wear: { head: 'topi-koki' }, spent: 150, bonus: 0, migrated: 2, seen: 1 }",
   )
   await page.reload()
   await openWardrobe(page)
-  await expect(page.getByText(/Kostum lamamu sudah diganti/)).toBeVisible()
-  await expect(page.getByText('Tanpa aksesori').first()).toBeVisible()
-  expect(await savedWear(page)).toEqual({})
+  await expect(page.getByText(/Barang lama ditukar jadi 150 koban/)).toBeVisible()
+  await expect(page.getByText('Tanpa kostum').first()).toBeVisible()
   await button(page, 'Oke').click()
-  await expect(page.getByText(/Kostum lamamu sudah diganti/)).toHaveCount(0)
+  expect(await savedWear(page)).toBeNull()
+  expect((await savedCloset(page)).migrated).toBe(3)
+  await expect(page.getByText(/Barang lama ditukar/)).toHaveCount(0)
   await page.reload()
-  await expect(page.getByText(/Kostum lamamu sudah diganti/)).toHaveCount(0)
+  await expect(page.getByText(/Barang lama ditukar/)).toHaveCount(0)
+})
+
+test('ikon toko: titik merah, pantulan sekali, dan hilang setelah Toko dibuka', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    'user.stats.xpTotal = 100; user.closet.owned = {}; user.closet.spent = 0; user.closet.bonus = 0; delete user.closet.shopSeen; delete user.closet.shopNudged',
+  )
+  await page.reload()
+  await page.goto('/belajar')
+  const shop = page.getByRole('link', { name: /^Toko, 100 koban/ })
+  await expect(shop).toBeVisible()
+  await expect(shop).not.toContainText('ada set baru')
+  // Saldo pertama kali cukup untuk set termurah (150): titik merah dan satu pantulan.
+  await setUser(page, 'user.stats.xpTotal = 150')
+  await page.reload()
+  const ready = page.getByRole('link', { name: /^Toko, 150 koban, ada set baru yang bisa dibeli/ })
+  await expect(ready).toBeVisible()
+  await expect.poll(async () => (await savedCloset(page)).shopNudged).toBe(1)
+  await expect(ready).toHaveAttribute('href', '/lemari?tab=toko')
+  await page.goto('/lemari?tab=toko')
+  await expect(page.getByText('Mencoba:')).toHaveCount(0)
+  await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
+  await expect.poll(async () => (await savedCloset(page)).shopSeen).toBe(1)
+  await page.goto('/belajar')
+  await expect(page.getByRole('link', { name: /^Toko, 150 koban$/ })).toBeVisible()
 })
 
 test('pop kombo tampil sebentar lalu tertutup sendiri atau dengan ketukan', async ({ page }) => {
   await applyPreset(page, /Mulai kanji/)
   await page.goto('/gerak-kucing')
-  await page.getByRole('radio', { name: 'Topi koki', exact: true }).click()
+  await page.getByRole('radio', { name: 'Koki Ramen', exact: true }).click()
   await page.getByRole('button', { name: 'Putar kombo x10' }).click()
   const pop = page.getByRole('status').filter({ hasText: 'Kombo x10!' })
   await expect(pop).toBeAttached()

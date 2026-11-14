@@ -1,8 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Button, Cat } from '@/components/ui'
 import type { UnitMeta } from '@/domain/content'
-import { soloWear } from '@/domain/closet'
-import type { ItemId } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
@@ -14,7 +13,7 @@ const CONFETTI = 24
 
 interface SkipCelebrationProps {
   /** Barang langka dari tes awal. */
-  item: ItemId
+  item: SetId
   unit: UnitMeta | undefined
   onStart: (wear: boolean) => Promise<void> | void
 }
@@ -24,7 +23,7 @@ export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
   useScrollTop()
   useCueOnMount('celebrate')
   const [busy, setBusy] = useState<'wear' | 'plain' | null>(null)
-  const name = t.items[item].name
+  const name = t.sets[item].name
   const start = async (wear: boolean) => {
     setBusy(wear ? 'wear' : 'plain')
     await onStart(wear)
@@ -48,7 +47,7 @@ export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
             <span />
           </span>
           <span className={styles.drop}>
-            <Cat wear={soloWear(item)} mood="cheer" size={250} label="" />
+            <Cat wear={item} mood="cheer" size={250} label="" />
           </span>
         </span>
       </section>

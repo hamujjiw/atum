@@ -1,14 +1,14 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, Paw, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
-import { useKoban } from '@/hooks/useCloset'
+import { useShopReady } from '@/hooks/useCloset'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
-import { KobanAmount } from './KobanIcon'
+import { ShopButton, ShopIcon } from './ShopButton'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
 import styles from './Desktop.module.css'
@@ -40,12 +40,16 @@ function StatRow() {
         <XpIcon />
         {formatNumber(xp)}
       </span>
+      <ShopButton />
     </div>
   )
 }
 
 /** Menu utama di desktop, di sisi kiri. Di HP disembunyikan CSS. */
 export function DesktopNav() {
+  const { dot } = useShopReady()
+  const { pathname, search } = useLocation()
+  const onShop = pathname.startsWith('/lemari') && search.includes('tab=toko')
   return (
     <nav className={styles.nav} aria-label={t.nav.label}>
       <Link to="/belajar" className={styles.brand}>
@@ -56,7 +60,24 @@ export function DesktopNav() {
           itemClass={styles.item}
           activeClass={styles.itemActive}
           settingsInProfile={false}
+          shopItem
         />
+        <NavLink
+          to="/lemari?tab=toko"
+          className={cx(styles.item, onShop && styles.itemActive)}
+          onClick={(event) => jelly(event.currentTarget)}
+          onAnimationEnd={(event) => {
+            if (event.animationName.includes('jelly'))
+              event.currentTarget.removeAttribute('data-jelly')
+          }}
+        >
+          <span className={styles.shopIcon}>
+            <ShopIcon size={28} />
+            {dot && <span className={styles.shopDot} aria-hidden="true" />}
+          </span>
+          {t.shopButton.nav}
+          {dot && <span className="sr-only">, {t.shopButton.ready.slice(2)}</span>}
+        </NavLink>
       </div>
       <NavLink
         to="/pengaturan"
@@ -80,7 +101,6 @@ export function DesktopRail() {
   const { pathname } = useLocation()
   const { auth } = useAppState()
   const stats = useStats()
-  const koban = useKoban()
   const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
   const due = stats.due.length
@@ -115,7 +135,6 @@ export function DesktopRail() {
         <section className={cx(styles.card, styles.column, styles.catCard)}>
           <Cat size={120} label={t.cat.mood.idle} />
           <span className={styles.cardTitle}>{catName}</span>
-          <KobanAmount className={styles.muted}>{t.koban.amount(koban)}</KobanAmount>
         </section>
       )}
       {auth.status !== 'linked' && !onProfile && (

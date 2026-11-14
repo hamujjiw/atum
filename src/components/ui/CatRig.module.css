@@ -1,4 +1,5 @@
 .rig {
+  --arm-wave-r: rotate(-40deg);
   display: block;
   line-height: 0;
 }
@@ -1218,8 +1219,9 @@
   transform: rotate(-5deg);
 }
 
+/* Lengan kanan melambai lebih rendah dari bersorak (40 dari 58 derajat) supaya tidak masuk ke belakang pipi. */
 .rig[data-mood='wave'] :global(.arm-r) {
-  transform: var(--arm-up-r);
+  transform: var(--arm-wave-r, var(--arm-up-r));
 }
 
 .rig[data-mood='wave'] :global(.arm-r-move) {

@@ -5,6 +5,8 @@ import {
   emptyCloset,
   grantPlacement,
   openCities,
+  markShopNudged,
+  markShopSeen,
   setWear,
 } from '@/domain/closet'
 import { placementCostumes } from '@/domain/costume'
@@ -186,7 +188,7 @@ export const progressService: ProgressService = {
       })
       const badges = { ...user.badges }
       for (const badge of kanaBadge(srsItems)) badges[badge] ??= now
-      // Barang hadiah tes awal (Kabuto) langsung masuk lemari.
+      // Set hadiah tes awal (Samurai) langsung masuk lemari.
       const closet = grantPlacement(
         user.closet ?? emptyCloset(CLOSET_VERSION),
         placementCostumes(course, startUnit),
@@ -709,11 +711,11 @@ export const progressService: ProgressService = {
     })
   },
 
-  async setWear(slot, id) {
+  async setWear(id) {
     store.setState((state) => {
       const closet = state.user?.closet
       if (!state.user || !closet) return state
-      const next = setWear(closet, slot, id)
+      const next = setWear(closet, id)
       return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
     })
   },
@@ -745,6 +747,24 @@ export const progressService: ProgressService = {
           }
         : state,
     )
+  },
+
+  async markShopSeen() {
+    store.setState((state) => {
+      const closet = state.user?.closet
+      if (!state.user || !closet) return state
+      const next = markShopSeen(closet)
+      return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
+    })
+  },
+
+  async markShopNudged() {
+    store.setState((state) => {
+      const closet = state.user?.closet
+      if (!state.user || !closet) return state
+      const next = markShopNudged(closet)
+      return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
+    })
   },
 
   async setReason(reason) {

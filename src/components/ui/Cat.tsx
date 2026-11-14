@@ -1,5 +1,5 @@
 import type { CatMood } from '@/domain/mascot'
-import type { Wear } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import type { CatLook } from '@/domain/catLook'
@@ -11,11 +11,11 @@ import styles from './Cat.module.css'
 
 interface CatProps {
   mood?: CatMood
-  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta aksesorinya. */
+  /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
   mascot?: MascotId
-  /** Aksesori tertentu, atau null tanpa aksesori. Tanpa ini, kucing pengguna memakai aksesori pilihannya. */
-  wear?: Wear | null
-  /** Pakaian obrolan sesuai tempat dan peran; menggantikan aksesori selama dipakai. */
+  /** Set kostum tertentu, atau null tanpa kostum. Tanpa ini, kucing pengguna memakai set pilihannya. */
+  wear?: SetId | null
+  /** Pakaian obrolan sesuai tempat dan peran; menggantikan set selama dipakai. */
   outfit?: WearableOutfit
   /** Warna bulu dan mata. Tanpa ini, kucing pengguna memakai pilihannya; null berarti warna asli. */
   look?: CatLook | null
@@ -24,7 +24,7 @@ interface CatProps {
   animated?: boolean
   /** Mulut bergerak seperti berbicara, misalnya selama suara diputar. */
   talking?: boolean
-  /** Ikat kepala, dipakai halaman kombo saat kucing tanpa aksesori kepala. */
+  /** Ikat kepala, dipakai halaman kombo saat kucing tanpa set. */
   headband?: boolean
   /** Penampilan khas kucing tuan rumah (layar tiba), dengan warna asli karakternya. */
   host?: boolean

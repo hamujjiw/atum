@@ -1,18 +1,9 @@
 import { buildCourseView } from './courseView'
 import type { Course, StageMeta, UnitMeta } from './content'
-import {
-  isItem,
-  PLACEMENT_ITEMS,
-  placementCostumes,
-  SLOTS,
-  type CostumeId,
-  type ItemId,
-  type Slot,
-  type Wear,
-} from './costume'
+import { isSet, PLACEMENT_SETS, placementCostumes, type CostumeId, type SetId } from './costume'
 import type { ProgressDoc } from './progressModel'
 
-/** Katalog aksesori dan ekonomi koban (docs/PRD_Kostum_Aksesori_atum.md Bagian 3 dan 4). Logika murni tanpa React. */
+/** Katalog set kostum dan ekonomi koban (docs/PRD_Kostum_Set_atum.md Bagian 2 dan 3). Logika murni tanpa React. */
 
 export type ItemTier = 'biasa' | 'spesial' | 'langka' | 'eksklusif'
 
@@ -23,59 +14,48 @@ export const PRICES = { biasa: 150, spesial: 300, langka: 600 } as const
 export const LEGACY_REFUND = PRICES.biasa
 
 /** Versi migrasi lemari. Naik tiap kali bentuk lemari berubah, supaya migrasi diulang di perangkat yang sudah menjalankan versi lama. */
-export const CLOSET_VERSION = 2
+export const CLOSET_VERSION = 3
 
 export interface CatalogEntry {
-  id: ItemId
-  slot: Slot
+  id: SetId
   tier: ItemTier
   /** Gambarnya sudah ada, jadi bisa dimiliki dan dipakai. */
   available: boolean
-  /** Id kota yang harus sudah terbuka sebelum barang ini muncul di Toko. */
+  /** Id kota yang harus sudah terbuka sebelum set ini muncul di Toko. */
   city?: string
 }
 
-const item = (id: ItemId, slot: Slot, tier: ItemTier, city?: string): CatalogEntry => ({
+const set = (id: SetId, tier: ItemTier, city?: string): CatalogEntry => ({
   id,
-  slot,
   tier,
   available: true,
   ...(city ? { city } : {}),
 })
 
-/** Katalog peluncuran: 24 barang dijual ditambah satu barang eksklusif (PRD Bagian 4). */
+/** Katalog peluncuran: 15 set dijual ditambah satu set eksklusif (PRD Bagian 3). */
 export const CATALOG: readonly CatalogEntry[] = [
-  item('topi-kondektur', 'head', 'biasa'),
-  item('topi-jerami', 'head', 'biasa'),
-  item('baret', 'head', 'biasa'),
-  item('beanie', 'head', 'biasa'),
-  item('topi-koki', 'head', 'biasa'),
-  item('mahkota-sakura', 'head', 'biasa'),
-  item('topi-detektif', 'head', 'spesial'),
-  item('topi-penyihir', 'head', 'spesial'),
-  item('mahkota', 'head', 'langka'),
-  item('kabuto', 'head', 'eksklusif'),
-  item('celemek', 'body', 'biasa'),
-  item('syal', 'body', 'biasa'),
-  item('kerah-pelaut', 'body', 'biasa'),
-  item('happi', 'body', 'biasa'),
-  item('jas-hujan', 'body', 'spesial'),
-  item('rompi-detektif', 'body', 'spesial'),
-  item('haori', 'body', 'spesial'),
-  item('jubah', 'body', 'langka'),
-  item('cangkir', 'hand', 'biasa'),
-  item('onigiri', 'hand', 'biasa'),
-  item('dango', 'hand', 'biasa'),
-  item('uchiwa', 'hand', 'biasa'),
-  item('surat', 'hand', 'biasa'),
-  item('wagasa', 'hand', 'spesial'),
-  item('tongkat-bintang', 'hand', 'langka'),
+  set('kerja', 'biasa'),
+  set('kondektur', 'biasa'),
+  set('ramen', 'biasa'),
+  set('sekolah', 'biasa'),
+  set('piyama', 'biasa'),
+  set('pelaut', 'biasa'),
+  set('kimono', 'spesial'),
+  set('ninja', 'spesial'),
+  set('yukata', 'spesial'),
+  set('dingin', 'spesial'),
+  set('parfait', 'spesial'),
+  set('penyihir', 'spesial'),
+  set('peri', 'langka'),
+  set('kerajaan', 'langka'),
+  set('bulan', 'langka'),
+  set('samurai', 'eksklusif'),
 ]
 
 export const catalogEntry = (id: string): CatalogEntry | undefined =>
   CATALOG.find((entry) => entry.id === id)
 
-/** Harga dalam koban; 0 untuk barang yang tidak dijual. */
+/** Harga dalam koban; 0 untuk set yang tidak dijual. */
 export const priceOf = (entry: CatalogEntry): number =>
   entry.tier === 'eksklusif' ? 0 : PRICES[entry.tier]
 
@@ -89,10 +69,10 @@ export interface OwnedItem {
 
 /** Lemari satu akun (`UserDoc.closet`). Saldo koban dihitung dari ini dan XP total, bukan disimpan. */
 export interface Closet {
-  owned: Partial<Record<ItemId, OwnedItem>>
-  /** Barang yang sedang dipakai, satu per tempat. */
-  wear: Wear
-  /** Jumlah harga semua barang yang dibeli, disimpan supaya tidak dihitung ulang dari harga yang bisa berubah. */
+  owned: Partial<Record<SetId, OwnedItem>>
+  /** Set yang sedang dipakai; kosong berarti tanpa kostum. */
+  wear?: SetId
+  /** Jumlah harga semua set yang dibeli, disimpan supaya tidak dihitung ulang dari harga yang bisa berubah. */
   spent: number
   /** Koban tambahan dari migrasi dan hadiah khusus. */
   bonus: number
@@ -100,51 +80,56 @@ export interface Closet {
   migrated: number
   /** 1 kalau kartu pemberitahuan migrasi di Lemari sudah dibaca. */
   seen?: number
+  /** 1 kalau ikon Toko sudah memantul sekali karena koban cukup (PRD Bagian 5). */
+  shopNudged?: number
+  /** 1 kalau Toko sudah dibuka sejak titik merah muncul. */
+  shopSeen?: number
 }
 
 export const emptyCloset = (migrated = 0): Closet => ({
   owned: {},
-  wear: {},
   spent: 0,
   bonus: 0,
   migrated,
 })
 
-/** Bentuk data dari penyimpanan lama atau server (kolom kosong `{}`) dirapikan jadi `Closet`. */
+/** Bentuk data dari penyimpanan lama atau server (kolom kosong `{}`) dirapikan jadi `Closet`. Id yang bukan set dibuang. */
 export function normalizeCloset(input: unknown): Closet {
-  const raw = (input && typeof input === 'object' ? input : {}) as Partial<Closet>
+  const raw = (input && typeof input === 'object' ? input : {}) as Partial<Record<string, unknown>>
+  // Lemari versi 2 menyimpan id aksesori yang dibuang di bawah, jadi diubah dulu sebelum dirapikan.
+  if (raw.migrated === 2) return migrateSetCloset(raw)
   const owned: Closet['owned'] = {}
-  for (const [id, value] of Object.entries(raw.owned ?? {})) {
-    if (isItem(id) && value && typeof value === 'object') owned[id] = value
-  }
-  const wear: Wear = {}
-  const rawWear = (raw.wear && typeof raw.wear === 'object' ? raw.wear : {}) as Record<
+  const rawOwned = (raw.owned && typeof raw.owned === 'object' ? raw.owned : {}) as Record<
     string,
     unknown
   >
-  for (const slot of SLOTS) {
-    const id = rawWear[slot]
-    if (isItem(id) && owned[id] && catalogEntry(id)?.slot === slot) wear[slot] = id
+  for (const [id, value] of Object.entries(rawOwned)) {
+    if (isSet(id) && value && typeof value === 'object') owned[id] = value as OwnedItem
   }
+  const wear = raw.wear
   const count = (value: unknown) =>
     typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
   return {
     owned,
-    wear,
+    ...(isSet(wear) && owned[wear] ? { wear } : {}),
     spent: count(raw.spent),
     bonus: count(raw.bonus),
     migrated: count(raw.migrated),
     ...(raw.seen ? { seen: 1 } : {}),
+    ...(raw.shopNudged ? { shopNudged: 1 } : {}),
+    ...(raw.shopSeen ? { shopSeen: 1 } : {}),
   }
 }
 
-/** Memakai (atau melepas, dengan `null`) satu barang di tempatnya. Barang yang belum dimiliki atau salah tempat ditolak. */
-export function setWear(closet: Closet, slot: Slot, id: ItemId | null): Closet {
-  const wear: Wear = { ...closet.wear }
-  if (id === null) delete wear[slot]
-  else if (closet.owned[id] && catalogEntry(id)?.slot === slot) wear[slot] = id
-  else return closet
-  return { ...closet, wear }
+/** Memakai (atau melepas, dengan `null`) satu set. Set yang belum dimiliki ditolak. */
+export function setWear(closet: Closet, id: SetId | null): Closet {
+  if (id === null) {
+    const rest = { ...closet }
+    delete rest.wear
+    return rest
+  }
+  if (!closet.owned[id]) return closet
+  return { ...closet, wear: id }
 }
 
 /** Setiap 1 XP yang didapat memberi 1 koban. */
@@ -160,14 +145,14 @@ export type BuyFailure = 'unknown' | 'unavailable' | 'notForSale' | 'locked' | '
 export type BuyCheck =
   { ok: true; price: number } | { ok: false; reason: BuyFailure; short?: number }
 
-/** Kota yang sudah terbuka di peta, dipakai untuk barang kota di Toko. */
+/** Kota yang sudah terbuka di peta, dipakai untuk set kota di Toko. */
 export function openCities(course: Course, progress: ProgressDoc): string[] {
   return buildCourseView(course, progress)
     .cities.filter((city) => city.unlocked)
     .map((city) => city.meta.id)
 }
 
-/** Barang ini tampil di Toko: bisa dijual, gambarnya ada, dan kotanya (kalau ada) sudah terbuka. */
+/** Set ini tampil di Toko: bisa dijual, gambarnya ada, dan kotanya (kalau ada) sudah terbuka. */
 export function inShop(entry: CatalogEntry, cities: readonly string[]): boolean {
   return (
     entry.available && entry.tier !== 'eksklusif' && (!entry.city || cities.includes(entry.city))
@@ -196,7 +181,7 @@ export type BuyResult =
   | { ok: true; closet: Closet; price: number; balance: number }
   | { ok: false; reason: BuyFailure; short?: number }
 
-/** Membeli satu barang: koban bertambah di `spent`, XP tidak pernah berkurang. */
+/** Membeli satu set: koban bertambah di `spent`, XP tidak pernah berkurang. */
 export function buy(
   stats: { xpTotal: number },
   closet: Closet,
@@ -208,18 +193,18 @@ export function buy(
   if (!check.ok) return check
   const next: Closet = {
     ...closet,
-    owned: { ...closet.owned, [id as ItemId]: { at: now, price: check.price, from: 'shop' } },
+    owned: { ...closet.owned, [id as SetId]: { at: now, price: check.price, from: 'shop' } },
     spent: closet.spent + check.price,
   }
   return { ok: true, closet: next, price: check.price, balance: balance(stats, next) }
 }
 
-/** Kostum set lama yang diganti barang eksklusif: Samurai jadi Kabuto. */
-const LEGACY_REPLACED: Partial<Record<CostumeId, ItemId>> = { samurai: 'kabuto' }
+/** Kostum set lama yang diganti set baru: Samurai lama menjadi set `samurai`. */
+const LEGACY_REPLACED: Partial<Record<CostumeId, SetId>> = { samurai: 'samurai' }
 
 /**
- * Migrasi dari kostum set lama (PRD Bagian 3). Semua kostum lama dikembalikan `LEGACY_REFUND` koban per
- * kostum; Samurai diganti Kabuto, barang eksklusif hadiah tes awal.
+ * Migrasi dari kostum set lama (PRD Bagian 3 v1). Semua kostum lama dikembalikan `LEGACY_REFUND` koban per
+ * kostum; Samurai lama menjadi set `samurai`, hadiah tes awal.
  */
 export function migrateLegacy(oldOwned: readonly CostumeId[], options: { now: number }): Closet {
   const closet = emptyCloset(CLOSET_VERSION)
@@ -228,6 +213,43 @@ export function migrateLegacy(oldOwned: readonly CostumeId[], options: { now: nu
     if (replacement) closet.owned[replacement] = { at: options.now, price: 0, from: 'placement' }
     else closet.bonus += LEGACY_REFUND
   }
+  return closet
+}
+
+/**
+ * Lemari versi 2 (aksesori tiga tempat) menjadi versi 3 (satu set, PRD Bagian 2). `kabuto` menjadi set `samurai`;
+ * barang lain yang dibeli dikembalikan sebesar harga yang benar-benar dibayar, tanpa mengubah `spent`; pakaian
+ * dikosongkan kecuali kabuto. Kartu pemberitahuan tampil lagi kalau ada yang diganti.
+ */
+export function migrateSetCloset(old: unknown): Closet {
+  const raw = (old && typeof old === 'object' ? old : {}) as {
+    owned?: Record<string, { at?: number; price?: number; from?: string } | undefined>
+    wear?: { head?: string }
+    spent?: unknown
+    bonus?: unknown
+    seen?: unknown
+  }
+  const count = (value: unknown) =>
+    typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
+  const closet = emptyCloset(CLOSET_VERSION)
+  closet.spent = count(raw.spent)
+  closet.bonus = count(raw.bonus)
+  let replaced = false
+  for (const [id, entry] of Object.entries(raw.owned ?? {})) {
+    if (!entry || typeof entry !== 'object') continue
+    if (id === 'kabuto') {
+      closet.owned.samurai = {
+        at: count(entry.at),
+        price: 0,
+        from: entry.from === 'shop' || entry.from === 'legacy' ? entry.from : 'placement',
+      }
+    } else if (entry.from === 'shop') {
+      closet.bonus += count(entry.price)
+      replaced = true
+    }
+  }
+  if (raw.wear?.head === 'kabuto' && closet.owned.samurai) closet.wear = 'samurai'
+  if (raw.seen && !replaced) closet.seen = 1
   return closet
 }
 
@@ -264,7 +286,7 @@ const LEGACY_STAGE_COSTUMES: Record<number, readonly [CostumeId, CostumeId, Cost
   16: ['bajak-laut', 'kapten', 'harimau'],
 }
 
-/** Kostum langka tes awal di sistem lama; sekarang diganti barang eksklusif di `PLACEMENT_ITEMS`. */
+/** Kostum langka tes awal di sistem lama; sekarang diganti set eksklusif di `PLACEMENT_SETS`. */
 const LEGACY_RARE: Record<number, CostumeId> = { 1: 'samurai' }
 
 /** Keping tiap kostum di sistem lama: papan 3 x 2. */
@@ -368,14 +390,14 @@ export function legacyOwnedCostumes(
       (costume) =>
         got.filter((slot) => slot.costume === costume).length >= LEGACY_PIECES_PER_COSTUME,
     )
-    const rare = PLACEMENT_ITEMS[stage.id]
+    const rare = PLACEMENT_SETS[stage.id]
     return rare && fromPlacement.includes(rare) ? [LEGACY_RARE[stage.id]!, ...done] : done
   })
 }
 
 /**
  * Menjalankan migrasi dari progres yang ada: kostum lama dihitung dengan sistem keping
- * (`legacyOwnedCostumes`), lalu dikembalikan sebagai koban (Samurai diganti Kabuto).
+ * (`legacyOwnedCostumes`), lalu dikembalikan sebagai koban (Samurai lama menjadi set `samurai`).
  */
 export function legacyCloset(
   course: Course,
@@ -387,19 +409,41 @@ export function legacyCloset(
   return { closet, refunded: closet.bonus }
 }
 
-/** Barang hadiah tes awal langsung masuk lemari. */
-export function grantPlacement(closet: Closet, ids: readonly ItemId[], now: number): Closet {
+/** Set hadiah tes awal langsung masuk lemari. */
+export function grantPlacement(closet: Closet, ids: readonly SetId[], now: number): Closet {
   const owned = { ...closet.owned }
   for (const id of ids) owned[id] ??= { at: now, price: 0, from: 'placement' }
   return { ...closet, owned }
 }
 
-/** Id barang yang gambarnya ada, sebagai pegangan tes. */
-export const availableIds = (): ItemId[] =>
+/** Id set yang gambarnya ada, sebagai pegangan tes. */
+export const availableIds = (): SetId[] =>
   CATALOG.flatMap((entry) => (entry.available ? [entry.id] : []))
 
-/** Satu barang saja yang dipakai, untuk pratinjau di Toko, layar hadiah, dan perayaan. */
-export function soloWear(id: ItemId): Wear {
-  const slot = catalogEntry(id)?.slot
-  return slot ? { [slot]: id } : {}
+/** Set yang dijual, belum dimiliki, dan terjangkau paling murah di Toko; kosong kalau tidak ada. */
+export function cheapestBuyable(
+  closet: Closet,
+  cities: readonly string[],
+): CatalogEntry | undefined {
+  return CATALOG.filter((entry) => inShop(entry, cities) && !closet.owned[entry.id]).sort(
+    (a, b) => priceOf(a) - priceOf(b),
+  )[0]
 }
+
+/** Titik merah dan pantulan ikon Toko (PRD Bagian 5): saldo cukup untuk set termurah yang belum dimiliki. */
+export function shopReady(
+  stats: { xpTotal: number },
+  closet: Closet,
+  cities: readonly string[],
+): boolean {
+  const cheapest = cheapestBuyable(closet, cities)
+  return cheapest !== undefined && balance(stats, closet) >= priceOf(cheapest)
+}
+
+/** Isi `closet.shopSeen`: Toko sudah dibuka, titik merah hilang dan tidak kembali. */
+export const markShopSeen = (closet: Closet): Closet =>
+  closet.shopSeen ? closet : { ...closet, shopSeen: 1 }
+
+/** Isi `closet.shopNudged`: ikon Toko sudah memantul sekali. */
+export const markShopNudged = (closet: Closet): Closet =>
+  closet.shopNudged ? closet : { ...closet, shopNudged: 1 }

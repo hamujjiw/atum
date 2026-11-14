@@ -33,7 +33,7 @@ python3 tools/scene-generator/kota.py src/assets/kota   # gambar ulang peron Hak
 python3 tools/scene-generator/walk.py src/assets/kota   # gambar ulang plaza, yatai, Momochi beserta lapisan depannya, dan kartu kota (Hiroshima dan Okayama dari kartu_kota.py)
 PW_CHROMIUM=/opt/pw-browsers/chromium node tools/scene-generator/raster.mjs src/assets/kota/okayama.svg   # kartu Okayama (ribuan titik bunga) dijadikan JPG ringan; PW_CHROMIUM hanya perlu kalau Chromium Playwright terpasang terpisah
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
-node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json
+node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
 ```
 
 Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, `check:content`, dan `build`. Jalankan `test:e2e` setelah mengubah alur atau konten.
@@ -66,14 +66,15 @@ content/              JSON kurikulum: items.json, stages.json, units/, exams/, p
 src/app/              App, router, penjaga rute (guards.tsx), TabLayout
 src/screens/          layar S01 sampai S16, satu folder per layar (words/ untuk tab Kata, chat/ untuk obrolan kucing, story/ untuk cerita bergambar, letter/ untuk surat Tegami di rute /surat/:id: amplop, pembaca, soal paham, balasan); dev/ untuk galeri komponen
 src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, ProgressBar,
-                      ProgressRing, BottomSheet, Modal, Skeleton, Icon, Jp, Cat, Paw, Logo
+                      ProgressRing, BottomSheet, Modal, Skeleton, Icon, Jp, Cat, Paw, Logo; kostum satu set di
+                      setArt.ts (applySet) dengan gambar di setArtData.ts, pakaian obrolan dan tuan rumah di costumeArt.ts
 src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
 src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu kota fukuoka, hiroshima, dan okayama.jpg (walk.py dan kartu_kota.py), serta render 3D klip tiba: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)
 src/components/app/        bar statistik, bar tab dan ikonnya (TabIcons), toast, hadiah terbang (RewardFly), Segmented/Switch, BarChart, Page.module.css,
-                           maskot hias CatPile dan CatNap, hadiah barang lemari (CostumeReward)
+                           ikon Toko dengan titik merah dan pantulan (ShopButton), maskot hias CatPile dan CatNap, hadiah set lemari (CostumeReward)
 src/services/         kontrak layanan (types.ts), implementasi local/, akun dan sinkron Supabase di supabase/, pemilihan di index.ts
 src/domain/           logika murni tanpa React: SRS, streak, XP, antrean soal, normalisasi, penempatan,
                       penyusun sesi (sessionMix), sesi huruf dan kanji, furigana (hints)

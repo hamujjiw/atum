@@ -1,12 +1,12 @@
 import { useId, useMemo } from 'react'
 import type { CatMood } from '@/domain/mascot'
 import { isDefaultLook, type CatLook } from '@/domain/catLook'
-import type { Wear } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import { rigs } from './catRigs'
 import { applyLook } from './coatArt'
-import { applyAccessories } from './accessoryArt'
+import { applySet } from './setArt'
 import { applyHeadband, applyHostLook, applyOutfit } from './costumeArt'
 import styles from './CatRig.module.css'
 
@@ -19,18 +19,18 @@ interface CatRigProps {
   talking?: boolean
   /** Warna bulu dan mata; kosong berarti warna asli karakternya. */
   look?: CatLook | null
-  /** Aksesori kepala, badan, dan tangan. */
-  wear: Wear | null
-  /** Pakaian obrolan; kalau ada, menggantikan aksesori. */
+  /** Kostum satu set, atau null tanpa kostum. */
+  wear: SetId | null
+  /** Pakaian obrolan; kalau ada, menggantikan set. */
   outfit?: WearableOutfit | null
-  /** Ikat kepala untuk kucing tanpa aksesori kepala. */
+  /** Ikat kepala untuk kucing tanpa set. */
   headband?: boolean
-  /** Penampilan khas kucing tuan rumah; menggantikan aksesori dan pakaian. */
+  /** Penampilan khas kucing tuan rumah; menggantikan set dan pakaian. */
   host?: boolean
 }
 
 /**
- * Kucing SVG yang bagian tubuhnya digerakkan CSS. Aksesori ditambahkan lebih dulu, lalu id di dalam SVG
+ * Kucing SVG yang bagian tubuhnya digerakkan CSS. Set ditambahkan lebih dulu, lalu id di dalam SVG
  * diberi awalan per instans. Mode wajah memakai kotak pandang kepala dari atribut data-face-box.
  */
 export function CatRig({
@@ -57,9 +57,9 @@ export function CatRig({
         : outfit
           ? applyOutfit(base, outfit, face)
           : wear
-            ? applyAccessories(base, wear, face)
+            ? applySet(base, wear, face)
             : base
-    if (headband && !host && !wear?.head && !outfit && base) svg = applyHeadband(svg)
+    if (headband && !host && !wear && !outfit && base) svg = applyHeadband(svg)
     svg = svg
       .replace(/id="([^"]+)"/g, `id="${prefix}-$1"`)
       .replace(/url\(#([^)]+)\)/g, `url(#${prefix}-$1)`)

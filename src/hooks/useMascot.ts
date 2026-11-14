@@ -1,4 +1,4 @@
-import type { Wear } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import { DEFAULT_MASCOT, type MascotId } from '@/domain/mascot'
 import { normalizeLook, type CatLook } from '@/domain/catLook'
 import { t } from '@/strings'
@@ -8,8 +8,8 @@ export function useMascot(): MascotId {
   return useAppState().user?.mascot ?? DEFAULT_MASCOT
 }
 
-/** Aksesori yang sedang dipakai kucing pengguna. */
-export function useWear(): Wear | null {
+/** Set kostum yang sedang dipakai kucing pengguna. */
+export function useWear(): SetId | null {
   return useAppState().user?.closet?.wear ?? null
 }
 

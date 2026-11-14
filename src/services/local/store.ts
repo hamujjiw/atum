@@ -1,7 +1,7 @@
 import type { Course } from '@/domain/content'
 import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
-import { CLOSET_VERSION, legacyCloset } from '@/domain/closet'
+import { CLOSET_VERSION, legacyCloset, migrateSetCloset } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
@@ -118,13 +118,15 @@ function splitUnits(state: AppState): AppState {
 }
 
 /**
- * Kostum set lama dikembalikan sebagai koban (Samurai jadi Kabuto) sekali per `CLOSET_VERSION`. Lemari dari versi
- * migrasi sebelumnya ikut diulang dari progres. Hasilnya ikut terkirim ke
- * akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
+ * Lemari dimigrasi sekali per `CLOSET_VERSION`. Versi 0 dan 1 (kostum set lama, sistem keping) dihitung ulang dari
+ * progres dan dikembalikan sebagai koban (Samurai lama jadi set `samurai`); versi 2 (aksesori tiga tempat) diubah
+ * jadi lemari satu set (`migrateSetCloset`). Hasilnya ikut terkirim ke akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
  */
 function migrateCloset(state: AppState, now: number): AppState {
   const user = state.user
   if (!user || (user.closet?.migrated ?? 0) >= CLOSET_VERSION) return state
+  if (user.closet?.migrated === 2)
+    return { ...state, user: { ...user, closet: migrateSetCloset(user.closet) } }
   const { closet } = legacyCloset(
     courseJson as unknown as Course,
     state.progress,

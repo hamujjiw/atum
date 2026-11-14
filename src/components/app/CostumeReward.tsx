@@ -1,19 +1,18 @@
 import { useEffect } from 'react'
 import { Button, Cat, Modal } from '@/components/ui'
-import { soloWear } from '@/domain/closet'
-import type { ItemId } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './CostumeReward.module.css'
 
-/** Layar hadiah setelah membeli barang: dipakai sekarang atau nanti. */
+/** Layar hadiah setelah membeli set: dipakai sekarang atau nanti. */
 export function CostumeReward({
   item,
   onWear,
   onClose,
 }: {
-  item: ItemId | null
-  onWear: (item: ItemId) => void
+  item: SetId | null
+  onWear: (item: SetId) => void
   onClose: () => void
 }) {
   useEffect(() => {
@@ -27,7 +26,7 @@ export function CostumeReward({
       illustration={
         item ? (
           <span className={styles.frame}>
-            <Cat wear={soloWear(item)} animated={false} size={160} label="" />
+            <Cat wear={item} animated={false} size={160} label="" />
           </span>
         ) : undefined
       }
@@ -46,8 +45,8 @@ export function CostumeReward({
     >
       {item && (
         <>
-          <strong className={styles.name}>{t.items[item].name}</strong>
-          <span className={styles.line}>{t.items[item].line}</span>
+          <strong className={styles.name}>{t.sets[item].name}</strong>
+          <span className={styles.line}>{t.sets[item].line}</span>
         </>
       )}
     </Modal>

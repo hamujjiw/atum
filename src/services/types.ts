@@ -16,7 +16,7 @@ import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
 import type { BuyResult, Closet } from '@/domain/closet'
-import type { ItemId, Slot } from '@/domain/costume'
+import type { SetId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
@@ -362,12 +362,16 @@ export interface ProgressService {
   setMascot(mascot: MascotId): Promise<void>
   /** Menyimpan warna bulu, warna mata, dan nama kucing. Nama kosong berarti memakai nama karakternya. */
   setCatLook(look: CatLook, name: string): Promise<void>
-  /** Memakai barang yang sudah dimiliki di tempatnya, atau null untuk melepas tempat itu. */
-  setWear(slot: Slot, id: ItemId | null): Promise<void>
-  /** Membeli barang dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
+  /** Memakai satu set yang sudah dimiliki, atau null untuk tanpa kostum. */
+  setWear(id: SetId | null): Promise<void>
+  /** Membeli satu set dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
   buyItem(id: string): Promise<BuyResult | { ok: false; reason: 'noUser' }>
   /** Menandai kartu pemberitahuan migrasi lemari di Lemari sebagai sudah dibaca. */
   dismissClosetNotice(): Promise<void>
+  /** Toko sudah dibuka: titik merah pada ikon Toko hilang dan tidak kembali. */
+  markShopSeen(): Promise<void>
+  /** Ikon Toko sudah memantul sekali. */
+  markShopNudged(): Promise<void>
 }
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'

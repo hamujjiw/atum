@@ -84,6 +84,8 @@ export function createSync(supabase: SupabaseClient) {
   let connecting: Promise<void> | null = null
   let timer: number | undefined
   let applying = false
+  // Versi migrasi lemari di baris akun yang terakhir ditarik; `normalizeCloset` sudah menaikkan lemari versi 2.
+  let pulledClosetVersion = 0
 
   async function pull(uid: string): Promise<Remote | null> {
     const [profile, progress, srs] = await Promise.all([
@@ -95,6 +97,7 @@ export function createSync(supabase: SupabaseClient) {
     if (error) throw error
     if (!profile.data) return null
     const row = profile.data
+    pulledClosetVersion = Number((row.closet as { migrated?: number } | null)?.migrated ?? 0) || 0
     const base = newUser(Date.parse(row.created_at))
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
     return {
@@ -259,7 +262,7 @@ export function createSync(supabase: SupabaseClient) {
       // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.
       const reset =
         next.user?.contentVersion !== remote.user.contentVersion ||
-        next.user?.closet?.migrated !== remote.user.closet?.migrated ||
+        (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
         next.user?.settings.look !== remote.user.settings?.look
       writeMeta({ uid, dirty: reset })
       if (reset) await flush()
