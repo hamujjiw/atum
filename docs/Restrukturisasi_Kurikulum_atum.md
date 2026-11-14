@@ -1,6 +1,6 @@
 # Restrukturisasi Kurikulum atum
 
-Status: **usulan, menunggu persetujuan pemilik** (14 November 2026). Belum ada perubahan di `src/`, `content/`, atau `tools/content-generator/`. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
+Status: **usulan, menunggu persetujuan pemilik** (14 November 2026), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Belum ada perubahan di `src/`, `content/`, atau `tools/content-generator/`. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
 
 Pemicu: masukan pemilik dari analisisnya terhadap pengguna Duolingo. Pengguna berhenti karena (1) terlalu banyak pengulangan dan (2) isi awal tidak relevan (sushi dan air, bukan salam dan perkenalan). Di atum, isi tiap paw terasa campur aduk dan tidak punya topik yang jelas. Contoh dari Fukuoka Unit 1: "Bukan, ini air." dengan jawaban 「いいえ、みずです。」 (これ hilang), "Air." dengan jawaban 「みずです。」 padahal 「みず」 juga masuk akal, dan pasangkan sushi, ikan, daging, nasi, air di sesi awal.
 
@@ -125,6 +125,42 @@ Jadi masalah relevansi dan "ini" paling berat di Fukuoka, sedangkan masalah peng
 
 ## 2. Usulan struktur baru
 
+### 2.0 Penyesuaian dengan Pedoman (14 November 2026)
+
+Usulan ini dibandingkan dengan `docs/Pedoman_Kurikulum_atum.md` (aturan G1 sampai G23, berbasis riset). Ringkasnya:
+
+**Sudah sesuai dan dipertahankan**
+
+| Usulan | Aturan Pedoman |
+| --- | --- |
+| Satu paw, satu topik, satu can-do; paw 4 praktik situasi | G4, G5, G6 |
+| Urutan kebutuhan hari pertama (salam, maaf, tidak paham, kenalan, makan, belanja, arah) | G11 (urutan Irodori Starter) |
+| Huruf tidak menentukan kata; ungkapan utuh boleh tampil sebelum semua hurufnya dikenalkan | G11, G12 |
+| Paw Fukuoka 2 sesi, ulangan antarsesi diserahkan ke SRS | G15, G16, G17 (jarak mengalahkan tumpukan) |
+| Paling banyak 4 soal per kata per sesi, kalimat sama 2 per sesi dan 4 per unit, huruf 3 per sesi | G16 (Nakata 2017: di atas 5 kali tidak menambah) |
+| Kata baru 2 soal kata di sesi perkenalannya; pasangkan hanya mulai sesi 2, satu topik | G16, G19 |
+| Sisipan 3 kata, hanya yang jatuh tempo | G17 |
+| Enam aturan anti-rancu | G20 no. 1 dan 3 sampai 7 |
+| Interval SRS (4 jam, 1, 3, 7, 14, 30 hari) tidak diubah | G17 (Cepeda dkk., Kim dan Webb) |
+
+**Diubah**
+
+| No | Yang berubah | Sebelumnya | Sekarang | Aturan |
+| --- | --- | --- | --- | --- |
+| 1 | Unit 11 "Menu katakana" dan 12 "Barang di kota" | dua unit yang dikelompokkan menurut huruf (katakana), dengan paw "Hiburan" dan "Alat tulis" yang tidak punya situasi | dibubarkan: kata katakana masuk ke situasinya. Unit 11 Tempat di kota, 12 Di mana?, 13 **Di konbini** (baru), 14 **Di toko** (baru, menampung kata barang). Tahap 6 "Katakana" jadi "Tempat dan Arah", tahap 7 "Toko dan Konbini". Lihat 2.5 | G11 (huruf tidak pernah jadi alasan memilih kata), G6 |
+| 2 | Batas pola baru di sesi perkenalannya | paling banyak 5 soal | paling banyak **6**, masing-masing kalimat berbeda (minimal 4 kalimat berbeda) | G16: pola dipelajari dari contoh yang beragam |
+| 3 | Bukti per paw | tidak diatur | minimal **2 soal bukti** (situasi atau balasan tanpa contoh di layar) di sesi terakhir tiap paw | G4 (rancang mundur) |
+| 4 | Proporsi jenis soal | tidak diatur | rentang pengenalan, pemahaman, produksi, dan tugas per sesi (Pedoman tabel G19); L06 paling banyak 3 per sesi dan tidak pernah soal pertama pola baru | G18, G19 |
+| 5 | Ulangan unit | butir unit itu saja | minimal **30% soal tugas**, dan mulai Unit 3 **20 sampai 30% soal dari dua unit sebelumnya** (kumulatif) | G4, G22 |
+| 6 | Anti-rancu | 6 aturan | ditambah **tingkat sopan setia** (ありがとう "Makasih", ありがとうございます "Terima kasih") dan **pengecoh harus masuk akal** (sejenis, bentuk sama, sudah dikenal) | G20 no. 2 dan 9 |
+| 7 | Lembar salah | tidak dibahas | soal bentuk (partikel, bentuk kata kerja, sopan/santai, kata tunjuk) wajib punya `explanation` satu kalimat | G21 (Li 2010, Lyster dan Saito 2010) |
+| 8 | Sisipan SRS | 3 jatuh tempo | tetap 3, tetapi kata level 4 ke atas tidak disisipkan ke sesi pelajaran | G17 |
+| 9 | Can-do kota | daftar sekarang di `stages.json` | ditulis ulang selaras CEFR (Fukuoka Pra-A1 sampai A1 awal) dan memuat "bilang tidak paham" dan "naik kendaraan" | G1 |
+| 10 | Cara menilai kemajuan | XP dan unit selesai | ditambah can-do yang tercapai dan **kata yang diingat setelah 7 hari** di Profil dan lembar unit; langkah baru R10 | G22 |
+| 11 | Koban | 1 XP = 1 koban | koban dari pencapaian bermakna dengan batas harian; dokumen terpisah `docs/Ekonomi_Koban_atum.md`, langkah K1 sampai K3 | G23 |
+
+Bagian 2.1 sampai 2.7 di bawah sudah diperbarui dengan perubahan ini.
+
 ### 2.1 Enam aturan baru
 
 1. **Satu paw, satu topik, satu can-do.** Judul paw adalah kemampuan yang bisa dipakai, ditulis sebagai kata kerja: "Menyapa orang", "Memperkenalkan diri", "Memesan minuman". Semua kata baru di paw itu berasal dari situasi itu. Pola tata bahasa ikut kalau situasinya butuh, tapi tidak pernah jadi judul.
@@ -138,13 +174,15 @@ Jadi masalah relevansi dan "ini" paling berat di Fukuoka, sedangkan masalah peng
 
 - Unit tetap 4 paw (bentuk kaki di peta tidak berubah): **paw 1 sampai 3 masing-masing satu topik**, **paw 4 "Praktik"** berupa satu situasi utuh (percakapan, situasi, balasan, obrolan kucing) yang memakai isi tiga paw sebelumnya dan boleh membawa 1 sampai 2 ungkapan situasi baru.
 - **Paw di Fukuoka berisi 2 sesi, bukan 3** (rekomendasi, keputusan pemilik no. 3). Sesi 1: kenalkan dan pahami (3 butir baru, pemahaman dulu). Sesi 2: pakai (susun, isi kosong, dengar, situasi). Sesi ketiga lama sebagian besar adalah sesi tanpa butir baru; isinya diserahkan ke tab Ulangan dan sisipan SRS.
+- **Bukti per paw** (Pedoman G4): sesi terakhir tiap paw memuat minimal 2 soal situasi atau balasan tanpa contoh di layar. **Ulangan unit** minimal 30% soal tugas, dan mulai Unit 3 memuat 20 sampai 30% soal dari dua unit sebelumnya (G22).
+- **Proporsi jenis soal** per sesi mengikuti tabel Pedoman G19 (sesi 1 condong ke pengenalan dan pemahaman, sesi 2 ke produksi dan tugas).
 - **Unit punya can-do** (sudah ada sebagai `goal`) dan **paw punya can-do kecil** (judulnya). Layar "Selesai unit ini, kamu bisa ..." menyebut ketiga judul paw.
 
 ### 2.3 Aturan pengulangan
 
 | Aturan | Sekarang | Usulan |
 | --- | --- | --- |
-| Soal per butir dalam satu sesi (kata atau pola, termasuk sisipan) | tanpa batas, median 5, sampai 10 | **paling banyak 4**; pola baru di sesi perkenalannya paling banyak 5 |
+| Soal per butir dalam satu sesi (kata atau pola, termasuk sisipan) | tanpa batas, median 5, sampai 10 | **paling banyak 4**; pola baru di sesi perkenalannya paling banyak 6, tiap soal kalimat berbeda (Pedoman G16) |
 | Kalimat yang sama dalam satu sesi | sampai 6 kali | **paling banyak 2 kali**, dua bentuk soal berbeda, tidak berdempetan |
 | Kalimat yang sama dalam satu unit | sampai 7 (Hiroshima 14) | **paling banyak 4 kali** di seluruh unit |
 | Drill kata baru di sesi perkenalan | 4 soal (gambar, dengar, arti, pasangkan) | **2 soal kata** (kenalkan, lalu satu soal dengar atau arti), sisanya kata itu muncul di kalimat |
@@ -185,14 +223,14 @@ Usulan: Fukuoka jadi **16 unit dalam 8 tahap** (sama dengan bentuk Okayama dan K
 | 8 Di Mana? | | **8 Belanja** | Menanyakan harga · Mahal dan murah · Memilih yang ini atau itu · Praktik: di pasar buah |
 | | | **9 Barang bawaanku** | Ini, itu, dan yang di sana · Barang di tas · Punya siapa? · Praktik: payung ketinggalan |
 | | | **10 Keluarga dan teman** | Keluargaku · Temanku · Hewan peliharaan · Praktik: lihat foto keluarga |
-| | | **11 Menu katakana** | Kopi dan jus · Roti dan kue · Membaca menu · Praktik: pesan di kafe |
-| | | **12 Barang di kota** | Elektronik · Hiburan · Alat tulis · Praktik: di toko serba ada |
-| | | **13 Tempat di kota** | Hotel dan toilet · Stasiun dan rumah sakit · Pintu masuk dan keluar · Praktik: baca papan |
-| | | **14 Di mana?** | Di sini, di situ, di sana · Bertanya tempat · Menunjukkan arah · Praktik: tersesat di stasiun |
+| | | **11 Tempat di kota** | Hotel dan toilet · Stasiun dan rumah sakit · Pintu masuk dan keluar · Praktik: baca papan |
+| | | **12 Di mana?** | Di sini, di situ, di sana · Bertanya tempat · Menunjukkan arah · Praktik: tersesat di stasiun |
+| | | **13 Di konbini** | Memilih roti dan onigiri · Kantong dan dihangatkan · Membayar · Praktik: belanja di konbini |
+| | | **14 Di toko** | Mencari barang elektronik · Membeli alat tulis · Bertanya letak barang · Praktik: beli oleh-oleh di departemen store |
 | | | **15 Naik kendaraan** | Bus, taksi, dan kereta · Minta diantar · Mobil dan sepeda · Praktik: naik taksi ke hotel |
 | | | **16 Sehari di Fukuoka** | Menyapa dan kenalan lagi · Pesan dan bayar · Tanya jalan · Praktik: hari terakhir (tes tiket) |
 
-Tahap usulan (2 unit per tahap): 1 Hari Pertama (U1, U2), 2 Kenalan (U3, U4), 3 Makan dan Minum (U5, U6), 4 Angka dan Belanja (U7, U8), 5 Barang dan Orang (U9, U10), 6 Katakana (U11, U12), 7 Di Kota (U13, U14), 8 Jalan-jalan (U15, U16).
+Tahap usulan (2 unit per tahap): 1 Hari Pertama (U1, U2), 2 Kenalan (U3, U4), 3 Makan dan Minum (U5, U6), 4 Angka dan Belanja (U7, U8), 5 Barang dan Orang (U9, U10), 6 Tempat dan Arah (U11, U12), 7 Toko dan Konbini (U13, U14), 8 Jalan-jalan (U15, U16). Tidak ada unit atau tahap yang dikelompokkan menurut huruf (Pedoman G11); katakana dikenalkan dari kata situasi (コーヒー di Unit 5, ホテル dan トイレ di Unit 11, パン di Unit 13, カメラ di Unit 14), dan `teach_letters` memastikan semua katakana tamat di Fukuoka.
 
 Isi kunci per paw (kata dan pola baru; huruf tidak ditulis):
 
@@ -202,16 +240,16 @@ Isi kunci per paw (kata dan pola baru; huruf tidak ditulis):
 | 2 | すみません, ごめんなさい, だいじょうぶです | わかりません, もういちど おねがいします, ゆっくり おねがいします | はい, いいえ, そうです, ちがいます | おねがいします |
 | 3 | はじめまして, わたしは N です, よろしく おねがいします | おなまえは?, N さんですか | インドネシア, にほん, かんこく, じん | こちらは N さんです |
 | 4 | がくせい, せんせい, かいしゃいん, いしゃ, じゃありません | にほんご, えいご, すこし | も (わたしも) | げんきですか |
-| 5 | みず, おちゃ, コーヒー, ジュース | N を ください, N おねがいします | これ, それ, なんですか | いらっしゃいませ, どうぞ |
+| 5 | みず, おちゃ, コーヒー, ジュース | N を ください, N おねがいします | これ, それ, なんですか | いらっしゃいませ, どうぞ, メニュー, ケーキ |
 | 6 | ごはん, すし, うどん, ラーメン | いただきます, ごちそうさまでした | おいしい, おいしいですか | おかわり, はし |
 | 7 | いち sampai ご | ろく sampai じゅう | ひゃく, せん, じゅう (puluhan) | なんばん |
 | 8 | いくらですか, えん | たかい, やすい, いい | この, その, あの, N を ください (benda) | りんご, みかん |
 | 9 | あれ, ここ (benda), かさ, かばん, ほん | さいふ, かぎ, ケータイ | だれの, わたしの, の | じゃ |
 | 10 | かぞく, はは, ちち | ともだち, あのひと, だれ | ねこ, いぬ | なまえ |
-| 11 | コーヒー (ulang), ジュース (ulang), パン | ケーキ, サンドイッチ, サラダ | メニュー | 〜と〜 |
-| 12 | テレビ, カメラ | アニメ, ゲーム | ノート, ペン | デパート |
-| 13 | ホテル, トイレ | えき, びょういん, みせ | でぐち, いりぐち, エレベーター | papan kota |
-| 14 | ここ, そこ, あそこ | どこですか | あちら, こちら, まっすぐ | えきは どこですか (situasi) |
+| 11 | ホテル, トイレ | えき, びょういん, みせ | でぐち, いりぐち, エレベーター | papan kota |
+| 12 | ここ, そこ, あそこ | どこですか | あちら, こちら, まっすぐ | えきは どこですか (situasi) |
+| 13 | パン, サンドイッチ, サラダ, おにぎり (ulang) | ふくろ, あたためますか (ungkapan), だいじょうぶです (ulang) | カード, レシート | 〜と〜 (パンと サラダ) |
+| 14 | テレビ, カメラ, ゲーム, アニメ | ノート, ペン | デパート, N は どこですか (ulang), N を みせてください (ungkapan) | おみやげ |
 | 15 | バス, タクシー, でんしゃ | N まで おねがいします | くるま, じてんしゃ | ちかい, とおい |
 | 16 | (gabungan) | (gabungan) | (gabungan) | tes tiket ke Hiroshima |
 
@@ -298,9 +336,10 @@ Prompt siap tempel ada di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisas
 | R6 | Sonnet | kecil | Penyusun sesi: sisipan 3 kata jatuh tempo, saran tab Ulangan, batas per butir di `sessionVariety` |
 | R7 | Sonnet | sedang | Kota lain bagian 1: Hiroshima, judul paw jadi can-do, paw latihan ulang dipangkas atau diberi situasi baru, lolos aturan R1 |
 | R8 | Sonnet | sedang | Kota lain bagian 2: Okayama dan Kobe, sama dengan R7 |
-| R9 | Sonnet | kecil | Suara, e2e penuh, dokumen (Keputusan bagian 1 dan 2, Pemetaan, Landasan dari usulan jadi berlaku), artifact |
+| R9 | Sonnet | kecil | Suara, e2e penuh, dokumen (Keputusan bagian 1 dan 2, Pemetaan, Landasan dan Pedoman dari usulan jadi berlaku), artifact |
+| R10 | Sonnet | kecil | Kemajuan yang bermakna (Pedoman G22): can-do tercapai dan kata yang diingat setelah 7 hari di Profil dan lembar unit, cek diri can-do opsional |
 
-Urutan: R1 → R2 → (R3 dan R5 bersamaan) → R4 → R6 → R9 untuk Fukuoka. R7 dan R8 sesudah R1, bisa jalan di sesi lain kapan saja.
+Urutan: R1 → R2 → (R3 dan R5 bersamaan) → R4 → R6 → R9 untuk Fukuoka; R10 sesudah R5. Ekonomi koban (K1 sampai K3, `docs/Ekonomi_Koban_atum.md`) tidak bergantung pada langkah R dan boleh jalan kapan saja. R7 dan R8 sesudah R1, bisa jalan di sesi lain kapan saja.
 
 ## 4. Keputusan untuk pemilik
 
@@ -313,3 +352,6 @@ Urutan: R1 → R2 → (R3 dan R5 bersamaan) → R4 → R6 → R9 untuk Fukuoka. 
 | 5 | Judul topik di peta: label di samping paw aktif saja, atau di semua paw? | **Paw aktif saja**, plus daftar can-do di lembar unit |
 | 6 | Pengguna di tengah Fukuoka: dipetakan otomatis (unit yang butirnya sudah diajarkan dianggap selesai), atau diulang dari awal Fukuoka? | **Dipetakan otomatis**, dengan penanda "dari kurikulum lama" |
 | 7 | Sisipan kata lama turun dari 4 jadi 3 dan hanya yang jatuh tempo? | **Ya** |
+| 8 | Unit katakana (11 Menu katakana, 12 Barang di kota) dibubarkan jadi Unit 13 Di konbini dan 14 Di toko, kata katakana masuk ke situasinya (Pedoman G11)? | **Ya** |
+| 9 | Ulangan unit memuat 20 sampai 30% soal dari dua unit sebelumnya (kumulatif), mulai Unit 3? Ulangan jadi sedikit lebih sulit, tapi kelulusannya membuktikan ingatan. | **Ya** |
+| 10 | Profil dan lembar unit menampilkan can-do tercapai dan "kata yang kamu ingat setelah seminggu" (R10)? | **Ya**, sesudah R5 |
