@@ -765,11 +765,11 @@ export const t: Strings = {
   streak: {
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
-    body: 'Hit your daily goal every day so your paw prints don’t break.',
+    body: 'Finish one study activity every day so your paw prints don’t break.',
     week: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     today: 'Today',
     longest: (days: number) => `Longest streak ${days} ${plural(days, 'day', 'days')}`,
-    met: 'goal met',
+    met: 'studied',
     notMet: 'not yet',
   },
 

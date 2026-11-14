@@ -8,7 +8,7 @@ import styles from './Home.module.css'
 
 export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user } = useAppState()
-  const { streak, streakLongest, today, goal } = useStats()
+  const { streak, streakLongest, today } = useStats()
   const days = lastDays(today, 7)
 
   return (
@@ -20,7 +20,7 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
         </div>
         <div className={styles.week} role="list">
           {days.map((day) => {
-            const met = (user?.history[day]?.lessons ?? 0) >= goal
+            const met = user?.history[day] !== undefined
             const isToday = day === today
             return (
               <div

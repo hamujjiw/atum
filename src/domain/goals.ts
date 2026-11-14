@@ -18,6 +18,7 @@ export interface Stats {
   lessonsCompleted: number
   streakCurrent: number
   streakLongest: number
+  /** Hari belajar terakhir (nama lama dari masa streak terikat target). */
   lastGoalDate: string | null
   /** Peninggalan kucing yang dulu tumbuh. Dibiarkan di data lama dan tidak dibaca lagi. */
   catStage?: string
@@ -37,7 +38,11 @@ export function reviewXp(correct: number): number {
   return Math.min(XP.reviewMax, correct)
 }
 
-export function applyGoalMet(stats: Stats, today: string): Stats {
+/**
+ * Streak naik sekali per hari begitu satu kegiatan belajar selesai. Nama bidang `lastGoalDate` dipertahankan
+ * supaya data lama dan skema server tidak berubah; artinya kini hari terakhir belajar, bukan hari target tercapai.
+ */
+export function applyStudied<T extends Stats>(stats: T, today: string): T {
   if (stats.lastGoalDate === today) return stats
   const streakCurrent = stats.lastGoalDate === addDays(today, -1) ? stats.streakCurrent + 1 : 1
   return {

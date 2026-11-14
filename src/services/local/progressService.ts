@@ -18,7 +18,7 @@ import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
 import {
-  applyGoalMet,
+  applyStudied,
   displayStreak,
   lessonXp,
   REVIEW_COUNTS_AS_LESSON,
@@ -109,7 +109,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     lessonsCompleted: user.stats.lessonsCompleted + activity.lessons,
   }
   const streakBefore = displayStreak(stats, today)
-  if (reachedNow) stats = { ...stats, ...applyGoalMet(stats, today) }
+  stats = applyStudied(stats, today)
   const streakAfter = displayStreak(stats, today)
 
   const srsItems = { ...state.srs.items }
@@ -352,7 +352,12 @@ export const progressService: ProgressService = {
   },
 
   async completeStory(result) {
-    const state = store.getState()
+    const { nextState, outcome } = applyActivity(
+      store.getState(),
+      { xp: 0, lessons: 0, reviews: 0, newItemIds: [] },
+      Date.now(),
+    )
+    const state = nextState
     const key = storyKey(result.unitId)
     const previous = state.progress.lessons[key]
     store.replace({
@@ -373,6 +378,7 @@ export const progressService: ProgressService = {
         },
       },
     })
+    return outcome
   },
 
   async completeFlash(result) {

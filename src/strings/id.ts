@@ -790,11 +790,11 @@ export const t = {
 
   streak: {
     title: (days: number) => (days > 0 ? `${days} hari berturut-turut` : 'Belum ada streak'),
-    body: 'Capai target harian setiap hari supaya jejakmu tidak putus.',
+    body: 'Selesaikan satu kegiatan belajar setiap hari supaya jejakmu tidak putus.',
     week: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
     today: 'Hari ini',
     longest: (days: number) => `Rekor terpanjang ${days} hari`,
-    met: 'target tercapai',
+    met: 'sudah belajar',
     notMet: 'belum',
   },
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
+import type { Reward } from '@/components/app/RewardFly'
 import { HintText } from '@/components/exercises/HintText'
 import exercise from '@/components/exercises/Exercises.module.css'
 import { Button, Cat, ChoiceButton, Icon, type ChoiceState } from '@/components/ui'
@@ -25,16 +26,23 @@ export function StoryRoute() {
   const story = storyOf(unitId)
   const passed = progress.units[unitId]?.status === 'completed'
   if (!story || (!passed && !admin)) return <Navigate to="/belajar" replace />
-  return <StoryReader key={unitId} unitId={unitId} onExit={() => navigate('/belajar')} />
+  return (
+    <StoryReader
+      key={unitId}
+      unitId={unitId}
+      onExit={(rewards) => navigate('/belajar', { state: { rewards } })}
+    />
+  )
 }
 
-function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void }) {
+function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Reward[]) => void }) {
   const story = storyOf(unitId)
   const myName = useCatName()
   const [index, setIndex] = useState(0)
   const [showMeaning, setShowMeaning] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
   const [correct, setCorrect] = useState(0)
+  const [rewards, setRewards] = useState<Reward[]>([])
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
   if (!story || !choices) return null
 
@@ -50,11 +58,11 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
     setShowMeaning(false)
     if (index + 1 === total) {
       audioService.cue('done')
-      void progressService.completeStory({
-        unitId,
-        correct,
-        total: story.questions.length,
-      })
+      void progressService
+        .completeStory({ unitId, correct, total: story.questions.length })
+        .then((outcome) => {
+          if (outcome.streak.increased) setRewards([{ kind: 'streak', amount: 1 }])
+        })
     }
     setIndex(index + 1)
   }
@@ -76,7 +84,12 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
   return (
     <div className={styles.screen} data-meaning={showMeaning || undefined}>
       <div className={styles.top}>
-        <button type="button" className={styles.round} aria-label={t.common.close} onClick={onExit}>
+        <button
+          type="button"
+          className={styles.round}
+          aria-label={t.common.close}
+          onClick={() => onExit(rewards)}
+        >
           <Icon name="close" size={22} strokeWidth={2.6} />
         </button>
         <span className={styles.title}>{story.title}</span>
@@ -180,7 +193,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: () => void })
           </button>
         )}
         {done ? (
-          <Button block onClick={onExit} autoFocus>
+          <Button block onClick={() => onExit(rewards)} autoFocus>
             {t.story.back}
           </Button>
         ) : (

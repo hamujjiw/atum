@@ -17,6 +17,7 @@ import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
+import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
 import { romajiModeFor } from '../../src/domain/readingMode.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
@@ -1160,4 +1161,28 @@ test('mode romaji berlaku untuk seluruh tampilan, termasuk kata berkanji', () =>
   expect(romajiModeFor(['見ます'], dictionary, needs)).toBe(false)
   // Soal cara baca kanji menyembunyikan bacaan kata berkanji, jadi tidak memicu romaji.
   expect(romajiModeFor(['見ます'], dictionary, unknown, false)).toBe(false)
+})
+
+test('streak: satu kegiatan belajar sehari sudah menghitung, tanpa target XP', () => {
+  const base: Stats = {
+    xpTotal: 0,
+    lessonsCompleted: 0,
+    streakCurrent: 0,
+    streakLongest: 0,
+    lastGoalDate: null,
+  }
+  const first = applyStudied(base, '2026-11-14')
+  expect(first.streakCurrent).toBe(1)
+  expect(displayStreak(first, '2026-11-14')).toBe(1)
+  // Belajar lagi di hari yang sama tidak menambah.
+  expect(applyStudied(first, '2026-11-14')).toBe(first)
+  // Kemarin belajar, hari ini belajar: bertambah.
+  const second = applyStudied(first, '2026-11-15')
+  expect(second.streakCurrent).toBe(2)
+  expect(second.streakLongest).toBe(2)
+  // Bolong sehari: tampilan jadi 0, belajar lagi mulai dari 1, rekor tetap.
+  expect(displayStreak(second, '2026-11-17')).toBe(0)
+  const restart = applyStudied(second, '2026-11-17')
+  expect(restart.streakCurrent).toBe(1)
+  expect(restart.streakLongest).toBe(2)
 })
