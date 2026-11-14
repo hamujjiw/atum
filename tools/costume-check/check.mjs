@@ -156,197 +156,212 @@ for (const mood of MOODS) {
   const fails = new Map()
   for (let f = 0; f < frames; f++) {
     const t = f * STEP * 1000
-    await tab.evaluate((t) => {
-      for (const a of document.getAnimations()) {
-        a.pause()
-        a.currentTime = t
-      }
-    }, t)
-    const shot = await tab.locator('#grid').screenshot()
-    if (process.env.DEBUG && f === 0) fs.writeFileSync(path.join(outDir, `grid-${mood}.png`), shot)
-    const counts = await tab.evaluate(
-      async ({ b64, n, W, H, VARIANTS, debug, ER, ERF, seamCheck, first, kainCheck }) => {
-        const img = await createImageBitmap(
-          await (await fetch('data:image/png;base64,' + b64)).blob(),
-        )
-        const cv = new OffscreenCanvas(img.width, img.height)
-        const cx = cv.getContext('2d')
-        cx.drawImage(img, 0, 0)
-        const data = cx.getImageData(0, 0, img.width, img.height).data
-        const px = (x, y) => (y * img.width + x) * 4
-        const out = []
-        for (let g = 0; g < n; g++) {
-          const cellAt = (vi) => {
-            const k = g * VARIANTS.length + vi
-            return [(k % 6) * W, Math.floor(k / 6) * H]
-          }
-          const [mx, my] = cellAt(VARIANTS.indexOf('mk'))
-          const mask = new Uint8Array(W * H)
-          for (let y = 0; y < H; y++)
-            for (let x = 0; x < W; x++) mask[y * W + x] = data[px(mx + x, my + y)] > 128 ? 1 : 0
-          const erode = (e) => {
-            if (!e) return mask
-            const out = new Uint8Array(W * H)
-            for (let y = e; y < H - e; y++)
-              for (let x = e; x < W - e; x++) {
-                let ok = 1
-                for (let dy = -e; dy <= e && ok; dy++)
-                  for (let dx = -e; dx <= e; dx++)
-                    if (!mask[(y + dy) * W + x + dx]) {
-                      ok = 0
-                      break
-                    }
-                out[y * W + x] = ok
-              }
-            return out
-          }
-          // Garis: topeng dikikis ER px (bawaan 2). Bulu: tanpa kikis (ERF, bawaan 0). Retakan kain: kikis 1 px.
-          const er = erode(ER)
-          const erFur = erode(ERF)
-          const erKain = erode(1)
-          const count = (vi, test, m = er) => {
-            const [ox, oy] = cellAt(vi)
-            let c = 0
-            for (let y = 0; y < H; y++)
-              for (let x = 0; x < W; x++)
-                if (m[y * W + x]) {
-                  const i = px(ox + x, oy + y)
-                  if (test(data[i], data[i + 1], data[i + 2])) c++
-                }
-            return c
-          }
-          const item = {
-            line: count(VARIANTS.indexOf('ln'), (r, gg, b) => r > 180 && b > 180 && gg < 90),
-            fur: count(VARIANTS.indexOf('fur'), (r, gg, b) => gg > 180 && r < 90 && b < 90, erFur),
-            crack: kainCheck
-              ? count(
-                  VARIANTS.indexOf('kain'),
-                  (r, gg, b) => !(b > 200 && r < 60 && gg < 60),
-                  erKain,
-                )
-              : 0,
-          }
-          if (seamCheck) {
-            // Jahitan: per sisi tepat satu komponen terhubung, ujungnya menyentuh garis siluet (merah dalam 2 px),
-            // dan di frame pertama (tanpa rotasi badan) kiri dan kanan cerminan satu sama lain.
-            const [sx, sy] = cellAt(VARIANTS.indexOf('seam'))
-            const cyan = new Uint8Array(W * H)
-            const red = new Uint8Array(W * H)
-            for (let y = 0; y < H; y++)
-              for (let x = 0; x < W; x++) {
-                const i = px(sx + x, sy + y)
-                const r = data[i],
-                  gg = data[i + 1],
-                  b = data[i + 2]
-                if (r < 90 && gg > 180 && b > 180) cyan[y * W + x] = 1
-                if (r > 180 && gg < 90 && b < 90) red[y * W + x] = 1
-              }
-            const half = W / 2
-            const side = (lo, hi) => {
-              const seen = new Uint8Array(W * H)
-              let comps = 0
-              let touch = false
-              for (let y = 0; y < H; y++)
-                for (let x = lo; x < hi; x++) {
-                  const k = y * W + x
-                  if (!cyan[k] || seen[k]) continue
-                  let size = 0
-                  const st = [k]
-                  seen[k] = 1
-                  while (st.length) {
-                    const q = st.pop()
-                    size++
-                    const qx = q % W,
-                      qy = (q - qx) / W
-                    for (let dy = -2; dy <= 2; dy++)
-                      for (let dx = -2; dx <= 2; dx++) {
-                        const nx = qx + dx,
-                          ny = qy + dy
-                        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue
-                        const nk = ny * W + nx
-                        if (red[nk]) touch = true
-                        if (
-                          Math.abs(dx) <= 1 &&
-                          Math.abs(dy) <= 1 &&
-                          nx >= lo &&
-                          nx < hi &&
-                          cyan[nk] &&
-                          !seen[nk]
-                        ) {
-                          seen[nk] = 1
-                          st.push(nk)
-                        }
-                      }
-                  }
-                  if (size >= 4) comps++
-                }
-              return { comps, touch }
-            }
-            const L = side(0, half)
-            const R = side(half, W)
-            let inter = 0,
-              uni = 0
-            for (let y = 0; y < H; y++)
-              for (let x = 0; x < half; x++) {
-                const a = cyan[y * W + x],
-                  b = cyan[y * W + (W - 1 - x)]
-                if (a || b) uni++
-                if (a && b) inter++
-              }
-            const sym = uni ? 1 - inter / uni : 0
-            const any = L.comps + R.comps > 0
-            item.seam = {
-              compL: L.comps,
-              compR: R.comps,
-              touchL: L.touch,
-              touchR: R.touch,
-              sym: +sym.toFixed(3),
-            }
-            item.seamFail =
-              any &&
-              (L.comps !== 1 || R.comps !== 1 || !L.touch || !R.touch || (first && sym > 0.25))
-          }
-          if (debug && g === 0) {
-            // Peta piksel terhitung (sian) di atas sel garis, untuk mencari sumber kegagalan.
-            const [ox, oy] = cellAt(VARIANTS.indexOf('ln'))
-            const dc = new OffscreenCanvas(W, H)
-            const dx = dc.getContext('2d')
-            const im = dx.createImageData(W, H)
-            for (let y = 0; y < H; y++)
-              for (let x = 0; x < W; x++) {
-                const i = px(ox + x, oy + y)
-                const o = (y * W + x) * 4
-                const hit = er[y * W + x] && data[i] > 180 && data[i + 2] > 180 && data[i + 1] < 90
-                im.data[o] = hit ? 0 : data[i] * (er[y * W + x] ? 1 : 0.4)
-                im.data[o + 1] = hit ? 255 : data[i + 1] * (er[y * W + x] ? 1 : 0.4)
-                im.data[o + 2] = hit ? 255 : data[i + 2] * (er[y * W + x] ? 1 : 0.4)
-                im.data[o + 3] = 255
-              }
-            dx.putImageData(im, 0, 0)
-            const blob = await dc.convertToBlob()
-            const buf = new Uint8Array(await blob.arrayBuffer())
-            let bin = ''
-            for (const b of buf) bin += String.fromCharCode(b)
-            item.debug = btoa(bin)
-          }
-          out.push(item)
+    // Frame yang gagal dirender ulang sekali; hanya kegagalan yang muncul dua kali yang dihitung (menyaring
+    // tangkapan layar yang diambil sebelum browser selesai menggambar waktu animasi baru).
+    const isFail = (c) => c.line || c.fur || c.seamFail || c.crack
+    let counts = null
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await tab.evaluate(async (t) => {
+        for (const a of document.getAnimations()) {
+          a.pause()
+          a.currentTime = t
         }
-        return out
-      },
-      {
-        b64: shot.toString('base64'),
-        n: sets.length * CATS.length,
-        W: CELL_W,
-        H: CELL_H,
-        VARIANTS,
-        debug: !!process.env.DEBUG && f === 0,
-        ER: Number(process.env.ERODE ?? 2),
-        ERF: Number(process.env.ERODE_FUR ?? 0),
-        kainCheck: !process.env.NO_KAIN,
-        seamCheck: SEAM_MOODS.includes(mood),
-        first: f === 0,
-      },
-    )
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      }, t)
+      const shot = await tab.locator('#grid').screenshot()
+      if (process.env.DEBUG && f === 0)
+        fs.writeFileSync(path.join(outDir, `grid-${mood}.png`), shot)
+      const res = await tab.evaluate(
+        async ({ b64, n, W, H, VARIANTS, debug, ER, ERF, seamCheck, first, kainCheck }) => {
+          const img = await createImageBitmap(
+            await (await fetch('data:image/png;base64,' + b64)).blob(),
+          )
+          const cv = new OffscreenCanvas(img.width, img.height)
+          const cx = cv.getContext('2d')
+          cx.drawImage(img, 0, 0)
+          const data = cx.getImageData(0, 0, img.width, img.height).data
+          const px = (x, y) => (y * img.width + x) * 4
+          const out = []
+          for (let g = 0; g < n; g++) {
+            const cellAt = (vi) => {
+              const k = g * VARIANTS.length + vi
+              return [(k % 6) * W, Math.floor(k / 6) * H]
+            }
+            const [mx, my] = cellAt(VARIANTS.indexOf('mk'))
+            const mask = new Uint8Array(W * H)
+            for (let y = 0; y < H; y++)
+              for (let x = 0; x < W; x++) mask[y * W + x] = data[px(mx + x, my + y)] > 128 ? 1 : 0
+            const erode = (e) => {
+              if (!e) return mask
+              const out = new Uint8Array(W * H)
+              for (let y = e; y < H - e; y++)
+                for (let x = e; x < W - e; x++) {
+                  let ok = 1
+                  for (let dy = -e; dy <= e && ok; dy++)
+                    for (let dx = -e; dx <= e; dx++)
+                      if (!mask[(y + dy) * W + x + dx]) {
+                        ok = 0
+                        break
+                      }
+                  out[y * W + x] = ok
+                }
+              return out
+            }
+            // Garis: topeng dikikis ER px (bawaan 2). Bulu: tanpa kikis (ERF, bawaan 0). Retakan kain: kikis 1 px.
+            const er = erode(ER)
+            const erFur = erode(ERF)
+            const erKain = erode(1)
+            const count = (vi, test, m = er) => {
+              const [ox, oy] = cellAt(vi)
+              let c = 0
+              for (let y = 0; y < H; y++)
+                for (let x = 0; x < W; x++)
+                  if (m[y * W + x]) {
+                    const i = px(ox + x, oy + y)
+                    if (test(data[i], data[i + 1], data[i + 2])) c++
+                  }
+              return c
+            }
+            const item = {
+              line: count(VARIANTS.indexOf('ln'), (r, gg, b) => r > 180 && b > 180 && gg < 90),
+              fur: count(
+                VARIANTS.indexOf('fur'),
+                (r, gg, b) => gg > 180 && r < 90 && b < 90,
+                erFur,
+              ),
+              crack: kainCheck
+                ? count(
+                    VARIANTS.indexOf('kain'),
+                    (r, gg, b) => !(b > 200 && r < 60 && gg < 60),
+                    erKain,
+                  )
+                : 0,
+            }
+            if (seamCheck) {
+              // Jahitan: per sisi tepat satu komponen terhubung, ujungnya menyentuh garis siluet (merah dalam 2 px),
+              // dan di frame pertama (tanpa rotasi badan) kiri dan kanan cerminan satu sama lain.
+              const [sx, sy] = cellAt(VARIANTS.indexOf('seam'))
+              const cyan = new Uint8Array(W * H)
+              const red = new Uint8Array(W * H)
+              for (let y = 0; y < H; y++)
+                for (let x = 0; x < W; x++) {
+                  const i = px(sx + x, sy + y)
+                  const r = data[i],
+                    gg = data[i + 1],
+                    b = data[i + 2]
+                  if (r < 90 && gg > 180 && b > 180) cyan[y * W + x] = 1
+                  if (r > 180 && gg < 90 && b < 90) red[y * W + x] = 1
+                }
+              const half = W / 2
+              const side = (lo, hi) => {
+                const seen = new Uint8Array(W * H)
+                let comps = 0
+                let touch = false
+                for (let y = 0; y < H; y++)
+                  for (let x = lo; x < hi; x++) {
+                    const k = y * W + x
+                    if (!cyan[k] || seen[k]) continue
+                    let size = 0
+                    const st = [k]
+                    seen[k] = 1
+                    while (st.length) {
+                      const q = st.pop()
+                      size++
+                      const qx = q % W,
+                        qy = (q - qx) / W
+                      for (let dy = -2; dy <= 2; dy++)
+                        for (let dx = -2; dx <= 2; dx++) {
+                          const nx = qx + dx,
+                            ny = qy + dy
+                          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue
+                          const nk = ny * W + nx
+                          if (red[nk]) touch = true
+                          if (
+                            Math.abs(dx) <= 1 &&
+                            Math.abs(dy) <= 1 &&
+                            nx >= lo &&
+                            nx < hi &&
+                            cyan[nk] &&
+                            !seen[nk]
+                          ) {
+                            seen[nk] = 1
+                            st.push(nk)
+                          }
+                        }
+                    }
+                    if (size >= 4) comps++
+                  }
+                return { comps, touch }
+              }
+              const L = side(0, half)
+              const R = side(half, W)
+              let inter = 0,
+                uni = 0
+              for (let y = 0; y < H; y++)
+                for (let x = 0; x < half; x++) {
+                  const a = cyan[y * W + x],
+                    b = cyan[y * W + (W - 1 - x)]
+                  if (a || b) uni++
+                  if (a && b) inter++
+                }
+              const sym = uni ? 1 - inter / uni : 0
+              const any = L.comps + R.comps > 0
+              item.seam = {
+                compL: L.comps,
+                compR: R.comps,
+                touchL: L.touch,
+                touchR: R.touch,
+                sym: +sym.toFixed(3),
+              }
+              item.seamFail =
+                any &&
+                (L.comps !== 1 || R.comps !== 1 || !L.touch || !R.touch || (first && sym > 0.25))
+            }
+            if (debug && g === 0) {
+              // Peta piksel terhitung (sian) di atas sel garis, untuk mencari sumber kegagalan.
+              const [ox, oy] = cellAt(VARIANTS.indexOf('ln'))
+              const dc = new OffscreenCanvas(W, H)
+              const dx = dc.getContext('2d')
+              const im = dx.createImageData(W, H)
+              for (let y = 0; y < H; y++)
+                for (let x = 0; x < W; x++) {
+                  const i = px(ox + x, oy + y)
+                  const o = (y * W + x) * 4
+                  const hit =
+                    er[y * W + x] && data[i] > 180 && data[i + 2] > 180 && data[i + 1] < 90
+                  im.data[o] = hit ? 0 : data[i] * (er[y * W + x] ? 1 : 0.4)
+                  im.data[o + 1] = hit ? 255 : data[i + 1] * (er[y * W + x] ? 1 : 0.4)
+                  im.data[o + 2] = hit ? 255 : data[i + 2] * (er[y * W + x] ? 1 : 0.4)
+                  im.data[o + 3] = 255
+                }
+              dx.putImageData(im, 0, 0)
+              const blob = await dc.convertToBlob()
+              const buf = new Uint8Array(await blob.arrayBuffer())
+              let bin = ''
+              for (const b of buf) bin += String.fromCharCode(b)
+              item.debug = btoa(bin)
+            }
+            out.push(item)
+          }
+          return out
+        },
+        {
+          b64: shot.toString('base64'),
+          n: sets.length * CATS.length,
+          W: CELL_W,
+          H: CELL_H,
+          VARIANTS,
+          debug: !!process.env.DEBUG && f === 0,
+          ER: Number(process.env.ERODE ?? 2),
+          ERF: Number(process.env.ERODE_FUR ?? 0),
+          kainCheck: !process.env.NO_KAIN,
+          seamCheck: SEAM_MOODS.includes(mood),
+          first: f === 0,
+        },
+      )
+      counts = counts ? counts.map((c, i) => (isFail(c) && !isFail(res[i]) ? res[i] : c)) : res
+      if (!counts.some(isFail)) break
+    }
     if (counts[0].debug)
       fs.writeFileSync(
         path.join(outDir, `debug-${mood}.png`),
