@@ -211,18 +211,27 @@ button.tile:active {
   margin: 0;
 }
 
+.priceBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
 .price {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
 }
 
+/* Menempel di atas bar tab supaya Beli selalu terlihat saat petak digulir. */
 .bar {
   position: sticky;
-  bottom: 0;
+  bottom: calc(78px + env(safe-area-inset-bottom));
   z-index: var(--z-header);
   padding: var(--space-3) var(--space-4);
   border-top: 2px solid var(--color-border);
@@ -292,4 +301,22 @@ button.tile:active {
   width: 24px;
   height: 24px;
   color: var(--color-locked-ink);
+}
+
+/* Tingkat harga (Spesial dan sejenisnya): chip kecil di baris sendiri di bawah harga. */
+.tier {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .bar {
+    bottom: 0;
+  }
 }

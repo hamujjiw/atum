@@ -5,7 +5,7 @@ import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
-import { CATALOG, CLOSET_VERSION, inShop, priceOf, type CatalogEntry } from '@/domain/closet'
+import { CATALOG, CLOSET_VERSION, inShop, priceOf } from '@/domain/closet'
 import { SETS, type SetId } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -26,6 +26,7 @@ function Tile({
   onClick,
   sub,
   price,
+  tier,
   afford = true,
 }: {
   wear: SetId | null
@@ -37,6 +38,7 @@ function Tile({
   onClick?: () => void
   sub?: string
   price?: string
+  tier?: string
   afford?: boolean
 }) {
   const inner = (
@@ -55,9 +57,12 @@ function Tile({
       <span className={styles.name}>{name}</span>
       {sub && <span className={styles.sub}>{sub}</span>}
       {price && (
-        <span className={cx(styles.price, !afford && styles.priceOff)}>
-          <KobanIcon size={14} />
-          {price}
+        <span className={styles.priceBox}>
+          <span className={cx(styles.price, !afford && styles.priceOff)}>
+            <KobanIcon size={14} />
+            {price}
+          </span>
+          {tier && <span className={styles.tier}>{tier}</span>}
         </span>
       )}
     </>
@@ -145,11 +150,6 @@ export function Wardrobe() {
       setPreview(null)
     } else setFailed(true)
   }
-
-  const priceText = (entry: CatalogEntry) =>
-    entry.tier === 'biasa'
-      ? String(priceOf(entry))
-      : t.wardrobe.priceTier(priceOf(entry), t.wardrobe.tier[entry.tier])
 
   return (
     <div className={styles.screen}>
@@ -268,7 +268,10 @@ export function Wardrobe() {
                           preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
                         }
                         active={preview === id}
-                        price={have ? undefined : priceText(entry)}
+                        price={have ? undefined : String(priceOf(entry))}
+                        tier={
+                          have || entry.tier === 'biasa' ? undefined : t.wardrobe.tier[entry.tier]
+                        }
                         afford={koban >= priceOf(entry)}
                         sub={have ? t.wardrobe.owned : undefined}
                         onClick={() => setPreview(preview === id ? null : id)}

@@ -1559,7 +1559,6 @@ export const t = {
     previewing: (name: string) => `${name}, sedang dicoba`,
     trying: (name: string) => `Mencoba: ${name}`,
     tier: { biasa: 'Biasa', spesial: 'Spesial', langka: 'Langka', eksklusif: 'Eksklusif' },
-    priceTier: (price: number, tier: string) => `${formatNumber(price)} · ${tier}`,
     cityLocked: 'Buka di kotanya',
     pick: 'Ketuk set untuk mencobanya di kucingmu.',
     buy: (price: number) => `Beli · ${formatNumber(price)}`,
