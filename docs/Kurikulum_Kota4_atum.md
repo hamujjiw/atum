@@ -299,7 +299,7 @@ Roadmap menargetkan sekitar 650 kanji sampai Tokyo; 251 setelah Kobe sejalan den
 
 ### Paket kanji Okayama (29 kanji) **[Pemilik]**
 
-**Status: selesai (B1, 14 November 2026).** Kartu 回 度 億 ada di u8, u12, u16; 外 di k2-u10 dan 国 di k2-u11 (kata contohnya baru muncul di unit itu). Kata ditulis kanji lewat `kanji_form`: 地図, 乗り場, 入口, 作ります, 歩きます, 旅館, 開きます, 閉まります, 調べます, 電気, 来年, 決めます, �雪, 晴れます, 急ぎます, お城, 練習します, 重い, 軽い, 考えます, 店長, 始まります, 次. Total kanji 139; `audit.py` melapor 0 kanji tanpa kartu.
+**Status: selesai (B1, 14 November 2026).** Kartu 回 度 億 ada di u8, u12, u16; 外 di k2-u10 dan 国 di k2-u11 (kata contohnya baru muncul di unit itu). Kata ditulis kanji lewat `kanji_form`: 地図, 乗り場, 入口, 作ります, 歩きます, 旅館, 開きます, 閉まります, 調べます, 電気, 来年, 決めます, 雪, 晴れます, 急ぎます, お城, 練習します, 重い, 軽い, 考えます, 店長, 始まります, 次. Total kanji 139; `audit.py` melapor 0 kanji tanpa kartu.
 
 Tidak ada pola atau kata baru: kanji melekat ke kata yang sudah ada lewat `kanji_form` dan `kanji()` di unit tempat kata itu dikenalkan.
 
