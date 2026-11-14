@@ -158,7 +158,7 @@ Usulan ini dibandingkan dengan `docs/Pedoman_Kurikulum_atum.md` (aturan G1 sampa
 | 9 | Can-do kota | daftar sekarang di `stages.json` | ditulis ulang selaras CEFR (Fukuoka Pra-A1 sampai A1 awal) dan memuat "bilang tidak paham" dan "naik kendaraan" | G1 |
 | 10 | Cara menilai kemajuan | XP dan unit selesai | ditambah can-do yang tercapai dan **kata yang diingat setelah 7 hari** di Profil dan lembar unit; langkah baru R10 | G22 |
 | 11 | Koban | 1 XP = 1 koban | koban dari pencapaian bermakna dengan batas harian; dokumen terpisah `docs/Ekonomi_Koban_atum.md`, langkah K1 sampai K3 | G23 |
-| 12 | Huruf, kanji, dan tab Kata | tidak diatur Pedoman | Pedoman bagian 13 sampai 16 (G24 sampai G43): pasangan huruf mirip tidak dikenalkan bersamaan dan dilatih sebagai kontras, romaji per huruf hanya untuk huruf yang belum dikenal dengan saran mematikan, kanji dikenalkan lewat kata yang sudah dikenal dengan satu komponen, menulis kanji opsional, **kata koleksi** supaya kata benda bergambar yang keluar dari pelajaran Fukuoka tidak hilang dari tab Kata, satu jadwal hafalan per kata. Langkah H1 sampai H5 (3.7) | G24 sampai G43 |
+| 12 | Huruf, kanji, dan tab Kata | tidak diatur Pedoman | Pedoman bagian 13 sampai 16 (G24 sampai G43): pasangan huruf mirip tidak dikenalkan bersamaan dan dilatih sebagai kontras, romaji per huruf dan furigana hanya Nyala atau Mati (keputusan pemilik, tanpa penyusutan otomatis) dengan kartu saran mematikan, kanji dikenalkan lewat kata yang sudah dikenal dengan satu komponen, menulis kanji opsional, **kata koleksi** supaya kata benda bergambar yang keluar dari pelajaran Fukuoka tidak hilang dari tab Kata, satu jadwal hafalan per kata. Langkah H1 sampai H5 (3.7) | G24 sampai G43 |
 
 Bagian 2.1 sampai 2.7 di bawah sudah diperbarui dengan perubahan ini.
 
@@ -354,8 +354,8 @@ Pedoman bagian 13 sampai 16 menambah aturan untuk tab Huruf dan tab Kata. Dampak
 | Langkah | Model | Ukuran | Isi | Butuh dulu |
 | --- | --- | --- | --- | --- |
 | H1 | Sonnet | kecil | Generator dan pemeriksa: `collect()` kata koleksi (hanya tab Kata), pemeriksa id kata tab Kata yang hilang (daftar dasar `content/migrations/words-baseline.json`), pasangan huruf mirip tidak di sesi yang sama, kanji tanpa kata yang sudah dikenal, `kanji(..., hint=)` | R0; sebelum R2 |
-| H2 | Sonnet | kecil | Romaji per huruf mengikuti G30, status lancar huruf (G29), kartu saran mematikan romaji sekali per aksara | sesi tampilan romaji per huruf selesai |
-| H3 | Sonnet | sedang | Tab Huruf: kartu kontras pasangan mirip dan petunjuk bentuk (kana); kartu kanji mulai dari kata, komponen dan pengait, bacaan sesudah menjawab, frekuensi pemecah seri, menggores kanji opsional dengan pengaturan, tawaran Furigana Otomatis | H4 |
+| H2 | Sonnet | kecil | Status lancar huruf (G29) dan kartu saran mematikan romaji sekali per aksara (G30); romaji per huruf tetap di setiap huruf selama Nyala | sesi tampilan romaji per huruf selesai |
+| H3 | Sonnet | sedang | Tab Huruf: kartu kontras pasangan mirip dan petunjuk bentuk (kana); kartu kanji mulai dari kata, komponen dan pengait, bacaan sesudah menjawab di sesi kanji, frekuensi pemecah seri, menggores kanji opsional dengan pengaturan | H4 |
 | H4 | **Opus** | sedang | Konten: petunjuk bentuk untuk huruf di pasangan mirip (sekitar 40), pengait komponen untuk 253 kanji (Indonesia dan Inggris), kata koleksi Hiroshima, Okayama, dan Kobe (paling banyak 4 per unit, opsional) | H1 |
 | H5 | Sonnet | sedang | Tab Kata: judul topik unit, soal dengar lalu pilih, soal produktif untuk kata level 2, satu jadwal hafalan per kata (G42), "N kata kamu ingat" | R4 (id unit baru); berbagi `rememberedCount` dengan R10 |
 
@@ -373,4 +373,4 @@ Pedoman bagian 13 sampai 16 menambah aturan untuk tab Huruf dan tab Kata. Dampak
 | 8 | Unit katakana (11 Menu katakana, 12 Barang di kota) dibubarkan jadi Unit 13 Di konbini dan 14 Di toko, kata katakana masuk ke situasinya (Pedoman G11)? | **Ya** |
 | 9 | Ulangan unit memuat 20 sampai 30% soal dari dua unit sebelumnya (kumulatif), mulai Unit 3? Ulangan jadi sedikit lebih sulit, tapi kelulusannya membuktikan ingatan. | **Ya** |
 | 10 | Profil dan lembar unit menampilkan can-do tercapai dan "kata yang kamu ingat setelah seminggu" (R10)? | **Ya**, sesudah R5 |
-| 11 | Aturan huruf, kanji, dan tab Kata (Pedoman bagian 13 sampai 16) dan langkah H1 sampai H5? Tujuh keputusan rinciannya di Pedoman 16.3 (romaji per huruf, saran mematikan, menulis kanji, isi tab Kata, satu jadwal hafalan, kartu kanji, petunjuk bentuk kana). | **Ya**, dengan rekomendasi Pedoman 16.3 |
+| 11 | Aturan huruf, kanji, dan tab Kata (Pedoman bagian 13 sampai 16) dan langkah H1 sampai H5? Tujuh keputusan rinciannya di Pedoman 16.3 (romaji per huruf sudah diputuskan pemilik: Nyala atau Mati; saran mematikan, menulis kanji, isi tab Kata, satu jadwal hafalan, kartu kanji, petunjuk bentuk kana). | **Ya**, dengan rekomendasi Pedoman 16.3 |

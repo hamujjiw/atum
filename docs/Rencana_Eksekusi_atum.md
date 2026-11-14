@@ -534,8 +534,8 @@ Acuan: **`docs/Pedoman_Kurikulum_atum.md` bagian 13 sampai 16** (G24 sampai G43;
 | Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
 | --- | --- | --- | --- | --- | --- | --- |
 | H1 | Sonnet | kecil | Generator dan pemeriksa: `collect()` kata koleksi, daftar dasar id tab Kata dan pemeriksa kata hilang, pasangan huruf mirip tidak di sesi yang sama, kanji tanpa kata yang dikenal, `kanji(..., hint=)` | `core.py`, `build.py`, `scripts/check-content.mjs`, `content/migrations/words-baseline.json` | diff `content/` kosong selain daftar dasar; `check:content` lolos | R0; **sebelum R2** |
-| H2 | Sonnet | kecil | Romaji per huruf (G30): Nyala hanya untuk huruf di bawah level 2; status lancar (G29); kartu saran mematikan romaji sekali per aksara | `src/domain/readingMode.ts`, `kanaSession.ts`, komponen bacaan, `id.ts`, `en.ts` | tes unit domain; `tests/e2e/domain.spec.ts`, `flows.spec.ts`, `screens.spec.ts` | sesi tampilan romaji per huruf selesai |
-| H3 | Sonnet | sedang | Tab Huruf: kartu kontras dan petunjuk bentuk kana; kartu kanji mulai dari kata, komponen dan pengait, bacaan sesudah menjawab, frekuensi pemecah seri, menggores kanji opsional (pengaturan bawaan Mati), tawaran Furigana Otomatis sekali | `kanaSession.ts`, `kanjiSession.ts`, `src/screens/kana/`, `TraceExercise`, `id.ts`, `en.ts` | tes domain di `tests/e2e/domain.spec.ts`; tab Huruf di `flows.spec.ts` | H4 |
+| H2 | Sonnet | kecil | Status lancar huruf (G29) dan kartu saran mematikan romaji sekali per aksara (G30); tampilan romaji tidak diubah (Nyala = setiap huruf, keputusan pemilik) | `src/domain/readingMode.ts`, `kanaSession.ts`, komponen bacaan, `id.ts`, `en.ts` | tes unit domain; `tests/e2e/domain.spec.ts`, `flows.spec.ts`, `screens.spec.ts` | sesi tampilan romaji per huruf selesai |
+| H3 | Sonnet | sedang | Tab Huruf: kartu kontras dan petunjuk bentuk kana; kartu kanji mulai dari kata, komponen dan pengait, bacaan sesudah menjawab, frekuensi pemecah seri, menggores kanji opsional (pengaturan bawaan Mati) | `kanaSession.ts`, `kanjiSession.ts`, `src/screens/kana/`, `TraceExercise`, `id.ts`, `en.ts` | tes domain di `tests/e2e/domain.spec.ts`; tab Huruf di `flows.spec.ts` | H4 |
 | H4 | **Opus** | sedang | Konten: petunjuk bentuk sekitar 40 kana di pasangan mirip, pengait komponen 253 kanji (Indonesia dan Inggris), kata koleksi kota lain (opsional, paling banyak 4 per unit) | `tools/content-generator/kana_hints.py`, spesifikasi `kanji()` per kota, `content/i18n/en.json` | `check:content` lolos; tabel contoh untuk pemilik | H1 |
 | H5 | Sonnet | sedang | Tab Kata: judul topik unit, dengar lalu pilih, soal produktif untuk kata level 2, satu jadwal hafalan per kata (G42), "N kata kamu ingat" | `wordSession.ts`, `srs.ts`, `practice.ts`, `sessionMix.ts`, `src/screens/words/`, `id.ts`, `en.ts` | tes unit domain; `tests/e2e/domain.spec.ts`, `flows.spec.ts` | R4; berbagi `rememberedCount` dengan R10 |
 
@@ -559,11 +559,11 @@ Tes: tidak perlu e2e.
 
 ```
 Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H2 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G29 dan G30. Mulai hanya kalau tampilan romaji per huruf (Nyala/Mati) sudah tergabung ke branch default; baca dulu kodenya dan Keputusan bagian 1 (Bantuan romaji).
-1. Nyala: romaji per huruf hanya di bawah huruf yang levelnya di bawah 2 (fungsi murni di src/domain/readingMode.ts atau berkas yang dipakai sesi itu). Mati: tanpa romaji, ketuk kata tetap memberi bacaan. Soal huruf dan tes penempatan tanpa romaji.
+1. Jangan mengubah tampilan romaji: keputusan pemilik, saat Nyala setiap huruf selalu punya romaji, tanpa penyusutan menurut level hafalan. Pastikan saja soal huruf dan tes penempatan tetap tanpa romaji.
 2. kanaFluency(srs, stats) di src/domain: lancar = level 4 ke atas dan rata-rata waktu jawab soal baca huruf (L01) di Latihan terakhir di bawah 3 detik. Simpan waktu yang dibutuhkan lewat progressService tanpa mengubah bentuk data kalau bisa; kalau harus berubah, ikuti aturan CURRICULUM_VERSION dan migrasi di CLAUDE.md.
-3. Kartu saran sekali per aksara saat semua huruf aksara itu lancar atau ujian gerbang kana lulus: "Kamu sudah lancar baca hiragana. Coba matikan romaji?" dengan tombol Matikan dan Nanti saja; penanda di settings tanpa migrasi. Teks di id.ts dan en.ts (CLAUDE.md aturan 3).
+3. Kartu saran sekali per aksara saat semua huruf aksara itu lancar atau ujian gerbang kana lulus: "Kamu sudah lancar baca hiragana. Coba matikan romaji?" dengan tombol Matikan dan Nanti saja; pengguna sendiri yang mematikan; penanda di settings tanpa migrasi. Teks di id.ts dan en.ts (CLAUDE.md aturan 3).
 4. Perbarui docs/Keputusan_atum.md bagian 1 (Bantuan romaji) dan 3 (Kana).
-Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts tests/e2e/screens.spec.ts --trace off.
+Tes: tes domain di tests/e2e/domain.spec.ts; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts tests/e2e/screens.spec.ts --trace off.
 ```
 
 **H3 (Sonnet)**
@@ -573,7 +573,7 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 1. Kana: sesi sesudah anggota kedua pasangan mirip dikenalkan memuat satu kartu kontras dan dua soal pembeda (pengecoh pasangannya); petunjuk bentuk tampil sebagai baris yang bisa diketuk di kartu huruf baru, tidak dibacakan dan tidak diuji. Yang melewati menulis mendapat satu soal susun huruf atau pembeda.
 2. Kanji (src/domain/kanjiSession.ts dan kartu kenalan): kartu dimulai dari kata yang sudah dikenal (bacaan kana lalu bentuk kanjinya), lalu kanji dengan arti, bacaan yang dipakai kata itu, dan hint komponen; bacaan lain kecil. Di Pelajari dan Latihan kanji, kanji tampil tanpa furigana dan bacaan muncul di lembar umpan balik. kanjiOrder memakai frekuensi sebagai pemecah seri (tabel frekuensi di content, dibuat generator; kalau belum ada sumber yang bisa diunduh, pakai urutan sekarang dan catat).
 3. Menggores kanji opsional: satu soal L08 dipandu di Pelajari kanji untuk kanji paling banyak 8 goresan, hanya kalau pengaturan "Latihan menulis kanji" Nyala (bawaan Mati), bisa dilewati, tidak dihitung kemajuan.
-4. Tawaran sekali pindah Furigana ke Otomatis setelah kanji pertama dipelajari (penanda di settings).
+4. Jangan mengubah furigana di luar sesi kanji: keputusan pemilik, saat Nyala setiap kanji selalu berfurigana (Pedoman G36).
 5. Teks id.ts dan en.ts; perbarui docs/Keputusan_atum.md bagian 2 (Kanji) dan 3 (Tab Huruf, Kana, Menulis huruf).
 Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts --trace off; tangkapan layar kartu kanji 360 x 640.
 ```
