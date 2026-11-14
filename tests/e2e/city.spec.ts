@@ -62,3 +62,16 @@ test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka'
   await page.goto('/belajar')
   await expect(page).toHaveURL(/\/belajar/)
 })
+
+test('kota: tamat Okayama, kucing tiba di Kobe lalu peta Kobe sampai Tahap 8 terbuka', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Kobe/)
+  await expect(page).toHaveURL(/\/tiba\?kota=kobe/)
+  await button(page, 'Lewati').click()
+  await expect(page.getByRole('heading', { name: 'Selamat datang di Kobe!' })).toBeVisible()
+  await button(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Kobe/ })).toBeVisible()
+  await expect(page.getByText('Sampai Jumpa, Kobe').first()).toBeAttached()
+})

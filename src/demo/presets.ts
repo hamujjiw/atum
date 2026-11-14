@@ -23,6 +23,7 @@ export const PRESETS = [
   'mulaiTahap8',
   'siapTiket',
   'mulaiHiroshima',
+  'mulaiKobe',
   'siapSurat',
   'ujiStatus',
 ] as const
@@ -273,6 +274,10 @@ function stagesDone(now: number, last: number, xp: number): AppState {
 
 const KOTA1_STAGES = course.stages.filter((stage) => cityOfStage(course, stage) === FIRST_CITY)
 const KOTA1_LAST = KOTA1_STAGES.at(-1)?.id ?? 1
+// Tahap terakhir sebelum Kobe: semua kota sebelumnya selesai, jadi peta Kobe terbuka tanpa tes tiket.
+const BEFORE_KOBE =
+  course.stages[course.stages.findIndex((stage) => cityOfStage(course, stage) === 'kobe') - 1]
+    ?.id ?? KOTA1_LAST
 
 /** Belum pernah tiba di `city`, supaya layar tibanya diputar. */
 function arriving(state: AppState, city: string): AppState {
@@ -326,6 +331,8 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
       return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':
       return withMascot(arriving(stagesDone(now, KOTA1_LAST, 1300), 'hiroshima'), 'mochi')
+    case 'mulaiKobe':
+      return withMascot(arriving(stagesDone(now, BEFORE_KOBE, 9600), 'kobe'), 'miko')
     case 'siapSurat':
       // Ujian tahap pemicu surat-h3 lulus, tapi suratnya belum dibuka.
       return withMascot(stagesDone(now, 4, 900), 'atum')

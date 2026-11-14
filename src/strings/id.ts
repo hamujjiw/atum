@@ -1138,6 +1138,10 @@ export const t = {
         name: 'Mulai Hiroshima',
         detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
       },
+      mulaiKobe: {
+        name: 'Mulai Kobe',
+        detail: 'Semua unit sampai Okayama selesai, kucingmu baru tiba di Kobe',
+      },
       siapSurat: {
         name: 'Siap surat',
         detail: 'Ujian Hiroshima Tahap 3 baru lulus, surat pertamamu belum dibuka',

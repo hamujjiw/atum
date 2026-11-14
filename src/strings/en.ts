@@ -1117,6 +1117,10 @@ export const t: Strings = {
         name: 'Start Hiroshima',
         detail: 'Every Fukuoka unit done, your cat just arrived in Hiroshima',
       },
+      mulaiKobe: {
+        name: 'Start Kobe',
+        detail: 'Every unit through Okayama done, your cat just arrived in Kobe',
+      },
       siapSurat: {
         name: 'Letter ready',
         detail: 'Hiroshima Stage 3 exam just passed, your first letter is still sealed',
