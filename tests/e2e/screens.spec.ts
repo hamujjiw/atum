@@ -306,3 +306,15 @@ test('surat: preset demo Siap surat menawarkan surat pertama', async ({ page }) 
     timeout: 8000,
   })
 })
+
+test('mode romaji: ubin susun kalimat tidak mencampur romaji dan furigana kana', async ({
+  page,
+}) => {
+  await page.goto('/_komponen')
+  const tiles = page.getByTestId('tiles').first()
+  await expect(tiles.locator('rt').first()).toBeVisible()
+  const kinds = await tiles.locator('rt').evaluateAll((nodes) => nodes.map((node) => node.lang))
+  expect(kinds.length).toBe(4)
+  expect(new Set(kinds)).toEqual(new Set(['ja-Latn']))
+  await expect(tiles).toContainText('mimasu')
+})
