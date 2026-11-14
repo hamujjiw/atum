@@ -74,7 +74,7 @@ Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar u
 | 5 | じちかい (自治 4.096), ちらし 9.051, しめきり 13.048, じゅうたい 7.472, ちこく 6.062, おうだんほどう (横断 8.395), まにあいます 8.433, たすけます 6.937, のりおくれます (乗り遅れ 18.330), ぶつかります 16.083, すべります 17.905, あぶなく 25.920, ほっと 7.647, ねぼう 18.372 | Tetap: semuanya kejadian sehari-hari untuk pola おかげで, せいで, ところでした. **Diterapkan B8:** さんか dijadikan kata kerja さんかします (bentuk さんか + します terpotong jadi さん + 貸します); のりおくれます ditulis 乗り遅れます karena 乗 dan 遅 sudah berkartu, まにあいます 間に合います, たすけます 助けます. たすかった (bagian 5) dikenalkan di jalur utama Unit 10. Unit 9 dan Unit 10 masing-masing 16 kata. **Diperbaiki B9:** kalimat ために (sebab) jadi 事故のために、でんしゃが動いていません, karena でんしゃがとまっています terpotong jadi と + まって (とまります belum dikenalkan). |
 | 6 | ひなんじょ (避難 2.561), ひじょうぐち (非常口 44.824), ぼうさい 6.343, かいちゅうでんとう (懐中 22.769), ペットボトル 9.653, ゆれます 9.390, かくれます 16.985, おちつきます 6.868, すぐに, くさとり, ごみひろい, あとかたづけ, かたづけます 13.220, はこびます 6.439, ならびます 5.372, まかせます 9.938, いやいや, でかけます 7.806 | **Disetujui:** かいちゅうでんとう diganti ライト (2.078); すぐに bukan kata baru (すぐ sudah dikenal), slotnya diisi kata lain. Kata siaga dan kegiatan warga tetap (papan 非常口, latihan bencana). **Diterapkan B9:** ライト dipakai; slot すぐに diisi まさか (ungkapan bagian 5 untuk Unit 11, jadi Unit 13 tidak perlu mengenalkannya lagi). 階 diganti 逃 (逃げます) karena 階段 butuh 段 yang belum berkartu dan 階 sebagai penghitung lantai belum dikenalkan; papan 階段 tidak dibuat. 地震, 非常口, 非常食, 安全, 危険, 落ち着きます, 逃げます, 運びます, dan 出かけます ditulis kanji; 危なく dan 全部 diberi kanji. あぶない tidak ditambahkan supaya tidak bersaing arti dengan きけん. Unit 11 16 kata, Unit 12 14 kata. Bentuk kausatif-pasif ditambahkan ke `conj()` di `core.py` (jenis `cpass`: させられ untuk -ru dan する, bentuk pendek -aされ untuk -u kecuali yang berakhir す). |
 | 7 | パンや, ケーキや, ちゅうかがい, ぶたまん (肉まん 26.949), スイーツ 6.003, おしゃべり 8.459, まあね, ようかん 24.103, いじんかん, かざみどり, ふうりん 31.772, おとなしい 20.360, こわがります, ほしがります, いやがります, はずかしがります, はで 5.636, じみ 5.095 | **Disetujui:** ようかん diganti プリン (7.418, kue khas Kobe); ふうりん boleh diganti kata benda bergambar yang lebih umum. ちゅうかがい, ぶたまん, いじんかん, かざみどり tetap (khas Kobe); bentuk がります tetap karena itu polanya. **Diterapkan B10:** プリン dipakai; ふうりん diganti ふく⭐ (baju, dibutuhkan pola みたいな, らしい, っぽい, はで, じみ). まさか sudah di Unit 11, slotnya diisi やくそく (pola っけ: やくそく、何時だっけ) dan 外国 (外 dan 国 sudah berkartu, dipakai みたいな di kedua unit). Unit 14 menambah 春 dan 秋 (kanji unit, はる dan あき belum dikenal) serta 色 (色 sudah berkartu lewat 景色; いろ belum ada sebagai kata). ぶたまん, ちゅうかがい, いじんかん, dan かざみどり tetap kana (豚, 華街, 異, 風見鶏 belum berkartu); パン屋 dan ケーキ屋 ditulis kanji karena 屋 sudah berkartu. こわがります, ほしがります, いやがります, はずかしがります dikenalkan sebagai kata kerja; たがります sebagai bentuk pola sesudah pangkal kata kerja. めっちゃ tetap (warna Kansai, boleh dibuang pemilik). Unit 13 berisi 15 kata, Unit 14 18 kata. 階 tidak dikenalkan di Tahap 7: tahap ini ngobrol santai dengan teman di kafe dan Kitano, tanpa situasi lantai yang wajar; ditunda ke Tahap 8 (kalau ada situasi apartemen atau toko) atau kota berikutnya. |
-| 8 | とうばん 21.042, ちょうみりょう (調味 10.832), まないた 21.493, てつだい 6.402, つくりかた 7.196, やきます 7.992, にます 26.303, ついでに, きねんしゃしん, よせがき, おわかれかい, わかれます 9.517, あっというま 14.536, またいつか, げんきで | **Disetujui:** ちょうみりょう diganti さとう (砂糖 4.822). Sisanya tetap (giliran masak, perpisahan, ungkapan bagian 5). |
+| 8 | とうばん 21.042, ちょうみりょう (調味 10.832), まないた 21.493, てつだい 6.402, つくりかた 7.196, やきます 7.992, にます 26.303, ついでに, きねんしゃしん, よせがき, おわかれかい, わかれます 9.517, あっというま 14.536, またいつか, げんきで | **Disetujui:** ちょうみりょう diganti さとう (砂糖 4.822). Sisanya tetap (giliran masak, perpisahan, ungkapan bagian 5). **Diterapkan B11:** さとう dipakai (nenek tetangga tetap 隣のおばあさん, tidak disebut さとう). にます diganti ゆでます karena bentuk にない dan にた bentrok dengan に + ない di kalimat lain; てつだい diganti あじ karena tulisannya sama dengan pangkal てつだいます; きねんしゃしん diganti アルバム⭐ (記 belum berkartu, 写真 sudah). やさい ditulis 野菜, おわかれかい お別れ会, こんど 今度, おもいで 思い出, ざんねん 残念, しゅっぱつ 出発, あっというま あっという間, げんきで jadi ungkapan 元気でね (satu potongan, supaya 元気でした tidak terpotong jadi 元気で + した); りょうり, にく, いちばん, ほんとう, dan べつに kini ditulis 料理, 肉, 一番, 本当, 別に. むかえます ditambahkan untuk kanji 迎. のに diajarkan (pemotong sudah membaca のに sesudah bentuk biasa sejak B1). 階 dikenalkan lewat 三階 dan 何階 saja; 一階, 二階, dan 四階 dihindari karena bacaannya sama dengan 一回, 二回, 四回. Unit 15 dan Unit 16 masing-masing 15 kata. |
 
 Semua kata di daftar sudah dipastikan **belum** ada di `items.json`. Kalimat contoh adalah contoh arah, bukan kalimat final: penulis tahap memeriksanya terhadap kata yang sudah dikenalkan.
 
@@ -361,12 +361,23 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 | 12 | 洗 掃 除 待 歌 起 働 (B9 selesai; lewat 洗います, 掃除します, 待ちます, 歌 dan 歌います, 起きます, 働きます) |
 | 13 | 写 真 映 画 楽 忙 実 (B10 selesai; 実 menggantikan 有 lewat 実は, 喫 batal karena 喫茶店 butuh 茶; 写真, 映画, 楽しい, 忙しい ditulis kanji mulai unit ini) |
 | 14 | 春 夏 秋 冬 猫 弟 妹 (B10 selesai; 春 dan 秋 lewat kata baru はる dan あき, 夏 冬 猫 弟 妹 lewat なつ, ふゆ, ねこ, おとうと, いもうと) |
-| 15 | 当 番 料 理 野 菜 肉 |
-| 16 | 別 残 念 戻 発 世 帰* |
+| 15 | 当 番 料 理 野 菜 肉 階 (B11 selesai; 階 lewat 三階 dan 何階, 料理 肉 一番 本当 kini ditulis kanji) |
+| 16 | 別 残 念 戻 発 迎 神 戸 (B11 selesai; 迎 menggantikan 帰 lewat 迎えます, 神 dan 戸 menggantikan 世 lewat nama kota 神戸 karena お世話 tidak dipakai; 別に kini ditulis kanji) |
 
 \* sudah pindah ke Okayama (paket disetujui dan selesai di B1): 着, 思, 始, 有, 帰 tidak dipakai lagi di tabel Kobe, ganti dengan pengganti di bawah. Penggantinya di Kobe: Unit 4 違 (間違えます) dan 必 (必ず) (dipakai B5; 便 dan 配 batal karena 郵便局 dan 配達 butuh kanji lain), Unit 8 曇 (くもり, dipakai B7), Unit 13 実 (実は, dipakai B10; 喫 batal karena 喫茶店 butuh 茶), Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
 
 Goresan: `scripts/kanji/build-strokes.mjs` dijalankan ulang setelah generator (butuh akses ke raw.githubusercontent.com; cache di `node_modules/.cache/atum-kanjivg`). Semua 146 kanji baru (5 Hiroshima, 29 Okayama, 112 Kobe) ada di KanjiVG.
+
+### Jumlah akhir Kobe (B11, 14 November 2026)
+
+| | Jumlah |
+| --- | --- |
+| Kosakata | 254 kata di 16 unit (14 sampai 18 per unit), 87 kata bergambar untuk tab Kata |
+| Kanji | 114 (7 per unit, 8 di Unit 15 dan 16 karena 階 dan 神戸 ditambahkan); total aplikasi 253 |
+| Papan kota | 6: 燃えるごみ, 静かに, 港, 非常口, 危険, 神戸 |
+| Ditunda | papan 資源ごみ, 避難所, 階段, 駐車場 (資, 源, 避, 難, 段, dan 駐 belum berkartu); 一階 dan 二階 (bacaan sama dengan 一回 dan 二回); 記 (記念写真); お世話になりました |
+
+`audit.py` melapor 0 kanji tanpa kartu dan 0 kata kana yang kanjinya sudah berkartu.
 
 ## 10. Aset Kobe
 
