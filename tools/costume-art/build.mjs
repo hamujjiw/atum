@@ -526,6 +526,31 @@ const NEW = {
   },
 }
 
+// Kimono: topi final dari lembar gaya; badan dibangun ulang dari kerangka dengan warna dan detail depan yang sama,
+// jadi tabung hanya berisi warna dasar dan motif titiknya statis bertopeng (revisi 12). Obi turun 2 satuan (mulai
+// y 197 seperti Ninja): garis atasnya dulu bertemu sudut manset tempat telapak menyembul, sehingga 2 px bulu
+// terbaca di dalam topeng (Miko, diam, t 1,85 s).
+const KIMONO_BODY = body({
+  base: '#F8CFE0',
+  cuff: '#F2BFD5',
+  seam: '#E3A2BF',
+  motif: {
+    size: 11,
+    tile: '<circle cx="2.75" cy="2.75" r="2" fill="#FFFFFF"/><circle cx="8.25" cy="8.25" r="2" fill="#FFFFFF"/>',
+  },
+  front:
+    shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', C.cream) +
+    shape('M100 171 Q108 189 126 202 Q131 200 133 196 Q117 187 109 171 Z', C.cream) +
+    shape(
+      'M64 197 Q120 206 176 197 Q178 202 176 207 Q120 216 64 207 Q62 202 64 197 Z',
+      C.butter,
+      2.4,
+    ) +
+    line('M66 202.5 Q120 211.5 174 202.5', C.pinkDeep, 2.2) +
+    dot(120, 207, 4, C.pinkDeep) +
+    shine(84, 190, 5, 2.5, -60),
+})
+
 /** Bunga asagao (morning glory) membulat: kelopak bundar, bintang putih di tengah, putik mentega. */
 function asagao(cx, cy, r, fill) {
   const rays = [0, 72, 144, 216, 288]
@@ -624,6 +649,7 @@ for (const [id, v] of Object.entries(HAT_VARIANTS))
 
 const ART = {}
 for (const id of ORDER) ART[id] = FINAL.includes(id) ? readFinal(id) : NEW[id]
+ART.kimono = { ...ART.kimono, body: KIMONO_BODY }
 
 const esc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 const entries = ORDER.map((id) => {
