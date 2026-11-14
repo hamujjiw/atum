@@ -101,7 +101,7 @@
       "choices": [
         "このおにぎりは大きくて、食べにくいです。",
         "この本はえいごの本ですか。",
-        "この学校は古いです。"
+        "このカレーはちょっとからすぎます。"
       ],
       "answer": "このおにぎりは大きくて、食べにくいです。",
       "items": [
@@ -115,91 +115,28 @@
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "そのうわさはほんとうですか",
+      "audioText": "このカレーはちょっとからすぎます",
       "choices": [
-        "そのうわさはほんとうですか。",
-        "それはほんとうですか。",
-        "そのケータイはだれのですか。"
+        "このカレーはちょっとからすぎます。",
+        "このいすはこわれています。",
+        "このえいがはおもしろいです。"
       ],
-      "answer": "そのうわさはほんとうですか。",
-      "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+      "answer": "このカレーはちょっとからすぎます。",
+      "items": ["pattern:sugimasu", "vocab:kono", "vocab:karee", "vocab:chotto", "vocab:karai"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "岡山のももはとてもおいしいそうです。",
-        "audioText": "おかやまのももはとてもおいしいそうです"
+        "jp": "先生はいそがしそうです。",
+        "audioText": "せんせいはいそがしそうです"
       },
-      "tokens": ["Katanya", "persik", "Okayama", "enak", "sekali"],
-      "distractors": ["hobi", "kunci", "kanan"],
-      "items": ["pattern:sou-denbun", "vocab:okayama", "vocab:momo", "vocab:totemo", "vocab:oishii"]
+      "tokens": ["Gurunya", "kelihatannya", "sibuk"],
+      "distractors": ["festival", "belok", "menyenangkan"],
+      "items": ["pattern:sou-mitame", "vocab:sensei", "vocab:isogashii"]
     },
     {
       "id": "e11",
-      "type": "L03",
-      "prompt": {
-        "jp": "みんなたのしそうですね。",
-        "audioText": "みんなたのしそうですね"
-      },
-      "choices": [
-        "Semuanya kelihatan senang, ya.",
-        "Sudah jadi panas, ya.",
-        "Payung ini bagus, ya."
-      ],
-      "answer": "Semuanya kelihatan senang, ya.",
-      "items": ["pattern:sou-mitame", "pattern:ne", "vocab:tanoshii"]
-    },
-    {
-      "id": "e12",
-      "type": "L06",
-      "prompt": {
-        "id": "Menurutmu yang mana yang bagus?"
-      },
-      "tokens": ["どれ", "が", "いい", "と", "思います", "か"],
-      "distractors": ["うわさ", "を"],
-      "items": ["vocab:ii", "vocab:omoimasu"]
-    },
-    {
-      "id": "e13",
-      "type": "L09",
-      "prompt": {
-        "id": "Kucingnya kayaknya ngantuk.",
-        "before": "",
-        "after": "はねむいみたいです。"
-      },
-      "choices": ["ねこ", "うわさ", "電気"],
-      "answer": "ねこ",
-      "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
-    },
-    {
-      "id": "e14",
-      "type": "L02",
-      "audioText": "このアプリはつかいやすいです",
-      "choices": [
-        "このアプリは使いやすいです。",
-        "この本はおもしろくないです。",
-        "このいすはこわれています。"
-      ],
-      "answer": "このアプリは使いやすいです。",
-      "items": ["pattern:yasui-nikui", "vocab:kono", "vocab:apuri", "vocab:tsukaimasu"]
-    },
-    {
-      "id": "e15",
-      "type": "L04",
-      "prompt": {
-        "id": "Kayaknya saya demam."
-      },
-      "choices": [
-        "ねつがあるみたいです。",
-        "きのうからねつがあるんです。",
-        "ねつがありますから、しごとを休みます。"
-      ],
-      "answer": "ねつがあるみたいです。",
-      "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
-    },
-    {
-      "id": "e16",
       "type": "L03",
       "prompt": {
         "jp": "飲みすぎないでください。",
@@ -207,66 +144,129 @@
       },
       "choices": [
         "Jangan minum terlalu banyak.",
-        "Katanya gurunya tidak datang.",
-        "Wah, benarkah?"
+        "Kabarnya festivalnya ramai sekali.",
+        "Menurut berita, katanya keretanya terlambat."
       ],
       "answer": "Jangan minum terlalu banyak.",
       "items": ["pattern:sugimasu", "vocab:nomimasu"]
     },
     {
+      "id": "e12",
+      "type": "L06",
+      "prompt": {
+        "id": "Semuanya kelihatan senang, ya."
+      },
+      "tokens": ["みんな", "たのしそうです", "ね"],
+      "distractors": ["うわさ", "ために"],
+      "items": ["pattern:sou-mitame", "pattern:ne", "vocab:tanoshii"]
+    },
+    {
+      "id": "e13",
+      "type": "L09",
+      "prompt": {
+        "id": "Pena ini enak dipakai menulis.",
+        "before": "この",
+        "after": "は書きやすいです。"
+      },
+      "choices": ["ペン", "うわさ", "ベッド"],
+      "answer": "ペン",
+      "items": ["pattern:yasui-nikui", "vocab:kono", "vocab:pen", "vocab:kakimasu"]
+    },
+    {
+      "id": "e14",
+      "type": "L02",
+      "audioText": "おかやまのももはとてもおいしいそうです",
+      "choices": [
+        "岡山のももはとてもおいしいそうです。",
+        "岡山のももは大きくておいしいです。",
+        "岡山のももを食べてみたいです。"
+      ],
+      "answer": "岡山のももはとてもおいしいそうです。",
+      "items": ["pattern:sou-denbun", "vocab:okayama", "vocab:momo", "vocab:totemo", "vocab:oishii"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Kucingnya kayaknya ngantuk."
+      },
+      "choices": [
+        "ねこはねむいみたいです。",
+        "店は閉まっているみたいです。",
+        "ねこはベッドの上にいますよ。"
+      ],
+      "answer": "ねこはねむいみたいです。",
+      "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
+    },
+    {
+      "id": "e16",
+      "type": "L03",
+      "prompt": {
+        "jp": "じゃ、いっしょに行こうよ。",
+        "audioText": "じゃ いっしょにいこうよ"
+      },
+      "choices": [
+        "Kalau begitu, ayo pergi bareng.",
+        "Ayo pergi bareng.",
+        "Kalau begitu, ayo makan bersama."
+      ],
+      "answer": "Kalau begitu, ayo pergi bareng.",
+      "items": ["pattern:ikou", "vocab:ja", "vocab:issho", "vocab:ikimasu"]
+    },
+    {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Sepatu ini terlalu besar.",
+        "id": "Pena ini enak dipakai menulis.",
         "before": "この",
-        "after": "は大きすぎます。"
+        "after": "は書きやすいです。"
       },
-      "choices": ["くつ", "かさ", "ケータイ"],
-      "answer": "くつ",
-      "items": ["pattern:sugimasu", "vocab:kono", "vocab:kutsu", "vocab:ookii"],
+      "choices": ["ペン", "うわさ", "シャツ"],
+      "answer": "ペン",
+      "items": ["pattern:yasui-nikui", "vocab:kono", "vocab:pen", "vocab:kakimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Kue ini kelihatannya enak, ya."
+        "id": "Katanya juga bisa lihat kembang api."
       },
       "choices": [
-        "このケーキはおいしそうですね。",
-        "このきびだんごはおいしそうですね。",
-        "このケーキはいくらですか。"
+        "花火も見られるそうです。",
+        "あの人もインドネシアじんですか。",
+        "やまださんも日本じんです。"
       ],
-      "answer": "このケーキはおいしそうですね。",
-      "items": ["pattern:sou-mitame", "pattern:ne", "vocab:kono", "vocab:keeki", "vocab:oishii"],
+      "answer": "花火も見られるそうです。",
+      "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "どれがいいと思いますか。",
-        "audioText": "どれがいいとおもいますか"
+        "jp": "ねこはねむいみたいです。",
+        "audioText": "ねこはねむいみたいです"
       },
-      "tokens": ["Menurutmu", "yang", "mana", "yang", "bagus"],
-      "distractors": ["tas", "meminjam", "cuaca"],
-      "items": ["vocab:ii", "vocab:omoimasu"],
+      "tokens": ["Kucingnya", "kayaknya", "ngantuk"],
+      "distractors": ["daging", "datang", "ringan"],
+      "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "おまつりは人が多いらしいです。",
-        "audioText": "おまつりはひとがおおいらしいです"
+        "jp": "このかばんは高すぎます。",
+        "audioText": "このかばんはたかすぎます"
       },
       "choices": [
-        "Kabarnya festivalnya ramai orang.",
-        "Kabarnya besok cuacanya bagus.",
-        "Kabarnya festivalnya ramai sekali."
+        "Tas ini terlalu mahal.",
+        "Tas ini kelihatannya ringan.",
+        "Apakah tas ini punya Mas Kim?"
       ],
-      "answer": "Kabarnya festivalnya ramai orang.",
-      "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"],
+      "answer": "Tas ini terlalu mahal.",
+      "items": ["pattern:sugimasu", "vocab:kono", "vocab:kaban", "vocab:takai"],
       "bare": true
     }
   ]

@@ -169,9 +169,15 @@ def _s_okayama(s):
           'You explain why you like Okayama: it is quiet and pretty.', OKAYAMA_SHI, [RYOKAN_TAKAI, BENRI])
 
 
+# ---------- Paket kata bergambar ----------
+iyahon_w = word('iyahon', 'イヤホン', 'イヤホン', 'earphone', 'earphones', '🎧')
+zasshi_w = word('zasshi', 'ざっし', 'ざっし', 'majalah', 'magazine', '📖')
+IYAHON = S('イヤホンでおんがくを聞きながら、あるきます。', 'Saya jalan sambil mendengarkan musik lewat earphone.', 'I walk while listening to music on earphones.', [NAGARA])
+ZASSHI = S('ざっしを読みながらコーヒーを飲みます。', 'Saya minum kopi sambil membaca majalah.', 'I drink coffee while reading a magazine.', [NAGARA])
+
 lesson(
-    lambda: sesi(sents=[NAGARA_ONGAKU, NAGARA_TEREBI, NAGARA_UTA, NAGARA_KOOHII, NAGARA_DAME, NAGARA_KAFE,
-                        NAGARA_RAJIO, NAGARA_Q],
+    lambda: sesi(new=[iyahon_w, zasshi_w], sents=[NAGARA_ONGAKU, NAGARA_TEREBI, NAGARA_UTA, NAGARA_KOOHII, NAGARA_DAME, NAGARA_KAFE,
+                        NAGARA_RAJIO, NAGARA_Q, IYAHON, ZASSHI],
                  extra=[_r_nagara, _s_nagara_dame]),
     lambda: sesi(sents=[RYOKAN_SHI, OKAYAMA_SHI, SORENI_MOMO, KAFE_SHI, RYOKAN_TAKAI, DOUSHITE_KAFE, MOMO_OISHII],
                  extra=[_r_kafe, _s_okayama]),
@@ -207,10 +213,10 @@ def _s_heya(s):
 lesson(
     lambda: sesi(sents=[DONO_RYOKAN, RYOKAN_SHI, RYOKAN_TAKAI, KOKO_NI_SHIYOU, SOU_SHIMASHOU, HEYA_HIROI, BENRI],
                  extra=[_r_dono, _r_koko, _s_heya]),
-    lambda: sesi(sents=[NAGARA_KOOHII, KAFE_IKOU, HIMA_KARA, DOUSHITE_KAFE, KAFE_SHI, SORENI_MOMO, MOMO_OISHII],
+    lambda: sesi(sents=[NAGARA_KOOHII, KAFE_IKOU, HIMA_KARA, DOUSHITE_KAFE, KAFE_SHI, SORENI_MOMO, MOMO_OISHII, IYAHON, ZASSHI],
                  extra=[_r_kafe, _r_hima, _r_nagara]),
     lambda: sesi(sents=[OKAYAMA_SHI, MOMO_OISHII, AME_KARA, TSUKARETA_KARA, NAGARA_ARUBAITO, HEYA_HIROI,
-                        DONO_RYOKAN],
+                        DONO_RYOKAN, IYAHON, ZASSHI],
                  extra=[_s_okayama, _s_ame_kara, _s_nagara_dame]),
 )
 kanji('岡', 'bukit', 'hill', 'コウ', 'おか')
@@ -358,9 +364,15 @@ CARD_TESHIMAU = card('Vてしまいました',
                      'てしまいました is for something that happened and you regret (わすれてしまいました), or something done completely (ぜんぶ食べてしまいました).',
                      [WASURETE_SHIMAU, ZENBU_TABETE])
 
+# ---------- Paket kata bergambar ----------
+denchi_w = word('denchi', 'でんち', 'でんち', 'baterai', 'battery', '🔋')
+hasami_w = word('hasami', 'はさみ', 'はさみ', 'gunting', 'scissors', '✂️')
+DENCHI = S('でんちを買っておきます。', 'Saya beli baterai dulu.', "I'll buy batteries in advance.", [TEOKU])
+HASAMI = S('はさみをなくしてしまいました。', 'Guntingku terlanjur hilang.', 'I ended up losing my scissors.', [TESHIMAU])
+
 lesson(
-    lambda: sesi(new=[kowasu], card=CARD_TESHIMAU,
-                 sents=[WASURETE_SHIMAU, NAKUSHITE_SHIMAU, KOWASHITE_SHIMAU, DOUSHITA_Q2, GOMEN]),
+    lambda: sesi(new=[kowasu, denchi_w, hasami_w], card=CARD_TESHIMAU,
+                 sents=[WASURETE_SHIMAU, NAKUSHITE_SHIMAU, KOWASHITE_SHIMAU, DOUSHITA_Q2, GOMEN, DENCHI, HASAMI]),
     lambda: sesi(sents=[ZENBU_TABETE, JUUSU_NONDE, DAIJOUBU_YO, WASURETE_SHIMAU, KAMERA_KOWARETA, GOMEN]),
     lambda: sesi(sents=[NAKUSHITE_SHIMAU, KOWASHITE_SHIMAU, ZENBU_TABETE, DOUSHITA_Q2, KOWARETE, DOA_SHIMATTE,
                         DAIJOUBU_YO]),
@@ -409,9 +421,9 @@ def _s_kippu(s):
 lesson(
     lambda: sesi(sents=[JUNBI_DEKITA, MOU_DEKITA, NIMOTSU_IRETE, KIPPU_KATTE_OKU, RYOKAN_YOYAKU, MICHI_SHIRABETE],
                  extra=[_r_junbi, _s_nimotsu, _s_kippu]),
-    lambda: sesi(sents=[DOA_AITE, DOA_SHIMATTE, DENKI_KESHITE, KAGI_OITE_ARU, MADO_AKETE_ARU, MISE_SHIMATTE],
+    lambda: sesi(sents=[DOA_AITE, DOA_SHIMATTE, DENKI_KESHITE, KAGI_OITE_ARU, MADO_AKETE_ARU, MISE_SHIMATTE, DENCHI, HASAMI],
                  extra=[_r_mado, _s_mise, _r_yoyaku]),
-    lambda: sesi(sents=[WASURETE_SHIMAU, NAKUSHITE_SHIMAU, DOUSHITA_Q2, DAIJOUBU_YO, GOMEN, JUNBI_DEKITA],
+    lambda: sesi(sents=[WASURETE_SHIMAU, NAKUSHITE_SHIMAU, DOUSHITA_Q2, DAIJOUBU_YO, GOMEN, JUNBI_DEKITA, DENCHI, HASAMI],
                  extra=[_r_wasureta, _r_gomen]),
 )
 kanji_form('akimasu', '開きます')

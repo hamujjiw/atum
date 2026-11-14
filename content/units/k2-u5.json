@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "kibidango (kue khas Okayama)"
               },
-              "choices": ["きびだんご", "メール", "乗り場", "ケータイ"],
+              "choices": ["きびだんご", "天気", "せんたくします", "かぎ"],
               "answer": "きびだんご",
               "items": ["vocab:kibidango"]
             },
@@ -51,115 +51,111 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Istirahat sebentar, yuk."
+                "id": "Ayo makan kibidango."
               },
-              "tokens": ["ちょっと", "休もう"],
-              "distractors": ["きびだんご", "が"],
-              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
+              "tokens": ["きびだんご", "を", "食べよう"],
+              "distractors": ["しんせつ", "が"],
+              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
             },
             {
               "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Kita makan apa, ya?",
+                "before": "何を",
+                "after": "か。"
+              },
+              "choices": ["食べよう", "帰ろう", "買おう"],
+              "answer": "食べよう",
+              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Iya, ayo."
+              },
+              "choices": ["うん、行こう。", "あしたくらしきへ行こうか。", "いっしょに行こう。"],
+              "answer": "うん、行こう。",
+              "items": ["pattern:ikou", "vocab:ikimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ちょっと休もう。",
+                "audioText": "ちょっとやすもう"
+              },
+              "tokens": ["Istirahat", "sebentar", "yuk"],
+              "distractors": ["bunga", "mobil", "pria"],
+              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "いっしょにいこう",
+              "choices": ["いっしょに行こう。", "あしたくらしきへ行こうか。", "うん、行こう。"],
+              "answer": "いっしょに行こう。",
+              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"]
+            },
+            {
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Ayo makan kibidango.",
                 "before": "",
                 "after": "を食べよう。"
               },
-              "choices": ["きびだんご", "おにぎり", "まんが"],
+              "choices": ["きびだんご", "おみやげ", "たんじょうび"],
               "answer": "きびだんご",
               "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Kita makan apa, ya?"
-              },
-              "choices": ["何を食べようか。", "しゅうまつ、何をしようか。", "何をしていますか。"],
-              "answer": "何を食べようか。",
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "うん、行こう。",
-                "audioText": "うん いこう"
-              },
-              "tokens": ["Iya", "ayo"],
-              "distractors": ["tenggorokan", "radio", "mata"],
-              "items": ["pattern:ikou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "なにをたべようか",
-              "choices": [
-                "何を食べようか。",
-                "しゅうまつ、何をしようか。",
-                "もしたからくじがあたったら、何を買いますか。"
-              ],
-              "answer": "何を食べようか。",
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Iya, ayo.",
-                "before": "うん、",
-                "after": "。"
-              },
-              "choices": ["行こう", "見よう", "買おう"],
-              "answer": "行こう",
-              "items": ["pattern:ikou", "vocab:ikimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Ayo makan kibidango."
+                "id": "Istirahat sebentar, yuk."
               },
-              "tokens": ["きびだんご", "を", "食べよう"],
-              "distractors": ["前", "で"],
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
+              "tokens": ["ちょっと", "休もう"],
+              "distractors": ["きびだんご", "ながら"],
+              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "ちょっと休もう。",
-                "audioText": "ちょっとやすもう"
+                "jp": "うん、行こう。",
+                "audioText": "うん いこう"
               },
-              "choices": [
-                "Istirahat sebentar, yuk.",
-                "Tolong tunggu sebentar.",
-                "Tolong bantu sebentar."
-              ],
-              "answer": "Istirahat sebentar, yuk.",
-              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
+              "choices": ["Iya, ayo.", "Ayo pergi bareng.", "Besok ke Kurashiki, yuk?"],
+              "answer": "Iya, ayo.",
+              "items": ["pattern:ikou", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ayo pergi bareng."
+                "id": "Kita makan apa, ya?"
               },
-              "choices": ["いっしょに行こう。", "うん、行こう。", "あしたくらしきへ行こうか。"],
-              "answer": "いっしょに行こう。",
-              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"],
+              "choices": [
+                "何を食べようか。",
+                "しゅうまつ、何をしようか。",
+                "スーパーへ何を買いに行きますか。"
+              ],
+              "answer": "何を食べようか。",
+              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "きびだんごを食べよう。",
-                "audioText": "きびだんごをたべよう"
+                "jp": "いっしょに行こう。",
+                "audioText": "いっしょにいこう"
               },
-              "tokens": ["Ayo", "makan", "kibidango"],
-              "distractors": ["tidur", "setengah", "bertemu"],
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"],
+              "tokens": ["Ayo", "pergi", "bareng"],
+              "distractors": ["khawatir", "baru", "earphone"],
+              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -187,90 +183,94 @@
                 "id": "Iya, ayo."
               },
               "tokens": ["うん", "行こう"],
-              "distractors": ["きびだんご", "んです"],
+              "distractors": ["きびだんご", "より"],
               "items": ["pattern:ikou", "vocab:ikimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Sudah malam, ayo pulang.",
+                "id": "Akhir pekan kita ngapain, ya?",
                 "before": "",
-                "after": "おそいから、帰ろう。"
+                "after": "、何をしようか。"
               },
-              "choices": ["もう", "とても", "たくさん"],
-              "answer": "もう",
-              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
+              "choices": ["しゅうまつ", "今", "毎日"],
+              "answer": "しゅうまつ",
+              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:shimasu"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Ayo pergi bareng."
+                "id": "Ayo foto di sini."
               },
-              "choices": ["いっしょに行こう。", "あしたくらしきへ行こうか。", "うん、行こう。"],
-              "answer": "いっしょに行こう。",
-              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"]
+              "choices": [
+                "ここでしゃしんをとろう。",
+                "ここでしゃしんをとってもいいですか。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "ここでしゃしんをとろう。",
+              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "あしたくらしきへ行こうか。",
-                "audioText": "あしたくらしきへいこうか"
+                "jp": "もうおそいから、帰ろう。",
+                "audioText": "もうおそいから かえろう"
               },
-              "tokens": ["Besok", "ke", "Kurashiki", "yuk"],
-              "distractors": ["dalam", "hotel", "kanji"],
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
+              "tokens": ["Sudah", "malam", "ayo", "pulang"],
+              "distractors": ["kimono", "pesawat", "hotel"],
+              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "しゅうまつ なにをしようか",
+              "audioText": "あしたくらしきへいこうか",
               "choices": [
-                "しゅうまつ、何をしようか。",
-                "しゅうまつは何をしたいですか。",
-                "何を食べようか。"
+                "あしたくらしきへ行こうか。",
+                "あした学校へ行きますか。",
+                "いつ日本へ行きますか。"
               ],
-              "answer": "しゅうまつ、何をしようか。",
-              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:shimasu"]
+              "answer": "あしたくらしきへ行こうか。",
+              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Ayo foto di sini.",
+                "id": "Ayo pergi bareng.",
                 "before": "",
-                "after": "でしゃしんをとろう。"
+                "after": "行こう。"
               },
-              "choices": ["ここ", "そこ", "あそこ"],
-              "answer": "ここ",
-              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
+              "choices": ["いっしょに", "ごちそうさまでした", "おかわり"],
+              "answer": "いっしょに",
+              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Ayo pergi bareng."
+                "id": "Besok ke Kurashiki, yuk?"
               },
-              "tokens": ["いっしょに", "行こう"],
-              "distractors": ["きびだんご", "に"],
-              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"]
+              "tokens": ["あした", "くらしき", "へ", "行こう", "か"],
+              "distractors": ["きびだんご", "ね"],
+              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "あしたくらしきへ行こうか。",
-                "audioText": "あしたくらしきへいこうか"
+                "jp": "もうおそいから、帰ろう。",
+                "audioText": "もうおそいから かえろう"
               },
               "choices": [
-                "Besok ke Kurashiki, yuk?",
-                "Apakah besok Anda pergi ke sekolah?",
-                "Kapan Anda pergi ke Jepang?"
+                "Sudah malam, ayo pulang.",
+                "Aku capek, jadi mau pulang.",
+                "Apakah Anda sudah mengerjakan PR?"
               ],
-              "answer": "Besok ke Kurashiki, yuk?",
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
+              "answer": "Sudah malam, ayo pulang.",
+              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
             },
             {
               "id": "q10",
@@ -278,8 +278,8 @@
               "audioText": "ここでしゃしんをとろう",
               "choices": [
                 "ここでしゃしんをとろう。",
-                "ここでしゃしんをとらないでください。",
-                "ここでしゃしんをとってもいいですか。"
+                "ここでしゃしんをとってもいいですか。",
+                "ここでしゃしんをとらないでください。"
               ],
               "answer": "ここでしゃしんをとろう。",
               "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
@@ -303,12 +303,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "うん、行こう。",
-                "audioText": "うん いこう"
+                "jp": "いっしょに行こう。",
+                "audioText": "いっしょにいこう"
               },
-              "tokens": ["Iya", "ayo"],
-              "distractors": ["komputer", "tidur", "kartu"],
-              "items": ["pattern:ikou", "vocab:ikimasu"],
+              "tokens": ["Ayo", "pergi", "bareng"],
+              "distractors": ["belakang", "ujian", "menyeberang"],
+              "items": ["pattern:ikou", "vocab:issho", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -322,7 +322,7 @@
               "prompt": {
                 "id": "memutuskan"
               },
-              "choices": ["決めます", "きびだんご", "スプーン", "あかい"],
+              "choices": ["決めます", "きびだんご", "カフェ", "おかし"],
               "answer": "決めます",
               "items": ["vocab:kimemasu"]
             },
@@ -332,11 +332,7 @@
               "prompt": {
                 "id": "Ayo makan kibidango."
               },
-              "choices": [
-                "きびだんごを食べよう。",
-                "何を食べようか。",
-                "しゅうまつ、何をしようか。"
-              ],
+              "choices": ["きびだんごを食べよう。", "何を食べようか。", "ここでしゃしんをとろう。"],
               "answer": "きびだんごを食べよう。",
               "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
             },
@@ -344,23 +340,23 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Istirahat sebentar, yuk."
+                "id": "Besok ke Kurashiki, yuk?"
               },
-              "tokens": ["ちょっと", "休もう"],
-              "distractors": ["決めます", "じゃないです"],
-              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
+              "tokens": ["あした", "くらしき", "へ", "行こう", "か"],
+              "distractors": ["決めます", "ながら"],
+              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Oke, begitu saja.",
-                "before": "",
-                "after": "、そうしよう。"
+                "id": "Oke, kita pilih Kurashiki.",
+                "before": "じゃ、くらしきに",
+                "after": "。"
               },
-              "choices": ["じゃ", "おねがいします", "ごちそうさまでした"],
-              "answer": "じゃ",
-              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
+              "choices": ["決めよう", "歩こう", "休もう"],
+              "answer": "決めよう",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
             },
             {
               "id": "q5",
@@ -371,7 +367,7 @@
               "choices": [
                 "何を食べようか。",
                 "しゅうまつ、何をしようか。",
-                "何をしながら、べんきょうしますか。"
+                "ひまなとき、何をしますか。"
               ],
               "answer": "何を食べようか。",
               "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"]
@@ -380,24 +376,20 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "あしたくらしきへ行こうか。",
-                "audioText": "あしたくらしきへいこうか"
+                "jp": "もうおそいから、帰ろう。",
+                "audioText": "もうおそいから かえろう"
               },
-              "tokens": ["Besok", "ke", "Kurashiki", "yuk"],
-              "distractors": ["memutuskan", "okonomiyaki", "sushi"],
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
+              "tokens": ["Sudah", "malam", "ayo", "pulang"],
+              "distractors": ["memutuskan", "earphone", "belanja"],
+              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "ここでしゃしんをとろう",
-              "choices": [
-                "ここでしゃしんをとろう。",
-                "ここでしゃしんをとってもいいですか。",
-                "ここでしゃしんをとらないでください。"
-              ],
-              "answer": "ここでしゃしんをとろう。",
-              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
+              "audioText": "ちょっとやすもう",
+              "choices": ["ちょっと休もう。", "ちょっとまってください。", "あしたはちょっと…。"],
+              "answer": "ちょっと休もう。",
+              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
             },
             {
               "id": "q8",
@@ -407,7 +399,7 @@
                 "before": "しゅうまつ、何を",
                 "after": "か。"
               },
-              "choices": ["しよう", "決めよう", "休もう"],
+              "choices": ["しよう", "決めよう", "帰ろう"],
               "answer": "しよう",
               "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:shimasu"]
             },
@@ -415,52 +407,52 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Sudah malam, ayo pulang."
+                "id": "Ayo foto di sini."
               },
-              "tokens": ["もう", "おそい", "から", "帰ろう"],
-              "distractors": ["きびだんご", "な"],
-              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
+              "tokens": ["ここ", "で", "しゃしん", "を", "とろう"],
+              "distractors": ["決めます", "が"],
+              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "じゃ、くらしきに決めよう。",
-                "audioText": "じゃ くらしきにきめよう"
+                "jp": "じゃ、そうしよう。",
+                "audioText": "じゃ そうしよう"
               },
               "choices": [
+                "Oke, begitu saja.",
                 "Oke, kita pilih Kurashiki.",
-                "Kalau begitu, yang ini saja.",
-                "Besok ke Kurashiki, yuk?"
+                "Akhir pekan kita ngapain, ya?"
               ],
-              "answer": "Oke, kita pilih Kurashiki.",
-              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
+              "answer": "Oke, begitu saja.",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Besok ke Kurashiki, yuk?"
+                "id": "Sudah malam, ayo pulang."
               },
               "choices": [
-                "あしたくらしきへ行こうか。",
-                "あした学校へ行きますか。",
-                "あしたはたらきますか。"
+                "もうおそいから、帰ろう。",
+                "つかれたから、もう帰る。",
+                "雨がふっていますから、うちでテレビを見ます。"
               ],
-              "answer": "あしたくらしきへ行こうか。",
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"],
+              "answer": "もうおそいから、帰ろう。",
+              "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "何を食べようか。",
-                "audioText": "なにをたべようか"
+                "jp": "あしたくらしきへ行こうか。",
+                "audioText": "あしたくらしきへいこうか"
               },
-              "tokens": ["Kita", "makan", "apa", "ya"],
-              "distractors": ["memutuskan", "delapan", "pagi"],
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"],
+              "tokens": ["Besok", "ke", "Kurashiki", "yuk"],
+              "distractors": ["memutuskan", "pulpen", "komputer"],
+              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -498,7 +490,7 @@
               "prompt": {
                 "id": "tahun depan"
               },
-              "choices": ["来年", "きびだんご", "決めます", "ズボン"],
+              "choices": ["来年", "きびだんご", "決めます", "食べます"],
               "answer": "来年",
               "items": ["vocab:rainen"]
             },
@@ -534,7 +526,7 @@
               "choices": [
                 "Saya berniat jalan-jalan di Kurashiki.",
                 "Besok kamu berniat melakukan apa?",
-                "Hari ini saya berniat tidak melakukan apa-apa."
+                "Saya berniat jalan kaki sampai stasiun."
               ],
               "answer": "Saya berniat jalan-jalan di Kurashiki.",
               "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
@@ -548,7 +540,7 @@
               "choices": [
                 "じゃ、くらしきに決めよう。",
                 "じゃ、ここにしましょう。",
-                "じゃ、そうしよう。"
+                "くらしきでさんぽするつもりです。"
               ],
               "answer": "じゃ、くらしきに決めよう。",
               "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
@@ -560,7 +552,7 @@
                 "id": "Saya berencana beli sepeda baru."
               },
               "tokens": ["新しい", "じてんしゃ", "を", "買おう", "と", "思って", "います"],
-              "distractors": ["来年", "まで"],
+              "distractors": ["決めます", "んです"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:atarashii",
@@ -575,11 +567,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Besok kamu berniat melakukan apa?",
-                "before": "",
-                "after": "何をするつもりですか。"
+                "before": "あした何を",
+                "after": "つもりですか。"
               },
-              "choices": ["あした", "きのう", "今日"],
-              "answer": "あした",
+              "choices": ["する", "決める", "がんばる"],
+              "answer": "する",
               "items": ["pattern:tsumori", "pattern:desu-ka", "vocab:ashita", "vocab:shimasu"]
             },
             {
@@ -588,6 +580,36 @@
               "prompt": {
                 "id": "Tahun depan saya berencana kuliah di Jepang."
               },
+              "choices": [
+                "来年、日本でりゅうがくしようと思っています。",
+                "なつやすみに島へ行こうと思っています。",
+                "新しいじてんしゃを買おうと思っています。"
+              ],
+              "answer": "来年、日本でりゅうがくしようと思っています。",
+              "items": [
+                "pattern:you-to-omoimasu",
+                "vocab:rainen",
+                "vocab:nihon",
+                "vocab:ryuugakushimasu",
+                "vocab:omoimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "くらしきでさんぽするつもりです。",
+                "audioText": "くらしきでさんぽするつもりです"
+              },
+              "tokens": ["Saya", "berniat", "jalan-jalan", "di", "Kurashiki"],
+              "distractors": ["memutuskan", "buah", "mengantuk"],
+              "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "らいねん にほんでりゅうがくしようとおもっています",
               "choices": [
                 "来年、日本でりゅうがくしようと思っています。",
                 "新しいじてんしゃを買おうと思っています。",
@@ -604,60 +626,30 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "来年、日本でりゅうがくしようと思っています。",
-                "audioText": "らいねん にほんでりゅうがくしようとおもっています"
-              },
-              "tokens": ["Tahun", "depan", "saya", "berencana", "kuliah", "di", "Jepang"],
-              "distractors": ["memutuskan", "tujuh", "pohon"],
-              "items": [
-                "pattern:you-to-omoimasu",
-                "vocab:rainen",
-                "vocab:nihon",
-                "vocab:ryuugakushimasu",
-                "vocab:omoimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "くらしきでさんぽするつもりです",
-              "choices": [
-                "くらしきでさんぽするつもりです。",
-                "あした何をするつもりですか。",
-                "今日は何もしないつもりです。"
-              ],
-              "answer": "くらしきでさんぽするつもりです。",
-              "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Besok kamu berniat melakukan apa?"
               },
               "tokens": ["あした", "何", "を", "する", "つもり", "です", "か"],
-              "distractors": ["きびだんご", "に"],
+              "distractors": ["来年", "ながら"],
               "items": ["pattern:tsumori", "pattern:desu-ka", "vocab:ashita", "vocab:shimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Saya berencana ke pulau saat libur musim panas.",
-                "before": "なつやすみに",
-                "after": "へ行こうと思っています。"
+                "id": "Saya berencana beli sepeda baru.",
+                "before": "",
+                "after": "じてんしゃを買おうと思っています。"
               },
-              "choices": ["島", "うみ", "駅"],
-              "answer": "島",
+              "choices": ["新しい", "おもしろい", "いい"],
+              "answer": "新しい",
               "items": [
                 "pattern:you-to-omoimasu",
-                "vocab:natsuyasumi",
-                "vocab:shima",
-                "vocab:ikimasu",
+                "vocab:atarashii",
+                "vocab:jitensha",
+                "vocab:kaimasu",
                 "vocab:omoimasu",
                 "vocab:imasu"
               ],
@@ -697,7 +689,7 @@
               "prompt": {
                 "id": "shinkansen, kereta peluru"
               },
-              "choices": ["しんかんせん", "来年", "決めます", "きびだんご"],
+              "choices": ["しんかんせん", "来年", "きびだんご", "決めます"],
               "answer": "しんかんせん",
               "items": ["vocab:shinkansen"]
             },
@@ -710,7 +702,7 @@
               "choices": [
                 "来年、日本でりゅうがくしようと思っています。",
                 "しんかんせんで帰ろうと思っています。",
-                "新しいじてんしゃを買おうと思っています。"
+                "なつやすみに島へ行こうと思っています。"
               ],
               "answer": "来年、日本でりゅうがくしようと思っています。",
               "items": [
@@ -730,7 +722,7 @@
                 "before": "じゃ、くらしきに",
                 "after": "。"
               },
-              "choices": ["決めよう", "見よう", "乗ろう"],
+              "choices": ["決めよう", "りゅうがくしよう", "休もう"],
               "answer": "決めよう",
               "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
             },
@@ -738,42 +730,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya berencana pulang naik shinkansen."
+                "id": "Hari ini saya berniat tidak melakukan apa-apa."
               },
-              "tokens": ["しんかんせん", "で", "帰ろう", "と", "思って", "います"],
-              "distractors": ["きびだんご", "や"],
-              "items": [
-                "pattern:you-to-omoimasu",
-                "vocab:shinkansen",
-                "vocab:kaerimasu",
-                "vocab:omoimasu",
-                "vocab:imasu"
-              ]
+              "tokens": ["今日", "は", "何も", "しない", "つもり", "です"],
+              "distractors": ["決めます", "いけません"],
+              "items": ["pattern:tsumori", "vocab:kyou", "vocab:nanimo", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya berniat jalan kaki sampai stasiun.",
-                "before": "",
-                "after": "まで歩くつもりです。"
+                "id": "Saya berencana ke pulau saat libur musim panas.",
+                "before": "なつやすみに",
+                "after": "へ行こうと思っています。"
               },
-              "choices": ["駅", "びょういん", "学校"],
-              "answer": "駅",
-              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya berencana ke pulau saat libur musim panas."
-              },
-              "choices": [
-                "なつやすみに島へ行こうと思っています。",
-                "しんかんせんで帰ろうと思っています。",
-                "新しいじてんしゃを買おうと思っています。"
-              ],
-              "answer": "なつやすみに島へ行こうと思っています。",
+              "choices": ["島", "駅", "うみ"],
+              "answer": "島",
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:natsuyasumi",
@@ -784,15 +756,35 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya berniat jalan kaki sampai stasiun."
+              },
+              "choices": [
+                "駅まで歩くつもりです。",
+                "今日は何もしないつもりです。",
+                "くらしきでさんぽするつもりです。"
+              ],
+              "answer": "駅まで歩くつもりです。",
+              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
+            },
+            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "今日は何もしないつもりです。",
-                "audioText": "きょうはなにもしないつもりです"
+                "jp": "しんかんせんで帰ろうと思っています。",
+                "audioText": "しんかんせんでかえろうとおもっています"
               },
-              "tokens": ["Hari", "ini", "saya", "berniat", "tidak", "melakukan", "apa-apa"],
-              "distractors": ["memutuskan", "menyeberang", "ikan"],
-              "items": ["pattern:tsumori", "vocab:kyou", "vocab:nanimo", "vocab:shimasu"]
+              "tokens": ["Saya", "berencana", "pulang", "naik", "shinkansen"],
+              "distractors": ["memutuskan", "tujuh", "makan"],
+              "items": [
+                "pattern:you-to-omoimasu",
+                "vocab:shinkansen",
+                "vocab:kaerimasu",
+                "vocab:omoimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q8",
@@ -801,7 +793,7 @@
               "choices": [
                 "あした何をするつもりですか。",
                 "しゅうまつは何をしたいですか。",
-                "何を食べようか。"
+                "しゅうまつ、何をしようか。"
               ],
               "answer": "あした何をするつもりですか。",
               "items": ["pattern:tsumori", "pattern:desu-ka", "vocab:ashita", "vocab:shimasu"]
@@ -811,11 +803,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Libur musim panas nanti kamu mau ngapain?",
-                "before": "",
-                "after": "はどうするんですか。"
+                "before": "なつやすみはどう",
+                "after": "んですか。"
               },
-              "choices": ["なつやすみ", "しんかんせん", "きびだんご"],
-              "answer": "なつやすみ",
+              "choices": ["する", "決める", "買う"],
+              "answer": "する",
               "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
             },
             {
@@ -825,7 +817,7 @@
                 "id": "Saya berencana ke pulau saat libur musim panas."
               },
               "tokens": ["なつやすみ", "に", "島", "へ", "行こう", "と", "思って", "います"],
-              "distractors": ["決めます", "の"],
+              "distractors": ["しんかんせん", "や"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:natsuyasumi",
@@ -839,31 +831,31 @@
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "今日は何もしないつもりです。",
-                "audioText": "きょうはなにもしないつもりです"
+                "jp": "なつやすみはどうするんですか。",
+                "audioText": "なつやすみはどうするんですか"
               },
               "choices": [
-                "Hari ini saya berniat tidak melakukan apa-apa.",
-                "Hari ini saya tidak ingin melakukan apa-apa.",
-                "Saya berniat jalan kaki sampai stasiun."
+                "Libur musim panas nanti kamu mau ngapain?",
+                "Kapalnya berangkat jam berapa?",
+                "Bagaimana ujiannya?"
               ],
-              "answer": "Hari ini saya berniat tidak melakukan apa-apa.",
-              "items": ["pattern:tsumori", "vocab:kyou", "vocab:nanimo", "vocab:shimasu"],
+              "answer": "Libur musim panas nanti kamu mau ngapain?",
+              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Libur musim panas nanti kamu mau ngapain?"
+                "id": "Besok kamu berniat melakukan apa?"
               },
               "choices": [
-                "なつやすみはどうするんですか。",
-                "町はどうですか。",
-                "パーティーはどうでしたか。"
+                "あした何をするつもりですか。",
+                "しゅうまつは何をしたいですか。",
+                "しゅうまつ、何をしようか。"
               ],
-              "answer": "なつやすみはどうするんですか。",
-              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"],
+              "answer": "あした何をするつもりですか。",
+              "items": ["pattern:tsumori", "pattern:desu-ka", "vocab:ashita", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -894,36 +886,10 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Hari ini saya berniat tidak melakukan apa-apa."
-              },
-              "tokens": ["今日", "は", "何も", "しない", "つもり", "です"],
-              "distractors": ["きびだんご", "まで"],
-              "items": ["pattern:tsumori", "vocab:kyou", "vocab:nanimo", "vocab:shimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya berniat jalan kaki sampai stasiun.",
-                "before": "",
-                "after": "まで歩くつもりです。"
-              },
-              "choices": ["駅", "デパート", "こうえん"],
-              "answer": "駅",
-              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
                 "id": "Saya berencana beli sepeda baru."
               },
-              "choices": [
-                "新しいじてんしゃを買おうと思っています。",
-                "来年、日本でりゅうがくしようと思っています。",
-                "しんかんせんで帰ろうと思っています。"
-              ],
-              "answer": "新しいじてんしゃを買おうと思っています。",
+              "tokens": ["新しい", "じてんしゃ", "を", "買おう", "と", "思って", "います"],
+              "distractors": ["しんかんせん", "んですか"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:atarashii",
@@ -934,20 +900,23 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
+              "id": "q3",
+              "type": "L09",
               "prompt": {
-                "jp": "くらしきでさんぽするつもりです。",
-                "audioText": "くらしきでさんぽするつもりです"
+                "id": "Saya berniat jalan-jalan di Kurashiki.",
+                "before": "くらしきでさんぽ",
+                "after": "つもりです。"
               },
-              "tokens": ["Saya", "berniat", "jalan-jalan", "di", "Kurashiki"],
-              "distractors": ["memutuskan", "gitar", "mungkin"],
+              "choices": ["する", "決める", "かわく"],
+              "answer": "する",
               "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "らいねん にほんでりゅうがくしようとおもっています",
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Tahun depan saya berencana kuliah di Jepang."
+              },
               "choices": [
                 "来年、日本でりゅうがくしようと思っています。",
                 "しんかんせんで帰ろうと思っています。",
@@ -964,67 +933,90 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Oke, begitu saja.",
-                "before": "",
-                "after": "、そうしよう。"
-              },
-              "choices": ["じゃ", "さようなら", "おはようございます"],
-              "answer": "じゃ",
-              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
+              "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Libur musim panas nanti kamu mau ngapain?"
+                "jp": "なつやすみはどうするんですか。",
+                "audioText": "なつやすみはどうするんですか"
               },
-              "tokens": ["なつやすみ", "は", "どう", "する", "んですか"],
-              "distractors": ["決めます", "を"],
+              "tokens": ["Libur", "musim", "panas", "nanti", "kamu", "mau", "ngapain"],
+              "distractors": ["memutuskan", "wasabi", "tujuh"],
               "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
             },
             {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "駅まで歩くつもりです。",
-                "audioText": "えきまであるくつもりです"
-              },
-              "choices": [
-                "Saya berniat jalan kaki sampai stasiun.",
-                "Hari ini saya berniat tidak melakukan apa-apa.",
-                "Saya berniat jalan-jalan di Kurashiki."
-              ],
-              "answer": "Saya berniat jalan kaki sampai stasiun.",
-              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
-            },
-            {
-              "id": "q10",
+              "id": "q6",
               "type": "L02",
-              "audioText": "くらしきでさんぽするつもりです",
-              "choices": [
-                "くらしきでさんぽするつもりです。",
-                "あした何をするつもりですか。",
-                "今日は何もしないつもりです。"
-              ],
-              "answer": "くらしきでさんぽするつもりです。",
-              "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Oke, begitu saja."
-              },
+              "audioText": "じゃ そうしよう",
               "choices": [
                 "じゃ、そうしよう。",
                 "じゃ、くらしきに決めよう。",
                 "しゅうまつ、何をしようか。"
               ],
               "answer": "じゃ、そうしよう。",
-              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"],
+              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya berniat jalan kaki sampai stasiun.",
+                "before": "",
+                "after": "まで歩くつもりです。"
+              },
+              "choices": ["駅", "デパート", "びょういん"],
+              "answer": "駅",
+              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari ini saya berniat tidak melakukan apa-apa."
+              },
+              "tokens": ["今日", "は", "何も", "しない", "つもり", "です"],
+              "distractors": ["きびだんご", "だけ"],
+              "items": ["pattern:tsumori", "vocab:kyou", "vocab:nanimo", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "じゃ、そうしよう。",
+                "audioText": "じゃ そうしよう"
+              },
+              "choices": [
+                "Oke, begitu saja.",
+                "Akhir pekan kita ngapain, ya?",
+                "Oke, kita pilih Kurashiki."
+              ],
+              "answer": "Oke, begitu saja.",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "なつやすみはどうするんですか",
+              "choices": [
+                "なつやすみはどうするんですか。",
+                "町はどうですか。",
+                "日本語はどうですか。"
+              ],
+              "answer": "なつやすみはどうするんですか。",
+              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya berniat jalan kaki sampai stasiun."
+              },
+              "choices": [
+                "駅まで歩くつもりです。",
+                "今日は何もしないつもりです。",
+                "あした何をするつもりですか。"
+              ],
+              "answer": "駅まで歩くつもりです。",
+              "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"],
               "bare": true
             },
             {
@@ -1035,7 +1027,7 @@
                 "audioText": "あたらしいじてんしゃをかおうとおもっています"
               },
               "tokens": ["Saya", "berencana", "beli", "sepeda", "baru"],
-              "distractors": ["memutuskan", "pesawat", "menjelaskan"],
+              "distractors": ["memutuskan", "bandara", "jus"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:atarashii",
@@ -1076,6 +1068,28 @@
           "questions": [
             {
               "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "berkemah"
+              },
+              "choices": ["キャンプ", "しんかんせん", "きびだんご", "決めます"],
+              "answer": "キャンプ",
+              "items": ["vocab:kyanpu"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "memancing"
+              },
+              "choices": ["つり", "きびだんご", "キャンプ", "来年"],
+              "answer": "つり",
+              "items": ["vocab:tsuri"]
+            },
+            {
+              "id": "q3",
               "type": "L03",
               "prompt": {
                 "jp": "きびだんごを食べてみます。",
@@ -1084,31 +1098,45 @@
               "choices": [
                 "Saya coba makan kibidango.",
                 "Ayo makan kibidango.",
-                "Akhir pekan kita ngapain, ya?"
+                "Saya coba pakai kimono."
               ],
               "answer": "Saya coba makan kibidango.",
               "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
             },
             {
-              "id": "q2",
+              "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya coba pakai kimono."
+                "id": "Besok saya berniat pergi berkemah."
               },
-              "tokens": ["きもの", "を", "着てみます"],
-              "distractors": ["来年", "ね"],
-              "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
+              "tokens": ["あした", "キャンプ", "に", "行く", "つもり", "です"],
+              "distractors": ["しんかんせん", "は"],
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"]
             },
             {
-              "id": "q3",
+              "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya ingin coba makan persik Okayama.",
+                "id": "Saya akan coba pergi memancing.",
                 "before": "",
-                "after": "のももを食べてみたいです。"
+                "after": "に行ってみます。"
               },
-              "choices": ["岡山", "しんかんせん", "きびだんご"],
-              "answer": "岡山",
+              "choices": ["つり", "来年", "キャンプ"],
+              "answer": "つり",
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya ingin coba makan persik Okayama."
+              },
+              "choices": [
+                "岡山のももを食べてみたいです。",
+                "岡山のももは大きくておいしいです。",
+                "あしたのじゅんびをしなければなりません。"
+              ],
+              "answer": "岡山のももを食べてみたいです。",
               "items": [
                 "pattern:te-mimasu",
                 "pattern:tai",
@@ -1118,93 +1146,298 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Ayo coba bicara dalam bahasa Jepang."
-              },
-              "choices": [
-                "日本語で話してみましょう。",
-                "しんかんせんで帰ろうと思っています。",
-                "ここでしゃしんをとろう。"
-              ],
-              "answer": "日本語で話してみましょう。",
-              "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q5",
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "jp": "しんかんせんに乗ってみたいです。",
                 "audioText": "しんかんせんにのってみたいです"
               },
               "tokens": ["Saya", "ingin", "coba", "naik", "shinkansen"],
-              "distractors": ["memutuskan", "meminjamkan", "memperkenalkan"],
+              "distractors": ["memutuskan", "memancing", "berkemah"],
               "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "きびだんごをたべてみます",
-              "choices": [
-                "きびだんごを食べてみます。",
-                "きびだんごを食べよう。",
-                "しゅうまつ、何をしようか。"
-              ],
-              "answer": "きびだんごを食べてみます。",
-              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya coba pakai kimono.",
-                "before": "",
-                "after": "を着てみます。"
-              },
-              "choices": ["きもの", "しんかんせん", "きびだんご"],
-              "answer": "きもの",
-              "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
             },
             {
               "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Ayo coba bicara dalam bahasa Jepang."
-              },
-              "tokens": ["日本語", "で", "話してみましょう"],
-              "distractors": ["きびだんご", "います"],
-              "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "しんかんせんに乗ってみたいです。",
-                "audioText": "しんかんせんにのってみたいです"
-              },
-              "choices": [
-                "Saya ingin coba naik shinkansen.",
-                "Oke, kita pilih Kurashiki.",
-                "Saya berencana ke pulau saat libur musim panas."
-              ],
-              "answer": "Saya ingin coba naik shinkansen.",
-              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
-              "id": "q10",
               "type": "L02",
               "audioText": "にほんごではなしてみましょう",
               "choices": [
                 "日本語で話してみましょう。",
                 "しんかんせんで帰ろうと思っています。",
-                "くらしきでさんぽするつもりです。"
+                "来年、日本でりゅうがくしようと思っています。"
               ],
               "answer": "日本語で話してみましょう。",
               "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
             },
             {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya coba pakai kimono.",
+                "before": "きものを",
+                "after": "。"
+              },
+              "choices": ["着てみます", "食べてみます", "作ってみます"],
+              "answer": "着てみます",
+              "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya coba pakai kimono."
+              },
+              "tokens": ["きもの", "を", "着てみます"],
+              "distractors": ["決めます", "んですか"],
+              "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
+            },
+            {
               "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "あしたキャンプに行くつもりです。",
+                "audioText": "あしたキャンプにいくつもりです"
+              },
+              "choices": [
+                "Besok saya berniat pergi berkemah.",
+                "Besok kamu berniat melakukan apa?",
+                "Saya berniat jalan kaki sampai stasiun."
+              ],
+              "answer": "Besok saya berniat pergi berkemah.",
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya coba makan kibidango."
+              },
+              "choices": [
+                "きびだんごを食べてみます。",
+                "きびだんごを食べよう。",
+                "何を食べようか。"
+              ],
+              "answer": "きびだんごを食べてみます。",
+              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok saya berniat pergi berkemah."
+              },
+              "choices": [
+                "あしたキャンプに行くつもりです。",
+                "あした何をするつもりですか。",
+                "今日は何もしないつもりです。"
+              ],
+              "answer": "あしたキャンプに行くつもりです。",
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya akan coba pergi memancing.",
+                "before": "",
+                "after": "に行ってみます。"
+              },
+              "choices": ["つり", "来年", "しんかんせん"],
+              "answer": "つり",
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Boleh saya coba pakai kimono ini?"
+              },
+              "tokens": ["この", "きもの", "を", "着てみても", "いいです", "か"],
+              "distractors": ["きびだんご", "や"],
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Ayo coba bikin okonomiyaki.",
+                "before": "",
+                "after": "を作ってみましょう。"
+              },
+              "choices": ["おこのみやき", "来年", "しんかんせん"],
+              "answer": "おこのみやき",
+              "items": [
+                "pattern:te-mimasu",
+                "pattern:mashou",
+                "vocab:okonomiyaki",
+                "vocab:tsukurimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya sudah coba ke Kurashiki. Indah sekali."
+              },
+              "choices": [
+                "くらしきへ行ってみました。とてもきれいでした。",
+                "あしたくらしきへ行こうか。",
+                "この町はとてもきれいです。"
+              ],
+              "answer": "くらしきへ行ってみました。とてもきれいでした。",
+              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "しんかんせんに乗ってみたいです。",
+                "audioText": "しんかんせんにのってみたいです"
+              },
+              "tokens": ["Saya", "ingin", "coba", "naik", "shinkansen"],
+              "distractors": ["memutuskan", "berkemah", "memancing"],
+              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "このおちゃ のんでみて",
+              "choices": [
+                "このおちゃ、飲んでみて。",
+                "このきものを着てみてもいいですか。",
+                "おちゃです。"
+              ],
+              "answer": "このおちゃ、飲んでみて。",
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya coba makan kibidango.",
+                "before": "",
+                "after": "を食べてみます。"
+              },
+              "choices": ["きびだんご", "来年", "しんかんせん"],
+              "answer": "きびだんご",
+              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya sudah coba ke Kurashiki. Indah sekali."
+              },
+              "tokens": ["くらしき", "へ", "行ってみました", "とても", "きれい", "でした"],
+              "distractors": ["きびだんご", "と"],
+              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "このおちゃ、飲んでみて。",
+                "audioText": "このおちゃ のんでみて"
+              },
+              "choices": [
+                "Coba minum teh ini.",
+                "Boleh saya coba pakai kimono ini?",
+                "Nama kucingnya Mimi."
+              ],
+              "answer": "Coba minum teh ini.",
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Boleh saya coba pakai kimono ini?"
+              },
+              "choices": [
+                "このきものを着てみてもいいですか。",
+                "このパソコンをつかってもいいですか。",
+                "きものを着たことがありますか。"
+              ],
+              "answer": "このきものを着てみてもいいですか。",
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "おこのみやきを作ってみましょう。",
+                "audioText": "おこのみやきをつくってみましょう"
+              },
+              "tokens": ["Ayo", "coba", "bikin", "okonomiyaki"],
+              "distractors": ["memancing", "memutuskan", "berkemah"],
+              "items": [
+                "pattern:te-mimasu",
+                "pattern:mashou",
+                "vocab:okonomiyaki",
+                "vocab:tsukurimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok saya berniat pergi berkemah."
+              },
+              "choices": [
+                "あしたキャンプに行くつもりです。",
+                "あした何をするつもりですか。",
+                "くらしきでさんぽするつもりです。"
+              ],
+              "answer": "あしたキャンプに行くつもりです。",
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya akan coba pergi memancing.",
+                "before": "",
+                "after": "に行ってみます。"
+              },
+              "choices": ["つり", "キャンプ", "来年"],
+              "answer": "つり",
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Coba minum teh ini."
+              },
+              "tokens": ["この", "おちゃ", "飲んでみて"],
+              "distractors": ["決めます", "や"],
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya sudah coba ke Kurashiki. Indah sekali.",
+                "before": "くらしきへ行ってみました。とても",
+                "after": "でした。"
+              },
+              "choices": ["きれい", "有名", "だめ"],
+              "answer": "きれい",
+              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
+            },
+            {
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Saya ingin coba makan persik Okayama."
@@ -1221,249 +1454,41 @@
                 "vocab:okayama",
                 "vocab:momo",
                 "vocab:tabemasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "岡山のももを食べてみたいです。",
-                "audioText": "おかやまのももをたべてみたいです"
-              },
-              "tokens": ["Saya", "ingin", "coba", "makan", "persik", "Okayama"],
-              "distractors": ["memutuskan", "kakek", "hitam"],
-              "items": [
-                "pattern:te-mimasu",
-                "pattern:tai",
-                "vocab:okayama",
-                "vocab:momo",
-                "vocab:tabemasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya sudah coba ke Kurashiki. Indah sekali."
-              },
-              "tokens": ["くらしき", "へ", "行ってみました", "とても", "きれい", "でした"],
-              "distractors": ["きびだんご", "こと"],
-              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya coba makan kibidango.",
-                "before": "",
-                "after": "を食べてみます。"
-              },
-              "choices": ["きびだんご", "来年", "しんかんせん"],
-              "answer": "きびだんご",
-              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Ayo coba bikin okonomiyaki."
-              },
-              "choices": [
-                "おこのみやきを作ってみましょう。",
-                "おこのみやきを二つください。",
-                "あした何をするつもりですか。"
-              ],
-              "answer": "おこのみやきを作ってみましょう。",
-              "items": [
-                "pattern:te-mimasu",
-                "pattern:mashou",
-                "vocab:okonomiyaki",
-                "vocab:tsukurimasu"
               ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "しんかんせんに乗ってみたいです。",
-                "audioText": "しんかんせんにのってみたいです"
-              },
-              "tokens": ["Saya", "ingin", "coba", "naik", "shinkansen"],
-              "distractors": ["memutuskan", "mengerti", "kacamata"],
-              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "このきものをきてみてもいいですか",
-              "choices": [
-                "このきものを着てみてもいいですか。",
-                "このパソコンをつかってもいいですか。",
-                "としょかんで本を読んでもいいですか。"
-              ],
-              "answer": "このきものを着てみてもいいですか。",
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"]
             },
             {
               "id": "q6",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Coba minum teh ini.",
-                "before": "この",
-                "after": "、飲んでみて。"
+                "jp": "このきものを着てみてもいいですか。",
+                "audioText": "このきものをきてみてもいいですか"
               },
-              "choices": ["おちゃ", "ジュース", "コーヒー"],
-              "answer": "おちゃ",
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
+              "tokens": ["Boleh", "saya", "coba", "pakai", "kimono", "ini"],
+              "distractors": ["memutuskan", "berkemah", "memancing"],
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"]
             },
             {
               "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Ayo coba bikin okonomiyaki."
-              },
-              "tokens": ["おこのみやき", "を", "作ってみましょう"],
-              "distractors": ["しんかんせん", "んですか"],
-              "items": [
-                "pattern:te-mimasu",
-                "pattern:mashou",
-                "vocab:okonomiyaki",
-                "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "きびだんごを食べてみます。",
-                "audioText": "きびだんごをたべてみます"
-              },
-              "choices": [
-                "Saya coba makan kibidango.",
-                "Ayo makan kibidango.",
-                "Ayo foto di sini."
-              ],
-              "answer": "Saya coba makan kibidango.",
-              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya sudah coba ke Kurashiki. Indah sekali."
-              },
-              "choices": [
-                "くらしきへ行ってみました。とてもきれいでした。",
-                "あしたくらしきへ行こうか。",
-                "この町はとてもきれいです。"
-              ],
-              "answer": "くらしきへ行ってみました。とてもきれいでした。",
-              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
-            },
-            {
-              "id": "q10",
               "type": "L02",
-              "audioText": "しんかんせんにのってみたいです",
+              "audioText": "きものをきてみます",
               "choices": [
-                "しんかんせんに乗ってみたいです。",
-                "なつやすみに島へ行こうと思っています。",
-                "しんかんせんで帰ろうと思っています。"
+                "きものを着てみます。",
+                "このきものを着てみてもいいですか。",
+                "きものを着たことがあります。"
               ],
-              "answer": "しんかんせんに乗ってみたいです。",
-              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このおちゃ、飲んでみて。",
-                "audioText": "このおちゃ のんでみて"
-              },
-              "tokens": ["Coba", "minum", "teh", "ini"],
-              "distractors": ["memutuskan", "pergi", "membuka"],
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Boleh saya coba pakai kimono ini?",
-                "before": "",
-                "after": "きものを着てみてもいいですか。"
-              },
-              "choices": ["この", "あの", "その"],
-              "answer": "この",
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Coba minum teh ini."
-              },
-              "tokens": ["この", "おちゃ", "飲んでみて"],
-              "distractors": ["きびだんご", "いけません"],
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya coba pakai kimono.",
-                "before": "",
-                "after": "を着てみます。"
-              },
-              "choices": ["きもの", "来年", "きびだんご"],
-              "answer": "きもの",
+              "answer": "きものを着てみます。",
               "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
             },
             {
-              "id": "q3",
-              "type": "L04",
+              "id": "q8",
+              "type": "L09",
               "prompt": {
-                "id": "Boleh saya coba pakai kimono ini?"
+                "id": "Ayo coba bikin okonomiyaki.",
+                "before": "",
+                "after": "を作ってみましょう。"
               },
-              "choices": [
-                "このきものを着てみてもいいですか。",
-                "このパソコンをつかってもいいですか。",
-                "としょかんで本を読んでもいいですか。"
-              ],
-              "answer": "このきものを着てみてもいいですか。",
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "くらしきへ行ってみました。とてもきれいでした。",
-                "audioText": "くらしきへいってみましたとてもきれいでした"
-              },
-              "tokens": ["Saya", "sudah", "coba", "ke", "Kurashiki", "Indah", "sekali"],
-              "distractors": ["memutuskan", "kepala", "pasti"],
-              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "おこのみやきをつくってみましょう",
-              "choices": [
-                "おこのみやきを作ってみましょう。",
-                "おこのみやきを二つください。",
-                "何を食べようか。"
-              ],
-              "answer": "おこのみやきを作ってみましょう。",
+              "choices": ["おこのみやき", "きびだんご", "つり"],
+              "answer": "おこのみやき",
               "items": [
                 "pattern:te-mimasu",
                 "pattern:mashou",
@@ -1472,102 +1497,60 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya ingin coba makan persik Okayama.",
-                "before": "岡山の",
-                "after": "を食べてみたいです。"
-              },
-              "choices": ["もも", "しんかんせん", "来年"],
-              "answer": "もも",
-              "items": [
-                "pattern:te-mimasu",
-                "pattern:tai",
-                "vocab:okayama",
-                "vocab:momo",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q7",
+              "id": "q9",
               "type": "L06",
               "prompt": {
                 "id": "Ayo coba bicara dalam bahasa Jepang."
               },
               "tokens": ["日本語", "で", "話してみましょう"],
-              "distractors": ["決めます", "な"],
+              "distractors": ["キャンプ", "へ"],
               "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
             },
             {
-              "id": "q8",
+              "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "日本語で話してみましょう。",
-                "audioText": "にほんごではなしてみましょう"
+                "jp": "このおちゃ、飲んでみて。",
+                "audioText": "このおちゃ のんでみて"
               },
               "choices": [
-                "Ayo coba bicara dalam bahasa Jepang.",
-                "Ayo foto di sini.",
-                "Saya berencana pulang naik shinkansen."
+                "Coba minum teh ini.",
+                "Boleh saya coba pakai kimono ini?",
+                "HP ini punya saya."
               ],
-              "answer": "Ayo coba bicara dalam bahasa Jepang.",
-              "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
+              "answer": "Coba minum teh ini.",
+              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
             },
             {
-              "id": "q9",
+              "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ayo coba bikin okonomiyaki."
+                "id": "Saya coba pakai kimono."
               },
               "choices": [
-                "おこのみやきを作ってみましょう。",
-                "おこのみやきを二つください。",
-                "岡山のももを食べてみたいです。"
+                "きものを着てみます。",
+                "このきものを着てみてもいいですか。",
+                "きものを着たことがありますか。"
               ],
-              "answer": "おこのみやきを作ってみましょう。",
+              "answer": "きものを着てみます。",
+              "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "おこのみやきを作ってみましょう。",
+                "audioText": "おこのみやきをつくってみましょう"
+              },
+              "tokens": ["Ayo", "coba", "bikin", "okonomiyaki"],
+              "distractors": ["memutuskan", "memancing", "berkemah"],
               "items": [
                 "pattern:te-mimasu",
                 "pattern:mashou",
                 "vocab:okonomiyaki",
                 "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "くらしきへいってみましたとてもきれいでした",
-              "choices": [
-                "くらしきへ行ってみました。とてもきれいでした。",
-                "あしたくらしきへ行こうか。",
-                "この町はとてもきれいです。"
               ],
-              "answer": "くらしきへ行ってみました。とてもきれいでした。",
-              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このおちゃ、飲んでみて。",
-                "audioText": "このおちゃ のんでみて"
-              },
-              "tokens": ["Coba", "minum", "teh", "ini"],
-              "distractors": ["memutuskan", "anjing", "kecil"],
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Boleh saya coba pakai kimono ini?",
-                "before": "",
-                "after": "きものを着てみてもいいですか。"
-              },
-              "choices": ["この", "その", "あの"],
-              "answer": "この",
-              "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"],
               "bare": true
             }
           ]
@@ -1623,23 +1606,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Oke, begitu saja."
+                "id": "Iya, ayo."
               },
-              "tokens": ["じゃ", "そう", "しよう"],
-              "distractors": ["しんかんせん", "くれました"],
-              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
+              "tokens": ["うん", "行こう"],
+              "distractors": ["キャンプ", "ながら"],
+              "items": ["pattern:ikou", "vocab:ikimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Iya, ayo.",
-                "before": "うん、",
+                "id": "Oke, begitu saja.",
+                "before": "じゃ、そう",
                 "after": "。"
               },
-              "choices": ["行こう", "決めよう", "食べよう"],
-              "answer": "行こう",
-              "items": ["pattern:ikou", "vocab:ikimasu"]
+              "choices": ["しよう", "決めよう", "歩こう"],
+              "answer": "しよう",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
             },
             {
               "id": "q6",
@@ -1647,7 +1630,7 @@
               "prompt": {
                 "id": "Berangkat jam sembilan, yuk."
               },
-              "choices": ["九時に出よう。", "何時に出ようか。", "しんかんせんに乗ってみたいです。"],
+              "choices": ["九時に出よう。", "何時に出ようか。", "つりに行ってみます。"],
               "answer": "九時に出よう。",
               "items": ["pattern:ikou", "vocab:demasu"]
             },
@@ -1655,76 +1638,72 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "じゃ、くらしきに決めよう。",
-                "audioText": "じゃ くらしきにきめよう"
+                "jp": "あしたくらしきへ行こうか。",
+                "audioText": "あしたくらしきへいこうか"
               },
-              "tokens": ["Oke", "kita", "pilih", "Kurashiki"],
-              "distractors": ["memutuskan", "tas", "roti"],
-              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
+              "tokens": ["Besok", "ke", "Kurashiki", "yuk"],
+              "distractors": ["berkemah", "memancing", "memutuskan"],
+              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "でんしゃでいくつもりです",
-              "choices": [
-                "電車で行くつもりです。",
-                "くらしきでさんぽするつもりです。",
-                "駅まで歩くつもりです。"
-              ],
-              "answer": "電車で行くつもりです。",
-              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"]
+              "audioText": "なんじにでようか",
+              "choices": ["何時に出ようか。", "何時におきますか。", "何時におわりますか。"],
+              "answer": "何時に出ようか。",
+              "items": ["pattern:ikou", "vocab:nanji", "vocab:demasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Besok ke Kurashiki, yuk?",
-                "before": "あしたくらしきへ",
-                "after": "か。"
+                "id": "Saya berniat naik kereta.",
+                "before": "電車で",
+                "after": "つもりです。"
               },
-              "choices": ["行こう", "決めよう", "帰ろう"],
-              "answer": "行こう",
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
+              "choices": ["行く", "決める", "わたる"],
+              "answer": "行く",
+              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kita berangkat jam berapa, ya?"
+                "id": "Oke, kita pilih Kurashiki."
               },
-              "tokens": ["何時", "に", "出よう", "か"],
-              "distractors": ["来年", "います"],
-              "items": ["pattern:ikou", "vocab:nanji", "vocab:demasu"]
+              "tokens": ["じゃ", "くらしき", "に", "決めよう"],
+              "distractors": ["決めます", "は"],
+              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "電車で行くつもりです。",
-                "audioText": "でんしゃでいくつもりです"
+                "jp": "九時に出よう。",
+                "audioText": "くじにでよう"
               },
               "choices": [
-                "Saya berniat naik kereta.",
-                "Saya berniat jalan-jalan di Kurashiki.",
-                "Saya berniat jalan kaki sampai stasiun."
+                "Berangkat jam sembilan, yuk.",
+                "Kita berangkat jam berapa, ya?",
+                "Saya ingin coba naik shinkansen."
               ],
-              "answer": "Saya berniat naik kereta.",
-              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"],
+              "answer": "Berangkat jam sembilan, yuk.",
+              "items": ["pattern:ikou", "vocab:demasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Besok ke Kurashiki, yuk?"
+                "id": "Saya berniat naik kereta."
               },
               "choices": [
-                "あしたくらしきへ行こうか。",
-                "あした学校へ行きますか。",
-                "あした何をするつもりですか。"
+                "電車で行くつもりです。",
+                "あしたキャンプに行くつもりです。",
+                "くらしきでさんぽするつもりです。"
               ],
-              "answer": "あしたくらしきへ行こうか。",
-              "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"],
+              "answer": "電車で行くつもりです。",
+              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -1781,97 +1760,97 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ayo makan kibidango."
+                "id": "Istirahat sebentar, yuk."
               },
-              "tokens": ["きびだんご", "を", "食べよう"],
-              "distractors": ["来年", "こと"],
-              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Istirahat sebentar, yuk.",
-                "before": "ちょっと",
-                "after": "。"
-              },
-              "choices": ["休もう", "決めよう", "乗ろう"],
-              "answer": "休もう",
+              "tokens": ["ちょっと", "休もう"],
+              "distractors": ["来年", "じゃないです"],
               "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
             },
             {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya coba makan kibidango."
-              },
-              "choices": [
-                "きびだんごを食べてみます。",
-                "きびだんごを食べよう。",
-                "このきものを着てみてもいいですか。"
-              ],
-              "answer": "きびだんごを食べてみます。",
-              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "くらしきでさんぽするつもりです。",
-                "audioText": "くらしきでさんぽするつもりです"
-              },
-              "tokens": ["Saya", "berniat", "jalan-jalan", "di", "Kurashiki"],
-              "distractors": ["memutuskan", "lift", "suka"],
-              "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ここでしゃしんをとろう",
-              "choices": [
-                "ここでしゃしんをとろう。",
-                "ここでしゃしんをとってもいいですか。",
-                "ここでしゃしんをとらないでください。"
-              ],
-              "answer": "ここでしゃしんをとろう。",
-              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
-            },
-            {
-              "id": "q9",
+              "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Saya sudah coba ke Kurashiki. Indah sekali.",
                 "before": "くらしきへ行ってみました。とても",
                 "after": "でした。"
               },
-              "choices": ["きれい", "元気", "きらい"],
+              "choices": ["きれい", "下手", "たいへん"],
               "answer": "きれい",
               "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok saya berniat pergi berkemah."
+              },
+              "choices": [
+                "あしたキャンプに行くつもりです。",
+                "電車で行くつもりです。",
+                "あした何をするつもりですか。"
+              ],
+              "answer": "あしたキャンプに行くつもりです。",
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "きびだんごを食べよう。",
+                "audioText": "きびだんごをたべよう"
+              },
+              "tokens": ["Ayo", "makan", "kibidango"],
+              "distractors": ["berkemah", "memutuskan", "memancing"],
+              "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "くらしきでさんぽするつもりです",
+              "choices": [
+                "くらしきでさんぽするつもりです。",
+                "電車で行くつもりです。",
+                "あした何をするつもりですか。"
+              ],
+              "answer": "くらしきでさんぽするつもりです。",
+              "items": ["pattern:tsumori", "vocab:sanpo", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya coba makan kibidango.",
+                "before": "",
+                "after": "を食べてみます。"
+              },
+              "choices": ["きびだんご", "しんかんせん", "キャンプ"],
+              "answer": "きびだんご",
+              "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Istirahat sebentar, yuk."
+                "id": "Saya akan coba pergi memancing."
               },
-              "tokens": ["ちょっと", "休もう"],
-              "distractors": ["きびだんご", "に"],
-              "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
+              "tokens": ["つり", "に", "行ってみます"],
+              "distractors": ["来年", "います"],
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "くらしきへ行ってみました。とてもきれいでした。",
-                "audioText": "くらしきへいってみましたとてもきれいでした"
+                "jp": "ここでしゃしんをとろう。",
+                "audioText": "ここでしゃしんをとろう"
               },
               "choices": [
-                "Saya sudah coba ke Kurashiki. Indah sekali.",
-                "Besok ke Kurashiki, yuk?",
-                "Kota ini sangat indah."
+                "Ayo foto di sini.",
+                "Tolong jangan memotret di sini.",
+                "Bolehkah saya memotret di sini?"
               ],
-              "answer": "Saya sudah coba ke Kurashiki. Indah sekali.",
-              "items": ["pattern:te-mimasu", "vocab:ikimasu", "vocab:totemo", "vocab:kirei"],
+              "answer": "Ayo foto di sini.",
+              "items": ["pattern:ikou", "vocab:koko", "vocab:shashin", "vocab:torimasu"],
               "bare": true
             },
             {
@@ -1950,21 +1929,70 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Oke, kita pilih Kurashiki."
+                "id": "Saya akan coba pergi memancing."
               },
-              "tokens": ["じゃ", "くらしき", "に", "決めよう"],
-              "distractors": ["来年", "いけません"],
-              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
+              "tokens": ["つり", "に", "行ってみます"],
+              "distractors": ["しんかんせん", "より"],
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"]
             },
             {
               "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Libur musim panas nanti kamu mau ngapain?",
+                "before": "なつやすみはどう",
+                "after": "んですか。"
+              },
+              "choices": ["する", "決める", "もつ"],
+              "answer": "する",
+              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Besok saya berniat pergi berkemah."
+              },
+              "choices": [
+                "あしたキャンプに行くつもりです。",
+                "電車で行くつもりです。",
+                "あした何をするつもりですか。"
+              ],
+              "answer": "あしたキャンプに行くつもりです。",
+              "items": ["pattern:tsumori", "vocab:ashita", "vocab:kyanpu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "電車で行くつもりです。",
+                "audioText": "でんしゃでいくつもりです"
+              },
+              "tokens": ["Saya", "berniat", "naik", "kereta"],
+              "distractors": ["memancing", "berkemah", "memutuskan"],
+              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "しんかんせんにのってみたいです",
+              "choices": [
+                "しんかんせんに乗ってみたいです。",
+                "つりに行ってみます。",
+                "しんかんせんで帰ろうと思っています。"
+              ],
+              "answer": "しんかんせんに乗ってみたいです。",
+              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Saya berencana pulang naik shinkansen.",
                 "before": "",
                 "after": "で帰ろうと思っています。"
               },
-              "choices": ["しんかんせん", "きびだんご", "来年"],
+              "choices": ["しんかんせん", "つり", "きびだんご"],
               "answer": "しんかんせん",
               "items": [
                 "pattern:you-to-omoimasu",
@@ -1975,52 +2003,13 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya berniat naik kereta."
-              },
-              "choices": [
-                "電車で行くつもりです。",
-                "くらしきでさんぽするつもりです。",
-                "あした何をするつもりですか。"
-              ],
-              "answer": "電車で行くつもりです。",
-              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "しんかんせんに乗ってみたいです。",
-                "audioText": "しんかんせんにのってみたいです"
+                "id": "Saya berencana ke pulau saat libur musim panas."
               },
-              "tokens": ["Saya", "ingin", "coba", "naik", "shinkansen"],
-              "distractors": ["memutuskan", "rusa", "komputer"],
-              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "なつやすみはどうするんですか",
-              "choices": [
-                "なつやすみはどうするんですか。",
-                "町はどうですか。",
-                "パーティーはどうでしたか。"
-              ],
-              "answer": "なつやすみはどうするんですか。",
-              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya berencana ke pulau saat libur musim panas.",
-                "before": "なつやすみに",
-                "after": "へ行こうと思っています。"
-              },
-              "choices": ["島", "うみ", "駅"],
-              "answer": "島",
+              "tokens": ["なつやすみ", "に", "島", "へ", "行こう", "と", "思って", "います"],
+              "distractors": ["決めます", "より"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:natsuyasumi",
@@ -2031,44 +2020,30 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya ingin coba naik shinkansen."
-              },
-              "tokens": ["しんかんせん", "に", "乗ってみたいです"],
-              "distractors": ["きびだんご", "から"],
-              "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "電車で行くつもりです。",
-                "audioText": "でんしゃでいくつもりです"
+                "jp": "じゃ、くらしきに決めよう。",
+                "audioText": "じゃ くらしきにきめよう"
               },
               "choices": [
-                "Saya berniat naik kereta.",
-                "Saya berniat jalan-jalan di Kurashiki.",
-                "Saya berniat jalan kaki sampai stasiun."
+                "Oke, kita pilih Kurashiki.",
+                "Kalau begitu, yang ini saja.",
+                "Saya sudah coba ke Kurashiki. Indah sekali."
               ],
-              "answer": "Saya berniat naik kereta.",
-              "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"],
+              "answer": "Oke, kita pilih Kurashiki.",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Libur musim panas nanti kamu mau ngapain?"
+                "id": "Saya akan coba pergi memancing."
               },
-              "choices": [
-                "なつやすみはどうするんですか。",
-                "日本語はどうですか。",
-                "リナさんのいけんはどうですか。"
-              ],
-              "answer": "なつやすみはどうするんですか。",
-              "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"],
+              "choices": ["つりに行ってみます。", "じゃ、くらしきに決めよう。", "九時に出よう。"],
+              "answer": "つりに行ってみます。",
+              "items": ["pattern:te-mimasu", "vocab:tsuri", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -2097,12 +2072,7 @@
           "jp": "きびだんご",
           "audioText": "きびだんご"
         },
-        "choices": [
-          "kibidango (kue khas Okayama)",
-          "shinkansen, kereta peluru",
-          "tahun depan",
-          "Hiroshima"
-        ],
+        "choices": ["kibidango (kue khas Okayama)", "berkemah", "memancing", "tahun depan"],
         "answer": "kibidango (kue khas Okayama)",
         "items": ["vocab:kibidango"]
       },
@@ -2111,15 +2081,15 @@
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Sudah larut malam. Kamu mengajak temanmu pulang."
+          "id": "Kamu belum pernah naik shinkansen dan ingin sekali mencobanya."
         },
         "choices": [
-          "もうおそいから、帰ろう。",
-          "ここでしゃしんをとろう。",
-          "きびだんごを食べよう。"
+          "しんかんせんに乗ってみたいです。",
+          "しんかんせんで帰ろうと思っています。",
+          "岡山のももを食べてみたいです。"
         ],
-        "answer": "もうおそいから、帰ろう。",
-        "items": ["pattern:ikou", "vocab:mou", "vocab:kaerimasu"]
+        "answer": "しんかんせんに乗ってみたいです。",
+        "items": ["pattern:te-mimasu", "pattern:tai", "vocab:shinkansen", "vocab:norimasu"]
       },
       {
         "id": "t4",
@@ -2137,174 +2107,146 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Coba minum teh ini.",
+          "id": "Saya berniat naik kereta.",
           "before": "",
-          "after": "おちゃ、飲んでみて。"
+          "after": "で行くつもりです。"
         },
-        "choices": ["この", "あの", "その"],
-        "answer": "この",
-        "items": ["pattern:te-mimasu", "vocab:kono", "vocab:ocha", "vocab:nomimasu"]
+        "choices": ["電車", "きびだんご", "つり"],
+        "answer": "電車",
+        "items": ["pattern:tsumori", "vocab:densha", "vocab:ikimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Saya ingin coba makan persik Okayama."
+          "id": "Besok ke Kurashiki, yuk?"
         },
-        "tokens": ["岡山", "の", "もも", "を", "食べてみたいです"],
-        "distractors": ["きびだんご", "んです"],
-        "items": [
-          "pattern:te-mimasu",
-          "pattern:tai",
-          "vocab:okayama",
-          "vocab:momo",
-          "vocab:tabemasu"
-        ]
+        "tokens": ["あした", "くらしき", "へ", "行こう", "か"],
+        "distractors": ["しんかんせん", "んです"],
+        "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Oke, kita pilih Kurashiki."
+          "id": "Ayo coba bicara dalam bahasa Jepang."
         },
         "choices": [
-          "じゃ、くらしきに決めよう。",
-          "じゃ、ここにしましょう。",
-          "なつやすみに島へ行こうと思っています。"
+          "日本語で話してみましょう。",
+          "しんかんせんで帰ろうと思っています。",
+          "くらしきでさんぽするつもりです。"
         ],
-        "answer": "じゃ、くらしきに決めよう。",
-        "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
+        "answer": "日本語で話してみましょう。",
+        "items": ["pattern:te-mimasu", "pattern:mashou", "vocab:nihongo", "vocab:hanashimasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "なにをたべようか",
-        "choices": [
-          "何を食べようか。",
-          "あした何をするつもりですか。",
-          "しゅうまつ、何をしようか。"
-        ],
-        "answer": "何を食べようか。",
-        "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"]
+        "audioText": "きびだんごをたべよう",
+        "choices": ["きびだんごを食べよう。", "何を食べようか。", "きびだんごを食べてみます。"],
+        "answer": "きびだんごを食べよう。",
+        "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:kibidango", "vocab:tabemasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "何時に出ようか。",
-          "audioText": "なんじにでようか"
+          "jp": "九時に出よう。",
+          "audioText": "くじにでよう"
         },
-        "tokens": ["Kita", "berangkat", "jam", "berapa", "ya"],
-        "distractors": ["memutuskan", "kulkas", "buah"],
-        "items": ["pattern:ikou", "vocab:nanji", "vocab:demasu"]
+        "tokens": ["Berangkat", "jam", "sembilan", "yuk"],
+        "distractors": ["berkemah", "memutuskan", "memancing"],
+        "items": ["pattern:ikou", "vocab:demasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "なつやすみはどうするんですか。",
-          "audioText": "なつやすみはどうするんですか"
+          "jp": "じゃ、そうしよう。",
+          "audioText": "じゃ そうしよう"
         },
-        "choices": ["Libur musim panas nanti kamu mau ngapain?", "Bagaimana pestanya?", "Ada apa?"],
-        "answer": "Libur musim panas nanti kamu mau ngapain?",
-        "items": ["vocab:natsuyasumi", "vocab:dou", "vocab:shimasu"]
+        "choices": [
+          "Oke, begitu saja.",
+          "Oke, kita pilih Kurashiki.",
+          "Akhir pekan kita ngapain, ya?"
+        ],
+        "answer": "Oke, begitu saja.",
+        "items": ["pattern:ikou", "vocab:ja", "vocab:shimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Saya berniat jalan kaki sampai stasiun."
+          "id": "Boleh saya coba pakai kimono ini?"
         },
-        "tokens": ["駅", "まで", "歩く", "つもり", "です"],
-        "distractors": ["しんかんせん", "ね"],
-        "items": ["pattern:tsumori", "vocab:eki", "vocab:arukimasu"]
+        "tokens": ["この", "きもの", "を", "着てみても", "いいです", "か"],
+        "distractors": ["来年", "ながら"],
+        "items": ["pattern:te-mimasu", "vocab:kono", "vocab:kimono", "vocab:kimasu-wear"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Berangkat jam sembilan, yuk.",
-          "before": "九時に",
+          "id": "Saya coba pakai kimono.",
+          "before": "きものを",
           "after": "。"
         },
-        "choices": ["出よう", "決めよう", "帰ろう"],
-        "answer": "出よう",
-        "items": ["pattern:ikou", "vocab:demasu"]
+        "choices": ["着てみます", "食べてみます", "行ってみます"],
+        "answer": "着てみます",
+        "items": ["pattern:te-mimasu", "vocab:kimono", "vocab:kimasu-wear"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "しゅうまつ なにをしようか",
-        "choices": [
-          "しゅうまつ、何をしようか。",
-          "しゅうまつは何をしたいですか。",
-          "あした何をするつもりですか。"
-        ],
-        "answer": "しゅうまつ、何をしようか。",
-        "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:shimasu"]
+        "audioText": "ちょっとやすもう",
+        "choices": ["ちょっと休もう。", "ちょっとつかれたんです。", "ちょっとまってください。"],
+        "answer": "ちょっと休もう。",
+        "items": ["pattern:ikou", "vocab:chotto", "vocab:yasumimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya berencana beli sepeda baru."
+          "id": "Oke, kita pilih Kurashiki."
         },
-        "choices": [
-          "新しいじてんしゃを買おうと思っています。",
-          "しんかんせんで帰ろうと思っています。",
-          "来年、日本でりゅうがくしようと思っています。"
-        ],
-        "answer": "新しいじてんしゃを買おうと思っています。",
-        "items": [
-          "pattern:you-to-omoimasu",
-          "vocab:atarashii",
-          "vocab:jitensha",
-          "vocab:kaimasu",
-          "vocab:omoimasu",
-          "vocab:imasu"
-        ]
+        "choices": ["じゃ、くらしきに決めよう。", "じゃ、ここにしましょう。", "九時に出よう。"],
+        "answer": "じゃ、くらしきに決めよう。",
+        "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Besok ke Kurashiki, yuk?",
-          "before": "あしたくらしきへ",
+          "id": "Kita makan apa, ya?",
+          "before": "何を",
           "after": "か。"
         },
-        "choices": ["行こう", "決めよう", "りゅうがくしよう"],
-        "answer": "行こう",
-        "items": ["pattern:ikou", "vocab:ashita", "vocab:ikimasu"],
+        "choices": ["食べよう", "決めよう", "出よう"],
+        "answer": "食べよう",
+        "items": ["pattern:ikou", "pattern:wo-tabemasu", "vocab:tabemasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Oke, kita pilih Kurashiki."
+          "id": "Berangkat jam sembilan, yuk."
         },
-        "choices": ["じゃ、くらしきに決めよう。", "じゃ、ここにしましょう。", "何時に出ようか。"],
-        "answer": "じゃ、くらしきに決めよう。",
-        "items": ["pattern:ikou", "vocab:ja", "vocab:kimemasu"],
+        "choices": ["九時に出よう。", "何時に出ようか。", "つりに行ってみます。"],
+        "answer": "九時に出よう。",
+        "items": ["pattern:ikou", "vocab:demasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "来年、日本でりゅうがくしようと思っています。",
-          "audioText": "らいねん にほんでりゅうがくしようとおもっています"
+          "jp": "あした何をするつもりですか。",
+          "audioText": "あしたなにをするつもりですか"
         },
-        "tokens": ["Tahun", "depan", "saya", "berencana", "kuliah", "di", "Jepang"],
-        "distractors": ["memutuskan", "taman", "bank"],
-        "items": [
-          "pattern:you-to-omoimasu",
-          "vocab:rainen",
-          "vocab:nihon",
-          "vocab:ryuugakushimasu",
-          "vocab:omoimasu",
-          "vocab:imasu"
-        ],
+        "tokens": ["Besok", "kamu", "berniat", "melakukan", "apa"],
+        "distractors": ["memutuskan", "memancing", "berkemah"],
+        "items": ["pattern:tsumori", "pattern:desu-ka", "vocab:ashita", "vocab:shimasu"],
         "bare": true
       }
     ]

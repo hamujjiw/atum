@@ -35,7 +35,7 @@
               "choices": [
                 "Menurut prakiraan cuaca, katanya besok hujan.",
                 "Menurut saya besok akan hujan.",
-                "Sore nanti mungkin hujan."
+                "Besok ulang tahun saya lho."
               ],
               "answer": "Menurut prakiraan cuaca, katanya besok hujan.",
               "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
@@ -44,22 +44,10 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Katanya minggu depan ada festival."
+                "id": "Katanya persik Okayama enak sekali."
               },
-              "tokens": ["来週", "おまつり", "が", "あるそうです"],
-              "distractors": ["しごと", "ために"],
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Katanya persik Okayama enak sekali.",
-                "before": "岡山の",
-                "after": "はとてもおいしいそうです。"
-              },
-              "choices": ["もも", "前", "ぶたにく"],
-              "answer": "もも",
+              "tokens": ["岡山", "の", "もも", "は", "とても", "おいしいそうです"],
+              "distractors": ["いつ", "や"],
               "items": [
                 "pattern:sou-denbun",
                 "vocab:okayama",
@@ -69,29 +57,41 @@
               ]
             },
             {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Katanya gurunya tidak datang.",
+                "before": "",
+                "after": "は来ないそうです。"
+              },
+              "choices": ["先生", "車", "乗り場"],
+              "answer": "先生",
+              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
+            },
+            {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Katanya gurunya tidak datang."
+                "id": "Katanya juga bisa lihat kembang api."
               },
               "choices": [
-                "先生は来ないそうです。",
-                "先生はいそがしそうです。",
-                "天気よほうによると、あしたは雨だそうです。"
+                "花火も見られるそうです。",
+                "私もおなじいけんです。",
+                "母も日本語の先生です。"
               ],
-              "answer": "先生は来ないそうです。",
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
+              "answer": "花火も見られるそうです。",
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "花火も見られるそうです。",
-                "audioText": "はなびもみられるそうです"
+                "jp": "来週、おまつりがあるそうです。",
+                "audioText": "らいしゅう おまつりがあるそうです"
               },
-              "tokens": ["Katanya", "juga", "bisa", "lihat", "kembang", "api"],
-              "distractors": ["pasti", "membosankan", "foto"],
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "tokens": ["Katanya", "minggu", "depan", "ada", "festival"],
+              "distractors": ["baru", "membantu", "perut"],
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
               "id": "q6",
@@ -109,13 +109,13 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Menurut prakiraan cuaca, katanya besok hujan.",
-                "before": "天気よほうによると、あしたは",
-                "after": "だそうです。"
+                "id": "Katanya juga bisa lihat kembang api.",
+                "before": "",
+                "after": "も見られるそうです。"
               },
-              "choices": ["雨", "たまご", "ズボン"],
-              "answer": "雨",
-              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
+              "choices": ["花火", "パスポート", "パイロット"],
+              "answer": "花火",
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
             },
             {
               "id": "q8",
@@ -124,48 +124,66 @@
                 "id": "Katanya gurunya tidak datang."
               },
               "tokens": ["先生", "は", "来ないそうです"],
-              "distractors": ["だめ", "を"],
+              "distractors": ["食べます", "よ"],
               "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "花火も見られるそうです。",
-                "audioText": "はなびもみられるそうです"
+                "jp": "岡山のももはとてもおいしいそうです。",
+                "audioText": "おかやまのももはとてもおいしいそうです"
               },
               "choices": [
-                "Katanya juga bisa lihat kembang api.",
-                "Saya juga orang Indonesia.",
-                "Saya juga pelajar."
+                "Katanya persik Okayama enak sekali.",
+                "Persik Okayama besar dan enak.",
+                "Saya ingin coba makan persik Okayama."
               ],
-              "answer": "Katanya juga bisa lihat kembang api.",
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "answer": "Katanya persik Okayama enak sekali.",
+              "items": [
+                "pattern:sou-denbun",
+                "vocab:okayama",
+                "vocab:momo",
+                "vocab:totemo",
+                "vocab:oishii"
+              ]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "はなびもみられるそうです",
+              "audioText": "せんせいはこないそうです",
               "choices": [
-                "花火も見られるそうです。",
-                "私も学生です。",
-                "へやも広いし、しずかだし、ここがいいです。"
+                "先生は来ないそうです。",
+                "先生はいそがしそうです。",
+                "岡山のももはとてもおいしいそうです。"
               ],
-              "answer": "花火も見られるそうです。",
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "answer": "先生は来ないそうです。",
+              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Katanya persik Okayama enak sekali."
+                "id": "Menurut prakiraan cuaca, katanya besok hujan."
               },
               "choices": [
-                "岡山のももはとてもおいしいそうです。",
-                "岡山のももは大きくておいしいです。",
-                "岡山のももを食べてみたいです。"
+                "天気よほうによると、あしたは雨だそうです。",
+                "あしたは雨がふると思います。",
+                "すみません、あしたは来られません。"
               ],
-              "answer": "岡山のももはとてもおいしいそうです。",
+              "answer": "天気よほうによると、あしたは雨だそうです。",
+              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "岡山のももはとてもおいしいそうです。",
+                "audioText": "おかやまのももはとてもおいしいそうです"
+              },
+              "tokens": ["Katanya", "persik", "Okayama", "enak", "sekali"],
+              "distractors": ["pedas", "mobil", "bersama"],
               "items": [
                 "pattern:sou-denbun",
                 "vocab:okayama",
@@ -173,18 +191,6 @@
                 "vocab:totemo",
                 "vocab:oishii"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "先生は来ないそうです。",
-                "audioText": "せんせいはこないそうです"
-              },
-              "tokens": ["Katanya", "gurunya", "tidak", "datang"],
-              "distractors": ["okonomiyaki", "toko", "tenggorokan"],
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -198,7 +204,7 @@
               "prompt": {
                 "id": "kabar burung, gosip"
               },
-              "choices": ["うわさ", "たからくじ", "八", "手"],
+              "choices": ["うわさ", "あかい", "レポート", "いしゃ"],
               "answer": "うわさ",
               "items": ["vocab:uwasa"]
             },
@@ -206,17 +212,11 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Kue ini kelihatannya enak, ya."
+                "id": "Menurut berita, katanya keretanya terlambat."
               },
-              "tokens": ["この", "ケーキ", "は", "おいしそうです", "ね"],
-              "distractors": ["うわさ", "こと"],
-              "items": [
-                "pattern:sou-mitame",
-                "pattern:ne",
-                "vocab:kono",
-                "vocab:keeki",
-                "vocab:oishii"
-              ]
+              "tokens": ["ニュース", "によると", "電車", "が", "おくれるそうです"],
+              "distractors": ["うわさ", "か"],
+              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
             },
             {
               "id": "q3",
@@ -226,7 +226,7 @@
                 "before": "来週、",
                 "after": "があるそうです。"
               },
-              "choices": ["おまつり", "うわさ", "たまご"],
+              "choices": ["おまつり", "うわさ", "ぼうし"],
               "answer": "おまつり",
               "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
             },
@@ -234,38 +234,44 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Kabar itu benar?"
+                "id": "Menurut prakiraan cuaca, katanya besok hujan."
               },
               "choices": [
-                "そのうわさはほんとうですか。",
-                "そのケータイはだれのですか。",
-                "それはほんとうですか。"
+                "天気よほうによると、あしたは雨だそうです。",
+                "あしたは雨がふると思います。",
+                "あしたは休みですか。"
               ],
-              "answer": "そのうわさはほんとうですか。",
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+              "answer": "天気よほうによると、あしたは雨だそうです。",
+              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "天気よほうによると、あしたは雨だそうです。",
-                "audioText": "てんきよほうによると あしたはあめだそうです"
+                "jp": "このケーキはおいしそうですね。",
+                "audioText": "このケーキはおいしそうですね"
               },
-              "tokens": ["Menurut", "prakiraan", "cuaca", "katanya", "besok", "hujan"],
-              "distractors": ["cepat", "menunggu", "pelajar"],
-              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
+              "tokens": ["Kue", "ini", "kelihatannya", "enak", "ya"],
+              "distractors": ["tenggorokan", "pelajar", "taman"],
+              "items": [
+                "pattern:sou-mitame",
+                "pattern:ne",
+                "vocab:kono",
+                "vocab:keeki",
+                "vocab:oishii"
+              ]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "ニュースによると でんしゃがおくれるそうです",
+              "audioText": "そのうわさはほんとうですか",
               "choices": [
-                "ニュースによると、電車がおくれるそうです。",
-                "電車とバスとどちらがはやいですか。",
-                "電車のほうがはやいです。"
+                "そのうわさはほんとうですか。",
+                "そのケータイはだれのですか。",
+                "その本はいくらですか。"
               ],
-              "answer": "ニュースによると、電車がおくれるそうです。",
-              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
+              "answer": "そのうわさはほんとうですか。",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q7",
@@ -275,7 +281,7 @@
                 "before": "",
                 "after": "は来ないそうです。"
               },
-              "choices": ["先生", "うわさ", "犬"],
+              "choices": ["先生", "うわさ", "ざっし"],
               "answer": "先生",
               "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
@@ -283,38 +289,34 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Katanya gurunya tidak datang."
+                "id": "Menurut prakiraan cuaca, katanya besok hujan."
               },
-              "tokens": ["先生", "は", "来ないそうです"],
-              "distractors": ["うわさ", "まで"],
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
+              "tokens": ["天気よほう", "によると", "あした", "は", "雨", "だそうです"],
+              "distractors": ["うわさ", "より"],
+              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "ニュースによると、電車がおくれるそうです。",
-                "audioText": "ニュースによると でんしゃがおくれるそうです"
+                "jp": "そのうわさはほんとうですか。",
+                "audioText": "そのうわさはほんとうですか"
               },
-              "choices": [
-                "Menurut berita, katanya keretanya terlambat.",
-                "Mana yang lebih cepat, kereta atau bus?",
-                "Kereta lebih cepat."
-              ],
-              "answer": "Menurut berita, katanya keretanya terlambat.",
-              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
+              "choices": ["Kabar itu benar?", "Apakah itu benar?", "Buku itu berapa?"],
+              "answer": "Kabar itu benar?",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "そのうわさはほんとうですか",
+              "audioText": "せんせいはこないそうです",
               "choices": [
-                "そのうわさはほんとうですか。",
-                "それはほんとうですか。",
-                "そのまんがはすごいですか。"
+                "先生は来ないそうです。",
+                "先生はいそがしそうです。",
+                "そのうわさはほんとうですか。"
               ],
-              "answer": "そのうわさはほんとうですか。",
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+              "answer": "先生は来ないそうです。",
+              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
             {
               "id": "q11",
@@ -335,18 +337,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "このケーキはおいしそうですね。",
-                "audioText": "このケーキはおいしそうですね"
+                "jp": "ニュースによると、電車がおくれるそうです。",
+                "audioText": "ニュースによると でんしゃがおくれるそうです"
               },
-              "tokens": ["Kue", "ini", "kelihatannya", "enak", "ya"],
-              "distractors": ["radio", "belok", "belakang"],
-              "items": [
-                "pattern:sou-mitame",
-                "pattern:ne",
-                "vocab:kono",
-                "vocab:keeki",
-                "vocab:oishii"
-              ],
+              "tokens": ["Menurut", "berita", "katanya", "keretanya", "terlambat"],
+              "distractors": ["delapan", "ini", "belok"],
+              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"],
               "bare": true
             }
           ]
@@ -357,11 +353,11 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Kabar itu benar?"
+                "id": "Katanya gurunya tidak datang."
               },
-              "tokens": ["その", "うわさ", "は", "ほんとう", "です", "か"],
-              "distractors": ["カレー", "んです"],
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+              "tokens": ["先生", "は", "来ないそうです"],
+              "distractors": ["うわさ", "な"],
+              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
             {
               "id": "q2",
@@ -371,7 +367,7 @@
                 "before": "岡山の",
                 "after": "はとてもおいしいそうです。"
               },
-              "choices": ["もも", "うわさ", "ぼうし"],
+              "choices": ["もも", "うわさ", "プレゼント"],
               "answer": "もも",
               "items": [
                 "pattern:sou-denbun",
@@ -385,8 +381,31 @@
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Katanya minggu depan ada festival."
+                "id": "Katanya juga bisa lihat kembang api."
               },
+              "choices": [
+                "花火も見られるそうです。",
+                "これも私のです。",
+                "たなかさんも私の友だちです。"
+              ],
+              "answer": "花火も見られるそうです。",
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "雨がふりそうです。",
+                "audioText": "あめがふりそうです"
+              },
+              "tokens": ["Sepertinya", "mau", "hujan"],
+              "distractors": ["jendela", "uang", "keluarga"],
+              "items": ["pattern:sou-mitame", "vocab:ame", "vocab:furimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "らいしゅう おまつりがあるそうです",
               "choices": [
                 "来週、おまつりがあるそうです。",
                 "こうえんでおまつりがあります。",
@@ -396,39 +415,16 @@
               "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "先生は来ないそうです。",
-                "audioText": "せんせいはこないそうです"
-              },
-              "tokens": ["Katanya", "gurunya", "tidak", "datang"],
-              "distractors": ["maaf", "menyenangkan", "gitar"],
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "あめがふりそうです",
-              "choices": [
-                "雨がふりそうです。",
-                "雨でしたが、たのしかったです。",
-                "雨がふるかもしれませんから、かさを持って行ったほうがいいです。"
-              ],
-              "answer": "雨がふりそうです。",
-              "items": ["pattern:sou-mitame", "vocab:ame", "vocab:furimasu"]
-            },
-            {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Katanya juga bisa lihat kembang api.",
-                "before": "",
-                "after": "も見られるそうです。"
+                "id": "Kabar itu benar?",
+                "before": "その",
+                "after": "はほんとうですか。"
               },
-              "choices": ["花火", "うわさ", "せ"],
-              "answer": "花火",
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "choices": ["うわさ", "男の子", "やたい"],
+              "answer": "うわさ",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q7",
@@ -437,7 +433,7 @@
                 "id": "Menurut berita, katanya keretanya terlambat."
               },
               "tokens": ["ニュース", "によると", "電車", "が", "おくれるそうです"],
-              "distractors": ["うわさ", "は"],
+              "distractors": ["うわさ", "なら"],
               "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
             },
             {
@@ -465,51 +461,51 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Katanya gurunya tidak datang."
+                "id": "Menurut berita, katanya keretanya terlambat."
               },
               "choices": [
-                "先生は来ないそうです。",
-                "先生はいそがしそうです。",
-                "岡山のももはとてもおいしいそうです。"
+                "ニュースによると、電車がおくれるそうです。",
+                "電車とバスとどちらがはやいですか。",
+                "電車がおくれるかもしれません。"
               ],
-              "answer": "先生は来ないそうです。",
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
+              "answer": "ニュースによると、電車がおくれるそうです。",
+              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "らいしゅう おまつりがあるそうです",
+              "audioText": "そのうわさはほんとうですか",
               "choices": [
-                "来週、おまつりがあるそうです。",
-                "こうえんでおまつりがあります。",
-                "ニュースによると、電車がおくれるそうです。"
+                "そのうわさはほんとうですか。",
+                "その店はしずかですか。",
+                "そのケータイはだれのですか。"
               ],
-              "answer": "来週、おまつりがあるそうです。",
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
+              "answer": "そのうわさはほんとうですか。",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "花火も見られるそうです。",
-                "audioText": "はなびもみられるそうです"
+                "jp": "来週、おまつりがあるそうです。",
+                "audioText": "らいしゅう おまつりがあるそうです"
               },
-              "tokens": ["Katanya", "juga", "bisa", "lihat", "kembang", "api"],
-              "distractors": ["minum", "teman", "dunia"],
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"],
+              "tokens": ["Katanya", "minggu", "depan", "ada", "festival"],
+              "distractors": ["belok", "satu", "rok"],
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Menurut berita, katanya keretanya terlambat.",
-                "before": "ニュースによると、",
-                "after": "がおくれるそうです。"
+                "id": "Sepertinya mau hujan.",
+                "before": "",
+                "after": "がふりそうです。"
               },
-              "choices": ["電車", "うわさ", "となり"],
-              "answer": "電車",
-              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"],
+              "choices": ["雨", "うわさ", "とき"],
+              "answer": "雨",
+              "items": ["pattern:sou-mitame", "vocab:ame", "vocab:furimasu"],
               "bare": true
             }
           ]
@@ -550,7 +546,7 @@
               "choices": [
                 "Sepertinya tidak ada orang.",
                 "Sepertinya di luar sedang hujan.",
-                "Menurut berita, katanya keretanya terlambat."
+                "Kayaknya tokonya tutup."
               ],
               "answer": "Sepertinya tidak ada orang.",
               "items": ["pattern:youdesu", "vocab:imasu"]
@@ -563,8 +559,8 @@
               },
               "choices": [
                 "そのうわさはほんとうですか。",
-                "その店はしずかですか。",
-                "そのまんがはすごいですか。"
+                "そのケータイはだれのですか。",
+                "その店はしずかですか。"
               ],
               "answer": "そのうわさはほんとうですか。",
               "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
@@ -573,37 +569,37 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Sepertinya di luar sedang hujan."
+                "id": "Kayaknya tokonya tutup."
               },
-              "tokens": ["外", "は", "雨", "が", "ふって", "いる", "ようです"],
-              "distractors": ["うわさ", "くれました"],
-              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+              "tokens": ["店", "は", "閉まって", "いる", "みたいです"],
+              "distractors": ["うわさ", "の"],
+              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kayaknya saya demam.",
-                "before": "ねつが",
-                "after": "みたいです。"
+                "id": "Sepertinya di luar sedang hujan.",
+                "before": "外は",
+                "after": "がふっているようです。"
               },
-              "choices": ["ある", "かえす", "もらう"],
-              "answer": "ある",
-              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
+              "choices": ["雨", "うわさ", "下"],
+              "answer": "雨",
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kayaknya tokonya tutup."
+                "id": "Kayaknya saya demam."
               },
               "choices": [
-                "店は閉まっているみたいです。",
-                "店はもう閉まっていますよ。",
-                "外は雨がふっているようです。"
+                "ねつがあるみたいです。",
+                "きのうからねつがあるんです。",
+                "ねつがあります。"
               ],
-              "answer": "店は閉まっているみたいです。",
-              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
+              "answer": "ねつがあるみたいです。",
+              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
             },
             {
               "id": "q6",
@@ -613,7 +609,7 @@
                 "audioText": "ねこはねむいみたいです"
               },
               "tokens": ["Kucingnya", "kayaknya", "ngantuk"],
-              "distractors": ["kalah", "kamar", "komputer"],
+              "distractors": ["berenang", "mengerti", "kartu"],
               "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
             },
             {
@@ -636,7 +632,7 @@
                 "before": "だれも",
                 "after": "ようです。"
               },
-              "choices": ["いない", "すかない", "またない"],
+              "choices": ["いない", "しらない", "わからない"],
               "answer": "いない",
               "items": ["pattern:youdesu", "vocab:imasu"]
             },
@@ -644,141 +640,14 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kayaknya saya demam."
-              },
-              "tokens": ["ねつ", "が", "ある", "みたいです"],
-              "distractors": ["うわさ", "を"],
-              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "ねこはねむいみたいです。",
-                "audioText": "ねこはねむいみたいです"
-              },
-              "choices": [
-                "Kucingnya kayaknya ngantuk.",
-                "Kayaknya tokonya tutup.",
-                "Kucing yang di sana itu adalah kucing saya."
-              ],
-              "answer": "Kucingnya kayaknya ngantuk.",
-              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
                 "id": "Sepertinya di luar sedang hujan."
               },
-              "choices": [
-                "外は雨がふっているようです。",
-                "雨がふっているから、タクシーで行きます。",
-                "今、雨がふっています。"
-              ],
-              "answer": "外は雨がふっているようです。",
-              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "だれもいないようです。",
-                "audioText": "だれもいないようです"
-              },
-              "tokens": ["Sepertinya", "tidak", "ada", "orang"],
-              "distractors": ["berita", "tiga", "kabuki"],
-              "items": ["pattern:youdesu", "vocab:imasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Kucingnya kayaknya ngantuk."
-              },
-              "tokens": ["ねこ", "は", "ねむい", "みたいです"],
-              "distractors": ["うわさ", "でしょう"],
-              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Menurut prakiraan cuaca, katanya besok hujan.",
-                "before": "天気よほうによると、",
-                "after": "は雨だそうです。"
-              },
-              "choices": ["あした", "きのう", "今日"],
-              "answer": "あした",
-              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kayaknya tokonya tutup."
-              },
-              "choices": [
-                "店は閉まっているみたいです。",
-                "店はもう閉まっていますよ。",
-                "ねこはねむいみたいです。"
-              ],
-              "answer": "店は閉まっているみたいです。",
-              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "だれもいないようです。",
-                "audioText": "だれもいないようです"
-              },
-              "tokens": ["Sepertinya", "tidak", "ada", "orang"],
-              "distractors": ["itu", "pasti", "komputer"],
-              "items": ["pattern:youdesu", "vocab:imasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ねつがあるみたいです",
-              "choices": [
-                "ねつがあるみたいです。",
-                "きのうからねつがあるんです。",
-                "ねつがあります。"
-              ],
-              "answer": "ねつがあるみたいです。",
-              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Sepertinya di luar sedang hujan.",
-                "before": "外は",
-                "after": "がふっているようです。"
-              },
-              "choices": ["雨", "うわさ", "うた"],
-              "answer": "雨",
+              "tokens": ["外", "は", "雨", "が", "ふって", "いる", "ようです"],
+              "distractors": ["うわさ", "から"],
               "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Sepertinya tidak ada orang."
-              },
-              "tokens": ["だれも", "いない", "ようです"],
-              "distractors": ["うわさ", "こと"],
-              "items": ["pattern:youdesu", "vocab:imasu"]
-            },
-            {
-              "id": "q8",
+              "id": "q10",
               "type": "L03",
               "prompt": {
                 "jp": "ねつがあるみたいです。",
@@ -793,7 +662,60 @@
               "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
             },
             {
-              "id": "q9",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kucingnya kayaknya ngantuk."
+              },
+              "choices": [
+                "ねこはねむいみたいです。",
+                "店は閉まっているみたいです。",
+                "ねこはベッドの上にいますよ。"
+              ],
+              "answer": "ねこはねむいみたいです。",
+              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "だれもいないようです。",
+                "audioText": "だれもいないようです"
+              },
+              "tokens": ["Sepertinya", "tidak", "ada", "orang"],
+              "distractors": ["kartu", "apa", "tangan"],
+              "items": ["pattern:youdesu", "vocab:imasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kucingnya kayaknya ngantuk."
+              },
+              "tokens": ["ねこ", "は", "ねむい", "みたいです"],
+              "distractors": ["うわさ", "から"],
+              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Kayaknya tokonya tutup.",
+                "before": "",
+                "after": "は閉まっているみたいです。"
+              },
+              "choices": ["店", "エレベーター", "トイレ"],
+              "answer": "店",
+              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Menurut prakiraan cuaca, katanya besok hujan."
@@ -807,13 +729,87 @@
               "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
             },
             {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "外は雨がふっているようです。",
+                "audioText": "そとはあめがふっているようです"
+              },
+              "tokens": ["Sepertinya", "di", "luar", "sedang", "hujan"],
+              "distractors": ["menulis", "festival", "membuka"],
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "ねつがあるみたいです",
+              "choices": [
+                "ねつがあるみたいです。",
+                "きのうからねつがあるんです。",
+                "ねつがありますから、しごとを休みます。"
+              ],
+              "answer": "ねつがあるみたいです。",
+              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Sepertinya tidak ada orang.",
+                "before": "だれも",
+                "after": "ようです。"
+              },
+              "choices": ["いない", "くれない", "しょうかいしない"],
+              "answer": "いない",
+              "items": ["pattern:youdesu", "vocab:imasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Menurut prakiraan cuaca, katanya besok hujan."
+              },
+              "tokens": ["天気よほう", "によると", "あした", "は", "雨", "だそうです"],
+              "distractors": ["うわさ", "と"],
+              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "だれもいないようです。",
+                "audioText": "だれもいないようです"
+              },
+              "choices": [
+                "Sepertinya tidak ada orang.",
+                "Sepertinya di luar sedang hujan.",
+                "Katanya persik Okayama enak sekali."
+              ],
+              "answer": "Sepertinya tidak ada orang.",
+              "items": ["pattern:youdesu", "vocab:imasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Sepertinya di luar sedang hujan."
+              },
+              "choices": [
+                "外は雨がふっているようです。",
+                "雨がふっているから、タクシーで行きます。",
+                "リナさんがすんでいる町はしずかです。"
+              ],
+              "answer": "外は雨がふっているようです。",
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+            },
+            {
               "id": "q10",
               "type": "L02",
               "audioText": "みせはしまっているみたいです",
               "choices": [
                 "店は閉まっているみたいです。",
                 "店はもう閉まっていますよ。",
-                "ねこはねむいみたいです。"
+                "外は雨がふっているようです。"
               ],
               "answer": "店は閉まっているみたいです。",
               "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
@@ -826,7 +822,7 @@
                 "audioText": "ねこはねむいみたいです"
               },
               "tokens": ["Kucingnya", "kayaknya", "ngantuk"],
-              "distractors": ["empat", "kue", "ikan"],
+              "distractors": ["hitam", "enak", "kimono"],
               "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"],
               "bare": true
             },
@@ -834,13 +830,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kayaknya tokonya tutup.",
-                "before": "",
-                "after": "は閉まっているみたいです。"
+                "id": "Kayaknya saya demam.",
+                "before": "ねつが",
+                "after": "みたいです。"
               },
-              "choices": ["店", "トイレ", "エレベーター"],
-              "answer": "店",
-              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"],
+              "choices": ["ある", "食べる", "かわく"],
+              "answer": "ある",
+              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"],
               "bare": true
             }
           ]
@@ -854,20 +850,20 @@
                 "id": "Sepertinya tidak ada orang."
               },
               "tokens": ["だれも", "いない", "ようです"],
-              "distractors": ["うわさ", "の"],
+              "distractors": ["うわさ", "ように"],
               "items": ["pattern:youdesu", "vocab:imasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Kucingnya kayaknya ngantuk.",
+                "id": "Kayaknya saya demam.",
                 "before": "",
-                "after": "はねむいみたいです。"
+                "after": "があるみたいです。"
               },
-              "choices": ["ねこ", "うわさ", "東京"],
-              "answer": "ねこ",
-              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
+              "choices": ["ねつ", "うわさ", "新聞"],
+              "answer": "ねつ",
+              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
             },
             {
               "id": "q3",
@@ -878,7 +874,7 @@
               "choices": [
                 "先生は来ないそうです。",
                 "先生はいそがしそうです。",
-                "そのうわさはほんとうですか。"
+                "ねこはねむいみたいです。"
               ],
               "answer": "先生は来ないそうです。",
               "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
@@ -887,24 +883,24 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "ねつがあるみたいです。",
-                "audioText": "ねつがあるみたいです"
+                "jp": "外は雨がふっているようです。",
+                "audioText": "そとはあめがふっているようです"
               },
-              "tokens": ["Kayaknya", "saya", "demam"],
-              "distractors": ["siapa", "supermarket", "menunggu"],
-              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
+              "tokens": ["Sepertinya", "di", "luar", "sedang", "hujan"],
+              "distractors": ["wasabi", "putih", "baterai"],
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "らいしゅう おまつりがあるそうです",
+              "audioText": "ねこはねむいみたいです",
               "choices": [
-                "来週、おまつりがあるそうです。",
-                "こうえんでおまつりがあります。",
-                "ニュースによると、電車がおくれるそうです。"
+                "ねこはねむいみたいです。",
+                "店は閉まっているみたいです。",
+                "ねこはかわいいです。"
               ],
-              "answer": "来週、おまつりがあるそうです。",
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
+              "answer": "ねこはねむいみたいです。",
+              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
             },
             {
               "id": "q6",
@@ -914,7 +910,7 @@
                 "before": "",
                 "after": "は閉まっているみたいです。"
               },
-              "choices": ["店", "駅", "トイレ"],
+              "choices": ["店", "駅", "びょういん"],
               "answer": "店",
               "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
             },
@@ -922,40 +918,40 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Sepertinya di luar sedang hujan."
+                "id": "Katanya minggu depan ada festival."
               },
-              "tokens": ["外", "は", "雨", "が", "ふって", "いる", "ようです"],
-              "distractors": ["うわさ", "の"],
-              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+              "tokens": ["来週", "おまつり", "が", "あるそうです"],
+              "distractors": ["うわさ", "か"],
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "ねこはねむいみたいです。",
-                "audioText": "ねこはねむいみたいです"
+                "jp": "来週、おまつりがあるそうです。",
+                "audioText": "らいしゅう おまつりがあるそうです"
               },
               "choices": [
-                "Kucingnya kayaknya ngantuk.",
-                "Kayaknya tokonya tutup.",
-                "Mata kucing ini indah, ya."
+                "Katanya minggu depan ada festival.",
+                "Di taman ada festival.",
+                "Kayaknya saya demam."
               ],
-              "answer": "Kucingnya kayaknya ngantuk.",
-              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
+              "answer": "Katanya minggu depan ada festival.",
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kayaknya tokonya tutup."
+                "id": "Sepertinya tidak ada orang."
               },
               "choices": [
-                "店は閉まっているみたいです。",
-                "店はもう閉まっていますよ。",
-                "外は雨がふっているようです。"
+                "だれもいないようです。",
+                "外は雨がふっているようです。",
+                "来週、おまつりがあるそうです。"
               ],
-              "answer": "店は閉まっているみたいです。",
-              "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
+              "answer": "だれもいないようです。",
+              "items": ["pattern:youdesu", "vocab:imasu"]
             },
             {
               "id": "q10",
@@ -964,7 +960,7 @@
               "choices": [
                 "外は雨がふっているようです。",
                 "雨がふっているから、タクシーで行きます。",
-                "今、雨がふっています。"
+                "午後は雨がふるでしょう。"
               ],
               "answer": "外は雨がふっているようです。",
               "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
@@ -973,25 +969,25 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "先生は来ないそうです。",
-                "audioText": "せんせいはこないそうです"
+                "jp": "ねつがあるみたいです。",
+                "audioText": "ねつがあるみたいです"
               },
-              "tokens": ["Katanya", "gurunya", "tidak", "datang"],
-              "distractors": ["panas", "demam", "mencuci"],
-              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"],
+              "tokens": ["Kayaknya", "saya", "demam"],
+              "distractors": ["pesawat", "membosankan", "taman"],
+              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kayaknya saya demam.",
-                "before": "ねつが",
-                "after": "みたいです。"
+                "id": "Kucingnya kayaknya ngantuk.",
+                "before": "",
+                "after": "はねむいみたいです。"
               },
-              "choices": ["ある", "持つ", "ためる"],
-              "answer": "ある",
-              "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"],
+              "choices": ["ねこ", "うわさ", "キャンプ"],
+              "answer": "ねこ",
+              "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"],
               "bare": true
             }
           ]
@@ -1029,7 +1025,7 @@
               "prompt": {
                 "id": "banyak"
               },
-              "choices": ["多い", "うわさ", "あんないします", "おこのみやき"],
+              "choices": ["多い", "うわさ", "しけん", "買いもの"],
               "answer": "多い",
               "items": ["vocab:ooi"]
             },
@@ -1043,7 +1039,7 @@
               "choices": [
                 "Kabarnya besok cuacanya bagus.",
                 "Kabarnya festivalnya ramai orang.",
-                "Besok saya punya waktu."
+                "Kemarin cuacanya bagus."
               ],
               "answer": "Kabarnya besok cuacanya bagus.",
               "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
@@ -1052,320 +1048,26 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kabarnya ramen di toko itu enak."
-              },
-              "tokens": ["あの", "店", "の", "ラーメン", "は", "おいしい", "らしいです"],
-              "distractors": ["うわさ", "を"],
-              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai sekali.",
-                "before": "おまつりはとても",
-                "after": "らしいです。"
-              },
-              "choices": ["にぎやか", "だいじょうぶ", "好き"],
-              "answer": "にぎやか",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai orang."
-              },
-              "choices": [
-                "おまつりは人が多いらしいです。",
-                "おまつりはとてもにぎやからしいです。",
-                "あしたは天気がいいらしいです。"
-              ],
-              "answer": "おまつりは人が多いらしいです。",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "へえ、ほんとうですか。",
-                "audioText": "へえ ほんとうですか"
-              },
-              "tokens": ["Wah", "benarkah"],
-              "distractors": ["berlatih", "cuaca", "keluarga"],
-              "items": ["vocab:hontou"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "あのみせのラーメンはおいしいらしいです",
-              "choices": [
-                "あの店のラーメンはおいしいらしいです。",
-                "あの店は高そうです。",
-                "あの犬はだれのですか。"
-              ],
-              "answer": "あの店のラーメンはおいしいらしいです。",
-              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai orang.",
-                "before": "おまつりは人が",
-                "after": "らしいです。"
-              },
-              "choices": ["多い", "ほしい", "小さい"],
-              "answer": "多い",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
                 "id": "Kabarnya festivalnya ramai sekali."
               },
               "tokens": ["おまつり", "は", "とても", "にぎやか", "らしいです"],
-              "distractors": ["うわさ", "が"],
+              "distractors": ["うわさ", "ください"],
               "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"]
             },
             {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "へえ、ほんとうですか。",
-                "audioText": "へえ ほんとうですか"
-              },
-              "choices": ["Wah, benarkah?", "Kabar itu benar?", "Apakah itu benar?"],
-              "answer": "Wah, benarkah?",
-              "items": ["vocab:hontou"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Kabarnya besok cuacanya bagus."
-              },
-              "choices": [
-                "あしたは天気がいいらしいです。",
-                "おまつりは人が多いらしいです。",
-                "あしたは時間があります。"
-              ],
-              "answer": "あしたは天気がいいらしいです。",
-              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "あの店のラーメンはおいしいらしいです。",
-                "audioText": "あのみせのラーメンはおいしいらしいです"
-              },
-              "tokens": ["Kabarnya", "ramen", "di", "toko", "itu", "enak"],
-              "distractors": ["membosankan", "apa", "mendung"],
-              "items": [
-                "pattern:rashii",
-                "vocab:ano",
-                "vocab:mise",
-                "vocab:raamen",
-                "vocab:oishii"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Kabar itu benar?"
-              },
-              "tokens": ["その", "うわさ", "は", "ほんとう", "です", "か"],
-              "distractors": ["多い", "います"],
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
-            },
-            {
-              "id": "q2",
+              "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Katanya minggu depan ada festival.",
-                "before": "",
-                "after": "、おまつりがあるそうです。"
+                "id": "Kabarnya ramen di toko itu enak.",
+                "before": "あの",
+                "after": "のラーメンはおいしいらしいです。"
               },
-              "choices": ["来週", "金曜日", "今日"],
-              "answer": "来週",
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai orang."
-              },
-              "choices": [
-                "おまつりは人が多いらしいです。",
-                "おまつりはとてもにぎやからしいです。",
-                "あしたは天気がいいらしいです。"
-              ],
-              "answer": "おまつりは人が多いらしいです。",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "あの店のラーメンはおいしいらしいです。",
-                "audioText": "あのみせのラーメンはおいしいらしいです"
-              },
-              "tokens": ["Kabarnya", "ramen", "di", "toko", "itu", "enak"],
-              "distractors": ["delapan", "sendok", "bagaimana"],
+              "choices": ["店", "びょういん", "駅"],
+              "answer": "店",
               "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "ここにあたらしいえきができるらしいです",
-              "choices": [
-                "ここに新しい駅ができるらしいです。",
-                "駅の左にこうえんがあります。",
-                "ここに名前が書いてあります。"
-              ],
-              "answer": "ここに新しい駅ができるらしいです。",
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Wah, benarkah?",
-                "before": "へえ、",
-                "after": "ですか。"
-              },
-              "choices": ["ほんとう", "おなじ", "にぎやか"],
-              "answer": "ほんとう",
-              "items": ["vocab:hontou"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kabarnya ramen di toko itu enak."
-              },
-              "tokens": ["あの", "店", "の", "ラーメン", "は", "おいしい", "らしいです"],
-              "distractors": ["うわさ", "ながら"],
-              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "そのうわさはほんとうですか。",
-                "audioText": "そのうわさはほんとうですか"
-              },
-              "choices": ["Kabar itu benar?", "Buku itu berapa?", "HP itu punya siapa?"],
-              "answer": "Kabar itu benar?",
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kabarnya di sini akan dibangun stasiun baru."
-              },
-              "choices": [
-                "ここに新しい駅ができるらしいです。",
-                "ここに犬がいます。",
-                "駅の左にこうえんがあります。"
-              ],
-              "answer": "ここに新しい駅ができるらしいです。",
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "へえ ほんとうですか",
-              "choices": [
-                "へえ、ほんとうですか。",
-                "そのうわさはほんとうですか。",
-                "それはほんとうですか。"
-              ],
-              "answer": "へえ、ほんとうですか。",
-              "items": ["vocab:hontou"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "来週、おまつりがあるそうです。",
-                "audioText": "らいしゅう おまつりがあるそうです"
-              },
-              "tokens": ["Katanya", "minggu", "depan", "ada", "festival"],
-              "distractors": ["sumpit", "kakek", "sibuk"],
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai orang.",
-                "before": "おまつりは人が",
-                "after": "らしいです。"
-              },
-              "choices": ["多い", "あかるい", "すごい"],
-              "answer": "多い",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Sepertinya tidak ada orang."
-              },
-              "tokens": ["だれも", "いない", "ようです"],
-              "distractors": ["多い", "だけ"],
-              "items": ["pattern:youdesu", "vocab:imasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Katanya persik Okayama enak sekali.",
-                "before": "岡山の",
-                "after": "はとてもおいしいそうです。"
-              },
-              "choices": ["もも", "うわさ", "おとうと"],
-              "answer": "もも",
-              "items": [
-                "pattern:sou-denbun",
-                "vocab:okayama",
-                "vocab:momo",
-                "vocab:totemo",
-                "vocab:oishii"
-              ]
-            },
-            {
-              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Kabarnya festivalnya ramai orang."
@@ -1379,20 +1081,295 @@
               "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "へえ、ほんとうですか。",
+                "audioText": "へえ ほんとうですか"
+              },
+              "tokens": ["Wah", "benarkah"],
+              "distractors": ["menyenangkan", "wasabi", "kartu"],
+              "items": ["vocab:hontou"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "へえ ほんとうですか",
+              "choices": [
+                "へえ、ほんとうですか。",
+                "そのうわさはほんとうですか。",
+                "それはほんとうですか。"
+              ],
+              "answer": "へえ、ほんとうですか。",
+              "items": ["vocab:hontou"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Kabarnya festivalnya ramai orang.",
+                "before": "おまつりは人が",
+                "after": "らしいです。"
+              },
+              "choices": ["多い", "すごい", "たのしい"],
+              "answer": "多い",
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Kabarnya besok cuacanya bagus."
+              },
+              "tokens": ["あした", "は", "天気", "が", "いい", "らしいです"],
+              "distractors": ["多い", "や"],
+              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "あの店のラーメンはおいしいらしいです。",
+                "audioText": "あのみせのラーメンはおいしいらしいです"
+              },
+              "choices": [
+                "Kabarnya ramen di toko itu enak.",
+                "Kucing yang di sana itu adalah kucing saya.",
+                "Anjing yang di sana itu punya siapa?"
+              ],
+              "answer": "Kabarnya ramen di toko itu enak.",
+              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kabarnya festivalnya ramai sekali."
+              },
+              "choices": [
+                "おまつりはとてもにぎやからしいです。",
+                "おまつりは人が多いらしいです。",
+                "あしたは天気がいいらしいです。"
+              ],
+              "answer": "おまつりはとてもにぎやからしいです。",
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "あしたは天気がいいらしいです。",
+                "audioText": "あしたはてんきがいいらしいです"
+              },
+              "tokens": ["Kabarnya", "besok", "cuacanya", "bagus"],
+              "distractors": ["manis", "sibuk", "berenang"],
+              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kabarnya di sini akan dibangun stasiun baru."
+              },
+              "tokens": ["ここ", "に", "新しい", "駅", "が", "できる", "らしいです"],
+              "distractors": ["うわさ", "ように"],
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Kabarnya ramen di toko itu enak.",
+                "before": "あの店のラーメンは",
+                "after": "らしいです。"
+              },
+              "choices": ["おいしい", "多い", "ねむい"],
+              "answer": "おいしい",
+              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Kabar itu benar?"
+              },
+              "choices": [
+                "そのうわさはほんとうですか。",
+                "その店はしずかですか。",
+                "そのケータイはだれのですか。"
+              ],
+              "answer": "そのうわさはほんとうですか。",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+            },
+            {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "花火も見られるそうです。",
-                "audioText": "はなびもみられるそうです"
+                "jp": "へえ、ほんとうですか。",
+                "audioText": "へえ ほんとうですか"
               },
-              "tokens": ["Katanya", "juga", "bisa", "lihat", "kembang", "api"],
-              "distractors": ["keluarga", "sepatu", "sulit"],
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "tokens": ["Wah", "benarkah"],
+              "distractors": ["festival", "buah", "ini"],
+              "items": ["vocab:hontou"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "おまつりはとてもにぎやからしいです",
+              "audioText": "おまつりはひとがおおいらしいです",
+              "choices": [
+                "おまつりは人が多いらしいです。",
+                "おまつりはとてもにぎやからしいです。",
+                "あしたは天気がいいらしいです。"
+              ],
+              "answer": "おまつりは人が多いらしいです。",
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Katanya minggu depan ada festival.",
+                "before": "",
+                "after": "、おまつりがあるそうです。"
+              },
+              "choices": ["来週", "金曜日", "あした"],
+              "answer": "来週",
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kabarnya festivalnya ramai orang."
+              },
+              "tokens": ["おまつり", "は", "人", "が", "多い", "らしいです"],
+              "distractors": ["うわさ", "よ"],
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "そのうわさはほんとうですか。",
+                "audioText": "そのうわさはほんとうですか"
+              },
+              "choices": ["Kabar itu benar?", "HP itu punya siapa?", "Buku itu berapa?"],
+              "answer": "Kabar itu benar?",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Wah, benarkah?"
+              },
+              "choices": [
+                "へえ、ほんとうですか。",
+                "そのうわさはほんとうですか。",
+                "それはほんとうですか。"
+              ],
+              "answer": "へえ、ほんとうですか。",
+              "items": ["vocab:hontou"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "あのみせのラーメンはおいしいらしいです",
+              "choices": [
+                "あの店のラーメンはおいしいらしいです。",
+                "これは店のかさですか。",
+                "あのかさはだれのですか。"
+              ],
+              "answer": "あの店のラーメンはおいしいらしいです。",
+              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "ここに新しい駅ができるらしいです。",
+                "audioText": "ここにあたらしいえきができるらしいです"
+              },
+              "tokens": ["Kabarnya", "di", "sini", "akan", "dibangun", "stasiun", "baru"],
+              "distractors": ["bawah", "kimono", "kesehatan"],
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kabarnya di sini akan dibangun stasiun baru.",
+                "before": "ここに新しい駅が",
+                "after": "らしいです。"
+              },
+              "choices": ["できる", "飲む", "言う"],
+              "answer": "できる",
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kabarnya di sini akan dibangun stasiun baru."
+              },
+              "tokens": ["ここ", "に", "新しい", "駅", "が", "できる", "らしいです"],
+              "distractors": ["多い", "ために"],
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Sepertinya tidak ada orang.",
+                "before": "だれも",
+                "after": "ようです。"
+              },
+              "choices": ["いない", "会わない", "閉まらない"],
+              "answer": "いない",
+              "items": ["pattern:youdesu", "vocab:imasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Kabarnya festivalnya ramai sekali."
+              },
               "choices": [
                 "おまつりはとてもにぎやからしいです。",
                 "おまつりは人が多いらしいです。",
@@ -1402,7 +1379,113 @@
               "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"]
             },
             {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "おまつりは人が多いらしいです。",
+                "audioText": "おまつりはひとがおおいらしいです"
+              },
+              "tokens": ["Kabarnya", "festivalnya", "ramai", "orang"],
+              "distractors": ["mencuci", "kulkas", "telur"],
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "あしたはてんきがいいらしいです",
+              "choices": [
+                "あしたは天気がいいらしいです。",
+                "おまつりは人が多いらしいです。",
+                "きのうはいい天気でした。"
+              ],
+              "answer": "あしたは天気がいいらしいです。",
+              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
+            },
+            {
               "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Katanya persik Okayama enak sekali.",
+                "before": "岡山のももは",
+                "after": "おいしいそうです。"
+              },
+              "choices": ["とても", "はじめて", "ぜんぜん"],
+              "answer": "とても",
+              "items": [
+                "pattern:sou-denbun",
+                "vocab:okayama",
+                "vocab:momo",
+                "vocab:totemo",
+                "vocab:oishii"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Katanya juga bisa lihat kembang api."
+              },
+              "tokens": ["花火", "も", "見られるそうです"],
+              "distractors": ["多い", "より"],
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "だれもいないようです。",
+                "audioText": "だれもいないようです"
+              },
+              "choices": [
+                "Sepertinya tidak ada orang.",
+                "Sepertinya di luar sedang hujan.",
+                "Kabarnya ramen di toko itu enak."
+              ],
+              "answer": "Sepertinya tidak ada orang.",
+              "items": ["pattern:youdesu", "vocab:imasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kabarnya festivalnya ramai orang."
+              },
+              "choices": [
+                "おまつりは人が多いらしいです。",
+                "おまつりはとてもにぎやからしいです。",
+                "あしたは天気がいいらしいです。"
+              ],
+              "answer": "おまつりは人が多いらしいです。",
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "はなびもみられるそうです",
+              "choices": ["花火も見られるそうです。", "これも私のです。", "私も学生です。"],
+              "answer": "花火も見られるそうです。",
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "ここに新しい駅ができるらしいです。",
+                "audioText": "ここにあたらしいえきができるらしいです"
+              },
+              "tokens": ["Kabarnya", "di", "sini", "akan", "dibangun", "stasiun", "baru"],
+              "distractors": ["besok", "bermain", "membantu"],
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L09",
               "prompt": {
                 "id": "Kabarnya besok cuacanya bagus.",
@@ -1411,94 +1494,7 @@
               },
               "choices": ["あした", "きのう", "今日"],
               "answer": "あした",
-              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kabarnya di sini akan dibangun stasiun baru."
-              },
-              "tokens": ["ここ", "に", "新しい", "駅", "が", "できる", "らしいです"],
-              "distractors": ["うわさ", "でしょう"],
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "花火も見られるそうです。",
-                "audioText": "はなびもみられるそうです"
-              },
-              "choices": [
-                "Katanya juga bisa lihat kembang api.",
-                "Saya juga pelajar.",
-                "Bu Yamada juga orang Jepang."
-              ],
-              "answer": "Katanya juga bisa lihat kembang api.",
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kabarnya di sini akan dibangun stasiun baru."
-              },
-              "choices": [
-                "ここに新しい駅ができるらしいです。",
-                "ここにつくえがあります。",
-                "ここに名前が書いてあります。"
-              ],
-              "answer": "ここに新しい駅ができるらしいです。",
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "だれもいないようです",
-              "choices": [
-                "だれもいないようです。",
-                "外は雨がふっているようです。",
-                "先生は来ないそうです。"
-              ],
-              "answer": "だれもいないようです。",
-              "items": ["pattern:youdesu", "vocab:imasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "あしたは天気がいいらしいです。",
-                "audioText": "あしたはてんきがいいらしいです"
-              },
-              "tokens": ["Kabarnya", "besok", "cuacanya", "bagus"],
-              "distractors": ["membuat", "bersama", "meminjamkan"],
               "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kabarnya festivalnya ramai orang.",
-                "before": "おまつりは人が",
-                "after": "らしいです。"
-              },
-              "choices": ["多い", "おいしい", "白い"],
-              "answer": "多い",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"],
               "bare": true
             }
           ]
@@ -1561,53 +1557,30 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kalau begitu, ayo pergi bareng."
+                "id": "Kabarnya festivalnya ramai orang."
               },
-              "tokens": ["じゃ", "いっしょに", "行こう", "よ"],
-              "distractors": ["うわさ", "ために"],
-              "items": ["pattern:ikou", "vocab:ja", "vocab:issho", "vocab:ikimasu"]
+              "tokens": ["おまつり", "は", "人", "が", "多い", "らしいです"],
+              "distractors": ["うわさ", "や"],
+              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kabarnya festivalnya ramai orang.",
-                "before": "おまつりは人が",
-                "after": "らしいです。"
+                "id": "Wah, benarkah?",
+                "before": "へえ、",
+                "after": "ですか。"
               },
-              "choices": ["多い", "おもしろい", "重い"],
-              "answer": "多い",
-              "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
+              "choices": ["ほんとう", "きらい", "下手"],
+              "answer": "ほんとう",
+              "items": ["vocab:hontou"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Wah, benarkah?"
+                "id": "Kabarnya festivalnya ramai sekali."
               },
-              "choices": [
-                "へえ、ほんとうですか。",
-                "そのうわさはほんとうですか。",
-                "それはほんとうですか。"
-              ],
-              "answer": "へえ、ほんとうですか。",
-              "items": ["vocab:hontou"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "来週、おまつりがあるそうです。",
-                "audioText": "らいしゅう おまつりがあるそうです"
-              },
-              "tokens": ["Katanya", "minggu", "depan", "ada", "festival"],
-              "distractors": ["hujan", "ikan", "menutup"],
-              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "おまつりはとてもにぎやからしいです",
               "choices": [
                 "おまつりはとてもにぎやからしいです。",
                 "おまつりは人が多いらしいです。",
@@ -1617,37 +1590,64 @@
               "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "花火も見られるそうです。",
+                "audioText": "はなびもみられるそうです"
+              },
+              "tokens": ["Katanya", "juga", "bisa", "lihat", "kembang", "api"],
+              "distractors": ["stasiun", "demam", "mobil"],
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "らいしゅう おまつりがあるそうです",
+              "choices": [
+                "来週、おまつりがあるそうです。",
+                "おまつりは人が多いらしいです。",
+                "こうえんでおまつりがあります。"
+              ],
+              "answer": "来週、おまつりがあるそうです。",
+              "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Katanya juga bisa lihat kembang api.",
+                "id": "Kalau begitu, ayo pergi bareng.",
                 "before": "",
-                "after": "も見られるそうです。"
+                "after": "、いっしょに行こうよ。"
               },
-              "choices": ["花火", "うわさ", "休みの日"],
-              "answer": "花火",
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "choices": ["じゃ", "はい", "いただきます"],
+              "answer": "じゃ",
+              "items": ["pattern:ikou", "vocab:ja", "vocab:issho", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Katanya juga bisa lihat kembang api."
+                "id": "Kalau begitu, ayo pergi bareng."
               },
-              "tokens": ["花火", "も", "見られるそうです"],
-              "distractors": ["うわさ", "ね"],
-              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+              "tokens": ["じゃ", "いっしょに", "行こう", "よ"],
+              "distractors": ["多い", "ために"],
+              "items": ["pattern:ikou", "vocab:ja", "vocab:issho", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "へえ、ほんとうですか。",
-                "audioText": "へえ ほんとうですか"
+                "jp": "花火も見られるそうです。",
+                "audioText": "はなびもみられるそうです"
               },
-              "choices": ["Wah, benarkah?", "Kabar itu benar?", "Apakah itu benar?"],
-              "answer": "Wah, benarkah?",
-              "items": ["vocab:hontou"],
+              "choices": [
+                "Katanya juga bisa lihat kembang api.",
+                "Kuenya juga, ya.",
+                "Besok Anda tidak perlu datang."
+              ],
+              "answer": "Katanya juga bisa lihat kembang api.",
+              "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"],
               "bare": true
             },
             {
@@ -1707,20 +1707,20 @@
                 "id": "Menurut berita, katanya keretanya terlambat."
               },
               "tokens": ["ニュース", "によると", "電車", "が", "おくれるそうです"],
-              "distractors": ["うわさ", "ください"],
+              "distractors": ["多い", "ために"],
               "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kabar itu benar?",
-                "before": "その",
-                "after": "はほんとうですか。"
+                "id": "Sepertinya di luar sedang hujan.",
+                "before": "外は雨が",
+                "after": "いるようです。"
               },
-              "choices": ["うわさ", "とけい", "ラジオ"],
-              "answer": "うわさ",
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+              "choices": ["ふって", "持って", "なって"],
+              "answer": "ふって",
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
             },
             {
               "id": "q5",
@@ -1731,7 +1731,7 @@
               "choices": [
                 "あしたは天気がいいらしいです。",
                 "おまつりは人が多いらしいです。",
-                "あしたの天気はどうでしょう。"
+                "あしたは雨がふると思います。"
               ],
               "answer": "あしたは天気がいいらしいです。",
               "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
@@ -1740,35 +1740,23 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "天気よほうによると、あしたは雨だそうです。",
-                "audioText": "てんきよほうによると あしたはあめだそうです"
+                "jp": "そのうわさはほんとうですか。",
+                "audioText": "そのうわさはほんとうですか"
               },
-              "tokens": ["Menurut", "prakiraan", "cuaca", "katanya", "besok", "hujan"],
-              "distractors": ["menjadi", "membosankan", "persiapan"],
-              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
+              "tokens": ["Kabar", "itu", "benar"],
+              "distractors": ["lima", "kota", "menu"],
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "そとはあめがふっているようです",
+              "audioText": "あめがふるかもしれませんから かさをもっていったほうがいいです",
               "choices": [
-                "外は雨がふっているようです。",
-                "雨がふっているから、タクシーで行きます。",
-                "雨がふっていますから、うちでテレビを見ます。"
+                "雨がふるかもしれませんから、かさを持って行ったほうがいいです。",
+                "てぶくろをわすれないほうがいいです。",
+                "びょういんへ行ったほうがいいですよ。"
               ],
-              "answer": "外は雨がふっているようです。",
-              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Mungkin hujan, jadi sebaiknya bawa payung.",
-                "before": "雨が",
-                "after": "かもしれませんから、かさを持って行ったほうがいいです。"
-              },
-              "choices": ["ふる", "しょうかいする", "行く"],
-              "answer": "ふる",
+              "answer": "雨がふるかもしれませんから、かさを持って行ったほうがいいです。",
               "items": [
                 "pattern:kamoshiremasen",
                 "pattern:ta-hou-ga-ii",
@@ -1780,55 +1768,63 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Menurut prakiraan cuaca, katanya besok hujan.",
+                "before": "天気よほうによると、あしたは",
+                "after": "だそうです。"
+              },
+              "choices": ["雨", "うわさ", "パイロット"],
+              "answer": "雨",
+              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
+            },
+            {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Sepertinya di luar sedang hujan."
+                "id": "Kabarnya besok cuacanya bagus."
               },
-              "tokens": ["外", "は", "雨", "が", "ふって", "いる", "ようです"],
-              "distractors": ["うわさ", "と"],
-              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+              "tokens": ["あした", "は", "天気", "が", "いい", "らしいです"],
+              "distractors": ["うわさ", "いけません"],
+              "items": ["pattern:rashii", "vocab:ashita", "vocab:tenki", "vocab:ii"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "ニュースによると、電車がおくれるそうです。",
-                "audioText": "ニュースによると でんしゃがおくれるそうです"
+                "jp": "そのうわさはほんとうですか。",
+                "audioText": "そのうわさはほんとうですか"
               },
-              "choices": [
-                "Menurut berita, katanya keretanya terlambat.",
-                "Kereta lebih cepat.",
-                "Keretanya mungkin terlambat."
-              ],
-              "answer": "Menurut berita, katanya keretanya terlambat.",
-              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"]
+              "choices": ["Kabar itu benar?", "HP itu punya siapa?", "Apakah manga itu keren?"],
+              "answer": "Kabar itu benar?",
+              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Menurut prakiraan cuaca, katanya besok hujan."
+                "id": "Sepertinya di luar sedang hujan."
               },
               "choices": [
-                "天気よほうによると、あしたは雨だそうです。",
-                "あしたは雨がふると思います。",
-                "あしたは天気がいいらしいです。"
+                "外は雨がふっているようです。",
+                "雨がふっているから、タクシーで行きます。",
+                "リナさんがすんでいる町はしずかです。"
               ],
-              "answer": "天気よほうによると、あしたは雨だそうです。",
-              "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"],
+              "answer": "外は雨がふっているようです。",
+              "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "そのうわさはほんとうですか。",
-                "audioText": "そのうわさはほんとうですか"
+                "jp": "ニュースによると、電車がおくれるそうです。",
+                "audioText": "ニュースによると でんしゃがおくれるそうです"
               },
-              "tokens": ["Kabar", "itu", "benar"],
-              "distractors": ["kemarin", "mungkin", "menang"],
-              "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"],
+              "tokens": ["Menurut", "berita", "katanya", "keretanya", "terlambat"],
+              "distractors": ["gunung", "perpustakaan", "pintu"],
+              "items": ["pattern:sou-denbun", "vocab:nyuusu", "vocab:densha", "vocab:okuremasu"],
               "bare": true
             }
           ]
@@ -1870,23 +1866,29 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kabarnya ramen di toko itu enak."
+                "id": "Kabarnya di sini akan dibangun stasiun baru."
               },
-              "tokens": ["あの", "店", "の", "ラーメン", "は", "おいしい", "らしいです"],
-              "distractors": ["多い", "こと"],
-              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
+              "tokens": ["ここ", "に", "新しい", "駅", "が", "できる", "らしいです"],
+              "distractors": ["多い", "よ"],
+              "items": [
+                "pattern:rashii",
+                "vocab:koko",
+                "vocab:atarashii",
+                "vocab:eki",
+                "vocab:dekimasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Sepertinya tidak ada orang.",
-                "before": "だれも",
-                "after": "ようです。"
+                "id": "Kabarnya ramen di toko itu enak.",
+                "before": "あの店のラーメンは",
+                "after": "らしいです。"
               },
-              "choices": ["いない", "あんないしない", "会わない"],
-              "answer": "いない",
-              "items": ["pattern:youdesu", "vocab:imasu"]
+              "choices": ["おいしい", "多い", "いい"],
+              "answer": "おいしい",
+              "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
             },
             {
               "id": "q5",
@@ -1916,54 +1918,42 @@
                 "audioText": "せんせいはこないそうです"
               },
               "tokens": ["Katanya", "gurunya", "tidak", "datang"],
-              "distractors": ["sangat", "tas", "tiga"],
+              "distractors": ["yen", "hiragana", "majalah"],
               "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "ここにあたらしいえきができるらしいです",
+              "audioText": "だれもいないようです",
               "choices": [
-                "ここに新しい駅ができるらしいです。",
-                "ここにつくえがあります。",
-                "ここに犬がいます。"
+                "だれもいないようです。",
+                "外は雨がふっているようです。",
+                "岡山のももはとてもおいしいそうです。"
               ],
-              "answer": "ここに新しい駅ができるらしいです。",
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ]
+              "answer": "だれもいないようです。",
+              "items": ["pattern:youdesu", "vocab:imasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Kayaknya tokonya tutup.",
-                "before": "",
-                "after": "は閉まっているみたいです。"
+                "before": "店は",
+                "after": "いるみたいです。"
               },
-              "choices": ["店", "エレベーター", "トイレ"],
-              "answer": "店",
+              "choices": ["閉まって", "しめて", "おして"],
+              "answer": "閉まって",
               "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Katanya persik Okayama enak sekali."
+                "id": "Sepertinya tidak ada orang."
               },
-              "tokens": ["岡山", "の", "もも", "は", "とても", "おいしいそうです"],
-              "distractors": ["多い", "います"],
-              "items": [
-                "pattern:sou-denbun",
-                "vocab:okayama",
-                "vocab:momo",
-                "vocab:totemo",
-                "vocab:oishii"
-              ]
+              "tokens": ["だれも", "いない", "ようです"],
+              "distractors": ["うわさ", "なら"],
+              "items": ["pattern:youdesu", "vocab:imasu"]
             },
             {
               "id": "q10",
@@ -1975,7 +1965,7 @@
               "choices": [
                 "Kayaknya tokonya tutup.",
                 "Tokonya sudah tutup, lho.",
-                "Kucingnya kayaknya ngantuk."
+                "Kabarnya ramen di toko itu enak."
               ],
               "answer": "Kayaknya tokonya tutup.",
               "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
@@ -1984,21 +1974,15 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kabarnya di sini akan dibangun stasiun baru."
+                "id": "Katanya gurunya tidak datang."
               },
               "choices": [
-                "ここに新しい駅ができるらしいです。",
-                "ここに犬がいます。",
-                "駅の左にこうえんがあります。"
+                "先生は来ないそうです。",
+                "先生はいそがしそうです。",
+                "そのうわさはほんとうですか。"
               ],
-              "answer": "ここに新しい駅ができるらしいです。",
-              "items": [
-                "pattern:rashii",
-                "vocab:koko",
-                "vocab:atarashii",
-                "vocab:eki",
-                "vocab:dekimasu"
-              ],
+              "answer": "先生は来ないそうです。",
+              "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"],
               "bare": true
             },
             {
@@ -2009,7 +1993,7 @@
                 "audioText": "あのみせのラーメンはおいしいらしいです"
               },
               "tokens": ["Kabarnya", "ramen", "di", "toko", "itu", "enak"],
-              "distractors": ["membaca", "telur", "rok"],
+              "distractors": ["salju", "keluarga", "air"],
               "items": [
                 "pattern:rashii",
                 "vocab:ano",
@@ -2034,7 +2018,7 @@
         "prompt": {
           "id": "kabar burung, gosip"
         },
-        "choices": ["うわさ", "町", "ホテル"],
+        "choices": ["うわさ", "ざっし", "カレー"],
         "answer": "うわさ",
         "items": ["vocab:uwasa"]
       },
@@ -2045,24 +2029,25 @@
           "jp": "多い",
           "audioText": "おおい"
         },
-        "choices": ["banyak", "menyenangkan", "keren, hebat", "sibuk"],
+        "choices": ["banyak", "besar", "ringan", "merah"],
         "answer": "banyak",
         "items": ["vocab:ooi"]
       },
       {
         "id": "t3",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Lampu toko mati dan pintunya tertutup. Kamu menebak."
+          "id": "Temanmu bertanya cuaca besok. Prakiraan cuaca bilang hujan:",
+          "jp": "あしたの天気はどうでしょう。"
         },
         "choices": [
-          "店は閉まっているみたいです。",
-          "だれもいないようです。",
-          "ねつがあるみたいです。"
+          "天気よほうによると、あしたは雨だそうです。",
+          "花火も見られるそうです。",
+          "先生は来ないそうです。"
         ],
-        "answer": "店は閉まっているみたいです。",
-        "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
+        "answer": "天気よほうによると、あしたは雨だそうです。",
+        "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
       },
       {
         "id": "t4",
@@ -2084,140 +2069,130 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Katanya juga bisa lihat kembang api.",
-          "before": "",
-          "after": "も見られるそうです。"
+          "id": "Kayaknya tokonya tutup.",
+          "before": "店は",
+          "after": "いるみたいです。"
         },
-        "choices": ["花火", "うわさ", "日本"],
-        "answer": "花火",
-        "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
+        "choices": ["閉まって", "おいて", "ふって"],
+        "answer": "閉まって",
+        "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Sepertinya di luar sedang hujan."
+          "id": "Menurut prakiraan cuaca, katanya besok hujan."
         },
-        "tokens": ["外", "は", "雨", "が", "ふって", "いる", "ようです"],
-        "distractors": ["多い", "に"],
-        "items": ["pattern:youdesu", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+        "tokens": ["天気よほう", "によると", "あした", "は", "雨", "だそうです"],
+        "distractors": ["多い", "んです"],
+        "items": ["pattern:sou-denbun", "vocab:tenkiyohou", "vocab:ashita", "vocab:ame"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Kabarnya di sini akan dibangun stasiun baru."
+          "id": "Kabarnya festivalnya ramai orang."
         },
         "choices": [
-          "ここに新しい駅ができるらしいです。",
-          "駅の左にこうえんがあります。",
-          "ここにつくえがあります。"
+          "おまつりは人が多いらしいです。",
+          "あしたは天気がいいらしいです。",
+          "おまつりはとてもにぎやからしいです。"
         ],
-        "answer": "ここに新しい駅ができるらしいです。",
-        "items": ["pattern:rashii", "vocab:koko", "vocab:atarashii", "vocab:eki", "vocab:dekimasu"]
+        "answer": "おまつりは人が多いらしいです。",
+        "items": ["pattern:rashii", "vocab:omatsuri", "vocab:ooi"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "だれもいないようです",
+        "audioText": "らいしゅう おまつりがあるそうです",
         "choices": [
-          "だれもいないようです。",
-          "外は雨がふっているようです。",
-          "店は閉まっているみたいです。"
+          "来週、おまつりがあるそうです。",
+          "おまつりは人が多いらしいです。",
+          "こうえんでおまつりがあります。"
         ],
-        "answer": "だれもいないようです。",
-        "items": ["pattern:youdesu", "vocab:imasu"]
+        "answer": "来週、おまつりがあるそうです。",
+        "items": ["pattern:sou-denbun", "vocab:raishuu", "vocab:omatsuri", "vocab:arimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "店は閉まっているみたいです。",
-          "audioText": "みせはしまっているみたいです"
+          "jp": "先生は来ないそうです。",
+          "audioText": "せんせいはこないそうです"
         },
-        "tokens": ["Kayaknya", "tokonya", "tutup"],
-        "distractors": ["sekarang", "manis", "pohon"],
-        "items": ["pattern:youdesu", "vocab:mise", "vocab:shimarimasu", "vocab:imasu"]
+        "tokens": ["Katanya", "gurunya", "tidak", "datang"],
+        "distractors": ["sulit", "itu", "topi"],
+        "items": ["pattern:sou-denbun", "vocab:sensei", "vocab:kimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "ねこはねむいみたいです。",
-          "audioText": "ねこはねむいみたいです"
+          "jp": "へえ、ほんとうですか。",
+          "audioText": "へえ ほんとうですか"
         },
-        "choices": [
-          "Kucingnya kayaknya ngantuk.",
-          "Kayaknya tokonya tutup.",
-          "Kucingnya ada di belakang kursi."
-        ],
-        "answer": "Kucingnya kayaknya ngantuk.",
-        "items": ["pattern:youdesu", "vocab:neko", "vocab:nemui"]
+        "choices": ["Wah, benarkah?", "Kabar itu benar?", "Apakah itu benar?"],
+        "answer": "Wah, benarkah?",
+        "items": ["vocab:hontou"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Kabar itu benar?"
+          "id": "Kabarnya ramen di toko itu enak."
         },
-        "tokens": ["その", "うわさ", "は", "ほんとう", "です", "か"],
-        "distractors": ["多い", "まで"],
-        "items": ["vocab:sono", "vocab:uwasa", "vocab:hontou"]
+        "tokens": ["あの", "店", "の", "ラーメン", "は", "おいしい", "らしいです"],
+        "distractors": ["多い", "が"],
+        "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Wah, benarkah?",
-          "before": "へえ、",
-          "after": "ですか。"
+          "id": "Kayaknya saya demam.",
+          "before": "ねつが",
+          "after": "みたいです。"
         },
-        "choices": ["ほんとう", "好き", "にぎやか"],
-        "answer": "ほんとう",
-        "items": ["vocab:hontou"]
+        "choices": ["ある", "はたらく", "かわく"],
+        "answer": "ある",
+        "items": ["pattern:youdesu", "vocab:netsu", "vocab:arimasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "あのみせのラーメンはおいしいらしいです",
+        "audioText": "ここにあたらしいえきができるらしいです",
         "choices": [
-          "あの店のラーメンはおいしいらしいです。",
-          "これは店のかさですか。",
-          "あのかさはだれのですか。"
+          "ここに新しい駅ができるらしいです。",
+          "駅の左にこうえんがあります。",
+          "ここに名前が書いてあります。"
         ],
-        "answer": "あの店のラーメンはおいしいらしいです。",
-        "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"]
+        "answer": "ここに新しい駅ができるらしいです。",
+        "items": ["pattern:rashii", "vocab:koko", "vocab:atarashii", "vocab:eki", "vocab:dekimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Katanya persik Okayama enak sekali."
+          "id": "Katanya juga bisa lihat kembang api."
         },
         "choices": [
-          "岡山のももはとてもおいしいそうです。",
-          "岡山のももは大きくておいしいです。",
-          "岡山のももを食べてみたいです。"
+          "花火も見られるそうです。",
+          "むずかしくても、あきらめないでください。",
+          "本はまだかえさなくてもいいです。"
         ],
-        "answer": "岡山のももはとてもおいしいそうです。",
-        "items": [
-          "pattern:sou-denbun",
-          "vocab:okayama",
-          "vocab:momo",
-          "vocab:totemo",
-          "vocab:oishii"
-        ]
+        "answer": "花火も見られるそうです。",
+        "items": ["pattern:sou-denbun", "vocab:hanabi", "vocab:mimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
           "id": "Kabarnya festivalnya ramai sekali.",
-          "before": "",
-          "after": "はとてもにぎやからしいです。"
+          "before": "おまつりは",
+          "after": "にぎやからしいです。"
         },
-        "choices": ["おまつり", "うわさ", "木"],
-        "answer": "おまつり",
+        "choices": ["とても", "自分で", "はじめて"],
+        "answer": "とても",
         "items": ["pattern:rashii", "vocab:omatsuri", "vocab:totemo", "vocab:nigiyaka"],
         "bare": true
       },
@@ -2225,27 +2200,33 @@
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Kabarnya ramen di toko itu enak."
+          "id": "Wah, benarkah?"
         },
         "choices": [
-          "あの店のラーメンはおいしいらしいです。",
-          "これは店のかさですか。",
-          "あの犬はだれのですか。"
+          "へえ、ほんとうですか。",
+          "そのうわさはほんとうですか。",
+          "それはほんとうですか。"
         ],
-        "answer": "あの店のラーメンはおいしいらしいです。",
-        "items": ["pattern:rashii", "vocab:ano", "vocab:mise", "vocab:raamen", "vocab:oishii"],
+        "answer": "へえ、ほんとうですか。",
+        "items": ["vocab:hontou"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "だれもいないようです。",
-          "audioText": "だれもいないようです"
+          "jp": "岡山のももはとてもおいしいそうです。",
+          "audioText": "おかやまのももはとてもおいしいそうです"
         },
-        "tokens": ["Sepertinya", "tidak", "ada", "orang"],
-        "distractors": ["enam", "konser", "kapan"],
-        "items": ["pattern:youdesu", "vocab:imasu"],
+        "tokens": ["Katanya", "persik", "Okayama", "enak", "sekali"],
+        "distractors": ["besar", "pria", "menu"],
+        "items": [
+          "pattern:sou-denbun",
+          "vocab:okayama",
+          "vocab:momo",
+          "vocab:totemo",
+          "vocab:oishii"
+        ],
         "bare": true
       }
     ]

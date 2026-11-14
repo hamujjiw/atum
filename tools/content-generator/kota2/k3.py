@@ -175,9 +175,15 @@ CARD_TEMIRU = card('Vてみます',
                    'てみます means trying something to see what it is like: 食べてみます (try eating it). てみたいです = want to try, てみました = tried, てみて = try it (casual).',
                    [KIBI_TABETE_MIRU, SHINKANSEN_NOTTE])
 
+# ---------- Paket kata bergambar ----------
+kyanpu_w = word('kyanpu', 'キャンプ', 'キャンプ', 'berkemah', 'camping', '🏕️')
+tsuri_w = word('tsuri', 'つり', 'つり', 'memancing', 'fishing', '🎣')
+KYANPU = S('あしたキャンプに行くつもりです。', 'Besok saya berniat pergi berkemah.', "I'm planning to go camping tomorrow.", [TSUMORI])
+TSURI = S('つりに行ってみます。', 'Saya akan coba pergi memancing.', "I'll try going fishing.", [TEMIRU])
+
 lesson(
-    lambda: sesi(card=CARD_TEMIRU,
-                 sents=[KIBI_TABETE_MIRU, KIMONO_KITE_MIRU, SHINKANSEN_NOTTE, TABETE_MITAI, NIHONGO_HANASHITE]),
+    lambda: sesi(new=[kyanpu_w, tsuri_w], card=CARD_TEMIRU,
+                 sents=[KIBI_TABETE_MIRU, KIMONO_KITE_MIRU, SHINKANSEN_NOTTE, TABETE_MITAI, NIHONGO_HANASHITE, KYANPU, TSURI]),
     lambda: sesi(sents=[ITTE_MITA, TSUKUTTE_MIYOU, KITEMO_II, OCHA_NONDE, KIBI_TABETE_MIRU, SHINKANSEN_NOTTE]),
     lambda: sesi(sents=[NIHONGO_HANASHITE, OCHA_NONDE, TABETE_MITAI, KIMONO_KITE_MIRU, ITTE_MITA, KITEMO_II,
                         TSUKUTTE_MIYOU]),
@@ -225,9 +231,9 @@ def _r_shiyou(s):
 lesson(
     lambda: sesi(sents=[KURASHIKI_IKOUKA, UN_IKOU, NANJI_DEYOU, KUJI_NI_DEYOU, KURASHIKI_KIMEYOU, DENSHA_IKU_TSUMORI, KIMEYOU],
                  extra=[_r_kurashiki, _r_nanji, _r_shiyou]),
-    lambda: sesi(sents=[SANPO_TSUMORI, ITTE_MITA, KIBI_TABETE_MIRU, SHASHIN_TOROU, KIBI_TABEYOU, YASUMOU],
+    lambda: sesi(sents=[SANPO_TSUMORI, ITTE_MITA, KIBI_TABETE_MIRU, SHASHIN_TOROU, KIBI_TABEYOU, YASUMOU, KYANPU, TSURI],
                  extra=[_s_kibi, _s_kimono, _r_ashita]),
-    lambda: sesi(sents=[SHIMA_IKOU_OMOU, SHINKANSEN_OMOU, DOU_SURU, SHINKANSEN_NOTTE, DENSHA_IKU_TSUMORI, KURASHIKI_KIMEYOU],
+    lambda: sesi(sents=[SHIMA_IKOU_OMOU, SHINKANSEN_OMOU, DOU_SURU, SHINKANSEN_NOTTE, DENSHA_IKU_TSUMORI, KURASHIKI_KIMEYOU, KYANPU, TSURI],
                  extra=[_r_natsu, _s_shinkansen, _s_kaerou]),
 )
 kanji_form('rainen', '来年')
@@ -365,8 +371,14 @@ def _s_densha(s):
           'It has started snowing. You warn your friend about the trains.', OSOKU_KAMO, [YUKI_KAMO, KAZE_KAMO])
 
 
+# ---------- Paket kata bergambar ----------
+mafuraa_w = word('mafuraa', 'マフラー', 'マフラー', 'syal', 'scarf', '🧣')
+tebukuro_w = word('tebukuro', 'てぶくろ', 'てぶくろ', 'sarung tangan', 'gloves', '🧤')
+MAFURAA = S('マフラーをしたほうがいいです。', 'Sebaiknya kamu pakai syal.', 'You should wear a scarf.', [TAHOU])
+TEBUKURO = S('てぶくろをわすれないほうがいいです。', 'Sebaiknya jangan lupa sarung tangan.', "You'd better not forget your gloves.", [NAIHOU])
+
 lesson(
-    lambda: sesi(sents=[YASUNDA_HOU, KUSURI_HOU, MURI_NAI_HOU, OFURO_NAI_HOU, BYOUIN_HOU, HAYAKU_NETA, NODO_ITAI],
+    lambda: sesi(new=[mafuraa_w, tebukuro_w], sents=[YASUNDA_HOU, KUSURI_HOU, MURI_NAI_HOU, OFURO_NAI_HOU, BYOUIN_HOU, HAYAKU_NETA, NODO_ITAI, MAFURAA, TEBUKURO],
                  extra=[_r_nodo, _s_muri]),
     lambda: sesi(sents=[ASHITA_HARE, GOGO_AME, YUKI_KAMO, AME_KAMO, OSOKU_KAMO, KUMORI_DESHOU, YOHOU_DE],
                  extra=[_r_tenki, _s_densha]),
@@ -404,9 +416,9 @@ def _s_mikka(s):
 lesson(
     lambda: sesi(sents=[DOU_SHIMASHITA, NETSU_GA, NODO_ITAI, KUSURI_HOU, MIKKA_YASUMI, DAIJI_NI],
                  extra=[_r_doushimashita, _s_mikka, _s_daiji]),
-    lambda: sesi(sents=[KAZE_KAMO, OFURO_NAI_HOU, HAYAKU_NETA, MURI_NAI_HOU, DOU_SHITARA, BYOUIN_HOU],
+    lambda: sesi(sents=[KAZE_KAMO, OFURO_NAI_HOU, HAYAKU_NETA, MURI_NAI_HOU, DOU_SHITARA, BYOUIN_HOU, MAFURAA, TEBUKURO],
                  extra=[_r_nodo, _s_muri, _r_doushitara]),
-    lambda: sesi(sents=[ASHITA_TENKI_Q, ASHITA_HARE, AME_KAMO, OSOKU_KAMO, YUKI_KAMO, YOHOU_DE],
+    lambda: sesi(sents=[ASHITA_TENKI_Q, ASHITA_HARE, AME_KAMO, OSOKU_KAMO, YUKI_KAMO, YOHOU_DE, MAFURAA, TEBUKURO],
                  extra=[_r_tenki, _s_kasa, _s_densha]),
 )
 kanji('朝', 'pagi', 'morning', 'チョウ', 'あさ')

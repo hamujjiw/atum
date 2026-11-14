@@ -37,7 +37,7 @@ NARA = pattern('nara', 'Nなら、〜', 'kalau (soal) N, ~', 'if it is N, ~', '�
 spare('なら', NARA)
 
 for _v in ('vocab:oshimasu', 'vocab:ikimasu', 'vocab:furimasu', 'vocab:arimasu', 'vocab:shimasu', 'vocab:kaimasu',
-           'vocab:norimasu', 'vocab:renrakushimasu'):
+           'vocab:norimasu', 'vocab:renrakushimasu', 'vocab:iremasu'):
     conj(_v, 'ba')
 for _a in ('vocab:yasui', 'vocab:ii', 'vocab:takai'):
     adj_more(_a, 'kereba')
@@ -154,9 +154,15 @@ CARD_NARA = card('Nなら、〜',
                  'なら picks up a topic the other person just raised: おみやげなら、きびだんごがいいです (if it is souvenirs, ...). It also follows verbs: 島へ行くなら (if you are going to the island).',
                  [OMIYAGE_NARA, SHIMA_NARA])
 
+# ---------- Paket kata bergambar ----------
+koinrokkaa_w = word('koinrokkaa', 'コインロッカー', 'コインロッカー', 'loker koin', 'coin locker', '🔐')
+chikatetsu_w = word('chikatetsu', 'ちかてつ', 'ちかてつ', 'kereta bawah tanah', 'subway', '🚇')
+KOINROKKAA = S('にもつはコインロッカーに入れればいいですか。', 'Barang saya sebaiknya dimasukkan ke loker koin?', 'Should I put my bag in a coin locker?', [BAII])
+CHIKATETSU = S('ちかてつなら、はやいですよ。', 'Kalau naik kereta bawah tanah, cepat kok.', "If you take the subway, it's fast.", [NARA])
+
 lesson(
-    lambda: sesi(card=CARD_NARA,
-                 sents=[OKAYAMA_NARA, OMIYAGE_NARA, OMIYAGE_Q, SHIMA_NARA, AME_NARA]),
+    lambda: sesi(new=[koinrokkaa_w, chikatetsu_w], card=CARD_NARA,
+                 sents=[OKAYAMA_NARA, OMIYAGE_NARA, OMIYAGE_Q, SHIMA_NARA, AME_NARA, KOINROKKAA, CHIKATETSU]),
     lambda: sesi(sents=[KABUKI_NARA, JIKAN_NAI_NARA, OMIYAGE_NARA, SHIMA_NARA, YASUKEREBA, OMIYAGE_Q]),
     lambda: sesi(sents=[AME_NARA, OKAYAMA_NARA, KABUKI_NARA, JIKAN_NAI_NARA, DOU_SUREBA, TENKI_YOKEREBA,
                         EKI_DE_KAEBA]),
@@ -202,9 +208,9 @@ def _s_aruku(s):
 lesson(
     lambda: sesi(sents=[KOURAKUEN_IKITAI, DOUYATTE_IKEBA, BASU_SUGU, ARUKU_NARA, TASUKARU, MASSUGU_BA],
                  extra=[_r_kourakuen, _r_douyatte, _s_aruku]),
-    lambda: sesi(sents=[DOKO_KAEBA, EKI_DE_KAEBA, DONO_BASU, ANO_BASU, ISOGANAI, ISOGOU],
+    lambda: sesi(sents=[DOKO_KAEBA, EKI_DE_KAEBA, DONO_BASU, ANO_BASU, ISOGANAI, ISOGOU, KOINROKKAA, CHIKATETSU],
                  extra=[_r_kippu, _r_basu, _s_isogu]),
-    lambda: sesi(sents=[OMIYAGE_Q, OMIYAGE_NARA, OKAYAMA_NARA, TENKI_YOKEREBA, JIKAN_BA, BOTAN_BA],
+    lambda: sesi(sents=[OMIYAGE_Q, OMIYAGE_NARA, OKAYAMA_NARA, TENKI_YOKEREBA, JIKAN_BA, BOTAN_BA, KOINROKKAA, CHIKATETSU],
                  extra=[_r_omiyage, _s_botan]),
 )
 kanji_form('isogimasu', '急ぎます')
@@ -330,10 +336,16 @@ CARD_TAMENI = card('V(kamus)ために・Nのために',
                    'ために states a goal you are working towards: 買うために (in order to buy), りょこうのために (for a trip). Unlike ように, ために follows verbs you control yourself.',
                    [RYOKOU_TAMENI, KAU_TAMENI])
 
+# ---------- Paket kata bergambar ----------
+chokinbako_w = word('chokinbako', 'ちょきんばこ', 'ちょきんばこ', 'celengan', 'piggy bank', '🐷')
+jisho_w = word('jisho', 'じしょ', 'じしょ', 'kamus', 'dictionary', '📘')
+CHOKINBAKO = S('りょこうのために、ちょきんばこにお金を入れます。', 'Demi perjalanan, saya menabung di celengan.', 'I put money in my piggy bank for the trip.', [TAMENI])
+JISHO = S('じしょがつかえるようになりました。', 'Sekarang saya sudah bisa memakai kamus.', 'I can use a dictionary now.', [YOUNI_NARU])
+
 lesson(
     lambda: sesi(new=[tameru, kenkou], card=CARD_TAMENI,
                  sents=[RYOKOU_TAMENI, KENKOU_TAMENI, KAU_TAMENI, NANNO_TAME, HATARAKU_TAME]),
-    lambda: sesi(sents=[RYUUGAKU_TAMENI, NANNO_TAME, HATARAKU_TAME, RYOKOU_TAMENI, KENKOU_TAMENI, HANASERU_YOUNI]),
+    lambda: sesi(new=[chokinbako_w, jisho_w], sents=[RYUUGAKU_TAMENI, NANNO_TAME, HATARAKU_TAME, RYOKOU_TAMENI, KENKOU_TAMENI, HANASERU_YOUNI, CHOKINBAKO, JISHO]),
     lambda: sesi(sents=[KAU_TAMENI, RYUUGAKU_TAMENI, KENKOU_TAMENI, OKURENAI_YOUNI, KANJI_YOMERU, NANNO_TAME,
                         SUKOSHI_HANASERU]),
 )
@@ -368,9 +380,9 @@ def _s_mieru(s):
 lesson(
     lambda: sesi(sents=[NANNO_TAME, HATARAKU_TAME, RYUUGAKU_TAMENI, GANBATTE, GANBARIMASU, HANASERU_YOUNI],
                  extra=[_r_nanno, _r_ganbatte, _s_mieru]),
-    lambda: sesi(sents=[KANJI_YOMERU, ITSU_KARA, SUGOI_NE, KAKERU, TSUKAERU, OYOGERU],
+    lambda: sesi(sents=[KANJI_YOMERU, ITSU_KARA, SUGOI_NE, KAKERU, TSUKAERU, OYOGERU, CHOKINBAKO, JISHO],
                  extra=[_r_itsu, _r_sugoi]),
-    lambda: sesi(sents=[RYOKOU_TAMENI, KAU_TAMENI, KENKOU_TAMENI, WASURENAI_YOUNI, NAKUSANAI_YOUNI, GANBATTE],
+    lambda: sesi(sents=[RYOKOU_TAMENI, KAU_TAMENI, KENKOU_TAMENI, WASURENAI_YOUNI, NAKUSANAI_YOUNI, GANBATTE, CHOKINBAKO, JISHO],
                  extra=[_s_memo, _r_ganbatte]),
 )
 kanji('使', 'memakai', 'use', 'シ', 'つか(う)')

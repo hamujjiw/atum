@@ -176,11 +176,17 @@ CARD_NDESUGA = card('〜んですが、〜',
                     'んですが leads into a request softly: say your situation first, then the request. You can even stop at んですが… and the other person will get what you mean.',
                     [NORITAIN, CHIZU_HOSHII])
 
+# ---------- Paket kata bergambar ----------
+kouban_w = word('kouban', 'こうばん', 'こうばん', 'pos polisi', 'police box', '👮')
+basutei_w = word('basutei', 'バスてい', 'バスてい', 'halte bus', 'bus stop', '🚏')
+KOUBAN = S('こうばんへ行くんです。', 'Saya mau ke pos polisi.', "I'm going to the police box.", [NDESU])
+BASUTEI = S('バスていで降りるんです。', 'Saya turun di halte bus.', "I'm getting off at the bus stop.", [NDESU])
+
 lesson(
     lambda: sesi(new=[noru, oriru, chikai], card=CARD_NDESUGA,
                  sents=[NORITAIN, ORITAIN, TSUGI_ORIRU, BASU_NORU, CHIKAI_Q, CHIKAI_YO]),
-    lambda: sesi(new=['vocab:chizu'],
-                 sents=[KIPPU_KAITAIN, SHASHIN_TORITAIN, MAYOTTA_GA, CHIZU_HOSHII, HAI_DOUZO, NORITAIN]),
+    lambda: sesi(new=['vocab:chizu', kouban_w, basutei_w],
+                 sents=[KIPPU_KAITAIN, SHASHIN_TORITAIN, MAYOTTA_GA, CHIZU_HOSHII, HAI_DOUZO, NORITAIN, KOUBAN, BASUTEI]),
     lambda: sesi(sents=[ORITAIN, CHIKAI_Q, CHIKAI_YO, MAYOTTA_GA, KIPPU_KAITAIN, TSUGI_ORIRU, NORIBA_ASOKO]),
 )
 
@@ -223,9 +229,9 @@ lesson(
     lambda: sesi(new=[arigatou_ne],
                  sents=[TASUKARU, NORIBA_KOCHIRA, DOUSHITA_MAYOTTA, HAI_SOU_NAN, MAYOTTA_GA, NORITAIN],
                  extra=[_r_tasukaru, _r_sou_nan]),
-    lambda: sesi(sents=[DOUSHITA_Q, ONAKA, FUNE_NANJI, JUUJI_DERU, CHIZU_HOSHII, HAI_DOUZO, TASUKARU],
+    lambda: sesi(sents=[DOUSHITA_Q, ONAKA, FUNE_NANJI, JUUJI_DERU, CHIZU_HOSHII, HAI_DOUZO, TASUKARU, KOUBAN, BASUTEI],
                  extra=[_r_doushita, _s_mayotta]),
-    lambda: sesi(sents=[HAJIMETE_Q, HAJIMETE, ANIME_SUKI, DOUSHITE_NIHONGO, ORITAIN, CHIKAI_Q, HAI_SOU_NAN],
+    lambda: sesi(sents=[HAJIMETE_Q, HAJIMETE, ANIME_SUKI, DOUSHITE_NIHONGO, ORITAIN, CHIKAI_Q, HAI_SOU_NAN, KOUBAN, BASUTEI],
                  extra=[_r_doko, _s_shashin]),
 )
 kanji('広', 'luas', 'wide', 'コウ', 'ひろ(い)')
@@ -374,12 +380,18 @@ NORERU_Q = S('このきっぷでふねに乗れますか。', 'Apakah dengan tik
              'Can I take the ferry with this ticket?', [POT, KA])
 HAI_NORERU = S('はい、乗れますよ。', 'Ya, bisa kok.', 'Yes, you can.', [POT])
 
+# ---------- Paket kata bergambar ----------
+natto_w = word('natto', 'なっとう', 'なっとう', 'natto', 'natto', '🫘')
+wasabi_w = word('wasabi', 'わさび', 'わさび', 'wasabi', 'wasabi', '🌿')
+NATTO = S('なっとうは食べられません。', 'Saya tidak bisa makan natto.', "I can't eat natto.", [POT_NEG])
+WASABI = S('わさびはすこし食べられます。', 'Saya bisa makan sedikit wasabi.', 'I can eat a little wasabi.', [POT])
+
 lesson(
     lambda: sesi(new=[shika, tooi],
                  sents=[KOKO_OYOGERU_Q, IIE_OYOGENAI, SHIKA_MIRERU, SHIMA_TOOI_Q, TOOKUNAI, NORERU_Q, HAI_NORERU]),
     lambda: sesi(new=[momiji, kiku],
                  sents=[MOMIJI_KAERU, DOKO_KAERU_Q, EKIIN_KIKU, MICHI_KIITE, SHIKA_MIRERU, KOKO_OYOGERU_Q]),
-    lambda: sesi(sents=[KORARERU_Q, KORARENAI, DOYOUBI_IKERU, NORERU_Q, HAI_NORERU, MOMIJI_KAERU, TOOKUNAI]),
+    lambda: sesi(new=[natto_w, wasabi_w], sents=[KORARERU_Q, KORARENAI, DOYOUBI_IKERU, NORERU_Q, HAI_NORERU, MOMIJI_KAERU, TOOKUNAI, NATTO, WASABI]),
 )
 
 
@@ -414,9 +426,9 @@ lesson(
     lambda: sesi(new=[yokattara],
                  sents=[YOKATTARA_ISSHO, YOKATTARA_DOUZO, OKONOMI_KUDASAI, BUTANIKU_Q, BUTANIKU_NASHI, MOU_TABERARENAI],
                  extra=[_r_yokattara, _s_butaniku]),
-    lambda: sesi(sents=[OKONOMI_TSUKURERU, TSUKURENAI, KARAI_NEG, YOKATTARA_DOUZO, SHIKA_MIRERU, MOMIJI_KAERU],
+    lambda: sesi(sents=[OKONOMI_TSUKURERU, TSUKURENAI, KARAI_NEG, YOKATTARA_DOUZO, SHIKA_MIRERU, MOMIJI_KAERU, NATTO, WASABI],
                  extra=[_r_mou, _r_korareru]),
-    lambda: sesi(sents=[KANJI_YOMERU_Q, SUKOSHI_YOMERU, NORERU_Q, HAI_NORERU, OKONOMI_KUDASAI, DOKO_KAERU_Q],
+    lambda: sesi(sents=[KANJI_YOMERU_Q, SUKOSHI_YOMERU, NORERU_Q, HAI_NORERU, OKONOMI_KUDASAI, DOKO_KAERU_Q, NATTO, WASABI],
                  extra=[_r_yomeru, _s_noreru]),
 )
 kanji('聞', 'dengar', 'hear, ask', 'ブン、モン', 'き(く)')
