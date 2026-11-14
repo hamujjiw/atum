@@ -705,6 +705,16 @@ async function drawStroke(page: Page, index: number, reverse = false) {
 }
 
 test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
+  // Bunyi efek dihitung dari osilator Web Audio yang dibuat `audioService.cue`.
+  await page.addInitScript(() => {
+    const counter = { oscillators: 0 }
+    Object.assign(window, { counter })
+    const original = AudioContext.prototype.createOscillator
+    AudioContext.prototype.createOscillator = function (...args) {
+      counter.oscillators += 1
+      return original.apply(this, args)
+    }
+  })
   await applyPreset(page, /^Tamu setelah sesi pertama/)
   await tab(page, 'Huruf').click()
   await button(page, /^Pelajari huruf/).click()
@@ -722,9 +732,16 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
   await drawStroke(page, 0, true)
   await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
+  const sounds = () =>
+    page.evaluate(
+      () => (window as unknown as { counter: { oscillators: number } }).counter.oscillators,
+    )
   for (const index of [0, 1, 2]) await drawStroke(page, index)
+  const before = await sounds()
   await expect(page.getByText('Rapi!')).toBeVisible()
   await expect(page.getByText('Urutan goresannya sudah benar.')).toBeVisible()
+  // Benar di soal menulis huruf juga berbunyi lewat layanan yang sama dengan soal lain.
+  await expect.poll(sounds).toBeGreaterThan(before)
 })
 
 test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya', async ({
