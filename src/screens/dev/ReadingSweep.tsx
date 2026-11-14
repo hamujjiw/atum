@@ -102,7 +102,7 @@ function Sample({ entry }: { entry: Entry }) {
         />
       )}
       {answer && isJapanese(answer) && (
-        <div className={cx(playerStyles.bad)} data-feedback>
+        <div className={cx(playerStyles.bad)} data-feedback data-fit-box>
           <div className={playerStyles.fbAnswer}>
             <HintText text={answer} hints={false} fit />
           </div>

@@ -50,6 +50,32 @@ for (const size of SIZES)
             const cards = [
               ...section.querySelectorAll<HTMLElement>('button, [data-feedback] > div'),
             ].filter((card) => /[぀-ヿ一-龯]/.test(card.textContent ?? ''))
+            // Tinggi kartu mengikuti isi: tidak lebih dari isi + jarak dalam + garis, kecuali tinggi minimum kartu
+            // atau kartu lain sebaris (baris pasangkan dan papan pilihan rata tinggi per baris).
+            const sized = cards.map((card) => {
+              const cs = getComputedStyle(card)
+              const range = document.createRange()
+              range.selectNodeContents(card)
+              const inner = [...range.getClientRects()].filter((rect) => rect.height > 0)
+              const top = Math.min(...inner.map((rect) => rect.top))
+              const bottom = Math.max(...inner.map((rect) => rect.bottom))
+              const edges =
+                parseFloat(cs.paddingTop) +
+                parseFloat(cs.paddingBottom) +
+                parseFloat(cs.borderTopWidth) +
+                parseFloat(cs.borderBottomWidth)
+              const box = card.getBoundingClientRect()
+              const need = Math.max(bottom - top + edges, parseFloat(cs.minHeight) || 0)
+              return { card, box, need }
+            })
+            for (const { card, box } of sized) {
+              const row = sized.filter((other) => Math.abs(other.box.top - box.top) < 2)
+              const allowed = Math.max(...row.map((other) => other.need)) + 3
+              if (box.height > allowed)
+                out.failures.push(
+                  `${key}: kartu 「${(card.textContent ?? '').slice(0, 30)}」 tinggi ${Math.round(box.height)} > isi ${Math.round(allowed)}`,
+                )
+            }
             for (const card of cards) {
               out.texts += 1
               const label = (card.textContent ?? '').slice(0, 40)
