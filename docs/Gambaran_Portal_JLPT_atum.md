@@ -1,6 +1,6 @@
 # Gambaran Portal JLPT
 
-Gambaran penuh untuk pemilik proyek (14 November 2026). Dasarnya `docs/PRD_Portal_JLPT_atum.md`; dokumen ini menjelaskan apa yang akan terasa di tangan pengguna, bagaimana dibangun, kapan, dan keputusan apa yang masih perlu kamu ambil. Maket layar: https://claude.ai/artifact/MAKET_URL (sumber `docs/maket/portal-jlpt.html`). Roadmap cetak: `docs/Roadmap_Portal_JLPT_atum.pdf`.
+Gambaran penuh untuk pemilik proyek (14 November 2026). Dasarnya `docs/PRD_Portal_JLPT_atum.md`; dokumen ini menjelaskan apa yang akan terasa di tangan pengguna, bagaimana dibangun, kapan, dan keputusan apa yang masih perlu kamu ambil. Maket layar: https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber `docs/maket/portal-jlpt.html`). Roadmap cetak: `docs/Roadmap_Portal_JLPT_atum.pdf`.
 
 Minggu ini hanya perencanaan. Belum ada kode aplikasi, konten, database, atau pembayaran yang diubah.
 

@@ -128,7 +128,7 @@ Setiap langkah satu sesi, sesuai cara kerja di `docs/Rencana_Eksekusi_atum.md` (
 
 | Langkah | Model | Isi | Selesai kalau |
 | --- | --- | --- | --- |
-| J0 | Opus | Maket layar kunci di HP dan desktop, terang dan gelap, gambaran penuh, dan roadmap. **Selesai, menunggu persetujuan (14 November 2026):** `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/portal-jlpt.html`, `docs/Roadmap_Portal_JLPT_atum.pdf` | Pemilik menyetujui maket dan keputusan D1 sampai D4 di Gambaran bagian 10 |
+| J0 | Opus | Maket layar kunci di HP dan desktop, terang dan gelap, gambaran penuh, dan roadmap. **Selesai, menunggu persetujuan (14 November 2026):** `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/portal-jlpt.html` (https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3), `docs/Roadmap_Portal_JLPT_atum.pdf` | Pemilik menyetujui maket dan keputusan D1 sampai D4 di Gambaran bagian 10 |
 | J1 | Sonnet | Bar bawah baru: Latihan (Ulangan dan Kata), Lainnya dengan lembar menu | e2e lulus, maket J0 diikuti |
 
 ### Fase 1: Uji minat (rilis kecil)
