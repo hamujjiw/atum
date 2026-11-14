@@ -5,12 +5,12 @@ Status: **rencana diskusi**, belum dikerjakan. Dikerjakan setelah Kobe. Disusun 
 ## Keputusan pemilik proyek
 
 1. Persiapan JLPT dibuat sebagai **Portal JLPT** berbayar di aplikasi yang sama: satu akun, satu kucing, satu koban, streak, dan Profil bersama. Pintu masuknya di menu **Lainnya** di bar bawah. Masuk portal mengganti seluruh cangkang: tab Belajar (jalur per level N5, N4, N3 dengan unit per topik ujian), Ulangan, Huruf (kanji per level), Kata (kosakata per level), dan Ujian (simulasi dan rapor). Header "Portal JLPT · N5", warna aksen sendiri, dan tombol jelas kembali ke kota.
-6. Cakupan awal **N5 sampai N3**, dirilis bertahap: mesin dan N5 dulu, N4 dan N3 menyusul di paket yang sama.
-7. **Satu mesin dan satu memori hafalan**: pemutar soal, suara, kanji, dan SRS dipakai bersama jalur kota; kata yang sudah dikuasai di kota langsung terhitung di portal. Progres dan SRS tidak boleh terikat ke kota (disiapkan sejak kerangka Kobe).
 2. Pembayaran **lewat web dulu**; App Store dan Play Store menyusul.
 3. Boleh menambah satu layanan pembayaran selain Supabase (mengubah aturan wajib 1 di CLAUDE.md saat mulai dikerjakan).
 4. Harga **tidak mahal** (acuan di bawah).
 5. Inti belajar (semua kota) tetap gratis.
+6. Cakupan awal **N5 sampai N3**, dirilis bertahap: mesin dan N5 dulu, N4 dan N3 menyusul di paket yang sama.
+7. **Satu mesin dan satu memori hafalan**: pemutar soal, suara, kanji, dan SRS dipakai bersama jalur kota; kata yang sudah dikuasai di kota langsung terhitung di portal. Progres dan SRS tidak boleh terikat ke kota (disiapkan sejak kerangka Kobe).
 
 ## Isi mode JLPT (per level, mulai N5)
 
