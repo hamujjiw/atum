@@ -428,7 +428,7 @@ export const t = {
       from === to
         ? `Kerjakan tes berisi materi Tahap ${from}.`
         : `Kerjakan tes berisi materi Tahap ${from} sampai ${to}.`,
-    rule: 'Lulus 80%: semua unit yang kamu lewati langsung selesai, kostumnya ikut terbuka, dan kata-katanya masuk ulanganmu.',
+    rule: 'Lulus 80% dan semua unit yang kamu lewati langsung selesai.',
     start: 'Mulai tes',
     later: 'Nanti saja',
     label: (stage: number) => `Tes lompat ke Tahap ${stage}`,
@@ -469,9 +469,8 @@ export const t = {
   },
   ticket: {
     title: (to: string) => `Tes tiket ke ${to}`,
-    body: (from: string) =>
-      `Sekitar 40 soal dari semua tahap ${from}. Separuhnya tanpa bantuan, termasuk mengetik dan cara baca kanji.`,
-    rule: 'Lulus 85%: kota berikutnya terbuka, unit yang belum selesai tetap bisa kamu kerjakan. Belum lulus: coba lagi setelah 24 jam.',
+    body: (from: string) => `Sekitar 40 soal dari semua tahap ${from}, separuhnya tanpa bantuan.`,
+    rule: 'Lulus 85% untuk membuka kota berikutnya. Belum lulus, coba lagi setelah 24 jam.',
     start: 'Mulai tes',
     later: 'Nanti saja',
     label: (to: string) => `Tes tiket ke ${to}`,

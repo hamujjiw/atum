@@ -14,6 +14,16 @@ interface BottomSheetProps {
   className?: string
 }
 
+/** Isi lembar berupa pesan: satu kalimat utama dan satu keterangan singkat, satu sumbu tengah. */
+export function SheetMessage({ lead, note }: { lead: ReactNode; note?: ReactNode }) {
+  return (
+    <div className={styles.message}>
+      <p className={styles.lead}>{lead}</p>
+      {note && <p className={styles.note}>{note}</p>}
+    </div>
+  )
+}
+
 export function BottomSheet({
   open,
   onClose,
@@ -33,9 +43,9 @@ export function BottomSheet({
     >
       <div className={styles.handle} aria-hidden="true" />
       {(title || onClose) && (
-        <header className={styles.header}>
+        <header className={cx(styles.header, !title && styles.headerBare)}>
           {title && (
-            <h2 id={titleId} className={styles.title}>
+            <h2 id={titleId} className={styles.title} tabIndex={-1} data-initial-focus="">
               {title}
             </h2>
           )}

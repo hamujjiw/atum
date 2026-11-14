@@ -1,8 +1,7 @@
-import { BottomSheet, Button } from '@/components/ui'
-import { stageNumber, tahapOf } from '@/domain/city'
+import { BottomSheet, Button, SheetMessage } from '@/components/ui'
+import { stageNumber } from '@/domain/city'
 import type { StageView } from '@/domain/courseView'
 import { t } from '@/strings'
-import styles from './Home.module.css'
 
 interface SkipStageSheetProps {
   /** Tahap tujuan, null kalau lembar tertutup. */
@@ -36,10 +35,10 @@ export function SkipStageSheet({ stage, skipped, onClose, onStart }: SkipStageSh
       }
     >
       {stage && first && last && (
-        <div className={styles.sheetBody} data-tahap={tahapOf(stage.meta)}>
-          <p>{t.skipStage.body(stageNumber(first.meta), stageNumber(last.meta))}</p>
-          <p className={styles.small}>{t.skipStage.rule}</p>
-        </div>
+        <SheetMessage
+          lead={t.skipStage.body(stageNumber(first.meta), stageNumber(last.meta))}
+          note={t.skipStage.rule}
+        />
       )}
     </BottomSheet>
   )

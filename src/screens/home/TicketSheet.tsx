@@ -1,7 +1,6 @@
-import { BottomSheet, Button } from '@/components/ui'
+import { BottomSheet, Button, SheetMessage } from '@/components/ui'
 import type { CityView } from '@/domain/courseView'
 import { t } from '@/strings'
-import styles from './Home.module.css'
 
 interface TicketSheetProps {
   /** Kota tujuan, null kalau lembar tertutup. */
@@ -31,12 +30,7 @@ export function TicketSheet({ to, from, onClose, onStart }: TicketSheetProps) {
         ) : undefined
       }
     >
-      {to && from && (
-        <div className={styles.sheetBody}>
-          <p>{t.ticket.body(from.meta.name)}</p>
-          <p className={styles.small}>{t.ticket.rule}</p>
-        </div>
-      )}
+      {to && from && <SheetMessage lead={t.ticket.body(from.meta.name)} note={t.ticket.rule} />}
     </BottomSheet>
   )
 }
