@@ -1,4 +1,5 @@
-"""Pemeriksa naskah cerita Okayama (dipakai saat menulis naskah, sebelum stories2.py ada).
+"""Pemeriksa naskah cerita Okayama dan Kobe, serta naskah obrolan Kobe (dipakai saat menulis naskah, sebelum
+dipasang ke generator).
 
 Setiap baris Jepang harus persis kalimat yang sudah ada di pelajaran sampai unit cerita itu, supaya said() menemukannya
 dan rekamannya ada, dan butirnya sudah diajarkan. Bentuk cerita juga diperiksa (4 sampai 6 panel, 2 sampai 3 soal, latar,
@@ -17,9 +18,12 @@ import build  # noqa: E402
 import core  # noqa: E402
 
 build.run_specs()
+import cerita_kobe  # noqa: E402
 import cerita_okayama  # noqa: E402
 
 UNITS = [f'k2-u{n}' for n in range(2, 17, 2)]
+KOBE_STORIES = [f'k4-u{n}' for n in range(2, 17, 2)]
+KOBE_CHATS = [f'k4-u{n}' for n in range(1, 16, 2)]
 NAMES = ['アトム', 'ミコ', 'エース', 'モチ', 'クロ', 'キム']
 
 
@@ -91,13 +95,38 @@ def check(st):
     return bad
 
 
+def check_chats():
+    """Naskah obrolan Kobe (kota4/chats4.py) dijalankan lewat chat() di core.py, yang menolak kalimat yang belum ada
+    di pelajaran, butir unit sesudahnya, dan pengecoh yang kembar. Unitnya harus unit pertama tiap tahap."""
+    before = len(core.CHATS)
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kota4'))
+    try:
+        import chats4  # noqa: F401
+    except SystemExit as err:
+        print('obrolan Kobe ditolak generator:', err)
+        return 1
+    units = [c['unit'] for c in core.CHATS[before:]]
+    for c in core.CHATS[before:]:
+        names = [n for t in c['turns'] for n in NAMES if n in t['prompt']['jp'] or any(n in x for x in t['choices'])]
+        print(f'{c["unit"]} obrolan: {len(c["turns"])} giliran, latar {c["scene"]}' + (f', nama kucing {names}' if names else ''))
+        if names:
+            return 1
+    if units != KOBE_CHATS[:len(units)]:
+        print('unit obrolan Kobe harus', KOBE_CHATS)
+        return 1
+    return 0
+
+
 if __name__ == '__main__':
-    stories = cerita_okayama.STORIES
     total = 0
-    if [s['unit'] for s in stories] != UNITS:
-        print('unit cerita harus', UNITS)
-        total += 1
-    for st in stories:
-        total += len(check(st))
+    for stories, units in ((cerita_okayama.STORIES, UNITS), (cerita_kobe.STORIES, KOBE_STORIES)):
+        # Naskah Kobe ditulis dua bagian (B12a dan B12b), jadi cukup awal daftar unitnya.
+        want = units if stories is cerita_okayama.STORIES else units[:len(stories)]
+        if [s['unit'] for s in stories] != want:
+            print('unit cerita harus', want)
+            total += 1
+        for st in stories:
+            total += len(check(st))
+    total += check_chats()
     print('Total masalah:', total)
     sys.exit(1 if total else 0)
