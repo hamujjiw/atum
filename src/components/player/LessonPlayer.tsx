@@ -277,8 +277,10 @@ export function LessonPlayer({
   const closePop = useCallback(() => setPop(null), [])
 
   const onMatchDone = useCallback(
-    (hadMistake: boolean) => {
+    (hadMistake: boolean, skipped = false) => {
       if (!question || phase !== 'answering') return
+      // Pasangan (L05) sudah berbunyi per pasangan; menulis huruf (L08) berbunyi sekali di akhir.
+      if (question.type === 'L08' && !skipped) audioService.cue(hadMistake ? 'wrong' : 'correct')
       answers.current.push({
         questionId: question.id,
         itemIds: question.items,
@@ -534,7 +536,7 @@ export function LessonPlayer({
                     className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
                     aria-hidden={phase === 'checked' || undefined}
                   >
-                    <Button block variant="ghost" onClick={() => onMatchDone(false)}>
+                    <Button block variant="ghost" onClick={() => onMatchDone(false, true)}>
                       {t.questions.traceSkip}
                     </Button>
                   </div>
