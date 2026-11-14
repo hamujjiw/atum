@@ -26,7 +26,7 @@ KOTA1 = ['f1', 'f2', 'f3', 'f4']
 TAHAP = [f't{n}' for n in range(2, 9)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
-KOTA4 = ['b0', 'b1']
+KOTA4 = ['b0', 'b1', 'b2']
 CONTENT_VERSION = 9
 
 

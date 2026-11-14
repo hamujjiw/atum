@@ -76,7 +76,7 @@ def per_city():
         total = [0, 0, 0]
         rows = []
         for sid in core.CITY_STAGES[cid]:
-            for uid in core.STAGES[sid]:
+            for uid in core.STAGES.get(sid, []):
                 vocab = len(core.UNIT_WORDS.get(uid, []))
                 tab = len(build.unit_meta(uid, 0)['words'])
                 kj = len(core.UNIT_KANJI.get(uid, [])) + (len(carry) if uid == last else 0)

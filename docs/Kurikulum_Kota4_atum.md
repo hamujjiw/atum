@@ -63,18 +63,18 @@ Urutan disusun dari yang paling mirip pola lama ke yang paling baru: keputusan d
 
 ## 4. Unit demi unit
 
-Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar untuk tab Kata. Kosakata dipilih dari kata yang paling sering di percakapan dan relevan untuk hidup sehari-hari (Landasan P6); kecocokan dengan daftar frekuensi BCCWJ atau Honda diperiksa skrip di langkah B0 (bagian 12), dan kata yang jatuh di luar sekitar 5.000 teratas ditandai. **Cek frekuensi (B4, 14 November 2026, sumber: wordfreq, bukan BCCWJ).** BCCWJ NINJAL tetap diblokir proxy, jadi dipakai `wordfreq` (`top_n_list('ja', 30000)`, gabungan subtitle, web, Wikipedia, dan media sosial). Setiap kata dicari dalam bentuk kanji dan kana lalu diambil peringkat terbaiknya; batas tanda sekitar 5.000 teratas. Dua catatan membaca angkanya: pemotong kata wordfreq memisah kata kerja dari akhirannya (peringkat bentuk kamus seperti 止む atau 煮る jadi terlalu rendah), dan kata majemuk (回覧板, 避難所, 体温計) sering tidak ada di daftar, jadi dinilai dari komponennya. Kata khas Kobe dan kata kehidupan warga yang memang perlu tetap dipakai. Penggantian hanya diterapkan untuk Tahap 1; tahap lain dicatat untuk penulisnya (B5 sampai B11).
+Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar untuk tab Kata. Kosakata dipilih dari kata yang paling sering di percakapan dan relevan untuk hidup sehari-hari (Landasan P6); kecocokan dengan daftar frekuensi BCCWJ atau Honda diperiksa skrip di langkah B0 (bagian 12), dan kata yang jatuh di luar sekitar 5.000 teratas ditandai. **Cek frekuensi (B4, 14 November 2026, sumber: wordfreq, bukan BCCWJ).** BCCWJ NINJAL tetap diblokir proxy, jadi dipakai `wordfreq` (`top_n_list('ja', 30000)`, gabungan subtitle, web, Wikipedia, dan media sosial). Setiap kata dicari dalam bentuk kanji dan kana lalu diambil peringkat terbaiknya; batas tanda sekitar 5.000 teratas. Dua catatan membaca angkanya: pemotong kata wordfreq memisah kata kerja dari akhirannya (peringkat bentuk kamus seperti 止む atau 煮る jadi terlalu rendah), dan kata majemuk (回覧板, 避難所, 体温計) sering tidak ada di daftar, jadi dinilai dari komponennya. Kata khas Kobe dan kata kehidupan warga yang memang perlu tetap dipakai. Penggantian hanya diterapkan untuk Tahap 1; tahap lain dicatat untuk penulisnya (B5 sampai B11). **Semua usulan di kolom Keputusan disetujui pemilik (14 November 2026, saat B5)**: penulis B6 sampai B11 menerapkannya tanpa bertanya lagi.
 
 | Tahap | Kata di luar sekitar 5.000 teratas (peringkat) | Keputusan |
 | --- | --- | --- |
 | 1 | やちん 7.450, かぐ 7.322, ひとりぐらし 8.203, ふべん 7.540, くやくしょ 21.869 (役所 9.235), もえるごみ (燃える 8.563), びん 6.518, わけます 9.081, かいらんばん (回覧 38.217), **うつります 10.996** | **Diterapkan:** うつります diganti さがします (探す 1.951, cocok dengan mencari apartemen). きまり dihapus dari Unit 1 karena sama artinya dengan ルール di Unit 2. Sisanya tetap: kebutuhan pindahan, lapor alamat, dan aturan sampah. |
-| 2 | るす 12.646, たくはいびん (宅配 8.952), おれい 5.444, おすそわけ 38.920, ことづけ (tidak ada; 伝言 17.096), ベランダ 12.334, あずかります 25.387, とどけます 11.292, おたがいさま 28.089, ふざいひょう (不在 6.813), あてさき 28.240, さしだしにん (tidak ada), はいたつ 5.541, まちがえます 11.354, どうりで (道理 15.809) | Usul: ことづけ diganti れんらく (連絡 636); あてさき dan さしだしにん diganti へんじ (返事 3.302) dan kata lain yang lebih umum. Sisanya tetap (paket, tetangga, ungkapan bagian 5). |
-| 3 | エアコン 5.904, ストーブ 16.104, もうふ 10.487, よなか 5.388, ゆうべ 7.222, ねぶそく 18.658, ぐっすり 14.757, あたたかい 6.504, さめます 14.714, ひえます 20.450, つけっぱなし, あけっぱなし, せき 10.946, はなみず 15.586, ずつう 5.338, しんさつ 10.347, しょほうせん 15.917, たいおんけい (体温 9.511), はきけ 8.808, めまい 16.085, すっきり 8.172, なおります 6.968, ちゅうしゃ 6.629 | Usul: つけっぱなし dan あけっぱなし dijadikan bentuk pola (`compound`), bukan kosakata baru; slotnya diisi kata rumah yang umum. Kata klinik dan tidur tetap (kebutuhan ke dokter). |
-| 4 | やけい 14.427, ロープウェー, ちょうじょう 12.096, ハイキング 16.837, けしき 6.224, すずしい 10.493, けわしい 22.568, ふもと 19.584, へとへと (tidak ada), くらべます 5.302, にじ 5.419, ゆうだち 27.196, へります 6.513, ひろがります 5.618, やみます 21.072, だんだん 5.454 | Usul: けわしい diganti きつい (4.856), ふもと diganti さか (坂 2.832), へとへと dihapus (つかれます sudah ada), ゆうだち diganti あらし (嵐 2.772). Kata Rokko (やけい, ロープウェー) tetap sebagai warna Kobe. |
+| 2 | るす 12.646, たくはいびん (宅配 8.952), おれい 5.444, おすそわけ 38.920, ことづけ (tidak ada; 伝言 17.096), ベランダ 12.334, あずかります 25.387, とどけます 11.292, おたがいさま 28.089, ふざいひょう (不在 6.813), あてさき 28.240, さしだしにん (tidak ada), はいたつ 5.541, まちがえます 11.354, どうりで (道理 15.809) | **Disetujui, diterapkan B5:** ことづけ diganti れんらく (連絡 636; sudah dikenal sejak Hiroshima, jadi bukan kata baru dan Unit 3 berisi 14 kata); あてさき dan さしだしにん diganti へんじ (返事 3.302) dan ポスト (kotak pos, ⭐). Sisanya tetap (paket, tetangga, ungkapan bagian 5). |
+| 3 | エアコン 5.904, ストーブ 16.104, もうふ 10.487, よなか 5.388, ゆうべ 7.222, ねぶそく 18.658, ぐっすり 14.757, あたたかい 6.504, さめます 14.714, ひえます 20.450, つけっぱなし, あけっぱなし, せき 10.946, はなみず 15.586, ずつう 5.338, しんさつ 10.347, しょほうせん 15.917, たいおんけい (体温 9.511), はきけ 8.808, めまい 16.085, すっきり 8.172, なおります 6.968, ちゅうしゃ 6.629 | **Disetujui:** つけっぱなし dan あけっぱなし dijadikan bentuk pola (`compound`), bukan kosakata baru; slotnya diisi kata rumah yang umum. Kata klinik dan tidur tetap (kebutuhan ke dokter). |
+| 4 | やけい 14.427, ロープウェー, ちょうじょう 12.096, ハイキング 16.837, けしき 6.224, すずしい 10.493, けわしい 22.568, ふもと 19.584, へとへと (tidak ada), くらべます 5.302, にじ 5.419, ゆうだち 27.196, へります 6.513, ひろがります 5.618, やみます 21.072, だんだん 5.454 | **Disetujui:** けわしい diganti きつい (4.856), ふもと diganti さか (坂 2.832), へとへと dihapus (つかれます sudah ada), ゆうだち diganti あらし (嵐 2.772). Kata Rokko (やけい, ロープウェー) tetap sebagai warna Kobe. |
 | 5 | じちかい (自治 4.096), ちらし 9.051, しめきり 13.048, じゅうたい 7.472, ちこく 6.062, おうだんほどう (横断 8.395), まにあいます 8.433, たすけます 6.937, のりおくれます (乗り遅れ 18.330), ぶつかります 16.083, すべります 17.905, あぶなく 25.920, ほっと 7.647, ねぼう 18.372 | Tetap: semuanya kejadian sehari-hari untuk pola おかげで, せいで, ところでした. |
-| 6 | ひなんじょ (避難 2.561), ひじょうぐち (非常口 44.824), ぼうさい 6.343, かいちゅうでんとう (懐中 22.769), ペットボトル 9.653, ゆれます 9.390, かくれます 16.985, おちつきます 6.868, すぐに, くさとり, ごみひろい, あとかたづけ, かたづけます 13.220, はこびます 6.439, ならびます 5.372, まかせます 9.938, いやいや, でかけます 7.806 | Usul: かいちゅうでんとう diganti ライト (2.078); すぐに bukan kata baru (すぐ sudah dikenal), slotnya diisi kata lain. Kata siaga dan kegiatan warga tetap (papan 非常口, latihan bencana). |
-| 7 | パンや, ケーキや, ちゅうかがい, ぶたまん (肉まん 26.949), スイーツ 6.003, おしゃべり 8.459, まあね, ようかん 24.103, いじんかん, かざみどり, ふうりん 31.772, おとなしい 20.360, こわがります, ほしがります, いやがります, はずかしがります, はで 5.636, じみ 5.095 | Usul: ようかん diganti プリン (7.418, kue khas Kobe); ふうりん boleh diganti kata benda bergambar yang lebih umum. ちゅうかがい, ぶたまん, いじんかん, かざみどり tetap (khas Kobe); bentuk がります tetap karena itu polanya. |
-| 8 | とうばん 21.042, ちょうみりょう (調味 10.832), まないた 21.493, てつだい 6.402, つくりかた 7.196, やきます 7.992, にます 26.303, ついでに, きねんしゃしん, よせがき, おわかれかい, わかれます 9.517, あっというま 14.536, またいつか, げんきで | Usul: ちょうみりょう diganti さとう (砂糖 4.822). Sisanya tetap (giliran masak, perpisahan, ungkapan bagian 5). |
+| 6 | ひなんじょ (避難 2.561), ひじょうぐち (非常口 44.824), ぼうさい 6.343, かいちゅうでんとう (懐中 22.769), ペットボトル 9.653, ゆれます 9.390, かくれます 16.985, おちつきます 6.868, すぐに, くさとり, ごみひろい, あとかたづけ, かたづけます 13.220, はこびます 6.439, ならびます 5.372, まかせます 9.938, いやいや, でかけます 7.806 | **Disetujui:** かいちゅうでんとう diganti ライト (2.078); すぐに bukan kata baru (すぐ sudah dikenal), slotnya diisi kata lain. Kata siaga dan kegiatan warga tetap (papan 非常口, latihan bencana). |
+| 7 | パンや, ケーキや, ちゅうかがい, ぶたまん (肉まん 26.949), スイーツ 6.003, おしゃべり 8.459, まあね, ようかん 24.103, いじんかん, かざみどり, ふうりん 31.772, おとなしい 20.360, こわがります, ほしがります, いやがります, はずかしがります, はで 5.636, じみ 5.095 | **Disetujui:** ようかん diganti プリン (7.418, kue khas Kobe); ふうりん boleh diganti kata benda bergambar yang lebih umum. ちゅうかがい, ぶたまん, いじんかん, かざみどり tetap (khas Kobe); bentuk がります tetap karena itu polanya. |
+| 8 | とうばん 21.042, ちょうみりょう (調味 10.832), まないた 21.493, てつだい 6.402, つくりかた 7.196, やきます 7.992, にます 26.303, ついでに, きねんしゃしん, よせがき, おわかれかい, わかれます 9.517, あっというま 14.536, またいつか, げんきで | **Disetujui:** ちょうみりょう diganti さとう (砂糖 4.822). Sisanya tetap (giliran masak, perpisahan, ungkapan bagian 5). |
 
 Semua kata di daftar sudah dipastikan **belum** ada di `items.json`. Kalimat contoh adalah contoh arah, bukan kalimat final: penulis tahap memeriksanya terhadap kata yang sudah dikenalkan.
 
@@ -106,14 +106,16 @@ Cerita besar kota: kucingmu **pindah dan tinggal** di apartemen dekat pelabuhan 
 **Unit 3 · Tolong, Ya** (`k4-u3`). Can-do: bilang apa yang kamu harapkan dari orang lain dan menyampaikan pesan.
 - Pola: 〜てほしいです, 〜ないでほしいです, 〜てもらいたいです, 〜ように言われました・たのまれました.
 - Kosakata (15): るす, たくはいびん⭐, おれい⭐, おすそわけ⭐, ことづけ, ベランダ⭐, せんたくもの⭐, ちゅうしゃじょう⭐, うるさい, あずかります, とどけます, たのみます, つたえます, わざわざ, おたがいさま.
-- Kanji: 貸 借 返 送 伝 頼 隣 (貸します, 借ります, 返します, 送ります sudah dikenal).
+- Kosakata (14, dibangun B5): ことづけ diganti れんらく (kata lama), jadi 14 kata baru; tab Kata 6.
+- Kanji (dibangun B5, sesuai rencana): 貸 借 返 送 伝 頼 隣 (貸します, 借ります, 返します, 送ります, となり sudah dikenal; 伝えます dan 頼みます langsung dikenalkan berkanji). 言われました dan 頼まれました memakai bentuk pasif generator (`conj`).
 - Contoh: 夜はベランダでさわがないでほしいです。 るすのあいだ、にもつをあずかってもらいたいんですが。
 - Latar: rumah. Ngobrol.
 
 **Unit 4 · Pasti Begitu** (`k4-u4`). Can-do: menyimpulkan dengan yakin dan meluruskan salah paham.
 - Pola: 〜はずです, 〜はずがありません, 〜わけです, 〜わけではありません.
 - Kosakata (15): ゆうびんきょく⭐, ふざいひょう⭐, あてさき, さしだしにん, はいたつ, とどきます, まちがえます, たしか, どうりで, べつに, かならず, いがい, ねだん, ひょうじ, ふつう.
-- Kanji: 届 荷 物 着 遅 忘 思 (思 dan 着 sudah tampil di soal Okayama tanpa kartu; bagian 9).
+- Kosakata (15, dibangun B5): あてさき dan さしだしにん diganti へんじ dan ポスト⭐; tab Kata 3. わけ ditulis utuh sebagai わけです dan わけではありません di kamus ketuk supaya tidak terbaca 分け.
+- Kanji (dibangun B5): 届 荷 物 遅 忘 違 必. 着 dan 思 sudah di Okayama; pengganti usulan 便 (ゆうびんきょく) dan 配 (はいたつ) tidak bisa dipakai karena 郵, 局, dan 達 belum berkartu, jadi diganti 違 (間違えます) dan 必 (必ず), dua kata baru unit ini. 物 ikut mengubah もの dan にもつ (荷物); 遅 lewat 遅れます, 忘 lewat 忘れます.
 - Contoh: きのう送ったから、きょう届くはずです。 きらいなわけではありません。
 - Situasi: paket tidak datang, kertas pemberitahuan di pintu. Latar: toko (kantor pos). Cerita. Surat `surat-k2`.
 
@@ -345,8 +347,8 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 | --- | --- |
 | 1 | 住 引 越 部 屋 家 族 (B4 selesai) |
 | 2 | 所 捨 夜 静 音 守 燃 (B4 selesai; 所 lewat 住所 dan 近所) |
-| 3 | 貸 借 返 送 伝 頼 隣 |
-| 4 | 届 荷 物 着* 遅 忘 思* |
+| 3 | 貸 借 返 送 伝 頼 隣 (B5 selesai) |
+| 4 | 届 荷 物 遅 忘 違 必 (B5 selesai; 違 dan 必 menggantikan 着 dan 思) |
 | 5 | 熱 冷 温 消 付 寝 窓 |
 | 6 | 病 院 医 者 薬 痛 体 |
 | 7 | 登 寒 暑 海 港 景 色 |
@@ -360,7 +362,7 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 | 15 | 当 番 料 理 野 菜 肉 |
 | 16 | 別 残 念 戻 発 世 帰* |
 
-\* sudah pindah ke Okayama (paket disetujui dan selesai di B1): 着, 思, 始, 有, 帰 tidak dipakai lagi di tabel Kobe, ganti dengan pengganti di bawah. Penggantinya di Kobe: Unit 4 便 (ゆうびんきょく) dan 配 (はいたつ), Unit 8 晩 atau 曇 (dipilih dari kata yang benar-benar dipakai), Unit 13 喫 (きっさてん) kalau dipakai, Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
+\* sudah pindah ke Okayama (paket disetujui dan selesai di B1): 着, 思, 始, 有, 帰 tidak dipakai lagi di tabel Kobe, ganti dengan pengganti di bawah. Penggantinya di Kobe: Unit 4 違 (間違えます) dan 必 (必ず) (dipakai B5; 便 dan 配 batal karena 郵便局 dan 配達 butuh kanji lain), Unit 8 晩 atau 曇 (dipilih dari kata yang benar-benar dipakai), Unit 13 喫 (きっさてん) kalau dipakai, Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
 
 Goresan: `scripts/kanji/build-strokes.mjs` dijalankan ulang setelah generator (butuh akses ke raw.githubusercontent.com; cache di `node_modules/.cache/atum-kanjivg`). Semua 146 kanji baru (5 Hiroshima, 29 Okayama, 112 Kobe) ada di KanjiVG.
 
