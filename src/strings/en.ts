@@ -1504,7 +1504,6 @@ export const t: Strings = {
     back: 'Back to Profile',
     intro: 'Tap a set to wear it.',
     empty: 'You don’t have any costume sets yet.',
-    emptyShop: 'Visit the Shop',
     worn: (name: string) => `Wearing: ${name}`,
     none: 'No costume',
     nothing: 'No costume',

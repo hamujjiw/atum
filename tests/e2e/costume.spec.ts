@@ -124,13 +124,14 @@ test('lemari: satu set dipakai utuh di kucing, diganti, dan dilepas dengan Tanpa
   await expect(cat.locator('.set-head')).toHaveCount(0)
 })
 
-test('lemari: tanpa set menawarkan Toko', async ({ page }) => {
+test('lemari: tanpa set, tab Toko di sampingnya membuka katalog', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await setUser(page, 'user.closet.owned = {}; delete user.closet.wear')
   await page.reload()
   await openWardrobe(page)
   await expect(page.getByText('Kamu belum punya set kostum.')).toBeVisible()
-  await button(page, 'Lihat Toko').click()
+  await expect(button(page, 'Lihat Toko')).toHaveCount(0)
+  await tab(page, 'Toko').click()
   await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
 })
 

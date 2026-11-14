@@ -1540,7 +1540,6 @@ export const t = {
     back: 'Kembali ke Profil',
     intro: 'Ketuk set untuk memakainya.',
     empty: 'Kamu belum punya set kostum.',
-    emptyShop: 'Lihat Toko',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',
     nothing: 'Tanpa kostum',

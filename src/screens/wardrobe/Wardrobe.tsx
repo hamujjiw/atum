@@ -238,9 +238,6 @@ export function Wardrobe() {
                   {mine.length === 0 && (
                     <div className={styles.empty}>
                       <p>{t.wardrobe.empty}</p>
-                      <Button variant="secondary" onClick={() => pick('shop')}>
-                        {t.wardrobe.emptyShop}
-                      </Button>
                     </div>
                   )}
                 </>
