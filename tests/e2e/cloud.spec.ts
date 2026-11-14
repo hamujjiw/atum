@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './base.ts'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'

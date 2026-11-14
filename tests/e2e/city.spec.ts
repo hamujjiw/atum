@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base.ts'
 import { applyPreset } from './helpers'
 
 const button = (page: import('@playwright/test').Page, name: string | RegExp) =>

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll, freshStart } from './helpers.ts'
 
 test.use({ viewport: { width: 1440, height: 900 } })

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import { initialState, migrate } from '../../src/services/local/store.ts'

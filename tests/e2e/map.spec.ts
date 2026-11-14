@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from './base.ts'
 import { applyPreset } from './helpers'
 
 // Peta di HP: jari paw diketuk dengan sentuhan, bukan klik tetikus.

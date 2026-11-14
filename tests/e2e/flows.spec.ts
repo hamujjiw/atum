@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './base.ts'
 import kana from '../../content/kana.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
 import { kanaToRomaji } from '../../src/domain/romaji.ts'
