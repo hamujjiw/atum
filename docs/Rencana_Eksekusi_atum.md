@@ -186,3 +186,211 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 ```
 Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B16 di docs/Rencana_Eksekusi_atum.md. Kerjakan V0 dulu kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice dan laporkan jumlah klip dan karakter (perkiraan di Kurikulum Kota 4 bagian 10: sekitar 4.000 klip). Pastikan Kobe terbuka penuh (semua tahap tersedia), jalankan seluruh npm run test:e2e, perbarui docs/Keputusan_atum.md (bagian 2, 3, dan 4: kota Kobe, jumlah kata dan kanji), struktur folder di CLAUDE.md (kota4/, aset Kobe), Roadmap (Kota 4 selesai), dan status di Kurikulum Kota 4. Terbitkan ulang pratinjau (npm run build:artifact) ke artifact yang sama.
 ```
+
+## Portal JLPT (rencana 14 November 2026)
+
+Dikerjakan setelah Kobe selesai (B16). Acuan: `docs/PRD_Portal_JLPT_atum.md` (apa yang diputuskan) dan `docs/Gambaran_Portal_JLPT_atum.md` (peta layar P1 sampai P16, isi per level, arsitektur, keputusan D1 sampai D12). Maket: https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber `docs/maket/portal-jlpt.html`). Roadmap cetak: `docs/Roadmap_Portal_JLPT_atum.pdf` (sumber `docs/maket/roadmap-jlpt.html`). Belum ada langkah kode yang dijalankan.
+
+Gerbang: J1 butuh persetujuan maket (D4) dan pengecualian aturan 3 (D1). Fase 2 (J4 dan seterusnya) baru mulai setelah target daftar tunggu (D2) tercapai, kecuali J9 (D11). Tindakan produksi (migrasi Supabase, deploy, kunci gateway) hanya dengan izin pemilik di chat.
+
+| Langkah | Model | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
+| --- | --- | --- | --- | --- | --- |
+| J0 ✅ | **Opus** | Gambaran, maket, roadmap. **Selesai, menunggu persetujuan pemilik (14 November 2026)** | `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/` | pemilik menyetujui maket dan D1 sampai D4 | |
+| J1 | Sonnet | Bar bawah lima tempat (Belajar, Latihan, Huruf, Profil, Lainnya), lembar Lainnya, menu desktop, pengecualian aturan 3 | `src/app/TabLayout.tsx`, `src/components/app/TabIcons.tsx`, `src/screens/review/`, `src/strings/`, `CLAUDE.md` | `tests/e2e/screens.spec.ts`, `flows.spec.ts` | J0, D1, D4, D12 |
+| J2 | Sonnet | Kartu portal, `/jlpt` segera hadir, kenal ujian N5, tabel `waitlist` dengan RLS, penghitung admin | `src/screens/jlpt/`, `supabase/migrations/`, `src/services/` | e2e baru `jlpt.spec.ts`, `cloud.spec.ts` | J1, D2 |
+| J3 | **Opus** | Mini tes N5 (20 soal orisinal, satu dialog dengar), generator `jlpt/`, mode `drill` sederhana | `tools/content-generator/jlpt/`, `content/jlpt/`, `scripts/check-content.mjs`, pemutar | `check:content`; mini tes selesai di `jlpt.spec.ts` | J2, D10, V0 |
+| J4 | Sonnet | Cangkang portal: rute `/jlpt/:level/...`, header level, bar portal, token `--portal-*`, desktop | `src/app/router`, `src/screens/jlpt/`, `tokens.css` | `jlpt.spec.ts`, `screens.spec.ts` | gerbang D2 |
+| J5 | Sonnet | Data `jlpt` di progres, migrasi lokal dan Supabase, `content/jlpt/levels.json`, saringan level | `progressModel.ts`, `store.ts`, `supabase/migrations/`, `src/domain/` | `cloud.spec.ts`, `jlpt.spec.ts` | J4 |
+| J6 | Sonnet | Huruf dan Kata portal (dikuasai, bintang) | `src/screens/jlpt/` | `jlpt.spec.ts` | J5 |
+| J7 | Sonnet | Ulangan portal, batas harian, tata bahasa harian kalimat rumpang | `src/domain/`, `src/screens/jlpt/` | `jlpt.spec.ts` | J5 |
+| J8a | Sonnet | Mode `exam`, kisi nomor, tanda, timer; jenis soal susun ★ dan cari informasi | `src/components/player/`, `src/components/exercises/` | `jlpt-exam.spec.ts` | J5 |
+| J8b | Sonnet | Rapor skor perkiraan dan kesiapan | `src/domain/jlptReadiness.ts`, `src/screens/jlpt/` | `jlpt-exam.spec.ts` | J8a |
+| J9 | **Opus** | Daftar N5, pemetaan ke butir kota, 12 unit topik | `tools/content-generator/jlpt/`, `audit.py`, halaman Sumber | `audit.py` mencetak cakupan N5 | D8, D11 |
+| J10 | **Opus** | Bank soal N5 文字・語彙 dan 文法 dengan pembahasan | `tools/content-generator/jlpt/n5_*.py` | `check:content` | J9, J3, D9 |
+| J11 | **Opus** | Bacaan dan dengar N5, suara | `jlpt/`, `src/assets/voice` | `check:content`; klip terdengar | J10, V0 |
+| J12 | Sonnet | Tiga simulasi N5, jalur Belajar N5, mini tes final | `jlpt/`, `src/screens/jlpt/` | `jlpt.spec.ts`, `jlpt-exam.spec.ts` | J8b, J11 |
+| J13a | Sonnet | `entitlements`, Edge Function `create-checkout` dan `payment-webhook` di sandbox, `entitlementService`, aturan wajib 1 | `supabase/`, `src/services/`, `CLAUDE.md` | tes unit webhook; `cloud.spec.ts` | J5, D5, D6 |
+| J13b | Sonnet | Halaman paket, lembar kunci, gerbang, Privasi dan Syarat, teks "gratis" | `src/screens/jlpt/`, `src/screens/about/`, `src/strings/` | `jlpt-paywall.spec.ts` | J13a, D3, D7 |
+| J14 | Sonnet | Uji akhir, uji sandbox, catatan rilis, deploy dengan izin | `docs/Keputusan_atum.md`, `CLAUDE.md` | `npm run test:e2e` penuh | J12, J13b |
+
+Jalur bersamaan: jalur konten (J9, J10, J11, Opus) dan jalur mesin (J4 sampai J8b, Sonnet) tidak saling bergantung sampai J12. J13a boleh jalan setelah J5. N4 (J15 sampai J18) dan N3 (J19 sampai J25) ditulis promptnya setelah J14, mengikuti pola J9 sampai J12.
+
+### Prompt Portal JLPT
+
+Setiap prompt dimulai dengan pembuka yang sama seperti di bagian Kobe (paragraf pertama prompt V0 di `docs/Prompt_Sonnet_atum.md`), jadi bisa ditempel apa adanya.
+
+**J1 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J1 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: docs/PRD_Portal_JLPT_atum.md bagian 4, docs/Gambaran_Portal_JLPT_atum.md bagian 2 dan 3 (P1), maket https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber docs/maket/portal-jlpt.html, layar P1). Pastikan keputusan D1, D4, dan D12 di Gambaran bagian 10 sudah disetujui pemilik (tertulis di dokumen atau di chat); kalau belum, berhenti dan tanyakan.
+1. Bar bawah jalur kota jadi lima tempat: Belajar, Latihan, Huruf, Profil, Lainnya. Latihan menggabungkan tab Ulangan dan Kata dengan segmen di atas (rute lama /ulangan dan /kata tetap bekerja dan membuka segmen yang sesuai). Ikon mengikuti gaya TabIcons.tsx (rata, satu bentuk utama); Lainnya ikon tiga titik.
+2. Lainnya membuka BottomSheet berisi kartu Portal JLPT (sementara menuju /jlpt yang belum ada: tampilkan kartu "Segera hadir" tanpa tautan aktif), Toko, Lemari, Pengaturan. Ikon Toko di bar statistik tetap.
+3. Desktop: DesktopNav ikut lima tempat; Lainnya membuka menu yang sama.
+4. Tulis ulang aturan 3 CLAUDE.md sesuai D1: "JLPT" dan "N5/N4/N3" hanya boleh di rute /jlpt, kartu portal di Lainnya, halaman paket, Privasi dan Syarat; tetap tanpa janji lulus. Catat di docs/Keputusan_atum.md bagian 6 (Beranda atau bagian baru Portal).
+5. Teks di src/strings/id.ts dan en.ts.
+Tes: npx playwright test tests/e2e/screens.spec.ts tests/e2e/flows.spec.ts --trace off (perbarui pemilih tab yang berubah). Terbitkan ulang artifact pratinjau (npm run build:artifact).
+```
+
+**J2 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J2 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD Portal JLPT bagian 5.5 dan 10 (Fase 1), Gambaran bagian 3 (P1, P2, P11) dan 4 (waktu dan batas lulus), maket layar P2.
+1. Rute /jlpt (layar segera hadir P2) dan /jlpt/kenal (kenal ujian N5 P11). Sebelum menulis waktu, skor, dan batas lulus, cek ulang dari situs resmi JLPT (jlpt.jp) kalau jaringan sesi bisa; kalau tidak, pakai angka di Gambaran dan tulis di ringkasan bahwa belum dicek. Simpan angka di satu berkas konten (content/jlpt/exam-info.json) supaya mudah diperbarui.
+2. Daftar tunggu: migrasi supabase/migrations/<waktu>_daftar_tunggu.sql (tabel waitlist: user_id, email, created_at, source; RLS: pengguna hanya bisa menyisipkan dan membaca baris miliknya). Layanan lewat src/services (waitlistService) dengan implementasi lokal (akun simulasi) dan Supabase. Tamu diminta masuk dulu. Jangan menerapkan migrasi ke produksi tanpa izin pemilik.
+3. Kartu portal di lembar Lainnya menuju /jlpt; status "Sudah terdaftar" setelah daftar.
+4. Penghitung pendaftar di halaman admin yang ada.
+5. Teks id dan en; jangan menjanjikan lulus. Mini tes belum ada: tampilkan kartunya dengan label "Segera".
+Tes: buat tests/e2e/jlpt.spec.ts (buka dari Lainnya, kenal ujian, daftar tunggu di akun simulasi), jalankan juga tests/e2e/cloud.spec.ts. Deploy hanya setelah pemilik setuju.
+```
+
+**J3 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J3 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal per bagian), bagian 7 (konten), maket P6 dan P13. Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+1. Buat tools/content-generator/jlpt/ (minitest_n5.py dan pembangun) yang menulis content/jlpt/n5-minitest.json lewat build.py. Skema soal ujian: id, bagian (moji, bunpou, dokkai, choukai), bentuk, teks, bagian bergaris bawah, empat pilihan, kunci, pembahasan id dan en, audioText kana untuk dengar.
+2. Tulis 20 soal orisinal (8 文字・語彙, 7 文法, 3 読解, 2 聴解 dengan satu dialog dua pembicara). Kosakata dan pola hanya dari cakupan N5; utamakan butir yang sudah ada di items.json. Jangan menyalin soal resmi.
+3. scripts/check-content.mjs: periksa skema soal ujian, empat pilihan unik, satu kunci, pembahasan terisi.
+4. Mode drill sederhana di pemutar: pilihan bernomor 1 sampai 4, pembahasan di lembar umpan balik, rapor ringkas (benar per bagian). Hasil disimpan lokal untuk tamu (D10), lewat progressService.
+5. Kartu mini tes di /jlpt aktif. npm run voice untuk klip dengar.
+Tes: tambah kasus mini tes selesai di tests/e2e/jlpt.spec.ts. Di ringkasan, tempel 5 soal contoh untuk ditinjau pemilik.
+```
+
+**J4 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J4 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 4, Gambaran bagian 3 (P3, P4, desktop), maket bagian 1 dan 6. Pastikan gerbang D2 sudah dinyatakan lolos oleh pemilik; kalau belum, berhenti dan tanyakan.
+1. Rute /jlpt/mulai (P3, pilih level dengan saran dari kota terakhir) dan /jlpt/:level dengan sub-rute belajar, ulangan, huruf, kata, ujian (isi sementara: keadaan kosong yang dirancang). /jlpt menuju level aktif atau /jlpt/mulai.
+2. Header portal "Portal JLPT · N5" dengan pemilih level dan tombol "Kembali ke kota"; bar bawah portal lima tempat; tombol kembali sistem dari akar portal ke kota.
+3. Token --portal-* di tokens.css (terang dan gelap, kontras teks putih memenuhi AA), dipakai lewat atribut data-portal di cangkang.
+4. Desktop: DesktopNav berganti ke item portal di bawah header level; DesktopRail portal (kesiapan sementara kosong).
+5. Level N4 dan N3 tampil "Segera" sampai kontennya ada.
+Tes: perluas tests/e2e/jlpt.spec.ts (masuk, ganti level, kembali ke kota) dan tambahkan /jlpt/n5 ke ukuran layar di screens.spec.ts.
+```
+
+**J5 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J5 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 8, Gambaran bagian 7.
+1. Tambah bagian jlpt di dokumen progres (src/domain/progressModel.ts dan src/services/types.ts): level, units, attempts (paling banyak 50 terakhir), grammar (SRS kalimat rumpang, rumus srs.ts), starred. Bentuk mengikuti gaya dokumen Firestore di Catatan Fase 2 bagian 5. CURRICULUM_VERSION tidak naik (hanya menambah); migrasi di store.ts mengisi bawaan kosong.
+2. Supabase: migrasi kolom jlpt jsonb di profiles dan sinkron di src/services/supabase/. Tambah ke fakeSupabase.ts. Jangan menerapkan ke produksi tanpa izin pemilik.
+3. content/jlpt/levels.json (id butir ke level, sementara dari mini tes) dan fungsi murni di src/domain/jlpt.ts: butir per level, butir dikuasai per level (memakai srs.items, srs.words, kanji yang ada), saringan antrean ulangan per level.
+4. Hook useJlpt di src/hooks.
+Tes: npx playwright test tests/e2e/cloud.spec.ts tests/e2e/jlpt.spec.ts --trace off.
+```
+
+**J6 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J6 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.3 dan 5.4, Gambaran P8 dan P9, maket bagian 2.
+1. /jlpt/:level/huruf: kisi kanji level dengan tanda dikuasai (pakai komponen KanjiBoard yang ada bila bisa), kartu kanji dengan goresan, tombol Latih memakai sesi kanji yang ada.
+2. /jlpt/:level/kata: segmen per topik, baris kata dengan suara (audioService) dan bintang (jlpt.starred), saringan belum dikuasai, Latih 10 kata.
+3. Gerbang gratis sementara lewat fungsi isFree(rute) di src/domain/jlpt.ts (selalu true sampai J13b) supaya J13b cukup mengganti satu tempat.
+Tes: perluas tests/e2e/jlpt.spec.ts.
+```
+
+**J7 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J7 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.2, Gambaran P7.
+1. /jlpt/:level/ulangan: antrean SRS yang sama dengan Ulangan kota, disaring ke level aktif dan di bawahnya, batas harian (bawaan 30, diatur di Pengaturan) dengan butir terlemah dulu; kata berbintang lebih sering.
+2. Tata bahasa harian: satu kalimat rumpang per kartu, jawaban diketik, bentuk lain yang benar diterima (pakai normalisasi di src/domain), SRS di jlpt.grammar. Sumber kalimat sementara dari contoh pola yang ada di items.json.
+3. Logika antrean di src/domain (murni, dengan tes unit kalau sudah ada pola tesnya).
+Tes: perluas tests/e2e/jlpt.spec.ts.
+```
+
+**J8a (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8a di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 dan 8, Gambaran P10 dan P12, maket bagian 3.
+1. Pemutar mode exam: timer per bagian (bagian ditutup otomatis saat habis), kisi nomor (terjawab, ditandai, kosong), lompat dan tandai soal, tanpa umpan balik, tanpa kucing, tanpa bunyi benar atau salah. Konfirmasi selesai bagian di dalam halaman.
+2. Jenis soal baru: susun kalimat dengan posisi ★ (pilih nomor yang masuk ★) dan cari informasi (gambar atau tabel sederhana dari data konten, bukan gambar raster).
+3. Halaman /jlpt/:level/ujian (P10) dengan simulasi contoh dari mini tes. Gerak timer mengikuti aturan 7 dan prefers-reduced-motion.
+4. Daftarkan gerak baru yang lebih dari 250 ms (kalau ada) di Keputusan bagian 10.
+Tes: buat tests/e2e/jlpt-exam.spec.ts (selesaikan simulasi contoh, tandai dan lompat, waktu habis dengan jam palsu Playwright).
+```
+
+**J8b (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8b di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 (rapor, kesiapan), Gambaran bagian 7 (kesiapan, skor), maket P4 dan P13.
+1. src/domain/jlptReadiness.ts (murni): kesiapan per bagian dan total sesuai Gambaran bagian 7; skor perkiraan dari persen benar ke skala level (dari content/jlpt/exam-info.json).
+2. Rapor /jlpt/:level/ujian/rapor/:id: skor per bagian dengan garis batas, lewat atau belum dengan teks dan ikon, soal salah dengan pembahasan, butir salah masuk Ulangan. Label "skor perkiraan" wajib.
+3. Kartu kesiapan di beranda portal, DesktopRail, dan kartu portal di Lainnya.
+Tes: perluas tests/e2e/jlpt-exam.spec.ts.
+```
+
+**J9 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J9 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 8 dan 9, Gambaran bagian 4 dan keputusan D8.
+1. Pastikan lisensi sumber daftar level (usulan D8: daftar JLPT Jonathan Waller, JMdict dan KANJIDIC). Kalau lisensi tidak jelas atau unduhan tidak bisa dari jaringan sesi, berhenti dan laporkan. Catat sumber dan lisensi di tools/content-generator/jlpt/SUMBER.md dan siapkan teks untuk halaman Sumber.
+2. Susun daftar N5 (kata, kanji, pola) di tools/content-generator/jlpt/n5_list.py dengan arti Indonesia dan Inggris yang ditulis sendiri.
+3. Petakan ke butir kota: id yang sudah ada dipakai ulang; butir baru diberi id biasa di items.json. Tulis content/jlpt/levels.json lewat build.py.
+4. Susun 12 unit topik N5 (Gambaran bagian 4) dengan kata, kanji, dan pola per unit; patuhi Landasan (paling banyak 3 kata baru dan 1 pola baru per sesi).
+5. Perluas audit.py: cakupan N5 (berapa butir sudah dari kota per jenis dan per unit). Tempel keluarannya di ringkasan dan perbarui angka "sudah dari kota" di Gambaran bagian 4.
+Tes: check:content; tidak perlu e2e.
+```
+
+**J10 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J10 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal), skema soal dari J3, daftar dan unit dari J9.
+1. Tulis bank soal N5 文字・語彙 (sekitar 140) dan 文法 (sekitar 120) di tools/content-generator/jlpt/n5_moji.py dan n5_bunpou.py, dengan pembahasan id dan en. Semua orisinal, satu jawaban benar, pengecoh masuk akal tapi jelas salah.
+2. Tiap soal ditandai unit topik dan butir yang diuji, supaya jawaban salah masuk Ulangan.
+3. Perluas check:content: cakupan (setiap butir N5 diuji minimal sekali), pengecoh tidak sama dengan kunci dalam bentuk lain.
+4. Siapkan sampel acak 10% untuk peninjau (D9) di docs/jlpt/tinjauan-n5-batch1.md.
+Tes: check:content. Kalau satu sesi tidak cukup, selesaikan 文字・語彙 dulu dan laporkan sisanya.
+```
+
+**J11 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J11 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+1. Tulis bacaan N5 (sekitar 60 soal: teks pendek, sedang, cari informasi) dan naskah dengar (sekitar 80 soal: memahami tugas, poin, ungkapan, tanggapan cepat) di tools/content-generator/jlpt/n5_dokkai.py dan n5_choukai.py.
+2. Dengar memakai beberapa suara Azure dan jeda gaya ujian; perluas scripts/voice agar mendukung pembicara per baris kalau belum.
+3. VOICE_ALLOW_MANY=1 npm run voice; laporkan jumlah klip dan karakter.
+4. Kumpulkan semua naskah dengar di docs/jlpt/tinjauan-n5-dengar.md untuk peninjau.
+Tes: check:content.
+```
+
+**J12 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J12 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
+1. Rakit tiga simulasi N5 dari bank soal (tanpa soal yang sama antar simulasi, komposisi per bagian mengikuti ujian) di generator jlpt.
+2. Jalur Belajar N5 (P4, P5): 12 unit, 4 sesi per unit (kenal, latih, gaya ujian, baca atau dengar), tanda dikuasai dari kota, tes lewati unit.
+3. Ganti mini tes dengan versi final dari bank soal (id lama dipertahankan kalau soalnya sama).
+Tes: npx playwright test tests/e2e/jlpt.spec.ts tests/e2e/jlpt-exam.spec.ts --trace off.
+```
+
+**J13a (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13a di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 7, Gambaran 6, keputusan D5 dan D6. Pastikan pemilik sudah memilih gateway; kalau belum, berhenti dan tanyakan. Hanya mode sandbox; kunci gateway disimpan sebagai rahasia Supabase oleh pemilik, tidak pernah di repo atau klien.
+1. Migrasi tabel entitlements (user_id, product, valid_until, source, transaction_id unik, created_at; RLS baca milik sendiri, tulis hanya service role).
+2. Edge Function create-checkout (membuat tagihan gateway untuk pengguna masuk) dan payment-webhook (verifikasi tanda tangan, idempoten per transaction_id, menulis atau memperpanjang entitlements).
+3. entitlementService di src/services dengan implementasi lokal (hak akses simulasi, tombol di halaman pengembangan) dan Supabase; hook useEntitlement.
+4. Perbarui aturan wajib 1 CLAUDE.md (satu payment gateway diizinkan) dan Keputusan bagian 9.
+Tes: tes webhook dengan muatan contoh bertanda tangan sandbox; tests/e2e/cloud.spec.ts. Jangan deploy fungsi ke produksi tanpa izin pemilik.
+```
+
+**J13b (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13b di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 6 dan 7, Gambaran P14, P15, P16, keputusan D3 dan D7, maket bagian 4.
+1. /jlpt/paket (P14), lembar kunci (P15), /jlpt/paket/selesai (P16, termasuk "Menunggu pembayaran" dengan cek ulang). Tamu diminta masuk dulu.
+2. Gerbang gratis dan berbayar: ganti isFree di src/domain/jlpt.ts sesuai tabel PRD 6, memakai useEntitlement.
+3. Ganti teks "Gratis sepenuhnya, tanpa langganan" di Sambutan dan "Semua materi gratis" di Tentang sesuai D3; perbarui Privasi (data pembayaran) dan tambah halaman Syarat (pengembalian dana sesuai gateway, penafian tidak resmi dan tidak menjamin lulus).
+4. Teks id dan en.
+Tes: buat tests/e2e/jlpt-paywall.spec.ts (gratis terkunci, hak akses simulasi membuka semua); jalankan juga jlpt.spec.ts.
+```
+
+**J14 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J14 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
+1. Jalankan npm run test:e2e penuh dan perbaiki kegagalan yang disebabkan portal.
+2. Uji pembayaran sandbox ujung ke ujung bersama pemilik (pemilik membayar di sandbox, kamu memeriksa entitlements).
+3. Perbarui docs/Keputusan_atum.md (bagian baru Portal JLPT), CLAUDE.md (struktur folder dan perintah), halaman Tentang (isi versi), dan catatan rilis.
+4. Terbitkan ulang artifact pratinjau. Migrasi produksi, rahasia gateway mode produksi, dan deploy hanya setelah pemilik menyetujui di chat.
+```
