@@ -52,6 +52,7 @@ import type { Course } from '../../src/domain/content.ts'
 import {
   cpm,
   readVerdict,
+  letterSpeaker,
   letterToOffer,
   newLetters,
   READ_MAX_MS,
@@ -1051,4 +1052,14 @@ test('ngobrol: penghitung lama dimigrasi per unit, unit tanpa naskah dilompati',
   expect(nextChat(course, migrated, mascot, without)?.partner).toBe(
     chatFor(course, all[6]!.id, mascot)?.partner,
   )
+})
+
+test('surat: suara pembaca ikut pengirim, surat bersama Atum, surat-h9 Mochi', () => {
+  const letters = lettersJson.letters as unknown as LetterScript[]
+  for (const letter of letters) {
+    const expected =
+      letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
+    expect(letterSpeaker(letter), letter.id).toBe(expected)
+  }
+  expect(letterSpeaker({ id: 'surat-o8', sender: 'bersama' })).toBe('atum')
 })

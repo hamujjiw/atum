@@ -513,8 +513,20 @@ if (existsSync(voiceIndex)) {
           ? [`${dir}/${entry.name}`]
           : [],
     )
+  // Surat dibacakan per kalimat isi (bukan per paragraf utuh), dan kalimat berisi {nama} tidak direkam
+  // (sama dengan scripts/voice/texts.mjs). Bagian surat lain (pembuka, tanda tangan, soal) tidak bersuara.
+  const walkLetters = (letters) => {
+    for (const letter of letters)
+      for (const sheet of letter.sheets)
+        for (const para of sheet.paras) {
+          if (para.kind !== 'body') continue
+          for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? [])
+            if (!sentence.includes('{nama}')) walk(sentence)
+        }
+  }
   for (const file of files('content'))
-    if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
+    if (file.endsWith('letters.json')) walkLetters(JSON.parse(readFileSync(file, 'utf8')).letters)
+    else if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
   if (missing.size)
     console.warn(
       `Peringatan: ${missing.size} teks belum punya klip suara (${[...missing].slice(0, 5).join(', ')}). Jalankan npm run voice.`,

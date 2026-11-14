@@ -55,6 +55,10 @@ export interface LetterScript {
 export const READ_MAX_MS = 30 * 60 * 1000
 
 /** Surat disimpan di `progress.lessons[<id surat>]`, tanpa migrasi. */
+/** Suara pembaca surat: pengirimnya; surat bersama dibacakan Atum, kecuali surat-h9 yang dibacakan Mochi. */
+export const letterSpeaker = (letter: Pick<LetterScript, 'id' | 'sender'>): MascotId =>
+  letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
+
 export const letterKey = (letterId: string) => letterId
 
 const stageOf = (course: Course, letter: LetterScript): StageMeta | undefined =>

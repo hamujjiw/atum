@@ -137,13 +137,15 @@ for (const story of read('content/stories.json').stories)
   for (const panel of story.panels)
     for (const line of panel.lines ?? [])
       addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1)
-// Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, karena naskah tidak menandai
-// pembicara per kalimat), tanpa versi pelan. Kalimat yang memuat {nama} tidak direkam; pemutar melompatinya.
+// Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, kecuali surat-h9 yang memakai Mochi;
+// naskah tidak menandai pembicara per kalimat), tanpa versi pelan. Kalimat yang memuat {nama} tidak direkam; pemutar melompatinya.
 // Paketnya paket unit terakhir tahap pemicu surat.
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
   const pack = unitPack.get(stageLastUnit.get(letter.stage)) ?? 1
-  const speaker = letter.sender === 'bersama' ? 'atum' : letter.sender
+  // Sama dengan letterSpeaker di src/domain/letters.ts.
+  const speaker =
+    letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
   for (const sheet of letter.sheets)
     for (const para of sheet.paras) {
       if (para.kind !== 'body') continue

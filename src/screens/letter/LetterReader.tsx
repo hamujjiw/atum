@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
 import { furiganaParts, hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
-import type { LetterPara, LetterScript } from '@/domain/letters'
+import { letterSpeaker, type LetterPara, type LetterScript } from '@/domain/letters'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
 import { useFurigana } from '@/hooks/useReadingAid'
@@ -158,7 +158,7 @@ export function LetterReader({
       ),
     [sheet],
   )
-  const speaker = letter.sender === 'bersama' ? 'atum' : letter.sender
+  const speaker = letterSpeaker(letter)
   const last = sheetIndex === total - 1
   const name = senderName(letter)
   const newIds = useMemo(() => new Set(letter.newItems), [letter.newItems])

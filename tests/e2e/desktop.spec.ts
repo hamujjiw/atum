@@ -90,3 +90,25 @@ test('desktop: Lemari dan Toko tampil di kolom tengah tanpa gulir ke samping', a
   await expect(page.getByRole('button', { name: /^Lihat / }).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
 })
+
+test('desktop: pembaca surat tampil sebagai kartu di tengah, lebar paling banyak 520 px', async ({
+  page,
+}) => {
+  await freshStart(page)
+  await page.getByRole('button', { name: 'Coba mode demo' }).click()
+  await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+    state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/surat/surat-h3')
+  const card = page.getByRole('dialog', { name: /Surat dari Atum/ })
+  await expect(card).toBeVisible()
+  const rect = await card.boundingBox()
+  expect(rect?.width ?? 0).toBeLessThanOrEqual(520)
+  expect(rect?.height ?? 0).toBeLessThanOrEqual(760)
+  const centre = (rect?.x ?? 0) + (rect?.width ?? 0) / 2
+  expect(Math.abs(centre - 720)).toBeLessThan(200)
+  await expectNoHorizontalScroll(page)
+})

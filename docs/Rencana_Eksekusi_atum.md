@@ -44,13 +44,15 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | O2 ✓ | **Opus** | Naskah 8 cerita Okayama | bisa kapan saja, idealnya sebelum T7 selesai |
 | T9 ✓ | Sonnet | Bangun cerita Okayama | T7 dan O2 disetujui |
 | T10 ✓ | Sonnet | Suara surat | T8 dan V0 |
-| T11 | Sonnet | Tes dan dokumen Tegami | T1 sampai T10 |
+| T11 ✓ | Sonnet | Tes dan dokumen Tegami | T1 sampai T10 |
 | L1 ✓ | **Opus** | Audit tata letak dan PRD Tata Letak, artifact pratinjau | |
 | L2a sampai L2g | Sonnet | Tipografi, bar tab, perataan, layar satu langkah desktop, adegan desktop, daftar kota, bersih-bersih (`docs/PRD_Tata_Letak_atum.md` bagian 9) | L1 disetujui |
 | L3 | **Opus** | Siluet plang Okayama (PRD Tata Letak 7.3); adegan lebar hanya kalau diminta | bisa kapan saja |
 | D | Sonnet | Deploy | satu jalur selesai |
 
 Jalur Kostum dan Tegami tidak saling bergantung. Kalau K2 selesai sebelum T5, surat otomatis ikut memberi koban (1 XP = 1 koban).
+
+**Catatan, belum dikerjakan:** label "Baru" di Toko butuh tanggal tambah (`addedAt`) di katalog (`CATALOG` di `src/domain/closet.ts`) supaya barang baru bisa diberi label selama beberapa hari. Kerjakan bersama A4 atau sesudahnya.
 
 ## Bagian pemilik proyek
 

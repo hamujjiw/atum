@@ -62,20 +62,20 @@ Vite 8, React 19, TypeScript 6 (strict), React Router 8 (`RouterProvider` diimpo
 ```
 content/              JSON kurikulum: items.json, stages.json, units/, exams/, placement.json, kana.json, i18n/en.json (kamus terjemahan), signs.json (papan kota), stories.json (cerita bergambar),
                       glossary.json (petunjuk ketuk untuk partikel dan nama), strokes.json (goresan KanjiVG),
-                      chats.json (naskah obrolan kucing per unit)
+                      chats.json (naskah obrolan kucing per unit), letters.json (15 surat Tegami)
 src/app/              App, router, penjaga rute (guards.tsx), TabLayout
-src/screens/          layar S01 sampai S16, satu folder per layar (words/ untuk tab Kata, chat/ untuk obrolan kucing, story/ untuk cerita bergambar); dev/ untuk galeri komponen
+src/screens/          layar S01 sampai S16, satu folder per layar (words/ untuk tab Kata, chat/ untuk obrolan kucing, story/ untuk cerita bergambar, letter/ untuk surat Tegami di rute /surat/:id: amplop, pembaca, soal paham, balasan); dev/ untuk galeri komponen
 src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, ProgressBar,
                       ProgressRing, BottomSheet, Modal, Skeleton, Icon, Jp, Cat, Paw, Logo
-src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-{bayi,anak,remaja,muda,dewasa}.svg
+src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
 src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu kota fukuoka, hiroshima, dan okayama.jpg (walk.py dan kartu_kota.py), serta render 3D klip tiba: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)
 src/components/app/        bar statistik, bar tab dan ikonnya (TabIcons), toast, hadiah terbang (RewardFly), Segmented/Switch, BarChart, Page.module.css,
-                           maskot hias CatPile dan CatNap, puzzle dan hadiah kostum (CostumePuzzle, PuzzlePop, CostumeReward)
+                           maskot hias CatPile dan CatNap, hadiah barang lemari (CostumeReward)
 src/services/         kontrak layanan (types.ts), implementasi local/, akun dan sinkron Supabase di supabase/, pemilihan di index.ts
-src/domain/           logika murni tanpa React: SRS, streak, XP, tumbuh kucing, antrean soal, normalisasi, penempatan,
+src/domain/           logika murni tanpa React: SRS, streak, XP, antrean soal, normalisasi, penempatan,
                       penyusun sesi (sessionMix), sesi huruf dan kanji, furigana (hints)
 src/hooks/            hook untuk membaca layanan
 src/strings/          teks antarmuka: id.ts, terjemahan en.ts, dan index.ts yang memilih sesuai bahasa
@@ -84,7 +84,8 @@ src/styles/           tokens.css, reset.css, global.css
 tests/                playwright.config.ts dan tsconfig.json untuk tes
 tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSupabase.ts) di server uji port 5198
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
-                      spesifikasi kurikulum per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah)
+                      spesifikasi kurikulum per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah),
+                      letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
 tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi klip tiba
 ```
 
@@ -103,7 +104,7 @@ Semua keputusan rinci ada di `docs/Keputusan_atum.md`. Baca bagian yang menyangk
 | 2. Kurikulum dan konten       | kota dan tahap, generator konten, CURRICULUM_VERSION, kanji, kana, tes penempatan, check:content, tujuan belajar                   |
 | 3. Huruf, Kata, dan Ulangan   | tab Huruf, kana, menulis huruf, tab Kata, tab Ulangan, tantangan kilat                                                             |
 | 4. Ngobrol, cerita, dan kota  | obrolan kucing, cerita bergambar, animasi tiba, papan stasiun                                                                      |
-| 5. Maskot, kucing, dan kostum | maskot, rig kucing, buat kucing sendiri, kostum dan keping, tuan rumah tab, CatPile                                                |
+| 5. Maskot, kucing, dan kostum | maskot, rig kucing, buat kucing sendiri, aksesori dan toko, tuan rumah tab, CatPile                                                |
 | 6. Tampilan dan layar         | identitas, tombol, paw, mizutama, tampilan bersih, tata letak soal, peta, sambutan, Profil, grafik, tipografi, mode gelap, desktop |
 | 7. Bahasa                     | bahasa Indonesia dan Inggris, terjemahan konten                                                                                    |
 | 8. Suara                      | rekaman Azure, npm run voice, suara pelan, bunyi dan getar, efek suara                                                             |
