@@ -7,7 +7,7 @@ import { progressService } from '@/services'
 import { formatNumber, t } from '@/strings'
 import styles from './ShopButton.module.css'
 
-/** Kedai kecil dengan noren: atap membulat, noren tiga lembar bertitik, dan meja kayu. */
+/** Kedai kecil (T1 lembar gaya): atap genting biru, noren biru tiga lembar dengan titik putih, dan meja kayu. */
 export function ShopIcon({ size = 26, className }: { size?: number; className?: string }) {
   return (
     <svg
@@ -17,18 +17,15 @@ export function ShopIcon({ size = 26, className }: { size?: number; className?: 
       aria-hidden="true"
       className={cx(styles.icon, className)}
     >
-      <path className={styles.roof} d="M3.5 13.5C3.5 8 8 5 16 5s12.5 3 12.5 8.5z" />
+      <rect className={styles.wall} x="5.5" y="11" width="21" height="17" rx="3" />
       <path
-        className={styles.noren}
-        d="M6 13.5h6.6v8.4Q9.3 23.6 6 21.9zM12.6 13.5h6.8v9.6q-3.4 1.3-6.8 0zM19.4 13.5H26v8.4q-3.3 1.7-6.6 0z"
+        className={styles.roof}
+        d="M3 12.5Q3 6 9 6H23Q29 6 29 12.5Q29 14 27.5 14H4.5Q3 14 3 12.5Z"
       />
-      <circle className={styles.dotMark} cx="9.3" cy="17.4" r="1.2" />
-      <circle className={styles.dotMark} cx="16" cy="18" r="1.2" />
-      <circle className={styles.dotMark} cx="22.7" cy="17.4" r="1.2" />
-      <path
-        className={styles.desk}
-        d="M4.5 25.5h23v2.4a1.6 1.6 0 0 1-1.6 1.6H6.1a1.6 1.6 0 0 1-1.6-1.6z"
-      />
+      <path className={styles.noren} d="M7.5 14H24.5V20Q24.5 22 22.5 22H9.5Q7.5 22 7.5 20Z" />
+      <path className={styles.split} d="M13.2 15V21M18.8 15V21" />
+      <circle className={styles.dotMark} cx="16" cy="18" r="1.6" />
+      <rect className={styles.desk} x="11" y="23.5" width="10" height="3" rx="1.5" />
     </svg>
   )
 }
