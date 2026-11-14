@@ -146,9 +146,15 @@ CARD_ITADAKE = card('Vていただけませんか',
                     'ていただけませんか is the politest way to ask a favor: おしえていただけませんか (could you tell me?). It is softer than てください or てくださいませんか.',
                     [MICHI_OSHIETE, MOUICHIDO_ITTE])
 
+# ---------- Paket kata bergambar ----------
+meishi_w = word('meishi', 'めいし', 'めいし', 'kartu nama', 'business card', '📇')
+hanataba_w = word('hanataba', 'はなたば', 'はなたば', 'buket bunga', 'bouquet', '💐')
+MEISHI = S('そのめいしを見せていただけませんか。', 'Bisakah Anda memperlihatkan kartu nama itu?', 'Could you show me that business card?', [ITADAKE])
+HANATABA = S('はなたばをお持ちしましょうか。', 'Bagaimana kalau buket bunganya saya bawakan?', 'Shall I carry the bouquet for you?', [O_SURU])
+
 lesson(
-    lambda: sesi(card=CARD_ITADAKE,
-                 sents=[MOUICHIDO_ITTE, MICHI_OSHIETE, CHOTTO_MATTE, II_DESU_YO, KOKO_NI_KAITE]),
+    lambda: sesi(new=[meishi_w, hanataba_w], card=CARD_ITADAKE,
+                 sents=[MOUICHIDO_ITTE, MICHI_OSHIETE, CHOTTO_MATTE, II_DESU_YO, KOKO_NI_KAITE, MEISHI, HANATABA]),
     lambda: sesi(sents=[SHASHIN_MISETE, KOKO_NI_KAITE, II_DESU_YO, MOUICHIDO_ITTE, CHOTTO_MATTE, OTETSUDAI]),
     lambda: sesi(sents=[MICHI_OSHIETE, SHASHIN_MISETE, CHOTTO_MATTE, NIMOTSU_OMOCHI, KOKO_NI_KAITE, DOCHIRA_KARA]),
 )
@@ -188,9 +194,9 @@ lesson(
     lambda: sesi(sents=[HAJIMEMASHITE2, YOROSHIKU_ITASHI, KOCHIRA_KOSO, DOCHIRA_KARA, INDONESHIA_MAIRI,
                         SUNDE_ORIMASU],
                  extra=[_s_hajime, _r_yoroshiku, _r_dochira]),
-    lambda: sesi(sents=[NIMOTSU_OMOCHI, ONEGAI_SHIMASU, SHASHIN_OTORI, DAIJOUBU_DESU, OMACHI_SHITE, KOOHII_NI],
+    lambda: sesi(sents=[NIMOTSU_OMOCHI, ONEGAI_SHIMASU, SHASHIN_OTORI, DAIJOUBU_DESU, OMACHI_SHITE, KOOHII_NI, MEISHI, HANATABA],
                  extra=[_r_omochi, _s_shashin, _s_koohii]),
-    lambda: sesi(sents=[MOUICHIDO_ITTE, MICHI_OSHIETE, KOKO_NI_KAITE, II_DESU_YO, SHASHIN_MISETE, SHITSUREI_ITASHI],
+    lambda: sesi(sents=[MOUICHIDO_ITTE, MICHI_OSHIETE, KOKO_NI_KAITE, II_DESU_YO, SHASHIN_MISETE, SHITSUREI_ITASHI, MEISHI, HANATABA],
                  extra=[_s_mouichido, _r_kaite]),
 )
 end_unit()
@@ -290,9 +296,15 @@ CARD_AIDANI = card('V(ている)あいだに・Nのあいだに',
                    'あいだに means while or during: 日本にいるあいだに (while I am in Japan). The next action happens inside that span. Nouns take の: なつやすみのあいだに.',
                    [NIHON_IRU_AIDA, NATSUYASUMI_AIDA])
 
+# ---------- Paket kata bergambar ----------
+ekiben_w = word('ekiben', 'えきべん', 'えきべん', 'bekal stasiun', 'station bento', '🍱')
+sutsukeesu_w = word('sutsukeesu', 'スーツケース', 'スーツケース', 'koper', 'suitcase', '🧳')
+EKIBEN = S('えきべんを食べたところです。', 'Saya baru selesai makan bekal stasiun.', "I've just finished my station bento.", [TOKORO])
+SUTSUKEESU = S('スーツケースを買ったばかりです。', 'Saya baru saja beli koper.', 'I just bought a suitcase.', [BAKARI])
+
 lesson(
-    lambda: sesi(card=CARD_AIDANI,
-                 sents=[NIHON_IRU_AIDA, NATSUYASUMI_AIDA, NETEIRU_AIDA, HAHA_RYOURI_AIDA]),
+    lambda: sesi(new=[ekiben_w, sutsukeesu_w], card=CARD_AIDANI,
+                 sents=[NIHON_IRU_AIDA, NATSUYASUMI_AIDA, NETEIRU_AIDA, HAHA_RYOURI_AIDA, EKIBEN, SUTSUKEESU]),
     lambda: sesi(sents=[OKAYAMA_IRU_AIDA, HAHA_RYOURI_AIDA, NIHON_IRU_AIDA, KITA_BAKARI, NETEIRU_AIDA]),
     lambda: sesi(sents=[NATSUYASUMI_AIDA, OKAYAMA_IRU_AIDA, NETEIRU_AIDA, SHUKUDAI_TOKORO, HAJIMETA_BAKARI,
                         NIHON_IRU_AIDA]),
@@ -335,9 +347,9 @@ def _s_deru(s):
 lesson(
     lambda: sesi(new=[tsugi], sents=[OSEWA, MATA_AIMASHOU, KI_WO_TSUKETE, MOUSUGU_DERU, TSUGI_WA, DERU_TOKORO],
                  extra=[_r_osewa, _r_kiwotsukete, _s_deru]),
-    lambda: sesi(sents=[IMA_DOKO, TSUITA_TOKORO, KITA_BAKARI, HAJIMETA_BAKARI, OKAYAMA_IRU_AIDA, OSEWA],
+    lambda: sesi(sents=[IMA_DOKO, TSUITA_TOKORO, KITA_BAKARI, HAJIMETA_BAKARI, OKAYAMA_IRU_AIDA, OSEWA, EKIBEN, SUTSUKEESU],
                  extra=[_r_ima, _s_kita]),
-    lambda: sesi(sents=[NIHON_IRU_AIDA, NATSUYASUMI_AIDA, SHIRABETE_TOKORO, TSUGI_WA, MATA_AIMASHOU, KI_WO_TSUKETE],
+    lambda: sesi(sents=[NIHON_IRU_AIDA, NATSUYASUMI_AIDA, SHIRABETE_TOKORO, TSUGI_WA, MATA_AIMASHOU, KI_WO_TSUKETE, EKIBEN, SUTSUKEESU],
                  extra=[_s_fuji, _r_osewa]),
 )
 kanji_form('tsugi', '次')

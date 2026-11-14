@@ -170,9 +170,15 @@ CARD_NODE = card('(biasa)ので、〜',
                  'ので means because, softer than から. It suits explaining reasons to people you respect. Nouns and na-adjectives take なので: 雨なので.',
                  [AME_NANODE, ATAMA_NODE])
 
+# ---------- Paket kata bergambar ----------
+enogu_w = word('enogu', 'えのぐ', 'えのぐ', 'cat lukis', 'paint', '🎨')
+choukoku_w = word('choukoku', 'ちょうこく', 'ちょうこく', 'patung', 'sculpture', '🗿')
+ENOGU = S('えのぐがあるかどうか、聞きます。', 'Saya akan tanya apakah ada cat lukis atau tidak.', "I'll ask whether they have paint.", [KADOUKA])
+CHOUKOKU = S('ちょうこくを見るのが好きです。', 'Saya suka melihat patung.', 'I like looking at sculptures.', [NOGA])
+
 lesson(
-    lambda: sesi(card=CARD_NODE,
-                 sents=[AME_NANODE, ATAMA_NODE, MICHI_NODE, HAJIMETE_NANODE, SHIZUKA_NODE]),
+    lambda: sesi(new=[enogu_w, choukoku_w], card=CARD_NODE,
+                 sents=[AME_NANODE, ATAMA_NODE, MICHI_NODE, HAJIMETE_NANODE, SHIZUKA_NODE, ENOGU, CHOUKOKU]),
     lambda: sesi(sents=[OSOKU_NARU, SHIZUKA_NODE, HAJIMETE_NANODE, AME_NANODE, MICHI_NODE, KAKU_NOWA]),
     lambda: sesi(sents=[ATAMA_NODE, OSOKU_NARU, MICHI_NODE, FUNE_NANJI, EIGA_NOGA, HAJIMETE_NANODE]),
 )
@@ -190,7 +196,7 @@ compound('vocab:kikimasu', 'te', 'みましょう', 'ayo coba {m}', "let's try {
 bijutsukan = word('bijutsukan', 'びじゅつかん', meaning='museum seni', english='art museum', emoji='🖼️')
 SHASHIN_II_KADOUKA = S('しゃしんをとってもいいかどうか、聞いてみましょう。', 'Ayo tanya dulu boleh memotret atau tidak.',
                        "Let's ask whether we can take photos.", [KADOUKA])
-TOTTEMO_II = S('ここでしゃしんをとってもいいですか。', 'Boleh memotret di sini?', 'May I take photos here?')
+TOTTEMO_II = S('ここでしゃしんをとってもいいですか。', 'Bolehkah saya memotret di sini?', 'May I take photos here?')
 SUMIMASEN_DAME = S('すみません、ここではとらないでください。', 'Maaf, di sini jangan memotret.', "Sorry, please don't take photos here.")
 NANJI_MADE = S('びじゅつかんは何時までか、しっていますか。', 'Kamu tahu museumnya buka sampai jam berapa?',
                "Do you know what time the museum's open until?", [KA_EMB])
@@ -212,9 +218,9 @@ lesson(
     lambda: sesi(new=[bijutsukan],
                  sents=[NANJI_MADE, SHASHIN_II_KADOUKA, TOTTEMO_II, SUMIMASEN_DAME, HAJIMETE_NANODE],
                  extra=[_r_totte, _s_kiite]),
-    lambda: sesi(sents=[FUNE_NANJI, SHIRABETE_MIRU, NANJI_HAJIMARU, AITE_KADOUKA, KURU_KADOUKA, DOKO_KAERU],
+    lambda: sesi(sents=[FUNE_NANJI, SHIRABETE_MIRU, NANJI_HAJIMARU, AITE_KADOUKA, KURU_KADOUKA, DOKO_KAERU, ENOGU, CHOUKOKU],
                  extra=[_r_fune, _s_osoku]),
-    lambda: sesi(sents=[NANI_SURU_NOGA, EIGA_NOGA, HANASU_NOWA, ARUKU_NOWA, OKIRU_NIGATE, ATAMA_NODE],
+    lambda: sesi(sents=[NANI_SURU_NOGA, EIGA_NOGA, HANASU_NOWA, ARUKU_NOWA, OKIRU_NIGATE, ATAMA_NODE, ENOGU, CHOUKOKU],
                  extra=[_r_suki, _s_kiite]),
 )
 kanji_form('hajimarimasu', '始まります')
@@ -328,9 +334,15 @@ CARD_O_NINARU = card('お(pangkal V)になります',
                      'Other verbs become respectful with お + ます-stem + になります: 帰ります → お帰りになります. Use it for what respected people do, never for yourself.',
                      [MOU_OKAERI, HON_OYOMI])
 
+# ---------- Paket kata bergambar ----------
+oshibori_w = word('oshibori', 'おしぼり', 'おしぼり', 'handuk basah', 'wet towel', '🧻')
+zabuton_w = word('zabuton', 'ざぶとん', 'ざぶとん', 'bantal duduk', 'floor cushion', '🟫')
+OSHIBORI = S('おしぼりをお使いください。', 'Silakan pakai handuk basah ini.', 'Please use this wet towel.', [O_KUDASAI])
+ZABUTON = S('ざぶとんにおかけください。', 'Silakan duduk di bantal duduk ini.', 'Please sit on the cushion.', [O_KUDASAI])
+
 lesson(
-    lambda: sesi(card=CARD_O_NINARU,
-                 sents=[MOU_OKAERI, HON_OYOMI, SHACHOU, SOU_DESUKA2, SENSEI_IRASSHARU]),
+    lambda: sesi(new=[oshibori_w, zabuton_w], card=CARD_O_NINARU,
+                 sents=[MOU_OKAERI, HON_OYOMI, SHACHOU, SOU_DESUKA2, SENSEI_IRASSHARU, OSHIBORI, ZABUTON]),
     lambda: sesi(sents=[SHACHOU, SOU_DESUKA2, HON_OYOMI, NANTO_OSSHARU, MOU_OKAERI, KOOHII_MESHIAGARU]),
     lambda: sesi(sents=[HON_OYOMI, MOU_OKAERI, HIROSHIMA_IRASSHARU, ONAMAE_OKAKI, DOUZO_MESHIAGATTE, SHACHOU]),
 )
@@ -366,9 +378,9 @@ lesson(
     lambda: sesi(sents=[IRASSHAIMASE, YOYAKU_SHITA, ONAMAE_OKAKI, HEYA_ANNAI, KOCHIRA_OMACHI, OKAKE],
                  extra=[_r_irasshai, _s_onamae, _r_douzo]),
     lambda: sesi(sents=[NANI_MESHIAGARU, KOOHII_MESHIAGARU, DOUZO_MESHIAGATTE, ITADAKIMASU2, SENSEI_IRASSHARU,
-                        HIROSHIMA_IRASSHARU],
+                        HIROSHIMA_IRASSHARU, OSHIBORI, ZABUTON],
                  extra=[_r_douzo, _s_sensei]),
-    lambda: sesi(sents=[MOU_OKAERI, SOU_DESUKA2, NANTO_OSSHARU, HON_OYOMI, SHITSUREI, DOUZO_OHAIRI],
+    lambda: sesi(sents=[MOU_OKAERI, SOU_DESUKA2, NANTO_OSSHARU, HON_OYOMI, SHITSUREI, DOUZO_OHAIRI, OSHIBORI, ZABUTON],
                  extra=[_r_okaeri, _r_shitsurei]),
 )
 kanji('有', 'ada; punya', 'exist, have', 'ユウ', 'あ(る)')

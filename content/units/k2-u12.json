@@ -50,10 +50,36 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
+                "id": "Kamu menyuruh anakmu melakukan apa?"
+              },
+              "tokens": ["子ども", "に", "何", "を", "させます", "か"],
+              "distractors": ["自分で", "まで"],
+              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya menyuruh anak makan ikan.",
+                "before": "",
+                "after": "にさかなを食べさせます。"
+              },
+              "choices": ["子ども", "きもの", "おいわい"],
+              "answer": "子ども",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
                 "id": "Ibu menyuruh adik membersihkan kamar."
               },
-              "tokens": ["母", "は", "おとうと", "に", "へや", "を", "そうじさせました"],
-              "distractors": ["古い", "まで"],
+              "choices": [
+                "母はおとうとにへやをそうじさせました。",
+                "先生は学生に本を読ませます。",
+                "くろいセーターを着ている人は母です。"
+              ],
+              "answer": "母はおとうとにへやをそうじさせました。",
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
@@ -63,32 +89,6 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Kamu menyuruh anakmu melakukan apa?",
-                "before": "",
-                "after": "に何をさせますか。"
-              },
-              "choices": ["子ども", "りんご", "下"],
-              "answer": "子ども",
-              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya menyuruh anak makan ikan."
-              },
-              "choices": [
-                "子どもにさかなを食べさせます。",
-                "子どもに何をさせますか。",
-                "母はおとうとにへやをそうじさせました。"
-              ],
-              "answer": "子どもにさかなを食べさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
-            },
-            {
               "id": "q5",
               "type": "L06",
               "prompt": {
@@ -96,7 +96,7 @@
                 "audioText": "しゅくだいをさせます"
               },
               "tokens": ["Saya", "suruh", "mengerjakan", "PR"],
-              "distractors": ["satu", "sepuluh", "berbicara"],
+              "distractors": ["kastil", "daging", "radio"],
               "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
             },
             {
@@ -106,7 +106,7 @@
               "choices": [
                 "先生は学生に本を読ませます。",
                 "母はおとうとにへやをそうじさせました。",
-                "子どもに何をさせますか。"
+                "子どもにさかなを食べさせます。"
               ],
               "answer": "先生は学生に本を読ませます。",
               "items": [
@@ -121,23 +121,29 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya menyuruh anak makan ikan.",
-                "before": "子どもにさかなを",
+                "id": "Saya suruh mengerjakan PR.",
+                "before": "しゅくだいを",
                 "after": "。"
               },
-              "choices": ["食べさせます", "とらせます", "そうじさせます"],
-              "answer": "食べさせます",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
+              "choices": ["させます", "はらわせます", "帰らせます"],
+              "answer": "させます",
+              "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Saya suruh mengerjakan PR."
+                "id": "Ibu menyuruh adik membersihkan kamar."
               },
-              "tokens": ["しゅくだい", "を", "させます"],
-              "distractors": ["うわさ", "で"],
-              "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
+              "tokens": ["母", "は", "おとうと", "に", "へや", "を", "そうじさせました"],
+              "distractors": ["まがります", "が"],
+              "items": [
+                "pattern:shieki",
+                "vocab:haha",
+                "vocab:otouto",
+                "vocab:heya",
+                "vocab:soujishimasu"
+              ]
             },
             {
               "id": "q9",
@@ -170,21 +176,15 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ibu menyuruh adik membersihkan kamar."
+                "id": "Saya menyuruh anak makan ikan."
               },
               "choices": [
-                "母はおとうとにへやをそうじさせました。",
-                "先生は学生に本を読ませます。",
-                "おとうとにカメラをこわされました。"
+                "子どもにさかなを食べさせます。",
+                "子どもに何をさせますか。",
+                "母はおとうとにへやをそうじさせました。"
               ],
-              "answer": "母はおとうとにへやをそうじさせました。",
-              "items": [
-                "pattern:shieki",
-                "vocab:haha",
-                "vocab:otouto",
-                "vocab:heya",
-                "vocab:soujishimasu"
-              ],
+              "answer": "子どもにさかなを食べさせます。",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"],
               "bare": true
             },
             {
@@ -195,7 +195,7 @@
                 "audioText": "はははおとうとにへやをそうじさせました"
               },
               "tokens": ["Ibu", "menyuruh", "adik", "membersihkan", "kamar"],
-              "distractors": ["earphone", "kulkas", "lupa"],
+              "distractors": ["musik", "kanan", "anak"],
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
@@ -216,7 +216,7 @@
               "prompt": {
                 "id": "manajer toko"
               },
-              "choices": ["店長", "そうじします", "きもの", "とけい"],
+              "choices": ["店長", "おなか", "しけん", "たからくじ"],
               "answer": "店長",
               "items": ["vocab:tenchou"]
             },
@@ -227,7 +227,7 @@
                 "id": "Saya suruh mengerjakan PR."
               },
               "tokens": ["しゅくだい", "を", "させます"],
-              "distractors": ["店長", "だけ"],
+              "distractors": ["店長", "んですか"],
               "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
             },
             {
@@ -238,7 +238,7 @@
                 "before": "",
                 "after": "に何をさせますか。"
               },
-              "choices": ["子ども", "店長", "いけん"],
+              "choices": ["子ども", "店長", "かばん"],
               "answer": "子ども",
               "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
             },
@@ -246,37 +246,8 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Ibu menyuruh adik membersihkan kamar."
+                "id": "Guru menyuruh murid membaca buku."
               },
-              "choices": [
-                "母はおとうとにへやをそうじさせました。",
-                "先生は学生に本を読ませます。",
-                "今日はへやをそうじしなければなりません。"
-              ],
-              "answer": "母はおとうとにへやをそうじさせました。",
-              "items": [
-                "pattern:shieki",
-                "vocab:haha",
-                "vocab:otouto",
-                "vocab:heya",
-                "vocab:soujishimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "店長は私に九時まではたらかせました。",
-                "audioText": "てんちょうはわたしにくじまではたらかせました"
-              },
-              "tokens": ["Manajer", "menyuruh", "saya", "kerja", "sampai", "jam", "sembilan"],
-              "distractors": ["membuka", "sumo", "rusa"],
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "せんせいはがくせいにほんをよませます",
               "choices": [
                 "先生は学生に本を読ませます。",
                 "母はおとうとにへやをそうじさせました。",
@@ -292,15 +263,54 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "母はおとうとにへやをそうじさせました。",
+                "audioText": "はははおとうとにへやをそうじさせました"
+              },
+              "tokens": ["Ibu", "menyuruh", "adik", "membersihkan", "kamar"],
+              "distractors": ["kunci", "perpustakaan", "dalam"],
+              "items": [
+                "pattern:shieki",
+                "vocab:haha",
+                "vocab:otouto",
+                "vocab:heya",
+                "vocab:soujishimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "てんちょうはわたしにくじまではたらかせました",
+              "choices": [
+                "店長は私に九時まではたらかせました。",
+                "私のかぎはどこにありますか。",
+                "先生は学生に本を読ませます。"
+              ],
+              "answer": "店長は私に九時まではたらかせました。",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+            },
+            {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Guru menyuruh murid membaca buku.",
-                "before": "先生は学生に本を",
-                "after": "。"
+                "id": "Manajer menyuruh saya kerja sampai jam sembilan.",
+                "before": "",
+                "after": "は私に九時まではたらかせました。"
               },
-              "choices": ["読ませます", "はらわせます", "ねさせます"],
-              "answer": "読ませます",
+              "choices": ["店長", "大人", "犬"],
+              "answer": "店長",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Guru menyuruh murid membaca buku."
+              },
+              "tokens": ["先生", "は", "学生", "に", "本", "を", "読ませます"],
+              "distractors": ["店長", "が"],
               "items": [
                 "pattern:shieki",
                 "vocab:sensei",
@@ -308,16 +318,6 @@
                 "vocab:hon",
                 "vocab:yomimasu"
               ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Manajer menyuruh saya kerja sampai jam sembilan."
-              },
-              "tokens": ["店長", "は", "私", "に", "九時", "まで", "はたらかせました"],
-              "distractors": ["サッカー", "ください"],
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
             },
             {
               "id": "q9",
@@ -337,39 +337,27 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "てんちょうはわたしにくじまではたらかせました",
+              "audioText": "しゅくだいをさせます",
               "choices": [
-                "店長は私に九時まではたらかせました。",
-                "私のかぎはどこにありますか。",
-                "母はおとうとにへやをそうじさせました。"
+                "しゅくだいをさせます。",
+                "子どもに何をさせますか。",
+                "ごはんを食べてから、しゅくだいをします。"
               ],
-              "answer": "店長は私に九時まではたらかせました。",
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+              "answer": "しゅくだいをさせます。",
+              "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kamu menyuruh anakmu melakukan apa?"
+                "id": "Ibu menyuruh adik membersihkan kamar."
               },
               "choices": [
-                "子どもに何をさせますか。",
-                "スーパーへ何を買いに行きますか。",
-                "お父さんに何をもらいましたか。"
+                "母はおとうとにへやをそうじさせました。",
+                "先生は学生に本を読ませます。",
+                "くろいセーターを着ている人は母です。"
               ],
-              "answer": "子どもに何をさせますか。",
-              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "母はおとうとにへやをそうじさせました。",
-                "audioText": "はははおとうとにへやをそうじさせました"
-              },
-              "tokens": ["Ibu", "menyuruh", "adik", "membersihkan", "kamar"],
-              "distractors": ["kiri", "taman", "nama"],
+              "answer": "母はおとうとにへやをそうじさせました。",
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
@@ -377,6 +365,18 @@
                 "vocab:heya",
                 "vocab:soujishimasu"
               ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どもに何をさせますか。",
+                "audioText": "こどもになにをさせますか"
+              },
+              "tokens": ["Kamu", "menyuruh", "anakmu", "melakukan", "apa"],
+              "distractors": ["belanja", "festival", "merah"],
+              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -390,7 +390,7 @@
                 "id": "Ibu menyuruh adik membersihkan kamar."
               },
               "tokens": ["母", "は", "おとうと", "に", "へや", "を", "そうじさせました"],
-              "distractors": ["店長", "なら"],
+              "distractors": ["店長", "から"],
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
@@ -403,50 +403,50 @@
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Kamu menyuruh anakmu melakukan apa?",
+                "id": "Saya menyuruh anak makan ikan.",
                 "before": "",
-                "after": "に何をさせますか。"
+                "after": "にさかなを食べさせます。"
               },
-              "choices": ["子ども", "店長", "りょこう"],
+              "choices": ["子ども", "店長", "となり"],
               "answer": "子ども",
-              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Manajer menyuruh saya kerja sampai jam sembilan."
+                "id": "Kamu menyuruh anakmu melakukan apa?"
               },
               "choices": [
-                "店長は私に九時まではたらかせました。",
-                "私のかぎはどこにありますか。",
-                "母はおとうとにへやをそうじさせました。"
+                "子どもに何をさせますか。",
+                "スーパーへ何を買いに行きますか。",
+                "お父さんに何をもらいましたか。"
               ],
-              "answer": "店長は私に九時まではたらかせました。",
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+              "answer": "子どもに何をさせますか。",
+              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "先生にしかられました。",
-                "audioText": "せんせいにしかられました"
+                "jp": "店長は私に九時まではたらかせました。",
+                "audioText": "てんちょうはわたしにくじまではたらかせました"
               },
-              "tokens": ["Saya", "dimarahi", "guru"],
-              "distractors": ["topi", "ramen", "itu"],
-              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
+              "tokens": ["Manajer", "menyuruh", "saya", "kerja", "sampai", "jam", "sembilan"],
+              "distractors": ["berbicara", "bagaimana", "konser"],
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "こどもにさかなをたべさせます",
+              "audioText": "せんせいにしかられました",
               "choices": [
-                "子どもにさかなを食べさせます。",
-                "子どもに何をさせますか。",
-                "先生は学生に本を読ませます。"
+                "先生にしかられました。",
+                "先生は学生に本を読ませます。",
+                "先生にほめられました。"
               ],
-              "answer": "子どもにさかなを食べさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
+              "answer": "先生にしかられました。",
+              "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
             },
             {
               "id": "q6",
@@ -456,7 +456,7 @@
                 "before": "",
                 "after": "をさせます。"
               },
-              "choices": ["しゅくだい", "店長", "犬"],
+              "choices": ["しゅくだい", "店長", "けいさつ"],
               "answer": "しゅくだい",
               "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
             },
@@ -464,69 +464,69 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Manajer menyuruh saya kerja sampai jam sembilan."
+                "id": "Saya menyuruh anak makan ikan."
               },
-              "tokens": ["店長", "は", "私", "に", "九時", "まで", "はたらかせました"],
-              "distractors": ["ぼうし", "ほう"],
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+              "tokens": ["子ども", "に", "さかな", "を", "食べさせます"],
+              "distractors": ["店長", "も"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "しゅくだいをさせます。",
-                "audioText": "しゅくだいをさせます"
-              },
-              "choices": [
-                "Saya suruh mengerjakan PR.",
-                "Kamu menyuruh anakmu melakukan apa?",
-                "Saya dibantu teman mengerjakan PR."
-              ],
-              "answer": "Saya suruh mengerjakan PR.",
-              "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya menyuruh anak makan ikan."
-              },
-              "choices": [
-                "子どもにさかなを食べさせます。",
-                "子どもに何をさせますか。",
-                "先生は学生に本を読ませます。"
-              ],
-              "answer": "子どもにさかなを食べさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "こどもになにをさせますか",
-              "choices": [
-                "子どもに何をさせますか。",
-                "お父さんに何をもらいましたか。",
-                "スーパーへ何を買いに行きますか。"
-              ],
-              "answer": "子どもに何をさせますか。",
-              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
                 "jp": "母はおとうとにへやをそうじさせました。",
                 "audioText": "はははおとうとにへやをそうじさせました"
               },
-              "tokens": ["Ibu", "menyuruh", "adik", "membersihkan", "kamar"],
-              "distractors": ["rok", "berita", "sweter"],
+              "choices": [
+                "Ibu menyuruh adik membersihkan kamar.",
+                "Guru menyuruh murid membaca buku.",
+                "Orang yang memakai sweter hitam itu adalah ibu saya."
+              ],
+              "answer": "Ibu menyuruh adik membersihkan kamar.",
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
                 "vocab:otouto",
                 "vocab:heya",
                 "vocab:soujishimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Manajer menyuruh saya kerja sampai jam sembilan."
+              },
+              "choices": [
+                "店長は私に九時まではたらかせました。",
+                "私のかぎはどこにありますか。",
+                "先生は学生に本を読ませます。"
               ],
+              "answer": "店長は私に九時まではたらかせました。",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "しゅくだいをさせます",
+              "choices": [
+                "しゅくだいをさせます。",
+                "子どもに何をさせますか。",
+                "友だちにしゅくだいをてつだってもらいました。"
+              ],
+              "answer": "しゅくだいをさせます。",
+              "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どもに何をさせますか。",
+                "audioText": "こどもになにをさせますか"
+              },
+              "tokens": ["Kamu", "menyuruh", "anakmu", "melakukan", "apa"],
+              "distractors": ["murah", "polisi", "teh"],
+              "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"],
               "bare": true
             },
             {
@@ -537,7 +537,7 @@
                 "before": "先生に",
                 "after": "。"
               },
-              "choices": ["しかられました", "食べられました", "ふまれました"],
+              "choices": ["しかられました", "使われました", "読まれました"],
               "answer": "しかられました",
               "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"],
               "bare": true
@@ -579,8 +579,8 @@
               },
               "choices": [
                 "Saya membiarkan anak bermain di taman.",
-                "Saya membiarkan anak pergi sendiri.",
-                "Saya membiarkan kucing tidur di kasur."
+                "Kamu menyuruh anakmu melakukan apa?",
+                "Saya membiarkan anak melakukan yang dia suka."
               ],
               "answer": "Saya membiarkan anak bermain di taman.",
               "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
@@ -603,26 +603,239 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya membiarkan kucing tidur di kasur."
+                "id": "Saya membiarkan anak melakukan yang dia suka."
               },
-              "tokens": ["ねこ", "を", "ベッド", "で", "ねさせます"],
-              "distractors": ["店長", "くれました"],
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+              "tokens": ["子ども", "に", "好き", "な", "こと", "を", "させます"],
+              "distractors": ["店長", "よ"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Saya membiarkan anak pergi sendiri.",
-                "before": "子どもを一人で",
-                "after": "。"
+                "before": "",
+                "after": "を一人で行かせます。"
               },
-              "choices": ["行かせます", "はたらかせます", "あそばせます"],
-              "answer": "行かせます",
+              "choices": ["子ども", "店長", "ケーキ"],
+              "answer": "子ども",
               "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
             },
             {
               "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membiarkan kucing tidur di kasur."
+              },
+              "choices": [
+                "ねこをベッドでねさせます。",
+                "子どもをこうえんであそばせます。",
+                "駅できっぷを買いました。"
+              ],
+              "answer": "ねこをベッドでねさせます。",
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どもを一人で行かせます。",
+                "audioText": "こどもをひとりでいかせます"
+              },
+              "tokens": ["Saya", "membiarkan", "anak", "pergi", "sendiri"],
+              "distractors": ["kesehatan", "kulkas", "tenggorokan"],
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "こどもをこうえんであそばせます",
+              "choices": [
+                "子どもをこうえんであそばせます。",
+                "子どもに好きなことをさせます。",
+                "子どもを一人で行かせます。"
+              ],
+              "answer": "子どもをこうえんであそばせます。",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka.",
+                "before": "",
+                "after": "に好きなことをさせます。"
+              },
+              "choices": ["子ども", "店長", "電車"],
+              "answer": "子ども",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya membiarkan kucing tidur di kasur."
+              },
+              "tokens": ["ねこ", "を", "ベッド", "で", "ねさせます"],
+              "distractors": ["店長", "は"],
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "ねこをベッドでねさせます。",
+                "audioText": "ねこをベッドでねさせます"
+              },
+              "choices": [
+                "Saya membiarkan kucing tidur di kasur.",
+                "Saya membiarkan anak bermain di taman.",
+                "Ayo foto di sini."
+              ],
+              "answer": "Saya membiarkan kucing tidur di kasur.",
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka."
+              },
+              "choices": [
+                "子どもに好きなことをさせます。",
+                "子どもに何をさせますか。",
+                "子どもにさかなを食べさせます。"
+              ],
+              "answer": "子どもに好きなことをさせます。",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どもをこうえんであそばせます。",
+                "audioText": "こどもをこうえんであそばせます"
+              },
+              "tokens": ["Saya", "membiarkan", "anak", "bermain", "di", "taman"],
+              "distractors": ["salju", "toko", "gunung"],
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka."
+              },
+              "tokens": ["子ども", "に", "好き", "な", "こと", "を", "させます"],
+              "distractors": ["店長", "なら"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiarkan kucing tidur di kasur.",
+                "before": "ねこをベッドで",
+                "after": "。"
+              },
+              "choices": ["ねさせます", "帰らせます", "そうじさせます"],
+              "answer": "ねさせます",
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya menyuruh anak makan ikan."
+              },
+              "choices": [
+                "子どもにさかなを食べさせます。",
+                "子どもに何をさせますか。",
+                "子どもに好きなことをさせます。"
+              ],
+              "answer": "子どもにさかなを食べさせます。",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "父は私をりゅうがくさせてくれました。",
+                "audioText": "ちちはわたしをりゅうがくさせてくれました"
+              },
+              "tokens": ["Ayah", "mengizinkan", "saya", "kuliah", "di", "luar", "negeri"],
+              "distractors": ["menyanyi", "berat", "hiragana"],
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "こどもをこうえんであそばせます",
+              "choices": [
+                "子どもをこうえんであそばせます。",
+                "子どもを一人で行かせます。",
+                "子どもに何をさせますか。"
+              ],
+              "answer": "子どもをこうえんであそばせます。",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiarkan anak pergi sendiri.",
+                "before": "",
+                "after": "を一人で行かせます。"
+              },
+              "choices": ["子ども", "店長", "水"],
+              "answer": "子ども",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Ayah mengizinkan saya kuliah di luar negeri."
+              },
+              "tokens": ["父", "は", "私", "を", "りゅうがくさせて", "くれました"],
+              "distractors": ["店長", "な"],
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "子どもを一人で行かせます。",
+                "audioText": "こどもをひとりでいかせます"
+              },
+              "choices": [
+                "Saya membiarkan anak pergi sendiri.",
+                "Saya membiarkan anak melakukan yang dia suka.",
+                "Kamu menyuruh anakmu melakukan apa?"
+              ],
+              "answer": "Saya membiarkan anak pergi sendiri.",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Saya membiarkan anak melakukan yang dia suka."
@@ -636,151 +849,7 @@
               "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "ねこをベッドでねさせます。",
-                "audioText": "ねこをベッドでねさせます"
-              },
-              "tokens": ["Saya", "membiarkan", "kucing", "tidur", "di", "kasur"],
-              "distractors": ["keluarga", "dokter", "buku"],
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "こどもをひとりでいかせます",
-              "choices": [
-                "子どもを一人で行かせます。",
-                "子どもにさかなを食べさせます。",
-                "子どもに何をさせますか。"
-              ],
-              "answer": "子どもを一人で行かせます。",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan anak bermain di taman.",
-                "before": "子どもをこうえんで",
-                "after": "。"
-              },
-              "choices": ["あそばせます", "はらわせます", "りゅうがくさせます"],
-              "answer": "あそばせます",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka."
-              },
-              "tokens": ["子ども", "に", "好き", "な", "こと", "を", "させます"],
-              "distractors": ["店長", "よ"],
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
               "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "子どもを一人で行かせます。",
-                "audioText": "こどもをひとりでいかせます"
-              },
-              "choices": [
-                "Saya membiarkan anak pergi sendiri.",
-                "Kamu menyuruh anakmu melakukan apa?",
-                "Saya membiarkan anak bermain di taman."
-              ],
-              "answer": "Saya membiarkan anak pergi sendiri.",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membiarkan anak bermain di taman."
-              },
-              "choices": [
-                "子どもをこうえんであそばせます。",
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。"
-              ],
-              "answer": "子どもをこうえんであそばせます。",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "子どもに好きなことをさせます。",
-                "audioText": "こどもにすきなことをさせます"
-              },
-              "tokens": ["Saya", "membiarkan", "anak", "melakukan", "yang", "dia", "suka"],
-              "distractors": ["earphone", "kulkas", "berat"],
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiarkan anak bermain di taman."
-              },
-              "tokens": ["子ども", "を", "こうえん", "で", "あそばせます"],
-              "distractors": ["店長", "なら"],
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka.",
-                "before": "子どもに好きなことを",
-                "after": "。"
-              },
-              "choices": ["させます", "行かせます", "はらわせます"],
-              "answer": "させます",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Ayah mengizinkan saya kuliah di luar negeri."
-              },
-              "choices": [
-                "父は私をりゅうがくさせてくれました。",
-                "友だちは何をくれましたか。",
-                "私のしゅみはうたをうたうことです。"
-              ],
-              "answer": "父は私をりゅうがくさせてくれました。",
-              "items": [
-                "pattern:shieki-kyoka",
-                "vocab:chichi",
-                "vocab:watashi",
-                "vocab:ryuugakushimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "子どもを一人で行かせます。",
-                "audioText": "こどもをひとりでいかせます"
-              },
-              "tokens": ["Saya", "membiarkan", "anak", "pergi", "sendiri"],
-              "distractors": ["memutuskan", "topi", "tenggorokan"],
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q5",
               "type": "L02",
               "audioText": "こどもにさかなをたべさせます",
               "choices": [
@@ -792,84 +861,15 @@
               "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan kucing tidur di kasur.",
-                "before": "ねこを",
-                "after": "でねさせます。"
-              },
-              "choices": ["ベッド", "店長", "ホテル"],
-              "answer": "ベッド",
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiarkan kucing tidur di kasur."
-              },
-              "tokens": ["ねこ", "を", "ベッド", "で", "ねさせます"],
-              "distractors": ["店長", "こと"],
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "子どもを一人で行かせます。",
-                "audioText": "こどもをひとりでいかせます"
-              },
-              "choices": [
-                "Saya membiarkan anak pergi sendiri.",
-                "Kamu menyuruh anakmu melakukan apa?",
-                "Saya menyuruh anak makan ikan."
-              ],
-              "answer": "Saya membiarkan anak pergi sendiri.",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya menyuruh anak makan ikan."
-              },
-              "choices": [
-                "子どもにさかなを食べさせます。",
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。"
-              ],
-              "answer": "子どもにさかなを食べさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "こどもにすきなことをさせます",
-              "choices": [
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。",
-                "子どもにさかなを食べさせます。"
-              ],
-              "answer": "子どもに好きなことをさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "父は私をりゅうがくさせてくれました。",
-                "audioText": "ちちはわたしをりゅうがくさせてくれました"
+                "jp": "ねこをベッドでねさせます。",
+                "audioText": "ねこをベッドでねさせます"
               },
-              "tokens": ["Ayah", "mengizinkan", "saya", "kuliah", "di", "luar", "negeri"],
-              "distractors": ["bertemu", "radio", "terkenal"],
-              "items": [
-                "pattern:shieki-kyoka",
-                "vocab:chichi",
-                "vocab:watashi",
-                "vocab:ryuugakushimasu",
-                "vocab:kuremasu"
-              ],
+              "tokens": ["Saya", "membiarkan", "kucing", "tidur", "di", "kasur"],
+              "distractors": ["sembilan", "payung", "nenek"],
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"],
               "bare": true
             },
             {
@@ -880,7 +880,7 @@
                 "before": "子どもを",
                 "after": "であそばせます。"
               },
-              "choices": ["こうえん", "デパート", "としょかん"],
+              "choices": ["こうえん", "スーパー", "ぎんこう"],
               "answer": "こうえん",
               "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"],
               "bare": true
@@ -893,59 +893,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Manajer menyuruh saya kerja sampai jam sembilan."
+                "id": "Ayah mengizinkan saya kuliah di luar negeri."
               },
-              "tokens": ["店長", "は", "私", "に", "九時", "まで", "はたらかせました"],
-              "distractors": ["います", "で"],
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan anak bermain di taman.",
-                "before": "子どもを",
-                "after": "であそばせます。"
-              },
-              "choices": ["こうえん", "駅", "えいがかん"],
-              "answer": "こうえん",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka."
-              },
-              "choices": [
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。",
-                "子どもにさかなを食べさせます。"
-              ],
-              "answer": "子どもに好きなことをさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "ねこをベッドでねさせます。",
-                "audioText": "ねこをベッドでねさせます"
-              },
-              "tokens": ["Saya", "membiarkan", "kucing", "tidur", "di", "kasur"],
-              "distractors": ["natto", "gim", "melakukan"],
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ちちはわたしをりゅうがくさせてくれました",
-              "choices": [
-                "父は私をりゅうがくさせてくれました。",
-                "私のしゅみはうたをうたうことです。",
-                "友だちは何をくれましたか。"
-              ],
-              "answer": "父は私をりゅうがくさせてくれました。",
+              "tokens": ["父", "は", "私", "を", "りゅうがくさせて", "くれました"],
+              "distractors": ["店長", "も"],
               "items": [
                 "pattern:shieki-kyoka",
                 "vocab:chichi",
@@ -955,15 +906,52 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Ibu menyuruh adik membersihkan kamar.",
-                "before": "母はおとうとに",
-                "after": "をそうじさせました。"
+                "id": "Manajer menyuruh saya kerja sampai jam sembilan.",
+                "before": "",
+                "after": "は私に九時まではたらかせました。"
               },
-              "choices": ["へや", "店長", "ねつ"],
-              "answer": "へや",
+              "choices": ["店長", "しけん", "かぎ"],
+              "answer": "店長",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membiarkan kucing tidur di kasur."
+              },
+              "choices": [
+                "ねこをベッドでねさせます。",
+                "子どもをこうえんであそばせます。",
+                "雨がふっていますから、うちでテレビを見ます。"
+              ],
+              "answer": "ねこをベッドでねさせます。",
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どもをこうえんであそばせます。",
+                "audioText": "こどもをこうえんであそばせます"
+              },
+              "tokens": ["Saya", "membiarkan", "anak", "bermain", "di", "taman"],
+              "distractors": ["film", "datang", "pedas"],
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "はははおとうとにへやをそうじさせました",
+              "choices": [
+                "母はおとうとにへやをそうじさせました。",
+                "先生は学生に本を読ませます。",
+                "今日はへやをそうじしなければなりません。"
+              ],
+              "answer": "母はおとうとにへやをそうじさせました。",
               "items": [
                 "pattern:shieki",
                 "vocab:haha",
@@ -973,20 +961,26 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka.",
+                "before": "子どもに",
+                "after": "なことをさせます。"
+              },
+              "choices": ["好き", "べんり", "しんせつ"],
+              "answer": "好き",
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+            },
+            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ayah mengizinkan saya kuliah di luar negeri."
+                "id": "Saya membiarkan anak bermain di taman."
               },
-              "tokens": ["父", "は", "私", "を", "りゅうがくさせて", "くれました"],
-              "distractors": ["店長", "へ"],
-              "items": [
-                "pattern:shieki-kyoka",
-                "vocab:chichi",
-                "vocab:watashi",
-                "vocab:ryuugakushimasu",
-                "vocab:kuremasu"
-              ]
+              "tokens": ["子ども", "を", "こうえん", "で", "あそばせます"],
+              "distractors": ["店長", "いけません"],
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
             },
             {
               "id": "q8",
@@ -998,7 +992,7 @@
               "choices": [
                 "Manajer menyuruh saya kerja sampai jam sembilan.",
                 "Kunci saya ada di mana?",
-                "Guru menyuruh murid membaca buku."
+                "Ayah mengizinkan saya kuliah di luar negeri."
               ],
               "answer": "Manajer menyuruh saya kerja sampai jam sembilan.",
               "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
@@ -1007,51 +1001,69 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya membiarkan kucing tidur di kasur."
+                "id": "Ibu menyuruh adik membersihkan kamar."
               },
               "choices": [
-                "ねこをベッドでねさせます。",
-                "子どもをこうえんであそばせます。",
-                "やたいでラーメンを食べます。"
+                "母はおとうとにへやをそうじさせました。",
+                "先生は学生に本を読ませます。",
+                "母にかばんをもらいました。"
               ],
-              "answer": "ねこをベッドでねさせます。",
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+              "answer": "母はおとうとにへやをそうじさせました。",
+              "items": [
+                "pattern:shieki",
+                "vocab:haha",
+                "vocab:otouto",
+                "vocab:heya",
+                "vocab:soujishimasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "こどもにすきなことをさせます",
+              "audioText": "ちちはわたしをりゅうがくさせてくれました",
               "choices": [
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。",
-                "子どもにさかなを食べさせます。"
+                "父は私をりゅうがくさせてくれました。",
+                "友だちは何をくれましたか。",
+                "父は新聞を読んでいます。"
               ],
-              "answer": "子どもに好きなことをさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+              "answer": "父は私をりゅうがくさせてくれました。",
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "子どもをこうえんであそばせます。",
-                "audioText": "こどもをこうえんであそばせます"
+                "jp": "ねこをベッドでねさせます。",
+                "audioText": "ねこをベッドでねさせます"
               },
-              "tokens": ["Saya", "membiarkan", "anak", "bermain", "di", "taman"],
-              "distractors": ["kopi", "bandara", "kalah"],
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"],
+              "tokens": ["Saya", "membiarkan", "kucing", "tidur", "di", "kasur"],
+              "distractors": ["laporan", "lupa", "masuk"],
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka.",
-                "before": "子どもに",
-                "after": "なことをさせます。"
+                "id": "Ayah mengizinkan saya kuliah di luar negeri.",
+                "before": "父は私をりゅうがくさせて",
+                "after": "。"
               },
-              "choices": ["好き", "上手", "だいじょうぶ"],
-              "answer": "好き",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"],
+              "choices": ["くれました", "さわりました", "しめました"],
+              "answer": "くれました",
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ],
               "bare": true
             }
           ]
@@ -1089,12 +1101,34 @@
               "prompt": {
                 "id": "memikirkan"
               },
-              "choices": ["考えます", "店長", "ねつ", "食べます"],
+              "choices": ["考えます", "店長", "すもう", "すわります"],
               "answer": "考えます",
               "items": ["vocab:kangaemasu"]
             },
             {
               "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "kasir"
+              },
+              "choices": ["レジ", "考えます", "店長", "車"],
+              "answer": "レジ",
+              "items": ["vocab:reji"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "celemek"
+              },
+              "choices": ["エプロン", "考えます", "レジ", "店長"],
+              "answer": "エプロン",
+              "items": ["vocab:epuron"]
+            },
+            {
+              "id": "q4",
               "type": "L03",
               "prompt": {
                 "jp": "ちょっと考えさせてください。",
@@ -1114,13 +1148,30 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Izinkan saya istirahat sebentar."
+                "id": "Biar saya yang bayar celemeknya."
               },
-              "tokens": ["少し", "休ませて", "ください"],
-              "distractors": ["店長", "くれました"],
+              "tokens": ["エプロン", "は", "私", "に", "はらわせて", "ください"],
+              "distractors": ["考えます", "んです"],
+              "items": [
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Izinkan saya istirahat sebentar.",
+                "before": "",
+                "after": "休ませてください。"
+              },
+              "choices": ["少し", "ぜひ", "ゆっくり"],
+              "answer": "少し",
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1129,15 +1180,17 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L09",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
-                "id": "Hari ini izinkan saya pulang lebih awal.",
-                "before": "今日は早く",
-                "after": "ください。"
+                "id": "Hari ini izinkan saya pulang lebih awal."
               },
-              "choices": ["帰らせて", "考えさせて", "とらせて"],
-              "answer": "帰らせて",
+              "choices": [
+                "今日は早く帰らせてください。",
+                "今日は早くねたほうがいいですよ。",
+                "エプロンは私にはらわせてください。"
+              ],
+              "answer": "今日は早く帰らせてください。",
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1146,17 +1199,14 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L04",
+              "id": "q8",
+              "type": "L06",
               "prompt": {
-                "id": "Biar saya yang bayar."
+                "jp": "ここは私にはらわせてください。",
+                "audioText": "ここはわたしにはらわせてください"
               },
-              "choices": [
-                "ここは私にはらわせてください。",
-                "店長は私に九時まではたらかせました。",
-                "ここにカードを入れてください。"
-              ],
-              "answer": "ここは私にはらわせてください。",
+              "tokens": ["Biar", "saya", "yang", "bayar"],
+              "distractors": ["celemek", "payung", "jus"],
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1166,6 +1216,144 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "レジではたらかせてください",
+              "choices": [
+                "レジではたらかせてください。",
+                "日本語で話してください。",
+                "バスで行ってください。"
+              ],
+              "answer": "レジではたらかせてください。",
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Izinkan saya bekerja di kasir."
+              },
+              "tokens": ["レジ", "で", "はたらかせて", "ください"],
+              "distractors": ["エプロン", "より"],
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Biar saya yang bayar.",
+                "before": "ここは",
+                "after": "にはらわせてください。"
+              },
+              "choices": ["私", "あの人", "こちら"],
+              "answer": "私",
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:koko",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "エプロンは私にはらわせてください。",
+                "audioText": "エプロンはわたしにはらわせてください"
+              },
+              "choices": [
+                "Biar saya yang bayar celemeknya.",
+                "Biar saya yang bayar.",
+                "Manajer menyuruh saya kerja sampai jam sembilan."
+              ],
+              "answer": "Biar saya yang bayar celemeknya.",
+              "items": [
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Izinkan saya bekerja di kasir."
+              },
+              "choices": [
+                "レジではたらかせてください。",
+                "駅でまってください。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "レジではたらかせてください。",
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Biar saya yang bayar celemeknya.",
+                "before": "",
+                "after": "は私にはらわせてください。"
+              },
+              "choices": ["エプロン", "レジ", "店長"],
+              "answer": "エプロン",
+              "items": [
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari ini izinkan saya pulang lebih awal."
+              },
+              "tokens": ["今日", "は", "早く", "帰らせて", "ください"],
+              "distractors": ["店長", "が"],
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:kyou",
+                "vocab:kaerimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Bolehkah saya libur besok?",
+                "before": "",
+                "after": "休ませてもらえませんか。"
+              },
+              "choices": ["あした", "今日", "きのう"],
+              "answer": "あした",
+              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya diizinkan memotret di sini."
+              },
+              "choices": [
+                "ここでしゃしんをとらせてもらいました。",
+                "ここでしゃしんをとろう。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "ここでしゃしんをとらせてもらいました。",
+              "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
+            },
+            {
               "id": "q6",
               "type": "L06",
               "prompt": {
@@ -1173,7 +1361,7 @@
                 "audioText": "ここはわたしにはらわせてください"
               },
               "tokens": ["Biar", "saya", "yang", "bayar"],
-              "distractors": ["obat", "dua", "konser"],
+              "distractors": ["celemek", "kulkas", "kamus"],
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1188,8 +1376,8 @@
               "audioText": "ちょっとかんがえさせてください",
               "choices": [
                 "ちょっと考えさせてください。",
-                "ちょっとまってください。",
-                "ちょっとてつだってください。"
+                "ちょっとてつだってください。",
+                "ちょっとまってください。"
               ],
               "answer": "ちょっと考えさせてください。",
               "items": [
@@ -1201,6 +1389,126 @@
             },
             {
               "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiarkan anak pergi sendiri.",
+                "before": "",
+                "after": "を一人で行かせます。"
+              },
+              "choices": ["子ども", "エプロン", "店長"],
+              "answer": "子ども",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Biar saya yang bayar."
+              },
+              "tokens": ["ここ", "は", "私", "に", "はらわせて", "ください"],
+              "distractors": ["エプロン", "いけません"],
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:koko",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "あした休ませてもらえませんか。",
+                "audioText": "あしたやすませてもらえませんか"
+              },
+              "choices": [
+                "Bolehkah saya libur besok?",
+                "Besok saya punya waktu.",
+                "Besok ulang tahun saya lho."
+              ],
+              "answer": "Bolehkah saya libur besok?",
+              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Hari ini izinkan saya pulang lebih awal."
+              },
+              "choices": [
+                "今日は早く帰らせてください。",
+                "今日は早くねたほうがいいですよ。",
+                "エプロンは私にはらわせてください。"
+              ],
+              "answer": "今日は早く帰らせてください。",
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:kyou",
+                "vocab:kaerimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "ここでしゃしんをとらせてもらいました。",
+                "audioText": "ここでしゃしんをとらせてもらいました"
+              },
+              "tokens": ["Saya", "diizinkan", "memotret", "di", "sini"],
+              "distractors": ["celemek", "memutuskan", "sekarang"],
+              "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Izinkan saya bekerja di kasir."
+              },
+              "choices": [
+                "レジではたらかせてください。",
+                "駅でまってください。",
+                "ここでしゃしんをとらないでください。"
+              ],
+              "answer": "レジではたらかせてください。",
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Biar saya yang bayar celemeknya.",
+                "before": "",
+                "after": "は私にはらわせてください。"
+              },
+              "choices": ["エプロン", "店長", "レジ"],
+              "answer": "エプロン",
+              "items": [
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka."
+              },
+              "tokens": ["子ども", "に", "好き", "な", "こと", "を", "させます"],
+              "distractors": ["レジ", "まで"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+            },
+            {
+              "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Izinkan saya istirahat sebentar.",
@@ -1217,314 +1525,28 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Hari ini izinkan saya pulang lebih awal."
-              },
-              "tokens": ["今日", "は", "早く", "帰らせて", "ください"],
-              "distractors": ["店長", "だけ"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:kyou",
-                "vocab:kaerimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "少し休ませてください。",
-                "audioText": "すこしやすませてください"
-              },
-              "choices": [
-                "Izinkan saya istirahat sebentar.",
-                "Biarkan saya memikirkannya dulu.",
-                "Biar saya yang bayar."
-              ],
-              "answer": "Izinkan saya istirahat sebentar.",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:sukoshi",
-                "vocab:yasumimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Biarkan saya memikirkannya dulu."
-              },
-              "choices": [
-                "ちょっと考えさせてください。",
-                "ちょっとまってください。",
-                "ちょっとてつだってください。"
-              ],
-              "answer": "ちょっと考えさせてください。",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:chotto",
-                "vocab:kangaemasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日は早く帰らせてください。",
-                "audioText": "きょうははやくかえらせてください"
-              },
-              "tokens": ["Hari", "ini", "izinkan", "saya", "pulang", "lebih", "awal"],
-              "distractors": ["kartu", "dalam", "menunggu"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:kyou",
-                "vocab:kaerimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Hari ini izinkan saya pulang lebih awal."
-              },
-              "tokens": ["今日", "は", "早く", "帰らせて", "ください"],
-              "distractors": ["店長", "より"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:kyou",
-                "vocab:kaerimasu"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya diizinkan memotret di sini.",
-                "before": "",
-                "after": "でしゃしんをとらせてもらいました。"
-              },
-              "choices": ["ここ", "あそこ", "そこ"],
-              "answer": "ここ",
-              "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Biarkan saya memikirkannya dulu."
-              },
-              "choices": [
-                "ちょっと考えさせてください。",
-                "ちょっとまってください。",
-                "ちょっとてつだってください。"
-              ],
-              "answer": "ちょっと考えさせてください。",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:chotto",
-                "vocab:kangaemasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "ここは私にはらわせてください。",
-                "audioText": "ここはわたしにはらわせてください"
-              },
-              "tokens": ["Biar", "saya", "yang", "bayar"],
-              "distractors": ["bertemu", "berbicara", "nama"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:koko",
-                "vocab:watashi",
-                "vocab:haraimasu"
-              ]
-            },
-            {
               "id": "q5",
-              "type": "L02",
-              "audioText": "あしたやすませてもらえませんか",
-              "choices": [
-                "あした休ませてもらえませんか。",
-                "あしたの朝、雪がふるかもしれません。",
-                "あしたは休みですか。"
-              ],
-              "answer": "あした休ませてもらえませんか。",
-              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan anak pergi sendiri.",
-                "before": "子どもを一人で",
-                "after": "。"
-              },
-              "choices": ["行かせます", "考えさせます", "りゅうがくさせます"],
-              "answer": "行かせます",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiarkan anak pergi sendiri."
-              },
-              "tokens": ["子ども", "を", "一人で", "行かせます"],
-              "distractors": ["店長", "へ"],
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "ここでしゃしんをとらせてもらいました。",
-                "audioText": "ここでしゃしんをとらせてもらいました"
-              },
-              "choices": [
-                "Saya diizinkan memotret di sini.",
-                "Ayo foto di sini.",
-                "Tolong jangan memotret di sini."
-              ],
-              "answer": "Saya diizinkan memotret di sini.",
-              "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
-            },
-            {
-              "id": "q9",
               "type": "L04",
-              "prompt": {
-                "id": "Bolehkah saya libur besok?"
-              },
-              "choices": [
-                "あした休ませてもらえませんか。",
-                "あしたは火曜日ですか。",
-                "いいえ、あしたは休みじゃないです。"
-              ],
-              "answer": "あした休ませてもらえませんか。",
-              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ここはわたしにはらわせてください",
-              "choices": [
-                "ここは私にはらわせてください。",
-                "店長は私に九時まではたらかせました。",
-                "ここにカードを入れてください。"
-              ],
-              "answer": "ここは私にはらわせてください。",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:koko",
-                "vocab:watashi",
-                "vocab:haraimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "ちょっと考えさせてください。",
-                "audioText": "ちょっとかんがえさせてください"
-              },
-              "tokens": ["Biarkan", "saya", "memikirkannya", "dulu"],
-              "distractors": ["demam", "bank", "menulis"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:chotto",
-                "vocab:kangaemasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Hari ini izinkan saya pulang lebih awal.",
-                "before": "",
-                "after": "は早く帰らせてください。"
-              },
-              "choices": ["今日", "木曜日", "土曜日"],
-              "answer": "今日",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:kyou",
-                "vocab:kaerimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
               "prompt": {
                 "id": "Saya diizinkan memotret di sini."
               },
-              "tokens": ["ここ", "で", "しゃしん", "を", "とらせてもらいました"],
-              "distractors": ["店長", "は"],
+              "choices": [
+                "ここでしゃしんをとらせてもらいました。",
+                "ここでしゃしんをとろう。",
+                "ここでしゃしんをとってもいいですか。"
+              ],
+              "answer": "ここでしゃしんをとらせてもらいました。",
               "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
             },
             {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Biarkan saya memikirkannya dulu.",
-                "before": "ちょっと",
-                "after": "ください。"
-              },
-              "choices": ["考えさせて", "あそばせて", "そうじさせて"],
-              "answer": "考えさせて",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:chotto",
-                "vocab:kangaemasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka."
-              },
-              "choices": [
-                "子どもに好きなことをさせます。",
-                "子どもに何をさせますか。",
-                "子どもにさかなを食べさせます。"
-              ],
-              "answer": "子どもに好きなことをさせます。",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
-              "id": "q4",
+              "id": "q6",
               "type": "L06",
               "prompt": {
                 "jp": "今日は早く帰らせてください。",
                 "audioText": "きょうははやくかえらせてください"
               },
               "tokens": ["Hari", "ini", "izinkan", "saya", "pulang", "lebih", "awal"],
-              "distractors": ["pria", "bandara", "komputer"],
+              "distractors": ["celemek", "minum", "polisi"],
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1533,76 +1555,57 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q7",
               "type": "L02",
-              "audioText": "すこしやすませてください",
+              "audioText": "ちょっとかんがえさせてください",
               "choices": [
-                "少し休ませてください。",
-                "ここは私にはらわせてください。",
-                "ちょっと考えさせてください。"
+                "ちょっと考えさせてください。",
+                "ちょっとてつだってください。",
+                "ちょっとまってください。"
               ],
-              "answer": "少し休ませてください。",
+              "answer": "ちょっと考えさせてください。",
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
-                "vocab:sukoshi",
-                "vocab:yasumimasu"
+                "vocab:chotto",
+                "vocab:kangaemasu"
               ]
             },
             {
-              "id": "q6",
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Bolehkah saya libur besok?",
                 "before": "",
                 "after": "休ませてもらえませんか。"
               },
-              "choices": ["あした", "きのう", "今日"],
+              "choices": ["あした", "今日", "きのう"],
               "answer": "あした",
               "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
             },
             {
-              "id": "q7",
+              "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Biarkan saya memikirkannya dulu."
+                "id": "Bolehkah saya libur besok?"
               },
-              "tokens": ["ちょっと", "考えさせて", "ください"],
-              "distractors": ["店長", "で"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:chotto",
-                "vocab:kangaemasu"
-              ]
+              "tokens": ["あした", "休ませてもらえませんか"],
+              "distractors": ["エプロン", "います"],
+              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
             },
             {
-              "id": "q8",
+              "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "子どもに好きなことをさせます。",
-                "audioText": "こどもにすきなことをさせます"
+                "jp": "今日は早く帰らせてください。",
+                "audioText": "きょうははやくかえらせてください"
               },
               "choices": [
-                "Saya membiarkan anak melakukan yang dia suka.",
-                "Kamu menyuruh anakmu melakukan apa?",
-                "Saya menyuruh anak makan ikan."
+                "Hari ini izinkan saya pulang lebih awal.",
+                "Hari ini sebaiknya tidur lebih awal.",
+                "Biar saya yang bayar."
               ],
-              "answer": "Saya membiarkan anak melakukan yang dia suka.",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Hari ini izinkan saya pulang lebih awal."
-              },
-              "choices": [
-                "今日は早く帰らせてください。",
-                "今日は早くねたほうがいいですよ。",
-                "ここは私にはらわせてください。"
-              ],
-              "answer": "今日は早く帰らせてください。",
+              "answer": "Hari ini izinkan saya pulang lebih awal.",
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1611,45 +1614,35 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あしたやすませてもらえませんか",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Biarkan saya memikirkannya dulu."
+              },
               "choices": [
-                "あした休ませてもらえませんか。",
-                "いいえ、あしたは休みじゃないです。",
-                "あしたスーパーへ行きます。"
+                "ちょっと考えさせてください。",
+                "ちょっとてつだってください。",
+                "ちょっとまってください。"
               ],
-              "answer": "あした休ませてもらえませんか。",
-              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+              "answer": "ちょっと考えさせてください。",
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:chotto",
+                "vocab:kangaemasu"
+              ],
+              "bare": true
             },
             {
-              "id": "q11",
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "ここでしゃしんをとらせてもらいました。",
                 "audioText": "ここでしゃしんをとらせてもらいました"
               },
               "tokens": ["Saya", "diizinkan", "memotret", "di", "sini"],
-              "distractors": ["tenggorokan", "cuaca", "wasabi"],
+              "distractors": ["celemek", "keluarga", "berkata"],
               "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Izinkan saya istirahat sebentar.",
-                "before": "少し",
-                "after": "ください。"
-              },
-              "choices": ["休ませて", "考えさせて", "させて"],
-              "answer": "休ませて",
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:sukoshi",
-                "vocab:yasumimasu"
-              ],
               "bare": true
             }
           ]
@@ -1715,7 +1708,7 @@
                 "id": "Hari ini izinkan saya pulang lebih awal."
               },
               "tokens": ["今日", "は", "早く", "帰らせて", "ください"],
-              "distractors": ["考えます", "いけません"],
+              "distractors": ["レジ", "いけません"],
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1728,11 +1721,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Boleh. Istirahatlah yang cukup.",
-                "before": "いいですよ。ゆっくり",
-                "after": "ください。"
+                "before": "いいですよ。",
+                "after": "休んでください。"
               },
-              "choices": ["休んで", "考えて", "買って"],
-              "answer": "休んで",
+              "choices": ["ゆっくり", "もう", "ぜんぜん"],
+              "answer": "ゆっくり",
               "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:yasumimasu"]
             },
             {
@@ -1741,11 +1734,7 @@
               "prompt": {
                 "id": "Kenapa?"
               },
-              "choices": [
-                "どうしてですか。",
-                "どうしていそがしいですか。",
-                "このゲームはいくらですか。"
-              ],
+              "choices": ["どうしてですか。", "どうしていそがしいですか。", "それはなんですか。"],
               "answer": "どうしてですか。",
               "items": ["vocab:doushite"]
             },
@@ -1753,57 +1742,61 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "店長は私に九時まではたらかせました。",
-                "audioText": "てんちょうはわたしにくじまではたらかせました"
+                "jp": "あした休ませてもらえませんか。",
+                "audioText": "あしたやすませてもらえませんか"
               },
-              "tokens": ["Manajer", "menyuruh", "saya", "kerja", "sampai", "jam", "sembilan"],
-              "distractors": ["menulis", "yen", "apel"],
-              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
+              "tokens": ["Bolehkah", "saya", "libur", "besok"],
+              "distractors": ["celemek", "ringan", "kastil"],
+              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "あしたやすませてもらえませんか",
+              "audioText": "きのうからねつがあるんです",
               "choices": [
-                "あした休ませてもらえませんか。",
-                "あしたは来なくてもいいです。",
-                "あした学校へ行く？"
+                "きのうからねつがあるんです。",
+                "ねつがあるみたいです。",
+                "ねつがありますから、しごとを休みます。"
               ],
-              "answer": "あした休ませてもらえませんか。",
-              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+              "answer": "きのうからねつがあるんです。",
+              "items": ["vocab:kinou", "vocab:netsu", "vocab:arimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya demam sejak kemarin.",
-                "before": "きのうから",
-                "after": "があるんです。"
+                "id": "Manajer menyuruh saya kerja sampai jam sembilan.",
+                "before": "",
+                "after": "は私に九時まではたらかせました。"
               },
-              "choices": ["ねつ", "店長", "くもり"],
-              "answer": "ねつ",
-              "items": ["vocab:kinou", "vocab:netsu", "vocab:arimasu"]
+              "choices": ["店長", "レジ", "エプロン"],
+              "answer": "店長",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Bolehkah saya libur besok?"
+                "id": "Kenapa?"
               },
-              "tokens": ["あした", "休ませてもらえませんか"],
-              "distractors": ["店長", "んです"],
-              "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+              "tokens": ["どうして", "です", "か"],
+              "distractors": ["考えます", "と"],
+              "items": ["vocab:doushite"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "どうしてですか。",
-                "audioText": "どうしてですか"
+                "jp": "店長は私に九時まではたらかせました。",
+                "audioText": "てんちょうはわたしにくじまではたらかせました"
               },
-              "choices": ["Kenapa?", "Kenapa Anda sibuk?", "Apakah Bu Yamada adalah orang Jepang?"],
-              "answer": "Kenapa?",
-              "items": ["vocab:doushite"],
+              "choices": [
+                "Manajer menyuruh saya kerja sampai jam sembilan.",
+                "Biar saya yang bayar.",
+                "Biar saya yang bayar celemeknya."
+              ],
+              "answer": "Manajer menyuruh saya kerja sampai jam sembilan.",
+              "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"],
               "bare": true
             },
             {
@@ -1814,8 +1807,8 @@
               },
               "choices": [
                 "いいですよ。ゆっくり休んでください。",
-                "今日は早くねたほうがいいですよ。",
-                "駅で買えばいいですよ。"
+                "けいさつにれんらくしたほうがいいですよ。",
+                "おみやげなら、きびだんごがいいですよ。"
               ],
               "answer": "いいですよ。ゆっくり休んでください。",
               "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:yasumimasu"],
@@ -1866,53 +1859,47 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Izinkan saya istirahat sebentar."
+                "id": "Izinkan saya bekerja di kasir."
               },
-              "tokens": ["少し", "休ませて", "ください"],
-              "distractors": ["店長", "から"],
-              "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:sukoshi",
-                "vocab:yasumimasu"
-              ]
+              "tokens": ["レジ", "で", "はたらかせて", "ください"],
+              "distractors": ["考えます", "じゃないです"],
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Ibu menyuruh adik membersihkan kamar.",
-                "before": "母はおとうとに",
-                "after": "をそうじさせました。"
+                "id": "Biar saya yang bayar.",
+                "before": "ここは私に",
+                "after": "ください。"
               },
-              "choices": ["へや", "店長", "ラジオ"],
-              "answer": "へや",
+              "choices": ["はらわせて", "考えさせて", "食べさせて"],
+              "answer": "はらわせて",
               "items": [
-                "pattern:shieki",
-                "vocab:haha",
-                "vocab:otouto",
-                "vocab:heya",
-                "vocab:soujishimasu"
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:koko",
+                "vocab:watashi",
+                "vocab:haraimasu"
               ]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Guru menyuruh murid membaca buku."
+                "id": "Biar saya yang bayar celemeknya."
               },
               "choices": [
-                "先生は学生に本を読ませます。",
-                "母はおとうとにへやをそうじさせました。",
-                "ここは私にはらわせてください。"
+                "エプロンは私にはらわせてください。",
+                "ここは私にはらわせてください。",
+                "店長は私に九時まではたらかせました。"
               ],
-              "answer": "先生は学生に本を読ませます。",
+              "answer": "エプロンは私にはらわせてください。",
               "items": [
-                "pattern:shieki",
-                "vocab:sensei",
-                "vocab:gakusei",
-                "vocab:hon",
-                "vocab:yomimasu"
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
               ]
             },
             {
@@ -1923,7 +1910,7 @@
                 "audioText": "ちょっとかんがえさせてください"
               },
               "tokens": ["Biarkan", "saya", "memikirkannya", "dulu"],
-              "distractors": ["nenek", "jus", "meja"],
+              "distractors": ["celemek", "berkemah", "berenang"],
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
@@ -1937,7 +1924,7 @@
               "audioText": "ここでしゃしんをとらせてもらいました",
               "choices": [
                 "ここでしゃしんをとらせてもらいました。",
-                "ここでしゃしんをとろう。",
+                "ここでしゃしんをとってもいいですか。",
                 "ここでしゃしんをとらないでください。"
               ],
               "answer": "ここでしゃしんをとらせてもらいました。",
@@ -1947,34 +1934,33 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Biar saya yang bayar.",
-                "before": "ここは私に",
+                "id": "Izinkan saya istirahat sebentar.",
+                "before": "少し",
                 "after": "ください。"
               },
-              "choices": ["はらわせて", "考えさせて", "りゅうがくさせて"],
-              "answer": "はらわせて",
+              "choices": ["休ませて", "考えさせて", "読ませて"],
+              "answer": "休ませて",
               "items": [
                 "pattern:sasete-kudasai",
                 "pattern:te-kudasai",
-                "vocab:koko",
-                "vocab:watashi",
-                "vocab:haraimasu"
+                "vocab:sukoshi",
+                "vocab:yasumimasu"
               ]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Biar saya yang bayar."
+                "id": "Ibu menyuruh adik membersihkan kamar."
               },
-              "tokens": ["ここ", "は", "私", "に", "はらわせて", "ください"],
-              "distractors": ["店長", "が"],
+              "tokens": ["母", "は", "おとうと", "に", "へや", "を", "そうじさせました"],
+              "distractors": ["エプロン", "まで"],
               "items": [
-                "pattern:sasete-kudasai",
-                "pattern:te-kudasai",
-                "vocab:koko",
-                "vocab:watashi",
-                "vocab:haraimasu"
+                "pattern:shieki",
+                "vocab:haha",
+                "vocab:otouto",
+                "vocab:heya",
+                "vocab:soujishimasu"
               ]
             },
             {
@@ -1987,7 +1973,7 @@
               "choices": [
                 "Guru menyuruh murid membaca buku.",
                 "Ibu menyuruh adik membersihkan kamar.",
-                "Manajer menyuruh saya kerja sampai jam sembilan."
+                "Saya membiarkan anak melakukan yang dia suka."
               ],
               "answer": "Guru menyuruh murid membaca buku.",
               "items": [
@@ -2002,32 +1988,37 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya diizinkan memotret di sini."
+                "id": "Biarkan saya memikirkannya dulu."
               },
               "choices": [
-                "ここでしゃしんをとらせてもらいました。",
-                "ここでしゃしんをとろう。",
-                "ここでしゃしんをとってもいいですか。"
+                "ちょっと考えさせてください。",
+                "ちょっとまってください。",
+                "ちょっとてつだってください。"
               ],
-              "answer": "ここでしゃしんをとらせてもらいました。",
-              "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"],
+              "answer": "ちょっと考えさせてください。",
+              "items": [
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:chotto",
+                "vocab:kangaemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "母はおとうとにへやをそうじさせました。",
-                "audioText": "はははおとうとにへやをそうじさせました"
+                "jp": "ここは私にはらわせてください。",
+                "audioText": "ここはわたしにはらわせてください"
               },
-              "tokens": ["Ibu", "menyuruh", "adik", "membersihkan", "kamar"],
-              "distractors": ["tiga", "rusa", "kulkas"],
+              "tokens": ["Biar", "saya", "yang", "bayar"],
+              "distractors": ["celemek", "laporan", "menu"],
               "items": [
-                "pattern:shieki",
-                "vocab:haha",
-                "vocab:otouto",
-                "vocab:heya",
-                "vocab:soujishimasu"
+                "pattern:sasete-kudasai",
+                "pattern:te-kudasai",
+                "vocab:koko",
+                "vocab:watashi",
+                "vocab:haraimasu"
               ],
               "bare": true
             }
@@ -2078,87 +2069,6 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya membiarkan anak bermain di taman."
-              },
-              "tokens": ["子ども", "を", "こうえん", "で", "あそばせます"],
-              "distractors": ["店長", "も"],
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan kucing tidur di kasur.",
-                "before": "ねこを",
-                "after": "でねさせます。"
-              },
-              "choices": ["ベッド", "店長", "目"],
-              "answer": "ベッド",
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Ayah mengizinkan saya kuliah di luar negeri."
-              },
-              "choices": [
-                "父は私をりゅうがくさせてくれました。",
-                "友だちは何をくれましたか。",
-                "私のしゅみはうたをうたうことです。"
-              ],
-              "answer": "父は私をりゅうがくさせてくれました。",
-              "items": [
-                "pattern:shieki-kyoka",
-                "vocab:chichi",
-                "vocab:watashi",
-                "vocab:ryuugakushimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日は雨にふられて、さいふもぬすまれたんです。",
-                "audioText": "きょうはあめにふられて さいふもぬすまれたんです"
-              },
-              "tokens": ["Hari", "ini", "saya", "kehujanan", "dompet", "saya", "juga", "dicuri"],
-              "distractors": ["gim", "radio", "tiga"],
-              "items": [
-                "pattern:ukemi-meiwaku",
-                "pattern:ndesu",
-                "vocab:kyou",
-                "vocab:ame",
-                "vocab:furimasu",
-                "vocab:saifu",
-                "vocab:nusumimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "だいじょうぶですか",
-              "choices": ["だいじょうぶですか。", "どうしてですか。", "町はどうですか。"],
-              "answer": "だいじょうぶですか。",
-              "items": ["vocab:daijoubu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya membiarkan anak melakukan yang dia suka.",
-                "before": "子どもに",
-                "after": "なことをさせます。"
-              },
-              "choices": ["好き", "だめ", "有名"],
-              "answer": "好き",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
                 "id": "Hari ini saya kehujanan, dompet saya juga dicuri."
               },
               "tokens": [
@@ -2172,7 +2082,7 @@
                 "ぬすまれた",
                 "んです"
               ],
-              "distractors": ["店長", "ほう"],
+              "distractors": ["店長", "います"],
               "items": [
                 "pattern:ukemi-meiwaku",
                 "pattern:ndesu",
@@ -2184,45 +2094,129 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Izinkan saya bekerja di kasir.",
+                "before": "",
+                "after": "ではたらかせてください。"
+              },
+              "choices": ["レジ", "店長", "エプロン"],
+              "answer": "レジ",
+              "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membiarkan kucing tidur di kasur."
+              },
+              "choices": [
+                "ねこをベッドでねさせます。",
+                "ここでしゃしんをとらせてもらいました。",
+                "子どもをこうえんであそばせます。"
+              ],
+              "answer": "ねこをベッドでねさせます。",
+              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "エプロンは私にはらわせてください。",
+                "audioText": "エプロンはわたしにはらわせてください"
+              },
+              "tokens": ["Biar", "saya", "yang", "bayar", "celemeknya"],
+              "distractors": ["kue", "sepatu", "surat"],
+              "items": [
+                "pattern:sasete-kudasai",
+                "vocab:epuron",
+                "vocab:watashi",
+                "vocab:haraimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "だいじょうぶですか",
+              "choices": ["だいじょうぶですか。", "どうしてですか。", "あしたは休みですか。"],
+              "answer": "だいじょうぶですか。",
+              "items": ["vocab:daijoubu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Ayah mengizinkan saya kuliah di luar negeri.",
+                "before": "父は私を",
+                "after": "くれました。"
+              },
+              "choices": ["りゅうがくさせて", "考えさせて", "帰らせて"],
+              "answer": "りゅうがくさせて",
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya membiarkan anak melakukan yang dia suka."
+              },
+              "tokens": ["子ども", "に", "好き", "な", "こと", "を", "させます"],
+              "distractors": ["店長", "の"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "子どもに好きなことをさせます。",
-                "audioText": "こどもにすきなことをさせます"
+                "jp": "子どもをこうえんであそばせます。",
+                "audioText": "こどもをこうえんであそばせます"
               },
               "choices": [
-                "Saya membiarkan anak melakukan yang dia suka.",
+                "Saya membiarkan anak bermain di taman.",
                 "Kamu menyuruh anakmu melakukan apa?",
-                "Saya menyuruh anak makan ikan."
+                "Saya diizinkan memotret di sini."
               ],
-              "answer": "Saya membiarkan anak melakukan yang dia suka.",
-              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"]
+              "answer": "Saya membiarkan anak bermain di taman.",
+              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya membiarkan anak bermain di taman."
+                "id": "Ayah mengizinkan saya kuliah di luar negeri."
               },
               "choices": [
-                "子どもをこうえんであそばせます。",
-                "ここでしゃしんをとらせてもらいました。",
-                "ねこをベッドでねさせます。"
+                "父は私をりゅうがくさせてくれました。",
+                "友だちは何をくれましたか。",
+                "父は新聞を読んでいます。"
               ],
-              "answer": "子どもをこうえんであそばせます。",
-              "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"],
+              "answer": "父は私をりゅうがくさせてくれました。",
+              "items": [
+                "pattern:shieki-kyoka",
+                "vocab:chichi",
+                "vocab:watashi",
+                "vocab:ryuugakushimasu",
+                "vocab:kuremasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ねこをベッドでねさせます。",
-                "audioText": "ねこをベッドでねさせます"
+                "jp": "子どもに好きなことをさせます。",
+                "audioText": "こどもにすきなことをさせます"
               },
-              "tokens": ["Saya", "membiarkan", "kucing", "tidur", "di", "kasur"],
-              "distractors": ["kari", "memutuskan", "tiga"],
-              "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"],
+              "tokens": ["Saya", "membiarkan", "anak", "melakukan", "yang", "dia", "suka"],
+              "distractors": ["celemek", "kulkas", "membantu"],
+              "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -2238,41 +2232,25 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "memikirkan"
+          "id": "manajer toko"
         },
-        "choices": ["考えます", "作ります", "おしえます"],
-        "answer": "考えます",
-        "items": ["vocab:kangaemasu"]
+        "choices": ["店長", "エプロン", "レジ"],
+        "answer": "店長",
+        "items": ["vocab:tenchou"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "店長",
-          "audioText": "てんちょう"
+          "jp": "エプロン",
+          "audioText": "エプロン"
         },
-        "choices": ["manajer toko", "Gunung Fuji", "pulpen", "halte bus"],
-        "answer": "manajer toko",
-        "items": ["vocab:tenchou"]
+        "choices": ["celemek", "kasir", "manajer toko", "sweter"],
+        "answer": "celemek",
+        "items": ["vocab:epuron"]
       },
       {
         "id": "t3",
-        "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
-        "prompt": {
-          "id": "Temanmu bertanya apa yang kamu suruh anakmu lakukan sepulang sekolah. Mengerjakan PR:",
-          "jp": "子どもに何をさせますか。"
-        },
-        "choices": [
-          "しゅくだいをさせます。",
-          "店長は私に九時まではたらかせました。",
-          "子どもにさかなを食べさせます。"
-        ],
-        "answer": "しゅくだいをさせます。",
-        "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
-      },
-      {
-        "id": "t4",
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
@@ -2293,25 +2271,144 @@
         ]
       },
       {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu bertanya apa yang kamu suruh anakmu lakukan sepulang sekolah. Mengerjakan PR:",
+          "jp": "子どもに何をさせますか。"
+        },
+        "choices": [
+          "しゅくだいをさせます。",
+          "店長は私に九時まではたらかせました。",
+          "子どもにさかなを食べさせます。"
+        ],
+        "answer": "しゅくだいをさせます。",
+        "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
+      },
+      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Kamu menyuruh anakmu melakukan apa?",
-          "before": "",
-          "after": "に何をさせますか。"
+          "id": "Hari ini izinkan saya pulang lebih awal.",
+          "before": "今日は早く",
+          "after": "ください。"
         },
-        "choices": ["子ども", "店長", "りょうり"],
-        "answer": "子ども",
-        "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"]
+        "choices": ["帰らせて", "考えさせて", "とらせて"],
+        "answer": "帰らせて",
+        "items": ["pattern:sasete-kudasai", "pattern:te-kudasai", "vocab:kyou", "vocab:kaerimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Ayah mengizinkan saya kuliah di luar negeri."
+          "id": "Saya diizinkan memotret di sini."
         },
-        "tokens": ["父", "は", "私", "を", "りゅうがくさせて", "くれました"],
-        "distractors": ["店長", "いけません"],
+        "tokens": ["ここ", "で", "しゃしん", "を", "とらせてもらいました"],
+        "distractors": ["レジ", "ながら"],
+        "items": ["pattern:sasete-kudasai", "vocab:koko", "vocab:shashin", "vocab:torimasu"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Biar saya yang bayar."
+        },
+        "choices": [
+          "ここは私にはらわせてください。",
+          "エプロンは私にはらわせてください。",
+          "店長は私に九時まではたらかせました。"
+        ],
+        "answer": "ここは私にはらわせてください。",
+        "items": [
+          "pattern:sasete-kudasai",
+          "pattern:te-kudasai",
+          "vocab:koko",
+          "vocab:watashi",
+          "vocab:haraimasu"
+        ]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "あしたやすませてもらえませんか",
+        "choices": [
+          "あした休ませてもらえませんか。",
+          "あしたはくもりでしょう。",
+          "あしたどこか行きますか。"
+        ],
+        "answer": "あした休ませてもらえませんか。",
+        "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "エプロンは私にはらわせてください。",
+          "audioText": "エプロンはわたしにはらわせてください"
+        },
+        "tokens": ["Biar", "saya", "yang", "bayar", "celemeknya"],
+        "distractors": ["nenek", "pergi", "rumah"],
+        "items": ["pattern:sasete-kudasai", "vocab:epuron", "vocab:watashi", "vocab:haraimasu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "レジではたらかせてください。",
+          "audioText": "レジではたらかせてください"
+        },
+        "choices": [
+          "Izinkan saya bekerja di kasir.",
+          "Tolong naik bus.",
+          "Tolong bicara dalam bahasa Jepang."
+        ],
+        "answer": "Izinkan saya bekerja di kasir.",
+        "items": ["pattern:sasete-kudasai", "vocab:reji", "vocab:hatarakimasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Biarkan saya memikirkannya dulu."
+        },
+        "tokens": ["ちょっと", "考えさせて", "ください"],
+        "distractors": ["レジ", "んですか"],
+        "items": [
+          "pattern:sasete-kudasai",
+          "pattern:te-kudasai",
+          "vocab:chotto",
+          "vocab:kangaemasu"
+        ]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Ibu menyuruh adik membersihkan kamar.",
+          "before": "",
+          "after": "はおとうとにへやをそうじさせました。"
+        },
+        "choices": ["母", "店長", "エプロン"],
+        "answer": "母",
+        "items": [
+          "pattern:shieki",
+          "vocab:haha",
+          "vocab:otouto",
+          "vocab:heya",
+          "vocab:soujishimasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "ちちはわたしをりゅうがくさせてくれました",
+        "choices": [
+          "父は私をりゅうがくさせてくれました。",
+          "父は新聞を読んでいます。",
+          "友だちは何をくれましたか。"
+        ],
+        "answer": "父は私をりゅうがくさせてくれました。",
         "items": [
           "pattern:shieki-kyoka",
           "vocab:chichi",
@@ -2321,156 +2418,63 @@
         ]
       },
       {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Boleh. Istirahatlah yang cukup."
-        },
-        "choices": [
-          "いいですよ。ゆっくり休んでください。",
-          "けいさつにれんらくしたほうがいいですよ。",
-          "ゆっくり話してください。"
-        ],
-        "answer": "いいですよ。ゆっくり休んでください。",
-        "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:yasumimasu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "せんせいはがくせいにほんをよませます",
-        "choices": [
-          "先生は学生に本を読ませます。",
-          "母はおとうとにへやをそうじさせました。",
-          "店長は私に九時まではたらかせました。"
-        ],
-        "answer": "先生は学生に本を読ませます。",
-        "items": ["pattern:shieki", "vocab:sensei", "vocab:gakusei", "vocab:hon", "vocab:yomimasu"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "子どもを一人で行かせます。",
-          "audioText": "こどもをひとりでいかせます"
-        },
-        "tokens": ["Saya", "membiarkan", "anak", "pergi", "sendiri"],
-        "distractors": ["mengirim", "air", "kapan"],
-        "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "どうしてですか。",
-          "audioText": "どうしてですか"
-        },
-        "choices": ["Kenapa?", "Kenapa Anda sibuk?", "Stasiunnya di mana?"],
-        "answer": "Kenapa?",
-        "items": ["vocab:doushite"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Biar saya yang bayar."
-        },
-        "tokens": ["ここ", "は", "私", "に", "はらわせて", "ください"],
-        "distractors": ["考えます", "んですか"],
-        "items": [
-          "pattern:sasete-kudasai",
-          "pattern:te-kudasai",
-          "vocab:koko",
-          "vocab:watashi",
-          "vocab:haraimasu"
-        ]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Saya suruh mengerjakan PR.",
-          "before": "",
-          "after": "をさせます。"
-        },
-        "choices": ["しゅくだい", "店長", "島"],
-        "answer": "しゅくだい",
-        "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "ちょっとかんがえさせてください",
-        "choices": [
-          "ちょっと考えさせてください。",
-          "ちょっとまってください。",
-          "ちょっとてつだってください。"
-        ],
-        "answer": "ちょっと考えさせてください。",
-        "items": [
-          "pattern:sasete-kudasai",
-          "pattern:te-kudasai",
-          "vocab:chotto",
-          "vocab:kangaemasu"
-        ]
-      },
-      {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Saya menyuruh anak makan ikan."
+          "id": "Saya suruh mengerjakan PR."
         },
         "choices": [
-          "子どもにさかなを食べさせます。",
+          "しゅくだいをさせます。",
           "子どもに何をさせますか。",
           "子どもに好きなことをさせます。"
         ],
-        "answer": "子どもにさかなを食べさせます。",
-        "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"]
+        "answer": "しゅくだいをさせます。",
+        "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Kamu menyuruh anakmu melakukan apa?",
-          "before": "子どもに何を",
-          "after": "か。"
+          "id": "Saya membiarkan kucing tidur di kasur.",
+          "before": "",
+          "after": "をベッドでねさせます。"
         },
-        "choices": ["させます", "考えさせます", "あそばせます"],
-        "answer": "させます",
-        "items": ["pattern:shieki", "pattern:desu-ka", "vocab:kodomo", "vocab:shimasu"],
+        "choices": ["ねこ", "レジ", "店長"],
+        "answer": "ねこ",
+        "items": ["pattern:shieki-kyoka", "vocab:neko", "vocab:beddo", "vocab:nemasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Saya menyuruh anak makan ikan."
+          "id": "Ayah mengizinkan saya kuliah di luar negeri."
         },
         "choices": [
-          "子どもにさかなを食べさせます。",
-          "子どもに好きなことをさせます。",
-          "子どもに何をさせますか。"
+          "父は私をりゅうがくさせてくれました。",
+          "父は新聞を読んでいます。",
+          "友だちは何をくれましたか。"
         ],
-        "answer": "子どもにさかなを食べさせます。",
-        "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"],
+        "answer": "父は私をりゅうがくさせてくれました。",
+        "items": [
+          "pattern:shieki-kyoka",
+          "vocab:chichi",
+          "vocab:watashi",
+          "vocab:ryuugakushimasu",
+          "vocab:kuremasu"
+        ],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "ここは私にはらわせてください。",
-          "audioText": "ここはわたしにはらわせてください"
+          "jp": "しゅくだいをさせます。",
+          "audioText": "しゅくだいをさせます"
         },
-        "tokens": ["Biar", "saya", "yang", "bayar"],
-        "distractors": ["menyanyi", "itu", "taman"],
-        "items": [
-          "pattern:sasete-kudasai",
-          "pattern:te-kudasai",
-          "vocab:koko",
-          "vocab:watashi",
-          "vocab:haraimasu"
-        ],
+        "tokens": ["Saya", "suruh", "mengerjakan", "PR"],
+        "distractors": ["celemek", "dalam", "polisi"],
+        "items": ["pattern:shieki", "vocab:shukudai", "vocab:shimasu"],
         "bare": true
       }
     ]

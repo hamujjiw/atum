@@ -245,7 +245,7 @@ Kriteria yang berlaku (generator `unit_meta` di `build.py`): butir `vocab` berje
 | --- | --- | --- | --- |
 | Fukuoka | 61 | 61 | cukup (kata pendek pemula) |
 | Hiroshima | 125 | 125 + 4 | beri emoji ke kata yang bisa digambar: でぐち 🚪, いりぐち 🚪 (Fukuoka), となり, のど 😮 (pilihan) |
-| Okayama | **40** | **70** | **[Pemilik]** paket isi ulang Okayama: 2 kata benda bergambar per unit (30 kata) ditambahkan ke sesi yang belum berisi 3 kata baru, dipakai lagi di pelajaran 3 dan 4 unit itu |
+| Okayama | **71** (selesai, B2a dan B2b) | **70** | **[Pemilik]** paket isi ulang Okayama: 2 kata benda bergambar per unit (30 kata) ditambahkan ke sesi yang belum berisi 3 kata baru, dipakai lagi di pelajaran 3 dan 4 unit itu |
 | Kobe | 0 | **sekitar 100** | 5 sampai 7 per unit (⭐ di bagian 4) |
 
 Catatan: `docs/Keputusan_atum.md` bagian 3 masih menyebut 183 kata; jumlah sekarang 226 (Keputusan bagian 3 sudah diperbarui di langkah B0, hitungan `audit.py`: Fukuoka 61, Hiroshima 125, Okayama 40).
@@ -264,7 +264,7 @@ Usulan 30 kata untuk paket isi ulang Okayama (semuanya belum ada di `items.json`
 | 8 Supaya | ちょきんばこ 🐷, じしょ 📘 |
 | 9 Kelihatannya Enak | ドーナツ 🍩, アイス 🍨 |
 | 10 Katanya | ほしぞら 🌌, たきび 🔥 |
-| 11 Kena Juga | どろぼう 🦹, みつばち 🐝 |
+| 11 Kena Juga | どろぼう 🦹, ぬいぐるみ 🧸 (みつばち diganti: tak ada kalimat pasif yang wajar) |
 | 12 Menyuruh | レジ 🧾, エプロン 🦺 |
 | 13 Apakah dan Bahwa | えのぐ 🎨, ちょうこく 🗿 |
 | 14 Bahasa Hormat | おしぼり 🧻, ざぶとん 🟫 |

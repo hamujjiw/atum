@@ -143,9 +143,15 @@ CARD_YASUI = card('(pangkal V)やすい・にくい',
                   'ます-stem + やすい means easy to V: 読みます → 読みやすい. + にくい means hard to V: あるきます → あるきにくい. Both work like i-adjectives.',
                   [YOMIYASUI, ARUKINIKUI])
 
+# ---------- Paket kata bergambar ----------
+doonatsu_w = word('doonatsu', 'ドーナツ', 'ドーナツ', 'donat', 'donut', '🍩')
+aisu_w = word('aisu', 'アイス', 'アイス', 'es krim', 'ice cream', '🍨')
+DOONATSU = S('ドーナツはおいしそうです。', 'Donat itu kelihatannya enak.', 'The donut looks tasty.', [SOU_LOOK])
+AISU = S('アイスはあますぎます。', 'Es krimnya terlalu manis.', 'The ice cream is too sweet.', [SUGI])
+
 lesson(
-    lambda: sesi(new=[apuri], card=CARD_YASUI,
-                 sents=[YOMIYASUI, KAKIYASUI, ARUKINIKUI, APURI_TSUKAIYASUI, CHIZU_WAKARIYASUI]),
+    lambda: sesi(new=[apuri, doonatsu_w, aisu_w], card=CARD_YASUI,
+                 sents=[YOMIYASUI, KAKIYASUI, ARUKINIKUI, APURI_TSUKAIYASUI, CHIZU_WAKARIYASUI, DOONATSU, AISU]),
     lambda: sesi(sents=[HASHI_TSUKAINIKUI, TABENIKUI, MOCHIYASUI, YOMIYASUI, ARUKINIKUI, KARUSOU]),
     lambda: sesi(sents=[CHIZU_WAKARIYASUI, APURI_TSUKAIYASUI, MOCHIYASUI, KAKIYASUI, TABENIKUI, TAKASUGI,
                         HASHI_TSUKAINIKUI]),
@@ -187,9 +193,9 @@ def _s_mochiyasui(s):
 lesson(
     lambda: sesi(sents=[DORE_GA_II, KIBI_OISHISOU, CHOTTO_TAKASUGI, KORE_KUDASAI, TAKASOU, AMASOU],
                  extra=[_r_dore, _r_takasugi, _s_mochiyasui]),
-    lambda: sesi(sents=[MOCHIYASUI, OMOSUGI, KARUSOU, KUTSU_OOKISUGI, ARUKINIKUI, OMOSOU],
+    lambda: sesi(sents=[MOCHIYASUI, OMOSUGI, KARUSOU, KUTSU_OOKISUGI, ARUKINIKUI, OMOSOU, DOONATSU, AISU],
                  extra=[_s_chizu, _s_nomisugi]),
-    lambda: sesi(sents=[OISHISOU, TABESUGI, KARASUGI, TANOSHISOU, FURISOU, APURI_TSUKAIYASUI],
+    lambda: sesi(sents=[OISHISOU, TABESUGI, KARASUGI, TANOSHISOU, FURISOU, APURI_TSUKAIYASUI, DOONATSU, AISU],
                  extra=[_s_furisou, _r_dore]),
 )
 kanji_form('omoi', '重い')
@@ -306,9 +312,15 @@ CARD_RASHII = card('(biasa)らしいです',
                    'らしいです means apparently, from something you heard but are not sure of: おいしいらしいです. Nouns and na-adjectives take らしいです directly: にぎやからしいです.',
                    [RAAMEN_RASHII, NIGIYAKA_RASHII])
 
+# ---------- Paket kata bergambar ----------
+hoshizora_w = word('hoshizora', 'ほしぞら', 'ほしぞら', 'langit berbintang', 'starry sky', '🌌')
+takibi_w = word('takibi', 'たきび', 'たきび', 'api unggun', 'bonfire', '🔥')
+HOSHIZORA = S('ほしぞらはきれいらしいです。', 'Kabarnya langit berbintangnya indah.', 'I hear the starry sky is beautiful.', [RASHII])
+TAKIBI = S('たきびをするそうです。', 'Katanya mau bikin api unggun.', "I hear they're making a bonfire.", [SOU_DENBUN])
+
 lesson(
-    lambda: sesi(new=[ooi], card=CARD_RASHII,
-                 sents=[TENKI_II_RASHII, RAAMEN_RASHII, NIGIYAKA_RASHII, HITO_OOI, HONTOU_KA]),
+    lambda: sesi(new=[ooi, hoshizora_w, takibi_w], card=CARD_RASHII,
+                 sents=[TENKI_II_RASHII, RAAMEN_RASHII, NIGIYAKA_RASHII, HITO_OOI, HONTOU_KA, HOSHIZORA, TAKIBI]),
     lambda: sesi(sents=[EKI_DEKIRU, HONTOU_KA, RAAMEN_RASHII, HITO_OOI, UWASA_HONTOU, MATSURI_ARU]),
     lambda: sesi(sents=[NIGIYAKA_RASHII, TENKI_II_RASHII, EKI_DEKIRU, HITO_OOI, DAREMO_INAI, HANABI_MIRARERU,
                         MOMO_OISHII_SOU]),
@@ -348,9 +360,9 @@ def _s_ooi(s):
 lesson(
     lambda: sesi(sents=[MATSURI_ARU, HONTOU_KA, HANABI_MIRARERU, MATSURI_IKOU, HITO_OOI, NIGIYAKA_RASHII],
                  extra=[_r_matsuri, _r_hanabi, _s_ooi]),
-    lambda: sesi(sents=[YOHOU_AME, TENKI_II_RASHII, AME_FUTTEIRU_YOU, DENSHA_OKURERU, UWASA_HONTOU, AME_KAMO2],
+    lambda: sesi(sents=[YOHOU_AME, TENKI_II_RASHII, AME_FUTTEIRU_YOU, DENSHA_OKURERU, UWASA_HONTOU, AME_KAMO2, HOSHIZORA, TAKIBI],
                  extra=[_r_tenki, _s_shimatte]),
-    lambda: sesi(sents=[RAAMEN_RASHII, MISE_SHIMATTE_YOU, DAREMO_INAI, EKI_DEKIRU, SENSEI_KONAI, MOMO_OISHII_SOU],
+    lambda: sesi(sents=[RAAMEN_RASHII, MISE_SHIMATTE_YOU, DAREMO_INAI, EKI_DEKIRU, SENSEI_KONAI, MOMO_OISHII_SOU, HOSHIZORA, TAKIBI],
                  extra=[_r_raamen, _s_ooi]),
 )
 kanji('多', 'banyak', 'many, a lot', 'タ', 'おお(い)')

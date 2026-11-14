@@ -129,9 +129,15 @@ CARD_PASS_DE = card('NはN(tempat)でV(pasif)ています',
                     'The passive also describes things without naming who does it: きびだんごは岡山でつくられています (kibidango are made in Okayama). ています shows it is still true now.',
                     [KIBI_TSUKURARETE, MANGA_YOMARETE])
 
+# ---------- Paket kata bergambar ----------
+dorobou_w = word('dorobou', 'どろぼう', 'どろぼう', 'pencuri', 'thief', '🦹')
+nuigurumi_w = word('nuigurumi', 'ぬいぐるみ', 'ぬいぐるみ', 'boneka', 'stuffed toy', '🧸')
+DOROBOU = S('どろぼうにさいふをぬすまれました。', 'Dompet saya dicuri pencuri.', 'A thief stole my wallet.', [PASS_MEIWAKU])
+NUIGURUMI = S('おとうとにぬいぐるみをこわされました。', 'Boneka saya dirusak adik.', 'My little brother broke my stuffed toy.', [PASS_MEIWAKU])
+
 lesson(
-    lambda: sesi(card=CARD_PASS_DE,
-                 sents=[KIBI_TSUKURARETE, MANGA_YOMARETE, NIHONGO_BENKYOU, DOKO_DE_TSUKURARETA]),
+    lambda: sesi(new=[dorobou_w, nuigurumi_w], card=CARD_PASS_DE,
+                 sents=[KIBI_TSUKURARETE, MANGA_YOMARETE, NIHONGO_BENKYOU, DOKO_DE_TSUKURARETA, DOROBOU, NUIGURUMI]),
     lambda: sesi(sents=[APURI_TSUKAWARETE, EIGO_HANASARETE, KIBI_TSUKURARETE, DOKO_DE_TSUKURARETA, MANGA_YOMARETE,
                         SAIFU_NUSUMARETA]),
     lambda: sesi(sents=[NIHONGO_BENKYOU, APURI_TSUKAWARETE, EIGO_HANASARETE, HOMERARETA, AME_NI_FURARETA,
@@ -169,10 +175,10 @@ lesson(
     lambda: sesi(new=[keisatsu],
                  sents=[DOUSHITA_NO, KYOU_WA, KEISATSU, TAIHEN_DESHITA, DAIJOUBU_KA, SAIFU_NUSUMARETA],
                  extra=[_r_doushita, _s_keisatsu, _r_saifu]),
-    lambda: sesi(sents=[SHIKARARETA, HOMERARETA, DARE_NI, YOBARETA, KODOMO_SHIKARARETA, ASHI_FUMARETA],
+    lambda: sesi(sents=[SHIKARARETA, HOMERARETA, DARE_NI, YOBARETA, KODOMO_SHIKARARETA, ASHI_FUMARETA, DOROBOU, NUIGURUMI],
                  extra=[_r_dare, _s_ame]),
     lambda: sesi(sents=[KIBI_TSUKURARETE, DOKO_DE_TSUKURARETA, APURI_TSUKAWARETE, KAMERA_KOWASARETA,
-                        KEEKI_TABERARETA, AME_NI_FURARETA],
+                        KEEKI_TABERARETA, AME_NI_FURARETA, DOROBOU, NUIGURUMI],
                  extra=[_r_doko, _s_keisatsu]),
 )
 kanji('足', 'kaki', 'foot, leg', 'ソク', 'あし、た(りる)')
@@ -289,9 +295,15 @@ CARD_SASETE = card('V(kausatif)てください・てもらいます',
                    'To ask permission politely, use the causative + てください: 帰らせてください (please let me go home). 〜させてもらえませんか is even softer. 〜させてもらいました means you were allowed to.',
                    [KAERASETE, KANGAESASETE])
 
+# ---------- Paket kata bergambar ----------
+reji_w = word('reji', 'レジ', 'レジ', 'kasir', 'cash register', '🧾')
+epuron_w = word('epuron', 'エプロン', 'エプロン', 'celemek', 'apron', '🦺')
+REJI = S('レジではたらかせてください。', 'Izinkan saya bekerja di kasir.', 'Please let me work at the register.', [SASETE])
+EPURON = S('エプロンはわたしにはらわせてください。', 'Biar saya yang bayar celemeknya.', 'Let me pay for the apron.', [SASETE])
+
 lesson(
-    lambda: sesi(new=[kangaeru], card=CARD_SASETE,
-                 sents=[KANGAESASETE, KAERASETE, HARAWASETE, YASUMASETE]),
+    lambda: sesi(new=[kangaeru, reji_w, epuron_w], card=CARD_SASETE,
+                 sents=[KANGAESASETE, KAERASETE, HARAWASETE, YASUMASETE, REJI, EPURON]),
     lambda: sesi(sents=[TORASETE_MORATTA, YASUMASETE_MORAE, KANGAESASETE, HARAWASETE, KAERASETE, IKASETE]),
     lambda: sesi(sents=[YASUMASETE, YASUMASETE_MORAE, TORASETE_MORATTA, KAERASETE, SUKINAKOTO, KANGAESASETE]),
 )
@@ -329,9 +341,9 @@ def _s_morae(s):
 lesson(
     lambda: sesi(sents=[YASUMASETE_MORAE, DOUSHITE_YASUMI, NETSU_DE, YUKKURI, TENCHOU_HATARAKASE, KAERASETE],
                  extra=[_s_morae, _r_yasumi, _r_yukkuri]),
-    lambda: sesi(sents=[HARAWASETE, KANGAESASETE, YASUMASETE, TORASETE_MORATTA, SENSEI_YOMASERU, HAHA_SOUJI],
+    lambda: sesi(sents=[HARAWASETE, KANGAESASETE, YASUMASETE, TORASETE_MORATTA, SENSEI_YOMASERU, HAHA_SOUJI, REJI, EPURON],
                  extra=[_s_harau, _r_nani]),
-    lambda: sesi(sents=[KOUEN_ASOBASE, NEKO_NESASERU, RYUUGAKU_SASETE, SUKINAKOTO, KYOU_WA, DAIJOUBU_KA],
+    lambda: sesi(sents=[KOUEN_ASOBASE, NEKO_NESASERU, RYUUGAKU_SASETE, SUKINAKOTO, KYOU_WA, DAIJOUBU_KA, REJI, EPURON],
                  extra=[_s_neko, _r_doushita]),
 )
 kanji_form('kangaemasu', '考えます')
