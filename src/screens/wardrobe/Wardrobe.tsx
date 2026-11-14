@@ -289,13 +289,13 @@ export function Wardrobe() {
           </p>
         )}
       </main>
-      {tab === 'shop' && (
+      {tab === 'shop' && preview && (selected || owned[preview]) && (
         <footer className={styles.bar}>
-          {preview && selected && !owned[preview] ? (
+          {selected && !owned[preview] ? (
             <Button block disabled={!canAfford} onClick={() => setConfirming(true)}>
               {canAfford ? t.wardrobe.buy(price) : t.wardrobe.short(price - koban)}
             </Button>
-          ) : preview && owned[preview] ? (
+          ) : (
             <Button
               block
               disabled={worn === preview}
@@ -303,8 +303,6 @@ export function Wardrobe() {
             >
               {worn === preview ? t.wardrobe.inUse : t.wardrobe.wear(t.sets[preview].name)}
             </Button>
-          ) : (
-            <p className={styles.pick}>{t.wardrobe.pick}</p>
           )}
         </footer>
       )}

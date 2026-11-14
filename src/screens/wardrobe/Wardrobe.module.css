@@ -228,23 +228,17 @@ button.tile:active {
   line-height: var(--type-caption-leading);
 }
 
-/* Menempel di atas bar tab supaya Beli selalu terlihat saat petak digulir. */
+/* Menempel di atas bar tab supaya Beli selalu terlihat saat petak digulir. Tanpa latar: hanya tombolnya yang terlihat, petak di sela-sela tetap bisa diketuk. */
 .bar {
   position: sticky;
   bottom: calc(78px + env(safe-area-inset-bottom));
   z-index: var(--z-header);
   padding: var(--space-3) var(--space-4);
-  border-top: 2px solid var(--color-border);
-  background: var(--color-background);
+  pointer-events: none;
 }
 
-.pick {
-  margin: 0;
-  color: var(--color-text-2);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  text-align: center;
+.bar > * {
+  pointer-events: auto;
 }
 
 .failed {

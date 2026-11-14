@@ -1574,7 +1574,6 @@ export const t = {
     trying: (name: string) => `Mencoba: ${name}`,
     tier: { biasa: 'Biasa', spesial: 'Spesial', langka: 'Langka', eksklusif: 'Eksklusif' },
     cityLocked: 'Buka di kotanya',
-    pick: 'Ketuk set untuk mencobanya di kucingmu.',
     buy: (price: number) => `Beli · ${formatNumber(price)}`,
     short: (koban: number) => `Kurang ${formatNumber(koban)} koban`,
     confirmTitle: (name: string) => `Beli ${name}?`,
