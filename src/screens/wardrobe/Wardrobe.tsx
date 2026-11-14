@@ -38,7 +38,7 @@ function Tile({
   onClick?: () => void
   sub?: string
   price?: string
-  tier?: string
+  tier?: Tier
   afford?: boolean
 }) {
   const inner = (
@@ -62,7 +62,7 @@ function Tile({
             <KobanIcon size={14} />
             {price}
           </span>
-          {tier && <span className={styles.tier}>{tier}</span>}
+          {tier && <TierChip tier={tier} />}
         </span>
       )}
     </>
@@ -76,13 +76,29 @@ function Tile({
   return (
     <button
       type="button"
-      className={cx(styles.tile, active && styles.worn, !active && rare && styles.rare)}
+      className={cx(
+        styles.tile,
+        active && styles.worn,
+        !active && rare && styles.rare,
+        tier && styles[`edge_${tier}`],
+      )}
       aria-pressed={active}
       aria-label={label}
       onClick={onClick}
     >
       {inner}
     </button>
+  )
+}
+
+type Tier = 'spesial' | 'langka'
+
+function TierChip({ tier }: { tier: Tier }) {
+  return (
+    <span className={cx(styles.tier, styles[tier])}>
+      {tier === 'langka' && <Icon name="star" size={11} strokeWidth={3} />}
+      {t.wardrobe.tier[tier]}
+    </span>
   )
 }
 
@@ -270,7 +286,9 @@ export function Wardrobe() {
                         active={preview === id}
                         price={have ? undefined : String(priceOf(entry))}
                         tier={
-                          have || entry.tier === 'biasa' ? undefined : t.wardrobe.tier[entry.tier]
+                          have || entry.tier === 'biasa' || entry.tier === 'eksklusif'
+                            ? undefined
+                            : entry.tier
                         }
                         afford={koban >= priceOf(entry)}
                         sub={have ? t.wardrobe.owned : undefined}
@@ -324,6 +342,9 @@ export function Wardrobe() {
         {preview && (
           <div className={styles.confirm}>
             <Cat wear={preview} animated={false} size={120} label="" />
+            {selected && (selected.tier === 'spesial' || selected.tier === 'langka') && (
+              <TierChip tier={selected.tier} />
+            )}
             <p>{t.wardrobe.confirmPrice(price)}</p>
             <p className={styles.sub}>{t.wardrobe.confirmAfter(koban - price)}</p>
           </div>
