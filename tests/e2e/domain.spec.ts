@@ -18,7 +18,12 @@ import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
 import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
-import { romajiModeFor } from '../../src/domain/readingMode.ts'
+import {
+  aidOn,
+  kanjiReadingMap,
+  missingReadings,
+  readingLetters,
+} from '../../src/domain/readingLetters.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
@@ -1142,25 +1147,82 @@ test('surat: suara pembaca ikut pengirim, surat bersama Atum, surat-h9 Mochi', (
   expect(letterSpeaker({ id: 'surat-o8', sender: 'bersama' })).toBe('atum')
 })
 
-test('mode romaji berlaku untuk seluruh tampilan, termasuk kata berkanji', () => {
+test('bacaan per huruf: kana kecil, っ, ー, partikel, dan kanji', () => {
   const dictionary = new Map([
-    ['よく', { romaji: 'yoku', meaning: 'sering' }],
-    ['えいが', { romaji: 'eiga', meaning: 'film' }],
+    ['わたし', { romaji: 'watashi', meaning: 'saya' }],
+    ['は', { romaji: 'wa', meaning: '' }],
+    ['へ', { romaji: 'e', meaning: '' }],
     ['を', { romaji: 'o', meaning: '' }],
-    ['見ます', { romaji: 'mimasu', meaning: 'melihat', kana: 'みます' }],
+    ['こんにちは', { romaji: 'konnichiwa', meaning: 'halo' }],
+    ['学校', { romaji: 'gakkō', meaning: 'sekolah', kana: 'がっこう' }],
+    ['行きます', { romaji: 'ikimasu', meaning: 'pergi', kana: 'いきます' }],
+    ['一人', { romaji: 'hitori', meaning: 'sendiri', kana: 'ひとり' }],
+    ['に', { romaji: 'ni', meaning: '' }],
   ])
-  const unknown = () => true
-  const known = () => false
-  // Kata berkanji sendirian tetap memicu romaji (bukan furigana kana) kalau bantuan romaji aktif.
-  expect(romajiModeFor(['見ます'], dictionary, unknown)).toBe(true)
-  expect(romajiModeFor(['見ます'], dictionary, known)).toBe(false)
-  // Ubin satu soal dihitung bersama: satu ubin romaji membuat ubin lain ikut romaji.
-  const tiles = ['よく', 'えいが', 'を', '見ます']
-  const needs = (mora: string) => mora === 'よ' || mora === 'く'
-  expect(romajiModeFor(tiles, dictionary, needs)).toBe(true)
-  expect(romajiModeFor(['見ます'], dictionary, needs)).toBe(false)
-  // Soal cara baca kanji menyembunyikan bacaan kata berkanji, jadi tidak memicu romaji.
-  expect(romajiModeFor(['見ます'], dictionary, unknown, false)).toBe(false)
+  const readings = kanjiReadingMap([
+    { type: 'kanji', jp: '学', on: 'ガク', kun: 'まな（ぶ）' },
+    { type: 'kanji', jp: '校', on: 'コウ', kun: '' },
+    { type: 'kanji', jp: '行', on: 'コウ、ギョウ', kun: 'い（く）' },
+    { type: 'kanji', jp: '一', on: 'イチ', kun: 'ひと（つ）' },
+    { type: 'kanji', jp: '人', on: 'ジン、ニン', kun: 'ひと' },
+  ])
+  const show = (text: string) =>
+    readingLetters(text, dictionary, readings)
+      .flatMap((word) => word.units)
+      .filter((unit) => unit.kind === 'kana' || unit.kind === 'kanji')
+      .map((unit) => `${unit.text}:${unit.romaji}`)
+  expect(show('いらっしゃいませ。')).toEqual([
+    'い:i',
+    'ら:ra',
+    'っ:s',
+    'しゃ:sha',
+    'い:i',
+    'ま:ma',
+    'せ:se',
+  ])
+  expect(show('ちょっと')).toEqual(['ちょ:cho', 'っ:t', 'と:to'])
+  expect(show('にゃ')).toEqual(['にゃ:nya'])
+  expect(show('コーヒー')).toEqual(['コー:kō', 'ヒー:hī'])
+  expect(show('わたしはこんにちはをへ')).toEqual([
+    'わ:wa',
+    'た:ta',
+    'し:shi',
+    'は:wa',
+    'こ:ko',
+    'ん:n',
+    'に:ni',
+    'ち:chi',
+    'は:wa',
+    'を:o',
+    'へ:e',
+  ])
+  expect(show('学校へ行きます。')).toEqual([
+    '学:gak',
+    '校:kou',
+    'へ:e',
+    '行:i',
+    'き:ki',
+    'ま:ma',
+    'す:su',
+  ])
+  // Pembagian bacaan yang tidak pasti tetap satu kelompok.
+  expect(show('一人')).toEqual(['一人:hitori'])
+  const kanji = readingLetters('学校', dictionary, readings).flatMap((word) => word.units)
+  expect(kanji.map((unit) => unit.kana)).toEqual(['がっ', 'こう'])
+  expect(missingReadings(readingLetters('みず です。', dictionary, readings))).toEqual([])
+  // Kanji tanpa bacaan dilaporkan.
+  expect(
+    missingReadings(readingLetters('漢', dictionary, readings)).map((unit) => unit.text),
+  ).toEqual(['漢'])
+})
+
+test('pengaturan bacaan cuma Nyala atau Mati; nilai lama Otomatis dibaca Nyala', () => {
+  expect(aidOn(undefined)).toBe(true)
+  expect(aidOn('auto')).toBe(true)
+  expect(aidOn('always')).toBe(true)
+  expect(aidOn(true)).toBe(true)
+  expect(aidOn('never')).toBe(false)
+  expect(aidOn(false)).toBe(false)
 })
 
 test('streak: satu kegiatan belajar sehari sudah menghitung, tanpa target XP', () => {

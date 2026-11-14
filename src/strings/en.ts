@@ -283,6 +283,7 @@ export const t: Strings = {
   },
 
   questions: {
+    situationAsk: 'What do you say back?',
     L01: 'Pick the right sound',
     L01Word: 'Read this word',
     L02: 'Listen, then pick the character',
@@ -620,7 +621,7 @@ export const t: Strings = {
 
   romajiNotice: {
     title: 'You can read kana now!',
-    body: 'From here on, sentences show without romaji. Kanji still get furigana on top.',
+    body: 'If you’re ready, romaji turns off and kanji still get furigana on top. You can turn romaji back on in Settings.',
     ready: "I'm ready",
     keep: 'Keep romaji',
   },
@@ -1018,7 +1019,7 @@ export const t: Strings = {
     goalNames: { 1: 'Chill', 2: 'Regular', 4: 'Serious' },
     learning: 'Learning',
     romaji: 'Romaji help',
-    romajiModes: { auto: 'Auto', always: 'Always', never: 'Hide' },
+    romajiHint: 'Romaji above every kana and kanji.',
     appearance: 'Appearance',
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },
@@ -1032,6 +1033,7 @@ export const t: Strings = {
     hapticsUnsupported:
       'This browser doesn’t support vibration yet, like Safari on iPhone. It works on Android phones.',
     furigana: 'Furigana',
+    furiganaHint: 'Kana readings above kanji, when romaji is off.',
     account: 'Account',
     accountGuest: 'Guest, not connected',
     accountLinked: (provider: string, name: string) => `Connected with ${provider} · ${name}`,

@@ -111,7 +111,7 @@ export function OrderExercise({
     translating || question.kana ? (
       token
     ) : (
-      <HintText text={token} hints={false} group={bank} className={styles.rubyBox} />
+      <HintText text={token} hints={false} fit className={styles.rubyBox} />
     )
 
   return (

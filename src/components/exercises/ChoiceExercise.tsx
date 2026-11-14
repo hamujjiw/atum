@@ -170,6 +170,15 @@ export function ChoiceExercise({
     return 'disabled'
   }
 
+  // Soal situasi: narasi, lalu ucapan lawan bicara di gelembung, lalu pertanyaan yang jelas.
+  const situation =
+    question.type === 'L04' &&
+    !picture &&
+    !kanaPick &&
+    !question.reading &&
+    Boolean(question.prompt.jp) &&
+    question.prompt.id.trimEnd().endsWith(':')
+
   const label = (choice: string) => {
     const jp = isJapanese(choice)
     if (!jp) return choice
@@ -177,7 +186,7 @@ export function ChoiceExercise({
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
     return (
-      <HintText text={choice} hints={false} furigana={!kanjiDrill} className={styles.rubyBox} />
+      <HintText text={choice} hints={false} furigana={!kanjiDrill} fit className={styles.rubyBox} />
     )
   }
 
@@ -249,7 +258,24 @@ export function ChoiceExercise({
         <div className={cx(styles.kanaCard, styles.kanaCardLatin)}>{question.prompt.id}</div>
       )}
 
-      {question.type === 'L04' && !picture && !kanaPick && (
+      {situation && (
+        <>
+          <p className={styles.situation}>{question.prompt.id}</p>
+          <Speech>
+            <ListenButton text={question.prompt.jp ?? ''} />
+            <span className={styles.bubbleStack}>
+              <HintText
+                text={question.prompt.jp ?? ''}
+                newIds={newIds}
+                className={styles.bubbleJp}
+              />
+            </span>
+          </Speech>
+          <p className={styles.situationAsk}>{t.questions.situationAsk}</p>
+        </>
+      )}
+
+      {question.type === 'L04' && !picture && !kanaPick && !situation && (
         <Speech>
           {question.prompt.jp && !question.reading && <ListenButton text={question.prompt.jp} />}
           <span className={styles.bubbleStack}>
@@ -326,7 +352,7 @@ export function ChoiceExercise({
                   {pictureOf(choice)}
                 </span>
                 <span lang="ja" className={styles.pictureWord}>
-                  <HintText text={choice} hints={false} />
+                  <HintText text={choice} hints={false} fit className={styles.rubyBox} />
                 </span>
               </span>
             </ChoiceButton>
