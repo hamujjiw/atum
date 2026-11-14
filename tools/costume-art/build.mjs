@@ -169,17 +169,18 @@ const C = {
 const NEW = {
   // Koki Ramen: topi koki pendek bulat; baju koki krem dengan celemek koral bermotif naruto.
   ramen: {
-    top: 28,
+    top: 6,
     head:
       shape(
-        'M96 60 C88 54 90 40 101 41 C102 31 114 28 120 33 C126 28 138 31 139 41 C150 40 152 54 144 60 Z',
+        'M97 52 C85 47 86 28 100 30 C98 14 114 7 122 15 C130 6 148 13 142 30 C155 29 157 47 143 52 Z',
         C.white,
         3.6,
       ) +
-      shape('M95 52 Q120 58 145 52 Q147 57 145 61 Q120 67 95 61 Q93 57 95 52 Z', '#F2E6D6') +
-      line('M110 41 Q113 46 112 51', '#E3D3BE', 1.6) +
-      line('M130 41 Q127 46 128 51', '#E3D3BE', 1.6) +
-      shine(106, 40, 5, 2.6, -20),
+      shape('M95 50 Q120 56 145 50 Q147 56 145 61 Q120 67 95 61 Q93 56 95 50 Z', '#F2E6D6') +
+      line('M108 32 Q111 41 110 50', '#E3D3BE', 1.6) +
+      line('M132 32 Q129 41 130 50', '#E3D3BE', 1.6) +
+      dot(120, 56, 3.2, C.coral, 1.8) +
+      shine(104, 26, 5, 2.6, -25),
     body: body({
       base: C.cream,
       cuff: '#F2E6D6',
@@ -206,12 +207,13 @@ const NEW = {
 
   // Seragam Sekolah: baret biru tua; blus putih kebiruan, kerah sailor biru tua bergaris, pita besar koral.
   sekolah: {
-    top: 32,
+    top: 30,
     head:
-      shape('M90 56 C86 44 102 37 121 37 C141 37 155 45 150 56 Q120 64 90 56 Z', '#8E9BD8', 3.6) +
-      line('M93 52 Q120 59 147 52', '#7F8CCB', 1.6) +
-      dot(124, 35, 3.4, '#8E9BD8', 2) +
-      shine(105, 43, 5, 2.4, -15),
+      shape('M85 57 C78 43 98 33 121 33 C145 33 163 43 155 57 Q120 66 85 57 Z', '#8E9BD8', 3.6) +
+      line('M89 53 Q120 61 151 53', '#7F8CCB', 1.6) +
+      dot(126, 31, 3.6, '#8E9BD8', 2) +
+      star(140, 48, 3.4, C.butter, 1.4) +
+      shine(102, 41, 5.4, 2.6, -15),
     body: body({
       base: '#EEF1FC',
       cuff: '#E1E6F8',
@@ -230,17 +232,18 @@ const NEW = {
 
   // Piyama Bintang: topi tidur terkulai berpompom; piyama lila bermotif bintang dan titik, kancing besar.
   piyama: {
-    top: 28,
+    top: 16,
     head:
       shape(
-        'M92 60 C90 42 106 30 124 30 C140 30 151 35 154 43 Q156 50 150 50 C146 46 143 48 145 55 L148 60 Q120 66 92 60 Z',
+        'M90 60 C86 36 104 20 124 20 C142 20 156 23 161 29 Q164 35 157 36 C150 35 146 39 147 50 L149 60 Q120 67 90 60 Z',
         '#C9BDF2',
         3.6,
       ) +
-      shape('M92 54 Q120 60 148 54 Q149 58 148 61 Q120 67 92 61 Q91 58 92 54 Z', C.white) +
-      dot(155, 41, 5.6, C.butter, 2.2) +
-      star(112, 43, 4.4, C.butter, 1.6) +
-      shine(102, 40, 4.4, 2.2, -25),
+      shape('M90 53 Q120 60 149 53 Q150 57.5 149 61 Q120 68 90 61 Q89 57 90 53 Z', C.white) +
+      dot(163, 27, 6.8, C.butter, 2.2) +
+      star(111, 38, 5, C.butter, 1.6) +
+      star(134, 31, 3.4, C.butter, 1.4) +
+      shine(100, 36, 4.8, 2.4, -30),
     body: body({
       base: '#C9BDF2',
       cuff: '#BDAFEC',
@@ -258,32 +261,34 @@ const NEW = {
     }),
   },
 
-  // Pelaut: topi pelaut putih bergaris biru; baju biru langit, kerah pelaut putih bergaris, pita koral kecil.
+  // Pelaut: topi pelaut putih bergaris biru; kaus bergaris biru-putih, kerah pelaut biru besar, pita koral.
   pelaut: {
-    top: 34,
+    top: 28,
     head:
-      shape('M97 58 C96 43 106 36 120 36 C134 36 144 43 143 58 Z', C.white, 3.6) +
-      shape('M88 57 Q120 65 152 57 Q156 50 150 47 Q120 55 90 47 Q84 50 88 57 Z', C.white, 3.6) +
-      line('M90 52 Q120 59.5 150 52', C.blueDeep, 2.4) +
-      shine(107, 42, 4.6, 2.3, -20),
+      shape('M94 58 C93 38 105 30 120 30 C135 30 147 38 146 58 Z', C.white, 3.6) +
+      shape('M83 57 Q120 67 157 57 Q162 47 153 42 Q120 52 87 42 Q78 47 83 57 Z', C.white, 3.6) +
+      line('M86 50 Q120 59.5 154 50', C.blueDeep, 3) +
+      dot(120, 38, 3.4, C.blueDeep, 1.8) +
+      shine(106, 37, 5, 2.4, -20),
     body: body({
-      base: '#CFE0F7',
-      cuff: '#C0D4F1',
-      seam: '#9DB8E3',
+      base: '#FBFCFF',
+      cuff: '#ECF1FA',
+      seam: '#B9CBE6',
+      motif: {
+        size: 8,
+        tile: '<rect x="0" y="4.4" width="8" height="3" fill="#9DB8EA"/>',
+      },
       front:
         shape(
-          'M82 171 Q101 176 120 196 Q139 176 158 171 Q154 186 120 208 Q86 186 82 171 Z',
-          C.white,
+          'M78 171 Q100 175 120 195 Q140 175 162 171 Q160 188 120 210 Q80 188 78 171 Z',
+          C.blueDeep,
         ) +
-        line('M86 176 Q104 186 120 201 Q136 186 154 176', C.blueDeep, 1.8) +
-        bow(120, 199, 0.62, C.coral, C.coral) +
-        line('M68 207.5 Q120 218.5 172 207.5', C.white, 3) +
-        dot(100, 202, 3.4, C.white) +
-        dot(140, 202, 3.4, C.white),
+        line('M83 176 Q103 184 120 202 Q137 184 157 176', C.white, 1.8) +
+        bow(120, 202, 0.78, C.coral, C.coral),
     }),
   },
 
-  // Yukata Festival: topi jerami berpita dan bunga; yukata aqua bermizutama, kerah silang krem, obi merah muda.
+  // Yukata Festival: topi jerami berpita dan bunga; happi aqua bermizutama dengan lapel biru tegak dan sabuk merah muda.
   yukata: {
     top: 32,
     head:
@@ -312,43 +317,42 @@ const NEW = {
         tile: '<circle cx="3.25" cy="3.25" r="2.3" fill="#FFFFFF"/><circle cx="9.75" cy="9.75" r="2.3" fill="#FFFFFF"/>',
       },
       front:
-        shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', C.cream) +
-        shape('M100 171 Q108 189 126 202 Q131 200 133 196 Q117 187 109 171 Z', C.cream) +
+        shape('M106 171 Q104 194 106 217 L114 217 Q112 194 114 171 Z', '#5FA8C6') +
+        shape('M134 171 Q136 194 134 217 L126 217 Q128 194 126 171 Z', '#5FA8C6') +
+        [181, 189, 197, 205, 213]
+          .map((y) => dot(110, y, 1.3, C.white, 0) + dot(130, y, 1.3, C.white, 0))
+          .join('') +
         shape(
-          'M64 196 Q120 205 176 196 Q178 201 176 206 Q120 215 64 206 Q62 201 64 196 Z',
+          'M66 200 Q120 208 174 200 Q175 203 174 206.5 Q120 214.5 66 206.5 Q65 203 66 200 Z',
           C.pink,
-          2.4,
         ) +
-        shape('M146 200 C140 192 130 194 132 201 C134 208 142 206 146 200 Z', C.pinkDeep) +
-        shape('M146 200 C152 192 162 194 160 201 C158 208 150 206 146 200 Z', C.pinkDeep) +
-        dot(146, 200, 3.2, C.pink),
+        shape('M150 203 C146 196 138 198 140 203.5 C142 209 148 207 150 203 Z', C.pinkDeep) +
+        shape('M150 203 C154 196 162 198 160 203.5 C158 209 152 207 150 203 Z', C.pinkDeep) +
+        dot(150, 203, 2.8, C.pink),
     }),
   },
 
   // Musim Dingin: topi rajut berpompom; mantel menggembung koral, syal mint, kancing kayu.
   dingin: {
-    top: 20,
+    top: 8,
     head:
-      shape('M90 60 C88 40 104 32 120 32 C136 32 152 40 150 60 Z', C.mint, 3.6) +
-      shape('M88 54 Q120 61 152 54 Q154 59.5 151 64 Q120 71 89 64 Q86 59.5 88 54 Z', C.mint, 2.4) +
-      [98, 106, 114, 122, 130, 138, 146]
-        .map((x) =>
-          line(
-            `M${x} ${x < 120 ? 58.5 - (120 - x) * 0.04 : 58.5 - (x - 120) * 0.04} v5`,
-            '#A5DDBA',
-            1.6,
-          ),
-        )
+      shape('M88 60 C85 36 102 26 120 26 C138 26 155 36 152 60 Z', C.mint, 3.6) +
+      line('M104 31 Q101 44 102 55', '#A5DDBA', 1.6) +
+      line('M120 27 V56', '#A5DDBA', 1.6) +
+      line('M136 31 Q139 44 138 55', '#A5DDBA', 1.6) +
+      shape('M85 52 Q120 60 155 52 Q158 59 154 65 Q120 73 86 65 Q82 59 85 52 Z', C.mint, 2.4) +
+      [94, 102, 110, 118, 126, 134, 142, 150]
+        .map((x) => line(`M${x} ${57 + Math.abs(x - 120) * 0.05} v6`, '#A5DDBA', 1.6))
         .join('') +
-      dot(120, 28, 7, C.cream, 2.4) +
-      shine(104, 42, 5, 2.5, -25),
+      dot(120, 19, 10, C.cream, 2.4) +
+      shine(116, 15, 3.4, 1.8, -25) +
+      shine(100, 38, 5, 2.5, -25),
     body: body({
       base: '#F4B9AA',
       cuff: '#EDA99A',
       seam: '#D9897A',
       front:
         line('M69 195 Q120 203 171 195', '#D9897A', 1.4) +
-        line('M70 205 Q120 213 170 205', '#D9897A', 1.4) +
         shape(
           'M84 173 Q120 186 156 173 Q158 179 155 182 Q120 195 85 182 Q82 179 84 173 Z',
           C.mint,
@@ -358,29 +362,41 @@ const NEW = {
         line('M95 202 Q100 203.5 105 202', C.white, 1.6) +
         `<rect x="128" y="193" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
         `<rect x="128" y="204" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
+        line(
+          'M66 211 Q72 207 78 211 Q84 215 90 212 Q96 216 102 213 Q108 217 114 214 Q120 218 126 214 Q132 217 138 213 Q144 216 150 212 Q156 215 162 211 Q168 207 174 211',
+          C.cream,
+          6,
+        ) +
         shine(84, 192, 5, 2.5, -60),
     }),
   },
 
   // Parfait: baret stroberi berdaun; baju krim berenda dengan taburan warna dan pita merah muda.
   parfait: {
-    top: 25,
+    top: 4,
     head:
-      shape('M90 56 C86 43 102 35 121 35 C141 35 155 44 150 56 Q120 64 90 56 Z', '#F49A9A', 3.6) +
+      shape('M88 57 C83 43 101 34 121 34 C142 34 158 44 152 57 Q120 65 88 57 Z', '#F49A9A', 3.6) +
       [
-        [104, 46],
-        [116, 42],
-        [130, 44],
-        [141, 50],
-        [110, 53],
-        [124, 51],
-        [97, 52],
+        [100, 47],
+        [111, 41],
+        [134, 41],
+        [143, 49],
+        [107, 53],
+        [128, 52],
+        [94, 53],
+        [148, 54],
       ]
         .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.4" ry="2" fill="${C.butter}"/>`)
         .join('') +
-      shape('M121 36 C114 26 106 30 110 35 Q115 37 121 36 Z', C.mint, 2) +
-      shape('M121 36 C128 26 136 30 132 35 Q127 37 121 36 Z', C.mint, 2) +
-      shine(104, 41, 4.4, 2.2, -15),
+      shape(
+        'M106 40 C100 34 106 26 113 28 C112 20 128 18 128 26 C135 25 140 34 134 40 Q120 44 106 40 Z',
+        C.cream,
+        2.4,
+      ) +
+      line('M110 34 Q120 36 130 33', '#EAD9C0', 1.4) +
+      line('M121 21 Q123 13 129 10', INK, 2) +
+      dot(121, 20, 5.6, '#EF6F7A', 2.2) +
+      shine(119, 18, 1.8, 1, -30, '.7'),
     body: body({
       base: '#FFF1D6',
       cuff: '#F8E5C2',
@@ -406,22 +422,22 @@ const NEW = {
 
   // Penyihir Mungil: topi penyihir terkulai berujung bola; jubah pendek lila berbintang, kerah bulat putih dan bros.
   penyihir: {
-    top: 16,
+    top: 4,
     head:
       shape(
-        'M98 59 C100 44 106 34 116 28 C124 23 133 20 139 23 Q144 27 138 30 C131 33 129 42 138 59 Z',
+        'M97 59 C99 40 106 26 116 18 C125 11 138 6 147 10 Q152 15 145 18 C134 22 130 36 140 59 Z',
         '#B7A3E8',
         3.6,
       ) +
-      shape('M98.5 52 Q118 56 136.5 52 L138 58 Q118 62.5 98 58 Z', C.butter) +
+      shape('M97.5 51 Q118 56 138 51 L140 58 Q118 63 97 58 Z', C.butter) +
       shape(
-        'M84 59 Q120 51 156 59 Q160 65 151 66.5 Q120 71 89 66.5 Q80 65 84 59 Z',
+        'M80 59 Q120 50 160 59 Q165 66 154 67.5 Q120 72 86 67.5 Q75 66 80 59 Z',
         '#A894DD',
         3.6,
       ) +
-      dot(142, 21, 4.6, C.butter, 2.2) +
-      star(115, 42, 4.2, C.butter, 1.6) +
-      shine(108, 36, 4, 2, -40),
+      dot(151, 9, 5.4, C.butter, 2.2) +
+      star(116, 37, 5, C.butter, 1.6) +
+      shine(108, 32, 4, 2, -50),
     body: body({
       base: '#B7A3E8',
       cuff: '#AA95E0',
@@ -439,18 +455,22 @@ const NEW = {
 
   // Kerajaan: mahkota bulat berbola; baju pangeran merah muda berselempang dan kerah bulu, jubah pendek biru.
   kerajaan: {
-    top: 25,
+    top: 18,
     head:
       shape(
-        'M94 59 L95 47 C95 41 103 41 104 47 Q108 51 112 45 C114 39 126 39 128 45 Q132 51 136 47 C137 41 145 41 145 47 L146 59 Q120 65 94 59 Z',
+        'M92 60 L93 44 C93 37 102 37 103 44 Q107 50 111 41 C113 33 127 33 129 41 Q133 50 137 44 C138 37 147 37 147 44 L148 60 Q120 66 92 60 Z',
         C.butter,
         3.6,
       ) +
-      dot(99.5, 38.5, 4, C.butter, 2) +
-      dot(120, 34, 4.6, C.butter, 2) +
-      dot(140.5, 38.5, 4, C.butter, 2) +
-      dot(120, 53, 3.4, C.pinkDeep, 1.8) +
-      shine(104, 51, 3.6, 1.8, -10),
+      dot(98, 33, 4.6, C.butter, 2) +
+      dot(120, 27, 5.2, C.butter, 2) +
+      dot(142, 33, 4.6, C.butter, 2) +
+      shape('M93 54 Q120 59 147 54 L147.5 60 Q120 66 92.5 60 Z', C.white, 2) +
+      [98, 106, 114, 122, 130, 138]
+        .map((x) => dot(x + 2, 58.6 + (Math.abs(x + 2 - 120) < 10 ? 0.6 : 0), 0.9, INK, 0))
+        .join('') +
+      dot(120, 46, 3.6, C.pinkDeep, 1.8) +
+      shine(102, 47, 3.4, 1.7, -10),
     body: body({
       base: '#F2BFD5',
       cuff: '#EAB0C9',
@@ -481,14 +501,15 @@ const NEW = {
 
   // Bulan dan Bintang: topi bulat malam dengan bulan sabit; jubah malam bertabur bintang dan bros bulan.
   bulan: {
-    top: 20,
+    top: 4,
     head:
-      shape('M92 60 C90 42 104 32 120 32 C136 32 150 42 148 60 Q120 66 92 60 Z', '#8D97D6', 3.6) +
-      line('M140 47 A12 12 0 1 0 128 27', INK, 9) +
-      line('M140 47 A12 12 0 1 0 128 27', C.butter, 5.2) +
-      star(108, 47, 3.6, C.butter, 1.6) +
-      dot(116, 40, 1.4, C.white, 0) +
-      shine(104, 42, 4.4, 2.2, -25),
+      shape('M90 60 C88 40 103 30 120 30 C137 30 152 40 150 60 Q120 67 90 60 Z', '#8D97D6', 3.6) +
+      line('M146 40 A16 16 0 1 0 126 14', INK, 10) +
+      line('M146 40 A16 16 0 1 0 126 14', C.butter, 6) +
+      star(110, 45, 4, C.butter, 1.6) +
+      star(130, 51, 2.8, C.butter, 1.4) +
+      dot(100, 52, 1.4, C.white, 0) +
+      shine(102, 40, 4.4, 2.2, -25),
     body: body({
       base: '#8D97D6',
       cuff: '#828CCD',
