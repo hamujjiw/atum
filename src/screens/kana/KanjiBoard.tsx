@@ -7,7 +7,6 @@ import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
-import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
@@ -57,10 +56,31 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
 
   return (
     <>
-      <div className={styles.kanjiHead}>
+      <section className={styles.hero}>
         <h1 className={page.title}>{t.kana.kanjiTitle}</h1>
-        <span className={styles.stamped}>{t.kana.stamped(learned, kanji.length)}</span>
-      </div>
+        <div className={styles.heroProgress}>
+          <ProgressBar
+            value={learned / kanji.length}
+            tone="primary"
+            label={t.kana.stamped(learned, kanji.length)}
+          />
+          <span className={page.micro}>{t.kana.stamped(learned, kanji.length)}</span>
+        </div>
+        {upcoming.length > 0 && (
+          <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
+            {t.kana.learnNextKanji(upcoming.length)}
+          </Button>
+        )}
+        {learned > 0 && (
+          <Button
+            block
+            variant={upcoming.length > 0 ? 'secondary' : 'primary'}
+            onClick={() => navigate('/latihan-kana/kanji')}
+          >
+            {t.kana.practiceTitle}
+          </Button>
+        )}
+      </section>
 
       {shelves.map((shelf, index) => {
         const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length
@@ -108,30 +128,6 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
           </Fragment>
         )
       })}
-
-      {/* Satu baris ramping: tombol belajar hanya ada kalau masih ada kanji yang terbuka, Latihan kalau sudah ada
-          yang dipelajari. Kalau dua-duanya tidak ada, barisnya tidak tampil. */}
-      {(upcoming.length > 0 || learned > 0) && (
-        <div className={styles.learnBar}>
-          {upcoming.length > 0 && (
-            <Button
-              className={cx(styles.slimButton, styles.learnMain)}
-              onClick={() => navigate('/pelajari-kana/kanji')}
-            >
-              {t.kana.learnNextKanji(upcoming.length)}
-            </Button>
-          )}
-          {learned > 0 && (
-            <Button
-              variant="secondary"
-              className={cx(styles.slimButton, upcoming.length === 0 && styles.learnMain)}
-              onClick={() => navigate('/latihan-kana/kanji')}
-            >
-              {t.kana.practiceTitle}
-            </Button>
-          )}
-        </div>
-      )}
 
       <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
         {open && (
