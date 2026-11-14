@@ -15,6 +15,7 @@ import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
+import { romajiModeFor } from '../../src/domain/hints.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
@@ -1117,4 +1118,25 @@ test('surat: suara pembaca ikut pengirim, surat bersama Atum, surat-h9 Mochi', (
     expect(letterSpeaker(letter), letter.id).toBe(expected)
   }
   expect(letterSpeaker({ id: 'surat-o8', sender: 'bersama' })).toBe('atum')
+})
+
+test('mode romaji berlaku untuk seluruh tampilan, termasuk kata berkanji', () => {
+  const dictionary = new Map([
+    ['よく', { romaji: 'yoku', meaning: 'sering' }],
+    ['えいが', { romaji: 'eiga', meaning: 'film' }],
+    ['を', { romaji: 'o', meaning: '' }],
+    ['見ます', { romaji: 'mimasu', meaning: 'melihat', kana: 'みます' }],
+  ])
+  const unknown = () => true
+  const known = () => false
+  // Kata berkanji sendirian tetap memicu romaji (bukan furigana kana) kalau bantuan romaji aktif.
+  expect(romajiModeFor(['見ます'], dictionary, unknown)).toBe(true)
+  expect(romajiModeFor(['見ます'], dictionary, known)).toBe(false)
+  // Ubin satu soal dihitung bersama: satu ubin romaji membuat ubin lain ikut romaji.
+  const tiles = ['よく', 'えいが', 'を', '見ます']
+  const needs = (mora: string) => mora === 'よ' || mora === 'く'
+  expect(romajiModeFor(tiles, dictionary, needs)).toBe(true)
+  expect(romajiModeFor(['見ます'], dictionary, needs)).toBe(false)
+  // Soal cara baca kanji menyembunyikan bacaan kata berkanji, jadi tidak memicu romaji.
+  expect(romajiModeFor(['見ます'], dictionary, unknown, false)).toBe(false)
 })

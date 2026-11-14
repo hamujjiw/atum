@@ -4,7 +4,7 @@ import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
 import type { Item } from '@/domain/content'
-import { furiganaParts } from '@/domain/hints'
+import { ReadingWord } from '@/components/exercises/HintText'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { nextWordsToLearn } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
@@ -23,20 +23,11 @@ function levelText(level: number) {
   return level === 0 ? t.words.notLearned : t.words.level(level)
 }
 
-/** Kata berkanji diberi furigana dari bacaannya. */
+/** Kata berkanji diberi romaji kata utuh atau furigana, sesuai bantuan bacaan. */
 function Word({ item, className }: { item: Item; className?: string }) {
   return (
     <Jp className={className}>
-      {furiganaParts(item.jp, item.audioText).map((part, index) =>
-        part.reading ? (
-          <ruby key={index}>
-            {part.text}
-            <rt>{part.reading}</rt>
-          </ruby>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
+      <ReadingWord text={item.jp} kana={item.audioText} romaji={item.romaji} />
     </Jp>
   )
 }

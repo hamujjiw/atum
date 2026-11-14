@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
-import { furiganaParts } from '@/domain/hints'
+import { ReadingWord } from '@/components/exercises/HintText'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { audioService } from '@/services'
 import { cx } from '@/lib/cx'
@@ -132,16 +132,7 @@ function KanjiFacts({ item }: { item: Item }) {
             {words.map((word) => (
               <li key={word.jp} className={styles.kanjiWord}>
                 <Jp className={cx(styles.exampleWord, words.length > 1 && styles.exampleWordSmall)}>
-                  {furiganaParts(word.jp, word.kana).map((part, index) =>
-                    part.reading ? (
-                      <ruby key={index}>
-                        {part.text}
-                        <rt>{part.reading}</rt>
-                      </ruby>
-                    ) : (
-                      <span key={index}>{part.text}</span>
-                    ),
-                  )}
+                  <ReadingWord text={word.jp} kana={word.kana} />
                 </Jp>
                 <span className={styles.exampleMeaning}>{word.meaning}</span>
               </li>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, Paw, ProgressBar } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
-import { furiganaParts } from '@/domain/hints'
+import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
@@ -27,16 +27,7 @@ function levelText(level: number) {
 function WithReading({ word }: { word: KanjiWord }) {
   return (
     <Jp className={styles.exampleJp}>
-      {furiganaParts(word.jp, word.kana).map((part, index) =>
-        part.reading ? (
-          <ruby key={index}>
-            {part.text}
-            <rt className={styles.exampleRt}>{part.reading}</rt>
-          </ruby>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
+      <ReadingWord text={word.jp} kana={word.kana} rtClassName={styles.exampleRt} />
     </Jp>
   )
 }

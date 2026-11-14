@@ -271,10 +271,17 @@ const READING_SAMPLES = [
 ]
 
 /** Contoh audit bacaan B2: pilihan kalimat dan kalimat soal terjemahan. */
+const TILE_SAMPLES = ['よく', 'えいが', 'を', '見ます']
+
 function ReadingSamples() {
   return (
     <div className={styles.stack}>
       <HintText text="白いスカートをはいている人はだれですか。" />
+      <div className={styles.row} data-testid="tiles">
+        {TILE_SAMPLES.map((token) => (
+          <HintText key={token} text={token} hints={false} group={TILE_SAMPLES} />
+        ))}
+      </div>
       {READING_SAMPLES.map((text) => (
         <ChoiceButton key={text} state="idle">
           <HintText text={text} hints={false} />
