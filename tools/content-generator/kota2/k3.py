@@ -230,6 +230,10 @@ lesson(
     lambda: sesi(sents=[SHIMA_IKOU_OMOU, SHINKANSEN_OMOU, DOU_SURU, SHINKANSEN_NOTTE, DENSHA_IKU_TSUMORI, KURASHIKI_KIMEYOU],
                  extra=[_r_natsu, _s_shinkansen, _s_kaerou]),
 )
+kanji_form('rainen', '来年')
+kanji_form('kimemasu', '決めます')
+kanji('年', 'tahun', 'year', 'ネン', 'とし')
+kanji('決', 'memutuskan', 'decide', 'ケツ', 'き(める)')
 end_unit()
 
 # =====================================================================================================
@@ -407,6 +411,10 @@ lesson(
 )
 kanji('朝', 'pagi', 'morning', 'チョウ', 'あさ')
 kanji('持', 'membawa, memegang', 'carry, hold', 'ジ', 'も(つ)')
+kanji_form('yuki', '雪')
+kanji_form('haremasu', '晴れます')
+kanji('雪', 'salju', 'snow', 'セツ', 'ゆき')
+kanji('晴', 'cerah', 'clear up', 'セイ', 'は(れる)')
 end_unit()
 
 stage_exam(11)

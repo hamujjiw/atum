@@ -214,6 +214,11 @@ lesson(
                  extra=[_s_okayama, _s_ame_kara, _s_nagara_dame]),
 )
 kanji('岡', 'bukit', 'hill', 'コウ', 'おか')
+kanji_form('arukimasu', '歩きます')
+kanji_form('ryokan', '旅館')
+kanji('歩', 'berjalan', 'walk', 'ホ', 'ある(く)、あゆ(む)')
+kanji('旅', 'perjalanan', 'trip', 'リョ', 'たび')
+kanji('館', 'gedung', 'building, hall', 'カン', '')
 end_unit()
 
 # =====================================================================================================
@@ -409,6 +414,13 @@ lesson(
     lambda: sesi(sents=[WASURETE_SHIMAU, NAKUSHITE_SHIMAU, DOUSHITA_Q2, DAIJOUBU_YO, GOMEN, JUNBI_DEKITA],
                  extra=[_r_wasureta, _r_gomen]),
 )
+kanji_form('akimasu', '開きます')
+kanji_form('shimarimasu', '閉まります')
+kanji_form('shirabemasu', '調べます')
+kanji_form('denki', '電気')
+kanji('開', 'membuka', 'open', 'カイ', 'ひら(く)、あ(く)')
+kanji('閉', 'menutup', 'close', 'ヘイ', 'し(まる)、と(じる)')
+kanji('調', 'memeriksa', 'investigate', 'チョウ', 'しら(べる)')
 end_unit()
 
 stage_exam(10)

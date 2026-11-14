@@ -386,6 +386,7 @@ lesson(
                         RYUUGAKU_MAE],
                  extra=[_r_ganbatte, _r_tsuitara]),
 )
+kanji('億', 'seratus juta', 'hundred million', 'オク', '')
 end_unit()
 
 stage_exam(21)

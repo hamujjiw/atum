@@ -454,6 +454,7 @@ lesson(
                  extra=[_r_eiga, change_to(POLITE_EIGA, 'plain', 'きのうえいがを見た。',
                                            ['きのうえいがを見る。', 'きのうえいがを見ない。'], [FUTSUU])]),
 )
+kanji('度', 'kali; derajat', 'times; degree', 'ド、ト', 'たび')
 end_unit()
 
 stage_exam(8)

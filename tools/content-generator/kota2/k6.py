@@ -176,6 +176,9 @@ lesson(
                  extra=[_r_doko, _s_keisatsu]),
 )
 kanji('足', 'kaki', 'foot, leg', 'ソク', 'あし、た(りる)')
+kanji('帰', 'pulang', 'go home', 'キ', 'かえ(る)')
+kanji('早', 'awal; cepat', 'early; fast', 'ソウ', 'はや(い)')
+kanji('国', 'negara', 'country', 'コク', 'くに')
 end_unit()
 
 # =====================================================================================================
@@ -331,6 +334,10 @@ lesson(
     lambda: sesi(sents=[KOUEN_ASOBASE, NEKO_NESASERU, RYUUGAKU_SASETE, SUKINAKOTO, KYOU_WA, DAIJOUBU_KA],
                  extra=[_s_neko, _r_doushita]),
 )
+kanji_form('kangaemasu', '考えます')
+kanji_form('tenchou', '店長')
+kanji('考', 'memikirkan', 'think about', 'コウ', 'かんが(える)')
+kanji('着', 'memakai; tiba', 'wear; arrive', 'チャク', 'き(る)、つ(く)')
 end_unit()
 
 stage_exam(14)

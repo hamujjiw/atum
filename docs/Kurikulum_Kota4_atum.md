@@ -299,6 +299,8 @@ Roadmap menargetkan sekitar 650 kanji sampai Tokyo; 251 setelah Kobe sejalan den
 
 ### Paket kanji Okayama (29 kanji) **[Pemilik]**
 
+**Status: selesai (B1, 14 November 2026).** Kartu 回 度 億 ada di u8, u12, u16; 外 di k2-u10 dan 国 di k2-u11 (kata contohnya baru muncul di unit itu). Kata ditulis kanji lewat `kanji_form`: 地図, 乗り場, 入口, 作ります, 歩きます, 旅館, 開きます, 閉まります, 調べます, 電気, 来年, 決めます, �雪, 晴れます, 急ぎます, お城, 練習します, 重い, 軽い, 考えます, 店長, 始まります, 次. Total kanji 139; `audit.py` melapor 0 kanji tanpa kartu.
+
 Tidak ada pola atau kata baru: kanji melekat ke kata yang sudah ada lewat `kanji_form` dan `kanji()` di unit tempat kata itu dikenalkan.
 
 | Unit | Kanji | Kata |
@@ -344,7 +346,7 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 | 15 | 当 番 料 理 野 菜 肉 |
 | 16 | 別 残 念 戻 発 世 帰* |
 
-\* pindah ke Okayama kalau paket kanji Okayama disetujui. Penggantinya di Kobe: Unit 4 便 (ゆうびんきょく) dan 配 (はいたつ), Unit 8 晩 atau 曇 (dipilih dari kata yang benar-benar dipakai), Unit 13 喫 (きっさてん) kalau dipakai, Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
+\* sudah pindah ke Okayama (paket disetujui dan selesai di B1): 着, 思, 始, 有, 帰 tidak dipakai lagi di tabel Kobe, ganti dengan pengganti di bawah. Penggantinya di Kobe: Unit 4 便 (ゆうびんきょく) dan 配 (はいたつ), Unit 8 晩 atau 曇 (dipilih dari kata yang benar-benar dipakai), Unit 13 喫 (きっさてん) kalau dipakai, Unit 16 迎 (むかえます). Penulis tahap memilih pengganti dari kata yang muncul di unitnya.
 
 Goresan: `scripts/kanji/build-strokes.mjs` dijalankan ulang setelah generator (butuh akses ke raw.githubusercontent.com; cache di `node_modules/.cache/atum-kanjivg`). Semua 146 kanji baru (5 Hiroshima, 29 Okayama, 112 Kobe) ada di KanjiVG.
 

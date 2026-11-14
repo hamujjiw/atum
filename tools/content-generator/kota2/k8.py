@@ -340,6 +340,8 @@ lesson(
     lambda: sesi(sents=[NIHON_IRU_AIDA, NATSUYASUMI_AIDA, SHIRABETE_TOKORO, TSUGI_WA, MATA_AIMASHOU, KI_WO_TSUKETE],
                  extra=[_s_fuji, _r_osewa]),
 )
+kanji_form('tsugi', '次')
+kanji('次', 'berikutnya', 'next', 'ジ', 'つぎ')
 end_unit()
 
 stage_exam(16)

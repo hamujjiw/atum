@@ -233,6 +233,12 @@ kanji('島', 'pulau', 'island', 'トウ', 'しま')
 kanji('乗', 'menaiki', 'board, ride', 'ジョウ', 'の(る)')
 kanji('降', 'turun', 'get off, fall', 'コウ', 'お(りる)、ふ(る)')
 kanji('近', 'dekat', 'near, nearby', 'キン', 'ちか(い)')
+kanji_form('chizu', '地図')
+kanji_form('noriba', '乗り場')
+kanji_form('iriguchi', '入口')
+kanji('地', 'tanah; tempat', 'ground; place', 'チ、ジ', '')
+kanji('図', 'gambar; peta', 'diagram; map', 'ズ、ト', 'はか(る)')
+kanji('場', 'tempat', 'place', 'ジョウ', 'ば')
 end_unit()
 
 # =====================================================================================================
@@ -415,6 +421,8 @@ lesson(
 )
 kanji('聞', 'dengar', 'hear, ask', 'ブン、モン', 'き(く)')
 kanji('遠', 'jauh', 'far', 'エン', 'とお(い)')
+kanji_form('tsukurimasu', '作ります')
+kanji('作', 'membuat', 'make', 'サク、サ', 'つく(る)')
 end_unit()
 
 stage_exam(9)

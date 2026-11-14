@@ -192,6 +192,10 @@ lesson(
     lambda: sesi(sents=[OISHISOU, TABESUGI, KARASUGI, TANOSHISOU, FURISOU, APURI_TSUKAIYASUI],
                  extra=[_s_furisou, _r_dore]),
 )
+kanji_form('omoi', '重い')
+kanji_form('karui', '軽い')
+kanji('重', 'berat', 'heavy', 'ジュウ', 'おも(い)')
+kanji('軽', 'ringan', 'light', 'ケイ', 'かる(い)')
 end_unit()
 
 # =====================================================================================================
@@ -349,6 +353,9 @@ lesson(
     lambda: sesi(sents=[RAAMEN_RASHII, MISE_SHIMATTE_YOU, DAREMO_INAI, EKI_DEKIRU, SENSEI_KONAI, MOMO_OISHII_SOU],
                  extra=[_r_raamen, _s_ooi]),
 )
+kanji('多', 'banyak', 'many, a lot', 'タ', 'おお(い)')
+kanji('思', 'berpikir', 'think', 'シ', 'おも(う)')
+kanji('外', 'luar', 'outside', 'ガイ、ゲ', 'そと')
 end_unit()
 
 stage_exam(13)

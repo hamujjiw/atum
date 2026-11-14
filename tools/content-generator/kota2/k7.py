@@ -217,6 +217,8 @@ lesson(
     lambda: sesi(sents=[NANI_SURU_NOGA, EIGA_NOGA, HANASU_NOWA, ARUKU_NOWA, OKIRU_NIGATE, ATAMA_NODE],
                  extra=[_r_suki, _s_kiite]),
 )
+kanji_form('hajimarimasu', '始まります')
+kanji('始', 'mulai', 'begin', 'シ', 'はじ(まる)')
 end_unit()
 
 # =====================================================================================================
@@ -369,6 +371,7 @@ lesson(
     lambda: sesi(sents=[MOU_OKAERI, SOU_DESUKA2, NANTO_OSSHARU, HON_OYOMI, SHITSUREI, DOUZO_OHAIRI],
                  extra=[_r_okaeri, _r_shitsurei]),
 )
+kanji('有', 'ada; punya', 'exist, have', 'ユウ', 'あ(る)')
 end_unit()
 
 stage_exam(15)

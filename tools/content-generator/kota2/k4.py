@@ -207,6 +207,10 @@ lesson(
     lambda: sesi(sents=[OMIYAGE_Q, OMIYAGE_NARA, OKAYAMA_NARA, TENKI_YOKEREBA, JIKAN_BA, BOTAN_BA],
                  extra=[_r_omiyage, _s_botan]),
 )
+kanji_form('isogimasu', '急ぎます')
+kanji_form('oshiro', 'お城')
+kanji('急', 'terburu-buru', 'hurry', 'キュウ', 'いそ(ぐ)')
+kanji('城', 'kastel', 'castle', 'ジョウ', 'しろ')
 end_unit()
 
 # =====================================================================================================
@@ -370,6 +374,9 @@ lesson(
                  extra=[_s_memo, _r_ganbatte]),
 )
 kanji('使', 'memakai', 'use', 'シ', 'つか(う)')
+kanji_form('renshuushimasu', '練習します')
+kanji('練', 'melatih', 'train, practice', 'レン', 'ね(る)')
+kanji('習', 'belajar', 'study', 'シュウ', 'なら(う)')
 end_unit()
 
 stage_exam(12)
