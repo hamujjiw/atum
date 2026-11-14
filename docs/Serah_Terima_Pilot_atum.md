@@ -1,0 +1,43 @@
+# Serah Terima Pilot
+
+Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Ditulis 14 November 2026 oleh pilot sebelumnya.
+
+## Peran pilot
+
+- Pemilik proyek menyerahkan keputusan desain dan konten ke pilot; pemilik boleh membatalkan kapan saja. **Izin produksi tetap dari pemilik**: deploy ke atumu.vercel.app dan migrasi database Supabase (proyek `izppmdbtoqopmocrkvfv`).
+- Pilot tidak menulis kode besar sendiri. Pilot membuat sesi lewat `mcp__claude-code-remote__create_session` (repo `https://github.com/hamujjiw/atum`, revisi `claude/new-session-2823kr`), model `claude-sonnet-5-5` untuk kode dan `claude-opus-5-5` untuk desain, naskah, dan perencanaan. Sesi anak melapor dengan `send_message` ke `session_id: "@parent"`.
+- **Satu sesi pada satu waktu** (pemilik tidak suka banyak sesi paralel karena boros). Dua sesi boleh jalan bersamaan hanya kalau areanya jelas terpisah. Kuota mingguan sedang di tahap peringatan: hemat.
+- Setiap prompt sesi anak memuat: baca CLAUDE.md dan dokumen terkait; jalankan tes sekali di foreground tanpa loop polling (Playwright: `PW_CHROMIUM=/opt/pw-browsers/chromium`, `-c tests/playwright.config.ts`, `--trace off`); commit, push ke branch sesi, gabung ke `claude/new-session-2823kr` kalau fast-forward (rebase kalau tidak, **tanpa force push ke branch default**); jangan menyertakan nama model di commit; laporkan singkat ke `@parent`; hemat konteks.
+- Kalau sesi anak berhenti tanpa laporan (batas 5 jam atau kontainer mati), cek `get_session` dan branch-nya, lalu kirim pesan lanjutan. Arsipkan sesi yang selesai (`archive_session`). Sesi yang konteksnya sudah sangat besar (di atas sekitar 500 ribu token) lebih murah ditutup dan diganti sesi baru dengan prompt yang ringkas.
+- Masukan pemilik berupa tangkapan layar diteruskan ke sesi yang sedang mengerjakan area itu dengan deskripsi visual yang rinci (sesi anak tidak melihat gambar). Untuk desain, minta bukti per frame dan perbesaran, dan pemeriksaan otomatis bila bisa (contoh: `tools/costume-check`).
+- Pemilik menulis dalam bahasa Indonesia santai; balas dengan bahasa Indonesia yang ringkas.
+
+## Branch dan deploy
+
+- Branch default: `claude/new-session-2823kr` (tidak ada `main`).
+- Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `e3e40d4` (14 November 2026, sesudah A5). Sejak itu sudah masuk B3 perbaikan, Kobe B0 dan B1, dan rencana JLPT, **belum dideploy** (pemilik belum memberi izin untuk itu).
+
+## Keadaan sekarang
+
+| Area | Status | Dokumen |
+| --- | --- | --- |
+| Tegami (surat) | Selesai, T1 sampai T11 | `docs/PRD_Tegami_atum.md` |
+| Kostum set dan Toko | Selesai, A1 sampai A5; topi Yukata dan Bulan memakai varian A (varian B tersedia di `tools/costume-art/build.mjs` HAT_VARIANTS) | `docs/PRD_Kostum_Set_atum.md` |
+| Tata letak dan tipografi | Selesai, L1 sampai L3 | `docs/PRD_Tata_Letak_atum.md` |
+| Perbaikan bug B1, B2, B3 | Selesai | `docs/Perbaikan_*.md` |
+| **Kobe, Kata, dan Kanji** | **Sedang berjalan.** B0 dan B1 selesai. **B2 (paket kata Okayama) sedang dikerjakan** di sesi `session_01FTBc3TGSaGYDtqNSoQiLb9`, yang melapor ke pilot lama; cek dengan `get_session` dan `git log origin/claude/new-session-2823kr`. Berikutnya B3 sampai B16 | `docs/Kurikulum_Kota4_atum.md`, `docs/Rencana_Eksekusi_atum.md` bagian Kobe |
+| **Portal JLPT** | Rencana disetujui, **dikerjakan setelah Kobe selesai** | `docs/PRD_Portal_JLPT_atum.md` |
+
+## Catatan untuk langkah Kobe berikutnya
+
+1. **B3 (kerangka kota Kobe):** pastikan progres dan SRS tidak terikat ke kota, supaya Portal JLPT bisa memakai ulang (PRD Portal bagian 8).
+2. **Cek frekuensi kosakata Kobe** belum dilakukan: daftar BCCWJ NINJAL ditolak proxy 403. Sebelum B4, pakai sumber frekuensi lain yang bisa diakses, atau minta pemilik mengizinkan host NINJAL di environment (lewat `update_environment`, pemilik yang menyetujui).
+3. B1 melaporkan `build.py` perlu dijalankan dua kali agar stabil; B2 diminta memperbaikinya kalau kecil.
+4. Naskah obrolan, cerita, dan surat Kobe (B12 sampai B13) butuh persetujuan pemilik sebelum dipasang (B14).
+5. Deploy Kobe (setelah B16) dan migrasi Supabase apa pun butuh izin pemilik.
+
+## Hal kecil yang tertunda
+
+- Label "Baru" di Toko butuh tanggal tambah di katalog (dicatat di Rencana).
+- Getar (haptic) di soal menulis huruf: B3 memperbaiki bunyi; getar belum dikonfirmasi di HP.
+- `tools/promo-video/Promo.tsx` masih memakai prop kostum lama (di luar typecheck).
