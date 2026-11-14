@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type AnimationEvent, type MouseEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type AnimationEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Cat } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
@@ -18,6 +25,7 @@ export function NavItems({
   activeClass,
   settingsInProfile = true,
   shopItem = false,
+  beforeProfile,
 }: {
   itemClass?: string
   activeClass?: string
@@ -25,6 +33,8 @@ export function NavItems({
   settingsInProfile?: boolean
   /** Desktop punya item Toko sendiri, jadi Profil tidak ikut menyala di Toko. */
   shopItem?: boolean
+  /** Dirender tepat sebelum tautan Profil (desktop menaruh Toko di sini). */
+  beforeProfile?: ReactNode
 }) {
   const { due } = useStats()
   const { srs } = useAppState()
@@ -88,6 +98,7 @@ export function NavItems({
         </span>
         <span className={styles.navLabel}>{t.nav.words}</span>
       </NavLink>
+      {beforeProfile}
       <NavLink
         to="/profil"
         className={({ isActive }) =>

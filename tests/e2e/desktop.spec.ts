@@ -71,6 +71,17 @@ test('desktop: Pengaturan tampil di kolom tengah dengan menu dan panel kanan', a
   await expectNoHorizontalScroll(page)
 })
 
+test('desktop: menu kiri berurutan Toko lalu Profil, Pengaturan paling bawah', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  const links = page.locator('nav[aria-label] a:visible')
+  await expect(links.first()).toBeVisible()
+  const names = (await links.allTextContents()).map((text) => text.trim())
+  const at = (prefix: string) => names.findIndex((name) => name.startsWith(prefix))
+  expect(at('Toko')).toBeGreaterThan(at('Kata'))
+  expect(at('Profil')).toBe(at('Toko') + 1)
+  expect(at('Pengaturan')).toBeGreaterThan(at('Profil'))
+})
+
 test('desktop: menu kiri tetap terlihat saat lembar bawah terbuka', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
   await page

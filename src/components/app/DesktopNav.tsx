@@ -61,23 +61,25 @@ export function DesktopNav() {
           activeClass={styles.itemActive}
           settingsInProfile={false}
           shopItem
+          beforeProfile={
+            <NavLink
+              to="/lemari?tab=toko"
+              className={cx(styles.item, onShop && styles.itemActive)}
+              onClick={(event) => jelly(event.currentTarget)}
+              onAnimationEnd={(event) => {
+                if (event.animationName.includes('jelly'))
+                  event.currentTarget.removeAttribute('data-jelly')
+              }}
+            >
+              <span className={styles.shopIcon}>
+                <ShopIcon size={28} />
+                {dot && <span className={styles.shopDot} aria-hidden="true" />}
+              </span>
+              {t.shopButton.nav}
+              {dot && <span className="sr-only">, {t.shopButton.ready.slice(2)}</span>}
+            </NavLink>
+          }
         />
-        <NavLink
-          to="/lemari?tab=toko"
-          className={cx(styles.item, onShop && styles.itemActive)}
-          onClick={(event) => jelly(event.currentTarget)}
-          onAnimationEnd={(event) => {
-            if (event.animationName.includes('jelly'))
-              event.currentTarget.removeAttribute('data-jelly')
-          }}
-        >
-          <span className={styles.shopIcon}>
-            <ShopIcon size={28} />
-            {dot && <span className={styles.shopDot} aria-hidden="true" />}
-          </span>
-          {t.shopButton.nav}
-          {dot && <span className="sr-only">, {t.shopButton.ready.slice(2)}</span>}
-        </NavLink>
       </div>
       <NavLink
         to="/pengaturan"
