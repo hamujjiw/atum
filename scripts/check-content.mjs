@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { checkLocale } from './i18n/check.mjs'
 import { readingGaps } from './reading-audit.mjs'
+import { sweepReadings } from './reading-sweep.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -426,6 +427,16 @@ for (const gap of readingGaps())
   problems.push(
     `${gap.where}: 「${gap.piece}」 di 「${gap.text}」 tanpa bacaan (tambahkan ke kamus generator)`,
   )
+
+// Bacaan per huruf: setiap huruf kana dan kanji di semua teks Jepang punya bacaan saat romaji menyala.
+const sweep = sweepReadings()
+for (const failure of sweep.failures)
+  problems.push(
+    `${failure.where}: 「${failure.unit}」 di 「${failure.text}」 tanpa bacaan per huruf`,
+  )
+console.log(
+  `Bacaan per huruf: ${sweep.texts} teks, ${sweep.letters} huruf, ${sweep.failures.length} tanpa bacaan.`,
+)
 
 if (problems.length) {
   console.error(problems.join('\n'))
