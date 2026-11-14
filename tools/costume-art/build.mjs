@@ -97,6 +97,34 @@ function star(cx, cy, r, fill, w = 1.8) {
 }
 
 /**
+ * Bulan sabit berisi: perut tebal di tengah yang meruncing ke dua ujung membulat kecil (lingkaran luar r dikurangi
+ * lingkaran dalam 0,875 r yang digeser 0,56 r), dimiringkan `rot` derajat. `face` menambah mata tidur dan pipi.
+ */
+function moon(cx, cy, r, rot, face = false) {
+  const ri = r * 0.875
+  const d = r * 0.56
+  const x = (r * r - ri * ri + d * d) / (2 * d)
+  const y = Math.sqrt(r * r - x * x)
+  const p = (n) => fmt(n)
+  const shapeD = `M${p(x)} ${p(-y)} A${p(r)} ${p(r)} 0 1 0 ${p(x)} ${p(y)} A${p(ri)} ${p(ri)} 0 1 1 ${p(x)} ${p(-y)} Z`
+  const belly = -r + (r - (d - ri)) / 2
+  const details = face
+    ? line(
+        `M${p(belly - r * 0.16)} ${p(-r * 0.12)} q${p(r * 0.16)} ${p(r * 0.14)} ${p(r * 0.32)} 0`,
+        INK,
+        1.2,
+      ) +
+      `<ellipse cx="${p(belly + r * 0.02)}" cy="${p(r * 0.26)}" rx="${p(r * 0.13)}" ry="${p(r * 0.08)}" fill="${C.coral}"/>`
+    : ''
+  return (
+    `<g transform="translate(${cx} ${cy}) rotate(${rot})">` +
+    `<path d="${shapeD}" fill="#FDE9B0" stroke="${INK}" stroke-width="${r > 6 ? 2 : 1.6}" ${RL}/>` +
+    details +
+    '</g>'
+  )
+}
+
+/**
  * Badan baju satu kain dari kerangka Kondektur: `base` warna kain, `cuff` manset beda nada halus, `seam` jahitan
  * warna tua keluarga baju, `front` detail kontras di depan (dipotong siluet), `motif` isi pola (koordinat badan,
  * ikut ke tabung lewat topeng), `hem` bentuk kelim.
@@ -518,10 +546,7 @@ const NEW = {
         size: 18,
         tile: star(5, 5.5, 2.8, C.butter, 0) + '<circle cx="13.5" cy="14" r="1.3" fill="#FFFFFF"/>',
       },
-      front:
-        line('M124 186 A8 8 0 1 0 128 200', INK, 7.4) +
-        line('M124 186 A8 8 0 1 0 128 200', C.butter, 3.8) +
-        line('M68 208 Q120 219 172 208', C.butter, 2.6),
+      front: moon(124, 197, 12.5, -25, true) + line('M68 208 Q120 219 172 208', C.butter, 2.6),
     }),
   },
 }
@@ -566,9 +591,6 @@ function asagao(cx, cy, r, fill) {
     dot(cx, cy, r * 0.17, C.butter, 0)
   )
 }
-
-/** Bulan sabit membulat: busur tebal berujung bulat dengan garis maskot di luarnya. */
-const crescent = (d, w = 4) => line(d, INK, w + 3.6) + line(d, C.butter, w)
 
 // Topi pilihan untuk tema yang sedang dipilih pemilik (masukan A5): varian A dipakai di aplikasi sampai pemilik
 // memilih; galeri katalog menampilkan keduanya.
@@ -620,7 +642,7 @@ const HAT_VARIANTS = {
           '#7F8ACF',
           3.6,
         ) +
-        crescent('M128 38 A7.5 7.5 0 1 0 132 52', 3.2) +
+        moon(131, 45, 8.4, -25) +
         star(112, 44, 3, C.butter, 1.4) +
         star(122, 33, 2.4, C.butter, 1.2) +
         shine(108, 33, 3.4, 1.7, -40),
@@ -635,7 +657,7 @@ const HAT_VARIANTS = {
           3.6,
         ) +
         shape('M150 53 Q120 60 91 53 Q90 57.5 91 61 Q120 68 150 61 Q151 57 150 53 Z', '#E3E6FA') +
-        crescent('M83 20 A7.5 7.5 0 1 0 84.5 34', 4) +
+        moon(84, 27, 8.6, -25) +
         star(128, 36, 4.4, C.butter, 1.6) +
         star(108, 31, 2.8, C.butter, 1.4) +
         dot(140, 44, 1.4, C.white, 0) +
