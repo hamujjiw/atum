@@ -25,14 +25,14 @@ Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Ditulis 14
 | Kostum set dan Toko | Selesai, A1 sampai A5; topi Yukata dan Bulan memakai varian A (varian B tersedia di `tools/costume-art/build.mjs` HAT_VARIANTS) | `docs/PRD_Kostum_Set_atum.md` |
 | Tata letak dan tipografi | Selesai, L1 sampai L3 | `docs/PRD_Tata_Letak_atum.md` |
 | Perbaikan bug B1, B2, B3 | Selesai | `docs/Perbaikan_*.md` |
-| **Kobe, Kata, dan Kanji** | **Sedang berjalan.** B0 dan B1 selesai. **B2 (paket kata Okayama) sedang dikerjakan** di sesi `session_01FTBc3TGSaGYDtqNSoQiLb9`, yang melapor ke pilot lama; cek dengan `get_session` dan `git log origin/claude/new-session-2823kr`. Berikutnya B3 sampai B16 | `docs/Kurikulum_Kota4_atum.md`, `docs/Rencana_Eksekusi_atum.md` bagian Kobe |
+| **Kobe, Kata, dan Kanji** | **Sedang berjalan.** B0, B1, dan B2 selesai (B2: tab Kata Okayama 71, commit `347b18d`; `build.py` ternyata sudah stabil). Tidak ada sesi anak yang berjalan. **Berikutnya B3**, lalu B4 sampai B16 | `docs/Kurikulum_Kota4_atum.md`, `docs/Rencana_Eksekusi_atum.md` bagian Kobe |
 | **Portal JLPT** | Rencana disetujui, **dikerjakan setelah Kobe selesai** | `docs/PRD_Portal_JLPT_atum.md` |
 
 ## Catatan untuk langkah Kobe berikutnya
 
 1. **B3 (kerangka kota Kobe):** pastikan progres dan SRS tidak terikat ke kota, supaya Portal JLPT bisa memakai ulang (PRD Portal bagian 8).
 2. **Cek frekuensi kosakata Kobe** belum dilakukan: daftar BCCWJ NINJAL ditolak proxy 403. Sebelum B4, pakai sumber frekuensi lain yang bisa diakses, atau minta pemilik mengizinkan host NINJAL di environment (lewat `update_environment`, pemilik yang menyetujui).
-3. B1 melaporkan `build.py` perlu dijalankan dua kali agar stabil; B2 diminta memperbaikinya kalau kecil.
+3. Playwright di kontainer kadang butuh tautan simbolik ke `chromium_headless_shell` dan dijalankan lewat `npm run test:e2e` (catatan B2).
 4. Naskah obrolan, cerita, dan surat Kobe (B12 sampai B13) butuh persetujuan pemilik sebelum dipasang (B14).
 5. Deploy Kobe (setelah B16) dan migrasi Supabase apa pun butuh izin pemilik.
 
