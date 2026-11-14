@@ -526,3 +526,48 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 Tes: tes unit domain, lalu npx playwright test tests/e2e/screens.spec.ts --trace off.
 ```
 
+## Ekonomi koban (usulan 14 November 2026)
+
+Rancangan: **`docs/Ekonomi_Koban_atum.md`** (sumber dan jumlah koban, batas harian 15, perkiraan hari per tingkat set, bentuk data dan migrasi lemari versi 4). Dasar risetnya `docs/Pedoman_Kurikulum_atum.md` G23. Tidak bergantung pada langkah R; boleh jalan di sesi lain. **Semua langkah menunggu K0.**
+
+| Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
+| --- | --- | --- | --- | --- | --- | --- |
+| K0 | (pemilik) | | Menyetujui Ekonomi Koban bagian 6 (K-a sampai K-f) | | | |
+| K1 | Sonnet | sedang | Domain dan data: `legacy`, `earned`, `today`, `claims` di lemari, `awardKoban`, `balance` baru, migrasi `CLOSET_VERSION` 4, aturan gabung tamu dan akun | `closet.ts`, `store.ts`, `sync.ts`, tes unit | tes unit domain; saldo sebelum dan sesudah migrasi sama; `tests/e2e/cloud.spec.ts` | K0 |
+| K2 | Sonnet | sedang | Pemberian koban di setiap `complete*`, `kobanGained` di hasil, ringkasan, hadiah terbang, baris koban harian di Lemari, pemberitahuan migrasi | `progressService.ts`, `types.ts`, `Summary.tsx`, `LessonRoute.tsx`, `RewardFly.tsx`, `Wardrobe.tsx`, `id.ts`, `en.ts` | tes unit; `tests/e2e/flows.spec.ts` dan berkas tes Lemari | K1 |
+| K3 | Sonnet | kecil | Dokumen dan artifact: Keputusan bagian 5, PRD Kostum Set, artifact pratinjau | `docs/`, `CLAUDE.md` bila perlu | `npm run build:artifact` | K2 |
+
+### Prompt Ekonomi koban
+
+**K1 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K1 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5, dengan keputusan pemilik di bagian 6. Jangan mengubah skema Supabase atau database; kolom closet sudah jsonb.
+1. src/domain/closet.ts: tambahkan legacy, earned, today ({ d, n }), dan claims (Record<string, 1>) ke Closet dan normalizeCloset (nilai rusak jadi 0 atau {}). Ganti balance jadi legacy + earned + bonus - spent (tidak pernah negatif); canBuy dan buy memakai balance baru dan tidak lagi butuh stats.xpTotal (sesuaikan pemanggilnya, misalnya useCloset). Hapus kobanFromXp (pemakainya diperbaiki di K2; untuk sementara Summary dan LessonRoute boleh menampilkan 0).
+2. Tabel KOBAN (jumlah per sumber persis bagian 3.1 dan 3.2) dan DAILY_CAP = 15. Fungsi murni awardKoban(closet, awards, today) dengan awards berupa { key?: string; amount: number; daily: boolean }[]: lewati award yang key-nya sudah di claims, potong yang daily supaya today.n tidak melewati DAILY_CAP (today dengan tanggal lain dianggap 0), catat key yang diberikan (termasuk yang terpotong jadi 0 karena batas, supaya tidak bisa diklaim lagi besoknya), kembalikan { closet, gained, capped }.
+3. CLOSET_VERSION 4. Migrasi di src/services/local/store.ts sesudah migrasi lemari yang ada: legacy = stats.xpTotal, earned = 0, claims berisi kunci untuk semua yang sudah selesai (pelajaran dan sesi selesai, unit lulus, ujian lulus, surat, cerita, obrolan, kana, kota) sesuai bagian 5.2, seen dihapus supaya kartu pemberitahuan tampil sekali. Saldo yang terlihat harus sama persis sebelum dan sesudah migrasi.
+4. src/services/supabase/sync.ts: lemari versi lama dimigrasi saat ditarik lalu dikirim lagi (pola yang sama dengan versi 3). Gabung tamu ke akun: legacy, earned, spent, bonus diambil yang terbesar, claims digabung, today dari tanggal paling baru, owned digabung.
+5. Tes unit: awardKoban (klaim ganda, batas harian terpotong, ganti hari, pencapaian tanpa batas), migrasi (saldo sama, pengguna baru legacy 0), normalizeCloset data rusak, gabung.
+Tes: tes unit domain yang ada, lalu npx playwright test tests/e2e/cloud.spec.ts --trace off.
+```
+
+**K2 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K2 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5.3. K1 harus sudah digabung.
+1. src/services/local/progressService.ts: setiap complete* (pelajaran, ulangan unit, lompat unit, ujian tahap, lompat tahap, latihan Ulangan, sesi huruf dan kanji, sesi kata, obrolan, cerita, surat, tes tiket) memanggil awardKoban dengan sumber yang cocok dan kunci klaim sesuai bagian 5.1 (sesi:<lessonId>:<n>, paw:<lessonId>, unit:<id>, tahap:<id>, surat:<id>, cerita:<id>, obrolan:<id>, kana:hira, kana:kata, tiket:<kota>, minggu:<tahun-Wminggu>, ulangan:<tanggal>, target:<tanggal>). Mengulang yang sudah selesai, sesi kata, bonus sempurna, dan kombo memberi 0 koban; XP tidak berubah. Unit dan tahap yang ditandai selesai lewat tes penempatan atau Lompat tahap tidak memberi koban per unit. Target harian: saat applyGoalMet pertama kali di hari itu, tambahkan target:<tanggal> dan periksa minggu aktif (target tercapai minimal 5 hari di minggu Senin sampai Minggu, zona waktu lokal, dari history). Latihan Ulangan memberi ulangan:<tanggal> kalau minimal 5 butirnya jatuh tempo.
+2. Hasil sesi di src/services/types.ts mendapat kobanGained dan kobanCapped. Summary.tsx dan LessonRoute.tsx memakai kobanGained (baris koban tidak tampil kalau 0); kalau kobanCapped, satu kalimat "Koban harian sudah penuh. Besok dapat lagi, ulangan unit dan ujian tetap memberi koban." Layar lulus ulangan unit dan ujian tahap menyebut can-do bersama koban-nya.
+3. RewardFly dan ShopButton memakai koban yang benar-benar didapat; titik merah Toko tetap dari balance.
+4. Wardrobe.tsx (tab Toko): baris kecil "Hari ini: N dari 15 koban harian", dan kartu pemberitahuan migrasi sekali ("Koban sekarang didapat dari pelajaran baru, ulangan unit, ujian, dan target harian. Saldomu tetap.").
+5. Teks di src/strings/id.ts dan en.ts sesuai CLAUDE.md aturan 3. Token desain saja; muat di 360 x 640.
+Tes: tes unit progressService untuk tiap sumber (pertama kali, ulang, batas harian), lalu npx playwright test tests/e2e/flows.spec.ts --trace off dan berkas tes Lemari atau Toko.
+```
+
+**K3 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K3 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban).
+1. docs/Keputusan_atum.md bagian 5 (aksesori dan toko): aturan koban baru (sumber, batas harian 15, saldo lama sebagai legacy, CLOSET_VERSION 4). docs/PRD_Kostum_Set_atum.md dan docs/PRD_Kostum_atum.md: tandai "1 XP = 1 koban" sebagai digantikan docs/Ekonomi_Koban_atum.md. docs/Ekonomi_Koban_atum.md status jadi berlaku.
+2. Halaman Tentang atau bantuan Toko, kalau ada teks yang menjelaskan koban dari XP, diperbarui di id.ts dan en.ts.
+3. npm run build:artifact dan terbitkan ulang artifact pratinjau. Deploy hanya setelah pemilik menyetujui di chat.
+```
