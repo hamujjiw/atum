@@ -606,6 +606,14 @@ def pattern(key, jp, meaning, english, audio):
 
 
 # ---------- pemotong kalimat ----------
+PLAIN_END = set('るうくぐすつぬぶむいたなだ')
+
+
+def _allowed(text, i, token):
+    """のに (padahal) hanya satu token sesudah bentuk biasa (行くのに, 高いのに, 休みなのに); selain itu の + に."""
+    return token != 'のに' or (i > 0 and text[i - 1] in PLAIN_END)
+
+
 def segment(text):
     """Potongan terbaik: sesedikit mungkin huruf tak dikenal, lalu sesedikit mungkin kata."""
     n = len(text)
@@ -622,7 +630,7 @@ def segment(text):
                 best[i + 1] = cand
             continue
         for size in range(1, min(longest, n - i) + 1):
-            if text[i:i + size] in DICT:
+            if text[i:i + size] in DICT and _allowed(text, i, text[i:i + size]):
                 cand = (cost, count + 1, (i, i + size, 'w'))
                 if cand[:2] < best[i + size][:2]:
                     best[i + size] = cand

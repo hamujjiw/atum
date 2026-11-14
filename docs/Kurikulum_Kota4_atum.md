@@ -63,7 +63,7 @@ Urutan disusun dari yang paling mirip pola lama ke yang paling baru: keputusan d
 
 ## 4. Unit demi unit
 
-Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar untuk tab Kata. Kosakata dipilih dari kata yang paling sering di percakapan dan relevan untuk hidup sehari-hari (Landasan P6); kecocokan dengan daftar frekuensi BCCWJ atau Honda diperiksa skrip di langkah B0 (bagian 12), dan kata yang jatuh di luar 3.000 teratas diganti. Semua kata di daftar sudah dipastikan **belum** ada di `items.json`. Kalimat contoh adalah contoh arah, bukan kalimat final: penulis tahap memeriksanya terhadap kata yang sudah dikenalkan.
+Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar untuk tab Kata. Kosakata dipilih dari kata yang paling sering di percakapan dan relevan untuk hidup sehari-hari (Landasan P6); kecocokan dengan daftar frekuensi BCCWJ atau Honda diperiksa skrip di langkah B0 (bagian 12), dan kata yang jatuh di luar 3.000 teratas diganti. **Cek frekuensi belum dilakukan (langkah B0, 14 November 2026):** daftar frekuensi BCCWJ NINJAL tidak bisa diunduh dari jaringan sesi (clrd.ninjal.ac.jp ditolak proxy 403) dan daftar Honda tidak tersedia sebagai berkas terbuka; daftar frekuensi pengganti yang bisa diunduh bukan BCCWJ dan tidak dipakai supaya hasilnya tidak menyesatkan. Kata di luar 3.000 teratas belum ditandai dan tidak ada usulan pengganti; cek diulang di sesi yang bisa mengunduh daftar itu, sebelum penulis tahap (B4) mulai. Semua kata di daftar sudah dipastikan **belum** ada di `items.json`. Kalimat contoh adalah contoh arah, bukan kalimat final: penulis tahap memeriksanya terhadap kata yang sudah dikenalkan.
 
 Latar Kobe dipakai sebagai warna saja: pelabuhan, Gunung Rokko, rumah-rumah lama Kitano, Chinatown Nankinmachi, kue dan roti, sake Nada. Situasinya hidup sehari-hari sebagai warga (apartemen, tetangga, sampah, klinik, lingkungan, teman), bukan turis dan bukan kantor (kantor dan toko milik Osaka).
 
@@ -248,7 +248,7 @@ Kriteria yang berlaku (generator `unit_meta` di `build.py`): butir `vocab` berje
 | Okayama | **40** | **70** | **[Pemilik]** paket isi ulang Okayama: 2 kata benda bergambar per unit (30 kata) ditambahkan ke sesi yang belum berisi 3 kata baru, dipakai lagi di pelajaran 3 dan 4 unit itu |
 | Kobe | 0 | **sekitar 100** | 5 sampai 7 per unit (⭐ di bagian 4) |
 
-Catatan: `docs/Keputusan_atum.md` bagian 3 masih menyebut 183 kata; jumlah sekarang 226 dan diperbarui di langkah B0.
+Catatan: `docs/Keputusan_atum.md` bagian 3 masih menyebut 183 kata; jumlah sekarang 226 (Keputusan bagian 3 sudah diperbarui di langkah B0, hitungan `audit.py`: Fukuoka 61, Hiroshima 125, Okayama 40).
 
 Usulan 30 kata untuk paket isi ulang Okayama (semuanya belum ada di `items.json`, cocok dengan situasi unitnya):
 

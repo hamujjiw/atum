@@ -27,6 +27,7 @@ npm run check:content   # periksa struktur soal dan aturan "kenalkan dulu, baru 
 npm run test:e2e        # tes Playwright di tests/e2e (menjalankan server pengembangan sendiri)
 npm run build:artifact  # satu berkas pratinjau di dist-artifact/atum.html untuk artifact claude.ai
 npm run voice           # klip suara Azure Speech (AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION) ke src/assets/voice
+python3 tools/content-generator/audit.py   # audit konten tanpa menulis: kanji tanpa kartu, kata kana yang kanjinya sudah berkartu, kata, kosakata, dan kanji per kota dan unit
 python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npm run format
 python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar obrolan kucing
 python3 tools/scene-generator/kota.py src/assets/kota   # gambar ulang peron Hakata
