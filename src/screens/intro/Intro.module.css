@@ -81,6 +81,21 @@
   min-height: 260px;
 }
 
+/* HP: adegan dan teks satu kelompok di tengah layar; tanpa tinggi minimum yang hanya mengisi ruang kosong. */
+@media (max-width: 1023px) {
+  .slide {
+    gap: var(--space-5);
+  }
+
+  .scene {
+    min-height: 0;
+  }
+
+  .buddy {
+    zoom: 1.5;
+  }
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -456,6 +471,18 @@
 
 /* HP tinggi (390 x 844 ke atas): kartu adopsi lebih besar dan isinya berada di tengah layar. */
 @media (max-width: 1023px) and (min-height: 820px) {
+  .slide {
+    gap: var(--space-6);
+  }
+
+  .scene {
+    zoom: 1.2;
+  }
+
+  .buddy {
+    zoom: 1.7;
+  }
+
   .adopt {
     justify-content: center;
     gap: var(--space-4);
