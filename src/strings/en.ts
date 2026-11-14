@@ -1523,7 +1523,6 @@ export const t: Strings = {
     previewing: (name: string) => `${name}, trying on`,
     trying: (name: string) => `Trying: ${name}`,
     tier: { biasa: 'Common', spesial: 'Special', langka: 'Rare', eksklusif: 'Exclusive' },
-    priceTier: (price: number, tier: string) => `${formatNumber(price)} · ${tier}`,
     cityLocked: 'Opens in its city',
     pick: 'Tap a set to try it on your cat.',
     buy: (price: number) => `Buy · ${formatNumber(price)}`,
