@@ -6,9 +6,10 @@
 //       set-body) diganti magenta;
 //   fur isian dan corak bulu badan, lengan, dan ekor diganti hijau;
 //   mk  hanya topeng siluet baju (elemen .mk: badan baju dan tabung lengan baju), putih di atas hitam;
+//   kain hanya isian kain dasar (.kain) satu warna: piksel lain di dalam topeng (kikis 1 px) berarti retakan;
 //   seam jahitan bahu (.seam) sian, garis siluet merah: per sisi satu komponen terhubung, ujungnya menyentuh
 //       siluet, dan kiri-kanan cerminan di frame pertama (hanya diam dan jalan, SEAM_MOODS).
-// Piksel magenta atau hijau di dalam topeng yang dikikis 2 px harus nol. Telapak di ujung manset dan kaki di
+// Piksel magenta di dalam topeng yang dikikis 2 px dan piksel hijau di seluruh topeng (tanpa kikis) harus nol. Telapak di ujung manset dan kaki di
 // bawah kelim ada di luar topeng, jadi boleh terlihat.
 //
 // Pakai: node tools/costume-check/check.mjs <sets.json> [folder-keluaran]
@@ -70,6 +71,11 @@ body { margin: 0; background: #000; }
 .v-mk svg [data-arm] * { visibility: visible; fill: #000 !important; stroke: #000 !important; }
 /* Isi clipPath tidak digambar langsung, tapi harus tetap terlihat supaya potongannya bekerja. */
 .v-mk svg clipPath, .v-mk svg clipPath * { visibility: visible; }
+/* Kain dasar saja (.kain), satu warna rata: piksel lain di dalam topeng berarti retakan atau celah antarbagian. */
+.v-kain svg * { visibility: hidden; }
+.v-kain svg clipPath, .v-kain svg clipPath * { visibility: visible; }
+.v-kain svg .kain { visibility: visible; fill: #0000ff !important; }
+.v-kain .shadow { display: none; }
 /* Jahitan bahu (.seam) sian; garis siluet, garis maskot, dan kepala merah. */
 .v-seam .seam { stroke: #00ffff !important; }
 .v-seam .olx, .v-seam .ol path, .v-seam .ol * { stroke: #ff0000 !important; }
@@ -100,6 +106,9 @@ function dressSource() {
         const os = whole.querySelector('[data-arm-ol="' + side + '"]')
         if (fill && fs) for (const c of [...fill.children]) fs.append(c.cloneNode(true))
         if (ol && os) for (const c of [...ol.children]) os.append(c.cloneNode(true))
+        // Saat memakai set, lengan bulu rig disembunyikan; hanya salinan telapak di grup tabung yang terlihat.
+        if (set.hideArms)
+          for (const g of [fill, ol]) if (g) for (const c of [...g.children]) if (c.tagName !== 'clipPath') c.remove()
       }
     }
     root.setAttribute('viewBox', box)
@@ -121,7 +130,7 @@ await tab.setContent(page)
 await tab.addScriptTag({ content: dressSource() })
 fs.mkdirSync(outDir, { recursive: true })
 
-const VARIANTS = ['ln', 'fur', 'mk', 'plain', 'seam']
+const VARIANTS = ['ln', 'fur', 'mk', 'plain', 'seam', 'kain']
 const SEAM_MOODS = (process.env.SEAM_MOODS ?? 'idle,walk').split(',')
 const results = []
 for (const mood of MOODS) {
@@ -156,7 +165,7 @@ for (const mood of MOODS) {
     const shot = await tab.locator('#grid').screenshot()
     if (process.env.DEBUG && f === 0) fs.writeFileSync(path.join(outDir, `grid-${mood}.png`), shot)
     const counts = await tab.evaluate(
-      async ({ b64, n, W, H, VARIANTS, debug, ER, seamCheck, first }) => {
+      async ({ b64, n, W, H, VARIANTS, debug, ER, ERF, seamCheck, first, kainCheck }) => {
         const img = await createImageBitmap(
           await (await fetch('data:image/png;base64,' + b64)).blob(),
         )
@@ -175,25 +184,32 @@ for (const mood of MOODS) {
           const mask = new Uint8Array(W * H)
           for (let y = 0; y < H; y++)
             for (let x = 0; x < W; x++) mask[y * W + x] = data[px(mx + x, my + y)] > 128 ? 1 : 0
-          // Kikis ER px (bawaan 2).
-          const er = new Uint8Array(W * H)
-          for (let y = ER; y < H - ER; y++)
-            for (let x = ER; x < W - ER; x++) {
-              let ok = 1
-              for (let dy = -ER; dy <= ER && ok; dy++)
-                for (let dx = -ER; dx <= ER; dx++)
-                  if (!mask[(y + dy) * W + x + dx]) {
-                    ok = 0
-                    break
-                  }
-              er[y * W + x] = ok
-            }
-          const count = (vi, test) => {
+          const erode = (e) => {
+            if (!e) return mask
+            const out = new Uint8Array(W * H)
+            for (let y = e; y < H - e; y++)
+              for (let x = e; x < W - e; x++) {
+                let ok = 1
+                for (let dy = -e; dy <= e && ok; dy++)
+                  for (let dx = -e; dx <= e; dx++)
+                    if (!mask[(y + dy) * W + x + dx]) {
+                      ok = 0
+                      break
+                    }
+                out[y * W + x] = ok
+              }
+            return out
+          }
+          // Garis: topeng dikikis ER px (bawaan 2). Bulu: tanpa kikis (ERF, bawaan 0). Retakan kain: kikis 1 px.
+          const er = erode(ER)
+          const erFur = erode(ERF)
+          const erKain = erode(1)
+          const count = (vi, test, m = er) => {
             const [ox, oy] = cellAt(vi)
             let c = 0
             for (let y = 0; y < H; y++)
               for (let x = 0; x < W; x++)
-                if (er[y * W + x]) {
+                if (m[y * W + x]) {
                   const i = px(ox + x, oy + y)
                   if (test(data[i], data[i + 1], data[i + 2])) c++
                 }
@@ -201,7 +217,14 @@ for (const mood of MOODS) {
           }
           const item = {
             line: count(VARIANTS.indexOf('ln'), (r, gg, b) => r > 180 && b > 180 && gg < 90),
-            fur: count(VARIANTS.indexOf('fur'), (r, gg, b) => gg > 180 && r < 90 && b < 90),
+            fur: count(VARIANTS.indexOf('fur'), (r, gg, b) => gg > 180 && r < 90 && b < 90, erFur),
+            crack: kainCheck
+              ? count(
+                  VARIANTS.indexOf('kain'),
+                  (r, gg, b) => !(b > 200 && r < 60 && gg < 60),
+                  erKain,
+                )
+              : 0,
           }
           if (seamCheck) {
             // Jahitan: per sisi tepat satu komponen terhubung, ujungnya menyentuh garis siluet (merah dalam 2 px),
@@ -318,6 +341,8 @@ for (const mood of MOODS) {
         VARIANTS,
         debug: !!process.env.DEBUG && f === 0,
         ER: Number(process.env.ERODE ?? 2),
+        ERF: Number(process.env.ERODE_FUR ?? 0),
+        kainCheck: !process.env.NO_KAIN,
         seamCheck: SEAM_MOODS.includes(mood),
         first: f === 0,
       },
@@ -331,7 +356,7 @@ for (const mood of MOODS) {
     for (const set of sets)
       for (const cat of CATS) {
         const c = counts[g++]
-        if (c.line || c.fur || c.seamFail) {
+        if (c.line || c.fur || c.seamFail || c.crack) {
           const key = `${set.id}|${cat}`
           const list = fails.get(key) ?? []
           list.push({ t: +(t / 1000).toFixed(2), ...c })
@@ -363,6 +388,7 @@ for (const mood of MOODS) {
         failed: list.length,
         maxLine: Math.max(0, ...list.map((x) => x.line)),
         maxFur: Math.max(0, ...list.map((x) => x.fur)),
+        maxCrack: Math.max(0, ...list.map((x) => x.crack ?? 0)),
         seamFailed: list.filter((x) => x.seamFail).length,
         seamSample: list.find((x) => x.seamFail)?.seam ?? null,
         times: list.slice(0, 12).map((x) => x.t),
@@ -377,6 +403,6 @@ console.log(`${failed} dari ${total} frame gagal`)
 for (const r of results)
   if (r.failed)
     console.log(
-      `  ${r.set} ${r.cat} ${r.mood}: ${r.failed}/${r.frames} frame, garis ${r.maxLine} px, bulu ${r.maxFur} px, jahitan ${r.seamFailed} frame ${r.seamSample ? JSON.stringify(r.seamSample) : ''}`,
+      `  ${r.set} ${r.cat} ${r.mood}: ${r.failed}/${r.frames} frame, garis ${r.maxLine} px, bulu ${r.maxFur} px, retak ${r.maxCrack} px, jahitan ${r.seamFailed} frame ${r.seamSample ? JSON.stringify(r.seamSample) : ''}`,
     )
 process.exit(failed ? 2 : 0)
