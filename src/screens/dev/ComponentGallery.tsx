@@ -18,7 +18,7 @@ import {
 } from '@/components/ui'
 import { HintText } from '@/components/exercises/HintText'
 import { CAT_MOODS, type CatMood } from '@/domain/mascot'
-import { AidContext, FULL_AID, KANA_READER_AID } from '@/hooks/useReadingAid'
+import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { t } from '@/strings'
 import styles from './ComponentGallery.module.css'
 
@@ -171,7 +171,7 @@ export function ComponentGallery() {
       </Section>
 
       <Section title="Bacaan kalimat (furigana)">
-        <AidContext value={KANA_READER_AID}>
+        <AidContext value={{ ...FULL_AID, romaji: false }}>
           <ReadingSamples />
         </AidContext>
       </Section>
@@ -279,7 +279,7 @@ function ReadingSamples() {
       <HintText text="白いスカートをはいている人はだれですか。" />
       <div className={styles.row} data-testid="tiles">
         {TILE_SAMPLES.map((token) => (
-          <HintText key={token} text={token} hints={false} group={TILE_SAMPLES} />
+          <HintText key={token} text={token} hints={false} fit />
         ))}
       </div>
       {READING_SAMPLES.map((text) => (

@@ -102,6 +102,12 @@ const routes: RouteObject[] = [
                 Component: (await import('@/screens/dev/ComponentGallery')).ComponentGallery,
               }),
             },
+            {
+              path: '_bacaan',
+              lazy: async () => ({
+                Component: (await import('@/screens/dev/ReadingSweep')).ReadingSweep,
+              }),
+            },
           ]
         : []),
       {

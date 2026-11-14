@@ -394,7 +394,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                   className={styles.choice}
                   onClick={() => choose(choice)}
                 >
-                  <HintText text={choice} hints={false} />
+                  <HintText text={choice} hints={false} fit />
                 </ChoiceButton>
               ))}
             </div>

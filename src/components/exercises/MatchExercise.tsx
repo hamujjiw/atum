@@ -106,6 +106,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
             text={entry.text}
             hints={false}
             furigana={!kanjiDrill}
+            fit
             className={styles.rubyBox}
           />
         ) : (

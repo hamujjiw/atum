@@ -6,9 +6,35 @@
   line-height: 2;
 }
 
-/* Bacaan di tengah atas kata utuh; kata tidak direnggangkan kalau romajinya lebih lebar. */
+/* Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). */
 .text ruby {
   ruby-align: center;
+}
+
+/*
+ * Satu kata beserta tanda baca sesudahnya: baris tidak patah di antara keduanya (white-space di kelompok),
+ * tapi kata yang lebih lebar dari kotaknya boleh patah di batas huruf (white-space di dalam kata).
+ */
+.group {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.inner {
+  white-space: normal;
+}
+
+.fit {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Pengukuran useFitText: lebar alami kata tanpa dibungkus. */
+.text[data-measuring] .group,
+.text[data-measuring] .inner {
+  max-width: none;
+  white-space: nowrap;
 }
 
 .text rt {
@@ -31,14 +57,13 @@
   visibility: hidden;
 }
 
-.plainWord {
+.spaced {
   margin: 0 2px;
 }
 
 .word {
   position: relative;
   display: inline;
-  margin: 0 2px;
   padding: 6px 0;
   background-image: linear-gradient(to right, var(--color-text-muted) 45%, transparent 45%);
   background-position: 0 calc(100% - 4px);

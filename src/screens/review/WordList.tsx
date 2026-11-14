@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
-import { Icon, Jp, Paw } from '@/components/ui'
+import { Icon, Paw } from '@/components/ui'
 import { allUnits } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { HintText } from '@/components/exercises/HintText'
 import styles from './Review.module.css'
 
 type Filter = 'all' | 'vocab' | 'pattern' | 'weak'
@@ -83,7 +84,7 @@ export function WordList() {
                 <Icon name="volume" size={20} />
               </button>
               <span className={page.grow}>
-                <Jp className={styles.wordJp}>{item.jp}</Jp>
+                <HintText text={item.jp} hints={false} className={styles.wordJp} />
                 <span className={page.small}>
                   {item.romaji ? `${item.romaji} · ${item.meaning ?? ''}` : item.meaning}
                 </span>
