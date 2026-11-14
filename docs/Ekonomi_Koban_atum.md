@@ -2,6 +2,8 @@
 
 Status: **usulan, menunggu persetujuan pemilik** (14 November 2026). Mengikuti `docs/Pedoman_Kurikulum_atum.md` G23 (hadiah mengakui pencapaian bermakna). Menggantikan aturan "1 XP = 1 koban" di `docs/PRD_Kostum_atum.md` dan `docs/PRD_Kostum_Set_atum.md` setelah disetujui. Harga set tidak berubah. Langkah kerja K1 sampai K3 ada di `docs/Rencana_Eksekusi_atum.md` bagian "Ekonomi koban".
 
+Ringkasan untuk pemilik: artifact "Pedoman kurikulum atum" bagian 4, https://claude.ai/artifact/WnDD287UTyNf58yce3sFjL
+
 ## 1. Masalah sekarang
 
 - `kobanFromXp` di `src/domain/closet.ts`: setiap 1 XP memberi 1 koban, dan saldo dihitung dari XP total (`balance = xpTotal + bonus - spent`).
