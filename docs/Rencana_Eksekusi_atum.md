@@ -19,7 +19,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/Kurikulum_Kota4_atum.md` | Rancangan Kota 4 Kobe, perluasan tab Kata dan kanji, aset dan suara; langkah B0 sampai B16 di bagian Kobe, Kata, dan Kanji |
 | `docs/PRD_Portal_JLPT_atum.md` | Portal JLPT berbayar (N5 sampai N3) di menu Lainnya, fase J0 sampai J25, dikerjakan setelah Kobe |
 | `docs/Restrukturisasi_Kurikulum_atum.md` | Audit kurikulum (pengulangan, relevansi, soal rancu), Fukuoka baru 16 unit dengan satu topik per paw, aturan pengulangan dan anti-rancu, migrasi, disesuaikan dengan Pedoman; langkah R0 sampai R10 di bagian Restrukturisasi kurikulum |
-| `docs/Pedoman_Kurikulum_atum.md` | Pedoman kurikulum berbasis riset (aturan G1 sampai G23, daftar periksa unit); acuan tertinggi untuk semua spesifikasi konten dan langkah R |
+| `docs/Pedoman_Kurikulum_atum.md` | Pedoman kurikulum berbasis riset (aturan G1 sampai G43: kurikulum G1 sampai G23, huruf dan kanji G24 sampai G38, tab Kata G39 sampai G43; daftar periksa unit); acuan tertinggi untuk semua spesifikasi konten, langkah R, dan langkah H |
 | `docs/Ekonomi_Koban_atum.md` | Koban dari pencapaian bermakna dengan batas harian, tercatat terpisah dari XP; langkah K1 sampai K3 di bagian Ekonomi koban |
 | `docs/Serah_Terima_Pilot_atum.md` | Peran pilot, cara mengatur sesi, keadaan proyek sekarang |
 | `docs/Prompt_Pilot_atum.md` | Prompt pembuka untuk sesi pilot baru |
@@ -406,7 +406,7 @@ Acuan tertinggi: **`docs/Pedoman_Kurikulum_atum.md`** (aturan G1 sampai G23 berb
 
 | Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
 | --- | --- | --- | --- | --- | --- | --- |
-| R0 | (pemilik) | | Menyetujui Pedoman dan Restrukturisasi bagian 4 (keputusan 1 sampai 10) | | | |
+| R0 | (pemilik) | | Menyetujui Pedoman (termasuk bagian 13 sampai 16) dan Restrukturisasi bagian 4 (keputusan 1 sampai 11) | | | |
 | R1 | Sonnet | sedang | Pemeriksa Pedoman: anti-rancu (G20), batas pengulangan (G16), proporsi jenis soal (G19), soal bukti per paw (G4), `explanation` soal bentuk (G21); penolakan untuk spesifikasi bertanda `strict`, peringatan untuk kota lama; laporan per kota | `core.py`, `scripts/check-content.mjs`, `tools/content-generator/audit.py` | diff `content/` kosong; `audit.py` mencetak angka yang sama dengan Restrukturisasi bagian 1 | R0 |
 | R2 | **Opus** | besar | Spesifikasi Fukuoka baru 16 unit, 8 tahap, paw 2 sesi (unit katakana dibubarkan jadi Di konbini dan Di toko); huruf dilepas dari pemilihan kata; `alt_jp`, `context`; ulangan unit kumulatif; can-do kota baru | `kota1/g1.py` sampai `g8.py`, `core.py`, `build.py`, `content/` | `strict` lolos tanpa peringatan; `check:content` lolos; tabel isi per paw sama dengan Restrukturisasi 2.5 | R1 |
 | R3 | **Opus** | sedang | Naskah obrolan kucing (8), cerita bergambar (8), papan kota, dan surat yang terikat ke tahap Fukuoka | `kota1/chats1.py`, `stories1.py`, `mnn1/signs.py`, `tegami/naskah.py` | `tegami/check_cerita.py` dan `check_naskah.py` 0 masalah | R2 |
@@ -442,6 +442,7 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 2. Pakai ulang semua id butir Fukuoka lama (vocab:*, pattern:*). Pindahkan vocab:mouichido, vocab:yukkuri, vocab:chigaimasu, vocab:sukoshi, vocab:densha, vocab:raamen ke Fukuoka dengan id yang sama dan cabut intro-nya di kota asal (mnn1/, kota2/, kota4/), diganti word() seperti kata lama lain. Butir baru (kaishain, wakarimasen sebagai ungkapan, ane/ani bila dipakai, dll.) mendapat id baru yang belum pernah ada di content/items.json.
 3. Lepaskan huruf dari pemilihan kata: di core.py, kota beginner boleh menampilkan ungkapan yang hurufnya belum dikenalkan (romaji dan suara tetap), teach_letters tetap paling banyak 4 huruf baru per sesi dari kata paw itu dan paling banyak 3 soal huruf, check_letters hanya memeriksa soal baca huruf. Pastikan semua kana tetap tamat di Fukuoka (LETTER_UNITS dan LETTER_QUEUE disesuaikan).
 4. Warmup: kata baru 2 soal kata (kenalkan lalu dengar atau arti), pasangkan hanya di sesi 2. Isi tiap sesi dengan kalimat situasi yang cukup banyak supaya batas G16 tercapai tanpa mengulang dan proporsi G19 terpenuhi; sesi terakhir tiap paw punya minimal 2 soal bukti (G4); soal bentuk diberi explanation (G21); pakai context dan alt_jp di mana prompt bisa rancu. Ungkapan seperti わかりません diajarkan utuh dengan id ungkapan sendiri (G12). Ulangan unit: minimal 30% soal situasi atau balasan, dan mulai f-u3 memuat 20 sampai 30% soal dari dua unit sebelumnya (G22).
+4b. Huruf dan tab Kata (Pedoman G24, G27, G39; butuh H1): paling banyak 4 huruf baru per sesi dari kata paw, pasangan huruf mirip (シ/ツ, ソ/ン, ぬ/め, わ/れ/ね) tidak dikenalkan di sesi yang sama, dan kata benda bergambar Fukuoka lama yang tidak lagi dikenalkan di pelajaran ditulis collect() di unit baru yang topiknya paling dekat, supaya pemeriksa words-baseline lolos (tidak ada kata yang hilang dari tab Kata).
 5. Hapus kota1/f1.py sampai f4.py dari build.py setelah g*.py lengkap (berkasnya dihapus, riwayat ada di git). Tulis tabel butir per unit lama (k1-u*) dan baru (f-u*) ke content/migrations/fukuoka-v10.json untuk R4. Naikkan CONTENT_VERSION ke 10.
 6. python3 tools/content-generator/build.py, npm run format, npm run check:content. Teks Indonesia baru masuk content/i18n/en.json lewat generator.
 7. Tulis docs/Kurikulum_Kota1_atum.md ulang sesuai isi baru (tabel per paw dengan can-do dan soal buktinya), tandai docs/Pemetaan_Kota1_atum.md sebagai digantikan untuk Fukuoka. Tempel keluaran audit.py (G16, G19, G20) untuk Fukuoka di ringkasan.
@@ -524,6 +525,79 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 3. Teks di src/strings/id.ts dan en.ts sesuai CLAUDE.md aturan 3. Token desain saja.
 4. Perbarui docs/Keputusan_atum.md bagian 6 (Profil).
 Tes: tes unit domain, lalu npx playwright test tests/e2e/screens.spec.ts --trace off.
+```
+
+## Huruf, kanji, dan Kata (usulan 14 November 2026)
+
+Acuan: **`docs/Pedoman_Kurikulum_atum.md` bagian 13 sampai 16** (G24 sampai G43; keputusan pemilik di 16.3) dan `docs/Restrukturisasi_Kurikulum_atum.md` bagian 3.7. Semua langkah menunggu R0. Ringkasan untuk pemilik: artifact "Pedoman kurikulum atum" https://claude.ai/artifact/WnDD287UTyNf58yce3sFjL
+
+| Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
+| --- | --- | --- | --- | --- | --- | --- |
+| H1 | Sonnet | kecil | Generator dan pemeriksa: `collect()` kata koleksi, daftar dasar id tab Kata dan pemeriksa kata hilang, pasangan huruf mirip tidak di sesi yang sama, kanji tanpa kata yang dikenal, `kanji(..., hint=)` | `core.py`, `build.py`, `scripts/check-content.mjs`, `content/migrations/words-baseline.json` | diff `content/` kosong selain daftar dasar; `check:content` lolos | R0; **sebelum R2** |
+| H2 | Sonnet | kecil | Romaji per huruf (G30): Nyala hanya untuk huruf di bawah level 2; status lancar (G29); kartu saran mematikan romaji sekali per aksara | `src/domain/readingMode.ts`, `kanaSession.ts`, komponen bacaan, `id.ts`, `en.ts` | tes unit domain; `tests/e2e/domain.spec.ts`, `flows.spec.ts`, `screens.spec.ts` | sesi tampilan romaji per huruf selesai |
+| H3 | Sonnet | sedang | Tab Huruf: kartu kontras dan petunjuk bentuk kana; kartu kanji mulai dari kata, komponen dan pengait, bacaan sesudah menjawab, frekuensi pemecah seri, menggores kanji opsional (pengaturan bawaan Mati), tawaran Furigana Otomatis sekali | `kanaSession.ts`, `kanjiSession.ts`, `src/screens/kana/`, `TraceExercise`, `id.ts`, `en.ts` | tes domain di `tests/e2e/domain.spec.ts`; tab Huruf di `flows.spec.ts` | H4 |
+| H4 | **Opus** | sedang | Konten: petunjuk bentuk sekitar 40 kana di pasangan mirip, pengait komponen 253 kanji (Indonesia dan Inggris), kata koleksi kota lain (opsional, paling banyak 4 per unit) | `tools/content-generator/kana_hints.py`, spesifikasi `kanji()` per kota, `content/i18n/en.json` | `check:content` lolos; tabel contoh untuk pemilik | H1 |
+| H5 | Sonnet | sedang | Tab Kata: judul topik unit, dengar lalu pilih, soal produktif untuk kata level 2, satu jadwal hafalan per kata (G42), "N kata kamu ingat" | `wordSession.ts`, `srs.ts`, `practice.ts`, `sessionMix.ts`, `src/screens/words/`, `id.ts`, `en.ts` | tes unit domain; `tests/e2e/domain.spec.ts`, `flows.spec.ts` | R4; berbagi `rememberedCount` dengan R10 |
+
+Urutan: H1 sebelum R2, lalu H4, H3; H2 kapan saja setelah sesi romaji per huruf; H5 setelah R4. Tidak ada migrasi skema Supabase.
+
+### Prompt Huruf, kanji, dan Kata
+
+**H1 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H1 di docs/Rencana_Eksekusi_atum.md (bagian Huruf, kanji, dan Kata). Acuan: docs/Pedoman_Kurikulum_atum.md G24, G27, G33, G34, G39.
+1. core.py: collect('kana', emoji, arti_id, arti_en) mendaftarkan kata koleksi untuk unit yang sedang ditulis: butir vocab biasa (id tetap aturan lama), ikut words unit itu di stages.json lewat unit_meta, tetapi tidak dipakai soal pelajaran dan tidak dihitung "kenalkan dulu". Paling banyak 4 per unit (galat kalau lebih).
+2. Tulis content/migrations/words-baseline.json: semua id di words semua unit saat ini. check:content gagal kalau ada id baseline yang tidak ada lagi di words mana pun.
+3. Pemeriksa huruf: galat kalau dua huruf dari kelompok yang sama di src/domain/confusable.ts dikenalkan di satu sesi (teach_letters); daftar kelompoknya dibaca dari satu sumber (ekspor ke JSON atau salin dengan tes kesamaan).
+4. kanji(..., hint=('id','en')) opsional, ditulis ke items.json sebagai hint; peringatan kalau kanji dikenalkan di unit yang belum punya satu kata pun yang memakainya dan sudah dikenal.
+5. build.py, npm run format, npm run check:content: diff content/ kosong selain berkas baseline. Perbarui docs/Keputusan_atum.md bagian 2 (Pemeriksaan konten) dan 3 (Tab Kata).
+Tes: tidak perlu e2e.
+```
+
+**H2 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H2 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G29 dan G30. Mulai hanya kalau tampilan romaji per huruf (Nyala/Mati) sudah tergabung ke branch default; baca dulu kodenya dan Keputusan bagian 1 (Bantuan romaji).
+1. Nyala: romaji per huruf hanya di bawah huruf yang levelnya di bawah 2 (fungsi murni di src/domain/readingMode.ts atau berkas yang dipakai sesi itu). Mati: tanpa romaji, ketuk kata tetap memberi bacaan. Soal huruf dan tes penempatan tanpa romaji.
+2. kanaFluency(srs, stats) di src/domain: lancar = level 4 ke atas dan rata-rata waktu jawab soal baca huruf (L01) di Latihan terakhir di bawah 3 detik. Simpan waktu yang dibutuhkan lewat progressService tanpa mengubah bentuk data kalau bisa; kalau harus berubah, ikuti aturan CURRICULUM_VERSION dan migrasi di CLAUDE.md.
+3. Kartu saran sekali per aksara saat semua huruf aksara itu lancar atau ujian gerbang kana lulus: "Kamu sudah lancar baca hiragana. Coba matikan romaji?" dengan tombol Matikan dan Nanti saja; penanda di settings tanpa migrasi. Teks di id.ts dan en.ts (CLAUDE.md aturan 3).
+4. Perbarui docs/Keputusan_atum.md bagian 1 (Bantuan romaji) dan 3 (Kana).
+Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts tests/e2e/screens.spec.ts --trace off.
+```
+
+**H3 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H3 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G26, G27, G31 sampai G38. Butuh H4 (hint kana dan kanji di content/).
+1. Kana: sesi sesudah anggota kedua pasangan mirip dikenalkan memuat satu kartu kontras dan dua soal pembeda (pengecoh pasangannya); petunjuk bentuk tampil sebagai baris yang bisa diketuk di kartu huruf baru, tidak dibacakan dan tidak diuji. Yang melewati menulis mendapat satu soal susun huruf atau pembeda.
+2. Kanji (src/domain/kanjiSession.ts dan kartu kenalan): kartu dimulai dari kata yang sudah dikenal (bacaan kana lalu bentuk kanjinya), lalu kanji dengan arti, bacaan yang dipakai kata itu, dan hint komponen; bacaan lain kecil. Di Pelajari dan Latihan kanji, kanji tampil tanpa furigana dan bacaan muncul di lembar umpan balik. kanjiOrder memakai frekuensi sebagai pemecah seri (tabel frekuensi di content, dibuat generator; kalau belum ada sumber yang bisa diunduh, pakai urutan sekarang dan catat).
+3. Menggores kanji opsional: satu soal L08 dipandu di Pelajari kanji untuk kanji paling banyak 8 goresan, hanya kalau pengaturan "Latihan menulis kanji" Nyala (bawaan Mati), bisa dilewati, tidak dihitung kemajuan.
+4. Tawaran sekali pindah Furigana ke Otomatis setelah kanji pertama dipelajari (penanda di settings).
+5. Teks id.ts dan en.ts; perbarui docs/Keputusan_atum.md bagian 2 (Kanji) dan 3 (Tab Huruf, Kana, Menulis huruf).
+Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts --trace off; tangkapan layar kartu kanji 360 x 640.
+```
+
+**H4 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H4 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G25, G34, G39. Butuh H1.
+1. Petunjuk bentuk (Indonesia dan Inggris, paling banyak 8 kata) untuk tiap huruf di kelompok src/domain/confusable.ts, menekankan beda dengan pasangannya ("ツ: dua titik di atas, goresan turun dari atas"). Simpan di tools/content-generator/kana_hints.py, ditulis generator ke content/kana.json.
+2. Pengait komponen untuk 253 kanji lewat kanji(..., hint=): satu komponen yang muncul di minimal 3 kanji atum (hitung dengan audit.py), satu kalimat pengait yang jujur tentang bentuknya; kanji tanpa komponen yang berguna cukup gambaran bentuk atau dikosongkan. Jangan mengarang asal-usul huruf.
+3. Opsional: kata koleksi Hiroshima, Okayama, dan Kobe (paling banyak 4 per unit, kata benda bergambar sesuai topik unit, frekuensi tinggi).
+4. build.py, npm run format, npm run check:content. Tabel 20 contoh (kana dan kanji) di ringkasan untuk pemilik.
+Jangan merekam suara (petunjuk tidak dibacakan).
+```
+
+**H5 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H5 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G40 sampai G43. Butuh R4.
+1. Papan tab Kata: judul topik unit (title unit dari stages.json) di atas tiap kelompok; kepala papan "N kata kamu ingat" (level 4 ke atas di srs.words atau srs.items, sekali per id; pakai rememberedCount yang sama dengan R10, buat kalau R10 belum jalan).
+2. wordSession.ts: Pelajari kata tidak memilih tiga kata dengan kategori sempit yang sama kalau ada pilihan lain (pakai kategori emoji atau kolom kategori dari generator); tambah soal dengar lalu pilih (tanpa gambar) dan, untuk kata level 2 ke atas di Latihan, soal susun huruf; proporsi mengikuti tabel G41.
+3. Satu jadwal (G42): jawaban benar atas kata di pelajaran, Ulangan, atau tab Kata juga dicatat ke jadwal lain kalau jatuh tempo di sana; kata yang sudah benar hari ini tidak diambil jalur lain hari itu (sessionMix, practice, wordSession). Tanpa migrasi skema.
+4. Teks id.ts dan en.ts; perbarui docs/Keputusan_atum.md bagian 1 (SRS, Penyusun sesi) dan 3 (Tab Kata, Tab Ulangan).
+Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flows.spec.ts --trace off.
 ```
 
 ## Ekonomi koban (usulan 14 November 2026)
