@@ -551,13 +551,35 @@ def render_text(text, uid):
         return text
     at = unit_index(uid)
     out = ''
+    prev = None
     for tok, kind in segment(text):
         form = KANJI_FORMS.get(tok) if kind == 'w' else None
-        if form and unit_index(form[1]) <= at:
+        if form and unit_index(form[1]) <= at and not _is_auxiliary(prev, tok):
             tok = form[0]
             USED_TOKENS.add(tok)
         out += tok
+        prev = tok if kind == 'w' else None
     return out
+
+
+# Kata bantu yang tulisannya sama dengan kata mandiri tetap kana: 書いておきます bukan 書いて起きます,
+# 分かりやすい bukan 分かり安い. Kunci: butir kata, nilai: bentuk kata sebelumnya yang membuatnya bantu.
+TE_AUX = {'okimasu', 'mimasu', 'kimasu', 'ikimasu', 'agemasu', 'moraimasu', 'kuremasu', 'shimaimasu', 'imasu',
+          'arimasu', 'kudasai', 'misemasu'}
+STEM_AUX = {'yasui', 'nikui', 'hajimemasu', 'owarimasu', 'tsuzukemasu', 'dashimasu', 'sugimasu'}
+
+
+def _is_auxiliary(prev, tok):
+    """`tok` memakai kana yang punya bentuk kanji mandiri, tapi di sini kata bantu sesudah bentuk te atau pangkal."""
+    entry, before = DICT.get(tok), DICT.get(prev) if prev else None
+    if not entry or not before or before.get('pos') != 'v':
+        return False
+    key = (entry.get('item') or '').removeprefix('vocab:')
+    if key in TE_AUX:
+        return prev[-1] in 'てで'
+    if key in STEM_AUX:
+        return before.get('form') == 'stem'
+    return False
 
 
 _KEEP = {'audioText', 'romaji', 'id', 'meaning', 'items', 'itemId'}

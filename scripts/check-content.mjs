@@ -380,6 +380,29 @@ function findOMachi(value, where, file) {
     for (const item of Object.values(value)) findOMachi(item, here, file)
   }
 }
+// Kata bantu tetap kana: 書いておきます (bukan 書いて起きます), わかりやすい (bukan わかり安い). Kata kerja kanji sesudah
+// bentuk te dan 安い sesudah pangkal kata kerja hampir pasti salah pilih (generator: core.py _is_auxiliary).
+const AUXILIARY_MISUSE = [
+  [
+    /[てで](?:起き|上げ|貰|呉れ|仕舞|有り|居ま|居る)/,
+    'kata bantu ておく/てあげる/てもらう/てくれる/てしまう/ている ditulis kanji',
+  ],
+  [
+    /(?<![らよ])[いきぎしじちにひびみり]安(?:い|く|かっ|さ|そう)/,
+    '〜やすい (mudah) ditulis 安い (murah)',
+  ],
+]
+function findAuxiliaryKanji(value, where, file) {
+  if (typeof value === 'string') {
+    for (const [pattern, why] of AUXILIARY_MISUSE)
+      if (pattern.test(value)) problems.push(`${file} ${where}: ${why} di "${value}"`)
+  } else if (Array.isArray(value)) value.forEach((item) => findAuxiliaryKanji(item, where, file))
+  else if (value && typeof value === 'object') {
+    const here = typeof value.id === 'string' ? value.id : where
+    for (const [key, item] of Object.entries(value))
+      if (key !== 'meaning') findAuxiliaryKanji(item, here, file)
+  }
+}
 const contentFiles = (dir) =>
   readdirSync(new URL(`../content/${dir}`, import.meta.url), { withFileTypes: true }).flatMap(
     (entry) =>
@@ -391,7 +414,10 @@ const contentFiles = (dir) =>
           ? [`${dir}${entry.name}`]
           : [],
   )
-for (const file of contentFiles('')) findOMachi(read(file), '', file)
+for (const file of contentFiles('')) {
+  findOMachi(read(file), '', file)
+  findAuxiliaryKanji(read(file), '', file)
+}
 
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
