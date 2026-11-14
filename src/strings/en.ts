@@ -474,6 +474,12 @@ export const t: Strings = {
         'The Atomic Bomb Dome and Itsukushima Shrine both became UNESCO World Heritage Sites in 1996.',
         'Momiji manju, a maple leaf cake filled with red bean paste, comes from Miyajima.',
       ],
+      okayama: [
+        'Okayama Castle is nicknamed Crow Castle because of its black walls. A gold-plated shachi fish sits on its highest roof.',
+        'Korakuen in Okayama is one of the three most famous gardens in Japan. Cranes are kept there.',
+        'Okayama is called the Land of Sunshine because it gets some of the fewest rainy days in Japan.',
+        'The folktale of Momotaro, the boy born from a peach, comes from Okayama. Kibidango dumplings are his packed lunch.',
+      ],
       kobe: [
         'Kobe is one of the oldest ports in Japan. It opened to foreign ships in 1868.',
         'From Mount Rokko, the lights of Kobe look like a spread of jewels. People call it the ten million dollar night view.',
