@@ -54,8 +54,8 @@ RAKU_EKI = S('えきが近いので、毎日らくです。', 'Stasiunnya dekat,
              'The station is close, so every day is easy.')
 
 CARD_SHITA = card('V(kamus)ことにしました・ことにしています',
-                  'ことにしました artinya keputusan sudah kamu ambil sendiri: ひっこすことにしました. Bandingkan dengan つもりです, yang baru niat dan belum pasti. ことにしています artinya aturan yang kamu pegang sendiri: 六時におきることにしています.',
-                  'ことにしました means you made the decision yourself: ひっこすことにしました. Compare つもりです, which is only a plan and not settled yet. ことにしています means a rule you keep for yourself: 六時におきることにしています.',
+                  'ことにしました artinya keputusan sudah kamu ambil sendiri: 引っ越すことにしました. Bandingkan dengan つもりです, yang baru niat dan belum pasti. ことにしています artinya aturan yang kamu pegang sendiri: 六時におきることにしています.',
+                  'ことにしました means you made the decision yourself: 引っ越すことにしました. Compare つもりです, which is only a plan and not settled yet. ことにしています means a rule you keep for yourself: 六時におきることにしています.',
                   [HIKKOSU, TSUMORI_HIKKOSU, MAIASA])
 
 lesson(
