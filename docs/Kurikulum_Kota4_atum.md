@@ -69,7 +69,7 @@ Kosakata ditulis dalam kana seperti di spesifikasi; ⭐ = kata benda bergambar u
 | --- | --- | --- |
 | 1 | やちん 7.450, かぐ 7.322, ひとりぐらし 8.203, ふべん 7.540, くやくしょ 21.869 (役所 9.235), もえるごみ (燃える 8.563), びん 6.518, わけます 9.081, かいらんばん (回覧 38.217), **うつります 10.996** | **Diterapkan:** うつります diganti さがします (探す 1.951, cocok dengan mencari apartemen). きまり dihapus dari Unit 1 karena sama artinya dengan ルール di Unit 2. Sisanya tetap: kebutuhan pindahan, lapor alamat, dan aturan sampah. |
 | 2 | るす 12.646, たくはいびん (宅配 8.952), おれい 5.444, おすそわけ 38.920, ことづけ (tidak ada; 伝言 17.096), ベランダ 12.334, あずかります 25.387, とどけます 11.292, おたがいさま 28.089, ふざいひょう (不在 6.813), あてさき 28.240, さしだしにん (tidak ada), はいたつ 5.541, まちがえます 11.354, どうりで (道理 15.809) | **Disetujui, diterapkan B5:** ことづけ diganti れんらく (連絡 636; sudah dikenal sejak Hiroshima, jadi bukan kata baru dan Unit 3 berisi 14 kata); あてさき dan さしだしにん diganti へんじ (返事 3.302) dan ポスト (kotak pos, ⭐). Sisanya tetap (paket, tetangga, ungkapan bagian 5). |
-| 3 | エアコン 5.904, ストーブ 16.104, もうふ 10.487, よなか 5.388, ゆうべ 7.222, ねぶそく 18.658, ぐっすり 14.757, あたたかい 6.504, さめます 14.714, ひえます 20.450, つけっぱなし, あけっぱなし, せき 10.946, はなみず 15.586, ずつう 5.338, しんさつ 10.347, しょほうせん 15.917, たいおんけい (体温 9.511), はきけ 8.808, めまい 16.085, すっきり 8.172, なおります 6.968, ちゅうしゃ 6.629 | **Disetujui:** つけっぱなし dan あけっぱなし dijadikan bentuk pola (`compound`), bukan kosakata baru; slotnya diisi kata rumah yang umum. Kata klinik dan tidur tetap (kebutuhan ke dokter). |
+| 3 | エアコン 5.904, ストーブ 16.104, もうふ 10.487, よなか 5.388, ゆうべ 7.222, ねぶそく 18.658, ぐっすり 14.757, あたたかい 6.504, さめます 14.714, ひえます 20.450, つけっぱなし, あけっぱなし, せき 10.946, はなみず 15.586, ずつう 5.338, しんさつ 10.347, しょほうせん 15.917, たいおんけい (体温 9.511), はきけ 8.808, めまい 16.085, すっきり 8.172, なおります 6.968, ちゅうしゃ 6.629 | **Disetujui, diterapkan B6:** つけっぱなし dan あけっぱなし dijadikan bentuk pola (`compound`), bukan kosakata baru; slotnya diisi つけます (belum dikenal, dibutuhkan pola まま dan っぱなし), つめたい, dan まくら⭐. すっきり dihapus dari Unit 6 (frekuensi rendah, slotnya dipakai からだ untuk kanji 体). Kata klinik dan tidur tetap (kebutuhan ke dokter). |
 | 4 | やけい 14.427, ロープウェー, ちょうじょう 12.096, ハイキング 16.837, けしき 6.224, すずしい 10.493, けわしい 22.568, ふもと 19.584, へとへと (tidak ada), くらべます 5.302, にじ 5.419, ゆうだち 27.196, へります 6.513, ひろがります 5.618, やみます 21.072, だんだん 5.454 | **Disetujui:** けわしい diganti きつい (4.856), ふもと diganti さか (坂 2.832), へとへと dihapus (つかれます sudah ada), ゆうだち diganti あらし (嵐 2.772). Kata Rokko (やけい, ロープウェー) tetap sebagai warna Kobe. |
 | 5 | じちかい (自治 4.096), ちらし 9.051, しめきり 13.048, じゅうたい 7.472, ちこく 6.062, おうだんほどう (横断 8.395), まにあいます 8.433, たすけます 6.937, のりおくれます (乗り遅れ 18.330), ぶつかります 16.083, すべります 17.905, あぶなく 25.920, ほっと 7.647, ねぼう 18.372 | Tetap: semuanya kejadian sehari-hari untuk pola おかげで, せいで, ところでした. |
 | 6 | ひなんじょ (避難 2.561), ひじょうぐち (非常口 44.824), ぼうさい 6.343, かいちゅうでんとう (懐中 22.769), ペットボトル 9.653, ゆれます 9.390, かくれます 16.985, おちつきます 6.868, すぐに, くさとり, ごみひろい, あとかたづけ, かたづけます 13.220, はこびます 6.439, ならびます 5.372, まかせます 9.938, いやいや, でかけます 7.806 | **Disetujui:** かいちゅうでんとう diganti ライト (2.078); すぐに bukan kata baru (すぐ sudah dikenal), slotnya diisi kata lain. Kata siaga dan kegiatan warga tetap (papan 非常口, latihan bencana). |
@@ -124,14 +124,16 @@ Cerita besar kota: kucingmu **pindah dan tinggal** di apartemen dekat pelabuhan 
 **Unit 5 · Selagi Masih** (`k4-u5`). Can-do: bilang melakukan sesuatu selagi sempat, dan keadaan yang dibiarkan.
 - Pola: 〜うちに, 〜ないうちに, 〜まま, 〜っぱなし.
 - Kosakata (15): ふとん⭐, エアコン⭐, ストーブ⭐, もうふ⭐, ゆか, さめます, ひえます, つけっぱなし, あけっぱなし, よなか, ゆうべ, ねぶそく, ぐっすり, わかい, あたたかい.
-- Kanji: 熱 冷 温 消 付 寝 窓 (寝ます, まど, けします sudah dikenal).
+- Kosakata (16, dibangun B6): あたたかい, さめます, わかい, つめたい, ひえます, つけます, エアコン⭐, ストーブ⭐, ゆか, ふとん⭐, もうふ⭐, まくら⭐, よなか (langsung 夜中, kedua kanjinya sudah berkartu), ゆうべ, ねぶそく, ぐっすり. つけっぱなし dan あけっぱなし jadi bentuk pola; tab Kata 5.
+- Kanji (dibangun B6, sesuai rencana): 熱 冷 温 消 付 寝 窓. 冷 lewat 冷たい, 冷えます, 冷めます; 温 lewat 温かい (makanan dan minuman); 付 lewat 付けます (menyalakan), 消 lewat 消します, 熱 dan 窓 melekat ke ねつ dan まど.
 - Contoh: あたたかいうちに食べてください。 エアコンをつけたまま寝てしまいました。
 - Latar: rumah. Ngobrol.
 
 **Unit 6 · Di Klinik** (`k4-u6`). Can-do: menjelaskan gejala dan kebiasaan kepada dokter.
 - Pola: 〜ことがあります (kadang-kadang), 〜てばかりいます, 〜ずに, 〜ないで (tanpa).
 - Kosakata (17): ぐあい, せき⭐, はなみず⭐, ずつう⭐, しんさつ, ほけんしょう⭐, しょほうせん⭐, マスク⭐, たいおんけい⭐, はきけ, めまい, ほとんど, たまに, ときどき, すっきり, なおります, ちゅうしゃ⭐.
-- Kanji: 病 院 医 者 薬 痛 体 (びょういん, いしゃ, くすり, いたい sudah dikenal).
+- Kosakata (18, dibangun B6): ときどき, せき⭐, たまに, はなみず⭐, ずつう, めまい, はきけ, ぐあい, からだ, ほとんど, なおります, マスク⭐, たいおんけい⭐, しんさつ, ほけんしょう⭐, しょほうせん⭐, ちゅうしゃ⭐, おだいじに (ungkapan; sebelumnya hanya petunjuk ketuk di Okayama). すっきり dihapus, からだ ditambah untuk kanji 体; ずつう tanpa gambar supaya tab Kata 7. ずに dibuat per kata kerja (bentuk nai tanpa ない + ずに, bukan untuk します dan 来ます); てばかりいます diketuk sebagai ばかりいます supaya tidak terbaca "baru saja".
+- Kanji (dibangun B6, sesuai rencana): 病 院 医 者 薬 痛 体 (病院, 医者, 薬, 痛い sudah dikenal; 体 lewat からだ yang baru).
 - Contoh: ときどき夜にせきが出ることがあります。 朝ごはんを食べずに来ました。
 - Latar: klinik. Cerita. Surat `surat-k3`.
 
@@ -349,8 +351,8 @@ Urutan mengikuti dua alasan: (1) **kanji melekat ke kata yang sudah dikenal dulu
 | 2 | 所 捨 夜 静 音 守 燃 (B4 selesai; 所 lewat 住所 dan 近所) |
 | 3 | 貸 借 返 送 伝 頼 隣 (B5 selesai) |
 | 4 | 届 荷 物 遅 忘 違 必 (B5 selesai; 違 dan 必 menggantikan 着 dan 思) |
-| 5 | 熱 冷 温 消 付 寝 窓 |
-| 6 | 病 院 医 者 薬 痛 体 |
+| 5 | 熱 冷 温 消 付 寝 窓 (B6 selesai) |
+| 6 | 病 院 医 者 薬 痛 体 (B6 selesai; 体 lewat からだ) |
 | 7 | 登 寒 暑 海 港 景 色 |
 | 8 | 始* 終 続 変 動 空 暗 |
 | 9 | 知 案 内 予 定 説 明 |
