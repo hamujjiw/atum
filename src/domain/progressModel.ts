@@ -53,6 +53,14 @@ export const BADGE_IDS = [
   'tahan-banting',
   'tuan-rumah',
   'tamat-okayama',
+  'warga-kobe',
+  'tetangga-baik',
+  'sehat-selalu',
+  'pendaki-rokko',
+  'warta-lingkungan',
+  'warga-siaga',
+  'akrab-kobe',
+  'tamat-kobe',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 

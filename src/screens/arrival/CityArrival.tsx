@@ -13,7 +13,11 @@ import { t } from '@/strings'
 import { StationSign } from '../home/CityBoard'
 import styles from './CityArrival.module.css'
 
-const ART: Record<string, string> = { hiroshima: hiroshimaArt, okayama: okayamaArt }
+const ART: Record<string, string> = {
+  hiroshima: hiroshimaArt,
+  okayama: okayamaArt,
+  kobe: okayamaArt,
+}
 
 type Step = 'rush' | 'sign' | 'stamp' | 'done'
 

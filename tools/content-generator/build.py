@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'mnn1'))
 sys.path.insert(0, os.path.join(HERE, 'kota2'))
+sys.path.insert(0, os.path.join(HERE, 'kota4'))
 sys.path.insert(0, os.path.join(HERE, 'kota1'))
 
 import core  # noqa: E402
@@ -24,6 +25,8 @@ import letters  # noqa: E402
 KOTA1 = ['f1', 'f2', 'f3', 'f4']
 TAHAP = [f't{n}' for n in range(2, 9)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
+# Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
+KOTA4 = ['b0']
 CONTENT_VERSION = 9
 
 
@@ -49,6 +52,8 @@ def run_specs():
     importlib.import_module('chats2')
     importlib.import_module('stories')
     importlib.import_module('stories2')
+    for name in KOTA4:
+        importlib.import_module(name)
 
 
 def dump(path, data):
@@ -206,10 +211,10 @@ def write(root):
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
             entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
         entry['summary'] = summary
-        if core.KANJI_START in core.STAGES[sid]:
+        if core.KANJI_START in core.STAGES.get(sid, []):
             # Gerbang kana: tahap tempat kanji dimulai baru terbuka setelah ujian tahap sebelumnya lulus.
             entry['kanaGate'] = f'tahap-{core.CITY_STAGES[cid][number - 2]}-ujian'
-        entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES[sid])]
+        entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES.get(sid, []))]
         stages.append(entry)
     cities = [{**meta, 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]
     dump(f'{root}/stages.json', {'contentVersion': CONTENT_VERSION, 'cities': cities, 'stages': stages,

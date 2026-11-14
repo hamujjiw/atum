@@ -502,6 +502,11 @@ export const t = {
         'Okayama dijuluki negeri yang cerah karena hari hujannya termasuk yang paling sedikit di Jepang.',
         'Dongeng Momotaro, anak yang lahir dari buah persik, berasal dari Okayama. Kibidango adalah bekalnya.',
       ],
+      kobe: [
+        'Pelabuhan Kobe adalah salah satu pelabuhan tertua di Jepang. Ia dibuka untuk kapal asing pada 1868.',
+        'Dari Gunung Rokko, lampu kota Kobe tampak seperti hamparan permata. Orang menyebutnya pemandangan malam sepuluh juta dolar.',
+        'Nankinmachi, Chinatown di Kobe, penuh kios bakpao dan jajanan. Gerbang merahnya jadi tempat foto favorit.',
+      ],
     } as Partial<Record<string, string[]>>,
   },
 
@@ -512,10 +517,12 @@ export const t = {
     from: (name: string) => `Surat dari ${name}`,
     together: 'teman-temanmu',
     sentFrom: (place: string) => `Dikirim dari ${place}`,
-    places: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama' } as Record<
-      string,
-      string
-    >,
+    places: {
+      fukuoka: 'Fukuoka',
+      hiroshima: 'Hiroshima',
+      okayama: 'Okayama',
+      kobe: 'Kobe',
+    } as Record<string, string>,
     sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
     sheetDot: (n: number) => `Ke lembar ${n}`,
     next: 'Lanjut',
@@ -950,6 +957,14 @@ export const t = {
     'tahan-banting': { name: 'Tahan Banting', requirement: 'Lulus Ujian Tahap 6 Okayama' },
     'tuan-rumah': { name: 'Tuan Rumah', requirement: 'Lulus Ujian Tahap 7 Okayama' },
     'tamat-okayama': { name: 'Tamat Okayama', requirement: 'Lulus Ujian Tahap 8 Okayama' },
+    'warga-kobe': { name: 'Warga Kobe', requirement: 'Lulus Ujian Tahap 1 Kobe' },
+    'tetangga-baik': { name: 'Tetangga Baik', requirement: 'Lulus Ujian Tahap 2 Kobe' },
+    'sehat-selalu': { name: 'Sehat Selalu', requirement: 'Lulus Ujian Tahap 3 Kobe' },
+    'pendaki-rokko': { name: 'Pendaki Rokko', requirement: 'Lulus Ujian Tahap 4 Kobe' },
+    'warta-lingkungan': { name: 'Warta Lingkungan', requirement: 'Lulus Ujian Tahap 5 Kobe' },
+    'warga-siaga': { name: 'Warga Siaga', requirement: 'Lulus Ujian Tahap 6 Kobe' },
+    'akrab-kobe': { name: 'Akrab ala Kobe', requirement: 'Lulus Ujian Tahap 7 Kobe' },
+    'tamat-kobe': { name: 'Tamat Kobe', requirement: 'Lulus Ujian Tahap 8 Kobe' },
   } satisfies Record<BadgeId, { name: string; requirement: string }>,
 
   words: {

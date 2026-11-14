@@ -14,6 +14,8 @@ import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
+import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
+import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS } from '../../src/domain/progressModel.ts'
 import { romajiModeFor } from '../../src/domain/readingMode.ts'
 import { comboPageFor } from '../../src/domain/combo.ts'
@@ -353,6 +355,25 @@ test('kota terbuka untuk Toko: Okayama baru terbuka lewat tiket atau unit sebelu
   progress.units['tiket-hiroshima'] = { status: 'completed' }
   progress.units['tiket-okayama'] = { status: 'completed' }
   expect(openCities(course, progress)).toEqual(['fukuoka', 'hiroshima', 'okayama'])
+})
+
+test('kota terbuka untuk Toko: Kobe baru terbuka lewat tiket Kobe', () => {
+  const course = stagesJson as unknown as Course
+  const progress = emptyProgress()
+  progress.units['tiket-hiroshima'] = { status: 'completed' }
+  progress.units['tiket-okayama'] = { status: 'completed' }
+  expect(openCities(course, progress)).not.toContain('kobe')
+  progress.units['tiket-kobe'] = { status: 'completed' }
+  expect(openCities(course, progress)).toEqual(['fukuoka', 'hiroshima', 'okayama', 'kobe'])
+})
+
+test('tes tiket Kobe: 5 soal dari tiap ujian tahap Okayama', async () => {
+  const { readFileSync } = await import('node:fs')
+  const exams = Array.from({ length: 8 }, (_, i) =>
+    JSON.parse(readFileSync(`content/exams/tahap-${9 + i}-ujian.json`, 'utf8')),
+  )
+  const questions = ticketQuestions(exams, {}, [])
+  expect(questions).toHaveLength(8 * TICKET_PER_STAGE)
 })
 
 test('migrasi kostum set lama: dikembalikan 150 koban, Samurai jadi set samurai', () => {

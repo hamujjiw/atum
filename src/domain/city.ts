@@ -2,7 +2,7 @@ import type { CityMeta, Course, StageMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 
 /** Kota di peta, mengikuti jalur Shinkansen dari barat. */
-export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama'] as const
+export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama', 'kobe'] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 export const FIRST_CITY: CityId = 'fukuoka'

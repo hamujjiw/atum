@@ -35,6 +35,17 @@ test('kota: layar pilih kota menampilkan Fukuoka dan Hiroshima yang masih terkun
   await expect(fukuoka).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('kota: Kobe tampil terkunci di daftar kota dan membuka tes tiket dari Okayama', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap tes tiket/)
+  await page.goto('/kota')
+  const kobe = page.getByRole('button', { name: /Papan stasiun Kobe/ })
+  await expect(kobe).toBeVisible()
+  await kobe.click()
+  await expect(page.getByText(/Tamatkan semua unit Okayama, atau lulus tes tiket/)).toBeVisible()
+})
+
 test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka', async ({
   page,
 }) => {

@@ -474,6 +474,11 @@ export const t: Strings = {
         'The Atomic Bomb Dome and Itsukushima Shrine both became UNESCO World Heritage Sites in 1996.',
         'Momiji manju, a maple leaf cake filled with red bean paste, comes from Miyajima.',
       ],
+      kobe: [
+        'Kobe is one of the oldest ports in Japan. It opened to foreign ships in 1868.',
+        'From Mount Rokko, the lights of Kobe look like a spread of jewels. People call it the ten million dollar night view.',
+        "Nankinmachi, Kobe's Chinatown, is full of steamed bun stalls and street snacks. Its red gate is a favorite photo spot.",
+      ],
     },
   },
 
@@ -484,10 +489,12 @@ export const t: Strings = {
     from: (name: string) => `A letter from ${name}`,
     together: 'your friends',
     sentFrom: (place: string) => `Sent from ${place}`,
-    places: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama' } as Record<
-      string,
-      string
-    >,
+    places: {
+      fukuoka: 'Fukuoka',
+      hiroshima: 'Hiroshima',
+      okayama: 'Okayama',
+      kobe: 'Kobe',
+    } as Record<string, string>,
     sheet: (n: number, total: number) => `Page ${n} of ${total}`,
     sheetDot: (n: number) => `Go to page ${n}`,
     next: 'Next',
@@ -919,6 +926,17 @@ export const t: Strings = {
     'tahan-banting': { name: 'Tough Cookie', requirement: 'Pass the Okayama Stage 6 exam' },
     'tuan-rumah': { name: 'Gracious Host', requirement: 'Pass the Okayama Stage 7 exam' },
     'tamat-okayama': { name: 'Okayama Graduate', requirement: 'Pass the Okayama Stage 8 exam' },
+    'warga-kobe': { name: 'Kobe Local', requirement: 'Pass the Kobe Stage 1 exam' },
+    'tetangga-baik': { name: 'Good Neighbor', requirement: 'Pass the Kobe Stage 2 exam' },
+    'sehat-selalu': { name: 'Picture of Health', requirement: 'Pass the Kobe Stage 3 exam' },
+    'pendaki-rokko': { name: 'Rokko Climber', requirement: 'Pass the Kobe Stage 4 exam' },
+    'warta-lingkungan': {
+      name: 'Neighborhood Newshound',
+      requirement: 'Pass the Kobe Stage 5 exam',
+    },
+    'warga-siaga': { name: 'Ready Resident', requirement: 'Pass the Kobe Stage 6 exam' },
+    'akrab-kobe': { name: 'Kobe Buddy', requirement: 'Pass the Kobe Stage 7 exam' },
+    'tamat-kobe': { name: 'Kobe Graduate', requirement: 'Pass the Kobe Stage 8 exam' },
   },
 
   words: {
