@@ -91,7 +91,7 @@ if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import naskah
     total = 0
-    for letter in naskah.LETTERS:
+    for letter in naskah.LETTERS + getattr(naskah, 'LETTERS_KOBE', []):
         total += len(check(letter['id'], letter['limit'], [p[0] for p in letter['paras']], names=NAMES))
         frame, _, _, model, accept = letter['reply']
         total += len(check(letter['id'] + ' balasan', letter['limit'], [frame.replace('へ', '') + '。', model, *accept], names=NAMES))

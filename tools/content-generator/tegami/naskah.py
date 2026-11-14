@@ -1,4 +1,4 @@
-# Naskah 15 surat Tegami: satu sumber untuk pemeriksaan dan dokumen.
+# Naskah surat Tegami: satu sumber untuk pemeriksaan dan dokumen. LETTERS dipasang letters.py; LETTERS_KOBE belum (B14).
 # Paragraf: (jp, indonesia, inggris). Paragraf pertama selalu {nama}さんへ, terakhir tanda tangan.
 # Soal: (tanya_id, tanya_en, [pilihan_id], [pilihan_en]); pilihan pertama jawaban benar (aplikasi mengacak urutan).
 
@@ -241,4 +241,133 @@ dict(id='surat-o8', limit='k2-u16', stage=16, after='Okayama Tahap 8 (Sampai Jum
       ('Di mana mereka menunggu Kuro?', 'Where are they waiting for Kuro?', ['Di Fukuoka', 'Di Okayama', 'Di Hiroshima', 'Di Kurashiki'], ['In Fukuoka', 'In Okayama', 'In Hiroshima', 'In Kurashiki'])],
  reply=('アトムさんへ', 'Jawab: tulis bahwa kamu akan segera datang ke Fukuoka.', 'Answer: say that you will come to Fukuoka.',
         'ふくおかへ行きます。また会いましょう。', ['ありがとうございます。また会いましょう。', 'いろいろおせわになりました。']))
+]
+
+# Kobe (B13): pengirim tinggal di Hiroshima (Atum, Ace) dan Okayama (Miko, Mochi); kucingmu tinggal di Kobe.
+# Menunggu persetujuan pemilik; B14 memindahkannya ke LETTERS supaya letters.py memasangnya.
+LETTERS_KOBE = [
+dict(id='surat-k1', limit='k4-u2', stage=22, after='Kobe Tahap 1 (Pindahan)', sender='atum', place='Hiroshima',
+ title=('Aturan sampah', 'The trash rules'),
+ paras=[
+  ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
+  ('こうべでは、いろいろありがとう。ひろしまに帰ってから、私も、近所のめいわくにならないようにしています。ひろしまのごみのルールも、むずかしいです。', 'Terima kasih untuk semuanya di Kobe. Sejak pulang ke Hiroshima, saya juga berusaha tidak mengganggu tetangga. Aturan sampah di Hiroshima juga sulit.', 'Thanks for everything in Kobe. Since I got back to Hiroshima, I try not to bother the neighbors too. The trash rules in Hiroshima are hard as well.'),
+  ('私は今も、駅ではたらいています。来週から、毎朝六時におきることになりました。たいへんです。', 'Saya masih bekerja di stasiun. Mulai minggu depan, saya jadi harus bangun jam enam setiap pagi. Berat.', 'I still work at the station. From next week, I have to get up at six every morning. It is tough.'),
+  ('クロさんは、夜は静かにするようにしていますか。となりのおばあさんは、元気ですか。じゃ、またね。', 'Kuro, apakah kamu berusaha tidak berisik di malam hari? Apakah nenek sebelah sehat? Sampai nanti, ya.', 'Kuro, do you try to keep quiet at night? How is the grandma next door? Well, see you.'),
+ ],
+ sign='アトムより', new=[],
+ ask=[('Apa yang sekarang Atum usahakan di Hiroshima?', 'What does Atum try to do in Hiroshima now?', ['Tidak mengganggu tetangga', 'Tidur lebih awal', 'Memasak sendiri', 'Membaca papan edaran'], ['Not bothering the neighbors', 'Go to bed early', 'Cook for himself', 'Read the notice board']),
+      ('Mulai minggu depan, Atum harus bangun jam berapa?', 'From next week, what time does Atum have to get up?', ['Jam enam pagi', 'Jam delapan pagi', 'Jam tujuh pagi', 'Jam lima pagi'], ['At six in the morning', 'At eight in the morning', 'At seven in the morning', 'At five in the morning']),
+      ('Atum menanyakan kabar siapa?', 'Who does Atum ask about?', ['Nenek sebelah', 'Ibu Kuro', 'Agen properti', 'Miko'], ['The grandma next door', "Kuro's mother", 'The real estate agent', 'Miko'])],
+ reply=('アトムさんへ', 'Jawab: apa yang kamu usahakan di Kobe?', 'Answer: what do you try to do in Kobe?',
+        '夜は静かにするようにしています。', ['夜は早くねるようにしています。', '近所のめいわくにならないようにしています。'])),
+
+dict(id='surat-k2', limit='k4-u4', stage=23, after='Kobe Tahap 2 (Tetangga)', sender='miko', place='Okayama',
+ title=('Paket yang tersesat', 'The lost parcel'),
+ paras=[
+  ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
+  ('おかやまのおかし、届かなかったそうですね。住所を間違えたから、届かなかったわけです。ごめんなさい。', 'Katanya kue dari Okayama tidak sampai, ya. Alamatnya salah, makanya tidak sampai. Maaf.', 'I hear the sweets from Okayama did not arrive. I got the address wrong, so that is why. Sorry.'),
+  ('隣のおばあさんに、ふざいひょうをもらったそうですね。しんせつな人ですね。', 'Katanya kamu dapat kertas pemberitahuan kiriman dari nenek sebelah, ya. Orangnya baik hati, ya.', 'I hear the grandma next door gave you the delivery notice. She is so kind.'),
+  ('おかやまのカフェは、今日もいそがしいです。でも、きらいなわけではありません。', 'Kafe di Okayama hari ini juga sibuk. Tetapi bukan berarti saya tidak suka.', 'The cafe in Okayama is busy again today. But that does not mean I dislike it.'),
+  ('クロさんは、何かほしいものがありますか。またね。', 'Kuro, apakah ada sesuatu yang kamu inginkan? Sampai nanti.', 'Kuro, is there anything you want? See you.'),
+ ],
+ sign='ミコより', new=[],
+ ask=[('Kenapa kue Miko tidak sampai?', "Why did Miko's sweets not arrive?", ['Alamatnya salah', 'Kuro tidak di rumah', 'Kantor pos tutup', 'Kuenya rusak'], ['The address was wrong', 'Kuro was not home', 'The post office was closed', 'The sweets were damaged']),
+      ('Dari siapa Kuro dapat kertas pemberitahuan?', 'Who gave Kuro the delivery notice?', ['Nenek sebelah', 'Tukang pos', 'Ace', 'Agen properti'], ['The grandma next door', 'The mail carrier', 'Ace', 'The real estate agent']),
+      ('Bagaimana kata Miko tentang kafenya?', 'What does Miko say about the cafe?', ['Sibuk, tapi bukan berarti dia tidak suka', 'Sepi dan membosankan', 'Akan segera tutup', 'Pindah ke Kobe'], ['Busy, but she does not dislike it', 'Quiet and boring', 'Closing soon', 'Moving to Kobe'])],
+ reply=('ミコさんへ', 'Jawab: apa yang kamu inginkan?', 'Answer: what do you want?',
+        'おかやまのももがほしいです。', ['りんごがほしいです。', 'きびだんごがほしいです。'])),
+
+dict(id='surat-k3', limit='k4-u6', stage=24, after='Kobe Tahap 3 (Sakit dan Sehat)', sender='ace', place='Hiroshima',
+ title=('Cepat sembuh', 'Get well soon'),
+ paras=[
+  ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
+  ('かぜは、もうなおりましたか。薬は毎日飲んでいますか。たまに薬を飲むのを忘れることがありますね。', 'Apakah flumu sudah sembuh? Apakah obatnya kamu minum setiap hari? Sesekali kita lupa minum obat, ya.', 'Is your cold better yet? Are you taking your medicine every day? Sometimes we forget to take it, right?'),
+  ('夜は、エアコンを付けっぱなしにしないでください。温かいものを食べて、早く寝たほうがいいです。', 'Malam hari, jangan biarkan AC menyala terus. Sebaiknya makan yang hangat dan tidur lebih awal.', 'At night, do not leave the AC on. You had better eat something warm and go to bed early.'),
+  ('ひろしまは、さむくなりました。やたいは、毎日いそがしいです。げんきになったら、いっしょにラーメンを食べましょう。じゃ、またね。', 'Hiroshima sudah jadi dingin. Yatai saya sibuk setiap hari. Kalau kamu sudah sehat, ayo makan ramen bareng. Sampai nanti, ya.', 'It got cold in Hiroshima. My food stall is busy every day. When you are better, let us go eat ramen together. Well, see you.'),
+ ],
+ sign='エースより', new=[],
+ ask=[('Ace melarang Kuro melakukan apa?', 'What does Ace tell Kuro not to do?', ['Membiarkan AC menyala terus', 'Minum obat', 'Makan yang hangat', 'Tidur lebih awal'], ['Leave the AC on', 'Take medicine', 'Eat something warm', 'Go to bed early']),
+      ('Bagaimana yatai Ace sekarang?', "How is Ace's yatai now?", ['Sibuk setiap hari', 'Sudah tutup', 'Pindah ke Kobe', 'Sepi'], ['Busy every day', 'Closed', 'Moving to Kobe', 'Empty']),
+      ('Ace mengajak Kuro melakukan apa kalau sudah sehat?', 'What does Ace invite Kuro to do when better?', ['Makan ramen bareng', 'Mendaki gunung', 'Periksa ke klinik', 'Menonton film'], ['Eat ramen together', 'Climb mountains', 'Go to the clinic', 'Watch a movie'])],
+ reply=('エースさんへ', 'Jawab: apakah flumu sudah sembuh?', 'Answer: is your cold better?',
+        'もうなおりました。ありがとう。', ['まだ少しせきが出ます。', '薬を毎日飲んでいます。'])),
+
+dict(id='surat-k4', limit='k4-u8', stage=25, after='Kobe Tahap 4 (Makin Tinggi)', sender='mochi', place='Okayama',
+ title=('Pelangi di pelabuhan', 'A rainbow over the harbor'),
+ paras=[
+  ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
+  ('この前は、急に雨がふりだしましたね。私は、かみなりがきらいです。', 'Waktu itu tiba-tiba hujan turun, ya. Saya tidak suka petir.', 'Last time, it suddenly started raining. I do not like thunder.'),
+  ('でも、雨がやんで、港の上ににじが出ました。こうべの港ほどきれいな景色はありません。', 'Tetapi hujan berhenti, lalu pelangi muncul di atas pelabuhan. Tidak ada pemandangan seindah pelabuhan Kobe.', 'But the rain stopped and a rainbow came out over the harbor. There is no view as pretty as Kobe harbor.'),
+  ('おかやまは、だんだん寒くなってきました。ホテルのしごとは、毎日いそがしいです。', 'Okayama makin lama makin dingin. Pekerjaan di hotel sibuk setiap hari.', 'It is getting colder and colder in Okayama. Work at the hotel is busy every day.'),
+  ('ロープウェーに乗れば、すぐちょうじょうにつきますよ。クロさん、ちょうじょうから何が見えますか。またね。', 'Kalau naik kereta gantung, sebentar saja sudah sampai di puncak, lho. Kuro, dari puncak terlihat apa? Sampai nanti.', 'If you take the ropeway, you reach the top in no time. Kuro, what can you see from the top? See you.'),
+ ],
+ sign='モチより', new=[],
+ ask=[('Apa yang tidak Mochi sukai?', 'What does Mochi not like?', ['Petir', 'Gunung', 'Kereta gantung', 'Pelabuhan'], ['The thunder', 'The mountains', 'The ropeway', 'The harbor']),
+      ('Apa yang muncul setelah hujan berhenti?', 'What came out after the rain stopped?', ['Pelangi di atas pelabuhan', 'Topan', 'Kembang api', 'Matahari terbenam'], ['A rainbow over the harbor', 'A typhoon', 'Fireworks', 'A sunset']),
+      ('Bagaimana Okayama sekarang?', 'How is Okayama now?', ['Makin lama makin dingin', 'Makin panas', 'Sedang ada topan', 'Sepi sekali'], ["It's been getting colder", 'Getting hotter', 'There is a typhoon', 'Very quiet'])],
+ reply=('モチさんへ', 'Jawab: dari puncak terlihat apa?', 'Answer: what can you see from the top?',
+        '山の上から、こうべの港が見えます。', ['こうべの夜景が見えます。', '港が見えます。'])),
+
+dict(id='surat-k5', limit='k4-u10', stage=26, after='Kobe Tahap 5 (Kabar Lingkungan)', sender='atum', place='Hiroshima',
+ title=('Hampir ketinggalan', 'Almost missed it'),
+ paras=[
+  ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
+  ('この前は、もう少しで、電車に乗り遅れるところでした。ねぼうしたせいで、たいへんでした。でも、クロさんのおかげで、間に合いました。', 'Waktu itu, hampir saja saya ketinggalan kereta. Gara-gara kesiangan, repot sekali. Tetapi berkat Kuro, saya sempat.', 'Last time, I almost missed the train. Oversleeping made it a mess. But thanks to you, I made it.'),
+  ('隣のおばあさんに、かさを借りたそうですね。おばあさんは、とてもしんせつですね。', 'Katanya kamu meminjam payung dari nenek sebelah, ya. Neneknya baik sekali, ya.', 'I hear you borrowed an umbrella from the grandma next door. She is so kind.'),
+  ('ひろしまでは、来週おまつりがあるそうです。私はボランティアとして、おまつりにさんかします。', 'Katanya di Hiroshima minggu depan ada festival. Saya ikut festival sebagai sukarelawan.', 'I hear there is a festival in Hiroshima next week. I am taking part as a volunteer.'),
+  ('こうべのおまつりは、いつですか。じゃ、またね。', 'Festival di Kobe kapan? Sampai nanti, ya.', 'When is the festival in Kobe? Well, see you.'),
+ ],
+ sign='アトムより', new=[],
+ ask=[('Kenapa Atum hampir ketinggalan kereta?', 'Why did Atum almost miss the train?', ['Kesiangan', 'Kereta datang lebih awal', 'Lupa tiket', 'Salah stasiun'], ['He overslept', 'The train came early', 'He forgot his ticket', 'He went to the wrong station']),
+      ('Berkat siapa Atum sempat naik kereta?', 'Thanks to whom did Atum make the train?', ['Kuro', 'Nenek sebelah', 'Petugas stasiun', 'Miko'], ['Kuro', 'The grandma next door', 'The station staff', 'Miko']),
+      ('Atum ikut festival sebagai apa?', 'How is Atum taking part in the festival?', ['Sebagai sukarelawan', 'Sebagai penjual', 'Sebagai penonton', 'Sebagai penari'], ['As a volunteer', 'As a seller', 'As a spectator', 'As a dancer'])],
+ reply=('アトムさんへ', 'Jawab: kapan festival di Kobe?', 'Answer: when is the festival in Kobe?',
+        'こうべのおまつりは、来週です。', ['じちかいの人によると、来週おまつりがあるそうです。', 'かさは、あした返します。'])),
+
+dict(id='surat-k6', limit='k4-u12', stage=27, after='Kobe Tahap 6 (Siaga)', sender='miko', place='Okayama',
+ title=('Minggu yang sibuk', 'A busy Sunday'),
+ paras=[
+  ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
+  ('この前の日曜日は、たいへんでしたね。朝からくさとりをさせられました。けっきょく、さんぽには行きませんでした。', 'Hari Minggu kemarin repot sekali, ya. Dari pagi kita disuruh mencabut rumput. Akhirnya tidak jadi jalan-jalan.', 'Last Sunday was rough, right? We had to pull weeds from the morning. In the end, we never went for a walk.'),
+  ('きのうは、おかやまのカフェで、イベントのあとかたづけをさせられました。でも、店長はしんせつです。', 'Kemarin, di kafe Okayama, saya disuruh beres-beres sesudah acara. Tetapi manajernya baik hati.', 'Yesterday, at the cafe in Okayama, I got stuck cleaning up after an event. But the manager is kind.'),
+  ('こうべでは、ぼうさいのくんれんがあったそうですね。私も、ペットボトルの水を買っておきました。', 'Katanya di Kobe ada latihan siaga bencana, ya. Saya juga sudah membeli air botol untuk persiapan.', 'I hear there was a disaster drill in Kobe. I bought bottled water to be ready too.'),
+  ('クロさん、地震があったとしたら、どこへ逃げますか。またね。', 'Kuro, seandainya ada gempa, kamu mau lari ke mana? Sampai nanti.', 'Kuro, if there were an earthquake, where would you go? See you.'),
+ ],
+ sign='ミコより', new=[],
+ ask=[('Kenapa mereka tidak jadi jalan-jalan hari Minggu?', 'Why could they not go for a walk on Sunday?', ['Disuruh mencabut rumput', 'Turun hujan', 'Ada gempa', 'Mereka kesiangan'], ['They had to pull weeds', 'It rained', 'There was an earthquake', 'They overslept']),
+      ('Apa yang Miko disuruh kemarin di kafe?', 'What did Miko get stuck with yesterday at the cafe?', ['Beres-beres sesudah acara', 'Membuat kue', 'Mencuci piring', 'Menyanyi'], ['Cleaning up after an event', 'Baking cakes', 'Washing dishes', 'Singing']),
+      ('Apa yang Miko siapkan?', 'What did Miko get ready?', ['Air botol', 'Senter', 'Makanan darurat', 'Tas baru'], ['Bottled water', 'A flashlight', 'Emergency food', 'A new bag'])],
+ reply=('ミコさんへ', 'Jawab: seandainya ada gempa, ke mana kamu lari?', 'Answer: if there were an earthquake, where would you go?',
+        'ひなんじょへ逃げます。', ['地震があったとしたら、ひなんじょへ行きます。', 'つくえの下にかくれます。'])),
+
+dict(id='surat-k7', limit='k4-u14', stage=28, after='Kobe Tahap 7 (Santai dengan Teman)', sender='ace', place='Hiroshima',
+ title=('Kitano dan puding', 'Kitano and pudding'),
+ paras=[
+  ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
+  ('いじんかん、たのしかったね。いじんかんは、外国みたいな家だね。こうべらしい景色だね。', 'Ijinkan seru, ya. Ijinkan itu rumah yang kayak di luar negeri. Pemandangannya khas Kobe, ya.', 'The ijinkan were fun. They are like houses from abroad. Such a Kobe view.'),
+  ('私は、じみな色のふくが好き。でも、クロさんのはでなふくも、おしゃれだね。', 'Aku suka baju yang warnanya kalem. Tapi baju mencolokmu juga modis, ya.', 'I like clothes in plain colors. But your flashy outfit is stylish too.'),
+  ('隣のおばあさん、プリンが好きだっけ。', 'Nenek sebelah suka puding, ya?', 'Does the grandma next door like pudding, again?'),
+  ('ひろしまは、もう冬みたいです。ちゅうかがいのぶたまん、食べに行こう。じゃ、またね。', 'Hiroshima kayaknya sudah musim dingin. Ayo makan butaman di Pecinan. Sampai nanti, ya.', 'It already feels like winter in Hiroshima. Let us go eat butaman in Chinatown. Well, see you.'),
+ ],
+ sign='エースより', new=[],
+ ask=[('Menurut Ace, ijinkan itu rumah seperti apa?', 'What does Ace say the ijinkan are like?', ['Kayak rumah di luar negeri', 'Kayak kastel', 'Kayak kafe', 'Kayak kuil'], ['Like houses from abroad', 'Like a castle', 'Like a cafe', 'Like a shrine']),
+      ('Ace suka baju seperti apa?', 'What kind of clothes does Ace like?', ['Yang warnanya kalem', 'Yang mencolok', 'Yang khas anak-anak', 'Yang terkesan dewasa'], ['Plain colors', 'Flashy ones', 'Childlike ones', 'Grown-up ones']),
+      ('Ace mengajak Kuro makan apa?', 'What does Ace invite Kuro to eat?', ['Butaman di Pecinan', 'Puding', 'Ramen', 'Kue'], ['Butaman in Chinatown', 'Pudding', 'Ramen', 'Cake'])],
+ reply=('エースさんへ', 'Jawab: apakah nenek sebelah suka puding?', 'Answer: does the grandma next door like pudding?',
+        'おばあさんは、プリンが好きです。', ['うん、ぶたまん、食べに行こう。', 'おばあさんは、プリンが好きだって。'])),
+
+dict(id='surat-k8', limit='k4-u16', stage=29, after='Kobe Tahap 8 (Sampai Jumpa, Kobe)', sender='bersama', place='Okayama',
+ title=('Kota berikutnya', 'The next town'),
+ paras=[
+  ('こんにちは。アトムとミコとエースとモチです。', 'Halo. Kami Atum, Miko, Ace, dan Mochi.', 'Hello. It is Atum, Miko, Ace, and Mochi.'),
+  ('神戸の毎日は、あっという間でしたね。もうすぐ出発ですね。', 'Hari-hari di Kobe berlalu cepat sekali, ya. Sebentar lagi kamu berangkat, ya.', 'Your days in Kobe went by in a flash. You are leaving soon, right?'),
+  ('お別れ会に、みんなで行けばよかったです。隣のおばあさんに、よろしく伝えてください。', 'Seharusnya kami semua datang ke acara perpisahan. Tolong sampaikan salam kami ke nenek sebelah.', 'We all should have come to the farewell party. Please say hello to the grandma next door for us.'),
+  ('つぎの町でも、がんばってください。', 'Di kota berikutnya juga, semangat, ya.', 'Keep it up in the next town too.'),
+  ('いろいろおせわになりました。また会いましょう。', 'Terima kasih atas semuanya. Sampai bertemu lagi.', 'Thank you for everything. Let us meet again.'),
+ ],
+ sign='アトムとミコとエースとモチより', new=[],
+ ask=[('Apa yang mereka sesali?', 'What do they regret?', ['Tidak datang ke acara perpisahan', 'Tidak ke pelabuhan', 'Tidak mengirim kue', 'Tidak menulis surat'], ['Not coming to the farewell party', 'Not going to the harbor', 'Not sending sweets', 'Not writing letters']),
+      ('Mereka titip salam untuk siapa?', 'Who do they send their regards to?', ['Nenek sebelah', 'Agen properti', 'Dokter', 'Teman di kafe'], ['The grandma next door', 'The real estate agent', 'Doctor', 'A friend at the cafe'])],
+ reply=('アトムさんへ', 'Jawab: ucapkan terima kasih dan sampai jumpa.', 'Answer: say thank you and see you again.',
+        'いろいろおせわになりました。また会いましょう。', ['ありがとう。また会いましょう。', 'なつやすみに、また神戸に戻ります。'])),
 ]
