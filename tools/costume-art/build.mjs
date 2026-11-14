@@ -1,0 +1,563 @@
+// Pembangun gambar kostum set (docs/PRD_Kostum_Set_atum.md bagian 4.6 dan 4.7).
+//
+// Enam set final dari lembar gaya (Kerja, Kondektur, Kimono, Samurai, Peri, Ninja) disalin apa adanya dari
+// src/components/ui/setArtData.ts; sepuluh set lain dibangun di sini dari kerangka Kondektur (satu kain, lengan
+// baju sewarna badan, manset beda nada halus, kontras hanya di depan, jahitan bahu raglan). Hasilnya ditulis
+// kembali ke setArtData.ts, dan (kalau diberi folder) sets.json untuk tools/costume-check.
+//
+// Pakai: node tools/costume-art/build.mjs [folder-sets-json]
+
+import fs from 'node:fs'
+import path from 'node:path'
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
+const target = path.join(root, 'src/components/ui/setArtData.ts')
+const source = fs.readFileSync(target, 'utf8')
+
+const FINAL = ['kimono', 'samurai', 'peri', 'kerja', 'ninja', 'kondektur']
+const ORDER = [
+  'kerja',
+  'kondektur',
+  'ramen',
+  'sekolah',
+  'piyama',
+  'pelaut',
+  'kimono',
+  'ninja',
+  'yukata',
+  'dingin',
+  'parfait',
+  'penyihir',
+  'peri',
+  'kerajaan',
+  'bulan',
+  'samurai',
+]
+
+function readFinal(id) {
+  const block = source.match(new RegExp(`\\n  ${id}: \\{([\\s\\S]*?)\\n  \\}`))
+  if (!block) throw new Error(`set final ${id} tidak ditemukan`)
+  const field = (name) => block[1].match(new RegExp(`${name}: '([^']*)'`))?.[1]
+  return {
+    top: Number(block[1].match(/top: (-?[\d.]+)/)[1]),
+    head: field('head'),
+    body: field('body'),
+    ...(field('back') ? { back: field('back') } : {}),
+  }
+}
+
+// ---------- kerangka ----------
+
+const INK = '#4B4146'
+const SHOULDER_L =
+  'M90 171 C86 169.5 81.5 169 77 169 C70.4 169 65 174.4 65 181 A12 12 0 0 0 66.12 186.07 Q67 188 69.58 188.42'
+const SHOULDER_R =
+  'Q173 188 173.88 186.07 A12 12 0 0 0 175 181 C175 174.4 169.6 169 163 169 C158.5 169 154 169.5 150 171 Z'
+const HEM = {
+  v1: 'C68.5 195 68 203 70 207 Q74 214 86 215 Q120 218 154 215 Q166 214 170 207 C172 203 171.5 195 170.42 188.42',
+  // Kelim berenda (seperti Peri): lima lengkung kecil.
+  lace: 'C68.5 195 68 203 70 207 Q74 214 82 212 Q92 218 102 213 Q111 219 120 214 Q129 219 138 213 Q148 218 158 212 Q166 214 170 207 C172 203 171.5 195 170.42 188.42',
+}
+const silhouette = (hem) => `${SHOULDER_L} ${HEM[hem]} ${SHOULDER_R}`
+const TUBE =
+  'M-10.5 0 C-10.5 -5.8 -5.8 -10 0 -10 C5.8 -10 10.5 -5.8 10.5 0 C11.6 3.5 11.2 7.5 8.8 10.4 Q8.3 12.4 6 12.4 H-6 Q-8.3 12.4 -8.8 10.4 C-11.2 7.5 -11.6 3.5 -10.5 0 Z'
+const CUFF =
+  'M-10.1 8.9 Q0 10.5 10.1 8.9 C9.6 9.4 9.2 9.9 8.8 10.4 Q8.3 12.4 6 12.4 H-6 Q-8.3 12.4 -8.8 10.4 C-9.2 9.9 -9.6 9.4 -10.1 8.9 Z'
+const ARM = {
+  l: 'translate(77 181) rotate(38) scale(-1 1)',
+  r: 'translate(163 181) rotate(-38)',
+}
+const RL = 'stroke-linejoin="round" stroke-linecap="round"'
+
+const armGroup = (side, inner) =>
+  `<g class="arm-${side}"><g class="arm-${side}-move"><g transform="${ARM[side]}">${inner}</g></g></g>`
+
+/** Bentuk dengan garis detail (2,2 kecuali diberi). */
+const shape = (d, fill, w = 2.2) =>
+  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" ${RL}/>`
+const line = (d, color, w) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" ${RL}/>`
+const dot = (cx, cy, r, fill, w = 2) =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${w ? ` stroke="${INK}" stroke-width="${w}"` : ''}/>`
+const shine = (cx, cy, rx, ry, rot, op = '.55') =>
+  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#FFFFFF" opacity="${op}" transform="rotate(${rot} ${cx} ${cy})"/>`
+
+/** Bintang lima sudut membulat berpusat (cx, cy). */
+function star(cx, cy, r, fill, w = 1.8) {
+  const pts = []
+  for (let i = 0; i < 10; i++) {
+    const a = (-90 + i * 36) * (Math.PI / 180)
+    const rr = i % 2 ? r * 0.5 : r
+    pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`)
+  }
+  const d = `M${pts[0]}L${pts.slice(1).join('L')}Z`
+  return w
+    ? `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" ${RL}/>`
+    : `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="1" ${RL}/>`
+}
+
+/**
+ * Badan baju satu kain dari kerangka Kondektur: `base` warna kain, `cuff` manset beda nada halus, `seam` jahitan
+ * warna tua keluarga baju, `front` detail kontras di depan (dipotong siluet), `motif` isi pola (koordinat badan,
+ * ikut ke tabung lewat topeng), `hem` bentuk kelim.
+ */
+function body({ base, cuff, seam, front = '', motif, hem = 'v1' }) {
+  const sil = silhouette(hem)
+  const olx = (d) =>
+    `<path class="olx" d="${d}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`
+  const pattern = (id) =>
+    motif
+      ? `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${motif.size}" height="${motif.size}">${motif.tile}</pattern>`
+      : ''
+  const tube = (side) =>
+    `<g clip-path="url(#paw${side})"><g data-arm="${side}"></g></g>` +
+    `<clipPath id="ring${side}"><path clip-rule="evenodd" d="M-40 -40 H40 V40 H-40 Z M0 -9.6 A9.6 9.6 0 1 0 0 9.6 A9.6 9.6 0 1 0 0 -9.6 Z"/></clipPath>` +
+    `<g clip-path="url(#ring${side})"><path class="mk" d="${TUBE}" fill="none"/><path class="kain" d="${TUBE}" fill="${base}"/>` +
+    `<path d="${CUFF}" fill="${cuff}"/>${line('M-9.9 8.9 Q0 10.5 9.9 8.9', seam, 1.4)}` +
+    `${shine(-4.5, 5, 2.2, 1.3, 70, '.45')}</g>`
+  const tubeMask = (side) =>
+    armGroup(side, `<path d="${TUBE}" fill="#fff"/><path d="${CUFF}" fill="#000"/>`)
+  return [
+    '<clipPath id="pawl"><rect x="-20" y="11.6" width="40" height="20"/></clipPath>',
+    '<clipPath id="pawr"><rect x="-20" y="11.6" width="40" height="20"/></clipPath>',
+    `<g class="set-ol">${olx(sil)}`,
+    armGroup('l', `<g clip-path="url(#pawl)"><g data-arm-ol="l"></g></g>${olx(TUBE)}`),
+    armGroup('r', `<g clip-path="url(#pawr)"><g data-arm-ol="r"></g></g>${olx(TUBE)}`),
+    '</g>',
+    `<path class="mk" d="${sil}" fill="none"/>`,
+    `<clipPath id="gclip"><path d="${sil}"/></clipPath>`,
+    `<g clip-path="url(#gclip)"><path class="kain" d="${sil}" fill="${base}"/>`,
+    motif ? `${pattern('ptb')}<path d="${sil}" fill="url(#ptb)"/>` : '',
+    front,
+    shine(71, 176, 2.2, 1.3, -20, '.45'),
+    shine(169, 176, 2.2, 1.3, -20, '.45'),
+    '</g>',
+    armGroup('l', tube('l')),
+    armGroup('r', tube('r')),
+    motif
+      ? `<mask id="tubem" maskUnits="userSpaceOnUse" x="0" y="100" width="240" height="160">${tubeMask('l')}${tubeMask('r')}</mask>` +
+        `<g mask="url(#tubem)">${pattern('ptt')}<path d="M30 140 H210 V240 H30 Z" fill="url(#ptt)"/></g>`
+      : '',
+    `<path class="seam" d="M86 172 Q80.5 185.5 69.58 188.42" fill="none" stroke="${seam}" stroke-width="1.4" stroke-linecap="round"/>`,
+    `<path class="seam" d="M154 172 Q159.5 185.5 170.42 188.42" fill="none" stroke="${seam}" stroke-width="1.4" stroke-linecap="round"/>`,
+  ].join('')
+}
+
+/** Pita dua simpul berpusat (cx, cy). */
+function bow(cx, cy, s, fill, knot) {
+  const L = `M${cx} ${cy} C${cx - 7 * s} ${cy - 8 * s} ${cx - 17 * s} ${cy - 6 * s} ${cx - 15 * s} ${cy + 1 * s} C${cx - 13 * s} ${cy + 8 * s} ${cx - 6 * s} ${cy + 6 * s} ${cx} ${cy} Z`
+  const R = `M${cx} ${cy} C${cx + 7 * s} ${cy - 8 * s} ${cx + 17 * s} ${cy - 6 * s} ${cx + 15 * s} ${cy + 1 * s} C${cx + 13 * s} ${cy + 8 * s} ${cx + 6 * s} ${cy + 6 * s} ${cx} ${cy} Z`
+  return shape(L, fill) + shape(R, fill) + dot(cx, cy, 3.4 * s, knot)
+}
+
+const fmt = (n) => Number(n.toFixed(2))
+
+// ---------- sepuluh set ----------
+
+const C = {
+  cream: '#FFF8EE',
+  white: '#FFFFFF',
+  butter: '#FCE3A0',
+  coral: '#F7B2A5',
+  pink: '#F8CFE0',
+  pinkDeep: '#EFA9C6',
+  mint: '#C8EED6',
+  blue: '#A9BCF5',
+  blueDeep: '#8FA6E6',
+}
+
+const NEW = {
+  // Koki Ramen: topi koki pendek bulat; baju koki krem dengan celemek koral bermotif naruto.
+  ramen: {
+    top: 28,
+    head:
+      shape(
+        'M96 60 C88 54 90 40 101 41 C102 31 114 28 120 33 C126 28 138 31 139 41 C150 40 152 54 144 60 Z',
+        C.white,
+        3.6,
+      ) +
+      shape('M95 52 Q120 58 145 52 Q147 57 145 61 Q120 67 95 61 Q93 57 95 52 Z', '#F2E6D6') +
+      line('M110 41 Q113 46 112 51', '#E3D3BE', 1.6) +
+      line('M130 41 Q127 46 128 51', '#E3D3BE', 1.6) +
+      shine(106, 40, 5, 2.6, -20),
+    body: body({
+      base: C.cream,
+      cuff: '#F2E6D6',
+      seam: '#DCC8B0',
+      front:
+        line('M99 186 Q100 178 104 171', INK, 5.2) +
+        line('M99 186 Q100 178 104 171', C.coral, 2.6) +
+        line('M141 186 Q140 178 136 171', INK, 5.2) +
+        line('M141 186 Q140 178 136 171', C.coral, 2.6) +
+        shape(
+          'M97 184 Q120 187 143 184 Q148 184 148 189 L149 209 Q149 214 143 214.5 Q120 216.5 97 214.5 Q91 214 91 209 L92 189 Q92 184 97 184 Z',
+          C.coral,
+        ) +
+        line('M95 192 Q120 195 145 192', '#E9A292', 1.4) +
+        dot(120, 202, 6.2, C.white, 2) +
+        line(
+          'M119.4 202 a1.6 1.6 0 1 1 1.6 1.6 a3 3 0 1 1 -3 -3 a4.2 4.2 0 0 1 4.2 4.2',
+          C.pinkDeep,
+          1.6,
+        ) +
+        shine(84, 190, 5, 2.5, -60),
+    }),
+  },
+
+  // Seragam Sekolah: baret biru tua; blus putih kebiruan, kerah sailor biru tua bergaris, pita besar koral.
+  sekolah: {
+    top: 32,
+    head:
+      shape('M90 56 C86 44 102 37 121 37 C141 37 155 45 150 56 Q120 64 90 56 Z', '#8E9BD8', 3.6) +
+      line('M93 52 Q120 59 147 52', '#7F8CCB', 1.6) +
+      dot(124, 35, 3.4, '#8E9BD8', 2) +
+      shine(105, 43, 5, 2.4, -15),
+    body: body({
+      base: '#EEF1FC',
+      cuff: '#E1E6F8',
+      seam: '#B9C3EA',
+      front:
+        shape(
+          'M82 171 Q101 176 120 197 Q139 176 158 171 Q154 186 120 209 Q86 186 82 171 Z',
+          '#8E9BD8',
+        ) +
+        line('M87 177 Q104 186 120 202 Q136 186 153 177', C.white, 1.6) +
+        bow(120, 200, 1, C.coral, C.coral) +
+        shape('M117 203 Q112 209 111 213 Q115 215 118 212 Q119 207 120 204 Z', C.coral, 1.8) +
+        shape('M123 203 Q128 209 129 213 Q125 215 122 212 Q121 207 120 204 Z', C.coral, 1.8),
+    }),
+  },
+
+  // Piyama Bintang: topi tidur terkulai berpompom; piyama lila bermotif bintang dan titik, kancing besar.
+  piyama: {
+    top: 28,
+    head:
+      shape(
+        'M92 60 C90 42 106 30 124 30 C140 30 151 35 154 43 Q156 50 150 50 C146 46 143 48 145 55 L148 60 Q120 66 92 60 Z',
+        '#C9BDF2',
+        3.6,
+      ) +
+      shape('M92 54 Q120 60 148 54 Q149 58 148 61 Q120 67 92 61 Q91 58 92 54 Z', C.white) +
+      dot(155, 41, 5.6, C.butter, 2.2) +
+      star(112, 43, 4.4, C.butter, 1.6) +
+      shine(102, 40, 4.4, 2.2, -25),
+    body: body({
+      base: '#C9BDF2',
+      cuff: '#BDAFEC',
+      seam: '#A596E0',
+      motif: {
+        size: 16,
+        tile: star(4, 4.5, 2.6, C.butter, 0) + '<circle cx="12" cy="12.5" r="1.3" fill="#FFFFFF"/>',
+      },
+      front:
+        line('M123 178 Q125 196 123 216', '#A596E0', 1.4) +
+        dot(120, 187, 3.6, C.butter) +
+        dot(120, 198, 3.6, C.butter) +
+        dot(120, 209, 3.6, C.butter) +
+        shape('M95 193 A7 7 0 1 0 101 204 A5.4 5.4 0 1 1 95 193 Z', C.butter, 1.8),
+    }),
+  },
+
+  // Pelaut: topi pelaut putih bergaris biru; baju biru langit, kerah pelaut putih bergaris, pita koral kecil.
+  pelaut: {
+    top: 34,
+    head:
+      shape('M97 58 C96 43 106 36 120 36 C134 36 144 43 143 58 Z', C.white, 3.6) +
+      shape('M88 57 Q120 65 152 57 Q156 50 150 47 Q120 55 90 47 Q84 50 88 57 Z', C.white, 3.6) +
+      line('M90 52 Q120 59.5 150 52', C.blueDeep, 2.4) +
+      shine(107, 42, 4.6, 2.3, -20),
+    body: body({
+      base: '#CFE0F7',
+      cuff: '#C0D4F1',
+      seam: '#9DB8E3',
+      front:
+        shape(
+          'M82 171 Q101 176 120 196 Q139 176 158 171 Q154 186 120 208 Q86 186 82 171 Z',
+          C.white,
+        ) +
+        line('M86 176 Q104 186 120 201 Q136 186 154 176', C.blueDeep, 1.8) +
+        bow(120, 199, 0.62, C.coral, C.coral) +
+        line('M68 207.5 Q120 218.5 172 207.5', C.white, 3) +
+        dot(100, 202, 3.4, C.white) +
+        dot(140, 202, 3.4, C.white),
+    }),
+  },
+
+  // Yukata Festival: topi jerami berpita dan bunga; yukata aqua bermizutama, kerah silang krem, obi merah muda.
+  yukata: {
+    top: 32,
+    head:
+      shape('M100 56 C99 42 108 35 120 35 C132 35 141 42 140 56 Z', C.butter, 3.6) +
+      shape('M100 49 Q120 53 140 49 L140.5 55 Q120 59 99.5 55 Z', C.pinkDeep) +
+      shape(
+        'M84 58 Q120 50 156 58 Q160 64 151 65.5 Q120 70 89 65.5 Q80 64 84 58 Z',
+        C.butter,
+        3.6,
+      ) +
+      line('M92 61.5 Q120 57 148 61.5', '#EAC97A', 1.4) +
+      [0, 72, 144, 216, 288]
+        .map((a) => {
+          const t = (a - 90) * (Math.PI / 180)
+          return dot(fmt(132 + 3.6 * Math.cos(t)), fmt(45 + 3.6 * Math.sin(t)), 3, C.white, 1.6)
+        })
+        .join('') +
+      dot(132, 45, 2, C.butter, 0) +
+      shine(108, 41, 4.4, 2.2, -20),
+    body: body({
+      base: '#BFE7F2',
+      cuff: '#B0DEEC',
+      seam: '#86C5DA',
+      motif: {
+        size: 13,
+        tile: '<circle cx="3.25" cy="3.25" r="2.3" fill="#FFFFFF"/><circle cx="9.75" cy="9.75" r="2.3" fill="#FFFFFF"/>',
+      },
+      front:
+        shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', C.cream) +
+        shape('M100 171 Q108 189 126 202 Q131 200 133 196 Q117 187 109 171 Z', C.cream) +
+        shape(
+          'M64 196 Q120 205 176 196 Q178 201 176 206 Q120 215 64 206 Q62 201 64 196 Z',
+          C.pink,
+          2.4,
+        ) +
+        shape('M146 200 C140 192 130 194 132 201 C134 208 142 206 146 200 Z', C.pinkDeep) +
+        shape('M146 200 C152 192 162 194 160 201 C158 208 150 206 146 200 Z', C.pinkDeep) +
+        dot(146, 200, 3.2, C.pink),
+    }),
+  },
+
+  // Musim Dingin: topi rajut berpompom; mantel menggembung koral, syal mint, kancing kayu.
+  dingin: {
+    top: 20,
+    head:
+      shape('M90 60 C88 40 104 32 120 32 C136 32 152 40 150 60 Z', C.mint, 3.6) +
+      shape('M88 54 Q120 61 152 54 Q154 59.5 151 64 Q120 71 89 64 Q86 59.5 88 54 Z', C.mint, 2.4) +
+      [98, 106, 114, 122, 130, 138, 146]
+        .map((x) =>
+          line(
+            `M${x} ${x < 120 ? 58.5 - (120 - x) * 0.04 : 58.5 - (x - 120) * 0.04} v5`,
+            '#A5DDBA',
+            1.6,
+          ),
+        )
+        .join('') +
+      dot(120, 28, 7, C.cream, 2.4) +
+      shine(104, 42, 5, 2.5, -25),
+    body: body({
+      base: '#F4B9AA',
+      cuff: '#EDA99A',
+      seam: '#D9897A',
+      front:
+        line('M69 195 Q120 203 171 195', '#D9897A', 1.4) +
+        line('M70 205 Q120 213 170 205', '#D9897A', 1.4) +
+        shape(
+          'M84 173 Q120 186 156 173 Q158 179 155 182 Q120 195 85 182 Q82 179 84 173 Z',
+          C.mint,
+        ) +
+        shape('M97 184 Q92 196 94 208 Q99 211 105 208 Q103 196 107 186 Z', C.mint) +
+        line('M95.5 196 Q100 197.5 104.5 196', C.white, 1.6) +
+        line('M95 202 Q100 203.5 105 202', C.white, 1.6) +
+        `<rect x="128" y="193" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
+        `<rect x="128" y="204" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
+        shine(84, 192, 5, 2.5, -60),
+    }),
+  },
+
+  // Parfait: baret stroberi berdaun; baju krim berenda dengan taburan warna dan pita merah muda.
+  parfait: {
+    top: 25,
+    head:
+      shape('M90 56 C86 43 102 35 121 35 C141 35 155 44 150 56 Q120 64 90 56 Z', '#F49A9A', 3.6) +
+      [
+        [104, 46],
+        [116, 42],
+        [130, 44],
+        [141, 50],
+        [110, 53],
+        [124, 51],
+        [97, 52],
+      ]
+        .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.4" ry="2" fill="${C.butter}"/>`)
+        .join('') +
+      shape('M121 36 C114 26 106 30 110 35 Q115 37 121 36 Z', C.mint, 2) +
+      shape('M121 36 C128 26 136 30 132 35 Q127 37 121 36 Z', C.mint, 2) +
+      shine(104, 41, 4.4, 2.2, -15),
+    body: body({
+      base: '#FFF1D6',
+      cuff: '#F8E5C2',
+      seam: '#E6C79C',
+      hem: 'lace',
+      motif: {
+        size: 15,
+        tile:
+          `<rect x="2" y="3" width="5" height="2" rx="1" fill="${C.pinkDeep}" transform="rotate(-30 4.5 4)"/>` +
+          `<rect x="9" y="10" width="5" height="2" rx="1" fill="#9FD9B4" transform="rotate(25 11.5 11)"/>`,
+      },
+      front:
+        line(
+          'M69 205 Q75 209 81 206 Q87 210 93 207 Q99 211 105 208 Q111 212 117 208.5 Q123 212 129 208.5 Q135 211 141 207.5 Q147 210 153 206.5 Q159 209 165 205.5 Q169 207 171 205',
+          C.white,
+          3,
+        ) +
+        bow(120, 188, 0.9, C.pink, C.pinkDeep) +
+        dot(120, 202, 3.6, '#F49A9A') +
+        dot(120, 212, 3.6, '#F49A9A'),
+    }),
+  },
+
+  // Penyihir Mungil: topi penyihir terkulai berujung bola; jubah pendek lila berbintang, kerah bulat putih dan bros.
+  penyihir: {
+    top: 16,
+    head:
+      shape(
+        'M98 59 C100 44 106 34 116 28 C124 23 133 20 139 23 Q144 27 138 30 C131 33 129 42 138 59 Z',
+        '#B7A3E8',
+        3.6,
+      ) +
+      shape('M98.5 52 Q118 56 136.5 52 L138 58 Q118 62.5 98 58 Z', C.butter) +
+      shape(
+        'M84 59 Q120 51 156 59 Q160 65 151 66.5 Q120 71 89 66.5 Q80 65 84 59 Z',
+        '#A894DD',
+        3.6,
+      ) +
+      dot(142, 21, 4.6, C.butter, 2.2) +
+      star(115, 42, 4.2, C.butter, 1.6) +
+      shine(108, 36, 4, 2, -40),
+    body: body({
+      base: '#B7A3E8',
+      cuff: '#AA95E0',
+      seam: '#8D79CC',
+      front:
+        shape('M120 180 C112 177 101 179 102 185 C103 190 113 190 120 185 Z', C.white) +
+        shape('M120 180 C128 177 139 179 138 185 C137 190 127 190 120 185 Z', C.white) +
+        dot(120, 187, 3.8, C.butter) +
+        star(92, 200, 4.6, C.butter) +
+        star(147, 196, 4.6, C.butter) +
+        star(124, 205, 3.6, C.butter) +
+        line('M66 208 Q120 219 174 208', C.butter, 3),
+    }),
+  },
+
+  // Kerajaan: mahkota bulat berbola; baju pangeran merah muda berselempang dan kerah bulu, jubah pendek biru.
+  kerajaan: {
+    top: 25,
+    head:
+      shape(
+        'M94 59 L95 47 C95 41 103 41 104 47 Q108 51 112 45 C114 39 126 39 128 45 Q132 51 136 47 C137 41 145 41 145 47 L146 59 Q120 65 94 59 Z',
+        C.butter,
+        3.6,
+      ) +
+      dot(99.5, 38.5, 4, C.butter, 2) +
+      dot(120, 34, 4.6, C.butter, 2) +
+      dot(140.5, 38.5, 4, C.butter, 2) +
+      dot(120, 53, 3.4, C.pinkDeep, 1.8) +
+      shine(104, 51, 3.6, 1.8, -10),
+    body: body({
+      base: '#F2BFD5',
+      cuff: '#EAB0C9',
+      seam: '#D592B2',
+      front:
+        shape('M86 176 Q92 172 98 177 L160 208 Q158 215 150 213 Z', C.butter) +
+        dot(132, 197, 4.2, C.white, 2) +
+        dot(132, 197, 1.8, C.pinkDeep, 0) +
+        shape(
+          'M82 172 Q120 186 158 172 Q160 177 156 181 Q148 185 140 183 Q130 189 120 186 Q110 189 100 183 Q92 185 84 181 Q80 177 82 172 Z',
+          C.white,
+        ) +
+        dot(100, 180, 1.1, INK, 0) +
+        dot(140, 180, 1.1, INK, 0) +
+        dot(112, 183, 1.1, INK, 0) +
+        dot(128, 183, 1.1, INK, 0) +
+        dot(107, 205, 3.6, C.butter),
+    }),
+    back:
+      shape(
+        'M72 173 C56 186 49 205 54 215 Q120 226 186 215 C191 205 184 186 168 173 Z',
+        C.blue,
+        3.6,
+      ) +
+      line('M54.5 211.5 Q120 223 185.5 211.5', C.white, 4.6) +
+      shine(58, 199, 4, 2, -70),
+  },
+
+  // Bulan dan Bintang: topi bulat malam dengan bulan sabit; jubah malam bertabur bintang dan bros bulan.
+  bulan: {
+    top: 20,
+    head:
+      shape('M92 60 C90 42 104 32 120 32 C136 32 150 42 148 60 Q120 66 92 60 Z', '#8D97D6', 3.6) +
+      line('M140 47 A12 12 0 1 0 128 27', INK, 9) +
+      line('M140 47 A12 12 0 1 0 128 27', C.butter, 5.2) +
+      star(108, 47, 3.6, C.butter, 1.6) +
+      dot(116, 40, 1.4, C.white, 0) +
+      shine(104, 42, 4.4, 2.2, -25),
+    body: body({
+      base: '#8D97D6',
+      cuff: '#828CCD',
+      seam: '#6F79BC',
+      motif: {
+        size: 18,
+        tile: star(5, 5.5, 2.8, C.butter, 0) + '<circle cx="13.5" cy="14" r="1.3" fill="#FFFFFF"/>',
+      },
+      front:
+        line('M124 186 A8 8 0 1 0 128 200', INK, 7.4) +
+        line('M124 186 A8 8 0 1 0 128 200', C.butter, 3.8) +
+        line('M68 208 Q120 219 172 208', C.butter, 2.6),
+    }),
+  },
+}
+
+const ART = {}
+for (const id of ORDER) ART[id] = FINAL.includes(id) ? readFinal(id) : NEW[id]
+
+const esc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+const entries = ORDER.map((id) => {
+  const a = ART[id]
+  return [
+    `  ${id}: {`,
+    `    top: ${a.top},`,
+    `    head: '${esc(a.head)}',`,
+    `    body: '${esc(a.body)}',`,
+    ...(a.back ? [`    back: '${esc(a.back)}',`] : []),
+    '  },',
+  ].join('\n')
+})
+
+const header = `/*
+ * GAMBAR SET (PRD Kostum Set Bagian 4.6 dan 4.7), di koordinat rig remaja. Dibuat oleh
+ * tools/costume-art/build.mjs: enam tema dari lembar gaya revisi 12 (Kerja Mungil, Kondektur, Kimono, Ninja, Peri,
+ * Samurai) dan sepuluh tema A5 dari kerangka Kondektur. Jangan disunting manual; ubah pembangunnya lalu jalankan
+ * ulang. Isi \`head\` masuk ke head-move, \`body\` (lapisan garis, badan baju, lengan baju, jahitan) ke akhir grup
+ * body, dan \`back\` (opsional) ke awal grup whole.
+ */
+
+import type { SetId } from '@/domain/costume'
+
+export interface SetArt {
+  head: string
+  body: string
+  back?: string
+  /** Puncak gambar topi di koordinat rig remaja, untuk kotak wajah. */
+  top: number
+}
+
+export const SET_ART: Record<SetId, SetArt> = {
+${entries.join('\n')}
+}
+`
+fs.writeFileSync(target, header)
+
+const outDir = process.argv[2]
+if (outDir) {
+  fs.mkdirSync(outDir, { recursive: true })
+  const only = process.env.ONLY?.split(',')
+  const sets = ORDER.filter((id) => !only || only.includes(id)).map((id) => ({
+    id,
+    name: id,
+    head: ART[id].head,
+    body: ART[id].body,
+    ...(ART[id].back ? { back: ART[id].back } : {}),
+    fill: true,
+    hideArms: true,
+  }))
+  fs.writeFileSync(path.join(outDir, 'sets.json'), JSON.stringify(sets))
+}
+console.log(`setArtData.ts ditulis (${ORDER.length} set)`)
