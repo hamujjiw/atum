@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Roadmap Portal JLPT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root {
+  --washi: #fff9f2; --washi-2: #f7f0e6; --line: #eadfce; --sumi: #1f2430; --sumi-2: #474d5c; --sumi-3: #6b7280;
+  --portal: #25408f; --portal-soft: #e8ecf8; --ai: #3a5bc7; --yama: #f5b72e; --yama-soft: #fff1cc; --yama-ink: #8a5a12;
+  --matcha: #21885a; --matcha-soft: #ddf6e7; --beni: #c9412a; --beni-soft: #ffe8e1; --fuji: #6d5bb8; --fuji-soft: #ece8fa;
+  --jp: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; color: var(--sumi); background: #fff; font-size: 10.5pt; line-height: 1.45 }
+.compact td { padding: 1.3mm 2mm; font-size: 8.6pt }
+.page { width: 210mm; height: 297mm; padding: 16mm 15mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; gap: 5mm }
+.page:last-child { page-break-after: auto }
+.foot { position: absolute; bottom: 8mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--sumi-3) }
+h1 { font-size: 30pt; font-weight: 800; margin: 0; line-height: 1.1; color: var(--portal) }
+h2 { font-size: 16pt; font-weight: 800; margin: 0; color: var(--portal) }
+h3 { font-size: 11.5pt; font-weight: 700; margin: 0 }
+p { margin: 0 }
+.eyebrow { font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: var(--sumi-3); font-weight: 700 }
+.jp { font-family: var(--jp) }
+.cover { background: var(--portal); color: #fff; border-radius: 6mm; padding: 12mm 11mm; display: grid; gap: 4mm }
+.cover h1 { color: #fff }
+.cover p { font-size: 12pt; opacity: .92; max-width: 150mm }
+.cover .eyebrow { color: #c9d4ff }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm }
+.kpi { background: var(--washi); border: 1px solid var(--line); border-radius: 4mm; padding: 4mm; display: grid; gap: 1mm }
+.kpi b { font-size: 17pt; font-weight: 800; color: var(--portal); font-variant-numeric: tabular-nums; line-height: 1.1 }
+.kpi span { font-size: 9pt; color: var(--sumi-2) }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm }
+.box { border: 1px solid var(--line); border-radius: 4mm; padding: 4.5mm; display: grid; gap: 2mm; align-content: start }
+ul { margin: 0; padding-left: 4.5mm; display: grid; gap: 1.2mm }
+table { width: 100%; border-collapse: collapse; font-size: 9.3pt }
+th, td { text-align: left; padding: 2mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 8.5pt; color: var(--sumi-3); text-transform: uppercase; letter-spacing: .05em; font-weight: 700 }
+.tag { display: inline-block; font-size: 8pt; font-weight: 700; border-radius: 99px; padding: .6mm 2.4mm; white-space: nowrap }
+.opus { background: var(--fuji-soft); color: var(--fuji) }
+.sonnet { background: var(--portal-soft); color: var(--portal) }
+.owner { background: var(--yama-soft); color: var(--yama-ink) }
+
+/* Gantt */
+.gantt { display: grid; grid-template-columns: 62mm 1fr; row-gap: 1mm; font-size: 8.8pt }
+.gantt .lbl { display: flex; align-items: center; gap: 1.5mm; padding-right: 2mm }
+.gantt .lbl b { font-weight: 800 }
+.track { position: relative; height: 4.6mm; background: var(--washi); border-radius: 2mm }
+.bar { position: absolute; top: .8mm; bottom: .8mm; border-radius: 2mm; display: flex; align-items: center; padding: 0 1.6mm; font-size: 7.6pt; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden }
+.b-son { background: var(--portal) } .b-opus { background: var(--fuji) } .b-own { background: var(--yama); color: #3d2a00 } .b-rel { background: var(--matcha) }
+.axis { position: relative; height: 5mm; font-size: 7.5pt; color: var(--sumi-3) }
+.axis span { position: absolute; transform: translateX(-50%) }
+.phase { grid-column: 1 / -1; font-size: 8.5pt; font-weight: 800; color: var(--sumi-3); text-transform: uppercase; letter-spacing: .06em; margin-top: 1.5mm; border-top: 1px solid var(--line); padding-top: 1.5mm }
+.ms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm }
+.m { border-left: 3px solid var(--matcha); padding: 1mm 0 1mm 2.5mm; display: grid; gap: .5mm }
+.m b { font-size: 9.5pt } .m span { font-size: 8.5pt; color: var(--sumi-2) }
+.legend { display: flex; gap: 4mm; font-size: 8.5pt; color: var(--sumi-2); flex-wrap: wrap }
+.legend i { display: inline-block; width: 4mm; height: 3mm; border-radius: 1mm; vertical-align: middle; margin-right: 1mm }
+
+/* Dependensi */
+.deps svg { width: 100%; height: auto }
+</style>
+</head>
+<body>
+
+<!-- Halaman 1 -->
+<section class="page">
+  <div class="cover">
+    <span class="eyebrow">atum · Rencana · 14 November 2026</span>
+    <h1>Roadmap Portal JLPT</h1>
+    <p>Jalur belajar kedua di dalam atum untuk persiapan JLPT N5, N4, dan N3. Kota tetap gratis; portal berbayar dengan bagian gratis yang cukup untuk mencoba.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>~14 minggu</b><span>dari Kobe selesai sampai rilis N5 berbayar</span></div>
+    <div class="kpi"><b>27 langkah</b><span>J0 sampai J25, dengan J8 dan J13 dipecah dua</span></div>
+    <div class="kpi"><b>837 · 253</b><span>kosakata dan kanji yang sudah diajarkan kota</span></div>
+    <div class="kpi"><b>Rp149.000</b><span>paket 1 tahun, semua level</span></div>
+  </div>
+  <div class="two">
+    <div class="box">
+      <h3>Apa yang dibangun</h3>
+      <ul>
+        <li>Pintu masuk lewat menu <b>Lainnya</b>; cangkang portal dengan header level dan bar Belajar, Ulangan, Huruf, Kata, Ujian.</li>
+        <li>Jalur unit per topik ujian; butir yang sudah dikuasai di kota ditandai dan bisa dilewati.</li>
+        <li>Latihan per bagian <span class="jp">文字・語彙、文法、読解、聴解</span>, simulasi berwaktu, rapor skor perkiraan, kesiapan.</li>
+        <li>Pembayaran web lewat satu payment gateway lokal dan Supabase Edge Function.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Prinsip</h3>
+      <ul>
+        <li><b>Satu mesin, satu hafalan.</b> SRS, pemutar, suara, kanji, dan generator dipakai ulang.</li>
+        <li><b>Uji minat dulu.</b> Daftar tunggu dan mini tes gratis sebelum mesin dibangun.</li>
+        <li><b>Jujur.</b> "Persiapan JLPT", skor perkiraan, tanpa logo dan tanpa janji lulus.</li>
+        <li><b>Kota tidak dikunci.</b> Semua kota, ulangan kota, surat, dan kucing tetap gratis.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Ukuran isi per level (perkiraan, daftar final di J9, J15, J19)</h3>
+    <table>
+      <thead><tr><th>Level</th><th>Kata</th><th>Kanji</th><th>Pola</th><th>Sudah dari kota</th><th>Unit</th><th>Soal</th><th>Simulasi</th></tr></thead>
+      <tbody>
+        <tr><td><b>N5</b></td><td>~800</td><td>~100</td><td>~80</td><td>70 sampai 85% kata</td><td>12</td><td>~600</td><td>3</td></tr>
+        <tr><td><b>N4</b></td><td>~1.500</td><td>~300</td><td>~130</td><td>40 sampai 55%</td><td>14</td><td>~800</td><td>3</td></tr>
+        <tr><td><b>N3</b></td><td>~3.700</td><td>~650</td><td>~180</td><td>15 sampai 25%</td><td>20</td><td>~1.200</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Roadmap Portal JLPT · atum</span><span>1 / 4</span></div>
+</section>
+
+<!-- Halaman 2: linimasa -->
+<section class="page">
+  <div><span class="eyebrow">Linimasa</span><h2>Fase, minggu, dan tonggak</h2></div>
+  <p style="color:var(--sumi-2)">Minggu dihitung sejak Kobe selesai (B16). Asumsi: satu jalur kode (Sonnet) dan satu jalur konten (Opus) berjalan bersamaan, satu sesi per langkah. Gerbang Fase 1 bergantung pada pendaftar daftar tunggu, jadi minggu 3 sampai 6 bisa memanjang.</p>
+  <div class="legend"><span><i class="b-son"></i>Sonnet (kode)</span><span><i class="b-opus"></i>Opus (desain dan konten)</span><span><i class="b-own"></i>Pemilik</span><span><i class="b-rel"></i>Rilis</span></div>
+  <div class="gantt" id="gantt"></div>
+  <div class="ms">
+    <div class="m"><b>Minggu 0</b><span>Maket dan gambaran disetujui</span></div>
+    <div class="m"><b>Minggu 2</b><span>Rilis uji minat: daftar tunggu dan mini tes</span></div>
+    <div class="m"><b>Minggu 10</b><span>Mesin portal siap dengan konten contoh</span></div>
+    <div class="m"><b>Minggu 14</b><span>Rilis N5 berbayar</span></div>
+    <div class="m"><b>Minggu 20 · 30</b><span>Rilis N4 · rilis N3</span></div>
+  </div>
+  <div class="box">
+    <h3>Gratis dan berbayar</h3>
+    <table class="compact">
+      <tbody>
+        <tr><td style="width:60%">Kenal ujian, peta cakupan, mini tes per level, unit pertama tiap level</td><td><span class="tag" style="background:var(--matcha-soft);color:var(--matcha)">Gratis</span></td></tr>
+        <tr><td>Jalur Belajar penuh, Huruf dan Kata per level</td><td><span class="tag owner">Lihat saja</span> gratis, penuh berbayar</td></tr>
+        <tr><td>Ulangan portal, tata bahasa harian, latihan per bagian, simulasi, rapor, kesiapan</td><td><span class="tag sonnet">Berbayar</span></td></tr>
+        <tr><td>Paket (usulan sekali bayar)</td><td>30 hari Rp29.000 · 1 tahun Rp149.000 · seumur hidup Rp299.000 (daftar tunggu Rp199.000)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Roadmap Portal JLPT · atum</span><span>2 / 4</span></div>
+</section>
+
+<!-- Halaman 3: isi per fase dan ketergantungan -->
+<section class="page">
+  <div><span class="eyebrow">Isi per fase</span><h2>Langkah, model, dan ukuran</h2></div>
+  <table>
+    <thead><tr><th style="width:11%">Langkah</th><th>Isi</th><th style="width:12%">Model</th><th style="width:8%">Ukuran</th><th style="width:15%">Butuh dulu</th></tr></thead>
+    <tbody id="steps"></tbody>
+  </table>
+  <div class="box deps">
+    <h3>Ketergantungan utama</h3>
+    <svg viewBox="0 0 720 150" role="img" aria-label="Diagram ketergantungan langkah">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#6b7280"/></marker></defs>
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">
+        <g id="nodes"></g>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>Roadmap Portal JLPT · atum</span><span>3 / 4</span></div>
+</section>
+
+<!-- Halaman 4: keputusan dan risiko -->
+<section class="page">
+  <div><span class="eyebrow">Keputusan pemilik</span><h2>Yang perlu diputuskan per fase</h2></div>
+  <table class="compact">
+    <thead><tr><th style="width:6%">No</th><th>Keputusan</th><th style="width:12%">Sebelum</th><th style="width:42%">Rekomendasi</th></tr></thead>
+    <tbody>
+      <tr><td>D1</td><td>Pengecualian aturan 3 CLAUDE.md (tidak menyebut JLPT dan N5) untuk portal</td><td>J1</td><td>Boleh di rute <code>/jlpt</code>, kartu Lainnya, paket, Privasi dan Syarat; kota tetap tanpa sebutan itu; tetap tanpa janji lulus</td></tr>
+      <tr><td>D2</td><td>Target daftar tunggu untuk lanjut ke Fase 2</td><td>J2</td><td>300 pendaftar dalam 4 minggu atau 5% pengguna aktif mingguan</td></tr>
+      <tr><td>D3</td><td>Teks "Gratis sepenuhnya, tanpa langganan" di Sambutan dan Tentang</td><td>J13b</td><td>"Belajar di kota gratis selamanya", portal disebut tambahan berbayar</td></tr>
+      <tr><td>D4</td><td>Persetujuan maket dan warna aksen portal</td><td>J1, J4</td><td>Setujui; nila tenang dengan emas untuk kesiapan</td></tr>
+      <tr><td>D5</td><td>Payment gateway: Midtrans atau Xendit</td><td>J13a</td><td>Xendit (tagihan sederhana, QRIS, e-wallet, VA dalam satu halaman)</td></tr>
+      <tr><td>D6</td><td>Paket sekali bayar tanpa perpanjangan otomatis</td><td>J13a</td><td>Ya; "Akses 30 hari" menggantikan Bulanan</td></tr>
+      <tr><td>D7</td><td>Harga final dan promo</td><td>J13b</td><td>Harga PRD; Rp199.000 seumur hidup untuk daftar tunggu selama 30 hari</td></tr>
+      <tr><td>D8</td><td>Sumber daftar level dan lisensinya</td><td>J9</td><td>Daftar Jonathan Waller (CC BY, dicek ulang), JMdict dan KANJIDIC; arti Indonesia ditulis sendiri</td></tr>
+      <tr><td>D9</td><td>Peninjau bahasa bank soal</td><td>J10</td><td>Satu peninjau, tinjauan acak 10% per batch dan semua naskah dengar</td></tr>
+      <tr><td>D10</td><td>Mini tes untuk tamu tanpa akun</td><td>J3</td><td>Ya, hasil lokal; akun hanya untuk membeli</td></tr>
+      <tr><td>D11</td><td>J9 dimulai selama gerbang Fase 1</td><td>Gerbang</td><td>Ya, pemetaan level juga berguna untuk kota</td></tr>
+      <tr><td>D12</td><td>Bar bawah baru dikerjakan sebelum gerbang</td><td>J1</td><td>Ya, Lainnya dibutuhkan untuk Toko, Lemari, dan uji minat</td></tr>
+    </tbody>
+  </table>
+  <div><span class="eyebrow">Risiko</span><h2>Yang bisa menggagalkan dan penanganannya</h2></div>
+  <table class="compact">
+    <tbody>
+      <tr><td style="width:34%"><b>Bank soal mahal dan lama</b></td><td>Rilis per level, generator dan pemeriksa otomatis, N5 dulu</td></tr>
+      <tr><td><b>Soal bermakna ganda</b></td><td><code>check:content</code> (empat pilihan unik, satu kunci), tinjauan acak, tombol lapor soal</td></tr>
+      <tr><td><b>Klaim berlebihan</b></td><td>"Persiapan JLPT", "skor perkiraan", tanpa logo, penafian di Kenal ujian dan Paket</td></tr>
+      <tr><td><b>Teks gratis jadi tidak benar</b></td><td>Diganti di J13b sebelum rilis berbayar (D3)</td></tr>
+      <tr><td><b>Webhook gagal atau terlambat</b></td><td>Layar "Menunggu pembayaran" dengan cek ulang, idempoten per id transaksi, uji sandbox di J14</td></tr>
+      <tr><td><b>Minat kecil</b></td><td>Gerbang daftar tunggu sebelum mesin dibangun</td></tr>
+      <tr><td><b>Lisensi daftar dan format ujian berubah</b></td><td>Sumber terbuka dicatat di halaman Sumber; waktu dan batas lulus dicek ulang tiap rilis level</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Roadmap Portal JLPT · atum</span><span>4 / 4</span></div>
+</section>
+
+<script>
+const W = 31; // minggu 0 sampai 30
+const rows = [
+  ['Fase 0 · Persiapan'],
+  ['J0', 'Maket, gambaran', 0, 1, 'opus'],
+  ['J1', 'Bar bawah baru', 1, 1, 'son'],
+  ['Fase 1 · Uji minat'],
+  ['J2', 'Segera hadir, daftar tunggu', 2, 1, 'son'],
+  ['J3', 'Mini tes N5, mode drill', 2, 1.5, 'opus'],
+  ['Gerbang', 'Kumpulkan pendaftar', 3, 4, 'own'],
+  ['Fase 2 · Mesin'],
+  ['J4, J5', 'Cangkang, data', 7, 1, 'son'],
+  ['J6, J7', 'Huruf, Kata, Ulangan', 8, 1, 'son'],
+  ['J8a, J8b', 'Mode exam, rapor', 9, 2, 'son'],
+  ['Fase 3 · N5 berbayar'],
+  ['J9', 'Daftar N5, unit', 7, 2, 'opus'],
+  ['J10, J11', 'Bank soal, baca, dengar', 10, 3, 'opus'],
+  ['J12, J13', 'Simulasi, pembayaran', 12, 2, 'son'],
+  ['J14', 'Rilis N5', 14, 1, 'rel'],
+  ['Fase 4 dan 5 · N4, N3'],
+  ['J15 sampai J18', 'N4', 15, 6, 'opus'],
+  ['J19 sampai J25', 'N3', 21, 10, 'opus'],
+];
+const g = document.getElementById('gantt');
+g.insertAdjacentHTML('beforeend', '<div></div><div class="axis">' + [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30].map(w => `<span style="left:${(w+.5)/W*100}%">${w}</span>`).join('') + '</div>');
+for (const r of rows) {
+  if (r.length === 1) { g.insertAdjacentHTML('beforeend', `<div class="phase">${r[0]}</div>`); continue; }
+  const [id, name, s, d, k] = r;
+  g.insertAdjacentHTML('beforeend', `<div class="lbl"><b>${id}</b>&nbsp;${name}</div><div class="track"><div class="bar b-${k}" style="left:${s/W*100}%;width:${d/W*100}%"></div></div>`);
+}
+const steps = [
+  ['J0', 'Gambaran, maket layar, roadmap', 'opus', 'M', ''],
+  ['J1', 'Bar bawah baru (Latihan, Lainnya), lembar Lainnya, pengecualian aturan 3', 'son', 'M', 'J0, D1, D4'],
+  ['J2', 'Kartu portal, halaman segera hadir, kenal ujian N5, tabel waitlist, penghitung admin', 'son', 'M', 'J1, D2'],
+  ['J3', 'Mini tes N5 (20 soal, satu dialog dengar), mode drill sederhana', 'opus', 'M', 'J2, D10'],
+  ['J4', 'Cangkang portal: rute, header level, bar portal, token --portal-*, desktop', 'son', 'M', 'Gerbang'],
+  ['J5', 'Data jlpt di progres, migrasi lokal dan Supabase, peta level', 'son', 'M', 'J4'],
+  ['J6 · J7', 'Huruf dan Kata portal · Ulangan portal dan tata bahasa harian', 'son', 'M + M', 'J5'],
+  ['J8a · J8b', 'Mode exam, susun ★, cari informasi · rapor dan kesiapan', 'son', 'L + M', 'J5'],
+  ['J9', 'Daftar N5, pemetaan ke butir kota, 12 unit topik', 'opus', 'L', 'D8, D11'],
+  ['J10 · J11', 'Bank soal 文字・語彙 dan 文法 · bacaan, dengar, suara', 'opus', 'L + L', 'J9, D9'],
+  ['J12', 'Tiga simulasi, jalur Belajar N5, mini tes final', 'son', 'M', 'J8b, J11'],
+  ['J13a · J13b', 'Edge Function dan entitlements di sandbox · paket, gerbang, Privasi, Syarat', 'son', 'M + M', 'J5, D3, D5, D6, D7'],
+  ['J14', 'Uji akhir, uji sandbox, rilis dengan izin pemilik', 'son', 'M', 'J12, J13b'],
+  ['J15 sampai J25', 'N4 lalu N3: daftar, bank soal, baca dan dengar, simulasi', 'both', '6L + 3M', 'J14'],
+];
+const tag = k => k === 'opus' ? '<span class="tag opus">Opus</span>' : k === 'son' ? '<span class="tag sonnet">Sonnet</span>' : '<span class="tag opus">Opus</span> <span class="tag sonnet">Sonnet</span>';
+document.getElementById('steps').innerHTML = steps.map(s => `<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${tag(s[2])}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`).join('');
+// Diagram ketergantungan
+const N = { J0:[10,60], J1:[85,60], J2:[160,30], J3:[160,95], G:[245,60], J4:[330,30], J5:[405,30], J9:[330,105], J8:[490,15], J67:[490,60], J10:[440,115], J12:[580,75], J13:[580,15], J14:[655,45] };
+const L = { J0:'J0', J1:'J1', J2:'J2', J3:'J3', G:'Gerbang', J4:'J4', J5:'J5', J9:'J9', J8:'J8a·b', J67:'J6·J7', J10:'J10·11', J12:'J12', J13:'J13a·b', J14:'J14' };
+const E = [['J0','J1'],['J1','J2'],['J2','J3'],['J2','G'],['J3','G'],['G','J4'],['J4','J5'],['J5','J8'],['J5','J67'],['J5','J13'],['J9','J10'],['J10','J12'],['J8','J12'],['J12','J14'],['J13','J14'],['J1','J9']];
+const w = 62, h = 24;
+let svg = '';
+for (const [a,b] of E) { const [x1,y1]=N[a],[x2,y2]=N[b]; svg += `<line x1="${x1+w}" y1="${y1+h/2}" x2="${x2-2}" y2="${y2+h/2}" stroke="#6b7280" stroke-width="1.3" marker-end="url(#ar)"/>`; }
+for (const k in N) { const [x,y]=N[k]; const opus = ['J0','J3','J9','J10'].includes(k), own = k==='G', rel = k==='J14';
+  const fill = own ? '#f5b72e' : rel ? '#21885a' : opus ? '#6d5bb8' : '#25408f'; const tc = own ? '#3d2a00' : '#fff';
+  svg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="${tc}">${L[k]}</text>`; }
+document.getElementById('nodes').innerHTML = svg;
+</script>
+</body>
+</html>
