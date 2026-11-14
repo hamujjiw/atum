@@ -526,6 +526,102 @@ const NEW = {
   },
 }
 
+/** Bunga asagao (morning glory) membulat: kelopak bundar, bintang putih di tengah, putik mentega. */
+function asagao(cx, cy, r, fill) {
+  const rays = [0, 72, 144, 216, 288]
+    .map((a) => {
+      const t = ((a - 90) * Math.PI) / 180
+      return `M${cx} ${cy} L${fmt(cx + r * 0.62 * Math.cos(t))} ${fmt(cy + r * 0.62 * Math.sin(t))}`
+    })
+    .join(' ')
+  return (
+    dot(cx, cy, r, fill, 2) +
+    dot(cx, cy, r * 0.48, C.white, 0) +
+    line(rays, C.white, 1.4) +
+    dot(cx, cy, r * 0.17, C.butter, 0)
+  )
+}
+
+/** Bulan sabit membulat: busur tebal berujung bulat dengan garis maskot di luarnya. */
+const crescent = (d, w = 4) => line(d, INK, w + 3.6) + line(d, C.butter, w)
+
+// Topi pilihan untuk tema yang sedang dipilih pemilik (masukan A5): varian A dipakai di aplikasi sampai pemilik
+// memilih; galeri katalog menampilkan keduanya.
+const HAT_VARIANTS = {
+  yukata: {
+    a: {
+      label: 'Topi jerami kecil miring dengan bunga asagao',
+      top: 30,
+      head:
+        '<g transform="rotate(-10 120 58)">' +
+        shape('M104 55 C103 44 110 38 120 38 C130 38 137 44 136 55 Z', C.butter, 3.6) +
+        shape('M104 49 Q120 52 136 49 L136.5 55 Q120 58 103.5 55 Z', C.pinkDeep) +
+        shape(
+          'M90 57 Q120 51 150 57 Q153 62 146 63.5 Q120 67 94 63.5 Q87 62 90 57 Z',
+          C.butter,
+          3.6,
+        ) +
+        line('M97 60.5 Q120 57 143 60.5', '#EAC97A', 1.4) +
+        shine(111, 43, 3.6, 1.8, -20) +
+        '</g>' +
+        shape('M134 50 C138 42 148 41 151 47 C146 50 140 52 134 50 Z', C.mint, 1.8) +
+        asagao(140, 45, 7.6, '#9FB0F0'),
+    },
+    b: {
+      label: 'Jepit bunga asagao besar di antara telinga',
+      top: 20,
+      head:
+        shape('M108 58 C96 52 92 42 99 39 C106 37 112 46 113 56 Z', C.mint, 1.8) +
+        shape('M135 58 C147 53 152 44 147 40 C141 37 133 46 131 56 Z', C.mint, 1.8) +
+        `<rect x="109" y="53" width="24" height="7" rx="3.5" fill="${C.butter}" stroke="${INK}" stroke-width="1.8"/>` +
+        asagao(122, 38, 16, '#9FB0F0') +
+        asagao(101, 50, 7.4, C.pinkDeep) +
+        shine(112, 30, 4, 2, -35),
+    },
+  },
+  bulan: {
+    a: {
+      label: 'Topi penyihir pendek terkulai dengan bulan sabit',
+      top: 14,
+      head:
+        shape(
+          'M100 59 C101 45 108 34 119 28 C111 26 102 27 97 31 Q92 27 97 22 C106 15 128 15 134 27 C139 37 141 48 141 59 Z',
+          '#8D97D6',
+          3.6,
+        ) +
+        dot(95, 28, 4.6, C.butter, 2) +
+        shape(
+          'M84 60 Q120 52 156 60 Q160 66 151 67.5 Q120 72 89 67.5 Q80 66 84 60 Z',
+          '#7F8ACF',
+          3.6,
+        ) +
+        crescent('M128 38 A7.5 7.5 0 1 0 132 52', 3.2) +
+        star(112, 44, 3, C.butter, 1.4) +
+        star(122, 33, 2.4, C.butter, 1.2) +
+        shine(108, 33, 3.4, 1.7, -40),
+    },
+    b: {
+      label: 'Topi tidur terkulai dengan pompom bulan sabit',
+      top: 14,
+      head:
+        shape(
+          'M150 60 C154 36 136 20 116 20 C98 20 84 23 79 29 Q76 35 83 36 C90 35 94 39 93 50 L91 60 Q120 67 150 60 Z',
+          '#8D97D6',
+          3.6,
+        ) +
+        shape('M150 53 Q120 60 91 53 Q90 57.5 91 61 Q120 68 150 61 Q151 57 150 53 Z', '#E3E6FA') +
+        crescent('M83 20 A7.5 7.5 0 1 0 84.5 34', 4) +
+        star(128, 36, 4.4, C.butter, 1.6) +
+        star(108, 31, 2.8, C.butter, 1.4) +
+        dot(140, 44, 1.4, C.white, 0) +
+        dot(116, 45, 1.2, C.white, 0) +
+        shine(134, 30, 4.4, 2.2, 25),
+    },
+  },
+}
+for (const [id, v] of Object.entries(HAT_VARIANTS))
+  Object.assign(NEW[id], { top: v.a.top, head: v.a.head })
+
 const ART = {}
 for (const id of ORDER) ART[id] = FINAL.includes(id) ? readFinal(id) : NEW[id]
 
@@ -580,5 +676,16 @@ if (outDir) {
     hideArms: true,
   }))
   fs.writeFileSync(path.join(outDir, 'sets.json'), JSON.stringify(sets))
+  fs.writeFileSync(
+    path.join(outDir, 'variants.json'),
+    JSON.stringify(
+      Object.fromEntries(
+        Object.entries(HAT_VARIANTS).map(([id, v]) => [
+          id,
+          Object.fromEntries(Object.entries(v).map(([k, x]) => [k, { ...x, body: ART[id].body }])),
+        ]),
+      ),
+    ),
+  )
 }
 console.log(`setArtData.ts ditulis (${ORDER.length} set)`)
