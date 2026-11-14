@@ -3,7 +3,7 @@ import { kanaToRomaji, katakanaToHiragana } from './romaji.ts'
 
 /**
  * Bacaan per huruf (keputusan bagian 1, "Bantuan romaji"). Satu satuan adalah satu huruf kana (ゃゅょ dan kana
- * kecil lain menyatu dengan huruf sebelumnya, ー memperpanjang huruf sebelumnya), satu kanji (atau satu
+ * kecil lain menyatu dengan huruf sebelumnya, ー memperpanjang huruf sebelumnya, っ menyatu dengan huruf sesudahnya), satu kanji (atau satu
  * kelompok kanji kalau pembagian bacaannya tidak pasti), satu tanda baca, atau satu spasi.
  */
 export type LetterKind = 'kana' | 'kanji' | 'mark' | 'space'
@@ -44,6 +44,12 @@ function kanaLetters(text: string): LetterUnit[] {
   for (const char of text) {
     const kind = kindOf(char)
     const last = units.at(-1)
+    // っ menyatu dengan bunyi sesudahnya sebagai konsonan ganda: っしゃ ssha, ッチ cchi.
+    if (kind === 'kana' && last?.kind === 'kana' && /^[っッ]+$/.test(last.text)) {
+      last.text += char
+      last.kana = last.text
+      continue
+    }
     const joinable = kind === 'kana' && last?.kind === 'kana' && !SOKUON.test(last.text.slice(-1))
     if (joinable && (SMALL.test(char) || char === 'ー')) {
       last.text += char
