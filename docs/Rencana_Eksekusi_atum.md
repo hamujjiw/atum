@@ -18,6 +18,7 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
 | `docs/Kurikulum_Kota4_atum.md` | Rancangan Kota 4 Kobe, perluasan tab Kata dan kanji, aset dan suara; langkah B0 sampai B16 di bagian Kobe, Kata, dan Kanji |
 | `docs/PRD_Portal_JLPT_atum.md` | Portal JLPT berbayar (N5 sampai N3) di menu Lainnya, fase J0 sampai J25, dikerjakan setelah Kobe |
+| `docs/Restrukturisasi_Kurikulum_atum.md` | Audit kurikulum (pengulangan, relevansi, soal rancu), Fukuoka baru 16 unit dengan satu topik per paw, aturan pengulangan dan anti-rancu, migrasi; langkah R0 sampai R9 di bagian Restrukturisasi kurikulum |
 | `docs/Serah_Terima_Pilot_atum.md` | Peran pilot, cara mengatur sesi, keadaan proyek sekarang |
 | `docs/Prompt_Pilot_atum.md` | Prompt pembuka untuk sesi pilot baru |
 
@@ -394,3 +395,120 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 3. Perbarui docs/Keputusan_atum.md (bagian baru Portal JLPT), CLAUDE.md (struktur folder dan perintah), halaman Tentang (isi versi), dan catatan rilis.
 4. Terbitkan ulang artifact pratinjau. Migrasi produksi, rahasia gateway mode produksi, dan deploy hanya setelah pemilik menyetujui di chat.
 ```
+
+## Restrukturisasi kurikulum (usulan 14 November 2026)
+
+Rancangan lengkap: **`docs/Restrukturisasi_Kurikulum_atum.md`** (audit bagian 1, struktur baru bagian 2, dampak dan migrasi bagian 3, keputusan pemilik bagian 4). Prinsipnya di `docs/Landasan_Kurikulum_atum.md` bagian 11 (P9 sampai P12), masih berstatus usulan. Ringkasan untuk pemilik: https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN
+
+**Semua langkah menunggu R0.** Cakupan yang direkomendasikan: Fukuoka dirombak penuh, kota lain bertahap (pilihan B). Kalau pemilik memilih A (hanya Fukuoka), lewati R7 dan R8; kalau memilih 8 unit (keputusan 2), R2 tetap jalan dengan 8 unit x 4 paw dan id `f-u1` sampai `f-u8`.
+
+| Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
+| --- | --- | --- | --- | --- | --- | --- |
+| R0 | (pemilik) | | Menyetujui Restrukturisasi bagian 4 (keputusan 1 sampai 7) | | | |
+| R1 | Sonnet | sedang | Pemeriksa anti-rancu (P12) dan batas pengulangan (P11): penolakan untuk spesifikasi bertanda `strict`, peringatan untuk kota lama; laporan per kota | `core.py`, `scripts/check-content.mjs`, `tools/content-generator/audit.py` | diff `content/` kosong; `audit.py` mencetak angka yang sama dengan Restrukturisasi bagian 1 | R0 |
+| R2 | **Opus** | besar | Spesifikasi Fukuoka baru 16 unit, 8 tahap, paw 2 sesi; huruf dilepas dari pemilihan kata; `alt_jp`, `context` | `kota1/g1.py` sampai `g8.py`, `core.py`, `build.py`, `content/` | `strict` lolos tanpa peringatan; `check:content` lolos; tabel isi per paw sama dengan Restrukturisasi 2.5 | R1 |
+| R3 | **Opus** | sedang | Naskah obrolan kucing (8), cerita bergambar (8), papan kota, dan surat yang terikat ke tahap Fukuoka | `kota1/chats1.py`, `stories1.py`, `mnn1/signs.py`, `tegami/naskah.py` | `tegami/check_cerita.py` dan `check_naskah.py` 0 masalah | R2 |
+| R4 | Sonnet | sedang | Migrasi versi 10 (`remapFukuoka`), tabel butir per unit, tes penempatan, `FIRST_UNIT`, tahap 30 sampai 33 dengan ujian dan lencana, demo preset | `progressModel.ts`, `store.ts`, `sync.ts`, `city.ts`, `src/demo/presets.ts`, `content/migrations/` | tes unit migrasi; `tests/e2e/flows.spec.ts`, `placement*.spec.ts`, `cloud.spec.ts` | R2 |
+| R5 | Sonnet | kecil | Peta: label topik paw aktif, can-do unit, daftar can-do di lembar unit; baris `context` di pemutar; L06 menerima `alt_jp` | `PawMap.tsx`, `LessonPopover.tsx`, `UnitSheet.tsx`, komponen soal, `id.ts`, `en.ts` | `tests/e2e/screens.spec.ts` (ukuran tanpa gulir) dan tangkapan layar 360 x 640 | R2 (boleh bersamaan dengan R3), dan sesi tampilan bacaan selesai |
+| R6 | Sonnet | kecil | Penyusun sesi: sisipan 3 kata jatuh tempo saja, saran tab Ulangan saat akurasi rendah, batas 4 soal per butir di `sessionVariety` dan `diversifyLesson` | `sessionMix.ts`, `sessionVariety.ts`, ringkasan sesi | tes unit domain; `tests/e2e/flows.spec.ts` | R4 |
+| R7 | Sonnet | sedang | Hiroshima: judul paw jadi can-do, paw latihan ulang dipangkas atau diberi situasi baru, lolos `strict`; Unit 3 tidak mengulang angka dan これ dari Fukuoka | `mnn1/t*.py` | `audit.py` per kota; `check:content` | R1, R2 |
+| R8 | Sonnet | sedang | Okayama dan Kobe, sama dengan R7 | `kota2/k*.py`, `kota4/b*.py` | sama | R1 |
+| R9 | Sonnet | kecil | Suara, e2e penuh, dokumen, artifact | `src/assets/voice`, `docs/`, `CLAUDE.md` | `npm run test:e2e`; artifact pratinjau diterbitkan ulang | R3 sampai R6 (R7 dan R8 kalau sudah) |
+
+Urutan: R1, R2, lalu R3 dan R5 bersamaan, R4, R6, R9. R7 dan R8 boleh jalan di sesi lain setelah R1 (R7 juga setelah R2). **Suara:** Fukuoka baru sekitar 900 sampai 1.100 klip, jadi R9 menjalankan `VOICE_ALLOW_MANY=1 npm run voice` setelah V0; R7 dan R8 merekam sendiri kalimat yang berubah.
+
+### Prompt Restrukturisasi kurikulum
+
+**R1 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R1 di docs/Rencana_Eksekusi_atum.md (bagian Restrukturisasi kurikulum). Rancangannya docs/Restrukturisasi_Kurikulum_atum.md bagian 2.3 dan 2.4, prinsipnya docs/Landasan_Kurikulum_atum.md bagian 11.
+1. Di tools/content-generator/core.py tambahkan pemeriksaan P12 (kata tunjuk setia, prompt satu frasa benda untuk 〜です, pengecoh yang hanya beda です/はい、/tanda baca/urutan, satu teks Indonesia satu kalimat Jepang per kota, pengecoh arti yang juga benar) dan P11 (paling banyak 4 soal per butir per sesi, 5 untuk pola baru di sesi perkenalannya; kalimat sama paling banyak 2 kali per sesi dan 4 kali per unit; soal huruf paling banyak 3 per sesi; sesi kedua paw minimal 50% kalimat baru). Pemeriksaan menolak build hanya untuk kota yang dipanggil dengan city(..., strict=True); kota lain mendapat peringatan yang dikumpulkan dan dicetak ringkas di akhir build.
+2. Tambahkan parameter S(..., alt_jp=[...], context=('id','en')) dan topic_itu=True (untuk "itu" penanda topik). Belum dipakai spesifikasi mana pun; keluaran JSON-nya alternatives_jp dan context hanya ditulis kalau diisi.
+3. scripts/check-content.mjs: peringatan (bukan galat) untuk aturan kata tunjuk, prompt satu frasa, dan satu teks satu kalimat.
+4. audit.py: tambahkan ringkasan per kota (butir paling sering per sesi, sesi dengan butir 6 kali atau lebih, kalimat paling sering per unit, sesi tanpa butir baru, jumlah pelanggaran P12). Angkanya harus mendekati tabel di Restrukturisasi bagian 1.3 dan 1.6.
+5. python3 tools/content-generator/build.py, npm run format: diff content/ harus kosong. Kalau tidak kosong, berhenti dan laporkan.
+Tes: tidak perlu e2e. Di ringkasan, tempel keluaran audit.py bagian baru.
+```
+
+**R2 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R2 di docs/Rencana_Eksekusi_atum.md. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2 (terutama 2.5 dan 2.6) dan keputusan pemilik di bagian 4; prinsip docs/Landasan_Kurikulum_atum.md bagian 11. Sesi lain mungkin sedang mengubah src/; jangan sentuh src/ di langkah ini.
+1. Tulis spesifikasi Fukuoka baru di tools/content-generator/kota1/g1.py sampai g8.py (satu berkas per tahap, 2 unit per tahap), id unit f-u1 sampai f-u16, pelajaran 4 paw per unit, paw Fukuoka 2 sesi (kecuali keputusan pemilik no. 3 berkata lain), city('fukuoka', ..., strict=True). Judul paw adalah can-do berbentuk kata kerja dari tabel 2.5. Tahap memakai id 1, 18, 17, 19 untuk Hari Pertama, Kenalan, Angka dan Belanja, Di Kota, dan 30 sampai 33 untuk tahap baru, dengan ujian dan lencana (nama lencana baru ditulis sendiri, Indonesia dan Inggris).
+2. Pakai ulang semua id butir Fukuoka lama (vocab:*, pattern:*). Pindahkan vocab:mouichido, vocab:yukkuri, vocab:chigaimasu, vocab:sukoshi, vocab:densha, vocab:raamen ke Fukuoka dengan id yang sama dan cabut intro-nya di kota asal (mnn1/, kota2/, kota4/), diganti word() seperti kata lama lain. Butir baru (kaishain, wakarimasen sebagai ungkapan, ane/ani bila dipakai, dll.) mendapat id baru yang belum pernah ada di content/items.json.
+3. Lepaskan huruf dari pemilihan kata: di core.py, kota beginner boleh menampilkan ungkapan yang hurufnya belum dikenalkan (romaji dan suara tetap), teach_letters tetap paling banyak 4 huruf baru per sesi dari kata paw itu dan paling banyak 3 soal huruf, check_letters hanya memeriksa soal baca huruf. Pastikan semua kana tetap tamat di Fukuoka (LETTER_UNITS dan LETTER_QUEUE disesuaikan).
+4. Warmup: kata baru 2 soal kata (kenalkan lalu dengar atau arti), pasangkan hanya di sesi 2. Isi tiap sesi dengan kalimat situasi yang cukup banyak supaya batas P11 tercapai tanpa mengulang; pakai context dan alt_jp di mana prompt bisa rancu.
+5. Hapus kota1/f1.py sampai f4.py dari build.py setelah g*.py lengkap (berkasnya dihapus, riwayat ada di git). Tulis tabel butir per unit lama (k1-u*) dan baru (f-u*) ke content/migrations/fukuoka-v10.json untuk R4. Naikkan CONTENT_VERSION ke 10.
+6. python3 tools/content-generator/build.py, npm run format, npm run check:content. Teks Indonesia baru masuk content/i18n/en.json lewat generator.
+7. Tulis docs/Kurikulum_Kota1_atum.md ulang sesuai isi baru (tabel per paw), tandai docs/Pemetaan_Kota1_atum.md sebagai digantikan untuk Fukuoka.
+Jangan merekam suara di langkah ini (R9). Jalankan npm run typecheck dan npm run build; aplikasi boleh belum bisa membuka Fukuoka sampai R4 (catat di ringkasan). Tidak perlu e2e.
+```
+
+**R3 (Opus)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R3 di docs/Rencana_Eksekusi_atum.md. Fukuoka sekarang 16 unit dalam 8 tahap (docs/Restrukturisasi_Kurikulum_atum.md 2.5, spesifikasi kota1/g1.py sampai g8.py).
+1. Tulis ulang obrolan kucing Fukuoka (kota1/chats1.py) jadi satu obrolan per tahap (8), mengikuti ritme di docs/Keputusan_atum.md bagian 4, hanya memakai butir yang sudah diajarkan sampai unit pemicunya.
+2. Tulis ulang cerita bergambar Fukuoka (kota1/stories1.py) jadi 8 cerita, satu situasi per tahap (salam di penginapan, kenalan, kafe, pasar, barang ketinggalan, menu, tersesat, naik taksi).
+3. Papan kota Fukuoka (mnn1/signs.py) dan surat Tegami yang terikat ke tahap Fukuoka (tegami/naskah.py): pindahkan pemicunya ke unit atau tahap baru yang isinya cocok; ubah kalimat hanya kalau memakai butir yang belum diajarkan di pemicu barunya.
+4. build.py, npm run format, npm run check:content, python3 tools/content-generator/tegami/check_cerita.py dan check_naskah.py: 0 masalah.
+5. Ringkas naskah untuk pemilik di docs/Naskah_Cerita_Fukuoka_atum.md.
+Tidak perlu e2e.
+```
+
+**R4 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R4 di docs/Rencana_Eksekusi_atum.md. Rancangan migrasi: docs/Restrukturisasi_Kurikulum_atum.md bagian 3.1.
+1. CURRICULUM_VERSION 10 di src/domain/progressModel.ts (sama dengan contentVersion). Tambahkan remapFukuoka di src/services/local/store.ts sesudah splitUnits: (a) pengguna dengan progres di kota sesudah Fukuoka atau lulus tes tiket Fukuoka: semua unit, pelajaran, dan ujian tahap f-u* ditandai selesai; (b) pengguna di tengah Fukuoka: unit f-u* selesai kalau semua butirnya (content/migrations/fukuoka-v10.json) sudah diajarkan di pelajaran k1-u* yang ia selesaikan; (c) SRS, XP, streak, koban, kostum, lencana, surat, riwayat tidak disentuh; (d) kunci k1-u* dibuang setelah dipetakan. Unit hasil pemetaan diberi penanda fromLegacy (kalau keputusan pemilik no. 6 setuju).
+2. sync.ts: akun Supabase versi lama dimigrasi saat ditarik lalu dikirim lagi, seperti versi 9. Jangan mengubah skema atau database.
+3. FIRST_UNIT di src/domain/city.ts jadi f-u1; perbarui src/demo/presets.ts, tes penempatan (pos per tahap Fukuoka baru, 8 pos), dan teks tahap baru di id.ts dan en.ts bila ada.
+4. Tes unit migrasi untuk kasus (a), (b) dengan contoh "tamat Unit 1 sampai 4 lama" (hasil: f-u1, f-u5 sampai f-u8 selesai, lanjut di f-u2), dan pengguna baru.
+5. Perbarui docs/Keputusan_atum.md bagian 2 (Ganti kurikulum, versi 10) dan bagian 9 bila menyangkut akun.
+Tes: npx playwright test tests/e2e/flows.spec.ts tests/e2e/cloud.spec.ts --trace off, dan berkas tes penempatan.
+```
+
+**R5 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R5 di docs/Rencana_Eksekusi_atum.md. Pastikan dulu sesi tampilan bacaan dan komponen soal sudah digabung ke branch default; kalau belum, berhenti dan laporkan. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.7 dan 3.4, contoh layar di artifact Kurikulum baru atum.
+1. Peta (src/screens/home/PawMap.tsx): label topik di samping paw yang sedang aktif ("Paw 2 · Bilang tidak paham"), muat di 360 px tanpa gulir ke samping, token warna dan tipografi saja.
+2. Header unit dan UnitSheet: can-do unit, lalu empat judul paw sebagai daftar can-do dengan centang untuk yang selesai. LessonPopover: judul paw sebagai judul, satu baris contoh dari meta pelajaran (generator menulis examples di stages.json; tambahkan di core.py kalau belum ada).
+3. Pemutar soal: baris context kecil di atas prompt bila soal punya context; L06 menerima alternatives_jp.
+4. Teks baru di src/strings/id.ts dan en.ts, mengikuti gaya CLAUDE.md aturan 3.
+Tes: npx playwright test tests/e2e/screens.spec.ts --trace off, plus tangkapan layar peta 360 x 640 terang dan gelap.
+```
+
+**R6 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R6 di docs/Rencana_Eksekusi_atum.md. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.3 (baris sisipan dan batas per butir).
+1. src/domain/sessionMix.ts: sisipan kata lama paling banyak 3 dan hanya butir yang jatuh tempo; kalau akurasi sesi terakhir di bawah 70%, jangan menambah soal, tapi ringkasan sesi menyarankan tab Ulangan (teks baru di id.ts dan en.ts).
+2. src/domain/sessionVariety.ts dan diversifyLesson: setelah penggantian bentuk dan sisipan, satu butir paling banyak 4 soal per sesi dan satu kalimat paling banyak 2 kali; buang sisipan yang melanggar.
+3. Perbarui docs/Keputusan_atum.md bagian 1 (Penyusun sesi, Variasi sesi).
+Tes: tes unit domain yang ada, lalu npx playwright test tests/e2e/flows.spec.ts --trace off.
+```
+
+**R7 dan R8 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R7 (Hiroshima, mnn1/t*.py) atau R8 (Okayama kota2/k*.py lalu Kobe kota4/b*.py) di docs/Rencana_Eksekusi_atum.md. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 1.6 dan 2.1 sampai 2.4.
+1. Tulis ulang judul paw jadi can-do berbentuk kata kerja yang menyebut situasinya, bukan polanya (Indonesia dan Inggris). Id pelajaran tidak berubah.
+2. Paw yang hanya latihan ulang (jenis campur tanpa butir baru): beri situasi baru dengan kalimat baru dari butir yang sudah dikenal, atau kurangi sesinya kalau keputusan pemilik no. 3 juga berlaku untuk kota ini. Jangan memindahkan butir antarunit.
+3. Nyalakan strict=True untuk kota ini dan bereskan semua pelanggaran P11 dan P12 (terjemahan kata tunjuk, prompt satu frasa, kalimat yang terlalu sering).
+4. R7 saja: Hiroshima Unit 3 tidak mengenalkan ulang angka dan これ/それ yang sudah ada di Fukuoka baru.
+5. build.py, npm run format, npm run check:content, audit.py (tempel angka sebelum dan sesudah di ringkasan). Teks Jepang yang berubah: VOICE_ALLOW_MANY=1 npm run voice setelah V0.
+Tes: npx playwright test tests/e2e/flows.spec.ts --trace off.
+```
+
+**R9 (Sonnet)**
+
+```
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R9 di docs/Rencana_Eksekusi_atum.md.
+1. V0 kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice untuk Fukuoka baru; laporkan jumlah klip dan karakter.
+2. npm run test:e2e penuh; perbaiki kegagalan yang disebabkan kurikulum baru (id unit, jumlah sesi, teks).
+3. Dokumen: docs/Landasan_Kurikulum_atum.md bagian 11 dari usulan jadi berlaku (sesuaikan bagian 6, 7, 9 no. 2), docs/Keputusan_atum.md bagian 1 dan 2, CLAUDE.md (struktur folder kota1/g*.py), docs/Restrukturisasi_Kurikulum_atum.md status selesai.
+4. npm run build:artifact dan terbitkan ulang artifact pratinjau. Deploy hanya setelah pemilik menyetujui di chat.
+```
+

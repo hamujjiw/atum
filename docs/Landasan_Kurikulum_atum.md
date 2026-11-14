@@ -1,6 +1,6 @@
 # Landasan Kurikulum atum
 
-Status: **berlaku** (30 Oktober 2026). Keputusan untuk Kota 1 ada di bagian 9. Dokumen ini menjadi acuan cara menyusun setiap kota, unit, pelajaran, dan sesi. Spesifikasi konten (`tools/content-generator/`) dan dokumen kurikulum per kota (`Kurikulum_Kota1_atum.md`, `Kurikulum_Kota2_atum.md`) harus mengikuti dokumen ini; kalau berbeda, dokumen ini yang diperbarui lebih dulu.
+Status: **berlaku** (30 Oktober 2026). Keputusan untuk Kota 1 ada di bagian 9. Bagian 11 berisi **usulan prinsip baru yang menunggu persetujuan pemilik** (14 November 2026, `docs/Restrukturisasi_Kurikulum_atum.md`); sampai disetujui, bagian 1 sampai 10 yang berlaku. Dokumen ini menjadi acuan cara menyusun setiap kota, unit, pelajaran, dan sesi. Spesifikasi konten (`tools/content-generator/`) dan dokumen kurikulum per kota (`Kurikulum_Kota1_atum.md`, `Kurikulum_Kota2_atum.md`) harus mengikuti dokumen ini; kalau berbeda, dokumen ini yang diperbarui lebih dulu.
 
 Catatan sumber: semua rujukan di bawah sudah diperiksa lewat pencarian, tetapi sebagian besar baru sampai abstrak, katalog, atau kutipan di karya lain, belum teks lengkap. Rujukan bertanda **(abstrak)** berarti angkanya diambil dari abstrak atau kutipan sekunder. Rujukan bertanda **(kecil)** berarti sampelnya kecil atau korelasional, jadi dipakai sebagai petunjuk, bukan dasar tunggal. Rujukan bertanda **(tautan?)** berasal dari hasil pencarian yang sama dengan temuannya, tetapi kecocokan tautan dengan studi yang disebut belum dipastikan. Bagian 10 mencatat apa yang masih perlu dibaca langsung.
 
@@ -189,3 +189,32 @@ Pemilik proyek menyerahkan pilihannya; keputusannya:
 - Mengunduh daftar BCCWJ atau Honda dan mencocokkannya dengan 427 kata Kota 1 untuk melihat berapa yang masuk 1.000 dan 2.000 kata teratas.
 - Mencocokkan rujukan bertanda **(tautan?)** dengan studinya.
 - Mencari penelitian tentang streak dan motivasi intrinsik, dan tentang susun kalimat sebagai latihan tata bahasa (istilah: *sentence reordering*, *sentence unscrambling*).
+
+## 11. Usulan prinsip baru: topik, relevansi, pengulangan, anti-rancu
+
+Status: **usulan, menunggu persetujuan pemilik** (14 November 2026). Dasar dan angkanya di `docs/Restrukturisasi_Kurikulum_atum.md` bagian 1 (audit) dan 2 (usulan). Kalau disetujui, bagian ini menggantikan aturan yang bertentangan di bagian 6, 7, dan 9 (no. 2), lalu label usulannya dihapus.
+
+### P9. Satu paw, satu topik, satu can-do
+Setiap paw (pelajaran) punya satu situasi dan satu kemampuan yang tampil sebagai judulnya, ditulis sebagai kata kerja ("Menyapa orang", "Memperkenalkan diri", "Memesan minuman"). Semua kata baru di paw itu berasal dari situasi itu; pola tata bahasa ikut kalau situasinya membutuhkannya, tetapi tidak menjadi judul. Paw 1 sampai 3 di setiap unit masing-masing satu topik, paw 4 adalah praktik satu situasi utuh yang memakai ketiganya. Ini melengkapi P1 dan bagian 7: can-do sekarang ada di tingkat paw, bukan hanya unit, sama seperti Irodori yang memberi setiap pelajaran satu tujuan komunikasi.
+
+### P10. Relevansi lebih dulu dari kemudahan huruf
+Urutan kota pertama mengikuti kebutuhan hari pertama di Jepang: salam, terima kasih, maaf, tidak paham dan minta diulang, perkenalan diri, lalu makan, belanja, dan arah. Huruf tidak boleh menentukan kata mana yang diajarkan duluan: ungkapan boleh tampil sebelum semua hurufnya dikenalkan, dengan suara dan romaji, sedangkan soal baca huruf tetap hanya menguji huruf yang sudah dikenalkan. Audit 14 November menemukan bahwa aturan "hanya huruf yang sudah dikenalkan" adalah penyebab utama みず dan すし muncul sebelum こんにちは dan はじめまして.
+
+### P11. Batas pengulangan: berjarak, bukan bertumpuk
+P5 tetap (minimal 8 pertemuan, minimal 3 sesi), tetapi pertemuan dipindah dari sesi yang sama ke sesi yang berjarak:
+- Satu butir paling banyak 4 soal per sesi (pola baru di sesi perkenalannya paling banyak 5), termasuk sisipan.
+- Kalimat yang sama paling banyak 2 kali per sesi (dua bentuk soal berbeda, tidak berdempetan) dan 4 kali per unit.
+- Kata baru di sesi perkenalannya: 2 soal kata, sisanya di dalam kalimat. Pasangkan hanya di sesi kedua atau sesudahnya, satu topik, paling banyak 1 per sesi.
+- Sesi kedua sebuah paw minimal 50% kalimat baru. Paw 1 sampai 3 tidak punya sesi tanpa butir baru; paw 4 membawa minimal satu ungkapan situasi.
+- Ulangan di antara sesi menjadi tugas SRS: sisipan hanya kata yang jatuh tempo (paling banyak 3), dan tab Ulangan untuk sisanya.
+- Soal huruf paling banyak 3 per sesi.
+
+### P12. Anti-rancu: satu prompt, satu jawaban yang jujur
+Diperiksa generator dan `check:content`:
+1. Kata tunjuk setia: "ini/itu/sini/situ/sana" di Indonesia hanya kalau Jepangnya memuat これ, それ, あれ, この, その, あの, ここ, そこ, あそこ, こちら (kecuali "itu" penanda topik yang ditandai), dan sebaliknya.
+2. Tidak ada prompt satu frasa benda tanpa subjek ("Teh.", "Air.") untuk soal produksi kalimat 〜です; tulis lengkap, beri konteks, atau jadikan soal arti saja.
+3. Bentuk Jepang lain yang sama benarnya didaftar (`alt_jp`) dan diterima; tidak pernah dipakai sebagai pengecoh.
+4. Pengecoh yang hanya beda です, はい、, tanda baca, atau urutan dari jawaban ditolak.
+5. Satu teks Indonesia untuk satu kalimat Jepang di satu kota.
+6. Pengecoh arti tidak boleh juga benar untuk kalimatnya.
+
