@@ -13,6 +13,8 @@ export interface Segment {
 
 const PUNCTUATION = /[。、？！?!.,\s]/
 const UNKNOWN = 1000
+/** Huruf yang tidak bisa mengawali kata: kana kecil dan tanda panjang selalu menempel ke huruf sebelumnya. */
+const NO_START = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮー]/
 
 /**
  * Memotong teks jadi kata dari kamus. Pemotongan dipilih untuk seluruh kalimat: sesedikit mungkin huruf
@@ -43,6 +45,7 @@ export function tokenize(text: string, dictionary: Map<string, Gloss>): Segment[
     if (step === 0) continue
     for (let size = 1; size <= Math.min(longest, n - i); size += 1) {
       if (!dictionary.has(chars.slice(i, i + size).join(''))) continue
+      if (NO_START.test(chars[i + size] ?? '')) continue
       const current = cost[i + size] ?? Number.POSITIVE_INFINITY
       // Kalau sama baiknya, kata yang lebih panjang didahulukan: 母は jadi はは・は, bukan は・はは.
       if (base + 1 < current || (base + 1 === current && size < (lastSize[i + size] ?? 0))) {
