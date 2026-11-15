@@ -1180,6 +1180,7 @@ test('bacaan per huruf: kana kecil, っ, ー, partikel, dan kanji', () => {
     'せ:se',
   ])
   expect(show('ちょっと')).toEqual(['ちょ:cho', 'っと:tto'])
+  expect(show('サンドイッチ')).toEqual(['サ:sa', 'ン:n', 'ド:do', 'イ:i', 'ッチ:cchi'])
   expect(show('にゃ')).toEqual(['にゃ:nya'])
   expect(show('コーヒー')).toEqual(['コー:kō', 'ヒー:hī'])
   expect(show('わたしはこんにちはをへ')).toEqual([
