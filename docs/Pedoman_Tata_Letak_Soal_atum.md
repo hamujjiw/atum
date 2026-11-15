@@ -15,7 +15,7 @@ disetujui, angka di sini menggantikan angka yang berbeda di dokumen-dokumen itu 
    ulang di browser), jadi sama di semua HP dan bisa diuji. Satu soal memakai satu ukuran untuk semua pilihannya.
 4. **Kartu setinggi isinya.** Tidak ada tinggi minimum yang hanya mengisi ruang. Kartu sebaris sama tinggi.
 5. **Romaji tepat di atas hurufnya dan tidak merenggangkan huruf.**
-6. **Kalimat mengalir sebagai satu paragraf.** Patah baris hanya di batas kata, dan hanya kalau tidak muat.
+6. **Kalimat satu baris kalau mungkin.** Ruang mendatar dimaksimalkan dulu, lalu ukuran diturunkan, dan baru patah di antara kata (seimbang) kalau di 16 px pun tidak muat (bagian 4a).
 7. **Tidak ada bocoran jawaban dari tampilan** (huruf kapital, panjang ubin, urutan).
 
 ## 2. Skala huruf Jepang (usulan token baru)
@@ -65,11 +65,42 @@ dihitung: lebar dalam kartu di 360 px. Untuk soal dengan beberapa pilihan, amban
 | Kartu pasangkan, pilihan 2 kolom, pilihan bergambar | ±136 px | ≤ 5: 22 · 6: 20 · 7: 18 · ≥ 8: 16 | ≤ 7: 22 · 8 sampai 9: 20 · ≥ 10: 18 |
 | Pilihan 1 kolom (kalimat) | ±290 px | ≤ 10: 22 · 11 sampai 14: 20 · ≥ 15: 18 | ≤ 14: 22 · ≥ 15: 20 |
 | Ubin bank kata Jepang | lebar mengikuti isi | ubin terpanjang ≤ 6: 20 · ≥ 7: 18 | ≤ 8: 22 · ≥ 9: 20 |
-| Kalimat di gelembung kucing (ambang dari **kata terpanjang**) | ±154 px | ≤ 6: 22 · 7: 20 · 8: 18 · ≥ 9: 16 | ≤ 9: 22 · ≥ 10: 20 |
-| Kalimat isian (L09) | ±300 px | ≤ 14: 22 · ≥ 15: 20 | 22 |
-| Jawaban di lembar umpan balik | ±290 px | 20 · ≥ 15: 18 | 20 |
-| Kartu belajar (kenalan kata) | ±290 px | kata ≤ 4: 40 · 5 sampai 7: 28 · ≥ 8: 22; contoh kalimat 18 | sama |
+| Kalimat soal (gelembung, dengar, situasi, terjemahan) | 324 px atau 272 px | lihat bagian 4a | lihat bagian 4a |
+| Kalimat isian (L09) | 324 px | bagian 4a (tanpa tombol suara) | bagian 4a |
+| Jawaban di lembar umpan balik | ±290 px | bagian 4a dengan lebar kotak jawaban | bagian 4a |
+| Kartu belajar (kenalan kata) | ±290 px | kata ≤ 4: 40 · 5 sampai 7: 28 · ≥ 8: 22; contoh kalimat bagian 4a | sama |
 | Soal huruf (L01, satu huruf) | | 64 | 64 |
+
+### 4a. Kalimat: satu baris kalau mungkin
+
+Tujuan utama: kalimat Jepang tampil **satu baris**. Ruang mendatar dimaksimalkan dulu, baru huruf diperkecil.
+
+1. **Ruang dulu.** Di soal yang berkalimat, kucing pembicara mengecil jadi 40 px dan pindah ke kiri baris judul.
+   Kalimat tidak lagi di gelembung sempit di samping kucing, tetapi di baris sendiri selebar kolom (324 px di HP
+   360 px, 480 px di desktop), rata kiri, dengan garis putus-putus tipis di bawahnya.
+2. **Sebaris dengan tombol suara.** Tombol suara kecil (ikon 32 px, area ketuk 44 px) di kiri kalimat. Ruang
+   kalimat 272 px. Coba 22, lalu 20, lalu 18 px.
+3. **Selebar kolom.** Kalau di 18 px belum muat, tombol suara pindah ke kanan baris judul dan kalimat memakai 324 px.
+   Coba 22, 20, 18, lalu 16 px.
+4. **Patah baris.** Kalau di 16 px pun tidak muat, kalimat dipatah di antara kata pada 18 px, dengan baris
+   sesedikit mungkin dan selebar mungkin sama (baris terlebar sekecil mungkin).
+
+**Lebar kalimat** dihitung dari panjang totalnya, tanpa mengukur di browser (fungsi domain murni, bisa diuji):
+setiap satuan selebar yang lebih besar antara hurufnya (ukuran × jumlah huruf) dan romajinya + 2 px, ditambah 4 px
+per spasi antarkata. Lebar romaji dari tabel lebar huruf Plus Jakarta Sans 13 px 600 (rata-rata 7,3 px per huruf;
+romaji dua huruf 14 sampai 20 px). Karena itu di bawah 18 px kalimat hampir tidak menyempit lagi: romajinya yang
+menentukan lebar.
+
+Contoh di 360 px (dihitung dengan font aslinya di artifact):
+
+| Kalimat | Hasil |
+| --- | --- |
+| まいあさ テニス を します。 | 20 px, satu baris, tombol suara sebaris |
+| 子どもを こうえんで あそばせます。 | 18 px, satu baris selebar kolom, tombol suara di baris judul |
+| 日本語が 話せる ように 毎日 練習して います。 | 18 px, dua baris seimbang, tombol suara di baris judul |
+
+Logika yang sama berlaku di semua tempat kalimat: soal dengar, situasi, terjemahan, isian, lembar umpan balik, dan
+contoh di kartu belajar, masing-masing dengan lebar ruangnya sendiri.
 
 Batas bawah 16 px. Kalau di 16 px masih tidak muat, kata dipatah (lihat bagian 6), tidak pernah dipotong atau
 keluar kartu.
@@ -85,9 +116,9 @@ perkiraan tinggi untuk satu baris.
 | Judul soal | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke isi | tengah, maks. 2 baris | `--type-title` 24 |
 | Keterangan di bawah judul | `--type-caption` 14 / 1.45 | 600, muted | | | 4 px ke judul | tengah | sama |
 | Narasi situasi | `--type-body` 16 / 1.5 | 600, muted | | | 8 px ke gelembung | tengah, maks. 34 huruf per baris | sama |
-| Kucing pembicara | | | | 80 px (dulu 132) | gelembung menempel | kiri | 120 px |
-| Gelembung | kalimat Jepang bagian 4 | huruf `--color-text` | 12 px 14 px | min. 56 px | | rata kiri, satu paragraf | sama |
-| Tombol dengar di gelembung | ikon 24 px | | | 44 px | 8 px ke kalimat | | sama |
+| Kucing pembicara | | | | soal berkalimat: 40 px di kiri baris judul; soal lain 80 px (dulu 132) | | kiri | sama |
+| Baris kalimat (pengganti gelembung) | kalimat Jepang bagian 4a | huruf `--color-text` | 4 px atas bawah | isi | 12 px ke elemen berikut | rata kiri, satu baris kalau mungkin | kolom 480 px |
+| Tombol suara | ikon 32 px | isi `--color-primary-soft` | | area ketuk 44 px | 8 px ke kalimat | di kiri kalimat, atau kanan baris judul (bagian 4a) | sama |
 | Pertanyaan situasi | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke pilihan | tengah | sama |
 | Teks Indonesia (soal, terjemahan) | `--type-body` 16 / 1.5 | 600, `--color-text` | | | | gelembung rata kiri, lainnya tengah | sama |
 | Pilihan teks 1 kolom | Jepang bagian 4; Latin `--type-body` 16 | 600 | 10 px 16 px | min. 52 px, ±64 px dengan romaji | 10 px antarpilihan | tengah | lebar 480 px |
@@ -106,8 +137,8 @@ Semua warna dari `tokens.css`, terang dan gelap.
 
 ## 6. Patah baris
 
-1. Kalimat di gelembung dan isian: satu paragraf. Patah hanya di antara kata (potongan kamus), tidak di dalam kata,
-   kecuali satu kata lebih lebar dari satu baris.
+1. Kalimat: ikuti bagian 4a. Patah hanya di antara kata (potongan kamus), tidak di dalam kata, kecuali satu kata
+   lebih lebar dari satu baris.
 2. Tanda baca (。、？！) selalu menempel ke huruf sebelumnya dan duduk di garis dasar huruf, bukan di baris romaji. Kana kecil, っ, dan ー tidak pernah di awal baris.
    Satuan romaji (っしゃ) tidak pernah terbelah.
 3. Kata di kartu: kalau di 16 px masih tidak muat, patah dua baris yang seimbang (おはよう / ございます), tidak
@@ -131,7 +162,7 @@ romaji Nyala dan Mati, plus satu lebar desktop 1280:
 | # | Pemeriksaan | Cara |
 | --- | --- | --- |
 | 1 | Setiap huruf kana dan kanji punya bacaan | `scripts/reading-sweep.mjs` di `check:content` (sudah ada) |
-| 2 | Ukuran terhitung sesuai tabel bagian 4 | `getComputedStyle(...).fontSize` tiap teks Jepang dibandingkan fungsi ambang yang sama |
+| 2 | Ukuran terhitung sesuai tabel bagian 4 dan 4a (termasuk letak tombol suara dan jumlah baris) | `getComputedStyle(...).fontSize` tiap teks Jepang dibandingkan fungsi ambang yang sama |
 | 3 | Tidak ada yang keluar kartu | `scrollWidth ≤ clientWidth`, setiap kata dan `rt` di dalam kartu (sudah ada) |
 | 4 | Kartu setinggi isinya | tinggi ≤ isi + padding + garis + 3 px, atau tinggi kartu sebaris (sudah ada di branch) |
 | 5 | Romaji di tengah hurufnya | untuk setiap `ruby`: selisih titik tengah `rt` dan hurufnya ≤ 1 px |
@@ -151,5 +182,5 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 
 1. Ubah token `--jp-*` lama (semua layar ikut turun) atau token baru khusus layar belajar.
 2. Judul soal turun ke 18 px di HP (huruf Jepang jadi elemen paling jelas) atau tetap 24 px.
-3. Kucing pembicara 80 px (dulu 132 px) supaya kalimat di gelembung mendapat ±154 px.
+3. Di soal berkalimat, kucing pembicara 40 px di baris judul dan kalimat selebar kolom (bagian 4a), menggantikan gelembung di samping kucing 132 px.
 4. Ukuran dipilih dari ambang jumlah huruf (usulan ini) menggantikan pengecilan terukur `useFitText` di branch.
