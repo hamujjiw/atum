@@ -419,6 +419,18 @@ for (const file of contentFiles('')) {
   findAuxiliaryKanji(read(file), '', file)
 }
 
+// Daftar dasar kata tab Kata (Pedoman G39): kata yang pernah ada di tab Kata tidak boleh hilang saat kurikulum dirombak.
+// Kata yang tidak lagi dikenalkan di pelajaran ditulis ulang sebagai collect() di unit baru.
+{
+  const baseline = read('migrations/words-baseline.json').words
+  const present = new Set(mainUnits.flatMap((unit) => unit.words ?? []))
+  const lost = baseline.filter((id) => !present.has(id))
+  if (lost.length)
+    problems.push(
+      `${lost.length} kata hilang dari tab Kata (words-baseline.json): ${lost.slice(0, 8).join(', ')}`,
+    )
+}
+
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
 // Setiap kata di teks yang tampil dengan bacaan harus punya bacaan (docs/Perbaikan_Bacaan_atum.md).

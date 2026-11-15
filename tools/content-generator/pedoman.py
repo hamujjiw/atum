@@ -210,9 +210,25 @@ def analyze():
             if c > 4:
                 add(uid, 'G16-kalimat-unit', uid, f'kalimat {sj} muncul {c} kali di unit (batas 4)')
         stats[core.UNIT_CITY[uid]]['unit-top'].append(max(cnt.values()) if cnt else 0)
+    for uid, clash in core.LETTER_PAIRS:
+        add(uid, 'G27-huruf-mirip', uid, f'huruf mirip dikenalkan di satu sesi: {clash}')
+    _check_kanji(add)
     _check_tests(sents, viol, stats)
     _check_translations(sents, viol)
     return {'violations': viol, 'stats': stats}
+
+
+def _check_kanji(add):
+    """G34: kanji dikenalkan di unit yang belum punya kata dikenal yang memakainya."""
+    for uid in core.UNITS:
+        idx = core.UNITS.index(uid)
+        for kid in core.UNIT_KANJI.get(uid, []):
+            ch = kid[6:]
+            used = any(i['type'] == 'vocab' and core.unit_index(core.UNIT_OF.get(i['id'], '')) in range(0, idx + 1)
+                       and ch in (i.get('kanji') or i['jp']) for i in core.ITEMS.values())
+            used = used or any(ch in form and core.unit_index(u) <= idx for form, u in core.KANJI_FORMS.values())
+            if not used:
+                add(uid, 'G34-kanji-tanpa-kata', uid, f'kanji {ch} belum punya kata dikenal yang memakainya')
 
 
 def _check_proportion(uid, where, groups, total, ranges, add):

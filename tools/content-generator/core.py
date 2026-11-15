@@ -200,6 +200,27 @@ def word(key, jp, kana=None, meaning=None, english=None, emoji=None, pos='n', ro
     return id_
 
 
+COLLECT_MAX = 4
+COLLECT = {}  # unit -> id kata koleksi
+
+
+def collect(kana, emoji, meaning, english):
+    """Kata koleksi untuk tab Kata (Pedoman G39): butir vocab biasa, ikut `words` unit yang sedang ditulis, tapi tidak
+    dipakai soal pelajaran dan tidak dihitung "kenalkan dulu". Paling banyak COLLECT_MAX per unit."""
+    uid = CUR['unit']
+    mine = COLLECT.setdefault(uid, [])
+    if len(mine) >= COLLECT_MAX:
+        raise SystemExit(f'{uid}: paling banyak {COLLECT_MAX} kata koleksi per unit')
+    key = romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
+    id_ = f'vocab:{key}'
+    word(key, kana, kana, meaning, english, emoji, entry=False)
+    if not ITEMS[id_].get('emoji'):
+        raise SystemExit(f'{uid}: kata koleksi {kana} butuh emoji')
+    mine.append(id_)
+    UNIT_ITEMS[uid].append(id_)
+    return id_
+
+
 # ---------- kata kerja dan kata sifat ----------
 _GI = dict(zip('うくぐすつぬぶむる', 'いきぎしちにびみり'))
 _GA = dict(zip('うくぐすつぬぶむる', 'わかがさたなばまら'))
@@ -453,7 +474,7 @@ def adj_na(key, jp, kana=None, meaning=None, english=None, emoji=None):
     return word(key, jp, kana, meaning, english, emoji, pos='an')
 
 
-def kanji(char, meaning=None, english=None, on=None, kun=None):
+def kanji(char, meaning=None, english=None, on=None, kun=None, hint=None):
     """Kanji dipelajari di tab Huruf. Dicatat per unit tempat kanji itu pertama kali dipakai."""
     if f'kanji:{char}' in ITEMS:
         return
@@ -479,6 +500,9 @@ def kanji(char, meaning=None, english=None, on=None, kun=None):
         return
     ITEMS[id_] = {'id': id_, 'type': 'kanji', 'jp': char, 'meaning': meaning, 'on': on, 'kun': kun,
                   'example': example['jp'], 'audioText': example['kana']}
+    if hint:
+        ITEMS[id_]['hint'] = hint[0]
+        en(*hint)
     UNIT_OF[id_] = CUR['unit']
     UNIT_KANJI.setdefault(CUR['unit'], []).append(id_)
     en(meaning, english)
@@ -857,6 +881,27 @@ def _letter_listen(s, letter):
     return True
 
 
+def _confusable_groups():
+    """Kelompok huruf mirip, dibaca langsung dari src/domain/confusable.ts supaya hanya ada satu sumber."""
+    src = open(os.path.join(ROOT, '..', 'src', 'domain', 'confusable.ts'), encoding='utf-8').read()
+    block = src[src.index('const GROUPS = ['):src.index(']', src.index('const GROUPS = ['))]
+    return re.findall(r"'([^']+)'", block)
+
+
+CONFUSABLE = _confusable_groups()
+LETTER_PAIRS = []  # (unit, kelompok, huruf) yang dikenalkan bersama di satu sesi; dilaporkan pedoman.py
+
+
+def confusable_clash(letters_):
+    """Pasangan huruf dari kelompok mirip yang sama di dalam `letters_` (huruf gabungan tidak dihitung)."""
+    out = []
+    for group in CONFUSABLE:
+        hit = [c for c in dict.fromkeys(letters_) if len(c) == 1 and c in group]
+        if len(hit) > 1:
+            out.append(''.join(hit))
+    return out
+
+
 def teach_letters(s, texts, extra=''):
     """Kenalkan huruf baru dari teks sesi ini (paling banyak KANA_MAX). Di LETTER_UNITS sisa kuotanya diisi huruf
     yang belum pernah dikenalkan, urut tabel, supaya semua kana tamat di unit terakhirnya."""
@@ -873,6 +918,8 @@ def teach_letters(s, texts, extra=''):
     if len(fresh) > KANA_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {KANA_MAX} huruf baru per sesi, ada {len(fresh)}: '
                          f'{"".join(fresh)}')
+    for clash in confusable_clash(fresh):
+        LETTER_PAIRS.append((CUR['unit'], clash))
     for c in fresh:
         _letter_read(s, c)
         KANA_TAUGHT.append(c)
@@ -1684,7 +1731,7 @@ def end_unit():
         left = [c for c in LETTER_QUEUE if c not in KANA_TAUGHT]
         if left:
             raise SystemExit(f'{uid}: kana belum semua dikenalkan: {"".join(left)}')
-    missing = [w for w in UNIT_WORDS.get(uid, []) if w not in TAUGHT]
+    missing = [w for w in UNIT_WORDS.get(uid, []) if w not in TAUGHT and w not in COLLECT.get(uid, [])]
     if missing:
         raise SystemExit(f'{uid}: kata belum diajarkan: {missing}')
     if len(OUT['units'][uid]['lessons']) != 4:
