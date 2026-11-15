@@ -65,7 +65,7 @@
       "prompt": {
         "id": "pelangi"
       },
-      "choices": ["にじ", "空", "あらし"],
+      "choices": ["にじ", "かみなり", "あらし"],
       "answer": "にじ",
       "items": ["vocab:niji"]
     },
@@ -73,66 +73,48 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Saya sudah lama terus menekuni pekerjaan ini.",
-        "before": "このしごとを、ずっと",
-        "after": "います。"
+        "id": "Tolong jalan lebih pelan.",
+        "before": "もっと",
+        "after": "あるいてください。"
       },
-      "choices": ["続けて", "やんで", "ふえて"],
-      "answer": "続けて",
-      "items": [
-        "pattern:te-imasu",
-        "vocab:kono",
-        "vocab:shigoto",
-        "vocab:zutto",
-        "vocab:tsuzukemasu",
-        "vocab:imasu"
-      ]
+      "choices": ["ゆっくり", "だんだん", "ようやく"],
+      "answer": "ゆっくり",
+      "items": ["pattern:te-kudasai", "vocab:motto", "vocab:yukkuri", "vocab:aruite"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Pekerjaan bertambah, jadi repot."
+        "id": "Besok mungkin topan datang."
       },
-      "tokens": ["しごと", "が", "ふえて", "たいへん", "です"],
-      "distractors": ["あらし", "だけ"],
-      "items": ["vocab:shigoto", "vocab:fuemasu", "vocab:taihen"]
+      "tokens": ["あした", "は", "たいふう", "が", "来る", "でしょう"],
+      "distractors": ["へります", "だけ"],
+      "items": ["pattern:deshou", "vocab:ashita", "vocab:taifuu", "vocab:kimasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Langitnya jadi gelap."
+        "id": "Cuacanya tiba-tiba berubah."
       },
       "choices": [
-        "空が暗くなりました。",
-        "空がだんだん暗くなってきました。",
-        "今日は空がとてもきれいです。"
+        "急に天気が変わりました。",
+        "ねこが急に歩きだしました。",
+        "急に雨がふりだしました。"
       ],
-      "answer": "空が暗くなりました。",
-      "items": ["pattern:ni-narimasu", "vocab:sora", "vocab:kurai", "vocab:narimasu"]
+      "answer": "急に天気が変わりました。",
+      "items": ["vocab:kyuuni", "vocab:tenki", "vocab:kawarimasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "やけいをみにいきましょう",
+      "audioText": "たいふうで でんしゃがおくれています",
       "choices": [
-        "夜景を見に行きましょう。",
-        "しゅうまつにえいがかんへえいがを見に行きます。",
-        "友だちにかさを貸してあげました。"
+        "たいふうで、電車が遅れています。",
+        "たいふうで、電車が動いていません。",
+        "学校で、かぜが広がっています。"
       ],
-      "answer": "夜景を見に行きましょう。",
-      "items": ["pattern:mashou", "vocab:yakei", "vocab:mimasu", "vocab:ikimasu"]
-    },
-    {
-      "id": "e10",
-      "type": "L06",
-      "prompt": {
-        "jp": "たいふうで、電車が遅れています。",
-        "audioText": "たいふうで でんしゃがおくれています"
-      },
-      "tokens": ["Karena", "topan", "keretanya", "terlambat"],
-      "distractors": ["langit", "pelangi", "gelap"],
+      "answer": "たいふうで、電車が遅れています。",
       "items": [
         "pattern:te-imasu",
         "vocab:taifuu",
@@ -142,169 +124,167 @@
       ]
     },
     {
+      "id": "e10",
+      "type": "L06",
+      "prompt": {
+        "jp": "山の上は、下よりずっと寒いです。",
+        "audioText": "やまのうえは したよりずっとさむいです"
+      },
+      "tokens": ["Di", "atas", "gunung", "jauh", "lebih", "dingin", "daripada", "di", "bawah"],
+      "distractors": ["topan", "pelangi", "gelap"],
+      "items": [
+        "pattern:yori",
+        "vocab:yama",
+        "vocab:ue",
+        "vocab:shita",
+        "vocab:zutto",
+        "vocab:samui"
+      ]
+    },
+    {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "ちょうじょうまで、もう少しです。",
-        "audioText": "ちょうじょうまで もうすこしです"
+        "jp": "かみなりの音が大きいです。",
+        "audioText": "かみなりのおとがおおきいです"
       },
       "choices": [
-        "Sedikit lagi sampai puncak.",
-        "Saya ingin mereka sedikit lebih tenang.",
-        "Di puncak dinginnya sampai tangan terasa membeku."
+        "Suara petirnya keras.",
+        "Malam hari suara TV-nya berisik.",
+        "Kucing tidak suka petir."
       ],
-      "answer": "Sedikit lagi sampai puncak.",
-      "items": ["vocab:choujou", "vocab:mou", "vocab:sukoshi"]
+      "answer": "Suara petirnya keras.",
+      "items": ["vocab:kaminari", "vocab:oto", "vocab:ookii"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Karena topan, keretanya tidak jalan."
+        "id": "Pemandangan malam di pelabuhan sangat indah."
       },
-      "tokens": ["たいふう", "で", "電車", "が", "動いて", "いません"],
-      "distractors": ["急に", "へ"],
-      "items": [
-        "pattern:te-imasu",
-        "vocab:taifuu",
-        "vocab:densha",
-        "vocab:ugokimasu",
-        "vocab:imasu"
-      ]
+      "tokens": ["港", "の", "夜景", "は", "とても", "きれい", "です"],
+      "distractors": ["動きます", "んですか"],
+      "items": ["vocab:minato", "vocab:yakei", "vocab:totemo", "vocab:kirei"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Saya banyak mendaki, sampai-sampai kaki saya sakit.",
+        "id": "Sudah malam, jadi sejuk, ya.",
         "before": "",
-        "after": "登って、足が痛いほどです。"
+        "after": "になって、すずしくなりましたね。"
       },
-      "choices": ["たくさん", "ようやく", "どんどん"],
-      "answer": "たくさん",
+      "choices": ["夜", "かみなり", "たいふう"],
+      "answer": "夜",
       "items": [
-        "pattern:hodo-desu",
-        "vocab:takusan",
-        "vocab:noborimasu",
-        "vocab:ashi",
-        "vocab:itai"
+        "pattern:ni-narimasu",
+        "pattern:ne",
+        "vocab:yoru",
+        "vocab:narimasu",
+        "vocab:suzushii"
       ]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "ちょうじょうは てがつめたくなるぐらいさむかったです",
+      "audioText": "がっこうで かぜがひろがっています",
       "choices": [
-        "ちょうじょうは、手が冷たくなるぐらい寒かったです。",
-        "今日は空がとてもきれいです。",
-        "ねこは、かみなりがきらいです。"
+        "学校で、かぜが広がっています。",
+        "たいふうで、電車が遅れています。",
+        "学校に先生がいます。"
       ],
-      "answer": "ちょうじょうは、手が冷たくなるぐらい寒かったです。",
+      "answer": "学校で、かぜが広がっています。",
       "items": [
-        "pattern:gurai-teido",
-        "vocab:choujou",
-        "vocab:te",
-        "vocab:tsumetai",
-        "vocab:narimasu",
-        "vocab:samui"
+        "pattern:te-imasu",
+        "vocab:gakkou",
+        "vocab:kaze",
+        "vocab:hirogarimasu",
+        "vocab:imasu"
       ]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Mulai sekarang akan makin dingin."
+        "id": "Kota Kobe akan terus berubah dengan cepat."
       },
       "choices": [
-        "これから寒くなっていきます。",
-        "寒くなりましたね。",
-        "だんだん寒くなってきました。"
+        "こうべの町は、どんどん変わっていきます。",
+        "町の空気は、山ほどきれいではありません。",
+        "こうべの夜景ほどきれいな景色はありません。"
       ],
-      "answer": "これから寒くなっていきます。",
-      "items": ["pattern:te-kimasu-henka", "vocab:korekara", "vocab:samui", "vocab:narimasu"]
+      "answer": "こうべの町は、どんどん変わっていきます。",
+      "items": ["pattern:te-kimasu-henka", "vocab:machi", "vocab:dondon", "vocab:kawarimasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "山の上から、こうべの港が見えます。",
-        "audioText": "やまのうえから こうべのみなとがみえます"
+        "jp": "見て、にじが出ていますよ。",
+        "audioText": "みて にじがでていますよ"
       },
       "choices": [
-        "Dari atas gunung, pelabuhan Kobe terlihat.",
-        "Udara di atas gunung segar.",
-        "Kalau mendaki tanjakan ini, pelabuhannya terlihat."
+        "Lihat, ada pelangi!",
+        "Hujan berhenti, lalu pelangi muncul di langit.",
+        "Karena topan, keretanya terlambat."
       ],
-      "answer": "Dari atas gunung, pelabuhan Kobe terlihat.",
-      "items": ["vocab:yama", "vocab:ue", "vocab:minato", "vocab:miemasu"]
+      "answer": "Lihat, ada pelangi!",
+      "items": ["vocab:mimasu", "vocab:niji", "vocab:demasu", "vocab:imasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Kalau hujannya sudah berhenti, ayo pergi.",
-        "before": "雨が",
-        "after": "、行きましょう。"
+        "id": "Mulai sekarang akan makin dingin.",
+        "before": "これから",
+        "after": "なっていきます。"
       },
-      "choices": ["やんだら", "続けたら", "広がったら"],
-      "answer": "やんだら",
-      "items": ["pattern:tara", "pattern:mashou", "vocab:ame", "vocab:yamimasu", "vocab:ikimasu"],
+      "choices": ["寒く", "暗く", "ねむく"],
+      "answer": "寒く",
+      "items": ["pattern:te-kimasu-henka", "vocab:korekara", "vocab:samui", "vocab:narimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Kalau mendaki tanjakan ini, pelabuhannya terlihat."
+        "id": "Hujan terus turun sampai tiga hari."
       },
       "choices": [
-        "このさかを登れば、港が見えます。",
-        "このボタンをおすと、きっぷが出ます。",
-        "このボタンをおせば、ドアが開きます。"
+        "雨が三日もふりつづけています。",
+        "雨がやみました。",
+        "雨がやんで、空ににじが出ました。"
       ],
-      "answer": "このさかを登れば、港が見えます。",
-      "items": [
-        "pattern:ba",
-        "vocab:kono",
-        "vocab:saka",
-        "vocab:noborimasu",
-        "vocab:minato",
-        "vocab:miemasu"
-      ],
+      "answer": "雨が三日もふりつづけています。",
+      "items": ["pattern:stem-hajimemasu", "vocab:ame", "vocab:furimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "見て、にじが出ていますよ。",
-        "audioText": "みて にじがでていますよ"
+        "jp": "ゆっくりいきをしてください。",
+        "audioText": "ゆっくりいきをしてください"
       },
-      "tokens": ["Lihat", "ada", "pelangi"],
-      "distractors": ["tiba-tiba", "meneruskan", "berubah"],
-      "items": ["vocab:mimasu", "vocab:niji", "vocab:demasu", "vocab:imasu"],
+      "tokens": ["Tolong", "bernapas", "pelan-pelan"],
+      "distractors": ["langit", "topan", "pelangi"],
+      "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:iki", "vocab:shimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "たいふうで、電車が動いていません。",
-        "audioText": "たいふうで でんしゃがうごいていません"
+        "jp": "ロープウェーで山の上まで行きます。",
+        "audioText": "ロープウェーでやまのうえまでいきます"
       },
       "choices": [
-        "Karena topan, keretanya tidak jalan.",
-        "Karena topan, keretanya terlambat.",
-        "Topannya bergerak pelan."
+        "Saya naik kereta gantung sampai ke atas gunung.",
+        "Di atas gunung jauh lebih dingin daripada di bawah.",
+        "Udara kota tidak sebersih udara gunung."
       ],
-      "answer": "Karena topan, keretanya tidak jalan.",
-      "items": [
-        "pattern:te-imasu",
-        "vocab:taifuu",
-        "vocab:densha",
-        "vocab:ugokimasu",
-        "vocab:imasu"
-      ],
+      "answer": "Saya naik kereta gantung sampai ke atas gunung.",
+      "items": ["vocab:roopuwee", "vocab:yama", "vocab:ue", "vocab:ikimasu"],
       "bare": true
     }
   ]

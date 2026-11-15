@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "mengambil; memotret"
               },
-              "choices": ["とります", "はじめまして", "十", "はし"],
+              "choices": ["とります", "ゲーム", "メニュー", "ケータイ"],
               "answer": "とります",
               "items": ["vocab:torimasu"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "duduk"
               },
-              "choices": ["すわります", "とります", "本", "ぼうし"],
+              "choices": ["すわります", "とります", "はし", "かさ"],
               "answer": "すわります",
               "items": ["vocab:suwarimasu"]
             },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "masuk"
               },
-              "choices": ["入ります", "すわります", "とります", "四"],
+              "choices": ["入ります", "すわります", "とります", "時間"],
               "answer": "入ります",
               "items": ["vocab:hairimasu"]
             },
@@ -68,7 +68,7 @@
               "choices": [
                 "Bolehkah saya memotret di sini?",
                 "Bolehkah saya duduk di sini?",
-                "Anda makan apa di warung tenda?"
+                "Anda makan di mana?"
               ],
               "answer": "Bolehkah saya memotret di sini?",
               "items": [
@@ -89,7 +89,7 @@
               "choices": [
                 "Tidak boleh masuk ke kamar ini.",
                 "Tidak boleh makan di sini.",
-                "Di kamar ada tempat tidur."
+                "Di kamar tidak ada apa-apa."
               ],
               "answer": "Tidak boleh masuk ke kamar ini.",
               "items": [
@@ -104,58 +104,56 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Ayah sedang membaca koran."
+                "id": "Mau saya bantu?"
               },
               "choices": [
-                "父は新聞を読んでいます。",
-                "リナさんは今本を読んでいます。",
-                "たなかさんは何をしていますか。"
+                "てつだいましょうか。",
+                "ここでしゃしんをとってもいいですか。",
+                "はい、いいですよ。"
               ],
-              "answer": "父は新聞を読んでいます。",
-              "items": [
-                "pattern:te-imasu",
-                "pattern:wo-tabemasu",
-                "vocab:chichi",
-                "vocab:shinbun",
-                "vocab:yomimasu",
-                "vocab:imasu"
-              ]
+              "answer": "てつだいましょうか。",
+              "items": ["pattern:mashouka", "vocab:tetsudaimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ya, boleh."
+                "id": "Bolehkah saya duduk di sini?"
               },
-              "tokens": ["はい", "いいです", "よ"],
-              "distractors": ["とります", "は"],
-              "items": ["pattern:yo", "vocab:hai"]
+              "tokens": ["ここ", "に", "すわっても", "いいです", "か"],
+              "distractors": ["すわります", "よ"],
+              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Bolehkah saya duduk di sini?",
-                "before": "ここに",
+                "id": "Bolehkah saya masuk?",
+                "before": "",
                 "after": "いいですか。"
               },
-              "choices": ["すわっても", "入っても", "とっても"],
-              "answer": "すわっても",
-              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
+              "choices": ["入っても", "すわっても", "とっても"],
+              "answer": "入っても",
+              "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Bolehkah saya masuk?"
+                "id": "Tidak boleh makan di sini."
               },
               "choices": [
-                "入ってもいいですか。",
-                "ここにすわってもいいですか。",
-                "ここでしゃしんをとってもいいですか。"
+                "ここで食べてはいけません。",
+                "ここでしゃしんをとってもいいですか。",
+                "このへやに入ってはいけません。"
               ],
-              "answer": "入ってもいいですか。",
-              "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
+              "answer": "ここで食べてはいけません。",
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q10",
@@ -178,17 +176,12 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "ここで食べてはいけません。",
-                "audioText": "ここでたべてはいけません"
+                "jp": "はい、いいですよ。",
+                "audioText": "はい いいですよ"
               },
-              "tokens": ["Tidak", "boleh", "makan", "di", "sini"],
-              "distractors": ["duduk", "masuk", "belakang"],
-              "items": [
-                "pattern:te-wa-ikemasen",
-                "pattern:de-basho",
-                "vocab:koko",
-                "vocab:tabemasu"
-              ],
+              "tokens": ["Ya", "boleh"],
+              "distractors": ["duduk", "masuk", "anjing"],
+              "items": ["pattern:yo", "vocab:hai"],
               "bare": true
             },
             {
@@ -243,7 +236,7 @@
               "prompt": {
                 "id": "perpustakaan"
               },
-              "choices": ["としょかん", "とります", "入ります", "すわります"],
+              "choices": ["としょかん", "入ります", "すわります", "とります"],
               "answer": "としょかん",
               "items": ["vocab:toshokan"]
             },
@@ -256,7 +249,7 @@
               "choices": [
                 "ここでしゃしんをとってもいいですか。",
                 "としょかんで本を読んでもいいですか。",
-                "としょかんでしゃしんをとってはいけません。"
+                "ここにすわってもいいですか。"
               ],
               "answer": "ここでしゃしんをとってもいいですか。",
               "items": [
@@ -275,7 +268,7 @@
                 "before": "ここに",
                 "after": "いいですか。"
               },
-              "choices": ["すわっても", "電話しても", "とっても"],
+              "choices": ["すわっても", "つかっても", "とっても"],
               "answer": "すわっても",
               "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
             },
@@ -288,8 +281,8 @@
               },
               "choices": [
                 "Bolehkah saya masuk?",
-                "Bolehkah saya membaca buku di perpustakaan?",
-                "Bolehkah saya memakai komputer ini?"
+                "Bolehkah saya duduk di sini?",
+                "Bolehkah saya memotret di sini?"
               ],
               "answer": "Bolehkah saya masuk?",
               "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
@@ -301,7 +294,7 @@
                 "id": "Tidak boleh menelepon di perpustakaan."
               },
               "tokens": ["としょかん", "で", "電話して", "は", "いけません"],
-              "distractors": ["入ります", "ね"],
+              "distractors": ["つかいます", "を"],
               "items": [
                 "pattern:te-wa-ikemasen",
                 "pattern:de-basho",
@@ -317,7 +310,7 @@
                 "before": "",
                 "after": "いいですか。"
               },
-              "choices": ["電話しても", "すわっても", "とっても"],
+              "choices": ["電話しても", "とっても", "入っても"],
               "answer": "電話しても",
               "items": ["pattern:te-mo-ii", "vocab:denwashimasu"]
             },
@@ -325,33 +318,27 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Bolehkah saya memakai komputer ini?"
+                "id": "Ya, boleh."
               },
               "choices": [
-                "このパソコンをつかってもいいですか。",
-                "としょかんで本を読んでもいいですか。",
-                "ここでしゃしんをとってもいいですか。"
-              ],
-              "answer": "このパソコンをつかってもいいですか。",
-              "items": [
-                "pattern:te-mo-ii",
-                "pattern:kono",
-                "vocab:kono",
-                "vocab:pasokon",
-                "vocab:tsukaimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "はい いいですよ",
-              "choices": [
                 "はい、いいですよ。",
-                "入ってもいいですか。",
+                "としょかんで本を読んでもいいですか。",
                 "このパソコンをつかってもいいですか。"
               ],
               "answer": "はい、いいですよ。",
               "items": ["pattern:yo", "vocab:hai"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "すみません ちょっと",
+              "choices": [
+                "すみません、ちょっと…。",
+                "すみません、デパートまでおねがいします。",
+                "すみません、トイレは？"
+              ],
+              "answer": "すみません、ちょっと…。",
+              "items": ["vocab:sumimasen", "vocab:chotto"]
             },
             {
               "id": "q11",
@@ -375,13 +362,19 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Maaf, agak susah.",
-                "before": "",
-                "after": "、ちょっと…。"
+                "id": "Bolehkah saya memakai komputer ini?",
+                "before": "このパソコンを",
+                "after": "いいですか。"
               },
-              "choices": ["すみません", "いらっしゃいませ", "いいですね"],
-              "answer": "すみません",
-              "items": ["vocab:sumimasen", "vocab:chotto"],
+              "choices": ["つかっても", "すわっても", "電話しても"],
+              "answer": "つかっても",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:pasokon",
+                "vocab:tsukaimasu"
+              ],
               "bare": true
             }
           ]
@@ -395,7 +388,7 @@
               "prompt": {
                 "id": "tidak boleh, jangan"
               },
-              "choices": ["だめ", "入ります", "としょかん", "すわります"],
+              "choices": ["だめ", "入ります", "とります", "すわります"],
               "answer": "だめ",
               "items": ["vocab:dame"]
             },
@@ -428,7 +421,7 @@
               },
               "choices": [
                 "電話してもいいですか。",
-                "入ってもいいですか。",
+                "ここにすわってもいいですか。",
                 "ここでしゃしんをとってもいいですか。"
               ],
               "answer": "電話してもいいですか。",
@@ -442,7 +435,7 @@
                 "before": "",
                 "after": "いいですか。"
               },
-              "choices": ["入っても", "とっても", "すわっても"],
+              "choices": ["入っても", "すわっても", "つかっても"],
               "answer": "入っても",
               "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
             },
@@ -450,17 +443,11 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Bolehkah saya membaca buku di perpustakaan?"
+                "id": "Tidak, tidak boleh."
               },
-              "tokens": ["としょかん", "で", "本", "を", "読んでも", "いいです", "か"],
-              "distractors": ["電話します", "よ"],
-              "items": [
-                "pattern:te-mo-ii",
-                "pattern:de-basho",
-                "vocab:toshokan",
-                "vocab:hon",
-                "vocab:yomimasu"
-              ]
+              "tokens": ["いいえ", "だめ", "です"],
+              "distractors": ["電話します", "は"],
+              "items": ["vocab:iie", "vocab:dame"]
             },
             {
               "id": "q6",
@@ -470,7 +457,7 @@
                 "before": "ここで",
                 "after": "はいけません。"
               },
-              "choices": ["食べて", "すわって", "入って"],
+              "choices": ["食べて", "とって", "すわって"],
               "answer": "食べて",
               "items": [
                 "pattern:te-wa-ikemasen",
@@ -483,53 +470,43 @@
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Tidak boleh memotret di perpustakaan."
+                "id": "Bolehkah saya membaca buku di perpustakaan?"
               },
               "choices": [
-                "としょかんでしゃしんをとってはいけません。",
-                "としょかんで電話してはいけません。",
-                "ここで食べてはいけません。"
+                "としょかんで本を読んでもいいですか。",
+                "ここでしゃしんをとってもいいですか。",
+                "このパソコンをつかってもいいですか。"
               ],
-              "answer": "としょかんでしゃしんをとってはいけません。",
+              "answer": "としょかんで本を読んでもいいですか。",
               "items": [
-                "pattern:te-wa-ikemasen",
+                "pattern:te-mo-ii",
                 "pattern:de-basho",
                 "vocab:toshokan",
-                "vocab:shashin",
-                "vocab:torimasu"
+                "vocab:hon",
+                "vocab:yomimasu"
               ]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "いいえ、だめです。",
-                "audioText": "いいえ だめです"
+                "jp": "ここにすわってもいいですか。",
+                "audioText": "ここにすわってもいいですか"
               },
-              "tokens": ["Tidak", "tidak", "boleh"],
-              "distractors": ["duduk", "masuk", "perpustakaan"],
-              "items": ["vocab:iie", "vocab:dame"]
+              "tokens": ["Bolehkah", "saya", "duduk", "di", "sini"],
+              "distractors": ["perpustakaan", "masuk", "kopi"],
+              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "ここにすわってもいいですか",
+              "audioText": "このパソコンをつかってもいいですか",
               "choices": [
-                "ここにすわってもいいですか。",
+                "このパソコンをつかってもいいですか。",
                 "ここでしゃしんをとってもいいですか。",
-                "このパソコンをつかってもいいですか。"
+                "としょかんで本を読んでもいいですか。"
               ],
-              "answer": "ここにすわってもいいですか。",
-              "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Bolehkah saya memakai komputer ini?"
-              },
-              "tokens": ["この", "パソコン", "を", "つかっても", "いいです", "か"],
-              "distractors": ["とります", "と"],
+              "answer": "このパソコンをつかってもいいですか。",
               "items": [
                 "pattern:te-mo-ii",
                 "pattern:kono",
@@ -539,21 +516,36 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Tidak boleh makan di sini."
+              },
+              "tokens": ["ここ", "で", "食べて", "は", "いけません"],
+              "distractors": ["とります", "と"],
+              "items": [
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
+              ]
+            },
+            {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Bolehkah saya memakai komputer ini?",
-                "before": "このパソコンを",
-                "after": "いいですか。"
+                "id": "Tidak boleh memotret di perpustakaan.",
+                "before": "",
+                "after": "でしゃしんをとってはいけません。"
               },
-              "choices": ["つかっても", "入っても", "電話しても"],
-              "answer": "つかっても",
+              "choices": ["としょかん", "えいがかん", "デパート"],
+              "answer": "としょかん",
               "items": [
-                "pattern:te-mo-ii",
-                "pattern:kono",
-                "vocab:kono",
-                "vocab:pasokon",
-                "vocab:tsukaimasu"
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:shashin",
+                "vocab:torimasu"
               ],
               "bare": true
             },
@@ -561,12 +553,22 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "いいえ、だめです。",
-                "audioText": "いいえ だめです"
+                "jp": "としょかんで本を読んでもいいですか。",
+                "audioText": "としょかんでほんをよんでもいいですか"
               },
-              "choices": ["Tidak, tidak boleh.", "Bukan, buku bahasa Jepang.", "Bukan, tiga."],
-              "answer": "Tidak, tidak boleh.",
-              "items": ["vocab:iie", "vocab:dame"],
+              "choices": [
+                "Bolehkah saya membaca buku di perpustakaan?",
+                "Bolehkah saya memotret di sini?",
+                "Tidak boleh memotret di perpustakaan."
+              ],
+              "answer": "Bolehkah saya membaca buku di perpustakaan?",
+              "items": [
+                "pattern:te-mo-ii",
+                "pattern:de-basho",
+                "vocab:toshokan",
+                "vocab:hon",
+                "vocab:yomimasu"
+              ],
               "bare": true
             }
           ]
@@ -604,7 +606,7 @@
               "prompt": {
                 "id": "tinggal"
               },
-              "choices": ["すみます", "すわります", "とります", "入ります"],
+              "choices": ["すみます", "すわります", "だめ", "入ります"],
               "answer": "すみます",
               "items": ["vocab:sumimasu"]
             },
@@ -615,7 +617,7 @@
               "prompt": {
                 "id": "Tokyo"
               },
-              "choices": ["東京", "すわります", "とります", "としょかん"],
+              "choices": ["東京", "すみます", "だめ", "すわります"],
               "answer": "東京",
               "items": ["vocab:toukyou"]
             },
@@ -628,8 +630,8 @@
               },
               "choices": [
                 "Anda tinggal di mana?",
-                "Mbak Rina ada di mana?",
-                "Anak laki-laki itu ada di mana?"
+                "Anak laki-laki itu ada di mana?",
+                "Mbak Rina ada di mana?"
               ],
               "answer": "Anda tinggal di mana?",
               "items": [
@@ -646,11 +648,7 @@
               "prompt": {
                 "id": "Tidak, tidak boleh."
               },
-              "choices": [
-                "いいえ、だめです。",
-                "いいえ、せんえんです。",
-                "いいえ、日本語の本です。"
-              ],
+              "choices": ["いいえ、だめです。", "いいえ、おちゃです。", "いいえ、九ばんです。"],
               "answer": "いいえ、だめです。",
               "items": ["vocab:iie", "vocab:dame"]
             },
@@ -662,7 +660,7 @@
                 "before": "このパソコンを",
                 "after": "いいですか。"
               },
-              "choices": ["つかっても", "電話しても", "すんでも"],
+              "choices": ["つかっても", "すんでも", "とっても"],
               "answer": "つかっても",
               "items": [
                 "pattern:te-mo-ii",
@@ -681,8 +679,8 @@
               },
               "choices": [
                 "Bolehkah saya menelepon?",
-                "Bolehkah saya memotret di sini?",
-                "Bolehkah saya membaca buku di perpustakaan?"
+                "Bolehkah saya memakai komputer ini?",
+                "Bolehkah saya masuk?"
               ],
               "answer": "Bolehkah saya menelepon?",
               "items": ["pattern:te-mo-ii", "vocab:denwashimasu"]
@@ -691,23 +689,12 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ya, boleh."
+                "id": "Mbak Rina tinggal di Tokyo."
               },
-              "tokens": ["はい", "いいです", "よ"],
-              "distractors": ["とります", "より"],
-              "items": ["pattern:yo", "vocab:hai"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya tinggal di Tokyo.",
-                "before": "",
-                "after": "にすんでいます。"
-              },
-              "choices": ["東京", "としょかん", "なつやすみ"],
-              "answer": "東京",
+              "tokens": ["リナ", "さん", "は", "東京", "に", "すんで", "います"],
+              "distractors": ["入ります", "ね"],
               "items": [
+                "pattern:san",
                 "pattern:te-imasu-keadaan",
                 "vocab:toukyou",
                 "vocab:sumimasu",
@@ -715,23 +702,34 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Ya, boleh.",
+                "before": "",
+                "after": "、いいですよ。"
+              },
+              "choices": ["はい", "ごめんなさい", "おはようございます"],
+              "answer": "はい",
+              "items": ["pattern:yo", "vocab:hai"]
+            },
+            {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Mbak Rina tinggal di Tokyo."
+                "id": "Tidak boleh makan di sini."
               },
               "choices": [
-                "リナさんは東京にすんでいます。",
-                "リナさんはどこにいますか。",
-                "東京にすんでいます。"
+                "ここで食べてはいけません。",
+                "としょかんで電話してはいけません。",
+                "としょかんでしゃしんをとってはいけません。"
               ],
-              "answer": "リナさんは東京にすんでいます。",
+              "answer": "ここで食べてはいけません。",
               "items": [
-                "pattern:san",
-                "pattern:te-imasu-keadaan",
-                "vocab:toukyou",
-                "vocab:sumimasu",
-                "vocab:imasu"
+                "pattern:te-wa-ikemasen",
+                "pattern:de-basho",
+                "vocab:koko",
+                "vocab:tabemasu"
               ]
             },
             {
@@ -756,16 +754,16 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "ここで食べてはいけません。",
-                "audioText": "ここでたべてはいけません"
+                "jp": "東京にすんでいます。",
+                "audioText": "とうきょうにすんでいます"
               },
-              "tokens": ["Tidak", "boleh", "makan", "di", "sini"],
-              "distractors": ["masuk", "duduk", "perpustakaan"],
+              "tokens": ["Saya", "tinggal", "di", "Tokyo"],
+              "distractors": ["duduk", "perpustakaan", "masuk"],
               "items": [
-                "pattern:te-wa-ikemasen",
-                "pattern:de-basho",
-                "vocab:koko",
-                "vocab:tabemasu"
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
               ],
               "bare": true
             },
@@ -773,17 +771,17 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Tidak boleh makan di sini.",
-                "before": "",
-                "after": "で食べてはいけません。"
+                "id": "Saya tinggal di Tokyo.",
+                "before": "東京に",
+                "after": "います。"
               },
-              "choices": ["ここ", "そこ", "あそこ"],
-              "answer": "ここ",
+              "choices": ["すんで", "つかって", "とって"],
+              "answer": "すんで",
               "items": [
-                "pattern:te-wa-ikemasen",
-                "pattern:de-basho",
-                "vocab:koko",
-                "vocab:tabemasu"
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
               ],
               "bare": true
             }
@@ -798,7 +796,7 @@
                 "jp": "しります",
                 "audioText": "しります"
               },
-              "choices": ["mengetahui, kenal", "memakai, menggunakan", "masuk"],
+              "choices": ["mengetahui, kenal", "menelepon", "mengambil; memotret"],
               "answer": "mengetahui, kenal",
               "items": ["vocab:shirimasu"]
             },
@@ -809,7 +807,7 @@
               "prompt": {
                 "id": "menikah"
               },
-              "choices": ["けっこんします", "だめ", "東京", "入ります"],
+              "choices": ["けっこんします", "すみます", "すわります", "だめ"],
               "answer": "けっこんします",
               "items": ["vocab:kekkonshimasu"]
             },
@@ -820,7 +818,7 @@
               "prompt": {
                 "id": "nomor telepon"
               },
-              "choices": ["でんわばんごう", "東京", "だめ", "けっこんします"],
+              "choices": ["でんわばんごう", "すわります", "けっこんします", "すみます"],
               "answer": "でんわばんごう",
               "items": ["vocab:denwabangou"]
             },
@@ -851,7 +849,7 @@
                 "before": "",
                 "after": "で電話してはいけません。"
               },
-              "choices": ["としょかん", "駅", "こうえん"],
+              "choices": ["としょかん", "駅", "学校"],
               "answer": "としょかん",
               "items": [
                 "pattern:te-wa-ikemasen",
@@ -867,7 +865,11 @@
                 "jp": "いいえ、だめです。",
                 "audioText": "いいえ だめです"
               },
-              "choices": ["Tidak, tidak boleh.", "Bukan, jam lima.", "Bukan, saya Yamada."],
+              "choices": [
+                "Tidak, tidak boleh.",
+                "Bukan, saya adalah pelajar.",
+                "Bukan, rumah sakit."
+              ],
               "answer": "Tidak, tidak boleh.",
               "items": ["vocab:iie", "vocab:dame"]
             },
@@ -875,13 +877,14 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Apakah Anda sudah menikah?"
+                "id": "Belum, saya belum menikah."
               },
-              "tokens": ["けっこんして", "います", "か"],
-              "distractors": ["すわります", "に"],
+              "tokens": ["いいえ", "けっこんして", "いません"],
+              "distractors": ["けっこんします", "まで"],
               "items": [
                 "pattern:te-imasu-keadaan",
-                "pattern:desu-ka",
+                "pattern:masen",
+                "vocab:iie",
                 "vocab:kekkonshimasu",
                 "vocab:imasu"
               ]
@@ -890,16 +893,18 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Bu Yamada sudah menikah.",
-                "before": "やまださんは",
-                "after": "います。"
+                "id": "Apakah Anda tahu nomor telepon Mbak Rina?",
+                "before": "リナさんのでんわばんごうを",
+                "after": "いますか。"
               },
-              "choices": ["けっこんして", "電話して", "すわって"],
-              "answer": "けっこんして",
+              "choices": ["しって", "すんで", "すわって"],
+              "answer": "しって",
               "items": [
-                "pattern:san",
                 "pattern:te-imasu-keadaan",
-                "vocab:kekkonshimasu",
+                "pattern:no",
+                "pattern:desu-ka",
+                "vocab:denwabangou",
+                "vocab:shirimasu",
                 "vocab:imasu"
               ]
             },
@@ -907,41 +912,50 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Ya, saya kenal."
+                "id": "Apakah Anda sudah menikah?"
               },
               "choices": [
-                "はい、しっています。",
-                "たなかさんをしっていますか。",
-                "リナさんのでんわばんごうをしっていますか。"
+                "けっこんしていますか。",
+                "やまださんはけっこんしています。",
+                "どこにすんでいますか。"
               ],
-              "answer": "はい、しっています。",
-              "items": ["pattern:te-imasu-keadaan", "vocab:hai", "vocab:shirimasu", "vocab:imasu"]
+              "answer": "けっこんしていますか。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:kekkonshimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "いいえ しりません",
+              "audioText": "たなかさんをしっていますか",
               "choices": [
-                "いいえ、しりません。",
-                "いいえ、だめです。",
-                "いいえ、けっこんしていません。"
+                "たなかさんをしっていますか。",
+                "リナさんのでんわばんごうをしっていますか。",
+                "たなかさんは何をしていますか。"
               ],
-              "answer": "いいえ、しりません。",
-              "items": ["pattern:masen", "vocab:iie", "vocab:shirimasu"]
+              "answer": "たなかさんをしっていますか。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:shirimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "いいえ、けっこんしていません。",
-                "audioText": "いいえ けっこんしていません"
+                "jp": "やまださんはけっこんしています。",
+                "audioText": "やまださんはけっこんしています"
               },
-              "tokens": ["Belum", "saya", "belum", "menikah"],
+              "tokens": ["Bu", "Yamada", "sudah", "menikah"],
               "distractors": ["masuk", "duduk", "perpustakaan"],
               "items": [
+                "pattern:san",
                 "pattern:te-imasu-keadaan",
-                "pattern:masen",
-                "vocab:iie",
                 "vocab:kekkonshimasu",
                 "vocab:imasu"
               ],
@@ -951,20 +965,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Apakah Anda tahu nomor telepon Mbak Rina?",
-                "before": "リナさんのでんわばんごうを",
-                "after": "いますか。"
+                "id": "Ya, saya kenal.",
+                "before": "はい、",
+                "after": "います。"
               },
-              "choices": ["しって", "すんで", "つかって"],
+              "choices": ["しって", "電話して", "すわって"],
               "answer": "しって",
-              "items": [
-                "pattern:te-imasu-keadaan",
-                "pattern:no",
-                "pattern:desu-ka",
-                "vocab:denwabangou",
-                "vocab:shirimasu",
-                "vocab:imasu"
-              ],
+              "items": ["pattern:te-imasu-keadaan", "vocab:hai", "vocab:shirimasu", "vocab:imasu"],
               "bare": true
             }
           ]
@@ -978,12 +985,23 @@
               "prompt": {
                 "id": "bank"
               },
-              "choices": ["ぎんこう", "入ります", "だめ", "東京"],
+              "choices": ["ぎんこう", "としょかん", "でんわばんごう", "けっこんします"],
               "answer": "ぎんこう",
               "items": ["vocab:ginkou"]
             },
             {
               "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "sepatu"
+              },
+              "choices": ["くつ", "でんわばんごう", "東京", "ぎんこう"],
+              "answer": "くつ",
+              "items": ["vocab:kutsu"]
+            },
+            {
+              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Apakah Anda tahu nomor telepon Mbak Rina?"
@@ -1004,13 +1022,31 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Bu Yamada sudah menikah."
+                "id": "Anda tinggal di mana?"
               },
-              "tokens": ["やまだ", "さん", "は", "けっこんして", "います"],
-              "distractors": ["けっこんします", "を"],
+              "tokens": ["どこ", "に", "すんで", "います", "か"],
+              "distractors": ["としょかん", "は"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Bu Yamada sudah menikah.",
+                "before": "やまださんは",
+                "after": "います。"
+              },
+              "choices": ["けっこんして", "つかって", "とって"],
+              "answer": "けっこんして",
               "items": [
                 "pattern:san",
                 "pattern:te-imasu-keadaan",
@@ -1019,15 +1055,17 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L09",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "id": "Ayah saya bekerja di bank.",
-                "before": "父は",
-                "after": "ではたらいています。"
+                "id": "Ayah saya bekerja di bank."
               },
-              "choices": ["ぎんこう", "学校", "としょかん"],
-              "answer": "ぎんこう",
+              "choices": [
+                "父はぎんこうではたらいています。",
+                "どこではたらいていますか。",
+                "父は新聞を読んでいます。"
+              ],
+              "answer": "父はぎんこうではたらいています。",
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:de-basho",
@@ -1038,11 +1076,26 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L04",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Apakah Anda kenal Pak Tanaka?"
+                "jp": "リナさんは東京にすんでいます。",
+                "audioText": "リナさんはとうきょうにすんでいます"
               },
+              "tokens": ["Mbak", "Rina", "tinggal", "di", "Tokyo"],
+              "distractors": ["bank", "masuk", "perpustakaan"],
+              "items": [
+                "pattern:san",
+                "pattern:te-imasu-keadaan",
+                "vocab:toukyou",
+                "vocab:sumimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "たなかさんをしっていますか",
               "choices": [
                 "たなかさんをしっていますか。",
                 "リナさんのでんわばんごうをしっていますか。",
@@ -1057,50 +1110,15 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "どこにすんでいますか。",
-                "audioText": "どこにすんでいますか"
-              },
-              "tokens": ["Anda", "tinggal", "di", "mana"],
-              "distractors": ["masuk", "perpustakaan", "bank"],
-              "items": [
-                "pattern:te-imasu-keadaan",
-                "pattern:desu-ka",
-                "vocab:doko",
-                "vocab:sumimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "リナさんはとうきょうにすんでいます",
-              "choices": [
-                "リナさんは東京にすんでいます。",
-                "リナさんはどこにいますか。",
-                "東京にすんでいます。"
-              ],
-              "answer": "リナさんは東京にすんでいます。",
-              "items": [
-                "pattern:san",
-                "pattern:te-imasu-keadaan",
-                "vocab:toukyou",
-                "vocab:sumimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q8",
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Anda bekerja di mana?",
-                "before": "",
-                "after": "ではたらいていますか。"
+                "before": "どこで",
+                "after": "いますか。"
               },
-              "choices": ["どこ", "いくつ", "どう"],
-              "answer": "どこ",
+              "choices": ["はたらいて", "つかって", "けっこんして"],
+              "answer": "はたらいて",
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:de-basho",
@@ -1111,13 +1129,13 @@
               ]
             },
             {
-              "id": "q9",
+              "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Ayah saya bekerja di bank."
               },
               "tokens": ["父", "は", "ぎんこう", "で", "はたらいて", "います"],
-              "distractors": ["すみます", "より"],
+              "distractors": ["東京", "か"],
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:de-basho",
@@ -1128,61 +1146,45 @@
               ]
             },
             {
-              "id": "q10",
+              "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "どこではたらいていますか。",
-                "audioText": "どこではたらいていますか"
+                "jp": "リナさんは東京にすんでいます。",
+                "audioText": "リナさんはとうきょうにすんでいます"
               },
               "choices": [
-                "Anda bekerja di mana?",
-                "Anda tinggal di mana?",
-                "Ayah saya bekerja di bank."
+                "Mbak Rina tinggal di Tokyo.",
+                "Mbak Rina ada di mana?",
+                "Saya tinggal di Tokyo."
               ],
-              "answer": "Anda bekerja di mana?",
-              "items": [
-                "pattern:te-imasu-keadaan",
-                "pattern:de-basho",
-                "pattern:desu-ka",
-                "vocab:doko",
-                "vocab:hatarakimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Bu Yamada sudah menikah."
-              },
-              "choices": [
-                "やまださんはけっこんしています。",
-                "リナさんは東京にすんでいます。",
-                "あのかさはやまださんのです。"
-              ],
-              "answer": "やまださんはけっこんしています。",
+              "answer": "Mbak Rina tinggal di Tokyo.",
               "items": [
                 "pattern:san",
                 "pattern:te-imasu-keadaan",
-                "vocab:kekkonshimasu",
+                "vocab:toukyou",
+                "vocab:sumimasu",
                 "vocab:imasu"
               ],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L04",
               "prompt": {
-                "jp": "リナさんは東京にすんでいます。",
-                "audioText": "リナさんはとうきょうにすんでいます"
+                "id": "Anda bekerja di mana?"
               },
-              "tokens": ["Mbak", "Rina", "tinggal", "di", "Tokyo"],
-              "distractors": ["bank", "duduk", "masuk"],
+              "choices": [
+                "どこではたらいていますか。",
+                "どこにすんでいますか。",
+                "父はぎんこうではたらいています。"
+              ],
+              "answer": "どこではたらいていますか。",
               "items": [
-                "pattern:san",
                 "pattern:te-imasu-keadaan",
-                "vocab:toukyou",
-                "vocab:sumimasu",
+                "pattern:de-basho",
+                "pattern:desu-ka",
+                "vocab:doko",
+                "vocab:hatarakimasu",
                 "vocab:imasu"
               ],
               "bare": true
@@ -1222,7 +1224,7 @@
               "prompt": {
                 "id": "pagi"
               },
-              "choices": ["あさ", "でんわばんごう", "とります", "すわります"],
+              "choices": ["あさ", "すわります", "けっこんします", "とります"],
               "answer": "あさ",
               "items": ["vocab:asa"]
             },
@@ -1233,7 +1235,7 @@
               "prompt": {
                 "id": "pancuran, shower"
               },
-              "choices": ["シャワー", "とります", "けっこんします", "東京"],
+              "choices": ["シャワー", "でんわばんごう", "だめ", "あさ"],
               "answer": "シャワー",
               "items": ["vocab:shawaa"]
             },
@@ -1244,7 +1246,7 @@
                 "jp": "あびます",
                 "audioText": "あびます"
               },
-              "choices": ["mandi (pancuran)", "mengambil; memotret", "duduk"],
+              "choices": ["mandi (pancuran)", "menikah", "mengambil; memotret"],
               "answer": "mandi (pancuran)",
               "items": ["vocab:abimasu"]
             },
@@ -1257,8 +1259,8 @@
               },
               "choices": [
                 "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
-                "Anda pergi ke supermarket untuk membeli apa?",
-                "Saya pergi ke sekolah naik kereta."
+                "Saya pergi ke sekolah naik kereta.",
+                "Saya pergi ke sekolah."
               ],
               "answer": "Pagi saya bangun, mandi, lalu pergi ke sekolah.",
               "items": [
@@ -1280,8 +1282,8 @@
               },
               "choices": [
                 "Setelah makan, saya mengerjakan PR.",
-                "Berapa kali seminggu Anda main tenis?",
-                "Saya makan nasi pakai sendok."
+                "Karena sedang hujan, saya menonton TV di rumah.",
+                "Berapa kali seminggu Anda main tenis?"
               ],
               "answer": "Setelah makan, saya mengerjakan PR.",
               "items": [
@@ -1321,7 +1323,7 @@
                 "before": "いいえ、",
                 "after": "。"
               },
-              "choices": ["しりません", "つかいません", "あびません"],
+              "choices": ["しりません", "電話しません", "すみません"],
               "answer": "しりません",
               "items": ["pattern:masen", "vocab:iie", "vocab:shirimasu"]
             },
@@ -1334,8 +1336,8 @@
               },
               "choices": [
                 "Apakah Anda sudah menikah?",
-                "Bu Yamada sudah menikah.",
-                "Anda bekerja di mana?"
+                "Apakah Anda tahu nomor telepon Mbak Rina?",
+                "Apakah Anda kenal Pak Tanaka?"
               ],
               "answer": "Apakah Anda sudah menikah?",
               "items": [
@@ -1352,19 +1354,39 @@
                 "id": "Setiap pagi saya mandi."
               },
               "tokens": ["毎朝", "シャワー", "を", "あびます"],
-              "distractors": ["でんわばんごう", "よ"],
+              "distractors": ["あさ", "よ"],
               "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:shawaa", "vocab:abimasu"]
             },
             {
               "id": "q10",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu.",
-                "before": "きのうはデパートへ行って、くつを",
-                "after": "。"
+                "id": "Setelah pekerjaan selesai, saya pulang ke rumah.",
+                "before": "しごとが",
+                "after": "から、うちへ帰ります。"
               },
-              "choices": ["買いました", "つかいました", "あびました"],
-              "answer": "買いました",
+              "choices": ["おわって", "しって", "電話して"],
+              "answer": "おわって",
+              "items": [
+                "pattern:te-kara",
+                "vocab:shigoto",
+                "vocab:owarimasu",
+                "vocab:uchi",
+                "vocab:kaerimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
+              },
+              "choices": [
+                "きのうはデパートへ行って、くつを買いました。",
+                "きのうはごはんを食べませんでした。",
+                "キムさんはきのう学校へ来ました。"
+              ],
+              "answer": "きのうはデパートへ行って、くつを買いました。",
               "items": [
                 "pattern:te-renzoku",
                 "pattern:mashita",
@@ -1373,26 +1395,6 @@
                 "vocab:ikimasu",
                 "vocab:kutsu",
                 "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Setelah pekerjaan selesai, saya pulang ke rumah."
-              },
-              "choices": [
-                "しごとがおわってから、うちへ帰ります。",
-                "何時にうちへ帰りますか。",
-                "しごとがありますから。"
-              ],
-              "answer": "しごとがおわってから、うちへ帰ります。",
-              "items": [
-                "pattern:te-kara",
-                "vocab:shigoto",
-                "vocab:owarimasu",
-                "vocab:uchi",
-                "vocab:kaerimasu"
               ],
               "bare": true
             },
@@ -1404,7 +1406,7 @@
                 "audioText": "きのうはデパートへいって くつをかいました"
               },
               "tokens": ["Kemarin", "saya", "pergi", "ke", "mal", "lalu", "membeli", "sepatu"],
-              "distractors": ["bank", "pagi", "masuk"],
+              "distractors": ["duduk", "perpustakaan", "pagi"],
               "items": [
                 "pattern:te-renzoku",
                 "pattern:mashita",
@@ -1427,7 +1429,7 @@
               "prompt": {
                 "id": "mencuci"
               },
-              "choices": ["あらいます", "だめ", "とります", "ぎんこう"],
+              "choices": ["あらいます", "あさ", "シャワー", "ぎんこう"],
               "answer": "あらいます",
               "items": ["vocab:araimasu"]
             },
@@ -1438,7 +1440,7 @@
               "prompt": {
                 "id": "tangan"
               },
-              "choices": ["手", "東京", "とります", "でんわばんごう"],
+              "choices": ["手", "入ります", "ぎんこう", "あらいます"],
               "answer": "手",
               "items": ["vocab:te"]
             },
@@ -1453,7 +1455,7 @@
               "choices": [
                 "毎朝シャワーをあびません。",
                 "毎朝シャワーをあびました。",
-                "毎週シャワーをあびません。"
+                "毎日シャワーをあびません。"
               ],
               "answer": "毎朝シャワーをあびません。",
               "items": [
@@ -1473,7 +1475,7 @@
               "choices": [
                 "リナさんのでんわばんごうをしっていますか。",
                 "たなかさんをしっていますか。",
-                "リナさんはどこにいますか。"
+                "リナさんは今本を読んでいます。"
               ],
               "answer": "リナさんのでんわばんごうをしっていますか。",
               "items": [
@@ -1493,7 +1495,7 @@
                 "before": "父は",
                 "after": "ではたらいています。"
               },
-              "choices": ["ぎんこう", "えいがかん", "デパート"],
+              "choices": ["ぎんこう", "スーパー", "デパート"],
               "answer": "ぎんこう",
               "items": [
                 "pattern:te-imasu-keadaan",
@@ -1508,10 +1510,44 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
+                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
+              },
+              "tokens": ["きのう", "は", "デパート", "へ", "行って", "くつ", "を", "買いました"],
+              "distractors": ["あさ", "いけません"],
+              "items": [
+                "pattern:te-renzoku",
+                "pattern:mashita",
+                "vocab:kinou",
+                "vocab:depaato",
+                "vocab:ikimasu",
+                "vocab:kutsu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya mencuci tangan, lalu makan.",
+                "before": "手を",
+                "after": "から、食べます。"
+              },
+              "choices": ["あらって", "入って", "しって"],
+              "answer": "あらって",
+              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
                 "id": "Setelah pekerjaan selesai, saya pulang ke rumah."
               },
-              "tokens": ["しごと", "が", "おわって", "から", "うち", "へ", "帰ります"],
-              "distractors": ["しります", "よ"],
+              "choices": [
+                "しごとがおわってから、うちへ帰ります。",
+                "うちへ帰ります。",
+                "しごとがありますから。"
+              ],
+              "answer": "しごとがおわってから、うちへ帰ります。",
               "items": [
                 "pattern:te-kara",
                 "vocab:shigoto",
@@ -1521,33 +1557,13 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Setelah makan, saya mengerjakan PR.",
-                "before": "",
-                "after": "を食べてから、しゅくだいをします。"
-              },
-              "choices": ["ごはん", "うどん", "パン"],
-              "answer": "ごはん",
-              "items": [
-                "pattern:te-kara",
-                "vocab:gohan",
-                "vocab:tabemasu",
-                "vocab:shukudai",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
-              },
+              "id": "q9",
+              "type": "L02",
+              "audioText": "あさおきて シャワーをあびて がっこうへいきます",
               "choices": [
                 "あさおきて、シャワーをあびて、学校へ行きます。",
-                "しゅうまつにえいがかんへえいがを見に行きます。",
-                "あした学校へ行きますか。"
+                "学校へ行きます。",
+                "スーパーへ何を買いに行きますか。"
               ],
               "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
               "items": [
@@ -1561,66 +1577,44 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "てをあらってから たべます",
-              "choices": [
-                "手をあらってから、食べます。",
-                "手をあらってください。",
-                "ごはんを食べてから、しゅくだいをします。"
-              ],
-              "answer": "手をあらってから、食べます。",
-              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
+                "id": "Tolong cuci tangan."
               },
-              "tokens": ["きのう", "は", "デパート", "へ", "行って", "くつ", "を", "買いました"],
-              "distractors": ["ぎんこう", "いけません"],
-              "items": [
-                "pattern:te-renzoku",
-                "pattern:mashita",
-                "vocab:kinou",
-                "vocab:depaato",
-                "vocab:ikimasu",
-                "vocab:kutsu",
-                "vocab:kaimasu"
-              ]
+              "tokens": ["手", "を", "あらって", "ください"],
+              "distractors": ["でんわばんごう", "だけ"],
+              "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "手をあらってください。",
-                "audioText": "てをあらってください"
+                "jp": "ごはんを食べてから、しゅくだいをします。",
+                "audioText": "ごはんをたべてから しゅくだいをします"
               },
-              "tokens": ["Tolong", "cuci", "tangan"],
-              "distractors": ["duduk", "perpustakaan", "pagi"],
-              "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"],
+              "tokens": ["Setelah", "makan", "saya", "mengerjakan", "PR"],
+              "distractors": ["tangan", "bank", "perpustakaan"],
+              "items": [
+                "pattern:te-kara",
+                "vocab:gohan",
+                "vocab:tabemasu",
+                "vocab:shukudai",
+                "vocab:shimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kemarin saya pergi ke mal, lalu membeli sepatu.",
-                "before": "",
-                "after": "はデパートへ行って、くつを買いました。"
+                "id": "Tolong cuci tangan.",
+                "before": "手を",
+                "after": "ください。"
               },
-              "choices": ["きのう", "あした", "今日"],
-              "answer": "きのう",
-              "items": [
-                "pattern:te-renzoku",
-                "pattern:mashita",
-                "vocab:kinou",
-                "vocab:depaato",
-                "vocab:ikimasu",
-                "vocab:kutsu",
-                "vocab:kaimasu"
-              ],
+              "choices": ["あらって", "けっこんして", "とって"],
+              "answer": "あらって",
+              "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"],
               "bare": true
             }
           ]
@@ -1653,7 +1647,7 @@
                 "jp": "広い",
                 "audioText": "ひろい"
               },
-              "choices": ["luas, lebar", "membosankan", "menyenangkan"],
+              "choices": ["luas, lebar", "besar", "baru"],
               "answer": "luas, lebar",
               "items": ["vocab:hiroi"]
             },
@@ -1664,7 +1658,7 @@
               "prompt": {
                 "id": "terang, ceria"
               },
-              "choices": ["あかるい", "シャワー", "あさ", "あらいます"],
+              "choices": ["あかるい", "手", "入ります", "ぎんこう"],
               "answer": "あかるい",
               "items": ["vocab:akarui"]
             },
@@ -1677,8 +1671,8 @@
               },
               "choices": [
                 "Kamar ini luas dan terang.",
-                "Apakah kamar Mas Kim luas?",
-                "Kota ini tenang dan indah."
+                "Kota ini tenang dan indah.",
+                "Tidak boleh masuk ke kamar ini."
               ],
               "answer": "Kamar ini luas dan terang.",
               "items": [
@@ -1696,33 +1690,50 @@
                 "id": "Saya mencuci tangan, lalu makan."
               },
               "tokens": ["手", "を", "あらって", "から", "食べます"],
-              "distractors": ["すわります", "な"],
+              "distractors": ["広い", "は"],
               "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Bu Yamada ramah dan lucu.",
-                "before": "やまだ",
-                "after": "はしんせつで、おもしろいです。"
+                "id": "Kota ini tenang dan indah.",
+                "before": "この",
+                "after": "はしずかで、きれいです。"
               },
-              "choices": ["さん", "八", "七"],
-              "answer": "さん",
-              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"]
+              "choices": ["町", "手", "シャワー"],
+              "answer": "町",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:shizuka",
+                "vocab:kirei"
+              ]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
+                "id": "Bu Yamada ramah dan lucu."
               },
               "choices": [
-                "あさおきて、シャワーをあびて、学校へ行きます。",
-                "学校へ行きます。",
-                "あした学校へ行きますか。"
+                "やまださんはしんせつで、おもしろいです。",
+                "やまださんはしんせつです。",
+                "やまださんは先生ですか。"
               ],
-              "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
+              "answer": "やまださんはしんせつで、おもしろいです。",
+              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "あさおきて、シャワーをあびて、学校へ行きます。",
+                "audioText": "あさおきて シャワーをあびて がっこうへいきます"
+              },
+              "tokens": ["Pagi", "saya", "bangun", "mandi", "lalu", "pergi", "ke", "sekolah"],
+              "distractors": ["perpustakaan", "mencuci", "duduk"],
               "items": [
                 "pattern:te-renzoku",
                 "vocab:asa",
@@ -1734,30 +1745,13 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "この町はしずかで、きれいです。",
-                "audioText": "このまちはしずかで きれいです"
-              },
-              "tokens": ["Kota", "ini", "tenang", "dan", "indah"],
-              "distractors": ["tangan", "pagi", "duduk"],
-              "items": [
-                "pattern:kute-de",
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:shizuka",
-                "vocab:kirei"
-              ]
-            },
-            {
               "id": "q8",
               "type": "L02",
               "audioText": "キムさんのへやはひろいですか",
               "choices": [
                 "キムさんのへやは広いですか。",
-                "このかばんはキムさんのですか。",
-                "キムさんはいしゃですか。"
+                "キムさんは私の友だちです。",
+                "これはリナさんのケータイですか。"
               ],
               "answer": "キムさんのへやは広いですか。",
               "items": ["pattern:i-desu", "pattern:desu-ka", "vocab:heya", "vocab:hiroi"]
@@ -1766,59 +1760,63 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya mencuci tangan, lalu makan.",
-                "before": "手を",
-                "after": "から、食べます。"
+                "id": "Apakah kamar Mas Kim luas?",
+                "before": "キムさんのへやは",
+                "after": "ですか。"
               },
-              "choices": ["あらって", "電話して", "あびて"],
-              "answer": "あらって",
-              "items": ["pattern:te-kara", "vocab:te", "vocab:araimasu", "vocab:tabemasu"]
+              "choices": ["広い", "あかるい", "つまらない"],
+              "answer": "広い",
+              "items": ["pattern:i-desu", "pattern:desu-ka", "vocab:heya", "vocab:hiroi"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kota ini tenang dan indah."
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
-              "tokens": ["この", "町", "は", "しずか", "で", "きれい", "です"],
-              "distractors": ["シャワー", "が"],
+              "tokens": ["あさ", "おきて", "シャワー", "を", "あびて", "学校", "へ", "行きます"],
+              "distractors": ["でんわばんごう", "で"],
               "items": [
-                "pattern:kute-de",
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:shizuka",
-                "vocab:kirei"
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
               ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "キムさんのへやは広いですか。",
-                "audioText": "キムさんのへやはひろいですか"
+                "jp": "やまださんはしんせつで、おもしろいです。",
+                "audioText": "やまださんはしんせつで おもしろいです"
               },
-              "choices": [
-                "Apakah kamar Mas Kim luas?",
-                "Apakah tas ini punya Mas Kim?",
-                "Apakah itu dompet Mbak Rina?"
-              ],
-              "answer": "Apakah kamar Mas Kim luas?",
-              "items": ["pattern:i-desu", "pattern:desu-ka", "vocab:heya", "vocab:hiroi"],
+              "choices": ["Bu Yamada ramah dan lucu.", "Bu Yamada ramah.", "Ini Bu Yamada."],
+              "answer": "Bu Yamada ramah dan lucu.",
+              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Bu Yamada ramah dan lucu."
+                "id": "Kota ini tenang dan indah."
               },
               "choices": [
-                "やまださんはしんせつで、おもしろいです。",
-                "やまださんはしんせつです。",
-                "やまださんは日本じんですか。"
+                "この町はしずかで、きれいです。",
+                "この町はとてもきれいです。",
+                "私の町はしずかです。"
               ],
-              "answer": "やまださんはしんせつで、おもしろいです。",
-              "items": ["pattern:san", "pattern:kute-de", "vocab:shinsetsu", "vocab:omoshiroi"],
+              "answer": "この町はしずかで、きれいです。",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:shizuka",
+                "vocab:kirei"
+              ],
               "bare": true
             }
           ]
@@ -1856,7 +1854,7 @@
                 "jp": "どうやって",
                 "audioText": "どうやって"
               },
-              "choices": ["bagaimana caranya", "bagaimana", "berapa orang"],
+              "choices": ["bagaimana caranya", "yang mana (dari dua)", "berapa lembar"],
               "answer": "bagaimana caranya",
               "items": ["vocab:douyatte"]
             },
@@ -1867,7 +1865,7 @@
               "prompt": {
                 "id": "uang"
               },
-              "choices": ["お金", "東京", "でんわばんごう", "入ります"],
+              "choices": ["お金", "とります", "ぎんこう", "あかるい"],
               "answer": "お金",
               "items": ["vocab:okane"]
             },
@@ -1878,7 +1876,7 @@
               "prompt": {
                 "id": "tiket"
               },
-              "choices": ["きっぷ", "手", "あらいます", "お金"],
+              "choices": ["きっぷ", "手", "すみます", "あらいます"],
               "answer": "きっぷ",
               "items": ["vocab:kippu"]
             },
@@ -1891,8 +1889,8 @@
               },
               "choices": [
                 "Bagaimana cara membeli tiket kereta?",
-                "Anda beli berapa jeruk?",
-                "Apakah Anda tahu nomor telepon Mbak Rina?"
+                "Saya membeli tiket pakai kartu.",
+                "Anda beli berapa jeruk?"
               ],
               "answer": "Bagaimana cara membeli tiket kereta?",
               "items": [
@@ -1911,7 +1909,7 @@
               },
               "choices": [
                 "このへやは広くて、あかるいです。",
-                "キムさんのへやは広いですか。",
+                "この町はしずかで、きれいです。",
                 "このへやに入ってはいけません。"
               ],
               "answer": "このへやは広くて、あかるいです。",
@@ -1931,7 +1929,7 @@
                 "before": "手を",
                 "after": "ください。"
               },
-              "choices": ["あらって", "すんで", "あびて"],
+              "choices": ["あらって", "すわって", "あびて"],
               "answer": "あらって",
               "items": ["pattern:te-kudasai", "vocab:te", "vocab:araimasu"]
             },
@@ -1939,42 +1937,28 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Tolong naik bus."
+                "id": "Bagaimana cara pergi ke stasiun?"
               },
-              "tokens": ["バス", "で", "行って", "ください"],
-              "distractors": ["ぎんこう", "に"],
-              "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"]
+              "tokens": ["駅", "まで", "どうやって", "行きます", "か"],
+              "distractors": ["あらいます", "から"],
+              "items": [
+                "pattern:douyatte",
+                "pattern:kara-made",
+                "vocab:eki",
+                "vocab:douyatte",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya membeli tiket di stasiun.",
-                "before": "駅で",
-                "after": "を買いました。"
+                "id": "Setelah makan, saya mengerjakan PR.",
+                "before": "ごはんを食べてから、しゅくだいを",
+                "after": "。"
               },
-              "choices": ["きっぷ", "シャワー", "でんわばんごう"],
-              "answer": "きっぷ",
-              "items": [
-                "pattern:de-basho",
-                "pattern:mashita",
-                "vocab:eki",
-                "vocab:kippu",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Setelah makan, saya mengerjakan PR."
-              },
-              "choices": [
-                "ごはんを食べてから、しゅくだいをします。",
-                "手をあらってから、食べます。",
-                "もうしゅくだいをしましたか。"
-              ],
-              "answer": "ごはんを食べてから、しゅくだいをします。",
+              "choices": ["します", "しります", "入ります"],
+              "answer": "します",
               "items": [
                 "pattern:te-kara",
                 "vocab:gohan",
@@ -1984,39 +1968,47 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya membeli tiket di stasiun."
+              },
+              "choices": [
+                "駅できっぷを買いました。",
+                "カードできっぷを買います。",
+                "駅でおちゃを飲みました。"
+              ],
+              "answer": "駅できっぷを買いました。",
+              "items": [
+                "pattern:de-basho",
+                "pattern:mashita",
+                "vocab:eki",
+                "vocab:kippu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
               "id": "q10",
               "type": "L02",
-              "audioText": "えきまでどうやっていきますか",
+              "audioText": "バスでいってください",
               "choices": [
-                "駅までどうやって行きますか。",
-                "うちから駅までどのくらいかかりますか。",
-                "どうやってきっぷを買いますか。"
+                "バスで行ってください。",
+                "いいえ、バスで来ました。",
+                "日本語で話してください。"
               ],
-              "answer": "駅までどうやって行きますか。",
-              "items": [
-                "pattern:douyatte",
-                "pattern:kara-made",
-                "vocab:eki",
-                "vocab:douyatte",
-                "vocab:ikimasu"
-              ]
+              "answer": "バスで行ってください。",
+              "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "駅までどうやって行きますか。",
-                "audioText": "えきまでどうやっていきますか"
+                "jp": "バスで行ってください。",
+                "audioText": "バスでいってください"
               },
-              "tokens": ["Bagaimana", "cara", "pergi", "ke", "stasiun"],
-              "distractors": ["bank", "duduk", "uang"],
-              "items": [
-                "pattern:douyatte",
-                "pattern:kara-made",
-                "vocab:eki",
-                "vocab:douyatte",
-                "vocab:ikimasu"
-              ],
+              "tokens": ["Tolong", "naik", "bus"],
+              "distractors": ["tiket", "duduk", "bank"],
+              "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"],
               "bare": true
             },
             {
@@ -2027,7 +2019,7 @@
                 "before": "どうやって",
                 "after": "を買いますか。"
               },
-              "choices": ["きっぷ", "としょかん", "お金"],
+              "choices": ["きっぷ", "あさ", "東京"],
               "answer": "きっぷ",
               "items": [
                 "pattern:douyatte",
@@ -2044,28 +2036,17 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "kartu"
-              },
-              "choices": ["カード", "東京", "あかるい", "シャワー"],
-              "answer": "カード",
-              "items": ["vocab:kaado"]
-            },
-            {
-              "id": "q2",
               "type": "L03",
               "prompt": {
                 "jp": "入れます",
                 "audioText": "いれます"
               },
-              "choices": ["memasukkan", "mengambil; memotret", "memakai, menggunakan"],
+              "choices": ["memasukkan", "memakai, menggunakan", "mengetahui, kenal"],
               "answer": "memasukkan",
               "items": ["vocab:iremasu"]
             },
             {
-              "id": "q3",
+              "id": "q2",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
@@ -2087,7 +2068,7 @@
               ]
             },
             {
-              "id": "q4",
+              "id": "q3",
               "type": "L04",
               "prompt": {
                 "id": "Kamar ini luas dan terang."
@@ -2095,7 +2076,7 @@
               "choices": [
                 "このへやは広くて、あかるいです。",
                 "この町はしずかで、きれいです。",
-                "このへやに入ってはいけません。"
+                "キムさんのへやは広いですか。"
               ],
               "answer": "このへやは広くて、あかるいです。",
               "items": [
@@ -2107,13 +2088,39 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q4",
               "type": "L06",
+              "prompt": {
+                "id": "Tolong masukkan kartu di sini."
+              },
+              "tokens": ["ここ", "に", "カード", "を", "入れて", "ください"],
+              "distractors": ["手", "よ"],
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:kaado", "vocab:iremasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Tokyo ramai dan seru.",
+                "before": "",
+                "after": "はにぎやかで、おもしろいです。"
+              },
+              "choices": ["東京", "としょかん", "シャワー"],
+              "answer": "東京",
+              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
               "prompt": {
                 "id": "Saya membeli tiket di stasiun."
               },
-              "tokens": ["駅", "で", "きっぷ", "を", "買いました"],
-              "distractors": ["とります", "ね"],
+              "choices": [
+                "駅できっぷを買いました。",
+                "カードできっぷを買います。",
+                "駅でおちゃを飲みました。"
+              ],
+              "answer": "駅できっぷを買いました。",
               "items": [
                 "pattern:de-basho",
                 "pattern:mashita",
@@ -2123,15 +2130,44 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "カードできっぷを買います。",
+                "audioText": "カードできっぷをかいます"
+              },
+              "tokens": ["Saya", "membeli", "tiket", "pakai", "kartu"],
+              "distractors": ["uang", "tangan", "duduk"],
+              "items": ["pattern:wo-tabemasu", "vocab:kaado", "vocab:kippu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おかねをいれて きっぷをかいます",
+              "choices": [
+                "お金を入れて、きっぷを買います。",
+                "カードできっぷを買います。",
+                "どうやってきっぷを買いますか。"
+              ],
+              "answer": "お金を入れて、きっぷを買います。",
+              "items": [
+                "pattern:te-renzoku",
+                "vocab:okane",
+                "vocab:iremasu",
+                "vocab:kippu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Bagaimana cara membeli tiket kereta?",
-                "before": "どうやって",
-                "after": "を買いますか。"
+                "before": "",
+                "after": "きっぷを買いますか。"
               },
-              "choices": ["きっぷ", "あさ", "カード"],
-              "answer": "きっぷ",
+              "choices": ["どうやって", "何まい", "どうして"],
+              "answer": "どうやって",
               "items": [
                 "pattern:douyatte",
                 "pattern:wo-tabemasu",
@@ -2141,28 +2177,13 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong masukkan kartu di sini."
-              },
-              "choices": [
-                "ここにカードを入れてください。",
-                "ここに名前を書いてください。",
-                "お金を入れて、きっぷを買います。"
-              ],
-              "answer": "ここにカードを入れてください。",
-              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:kaado", "vocab:iremasu"]
-            },
-            {
-              "id": "q8",
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "あさおきて、シャワーをあびて、学校へ行きます。",
-                "audioText": "あさおきて シャワーをあびて がっこうへいきます"
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
-              "tokens": ["Pagi", "saya", "bangun", "mandi", "lalu", "pergi", "ke", "sekolah"],
-              "distractors": ["duduk", "tiket", "bank"],
+              "tokens": ["あさ", "おきて", "シャワー", "を", "あびて", "学校", "へ", "行きます"],
+              "distractors": ["東京", "まで"],
               "items": [
                 "pattern:te-renzoku",
                 "vocab:asa",
@@ -2174,65 +2195,41 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "カードできっぷをかいます",
-              "choices": [
-                "カードできっぷを買います。",
-                "お金を入れて、きっぷを買います。",
-                "どうやってきっぷを買いますか。"
-              ],
-              "answer": "カードできっぷを買います。",
-              "items": ["pattern:wo-tabemasu", "vocab:kaado", "vocab:kippu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tokyo ramai dan seru."
-              },
-              "tokens": ["東京", "は", "にぎやか", "で", "おもしろい", "です"],
-              "distractors": ["きっぷ", "ね"],
-              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
-            },
-            {
               "id": "q11",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "Masukkan uang, lalu beli tiketnya.",
-                "before": "お金を",
-                "after": "、きっぷを買います。"
+                "jp": "東京はにぎやかで、おもしろいです。",
+                "audioText": "とうきょうはにぎやかで おもしろいです"
               },
-              "choices": ["入れて", "電話して", "あらって"],
-              "answer": "入れて",
-              "items": [
-                "pattern:te-renzoku",
-                "vocab:okane",
-                "vocab:iremasu",
-                "vocab:kippu",
-                "vocab:kaimasu"
+              "choices": [
+                "Tokyo ramai dan seru.",
+                "Bu Yamada ramah dan lucu.",
+                "Kota ini tenang dan indah."
               ],
+              "answer": "Tokyo ramai dan seru.",
+              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L04",
               "prompt": {
-                "jp": "駅できっぷを買いました。",
-                "audioText": "えきできっぷをかいました"
+                "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
               },
               "choices": [
-                "Saya membeli tiket di stasiun.",
-                "Saya membeli tiket pakai kartu.",
-                "Saya minum teh di stasiun."
+                "あさおきて、シャワーをあびて、学校へ行きます。",
+                "電車で学校へ行きます。",
+                "あした学校へ行きますか。"
               ],
-              "answer": "Saya membeli tiket di stasiun.",
+              "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
               "items": [
-                "pattern:de-basho",
-                "pattern:mashita",
-                "vocab:eki",
-                "vocab:kippu",
-                "vocab:kaimasu"
+                "pattern:te-renzoku",
+                "vocab:asa",
+                "vocab:okimasu",
+                "vocab:shawaa",
+                "vocab:abimasu",
+                "vocab:gakkou",
+                "vocab:ikimasu"
               ],
               "bare": true
             }
@@ -2247,7 +2244,7 @@
               "prompt": {
                 "id": "mata"
               },
-              "choices": ["目", "けっこんします", "でんわばんごう", "あらいます"],
+              "choices": ["目", "きっぷ", "だめ", "東京"],
               "answer": "目",
               "items": ["vocab:me"]
             },
@@ -2258,7 +2255,7 @@
               "prompt": {
                 "id": "tinggi badan"
               },
-              "choices": ["せ", "だめ", "あかるい", "東京"],
+              "choices": ["せ", "とります", "東京", "手"],
               "answer": "せ",
               "items": ["vocab:se"]
             },
@@ -2272,7 +2269,7 @@
               "choices": [
                 "Mas Kim tinggi.",
                 "Mas Kim jago sepak bola, ya.",
-                "Apakah kamar Mas Kim luas?"
+                "Mata Mbak Rina besar."
               ],
               "answer": "Mas Kim tinggi.",
               "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:se", "vocab:takai"]
@@ -2318,26 +2315,14 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya membeli tiket pakai kartu."
+                "id": "Masukkan uang, lalu beli tiketnya."
               },
               "choices": [
+                "お金を入れて、きっぷを買います。",
                 "カードできっぷを買います。",
-                "駅できっぷを買いました。",
                 "どうやってきっぷを買いますか。"
               ],
-              "answer": "カードできっぷを買います。",
-              "items": ["pattern:wo-tabemasu", "vocab:kaado", "vocab:kippu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Masukkan uang, lalu beli tiketnya.",
-                "before": "お金を",
-                "after": "、きっぷを買います。"
-              },
-              "choices": ["入れて", "あらって", "あびて"],
-              "answer": "入れて",
+              "answer": "お金を入れて、きっぷを買います。",
               "items": [
                 "pattern:te-renzoku",
                 "vocab:okane",
@@ -2347,18 +2332,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L03",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "jp": "どうやってきっぷを買いますか。",
-                "audioText": "どうやってきっぷをかいますか"
+                "id": "Bagaimana cara membeli tiket kereta?",
+                "before": "",
+                "after": "きっぷを買いますか。"
               },
-              "choices": [
-                "Bagaimana cara membeli tiket kereta?",
-                "Saya membeli tiket pakai kartu.",
-                "Masukkan uang, lalu beli tiketnya."
-              ],
-              "answer": "Bagaimana cara membeli tiket kereta?",
+              "choices": ["どうやって", "どちら", "何時"],
+              "answer": "どうやって",
               "items": [
                 "pattern:douyatte",
                 "pattern:wo-tabemasu",
@@ -2368,24 +2350,32 @@
               ]
             },
             {
-              "id": "q9",
+              "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Tokyo ramai dan seru."
+                "id": "Mata kucing ini indah, ya."
               },
-              "tokens": ["東京", "は", "にぎやか", "で", "おもしろい", "です"],
-              "distractors": ["でんわばんごう", "から"],
-              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
+              "tokens": ["この", "ねこ", "は", "目", "が", "きれい", "です", "ね"],
+              "distractors": ["としょかん", "も"],
+              "items": [
+                "pattern:kono",
+                "pattern:n-wa-n-ga",
+                "pattern:ne",
+                "vocab:kono",
+                "vocab:neko",
+                "vocab:me",
+                "vocab:kirei"
+              ]
             },
             {
-              "id": "q10",
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Bolehkah saya memotret di sini?",
                 "before": "ここでしゃしんを",
                 "after": "いいですか。"
               },
-              "choices": ["とっても", "入っても", "すわっても"],
+              "choices": ["とっても", "あびても", "あらっても"],
               "answer": "とっても",
               "items": [
                 "pattern:te-mo-ii",
@@ -2393,6 +2383,24 @@
                 "vocab:koko",
                 "vocab:shashin",
                 "vocab:torimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "このへやはひろくて あかるいです",
+              "choices": [
+                "このへやは広くて、あかるいです。",
+                "このねこは目がきれいですね。",
+                "キムさんのへやは広いですか。"
+              ],
+              "answer": "このへやは広くて、あかるいです。",
+              "items": [
+                "pattern:kute-de",
+                "vocab:kono",
+                "vocab:heya",
+                "vocab:hiroi",
+                "vocab:akarui"
               ]
             },
             {
@@ -2404,7 +2412,7 @@
               "choices": [
                 "リナさんは目が大きいです。",
                 "リナさんはりょうりが上手です。",
-                "キムさんはせが高いです。"
+                "このねこは目がきれいですね。"
               ],
               "answer": "リナさんは目が大きいです。",
               "items": ["pattern:san", "pattern:n-wa-n-ga", "vocab:me", "vocab:ookii"],
@@ -2414,20 +2422,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "このねこは目がきれいですね。",
-                "audioText": "このねこはめがきれいですね"
+                "jp": "東京はにぎやかで、おもしろいです。",
+                "audioText": "とうきょうはにぎやかで おもしろいです"
               },
-              "tokens": ["Mata", "kucing", "ini", "indah", "ya"],
-              "distractors": ["mencuci", "kartu", "tiket"],
-              "items": [
-                "pattern:kono",
-                "pattern:n-wa-n-ga",
-                "pattern:ne",
-                "vocab:kono",
-                "vocab:neko",
-                "vocab:me",
-                "vocab:kirei"
-              ],
+              "tokens": ["Tokyo", "ramai", "dan", "seru"],
+              "distractors": ["uang", "masuk", "mata"],
+              "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"],
               "bare": true
             }
           ]
@@ -2443,11 +2443,11 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "mata"
+          "id": "tinggi badan"
         },
-        "choices": ["目", "カード", "お金"],
-        "answer": "目",
-        "items": ["vocab:me"]
+        "choices": ["せ", "ぎんこう", "お金"],
+        "answer": "せ",
+        "items": ["vocab:se"]
       },
       {
         "id": "t2",
@@ -2456,7 +2456,7 @@
           "jp": "きっぷ",
           "audioText": "きっぷ"
         },
-        "choices": ["tiket", "mata", "pancuran, shower", "nomor telepon"],
+        "choices": ["tiket", "nomor telepon", "pagi", "Tokyo"],
         "answer": "tiket",
         "items": ["vocab:kippu"]
       },
@@ -2480,95 +2480,89 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Teman barumu bertanya. Kamu tinggal di Tokyo:",
-          "jp": "どこにすんでいますか。"
+          "id": "Temanmu bertanya cara membeli tiket kereta:",
+          "jp": "どうやってきっぷを買いますか。"
         },
         "choices": [
-          "東京にすんでいます。",
-          "はい、しっています。",
-          "父はぎんこうではたらいています。"
+          "お金を入れて、きっぷを買います。",
+          "駅できっぷを買いました。",
+          "ここにカードを入れてください。"
         ],
-        "answer": "東京にすんでいます。",
-        "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"]
+        "answer": "お金を入れて、きっぷを買います。",
+        "items": [
+          "pattern:te-renzoku",
+          "vocab:okane",
+          "vocab:iremasu",
+          "vocab:kippu",
+          "vocab:kaimasu"
+        ]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Apakah Anda tahu nomor telepon Mbak Rina?",
-          "before": "リナさんの",
-          "after": "をしっていますか。"
+          "id": "Setiap pagi saya mandi.",
+          "before": "毎朝シャワーを",
+          "after": "。"
         },
-        "choices": ["でんわばんごう", "お金", "目"],
-        "answer": "でんわばんごう",
-        "items": [
-          "pattern:te-imasu-keadaan",
-          "pattern:no",
-          "pattern:desu-ka",
-          "vocab:denwabangou",
-          "vocab:shirimasu",
-          "vocab:imasu"
-        ]
+        "choices": ["あびます", "入れます", "すわります"],
+        "answer": "あびます",
+        "items": ["pattern:wo-tabemasu", "vocab:maiasa", "vocab:shawaa", "vocab:abimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Kemarin saya pergi ke mal, lalu membeli sepatu."
+          "id": "Bu Yamada sudah menikah."
         },
-        "tokens": ["きのう", "は", "デパート", "へ", "行って", "くつ", "を", "買いました"],
-        "distractors": ["としょかん", "も"],
-        "items": [
-          "pattern:te-renzoku",
-          "pattern:mashita",
-          "vocab:kinou",
-          "vocab:depaato",
-          "vocab:ikimasu",
-          "vocab:kutsu",
-          "vocab:kaimasu"
-        ]
+        "tokens": ["やまだ", "さん", "は", "けっこんして", "います"],
+        "distractors": ["とります", "よ"],
+        "items": ["pattern:san", "pattern:te-imasu-keadaan", "vocab:kekkonshimasu", "vocab:imasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Apakah Anda kenal Pak Tanaka?"
+          "id": "Pagi saya bangun, mandi, lalu pergi ke sekolah."
         },
         "choices": [
-          "たなかさんをしっていますか。",
-          "リナさんのでんわばんごうをしっていますか。",
-          "たなかさんは何をしていますか。"
+          "あさおきて、シャワーをあびて、学校へ行きます。",
+          "しゅうまつにえいがかんへえいがを見に行きます。",
+          "あした学校へ行きますか。"
         ],
-        "answer": "たなかさんをしっていますか。",
-        "items": ["pattern:te-imasu-keadaan", "pattern:desu-ka", "vocab:shirimasu", "vocab:imasu"]
+        "answer": "あさおきて、シャワーをあびて、学校へ行きます。",
+        "items": [
+          "pattern:te-renzoku",
+          "vocab:asa",
+          "vocab:okimasu",
+          "vocab:shawaa",
+          "vocab:abimasu",
+          "vocab:gakkou",
+          "vocab:ikimasu"
+        ]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "けっこんしていますか",
+        "audioText": "とうきょうにすんでいます",
         "choices": [
-          "けっこんしていますか。",
-          "どこにすんでいますか。",
-          "どこではたらいていますか。"
+          "東京にすんでいます。",
+          "リナさんは東京にすんでいます。",
+          "どこにすんでいますか。"
         ],
-        "answer": "けっこんしていますか。",
-        "items": [
-          "pattern:te-imasu-keadaan",
-          "pattern:desu-ka",
-          "vocab:kekkonshimasu",
-          "vocab:imasu"
-        ]
+        "answer": "東京にすんでいます。",
+        "items": ["pattern:te-imasu-keadaan", "vocab:toukyou", "vocab:sumimasu", "vocab:imasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "入ってもいいですか。",
-          "audioText": "はいってもいいですか"
+          "jp": "東京はにぎやかで、おもしろいです。",
+          "audioText": "とうきょうはにぎやかで おもしろいです"
         },
-        "tokens": ["Bolehkah", "saya", "masuk"],
-        "distractors": ["tiket", "perpustakaan", "tangan"],
-        "items": ["pattern:te-mo-ii", "vocab:hairimasu"]
+        "tokens": ["Tokyo", "ramai", "dan", "seru"],
+        "distractors": ["tangan", "uang", "mata"],
+        "items": ["pattern:kute-de", "vocab:toukyou", "vocab:nigiyaka", "vocab:omoshiroi"]
       },
       {
         "id": "t10",
@@ -2595,104 +2589,83 @@
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Belum, saya belum menikah."
+          "id": "Maaf, agak susah."
         },
-        "tokens": ["いいえ", "けっこんして", "いません"],
-        "distractors": ["シャワー", "が"],
-        "items": [
-          "pattern:te-imasu-keadaan",
-          "pattern:masen",
-          "vocab:iie",
-          "vocab:kekkonshimasu",
-          "vocab:imasu"
-        ]
+        "tokens": ["すみません", "ちょっと"],
+        "distractors": ["どうやって", "ください"],
+        "items": ["vocab:sumimasen", "vocab:chotto"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Bolehkah saya duduk di sini?",
-          "before": "ここに",
-          "after": "いいですか。"
+          "id": "Tidak, tidak boleh.",
+          "before": "いいえ、",
+          "after": "です。"
         },
-        "choices": ["すわっても", "電話しても", "すんでも"],
-        "answer": "すわっても",
-        "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"]
+        "choices": ["だめ", "下手", "上手"],
+        "answer": "だめ",
+        "items": ["vocab:iie", "vocab:dame"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "えきできっぷをかいました",
-        "choices": [
-          "駅できっぷを買いました。",
-          "カードできっぷを買います。",
-          "駅でおちゃを飲みました。"
-        ],
-        "answer": "駅できっぷを買いました。",
-        "items": [
-          "pattern:de-basho",
-          "pattern:mashita",
-          "vocab:eki",
-          "vocab:kippu",
-          "vocab:kaimasu"
-        ]
+        "audioText": "バスでいってください",
+        "choices": ["バスで行ってください。", "バスでうちへ帰ります。", "バスで行きます。"],
+        "answer": "バスで行ってください。",
+        "items": ["pattern:te-kudasai", "pattern:de-basho", "vocab:basu", "vocab:ikimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Mbak Rina tinggal di Tokyo."
+          "id": "Setelah pekerjaan selesai, saya pulang ke rumah."
         },
         "choices": [
-          "リナさんは東京にすんでいます。",
-          "リナさんはどこにいますか。",
-          "東京にすんでいます。"
+          "しごとがおわってから、うちへ帰ります。",
+          "何時にうちへ帰りますか。",
+          "しごとがありますから。"
         ],
-        "answer": "リナさんは東京にすんでいます。",
+        "answer": "しごとがおわってから、うちへ帰ります。",
         "items": [
-          "pattern:san",
-          "pattern:te-imasu-keadaan",
-          "vocab:toukyou",
-          "vocab:sumimasu",
-          "vocab:imasu"
+          "pattern:te-kara",
+          "vocab:shigoto",
+          "vocab:owarimasu",
+          "vocab:uchi",
+          "vocab:kaerimasu"
         ]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Bolehkah saya membaca buku di perpustakaan?",
-          "before": "",
-          "after": "で本を読んでもいいですか。"
+          "id": "Apakah Anda kenal Pak Tanaka?",
+          "before": "たなかさんを",
+          "after": "いますか。"
         },
-        "choices": ["としょかん", "ぎんこう", "デパート"],
-        "answer": "としょかん",
-        "items": [
-          "pattern:te-mo-ii",
-          "pattern:de-basho",
-          "vocab:toshokan",
-          "vocab:hon",
-          "vocab:yomimasu"
-        ],
+        "choices": ["しって", "すんで", "つかって"],
+        "answer": "しって",
+        "items": ["pattern:te-imasu-keadaan", "pattern:desu-ka", "vocab:shirimasu", "vocab:imasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Mbak Rina tinggal di Tokyo."
+          "id": "Apakah Anda tahu nomor telepon Mbak Rina?"
         },
         "choices": [
-          "リナさんは東京にすんでいます。",
-          "リナさんはどこにいますか。",
-          "東京にすんでいます。"
+          "リナさんのでんわばんごうをしっていますか。",
+          "たなかさんをしっていますか。",
+          "リナさんは今本を読んでいます。"
         ],
-        "answer": "リナさんは東京にすんでいます。",
+        "answer": "リナさんのでんわばんごうをしっていますか。",
         "items": [
-          "pattern:san",
           "pattern:te-imasu-keadaan",
-          "vocab:toukyou",
-          "vocab:sumimasu",
+          "pattern:no",
+          "pattern:desu-ka",
+          "vocab:denwabangou",
+          "vocab:shirimasu",
           "vocab:imasu"
         ],
         "bare": true
@@ -2705,7 +2678,7 @@
           "audioText": "ここにすわってもいいですか"
         },
         "tokens": ["Bolehkah", "saya", "duduk", "di", "sini"],
-        "distractors": ["tiket", "mata", "uang"],
+        "distractors": ["bank", "perpustakaan", "pagi"],
         "items": ["pattern:te-mo-ii", "vocab:koko", "vocab:suwarimasu"],
         "bare": true
       }

@@ -37,7 +37,7 @@
                 "jp": "夜",
                 "audioText": "よる"
               },
-              "choices": ["malam", "celemek", "pemandian air panas"],
+              "choices": ["malam", "bantal duduk", "ini (sopan, untuk orang)"],
               "answer": "malam",
               "items": ["vocab:yoru"]
             },
@@ -48,7 +48,7 @@
                 "jp": "音",
                 "audioText": "おと"
               },
-              "choices": ["suara, bunyi", "malam", "kereta bawah tanah"],
+              "choices": ["suara, bunyi", "malam", "televisi"],
               "answer": "suara, bunyi",
               "items": ["vocab:oto"]
             },
@@ -82,8 +82,8 @@
               },
               "choices": [
                 "Tolong usahakan tidak membuat suara keras di malam hari.",
-                "Malam hari saya berusaha tidak berisik.",
-                "Saya berusaha tidur lebih awal di malam hari."
+                "Saya berusaha tidur lebih awal di malam hari.",
+                "Malam hari saya berusaha tidak berisik."
               ],
               "answer": "Tolong usahakan tidak membuat suara keras di malam hari.",
               "items": [
@@ -99,10 +99,29 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya membiasakan diri bangun jam enam setiap pagi."
+                "id": "Saya berusaha bicara bahasa Jepang setiap hari."
               },
-              "tokens": ["毎朝", "六時", "に", "おきる", "こと", "に", "して", "います"],
-              "distractors": ["音", "かどうか"],
+              "tokens": ["毎日", "日本語", "で", "話す", "ように", "して", "います"],
+              "distractors": ["夜", "な"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya membiasakan diri bangun jam enam setiap pagi.",
+                "before": "毎朝、六時におきることにして",
+                "after": "。"
+              },
+              "choices": ["います", "なくします", "考えます"],
+              "answer": "います",
               "items": [
                 "pattern:koto-ni-shiteimasu",
                 "vocab:maiasa",
@@ -112,15 +131,17 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
-                "id": "Saya berusaha tidur lebih awal di malam hari.",
-                "before": "",
-                "after": "は早くねるようにしています。"
+                "id": "Saya berusaha tidur lebih awal di malam hari."
               },
-              "choices": ["夜", "音", "おかし"],
-              "answer": "夜",
+              "choices": [
+                "夜は早くねるようにしています。",
+                "夜は静かにするようにしています。",
+                "夜は大きい音を出さないようにしてください。"
+              ],
+              "answer": "夜は早くねるようにしています。",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:yoru",
@@ -130,11 +151,26 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
+              "id": "q8",
+              "type": "L06",
               "prompt": {
-                "id": "Saya berusaha bicara bahasa Jepang setiap hari."
+                "jp": "夜は静かにするようにしています。",
+                "audioText": "よるはしずかにするようにしています"
               },
+              "tokens": ["Malam", "hari", "saya", "berusaha", "tidak", "berisik"],
+              "distractors": ["menerima", "berikutnya", "lupa"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:yoru",
+                "vocab:shizuka",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "まいにち にほんごではなすようにしています",
               "choices": [
                 "毎日、日本語で話すようにしています。",
                 "日本語が話せるように、毎日練習しています。",
@@ -151,33 +187,13 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "毎日、日本語で話すようにしています。",
-                "audioText": "まいにち にほんごではなすようにしています"
+                "id": "Saya berusaha tidur lebih awal di malam hari."
               },
-              "tokens": ["Saya", "berusaha", "bicara", "bahasa", "Jepang", "setiap", "hari"],
-              "distractors": ["malam", "topi", "piano"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:nihongo",
-                "vocab:hanashimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "よるははやくねるようにしています",
-              "choices": [
-                "夜は早くねるようにしています。",
-                "夜は静かにするようにしています。",
-                "夜は大きい音を出さないようにしてください。"
-              ],
-              "answer": "夜は早くねるようにしています。",
+              "tokens": ["夜", "は", "早く", "ねる", "ように", "して", "います"],
+              "distractors": ["音", "ところです"],
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:yoru",
@@ -187,31 +203,15 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Malam hari saya berusaha tidak berisik."
-              },
-              "tokens": ["夜", "は", "静か", "に", "する", "ように", "して", "います"],
-              "distractors": ["音", "を"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:yoru",
-                "vocab:shizuka",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
               "id": "q11",
               "type": "L09",
               "prompt": {
                 "id": "Tolong usahakan tidak membuat suara keras di malam hari.",
-                "before": "夜は大きい",
-                "after": "を出さないようにしてください。"
+                "before": "",
+                "after": "は大きい音を出さないようにしてください。"
               },
-              "choices": ["音", "となり", "はさみ"],
-              "answer": "音",
+              "choices": ["夜", "りょうり", "パン"],
+              "answer": "夜",
               "items": [
                 "pattern:youni-shite-kudasai",
                 "vocab:yoru",
@@ -255,7 +255,7 @@
                 "jp": "守ります",
                 "audioText": "まもります"
               },
-              "choices": ["menjaga, mematuhi", "lupa", "memuji"],
+              "choices": ["menjaga, mematuhi", "memutuskan", "keluar"],
               "answer": "menjaga, mematuhi",
               "items": ["vocab:mamorimasu"]
             },
@@ -277,7 +277,7 @@
                 "jp": "めいわく",
                 "audioText": "めいわく"
               },
-              "choices": ["gangguan", "perhatian, hati-hati", "malam"],
+              "choices": ["gangguan", "malam", "suara, bunyi"],
               "answer": "gangguan",
               "items": ["vocab:meiwaku"]
             },
@@ -285,29 +285,20 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya berusaha bicara bahasa Jepang setiap hari."
+                "id": "Tolong usahakan tidak membuat suara keras di malam hari."
               },
-              "tokens": ["毎日", "日本語", "で", "話す", "ように", "して", "います"],
-              "distractors": ["めいわく", "じゃないです"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:nihongo",
-                "vocab:hanashimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong usahakan tidak membuat suara keras di malam hari.",
-                "before": "",
-                "after": "は大きい音を出さないようにしてください。"
-              },
-              "choices": ["夜", "めいわく", "ちゅうい"],
-              "answer": "夜",
+              "tokens": [
+                "夜",
+                "は",
+                "大きい",
+                "音",
+                "を",
+                "出さない",
+                "ように",
+                "して",
+                "ください"
+              ],
+              "distractors": ["めいわく", "ために"],
               "items": [
                 "pattern:youni-shite-kudasai",
                 "vocab:yoru",
@@ -318,17 +309,15 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q5",
+              "type": "L09",
               "prompt": {
-                "id": "Saya berusaha tidak mengganggu tetangga."
+                "id": "Saya berusaha tidak mengganggu tetangga.",
+                "before": "近所の",
+                "after": "にならないようにしています。"
               },
-              "choices": [
-                "近所のめいわくにならないようにしています。",
-                "夜は静かにするようにしています。",
-                "夜は早くねるようにしています。"
-              ],
-              "answer": "近所のめいわくにならないようにしています。",
+              "choices": ["めいわく", "ちゅうい", "夜"],
+              "answer": "めいわく",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:kinjo",
@@ -339,14 +328,70 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Malam hari tolong perhatikan suara."
+              },
+              "choices": [
+                "夜は音にちゅういしてください。",
+                "夜は大きい音を出さないようにしてください。",
+                "夜は静かにするようにしています。"
+              ],
+              "answer": "夜は音にちゅういしてください。",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:yoru",
+                "vocab:oto",
+                "vocab:chuui",
+                "vocab:shimasu"
+              ]
+            },
+            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "夜は静かにするようにしています。",
-                "audioText": "よるはしずかにするようにしています"
+                "jp": "毎日、日本語で話すようにしています。",
+                "audioText": "まいにち にほんごではなすようにしています"
               },
-              "tokens": ["Malam", "hari", "saya", "berusaha", "tidak", "berisik"],
-              "distractors": ["kota", "dalam", "meja"],
+              "tokens": ["Saya", "berusaha", "bicara", "bahasa", "Jepang", "setiap", "hari"],
+              "distractors": ["malam", "mengerti", "bertemu"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "じかんをまもるようにしてください",
+              "choices": [
+                "時間を守るようにしてください。",
+                "夜は大きい音を出さないようにしてください。",
+                "近所のめいわくにならないようにしています。"
+              ],
+              "answer": "時間を守るようにしてください。",
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:jikan",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Malam hari saya berusaha tidak berisik.",
+                "before": "",
+                "after": "は静かにするようにしています。"
+              },
+              "choices": ["夜", "音", "めいわく"],
+              "answer": "夜",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:yoru",
@@ -356,7 +401,137 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya berusaha tidak mengganggu tetangga."
+              },
+              "tokens": ["近所", "の", "めいわく", "に", "ならない", "ように", "して", "います"],
+              "distractors": ["ちゅうい", "ながら"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:kinjo",
+                "vocab:meiwaku",
+                "vocab:narimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "毎日、日本語で話すようにしています。",
+                "audioText": "まいにち にほんごではなすようにしています"
+              },
+              "choices": [
+                "Saya berusaha bicara bahasa Jepang setiap hari.",
+                "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+                "Malam hari saya berusaha tidak berisik."
+              ],
+              "answer": "Saya berusaha bicara bahasa Jepang setiap hari.",
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Malam hari saya berusaha tidak berisik."
+              },
+              "choices": [
+                "夜は静かにするようにしています。",
+                "夜は早くねるようにしています。",
+                "夜は音にちゅういしてください。"
+              ],
+              "answer": "夜は静かにするようにしています。",
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:yoru",
+                "vocab:shizuka",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "ぜったい",
+                "audioText": "ぜったい"
+              },
+              "choices": ["pasti, sama sekali", "belum, masih", "sebentar lagi, mulai sekarang"],
+              "answer": "pasti, sama sekali",
+              "items": ["vocab:zettai"]
+            },
+            {
+              "id": "q2",
+              "type": "L06",
+              "prompt": {
+                "id": "Jangan sampai lupa, ya."
+              },
+              "tokens": ["ぜったい", "に", "わすれないで", "ください"],
+              "distractors": ["ちゅうい", "ね"],
+              "items": ["vocab:zettai", "vocab:wasuremasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya berusaha tidak mengganggu tetangga.",
+                "before": "近所の",
+                "after": "にならないようにしています。"
+              },
+              "choices": ["めいわく", "音", "ちゅうい"],
+              "answer": "めいわく",
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:kinjo",
+                "vocab:meiwaku",
+                "vocab:narimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Ada supermarket di dekat rumah, jadi praktis."
+              },
+              "choices": [
+                "近所にスーパーがあるので、べんりです。",
+                "駅に近いから、べんりです。",
+                "かぐがあまりないので、部屋が広いです。"
+              ],
+              "answer": "近所にスーパーがあるので、べんりです。",
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "時間はぜったいに守ります。",
+                "audioText": "じかんはぜったいにまもります"
+              },
+              "tokens": ["Saya", "pasti", "tepat", "waktu"],
+              "distractors": ["malam", "pedas", "anjing"],
+              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
+            },
+            {
+              "id": "q6",
               "type": "L02",
               "audioText": "よるはおとにちゅういしてください",
               "choices": [
@@ -374,185 +549,21 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong usahakan tepat waktu.",
-                "before": "時間を",
-                "after": "ようにしてください。"
-              },
-              "choices": ["守る", "入れる", "おくる"],
-              "answer": "守る",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:jikan",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tolong usahakan tepat waktu."
-              },
-              "tokens": ["時間", "を", "守る", "ように", "して", "ください"],
-              "distractors": ["夜", "くれました"],
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:jikan",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "近所のめいわくにならないようにしています。",
-                "audioText": "きんじょのめいわくにならないようにしています"
-              },
-              "choices": [
-                "Saya berusaha tidak mengganggu tetangga.",
-                "Malam hari saya berusaha tidak berisik.",
-                "Saya berusaha tidur lebih awal di malam hari."
-              ],
-              "answer": "Saya berusaha tidak mengganggu tetangga.",
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:kinjo",
-                "vocab:meiwaku",
-                "vocab:narimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong usahakan tidak membuat suara keras di malam hari."
-              },
-              "choices": [
-                "夜は大きい音を出さないようにしてください。",
-                "夜は音にちゅういしてください。",
-                "時間を守るようにしてください。"
-              ],
-              "answer": "夜は大きい音を出さないようにしてください。",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:yoru",
-                "vocab:ookii",
-                "vocab:oto",
-                "vocab:dashimasu",
-                "vocab:shimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "ぜったい",
-                "audioText": "ぜったい"
-              },
-              "choices": ["pasti, sama sekali", "banyak sekali", "akhirnya (tiba juga)"],
-              "answer": "pasti, sama sekali",
-              "items": ["vocab:zettai"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya berusaha tidak mengganggu tetangga."
-              },
-              "tokens": ["近所", "の", "めいわく", "に", "ならない", "ように", "して", "います"],
-              "distractors": ["音", "が"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:kinjo",
-                "vocab:meiwaku",
-                "vocab:narimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong usahakan tepat waktu.",
-                "before": "時間を",
-                "after": "ようにしてください。"
-              },
-              "choices": ["守る", "見る", "あびる"],
-              "answer": "守る",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:jikan",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Ada supermarket di dekat rumah, jadi praktis."
-              },
-              "choices": [
-                "近所にスーパーがあるので、べんりです。",
-                "駅が近いので、毎日らくです。",
-                "うちのちかくにスーパーがあります。"
-              ],
-              "answer": "近所にスーパーがあるので、べんりです。",
-              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "夜は音にちゅういしてください。",
-                "audioText": "よるはおとにちゅういしてください"
-              },
-              "tokens": ["Malam", "hari", "tolong", "perhatikan", "suara"],
-              "distractors": ["oleh-oleh", "memberi", "memutuskan"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:yoru",
-                "vocab:oto",
-                "vocab:chuui",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "ぜったいにわすれないでください",
-              "choices": [
-                "ぜったいにわすれないでください。",
-                "時間はぜったいに守ります。",
-                "夜は音にちゅういしてください。"
-              ],
-              "answer": "ぜったいにわすれないでください。",
-              "items": ["vocab:zettai", "vocab:wasuremasu"]
-            },
-            {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya pasti tepat waktu.",
-                "before": "時間は",
-                "after": "に守ります。"
+                "id": "Tolong usahakan tepat waktu.",
+                "before": "時間を",
+                "after": "ようにしてください。"
               },
-              "choices": ["ぜったい", "もう", "いよいよ"],
-              "answer": "ぜったい",
-              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
+              "choices": ["守る", "いたす", "見せる"],
+              "answer": "守る",
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:jikan",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q8",
@@ -561,7 +572,7 @@
                 "id": "Saya berusaha tidur lebih awal di malam hari."
               },
               "tokens": ["夜", "は", "早く", "ねる", "ように", "して", "います"],
-              "distractors": ["守ります", "に"],
+              "distractors": ["守ります", "ください"],
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:yoru",
@@ -574,16 +585,21 @@
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "時間はぜったいに守ります。",
-                "audioText": "じかんはぜったいにまもります"
+                "jp": "時間を守るようにしてください。",
+                "audioText": "じかんをまもるようにしてください"
               },
               "choices": [
-                "Saya pasti tepat waktu.",
-                "Malam hari saya berusaha tidak berisik.",
-                "Jangan sampai lupa, ya."
+                "Tolong usahakan tepat waktu.",
+                "Tolong usahakan tidak membuat suara keras di malam hari.",
+                "Saya berusaha tidur lebih awal di malam hari."
               ],
-              "answer": "Saya pasti tepat waktu.",
-              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
+              "answer": "Tolong usahakan tepat waktu.",
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:jikan",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q10",
@@ -607,15 +623,21 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Jangan sampai lupa, ya."
+                "id": "Malam hari tolong perhatikan suara."
               },
               "choices": [
-                "ぜったいにわすれないでください。",
                 "夜は音にちゅういしてください。",
-                "時間はぜったいに守ります。"
+                "夜は大きい音を出さないようにしてください。",
+                "夜は静かにするようにしています。"
               ],
-              "answer": "ぜったいにわすれないでください。",
-              "items": ["vocab:zettai", "vocab:wasuremasu"],
+              "answer": "夜は音にちゅういしてください。",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:yoru",
+                "vocab:oto",
+                "vocab:chuui",
+                "vocab:shimasu"
+              ],
               "bare": true
             },
             {
@@ -626,7 +648,7 @@
                 "audioText": "きんじょにスーパーがあるので べんりです"
               },
               "tokens": ["Ada", "supermarket", "di", "dekat", "rumah", "jadi", "praktis"],
-              "distractors": ["malam", "itu", "bank"],
+              "distractors": ["malam", "tiga", "dompet"],
               "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"],
               "bare": true
             }
@@ -665,7 +687,7 @@
               "prompt": {
                 "id": "sampah"
               },
-              "choices": ["ごみ", "コーヒー", "ゆっくり", "なおします"],
+              "choices": ["ごみ", "おまつり", "なります", "思います"],
               "answer": "ごみ",
               "items": ["vocab:gomi"]
             },
@@ -676,7 +698,7 @@
               "prompt": {
                 "id": "sampah bakar"
               },
-              "choices": ["燃えるごみ", "ごみ", "めしあがります", "いちばん"],
+              "choices": ["燃えるごみ", "ごみ", "ケータイ", "できます"],
               "answer": "燃えるごみ",
               "items": ["vocab:moerugomi"]
             },
@@ -690,7 +712,7 @@
               "choices": [
                 "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
                 "Tidak, aturannya dikeluarkan pagi hari.",
-                "Malam hari saya berusaha tidak berisik."
+                "Aturannya, sampah dimasukkan ke kantong ini."
               ],
               "answer": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
               "items": [
@@ -724,7 +746,7 @@
                 "before": "時間はぜったいに",
                 "after": "。"
               },
-              "choices": ["守ります", "おります", "はたらきます"],
+              "choices": ["守ります", "しんぱいします", "します"],
               "answer": "守ります",
               "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
             },
@@ -753,27 +775,22 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
+                "id": "Kapan jadwal sampah bakar?"
               },
-              "tokens": ["来週", "から", "こうべ", "に", "住む", "こと", "に", "なりました"],
-              "distractors": ["ちゅうい", "いけません"],
-              "items": [
-                "pattern:koto-ni-narimashita",
-                "vocab:raishuu",
-                "vocab:sumimasu",
-                "vocab:narimasu"
-              ]
+              "tokens": ["燃えるごみ", "は", "いつ", "です", "か"],
+              "distractors": ["ぜったい", "ところです"],
+              "items": ["vocab:moerugomi", "vocab:itsu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Tidak, aturannya dikeluarkan pagi hari.",
-                "before": "いいえ、朝出すことに",
-                "after": "います。"
+                "before": "いいえ、",
+                "after": "出すことになっています。"
               },
-              "choices": ["なって", "守って", "かって"],
-              "answer": "なって",
+              "choices": ["朝", "音", "燃えるごみ"],
+              "answer": "朝",
               "items": [
                 "pattern:koto-ni-natteimasu",
                 "vocab:iie",
@@ -787,15 +804,20 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Apakah saya boleh mengeluarkan sampah malam hari?"
+                "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
               },
               "choices": [
-                "夜、ごみを出してもいいですか。",
-                "しゃしんをとりたいんですが、いいですか。",
-                "ここでしゃしんをとってもいいですか。"
+                "来週からこうべに住むことになりました。",
+                "となりの部屋に住むことになりました。",
+                "しごとでこうべに行くことになりました。"
               ],
-              "answer": "夜、ごみを出してもいいですか。",
-              "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"]
+              "answer": "来週からこうべに住むことになりました。",
+              "items": [
+                "pattern:koto-ni-narimashita",
+                "vocab:raishuu",
+                "vocab:sumimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q10",
@@ -804,7 +826,7 @@
               "choices": [
                 "燃えるごみは月曜日と木曜日です。",
                 "燃えるごみはいつですか。",
-                "今日は月曜日です。"
+                "パンとジュースはいくらですか。"
               ],
               "answer": "燃えるごみは月曜日と木曜日です。",
               "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
@@ -813,32 +835,25 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "燃えるごみはいつですか。",
-                "audioText": "もえるごみはいつですか"
+                "jp": "夜、ごみを出してもいいですか。",
+                "audioText": "よる ごみをだしてもいいですか"
               },
-              "tokens": ["Kapan", "jadwal", "sampah", "bakar"],
-              "distractors": ["malam", "kakek", "membuka"],
-              "items": ["vocab:moerugomi", "vocab:itsu"],
+              "tokens": ["Apakah", "saya", "boleh", "mengeluarkan", "sampah", "malam", "hari"],
+              "distractors": ["kanan", "sushi", "memanggil"],
+              "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
+                "id": "Kapan jadwal sampah bakar?",
                 "before": "",
-                "after": "は朝八時までに出すことになっています。"
+                "after": "はいつですか。"
               },
-              "choices": ["ごみ", "ちゅうい", "音"],
-              "answer": "ごみ",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ],
+              "choices": ["燃えるごみ", "夜", "ごみ"],
+              "answer": "燃えるごみ",
+              "items": ["vocab:moerugomi", "vocab:itsu"],
               "bare": true
             }
           ]
@@ -852,7 +867,7 @@
               "prompt": {
                 "id": "sampah daur ulang"
               },
-              "choices": ["しげんごみ", "燃えるごみ", "ごみ", "くもり"],
+              "choices": ["しげんごみ", "燃えるごみ", "ごみ", "はじめまして"],
               "answer": "しげんごみ",
               "items": ["vocab:shigengomi"]
             },
@@ -863,7 +878,7 @@
               "prompt": {
                 "id": "botol kaca"
               },
-              "choices": ["びん", "燃えるごみ", "ごみ", "しげんごみ"],
+              "choices": ["びん", "ごみ", "しげんごみ", "燃えるごみ"],
               "answer": "びん",
               "items": ["vocab:bin"]
             },
@@ -874,7 +889,7 @@
               "prompt": {
                 "id": "kaleng"
               },
-              "choices": ["かん", "燃えるごみ", "びん", "ごみ"],
+              "choices": ["かん", "燃えるごみ", "しげんごみ", "ごみ"],
               "answer": "かん",
               "items": ["vocab:kan"]
             },
@@ -903,11 +918,11 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Botol kaca adalah sampah daur ulang."
+                "id": "Sampah bakar dibuang hari Senin dan Kamis."
               },
-              "tokens": ["びん", "は", "しげんごみ", "です"],
-              "distractors": ["守ります", "ように"],
-              "items": ["vocab:bin", "vocab:shigengomi"]
+              "tokens": ["燃えるごみ", "は", "月曜日", "と", "木曜日", "です"],
+              "distractors": ["夜", "から"],
+              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
             },
             {
               "id": "q6",
@@ -917,7 +932,7 @@
                 "before": "",
                 "after": "は朝八時までに出すことになっています。"
               },
-              "choices": ["ごみ", "ちゅうい", "めいわく"],
+              "choices": ["ごみ", "ちゅうい", "夜"],
               "answer": "ごみ",
               "items": [
                 "pattern:koto-ni-natteimasu",
@@ -932,33 +947,26 @@
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Tidak, aturannya dikeluarkan pagi hari."
+                "id": "Jangan sampai lupa, ya."
               },
               "choices": [
-                "いいえ、朝出すことになっています。",
-                "ごみは朝八時までに出すことになっています。",
-                "びんとかんは水曜日に出すことになっています。"
+                "ぜったいにわすれないでください。",
+                "時間はぜったいに守ります。",
+                "夜は音にちゅういしてください。"
               ],
-              "answer": "いいえ、朝出すことになっています。",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:iie",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ]
+              "answer": "ぜったいにわすれないでください。",
+              "items": ["vocab:zettai", "vocab:wasuremasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "燃えるごみは月曜日と木曜日です。",
-                "audioText": "もえるごみはげつようびともくようびです"
+                "jp": "びんはしげんごみです。",
+                "audioText": "びんはしげんごみです"
               },
-              "tokens": ["Sampah", "bakar", "dibuang", "hari", "Senin", "dan", "Kamis"],
-              "distractors": ["malam", "kaleng", "polisi"],
-              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+              "tokens": ["Botol", "kaca", "adalah", "sampah", "daur", "ulang"],
+              "distractors": ["kaleng", "malam", "laporan"],
+              "items": ["vocab:bin", "vocab:shigengomi"]
             },
             {
               "id": "q9",
@@ -976,27 +984,26 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Jangan sampai lupa, ya."
+                "id": "Botol kaca adalah sampah daur ulang."
               },
-              "tokens": ["ぜったい", "に", "わすれないで", "ください"],
-              "distractors": ["びん", "かどうか"],
-              "items": ["vocab:zettai", "vocab:wasuremasu"]
+              "tokens": ["びん", "は", "しげんごみ", "です"],
+              "distractors": ["ごみ", "と"],
+              "items": ["vocab:bin", "vocab:shigengomi"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
-                "before": "",
-                "after": "とかんは水曜日に出すことになっています。"
+                "id": "Tidak, aturannya dikeluarkan pagi hari.",
+                "before": "いいえ、朝出すことに",
+                "after": "います。"
               },
-              "choices": ["びん", "夜", "めいわく"],
-              "answer": "びん",
+              "choices": ["なって", "守って", "てつだって"],
+              "answer": "なって",
               "items": [
                 "pattern:koto-ni-natteimasu",
-                "vocab:bin",
-                "vocab:kan",
-                "vocab:suiyoubi",
+                "vocab:iie",
+                "vocab:asa",
                 "vocab:dashimasu",
                 "vocab:narimasu",
                 "vocab:imasu"
@@ -1005,169 +1012,6 @@
             },
             {
               "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "ごみは朝八時までに出すことになっています。",
-                "audioText": "ごみはあさはちじまでにだすことになっています"
-              },
-              "choices": [
-                "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
-                "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
-                "Tidak, aturannya dikeluarkan pagi hari."
-              ],
-              "answer": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "捨てます",
-                "audioText": "すてます"
-              },
-              "choices": ["membuang", "menjaga, mematuhi", "bermain"],
-              "answer": "membuang",
-              "items": ["vocab:sutemasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "分けます",
-                "audioText": "わけます"
-              },
-              "choices": ["memisahkan, memilah", "membuang", "menjaga, mematuhi"],
-              "answer": "memisahkan, memilah",
-              "items": ["vocab:wakemasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "kantong"
-              },
-              "choices": ["ふくろ", "燃えるごみ", "びん", "ごみ"],
-              "answer": "ふくろ",
-              "items": ["vocab:fukuro"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Kapan jadwal sampah bakar?"
-              },
-              "tokens": ["燃えるごみ", "は", "いつ", "です", "か"],
-              "distractors": ["分けます", "じゃないです"],
-              "items": ["vocab:moerugomi", "vocab:itsu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Sampah daur ulang dibuang hari Rabu.",
-                "before": "",
-                "after": "は水曜日です。"
-              },
-              "choices": ["しげんごみ", "夜", "ごみ"],
-              "answer": "しげんごみ",
-              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Aturannya, sampah dimasukkan ke kantong ini."
-              },
-              "choices": [
-                "ごみはこのふくろに入れることになっています。",
-                "ごみは朝八時までに出すことになっています。",
-                "びんとかんは水曜日に出すことになっています。"
-              ],
-              "answer": "ごみはこのふくろに入れることになっています。",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:kono",
-                "vocab:fukuro",
-                "vocab:iremasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "びんとかんは分けてください。",
-                "audioText": "びんとかんはわけてください"
-              },
-              "tokens": ["Tolong", "pisahkan", "botol", "kaca", "dan", "kaleng"],
-              "distractors": ["kantong", "sampah", "malam"],
-              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ごみはわけてすてるようにしています",
-              "choices": [
-                "ごみは分けて捨てるようにしています。",
-                "夜は早くねるようにしています。",
-                "夜は静かにするようにしています。"
-              ],
-              "answer": "ごみは分けて捨てるようにしています。",
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:gomi",
-                "vocab:wakemasu",
-                "vocab:sutemasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Jangan buang sampah di sini.",
-                "before": "ここにごみを",
-                "after": "ください。"
-              },
-              "choices": ["捨てないで", "分けないで", "守らないで"],
-              "answer": "捨てないで",
-              "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya berusaha memilah sampah sebelum membuang."
-              },
-              "tokens": ["ごみ", "は", "分けて", "捨てる", "ように", "して", "います"],
-              "distractors": ["燃えるごみ", "なら"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:gomi",
-                "vocab:wakemasu",
-                "vocab:sutemasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
               "type": "L03",
               "prompt": {
                 "jp": "びんとかんは水曜日に出すことになっています。",
@@ -1189,20 +1033,192 @@
                 "vocab:imasu"
               ],
               "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "捨てます",
+                "audioText": "すてます"
+              },
+              "choices": ["membuang", "menjaga, mematuhi", "melakukan (rendah hati)"],
+              "answer": "membuang",
+              "items": ["vocab:sutemasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "分けます",
+                "audioText": "わけます"
+              },
+              "choices": ["memisahkan, memilah", "menjaga, mematuhi", "membuang"],
+              "answer": "memisahkan, memilah",
+              "items": ["vocab:wakemasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Kapan jadwal sampah bakar?"
+              },
+              "tokens": ["燃えるごみ", "は", "いつ", "です", "か"],
+              "distractors": ["めいわく", "よ"],
+              "items": ["vocab:moerugomi", "vocab:itsu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Sampah daur ulang dibuang hari Rabu.",
+                "before": "",
+                "after": "は水曜日です。"
+              },
+              "choices": ["しげんごみ", "ちゅうい", "夜"],
+              "answer": "しげんごみ",
+              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu."
+              },
+              "choices": [
+                "びんとかんは水曜日に出すことになっています。",
+                "ごみは朝八時までに出すことになっています。",
+                "いいえ、朝出すことになっています。"
+              ],
+              "answer": "びんとかんは水曜日に出すことになっています。",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:bin",
+                "vocab:kan",
+                "vocab:suiyoubi",
+                "vocab:dashimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "びんとかんは分けてください。",
+                "audioText": "びんとかんはわけてください"
+              },
+              "tokens": ["Tolong", "pisahkan", "botol", "kaca", "dan", "kaleng"],
+              "distractors": ["malam", "sampah", "belanja"],
+              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ここにごみをすてないでください",
+              "choices": [
+                "ここにごみを捨てないでください。",
+                "ここに住所を書いてください。",
+                "ここににもつをおかないでください。"
+              ],
+              "answer": "ここにごみを捨てないでください。",
+              "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Aturannya, sampah dimasukkan ke kantong ini.",
+                "before": "",
+                "after": "はこのふくろに入れることになっています。"
+              },
+              "choices": ["ごみ", "音", "ちゅうい"],
+              "answer": "ごみ",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:kono",
+                "vocab:fukuro",
+                "vocab:iremasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya berusaha memilah sampah sebelum membuang."
+              },
+              "tokens": ["ごみ", "は", "分けて", "捨てる", "ように", "して", "います"],
+              "distractors": ["めいわく", "まで"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:gomi",
+                "vocab:wakemasu",
+                "vocab:sutemasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "ここにごみを捨てないでください。",
+                "audioText": "ここにごみをすてないでください"
+              },
+              "choices": [
+                "Jangan buang sampah di sini.",
+                "Tolong tulis alamatnya di sini.",
+                "Tolong jangan taruh barang di sini."
+              ],
+              "answer": "Jangan buang sampah di sini.",
+              "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Aturannya, sampah dimasukkan ke kantong ini."
+              },
+              "choices": [
+                "ごみはこのふくろに入れることになっています。",
+                "ごみは朝八時までに出すことになっています。",
+                "びんとかんは水曜日に出すことになっています。"
+              ],
+              "answer": "ごみはこのふくろに入れることになっています。",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:kono",
+                "vocab:fukuro",
+                "vocab:iremasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Sampah daur ulang dibuang hari Rabu."
+                "jp": "ごみは分けて捨てるようにしています。",
+                "audioText": "ごみはわけてすてるようにしています"
               },
-              "choices": [
-                "しげんごみは水曜日です。",
-                "びんはしげんごみです。",
-                "水曜日は休みです。"
+              "tokens": ["Saya", "berusaha", "memilah", "sampah", "sebelum", "membuang"],
+              "distractors": ["kaleng", "malam", "catatan"],
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:gomi",
+                "vocab:wakemasu",
+                "vocab:sutemasu",
+                "vocab:shimasu",
+                "vocab:imasu"
               ],
-              "answer": "しげんごみは水曜日です。",
-              "items": ["vocab:shigengomi", "vocab:suiyoubi"],
               "bare": true
             }
           ]
@@ -1221,7 +1237,7 @@
                 "jp": "ルール",
                 "audioText": "ルール"
               },
-              "choices": ["aturan", "suara, bunyi", "botol kaca"],
+              "choices": ["aturan", "sampah bakar", "malam"],
               "answer": "aturan",
               "items": ["vocab:ruuru"]
             },
@@ -1232,7 +1248,7 @@
               "prompt": {
                 "id": "papan edaran warga"
               },
-              "choices": ["かいらんばん", "ごみ", "びん", "燃えるごみ"],
+              "choices": ["かいらんばん", "かん", "ごみ", "燃えるごみ"],
               "answer": "かいらんばん",
               "items": ["vocab:kairanban"]
             },
@@ -1244,8 +1260,8 @@
               },
               "choices": [
                 "ここにごみを捨てないでください。",
-                "ここにカードを入れてください。",
-                "ここに名前を書いてください。"
+                "ここに名前を書いてください。",
+                "ここににもつをおかないでください。"
               ],
               "answer": "ここにごみを捨てないでください。",
               "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
@@ -1266,16 +1282,16 @@
               "id": "q5",
               "type": "L03",
               "prompt": {
-                "jp": "びんはしげんごみです。",
-                "audioText": "びんはしげんごみです"
+                "jp": "しげんごみは水曜日です。",
+                "audioText": "しげんごみはすいようびです"
               },
               "choices": [
-                "Botol kaca adalah sampah daur ulang.",
                 "Sampah daur ulang dibuang hari Rabu.",
-                "Kapan jadwal sampah bakar?"
+                "Botol kaca adalah sampah daur ulang.",
+                "Hari Rabu libur."
               ],
-              "answer": "Botol kaca adalah sampah daur ulang.",
-              "items": ["vocab:bin", "vocab:shigengomi"]
+              "answer": "Sampah daur ulang dibuang hari Rabu.",
+              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
             },
             {
               "id": "q6",
@@ -1284,7 +1300,7 @@
                 "id": "Aturan sampah di kota ini sulit."
               },
               "tokens": ["この", "町", "の", "ごみ", "の", "ルール", "は", "むずかしい", "です"],
-              "distractors": ["分けます", "なら"],
+              "distractors": ["分けます", "か"],
               "items": [
                 "vocab:kono",
                 "vocab:machi",
@@ -1297,19 +1313,17 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya berusaha tidak mengganggu tetangga.",
-                "before": "近所の",
-                "after": "にならないようにしています。"
+                "id": "Tolong usahakan mematuhi aturan.",
+                "before": "",
+                "after": "を守るようにしてください。"
               },
-              "choices": ["めいわく", "かん", "ふくろ"],
-              "answer": "めいわく",
+              "choices": ["ルール", "燃えるごみ", "音"],
+              "answer": "ルール",
               "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:kinjo",
-                "vocab:meiwaku",
-                "vocab:narimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
+                "pattern:youni-shite-kudasai",
+                "vocab:ruuru",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
               ]
             },
             {
@@ -1320,7 +1334,7 @@
               },
               "choices": [
                 "かいらんばんを読むようにしています。",
-                "近所のめいわくにならないようにしています。",
+                "夜は大きい音を出さないようにしてください。",
                 "毎日、日本語で話すようにしています。"
               ],
               "answer": "かいらんばんを読むようにしています。",
@@ -1335,32 +1349,35 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "ルールをまもるようにしてください",
+              "audioText": "きんじょのめいわくにならないようにしています",
               "choices": [
-                "ルールを守るようにしてください。",
-                "時間を守るようにしてください。",
-                "夜は大きい音を出さないようにしてください。"
+                "近所のめいわくにならないようにしています。",
+                "夜は静かにするようにしています。",
+                "毎日、日本語で話すようにしています。"
               ],
-              "answer": "ルールを守るようにしてください。",
+              "answer": "近所のめいわくにならないようにしています。",
               "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:ruuru",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
+                "pattern:youni-shiteimasu",
+                "vocab:kinjo",
+                "vocab:meiwaku",
+                "vocab:narimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya berusaha membaca papan edaran warga."
+                "id": "Saya berusaha tidak mengganggu tetangga."
               },
-              "tokens": ["かいらんばん", "を", "読む", "ように", "して", "います"],
-              "distractors": ["守ります", "ね"],
+              "tokens": ["近所", "の", "めいわく", "に", "ならない", "ように", "して", "います"],
+              "distractors": ["びん", "ください"],
               "items": [
                 "pattern:youni-shiteimasu",
-                "vocab:kairanban",
-                "vocab:yomimasu",
+                "vocab:kinjo",
+                "vocab:meiwaku",
+                "vocab:narimasu",
                 "vocab:shimasu",
                 "vocab:imasu"
               ]
@@ -1369,21 +1386,32 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
-                "audioText": "かいらんばんは よんだらとなりのいえにもっていくことになっています"
+                "jp": "ごみはこのふくろに入れることになっています。",
+                "audioText": "ごみはこのふくろにいれることになっています"
               },
-              "tokens": [
-                "Aturannya",
-                "papan",
-                "edaran",
-                "dibawa",
-                "ke",
-                "rumah",
-                "sebelah",
-                "setelah",
-                "dibaca"
+              "tokens": ["Aturannya", "sampah", "dimasukkan", "ke", "kantong", "ini"],
+              "distractors": ["kaleng", "malam", "toilet"],
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:kono",
+                "vocab:fukuro",
+                "vocab:iremasu",
+                "vocab:narimasu",
+                "vocab:imasu"
               ],
-              "distractors": ["malam", "kantong", "sampah"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+                "before": "",
+                "after": "は、読んだらとなりの家に持って行くことになっています。"
+              },
+              "choices": ["かいらんばん", "しげんごみ", "燃えるごみ"],
+              "answer": "かいらんばん",
               "items": [
                 "pattern:koto-ni-natteimasu",
                 "vocab:kairanban",
@@ -1396,27 +1424,6 @@
                 "vocab:imasu"
               ],
               "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Aturannya, sampah dimasukkan ke kantong ini.",
-                "before": "",
-                "after": "はこのふくろに入れることになっています。"
-              },
-              "choices": ["ごみ", "しげんごみ", "ちゅうい"],
-              "answer": "ごみ",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:kono",
-                "vocab:fukuro",
-                "vocab:iremasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
             }
           ]
         },
@@ -1424,58 +1431,148 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Aturannya, sampah dimasukkan ke kantong ini."
+                "id": "Saya berusaha membaca papan edaran warga."
               },
-              "choices": [
-                "ごみはこのふくろに入れることになっています。",
-                "ごみは朝八時までに出すことになっています。",
-                "びんとかんは水曜日に出すことになっています。"
-              ],
-              "answer": "ごみはこのふくろに入れることになっています。",
+              "tokens": ["かいらんばん", "を", "読む", "ように", "して", "います"],
+              "distractors": ["捨てます", "でしょう"],
               "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:kono",
-                "vocab:fukuro",
-                "vocab:iremasu",
-                "vocab:narimasu",
+                "pattern:youni-shiteimasu",
+                "vocab:kairanban",
+                "vocab:yomimasu",
+                "vocab:shimasu",
                 "vocab:imasu"
               ]
             },
             {
               "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong usahakan mematuhi aturan.",
+                "before": "",
+                "after": "を守るようにしてください。"
+              },
+              "choices": ["ルール", "かいらんばん", "燃えるごみ"],
+              "answer": "ルール",
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:ruuru",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya berusaha memilah sampah sebelum membuang."
+              },
+              "choices": [
+                "ごみは分けて捨てるようにしています。",
+                "夜は静かにするようにしています。",
+                "夜は早くねるようにしています。"
+              ],
+              "answer": "ごみは分けて捨てるようにしています。",
+              "items": [
+                "pattern:youni-shiteimasu",
+                "vocab:gomi",
+                "vocab:wakemasu",
+                "vocab:sutemasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "夜は音にちゅういしてください。",
+                "audioText": "よるはおとにちゅういしてください"
+              },
+              "tokens": ["Malam", "hari", "tolong", "perhatikan", "suara"],
+              "distractors": ["sampah", "aturan", "kaleng"],
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:yoru",
+                "vocab:oto",
+                "vocab:chuui",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "びんはしげんごみです",
+              "choices": [
+                "びんはしげんごみです。",
+                "しげんごみは水曜日です。",
+                "燃えるごみは月曜日と木曜日です。"
+              ],
+              "answer": "びんはしげんごみです。",
+              "items": ["vocab:bin", "vocab:shigengomi"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
+                "before": "",
+                "after": "は朝八時までに出すことになっています。"
+              },
+              "choices": ["ごみ", "ちゅうい", "燃えるごみ"],
+              "answer": "ごみ",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:asa",
+                "vocab:dashimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Jangan buang sampah di sini."
               },
               "tokens": ["ここ", "に", "ごみ", "を", "捨てないで", "ください"],
-              "distractors": ["ちゅうい", "の"],
+              "distractors": ["守ります", "で"],
               "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
             },
             {
-              "id": "q3",
-              "type": "L09",
+              "id": "q8",
+              "type": "L03",
               "prompt": {
-                "id": "Botol kaca adalah sampah daur ulang.",
-                "before": "びんは",
-                "after": "です。"
+                "jp": "ごみは朝八時までに出すことになっています。",
+                "audioText": "ごみはあさはちじまでにだすことになっています"
               },
-              "choices": ["しげんごみ", "音", "ごみ"],
-              "answer": "しげんごみ",
-              "items": ["vocab:bin", "vocab:shigengomi"]
+              "choices": [
+                "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
+                "Aturannya, sampah dimasukkan ke kantong ini.",
+                "Tidak, aturannya dikeluarkan pagi hari."
+              ],
+              "answer": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:asa",
+                "vocab:dashimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
             },
             {
-              "id": "q4",
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Saya berusaha membaca papan edaran warga."
               },
               "choices": [
                 "かいらんばんを読むようにしています。",
-                "時間を守るようにしてください。",
-                "ごみは分けて捨てるようにしています。"
+                "近所のめいわくにならないようにしています。",
+                "夜は大きい音を出さないようにしてください。"
               ],
               "answer": "かいらんばんを読むようにしています。",
               "items": [
@@ -1487,66 +1584,15 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "ごみは朝八時までに出すことになっています。",
-                "audioText": "ごみはあさはちじまでにだすことになっています"
-              },
-              "tokens": ["Aturannya", "sampah", "dikeluarkan", "sebelum", "jam", "delapan", "pagi"],
-              "distractors": ["malam", "kaleng", "kantong"],
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
+              "id": "q10",
               "type": "L02",
-              "audioText": "よるはおとにちゅういしてください",
+              "audioText": "ごみはわけてすてるようにしています",
               "choices": [
-                "夜は音にちゅういしてください。",
-                "夜は大きい音を出さないようにしてください。",
-                "夜は静かにするようにしています。"
+                "ごみは分けて捨てるようにしています。",
+                "夜は静かにするようにしています。",
+                "夜は早くねるようにしています。"
               ],
-              "answer": "夜は音にちゅういしてください。",
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:yoru",
-                "vocab:oto",
-                "vocab:chuui",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong usahakan mematuhi aturan.",
-                "before": "",
-                "after": "を守るようにしてください。"
-              },
-              "choices": ["ルール", "ちゅうい", "めいわく"],
-              "answer": "ルール",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:ruuru",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya berusaha memilah sampah sebelum membuang."
-              },
-              "tokens": ["ごみ", "は", "分けて", "捨てる", "ように", "して", "います"],
-              "distractors": ["めいわく", "に"],
+              "answer": "ごみは分けて捨てるようにしています。",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:gomi",
@@ -1557,74 +1603,33 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "びんはしげんごみです。",
-                "audioText": "びんはしげんごみです"
-              },
-              "choices": [
-                "Botol kaca adalah sampah daur ulang.",
-                "Sampah daur ulang dibuang hari Rabu.",
-                "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu."
-              ],
-              "answer": "Botol kaca adalah sampah daur ulang.",
-              "items": ["vocab:bin", "vocab:shigengomi"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ルールをまもるようにしてください",
-              "choices": [
-                "ルールを守るようにしてください。",
-                "時間を守るようにしてください。",
-                "夜は大きい音を出さないようにしてください。"
-              ],
-              "answer": "ルールを守るようにしてください。",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:ruuru",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
               "id": "q11",
-              "type": "L04",
+              "type": "L06",
               "prompt": {
-                "id": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi."
+                "jp": "ここにごみを捨てないでください。",
+                "audioText": "ここにごみをすてないでください"
               },
-              "choices": [
-                "ごみは朝八時までに出すことになっています。",
-                "いいえ、朝出すことになっています。",
-                "びんとかんは水曜日に出すことになっています。"
-              ],
-              "answer": "ごみは朝八時までに出すことになっています。",
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ],
+              "tokens": ["Jangan", "buang", "sampah", "di", "sini"],
+              "distractors": ["malam", "aturan", "kaleng"],
+              "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L06",
+              "type": "L09",
               "prompt": {
-                "jp": "かいらんばんを読むようにしています。",
-                "audioText": "かいらんばんをよむようにしています"
+                "id": "Malam hari tolong perhatikan suara.",
+                "before": "",
+                "after": "は音にちゅういしてください。"
               },
-              "tokens": ["Saya", "berusaha", "membaca", "papan", "edaran", "warga"],
-              "distractors": ["sampah", "aturan", "kaleng"],
+              "choices": ["夜", "燃えるごみ", "しげんごみ"],
+              "answer": "夜",
               "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:kairanban",
-                "vocab:yomimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
+                "pattern:te-kudasai",
+                "vocab:yoru",
+                "vocab:oto",
+                "vocab:chuui",
+                "vocab:shimasu"
               ],
               "bare": true
             }
@@ -1636,28 +1641,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Aturan sampah di kota ini sulit."
+                "id": "Malam hari saya berusaha tidak berisik."
               },
-              "tokens": ["この", "町", "の", "ごみ", "の", "ルール", "は", "むずかしい", "です"],
-              "distractors": ["守ります", "ください"],
-              "items": [
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:gomi",
-                "vocab:ruuru",
-                "vocab:muzukashii"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Malam hari saya berusaha tidak berisik.",
-                "before": "",
-                "after": "は静かにするようにしています。"
-              },
-              "choices": ["夜", "ルール", "ふくろ"],
-              "answer": "夜",
+              "tokens": ["夜", "は", "静か", "に", "する", "ように", "して", "います"],
+              "distractors": ["しげんごみ", "まで"],
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:yoru",
@@ -1667,11 +1654,52 @@
               ]
             },
             {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Sampah bakar dibuang hari Senin dan Kamis.",
+                "before": "",
+                "after": "は月曜日と木曜日です。"
+              },
+              "choices": ["燃えるごみ", "びん", "しげんごみ"],
+              "answer": "燃えるごみ",
+              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+            },
+            {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Sampah daur ulang dibuang hari Rabu."
+                "id": "Tolong pisahkan botol kaca dan kaleng."
               },
+              "choices": [
+                "びんとかんは分けてください。",
+                "びんとかんは水曜日に出すことになっています。",
+                "びんはしげんごみです。"
+              ],
+              "answer": "びんとかんは分けてください。",
+              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "この町のごみのルールはむずかしいです。",
+                "audioText": "このまちのごみのルールはむずかしいです"
+              },
+              "tokens": ["Aturan", "sampah", "di", "kota", "ini", "sulit"],
+              "distractors": ["kaleng", "malam", "duduk"],
+              "items": [
+                "vocab:kono",
+                "vocab:machi",
+                "vocab:gomi",
+                "vocab:ruuru",
+                "vocab:muzukashii"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "しげんごみはすいようびです",
               "choices": [
                 "しげんごみは水曜日です。",
                 "びんはしげんごみです。",
@@ -1681,29 +1709,6 @@
               "items": ["vocab:shigengomi", "vocab:suiyoubi"]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "びんとかんは分けてください。",
-                "audioText": "びんとかんはわけてください"
-              },
-              "tokens": ["Tolong", "pisahkan", "botol", "kaca", "dan", "kaleng"],
-              "distractors": ["sampah", "aturan", "malam"],
-              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "じかんはぜったいにまもります",
-              "choices": [
-                "時間はぜったいに守ります。",
-                "ごみは朝八時までに出すことになっています。",
-                "夜は静かにするようにしています。"
-              ],
-              "answer": "時間はぜったいに守ります。",
-              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
-            },
-            {
               "id": "q6",
               "type": "L09",
               "prompt": {
@@ -1711,7 +1716,7 @@
                 "before": "",
                 "after": "は、読んだらとなりの家に持って行くことになっています。"
               },
-              "choices": ["かいらんばん", "ちゅうい", "ルール"],
+              "choices": ["かいらんばん", "ルール", "音"],
               "answer": "かいらんばん",
               "items": [
                 "pattern:koto-ni-natteimasu",
@@ -1729,37 +1734,59 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Sampah bakar dibuang hari Senin dan Kamis."
+                "id": "Saya pasti tepat waktu."
               },
-              "tokens": ["燃えるごみ", "は", "月曜日", "と", "木曜日", "です"],
-              "distractors": ["かん", "ように"],
-              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+              "tokens": ["時間", "は", "ぜったい", "に", "守ります"],
+              "distractors": ["しげんごみ", "よ"],
+              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "しげんごみは水曜日です。",
-                "audioText": "しげんごみはすいようびです"
+                "jp": "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
+                "audioText": "かいらんばんは よんだらとなりのいえにもっていくことになっています"
               },
               "choices": [
-                "Sampah daur ulang dibuang hari Rabu.",
-                "Botol kaca adalah sampah daur ulang.",
-                "Hari Rabu libur."
+                "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+                "Aturannya, sampah dimasukkan ke kantong ini.",
+                "Aturannya, sampah dikeluarkan sebelum jam delapan pagi."
               ],
-              "answer": "Sampah daur ulang dibuang hari Rabu.",
-              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
+              "answer": "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:kairanban",
+                "vocab:yomimasu",
+                "vocab:tonari",
+                "vocab:ie",
+                "vocab:mochimasu",
+                "vocab:ikimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Malam hari saya berusaha tidak berisik."
+                "id": "Saya pasti tepat waktu."
               },
+              "choices": [
+                "時間はぜったいに守ります。",
+                "ぜったいにわすれないでください。",
+                "夜は静かにするようにしています。"
+              ],
+              "answer": "時間はぜったいに守ります。",
+              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "よるはしずかにするようにしています",
               "choices": [
                 "夜は静かにするようにしています。",
                 "夜は早くねるようにしています。",
-                "夜は大きい音を出さないようにしてください。"
+                "近所のめいわくにならないようにしています。"
               ],
               "answer": "夜は静かにするようにしています。",
               "items": [
@@ -1771,26 +1798,27 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "びんとかんはわけてください",
-              "choices": [
-                "びんとかんは分けてください。",
-                "びんとかんは水曜日に出すことになっています。",
-                "燃えるごみは月曜日と木曜日です。"
-              ],
-              "answer": "びんとかんは分けてください。",
-              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "この町のごみのルールはむずかしいです。",
-                "audioText": "このまちのごみのルールはむずかしいです"
+                "jp": "しげんごみは水曜日です。",
+                "audioText": "しげんごみはすいようびです"
               },
-              "tokens": ["Aturan", "sampah", "di", "kota", "ini", "sulit"],
-              "distractors": ["kaleng", "kantong", "malam"],
+              "tokens": ["Sampah", "daur", "ulang", "dibuang", "hari", "Rabu"],
+              "distractors": ["kaleng", "aturan", "malam"],
+              "items": ["vocab:shigengomi", "vocab:suiyoubi"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Aturan sampah di kota ini sulit.",
+                "before": "この町の",
+                "after": "のルールはむずかしいです。"
+              },
+              "choices": ["ごみ", "しげんごみ", "音"],
+              "answer": "ごみ",
               "items": [
                 "vocab:kono",
                 "vocab:machi",
@@ -1798,19 +1826,6 @@
                 "vocab:ruuru",
                 "vocab:muzukashii"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya pasti tepat waktu.",
-                "before": "時間はぜったいに",
-                "after": "。"
-              },
-              "choices": ["守ります", "分けます", "捨てます"],
-              "answer": "守ります",
-              "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"],
               "bare": true
             }
           ]
@@ -1874,47 +1889,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Tolong pisahkan botol kaca dan kaleng."
+                "id": "Apakah saya boleh mengeluarkan sampah malam hari?"
               },
-              "tokens": ["びん", "と", "かん", "は", "分けて", "ください"],
-              "distractors": ["ちゅうい", "より"],
-              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
+              "tokens": ["夜", "ごみ", "を", "出しても", "いいです", "か"],
+              "distractors": ["音", "ので"],
+              "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Apakah saya boleh mengeluarkan sampah malam hari?",
+                "id": "Tidak, aturannya dikeluarkan pagi hari.",
                 "before": "",
-                "after": "、ごみを出してもいいですか。"
+                "after": "、朝出すことになっています。"
               },
-              "choices": ["夜", "かん", "ルール"],
-              "answer": "夜",
-              "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Sampah bakar dibuang hari Senin dan Kamis."
-              },
-              "choices": [
-                "燃えるごみは月曜日と木曜日です。",
-                "燃えるごみはいつですか。",
-                "今日は月曜日です。"
-              ],
-              "answer": "燃えるごみは月曜日と木曜日です。",
-              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "いいえ、朝出すことになっています。",
-                "audioText": "いいえ あさだすことになっています"
-              },
-              "tokens": ["Tidak", "aturannya", "dikeluarkan", "pagi", "hari"],
-              "distractors": ["malam", "kantong", "sampah"],
+              "choices": ["いいえ", "こんばんは", "いいですね"],
+              "answer": "いいえ",
               "items": [
                 "pattern:koto-ni-natteimasu",
                 "vocab:iie",
@@ -1925,15 +1915,28 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ごみはこのふくろにいれることになっています",
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Tolong pisahkan botol kaca dan kaleng."
+              },
               "choices": [
-                "ごみはこのふくろに入れることになっています。",
-                "ごみは朝八時までに出すことになっています。",
-                "かいらんばんは、読んだらとなりの家に持って行くことになっています。"
+                "びんとかんは分けてください。",
+                "びんとかんは水曜日に出すことになっています。",
+                "燃えるごみは月曜日と木曜日です。"
               ],
-              "answer": "ごみはこのふくろに入れることになっています。",
+              "answer": "びんとかんは分けてください。",
+              "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ごみはこのふくろに入れることになっています。",
+                "audioText": "ごみはこのふくろにいれることになっています"
+              },
+              "tokens": ["Aturannya", "sampah", "dimasukkan", "ke", "kantong", "ini"],
+              "distractors": ["malam", "kaleng", "festival"],
               "items": [
                 "pattern:koto-ni-natteimasu",
                 "vocab:gomi",
@@ -1945,15 +1948,37 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "もえるごみはいつですか",
+              "choices": [
+                "燃えるごみはいつですか。",
+                "たんじょうびはいつですか。",
+                "花火はいつですか。"
+              ],
+              "answer": "燃えるごみはいつですか。",
+              "items": ["vocab:moerugomi", "vocab:itsu"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya berusaha membaca papan edaran warga.",
+                "id": "Sampah bakar dibuang hari Senin dan Kamis.",
                 "before": "",
-                "after": "を読むようにしています。"
+                "after": "は月曜日と木曜日です。"
               },
-              "choices": ["かいらんばん", "燃えるごみ", "ルール"],
-              "answer": "かいらんばん",
+              "choices": ["燃えるごみ", "かいらんばん", "音"],
+              "answer": "燃えるごみ",
+              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya berusaha membaca papan edaran warga."
+              },
+              "tokens": ["かいらんばん", "を", "読む", "ように", "して", "います"],
+              "distractors": ["かん", "で"],
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:kairanban",
@@ -1963,48 +1988,37 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Kapan jadwal sampah bakar?"
-              },
-              "tokens": ["燃えるごみ", "は", "いつ", "です", "か"],
-              "distractors": ["ふくろ", "よ"],
-              "items": ["vocab:moerugomi", "vocab:itsu"]
-            },
-            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "燃えるごみは月曜日と木曜日です。",
-                "audioText": "もえるごみはげつようびともくようびです"
+                "jp": "燃えるごみはいつですか。",
+                "audioText": "もえるごみはいつですか"
               },
               "choices": [
-                "Sampah bakar dibuang hari Senin dan Kamis.",
                 "Kapan jadwal sampah bakar?",
-                "Hari ini hari Senin."
+                "Ulang tahun Anda kapan?",
+                "Kembang apinya kapan?"
               ],
-              "answer": "Sampah bakar dibuang hari Senin dan Kamis.",
-              "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+              "answer": "Kapan jadwal sampah bakar?",
+              "items": ["vocab:moerugomi", "vocab:itsu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Aturannya, sampah dimasukkan ke kantong ini."
+                "id": "Tidak, aturannya dikeluarkan pagi hari."
               },
               "choices": [
-                "ごみはこのふくろに入れることになっています。",
+                "いいえ、朝出すことになっています。",
                 "ごみは朝八時までに出すことになっています。",
-                "かいらんばんは、読んだらとなりの家に持って行くことになっています。"
+                "びんとかんは水曜日に出すことになっています。"
               ],
-              "answer": "ごみはこのふくろに入れることになっています。",
+              "answer": "いいえ、朝出すことになっています。",
               "items": [
                 "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:kono",
-                "vocab:fukuro",
-                "vocab:iremasu",
+                "vocab:iie",
+                "vocab:asa",
+                "vocab:dashimasu",
                 "vocab:narimasu",
                 "vocab:imasu"
               ],
@@ -2014,18 +2028,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "かいらんばんを読むようにしています。",
-                "audioText": "かいらんばんをよむようにしています"
+                "jp": "夜、ごみを出してもいいですか。",
+                "audioText": "よる ごみをだしてもいいですか"
               },
-              "tokens": ["Saya", "berusaha", "membaca", "papan", "edaran", "warga"],
-              "distractors": ["sampah", "malam", "kantong"],
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:kairanban",
-                "vocab:yomimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ],
+              "tokens": ["Apakah", "saya", "boleh", "mengeluarkan", "sampah", "malam", "hari"],
+              "distractors": ["aturan", "ramen", "mendung"],
+              "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"],
               "bare": true
             }
           ]
@@ -2083,19 +2091,41 @@
                 "id": "Jangan buang sampah di sini."
               },
               "tokens": ["ここ", "に", "ごみ", "を", "捨てないで", "ください"],
-              "distractors": ["めいわく", "で"],
+              "distractors": ["音", "くれました"],
               "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Tolong usahakan mematuhi aturan.",
+                "id": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
                 "before": "",
-                "after": "を守るようにしてください。"
+                "after": "とかんは水曜日に出すことになっています。"
               },
-              "choices": ["ルール", "めいわく", "ごみ"],
-              "answer": "ルール",
+              "choices": ["びん", "ルール", "しげんごみ"],
+              "answer": "びん",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:bin",
+                "vocab:kan",
+                "vocab:suiyoubi",
+                "vocab:dashimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Tolong usahakan mematuhi aturan."
+              },
+              "choices": [
+                "ルールを守るようにしてください。",
+                "時間を守るようにしてください。",
+                "夜は大きい音を出さないようにしてください。"
+              ],
+              "answer": "ルールを守るようにしてください。",
               "items": [
                 "pattern:youni-shite-kudasai",
                 "vocab:ruuru",
@@ -2104,35 +2134,32 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L04",
+              "id": "q6",
+              "type": "L06",
               "prompt": {
-                "id": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi."
+                "jp": "夜は早くねるようにしています。",
+                "audioText": "よるははやくねるようにしています"
               },
-              "choices": [
-                "ごみは朝八時までに出すことになっています。",
-                "びんとかんは水曜日に出すことになっています。",
-                "ごみはこのふくろに入れることになっています。"
-              ],
-              "answer": "ごみは朝八時までに出すことになっています。",
+              "tokens": ["Saya", "berusaha", "tidur", "lebih", "awal", "di", "malam", "hari"],
+              "distractors": ["aturan", "sampah", "kaleng"],
               "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
+                "pattern:youni-shiteimasu",
+                "vocab:yoru",
+                "vocab:nemasu",
+                "vocab:shimasu",
                 "vocab:imasu"
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "近所のめいわくにならないようにしています。",
-                "audioText": "きんじょのめいわくにならないようにしています"
-              },
-              "tokens": ["Saya", "berusaha", "tidak", "mengganggu", "tetangga"],
-              "distractors": ["malam", "aturan", "kaleng"],
+              "id": "q7",
+              "type": "L02",
+              "audioText": "きんじょのめいわくにならないようにしています",
+              "choices": [
+                "近所のめいわくにならないようにしています。",
+                "夜は静かにするようにしています。",
+                "ごみは分けて捨てるようにしています。"
+              ],
+              "answer": "近所のめいわくにならないようにしています。",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:kinjo",
@@ -2143,40 +2170,22 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "よるははやくねるようにしています",
-              "choices": [
-                "夜は早くねるようにしています。",
-                "夜は静かにするようにしています。",
-                "ごみは分けて捨てるようにしています。"
-              ],
-              "answer": "夜は早くねるようにしています。",
-              "items": [
-                "pattern:youni-shiteimasu",
-                "vocab:yoru",
-                "vocab:nemasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Tolong usahakan tidak membuat suara keras di malam hari.",
+                "id": "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
                 "before": "",
-                "after": "は大きい音を出さないようにしてください。"
+                "after": "は朝八時までに出すことになっています。"
               },
-              "choices": ["夜", "めいわく", "びん"],
-              "answer": "夜",
+              "choices": ["ごみ", "燃えるごみ", "しげんごみ"],
+              "answer": "ごみ",
               "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:yoru",
-                "vocab:ookii",
-                "vocab:oto",
+                "pattern:koto-ni-natteimasu",
+                "vocab:gomi",
+                "vocab:asa",
                 "vocab:dashimasu",
-                "vocab:shimasu"
+                "vocab:narimasu",
+                "vocab:imasu"
               ]
             },
             {
@@ -2196,7 +2205,7 @@
                 "して",
                 "ください"
               ],
-              "distractors": ["かん", "ね"],
+              "distractors": ["ぜったい", "だけ"],
               "items": [
                 "pattern:youni-shite-kudasai",
                 "vocab:yoru",
@@ -2210,44 +2219,39 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "びんとかんは水曜日に出すことになっています。",
-                "audioText": "びんとかんはすいようびにだすことになっています"
+                "jp": "ルールを守るようにしてください。",
+                "audioText": "ルールをまもるようにしてください"
               },
               "choices": [
-                "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
-                "Aturannya, sampah dikeluarkan sebelum jam delapan pagi.",
-                "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca."
+                "Tolong usahakan mematuhi aturan.",
+                "Tolong usahakan tepat waktu.",
+                "Tolong usahakan tidak membuat suara keras di malam hari."
               ],
-              "answer": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
+              "answer": "Tolong usahakan mematuhi aturan.",
               "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:bin",
-                "vocab:kan",
-                "vocab:suiyoubi",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
+                "pattern:youni-shite-kudasai",
+                "vocab:ruuru",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
               ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu."
+                "id": "Saya berusaha tidur lebih awal di malam hari."
               },
               "choices": [
-                "びんとかんは水曜日に出すことになっています。",
-                "ごみは朝八時までに出すことになっています。",
-                "いいえ、朝出すことになっています。"
+                "夜は早くねるようにしています。",
+                "夜は静かにするようにしています。",
+                "ごみは分けて捨てるようにしています。"
               ],
-              "answer": "びんとかんは水曜日に出すことになっています。",
+              "answer": "夜は早くねるようにしています。",
               "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:bin",
-                "vocab:kan",
-                "vocab:suiyoubi",
-                "vocab:dashimasu",
-                "vocab:narimasu",
+                "pattern:youni-shiteimasu",
+                "vocab:yoru",
+                "vocab:nemasu",
+                "vocab:shimasu",
                 "vocab:imasu"
               ],
               "bare": true
@@ -2256,19 +2260,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ごみは朝八時までに出すことになっています。",
-                "audioText": "ごみはあさはちじまでにだすことになっています"
+                "jp": "ここにごみを捨てないでください。",
+                "audioText": "ここにごみをすてないでください"
               },
-              "tokens": ["Aturannya", "sampah", "dikeluarkan", "sebelum", "jam", "delapan", "pagi"],
-              "distractors": ["malam", "kantong", "kaleng"],
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:gomi",
-                "vocab:asa",
-                "vocab:dashimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ],
+              "tokens": ["Jangan", "buang", "sampah", "di", "sini"],
+              "distractors": ["malam", "aturan", "kaleng"],
+              "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"],
               "bare": true
             }
           ]
@@ -2328,7 +2325,7 @@
                 "id": "Aturan sampah di kota ini sulit."
               },
               "tokens": ["この", "町", "の", "ごみ", "の", "ルール", "は", "むずかしい", "です"],
-              "distractors": ["かん", "や"],
+              "distractors": ["捨てます", "だけ"],
               "items": [
                 "vocab:kono",
                 "vocab:machi",
@@ -2341,74 +2338,12 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Sampah daur ulang dibuang hari Rabu.",
+                "id": "Saya berusaha memilah sampah sebelum membuang.",
                 "before": "",
-                "after": "は水曜日です。"
+                "after": "は分けて捨てるようにしています。"
               },
-              "choices": ["しげんごみ", "かいらんばん", "ごみ"],
-              "answer": "しげんごみ",
-              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong usahakan tepat waktu."
-              },
-              "choices": [
-                "時間を守るようにしてください。",
-                "ルールを守るようにしてください。",
-                "夜は大きい音を出さないようにしてください。"
-              ],
-              "answer": "時間を守るようにしてください。",
-              "items": [
-                "pattern:youni-shite-kudasai",
-                "vocab:jikan",
-                "vocab:mamorimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
-                "audioText": "かいらんばんは よんだらとなりのいえにもっていくことになっています"
-              },
-              "tokens": [
-                "Aturannya",
-                "papan",
-                "edaran",
-                "dibawa",
-                "ke",
-                "rumah",
-                "sebelah",
-                "setelah",
-                "dibaca"
-              ],
-              "distractors": ["malam", "kantong", "kaleng"],
-              "items": [
-                "pattern:koto-ni-natteimasu",
-                "vocab:kairanban",
-                "vocab:yomimasu",
-                "vocab:tonari",
-                "vocab:ie",
-                "vocab:mochimasu",
-                "vocab:ikimasu",
-                "vocab:narimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ごみはわけてすてるようにしています",
-              "choices": [
-                "ごみは分けて捨てるようにしています。",
-                "夜は静かにするようにしています。",
-                "夜は早くねるようにしています。"
-              ],
-              "answer": "ごみは分けて捨てるようにしています。",
+              "choices": ["ごみ", "ちゅうい", "夜"],
+              "answer": "ごみ",
               "items": [
                 "pattern:youni-shiteimasu",
                 "vocab:gomi",
@@ -2419,56 +2354,7 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Jangan sampai lupa, ya.",
-                "before": "",
-                "after": "にわすれないでください。"
-              },
-              "choices": ["ぜったい", "あまり", "自分で"],
-              "answer": "ぜったい",
-              "items": ["vocab:zettai", "vocab:wasuremasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Malam hari tolong perhatikan suara."
-              },
-              "tokens": ["夜", "は", "音", "に", "ちゅうい", "して", "ください"],
-              "distractors": ["かいらんばん", "で"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:yoru",
-                "vocab:oto",
-                "vocab:chuui",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "この町のごみのルールはむずかしいです。",
-                "audioText": "このまちのごみのルールはむずかしいです"
-              },
-              "choices": [
-                "Aturan sampah di kota ini sulit.",
-                "Payung ini punya Mbak Rina.",
-                "HP ini punya saya."
-              ],
-              "answer": "Aturan sampah di kota ini sulit.",
-              "items": [
-                "vocab:kono",
-                "vocab:machi",
-                "vocab:gomi",
-                "vocab:ruuru",
-                "vocab:muzukashii"
-              ]
-            },
-            {
-              "id": "q11",
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca."
@@ -2489,19 +2375,119 @@
                 "vocab:ikimasu",
                 "vocab:narimasu",
                 "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "夜は音にちゅういしてください。",
+                "audioText": "よるはおとにちゅういしてください"
+              },
+              "tokens": ["Malam", "hari", "tolong", "perhatikan", "suara"],
+              "distractors": ["sampah", "aturan", "kaleng"],
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:yoru",
+                "vocab:oto",
+                "vocab:chuui",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ぜったいにわすれないでください",
+              "choices": [
+                "ぜったいにわすれないでください。",
+                "夜は音にちゅういしてください。",
+                "時間はぜったいに守ります。"
               ],
+              "answer": "ぜったいにわすれないでください。",
+              "items": ["vocab:zettai", "vocab:wasuremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Sampah daur ulang dibuang hari Rabu.",
+                "before": "",
+                "after": "は水曜日です。"
+              },
+              "choices": ["しげんごみ", "かん", "ごみ"],
+              "answer": "しげんごみ",
+              "items": ["vocab:shigengomi", "vocab:suiyoubi"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Tolong usahakan tepat waktu."
+              },
+              "tokens": ["時間", "を", "守る", "ように", "して", "ください"],
+              "distractors": ["かいらんばん", "ながら"],
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:jikan",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
+                "audioText": "かいらんばんは よんだらとなりのいえにもっていくことになっています"
+              },
+              "choices": [
+                "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+                "Aturannya, sampah dimasukkan ke kantong ini.",
+                "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu."
+              ],
+              "answer": "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+              "items": [
+                "pattern:koto-ni-natteimasu",
+                "vocab:kairanban",
+                "vocab:yomimasu",
+                "vocab:tonari",
+                "vocab:ie",
+                "vocab:mochimasu",
+                "vocab:ikimasu",
+                "vocab:narimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Jangan sampai lupa, ya."
+              },
+              "choices": [
+                "ぜったいにわすれないでください。",
+                "ここにごみを捨てないでください。",
+                "夜は音にちゅういしてください。"
+              ],
+              "answer": "ぜったいにわすれないでください。",
+              "items": ["vocab:zettai", "vocab:wasuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ぜったいにわすれないでください。",
-                "audioText": "ぜったいにわすれないでください"
+                "jp": "時間を守るようにしてください。",
+                "audioText": "じかんをまもるようにしてください"
               },
-              "tokens": ["Jangan", "sampai", "lupa", "ya"],
-              "distractors": ["malam", "sampah", "kantong"],
-              "items": ["vocab:zettai", "vocab:wasuremasu"],
+              "tokens": ["Tolong", "usahakan", "tepat", "waktu"],
+              "distractors": ["kaleng", "sampah", "malam"],
+              "items": [
+                "pattern:youni-shite-kudasai",
+                "vocab:jikan",
+                "vocab:mamorimasu",
+                "vocab:shimasu"
+              ],
               "bare": true
             }
           ]
@@ -2517,22 +2503,22 @@
         "id": "t1",
         "type": "L04",
         "prompt": {
-          "id": "sampah daur ulang"
+          "id": "sampah bakar"
         },
-        "choices": ["しげんごみ", "ちゅうい", "ルール"],
-        "answer": "しげんごみ",
-        "items": ["vocab:shigengomi"]
+        "choices": ["燃えるごみ", "しげんごみ", "ちゅうい"],
+        "answer": "燃えるごみ",
+        "items": ["vocab:moerugomi"]
       },
       {
         "id": "t2",
         "type": "L03",
         "prompt": {
-          "jp": "ごみ",
-          "audioText": "ごみ"
+          "jp": "かいらんばん",
+          "audioText": "かいらんばん"
         },
-        "choices": ["sampah", "botol kaca", "sampah bakar", "malam"],
-        "answer": "sampah",
-        "items": ["vocab:gomi"]
+        "choices": ["papan edaran warga", "malam", "gangguan", "kaleng"],
+        "answer": "papan edaran warga",
+        "items": ["vocab:kairanban"]
       },
       {
         "id": "t3",
@@ -2558,204 +2544,14 @@
       {
         "id": "t4",
         "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
+        "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Kamu bertanya ke nenek Sato. Ia menjawab:",
-          "jp": "夜、ごみを出してもいいですか。"
-        },
-        "choices": [
-          "いいえ、朝出すことになっています。",
-          "びんはしげんごみです。",
-          "時間を守るようにしてください。"
-        ],
-        "answer": "いいえ、朝出すことになっています。",
-        "items": [
-          "pattern:koto-ni-natteimasu",
-          "vocab:iie",
-          "vocab:asa",
-          "vocab:dashimasu",
-          "vocab:narimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t5",
-        "type": "L09",
-        "prompt": {
-          "id": "Jangan buang sampah di sini.",
-          "before": "ここに",
-          "after": "を捨てないでください。"
-        },
-        "choices": ["ごみ", "ちゅうい", "夜"],
-        "answer": "ごみ",
-        "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
-      },
-      {
-        "id": "t6",
-        "type": "L06",
-        "prompt": {
-          "id": "Kapan jadwal sampah bakar?"
-        },
-        "tokens": ["燃えるごみ", "は", "いつ", "です", "か"],
-        "distractors": ["ふくろ", "います"],
-        "items": ["vocab:moerugomi", "vocab:itsu"]
-      },
-      {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Sampah bakar dibuang hari Senin dan Kamis."
-        },
-        "choices": [
-          "燃えるごみは月曜日と木曜日です。",
-          "燃えるごみはいつですか。",
-          "今日は月曜日です。"
-        ],
-        "answer": "燃えるごみは月曜日と木曜日です。",
-        "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "よるはしずかにするようにしています",
-        "choices": [
-          "夜は静かにするようにしています。",
-          "夜は早くねるようにしています。",
-          "近所のめいわくにならないようにしています。"
-        ],
-        "answer": "夜は静かにするようにしています。",
-        "items": [
-          "pattern:youni-shiteimasu",
-          "vocab:yoru",
-          "vocab:shizuka",
-          "vocab:shimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "かいらんばんを読むようにしています。",
-          "audioText": "かいらんばんをよむようにしています"
-        },
-        "tokens": ["Saya", "berusaha", "membaca", "papan", "edaran", "warga"],
-        "distractors": ["sampah", "malam", "kantong"],
-        "items": [
-          "pattern:youni-shiteimasu",
-          "vocab:kairanban",
-          "vocab:yomimasu",
-          "vocab:shimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "夜は早くねるようにしています。",
-          "audioText": "よるははやくねるようにしています"
-        },
-        "choices": [
-          "Saya berusaha tidur lebih awal di malam hari.",
-          "Malam hari saya berusaha tidak berisik.",
-          "Tolong usahakan tidak membuat suara keras di malam hari."
-        ],
-        "answer": "Saya berusaha tidur lebih awal di malam hari.",
-        "items": [
-          "pattern:youni-shiteimasu",
-          "vocab:yoru",
-          "vocab:nemasu",
-          "vocab:shimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Botol kaca adalah sampah daur ulang."
-        },
-        "tokens": ["びん", "は", "しげんごみ", "です"],
-        "distractors": ["燃えるごみ", "でしょう"],
-        "items": ["vocab:bin", "vocab:shigengomi"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Aturannya, botol kaca dan kaleng dikeluarkan hari Rabu.",
-          "before": "びんと",
-          "after": "は水曜日に出すことになっています。"
-        },
-        "choices": ["かん", "ルール", "夜"],
-        "answer": "かん",
-        "items": [
-          "pattern:koto-ni-natteimasu",
-          "vocab:bin",
-          "vocab:kan",
-          "vocab:suiyoubi",
-          "vocab:dashimasu",
-          "vocab:narimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "ルールをまもるようにしてください",
-        "choices": [
-          "ルールを守るようにしてください。",
-          "時間を守るようにしてください。",
-          "夜は大きい音を出さないようにしてください。"
-        ],
-        "answer": "ルールを守るようにしてください。",
-        "items": ["pattern:youni-shite-kudasai", "vocab:ruuru", "vocab:mamorimasu", "vocab:shimasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya berusaha bicara bahasa Jepang setiap hari."
-        },
-        "choices": [
-          "毎日、日本語で話すようにしています。",
-          "日本語が話せるように、毎日練習しています。",
-          "夜は静かにするようにしています。"
-        ],
-        "answer": "毎日、日本語で話すようにしています。",
-        "items": [
-          "pattern:youni-shiteimasu",
-          "vocab:mainichi",
-          "vocab:nihongo",
-          "vocab:hanashimasu",
-          "vocab:shimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Malam hari tolong perhatikan suara.",
-          "before": "夜は音に",
-          "after": "してください。"
-        },
-        "choices": ["ちゅうい", "燃えるごみ", "かん"],
-        "answer": "ちゅうい",
-        "items": ["pattern:te-kudasai", "vocab:yoru", "vocab:oto", "vocab:chuui", "vocab:shimasu"],
-        "bare": true
-      },
-      {
-        "id": "t16",
-        "type": "L04",
-        "prompt": {
-          "id": "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca."
+          "id": "Kamu baru selesai membaca papan edaran. Teman serumahmu bertanya harus diapakan:"
         },
         "choices": [
           "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
-          "ごみはこのふくろに入れることになっています。",
-          "びんとかんは水曜日に出すことになっています。"
+          "この町のごみのルールはむずかしいです。",
+          "ごみは分けて捨てるようにしています。"
         ],
         "answer": "かいらんばんは、読んだらとなりの家に持って行くことになっています。",
         "items": [
@@ -2768,26 +2564,189 @@
           "vocab:ikimasu",
           "vocab:narimasu",
           "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t5",
+        "type": "L09",
+        "prompt": {
+          "id": "Sampah daur ulang dibuang hari Rabu.",
+          "before": "",
+          "after": "は水曜日です。"
+        },
+        "choices": ["しげんごみ", "かいらんばん", "かん"],
+        "answer": "しげんごみ",
+        "items": ["vocab:shigengomi", "vocab:suiyoubi"]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Tolong usahakan mematuhi aturan."
+        },
+        "tokens": ["ルール", "を", "守る", "ように", "して", "ください"],
+        "distractors": ["守ります", "と"],
+        "items": ["pattern:youni-shite-kudasai", "vocab:ruuru", "vocab:mamorimasu", "vocab:shimasu"]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Sampah bakar dibuang hari Senin dan Kamis."
+        },
+        "choices": [
+          "燃えるごみは月曜日と木曜日です。",
+          "燃えるごみはいつですか。",
+          "パンとジュースはいくらですか。"
         ],
+        "answer": "燃えるごみは月曜日と木曜日です。",
+        "items": ["vocab:moerugomi", "vocab:getsuyoubi", "vocab:mokuyoubi"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "よる ごみをだしてもいいですか",
+        "choices": [
+          "夜、ごみを出してもいいですか。",
+          "としょかんで本を読んでもいいですか。",
+          "道を聞いてもいいですか。"
+        ],
+        "answer": "夜、ごみを出してもいいですか。",
+        "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "時間を守るようにしてください。",
+          "audioText": "じかんをまもるようにしてください"
+        },
+        "tokens": ["Tolong", "usahakan", "tepat", "waktu"],
+        "distractors": ["kaleng", "malam", "aturan"],
+        "items": ["pattern:youni-shite-kudasai", "vocab:jikan", "vocab:mamorimasu", "vocab:shimasu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "ここにごみを捨てないでください。",
+          "audioText": "ここにごみをすてないでください"
+        },
+        "choices": [
+          "Jangan buang sampah di sini.",
+          "Tolong masukkan kartu di sini.",
+          "Tolong jangan taruh barang di sini."
+        ],
+        "answer": "Jangan buang sampah di sini.",
+        "items": ["vocab:koko", "vocab:gomi", "vocab:sutemasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Saya berusaha bicara bahasa Jepang setiap hari."
+        },
+        "tokens": ["毎日", "日本語", "で", "話す", "ように", "して", "います"],
+        "distractors": ["分けます", "んです"],
+        "items": [
+          "pattern:youni-shiteimasu",
+          "vocab:mainichi",
+          "vocab:nihongo",
+          "vocab:hanashimasu",
+          "vocab:shimasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Tolong pisahkan botol kaca dan kaleng.",
+          "before": "",
+          "after": "とかんは分けてください。"
+        },
+        "choices": ["びん", "しげんごみ", "かいらんばん"],
+        "answer": "びん",
+        "items": ["pattern:te-kudasai", "vocab:bin", "vocab:kan", "vocab:wakemasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "びんとかんはすいようびにだすことになっています",
+        "choices": [
+          "びんとかんは水曜日に出すことになっています。",
+          "ごみは朝八時までに出すことになっています。",
+          "かいらんばんは、読んだらとなりの家に持って行くことになっています。"
+        ],
+        "answer": "びんとかんは水曜日に出すことになっています。",
+        "items": [
+          "pattern:koto-ni-natteimasu",
+          "vocab:bin",
+          "vocab:kan",
+          "vocab:suiyoubi",
+          "vocab:dashimasu",
+          "vocab:narimasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Aturan sampah di kota ini sulit."
+        },
+        "choices": [
+          "この町のごみのルールはむずかしいです。",
+          "このかさはだれのですか。",
+          "このねこはリナさんのです。"
+        ],
+        "answer": "この町のごみのルールはむずかしいです。",
+        "items": ["vocab:kono", "vocab:machi", "vocab:gomi", "vocab:ruuru", "vocab:muzukashii"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Malam hari saya berusaha tidak berisik.",
+          "before": "",
+          "after": "は静かにするようにしています。"
+        },
+        "choices": ["夜", "ごみ", "燃えるごみ"],
+        "answer": "夜",
+        "items": [
+          "pattern:youni-shiteimasu",
+          "vocab:yoru",
+          "vocab:shizuka",
+          "vocab:shimasu",
+          "vocab:imasu"
+        ],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya pasti tepat waktu."
+        },
+        "choices": [
+          "時間はぜったいに守ります。",
+          "夜は静かにするようにしています。",
+          "ぜったいにわすれないでください。"
+        ],
+        "answer": "時間はぜったいに守ります。",
+        "items": ["vocab:jikan", "vocab:zettai", "vocab:mamorimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "ごみは分けて捨てるようにしています。",
-          "audioText": "ごみはわけてすてるようにしています"
+          "jp": "びんはしげんごみです。",
+          "audioText": "びんはしげんごみです"
         },
-        "tokens": ["Saya", "berusaha", "memilah", "sampah", "sebelum", "membuang"],
-        "distractors": ["malam", "kantong", "kaleng"],
-        "items": [
-          "pattern:youni-shiteimasu",
-          "vocab:gomi",
-          "vocab:wakemasu",
-          "vocab:sutemasu",
-          "vocab:shimasu",
-          "vocab:imasu"
-        ],
+        "tokens": ["Botol", "kaca", "adalah", "sampah", "daur", "ulang"],
+        "distractors": ["kaleng", "malam", "aturan"],
+        "items": ["vocab:bin", "vocab:shigengomi"],
         "bare": true
       }
     ]

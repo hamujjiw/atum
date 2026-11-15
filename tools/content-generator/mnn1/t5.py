@@ -76,7 +76,7 @@ CARD_NI_IKU = card('N(tempat)へVにいきます',
                    [DEPAATO_KAIMONO, UMI_OYOGI])
 
 lesson(
-    lambda: sesi(new=[hoshii, kamera, jitensha], card=CARD_HOSHII,
+    lambda: sesi(new=[hoshii], card=CARD_HOSHII,
                  sents=[KAMERA_HOSHII, NANI_HOSHII, JITENSHA_HOSHII, KURUMA_HOSHIKUNAI, KAMERA_Q]),
     lambda: sesi(new=[sushi, umi], card=CARD_TAI,
                  sents=[RAAMEN_TAI, NANI_TABETAI, SUSHI_TAI, UMI_IKITAI, NANIMO_SHITAKUNAI, NOMITAI_Q]),
@@ -124,6 +124,7 @@ NATSU_YAMA = S('なつやすみに山へのぼりに行きます。', 'Liburan m
 NATSU_DOKOKA_Q = S('なつやすみにどこか行きましたか。', 'Apakah liburan musim panas Anda pergi ke suatu tempat?',
                    'Did you go anywhere over summer vacation?', [NANIKA, MASHITA, KA])
 UMI_IKIMASHITA = S('はい、うみへ行きました。', 'Ya, saya pergi ke pantai.', 'Yes, I went to the beach.', [E, MASHITA])
+TOMO_AITAI = S('ともだちに会いたいです。', 'Saya ingin bertemu teman.', 'I want to see my friends.', [TAI])
 YAMA_NOBORITAI = S('山にのぼりたいです。', 'Saya ingin mendaki gunung.', 'I want to climb a mountain.', [TAI])
 
 CARD_NANIKA = card('何か・どこか',
@@ -135,7 +136,7 @@ lesson(
     lambda: sesi(new=[dokoka, nanika, sanpo], card=CARD_NANIKA,
                  sents=[DOKOKA_Q, SANPO_IKI, NANIKA_Q, NANIMO_NEG, NANIKA_NOMITAI]),
     lambda: sesi(new=[shuumatsu, eigakan, asobu],
-                 sents=[SHUUMATSU_EIGA, TOMO_ASOBI, SHUUMATSU_TAI_Q, ASOBITAI, DEPAATO_KAIMONO, DOKOKA_Q]),
+                 sents=[SHUUMATSU_EIGA, TOMO_ASOBI, SHUUMATSU_TAI_Q, ASOBITAI, TOMO_AITAI, DEPAATO_KAIMONO, DOKOKA_Q]),
     lambda: sesi(new=[natsuyasumi, yama, noboru],
                  sents=[NATSU_YAMA, NATSU_DOKOKA_Q, UMI_IKIMASHITA, YAMA_NOBORITAI, UMI_OYOGI, SANPO_IKI],
                  extra=[change(UMI_IKIMASHITA, 'neg')]),
@@ -167,7 +168,7 @@ EKI_MATTE = S('駅でまってください。', 'Tolong tunggu di stasiun.', 'Pl
 ONEGAI = S('おねがいします。', 'Tolong, ya.', 'Please.')
 KORE_MISETE = S('これをみせてください。', 'Tolong perlihatkan ini.', 'Please show me this.', [TE_KUDASAI])
 YUKKURI_HANASHITE = S('ゆっくり話してください。', 'Tolong bicara pelan-pelan.', 'Please speak slowly.', [TE_KUDASAI])
-MOUICHIDO = S('もういちど話してください。', 'Tolong ulangi sekali lagi.', 'Please say it once more.', [TE_KUDASAI])
+MOUICHIDO = S('もういちど話してください。', 'Tolong katakan sekali lagi.', 'Please say it once more.', [TE_KUDASAI])
 NIHONGO_HANASHITE = S('にほんごで話してください。', 'Tolong bicara dalam bahasa Jepang.', 'Please speak in Japanese.',
                       [TE_KUDASAI])
 NAMAE_OSHIETE = S('なまえをおしえてください。', 'Tolong beri tahu nama Anda.', 'Please tell me your name.', [TE_KUDASAI])
@@ -187,7 +188,7 @@ CARD_TE = card('Vてください',
 lesson(
     lambda: sesi(new=[matsu, miseru], card=CARD_TE,
                  sents=[CHOTTO_MATTE, SHASHIN_MISETE, NAMAE_KAITE, EKI_MATTE, ONEGAI, KORE_MISETE]),
-    lambda: sesi(new=[yukkuri, hanasu, mouichido],
+    lambda: sesi(new=[hanasu],
                  sents=[YUKKURI_HANASHITE, MOUICHIDO, NIHONGO_HANASHITE, NAMAE_OSHIETE, CHOTTO_MATTE, KORE_MISETE],
                  extra=[change_to(KAU_MIZU, 'please', 'みずを買ってください。', ['みずを買いました。', 'みずを買いたいです。'],
                                   [TE_KUDASAI])]),
@@ -391,7 +392,7 @@ lesson(
     lambda: sesi(new=[shiru, kekkon, denwabangou],
                  sents=[TANAKA_SHITTE_Q, HAI_SHITTE, IIE_SHIRIMASEN, YAMADA_KEKKON, KEKKON_Q, IIE_KEKKON,
                         BANGOU_SHITTE_Q]),
-    lambda: sesi(new=[ginkou],
+    lambda: sesi(new=[ginkou, 'vocab:kutsu'],
                  sents=[GINKOU_HATARAITE, DOKO_HATARAITE_Q, RINA_SUNDE, TANAKA_SHITTE_Q, DOKO_SUNDE, YAMADA_KEKKON]),
 )
 
@@ -506,7 +507,7 @@ def _r_douyatte(s):
 lesson(
     lambda: sesi(new=[douyatte, okane, kippu], card=CARD_DOUYATTE,
                  sents=[DOUYATTE_OROSU, GINKOU_OROSU, DOUYATTE_IKU, BASU_NOTTE, TABETE_KARA]),
-    lambda: sesi(new=[kaado, ireru],
+    lambda: sesi(new=[ireru],
                  sents=[KAADO_IRETE, KAADO_IRETE_KUDASAI, KAADO_KAU, DOUYATTE_OROSU, GINKOU_OROSU, ASA_CHAIN, TOUKYOU_HITO],
                  extra=[_r_douyatte]),
     lambda: sesi(new=[me, se],

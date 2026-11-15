@@ -37,7 +37,7 @@
               "prompt": {
                 "id": "giliran tugas"
               },
-              "choices": ["当番", "ろめんでんしゃ", "しけん", "秋"],
+              "choices": ["当番", "お城", "さわります", "ニュース"],
               "answer": "当番",
               "items": ["vocab:touban"]
             },
@@ -48,7 +48,7 @@
                 "jp": "こうたい",
                 "audioText": "こうたい"
               },
-              "choices": ["bergantian, tukar giliran", "giliran tugas", "roti"],
+              "choices": ["bergantian, tukar giliran", "giliran tugas", "tas"],
               "answer": "bergantian, tukar giliran",
               "items": ["vocab:koutai"]
             },
@@ -77,59 +77,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya tukar giliran dengan teman."
+                "id": "Minggu depan giliran saya urusan sampah."
               },
-              "tokens": ["友だち", "と", "当番", "を", "こうたい", "しました"],
-              "distractors": ["だいじょうぶ", "ばかりです"],
-              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
+              "tokens": ["来週", "は", "私", "が", "ごみ", "の", "当番", "です"],
+              "distractors": ["こうたい", "から"],
+              "items": ["vocab:raishuu", "vocab:watashi", "vocab:gomi", "vocab:touban"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya masak untuk ibu saya.",
-                "before": "母のために、料理を",
-                "after": "。"
+                "id": "Saya ambil giliran sampah menggantikan nenek sebelah.",
+                "before": "隣のおばあさんのかわりに、ごみの",
+                "after": "をします。"
               },
-              "choices": ["作ります", "つかれます", "借ります"],
-              "answer": "作ります",
-              "items": ["pattern:tameni", "vocab:haha", "vocab:ryouri", "vocab:tsukurimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Minggu depan giliran saya urusan sampah."
-              },
-              "choices": [
-                "来週は、私がごみの当番です。",
-                "今日は、私が料理の当番です。",
-                "私は、じみな色のふくが好きです。"
-              ],
-              "answer": "来週は、私がごみの当番です。",
-              "items": ["vocab:raishuu", "vocab:watashi", "vocab:gomi", "vocab:touban"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日は、私が料理の当番です。",
-                "audioText": "きょうは わたしがりょうりのとうばんです"
-              },
-              "tokens": ["Hari", "ini", "giliran", "saya", "masak"],
-              "distractors": ["sumpit", "kemarin", "tangga"],
-              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "となりのおばあさんのかわりに ごみのとうばんをします",
-              "choices": [
-                "隣のおばあさんのかわりに、ごみの当番をします。",
-                "そうじの当番は、こうたいでします。",
-                "来週は、私がごみの当番です。"
-              ],
-              "answer": "隣のおばあさんのかわりに、ごみの当番をします。",
+              "choices": ["当番", "こうたい", "サッカー"],
+              "answer": "当番",
               "items": [
                 "pattern:kawari-ni",
                 "vocab:tonari",
@@ -140,16 +103,53 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya masak untuk ibu saya."
+              },
+              "choices": [
+                "母のために、料理を作ります。",
+                "母のかわりに、私が料理を作ります。",
+                "りょこうのために、お金をためています。"
+              ],
+              "answer": "母のために、料理を作ります。",
+              "items": ["pattern:tameni", "vocab:haha", "vocab:ryouri", "vocab:tsukurimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "友だちと当番をこうたいしました。",
+                "audioText": "ともだちととうばんをこうたいしました"
+              },
+              "tokens": ["Saya", "tukar", "giliran", "dengan", "teman"],
+              "distractors": ["uang", "taksi", "malam"],
+              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "そうじのとうばんは こうたいでします",
+              "choices": [
+                "そうじの当番は、こうたいでします。",
+                "来週は、私がごみの当番です。",
+                "隣のおばあさんのかわりに、ごみの当番をします。"
+              ],
+              "answer": "そうじの当番は、こうたいでします。",
+              "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Giliran bersih-bersih dilakukan bergantian.",
-                "before": "そうじの",
-                "after": "は、こうたいでします。"
+                "id": "Hari ini giliran saya masak.",
+                "before": "今日は、私が料理の",
+                "after": "です。"
               },
-              "choices": ["当番", "あたま", "ふざいひょう"],
+              "choices": ["当番", "こうたい", "お父さん"],
               "answer": "当番",
-              "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"]
+              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
             },
             {
               "id": "q10",
@@ -158,23 +158,23 @@
                 "id": "Hari ini giliran saya masak."
               },
               "tokens": ["今日", "は", "私", "が", "料理", "の", "当番", "です"],
-              "distractors": ["こうたい", "います"],
+              "distractors": ["こうたい", "じゃないです"],
               "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "友だちと当番をこうたいしました。",
-                "audioText": "ともだちととうばんをこうたいしました"
+                "jp": "母のために、料理を作ります。",
+                "audioText": "ははのために りょうりをつくります"
               },
               "choices": [
-                "Saya tukar giliran dengan teman.",
-                "Saya mencoba membuka jendela, tapi tidak bisa terbuka.",
-                "Saya ngobrol dengan teman di kafe."
+                "Saya masak untuk ibu saya.",
+                "Saya masak menggantikan ibu saya.",
+                "Sebagai orang Indonesia, saya memasak masakan Indonesia."
               ],
-              "answer": "Saya tukar giliran dengan teman.",
-              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"],
+              "answer": "Saya masak untuk ibu saya.",
+              "items": ["pattern:tameni", "vocab:haha", "vocab:ryouri", "vocab:tsukurimasu"],
               "bare": true
             },
             {
@@ -185,8 +185,8 @@
               },
               "choices": [
                 "そうじの当番は、こうたいでします。",
-                "来週は、私がごみの当番です。",
-                "隣のおばあさんのかわりに、ごみの当番をします。"
+                "隣のおばあさんのかわりに、ごみの当番をします。",
+                "今日は、私が料理の当番です。"
               ],
               "answer": "そうじの当番は、こうたいでします。",
               "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"],
@@ -203,7 +203,7 @@
               "prompt": {
                 "id": "bekal makanan"
               },
-              "choices": ["おべんとう", "当番", "しょうらい", "母"],
+              "choices": ["おべんとう", "当番", "しかります", "ハイキング"],
               "answer": "おべんとう",
               "items": ["vocab:obentou"]
             },
@@ -211,42 +211,85 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Ibu saya membuat bekal menggantikan ayah saya."
+                "id": "Saya tukar giliran dengan teman."
               },
-              "tokens": ["父", "の", "かわりに", "母", "が", "おべんとう", "を", "作りました"],
-              "distractors": ["こうたい", "ように"],
-              "items": [
-                "pattern:kawari-ni",
-                "vocab:chichi",
-                "vocab:haha",
-                "vocab:obentou",
-                "vocab:tsukurimasu"
-              ]
+              "tokens": ["友だち", "と", "当番", "を", "こうたい", "しました"],
+              "distractors": ["おべんとう", "ところです"],
+              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Minggu depan giliran saya urusan sampah.",
-                "before": "来週は、私がごみの",
-                "after": "です。"
+                "id": "Saya masak menggantikan ibu saya.",
+                "before": "母のかわりに、",
+                "after": "が料理を作ります。"
               },
-              "choices": ["当番", "こうたい", "おべんとう"],
-              "answer": "当番",
-              "items": ["vocab:raishuu", "vocab:watashi", "vocab:gomi", "vocab:touban"]
+              "choices": ["私", "おべんとう", "こうたい"],
+              "answer": "私",
+              "items": [
+                "pattern:kawari-ni",
+                "vocab:haha",
+                "vocab:watashi",
+                "vocab:ryouri",
+                "vocab:tsukurimasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Saya ambil giliran sampah menggantikan nenek sebelah."
+                "id": "Bekal besok saya yang buat."
               },
               "choices": [
-                "隣のおばあさんのかわりに、ごみの当番をします。",
-                "来週は、私がごみの当番です。",
-                "そうじの当番は、こうたいでします。"
+                "あしたのおべんとうは、私が作ります。",
+                "母のかわりに、私が料理を作ります。",
+                "今日は、私が料理の当番です。"
               ],
-              "answer": "隣のおばあさんのかわりに、ごみの当番をします。",
+              "answer": "あしたのおべんとうは、私が作ります。",
+              "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "来週は、私がごみの当番です。",
+                "audioText": "らいしゅうは わたしがごみのとうばんです"
+              },
+              "tokens": ["Minggu", "depan", "giliran", "saya", "urusan", "sampah"],
+              "distractors": ["kamar", "konser", "manis"],
+              "items": ["vocab:raishuu", "vocab:watashi", "vocab:gomi", "vocab:touban"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "わたしがりょうりをつくるかわりに そうじをしてくれる",
+              "choices": [
+                "私が料理を作るかわりに、そうじをしてくれる？",
+                "母が料理をしているあいだに、私はそうじをしました。",
+                "母のかわりに、私が料理を作ります。"
+              ],
+              "answer": "私が料理を作るかわりに、そうじをしてくれる？",
+              "items": [
+                "pattern:kawari-ni",
+                "pattern:te-kuremasu",
+                "vocab:watashi",
+                "vocab:ryouri",
+                "vocab:tsukurimasu",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya ambil giliran sampah menggantikan nenek sebelah.",
+                "before": "隣のおばあさんのかわりに、ごみの",
+                "after": "をします。"
+              },
+              "choices": ["当番", "おべんとう", "こうたい"],
+              "answer": "当番",
               "items": [
                 "pattern:kawari-ni",
                 "vocab:tonari",
@@ -257,59 +300,18 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "あしたのおべんとうは、私が作ります。",
-                "audioText": "あしたのおべんとうは わたしがつくります"
-              },
-              "tokens": ["Bekal", "besok", "saya", "yang", "buat"],
-              "distractors": ["aturan", "telur", "kenapa"],
-              "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "ともだちととうばんをこうたいしました",
-              "choices": [
-                "友だちと当番をこうたいしました。",
-                "ちょうど家を出ようとしたとき、友だちが来ました。",
-                "ひさしぶりに、友だちとカフェでおしゃべりしました。"
-              ],
-              "answer": "友だちと当番をこうたいしました。",
-              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya masak menggantikan ibu saya.",
-                "before": "母のかわりに、私が料理を",
-                "after": "。"
-              },
-              "choices": ["作ります", "します", "忘れます"],
-              "answer": "作ります",
-              "items": [
-                "pattern:kawari-ni",
-                "vocab:haha",
-                "vocab:watashi",
-                "vocab:ryouri",
-                "vocab:tsukurimasu"
-              ]
-            },
-            {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Saya masak menggantikan ibu saya."
+                "id": "Ibu saya membuat bekal menggantikan ayah saya."
               },
-              "tokens": ["母", "の", "かわりに", "私", "が", "料理", "を", "作ります"],
-              "distractors": ["おべんとう", "と"],
+              "tokens": ["父", "の", "かわりに", "母", "が", "おべんとう", "を", "作りました"],
+              "distractors": ["こうたい", "でしょう"],
               "items": [
                 "pattern:kawari-ni",
+                "vocab:chichi",
                 "vocab:haha",
-                "vocab:watashi",
-                "vocab:ryouri",
+                "vocab:obentou",
                 "vocab:tsukurimasu"
               ]
             },
@@ -317,24 +319,16 @@
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "私が料理を作るかわりに、そうじをしてくれる？",
-                "audioText": "わたしがりょうりをつくるかわりに そうじをしてくれる"
+                "jp": "あしたのおべんとうは、私が作ります。",
+                "audioText": "あしたのおべんとうは わたしがつくります"
               },
               "choices": [
-                "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
-                "Sementara ibu memasak, saya bersih-bersih.",
-                "Saya masak menggantikan ibu saya."
+                "Bekal besok saya yang buat.",
+                "Saya masak menggantikan ibu saya.",
+                "Hari ini giliran saya masak."
               ],
-              "answer": "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
-              "items": [
-                "pattern:kawari-ni",
-                "pattern:te-kuremasu",
-                "vocab:watashi",
-                "vocab:ryouri",
-                "vocab:tsukurimasu",
-                "vocab:shimasu",
-                "vocab:kuremasu"
-              ]
+              "answer": "Bekal besok saya yang buat.",
+              "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
             },
             {
               "id": "q10",
@@ -362,7 +356,7 @@
               },
               "choices": [
                 "友だちと当番をこうたいしました。",
-                "窓をあけようとしましたが、開きませんでした。",
+                "カフェで、友だちとおしゃべりしました。",
                 "ひさしぶりに、友だちとカフェでおしゃべりしました。"
               ],
               "answer": "友だちと当番をこうたいしました。",
@@ -373,18 +367,19 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "隣のおばあさんのかわりに、ごみの当番をします。",
-                "audioText": "となりのおばあさんのかわりに ごみのとうばんをします"
+                "jp": "私が料理を作るかわりに、そうじをしてくれる？",
+                "audioText": "わたしがりょうりをつくるかわりに そうじをしてくれる"
               },
-              "tokens": ["Saya", "ambil", "giliran", "sampah", "menggantikan", "nenek", "sebelah"],
-              "distractors": ["kabuki", "oleh-oleh", "lupa"],
+              "tokens": ["Gantinya", "aku", "yang", "masak", "kamu", "yang", "bersih-bersih", "ya"],
+              "distractors": ["roti", "kaleng", "wasabi"],
               "items": [
                 "pattern:kawari-ni",
-                "vocab:tonari",
-                "vocab:obaasan",
-                "vocab:gomi",
-                "vocab:touban",
-                "vocab:shimasu"
+                "pattern:te-kuremasu",
+                "vocab:watashi",
+                "vocab:ryouri",
+                "vocab:tsukurimasu",
+                "vocab:shimasu",
+                "vocab:kuremasu"
               ],
               "bare": true
             }
@@ -399,7 +394,7 @@
                 "jp": "あじ",
                 "audioText": "あじ"
               },
-              "choices": ["rasa (makanan)", "bergantian, tukar giliran", "giliran tugas"],
+              "choices": ["rasa (makanan)", "bekal makanan", "bergantian, tukar giliran"],
               "answer": "rasa (makanan)",
               "items": ["vocab:aji"]
             },
@@ -407,22 +402,22 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Saya masak untuk ibu saya."
+                "id": "Bekal besok saya yang buat."
               },
-              "tokens": ["母", "の", "ために", "料理", "を", "作ります"],
-              "distractors": ["当番", "か"],
-              "items": ["pattern:tameni", "vocab:haha", "vocab:ryouri", "vocab:tsukurimasu"]
+              "tokens": ["あした", "の", "おべんとう", "は", "私", "が", "作ります"],
+              "distractors": ["こうたい", "います"],
+              "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
                 "id": "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
-                "before": "私が料理を作るかわりに、そうじをして",
-                "after": "？"
+                "before": "私が料理を作るかわりに、そうじを",
+                "after": "くれる？"
               },
-              "choices": ["くれる", "かくれる", "よぶ"],
-              "answer": "くれる",
+              "choices": ["して", "なれて", "届けて"],
+              "answer": "して",
               "items": [
                 "pattern:kawari-ni",
                 "pattern:te-kuremasu",
@@ -437,92 +432,74 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Masakan ini rasanya seperti apa?"
+                "id": "Masakan nenek rasanya lembut."
               },
               "choices": [
-                "この料理は、どんなあじですか。",
                 "おばあさんの料理は、あじがやさしいです。",
-                "このかさはいくらですか。"
+                "今日は、私が料理の当番です。",
+                "私は料理をするのが好きです。"
               ],
-              "answer": "この料理は、どんなあじですか。",
-              "items": ["vocab:kono", "vocab:ryouri", "vocab:donna", "vocab:aji"]
+              "answer": "おばあさんの料理は、あじがやさしいです。",
+              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "今日は、私が料理の当番です。",
-                "audioText": "きょうは わたしがりょうりのとうばんです"
+                "jp": "そうじの当番は、こうたいでします。",
+                "audioText": "そうじのとうばんは こうたいでします"
               },
-              "tokens": ["Hari", "ini", "giliran", "saya", "masak"],
-              "distractors": ["rumah", "sweter", "taksi"],
-              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
+              "tokens": ["Giliran", "bersih-bersih", "dilakukan", "bergantian"],
+              "distractors": ["surat", "stasiun", "sukarelawan"],
+              "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "あしたのおべんとうは わたしがつくります",
+              "audioText": "きょうは わたしがりょうりのとうばんです",
               "choices": [
-                "あしたのおべんとうは、私が作ります。",
+                "今日は、私が料理の当番です。",
                 "来週は、私がごみの当番です。",
-                "今日は、私が料理の当番です。"
+                "私は料理をするのが好きです。"
               ],
-              "answer": "あしたのおべんとうは、私が作ります。",
-              "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
+              "answer": "今日は、私が料理の当番です。",
+              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Ibu saya membuat bekal menggantikan ayah saya.",
-                "before": "父のかわりに、母が",
-                "after": "を作りました。"
+                "id": "Masakan ini rasanya seperti apa?",
+                "before": "この料理は、どんな",
+                "after": "ですか。"
               },
-              "choices": ["おべんとう", "あじ", "こうたい"],
-              "answer": "おべんとう",
-              "items": [
-                "pattern:kawari-ni",
-                "vocab:chichi",
-                "vocab:haha",
-                "vocab:obentou",
-                "vocab:tsukurimasu"
-              ]
+              "choices": ["あじ", "おべんとう", "当番"],
+              "answer": "あじ",
+              "items": ["vocab:kono", "vocab:ryouri", "vocab:donna", "vocab:aji"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Giliran bersih-bersih dilakukan bergantian."
+                "id": "Saya masak untuk ibu saya."
               },
-              "tokens": ["そうじ", "の", "当番", "は", "こうたい", "で", "します"],
-              "distractors": ["おべんとう", "ように"],
-              "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"]
+              "tokens": ["母", "の", "ために", "料理", "を", "作ります"],
+              "distractors": ["おべんとう", "んですか"],
+              "items": ["pattern:tameni", "vocab:haha", "vocab:ryouri", "vocab:tsukurimasu"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "おばあさんの料理は、あじがやさしいです。",
-                "audioText": "おばあさんのりょうりは あじがやさしいです"
+                "jp": "父のかわりに、母がおべんとうを作りました。",
+                "audioText": "ちちのかわりに ははがおべんとうをつくりました"
               },
               "choices": [
-                "Masakan nenek rasanya lembut.",
-                "Hari ini giliran saya masak.",
-                "Saya suka memasak."
+                "Ibu saya membuat bekal menggantikan ayah saya.",
+                "Saya masak menggantikan ibu saya.",
+                "Ibu menyiapkan pesta untuk saya."
               ],
-              "answer": "Masakan nenek rasanya lembut.",
-              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ちちのかわりに ははがおべんとうをつくりました",
-              "choices": [
-                "父のかわりに、母がおべんとうを作りました。",
-                "母のかわりに、私が料理を作ります。",
-                "母がパーティーのじゅんびをしてくれました。"
-              ],
-              "answer": "父のかわりに、母がおべんとうを作りました。",
+              "answer": "Ibu saya membuat bekal menggantikan ayah saya.",
               "items": [
                 "pattern:kawari-ni",
                 "vocab:chichi",
@@ -532,17 +509,41 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "おばあさんのりょうりは あじがやさしいです",
+              "choices": [
+                "おばあさんの料理は、あじがやさしいです。",
+                "今日は、私が料理の当番です。",
+                "私は料理をするのが好きです。"
+              ],
+              "answer": "おばあさんの料理は、あじがやさしいです。",
+              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"]
+            },
+            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Gantinya aku yang masak, kamu yang bersih-bersih, ya?"
+                "id": "Masakan ini rasanya seperti apa?"
               },
               "choices": [
-                "私が料理を作るかわりに、そうじをしてくれる？",
-                "母が料理をしているあいだに、私はそうじをしました。",
-                "母のかわりに、私が料理を作ります。"
+                "この料理は、どんなあじですか。",
+                "おばあさんの料理は、あじがやさしいです。",
+                "このかばんはいくらですか。"
               ],
-              "answer": "私が料理を作るかわりに、そうじをしてくれる？",
+              "answer": "この料理は、どんなあじですか。",
+              "items": ["vocab:kono", "vocab:ryouri", "vocab:donna", "vocab:aji"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "私が料理を作るかわりに、そうじをしてくれる？",
+                "audioText": "わたしがりょうりをつくるかわりに そうじをしてくれる"
+              },
+              "tokens": ["Gantinya", "aku", "yang", "masak", "kamu", "yang", "bersih-bersih", "ya"],
+              "distractors": ["kucing", "menutup", "sushi"],
               "items": [
                 "pattern:kawari-ni",
                 "pattern:te-kuremasu",
@@ -552,18 +553,6 @@
                 "vocab:shimasu",
                 "vocab:kuremasu"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "おばあさんの料理は、あじがやさしいです。",
-                "audioText": "おばあさんのりょうりは あじがやさしいです"
-              },
-              "tokens": ["Masakan", "nenek", "rasanya", "lembut"],
-              "distractors": ["pulau", "berlatih", "jendela"],
-              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"],
               "bare": true
             }
           ]
@@ -606,7 +595,7 @@
               "prompt": {
                 "id": "sayur"
               },
-              "choices": ["野菜", "おべんとう", "当番", "よろしくおねがいします"],
+              "choices": ["野菜", "おべんとう", "当番", "手"],
               "answer": "野菜",
               "items": ["vocab:yasai"]
             },
@@ -617,7 +606,7 @@
               "prompt": {
                 "id": "gula"
               },
-              "choices": ["さとう", "当番", "野菜", "おべんとう"],
+              "choices": ["さとう", "おべんとう", "当番", "野菜"],
               "answer": "さとう",
               "items": ["vocab:satou"]
             },
@@ -628,7 +617,7 @@
               "prompt": {
                 "id": "kecap asin"
               },
-              "choices": ["しょうゆ", "当番", "おべんとう", "野菜"],
+              "choices": ["しょうゆ", "野菜", "おべんとう", "さとう"],
               "answer": "しょうゆ",
               "items": ["vocab:shouyu"]
             },
@@ -641,8 +630,8 @@
               },
               "choices": [
                 "Setiap kali ke supermarket, saya beli sayur.",
-                "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
-                "Waktu ke supermarket, saya beli sayur."
+                "Waktu ke supermarket, saya beli sayur.",
+                "Setiap kali ketemu nenek sebelah, saya dapat sayur."
               ],
               "answer": "Setiap kali ke supermarket, saya beli sayur.",
               "items": [
@@ -662,7 +651,7 @@
               "choices": [
                 "この料理は、どんなあじですか。",
                 "おばあさんの料理は、あじがやさしいです。",
-                "この本はえいごの本ですか。"
+                "このかばんはいいですか。"
               ],
               "answer": "この料理は、どんなあじですか。",
               "items": ["vocab:kono", "vocab:ryouri", "vocab:donna", "vocab:aji"]
@@ -675,7 +664,7 @@
                 "before": "あしたの",
                 "after": "は、私が作ります。"
               },
-              "choices": ["おべんとう", "こうたい", "さとう"],
+              "choices": ["おべんとう", "しょうゆ", "野菜"],
               "answer": "おべんとう",
               "items": ["vocab:ashita", "vocab:obentou", "vocab:watashi", "vocab:tsukurimasu"]
             },
@@ -683,30 +672,49 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Setiap kali jalan-jalan, saya beli oleh-oleh."
+                "id": "Kecap asinnya tidak ada."
               },
-              "tokens": ["りょこう", "の", "たびに", "おみやげ", "を", "買います"],
-              "distractors": ["こうたい", "まで"],
-              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
+              "tokens": ["しょうゆ", "が", "ありません"],
+              "distractors": ["さとう", "を"],
+              "items": ["vocab:shouyu", "vocab:arimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Tolong masukkan sedikit gula.",
-                "before": "",
-                "after": "を少し入れてください。"
+                "id": "Waktu ke supermarket, saya beli sayur.",
+                "before": "スーパーに行ったとき、",
+                "after": "を買いました。"
               },
-              "choices": ["さとう", "当番", "あじ"],
-              "answer": "さとう",
-              "items": ["pattern:te-kudasai", "vocab:satou", "vocab:sukoshi", "vocab:iremasu"]
+              "choices": ["野菜", "しょうゆ", "さとう"],
+              "answer": "野菜",
+              "items": [
+                "pattern:toki",
+                "vocab:suupaa",
+                "vocab:ikimasu",
+                "vocab:toki",
+                "vocab:yasai",
+                "vocab:kaimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur."
+                "id": "Tolong masukkan sedikit gula."
               },
+              "choices": [
+                "さとうを少し入れてください。",
+                "せんたくものを中に入れてください。",
+                "ここにカードを入れてください。"
+              ],
+              "answer": "さとうを少し入れてください。",
+              "items": ["pattern:te-kudasai", "vocab:satou", "vocab:sukoshi", "vocab:iremasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "となりのおばあさんにあうたびに やさいをもらいます",
               "choices": [
                 "隣のおばあさんに会うたびに、野菜をもらいます。",
                 "スーパーに行くたびに、野菜を買います。",
@@ -723,47 +731,28 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "しょうゆとさとうをいれます",
-              "choices": [
-                "しょうゆとさとうを入れます。",
-                "さとうを少し入れてください。",
-                "友だちと当番をこうたいしました。"
-              ],
-              "answer": "しょうゆとさとうを入れます。",
-              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "スーパーに行ったとき、野菜を買いました。",
-                "audioText": "スーパーにいったとき やさいをかいました"
+                "jp": "りょこうのたびに、おみやげを買います。",
+                "audioText": "りょこうのたびに おみやげをかいます"
               },
-              "tokens": ["Waktu", "ke", "supermarket", "saya", "beli", "sayur"],
-              "distractors": ["gula", "mencuci", "besok"],
-              "items": [
-                "pattern:toki",
-                "vocab:suupaa",
-                "vocab:ikimasu",
-                "vocab:toki",
-                "vocab:yasai",
-                "vocab:kaimasu"
-              ],
+              "tokens": ["Setiap", "kali", "jalan-jalan", "saya", "beli", "oleh-oleh"],
+              "distractors": ["gula", "sayur", "bertambah"],
+              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kecap asinnya tidak ada.",
+                "id": "Saya masukkan kecap asin dan gula.",
                 "before": "",
-                "after": "がありません。"
+                "after": "とさとうを入れます。"
               },
-              "choices": ["しょうゆ", "こうたい", "さとう"],
+              "choices": ["しょうゆ", "当番", "野菜"],
               "answer": "しょうゆ",
-              "items": ["vocab:shouyu", "vocab:arimasu"],
+              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"],
               "bare": true
             }
           ]
@@ -777,7 +766,7 @@
               "prompt": {
                 "id": "panci; hidangan panci"
               },
-              "choices": ["なべ", "野菜", "しょうゆ", "当番"],
+              "choices": ["なべ", "当番", "しょうゆ", "野菜"],
               "answer": "なべ",
               "items": ["vocab:nabe"]
             },
@@ -788,55 +777,66 @@
                 "jp": "やきます",
                 "audioText": "やきます"
               },
-              "choices": ["memanggang, membakar", "bersih-bersih", "mematikan, menghapus"],
+              "choices": ["memanggang, membakar", "sempat, keburu", "berlatih"],
               "answer": "memanggang, membakar",
               "items": ["vocab:yakimasu"]
             },
             {
               "id": "q3",
               "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "daging"
+              },
+              "choices": ["肉", "さとう", "おべんとう", "野菜"],
+              "answer": "肉",
+              "items": ["vocab:niku"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
               "prompt": {
                 "id": "Kecap asinnya tidak ada."
               },
               "choices": [
                 "しょうゆがありません。",
-                "実は、ぶたまんを食べたことがありません。",
-                "住所を間違えるはずがありません。"
+                "ごはんを食べる時間がありません。",
+                "実は、ぶたまんを食べたことがありません。"
               ],
               "answer": "しょうゆがありません。",
               "items": ["vocab:shouyu", "vocab:arimasu"]
             },
             {
-              "id": "q4",
+              "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Masakan ini rasanya seperti apa?",
                 "before": "この料理は、どんな",
                 "after": "ですか。"
               },
-              "choices": ["あじ", "こうたい", "野菜"],
+              "choices": ["あじ", "こうたい", "当番"],
               "answer": "あじ",
               "items": ["vocab:kono", "vocab:ryouri", "vocab:donna", "vocab:aji"]
             },
             {
-              "id": "q5",
+              "id": "q6",
               "type": "L06",
               "prompt": {
                 "id": "Tolong masukkan sedikit gula."
               },
               "tokens": ["さとう", "を", "少し", "入れて", "ください"],
-              "distractors": ["こうたい", "ところです"],
+              "distractors": ["野菜", "んです"],
               "items": ["pattern:te-kudasai", "vocab:satou", "vocab:sukoshi", "vocab:iremasu"]
             },
             {
-              "id": "q6",
+              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Setiap kali saya memanggang roti, keluarga saya senang.",
                 "before": "パンを",
                 "after": "たびに、家族がよろこびます。"
               },
-              "choices": ["やく", "冷める", "ぬすむ"],
+              "choices": ["やく", "言う", "乗る"],
               "answer": "やく",
               "items": [
                 "pattern:tabi-ni",
@@ -847,21 +847,43 @@
               ]
             },
             {
-              "id": "q7",
+              "id": "q8",
               "type": "L04",
+              "prompt": {
+                "id": "Saya memanggang daging."
+              },
+              "choices": [
+                "肉をやきます。",
+                "母のために、料理を作ります。",
+                "さとうを少し入れてください。"
+              ],
+              "answer": "肉をやきます。",
+              "items": ["vocab:niku", "vocab:yakimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ふゆは なべりょうりがおいしいです",
+              "choices": [
+                "冬は、なべ料理がおいしいです。",
+                "今日は、私が料理の当番です。",
+                "冬になるたびに、母はなべ料理を作ります。"
+              ],
+              "answer": "冬は、なべ料理がおいしいです。",
+              "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
               "prompt": {
                 "id": "Pagi tadi saya memanggang roti."
               },
-              "choices": [
-                "朝、パンをやきました。",
-                "パンをやくたびに、家族がよろこびます。",
-                "朝ごはんを食べずに来ました。"
-              ],
-              "answer": "朝、パンをやきました。",
+              "tokens": ["朝", "パン", "を", "やきました"],
+              "distractors": ["しょうゆ", "ところです"],
               "items": ["vocab:asa", "vocab:pan", "vocab:yakimasu"]
             },
             {
-              "id": "q8",
+              "id": "q11",
               "type": "L06",
               "prompt": {
                 "jp": "冬になるたびに、母はなべ料理を作ります。",
@@ -878,7 +900,7 @@
                 "hidangan",
                 "panci"
               ],
-              "distractors": ["gula", "sayur", "cucian"],
+              "distractors": ["sayur", "gula", "sepuluh"],
               "items": [
                 "pattern:tabi-ni",
                 "vocab:fuyu",
@@ -887,39 +909,18 @@
                 "vocab:nabe",
                 "vocab:ryouri",
                 "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ふゆは なべりょうりがおいしいです",
-              "choices": [
-                "冬は、なべ料理がおいしいです。",
-                "冬になるたびに、母はなべ料理を作ります。",
-                "おばあさんの料理は、あじがやさしいです。"
               ],
-              "answer": "冬は、なべ料理がおいしいです。",
-              "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"]
+              "bare": true
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memanggang daging."
-              },
-              "tokens": ["肉", "を", "やきます"],
-              "distractors": ["おべんとう", "だけ"],
-              "items": ["vocab:niku", "vocab:yakimasu"]
-            },
-            {
-              "id": "q11",
+              "id": "q12",
               "type": "L09",
               "prompt": {
                 "id": "Setiap kali ke supermarket, saya beli sayur.",
                 "before": "スーパーに行くたびに、",
                 "after": "を買います。"
               },
-              "choices": ["野菜", "こうたい", "さとう"],
+              "choices": ["野菜", "なべ", "しょうゆ"],
               "answer": "野菜",
               "items": [
                 "pattern:tabi-ni",
@@ -928,22 +929,6 @@
                 "vocab:yasai",
                 "vocab:kaimasu"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "さとうを少し入れてください。",
-                "audioText": "さとうをすこしいれてください"
-              },
-              "choices": [
-                "Tolong masukkan sedikit gula.",
-                "Tolong masukkan cucian ke dalam.",
-                "Tolong masukkan kartu di sini."
-              ],
-              "answer": "Tolong masukkan sedikit gula.",
-              "items": ["pattern:te-kudasai", "vocab:satou", "vocab:sukoshi", "vocab:iremasu"],
               "bare": true
             }
           ]
@@ -954,70 +939,28 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Saya masak menggantikan ibu saya."
+                "id": "Setiap kali saya memanggang roti, keluarga saya senang."
               },
-              "tokens": ["母", "の", "かわりに", "私", "が", "料理", "を", "作ります"],
-              "distractors": ["当番", "に"],
+              "tokens": ["パン", "を", "やく", "たびに", "家族", "が", "よろこびます"],
+              "distractors": ["なべ", "へ"],
               "items": [
-                "pattern:kawari-ni",
-                "vocab:haha",
-                "vocab:watashi",
-                "vocab:ryouri",
-                "vocab:tsukurimasu"
+                "pattern:tabi-ni",
+                "vocab:pan",
+                "vocab:yakimasu",
+                "vocab:kazoku",
+                "vocab:yorokobimasu"
               ]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
-                "before": "隣のおばあさんに会うたびに、",
-                "after": "をもらいます。"
+                "id": "Setiap musim dingin tiba, ibu saya membuat hidangan panci.",
+                "before": "冬になるたびに、母は",
+                "after": "料理を作ります。"
               },
-              "choices": ["野菜", "おべんとう", "しょうゆ"],
-              "answer": "野菜",
-              "items": [
-                "pattern:tabi-ni",
-                "vocab:tonari",
-                "vocab:obaasan",
-                "vocab:aimasu",
-                "vocab:yasai",
-                "vocab:moraimasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Setiap kali jalan-jalan, saya beli oleh-oleh."
-              },
-              "choices": [
-                "りょこうのたびに、おみやげを買います。",
-                "スーパーに行くたびに、野菜を買います。",
-                "隣のおばあさんに会うたびに、野菜をもらいます。"
-              ],
-              "answer": "りょこうのたびに、おみやげを買います。",
-              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "冬になるたびに、母はなべ料理を作ります。",
-                "audioText": "ふゆになるたびに はははなべりょうりをつくります"
-              },
-              "tokens": [
-                "Setiap",
-                "musim",
-                "dingin",
-                "tiba",
-                "ibu",
-                "saya",
-                "membuat",
-                "hidangan",
-                "panci"
-              ],
-              "distractors": ["gula", "sayur", "terkenal"],
+              "choices": ["なべ", "さとう", "こうたい"],
+              "answer": "なべ",
               "items": [
                 "pattern:tabi-ni",
                 "vocab:fuyu",
@@ -1029,72 +972,28 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "しょうゆとさとうをいれます",
-              "choices": [
-                "しょうゆとさとうを入れます。",
-                "友だちと当番をこうたいしました。",
-                "さとうを少し入れてください。"
-              ],
-              "answer": "しょうゆとさとうを入れます。",
-              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Setiap kali saya memanggang roti, keluarga saya senang.",
-                "before": "パンを",
-                "after": "たびに、家族がよろこびます。"
-              },
-              "choices": ["やく", "あたる", "始まる"],
-              "answer": "やく",
-              "items": [
-                "pattern:tabi-ni",
-                "vocab:pan",
-                "vocab:yakimasu",
-                "vocab:kazoku",
-                "vocab:yorokobimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memanggang daging."
-              },
-              "tokens": ["肉", "を", "やきます"],
-              "distractors": ["さとう", "で"],
-              "items": ["vocab:niku", "vocab:yakimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "しょうゆがありません。",
-                "audioText": "しょうゆがありません"
-              },
-              "choices": [
-                "Kecap asinnya tidak ada.",
-                "Nenek sebelah ada di rumah setiap hari, jadi tidak mungkin dia pergi.",
-                "Tidak ada label harganya."
-              ],
-              "answer": "Kecap asinnya tidak ada.",
-              "items": ["vocab:shouyu", "vocab:arimasu"]
-            },
-            {
-              "id": "q9",
+              "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur."
+                "id": "Setiap kali jalan-jalan, saya beli oleh-oleh."
               },
               "choices": [
+                "りょこうのたびに、おみやげを買います。",
                 "隣のおばあさんに会うたびに、野菜をもらいます。",
-                "スーパーに行くたびに、野菜を買います。",
-                "隣のおばあさんのかわりに、ごみの当番をします。"
+                "スーパーに行くたびに、野菜を買います。"
               ],
-              "answer": "隣のおばあさんに会うたびに、野菜をもらいます。",
+              "answer": "りょこうのたびに、おみやげを買います。",
+              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "隣のおばあさんに会うたびに、野菜をもらいます。",
+                "audioText": "となりのおばあさんにあうたびに やさいをもらいます"
+              },
+              "tokens": ["Setiap", "kali", "ketemu", "nenek", "sebelah", "saya", "dapat", "sayur"],
+              "distractors": ["gula", "catatan", "warna"],
               "items": [
                 "pattern:tabi-ni",
                 "vocab:tonari",
@@ -1105,15 +1004,27 @@
               ]
             },
             {
-              "id": "q10",
+              "id": "q5",
               "type": "L02",
-              "audioText": "ははのかわりに わたしがりょうりをつくります",
+              "audioText": "にくをやきます",
               "choices": [
-                "母のかわりに、私が料理を作ります。",
-                "私が料理を作るかわりに、そうじをしてくれる？",
-                "母のために、料理を作ります。"
+                "肉をやきます。",
+                "友だちと当番をこうたいしました。",
+                "私が料理を作るかわりに、そうじをしてくれる？"
               ],
-              "answer": "母のかわりに、私が料理を作ります。",
+              "answer": "肉をやきます。",
+              "items": ["vocab:niku", "vocab:yakimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya masak menggantikan ibu saya.",
+                "before": "母のかわりに、私が",
+                "after": "を作ります。"
+              },
+              "choices": ["料理", "なべ", "野菜"],
+              "answer": "料理",
               "items": [
                 "pattern:kawari-ni",
                 "vocab:haha",
@@ -1123,28 +1034,91 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya masukkan kecap asin dan gula."
+              },
+              "tokens": ["しょうゆ", "と", "さとう", "を", "入れます"],
+              "distractors": ["おべんとう", "も"],
+              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "しょうゆがありません。",
+                "audioText": "しょうゆがありません"
+              },
+              "choices": [
+                "Kecap asinnya tidak ada.",
+                "HP saya tidak ada.",
+                "Nenek sebelah ada di rumah setiap hari, jadi tidak mungkin dia pergi."
+              ],
+              "answer": "Kecap asinnya tidak ada.",
+              "items": ["vocab:shouyu", "vocab:arimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya masukkan kecap asin dan gula."
+              },
+              "choices": [
+                "しょうゆとさとうを入れます。",
+                "さとうを少し入れてください。",
+                "友だちと当番をこうたいしました。"
+              ],
+              "answer": "しょうゆとさとうを入れます。",
+              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "りょこうのたびに おみやげをかいます",
+              "choices": [
+                "りょこうのたびに、おみやげを買います。",
+                "隣のおばあさんに会うたびに、野菜をもらいます。",
+                "スーパーに行くたびに、野菜を買います。"
+              ],
+              "answer": "りょこうのたびに、おみやげを買います。",
+              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "しょうゆとさとうを入れます。",
-                "audioText": "しょうゆとさとうをいれます"
+                "jp": "母のかわりに、私が料理を作ります。",
+                "audioText": "ははのかわりに わたしがりょうりをつくります"
               },
-              "tokens": ["Saya", "masukkan", "kecap", "asin", "dan", "gula"],
-              "distractors": ["sayur", "satu", "toilet"],
-              "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"],
+              "tokens": ["Saya", "masak", "menggantikan", "ibu", "saya"],
+              "distractors": ["gula", "sayur", "bertambah"],
+              "items": [
+                "pattern:kawari-ni",
+                "vocab:haha",
+                "vocab:watashi",
+                "vocab:ryouri",
+                "vocab:tsukurimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya memanggang daging.",
-                "before": "肉を",
-                "after": "。"
+                "id": "Setiap kali saya memanggang roti, keluarga saya senang.",
+                "before": "パンを",
+                "after": "たびに、家族がよろこびます。"
               },
-              "choices": ["やきます", "送ります", "こわします"],
-              "answer": "やきます",
-              "items": ["vocab:niku", "vocab:yakimasu"],
+              "choices": ["やく", "わかる", "はじめる"],
+              "answer": "やく",
+              "items": [
+                "pattern:tabi-ni",
+                "vocab:pan",
+                "vocab:yakimasu",
+                "vocab:kazoku",
+                "vocab:yorokobimasu"
+              ],
               "bare": true
             }
           ]
@@ -1187,7 +1161,7 @@
                 "jp": "ついでに",
                 "audioText": "ついでに"
               },
-              "choices": ["sekalian", "akhirnya, ujung-ujungnya", "pantas saja"],
+              "choices": ["sekalian", "pas, tepat", "lumayan"],
               "answer": "sekalian",
               "items": ["vocab:tsuideni"]
             },
@@ -1198,7 +1172,7 @@
               "prompt": {
                 "id": "bahan"
               },
-              "choices": ["ざいりょう", "しょうゆ", "当番", "野菜"],
+              "choices": ["ざいりょう", "おべんとう", "さとう", "野菜"],
               "answer": "ざいりょう",
               "items": ["vocab:zairyou"]
             },
@@ -1234,8 +1208,8 @@
               },
               "choices": [
                 "冬は、なべ料理がおいしいです。",
-                "冬になるたびに、母はなべ料理を作ります。",
-                "おばあさんの料理は、あじがやさしいです。"
+                "おばあさんの料理は、あじがやさしいです。",
+                "今日は、私が料理の当番です。"
               ],
               "answer": "冬は、なべ料理がおいしいです。",
               "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"]
@@ -1248,7 +1222,7 @@
                 "before": "肉を",
                 "after": "。"
               },
-              "choices": ["やきます", "まかせます", "届きます"],
+              "choices": ["やきます", "おっしゃいます", "さがします"],
               "answer": "やきます",
               "items": ["vocab:niku", "vocab:yakimasu"]
             },
@@ -1256,22 +1230,48 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Sekalian gulanya juga, ya."
+                "id": "Saya membeli bahan masakan."
               },
-              "tokens": ["ついでに", "さとう", "も", "おねがいします"],
-              "distractors": ["ざいりょう", "ください"],
-              "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
+              "tokens": ["料理", "の", "ざいりょう", "を", "買いました"],
+              "distractors": ["しょうゆ", "います"],
+              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Sekalian jalan-jalan, saya mampir ke kantor pos.",
-                "before": "さんぽの",
-                "after": "、ゆうびんきょくへ行きました。"
+                "id": "Sekalian gulanya juga, ya.",
+                "before": "",
+                "after": "、さとうもおねがいします。"
               },
-              "choices": ["ついでに", "あまり", "ぐっすり"],
+              "choices": ["ついでに", "けっきょく", "わざわざ"],
               "answer": "ついでに",
+              "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Bahan masakan ada di lantai berapa?"
+              },
+              "choices": [
+                "ざいりょうは何階にありますか。",
+                "非常食は、どこにありますか。",
+                "この近くに、ケーキ屋はありますか。"
+              ],
+              "answer": "ざいりょうは何階にありますか。",
+              "items": ["vocab:zairyou", "vocab:arimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "さんぽのついでに ゆうびんきょくへいきました",
+              "choices": [
+                "さんぽのついでに、ゆうびんきょくへ行きました。",
+                "きのう駅へ行きました。",
+                "はい、海へ行きました。"
+              ],
+              "answer": "さんぽのついでに、ゆうびんきょくへ行きました。",
               "items": [
                 "pattern:tsuide-ni",
                 "vocab:sanpo",
@@ -1281,46 +1281,14 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membeli bahan masakan."
-              },
-              "choices": [
-                "料理のざいりょうを買いました。",
-                "母のかわりに、私が料理を作ります。",
-                "母のために、料理を作ります。"
-              ],
-              "answer": "料理のざいりょうを買いました。",
-              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ざいりょうはなんがいにありますか",
-              "choices": [
-                "ざいりょうは何階にありますか。",
-                "この近くに、ケーキ屋はありますか。",
-                "スーパーはどこにありますか。"
-              ],
-              "answer": "ざいりょうは何階にありますか。",
-              "items": ["vocab:zairyou", "vocab:arimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya masak sambil mendengarkan musik."
+                "id": "Bahan masakan ada di lantai berapa?"
               },
-              "tokens": ["おんがく", "を", "聞きながら", "料理", "を", "作ります"],
-              "distractors": ["なべ", "より"],
-              "items": [
-                "pattern:nagara",
-                "vocab:ongaku",
-                "vocab:kikimasu",
-                "vocab:ryouri",
-                "vocab:tsukurimasu"
-              ]
+              "tokens": ["ざいりょう", "は", "何階", "に", "あります", "か"],
+              "distractors": ["野菜", "じゃないです"],
+              "items": ["vocab:zairyou", "vocab:arimasu"]
             },
             {
               "id": "q11",
@@ -1330,7 +1298,7 @@
                 "audioText": "おんがくをききながら りょうりをつくります"
               },
               "tokens": ["Saya", "masak", "sambil", "mendengarkan", "musik"],
-              "distractors": ["gula", "sayur", "jauh"],
+              "distractors": ["sayur", "gula", "terkenal"],
               "items": [
                 "pattern:nagara",
                 "vocab:ongaku",
@@ -1344,13 +1312,19 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya membeli bahan masakan.",
-                "before": "料理の",
-                "after": "を買いました。"
+                "id": "Saya masak sambil mendengarkan musik.",
+                "before": "おんがくを聞きながら、料理を",
+                "after": "。"
               },
-              "choices": ["ざいりょう", "さとう", "おべんとう"],
-              "answer": "ざいりょう",
-              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"],
+              "choices": ["作ります", "やきます", "まよいます"],
+              "answer": "作ります",
+              "items": [
+                "pattern:nagara",
+                "vocab:ongaku",
+                "vocab:kikimasu",
+                "vocab:ryouri",
+                "vocab:tsukurimasu"
+              ],
               "bare": true
             }
           ]
@@ -1364,7 +1338,7 @@
               "prompt": {
                 "id": "talenan"
               },
-              "choices": ["まないた", "ざいりょう", "当番", "しょうゆ"],
+              "choices": ["まないた", "ざいりょう", "さとう", "しょうゆ"],
               "answer": "まないた",
               "items": ["vocab:manaita"]
             },
@@ -1375,7 +1349,7 @@
                 "jp": "きります",
                 "audioText": "きります"
               },
-              "choices": ["memotong", "memanggang, membakar", "memberi (kepada saya)"],
+              "choices": ["memotong", "memanggang, membakar", "ikut serta"],
               "answer": "memotong",
               "items": ["vocab:kirimasu"]
             },
@@ -1383,19 +1357,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Sekalian belanja, tolong belikan kecap asin, ya?"
+                "id": "Bahan masakan ada di lantai berapa?"
               },
-              "tokens": [
-                "買いもの",
-                "に",
-                "行く",
-                "ついでに",
-                "しょうゆ",
-                "を",
-                "買って",
-                "くれる"
-              ],
-              "distractors": ["きります", "いけません"],
+              "tokens": ["ざいりょう", "は", "何階", "に", "あります", "か"],
+              "distractors": ["こうたい", "も"],
+              "items": ["vocab:zairyou", "vocab:arimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekalian belanja, tolong belikan kecap asin, ya?",
+                "before": "買いものに行くついでに、",
+                "after": "を買ってくれる？"
+              },
+              "choices": ["しょうゆ", "あじ", "おべんとう"],
+              "answer": "しょうゆ",
               "items": [
                 "pattern:tsuide-ni",
                 "pattern:te-kuremasu",
@@ -1408,29 +1385,34 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong cuci talenannya.",
-                "before": "",
-                "after": "を洗ってください。"
-              },
-              "choices": ["まないた", "当番", "おべんとう"],
-              "answer": "まないた",
-              "items": ["pattern:te-kudasai", "vocab:manaita", "vocab:araimasu"]
-            },
-            {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
+                "id": "Tolong potong dagingnya."
               },
-              "choices": [
-                "ごみを出すついでに、ポストにてがみを入れました。",
-                "てがみをポストに入れました。",
-                "買いものに行くついでに、しょうゆを買ってくれる？"
+              "choices": ["肉をきってください。", "さとうを少し入れてください。", "肉をやきます。"],
+              "answer": "肉をきってください。",
+              "items": ["pattern:te-kudasai", "vocab:niku", "vocab:kirimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ごみを出すついでに、ポストにてがみを入れました。",
+                "audioText": "ごみをだすついでに ポストにてがみをいれました"
+              },
+              "tokens": [
+                "Sekalian",
+                "buang",
+                "sampah",
+                "saya",
+                "memasukkan",
+                "surat",
+                "ke",
+                "kotak",
+                "pos"
               ],
-              "answer": "ごみを出すついでに、ポストにてがみを入れました。",
+              "distractors": ["gula", "memotong", "sayur"],
               "items": [
                 "pattern:tsuide-ni",
                 "vocab:gomi",
@@ -1440,17 +1422,6 @@
                 "vocab:tegami",
                 "vocab:iremasu"
               ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "まないたで野菜をきります。",
-                "audioText": "まないたでやさいをきります"
-              },
-              "tokens": ["Saya", "memotong", "sayur", "di", "atas", "talenan"],
-              "distractors": ["gula", "paspor", "ringan"],
-              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
             },
             {
               "id": "q7",
@@ -1468,37 +1439,51 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Tolong potong dagingnya.",
-                "before": "肉を",
-                "after": "ください。"
+                "id": "Saya memotong sayur di atas talenan.",
+                "before": "",
+                "after": "で野菜をきります。"
               },
-              "choices": ["きって", "やいて", "くれて"],
-              "answer": "きって",
-              "items": ["pattern:te-kudasai", "vocab:niku", "vocab:kirimasu"]
+              "choices": ["まないた", "ざいりょう", "おべんとう"],
+              "answer": "まないた",
+              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Bahan masakan ada di lantai berapa?"
+                "id": "Tolong cuci talenannya."
               },
-              "tokens": ["ざいりょう", "は", "何階", "に", "あります", "か"],
-              "distractors": ["こうたい", "へ"],
-              "items": ["vocab:zairyou", "vocab:arimasu"]
+              "tokens": ["まないた", "を", "洗って", "ください"],
+              "distractors": ["野菜", "と"],
+              "items": ["pattern:te-kudasai", "vocab:manaita", "vocab:araimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "買いものに行くついでに、しょうゆを買ってくれる？",
-                "audioText": "かいものにいくついでに しょうゆをかってくれる"
+                "jp": "ざいりょうは何階にありますか。",
+                "audioText": "ざいりょうはなんがいにありますか"
               },
               "choices": [
-                "Sekalian belanja, tolong belikan kecap asin, ya?",
-                "Sekalian buang sampah, saya memasukkan surat ke kotak pos.",
-                "Setiap kali ke supermarket, saya beli sayur."
+                "Bahan masakan ada di lantai berapa?",
+                "Fotonya ada di mana?",
+                "Kunci saya ada di mana?"
               ],
-              "answer": "Sekalian belanja, tolong belikan kecap asin, ya?",
+              "answer": "Bahan masakan ada di lantai berapa?",
+              "items": ["vocab:zairyou", "vocab:arimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Sekalian belanja, tolong belikan kecap asin, ya?"
+              },
+              "choices": [
+                "買いものに行くついでに、しょうゆを買ってくれる？",
+                "スーパーに行くたびに、野菜を買います。",
+                "ごみを出すついでに、ポストにてがみを入れました。"
+              ],
+              "answer": "買いものに行くついでに、しょうゆを買ってくれる？",
               "items": [
                 "pattern:tsuide-ni",
                 "pattern:te-kuremasu",
@@ -1508,29 +1493,19 @@
                 "vocab:shouyu",
                 "vocab:kaimasu",
                 "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong potong dagingnya."
-              },
-              "choices": ["肉をきってください。", "肉をください。", "まないたを洗ってください。"],
-              "answer": "肉をきってください。",
-              "items": ["pattern:te-kudasai", "vocab:niku", "vocab:kirimasu"],
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "私の部屋は三階です。",
-                "audioText": "わたしのへやはさんがいです"
+                "jp": "肉をきってください。",
+                "audioText": "にくをきってください"
               },
-              "tokens": ["Kamar", "saya", "di", "lantai", "tiga"],
-              "distractors": ["sayur", "memotong", "gula"],
-              "items": ["vocab:watashi", "vocab:heya"],
+              "tokens": ["Tolong", "potong", "dagingnya"],
+              "distractors": ["gula", "sayur", "pilot"],
+              "items": ["pattern:te-kudasai", "vocab:niku", "vocab:kirimasu"],
               "bare": true
             }
           ]
@@ -1541,84 +1516,27 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Sekalian gulanya juga, ya."
+                "id": "Sekalian jalan-jalan, saya mampir ke kantor pos."
               },
-              "tokens": ["ついでに", "さとう", "も", "おねがいします"],
-              "distractors": ["やきます", "います"],
-              "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
+              "tokens": ["さんぽ", "の", "ついでに", "ゆうびんきょく", "へ", "行きました"],
+              "distractors": ["しょうゆ", "こと"],
+              "items": [
+                "pattern:tsuide-ni",
+                "vocab:sanpo",
+                "vocab:tsuideni",
+                "vocab:yuubinkyoku",
+                "vocab:ikimasu"
+              ]
             },
             {
               "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Setiap kali ke supermarket, saya beli sayur.",
-                "before": "スーパーに行くたびに、",
-                "after": "を買います。"
-              },
-              "choices": ["野菜", "さとう", "おべんとう"],
-              "answer": "野菜",
-              "items": [
-                "pattern:tabi-ni",
-                "vocab:suupaa",
-                "vocab:ikimasu",
-                "vocab:yasai",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
-              },
-              "choices": [
-                "ごみを出すついでに、ポストにてがみを入れました。",
-                "てがみをポストに入れました。",
-                "買いものに行くついでに、しょうゆを買ってくれる？"
-              ],
-              "answer": "ごみを出すついでに、ポストにてがみを入れました。",
-              "items": [
-                "pattern:tsuide-ni",
-                "vocab:gomi",
-                "vocab:dashimasu",
-                "vocab:tsuideni",
-                "vocab:posuto",
-                "vocab:tegami",
-                "vocab:iremasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "料理のざいりょうを買いました。",
-                "audioText": "りょうりのざいりょうをかいました"
-              },
-              "tokens": ["Saya", "membeli", "bahan", "masakan"],
-              "distractors": ["gula", "memotong", "sayur"],
-              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "わたしのへやはさんがいです",
-              "choices": [
-                "私の部屋は三階です。",
-                "今日は、私が料理の当番です。",
-                "来週は、私がごみの当番です。"
-              ],
-              "answer": "私の部屋は三階です。",
-              "items": ["vocab:watashi", "vocab:heya"]
-            },
-            {
-              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
                 "before": "私が",
                 "after": "を作るかわりに、そうじをしてくれる？"
               },
-              "choices": ["料理", "まないた", "あじ"],
+              "choices": ["料理", "あじ", "おべんとう"],
               "answer": "料理",
               "items": [
                 "pattern:kawari-ni",
@@ -1631,13 +1549,115 @@
               ]
             },
             {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Setiap kali ke supermarket, saya beli sayur."
+              },
+              "choices": [
+                "スーパーに行くたびに、野菜を買います。",
+                "スーパーに行ったとき、野菜を買いました。",
+                "隣のおばあさんに会うたびに、野菜をもらいます。"
+              ],
+              "answer": "スーパーに行くたびに、野菜を買います。",
+              "items": [
+                "pattern:tabi-ni",
+                "vocab:suupaa",
+                "vocab:ikimasu",
+                "vocab:yasai",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "まないたで野菜をきります。",
+                "audioText": "まないたでやさいをきります"
+              },
+              "tokens": ["Saya", "memotong", "sayur", "di", "atas", "talenan"],
+              "distractors": ["gula", "bermain", "kecil"],
+              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "りょうりのざいりょうをかいました",
+              "choices": [
+                "料理のざいりょうを買いました。",
+                "母のために、料理を作ります。",
+                "母のかわりに、私が料理を作ります。"
+              ],
+              "answer": "料理のざいりょうを買いました。",
+              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekalian gulanya juga, ya.",
+                "before": "",
+                "after": "、さとうもおねがいします。"
+              },
+              "choices": ["ついでに", "それぞれ", "危なく"],
+              "answer": "ついでに",
+              "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
+            },
+            {
               "id": "q7",
               "type": "L06",
               "prompt": {
+                "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
+              },
+              "tokens": [
+                "ごみ",
+                "を",
+                "出す",
+                "ついでに",
+                "ポスト",
+                "に",
+                "てがみ",
+                "を",
+                "入れました"
+              ],
+              "distractors": ["当番", "ので"],
+              "items": [
+                "pattern:tsuide-ni",
+                "vocab:gomi",
+                "vocab:dashimasu",
+                "vocab:tsuideni",
+                "vocab:posuto",
+                "vocab:tegami",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "私の部屋は三階です。",
+                "audioText": "わたしのへやはさんがいです"
+              },
+              "choices": [
+                "Kamar saya di lantai tiga.",
+                "Minggu depan giliran saya urusan sampah.",
+                "Hari ini giliran saya masak."
+              ],
+              "answer": "Kamar saya di lantai tiga.",
+              "items": ["vocab:watashi", "vocab:heya"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
                 "id": "Sekalian jalan-jalan, saya mampir ke kantor pos."
               },
-              "tokens": ["さんぽ", "の", "ついでに", "ゆうびんきょく", "へ", "行きました"],
-              "distractors": ["ざいりょう", "んです"],
+              "choices": [
+                "さんぽのついでに、ゆうびんきょくへ行きました。",
+                "きのうどこへ行きましたか。",
+                "はい、海へ行きました。"
+              ],
+              "answer": "さんぽのついでに、ゆうびんきょくへ行きました。",
               "items": [
                 "pattern:tsuide-ni",
                 "vocab:sanpo",
@@ -1645,35 +1665,6 @@
                 "vocab:yuubinkyoku",
                 "vocab:ikimasu"
               ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "まないたで野菜をきります。",
-                "audioText": "まないたでやさいをきります"
-              },
-              "choices": [
-                "Saya memotong sayur di atas talenan.",
-                "Setiap kali ke supermarket, saya beli sayur.",
-                "Setiap kali ketemu nenek sebelah, saya dapat sayur."
-              ],
-              "answer": "Saya memotong sayur di atas talenan.",
-              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Sekalian gulanya juga, ya."
-              },
-              "choices": [
-                "ついでに、さとうもおねがいします。",
-                "ケーキもおねがいします。",
-                "さとうを少し入れてください。"
-              ],
-              "answer": "ついでに、さとうもおねがいします。",
-              "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
             },
             {
               "id": "q10",
@@ -1699,12 +1690,12 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "私の部屋は三階です。",
-                "audioText": "わたしのへやはさんがいです"
+                "jp": "料理のざいりょうを買いました。",
+                "audioText": "りょうりのざいりょうをかいました"
               },
-              "tokens": ["Kamar", "saya", "di", "lantai", "tiga"],
-              "distractors": ["memotong", "sayur", "gula"],
-              "items": ["vocab:watashi", "vocab:heya"],
+              "tokens": ["Saya", "membeli", "bahan", "masakan"],
+              "distractors": ["memotong", "gula", "sayur"],
+              "items": ["vocab:ryouri", "vocab:zairyou", "vocab:kaimasu"],
               "bare": true
             },
             {
@@ -1712,11 +1703,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Saya memotong sayur di atas talenan.",
-                "before": "",
-                "after": "で野菜をきります。"
+                "before": "まないたで野菜を",
+                "after": "。"
               },
-              "choices": ["まないた", "あじ", "なべ"],
-              "answer": "まないた",
+              "choices": ["きります", "やきます", "登ります"],
+              "answer": "きります",
               "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"],
               "bare": true
             }
@@ -1747,12 +1738,23 @@
                 "jp": "つくりかた",
                 "audioText": "つくりかた"
               },
-              "choices": ["cara membuat", "kecap asin", "talenan"],
+              "choices": ["cara membuat", "rasa (makanan)", "sayur"],
               "answer": "cara membuat",
               "items": ["vocab:tsukurikata"]
             },
             {
               "id": "q3",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "telur"
+              },
+              "choices": ["たまご", "さとう", "なべ", "しょうゆ"],
+              "answer": "たまご",
+              "items": ["vocab:tamago"]
+            },
+            {
+              "id": "q4",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
@@ -1768,44 +1770,38 @@
               "items": ["vocab:shouyu", "vocab:satou", "vocab:iremasu"]
             },
             {
-              "id": "q4",
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Tolong cuci talenannya."
               },
               "choices": [
                 "まないたを洗ってください。",
-                "まないたで野菜をきります。",
-                "たまごをゆでてください。"
+                "さとうを少し入れてください。",
+                "肉をきってください。"
               ],
               "answer": "まないたを洗ってください。",
               "items": ["pattern:te-kudasai", "vocab:manaita", "vocab:araimasu"]
             },
             {
-              "id": "q5",
+              "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Tolong ajari saya cara membuat masakan ini."
+                "id": "Sayurnya saya panggang, bukan direbus."
               },
-              "tokens": ["この", "料理", "の", "つくりかた", "を", "おしえて", "ください"],
-              "distractors": ["きります", "ばかりです"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:kono",
-                "vocab:ryouri",
-                "vocab:tsukurikata",
-                "vocab:oshiemasu"
-              ]
+              "tokens": ["野菜", "を", "ゆでる", "かわりに", "やきました"],
+              "distractors": ["まないた", "に"],
+              "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"]
             },
             {
-              "id": "q6",
+              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
                 "before": "隣のおばあさんに会うたびに、",
                 "after": "をもらいます。"
               },
-              "choices": ["野菜", "なべ", "おべんとう"],
+              "choices": ["野菜", "ざいりょう", "おべんとう"],
               "answer": "野菜",
               "items": [
                 "pattern:tabi-ni",
@@ -1817,7 +1813,7 @@
               ]
             },
             {
-              "id": "q7",
+              "id": "q8",
               "type": "L04",
               "prompt": {
                 "id": "Saya belajar cara membuat hidangan panci dari nenek sebelah."
@@ -1825,7 +1821,7 @@
               "choices": [
                 "隣のおばあさんに、なべ料理のつくりかたをならいました。",
                 "隣のおばあさんに会うたびに、野菜をもらいます。",
-                "隣のおばあさんのかわりに、ごみの当番をします。"
+                "冬になるたびに、母はなべ料理を作ります。"
               ],
               "answer": "隣のおばあさんに、なべ料理のつくりかたをならいました。",
               "items": [
@@ -1838,48 +1834,42 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "なべのざいりょうは、全部きりました。",
-                "audioText": "なべのざいりょうは ぜんぶきりました"
-              },
-              "tokens": ["Bahan", "hidangan", "pancinya", "sudah", "saya", "potong", "semua"],
-              "distractors": ["sayur", "gula", "merebus"],
-              "items": ["vocab:nabe", "vocab:zairyou", "vocab:zenbu", "vocab:kirimasu"]
-            },
-            {
               "id": "q9",
               "type": "L02",
-              "audioText": "たまごをゆでてください",
+              "audioText": "なべのざいりょうは ぜんぶきりました",
               "choices": [
-                "たまごをゆでてください。",
-                "たまごをください。",
-                "まないたを洗ってください。"
+                "なべのざいりょうは、全部きりました。",
+                "おばあさんの料理は、あじがやさしいです。",
+                "来週は、私がごみの当番です。"
               ],
-              "answer": "たまごをゆでてください。",
-              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"]
+              "answer": "なべのざいりょうは、全部きりました。",
+              "items": ["vocab:nabe", "vocab:zairyou", "vocab:zenbu", "vocab:kirimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Sayurnya saya panggang, bukan direbus."
+                "id": "Tolong ajari saya cara membuat masakan ini."
               },
-              "tokens": ["野菜", "を", "ゆでる", "かわりに", "やきました"],
-              "distractors": ["つくりかた", "だけ"],
-              "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"]
+              "tokens": ["この", "料理", "の", "つくりかた", "を", "おしえて", "ください"],
+              "distractors": ["やきます", "くれました"],
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:kono",
+                "vocab:ryouri",
+                "vocab:tsukurikata",
+                "vocab:oshiemasu"
+              ]
             },
             {
               "id": "q11",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Sekalian belanja, tolong belikan kecap asin, ya?",
-                "before": "買いものに行く",
-                "after": "、しょうゆを買ってくれる？"
+                "jp": "買いものに行くついでに、しょうゆを買ってくれる？",
+                "audioText": "かいものにいくついでに しょうゆをかってくれる"
               },
-              "choices": ["ついでに", "まっすぐ", "ぜひ"],
-              "answer": "ついでに",
+              "tokens": ["Sekalian", "belanja", "tolong", "belikan", "kecap", "asin", "ya"],
+              "distractors": ["sayur", "memotong", "gula"],
               "items": [
                 "pattern:tsuide-ni",
                 "pattern:te-kuremasu",
@@ -1894,18 +1884,15 @@
             },
             {
               "id": "q12",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "野菜をゆでるかわりに、やきました。",
-                "audioText": "やさいをゆでるかわりに やきました"
+                "id": "Tolong rebus telurnya.",
+                "before": "たまごを",
+                "after": "ください。"
               },
-              "choices": [
-                "Sayurnya saya panggang, bukan direbus.",
-                "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
-                "Waktu ke supermarket, saya beli sayur."
-              ],
-              "answer": "Sayurnya saya panggang, bukan direbus.",
-              "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"],
+              "choices": ["ゆでて", "やいて", "きって"],
+              "answer": "ゆでて",
+              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"],
               "bare": true
             }
           ]
@@ -1967,7 +1954,7 @@
               "choices": [
                 "この料理のつくりかたを、おしえてください。",
                 "隣のおばあさんに、なべ料理のつくりかたをならいました。",
-                "料理のざいりょうを買いました。"
+                "母のために、料理を作ります。"
               ],
               "answer": "この料理のつくりかたを、おしえてください。",
               "items": [
@@ -1980,105 +1967,95 @@
             },
             {
               "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong rebus telurnya.",
+                "before": "",
+                "after": "をゆでてください。"
+              },
+              "choices": ["たまご", "なべ", "さとう"],
+              "answer": "たまご",
+              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"]
+            },
+            {
+              "id": "q5",
               "type": "L06",
               "prompt": {
                 "id": "Tolong potong dagingnya."
               },
               "tokens": ["肉", "を", "きって", "ください"],
-              "distractors": ["つくりかた", "と"],
+              "distractors": ["ついでに", "ので"],
               "items": ["pattern:te-kudasai", "vocab:niku", "vocab:kirimasu"]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Di musim dingin, hidangan panci enak.",
-                "before": "冬は、",
-                "after": "料理がおいしいです。"
-              },
-              "choices": ["なべ", "しょうゆ", "野菜"],
-              "answer": "なべ",
-              "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"]
-            },
-            {
               "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Sayurnya saya panggang, bukan direbus."
-              },
-              "choices": [
-                "野菜をゆでるかわりに、やきました。",
-                "朝、パンをやきました。",
-                "私が料理を作るかわりに、そうじをしてくれる？"
-              ],
-              "answer": "野菜をゆでるかわりに、やきました。",
-              "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日は、私が料理の当番です。",
-                "audioText": "きょうは わたしがりょうりのとうばんです"
-              },
-              "tokens": ["Hari", "ini", "giliran", "saya", "masak"],
-              "distractors": ["sayur", "gula", "merebus"],
-              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "となりのおばあさんのかわりに ごみのとうばんをします",
-              "choices": [
-                "隣のおばあさんのかわりに、ごみの当番をします。",
-                "隣のおばあさんに会うたびに、野菜をもらいます。",
-                "隣のおばあさんに、なべ料理のつくりかたをならいました。"
-              ],
-              "answer": "隣のおばあさんのかわりに、ごみの当番をします。",
-              "items": [
-                "pattern:kawari-ni",
-                "vocab:tonari",
-                "vocab:obaasan",
-                "vocab:gomi",
-                "vocab:touban",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Sekalian gulanya juga, ya.",
                 "before": "",
                 "after": "、さとうもおねがいします。"
               },
-              "choices": ["ついでに", "だんだん", "いやいや"],
+              "choices": ["ついでに", "それぞれ", "実は"],
               "answer": "ついでに",
               "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Masakan nenek rasanya lembut."
+              },
+              "choices": [
+                "おばあさんの料理は、あじがやさしいです。",
+                "今日は、私が料理の当番です。",
+                "私は料理をするのが好きです。"
+              ],
+              "answer": "おばあさんの料理は、あじがやさしいです。",
+              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "今日は、私が料理の当番です。",
+                "audioText": "きょうは わたしがりょうりのとうばんです"
+              },
+              "tokens": ["Hari", "ini", "giliran", "saya", "masak"],
+              "distractors": ["gula", "sayur", "memotong"],
+              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ふゆは なべりょうりがおいしいです",
+              "choices": [
+                "冬は、なべ料理がおいしいです。",
+                "今日は、私が料理の当番です。",
+                "冬になるたびに、母はなべ料理を作ります。"
+              ],
+              "answer": "冬は、なべ料理がおいしいです。",
+              "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Masakan nenek rasanya lembut."
+                "id": "Sayurnya saya panggang, bukan direbus."
               },
-              "tokens": ["おばあさん", "の", "料理", "は", "あじ", "が", "やさしい", "です"],
-              "distractors": ["きります", "ね"],
-              "items": ["vocab:obaasan", "vocab:ryouri", "vocab:aji", "vocab:yasashii"]
+              "tokens": ["野菜", "を", "ゆでる", "かわりに", "やきました"],
+              "distractors": ["つくりかた", "ために"],
+              "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"]
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L09",
               "prompt": {
-                "jp": "パンをやくたびに、家族がよろこびます。",
-                "audioText": "パンをやくたびに かぞくがよろこびます"
+                "id": "Setiap kali saya memanggang roti, keluarga saya senang.",
+                "before": "パンを",
+                "after": "たびに、家族がよろこびます。"
               },
-              "choices": [
-                "Setiap kali saya memanggang roti, keluarga saya senang.",
-                "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
-                "Pagi tadi saya memanggang roti."
-              ],
-              "answer": "Setiap kali saya memanggang roti, keluarga saya senang.",
+              "choices": ["やく", "きる", "ゆでる"],
+              "answer": "やく",
               "items": [
                 "pattern:tabi-ni",
                 "vocab:pan",
@@ -2090,17 +2067,25 @@
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Hari ini giliran saya masak."
+                "jp": "隣のおばあさんのかわりに、ごみの当番をします。",
+                "audioText": "となりのおばあさんのかわりに ごみのとうばんをします"
               },
               "choices": [
-                "今日は、私が料理の当番です。",
-                "来週は、私がごみの当番です。",
-                "私は料理をするのが好きです。"
+                "Saya ambil giliran sampah menggantikan nenek sebelah.",
+                "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
+                "Saya belajar cara membuat hidangan panci dari nenek sebelah."
               ],
-              "answer": "今日は、私が料理の当番です。",
-              "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"],
+              "answer": "Saya ambil giliran sampah menggantikan nenek sebelah.",
+              "items": [
+                "pattern:kawari-ni",
+                "vocab:tonari",
+                "vocab:obaasan",
+                "vocab:gomi",
+                "vocab:touban",
+                "vocab:shimasu"
+              ],
               "bare": true
             }
           ]
@@ -2152,28 +2137,20 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Ibu saya membuat bekal menggantikan ayah saya."
+                "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
               },
-              "tokens": ["父", "の", "かわりに", "母", "が", "おべんとう", "を", "作りました"],
-              "distractors": ["当番", "から"],
-              "items": [
-                "pattern:kawari-ni",
-                "vocab:chichi",
-                "vocab:haha",
-                "vocab:obentou",
-                "vocab:tsukurimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos.",
-                "before": "ごみを出す",
-                "after": "、ポストにてがみを入れました。"
-              },
-              "choices": ["ついでに", "べつに", "まっすぐ"],
-              "answer": "ついでに",
+              "tokens": [
+                "ごみ",
+                "を",
+                "出す",
+                "ついでに",
+                "ポスト",
+                "に",
+                "てがみ",
+                "を",
+                "入れました"
+              ],
+              "distractors": ["さとう", "ために"],
               "items": [
                 "pattern:tsuide-ni",
                 "vocab:gomi",
@@ -2185,34 +2162,23 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Setiap kali jalan-jalan, saya beli oleh-oleh.",
+                "before": "りょこうのたびに、おみやげを",
+                "after": "。"
+              },
+              "choices": ["買います", "きります", "やきます"],
+              "answer": "買います",
+              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
+            },
+            {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya memotong sayur di atas talenan."
+                "id": "Saya belajar cara membuat hidangan panci dari nenek sebelah."
               },
-              "choices": [
-                "まないたで野菜をきります。",
-                "スーパーに行くたびに、野菜を買います。",
-                "野菜をゆでるかわりに、やきました。"
-              ],
-              "answer": "まないたで野菜をきります。",
-              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "たまごをゆでてください。",
-                "audioText": "たまごをゆでてください"
-              },
-              "tokens": ["Tolong", "rebus", "telurnya"],
-              "distractors": ["memotong", "gula", "sayur"],
-              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "となりのおばあさんに なべりょうりのつくりかたをならいました",
               "choices": [
                 "隣のおばあさんに、なべ料理のつくりかたをならいました。",
                 "隣のおばあさんに会うたびに、野菜をもらいます。",
@@ -2229,16 +2195,39 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "まないたで野菜をきります。",
+                "audioText": "まないたでやさいをきります"
+              },
+              "tokens": ["Saya", "memotong", "sayur", "di", "atas", "talenan"],
+              "distractors": ["merebus", "gula", "batuk"],
+              "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "たまごをゆでてください",
+              "choices": [
+                "たまごをゆでてください。",
+                "さとうを少し入れてください。",
+                "この料理のつくりかたを、おしえてください。"
+              ],
+              "answer": "たまごをゆでてください。",
+              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Setiap kali jalan-jalan, saya beli oleh-oleh.",
-                "before": "りょこうのたびに、",
-                "after": "を買います。"
+                "id": "Saya tukar giliran dengan teman.",
+                "before": "友だちと",
+                "after": "をこうたいしました。"
               },
-              "choices": ["おみやげ", "おべんとう", "なべ"],
-              "answer": "おみやげ",
-              "items": ["pattern:tabi-ni", "vocab:ryokou", "vocab:omiyage", "vocab:kaimasu"]
+              "choices": ["当番", "ざいりょう", "さとう"],
+              "answer": "当番",
+              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
             },
             {
               "id": "q9",
@@ -2247,48 +2236,42 @@
                 "id": "Bahan hidangan pancinya sudah saya potong semua."
               },
               "tokens": ["なべ", "の", "ざいりょう", "は", "全部", "きりました"],
-              "distractors": ["野菜", "より"],
+              "distractors": ["まないた", "を"],
               "items": ["vocab:nabe", "vocab:zairyou", "vocab:zenbu", "vocab:kirimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "友だちと当番をこうたいしました。",
-                "audioText": "ともだちととうばんをこうたいしました"
+                "jp": "父のかわりに、母がおべんとうを作りました。",
+                "audioText": "ちちのかわりに ははがおべんとうをつくりました"
               },
               "choices": [
-                "Saya tukar giliran dengan teman.",
-                "Saya mencoba membuka jendela, tapi tidak bisa terbuka.",
-                "Saya ngobrol dengan teman di kafe."
+                "Ibu saya membuat bekal menggantikan ayah saya.",
+                "Saya masak menggantikan ibu saya.",
+                "Ibu menyiapkan pesta untuk saya."
               ],
-              "answer": "Saya tukar giliran dengan teman.",
-              "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
+              "answer": "Ibu saya membuat bekal menggantikan ayah saya.",
+              "items": [
+                "pattern:kawari-ni",
+                "vocab:chichi",
+                "vocab:haha",
+                "vocab:obentou",
+                "vocab:tsukurimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Tolong rebus telurnya."
+                "id": "Ibu saya membuat bekal menggantikan ayah saya."
               },
               "choices": [
-                "たまごをゆでてください。",
-                "たまごをください。",
-                "さとうを少し入れてください。"
+                "父のかわりに、母がおべんとうを作りました。",
+                "母のかわりに、私が料理を作ります。",
+                "母がパーティーのじゅんびをしてくれました。"
               ],
-              "answer": "たまごをゆでてください。",
-              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "父のかわりに、母がおべんとうを作りました。",
-                "audioText": "ちちのかわりに ははがおべんとうをつくりました"
-              },
-              "tokens": ["Ibu", "saya", "membuat", "bekal", "menggantikan", "ayah", "saya"],
-              "distractors": ["sayur", "merebus", "gula"],
+              "answer": "父のかわりに、母がおべんとうを作りました。",
               "items": [
                 "pattern:kawari-ni",
                 "vocab:chichi",
@@ -2296,6 +2279,18 @@
                 "vocab:obentou",
                 "vocab:tsukurimasu"
               ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "たまごをゆでてください。",
+                "audioText": "たまごをゆでてください"
+              },
+              "tokens": ["Tolong", "rebus", "telurnya"],
+              "distractors": ["memotong", "gula", "sayur"],
+              "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"],
               "bare": true
             }
           ]
@@ -2313,7 +2308,7 @@
         "prompt": {
           "id": "kecap asin"
         },
-        "choices": ["しょうゆ", "こうたい", "おべんとう"],
+        "choices": ["しょうゆ", "こうたい", "野菜"],
         "answer": "しょうゆ",
         "items": ["vocab:shouyu"]
       },
@@ -2324,12 +2319,7 @@
           "jp": "つくりかた",
           "audioText": "つくりかた"
         },
-        "choices": [
-          "cara membuat",
-          "bekal makanan",
-          "panci; hidangan panci",
-          "bergantian, tukar giliran"
-        ],
+        "choices": ["cara membuat", "panci; hidangan panci", "gula", "talenan"],
         "answer": "cara membuat",
         "items": ["vocab:tsukurikata"]
       },
@@ -2360,13 +2350,83 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu bilang hari ini dia malas masak. Kamu menawarkan tukar tugas:",
-          "jp": "今日は、私が料理の当番です。"
+          "id": "Temanmu bilang mau ke supermarket. Kamu titip sesuatu:",
+          "jp": "スーパーに行くたびに、野菜を買います。"
         },
         "choices": [
+          "買いものに行くついでに、しょうゆを買ってくれる？",
+          "私の部屋は三階です。",
+          "まないたを洗ってください。"
+        ],
+        "answer": "買いものに行くついでに、しょうゆを買ってくれる？",
+        "items": [
+          "pattern:tsuide-ni",
+          "pattern:te-kuremasu",
+          "vocab:kaimono",
+          "vocab:ikimasu",
+          "vocab:tsuideni",
+          "vocab:shouyu",
+          "vocab:kaimasu",
+          "vocab:kuremasu"
+        ]
+      },
+      {
+        "id": "t5",
+        "type": "L09",
+        "prompt": {
+          "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur.",
+          "before": "隣のおばあさんに会うたびに、",
+          "after": "をもらいます。"
+        },
+        "choices": ["野菜", "さとう", "こうたい"],
+        "answer": "野菜",
+        "items": [
+          "pattern:tabi-ni",
+          "vocab:tonari",
+          "vocab:obaasan",
+          "vocab:aimasu",
+          "vocab:yasai",
+          "vocab:moraimasu"
+        ]
+      },
+      {
+        "id": "t6",
+        "type": "L06",
+        "prompt": {
+          "id": "Saya masak menggantikan ibu saya."
+        },
+        "tokens": ["母", "の", "かわりに", "私", "が", "料理", "を", "作ります"],
+        "distractors": ["ざいりょう", "いけません"],
+        "items": [
+          "pattern:kawari-ni",
+          "vocab:haha",
+          "vocab:watashi",
+          "vocab:ryouri",
+          "vocab:tsukurimasu"
+        ]
+      },
+      {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya tukar giliran dengan teman."
+        },
+        "choices": [
+          "友だちと当番をこうたいしました。",
+          "ひさしぶりに、友だちとカフェでおしゃべりしました。",
+          "カフェで、友だちとおしゃべりしました。"
+        ],
+        "answer": "友だちと当番をこうたいしました。",
+        "items": ["vocab:tomodachi", "vocab:touban", "vocab:koutai", "vocab:shimasu"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "わたしがりょうりをつくるかわりに そうじをしてくれる",
+        "choices": [
           "私が料理を作るかわりに、そうじをしてくれる？",
-          "この料理は、どんなあじですか。",
-          "来週は、私がごみの当番です。"
+          "母が料理をしているあいだに、私はそうじをしました。",
+          "母のかわりに、私が料理を作ります。"
         ],
         "answer": "私が料理を作るかわりに、そうじをしてくれる？",
         "items": [
@@ -2380,34 +2440,14 @@
         ]
       },
       {
-        "id": "t5",
-        "type": "L09",
-        "prompt": {
-          "id": "Sekalian belanja, tolong belikan kecap asin, ya?",
-          "before": "買いものに行く",
-          "after": "、しょうゆを買ってくれる？"
-        },
-        "choices": ["ついでに", "ぜったい", "もし"],
-        "answer": "ついでに",
-        "items": [
-          "pattern:tsuide-ni",
-          "pattern:te-kuremasu",
-          "vocab:kaimono",
-          "vocab:ikimasu",
-          "vocab:tsuideni",
-          "vocab:shouyu",
-          "vocab:kaimasu",
-          "vocab:kuremasu"
-        ]
-      },
-      {
-        "id": "t6",
+        "id": "t9",
         "type": "L06",
         "prompt": {
-          "id": "Waktu ke supermarket, saya beli sayur."
+          "jp": "スーパーに行ったとき、野菜を買いました。",
+          "audioText": "スーパーにいったとき やさいをかいました"
         },
-        "tokens": ["スーパー", "に", "行った", "とき", "野菜", "を", "買いました"],
-        "distractors": ["つくりかた", "だけ"],
+        "tokens": ["Waktu", "ke", "supermarket", "saya", "beli", "sayur"],
+        "distractors": ["merebus", "memotong", "gula"],
         "items": [
           "pattern:toki",
           "vocab:suupaa",
@@ -2418,161 +2458,132 @@
         ]
       },
       {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya ambil giliran sampah menggantikan nenek sebelah."
-        },
-        "choices": [
-          "隣のおばあさんのかわりに、ごみの当番をします。",
-          "隣のおばあさんに、なべ料理のつくりかたをならいました。",
-          "隣のおばあさんに会うたびに、野菜をもらいます。"
-        ],
-        "answer": "隣のおばあさんのかわりに、ごみの当番をします。",
-        "items": [
-          "pattern:kawari-ni",
-          "vocab:tonari",
-          "vocab:obaasan",
-          "vocab:gomi",
-          "vocab:touban",
-          "vocab:shimasu"
-        ]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "しょうゆがありません",
-        "choices": [
-          "しょうゆがありません。",
-          "今日は時間がありません。",
-          "隣のおばあさんは毎日いるから、るすのはずがありません。"
-        ],
-        "answer": "しょうゆがありません。",
-        "items": ["vocab:shouyu", "vocab:arimasu"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "ついでに、さとうもおねがいします。",
-          "audioText": "ついでに さとうもおねがいします"
-        },
-        "tokens": ["Sekalian", "gulanya", "juga", "ya"],
-        "distractors": ["merebus", "sayur", "memotong"],
-        "items": ["vocab:tsuideni", "vocab:satou", "vocab:onegaishimasu"]
-      },
-      {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "そうじの当番は、こうたいでします。",
-          "audioText": "そうじのとうばんは こうたいでします"
+          "jp": "野菜をゆでるかわりに、やきました。",
+          "audioText": "やさいをゆでるかわりに やきました"
         },
         "choices": [
-          "Giliran bersih-bersih dilakukan bergantian.",
-          "Saya ambil giliran sampah menggantikan nenek sebelah.",
-          "Hari ini giliran saya masak."
+          "Sayurnya saya panggang, bukan direbus.",
+          "Ibu saya membuat bekal menggantikan ayah saya.",
+          "Pagi tadi saya memanggang roti."
         ],
-        "answer": "Giliran bersih-bersih dilakukan bergantian.",
-        "items": ["vocab:touban", "vocab:koutai", "vocab:shimasu"]
+        "answer": "Sayurnya saya panggang, bukan direbus.",
+        "items": ["pattern:kawari-ni", "vocab:yasai", "vocab:yudemasu", "vocab:yakimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Saya memotong sayur di atas talenan."
+          "id": "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
         },
-        "tokens": ["まないた", "で", "野菜", "を", "きります"],
-        "distractors": ["おべんとう", "ながら"],
-        "items": ["vocab:manaita", "vocab:yasai", "vocab:kirimasu"]
+        "tokens": ["ごみ", "を", "出す", "ついでに", "ポスト", "に", "てがみ", "を", "入れました"],
+        "distractors": ["やきます", "ところです"],
+        "items": [
+          "pattern:tsuide-ni",
+          "vocab:gomi",
+          "vocab:dashimasu",
+          "vocab:tsuideni",
+          "vocab:posuto",
+          "vocab:tegami",
+          "vocab:iremasu"
+        ]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Gantinya aku yang masak, kamu yang bersih-bersih, ya?",
-          "before": "私が料理を作るかわりに、そうじをして",
-          "after": "？"
+          "id": "Tolong rebus telurnya.",
+          "before": "たまごを",
+          "after": "ください。"
         },
-        "choices": ["くれる", "きる", "ゆでる"],
-        "answer": "くれる",
-        "items": [
-          "pattern:kawari-ni",
-          "pattern:te-kuremasu",
-          "vocab:watashi",
-          "vocab:ryouri",
-          "vocab:tsukurimasu",
-          "vocab:shimasu",
-          "vocab:kuremasu"
-        ]
+        "choices": ["ゆでて", "やいて", "きって"],
+        "answer": "ゆでて",
+        "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "らいしゅうは わたしがごみのとうばんです",
+        "audioText": "ちちのかわりに ははがおべんとうをつくりました",
         "choices": [
-          "来週は、私がごみの当番です。",
-          "今日は、私が料理の当番です。",
-          "私は料理をするのが好きです。"
+          "父のかわりに、母がおべんとうを作りました。",
+          "母のかわりに、私が料理を作ります。",
+          "母がパーティーのじゅんびをしてくれました。"
         ],
-        "answer": "来週は、私がごみの当番です。",
-        "items": ["vocab:raishuu", "vocab:watashi", "vocab:gomi", "vocab:touban"]
+        "answer": "父のかわりに、母がおべんとうを作りました。",
+        "items": [
+          "pattern:kawari-ni",
+          "vocab:chichi",
+          "vocab:haha",
+          "vocab:obentou",
+          "vocab:tsukurimasu"
+        ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Setiap kali ketemu nenek sebelah, saya dapat sayur."
+          "id": "Hari ini giliran saya masak."
         },
         "choices": [
-          "隣のおばあさんに会うたびに、野菜をもらいます。",
-          "隣のおばあさんに、なべ料理のつくりかたをならいました。",
-          "隣のおばあさんのかわりに、ごみの当番をします。"
+          "今日は、私が料理の当番です。",
+          "来週は、私がごみの当番です。",
+          "私は料理をするのが好きです。"
         ],
-        "answer": "隣のおばあさんに会うたびに、野菜をもらいます。",
-        "items": [
-          "pattern:tabi-ni",
-          "vocab:tonari",
-          "vocab:obaasan",
-          "vocab:aimasu",
-          "vocab:yasai",
-          "vocab:moraimasu"
-        ]
+        "answer": "今日は、私が料理の当番です。",
+        "items": ["vocab:kyou", "vocab:watashi", "vocab:ryouri", "vocab:touban"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Tolong masukkan sedikit gula.",
-          "before": "",
-          "after": "を少し入れてください。"
+          "id": "Sekalian jalan-jalan, saya mampir ke kantor pos.",
+          "before": "さんぽの",
+          "after": "、ゆうびんきょくへ行きました。"
         },
-        "choices": ["さとう", "あじ", "こうたい"],
-        "answer": "さとう",
-        "items": ["pattern:te-kudasai", "vocab:satou", "vocab:sukoshi", "vocab:iremasu"],
+        "choices": ["ついでに", "ときどき", "それぞれ"],
+        "answer": "ついでに",
+        "items": [
+          "pattern:tsuide-ni",
+          "vocab:sanpo",
+          "vocab:tsuideni",
+          "vocab:yuubinkyoku",
+          "vocab:ikimasu"
+        ],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Tolong rebus telurnya."
+          "id": "Kecap asinnya tidak ada."
         },
-        "choices": ["たまごをゆでてください。", "たまごをください。", "まないたを洗ってください。"],
-        "answer": "たまごをゆでてください。",
-        "items": ["pattern:te-kudasai", "vocab:tamago", "vocab:yudemasu"],
+        "choices": [
+          "しょうゆがありません。",
+          "今日は時間がありません。",
+          "実は、ぶたまんを食べたことがありません。"
+        ],
+        "answer": "しょうゆがありません。",
+        "items": ["vocab:shouyu", "vocab:arimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "冬は、なべ料理がおいしいです。",
-          "audioText": "ふゆは なべりょうりがおいしいです"
+          "jp": "この料理のつくりかたを、おしえてください。",
+          "audioText": "このりょうりのつくりかたを おしえてください"
         },
-        "tokens": ["Di", "musim", "dingin", "hidangan", "panci", "enak"],
-        "distractors": ["sayur", "gula", "merebus"],
-        "items": ["vocab:fuyu", "vocab:nabe", "vocab:ryouri", "vocab:oishii"],
+        "tokens": ["Tolong", "ajari", "saya", "cara", "membuat", "masakan", "ini"],
+        "distractors": ["sayur", "gula", "memotong"],
+        "items": [
+          "pattern:te-kudasai",
+          "vocab:kono",
+          "vocab:ryouri",
+          "vocab:tsukurikata",
+          "vocab:oshiemasu"
+        ],
         "bare": true
       }
     ]

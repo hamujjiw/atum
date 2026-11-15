@@ -37,7 +37,7 @@
               "prompt": {
                 "id": "gempa bumi"
               },
-              "choices": ["地震", "ひらがな", "遅れます", "たくはいびん"],
+              "choices": ["地震", "なつ", "まけます", "さびしい"],
               "answer": "地震",
               "items": ["vocab:jishin"]
             },
@@ -48,7 +48,7 @@
                 "jp": "かくれます",
                 "audioText": "かくれます"
               },
-              "choices": ["bersembunyi, berlindung", "memanggil", "bangun"],
+              "choices": ["bersembunyi, berlindung", "mencari", "licin, terpeleset"],
               "answer": "bersembunyi, berlindung",
               "items": ["vocab:kakuremasu"]
             },
@@ -78,109 +78,109 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kalau hujan, saya di rumah saja."
+                "id": "Kalau tidak paham, silakan tanya ke guru."
               },
-              "tokens": ["雨", "が", "ふったら", "うちに", "います"],
-              "distractors": ["かくれます", "じゃないです"],
-              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+              "tokens": ["わからない", "場合", "は", "先生", "に", "聞いて", "ください"],
+              "distractors": ["地震", "います"],
+              "items": [
+                "pattern:baai",
+                "pattern:te-kudasai",
+                "vocab:wakarimasu",
+                "vocab:sensei",
+                "vocab:kikimasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kalau tidak paham, silakan tanya ke guru.",
+                "id": "Kalau hujan, saya di rumah saja.",
                 "before": "",
-                "after": "場合は、先生に聞いてください。"
+                "after": "がふったら、うちにいます。"
               },
-              "choices": ["わからない", "かくれない", "乗らない"],
-              "answer": "わからない",
-              "items": [
-                "pattern:baai",
-                "pattern:te-kudasai",
-                "vocab:wakarimasu",
-                "vocab:sensei",
-                "vocab:kikimasu"
-              ]
+              "choices": ["雨", "地震", "しゅみ"],
+              "answer": "雨",
+              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Ayo berlindung di bawah meja."
+                "id": "Kemarin ada gempa kecil."
               },
-              "choices": [
-                "つくえの下にかくれましょう。",
-                "地震の場合は、つくえの下にかくれてください。",
-                "つくえの下に何がありますか。"
-              ],
-              "answer": "つくえの下にかくれましょう。",
-              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "きのう、小さい地震がありました。",
-                "audioText": "きのう ちいさいじしんがありました"
-              },
-              "tokens": ["Kemarin", "ada", "gempa", "kecil"],
-              "distractors": ["bermain", "bertemu", "gunting"],
-              "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "きのう ちいさいじしんがありました",
               "choices": [
                 "きのう、小さい地震がありました。",
-                "ドアにふざいひょうがありました。",
-                "きのうからぐあいがよくないんです。"
+                "きのうからせきが出るんです。",
+                "ドアにふざいひょうがありました。"
               ],
               "answer": "きのう、小さい地震がありました。",
               "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "つくえの下にかくれましょう。",
+                "audioText": "つくえのしたにかくれましょう"
+              },
+              "tokens": ["Ayo", "berlindung", "di", "bawah", "meja"],
+              "distractors": ["siapa", "lima", "meminjam"],
+              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "あめがふったら うちにいます",
+              "choices": [
+                "雨がふったら、うちにいます。",
+                "今、雨がふっています。",
+                "雨がふっていますから、うちでテレビを見ます。"
+              ],
+              "answer": "雨がふったら、うちにいます。",
+              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Kalau hujan, saya di rumah saja.",
-                "before": "雨がふったら、うちに",
+                "id": "Ayo berlindung di bawah meja.",
+                "before": "つくえの下に",
                 "after": "。"
               },
-              "choices": ["います", "かくれます", "歩きます"],
-              "answer": "います",
-              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:imasu"]
+              "choices": ["かくれましょう", "終わりましょう", "言いましょう"],
+              "answer": "かくれましょう",
+              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kalau tidak paham, silakan tanya ke guru."
+                "id": "Kemarin ada gempa kecil."
               },
-              "tokens": ["わからない", "場合", "は", "先生", "に", "聞いて", "ください"],
-              "distractors": ["かくれます", "も"],
+              "tokens": ["きのう", "小さい", "地震", "が", "ありました"],
+              "distractors": ["かくれます", "んですか"],
+              "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "わからない場合は、先生に聞いてください。",
+                "audioText": "わからないばあいは せんせいにきいてください"
+              },
+              "choices": [
+                "Kalau tidak paham, silakan tanya ke guru.",
+                "Kalau terjadi gempa, berlindunglah di bawah meja.",
+                "Biar saya yang bayar celemeknya."
+              ],
+              "answer": "Kalau tidak paham, silakan tanya ke guru.",
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
                 "vocab:wakarimasu",
                 "vocab:sensei",
                 "vocab:kikimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "つくえの下にかくれましょう。",
-                "audioText": "つくえのしたにかくれましょう"
-              },
-              "choices": [
-                "Ayo berlindung di bawah meja.",
-                "Kalau terjadi gempa, berlindunglah di bawah meja.",
-                "Di bawah meja ada apa?"
               ],
-              "answer": "Ayo berlindung di bawah meja.",
-              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"],
               "bare": true
             },
             {
@@ -191,8 +191,8 @@
               },
               "choices": [
                 "地震の場合は、つくえの下にかくれてください。",
-                "わからない場合は、先生に聞いてください。",
-                "つくえの下にかくれましょう。"
+                "つくえの下にかくれましょう。",
+                "わからない場合は、先生に聞いてください。"
               ],
               "answer": "地震の場合は、つくえの下にかくれてください。",
               "items": [
@@ -216,7 +216,7 @@
               "prompt": {
                 "id": "pintu darurat"
               },
-              "choices": ["非常口", "地震", "ふります", "もも"],
+              "choices": ["非常口", "地震", "しょほうせん", "子ども"],
               "answer": "非常口",
               "items": ["vocab:hijouguchi"]
             },
@@ -227,7 +227,7 @@
               "prompt": {
                 "id": "tangga"
               },
-              "choices": ["かいだん", "地震", "非常口", "おにぎり"],
+              "choices": ["かいだん", "地震", "非常口", "まくら"],
               "answer": "かいだん",
               "items": ["vocab:kaidan"]
             },
@@ -238,56 +238,44 @@
                 "id": "Tangganya ada di sebelah pintu darurat."
               },
               "tokens": ["かいだん", "は", "非常口", "の", "隣", "に", "あります"],
-              "distractors": ["地震", "よ"],
+              "distractors": ["かくれます", "んです"],
               "items": ["vocab:kaidan", "vocab:hijouguchi", "vocab:tonari", "vocab:arimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Tolong turuni tangganya pelan-pelan.",
+                "id": "Pintu daruratnya di mana?",
                 "before": "",
-                "after": "は、ゆっくり降りてください。"
+                "after": "はどこですか。"
               },
-              "choices": ["かいだん", "非常口", "地震"],
-              "answer": "かいだん",
-              "items": ["pattern:te-kudasai", "vocab:kaidan", "vocab:yukkuri", "vocab:orimasu"]
+              "choices": ["非常口", "地震", "かいだん"],
+              "answer": "非常口",
+              "items": ["vocab:hijouguchi", "vocab:doko"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Ayo berlindung di bawah meja."
+                "id": "Tolong turuni tangganya pelan-pelan."
               },
               "choices": [
-                "つくえの下にかくれましょう。",
-                "地震の場合は、つくえの下にかくれてください。",
-                "つくえの下に何がありますか。"
+                "かいだんは、ゆっくり降りてください。",
+                "地震の場合は、かいだんを使ってください。",
+                "雨のときは、ゆっくり運転してください。"
               ],
-              "answer": "つくえの下にかくれましょう。",
-              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
+              "answer": "かいだんは、ゆっくり降りてください。",
+              "items": ["pattern:te-kudasai", "vocab:kaidan", "vocab:yukkuri", "vocab:orimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "非常口はどこですか。",
-                "audioText": "ひじょうぐちはどこですか"
+                "jp": "わからない場合は、先生に聞いてください。",
+                "audioText": "わからないばあいは せんせいにきいてください"
               },
-              "tokens": ["Pintu", "daruratnya", "di", "mana"],
-              "distractors": ["tangga", "meminjamkan", "ringan"],
-              "items": ["vocab:hijouguchi", "vocab:doko"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "わからないばあいは せんせいにきいてください",
-              "choices": [
-                "わからない場合は、先生に聞いてください。",
-                "地震の場合は、つくえの下にかくれてください。",
-                "地震の場合は、かいだんを使ってください。"
-              ],
-              "answer": "わからない場合は、先生に聞いてください。",
+              "tokens": ["Kalau", "tidak", "paham", "silakan", "tanya", "ke", "guru"],
+              "distractors": ["tangga", "selimut", "nenek"],
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
@@ -297,32 +285,27 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "つくえのしたにかくれましょう",
+              "choices": [
+                "つくえの下にかくれましょう。",
+                "地震の場合は、つくえの下にかくれてください。",
+                "つくえの下に何がありますか。"
+              ],
+              "answer": "つくえの下にかくれましょう。",
+              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kalau terjadi gempa, berlindunglah di bawah meja.",
-                "before": "",
-                "after": "の場合は、つくえの下にかくれてください。"
+                "id": "Kalau terjadi gempa, pakailah tangga.",
+                "before": "地震の場合は、",
+                "after": "を使ってください。"
               },
-              "choices": ["地震", "非常口", "かいだん"],
-              "answer": "地震",
-              "items": [
-                "pattern:baai",
-                "pattern:te-kudasai",
-                "vocab:jishin",
-                "vocab:tsukue",
-                "vocab:shita",
-                "vocab:kakuremasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau terjadi gempa, pakailah tangga."
-              },
-              "tokens": ["地震", "の", "場合", "は", "かいだん", "を", "使って", "ください"],
-              "distractors": ["かくれます", "だけ"],
+              "choices": ["かいだん", "非常口", "セーター"],
+              "answer": "かいだん",
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
@@ -332,19 +315,36 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Ayo berlindung di bawah meja."
+              },
+              "tokens": ["つくえ", "の", "下", "に", "かくれましょう"],
+              "distractors": ["かいだん", "を"],
+              "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "かいだんは、非常口の隣にあります。",
-                "audioText": "かいだんは ひじょうぐちのとなりにあります"
+                "jp": "地震の場合は、つくえの下にかくれてください。",
+                "audioText": "じしんのばあいは つくえのしたにかくれてください"
               },
               "choices": [
-                "Tangganya ada di sebelah pintu darurat.",
-                "Kuncinya sudah ditaruh di atas meja.",
-                "Toilet ada di sebelah kanan lift."
+                "Kalau terjadi gempa, berlindunglah di bawah meja.",
+                "Kalau terjadi gempa, pakailah tangga.",
+                "Ayo berlindung di bawah meja."
               ],
-              "answer": "Tangganya ada di sebelah pintu darurat.",
-              "items": ["vocab:kaidan", "vocab:hijouguchi", "vocab:tonari", "vocab:arimasu"]
+              "answer": "Kalau terjadi gempa, berlindunglah di bawah meja.",
+              "items": [
+                "pattern:baai",
+                "pattern:te-kudasai",
+                "vocab:jishin",
+                "vocab:tsukue",
+                "vocab:shita",
+                "vocab:kakuremasu"
+              ]
             },
             {
               "id": "q11",
@@ -375,7 +375,7 @@
                 "audioText": "じしんのばあいは つくえのしたにかくれてください"
               },
               "tokens": ["Kalau", "terjadi", "gempa", "berlindunglah", "di", "bawah", "meja"],
-              "distractors": ["tangga", "keluarga", "berkemah"],
+              "distractors": ["tangga", "besar", "tiket"],
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
@@ -397,7 +397,7 @@
                 "jp": "逃げます",
                 "audioText": "にげます"
               },
-              "choices": ["lari menyelamatkan diri", "bersembunyi, berlindung", "membuat"],
+              "choices": ["lari menyelamatkan diri", "bersembunyi, berlindung", "minum"],
               "answer": "lari menyelamatkan diri",
               "items": ["vocab:nigemasu"]
             },
@@ -430,23 +430,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Pintu daruratnya di mana?"
+                "id": "Cepat, selamatkan diri!"
               },
-              "tokens": ["非常口", "は", "どこ", "です", "か"],
-              "distractors": ["かいだん", "いけません"],
-              "items": ["vocab:hijouguchi", "vocab:doko"]
+              "tokens": ["早く", "逃げて", "ください"],
+              "distractors": ["非常口", "くれました"],
+              "items": ["pattern:te-kudasai", "vocab:nigemasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Cepat, selamatkan diri!",
-                "before": "早く",
+                "id": "Tenang dulu.",
+                "before": "",
                 "after": "ください。"
               },
-              "choices": ["逃げて", "落ち着いて", "かくれて"],
-              "answer": "逃げて",
-              "items": ["pattern:te-kudasai", "vocab:nigemasu"]
+              "choices": ["落ち着いて", "かくれて", "逃げて"],
+              "answer": "落ち着いて",
+              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"]
             },
             {
               "id": "q6",
@@ -476,7 +476,7 @@
                 "audioText": "じしんのばあいは かいだんをつかってください"
               },
               "tokens": ["Kalau", "terjadi", "gempa", "pakailah", "tangga"],
-              "distractors": ["memuji", "jauh", "paspor"],
+              "distractors": ["tas", "perabot", "earphone"],
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
@@ -488,13 +488,35 @@
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "おちついて ひじょうぐちからにげてください",
+              "audioText": "きのう ちいさいじしんがありました",
               "choices": [
-                "落ち着いて、非常口から逃げてください。",
-                "落ち着いてください。",
-                "早く逃げてください。"
+                "きのう、小さい地震がありました。",
+                "きのうからぐあいがよくないんです。",
+                "きのうからせきが出るんです。"
               ],
-              "answer": "落ち着いて、非常口から逃げてください。",
+              "answer": "きのう、小さい地震がありました。",
+              "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Pintu daruratnya di mana?",
+                "before": "",
+                "after": "はどこですか。"
+              },
+              "choices": ["非常口", "かいだん", "地震"],
+              "answer": "非常口",
+              "items": ["vocab:hijouguchi", "vocab:doko"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Tenang, lalu keluar lewat pintu darurat."
+              },
+              "tokens": ["落ち着いて", "非常口", "から", "逃げて", "ください"],
+              "distractors": ["落ち着きます", "も"],
               "items": [
                 "pattern:te-kudasai",
                 "vocab:ochitsukimasu",
@@ -503,62 +525,30 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Kemarin ada gempa kecil.",
-                "before": "きのう、小さい",
-                "after": "がありました。"
-              },
-              "choices": ["地震", "非常口", "かいだん"],
-              "answer": "地震",
-              "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tenang dulu."
-              },
-              "tokens": ["落ち着いて", "ください"],
-              "distractors": ["逃げます", "よ"],
-              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "早く逃げてください。",
-                "audioText": "はやくにげてください"
+                "jp": "非常口はどこですか。",
+                "audioText": "ひじょうぐちはどこですか"
               },
-              "choices": [
-                "Cepat, selamatkan diri!",
-                "Tenang, lalu keluar lewat pintu darurat.",
-                "Hari ini izinkan saya pulang lebih awal."
-              ],
-              "answer": "Cepat, selamatkan diri!",
-              "items": ["pattern:te-kudasai", "vocab:nigemasu"],
+              "choices": ["Pintu daruratnya di mana?", "Gimnya di mana?", "Lokernya di mana?"],
+              "answer": "Pintu daruratnya di mana?",
+              "items": ["vocab:hijouguchi", "vocab:doko"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kalau terjadi gempa, pakailah tangga."
+                "id": "Tenang dulu."
               },
               "choices": [
-                "地震の場合は、かいだんを使ってください。",
-                "地震の場合は、つくえの下にかくれてください。",
-                "逃げる場合は、エレベーターを使わないでください。"
+                "落ち着いてください。",
+                "落ち着いて、非常口から逃げてください。",
+                "早く逃げてください。"
               ],
-              "answer": "地震の場合は、かいだんを使ってください。",
-              "items": [
-                "pattern:baai",
-                "pattern:te-kudasai",
-                "vocab:jishin",
-                "vocab:kaidan",
-                "vocab:tsukaimasu"
-              ],
+              "answer": "落ち着いてください。",
+              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"],
               "bare": true
             }
           ]
@@ -601,7 +591,7 @@
               "prompt": {
                 "id": "tempat evakuasi"
               },
-              "choices": ["ひなんじょ", "地震", "非常口", "かいだん"],
+              "choices": ["ひなんじょ", "かいだん", "地震", "非常口"],
               "answer": "ひなんじょ",
               "items": ["vocab:hinanjo"]
             },
@@ -612,7 +602,7 @@
                 "jp": "ぼうさい",
                 "audioText": "ぼうさい"
               },
-              "choices": ["siaga bencana", "pintu darurat", "tempat evakuasi"],
+              "choices": ["siaga bencana", "tangga", "pintu darurat"],
               "answer": "siaga bencana",
               "items": ["vocab:bousai"]
             },
@@ -625,8 +615,8 @@
               },
               "choices": [
                 "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-                "Seandainya ada gempa, saya pergi ke tempat evakuasi.",
-                "Seandainya ada gempa malam-malam, kamu mau bagaimana?"
+                "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
+                "Seandainya ada gempa, saya pergi ke tempat evakuasi."
               ],
               "answer": "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
               "items": [
@@ -647,7 +637,7 @@
               "choices": [
                 "落ち着いてください。",
                 "落ち着いて、非常口から逃げてください。",
-                "かいだんは、ゆっくり降りてください。"
+                "地震の場合は、かいだんを使ってください。"
               ],
               "answer": "落ち着いてください。",
               "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"]
@@ -656,13 +646,18 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Pintu daruratnya di mana?",
-                "before": "",
-                "after": "はどこですか。"
+                "id": "Tenang, lalu keluar lewat pintu darurat.",
+                "before": "落ち着いて、",
+                "after": "から逃げてください。"
               },
               "choices": ["非常口", "地震", "ぼうさい"],
               "answer": "非常口",
-              "items": ["vocab:hijouguchi", "vocab:doko"]
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:ochitsukimasu",
+                "vocab:hijouguchi",
+                "vocab:nigemasu"
+              ]
             },
             {
               "id": "q6",
@@ -686,7 +681,7 @@
                 "id": "Tempat evakuasinya sekolah itu."
               },
               "tokens": ["ひなんじょ", "は", "あの", "学校", "です"],
-              "distractors": ["かくれます", "ように"],
+              "distractors": ["ぼうさい", "ね"],
               "items": ["vocab:hinanjo", "vocab:ano", "vocab:gakkou"]
             },
             {
@@ -697,7 +692,7 @@
                 "before": "このちいきの",
                 "after": "は、どこですか。"
               },
-              "choices": ["ひなんじょ", "非常口", "地震"],
+              "choices": ["ひなんじょ", "非常口", "かいだん"],
               "answer": "ひなんじょ",
               "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"]
             },
@@ -705,26 +700,8 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kalau nanti ada waktu, saya bantu."
+                "id": "Seandainya ada gempa, saya pergi ke tempat evakuasi."
               },
-              "choices": [
-                "もし時間があったら、てつだいます。",
-                "もし時間があったら、いなかへ帰りたいです。",
-                "あしたは時間があります。"
-              ],
-              "answer": "もし時間があったら、てつだいます。",
-              "items": [
-                "pattern:tara",
-                "vocab:moshi",
-                "vocab:jikan",
-                "vocab:arimasu",
-                "vocab:tetsudaimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "じしんがあったとしたら ひなんじょへいきます",
               "choices": [
                 "地震があったとしたら、ひなんじょへ行きます。",
                 "今、地震があったとしたら、どこへ逃げますか。",
@@ -740,28 +717,53 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "じちかいで ぼうさいについてはなしました",
+              "choices": [
+                "じちかいで、ぼうさいについて話しました。",
+                "友だちと、こうべのりょうりについて話しました。",
+                "学校でしあいがあります。"
+              ],
+              "answer": "じちかいで、ぼうさいについて話しました。",
+              "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "じちかいで、ぼうさいについて話しました。",
-                "audioText": "じちかいで ぼうさいについてはなしました"
+                "jp": "もし時間があったら、てつだいます。",
+                "audioText": "もしじかんがあったら てつだいます"
               },
-              "tokens": ["Di", "perkumpulan", "warga", "kami", "membahas", "siaga", "bencana"],
-              "distractors": ["tangga", "pengantaran", "toko"],
-              "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"],
+              "tokens": ["Kalau", "nanti", "ada", "waktu", "saya", "bantu"],
+              "distractors": ["tangga", "sumpit", "natto"],
+              "items": [
+                "pattern:tara",
+                "vocab:moshi",
+                "vocab:jikan",
+                "vocab:arimasu",
+                "vocab:tetsudaimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Di perkumpulan warga, kami membahas siaga bencana.",
-                "before": "じちかいで、",
-                "after": "について話しました。"
+                "id": "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
+                "before": "今、",
+                "after": "があったとしたら、どこへ逃げますか。"
               },
-              "choices": ["ぼうさい", "かいだん", "地震"],
-              "answer": "ぼうさい",
-              "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"],
+              "choices": ["地震", "かいだん", "ぼうさい"],
+              "answer": "地震",
+              "items": [
+                "pattern:toshitara",
+                "vocab:ima",
+                "vocab:jishin",
+                "vocab:arimasu",
+                "vocab:doko",
+                "vocab:nigemasu"
+              ],
               "bare": true
             }
           ]
@@ -775,7 +777,7 @@
               "prompt": {
                 "id": "senter, lampu"
               },
-              "choices": ["ライト", "ひなんじょ", "地震", "かいだん"],
+              "choices": ["ライト", "非常口", "地震", "ひなんじょ"],
               "answer": "ライト",
               "items": ["vocab:raito"]
             },
@@ -786,7 +788,7 @@
               "prompt": {
                 "id": "botol plastik"
               },
-              "choices": ["ペットボトル", "非常口", "ひなんじょ", "地震"],
+              "choices": ["ペットボトル", "地震", "かいだん", "ライト"],
               "answer": "ペットボトル",
               "items": ["vocab:pettobotoru"]
             },
@@ -799,7 +801,7 @@
               "choices": [
                 "じちかいで、ぼうさいについて話しました。",
                 "友だちと、こうべのりょうりについて話しました。",
-                "きびだんごは岡山で作られています。"
+                "日本語で何と言いますか。"
               ],
               "answer": "じちかいで、ぼうさいについて話しました。",
               "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"]
@@ -820,22 +822,10 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli air botol untuk persiapan."
+                "id": "Saya sudah memasukkan senter ke tas."
               },
-              "tokens": ["ペットボトル", "の", "水", "を", "買っておきます"],
-              "distractors": ["かいだん", "が"],
-              "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sudah memasukkan senter ke tas.",
-                "before": "かばんに",
-                "after": "を入れておきました。"
-              },
-              "choices": ["ライト", "ぼうさい", "かいだん"],
-              "answer": "ライト",
+              "tokens": ["かばん", "に", "ライト", "を", "入れて", "おきました"],
+              "distractors": ["ひなんじょ", "ください"],
               "items": [
                 "pattern:te-okimasu",
                 "vocab:kaban",
@@ -845,58 +835,23 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Tempat evakuasinya sekolah itu.",
+                "before": "",
+                "after": "は、あの学校です。"
+              },
+              "choices": ["ひなんじょ", "ライト", "ペットボトル"],
+              "answer": "ひなんじょ",
+              "items": ["vocab:hinanjo", "vocab:ano", "vocab:gakkou"]
+            },
+            {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Seandainya ada gempa malam-malam, kamu mau bagaimana?"
+                "id": "Kalau terjadi gempa, pakailah tangga."
               },
-              "choices": [
-                "夜、地震があったとしたら、どうしますか。",
-                "今、地震があったとしたら、どこへ逃げますか。",
-                "地震があったとしたら、ひなんじょへ行きます。"
-              ],
-              "answer": "夜、地震があったとしたら、どうしますか。",
-              "items": [
-                "pattern:toshitara",
-                "vocab:yoru",
-                "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:dou",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "今、地震があったとしたら、どこへ逃げますか。",
-                "audioText": "いま じしんがあったとしたら どこへにげますか"
-              },
-              "tokens": [
-                "Seandainya",
-                "sekarang",
-                "ada",
-                "gempa",
-                "kamu",
-                "mau",
-                "lari",
-                "ke",
-                "mana"
-              ],
-              "distractors": ["tangga", "teh", "satu"],
-              "items": [
-                "pattern:toshitara",
-                "vocab:ima",
-                "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:doko",
-                "vocab:nigemasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "じしんのばあいは かいだんをつかってください",
               "choices": [
                 "地震の場合は、かいだんを使ってください。",
                 "地震の場合は、つくえの下にかくれてください。",
@@ -912,14 +867,51 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "夜、地震があったとしたら、どうしますか。",
+                "audioText": "よる じしんがあったとしたら どうしますか"
+              },
+              "tokens": ["Seandainya", "ada", "gempa", "malam-malam", "kamu", "mau", "bagaimana"],
+              "distractors": ["tangga", "minuman", "lantai"],
+              "items": [
+                "pattern:toshitara",
+                "vocab:yoru",
+                "vocab:jishin",
+                "vocab:arimasu",
+                "vocab:dou",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "いま じしんがあったとしたら どこへにげますか",
+              "choices": [
+                "今、地震があったとしたら、どこへ逃げますか。",
+                "夜、地震があったとしたら、どうしますか。",
+                "地震があったとしたら、ひなんじょへ行きます。"
+              ],
+              "answer": "今、地震があったとしたら、どこへ逃げますか。",
+              "items": [
+                "pattern:toshitara",
+                "vocab:ima",
+                "vocab:jishin",
+                "vocab:arimasu",
+                "vocab:doko",
+                "vocab:nigemasu"
+              ]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Tempat evakuasinya sekolah itu."
+                "id": "Saya beli air botol untuk persiapan."
               },
-              "tokens": ["ひなんじょ", "は", "あの", "学校", "です"],
-              "distractors": ["逃げます", "へ"],
-              "items": ["vocab:hinanjo", "vocab:ano", "vocab:gakkou"]
+              "tokens": ["ペットボトル", "の", "水", "を", "買っておきます"],
+              "distractors": ["ライト", "んですか"],
+              "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"]
             },
             {
               "id": "q11",
@@ -929,7 +921,7 @@
                 "before": "",
                 "after": "を付けてください。"
               },
-              "choices": ["ライト", "非常口", "ぼうさい"],
+              "choices": ["ライト", "非常口", "ひなんじょ"],
               "answer": "ライト",
               "items": ["pattern:te-kudasai", "vocab:raito", "vocab:tsukemasu"],
               "bare": true
@@ -938,22 +930,21 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "今、地震があったとしたら、どこへ逃げますか。",
-                "audioText": "いま じしんがあったとしたら どこへにげますか"
+                "jp": "地震の場合は、かいだんを使ってください。",
+                "audioText": "じしんのばあいは かいだんをつかってください"
               },
               "choices": [
-                "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-                "Seandainya ada gempa, saya pergi ke tempat evakuasi.",
-                "Seandainya ada gempa malam-malam, kamu mau bagaimana?"
+                "Kalau terjadi gempa, pakailah tangga.",
+                "Kalau terjadi gempa, berlindunglah di bawah meja.",
+                "Kalau menyelamatkan diri, jangan pakai lift."
               ],
-              "answer": "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
+              "answer": "Kalau terjadi gempa, pakailah tangga.",
               "items": [
-                "pattern:toshitara",
-                "vocab:ima",
+                "pattern:baai",
+                "pattern:te-kudasai",
                 "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:doko",
-                "vocab:nigemasu"
+                "vocab:kaidan",
+                "vocab:tsukaimasu"
               ],
               "bare": true
             }
@@ -968,7 +959,7 @@
               "prompt": {
                 "id": "makanan darurat"
               },
-              "choices": ["非常食", "非常口", "ペットボトル", "地震"],
+              "choices": ["非常食", "ペットボトル", "地震", "非常口"],
               "answer": "非常食",
               "items": ["vocab:hijoushoku"]
             },
@@ -976,41 +967,73 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Makanan daruratnya ada di mana?"
+                "id": "Seandainya air tidak mengalir, saya minum air botol."
               },
-              "tokens": ["非常食", "は", "どこ", "に", "あります", "か"],
-              "distractors": ["かいだん", "でしょう"],
-              "items": ["vocab:hijoushoku", "vocab:doko", "vocab:arimasu"]
+              "tokens": [
+                "水",
+                "が",
+                "出ない",
+                "としたら",
+                "ペットボトル",
+                "の",
+                "水",
+                "を",
+                "飲みます"
+              ],
+              "distractors": ["逃げます", "かどうか"],
+              "items": [
+                "pattern:toshitara",
+                "vocab:mizu",
+                "vocab:demasu",
+                "vocab:pettobotoru",
+                "vocab:nomimasu"
+              ]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
-                "before": "夜、",
-                "after": "があったとしたら、どうしますか。"
+                "id": "Tempat evakuasi di daerah ini di mana?",
+                "before": "このちいきの",
+                "after": "は、どこですか。"
               },
-              "choices": ["地震", "ひなんじょ", "かいだん"],
-              "answer": "地震",
-              "items": [
-                "pattern:toshitara",
-                "vocab:yoru",
-                "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:dou",
-                "vocab:shimasu"
-              ]
+              "choices": ["ひなんじょ", "かいだん", "ライト"],
+              "answer": "ひなんじょ",
+              "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Saya sudah memasukkan senter ke tas."
+                "id": "Di perkumpulan warga, kami membahas siaga bencana."
               },
+              "choices": [
+                "じちかいで、ぼうさいについて話しました。",
+                "友だちと、こうべのりょうりについて話しました。",
+                "ひこうきで行きますよ。"
+              ],
+              "answer": "じちかいで、ぼうさいについて話しました。",
+              "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "非常食は、どこにありますか。",
+                "audioText": "ひじょうしょくは どこにありますか"
+              },
+              "tokens": ["Makanan", "daruratnya", "ada", "di", "mana"],
+              "distractors": ["tangga", "dokter", "mendung"],
+              "items": ["vocab:hijoushoku", "vocab:doko", "vocab:arimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "かばんにライトをいれておきました",
               "choices": [
                 "かばんにライトを入れておきました。",
                 "非常食と水を、かばんに入れておきましょう。",
-                "なくさないように、かぎをかばんに入れます。"
+                "雨がふったら、せんたくものを中に入れてほしいです。"
               ],
               "answer": "かばんにライトを入れておきました。",
               "items": [
@@ -1022,14 +1045,72 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
+                "before": "夜、",
+                "after": "があったとしたら、どうしますか。"
+              },
+              "choices": ["地震", "ペットボトル", "ひなんじょ"],
+              "answer": "地震",
+              "items": [
+                "pattern:toshitara",
+                "vocab:yoru",
+                "vocab:jishin",
+                "vocab:arimasu",
+                "vocab:dou",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "水が出ないとしたら、ペットボトルの水を飲みます。",
-                "audioText": "みずがでないとしたら ペットボトルのみずをのみます"
+                "id": "Ayo siapkan makanan darurat dan air di tas."
               },
-              "tokens": ["Seandainya", "air", "tidak", "mengalir", "saya", "minum", "air", "botol"],
-              "distractors": ["tangga", "bus", "berat"],
+              "tokens": ["非常食", "と", "水", "を", "かばん", "に", "入れて", "おきましょう"],
+              "distractors": ["ペットボトル", "だけ"],
+              "items": [
+                "pattern:te-okimasu",
+                "pattern:mashou",
+                "vocab:hijoushoku",
+                "vocab:mizu",
+                "vocab:kaban",
+                "vocab:iremasu",
+                "vocab:okimasu-put"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "落ち着いて、非常口から逃げてください。",
+                "audioText": "おちついて ひじょうぐちからにげてください"
+              },
+              "choices": [
+                "Tenang, lalu keluar lewat pintu darurat.",
+                "Tenang dulu.",
+                "Cepat, selamatkan diri!"
+              ],
+              "answer": "Tenang, lalu keluar lewat pintu darurat.",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:ochitsukimasu",
+                "vocab:hijouguchi",
+                "vocab:nigemasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "みずがでないとしたら ペットボトルのみずをのみます",
+              "choices": [
+                "水が出ないとしたら、ペットボトルの水を飲みます。",
+                "ペットボトルの水を買っておきます。",
+                "たまに薬を飲むのを忘れることがあります。"
+              ],
+              "answer": "水が出ないとしたら、ペットボトルの水を飲みます。",
               "items": [
                 "pattern:toshitara",
                 "vocab:mizu",
@@ -1039,97 +1120,21 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "ひじょうしょくとみずを かばんにいれておきましょう",
-              "choices": [
-                "非常食と水を、かばんに入れておきましょう。",
-                "かばんにライトを入れておきました。",
-                "母にかばんをもらいました。"
-              ],
-              "answer": "非常食と水を、かばんに入れておきましょう。",
-              "items": [
-                "pattern:te-okimasu",
-                "pattern:mashou",
-                "vocab:hijoushoku",
-                "vocab:mizu",
-                "vocab:kaban",
-                "vocab:iremasu",
-                "vocab:okimasu-put"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Di perkumpulan warga, kami membahas siaga bencana.",
-                "before": "じちかいで、",
-                "after": "について話しました。"
-              },
-              "choices": ["ぼうさい", "地震", "非常口"],
-              "answer": "ぼうさい",
-              "items": ["pattern:nitsuite", "vocab:jichikai", "vocab:bousai", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Tenang, lalu keluar lewat pintu darurat."
-              },
-              "tokens": ["落ち着いて", "非常口", "から", "逃げて", "ください"],
-              "distractors": ["落ち着きます", "ながら"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:ochitsukimasu",
-                "vocab:hijouguchi",
-                "vocab:nigemasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "このちいきのひなんじょは、どこですか。",
-                "audioText": "このちいきのひなんじょは どこですか"
-              },
-              "choices": [
-                "Tempat evakuasi di daerah ini di mana?",
-                "Mobil saya di mana?",
-                "Apakah tas ini punya Mas Kim?"
-              ],
-              "answer": "Tempat evakuasi di daerah ini di mana?",
-              "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "このちいきのひなんじょは どこですか",
-              "choices": [
-                "このちいきのひなんじょは、どこですか。",
-                "私の車はどこですか。",
-                "このカメラはだれのですか。"
-              ],
-              "answer": "このちいきのひなんじょは、どこですか。",
-              "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"]
-            },
-            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ayo siapkan makanan darurat dan air di tas."
+                "id": "Saya sudah memasukkan senter ke tas."
               },
               "choices": [
-                "非常食と水を、かばんに入れておきましょう。",
                 "かばんにライトを入れておきました。",
-                "なくさないように、かぎをかばんに入れます。"
+                "非常食と水を、かばんに入れておきましょう。",
+                "母にかばんをもらいました。"
               ],
-              "answer": "非常食と水を、かばんに入れておきましょう。",
+              "answer": "かばんにライトを入れておきました。",
               "items": [
                 "pattern:te-okimasu",
-                "pattern:mashou",
-                "vocab:hijoushoku",
-                "vocab:mizu",
                 "vocab:kaban",
+                "vocab:raito",
                 "vocab:iremasu",
                 "vocab:okimasu-put"
               ],
@@ -1139,19 +1144,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "夜、地震があったとしたら、どうしますか。",
-                "audioText": "よる じしんがあったとしたら どうしますか"
+                "jp": "このちいきのひなんじょは、どこですか。",
+                "audioText": "このちいきのひなんじょは どこですか"
               },
-              "tokens": ["Seandainya", "ada", "gempa", "malam-malam", "kamu", "mau", "bagaimana"],
-              "distractors": ["tangga", "surat", "catatan"],
-              "items": [
-                "pattern:toshitara",
-                "vocab:yoru",
-                "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:dou",
-                "vocab:shimasu"
-              ],
+              "tokens": ["Tempat", "evakuasi", "di", "daerah", "ini", "di", "mana"],
+              "distractors": ["tangga", "festival", "memperlihatkan"],
+              "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"],
               "bare": true
             }
           ]
@@ -1194,7 +1192,7 @@
                 "jp": "安全",
                 "audioText": "あんぜん"
               },
-              "choices": ["aman", "berat, repot", "tidak boleh, jangan"],
+              "choices": ["aman", "praktis, mudah dijangkau", "indah; bersih"],
               "answer": "aman",
               "items": ["vocab:anzen"]
             },
@@ -1205,7 +1203,7 @@
                 "jp": "危険",
                 "audioText": "きけん"
               },
-              "choices": ["bahaya (resmi)", "aman", "benci, tidak suka"],
+              "choices": ["bahaya (resmi)", "aman", "tidak praktis"],
               "answer": "bahaya (resmi)",
               "items": ["vocab:kiken"]
             },
@@ -1219,7 +1217,7 @@
               "choices": [
                 "Kita seharusnya lari ke tempat evakuasi.",
                 "Tempat evakuasi itu baru dan aman.",
-                "Seandainya ada gempa, saya pergi ke tempat evakuasi."
+                "Tempat evakuasinya sekolah itu."
               ],
               "answer": "Kita seharusnya lari ke tempat evakuasi.",
               "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"]
@@ -1232,7 +1230,7 @@
               },
               "choices": [
                 "非常食は、どこにありますか。",
-                "私のかぎはどこにありますか。",
+                "しゃしんはどこにありますか。",
                 "スーパーはどこにありますか。"
               ],
               "answer": "非常食は、どこにありますか。",
@@ -1246,7 +1244,7 @@
                 "before": "",
                 "after": "を付けてください。"
               },
-              "choices": ["ライト", "ペットボトル", "かいだん"],
+              "choices": ["ライト", "ひなんじょ", "非常口"],
               "answer": "ライト",
               "items": ["pattern:te-kudasai", "vocab:raito", "vocab:tsukemasu"]
             },
@@ -1260,7 +1258,7 @@
               "choices": [
                 "Saya beli air botol untuk persiapan.",
                 "Seandainya air tidak mengalir, saya minum air botol.",
-                "Kalau terjadi gempa, pakailah tangga."
+                "Ayo siapkan makanan darurat dan air di tas."
               ],
               "answer": "Saya beli air botol untuk persiapan.",
               "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"]
@@ -1272,46 +1270,46 @@
                 "id": "Di sini berbahaya. Jangan masuk."
               },
               "tokens": ["ここ", "は", "危険", "です", "入らないで", "ください"],
-              "distractors": ["かいだん", "で"],
+              "distractors": ["ぼうさい", "を"],
               "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Sebaiknya tidur lebih awal.",
-                "before": "早く",
-                "after": "ほうがいいです。"
+                "id": "Apakah jalan ini aman?",
+                "before": "この道は",
+                "after": "ですか。"
               },
-              "choices": ["寝た", "かくれた", "逃げた"],
-              "answer": "寝た",
-              "items": ["pattern:ta-hou-ga-ii", "vocab:nemasu"]
+              "choices": ["安全", "危険", "しんせつ"],
+              "answer": "安全",
+              "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Tempat evakuasi itu baru dan aman."
+                "id": "Sebaiknya tidur lebih awal."
               },
               "choices": [
-                "あのひなんじょは、新しくて安全です。",
-                "ひなんじょは、あの学校です。",
-                "このちいきのひなんじょは、どこですか。"
+                "早く寝たほうがいいです。",
+                "今日は早く寝たほうがいいですよ。",
+                "ねぶそくのときは、早く寝たほうがいいです。"
               ],
-              "answer": "あのひなんじょは、新しくて安全です。",
-              "items": ["vocab:ano", "vocab:hinanjo", "vocab:atarashii", "vocab:anzen"]
+              "answer": "早く寝たほうがいいです。",
+              "items": ["pattern:ta-hou-ga-ii", "vocab:nemasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "このみちはあんぜんですか",
+              "audioText": "みんな ぼうさいについてしるべきです",
               "choices": [
-                "この道は安全ですか。",
-                "このちいきのひなんじょは、どこですか。",
-                "この本はえいごの本ですか。"
+                "みんな、ぼうさいについて知るべきです。",
+                "ひなんじょへ逃げるべきです。",
+                "じちかいで、ぼうさいについて話しました。"
               ],
-              "answer": "この道は安全ですか。",
-              "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
+              "answer": "みんな、ぼうさいについて知るべきです。",
+              "items": ["pattern:beki", "pattern:nitsuite", "vocab:bousai", "vocab:shirimasu"]
             },
             {
               "id": "q11",
@@ -1321,7 +1319,7 @@
                 "audioText": "おちついて ひじょうぐちからにげてください"
               },
               "tokens": ["Tenang", "lalu", "keluar", "lewat", "pintu", "darurat"],
-              "distractors": ["tangga", "aman", "besar"],
+              "distractors": ["tangga", "aman", "teman"],
               "items": [
                 "pattern:te-kudasai",
                 "vocab:ochitsukimasu",
@@ -1334,13 +1332,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Semua orang seharusnya tahu soal siaga bencana.",
-                "before": "みんな、",
-                "after": "について知るべきです。"
+                "id": "Tempat evakuasi itu baru dan aman.",
+                "before": "あのひなんじょは、新しくて",
+                "after": "です。"
               },
-              "choices": ["ぼうさい", "ひなんじょ", "ライト"],
-              "answer": "ぼうさい",
-              "items": ["pattern:beki", "pattern:nitsuite", "vocab:bousai", "vocab:shirimasu"],
+              "choices": ["安全", "危険", "べんり"],
+              "answer": "安全",
+              "items": ["vocab:ano", "vocab:hinanjo", "vocab:atarashii", "vocab:anzen"],
               "bare": true
             }
           ]
@@ -1418,8 +1416,8 @@
               },
               "choices": [
                 "ここは危険です。入らないでください。",
-                "私のか医者はここです。",
-                "かぎはここです。"
+                "トイレはここです。",
+                "コンビニはここですか。"
               ],
               "answer": "ここは危険です。入らないでください。",
               "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"]
@@ -1432,7 +1430,7 @@
                 "before": "",
                 "after": "は、どこにありますか。"
               },
-              "choices": ["非常食", "ひなんじょ", "地震"],
+              "choices": ["非常食", "ぼうさい", "ペットボトル"],
               "answer": "非常食",
               "items": ["vocab:hijoushoku", "vocab:doko", "vocab:arimasu"]
             },
@@ -1440,22 +1438,67 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Sebaiknya jangan pakai lift."
+                "id": "Apakah jalan ini aman?"
               },
-              "tokens": ["エレベーター", "は", "使わない", "ほう", "が", "いいです"],
-              "distractors": ["かくれます", "から"],
-              "items": ["pattern:nai-hou-ga-ii", "vocab:erebeetaa", "vocab:tsukaimasu"]
+              "tokens": ["この", "道", "は", "安全", "です", "か"],
+              "distractors": ["危険", "で"],
+              "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Selama berguncang, kita tidak seharusnya berada di dekat jendela.",
-                "before": "",
-                "after": "いるときは、窓の近くにいるべきではありません。"
+                "id": "Kita seharusnya lari ke tempat evakuasi.",
+                "before": "ひなんじょへ",
+                "after": "べきです。"
               },
-              "choices": ["ゆれて", "逃げて", "落ち着いて"],
-              "answer": "ゆれて",
+              "choices": ["逃げる", "落ち着く", "かくれる"],
+              "answer": "逃げる",
+              "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebaiknya jangan pakai lift."
+              },
+              "choices": [
+                "エレベーターは使わないほうがいいです。",
+                "今日はおふろに入らないほうがいいです。",
+                "ねぶそくのときは、早く寝たほうがいいです。"
+              ],
+              "answer": "エレベーターは使わないほうがいいです。",
+              "items": ["pattern:nai-hou-ga-ii", "vocab:erebeetaa", "vocab:tsukaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "ゆれたら、すぐつくえの下にかくれてください。",
+                "audioText": "ゆれたら すぐつくえのしたにかくれてください"
+              },
+              "tokens": ["Kalau", "berguncang", "segera", "berlindung", "di", "bawah", "meja"],
+              "distractors": ["aman", "tangga", "piano"],
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:yuremasu",
+                "vocab:sugu",
+                "vocab:tsukue",
+                "vocab:shita",
+                "vocab:kakuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ゆれているときは まどのちかくにいるべきではありません",
+              "choices": [
+                "ゆれているときは、窓の近くにいるべきではありません。",
+                "ゆれているときは、エレベーターを使うべきではありません。",
+                "隣のおばあさんは毎日いるから、るすのはずがありません。"
+              ],
+              "answer": "ゆれているときは、窓の近くにいるべきではありません。",
               "items": [
                 "pattern:beki-dewa-nai",
                 "pattern:te-imasu",
@@ -1468,35 +1511,13 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau berguncang, segera berlindung di bawah meja."
-              },
-              "choices": [
-                "ゆれたら、すぐつくえの下にかくれてください。",
-                "地震の場合は、つくえの下にかくれてください。",
-                "つくえの下にかくれましょう。"
-              ],
-              "answer": "ゆれたら、すぐつくえの下にかくれてください。",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:yuremasu",
-                "vocab:tsukue",
-                "vocab:shita",
-                "vocab:kakuremasu"
-              ]
-            },
-            {
-              "id": "q8",
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "逃げる場合は、エレベーターを使わないでください。",
-                "audioText": "にげるばあいは エレベーターをつかわないでください"
+                "id": "Kalau menyelamatkan diri, jangan pakai lift."
               },
-              "tokens": ["Kalau", "menyelamatkan", "diri", "jangan", "pakai", "lift"],
-              "distractors": ["tangga", "aman", "belakang"],
+              "tokens": ["逃げる", "場合", "は", "エレベーター", "を", "使わないで", "ください"],
+              "distractors": ["ペットボトル", "だけ"],
               "items": [
                 "pattern:baai",
                 "pattern:naide-kudasai",
@@ -1506,54 +1527,38 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ひなんじょへにげるべきです",
-              "choices": [
-                "ひなんじょへ逃げるべきです。",
-                "このちいきのひなんじょは、どこですか。",
-                "ひなんじょは、あの学校です。"
-              ],
-              "answer": "ひなんじょへ逃げるべきです。",
-              "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tadi sempat bergoyang sedikit, ya."
-              },
-              "tokens": ["さっき", "ちょっと", "ゆれました", "ね"],
-              "distractors": ["ライト", "と"],
-              "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"]
-            },
-            {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Apakah jalan ini aman?",
-                "before": "この道は",
-                "after": "ですか。"
+                "id": "Tadi sempat bergoyang sedikit, ya.",
+                "before": "さっき、ちょっと",
+                "after": "ね。"
               },
-              "choices": ["安全", "危険", "下手"],
-              "answer": "安全",
-              "items": ["vocab:kono", "vocab:michi", "vocab:anzen"],
+              "choices": ["ゆれました", "かくれました", "落ち着きました"],
+              "answer": "ゆれました",
+              "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "エレベーターは使わないほうがいいです。",
-                "audioText": "エレベーターはつかわないほうがいいです"
+                "jp": "逃げる場合は、エレベーターを使わないでください。",
+                "audioText": "にげるばあいは エレベーターをつかわないでください"
               },
               "choices": [
-                "Sebaiknya jangan pakai lift.",
-                "Hari ini sebaiknya tidur lebih awal.",
-                "Hari ini sebaiknya jangan berendam."
+                "Kalau menyelamatkan diri, jangan pakai lift.",
+                "Kalau terjadi gempa, pakailah tangga.",
+                "Selama masih berguncang, kita tidak seharusnya memakai lift."
               ],
-              "answer": "Sebaiknya jangan pakai lift.",
-              "items": ["pattern:nai-hou-ga-ii", "vocab:erebeetaa", "vocab:tsukaimasu"],
+              "answer": "Kalau menyelamatkan diri, jangan pakai lift.",
+              "items": [
+                "pattern:baai",
+                "pattern:naide-kudasai",
+                "vocab:nigemasu",
+                "vocab:erebeetaa",
+                "vocab:tsukaimasu"
+              ],
               "bare": true
             }
           ]
@@ -1567,7 +1572,7 @@
                 "jp": "くんれん",
                 "audioText": "くんれん"
               },
-              "choices": ["latihan (siaga)", "senter, lampu", "pintu darurat"],
+              "choices": ["latihan (siaga)", "tangga", "pintu darurat"],
               "answer": "latihan (siaga)",
               "items": ["vocab:kunren"]
             },
@@ -1575,15 +1580,15 @@
               "id": "q2",
               "type": "L04",
               "prompt": {
-                "id": "Apakah jalan ini aman?"
+                "id": "Tempat evakuasi itu baru dan aman."
               },
               "choices": [
-                "この道は安全ですか。",
-                "このちいきのひなんじょは、どこですか。",
-                "このゲームはいくらですか。"
+                "あのひなんじょは、新しくて安全です。",
+                "ひなんじょは、あの学校です。",
+                "このちいきのひなんじょは、どこですか。"
               ],
-              "answer": "この道は安全ですか。",
-              "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
+              "answer": "あのひなんじょは、新しくて安全です。",
+              "items": ["vocab:ano", "vocab:hinanjo", "vocab:atarashii", "vocab:anzen"]
             },
             {
               "id": "q3",
@@ -1592,7 +1597,7 @@
                 "id": "Ayo siapkan makanan darurat dan air di tas."
               },
               "tokens": ["非常食", "と", "水", "を", "かばん", "に", "入れて", "おきましょう"],
-              "distractors": ["ゆれます", "よ"],
+              "distractors": ["くんれん", "なら"],
               "items": [
                 "pattern:te-okimasu",
                 "pattern:mashou",
@@ -1607,20 +1612,13 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-                "before": "今、",
-                "after": "があったとしたら、どこへ逃げますか。"
+                "id": "Semua orang seharusnya ikut latihannya.",
+                "before": "",
+                "after": "には、みんなさんかするべきです。"
               },
-              "choices": ["地震", "ひなんじょ", "ペットボトル"],
-              "answer": "地震",
-              "items": [
-                "pattern:toshitara",
-                "vocab:ima",
-                "vocab:jishin",
-                "vocab:arimasu",
-                "vocab:doko",
-                "vocab:nigemasu"
-              ]
+              "choices": ["くんれん", "ぼうさい", "ライト"],
+              "answer": "くんれん",
+              "items": ["pattern:beki", "vocab:kunren", "vocab:sankashimasu"]
             },
             {
               "id": "q5",
@@ -1649,12 +1647,12 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "くんれんには、みんなさんかするべきです。",
-                "audioText": "くんれんには みんなさんかするべきです"
+                "jp": "来週、ぼうさいのくんれんがあります。",
+                "audioText": "らいしゅう ぼうさいのくんれんがあります"
               },
-              "tokens": ["Semua", "orang", "seharusnya", "ikut", "latihannya"],
-              "distractors": ["aman", "tangga", "mobil"],
-              "items": ["pattern:beki", "vocab:kunren", "vocab:sankashimasu"]
+              "tokens": ["Minggu", "depan", "ada", "latihan", "siaga", "bencana"],
+              "distractors": ["aman", "tangga", "okonomiyaki"],
+              "items": ["vocab:raishuu", "vocab:bousai", "vocab:kunren", "vocab:arimasu"]
             },
             {
               "id": "q7",
@@ -1663,7 +1661,7 @@
               "choices": [
                 "さっき、ちょっとゆれましたね。",
                 "でも、ちょっと高すぎますね。",
-                "みんなたのしそうですね。"
+                "ちょっとまっていただけませんか。"
               ],
               "answer": "さっき、ちょっとゆれましたね。",
               "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"]
@@ -1676,7 +1674,7 @@
                 "before": "ここは",
                 "after": "です。入らないでください。"
               },
-              "choices": ["危険", "安全", "だいじょうぶ"],
+              "choices": ["危険", "安全", "上手"],
               "answer": "危険",
               "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"]
             },
@@ -1684,11 +1682,18 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Minggu depan ada latihan siaga bencana."
+                "id": "Seandainya sekarang ada gempa, kamu mau lari ke mana?"
               },
-              "tokens": ["来週", "ぼうさい", "の", "くんれん", "が", "あります"],
-              "distractors": ["ペットボトル", "を"],
-              "items": ["vocab:raishuu", "vocab:bousai", "vocab:kunren", "vocab:arimasu"]
+              "tokens": ["今", "地震", "が", "あった", "としたら", "どこ", "へ", "逃げます", "か"],
+              "distractors": ["くんれん", "ところです"],
+              "items": [
+                "pattern:toshitara",
+                "vocab:ima",
+                "vocab:jishin",
+                "vocab:arimasu",
+                "vocab:doko",
+                "vocab:nigemasu"
+              ]
             },
             {
               "id": "q10",
@@ -1715,41 +1720,27 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Di papan pengumuman ada pengumuman tentang latihannya."
+                "id": "Tadi sempat bergoyang sedikit, ya."
               },
               "choices": [
-                "くんれんについて、けいじばんにお知らせがあります。",
-                "イベントについて、けいじばんにお知らせがあります。",
-                "ごみのルールについて、お知らせがあります。"
+                "さっき、ちょっとゆれましたね。",
+                "でも、ちょっと高すぎますね。",
+                "高いとけいですね。"
               ],
-              "answer": "くんれんについて、けいじばんにお知らせがあります。",
-              "items": [
-                "pattern:nitsuite",
-                "vocab:kunren",
-                "vocab:keijiban",
-                "vocab:oshirase",
-                "vocab:arimasu"
-              ],
+              "answer": "さっき、ちょっとゆれましたね。",
+              "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "非常食と水を、かばんに入れておきましょう。",
-                "audioText": "ひじょうしょくとみずを かばんにいれておきましょう"
+                "jp": "ここは危険です。入らないでください。",
+                "audioText": "ここはきけんですはいらないでください"
               },
-              "tokens": ["Ayo", "siapkan", "makanan", "darurat", "dan", "air", "di", "tas"],
-              "distractors": ["tangga", "aman", "kereta"],
-              "items": [
-                "pattern:te-okimasu",
-                "pattern:mashou",
-                "vocab:hijoushoku",
-                "vocab:mizu",
-                "vocab:kaban",
-                "vocab:iremasu",
-                "vocab:okimasu-put"
-              ],
+              "tokens": ["Di", "sini", "berbahaya", "Jangan", "masuk"],
+              "distractors": ["tangga", "aman", "dompet"],
+              "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"],
               "bare": true
             }
           ]
@@ -1768,7 +1759,7 @@
                 "jp": "まさか",
                 "audioText": "まさか"
               },
-              "choices": ["masa sih, tidak mungkin", "(tidak) ke mana pun", "salam kenal"],
+              "choices": ["masa sih, tidak mungkin", "bukan, tidak", "sampai nanti"],
               "answer": "masa sih, tidak mungkin",
               "items": ["vocab:masaka"]
             },
@@ -1810,7 +1801,7 @@
                 "id": "Masa sih? Beneran?"
               },
               "tokens": ["まさか", "ほんとう", "です", "か"],
-              "distractors": ["地震", "ください"],
+              "distractors": ["かくれます", "で"],
               "items": ["vocab:masaka", "vocab:hontou"]
             },
             {
@@ -1821,12 +1812,113 @@
                 "before": "だいじょうぶです。",
                 "after": "ですよ。"
               },
-              "choices": ["くんれん", "ひなんじょ", "非常口"],
+              "choices": ["くんれん", "ぼうさい", "非常口"],
               "answer": "くんれん",
               "items": ["vocab:daijoubu", "vocab:kunren"]
             },
             {
               "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Katanya liftnya tidak jalan."
+              },
+              "choices": [
+                "エレベーターが動かないそうです。",
+                "エレベーターは使わないほうがいいです。",
+                "お知らせによると、あしたは水が出ないそうです。"
+              ],
+              "answer": "エレベーターが動かないそうです。",
+              "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "ゆれているときは、エレベーターを使うべきではありません。",
+                "audioText": "ゆれているときは エレベーターをつかうべきではありません"
+              },
+              "tokens": [
+                "Selama",
+                "masih",
+                "berguncang",
+                "kita",
+                "tidak",
+                "seharusnya",
+                "memakai",
+                "lift"
+              ],
+              "distractors": ["aman", "tangga", "aturan"],
+              "items": [
+                "pattern:beki-dewa-nai",
+                "pattern:te-imasu",
+                "vocab:yuremasu",
+                "vocab:imasu",
+                "vocab:toki",
+                "vocab:erebeetaa",
+                "vocab:tsukaimasu",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おちついて ひじょうぐちからにげてください",
+              "choices": [
+                "落ち着いて、非常口から逃げてください。",
+                "落ち着いてください。",
+                "早く逃げてください。"
+              ],
+              "answer": "落ち着いて、非常口から逃げてください。",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:ochitsukimasu",
+                "vocab:hijouguchi",
+                "vocab:nigemasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Hari ini ada latihan siaga bencana di dekat pelabuhan.",
+                "before": "今日は、港の近くで",
+                "after": "のくんれんがありました。"
+              },
+              "choices": ["ぼうさい", "ペットボトル", "かいだん"],
+              "answer": "ぼうさい",
+              "items": [
+                "vocab:kyou",
+                "vocab:minato",
+                "vocab:chikai",
+                "vocab:bousai",
+                "vocab:kunren",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Tenang saja. Ini cuma latihan."
+              },
+              "tokens": ["だいじょうぶ", "です", "くんれん", "です", "よ"],
+              "distractors": ["かいだん", "いけません"],
+              "items": ["vocab:daijoubu", "vocab:kunren"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "まさか。ほんとうですか。",
+                "audioText": "まさかほんとうですか"
+              },
+              "choices": ["Masa sih? Beneran?", "Apakah itu benar?", "Kabar itu benar?"],
+              "answer": "Masa sih? Beneran?",
+              "items": ["vocab:masaka", "vocab:hontou"],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L04",
               "prompt": {
                 "id": "Selama masih berguncang, kita tidak seharusnya memakai lift."
@@ -1846,108 +1938,7 @@
                 "vocab:erebeetaa",
                 "vocab:tsukaimasu",
                 "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "落ち着いて、非常口から逃げてください。",
-                "audioText": "おちついて ひじょうぐちからにげてください"
-              },
-              "tokens": ["Tenang", "lalu", "keluar", "lewat", "pintu", "darurat"],
-              "distractors": ["tangga", "aman", "duduk"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:ochitsukimasu",
-                "vocab:hijouguchi",
-                "vocab:nigemasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "きょうは みなとのちかくでぼうさいのくんれんがありました",
-              "choices": [
-                "今日は、港の近くでぼうさいのくんれんがありました。",
-                "ゆれているときは、窓の近くにいるべきではありません。",
-                "来週、ぼうさいのくんれんがあります。"
               ],
-              "answer": "今日は、港の近くでぼうさいのくんれんがありました。",
-              "items": [
-                "vocab:kyou",
-                "vocab:minato",
-                "vocab:chikai",
-                "vocab:bousai",
-                "vocab:kunren",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Katanya liftnya tidak jalan.",
-                "before": "エレベーターが動かない",
-                "after": "。"
-              },
-              "choices": ["そうです", "まさか", "ちょっと"],
-              "answer": "そうです",
-              "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tenang, lalu keluar lewat pintu darurat."
-              },
-              "tokens": ["落ち着いて", "非常口", "から", "逃げて", "ください"],
-              "distractors": ["非常食", "の"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:ochitsukimasu",
-                "vocab:hijouguchi",
-                "vocab:nigemasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "ゆれているときは、エレベーターを使うべきではありません。",
-                "audioText": "ゆれているときは エレベーターをつかうべきではありません"
-              },
-              "choices": [
-                "Selama masih berguncang, kita tidak seharusnya memakai lift.",
-                "Selama berguncang, kita tidak seharusnya berada di dekat jendela.",
-                "Kalau menyelamatkan diri, jangan pakai lift."
-              ],
-              "answer": "Selama masih berguncang, kita tidak seharusnya memakai lift.",
-              "items": [
-                "pattern:beki-dewa-nai",
-                "pattern:te-imasu",
-                "vocab:yuremasu",
-                "vocab:imasu",
-                "vocab:toki",
-                "vocab:erebeetaa",
-                "vocab:tsukaimasu",
-                "vocab:arimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Tenang saja. Ini cuma latihan."
-              },
-              "choices": [
-                "だいじょうぶです。くんれんですよ。",
-                "だいじょうぶですよ。",
-                "くんれんには、みんなさんかするべきです。"
-              ],
-              "answer": "だいじょうぶです。くんれんですよ。",
-              "items": ["vocab:daijoubu", "vocab:kunren"],
               "bare": true
             }
           ]
@@ -2002,8 +1993,8 @@
               },
               "choices": [
                 "まさか。ほんとうですか。",
-                "そのうわさはほんとうですか。",
-                "へえ、ほんとうですか。"
+                "へえ、ほんとうですか。",
+                "そのうわさはほんとうですか。"
               ],
               "answer": "まさか。ほんとうですか。",
               "items": ["vocab:masaka", "vocab:hontou"]
@@ -2012,30 +2003,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Ayo siapkan makanan darurat dan air di tas."
+                "id": "Kita seharusnya lari ke tempat evakuasi."
               },
-              "tokens": ["非常食", "と", "水", "を", "かばん", "に", "入れて", "おきましょう"],
-              "distractors": ["かいだん", "じゃないです"],
-              "items": [
-                "pattern:te-okimasu",
-                "pattern:mashou",
-                "vocab:hijoushoku",
-                "vocab:mizu",
-                "vocab:kaban",
-                "vocab:iremasu",
-                "vocab:okimasu-put"
-              ]
+              "tokens": ["ひなんじょ", "へ", "逃げる", "べき", "です"],
+              "distractors": ["くんれん", "じゃないです"],
+              "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
                 "id": "Kalau terjadi gempa, berlindunglah di bawah meja.",
-                "before": "地震の場合は、つくえの下に",
-                "after": "ください。"
+                "before": "",
+                "after": "の場合は、つくえの下にかくれてください。"
               },
-              "choices": ["かくれて", "落ち着いて", "逃げて"],
-              "answer": "かくれて",
+              "choices": ["地震", "ぼうさい", "非常食"],
+              "answer": "地震",
               "items": [
                 "pattern:baai",
                 "pattern:te-kudasai",
@@ -2049,12 +2032,42 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Seandainya sekarang ada gempa, kamu mau lari ke mana?"
+                "id": "Hari ini ada latihan siaga bencana di dekat pelabuhan."
               },
               "choices": [
+                "今日は、港の近くでぼうさいのくんれんがありました。",
+                "来週、ぼうさいのくんれんがあります。",
+                "ゆれているときは、窓の近くにいるべきではありません。"
+              ],
+              "answer": "今日は、港の近くでぼうさいのくんれんがありました。",
+              "items": [
+                "vocab:kyou",
+                "vocab:minato",
+                "vocab:chikai",
+                "vocab:bousai",
+                "vocab:kunren",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "かいだんは、ゆっくり降りてください。",
+                "audioText": "かいだんは ゆっくりおりてください"
+              },
+              "tokens": ["Tolong", "turuni", "tangganya", "pelan-pelan"],
+              "distractors": ["aman", "duduk", "sendirian"],
+              "items": ["pattern:te-kudasai", "vocab:kaidan", "vocab:yukkuri", "vocab:orimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "いま じしんがあったとしたら どこへにげますか",
+              "choices": [
                 "今、地震があったとしたら、どこへ逃げますか。",
-                "夜、地震があったとしたら、どうしますか。",
-                "地震があったとしたら、ひなんじょへ行きます。"
+                "地震があったとしたら、ひなんじょへ行きます。",
+                "夜、地震があったとしたら、どうしますか。"
               ],
               "answer": "今、地震があったとしたら、どこへ逃げますか。",
               "items": [
@@ -2067,43 +2080,25 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "jp": "今日は、港の近くでぼうさいのくんれんがありました。",
-                "audioText": "きょうは みなとのちかくでぼうさいのくんれんがありました"
+                "id": "Tenang saja. Ini cuma latihan.",
+                "before": "だいじょうぶです。",
+                "after": "ですよ。"
               },
-              "tokens": [
-                "Hari",
-                "ini",
-                "ada",
-                "latihan",
-                "siaga",
-                "bencana",
-                "di",
-                "dekat",
-                "pelabuhan"
-              ],
-              "distractors": ["tangga", "aman", "kiri"],
-              "items": [
-                "vocab:kyou",
-                "vocab:minato",
-                "vocab:chikai",
-                "vocab:bousai",
-                "vocab:kunren",
-                "vocab:arimasu"
-              ]
+              "choices": ["くんれん", "ペットボトル", "かいだん"],
+              "answer": "くんれん",
+              "items": ["vocab:daijoubu", "vocab:kunren"]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "にげるばあいは エレベーターをつかわないでください",
-              "choices": [
-                "逃げる場合は、エレベーターを使わないでください。",
-                "地震の場合は、かいだんを使ってください。",
-                "地震の場合は、つくえの下にかくれてください。"
-              ],
-              "answer": "逃げる場合は、エレベーターを使わないでください。",
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Kalau menyelamatkan diri, jangan pakai lift."
+              },
+              "tokens": ["逃げる", "場合", "は", "エレベーター", "を", "使わないで", "ください"],
+              "distractors": ["ひなんじょ", "なら"],
               "items": [
                 "pattern:baai",
                 "pattern:naide-kudasai",
@@ -2113,62 +2108,47 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong turuni tangganya pelan-pelan.",
-                "before": "",
-                "after": "は、ゆっくり降りてください。"
-              },
-              "choices": ["かいだん", "ライト", "非常食"],
-              "answer": "かいだん",
-              "items": ["pattern:te-kudasai", "vocab:kaidan", "vocab:yukkuri", "vocab:orimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tenang saja. Ini cuma latihan."
-              },
-              "tokens": ["だいじょうぶ", "です", "くんれん", "です", "よ"],
-              "distractors": ["落ち着きます", "くれました"],
-              "items": ["vocab:daijoubu", "vocab:kunren"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "ひなんじょへ逃げるべきです。",
-                "audioText": "ひなんじょへにげるべきです"
+                "jp": "非常食と水を、かばんに入れておきましょう。",
+                "audioText": "ひじょうしょくとみずを かばんにいれておきましょう"
               },
               "choices": [
-                "Kita seharusnya lari ke tempat evakuasi.",
-                "Tempat evakuasi itu baru dan aman.",
-                "Semua orang seharusnya tahu soal siaga bencana."
+                "Ayo siapkan makanan darurat dan air di tas.",
+                "Saya sudah memasukkan senter ke tas.",
+                "Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam."
               ],
-              "answer": "Kita seharusnya lari ke tempat evakuasi.",
-              "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"],
+              "answer": "Ayo siapkan makanan darurat dan air di tas.",
+              "items": [
+                "pattern:te-okimasu",
+                "pattern:mashou",
+                "vocab:hijoushoku",
+                "vocab:mizu",
+                "vocab:kaban",
+                "vocab:iremasu",
+                "vocab:okimasu-put"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini ada latihan siaga bencana di dekat pelabuhan."
+                "id": "Kalau menyelamatkan diri, jangan pakai lift."
               },
               "choices": [
-                "今日は、港の近くでぼうさいのくんれんがありました。",
-                "ゆれているときは、窓の近くにいるべきではありません。",
-                "来週、ぼうさいのくんれんがあります。"
+                "逃げる場合は、エレベーターを使わないでください。",
+                "地震の場合は、かいだんを使ってください。",
+                "ゆれているときは、エレベーターを使うべきではありません。"
               ],
-              "answer": "今日は、港の近くでぼうさいのくんれんがありました。",
+              "answer": "逃げる場合は、エレベーターを使わないでください。",
               "items": [
-                "vocab:kyou",
-                "vocab:minato",
-                "vocab:chikai",
-                "vocab:bousai",
-                "vocab:kunren",
-                "vocab:arimasu"
+                "pattern:baai",
+                "pattern:naide-kudasai",
+                "vocab:nigemasu",
+                "vocab:erebeetaa",
+                "vocab:tsukaimasu"
               ],
               "bare": true
             }
@@ -2212,78 +2192,10 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Masa sih? Beneran?"
+                "id": "Seandainya ada gempa, saya pergi ke tempat evakuasi."
               },
-              "tokens": ["まさか", "ほんとう", "です", "か"],
-              "distractors": ["ライト", "ばかりです"],
-              "items": ["vocab:masaka", "vocab:hontou"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau berguncang, segera berlindung di bawah meja.",
-                "before": "ゆれたら、すぐつくえの下に",
-                "after": "ください。"
-              },
-              "choices": ["かくれて", "逃げて", "落ち着いて"],
-              "answer": "かくれて",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:yuremasu",
-                "vocab:tsukue",
-                "vocab:shita",
-                "vocab:kakuremasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Di sini berbahaya. Jangan masuk."
-              },
-              "choices": [
-                "ここは危険です。入らないでください。",
-                "ここはホテルです。",
-                "トイレはここです。"
-              ],
-              "answer": "ここは危険です。入らないでください。",
-              "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "落ち着いてください。",
-                "audioText": "おちついてください"
-              },
-              "tokens": ["Tenang", "dulu"],
-              "distractors": ["tangga", "aman", "patung"],
-              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "くんれんには みんなさんかするべきです",
-              "choices": [
-                "くんれんには、みんなさんかするべきです。",
-                "みんな、ぼうさいについて知るべきです。",
-                "ゆれているときは、窓の近くにいるべきではありません。"
-              ],
-              "answer": "くんれんには、みんなさんかするべきです。",
-              "items": ["pattern:beki", "vocab:kunren", "vocab:sankashimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Seandainya ada gempa, saya pergi ke tempat evakuasi.",
-                "before": "",
-                "after": "があったとしたら、ひなんじょへ行きます。"
-              },
-              "choices": ["地震", "かいだん", "ペットボトル"],
-              "answer": "地震",
+              "tokens": ["地震", "が", "あった", "としたら", "ひなんじょ", "へ", "行きます"],
+              "distractors": ["まさか", "な"],
               "items": [
                 "pattern:toshitara",
                 "vocab:jishin",
@@ -2293,28 +2205,60 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
+              "id": "q4",
+              "type": "L09",
               "prompt": {
-                "id": "Katanya liftnya tidak jalan."
+                "id": "Tenang dulu.",
+                "before": "",
+                "after": "ください。"
               },
-              "tokens": ["エレベーター", "が", "動かない", "そうです"],
-              "distractors": ["かいだん", "なら"],
-              "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
+              "choices": ["落ち着いて", "かくれて", "ゆれて"],
+              "answer": "落ち着いて",
+              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"]
             },
             {
-              "id": "q10",
-              "type": "L03",
+              "id": "q5",
+              "type": "L04",
               "prompt": {
-                "jp": "夜、地震があったとしたら、どうしますか。",
-                "audioText": "よる じしんがあったとしたら どうしますか"
+                "id": "Kalau berguncang, segera berlindung di bawah meja."
               },
               "choices": [
-                "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
-                "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-                "Seandainya ada gempa, saya pergi ke tempat evakuasi."
+                "ゆれたら、すぐつくえの下にかくれてください。",
+                "地震の場合は、つくえの下にかくれてください。",
+                "つくえの下にかくれましょう。"
               ],
-              "answer": "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
+              "answer": "ゆれたら、すぐつくえの下にかくれてください。",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:yuremasu",
+                "vocab:sugu",
+                "vocab:tsukue",
+                "vocab:shita",
+                "vocab:kakuremasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "まさか。ほんとうですか。",
+                "audioText": "まさかほんとうですか"
+              },
+              "tokens": ["Masa", "sih", "Beneran"],
+              "distractors": ["tangga", "aman", "mungkin"],
+              "items": ["vocab:masaka", "vocab:hontou"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "よる じしんがあったとしたら どうしますか",
+              "choices": [
+                "夜、地震があったとしたら、どうしますか。",
+                "今、地震があったとしたら、どこへ逃げますか。",
+                "地震があったとしたら、ひなんじょへ行きます。"
+              ],
+              "answer": "夜、地震があったとしたら、どうしますか。",
               "items": [
                 "pattern:toshitara",
                 "vocab:yoru",
@@ -2325,35 +2269,67 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L04",
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Di sini berbahaya. Jangan masuk.",
+                "before": "ここは",
+                "after": "です。入らないでください。"
+              },
+              "choices": ["危険", "安全", "ほんとう"],
+              "answer": "危険",
+              "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
               "prompt": {
                 "id": "Katanya liftnya tidak jalan."
               },
+              "tokens": ["エレベーター", "が", "動かない", "そうです"],
+              "distractors": ["ペットボトル", "か"],
+              "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "くんれんには、みんなさんかするべきです。",
+                "audioText": "くんれんには みんなさんかするべきです"
+              },
               "choices": [
-                "エレベーターが動かないそうです。",
-                "エレベーターは使わないほうがいいです。",
-                "お知らせによると、あしたは水が出ないそうです。"
+                "Semua orang seharusnya ikut latihannya.",
+                "Selama berguncang, kita tidak seharusnya berada di dekat jendela.",
+                "Semua orang seharusnya tahu soal siaga bencana."
               ],
-              "answer": "エレベーターが動かないそうです。",
-              "items": [
-                "pattern:sou-denbun",
-                "vocab:erebeetaa",
-                "vocab:ugokimasu",
-                "vocab:soudesu"
+              "answer": "Semua orang seharusnya ikut latihannya.",
+              "items": ["pattern:beki", "vocab:kunren", "vocab:sankashimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Di sini berbahaya. Jangan masuk."
+              },
+              "choices": [
+                "ここは危険です。入らないでください。",
+                "ここは私にはらわせてください。",
+                "トイレはここです。"
               ],
+              "answer": "ここは危険です。入らないでください。",
+              "items": ["pattern:naide-kudasai", "vocab:koko", "vocab:kiken", "vocab:hairimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "まさか。ほんとうですか。",
-                "audioText": "まさかほんとうですか"
+                "jp": "落ち着いてください。",
+                "audioText": "おちついてください"
               },
-              "tokens": ["Masa", "sih", "Beneran"],
-              "distractors": ["tangga", "aman", "menolong"],
-              "items": ["vocab:masaka", "vocab:hontou"],
+              "tokens": ["Tenang", "dulu"],
+              "distractors": ["tangga", "aman", "buku"],
+              "items": ["pattern:te-kudasai", "vocab:ochitsukimasu"],
               "bare": true
             }
           ]
@@ -2371,7 +2347,7 @@
         "prompt": {
           "id": "tangga"
         },
-        "choices": ["かいだん", "非常口", "非常食"],
+        "choices": ["かいだん", "非常食", "非常口"],
         "answer": "かいだん",
         "items": ["vocab:kaidan"]
       },
@@ -2382,7 +2358,7 @@
           "jp": "非常食",
           "audioText": "ひじょうしょく"
         },
-        "choices": ["makanan darurat", "senter, lampu", "pintu darurat", "botol plastik"],
+        "choices": ["makanan darurat", "latihan (siaga)", "botol plastik", "senter, lampu"],
         "answer": "makanan darurat",
         "items": ["vocab:hijoushoku"]
       },
@@ -2415,206 +2391,204 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Tetangga barumu bertanya ke mana harus pergi kalau ada gempa. Kamu menjawab:",
-          "jp": "このちいきのひなんじょは、どこですか。"
+          "id": "Tetanggamu kaget mendengar alarm di gedung. Kamu sudah tahu hari ini ada latihan. Kamu bilang:",
+          "jp": "まさか。ほんとうですか。"
         },
         "choices": [
-          "ひなんじょは、あの学校です。",
-          "ライトを付けてください。",
-          "きのう、小さい地震がありました。"
+          "だいじょうぶです。くんれんですよ。",
+          "ひなんじょへ逃げるべきです。",
+          "かばんにライトを入れておきました。"
         ],
-        "answer": "ひなんじょは、あの学校です。",
-        "items": ["vocab:hinanjo", "vocab:ano", "vocab:gakkou"]
+        "answer": "だいじょうぶです。くんれんですよ。",
+        "items": ["vocab:daijoubu", "vocab:kunren"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Semua orang seharusnya ikut latihannya.",
+          "id": "Tolong turuni tangganya pelan-pelan.",
           "before": "",
-          "after": "には、みんなさんかするべきです。"
+          "after": "は、ゆっくり降りてください。"
         },
-        "choices": ["くんれん", "ひなんじょ", "ライト"],
-        "answer": "くんれん",
-        "items": ["pattern:beki", "vocab:kunren", "vocab:sankashimasu"]
+        "choices": ["かいだん", "くんれん", "地震"],
+        "answer": "かいだん",
+        "items": ["pattern:te-kudasai", "vocab:kaidan", "vocab:yukkuri", "vocab:orimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Kemarin ada gempa kecil."
+          "id": "Makanan daruratnya ada di mana?"
         },
-        "tokens": ["きのう", "小さい", "地震", "が", "ありました"],
-        "distractors": ["安全", "も"],
-        "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
+        "tokens": ["非常食", "は", "どこ", "に", "あります", "か"],
+        "distractors": ["ひなんじょ", "が"],
+        "items": ["vocab:hijoushoku", "vocab:doko", "vocab:arimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Tadi sempat bergoyang sedikit, ya."
+          "id": "Tangganya ada di sebelah pintu darurat."
         },
         "choices": [
-          "さっき、ちょっとゆれましたね。",
-          "でも、ちょっと高すぎますね。",
-          "すごいですね。"
+          "かいだんは、非常口の隣にあります。",
+          "さいふはかばんの中にあります。",
+          "トイレはエレベーターの右にあります。"
         ],
-        "answer": "さっき、ちょっとゆれましたね。",
-        "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"]
+        "answer": "かいだんは、非常口の隣にあります。",
+        "items": ["vocab:kaidan", "vocab:hijouguchi", "vocab:tonari", "vocab:arimasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "このちいきのひなんじょは どこですか",
+        "audioText": "もしじかんがあったら てつだいます",
         "choices": [
-          "このちいきのひなんじょは、どこですか。",
-          "このカメラはだれのですか。",
-          "この本はえいごの本ですか。"
+          "もし時間があったら、てつだいます。",
+          "もし時間があったら、いなかへ帰りたいです。",
+          "時間がありませんでしたから。"
         ],
-        "answer": "このちいきのひなんじょは、どこですか。",
-        "items": ["vocab:kono", "vocab:chiiki", "vocab:hinanjo", "vocab:doko"]
+        "answer": "もし時間があったら、てつだいます。",
+        "items": [
+          "pattern:tara",
+          "vocab:moshi",
+          "vocab:jikan",
+          "vocab:arimasu",
+          "vocab:tetsudaimasu"
+        ]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "この道は安全ですか。",
-          "audioText": "このみちはあんぜんですか"
+          "jp": "つくえの下にかくれましょう。",
+          "audioText": "つくえのしたにかくれましょう"
         },
-        "tokens": ["Apakah", "jalan", "ini", "aman"],
-        "distractors": ["tangga", "menulis", "dunia"],
-        "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
+        "tokens": ["Ayo", "berlindung", "di", "bawah", "meja"],
+        "distractors": ["aman", "tangga", "membeli"],
+        "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "夜、地震があったとしたら、どうしますか。",
-          "audioText": "よる じしんがあったとしたら どうしますか"
+          "jp": "非常食と水を、かばんに入れておきましょう。",
+          "audioText": "ひじょうしょくとみずを かばんにいれておきましょう"
         },
         "choices": [
-          "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
-          "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-          "Seandainya ada gempa, saya pergi ke tempat evakuasi."
+          "Ayo siapkan makanan darurat dan air di tas.",
+          "Saya sudah memasukkan senter ke tas.",
+          "Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam."
         ],
-        "answer": "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
+        "answer": "Ayo siapkan makanan darurat dan air di tas.",
         "items": [
-          "pattern:toshitara",
-          "vocab:yoru",
-          "vocab:jishin",
-          "vocab:arimasu",
-          "vocab:dou",
-          "vocab:shimasu"
+          "pattern:te-okimasu",
+          "pattern:mashou",
+          "vocab:hijoushoku",
+          "vocab:mizu",
+          "vocab:kaban",
+          "vocab:iremasu",
+          "vocab:okimasu-put"
         ]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Cepat, selamatkan diri!"
+          "id": "Tempat evakuasi itu baru dan aman."
         },
-        "tokens": ["早く", "逃げて", "ください"],
-        "distractors": ["ライト", "でしょう"],
-        "items": ["pattern:te-kudasai", "vocab:nigemasu"]
+        "tokens": ["あの", "ひなんじょ", "は", "新しくて", "安全", "です"],
+        "distractors": ["ぼうさい", "ために"],
+        "items": ["vocab:ano", "vocab:hinanjo", "vocab:atarashii", "vocab:anzen"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Kalau terjadi gempa, pakailah tangga.",
-          "before": "地震の場合は、",
-          "after": "を使ってください。"
+          "id": "Kalau terjadi gempa, berlindunglah di bawah meja.",
+          "before": "",
+          "after": "の場合は、つくえの下にかくれてください。"
         },
-        "choices": ["かいだん", "非常食", "くんれん"],
-        "answer": "かいだん",
+        "choices": ["地震", "くんれん", "非常食"],
+        "answer": "地震",
         "items": [
           "pattern:baai",
           "pattern:te-kudasai",
           "vocab:jishin",
-          "vocab:kaidan",
-          "vocab:tsukaimasu"
+          "vocab:tsukue",
+          "vocab:shita",
+          "vocab:kakuremasu"
         ]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "エレベーターがうごかないそうです",
+        "audioText": "ペットボトルのみずをかっておきます",
         "choices": [
-          "エレベーターが動かないそうです。",
-          "エレベーターは使わないほうがいいです。",
-          "お知らせによると、あしたは水が出ないそうです。"
+          "ペットボトルの水を買っておきます。",
+          "水が出ないとしたら、ペットボトルの水を飲みます。",
+          "地震の場合は、かいだんを使ってください。"
         ],
-        "answer": "エレベーターが動かないそうです。",
-        "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
+        "answer": "ペットボトルの水を買っておきます。",
+        "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Ayo berlindung di bawah meja."
+          "id": "Masa sih? Beneran?"
         },
         "choices": [
-          "つくえの下にかくれましょう。",
-          "地震の場合は、つくえの下にかくれてください。",
-          "ゆれたら、すぐつくえの下にかくれてください。"
+          "まさか。ほんとうですか。",
+          "そのうわさはほんとうですか。",
+          "それはほんとうですか。"
         ],
-        "answer": "つくえの下にかくれましょう。",
-        "items": ["pattern:mashou", "vocab:tsukue", "vocab:shita", "vocab:kakuremasu"]
+        "answer": "まさか。ほんとうですか。",
+        "items": ["vocab:masaka", "vocab:hontou"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Selama masih berguncang, kita tidak seharusnya memakai lift.",
+          "id": "Saya beli air botol untuk persiapan.",
           "before": "",
-          "after": "いるときは、エレベーターを使うべきではありません。"
+          "after": "の水を買っておきます。"
         },
-        "choices": ["ゆれて", "落ち着いて", "かくれて"],
-        "answer": "ゆれて",
-        "items": [
-          "pattern:beki-dewa-nai",
-          "pattern:te-imasu",
-          "vocab:yuremasu",
-          "vocab:imasu",
-          "vocab:toki",
-          "vocab:erebeetaa",
-          "vocab:tsukaimasu",
-          "vocab:arimasu"
-        ],
+        "choices": ["ペットボトル", "ぼうさい", "非常口"],
+        "answer": "ペットボトル",
+        "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Tadi sempat bergoyang sedikit, ya."
+          "id": "Kalau tidak paham, silakan tanya ke guru."
         },
         "choices": [
-          "さっき、ちょっとゆれましたね。",
-          "でも、ちょっと高すぎますね。",
-          "何かあったら、言ってくださいね。"
+          "わからない場合は、先生に聞いてください。",
+          "地震の場合は、つくえの下にかくれてください。",
+          "逃げる場合は、エレベーターを使わないでください。"
         ],
-        "answer": "さっき、ちょっとゆれましたね。",
-        "items": ["pattern:ne", "vocab:sakki", "vocab:chotto", "vocab:yuremasu"],
+        "answer": "わからない場合は、先生に聞いてください。",
+        "items": [
+          "pattern:baai",
+          "pattern:te-kudasai",
+          "vocab:wakarimasu",
+          "vocab:sensei",
+          "vocab:kikimasu"
+        ],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "今日は、港の近くでぼうさいのくんれんがありました。",
-          "audioText": "きょうは みなとのちかくでぼうさいのくんれんがありました"
+          "jp": "早く逃げてください。",
+          "audioText": "はやくにげてください"
         },
-        "tokens": ["Hari", "ini", "ada", "latihan", "siaga", "bencana", "di", "dekat", "pelabuhan"],
-        "distractors": ["aman", "tangga", "mata"],
-        "items": [
-          "vocab:kyou",
-          "vocab:minato",
-          "vocab:chikai",
-          "vocab:bousai",
-          "vocab:kunren",
-          "vocab:arimasu"
-        ],
+        "tokens": ["Cepat", "selamatkan", "diri"],
+        "distractors": ["tangga", "aman", "membuka"],
+        "items": ["pattern:te-kudasai", "vocab:nigemasu"],
         "bare": true
       }
     ]

@@ -207,7 +207,7 @@ SANKAHI_NIYOTTE = S('さんかひは、イベントによって違います。',
                     'The fee depends on the event.', [NIYOTTE])
 
 lesson(
-    lambda: sesi(new=[chigaimasu, sorezore], card=CARD_NIYOTTE,
+    lambda: sesi(new=[sorezore], card=CARD_NIYOTTE,
                  sents=[CHIIKI_NIYOTTE, OSHIRASE_NIYORUTO, HITO_NIYOTTE, KASA_CHIGAU, SOREZORE_IE, MACHI_SOREZORE]),
     lambda: sesi(new=[volunteer, sanka], card=CARD_TOSHITE,
                  sents=[VOLUNTEER_TOSHITE, VOLUNTEER_NARU, SANKA_SHIMASENKA, INDONESIA_TOSHITE, SANKA_OOKU,

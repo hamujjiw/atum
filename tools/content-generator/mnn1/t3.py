@@ -87,7 +87,7 @@ lesson(
     lambda: sesi(new=[pasokon, meeru, okuru],
                  sents=[PC_MEERU, MEERU_OKURI, KINOU_MEERU, NIHONGO_MEERU, EIGO_KAKI, HASHI_TABE],
                  extra=[change(MEERU_OKURI, 'past')]),
-    lambda: sesi(new=[raamen, yatai, mentaiko], card=CARD_GO_DE,
+    lambda: sesi(new=[yatai, mentaiko], card=CARD_GO_DE,
                  sents=[RAAMEN_HASHI, YATAI_RAAMEN, KORE_NIHONGO_NAN, HASAMI_DESU, KORE_EIGO_NAN, KAMI_KIRI_Q,
                         YATAI_NANI]),
 )
@@ -217,8 +217,8 @@ gochisou = word('gochisousama', 'ごちそうさまでした', meaning='terima k
 daijoubu = adj_na('daijoubu', 'だいじょうぶ')
 
 ITADAKI_S = S('いただきます。', 'Selamat makan.', "Let's eat.")
-GOCHI_S = S('ごちそうさまでした。', 'Terima kasih atas makanannya.', 'Thanks for the meal.')
-DAIJOUBU_S = S('だいじょうぶです。', 'Tidak apa-apa.', "I'm fine.")
+GOCHI_S = S('ごちそうさまでした。', 'Terima kasih atas makanannya.', 'Thank you for the meal.')
+DAIJOUBU_S = S('だいじょうぶです。', 'Tidak apa-apa.', "It's okay.")
 MIZU_DAIJOUBU = S('みずはだいじょうぶです。', 'Airnya tidak usah.', "I'm fine without water.")
 OCHA_DOUZO = S('おちゃです。どうぞ。', 'Ini teh. Silakan.', "Here's some tea.")
 
@@ -253,7 +253,7 @@ def _s_omiyage(s):
 
 
 lesson(
-    lambda: sesi(new=[omiyage, douzo],
+    lambda: sesi(new=['vocab:tokei', douzo],
                  sents=[OMIYAGE_DOUZO, ARIGATOU_S, OMIYAGE_KAI, TOMO_HANA, PURE_AGE],
                  extra=[_r_douzo]),
     lambda: sesi(new=[ryokou, okaasan, otousan],
@@ -549,7 +549,7 @@ lesson(
                         particle(ONGAKU_SUKI, 'が', ['を', 'で'],
                                  'すき memakai が, bukan を: おんがくがすきです. を untuk benda yang dikenai kegiatan, seperti ごはんを食べます.',
                                  'すき takes が, not を: おんがくがすきです. を marks the object of an action, as in ごはんを食べます.')]),
-    lambda: sesi(new=[wakaru, kanji_w, sukoshi], card=CARD_WAKARU,
+    lambda: sesi(new=[wakaru, kanji_w], card=CARD_WAKARU,
                  sents=[KANJI_WAKARU_Q, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, EIGO_WAKARU, KANJI_WAKARANAI, RINA_RYOURI],
                  extra=[particle(EIGO_WAKARU, 'が', ['を', 'へ'],
                                  'わかります memakai が: えいごがわかります. Dalam bahasa Indonesia "mengerti bahasa Inggris" tanpa kata depan, tapi bahasa Jepang tetap memakai が.',

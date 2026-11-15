@@ -102,6 +102,8 @@ def migration_table(root):
 # Lencana tahap Fukuoka baru (id di stages.json; nama dan syaratnya ditulis di src/strings pada langkah R4).
 BADGES_NEW = {
     'pencicip-kedai': {'id': 'Pencicip Kedai', 'en': 'Food Stall Taster', 'stage': 30},
+    # Tahap 19 tidak lagi tentang katakana, jadi lencananya diganti (jago-katakana lama dipetakan di R4).
+    'penunjuk-jalan': {'id': 'Penunjuk Jalan', 'en': 'Wayfinder', 'stage': 19},
     'penjaga-barang': {'id': 'Penjaga Barang', 'en': 'Keeper of Things', 'stage': 31},
     'raja-konbini': {'id': 'Raja Konbini', 'en': 'Konbini Pro', 'stage': 32},
     'penjelajah-fukuoka': {'id': 'Penjelajah Fukuoka', 'en': 'Fukuoka Explorer', 'stage': 33},

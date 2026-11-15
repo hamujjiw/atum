@@ -27,6 +27,7 @@ unit('f-u3', 18, 'Kenalan', 'Meeting People',
          ('Bilang asal negara', 'Say where you are from', 'pola'),
          ('Praktik: kenalan di asrama', 'Practice: meeting people at the dorm', 'cerita'),
      ])
+collect('アメリカ', '🇺🇸', 'Amerika', 'America')
 
 # ---------- Paw 1: bilang nama ----------
 hajime = word('hajimemashite', 'はじめまして', pos='exp')
@@ -362,6 +363,7 @@ okage = word('okagesamade', 'おかげさまで', meaning='baik, terima kasih (b
 
 GENKI_Q = S('げんきですか。', 'Apa kabar?', 'How are you?', [KA])
 HAI_GENKI = S('はい、げんきです。', 'Ya, saya baik.', "Yes, I'm fine.")
+KON_GENKI = S('こんにちは。げんきですか。', 'Halo. Apa kabar?', 'Hello. How are you?', [KA])
 T_GENKI_Q = S('たなかさん、げんきですか。', 'Pak Tanaka, apa kabar?', 'Mr. Tanaka, how are you?', [SAN, KA])
 R_GENKI_Q = S('リナさん、げんきですか。', 'Mbak Rina, apa kabar?', 'Rina, how are you?', [SAN, KA])
 OKAGE = S('はい、おかげさまで。', 'Ya, baik, terima kasih.', "Yes, I'm fine, thanks.")
@@ -392,7 +394,7 @@ lesson(
                  sents=[GENKI_Q, HAI_GENKI, T_GENKI_Q, R_GENKI_Q, EIGO_SUKOSHI, W_KAISHAIN, K_NOT_GAKUSEI],
                  tasks=[P_HOW_ARE_YOU, P_CLASS_INTRO, P_SPEAK_LITTLE, P_ASK_JOB, P_FROM_INDO, T_WORKER]),
     lambda: sesi(new=[okage],
-                 sents=[OKAGE, OKAGE_GENKI, T_GENKI_Q, W_MO_DAIGAKU, NIHONGO_NO, HAI_GAKUSEI],
+                 sents=[OKAGE, OKAGE_GENKI, T_GENKI_Q, KON_GENKI, W_MO_DAIGAKU, NIHONGO_NO, HAI_GAKUSEI],
                  tasks=[P_THANKS_FINE, P_ASK_RINA, P_TEACHER_TOO, T_NOT_TEACHER, T_LITTLE, T_KIM_TOO]),
 )
 end_unit()

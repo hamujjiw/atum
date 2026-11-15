@@ -311,7 +311,7 @@ lesson(
                  sents=[GOMI_ASA, MOERU_YOUBI, MOERU_ITSU, GOMI_YORU_Q, IIE_ASA, RAISHUU]),
     lambda: sesi(new=[shigengomi, bin_, kan],
                  sents=[SHIGEN, BIN, BIN_KAN, GOMI_ASA, MOERU_YOUBI, IIE_ASA, ZETTAI]),
-    lambda: sesi(new=[suteru, wakeru, fukuro],
+    lambda: sesi(new=[suteru, wakeru],
                  sents=[WAKETE, FUKURO, SUTENAIDE, WAKETE_SUTERU, BIN_KAN, SHIGEN, MOERU_ITSU]),
 )
 

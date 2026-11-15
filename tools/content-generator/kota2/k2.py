@@ -357,7 +357,7 @@ KOWASHITE_SHIMAU = S('カメラをこわしてしまいました。', 'Saya meru
 ZENBU_TABETE = S('ケーキをぜんぶ食べてしまいました。', 'Kuenya saya habiskan semua.', 'I ate the whole cake.', [TESHIMAU])
 JUUSU_NONDE = S('ジュースをぜんぶ飲んでしまいました。', 'Jusnya saya habiskan.', 'I drank all the juice.', [TESHIMAU])
 DOUSHITA_Q2 = S('どうしたんですか。', 'Ada apa?', "What's wrong?")
-GOMEN = S('ごめんなさい。', 'Maaf.', "I'm sorry.")
+GOMEN = S('ごめんなさい。', 'Maaf.', 'Sorry.')
 
 CARD_TESHIMAU = card('Vてしまいました',
                      'てしまいました dipakai untuk hal yang terlanjur terjadi dan disesali (わすれてしまいました), atau untuk sesuatu yang selesai sampai habis (ぜんぶ食べてしまいました).',

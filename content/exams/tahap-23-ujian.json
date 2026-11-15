@@ -84,7 +84,7 @@
       "prompt": {
         "id": "beranda, balkon"
       },
-      "choices": ["ベランダ", "ポスト", "ふつう"],
+      "choices": ["ベランダ", "ねだん", "ポスト"],
       "answer": "ベランダ",
       "items": ["vocab:beranda"]
     },
@@ -92,54 +92,12 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Saya ingin tinggal di kamar yang tenang.",
-        "before": "静かな",
-        "after": "に住みたいです。"
+        "id": "Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam.",
+        "before": "雨がふったら、せんたくものを中に入れて",
+        "after": "です。"
       },
-      "choices": ["部屋", "ポスト", "へんじ"],
-      "answer": "部屋",
-      "items": ["pattern:tai", "vocab:shizuka", "vocab:heya", "vocab:sumimasu"]
-    },
-    {
-      "id": "e7",
-      "type": "L06",
-      "prompt": {
-        "id": "Tolong sampaikan ke nenek supaya datang besok."
-      },
-      "tokens": ["おばあさん", "に", "あした", "来る", "ように", "伝えて", "ください"],
-      "distractors": ["必ず", "なら"],
-      "items": [
-        "pattern:te-kudasai",
-        "vocab:obaasan",
-        "vocab:ashita",
-        "vocab:kimasu",
-        "vocab:tsutaemasu"
-      ]
-    },
-    {
-      "id": "e8",
-      "type": "L04",
-      "prompt": {
-        "id": "Dia tidak di rumah, makanya tidak ada balasan."
-      },
-      "choices": [
-        "るすだったから、へんじがなかったわけです。",
-        "隣のおばあさんは毎日いるから、るすのはずがありません。",
-        "住所を間違えたから、届かなかったわけです。"
-      ],
-      "answer": "るすだったから、へんじがなかったわけです。",
-      "items": ["pattern:wake-desu", "vocab:rusu", "vocab:henji", "vocab:arimasu"]
-    },
-    {
-      "id": "e9",
-      "type": "L02",
-      "audioText": "あめがふったら せんたくものをなかにいれてほしいです",
-      "choices": [
-        "雨がふったら、せんたくものを中に入れてほしいです。",
-        "せんたくものを中に入れてください。",
-        "ここにじてんしゃをおかないでほしいです。"
-      ],
-      "answer": "雨がふったら、せんたくものを中に入れてほしいです。",
+      "choices": ["ほしい", "おいしい", "あまい"],
+      "answer": "ほしい",
       "items": [
         "pattern:tara",
         "pattern:te-hoshii",
@@ -152,118 +110,166 @@
       ]
     },
     {
+      "id": "e7",
+      "type": "L06",
+      "prompt": {
+        "id": "Ada kertas pemberitahuan, jadi paketnya pasti sudah datang."
+      },
+      "tokens": ["ふざいひょう", "が", "ある", "から", "荷物", "は", "来た", "はず", "です"],
+      "distractors": ["ひょうじ", "も"],
+      "items": [
+        "pattern:hazu-desu",
+        "vocab:fuzaihyou",
+        "vocab:arimasu",
+        "vocab:nimotsu",
+        "vocab:kimasu"
+      ]
+    },
+    {
+      "id": "e8",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya minta ibu saya mengirim apel."
+      },
+      "choices": [
+        "母に、りんごを送ってほしいと頼みました。",
+        "隣の人に荷物のことを頼みました。",
+        "母にかばんをもらいました。"
+      ],
+      "answer": "母に、りんごを送ってほしいと頼みました。",
+      "items": [
+        "pattern:te-hoshii",
+        "vocab:haha",
+        "vocab:ringo",
+        "vocab:okurimasu",
+        "vocab:hoshii",
+        "vocab:tanomimasu"
+      ]
+    },
+    {
+      "id": "e9",
+      "type": "L02",
+      "audioText": "ここにじてんしゃをおかないでほしいです",
+      "choices": [
+        "ここにじてんしゃをおかないでほしいです。",
+        "雨がふったら、せんたくものを中に入れてほしいです。",
+        "ここに荷物をおかないでください。"
+      ],
+      "answer": "ここにじてんしゃをおかないでほしいです。",
+      "items": [
+        "pattern:naide-hoshii",
+        "vocab:koko",
+        "vocab:jitensha",
+        "vocab:okimasu-put",
+        "vocab:hoshii"
+      ]
+    },
+    {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "へんじをください。",
-        "audioText": "へんじをください"
+        "jp": "どうりで、届かないわけです。",
+        "audioText": "どうりで とどかないわけです"
       },
-      "tokens": ["Tolong", "balas", "ya"],
-      "distractors": ["pengantaran", "harga", "membayar"],
-      "items": ["vocab:henji"]
+      "tokens": ["Pantas", "saja", "tidak", "sampai"],
+      "distractors": ["harga", "pengantaran", "sembilan"],
+      "items": ["pattern:wake-desu", "vocab:douride", "vocab:todokimasu"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "荷物をあずかってくれたおれいです。",
-        "audioText": "にもつをあずかってくれたおれいです"
+        "jp": "何かあったら、言ってくださいね。",
+        "audioText": "なにかあったら いってくださいね"
       },
       "choices": [
-        "Ini tanda terima kasih karena sudah menyimpan paket saya.",
-        "Saya ingin minta tolong paket ini diantar ke sebelah.",
-        "Saya ingin minta tolong dititipi paket waktu saya tidak di rumah."
+        "Kalau ada apa-apa, bilang saja.",
+        "Maaf, tolong katakan sekali lagi.",
+        "Tolong baca baik-baik keterangan di paketnya."
       ],
-      "answer": "Ini tanda terima kasih karena sudah menyimpan paket saya.",
-      "items": [
-        "pattern:te-kuremasu",
-        "vocab:nimotsu",
-        "vocab:azukarimasu",
-        "vocab:kuremasu",
-        "vocab:orei"
-      ]
+      "answer": "Kalau ada apa-apa, bilang saja.",
+      "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Saya mengirimnya kemarin, jadi seharusnya sampai hari ini."
+        "id": "Tolong jangan berisik."
       },
-      "tokens": ["きのう", "送った", "から", "今日", "届く", "はず", "です"],
-      "distractors": ["いがい", "を"],
-      "items": [
-        "pattern:hazu-desu",
-        "vocab:kinou",
-        "vocab:okurimasu",
-        "vocab:kyou",
-        "vocab:todokimasu"
-      ]
+      "tokens": ["うるさく", "しないで", "ください"],
+      "distractors": ["ねだん", "んですか"],
+      "items": ["pattern:naide-kudasai", "vocab:urusai", "vocab:shimasu"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Saya mengirim kue khas Kobe ke ibu saya.",
-        "before": "母にこうべの",
-        "after": "を送りました。"
+        "id": "Saya ingin minta tolong dititipi paket kiriman.",
+        "before": "",
+        "after": "をあずかってもらいたいです。"
       },
-      "choices": ["おかし", "ふつう", "ふざいひょう"],
-      "answer": "おかし",
-      "items": ["vocab:haha", "vocab:okashi", "vocab:okurimasu"]
+      "choices": ["たくはいびん", "ひょうじ", "ふざいひょう"],
+      "answer": "たくはいびん",
+      "items": ["pattern:te-moraitai", "vocab:takuhaibin", "vocab:azukarimasu", "vocab:moraimasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "かりたものは かならずかえします",
+      "audioText": "べつにいそがしいわけではありません",
       "choices": [
-        "借りた物は、必ず返します。",
-        "借りたじてんしゃは、あした返します。",
-        "あしたは必ず電話します。"
+        "べつにいそがしいわけではありません。",
+        "きらいなわけではありません。",
+        "いつも遅れるわけではありません。"
       ],
-      "answer": "借りた物は、必ず返します。",
-      "items": ["vocab:karimasu", "vocab:mono", "vocab:kanarazu", "vocab:kaeshimasu"]
+      "answer": "べつにいそがしいわけではありません。",
+      "items": ["pattern:wake-dewa-arimasen", "vocab:betsuni", "vocab:isogashii"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Boleh. Saya simpankan."
+        "id": "Pengantarannya jam berapa?"
       },
       "choices": [
-        "いいですよ。あずかります。",
-        "はい、いいですよ。",
-        "今日は早くねたほうがいいですよ。"
+        "はいたつは何時ですか。",
+        "コンサートは何時からですか。",
+        "はいたつは六時のはずです。"
       ],
-      "answer": "いいですよ。あずかります。",
-      "items": ["vocab:azukarimasu"]
+      "answer": "はいたつは何時ですか。",
+      "items": ["pattern:desu-ka", "vocab:haitatsu", "vocab:nanji"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "いいえ、おたがいさまです。",
-        "audioText": "いいえ おたがいさまです"
+        "jp": "ふつうはすぐ届きます。",
+        "audioText": "ふつうはすぐとどきます"
       },
-      "choices": ["Tidak apa-apa, kita kan saling bantu.", "Bukan, seribu yen.", "Bukan, delapan."],
-      "answer": "Tidak apa-apa, kita kan saling bantu.",
-      "items": ["vocab:iie", "vocab:otagaisama"]
+      "choices": [
+        "Biasanya cepat sampai.",
+        "Apakah toiletnya dekat sekali, di situ?",
+        "Stasiunnya dekat sekali, di situ."
+      ],
+      "answer": "Biasanya cepat sampai.",
+      "items": ["vocab:futsuu", "vocab:sugu", "vocab:todokimasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Saya mengirimnya kemarin, jadi seharusnya sampai hari ini.",
-        "before": "きのう送ったから、今日",
-        "after": "はずです。"
+        "id": "Saya minta ibu saya mengirim apel.",
+        "before": "",
+        "after": "に、りんごを送ってほしいと頼みました。"
       },
-      "choices": ["届く", "間違える", "かぶる"],
-      "answer": "届く",
+      "choices": ["母", "ひょうじ", "ふざいひょう"],
+      "answer": "母",
       "items": [
-        "pattern:hazu-desu",
-        "vocab:kinou",
+        "pattern:te-hoshii",
+        "vocab:haha",
+        "vocab:ringo",
         "vocab:okurimasu",
-        "vocab:kyou",
-        "vocab:todokimasu"
+        "vocab:hoshii",
+        "vocab:tanomimasu"
       ],
       "bare": true
     },
@@ -271,54 +277,48 @@
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Pantas saja tidak sampai."
+        "id": "Saya pergi ke kantor pos membawa kertas pemberitahuan."
       },
       "choices": [
-        "どうりで、届かないわけです。",
-        "るすだったから、へんじがなかったわけです。",
-        "住所を間違えたから、届かなかったわけです。"
+        "ふざいひょうを持って、ゆうびんきょくに行きます。",
+        "水を買いに行きます。",
+        "スーパーへ何を買いに行きますか。"
       ],
-      "answer": "どうりで、届かないわけです。",
-      "items": ["pattern:wake-desu", "vocab:douride", "vocab:todokimasu"],
+      "answer": "ふざいひょうを持って、ゆうびんきょくに行きます。",
+      "items": ["vocab:fuzaihyou", "vocab:mochimasu", "vocab:yuubinkyoku", "vocab:ikimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "おばあさんに、あした来るように伝えてください。",
-        "audioText": "おばあさんに あしたくるようにつたえてください"
+        "jp": "りんごをたくさんもらったので、おすそわけです。",
+        "audioText": "りんごをたくさんもらったので おすそわけです"
       },
-      "tokens": ["Tolong", "sampaikan", "ke", "nenek", "supaya", "datang", "besok"],
-      "distractors": ["pengantaran", "harga", "empat"],
-      "items": [
-        "pattern:te-kudasai",
-        "vocab:obaasan",
-        "vocab:ashita",
-        "vocab:kimasu",
-        "vocab:tsutaemasu"
-      ],
+      "tokens": ["Saya", "dapat", "banyak", "apel", "jadi", "ini", "untuk", "berbagi"],
+      "distractors": ["pengantaran", "harga", "lima"],
+      "items": ["vocab:ringo", "vocab:takusan", "vocab:moraimasu", "vocab:osusowake"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "荷物のひょうじをよく読んでください。",
-        "audioText": "にもつのひょうじをよくよんでください"
+        "jp": "じてんしゃを貸してもらいたいんですが。",
+        "audioText": "じてんしゃをかしてもらいたいんですが"
       },
       "choices": [
-        "Tolong baca baik-baik keterangan di paketnya.",
-        "Saya minta tolong tetangga sebelah soal paket.",
-        "Tolong jangan taruh barang di sini."
+        "Saya ingin minta tolong dipinjami sepeda.",
+        "Saya ingin minta tolong dititipi paket waktu saya tidak di rumah.",
+        "Saya ingin minta tolong dititipi paket kiriman."
       ],
-      "answer": "Tolong baca baik-baik keterangan di paketnya.",
+      "answer": "Saya ingin minta tolong dipinjami sepeda.",
       "items": [
-        "pattern:te-kudasai",
-        "vocab:nimotsu",
-        "vocab:hyouji",
-        "vocab:yoku",
-        "vocab:yomimasu"
+        "pattern:te-moraitai",
+        "pattern:ndesuga",
+        "vocab:jitensha",
+        "vocab:kashimasu",
+        "vocab:moraimasu"
       ],
       "bare": true
     }

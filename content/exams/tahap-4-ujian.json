@@ -54,11 +54,11 @@
       "id": "e5",
       "type": "L04",
       "prompt": {
-        "id": "menarik, lucu"
+        "id": "membosankan"
       },
-      "choices": ["おもしろい", "新しい", "古い"],
-      "answer": "おもしろい",
-      "items": ["vocab:omoshiroi"]
+      "choices": ["つまらない", "新しい", "古い"],
+      "answer": "つまらない",
+      "items": ["vocab:tsumaranai"]
     },
     {
       "id": "e6",
@@ -68,7 +68,7 @@
         "before": "",
         "after": "に日本語をならいましたか。"
       },
-      "choices": ["だれ", "どう", "いつ"],
+      "choices": ["だれ", "町", "スプーン"],
       "answer": "だれ",
       "items": [
         "pattern:ni-moraimasu",
@@ -83,190 +83,210 @@
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Ini teh. Silakan."
+        "id": "Ini bahasa Inggrisnya apa?"
       },
-      "tokens": ["おちゃ", "です", "どうぞ"],
-      "distractors": ["おもしろい", "へ"],
-      "items": ["vocab:ocha", "vocab:douzo"]
+      "tokens": ["これ", "は", "えいご", "で", "何", "です", "か"],
+      "distractors": ["にぎやか", "じゃないです"],
+      "items": ["pattern:go-de-nan", "vocab:kore", "vocab:eigo"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Apakah Anda menulis dalam bahasa Jepang?"
+        "id": "Saya menulis surel dalam bahasa Jepang."
       },
-      "choices": ["日本語で書きますか。", "これは日本語で何ですか。", "はい、日本語で書きます。"],
-      "answer": "日本語で書きますか。",
-      "items": ["pattern:de-shudan", "pattern:desu-ka", "vocab:nihongo", "vocab:kakimasu"]
+      "choices": [
+        "日本語でメールを書きました。",
+        "パソコンでメールを書きます。",
+        "学校でごはんを食べます。"
+      ],
+      "answer": "日本語でメールを書きました。",
+      "items": [
+        "pattern:de-shudan",
+        "pattern:wo-tabemasu",
+        "pattern:mashita",
+        "vocab:nihongo",
+        "vocab:meeru",
+        "vocab:kakimasu"
+      ]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "もうにもつをおくりましたか",
+      "audioText": "このとけいはたかくないです",
       "choices": [
-        "もうにもつをおくりましたか。",
-        "もうにもつをおくりました。",
-        "もうしゅくだいをしましたか。"
+        "このとけいは高くないです。",
+        "このかばんは大きいです。",
+        "この町はとてもきれいです。"
       ],
-      "answer": "もうにもつをおくりましたか。",
-      "items": [
-        "pattern:mou-mashita",
-        "pattern:wo-tabemasu",
-        "pattern:desu-ka",
-        "vocab:mou",
-        "vocab:nimotsu",
-        "vocab:okurimasu"
-      ]
+      "answer": "このとけいは高くないです。",
+      "items": ["pattern:kono", "pattern:kunai", "vocab:kono", "vocab:tokei", "vocab:takai"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "しずかな店です。",
-        "audioText": "しずかなみせです"
+        "jp": "この町はとてもきれいです。",
+        "audioText": "このまちはとてもきれいです"
       },
-      "tokens": ["Ini", "toko", "yang", "tenang"],
-      "distractors": ["besar", "bagaimana", "sangat"],
-      "items": ["pattern:na-adj-noun", "vocab:shizuka", "vocab:mise"]
+      "tokens": ["Kota", "ini", "sangat", "indah"],
+      "distractors": ["terkenal", "kecil", "besar"],
+      "items": [
+        "pattern:kono",
+        "pattern:totemo-amari",
+        "vocab:kono",
+        "vocab:machi",
+        "vocab:totemo",
+        "vocab:kirei"
+      ]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "もうひるごはんを食べました。",
-        "audioText": "もうひるごはんをたべました"
+        "jp": "やまださんにプレゼントをあげました。",
+        "audioText": "やまださんにプレゼントをあげました"
       },
       "choices": [
-        "Saya sudah makan siang.",
-        "Apakah Anda sudah makan siang?",
-        "Kemarin Anda makan apa?"
+        "Saya memberi hadiah kepada Bu Yamada.",
+        "Saya belajar bahasa Jepang dari Bu Yamada.",
+        "Saya menerima hadiah dari Pak Tanaka."
       ],
-      "answer": "Saya sudah makan siang.",
+      "answer": "Saya memberi hadiah kepada Bu Yamada.",
+      "items": ["pattern:ni-agemasu", "pattern:mashita", "vocab:purezento", "vocab:agemasu"]
+    },
+    {
+      "id": "e12",
+      "type": "L06",
+      "prompt": {
+        "id": "Apakah Anda sudah makan siang?"
+      },
+      "tokens": ["もう", "ひるごはん", "を", "食べました", "か"],
+      "distractors": ["大きい", "な"],
       "items": [
         "pattern:mou-mashita",
         "pattern:wo-tabemasu",
+        "pattern:desu-ka",
         "vocab:mou",
         "vocab:hirugohan",
         "vocab:tabemasu"
       ]
     },
     {
-      "id": "e12",
-      "type": "L06",
-      "prompt": {
-        "id": "Ya, saya menulis dalam bahasa Jepang."
-      },
-      "tokens": ["はい", "日本語", "で", "書きます"],
-      "distractors": ["町", "も"],
-      "items": ["pattern:de-shudan", "vocab:hai", "vocab:nihongo", "vocab:kakimasu"]
-    },
-    {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Sangat menarik.",
-        "before": "とても",
-        "after": "です。"
+        "id": "Tidak begitu tenang.",
+        "before": "",
+        "after": "しずかじゃないです。"
       },
-      "choices": ["おもしろい", "つまらない", "新しい"],
-      "answer": "おもしろい",
-      "items": ["pattern:totemo-amari", "vocab:totemo", "vocab:omoshiroi"]
+      "choices": ["あまり", "とても", "まだ"],
+      "answer": "あまり",
+      "items": ["pattern:totemo-amari", "pattern:ja-arimasen", "vocab:amari", "vocab:shizuka"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "おかあさんにおみやげをあげますか",
+      "audioText": "このまちはしずかじゃないです",
       "choices": [
-        "お母さんにおみやげをあげますか。",
-        "だれに花をあげますか。",
-        "お父さんに何をもらいましたか。"
+        "この町はしずかじゃないです。",
+        "私の町はしずかです。",
+        "この町はとてもきれいです。"
       ],
-      "answer": "お母さんにおみやげをあげますか。",
-      "items": [
-        "pattern:ni-agemasu",
-        "pattern:desu-ka",
-        "vocab:okaasan",
-        "vocab:omiyage",
-        "vocab:agemasu"
-      ]
+      "answer": "この町はしずかじゃないです。",
+      "items": ["pattern:kono", "pattern:ja-arimasen", "vocab:kono", "vocab:machi", "vocab:shizuka"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Ini oleh-oleh dari perjalanan."
+        "id": "Saya meminjamkan buku kepada Mbak Rina."
       },
-      "choices": ["りょこうのおみやげです。", "私の町はしずかです。", "私のパソコンは古いです。"],
-      "answer": "りょこうのおみやげです。",
-      "items": ["pattern:no", "vocab:ryokou", "vocab:omiyage"]
+      "choices": [
+        "リナさん日本をかします。",
+        "リナさんにえいごをおしえます。",
+        "リナさんは四月に日本へ来ました。"
+      ],
+      "answer": "リナさん日本をかします。",
+      "items": ["pattern:ni-agemasu", "vocab:nihon", "vocab:kashimasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "だいじょうぶです。",
-        "audioText": "だいじょうぶです"
+        "jp": "はい、母にあげます。",
+        "audioText": "はい ははにあげます"
       },
-      "choices": ["Tidak apa-apa.", "Kamu tidak apa-apa?", "Ya, tidak apa-apa."],
-      "answer": "Tidak apa-apa.",
-      "items": ["vocab:daijoubu"]
+      "choices": [
+        "Ya, saya memberikannya kepada ibu.",
+        "Saya memberi bunga kepada ibu.",
+        "Saya memberikannya kepada Mbak Rina."
+      ],
+      "answer": "Ya, saya memberikannya kepada ibu.",
+      "items": ["pattern:ni-agemasu", "vocab:hai", "vocab:haha", "vocab:agemasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Anda memberi bunga kepada siapa?",
-        "before": "だれに花を",
-        "after": "か。"
+        "id": "Stasiunnya ramai.",
+        "before": "駅は",
+        "after": "です。"
       },
-      "choices": ["あげます", "帰ります", "ならいます"],
-      "answer": "あげます",
-      "items": [
-        "pattern:ni-agemasu",
-        "pattern:desu-ka",
-        "vocab:dare",
-        "vocab:hana",
-        "vocab:agemasu"
-      ],
+      "choices": ["にぎやか", "しずか", "有名"],
+      "answer": "にぎやか",
+      "items": ["pattern:na-desu", "vocab:eki", "vocab:nigiyaka"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Kota saya tenang."
+        "id": "Saya makan ramen pakai sumpit."
       },
-      "choices": ["私の町はしずかです。", "私のパソコンは古いです。", "私の車はどこですか。"],
-      "answer": "私の町はしずかです。",
-      "items": ["pattern:no", "pattern:na-desu", "vocab:watashi", "vocab:machi", "vocab:shizuka"],
+      "choices": [
+        "ラーメンをはしで食べます。",
+        "やたいでラーメンを食べます。",
+        "スプーンでごはんを食べます。"
+      ],
+      "answer": "ラーメンをはしで食べます。",
+      "items": [
+        "pattern:de-shudan",
+        "pattern:wo-tabemasu",
+        "vocab:raamen",
+        "vocab:hashi",
+        "vocab:tabemasu"
+      ],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "日本語はどうですか。",
-        "audioText": "にほんごはどうですか"
+        "jp": "きのうたなかさんにメールをおくりました。",
+        "audioText": "きのうたなかさんにメールをおくりました"
       },
-      "tokens": ["Bagaimana", "bahasa", "Jepang"],
-      "distractors": ["terkenal", "baru", "kota"],
-      "items": ["pattern:dou-desuka", "vocab:nihongo", "vocab:dou"],
+      "tokens": ["Kemarin", "saya", "mengirim", "surel", "ke", "Pak", "Tanaka"],
+      "distractors": ["kota", "membosankan", "kecil"],
+      "items": [
+        "pattern:wo-tabemasu",
+        "pattern:mashita",
+        "vocab:kinou",
+        "vocab:meeru",
+        "vocab:okurimasu"
+      ],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "はしで食べます。",
-        "audioText": "はしでたべます"
+        "jp": "この学校は古いです。",
+        "audioText": "このがっこうはふるいです"
       },
-      "choices": [
-        "Saya makan pakai sumpit.",
-        "Saya makan ramen pakai sumpit.",
-        "Saya makan di sekolah."
-      ],
-      "answer": "Saya makan pakai sumpit.",
-      "items": ["pattern:de-shudan", "vocab:hashi", "vocab:tabemasu"],
+      "choices": ["Sekolah ini tua.", "Nasi ini enak.", "Buku ini tidak menarik."],
+      "answer": "Sekolah ini tua.",
+      "items": ["pattern:kono", "pattern:i-desu", "vocab:kono", "vocab:gakkou", "vocab:furui"],
       "bare": true
     }
   ]

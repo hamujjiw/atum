@@ -303,7 +303,7 @@ def _r_todoku(s):
 
 
 # ---------- Pelajaran 2: pantas saja ----------
-tashika = word('tashika', 'たしか', meaning='kalau tidak salah', english='if I remember right', pos='adv')
+tashika = word('tashika', 'たしか', meaning='seingat saya', english='if I remember right', pos='adv')
 machigaeru = verb('machigaemasu', 'まちがえる', 'まちがえる', 'ru', 'salah (melakukan)', 'get wrong, mistake')
 douride = word('douride', 'どうりで', meaning='pantas saja', english='no wonder', pos='adv')
 henji = word('henji', 'へんじ', meaning='balasan, jawaban', english='reply')

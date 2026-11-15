@@ -231,7 +231,7 @@ CARD_CAUS = card('N(orang)にV(kausatif)',
                  [SENSEI_YOMASERU, SAKANA_TABESASERU])
 
 lesson(
-    lambda: sesi(card=CARD_CAUS,
+    lambda: sesi(new=['vocab:sakana'], card=CARD_CAUS,
                  sents=[SENSEI_YOMASERU, SAKANA_TABESASERU, HAHA_SOUJI, NANI_SASERU, SHUKUDAI_SASERU]),
     lambda: sesi(new=[tenchou],
                  sents=[TENCHOU_HATARAKASE, HAHA_SOUJI, NANI_SASERU, SHUKUDAI_SASERU, SENSEI_YOMASERU]),

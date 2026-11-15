@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "datang, pergi (rendah hati)"
               },
-              "choices": ["まいります", "おかねもち", "ほめます", "れんらく"],
+              "choices": ["まいります", "ぶたにく", "ほめます", "下"],
               "answer": "まいります",
               "items": ["vocab:mairimasu"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "bernama (rendah hati)"
               },
-              "choices": ["もうします", "まいります", "かんこく", "考えます"],
+              "choices": ["もうします", "まいります", "おいしい", "アプリ"],
               "answer": "もうします",
               "items": ["vocab:moushimasu"]
             },
@@ -57,7 +57,7 @@
               "choices": [
                 "Saya datang dari Indonesia.",
                 "Anda datang dari mana?",
-                "Karena flu, saya libur sekolah."
+                "Karena flu, saya harus minum obat."
               ],
               "answer": "Saya datang dari Indonesia.",
               "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
@@ -66,11 +66,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Mohon bimbingannya."
+                "id": "Anda datang dari mana?"
               },
-              "tokens": ["どうぞ", "よろしく", "おねがいいたします"],
-              "distractors": ["まいります", "いけません"],
-              "items": ["vocab:douzo"]
+              "tokens": ["どちら", "から", "いらっしゃいました", "か"],
+              "distractors": ["もうします", "を"],
+              "items": ["vocab:dochira", "vocab:irasshaimasu"]
             },
             {
               "id": "q5",
@@ -80,7 +80,7 @@
                 "before": "私はキムと",
                 "after": "。"
               },
-              "choices": ["もうします", "まいります", "うたいます"],
+              "choices": ["もうします", "まいります", "できます"],
               "answer": "もうします",
               "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
             },
@@ -88,15 +88,15 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Anda datang dari mana?"
+                "id": "Mohon bimbingannya."
               },
               "choices": [
-                "どちらからいらっしゃいましたか。",
-                "なつとふゆとどちらが好きですか。",
-                "道にまよったんですが、駅はどちらですか。"
+                "どうぞよろしくおねがいいたします。",
+                "メニュー、どうぞ。",
+                "はい、どうぞ。トイレはあれです。"
               ],
-              "answer": "どちらからいらっしゃいましたか。",
-              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+              "answer": "どうぞよろしくおねがいいたします。",
+              "items": ["vocab:douzo"]
             },
             {
               "id": "q7",
@@ -106,53 +106,57 @@
                 "audioText": "わたしはキムともうします"
               },
               "tokens": ["Nama", "saya", "Kim"],
-              "distractors": ["berat", "stasiun", "air"],
+              "distractors": ["pagi", "okonomiyaki", "makan"],
               "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "どちらからいらっしゃいましたか",
+              "audioText": "インドネシアからまいりました",
               "choices": [
+                "インドネシアからまいりました。",
                 "どちらからいらっしゃいましたか。",
-                "どちらがかつと思いますか。",
-                "なつとふゆとどちらが好きですか。"
+                "リナさんはインドネシアじんですか。"
               ],
-              "answer": "どちらからいらっしゃいましたか。",
-              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+              "answer": "インドネシアからまいりました。",
+              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Mohon bimbingannya.",
-                "before": "",
-                "after": "よろしくおねがいいたします。"
+                "id": "Anda datang dari mana?",
+                "before": "どちらから",
+                "after": "か。"
               },
-              "choices": ["どうぞ", "あるいて", "ええ"],
-              "answer": "どうぞ",
-              "items": ["vocab:douzo"]
+              "choices": ["いらっしゃいました", "まいりました", "もうしました"],
+              "answer": "いらっしゃいました",
+              "items": ["vocab:dochira", "vocab:irasshaimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya datang dari Indonesia."
+                "id": "Mohon bimbingannya."
               },
-              "tokens": ["インドネシア", "から", "まいりました"],
-              "distractors": ["もうします", "と"],
-              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
+              "tokens": ["どうぞ", "よろしく", "おねがいいたします"],
+              "distractors": ["まいります", "ので"],
+              "items": ["vocab:douzo"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "私はキムともうします。",
-                "audioText": "わたしはキムともうします"
+                "jp": "どうぞよろしくおねがいいたします。",
+                "audioText": "どうぞよろしくおねがいいたします"
               },
-              "choices": ["Nama saya Kim.", "Mas Kim bilang dia tidak mengerti.", "Saya Kim."],
-              "answer": "Nama saya Kim.",
-              "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"],
+              "choices": [
+                "Mohon bimbingannya.",
+                "Ya, silakan. Toiletnya yang di sana itu.",
+                "Ini oleh-oleh. Silakan."
+              ],
+              "answer": "Mohon bimbingannya.",
+              "items": ["vocab:douzo"],
               "bare": true
             },
             {
@@ -164,7 +168,7 @@
               "choices": [
                 "インドネシアからまいりました。",
                 "どちらからいらっしゃいましたか。",
-                "きのうからねつがあるんです。"
+                "もうおそいから、帰ろう。"
               ],
               "answer": "インドネシアからまいりました。",
               "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"],
@@ -181,7 +185,7 @@
               "prompt": {
                 "id": "berada (rendah hati)"
               },
-              "choices": ["おります", "もうします", "まいります", "来年"],
+              "choices": ["おります", "まいります", "もうします", "れんらくします"],
               "answer": "おります",
               "items": ["vocab:orimasu-humble"]
             },
@@ -192,7 +196,7 @@
               "prompt": {
                 "id": "melakukan (rendah hati)"
               },
-              "choices": ["いたします", "まいります", "もうします", "おります"],
+              "choices": ["いたします", "まいります", "おります", "もうします"],
               "answer": "いたします",
               "items": ["vocab:itashimasu"]
             },
@@ -202,7 +206,11 @@
               "prompt": {
                 "id": "Nama saya Kim."
               },
-              "choices": ["私はキムともうします。", "キムさんは私の友だちです。", "私はキムです。"],
+              "choices": [
+                "私はキムともうします。",
+                "キムさんは私の友だちです。",
+                "キムさんはわからないと言いました。"
+              ],
               "answer": "私はキムともうします。",
               "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
             },
@@ -210,124 +218,124 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya datang dari Indonesia."
+                "id": "Sekarang saya tinggal di Okayama."
               },
-              "tokens": ["インドネシア", "から", "まいりました"],
-              "distractors": ["おります", "が"],
-              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
+              "tokens": ["今", "岡山", "に", "すんで", "おります"],
+              "distractors": ["まいります", "ながら"],
+              "items": [
+                "pattern:kenjougo",
+                "vocab:ima",
+                "vocab:okayama",
+                "vocab:sumimasu",
+                "vocab:orimasu-humble"
+              ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya pilih kopi.",
-                "before": "コーヒーに",
+                "id": "Saya datang dari Indonesia.",
+                "before": "インドネシアから",
                 "after": "。"
               },
-              "choices": ["いたします", "おります", "まいります"],
-              "answer": "いたします",
-              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
+              "choices": ["まいりました", "もうしました", "いたしました"],
+              "answer": "まいりました",
+              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Permisi."
+                "id": "Besok saya datang lagi."
               },
               "choices": [
-                "しつれいいたします。",
-                "どうぞよろしくおねがいいたします。",
-                "私はキムともうします。"
+                "あしたもういちどまいります。",
+                "そうですか。じゃ、あしたもういちど来ます。",
+                "先生はあした広島へいらっしゃいます。"
               ],
-              "answer": "しつれいいたします。",
-              "items": []
+              "answer": "あしたもういちどまいります。",
+              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "あしたもういちどまいります。",
-                "audioText": "あしたもういちどまいります"
+                "jp": "コーヒーにいたします。",
+                "audioText": "コーヒーにいたします"
               },
-              "tokens": ["Besok", "saya", "datang", "lagi"],
-              "distractors": ["pasti", "pesawat", "panas"],
-              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
+              "tokens": ["Saya", "pilih", "kopi"],
+              "distractors": ["donat", "pendapat", "kenapa"],
+              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "いま おかやまにすんでおります",
+              "audioText": "しつれいいたします",
               "choices": [
-                "今、岡山にすんでおります。",
-                "リナさんは東京にすんでいます。",
-                "どこにすんでいますか。"
+                "しつれいいたします。",
+                "私はキムともうします。",
+                "コーヒーにいたします。"
               ],
-              "answer": "今、岡山にすんでおります。",
-              "items": [
-                "pattern:kenjougo",
-                "vocab:ima",
-                "vocab:okayama",
-                "vocab:sumimasu",
-                "vocab:orimasu-humble"
-              ]
+              "answer": "しつれいいたします。",
+              "items": []
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya tinggal di Okayama.",
-                "before": "今、岡山にすんで",
+                "id": "Besok saya datang lagi.",
+                "before": "あしたもういちど",
                 "after": "。"
               },
-              "choices": ["おります", "いたします", "もうします"],
-              "answer": "おります",
+              "choices": ["まいります", "いたします", "おります"],
+              "answer": "まいります",
+              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya datang dari Indonesia."
+              },
+              "tokens": ["インドネシア", "から", "まいりました"],
+              "distractors": ["いたします", "まで"],
+              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "今、岡山にすんでおります。",
+                "audioText": "いま おかやまにすんでおります"
+              },
+              "choices": [
+                "Sekarang saya tinggal di Okayama.",
+                "Waktu kecil, saya tinggal di Tokyo.",
+                "Mbak Rina tinggal di Tokyo."
+              ],
+              "answer": "Sekarang saya tinggal di Okayama.",
               "items": [
                 "pattern:kenjougo",
                 "vocab:ima",
                 "vocab:okayama",
                 "vocab:sumimasu",
                 "vocab:orimasu-humble"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya pilih kopi."
-              },
-              "tokens": ["コーヒー", "に", "いたします"],
-              "distractors": ["まいります", "だけ"],
-              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "あしたもういちどまいります。",
-                "audioText": "あしたもういちどまいります"
-              },
-              "choices": [
-                "Besok saya datang lagi.",
-                "Begitu, ya. Kalau begitu, besok saya datang sekali lagi.",
-                "Besok kamu bisa datang?"
               ],
-              "answer": "Besok saya datang lagi.",
-              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya datang dari Indonesia."
+                "id": "Saya pilih kopi."
               },
               "choices": [
-                "インドネシアからまいりました。",
-                "どちらからいらっしゃいましたか。",
-                "つかれましたから、うちで休みます。"
+                "コーヒーにいたします。",
+                "今、岡山にすんでおります。",
+                "リナさんにえいごをおしえます。"
               ],
-              "answer": "インドネシアからまいりました。",
-              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"],
+              "answer": "コーヒーにいたします。",
+              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"],
               "bare": true
             }
           ]
@@ -341,19 +349,44 @@
                 "id": "Anda datang dari mana?"
               },
               "tokens": ["どちら", "から", "いらっしゃいました", "か"],
-              "distractors": ["まいります", "なら"],
+              "distractors": ["もうします", "ために"],
               "items": ["vocab:dochira", "vocab:irasshaimasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya tinggal di Okayama.",
-                "before": "今、岡山にすんで",
+                "id": "Saya pilih kopi.",
+                "before": "コーヒーに",
                 "after": "。"
               },
-              "choices": ["おります", "いたします", "もうします"],
-              "answer": "おります",
+              "choices": ["いたします", "まいります", "もうします"],
+              "answer": "いたします",
+              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Mohon bimbingannya."
+              },
+              "choices": [
+                "どうぞよろしくおねがいいたします。",
+                "おつり、どうぞ。",
+                "コーヒー、どうぞ。"
+              ],
+              "answer": "どうぞよろしくおねがいいたします。",
+              "items": ["vocab:douzo"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "今、岡山にすんでおります。",
+                "audioText": "いま おかやまにすんでおります"
+              },
+              "tokens": ["Sekarang", "saya", "tinggal", "di", "Okayama"],
+              "distractors": ["pelan-pelan", "rusa", "berkata"],
               "items": [
                 "pattern:kenjougo",
                 "vocab:ima",
@@ -363,41 +396,12 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Nama saya Kim."
-              },
-              "choices": [
-                "私はキムともうします。",
-                "キムさんはわからないと言いました。",
-                "私はキムです。"
-              ],
-              "answer": "私はキムともうします。",
-              "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "コーヒーにいたします。",
-                "audioText": "コーヒーにいたします"
-              },
-              "tokens": ["Saya", "pilih", "kopi"],
-              "distractors": ["film", "bagaimana", "mencuri"],
-              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
-            },
-            {
               "id": "q5",
               "type": "L02",
-              "audioText": "どうぞよろしくおねがいいたします",
-              "choices": [
-                "どうぞよろしくおねがいいたします。",
-                "どうぞお入りください。",
-                "おみやげです。どうぞ。"
-              ],
-              "answer": "どうぞよろしくおねがいいたします。",
-              "items": ["vocab:douzo"]
+              "audioText": "わたしはキムともうします",
+              "choices": ["私はキムともうします。", "私はキムです。", "キムさんは私の友だちです。"],
+              "answer": "私はキムともうします。",
+              "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
             },
             {
               "id": "q6",
@@ -407,7 +411,7 @@
                 "before": "あしたもういちど",
                 "after": "。"
               },
-              "choices": ["まいります", "もうします", "いたします"],
+              "choices": ["まいります", "おります", "いたします"],
               "answer": "まいります",
               "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
             },
@@ -415,39 +419,10 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Nama saya Kim."
-              },
-              "tokens": ["私", "は", "キム", "と", "もうします"],
-              "distractors": ["おります", "でしょう"],
-              "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "どちらからいらっしゃいましたか。",
-                "audioText": "どちらからいらっしゃいましたか"
-              },
-              "choices": [
-                "Anda datang dari mana?",
-                "Konsernya mulai jam berapa?",
-                "Saya tersesat. Stasiunnya ke arah mana?"
-              ],
-              "answer": "Anda datang dari mana?",
-              "items": ["vocab:dochira", "vocab:irasshaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
                 "id": "Sekarang saya tinggal di Okayama."
               },
-              "choices": [
-                "今、岡山にすんでおります。",
-                "東京にすんでいます。",
-                "子どものとき、東京にすんでいました。"
-              ],
-              "answer": "今、岡山にすんでおります。",
+              "tokens": ["今", "岡山", "に", "すんで", "おります"],
+              "distractors": ["いたします", "だけ"],
               "items": [
                 "pattern:kenjougo",
                 "vocab:ima",
@@ -457,27 +432,56 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "あしたもういちどまいります。",
+                "audioText": "あしたもういちどまいります"
+              },
+              "choices": [
+                "Besok saya datang lagi.",
+                "Begitu, ya. Kalau begitu, besok saya datang sekali lagi.",
+                "Besok juga dingin, kan?"
+              ],
+              "answer": "Besok saya datang lagi.",
+              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Anda datang dari mana?"
+              },
+              "choices": [
+                "どちらからいらっしゃいましたか。",
+                "道にまよったんですが、駅はどちらですか。",
+                "うちから駅までどのくらいかかりますか。"
+              ],
+              "answer": "どちらからいらっしゃいましたか。",
+              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+            },
+            {
               "id": "q10",
               "type": "L02",
-              "audioText": "コーヒーにいたします",
+              "audioText": "どうぞよろしくおねがいいたします",
               "choices": [
-                "コーヒーにいたします。",
-                "今、岡山にすんでおります。",
-                "父にメールをおくりました。"
+                "どうぞよろしくおねがいいたします。",
+                "よかったら、どうぞ。",
+                "おつり、どうぞ。"
               ],
-              "answer": "コーヒーにいたします。",
-              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
+              "answer": "どうぞよろしくおねがいいたします。",
+              "items": ["vocab:douzo"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "あしたもういちどまいります。",
-                "audioText": "あしたもういちどまいります"
+                "jp": "私はキムともうします。",
+                "audioText": "わたしはキムともうします"
               },
-              "tokens": ["Besok", "saya", "datang", "lagi"],
-              "distractors": ["ini", "aplikasi", "kesehatan"],
-              "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"],
+              "tokens": ["Nama", "saya", "Kim"],
+              "distractors": ["rumah", "earphone", "datang"],
+              "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"],
               "bare": true
             },
             {
@@ -488,7 +492,7 @@
                 "before": "",
                 "after": "よろしくおねがいいたします。"
               },
-              "choices": ["どうぞ", "ありがとう", "すみません"],
+              "choices": ["どうぞ", "いただきます", "おかげさまで"],
               "answer": "どうぞ",
               "items": ["vocab:douzo"],
               "bare": true
@@ -530,8 +534,8 @@
               },
               "choices": [
                 "Bagaimana kalau barangnya saya bawakan?",
-                "Saya sudah mengirim paketnya.",
-                "Apakah Anda sudah mengirim paketnya?"
+                "Tolong jangan taruh barang di sini.",
+                "Boleh saya bawakan barangnya?"
               ],
               "answer": "Bagaimana kalau barangnya saya bawakan?",
               "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
@@ -544,8 +548,8 @@
               },
               "choices": [
                 "今、岡山にすんでおります。",
-                "東京にすんでいます。",
-                "リナさんは東京にすんでいます。"
+                "子どものとき、東京にすんでいました。",
+                "どこにすんでいますか。"
               ],
               "answer": "今、岡山にすんでおります。",
               "items": [
@@ -564,7 +568,7 @@
                 "before": "コーヒーに",
                 "after": "。"
               },
-              "choices": ["いたします", "おります", "もうします"],
+              "choices": ["いたします", "まいります", "もうします"],
               "answer": "いたします",
               "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
             },
@@ -572,93 +576,93 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Tidak usah, saya bisa sendiri."
+                "id": "Bagaimana kalau saya fotokan?"
               },
-              "tokens": ["いいえ", "だいじょうぶ", "です"],
-              "distractors": ["いたします", "ように"],
-              "items": ["vocab:iie", "vocab:daijoubu"]
+              "tokens": ["しゃしん", "を", "おとりしましょうか"],
+              "distractors": ["いたします", "います"],
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana kalau saya fotokan?",
-                "before": "",
-                "after": "をおとりしましょうか。"
+                "id": "Tidak usah, saya bisa sendiri.",
+                "before": "いいえ、",
+                "after": "です。"
               },
-              "choices": ["しゃしん", "ひるごはん", "えのぐ"],
-              "answer": "しゃしん",
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+              "choices": ["だいじょうぶ", "いらっしゃいませ", "おねがいします"],
+              "answer": "だいじょうぶ",
+              "items": ["vocab:iie", "vocab:daijoubu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Terima kasih. Tolong, ya."
+                "id": "Boleh saya bantu?"
               },
               "choices": [
-                "ありがとうございます。おねがいします。",
-                "水、おねがいします。",
-                "ありがとうございます。"
+                "おてつだいしましょうか。",
+                "私はキムともうします。",
+                "しつれいいたします。"
               ],
-              "answer": "ありがとうございます。おねがいします。",
-              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
+              "answer": "おてつだいしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "おてつだいしましょうか。",
-                "audioText": "おてつだいしましょうか"
+                "jp": "ありがとうございます。おねがいします。",
+                "audioText": "ありがとうございますおねがいします"
               },
-              "tokens": ["Boleh", "saya", "bantu"],
-              "distractors": ["anak", "bunga", "kanji"],
-              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
+              "tokens": ["Terima", "kasih", "Tolong", "ya"],
+              "distractors": ["apa", "kota", "gitar"],
+              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "いいえ だいじょうぶです",
+              "audioText": "おてつだいしましょうか",
               "choices": [
-                "いいえ、だいじょうぶです。",
-                "はい、だいじょうぶです。",
-                "いいえ、しごとです。"
+                "おてつだいしましょうか。",
+                "しゃしんをおとりしましょうか。",
+                "いいえ、だいじょうぶです。"
               ],
-              "answer": "いいえ、だいじょうぶです。",
-              "items": ["vocab:iie", "vocab:daijoubu"]
+              "answer": "おてつだいしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Terima kasih. Tolong, ya.",
-                "before": "ありがとうございます。",
-                "after": "。"
+                "id": "Bagaimana kalau barangnya saya bawakan?",
+                "before": "",
+                "after": "をお持ちしましょうか。"
               },
-              "choices": ["おねがいします", "すみません", "たすかります"],
-              "answer": "おねがいします",
-              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
+              "choices": ["にもつ", "町", "地図"],
+              "answer": "にもつ",
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Bagaimana kalau barangnya saya bawakan?"
+                "id": "Tidak usah, saya bisa sendiri."
               },
-              "tokens": ["にもつ", "を", "お持ちしましょうか"],
+              "tokens": ["いいえ", "だいじょうぶ", "です"],
               "distractors": ["もうします", "も"],
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+              "items": ["vocab:iie", "vocab:daijoubu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "おてつだいしましょうか。",
-                "audioText": "おてつだいしましょうか"
+                "jp": "ありがとうございます。おねがいします。",
+                "audioText": "ありがとうございますおねがいします"
               },
-              "choices": ["Boleh saya bantu?", "Saya tunggu di stasiun.", "Saya pilih kopi."],
-              "answer": "Boleh saya bantu?",
-              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"],
+              "choices": ["Terima kasih. Tolong, ya.", "Tolong kuenya.", "Tolong sushinya."],
+              "answer": "Terima kasih. Tolong, ya.",
+              "items": ["vocab:arigatou", "vocab:onegaishimasu"],
               "bare": true
             },
             {
@@ -669,8 +673,8 @@
               },
               "choices": [
                 "しゃしんをおとりしましょうか。",
-                "いもうとのしゃしんをとってあげました。",
-                "しゃしんをとってもらいました。"
+                "としょかんでしゃしんをとってはいけません。",
+                "ここでしゃしんをとってもいいですか。"
               ],
               "answer": "しゃしんをおとりしましょうか。",
               "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"],
@@ -684,11 +688,11 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Saya tunggu di stasiun."
+                "id": "Bagaimana kalau barangnya saya bawakan?"
               },
-              "tokens": ["駅", "で", "おまちしています"],
-              "distractors": ["もうします", "んです"],
-              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
+              "tokens": ["にもつ", "を", "お持ちしましょうか"],
+              "distractors": ["おります", "かどうか"],
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q2",
@@ -698,7 +702,7 @@
                 "before": "今、岡山にすんで",
                 "after": "。"
               },
-              "choices": ["おります", "もうします", "いたします"],
+              "choices": ["おります", "いたします", "まいります"],
               "answer": "おります",
               "items": [
                 "pattern:kenjougo",
@@ -712,38 +716,38 @@
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Bagaimana kalau saya fotokan?"
+                "id": "Terima kasih. Tolong, ya."
               },
               "choices": [
-                "しゃしんをおとりしましょうか。",
-                "ここでしゃしんをとらせてもらいました。",
-                "としょかんでしゃしんをとってはいけません。"
+                "ありがとうございます。おねがいします。",
+                "私のかさです。ありがとうございます。",
+                "はい、おねがいします。"
               ],
-              "answer": "しゃしんをおとりしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+              "answer": "ありがとうございます。おねがいします。",
+              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "ありがとうございます。おねがいします。",
-                "audioText": "ありがとうございますおねがいします"
+                "jp": "しゃしんをおとりしましょうか。",
+                "audioText": "しゃしんをおとりしましょうか"
               },
-              "tokens": ["Terima", "kasih", "Tolong", "ya"],
-              "distractors": ["kepala", "perut", "uang"],
-              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
+              "tokens": ["Bagaimana", "kalau", "saya", "fotokan"],
+              "distractors": ["gim", "hotel", "terkenal"],
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "にもつをおもちしましょうか",
+              "audioText": "えきでおまちしています",
               "choices": [
-                "にもつをお持ちしましょうか。",
-                "ここににもつをおかないでください。",
-                "にもつを持ちましょうか。"
+                "駅でおまちしています。",
+                "つぎの駅で降ります。",
+                "駅できっぷを買いました。"
               ],
-              "answer": "にもつをお持ちしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+              "answer": "駅でおまちしています。",
+              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
             },
             {
               "id": "q6",
@@ -753,7 +757,7 @@
                 "before": "",
                 "after": "、だいじょうぶです。"
               },
-              "choices": ["いいえ", "よろしくおねがいします", "はい"],
+              "choices": ["いいえ", "じゃ", "ありがとう"],
               "answer": "いいえ",
               "items": ["vocab:iie", "vocab:daijoubu"]
             },
@@ -761,10 +765,39 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
+                "id": "Bagaimana kalau saya fotokan?"
+              },
+              "tokens": ["しゃしん", "を", "おとりしましょうか"],
+              "distractors": ["いたします", "くれました"],
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "いいえ、だいじょうぶです。",
+                "audioText": "いいえ だいじょうぶです"
+              },
+              "choices": [
+                "Tidak usah, saya bisa sendiri.",
+                "Bukan, jam lima.",
+                "Tidak apa-apa, terima kasih."
+              ],
+              "answer": "Tidak usah, saya bisa sendiri.",
+              "items": ["vocab:iie", "vocab:daijoubu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
                 "id": "Sekarang saya tinggal di Okayama."
               },
-              "tokens": ["今", "岡山", "に", "すんで", "おります"],
-              "distractors": ["まいります", "よ"],
+              "choices": [
+                "今、岡山にすんでおります。",
+                "どこにすんでいますか。",
+                "東京にすんでいます。"
+              ],
+              "answer": "今、岡山にすんでおります。",
               "items": [
                 "pattern:kenjougo",
                 "vocab:ima",
@@ -774,56 +807,27 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "ありがとうございます。おねがいします。",
-                "audioText": "ありがとうございますおねがいします"
-              },
-              "choices": [
-                "Terima kasih. Tolong, ya.",
-                "Terima kasih. Sangat membantu.",
-                "Terima kasih banyak."
-              ],
-              "answer": "Terima kasih. Tolong, ya.",
-              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Bagaimana kalau barangnya saya bawakan?"
-              },
-              "choices": [
-                "にもつをお持ちしましょうか。",
-                "もうにもつをおくりました。",
-                "もうにもつをおくりましたか。"
-              ],
-              "answer": "にもつをお持ちしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
-            },
-            {
               "id": "q10",
               "type": "L02",
-              "audioText": "しゃしんをおとりしましょうか",
+              "audioText": "ありがとうございますおねがいします",
               "choices": [
-                "しゃしんをおとりしましょうか。",
-                "ここでしゃしんをとってもいいですか。",
-                "ここでしゃしんをとらせてもらいました。"
+                "ありがとうございます。おねがいします。",
+                "サラダ、おねがいします。",
+                "コンビニまでおねがいします。"
               ],
-              "answer": "しゃしんをおとりしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+              "answer": "ありがとうございます。おねがいします。",
+              "items": ["vocab:arigatou", "vocab:onegaishimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "いいえ、だいじょうぶです。",
-                "audioText": "いいえ だいじょうぶです"
+                "jp": "にもつをお持ちしましょうか。",
+                "audioText": "にもつをおもちしましょうか"
               },
-              "tokens": ["Tidak", "usah", "saya", "bisa", "sendiri"],
-              "distractors": ["tombol", "tenggorokan", "khawatir"],
-              "items": ["vocab:iie", "vocab:daijoubu"],
+              "tokens": ["Bagaimana", "kalau", "barangnya", "saya", "bawakan"],
+              "distractors": ["patung", "salju", "hitam"],
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"],
               "bare": true
             },
             {
@@ -834,7 +838,7 @@
                 "before": "",
                 "after": "でおまちしています。"
               },
-              "choices": ["駅", "デパート", "こうえん"],
+              "choices": ["駅", "びょういん", "こうえん"],
               "answer": "駅",
               "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"],
               "bare": true
@@ -847,97 +851,97 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Saya tunggu di stasiun."
+                "id": "Terima kasih. Tolong, ya."
               },
-              "tokens": ["駅", "で", "おまちしています"],
-              "distractors": ["もうします", "かどうか"],
-              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Bagaimana kalau saya fotokan?",
-                "before": "",
-                "after": "をおとりしましょうか。"
-              },
-              "choices": ["しゃしん", "にもつ", "コーヒー"],
-              "answer": "しゃしん",
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Boleh saya bantu?"
-              },
-              "choices": [
-                "おてつだいしましょうか。",
-                "どちらからいらっしゃいましたか。",
-                "しゃしんをおとりしましょうか。"
-              ],
-              "answer": "おてつだいしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "にもつをお持ちしましょうか。",
-                "audioText": "にもつをおもちしましょうか"
-              },
-              "tokens": ["Bagaimana", "kalau", "barangnya", "saya", "bawakan"],
-              "distractors": ["lift", "meminjamkan", "kecil"],
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "ありがとうございますおねがいします",
-              "choices": [
-                "ありがとうございます。おねがいします。",
-                "ありがとうございます。いただきます。",
-                "すし、おねがいします。"
-              ],
-              "answer": "ありがとうございます。おねがいします。",
+              "tokens": ["ありがとうございます", "おねがいします"],
+              "distractors": ["おります", "ながら"],
               "items": ["vocab:arigatou", "vocab:onegaishimasu"]
             },
             {
-              "id": "q6",
+              "id": "q2",
               "type": "L09",
               "prompt": {
                 "id": "Saya pilih kopi.",
                 "before": "コーヒーに",
                 "after": "。"
               },
-              "choices": ["いたします", "まいります", "もうします"],
+              "choices": ["いたします", "おります", "まいります"],
               "answer": "いたします",
               "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Bagaimana kalau barangnya saya bawakan?"
+              },
+              "choices": [
+                "にもつをお持ちしましょうか。",
+                "もうにもつをおくりましたか。",
+                "もうにもつをおくりました。"
+              ],
+              "answer": "にもつをお持ちしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "しゃしんをおとりしましょうか。",
+                "audioText": "しゃしんをおとりしましょうか"
+              },
+              "tokens": ["Bagaimana", "kalau", "saya", "fotokan"],
+              "distractors": ["kursi", "lupa", "tangan"],
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "おてつだいしましょうか",
+              "choices": [
+                "おてつだいしましょうか。",
+                "にもつをお持ちしましょうか。",
+                "駅でおまちしています。"
+              ],
+              "answer": "おてつだいしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya tunggu di stasiun.",
+                "before": "",
+                "after": "でおまちしています。"
+              },
+              "choices": ["駅", "びょういん", "としょかん"],
+              "answer": "駅",
+              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Bagaimana kalau saya fotokan?"
+                "id": "Bagaimana kalau barangnya saya bawakan?"
               },
-              "tokens": ["しゃしん", "を", "おとりしましょうか"],
-              "distractors": ["まいります", "じゃないです"],
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+              "tokens": ["にもつ", "を", "お持ちしましょうか"],
+              "distractors": ["おります", "んです"],
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "にもつをお持ちしましょうか。",
-                "audioText": "にもつをおもちしましょうか"
+                "jp": "おてつだいしましょうか。",
+                "audioText": "おてつだいしましょうか"
               },
               "choices": [
-                "Bagaimana kalau barangnya saya bawakan?",
-                "Saya sudah mengirim paketnya.",
-                "Tolong jangan taruh barang di sini."
+                "Boleh saya bantu?",
+                "Saya tunggu di stasiun.",
+                "Besok saya datang lagi."
               ],
-              "answer": "Bagaimana kalau barangnya saya bawakan?",
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+              "answer": "Boleh saya bantu?",
+              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
             },
             {
               "id": "q9",
@@ -947,8 +951,8 @@
               },
               "choices": [
                 "ありがとうございます。おねがいします。",
-                "ケーキもおねがいします。",
-                "ありがとうございます。"
+                "ゆっくりおねがいします。",
+                "おちゃ、ありがとうございます。"
               ],
               "answer": "ありがとうございます。おねがいします。",
               "items": ["vocab:arigatou", "vocab:onegaishimasu"]
@@ -956,14 +960,14 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "えきでおまちしています",
+              "audioText": "しゃしんをおとりしましょうか",
               "choices": [
-                "駅でおまちしています。",
-                "駅できっぷを買いました。",
-                "つぎの駅で降りたいんですが…。"
+                "しゃしんをおとりしましょうか。",
+                "しゃしんをとってもらいました。",
+                "ここでしゃしんをとってもいいですか。"
               ],
-              "answer": "駅でおまちしています。",
-              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
+              "answer": "しゃしんをおとりしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q11",
@@ -973,7 +977,7 @@
                 "audioText": "コーヒーにいたします"
               },
               "tokens": ["Saya", "pilih", "kopi"],
-              "distractors": ["kartu", "topi", "besar"],
+              "distractors": ["kastil", "memutuskan", "kantong"],
               "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"],
               "bare": true
             },
@@ -981,13 +985,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana kalau barangnya saya bawakan?",
+                "id": "Terima kasih. Tolong, ya.",
                 "before": "",
-                "after": "をお持ちしましょうか。"
+                "after": "。おねがいします。"
               },
-              "choices": ["にもつ", "パーティー", "花"],
-              "answer": "にもつ",
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"],
+              "choices": ["ありがとうございます", "すみません", "ごめんなさい"],
+              "answer": "ありがとうございます",
+              "items": ["vocab:arigatou", "vocab:onegaishimasu"],
               "bare": true
             }
           ]
@@ -1025,7 +1029,7 @@
               "prompt": {
                 "id": "kartu nama"
               },
-              "choices": ["めいし", "おります", "いたします", "もうします"],
+              "choices": ["めいし", "もうします", "おります", "いたします"],
               "answer": "めいし",
               "items": ["vocab:meishi"]
             },
@@ -1036,7 +1040,7 @@
               "prompt": {
                 "id": "buket bunga"
               },
-              "choices": ["はなたば", "もうします", "おります", "めいし"],
+              "choices": ["はなたば", "いたします", "めいし", "もうします"],
               "answer": "はなたば",
               "items": ["vocab:hanataba"]
             },
@@ -1050,7 +1054,7 @@
               "choices": [
                 "Bisakah Anda mengulanginya sekali lagi?",
                 "Besok saya datang lagi.",
-                "Begitu, ya. Kalau begitu, besok saya datang sekali lagi."
+                "Tolong ulangi sekali lagi, pelan-pelan."
               ],
               "answer": "Bisakah Anda mengulanginya sekali lagi?",
               "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
@@ -1059,14 +1063,63 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Bagaimana kalau buket bunganya saya bawakan?"
+                "id": "Bisakah Anda memperlihatkan kartu nama itu?"
               },
-              "tokens": ["はなたば", "を", "お持ちしましょうか"],
-              "distractors": ["おります", "でしょう"],
-              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
+              "tokens": ["その", "めいし", "を", "見せていただけませんか"],
+              "distractors": ["はなたば", "で"],
+              "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
             },
             {
               "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Bagaimana kalau buket bunganya saya bawakan?",
+                "before": "",
+                "after": "をお持ちしましょうか。"
+              },
+              "choices": ["はなたば", "めいし", "おまつり"],
+              "answer": "はなたば",
+              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Bisakah Anda menunjukkan jalannya?"
+              },
+              "choices": [
+                "道をおしえていただけませんか。",
+                "道を調べておきます。",
+                "道がわからないので、地図を見ます。"
+              ],
+              "answer": "道をおしえていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "ええ、いいですよ。",
+                "audioText": "ええ いいですよ"
+              },
+              "tokens": ["Iya", "boleh", "kok"],
+              "distractors": ["ini", "menu", "yen"],
+              "items": ["vocab:ee"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "ちょっとまっていただけませんか",
+              "choices": [
+                "ちょっとまっていただけませんか。",
+                "すみません、ちょっと…。",
+                "ちょっと休もう。"
+              ],
+              "answer": "ちょっとまっていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Bisakah Anda menuliskannya di sini?",
@@ -1078,93 +1131,44 @@
               "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
             },
             {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Bisakah Anda menunggu sebentar?"
-              },
-              "choices": [
-                "ちょっとまっていただけませんか。",
-                "すみません、ちょっと…。",
-                "ちょっとまってください。"
-              ],
-              "answer": "ちょっとまっていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "そのめいしを見せていただけませんか。",
-                "audioText": "そのめいしをみせていただけませんか"
-              },
-              "tokens": ["Bisakah", "Anda", "memperlihatkan", "kartu", "nama", "itu"],
-              "distractors": ["apa", "kota", "bergegas"],
-              "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ええ いいですよ",
-              "choices": [
-                "ええ、いいですよ。",
-                "びょういんへ行ったほうがいいですよ。",
-                "いいですよ。ゆっくり休んでください。"
-              ],
-              "answer": "ええ、いいですよ。",
-              "items": ["vocab:ee"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Bisakah Anda menunjukkan jalannya?",
-                "before": "",
-                "after": "をおしえていただけませんか。"
-              },
-              "choices": ["道", "はなたば", "めいし"],
-              "answer": "道",
-              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda mengulanginya sekali lagi?"
+                "id": "Bisakah Anda menunjukkan jalannya?"
               },
-              "tokens": ["もういちど", "言っていただけませんか"],
-              "distractors": ["はなたば", "から"],
-              "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
+              "tokens": ["道", "を", "おしえていただけませんか"],
+              "distractors": ["おります", "だけ"],
+              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "ええ、いいですよ。",
-                "audioText": "ええ いいですよ"
+                "jp": "ここに書いていただけませんか。",
+                "audioText": "ここにかいていただけませんか"
               },
               "choices": [
-                "Iya, boleh kok.",
-                "Boleh. Istirahatlah yang cukup.",
-                "Beli di stasiun saja."
+                "Bisakah Anda menuliskannya di sini?",
+                "Di sini ada anjing.",
+                "Di sini sudah tertulis nama."
               ],
-              "answer": "Iya, boleh kok.",
-              "items": ["vocab:ee"],
+              "answer": "Bisakah Anda menuliskannya di sini?",
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Bisakah Anda menunjukkan jalannya?"
+                "id": "Bagaimana kalau buket bunganya saya bawakan?"
               },
               "choices": [
-                "道をおしえていただけませんか。",
-                "あるいて行くなら、この道をまっすぐ行ってください。",
-                "この道をまっすぐ行ってください。"
+                "はなたばをお持ちしましょうか。",
+                "にもつをお持ちしましょうか。",
+                "道をおしえていただけませんか。"
               ],
-              "answer": "道をおしえていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"],
+              "answer": "はなたばをお持ちしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"],
               "bare": true
             }
           ]
@@ -1180,7 +1184,7 @@
               "choices": [
                 "そのめいしを見せていただけませんか。",
                 "そのしゃしんを見せていただけませんか。",
-                "そのかさをください。"
+                "すみません、そのテレビをみせてください。"
               ],
               "answer": "そのめいしを見せていただけませんか。",
               "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
@@ -1193,7 +1197,7 @@
                 "before": "",
                 "after": "をお持ちしましょうか。"
               },
-              "choices": ["はなたば", "めいし", "お名前"],
+              "choices": ["はなたば", "めいし", "アニメ"],
               "answer": "はなたば",
               "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
             },
@@ -1201,32 +1205,28 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda memperlihatkan foto itu?"
+                "id": "Iya, boleh kok."
               },
-              "tokens": ["その", "しゃしん", "を", "見せていただけませんか"],
-              "distractors": ["いたします", "も"],
+              "tokens": ["ええ", "いいです", "よ"],
+              "distractors": ["おります", "んですか"],
+              "items": ["vocab:ee"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Bisakah Anda memperlihatkan foto itu?",
+                "before": "",
+                "after": "しゃしんを見せていただけませんか。"
+              },
+              "choices": ["その", "この", "あの"],
+              "answer": "その",
               "items": [
                 "pattern:te-itadakemasenka",
                 "vocab:sono",
                 "vocab:shashin",
                 "vocab:misemasu"
               ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Bisakah Anda menuliskannya di sini?",
-                "before": "ここに",
-                "after": "。"
-              },
-              "choices": [
-                "書いていただけませんか",
-                "まっていただけませんか",
-                "言っていただけませんか"
-              ],
-              "answer": "書いていただけませんか",
-              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
             },
             {
               "id": "q5",
@@ -1237,7 +1237,7 @@
               "choices": [
                 "もういちど言っていただけませんか。",
                 "あしたもういちどまいります。",
-                "そうですか。じゃ、あしたもういちど来ます。"
+                "もういちど話してください。"
               ],
               "answer": "もういちど言っていただけませんか。",
               "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
@@ -1246,75 +1246,79 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "ちょっとまっていただけませんか。",
-                "audioText": "ちょっとまっていただけませんか"
+                "jp": "おてつだいしましょうか。",
+                "audioText": "おてつだいしましょうか"
               },
-              "tokens": ["Bisakah", "Anda", "menunggu", "sebentar"],
-              "distractors": ["gunung", "demam", "pergi"],
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+              "tokens": ["Boleh", "saya", "bantu"],
+              "distractors": ["konser", "dunia", "teh"],
+              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "ええ いいですよ",
+              "audioText": "ここにかいていただけませんか",
               "choices": [
-                "ええ、いいですよ。",
-                "おみやげなら、きびだんごがいいですよ。",
-                "けいさつにれんらくしたほうがいいですよ。"
+                "ここに書いていただけませんか。",
+                "じゃ、ここにしましょう。",
+                "ここににもつをおかないでください。"
               ],
-              "answer": "ええ、いいですよ。",
-              "items": ["vocab:ee"]
+              "answer": "ここに書いていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Bisakah Anda menunggu sebentar?",
-                "before": "",
-                "after": "まっていただけませんか。"
+                "before": "ちょっと",
+                "after": "。"
               },
-              "choices": ["ちょっと", "あるいて", "いらっしゃいませ"],
-              "answer": "ちょっと",
+              "choices": [
+                "まっていただけませんか",
+                "言っていただけませんか",
+                "書いていただけませんか"
+              ],
+              "answer": "まっていただけませんか",
               "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Iya, boleh kok."
+                "id": "Bisakah Anda menuliskannya di sini?"
               },
-              "tokens": ["ええ", "いいです", "よ"],
-              "distractors": ["もうします", "な"],
-              "items": ["vocab:ee"]
+              "tokens": ["ここ", "に", "書いていただけませんか"],
+              "distractors": ["はなたば", "んですか"],
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "おてつだいしましょうか。",
-                "audioText": "おてつだいしましょうか"
+                "jp": "ちょっとまっていただけませんか。",
+                "audioText": "ちょっとまっていただけませんか"
               },
               "choices": [
-                "Boleh saya bantu?",
-                "Bagaimana kalau saya fotokan?",
-                "Saya tunggu di stasiun."
+                "Bisakah Anda menunggu sebentar?",
+                "Kari ini agak terlalu pedas.",
+                "Maaf, agak susah."
               ],
-              "answer": "Boleh saya bantu?",
-              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"]
+              "answer": "Bisakah Anda menunggu sebentar?",
+              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Boleh saya bantu?"
+                "id": "Iya, boleh kok."
               },
               "choices": [
-                "おてつだいしましょうか。",
-                "ありがとうございます。おねがいします。",
-                "いいえ、だいじょうぶです。"
+                "ええ、いいですよ。",
+                "駅で買えばいいですよ。",
+                "びょういんへ行ったほうがいいですよ。"
               ],
-              "answer": "おてつだいしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:tetsudaimasu"],
+              "answer": "ええ、いいですよ。",
+              "items": ["vocab:ee"],
               "bare": true
             },
             {
@@ -1325,7 +1329,7 @@
                 "audioText": "そのしゃしんをみせていただけませんか"
               },
               "tokens": ["Bisakah", "Anda", "memperlihatkan", "foto", "itu"],
-              "distractors": ["bawah", "belanja", "mendung"],
+              "distractors": ["ikan", "ramai", "kucing"],
               "items": [
                 "pattern:te-itadakemasenka",
                 "vocab:sono",
@@ -1347,7 +1351,7 @@
               "choices": [
                 "そのめいしを見せていただけませんか。",
                 "そのしゃしんを見せていただけませんか。",
-                "その本をください。"
+                "そのカメラをみせてください。"
               ],
               "answer": "そのめいしを見せていただけませんか。",
               "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
@@ -1360,7 +1364,7 @@
                 "before": "",
                 "after": "をお持ちしましょうか。"
               },
-              "choices": ["はなたば", "めいし", "休み"],
+              "choices": ["はなたば", "めいし", "ちょうこく"],
               "answer": "はなたば",
               "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
             },
@@ -1368,59 +1372,51 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda menunggu sebentar?"
+                "id": "Bagaimana kalau barangnya saya bawakan?"
               },
-              "tokens": ["ちょっと", "まっていただけませんか"],
-              "distractors": ["めいし", "が"],
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+              "tokens": ["にもつ", "を", "お持ちしましょうか"],
+              "distractors": ["もうします", "だけ"],
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Anda datang dari mana?",
-                "before": "",
-                "after": "からいらっしゃいましたか。"
+                "id": "Bisakah Anda menunjukkan jalannya?",
+                "before": "道を",
+                "after": "。"
               },
-              "choices": ["どちら", "どのくらい", "何まい"],
-              "answer": "どちら",
-              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+              "choices": [
+                "おしえていただけませんか",
+                "見せていただけませんか",
+                "書いていただけませんか"
+              ],
+              "answer": "おしえていただけませんか",
+              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Bisakah Anda menuliskannya di sini?"
+                "id": "Anda datang dari mana?"
               },
               "choices": [
-                "ここに書いていただけませんか。",
-                "ここは私にはらわせてください。",
-                "ここにつくえがあります。"
+                "どちらからいらっしゃいましたか。",
+                "コンサートは何時からですか。",
+                "なつとふゆとどちらが好きですか。"
               ],
-              "answer": "ここに書いていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
+              "answer": "どちらからいらっしゃいましたか。",
+              "items": ["vocab:dochira", "vocab:irasshaimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "にもつをお持ちしましょうか。",
-                "audioText": "にもつをおもちしましょうか"
+                "jp": "そのしゃしんを見せていただけませんか。",
+                "audioText": "そのしゃしんをみせていただけませんか"
               },
-              "tokens": ["Bagaimana", "kalau", "barangnya", "saya", "bawakan"],
-              "distractors": ["rok", "syal", "roti"],
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "そのしゃしんをみせていただけませんか",
-              "choices": [
-                "そのしゃしんを見せていただけませんか。",
-                "そのめいしを見せていただけませんか。",
-                "しゃしんをおとりしましょうか。"
-              ],
-              "answer": "そのしゃしんを見せていただけませんか。",
+              "tokens": ["Bisakah", "Anda", "memperlihatkan", "foto", "itu"],
+              "distractors": ["kesehatan", "ya", "bersama"],
               "items": [
                 "pattern:te-itadakemasenka",
                 "vocab:sono",
@@ -1429,55 +1425,76 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ここにかいていただけませんか",
+              "choices": [
+                "ここに書いていただけませんか。",
+                "ここににもつをおかないでください。",
+                "ここにカードを入れてください。"
+              ],
+              "answer": "ここに書いていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Bisakah Anda menunjukkan jalannya?",
-                "before": "",
-                "after": "をおしえていただけませんか。"
+                "id": "Bisakah Anda menunggu sebentar?",
+                "before": "ちょっと",
+                "after": "。"
               },
-              "choices": ["道", "はなたば", "めいし"],
-              "answer": "道",
-              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
+              "choices": [
+                "まっていただけませんか",
+                "見せていただけませんか",
+                "おしえていただけませんか"
+              ],
+              "answer": "まっていただけませんか",
+              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Bagaimana kalau barangnya saya bawakan?"
+                "id": "Bisakah Anda memperlihatkan foto itu?"
               },
-              "tokens": ["にもつ", "を", "お持ちしましょうか"],
-              "distractors": ["めいし", "ために"],
-              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+              "tokens": ["その", "しゃしん", "を", "見せていただけませんか"],
+              "distractors": ["いたします", "な"],
+              "items": [
+                "pattern:te-itadakemasenka",
+                "vocab:sono",
+                "vocab:shashin",
+                "vocab:misemasu"
+              ]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "道をおしえていただけませんか。",
-                "audioText": "みちをおしえていただけませんか"
+                "jp": "にもつをお持ちしましょうか。",
+                "audioText": "にもつをおもちしましょうか"
               },
               "choices": [
-                "Bisakah Anda menunjukkan jalannya?",
-                "Saat menyeberang jalan, hati-hati, ya.",
-                "Karena tidak tahu jalannya, saya lihat peta."
+                "Bagaimana kalau barangnya saya bawakan?",
+                "Bagaimana kalau buket bunganya saya bawakan?",
+                "Apakah Anda sudah mengirim paketnya?"
               ],
-              "answer": "Bisakah Anda menunjukkan jalannya?",
-              "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
+              "answer": "Bagaimana kalau barangnya saya bawakan?",
+              "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Bisakah Anda menunggu sebentar?"
+                "id": "Bisakah Anda menuliskannya di sini?"
               },
               "choices": [
-                "ちょっとまっていただけませんか。",
-                "ちょっとつかれたんです。",
-                "ちょっとてつだってください。"
+                "ここに書いていただけませんか。",
+                "ここに名前が書いてあります。",
+                "ここにすわってもいいですか。"
               ],
-              "answer": "ちょっとまっていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"],
+              "answer": "ここに書いていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"],
               "bare": true
             },
             {
@@ -1488,7 +1505,7 @@
                 "audioText": "どちらからいらっしゃいましたか"
               },
               "tokens": ["Anda", "datang", "dari", "mana"],
-              "distractors": ["supermarket", "bandara", "kiri"],
+              "distractors": ["sepatu", "belok", "buku"],
               "items": ["vocab:dochira", "vocab:irasshaimasu"],
               "bare": true
             }
@@ -1535,7 +1552,7 @@
                 "ちょっとまっていただけませんか。"
               ],
               "answer": "こちらこそ、よろしくおねがいいたします。",
-              "items": []
+              "items": ["vocab:kochirakoso"]
             },
             {
               "id": "q3",
@@ -1560,31 +1577,54 @@
                 "id": "Saya datang dari Indonesia."
               },
               "tokens": ["インドネシア", "から", "まいりました"],
-              "distractors": ["めいし", "で"],
+              "distractors": ["はなたば", "よ"],
               "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Anda datang dari mana?",
+                "id": "Saya juga, mohon bimbingannya.",
                 "before": "",
-                "after": "からいらっしゃいましたか。"
+                "after": "、よろしくおねがいいたします。"
               },
-              "choices": ["どちら", "いくら", "どう"],
-              "answer": "どちら",
-              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+              "choices": ["こちらこそ", "はじめまして", "どうぞ"],
+              "answer": "こちらこそ",
+              "items": ["vocab:kochirakoso"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Sekarang saya tinggal di Okayama."
+                "id": "Mohon bimbingannya."
               },
               "choices": [
+                "どうぞよろしくおねがいいたします。",
+                "こちらこそ、よろしくおねがいいたします。",
+                "おつり、どうぞ。"
+              ],
+              "answer": "どうぞよろしくおねがいいたします。",
+              "items": ["vocab:douzo"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "どちらからいらっしゃいましたか。",
+                "audioText": "どちらからいらっしゃいましたか"
+              },
+              "tokens": ["Anda", "datang", "dari", "mana"],
+              "distractors": ["belok", "mengantuk", "cuaca"],
+              "items": ["vocab:dochira", "vocab:irasshaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "いま おかやまにすんでおります",
+              "choices": [
                 "今、岡山にすんでおります。",
-                "子どものとき、東京にすんでいました。",
-                "どこにすんでいますか。"
+                "どこにすんでいますか。",
+                "子どものとき、東京にすんでいました。"
               ],
               "answer": "今、岡山にすんでおります。",
               "items": [
@@ -1596,29 +1636,6 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "どうぞよろしくおねがいいたします。",
-                "audioText": "どうぞよろしくおねがいいたします"
-              },
-              "tokens": ["Mohon", "bimbingannya"],
-              "distractors": ["ikan", "radio", "perut"],
-              "items": ["vocab:douzo"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "こちらこそ よろしくおねがいいたします",
-              "choices": [
-                "こちらこそ、よろしくおねがいいたします。",
-                "どうぞよろしくおねがいいたします。",
-                "しゃしんをおとりしましょうか。"
-              ],
-              "answer": "こちらこそ、よろしくおねがいいたします。",
-              "items": []
-            },
-            {
               "id": "q9",
               "type": "L09",
               "prompt": {
@@ -1626,7 +1643,7 @@
                 "before": "はじめまして。私はキムと",
                 "after": "。"
               },
-              "choices": ["もうします", "まいります", "いたします"],
+              "choices": ["もうします", "いたします", "おります"],
               "answer": "もうします",
               "items": [
                 "pattern:kenjougo",
@@ -1642,38 +1659,44 @@
                 "id": "Anda datang dari mana?"
               },
               "tokens": ["どちら", "から", "いらっしゃいました", "か"],
-              "distractors": ["おります", "ために"],
+              "distractors": ["もうします", "ので"],
               "items": ["vocab:dochira", "vocab:irasshaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "インドネシアからまいりました。",
-                "audioText": "インドネシアからまいりました"
+                "jp": "今、岡山にすんでおります。",
+                "audioText": "いま おかやまにすんでおります"
               },
               "choices": [
-                "Saya datang dari Indonesia.",
-                "Anda datang dari mana?",
-                "Karena sedang hujan, saya menonton TV di rumah."
+                "Sekarang saya tinggal di Okayama.",
+                "Saya tinggal di Tokyo.",
+                "Mbak Rina tinggal di Tokyo."
               ],
-              "answer": "Saya datang dari Indonesia.",
-              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"],
+              "answer": "Sekarang saya tinggal di Okayama.",
+              "items": [
+                "pattern:kenjougo",
+                "vocab:ima",
+                "vocab:okayama",
+                "vocab:sumimasu",
+                "vocab:orimasu-humble"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya juga, mohon bimbingannya."
+                "id": "Saya datang dari Indonesia."
               },
               "choices": [
-                "こちらこそ、よろしくおねがいいたします。",
-                "どうぞよろしくおねがいいたします。",
-                "どちらからいらっしゃいましたか。"
+                "インドネシアからまいりました。",
+                "どちらからいらっしゃいましたか。",
+                "つかれたから、もう帰る。"
               ],
-              "answer": "こちらこそ、よろしくおねがいいたします。",
-              "items": [],
+              "answer": "インドネシアからまいりました。",
+              "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"],
               "bare": true
             }
           ]
@@ -1733,69 +1756,69 @@
                 "id": "Bagaimana kalau barangnya saya bawakan?"
               },
               "tokens": ["にもつ", "を", "お持ちしましょうか"],
-              "distractors": ["はなたば", "よ"],
+              "distractors": ["はなたば", "と"],
               "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana kalau saya fotokan?",
+                "id": "Bagaimana kalau buket bunganya saya bawakan?",
                 "before": "",
-                "after": "をおとりしましょうか。"
+                "after": "をお持ちしましょうか。"
               },
-              "choices": ["しゃしん", "めいし", "はなたば"],
-              "answer": "しゃしん",
-              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+              "choices": ["はなたば", "めいし", "おばあさん"],
+              "answer": "はなたば",
+              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Tidak usah, saya bisa sendiri."
+                "id": "Bagaimana kalau saya fotokan?"
               },
               "choices": [
-                "いいえ、だいじょうぶです。",
-                "いいえ、まだです。",
-                "いいえ、日本じんです。"
+                "しゃしんをおとりしましょうか。",
+                "そのしゃしんを見せていただけませんか。",
+                "ここでしゃしんをとろう。"
               ],
-              "answer": "いいえ、だいじょうぶです。",
-              "items": ["vocab:iie", "vocab:daijoubu"]
+              "answer": "しゃしんをおとりしましょうか。",
+              "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "駅でおまちしています。",
-                "audioText": "えきでおまちしています"
+                "jp": "いいえ、だいじょうぶです。",
+                "audioText": "いいえ だいじょうぶです"
               },
-              "tokens": ["Saya", "tunggu", "di", "stasiun"],
-              "distractors": ["dunia", "surat", "lima"],
-              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
+              "tokens": ["Tidak", "usah", "saya", "bisa", "sendiri"],
+              "distractors": ["merah", "syal", "salju"],
+              "items": ["vocab:iie", "vocab:daijoubu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "そのめいしをみせていただけませんか",
+              "audioText": "えきでおまちしています",
               "choices": [
-                "そのめいしを見せていただけませんか。",
-                "そのしゃしんを見せていただけませんか。",
-                "そのくつをください。"
+                "駅でおまちしています。",
+                "駅でまってください。",
+                "つぎの駅で降りたいんですが…。"
               ],
-              "answer": "そのめいしを見せていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
+              "answer": "駅でおまちしています。",
+              "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana kalau buket bunganya saya bawakan?",
-                "before": "",
-                "after": "をお持ちしましょうか。"
+                "id": "Saya pilih kopi.",
+                "before": "コーヒーに",
+                "after": "。"
               },
-              "choices": ["はなたば", "めいし", "もも"],
-              "answer": "はなたば",
-              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
+              "choices": ["いたします", "まいります", "もうします"],
+              "answer": "いたします",
+              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
             },
             {
               "id": "q10",
@@ -1804,38 +1827,43 @@
                 "id": "Terima kasih. Tolong, ya."
               },
               "tokens": ["ありがとうございます", "おねがいします"],
-              "distractors": ["はなたば", "が"],
+              "distractors": ["おります", "こと"],
               "items": ["vocab:arigatou", "vocab:onegaishimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "コーヒーにいたします。",
-                "audioText": "コーヒーにいたします"
+                "jp": "そのめいしを見せていただけませんか。",
+                "audioText": "そのめいしをみせていただけませんか"
               },
               "choices": [
-                "Saya pilih kopi.",
-                "Sekarang saya tinggal di Okayama.",
-                "Bisakah Anda menuliskannya di sini?"
+                "Bisakah Anda memperlihatkan kartu nama itu?",
+                "Bisakah Anda memperlihatkan foto itu?",
+                "Saya minta kopi itu."
               ],
-              "answer": "Saya pilih kopi.",
-              "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"],
+              "answer": "Bisakah Anda memperlihatkan kartu nama itu?",
+              "items": [
+                "pattern:te-itadakemasenka",
+                "vocab:sono",
+                "vocab:meishi",
+                "vocab:misemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Bagaimana kalau buket bunganya saya bawakan?"
+                "id": "Tidak usah, saya bisa sendiri."
               },
               "choices": [
-                "はなたばをお持ちしましょうか。",
-                "にもつをお持ちしましょうか。",
-                "道をおしえていただけませんか。"
+                "いいえ、だいじょうぶです。",
+                "いいえ、三えんです。",
+                "はい、だいじょうぶです。"
               ],
-              "answer": "はなたばをお持ちしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"],
+              "answer": "いいえ、だいじょうぶです。",
+              "items": ["vocab:iie", "vocab:daijoubu"],
               "bare": true
             }
           ]
@@ -1877,85 +1905,96 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda memperlihatkan kartu nama itu?"
+                "id": "Bisakah Anda menuliskannya di sini?"
               },
-              "tokens": ["その", "めいし", "を", "見せていただけませんか"],
-              "distractors": ["まいります", "ために"],
-              "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
+              "tokens": ["ここ", "に", "書いていただけませんか"],
+              "distractors": ["めいし", "ください"],
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Bisakah Anda menunjukkan jalannya?",
-                "before": "道を",
-                "after": "。"
+                "before": "",
+                "after": "をおしえていただけませんか。"
               },
-              "choices": [
-                "おしえていただけませんか",
-                "見せていただけませんか",
-                "言っていただけませんか"
-              ],
-              "answer": "おしえていただけませんか",
+              "choices": ["道", "はなたば", "めいし"],
+              "answer": "道",
               "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Bisakah Anda mengulanginya sekali lagi?"
+                "id": "Bisakah Anda memperlihatkan kartu nama itu?"
               },
               "choices": [
-                "もういちど言っていただけませんか。",
-                "あしたもういちどまいります。",
-                "もういちど話してください。"
+                "そのめいしを見せていただけませんか。",
+                "そのしゃしんを見せていただけませんか。",
+                "そのカメラをみせてください。"
               ],
-              "answer": "もういちど言っていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
+              "answer": "そのめいしを見せていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:meishi", "vocab:misemasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "ここに書いていただけませんか。",
-                "audioText": "ここにかいていただけませんか"
+                "jp": "ええ、いいですよ。",
+                "audioText": "ええ いいですよ"
               },
-              "tokens": ["Bisakah", "Anda", "menuliskannya", "di", "sini"],
-              "distractors": ["tiga", "dompet", "memutuskan"],
-              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
+              "tokens": ["Iya", "boleh", "kok"],
+              "distractors": ["minuman", "mahal", "kapan"],
+              "items": ["vocab:ee"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "はなたばをおもちしましょうか",
+              "audioText": "しつれいいたします",
               "choices": [
-                "はなたばをお持ちしましょうか。",
-                "にもつをお持ちしましょうか。",
-                "しゃしんをおとりしましょうか。"
+                "しつれいいたします。",
+                "しゃしんをおとりしましょうか。",
+                "どうぞよろしくおねがいいたします。"
               ],
-              "answer": "はなたばをお持ちしましょうか。",
-              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
+              "answer": "しつれいいたします。",
+              "items": []
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Iya, boleh kok.",
+                "id": "Bagaimana kalau buket bunganya saya bawakan?",
                 "before": "",
-                "after": "、いいですよ。"
+                "after": "をお持ちしましょうか。"
               },
-              "choices": ["ええ", "おはようございます", "一人で"],
-              "answer": "ええ",
-              "items": ["vocab:ee"]
+              "choices": ["はなたば", "めいし", "前"],
+              "answer": "はなたば",
+              "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda memperlihatkan foto itu?"
+                "id": "Bisakah Anda mengulanginya sekali lagi?"
               },
-              "tokens": ["その", "しゃしん", "を", "見せていただけませんか"],
-              "distractors": ["はなたば", "の"],
+              "tokens": ["もういちど", "言っていただけませんか"],
+              "distractors": ["めいし", "や"],
+              "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "そのしゃしんを見せていただけませんか。",
+                "audioText": "そのしゃしんをみせていただけませんか"
+              },
+              "choices": [
+                "Bisakah Anda memperlihatkan foto itu?",
+                "Bisakah Anda memperlihatkan kartu nama itu?",
+                "Bagaimana kalau saya fotokan?"
+              ],
+              "answer": "Bisakah Anda memperlihatkan foto itu?",
               "items": [
                 "pattern:te-itadakemasenka",
                 "vocab:sono",
@@ -1964,33 +2003,18 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "しつれいいたします。",
-                "audioText": "しつれいいたします"
-              },
-              "choices": [
-                "Permisi.",
-                "Tidak usah, saya bisa sendiri.",
-                "Bisakah Anda memperlihatkan kartu nama itu?"
-              ],
-              "answer": "Permisi.",
-              "items": []
-            },
-            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Iya, boleh kok."
+                "id": "Bisakah Anda menuliskannya di sini?"
               },
               "choices": [
-                "ええ、いいですよ。",
-                "はい、いいですよ。",
-                "けいさつにれんらくしたほうがいいですよ。"
+                "ここに書いていただけませんか。",
+                "じゃ、ここにしましょう。",
+                "ここにすわってもいいですか。"
               ],
-              "answer": "ええ、いいですよ。",
-              "items": ["vocab:ee"],
+              "answer": "ここに書いていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"],
               "bare": true
             },
             {
@@ -2001,7 +2025,7 @@
                 "audioText": "そのしゃしんをみせていただけませんか"
               },
               "tokens": ["Bisakah", "Anda", "memperlihatkan", "foto", "itu"],
-              "distractors": ["salju", "toko", "sesuatu"],
+              "distractors": ["menutup", "delapan", "sekolah"],
               "items": [
                 "pattern:te-itadakemasenka",
                 "vocab:sono",
@@ -2025,7 +2049,7 @@
         "prompt": {
           "id": "buket bunga"
         },
-        "choices": ["はなたば", "めいし", "ラジオ"],
+        "choices": ["はなたば", "めいし", "ホテル"],
         "answer": "はなたば",
         "items": ["vocab:hanataba"]
       },
@@ -2039,8 +2063,8 @@
         "choices": [
           "berada (rendah hati)",
           "datang, pergi (rendah hati)",
-          "bernama (rendah hati)",
-          "melakukan (rendah hati)"
+          "melakukan (rendah hati)",
+          "bernama (rendah hati)"
         ],
         "answer": "berada (rendah hati)",
         "items": ["vocab:orimasu-humble"]
@@ -2050,145 +2074,153 @@
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Petugas bicara terlalu cepat dan kamu tidak menangkapnya."
+          "id": "Tuan rumah menawarkan teh atau kopi. Kamu memilih kopi dengan sopan."
         },
         "choices": [
-          "もういちど言っていただけませんか。",
-          "ちょっとまっていただけませんか。",
-          "ここに書いていただけませんか。"
+          "コーヒーにいたします。",
+          "あしたもういちどまいります。",
+          "しつれいいたします。"
         ],
-        "answer": "もういちど言っていただけませんか。",
-        "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
+        "answer": "コーヒーにいたします。",
+        "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
       },
       {
         "id": "t4",
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Kamu minta petugas menuliskan alamatnya. Petugas menjawab:",
-          "jp": "ここに書いていただけませんか。"
+          "id": "Di acara resmi seseorang bertanya asalmu. Kamu dari Indonesia:",
+          "jp": "どちらからいらっしゃいましたか。"
         },
-        "choices": ["ええ、いいですよ。", "しつれいいたします。", "いいえ、だいじょうぶです。"],
-        "answer": "ええ、いいですよ。",
-        "items": ["vocab:ee"]
+        "choices": [
+          "インドネシアからまいりました。",
+          "コーヒーにいたします。",
+          "今、岡山にすんでおります。"
+        ],
+        "answer": "インドネシアからまいりました。",
+        "items": ["pattern:kenjougo", "vocab:indoneshia", "vocab:mairimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Saya pilih kopi.",
-          "before": "コーヒーに",
+          "id": "Nama saya Kim.",
+          "before": "私はキムと",
           "after": "。"
         },
-        "choices": ["いたします", "まいります", "もうします"],
-        "answer": "いたします",
-        "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
+        "choices": ["もうします", "まいります", "おります"],
+        "answer": "もうします",
+        "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Bagaimana kalau saya fotokan?"
+          "id": "Bisakah Anda mengulanginya sekali lagi?"
         },
-        "tokens": ["しゃしん", "を", "おとりしましょうか"],
-        "distractors": ["まいります", "よ"],
-        "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
+        "tokens": ["もういちど", "言っていただけませんか"],
+        "distractors": ["まいります", "ように"],
+        "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Nama saya Kim."
+          "id": "Saya juga, mohon bimbingannya."
         },
         "choices": [
-          "私はキムともうします。",
-          "はじめまして。私はキムともうします。",
-          "キムさんはわからないと言いました。"
+          "こちらこそ、よろしくおねがいいたします。",
+          "どうぞよろしくおねがいいたします。",
+          "こちらこそ、よろしくおねがいします。"
         ],
-        "answer": "私はキムともうします。",
-        "items": ["pattern:kenjougo", "vocab:watashi", "vocab:moushimasu"]
+        "answer": "こちらこそ、よろしくおねがいいたします。",
+        "items": ["vocab:kochirakoso"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "もういちどいっていただけませんか",
+        "audioText": "ちょっとまっていただけませんか",
         "choices": [
-          "もういちど言っていただけませんか。",
-          "あしたもういちどまいります。",
-          "そうですか。じゃ、あしたもういちど来ます。"
+          "ちょっとまっていただけませんか。",
+          "ちょっとつかれたんです。",
+          "すみません、ちょっと…。"
         ],
-        "answer": "もういちど言っていただけませんか。",
-        "items": ["pattern:te-itadakemasenka", "vocab:mouichido", "vocab:iimasu"]
+        "answer": "ちょっとまっていただけませんか。",
+        "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "駅でおまちしています。",
-          "audioText": "えきでおまちしています"
+          "jp": "ええ、いいですよ。",
+          "audioText": "ええ いいですよ"
         },
-        "tokens": ["Saya", "tunggu", "di", "stasiun"],
-        "distractors": ["earphone", "kenapa", "salju"],
-        "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"]
+        "tokens": ["Iya", "boleh", "kok"],
+        "distractors": ["mungkin", "kamera", "membuka"],
+        "items": ["vocab:ee"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "ありがとうございます。おねがいします。",
-          "audioText": "ありがとうございますおねがいします"
+          "jp": "コーヒーにいたします。",
+          "audioText": "コーヒーにいたします"
         },
-        "choices": ["Terima kasih. Tolong, ya.", "Tolong, ya.", "Iya, tolong."],
-        "answer": "Terima kasih. Tolong, ya.",
-        "items": ["vocab:arigatou", "vocab:onegaishimasu"]
+        "choices": [
+          "Saya pilih kopi.",
+          "Sekarang saya tinggal di Okayama.",
+          "Bisakah Anda menuliskannya di sini?"
+        ],
+        "answer": "Saya pilih kopi.",
+        "items": ["pattern:kenjougo", "vocab:koohii", "vocab:itashimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Iya, boleh kok."
+          "id": "Bisakah Anda memperlihatkan foto itu?"
         },
-        "tokens": ["ええ", "いいです", "よ"],
-        "distractors": ["おります", "かどうか"],
-        "items": ["vocab:ee"]
+        "tokens": ["その", "しゃしん", "を", "見せていただけませんか"],
+        "distractors": ["はなたば", "で"],
+        "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:shashin", "vocab:misemasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Bisakah Anda menuliskannya di sini?",
-          "before": "ここに",
-          "after": "。"
+          "id": "Bagaimana kalau buket bunganya saya bawakan?",
+          "before": "",
+          "after": "をお持ちしましょうか。"
         },
-        "choices": ["書いていただけませんか", "言っていただけませんか", "まっていただけませんか"],
-        "answer": "書いていただけませんか",
-        "items": ["pattern:te-itadakemasenka", "vocab:koko", "vocab:kakimasu"]
+        "choices": ["はなたば", "めいし", "かんじ"],
+        "answer": "はなたば",
+        "items": ["pattern:o-shimasu", "vocab:hanataba", "vocab:mochimasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "そのしゃしんをみせていただけませんか",
+        "audioText": "あしたもういちどまいります",
         "choices": [
-          "そのしゃしんを見せていただけませんか。",
-          "そのめいしを見せていただけませんか。",
-          "しゃしんをおとりしましょうか。"
+          "あしたもういちどまいります。",
+          "そうですか。じゃ、あしたもういちど来ます。",
+          "もういちど言っていただけませんか。"
         ],
-        "answer": "そのしゃしんを見せていただけませんか。",
-        "items": ["pattern:te-itadakemasenka", "vocab:sono", "vocab:shashin", "vocab:misemasu"]
+        "answer": "あしたもういちどまいります。",
+        "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Bagaimana kalau barangnya saya bawakan?"
+          "id": "Bagaimana kalau saya fotokan?"
         },
         "choices": [
-          "にもつをお持ちしましょうか。",
-          "はなたばをお持ちしましょうか。",
-          "にもつを持ちましょうか。"
+          "しゃしんをおとりしましょうか。",
+          "そのしゃしんを見せていただけませんか。",
+          "ここでしゃしんをとってもいいですか。"
         ],
-        "answer": "にもつをお持ちしましょうか。",
-        "items": ["pattern:o-shimasu", "vocab:nimotsu", "vocab:mochimasu"]
+        "answer": "しゃしんをおとりしましょうか。",
+        "items": ["pattern:o-shimasu", "vocab:shashin", "vocab:torimasu"]
       },
       {
         "id": "t15",
@@ -2198,7 +2230,7 @@
           "before": "",
           "after": "でおまちしています。"
         },
-        "choices": ["駅", "スーパー", "ぎんこう"],
+        "choices": ["駅", "こうえん", "えいがかん"],
         "answer": "駅",
         "items": ["pattern:o-shimasu", "vocab:eki", "vocab:machimasu"],
         "bare": true
@@ -2207,27 +2239,23 @@
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Besok saya datang lagi."
+          "id": "Tidak usah, saya bisa sendiri."
         },
-        "choices": [
-          "あしたもういちどまいります。",
-          "そうですか。じゃ、あしたもういちど来ます。",
-          "もういちど言っていただけませんか。"
-        ],
-        "answer": "あしたもういちどまいります。",
-        "items": ["pattern:kenjougo", "vocab:ashita", "vocab:mouichido", "vocab:mairimasu"],
+        "choices": ["いいえ、だいじょうぶです。", "だいじょうぶです。", "いいえ、七です。"],
+        "answer": "いいえ、だいじょうぶです。",
+        "items": ["vocab:iie", "vocab:daijoubu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "道をおしえていただけませんか。",
-          "audioText": "みちをおしえていただけませんか"
+          "jp": "はじめまして。私はキムともうします。",
+          "audioText": "はじめましてわたしはキムともうします"
         },
-        "tokens": ["Bisakah", "Anda", "menunjukkan", "jalannya"],
-        "distractors": ["sepeda", "kiri", "pencuri"],
-        "items": ["pattern:te-itadakemasenka", "vocab:michi", "vocab:oshiemasu"],
+        "tokens": ["Salam", "kenal", "Nama", "saya", "Kim"],
+        "distractors": ["belajar", "kucing", "melakukan"],
+        "items": ["pattern:kenjougo", "vocab:hajimemashite", "vocab:watashi", "vocab:moushimasu"],
         "bare": true
       }
     ]

@@ -155,6 +155,7 @@ T_ARIGATOU = S('たなかさん、ありがとうございます。', 'Terima ka
 R_ARIGATOU = S('リナさん、ありがとう。', 'Makasih, Mbak Rina.', 'Thanks, Rina.', [SAN])
 Y_ARIGATOU = S('やまださん、ありがとうございます。', 'Terima kasih, Bu Yamada.', 'Thank you, Ms. Yamada.', [SAN])
 K_ARIGATOU = S('キムさん、ありがとう。', 'Makasih, Mas Kim.', 'Thanks, Kim.', [SAN])
+ARIGATOU_MATANE = S('ありがとう。またね。', 'Makasih. Sampai nanti.', 'Thanks. See you.')
 DOUMO_ARIGATOU = S('どうもありがとうございます。', 'Terima kasih banyak.', 'Thank you very much.')
 DOUITASHI = S('どういたしまして。', 'Sama-sama.', "You're welcome.")
 Y_DOUMO = S('やまださん、どうもありがとうございます。', 'Terima kasih banyak, Bu Yamada.',
@@ -186,7 +187,7 @@ lesson(
                  sents=[ARIGATOU_S, ARIGATOU, T_ARIGATOU, R_ARIGATOU, Y_ARIGATOU, K_ARIGATOU],
                  tasks=[T_FRIEND_TEA]),
     lambda: sesi(new=[doumo, douitashi],
-                 sents=[DOUMO_ARIGATOU, DOUITASHI, Y_DOUMO, T_DOUMO, Y_ARIGATOU, R_MATANE],
+                 sents=[DOUMO_ARIGATOU, DOUITASHI, Y_DOUMO, T_DOUMO, Y_ARIGATOU, R_MATANE, ARIGATOU_MATANE],
                  tasks=[T_UMBRELLA, T_WELCOME, T_BIG_THANKS]),
 )
 

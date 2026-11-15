@@ -442,7 +442,7 @@ TOMO_NO_DESU = S('ともだちのです。', 'Punya teman saya.', "It's my frien
 KONO_NEKO_R = S('このねこはリナさんのです。', 'Kucing ini punya Mbak Rina.', "This cat is Rina's.", [KONO, WD, SAN, NOMONO])
 INU_NEKO_Q = S('あれはいぬですか、ねこですか。', 'Yang di sana itu anjing atau kucing?', 'Is that over there a dog or a cat?',
                [KORE, WD, KAKA])
-INU_DESU = S('いぬです。', 'Anjing.', "It's a dog.",
+INU_DESU = S('いぬです。', 'Anjing.', 'A dog.',
              context=('Jawaban untuk "Yang di sana itu anjing atau kucing?"', 'Answer to "Is that over there a dog or a cat?"'))
 SORE_DARE_INU = S('それはだれのいぬですか。', 'Itu anjing siapa?', 'Whose dog is that?', [KORE, WD, NO, KA])
 why(WHY_ARE, KORE_W_NEKO, SORE_INU_Q, INU_NEKO_Q, SORE_DARE_INU)

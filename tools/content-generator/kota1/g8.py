@@ -54,14 +54,14 @@ why(WHY_KOKO, TAKUSHII_ASOKO)
 DENSHA_DOKO = S('でんしゃはどこですか。', 'Keretanya di mana?', 'Where is the train?', [DOKO])
 DENSHA_ASOKO = S('でんしゃはあそこです。', 'Keretanya di sana.', 'The train is over there.', [KOKO])
 BASU_DENSHA_Q = S('バスですか、でんしゃですか。', 'Bus atau kereta?', 'Bus or train?', [KAKA])
-DENSHA_DESU = S('でんしゃです。', 'Kereta.', 'The train.',
+DENSHA_DESU = S('でんしゃです。', 'Kereta.', 'By train.',
                 context=('Jawaban untuk "Bus atau kereta?"', 'Answer to "Bus or train?"'))
 DENSHA_YASUI = S('でんしゃはやすいです。', 'Keretanya murah.', 'The train is cheap.', [WD])
 DENSHA_HOOMU = S('でんしゃのホームはどこですか。', 'Peron keretanya di mana?', 'Where is the train platform?',
                  [NO, DOKO])
 TAKAI_YASUI = S('タクシーはたかいです。でんしゃはやすいです。', 'Taksi mahal. Kereta murah.',
                 'Taxis are expensive. Trains are cheap.', [WD])
-ARE_DENSHA_Q = S('あれはでんしゃですか。', 'Apakah yang di sana itu kereta?', 'Is that over there a train?',
+ARE_DENSHA_Q = S('あれはでんしゃですか。', 'Apakah yang di sana itu kereta?', 'Is that a train over there?',
                  [KORE, WD, KA])
 why(WHY_ARE, ARE_DENSHA_Q)
 why(WHY_KOKO, DENSHA_ASOKO)

@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "tiba, sampai"
               },
-              "choices": ["つきます", "タクシー", "しょうらい", "りょうり"],
+              "choices": ["つきます", "あんないします", "大人", "プレゼント"],
               "answer": "つきます",
               "items": ["vocab:tsukimasu"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "bandara"
               },
-              "choices": ["くうこう", "つきます", "まど", "いいえ"],
+              "choices": ["くうこう", "つきます", "おかいけい", "おきます"],
               "answer": "くうこう",
               "items": ["vocab:kuukou"]
             },
@@ -54,7 +54,7 @@
               "prompt": {
                 "id": "menghubungi"
               },
-              "choices": ["れんらくします", "くうこう", "つきます", "あつい"],
+              "choices": ["れんらくします", "つきます", "くうこう", "しんぱいします"],
               "answer": "れんらくします",
               "items": ["vocab:renrakushimasu"]
             },
@@ -68,7 +68,7 @@
               "choices": [
                 "Kalau sudah sampai di bandara, tolong telepon.",
                 "Kalau sudah sampai di stasiun, saya kabari.",
-                "Hari ini jangan berendam dulu."
+                "Tolong tulis nama di sini."
               ],
               "answer": "Kalau sudah sampai di bandara, tolong telepon.",
               "items": [
@@ -83,10 +83,52 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Setelah pulang, saya mandi."
+                "id": "Kalau sudah tahu, tolong kabari."
               },
-              "tokens": ["うち", "へ", "帰ったら", "シャワー", "を", "あびます"],
-              "distractors": ["くうこう", "だけ"],
+              "tokens": ["わかったら", "れんらくして", "ください"],
+              "distractors": ["つきます", "は"],
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:wakarimasu",
+                "vocab:renrakushimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau PR sudah selesai, ayo main.",
+                "before": "しゅくだいが",
+                "after": "、あそびましょう。"
+              },
+              "choices": ["おわったら", "れんらくしたら", "ついたら"],
+              "answer": "おわったら",
+              "items": ["pattern:tara", "vocab:shukudai", "vocab:owarimasu", "vocab:asobimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau sudah sampai di stasiun, saya kabari."
+              },
+              "choices": [
+                "駅についたら、れんらくします。",
+                "くうこうについたら、電話してください。",
+                "駅の左にこうえんがあります。"
+              ],
+              "answer": "駅についたら、れんらくします。",
+              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "うちへ帰ったら、シャワーをあびます。",
+                "audioText": "うちへかえったら シャワーをあびます"
+              },
+              "tokens": ["Setelah", "pulang", "saya", "mandi"],
+              "distractors": ["bandara", "menghubungi", "sumo"],
               "items": [
                 "pattern:tara",
                 "vocab:uchi",
@@ -96,27 +138,13 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau PR sudah selesai, ayo main.",
-                "before": "しゅくだいがおわったら、",
-                "after": "。"
-              },
-              "choices": ["あそびましょう", "れんらくしましょう", "つきましょう"],
-              "answer": "あそびましょう",
-              "items": ["pattern:tara", "vocab:shukudai", "vocab:owarimasu", "vocab:asobimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau sudah tahu, tolong kabari."
-              },
+              "id": "q9",
+              "type": "L02",
+              "audioText": "わかったら れんらくしてください",
               "choices": [
                 "わかったら、れんらくしてください。",
-                "くうこうについたら、電話してください。",
-                "ひまだったら、いっしょに来てください。"
+                "ひまだったら、いっしょに来てください。",
+                "くうこうについたら、電話してください。"
               ],
               "answer": "わかったら、れんらくしてください。",
               "items": [
@@ -127,76 +155,48 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "駅についたら、れんらくします。",
-                "audioText": "えきについたら れんらくします"
-              },
-              "tokens": ["Kalau", "sudah", "sampai", "di", "stasiun", "saya", "kabari"],
-              "distractors": ["bandara", "menghubungi", "kakek"],
-              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "くうこうについたら でんわしてください",
-              "choices": [
-                "くうこうについたら、電話してください。",
-                "駅についたら、れんらくします。",
-                "ここにカードを入れてください。"
-              ],
-              "answer": "くうこうについたら、電話してください。",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kalau PR sudah selesai, ayo main."
+                "id": "Kalau sudah sampai di stasiun, saya kabari."
               },
-              "tokens": ["しゅくだい", "が", "おわったら", "あそびましょう"],
-              "distractors": ["れんらくします", "と"],
-              "items": ["pattern:tara", "vocab:shukudai", "vocab:owarimasu", "vocab:asobimasu"]
+              "tokens": ["駅", "に", "ついたら", "れんらくします"],
+              "distractors": ["くうこう", "でしょう"],
+              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Kalau sudah sampai di stasiun, saya kabari.",
-                "before": "駅に",
-                "after": "、れんらくします。"
+                "id": "Setelah pulang, saya mandi.",
+                "before": "うちへ帰ったら、シャワーを",
+                "after": "。"
               },
-              "choices": ["ついたら", "れんらくしたら", "帰ったら"],
-              "answer": "ついたら",
-              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"],
+              "choices": ["あびます", "つきます", "れんらくします"],
+              "answer": "あびます",
+              "items": [
+                "pattern:tara",
+                "vocab:uchi",
+                "vocab:kaerimasu",
+                "vocab:shawaa",
+                "vocab:abimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "わかったら、れんらくしてください。",
-                "audioText": "わかったら れんらくしてください"
+                "jp": "しゅくだいがおわったら、あそびましょう。",
+                "audioText": "しゅくだいがおわったら あそびましょう"
               },
               "choices": [
-                "Kalau sudah tahu, tolong kabari.",
-                "Kalau senggang, ikutlah bersama kami.",
-                "Kalau sudah sampai di bandara, tolong telepon."
+                "Kalau PR sudah selesai, ayo main.",
+                "Saya benci PR.",
+                "Kalau hujan, saya tidak pergi."
               ],
-              "answer": "Kalau sudah tahu, tolong kabari.",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:wakarimasu",
-                "vocab:renrakushimasu"
-              ],
+              "answer": "Kalau PR sudah selesai, ayo main.",
+              "items": ["pattern:tara", "vocab:shukudai", "vocab:owarimasu", "vocab:asobimasu"],
               "bare": true
             }
           ]
@@ -210,7 +210,7 @@
                 "jp": "しめます",
                 "audioText": "しめます"
               },
-              "choices": ["menutup", "menghubungi", "tiba, sampai"],
+              "choices": ["menutup", "tiba, sampai", "menghubungi"],
               "answer": "menutup",
               "items": ["vocab:shimemasu"]
             },
@@ -218,28 +218,22 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Kalau sudah sampai di bandara, tolong telepon."
+                "id": "Kalau sudah sampai di stasiun, saya kabari."
               },
-              "tokens": ["くうこう", "に", "ついたら", "電話して", "ください"],
-              "distractors": ["れんらくします", "よ"],
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ]
+              "tokens": ["駅", "に", "ついたら", "れんらくします"],
+              "distractors": ["くうこう", "じゃないです"],
+              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
                 "id": "Kalau hujan, saya tidak pergi.",
-                "before": "雨が",
-                "after": "、行きません。"
+                "before": "雨がふったら、",
+                "after": "。"
               },
-              "choices": ["ふったら", "れんらくしたら", "しめたら"],
-              "answer": "ふったら",
+              "choices": ["行きません", "しめません", "れんらくしません"],
+              "answer": "行きません",
               "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
             },
             {
@@ -260,41 +254,29 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "ひまだったら、いっしょに来てください。",
-                "audioText": "ひまだったら いっしょにきてください"
+                "jp": "くうこうについたら、電話してください。",
+                "audioText": "くうこうについたら でんわしてください"
               },
-              "tokens": ["Kalau", "senggang", "ikutlah", "bersama", "kami"],
-              "distractors": ["menutup", "menghubungi", "bandara"],
+              "tokens": ["Kalau", "sudah", "sampai", "di", "bandara", "tolong", "telepon"],
+              "distractors": ["menutup", "menghubungi", "khawatir"],
               "items": [
                 "pattern:tara",
                 "pattern:te-kudasai",
-                "vocab:hima",
-                "vocab:issho",
-                "vocab:kimasu"
+                "vocab:kuukou",
+                "vocab:tsukimasu",
+                "vocab:denwashimasu"
               ]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "えきについたら れんらくします",
+              "audioText": "さむかったら まどをしめてください",
               "choices": [
-                "駅についたら、れんらくします。",
-                "くうこうについたら、電話してください。",
-                "駅の左にこうえんがあります。"
+                "さむかったら、まどをしめてください。",
+                "まどをあけないでください。",
+                "まどをあけてください。"
               ],
-              "answer": "駅についたら、れんらくします。",
-              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau dingin, tolong tutup jendelanya.",
-                "before": "さむかったら、まどを",
-                "after": "ください。"
-              },
-              "choices": ["しめて", "れんらくして", "ついて"],
-              "answer": "しめて",
+              "answer": "さむかったら、まどをしめてください。",
               "items": [
                 "pattern:tara",
                 "pattern:te-kudasai",
@@ -304,19 +286,37 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "id": "Kalau senggang, ikutlah bersama kami."
+                "id": "Kalau senggang, ikutlah bersama kami.",
+                "before": "ひまだったら、",
+                "after": "来てください。"
               },
-              "tokens": ["ひま", "だったら", "いっしょに", "来て", "ください"],
-              "distractors": ["れんらくします", "へ"],
+              "choices": ["いっしょに", "はい", "あたためますか"],
+              "answer": "いっしょに",
               "items": [
                 "pattern:tara",
                 "pattern:te-kudasai",
                 "vocab:hima",
                 "vocab:issho",
                 "vocab:kimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Kalau dingin, tolong tutup jendelanya."
+              },
+              "tokens": ["さむかったら", "まど", "を", "しめて", "ください"],
+              "distractors": ["しめます", "か"],
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:samui",
+                "vocab:mado",
+                "vocab:shimemasu"
               ]
             },
             {
@@ -337,52 +337,46 @@
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "さむかったら まどをしめてください",
+              "audioText": "あめがふったら いきません",
               "choices": [
-                "さむかったら、まどをしめてください。",
-                "まどをあけないでください。",
-                "まどをあけてください。"
+                "雨がふったら、行きません。",
+                "今、雨がふっています。",
+                "雨がふっていますから、うちでテレビを見ます。"
               ],
-              "answer": "さむかったら、まどをしめてください。",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:samui",
-                "vocab:mado",
-                "vocab:shimemasu"
-              ]
+              "answer": "雨がふったら、行きません。",
+              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kalau sudah sampai di bandara, tolong telepon."
+                "id": "Kalau sudah sampai di stasiun, saya kabari."
               },
               "choices": [
-                "くうこうについたら、電話してください。",
                 "駅についたら、れんらくします。",
-                "ここに名前を書いてください。"
+                "くうこうについたら、電話してください。",
+                "駅の左にこうえんがあります。"
               ],
-              "answer": "くうこうについたら、電話してください。",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ],
+              "answer": "駅についたら、れんらくします。",
+              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "駅についたら、れんらくします。",
-                "audioText": "えきについたら れんらくします"
+                "jp": "ひまだったら、いっしょに来てください。",
+                "audioText": "ひまだったら いっしょにきてください"
               },
-              "tokens": ["Kalau", "sudah", "sampai", "di", "stasiun", "saya", "kabari"],
-              "distractors": ["bandara", "menutup", "menghubungi"],
-              "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"],
+              "tokens": ["Kalau", "senggang", "ikutlah", "bersama", "kami"],
+              "distractors": ["menutup", "bandara", "menghubungi"],
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:hima",
+                "vocab:issho",
+                "vocab:kimasu"
+              ],
               "bare": true
             }
           ]
@@ -398,7 +392,7 @@
               "choices": [
                 "駅についたら、れんらくします。",
                 "くうこうについたら、電話してください。",
-                "駅は学校の前にあります。"
+                "駅の左にこうえんがあります。"
               ],
               "answer": "駅についたら、れんらくします。",
               "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
@@ -411,7 +405,7 @@
                 "before": "",
                 "after": "についたら、電話してください。"
               },
-              "choices": ["くうこう", "きょうだい", "うち"],
+              "choices": ["くうこう", "みかん", "サンドイッチ"],
               "answer": "くうこう",
               "items": [
                 "pattern:tara",
@@ -425,28 +419,10 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Setelah pulang, saya mandi."
+                "id": "Kalau dingin, tolong tutup jendelanya."
               },
-              "tokens": ["うち", "へ", "帰ったら", "シャワー", "を", "あびます"],
-              "distractors": ["しめます", "ください"],
-              "items": [
-                "pattern:tara",
-                "vocab:uchi",
-                "vocab:kaerimasu",
-                "vocab:shawaa",
-                "vocab:abimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau dingin, tolong tutup jendelanya.",
-                "before": "さむかったら、まどを",
-                "after": "ください。"
-              },
-              "choices": ["しめて", "ついて", "れんらくして"],
-              "answer": "しめて",
+              "tokens": ["さむかったら", "まど", "を", "しめて", "ください"],
+              "distractors": ["くうこう", "と"],
               "items": [
                 "pattern:tara",
                 "pattern:te-kudasai",
@@ -456,28 +432,69 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau senggang, ikutlah bersama kami.",
+                "before": "",
+                "after": "だったら、いっしょに来てください。"
+              },
+              "choices": ["ひま", "下手", "上手"],
+              "answer": "ひま",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:hima",
+                "vocab:issho",
+                "vocab:kimasu"
+              ]
+            },
+            {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kalau hujan, saya tidak pergi."
+                "id": "Kalau sudah tahu, tolong kabari."
               },
               "choices": [
-                "雨がふったら、行きません。",
-                "あしたは雨がふると思います。",
-                "今、雨がふっています。"
+                "わかったら、れんらくしてください。",
+                "くうこうについたら、電話してください。",
+                "ひまだったら、いっしょに来てください。"
               ],
-              "answer": "雨がふったら、行きません。",
-              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+              "answer": "わかったら、れんらくしてください。",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:wakarimasu",
+                "vocab:renrakushimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "友だちに町をあんないしてあげました。",
-                "audioText": "ともだちにまちをあんないしてあげました"
+                "jp": "うちへ帰ったら、シャワーをあびます。",
+                "audioText": "うちへかえったら シャワーをあびます"
               },
-              "tokens": ["Saya", "mengantar", "teman", "keliling", "kota"],
+              "tokens": ["Setelah", "pulang", "saya", "mandi"],
               "distractors": ["menghubungi", "menutup", "bandara"],
+              "items": [
+                "pattern:tara",
+                "vocab:uchi",
+                "vocab:kaerimasu",
+                "vocab:shawaa",
+                "vocab:abimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ともだちにまちをあんないしてあげました",
+              "choices": [
+                "友だちに町をあんないしてあげました。",
+                "友だちにかさをかしてあげました。",
+                "友だちに花をあげます。"
+              ],
+              "answer": "友だちに町をあんないしてあげました。",
               "items": [
                 "pattern:te-agemasu",
                 "pattern:mashita",
@@ -488,15 +505,15 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ともだちにしゅくだいをてつだってもらいました",
-              "choices": [
-                "友だちにしゅくだいをてつだってもらいました。",
-                "たなかさんにプレゼントをもらいました。",
-                "友だちにかさをかしてあげました。"
-              ],
-              "answer": "友だちにしゅくだいをてつだってもらいました。",
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya dibantu teman mengerjakan PR.",
+                "before": "友だちに",
+                "after": "をてつだってもらいました。"
+              },
+              "choices": ["しゅくだい", "くうこう", "前"],
+              "answer": "しゅくだい",
               "items": [
                 "pattern:te-moraimasu",
                 "pattern:mashita",
@@ -507,37 +524,14 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau sudah tahu, tolong kabari.",
-                "before": "わかったら、",
-                "after": "ください。"
-              },
-              "choices": ["れんらくして", "ついて", "しめて"],
-              "answer": "れんらくして",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:wakarimasu",
-                "vocab:renrakushimasu"
-              ]
-            },
-            {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kalau senggang, ikutlah bersama kami."
+                "id": "Kalau hujan, saya tidak pergi."
               },
-              "tokens": ["ひま", "だったら", "いっしょに", "来て", "ください"],
-              "distractors": ["くうこう", "よ"],
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:hima",
-                "vocab:issho",
-                "vocab:kimasu"
-              ]
+              "tokens": ["雨", "が", "ふったら", "行きません"],
+              "distractors": ["つきます", "か"],
+              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
             },
             {
               "id": "q10",
@@ -548,8 +542,8 @@
               },
               "choices": [
                 "Kalau sudah tahu, tolong kabari.",
-                "Kalau senggang, ikutlah bersama kami.",
-                "Kalau sudah sampai di bandara, tolong telepon."
+                "Kalau sudah sampai di bandara, tolong telepon.",
+                "Kalau dingin, tolong tutup jendelanya."
               ],
               "answer": "Kalau sudah tahu, tolong kabari.",
               "items": [
@@ -567,8 +561,8 @@
               },
               "choices": [
                 "さむかったら、まどをしめてください。",
-                "まどをあけないでください。",
-                "まどをあけてください。"
+                "まどをあけてください。",
+                "まどをあけないでください。"
               ],
               "answer": "さむかったら、まどをしめてください。",
               "items": [
@@ -584,18 +578,18 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "友だちにしゅくだいをてつだってもらいました。",
-                "audioText": "ともだちにしゅくだいをてつだってもらいました"
+                "jp": "友だちに町をあんないしてあげました。",
+                "audioText": "ともだちにまちをあんないしてあげました"
               },
-              "tokens": ["Saya", "dibantu", "teman", "mengerjakan", "PR"],
-              "distractors": ["menutup", "menghubungi", "bandara"],
+              "tokens": ["Saya", "mengantar", "teman", "keliling", "kota"],
+              "distractors": ["menghubungi", "menutup", "bandara"],
               "items": [
-                "pattern:te-moraimasu",
+                "pattern:te-agemasu",
                 "pattern:mashita",
                 "vocab:tomodachi",
-                "vocab:shukudai",
-                "vocab:tetsudaimasu",
-                "vocab:moraimasu"
+                "vocab:machi",
+                "vocab:annaishimasu",
+                "vocab:agemasu"
               ],
               "bare": true
             }
@@ -634,7 +628,7 @@
                 "jp": "もし",
                 "audioText": "もし"
               },
-              "choices": ["seandainya", "mungkin", "lurus"],
+              "choices": ["seandainya", "tentu, pasti mau", "sebentar lagi, mulai sekarang"],
               "answer": "seandainya",
               "items": ["vocab:moshi"]
             },
@@ -656,7 +650,7 @@
               "prompt": {
                 "id": "dunia"
               },
-              "choices": ["せかい", "おかねもち", "くうこう", "つきます"],
+              "choices": ["せかい", "つきます", "れんらくします", "くうこう"],
               "answer": "せかい",
               "items": ["vocab:sekai"]
             },
@@ -707,255 +701,61 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Kalau senggang, ikutlah bersama kami."
+                "id": "Seandainya punya seratus juta yen, Anda mau melakukan apa?"
               },
-              "tokens": ["ひま", "だったら", "いっしょに", "来て", "ください"],
-              "distractors": ["おかねもち", "な"],
+              "tokens": ["もし", "一億円", "あったら", "何", "を", "します", "か"],
+              "distractors": ["しめます", "に"],
               "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:hima",
-                "vocab:issho",
-                "vocab:kimasu"
+                "pattern:moshi",
+                "pattern:desu-ka",
+                "vocab:moshi",
+                "vocab:arimasu",
+                "vocab:shimasu"
               ]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya akan membeli rumah besar.",
-                "before": "大きい",
-                "after": "を買います。"
+                "id": "Saya ingin keliling dunia.",
+                "before": "せかいりょこうを",
+                "after": "です。"
               },
-              "choices": ["いえ", "おかねもち", "くうこう"],
-              "answer": "いえ",
-              "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Seandainya punya seratus juta yen, Anda mau melakukan apa?"
-              },
-              "choices": [
-                "もし一億円あったら、何をしますか。",
-                "ひまなとき、何をしますか。",
-                "休みの日は何をしますか。"
-              ],
-              "answer": "もし一億円あったら、何をしますか。",
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:arimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "もしいちおくえんあったら なにをしますか",
-              "choices": [
-                "もし一億円あったら、何をしますか。",
-                "休みの日は何をしますか。",
-                "ひまなとき、何をしますか。"
-              ],
-              "answer": "もし一億円あったら、何をしますか。",
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:arimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya ingin keliling dunia."
-              },
-              "tokens": ["せかいりょこう", "を", "したい", "です"],
-              "distractors": ["もし", "くれました"],
+              "choices": ["したい", "れんらくしたい", "しめたい"],
+              "answer": "したい",
               "items": ["pattern:tai", "vocab:shimasu"]
             },
             {
-              "id": "q11",
-              "type": "L06",
+              "id": "q8",
+              "type": "L04",
               "prompt": {
-                "jp": "せかいりょこうをしたいです。",
-                "audioText": "せかいりょこうをしたいです"
+                "id": "Kalau senggang, ikutlah bersama kami."
               },
-              "tokens": ["Saya", "ingin", "keliling", "dunia"],
-              "distractors": ["menghubungi", "bandara", "menutup"],
-              "items": ["pattern:tai", "vocab:shimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau senggang, ikutlah bersama kami.",
-                "before": "ひまだったら、いっしょに",
-                "after": "ください。"
-              },
-              "choices": ["来て", "ついて", "れんらくして"],
-              "answer": "来て",
+              "choices": [
+                "ひまだったら、いっしょに来てください。",
+                "九時までに来てください。",
+                "ぜひ来てください。"
+              ],
+              "answer": "ひまだったら、いっしょに来てください。",
               "items": [
                 "pattern:tara",
                 "pattern:te-kudasai",
                 "vocab:hima",
                 "vocab:issho",
                 "vocab:kimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "lotre"
-              },
-              "choices": ["たからくじ", "れんらくします", "おかねもち", "くうこう"],
-              "answer": "たからくじ",
-              "items": ["vocab:takarakuji"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "あたります",
-                "audioText": "あたります"
-              },
-              "choices": ["kena, menang (lotre)", "menutup", "menghubungi"],
-              "answer": "kena, menang (lotre)",
-              "items": ["vocab:atarimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "desa, kampung halaman"
-              },
-              "choices": ["いなか", "くうこう", "おかねもち", "せかい"],
-              "answer": "いなか",
-              "items": ["vocab:inaka"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Seandainya ada waktu, saya ingin pulang kampung."
-              },
-              "tokens": ["もし", "時間", "が", "あったら", "いなか", "へ", "帰りたい", "です"],
-              "distractors": ["おかねもち", "と"],
-              "items": [
-                "pattern:moshi",
-                "pattern:tai",
-                "vocab:moshi",
-                "vocab:jikan",
-                "vocab:arimasu",
-                "vocab:inaka",
-                "vocab:kaerimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya akan membeli rumah besar.",
-                "before": "大きいいえを",
-                "after": "。"
-              },
-              "choices": ["買います", "あたります", "れんらくします"],
-              "answer": "買います",
-              "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Seandainya menang lotre, Anda beli apa?"
-              },
-              "choices": [
-                "もしたからくじがあたったら、何を買いますか。",
-                "もし一億円あったら、何をしますか。",
-                "友だちは何をくれましたか。"
-              ],
-              "answer": "もしたからくじがあたったら、何を買いますか。",
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:takarakuji",
-                "vocab:atarimasu",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "もし一億円あったら、何をしますか。",
-                "audioText": "もしいちおくえんあったら なにをしますか"
-              },
-              "tokens": [
-                "Seandainya",
-                "punya",
-                "seratus",
-                "juta",
-                "yen",
-                "Anda",
-                "mau",
-                "melakukan",
-                "apa"
-              ],
-              "distractors": ["dunia", "menutup", "bandara"],
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:arimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "もしおかねもちになったら せかいりょこうをしたいです",
-              "choices": [
-                "もしおかねもちになったら、せかいりょこうをしたいです。",
-                "せかいりょこうをしたいです。",
-                "しゅうまつは何をしたいですか。"
-              ],
-              "answer": "もしおかねもちになったら、せかいりょこうをしたいです。",
-              "items": [
-                "pattern:moshi",
-                "pattern:ni-narimasu",
-                "pattern:tai",
-                "vocab:moshi",
-                "vocab:okanemochi",
-                "vocab:narimasu",
-                "vocab:shimasu"
               ]
             },
             {
               "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Kelak saya ingin tinggal di desa.",
-                "before": "しょうらい、",
-                "after": "にすみたいです。"
-              },
-              "choices": ["いなか", "くうこう", "せかい"],
-              "answer": "いなか",
-              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
+              "type": "L02",
+              "audioText": "せかいりょこうをしたいです",
+              "choices": [
+                "せかいりょこうをしたいです。",
+                "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "しゅうまつは何をしたいですか。"
+              ],
+              "answer": "せかいりょこうをしたいです。",
+              "items": ["pattern:tai", "vocab:shimasu"]
             },
             {
               "id": "q10",
@@ -973,7 +773,7 @@
                 "したい",
                 "です"
               ],
-              "distractors": ["せかい", "より"],
+              "distractors": ["つきます", "で"],
               "items": [
                 "pattern:moshi",
                 "pattern:ni-narimasu",
@@ -986,38 +786,26 @@
             },
             {
               "id": "q11",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "もし一億円あったら、何をしますか。",
-                "audioText": "もしいちおくえんあったら なにをしますか"
+                "jp": "大きいいえを買います。",
+                "audioText": "おおきいいえをかいます"
               },
-              "choices": [
-                "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
-                "Seandainya menang lotre, Anda beli apa?",
-                "Saat senggang, Anda melakukan apa?"
-              ],
-              "answer": "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:arimasu",
-                "vocab:shimasu"
-              ],
+              "tokens": ["Saya", "akan", "membeli", "rumah", "besar"],
+              "distractors": ["bandara", "dunia", "menutup"],
+              "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
-              "type": "L04",
+              "type": "L09",
               "prompt": {
-                "id": "Saya akan membeli rumah besar."
+                "id": "Saya akan membeli rumah besar.",
+                "before": "大きいいえを",
+                "after": "。"
               },
-              "choices": [
-                "大きいいえを買います。",
-                "もしたからくじがあたったら、何を買いますか。",
-                "水を買います。"
-              ],
-              "answer": "大きいいえを買います。",
+              "choices": ["買います", "つきます", "しめます"],
+              "answer": "買います",
               "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"],
               "bare": true
             }
@@ -1027,44 +815,105 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L06",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "id": "Saya ingin keliling dunia."
+                "id": "lotre"
               },
-              "tokens": ["せかいりょこう", "を", "したい", "です"],
-              "distractors": ["せかい", "から"],
-              "items": ["pattern:tai", "vocab:shimasu"]
+              "choices": ["たからくじ", "くうこう", "れんらくします", "つきます"],
+              "answer": "たからくじ",
+              "items": ["vocab:takarakuji"]
             },
             {
               "id": "q2",
-              "type": "L09",
+              "type": "L03",
               "prompt": {
-                "id": "Kalau sudah sampai di bandara, tolong telepon.",
-                "before": "",
-                "after": "についたら、電話してください。"
+                "jp": "あたります",
+                "audioText": "あたります"
               },
-              "choices": ["くうこう", "いなか", "たからくじ"],
-              "answer": "くうこう",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ]
+              "choices": ["kena, menang (lotre)", "menutup", "tiba, sampai"],
+              "answer": "kena, menang (lotre)",
+              "items": ["vocab:atarimasu"]
             },
             {
               "id": "q3",
               "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "id": "Seandainya menang lotre, Anda beli apa?"
+                "id": "desa, kampung halaman"
+              },
+              "choices": ["いなか", "くうこう", "れんらくします", "おかねもち"],
+              "answer": "いなか",
+              "items": ["vocab:inaka"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
+              },
+              "tokens": [
+                "もし",
+                "おかねもち",
+                "に",
+                "なったら",
+                "せかいりょこう",
+                "を",
+                "したい",
+                "です"
+              ],
+              "distractors": ["いなか", "まで"],
+              "items": [
+                "pattern:moshi",
+                "pattern:ni-narimasu",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:okanemochi",
+                "vocab:narimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
+                "before": "",
+                "after": "一億円あったら、何をしますか。"
+              },
+              "choices": ["もし", "ゆっくり", "これから"],
+              "answer": "もし",
+              "items": [
+                "pattern:moshi",
+                "pattern:desu-ka",
+                "vocab:moshi",
+                "vocab:arimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Kelak saya ingin tinggal di desa."
               },
               "choices": [
-                "もしたからくじがあたったら、何を買いますか。",
-                "もし一億円あったら、何をしますか。",
-                "しゅうまつは何をしたいですか。"
+                "しょうらい、いなかにすみたいです。",
+                "しょうらい何になりたいですか。",
+                "もしおかねもちになったら、せかいりょこうをしたいです。"
               ],
-              "answer": "もしたからくじがあたったら、何を買いますか。",
+              "answer": "しょうらい、いなかにすみたいです。",
+              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "もしたからくじがあたったら、何を買いますか。",
+                "audioText": "もしたからくじがあたったら なにをかいますか"
+              },
+              "tokens": ["Seandainya", "menang", "lotre", "Anda", "beli", "apa"],
+              "distractors": ["menutup", "menghubungi", "dunia"],
               "items": [
                 "pattern:moshi",
                 "pattern:desu-ka",
@@ -1075,15 +924,164 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おおきいいえをかいます",
+              "choices": [
+                "大きいいえを買います。",
+                "もしたからくじがあたったら、何を買いますか。",
+                "水を買います。"
+              ],
+              "answer": "大きいいえを買います。",
+              "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Seandainya ada waktu, saya ingin pulang kampung.",
+                "before": "もし時間があったら、",
+                "after": "へ帰りたいです。"
+              },
+              "choices": ["いなか", "たからくじ", "くうこう"],
+              "answer": "いなか",
+              "items": [
+                "pattern:moshi",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:jikan",
+                "vocab:arimasu",
+                "vocab:inaka",
+                "vocab:kaerimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Seandainya menang lotre, Anda beli apa?"
+              },
+              "tokens": ["もし", "たからくじ", "が", "あたったら", "何", "を", "買います", "か"],
+              "distractors": ["あたります", "から"],
+              "items": [
+                "pattern:moshi",
+                "pattern:desu-ka",
+                "vocab:moshi",
+                "vocab:takarakuji",
+                "vocab:atarimasu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "大きいいえを買います。",
+                "audioText": "おおきいいえをかいます"
+              },
+              "choices": [
+                "Saya akan membeli rumah besar.",
+                "Seandainya menang lotre, Anda beli apa?",
+                "Anda beli berapa jeruk?"
+              ],
+              "answer": "Saya akan membeli rumah besar.",
+              "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
+              },
+              "choices": [
+                "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "せかいりょこうをしたいです。",
+                "しゅうまつは何をしたいですか。"
+              ],
+              "answer": "もしおかねもちになったら、せかいりょこうをしたいです。",
+              "items": [
+                "pattern:moshi",
+                "pattern:ni-narimasu",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:okanemochi",
+                "vocab:narimasu",
+                "vocab:shimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Kalau sudah sampai di bandara, tolong telepon."
+              },
+              "tokens": ["くうこう", "に", "ついたら", "電話して", "ください"],
+              "distractors": ["あたります", "で"],
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:kuukou",
+                "vocab:tsukimasu",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Seandainya ada waktu, saya ingin pulang kampung.",
+                "before": "もし時間があったら、",
+                "after": "へ帰りたいです。"
+              },
+              "choices": ["いなか", "おかねもち", "くうこう"],
+              "answer": "いなか",
+              "items": [
+                "pattern:moshi",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:jikan",
+                "vocab:arimasu",
+                "vocab:inaka",
+                "vocab:kaerimasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Kelak saya ingin tinggal di desa."
+              },
+              "choices": [
+                "しょうらい、いなかにすみたいです。",
+                "しょうらい何になりたいですか。",
+                "もしおかねもちになったら、せかいりょこうをしたいです。"
+              ],
+              "answer": "しょうらい、いなかにすみたいです。",
+              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
+            },
+            {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "雨がふったら、行きません。",
-                "audioText": "あめがふったら いきません"
+                "jp": "もしたからくじがあたったら、何を買いますか。",
+                "audioText": "もしたからくじがあたったら なにをかいますか"
               },
-              "tokens": ["Kalau", "hujan", "saya", "tidak", "pergi"],
-              "distractors": ["bandara", "menutup", "menghubungi"],
-              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+              "tokens": ["Seandainya", "menang", "lotre", "Anda", "beli", "apa"],
+              "distractors": ["menghubungi", "dunia", "bandara"],
+              "items": [
+                "pattern:moshi",
+                "pattern:desu-ka",
+                "vocab:moshi",
+                "vocab:takarakuji",
+                "vocab:atarimasu",
+                "vocab:kaimasu"
+              ]
             },
             {
               "id": "q5",
@@ -1109,59 +1107,37 @@
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Kelak saya ingin tinggal di desa.",
-                "before": "しょうらい、",
-                "after": "にすみたいです。"
+                "id": "Saya ingin keliling dunia.",
+                "before": "せかいりょこうを",
+                "after": "です。"
               },
-              "choices": ["いなか", "おかねもち", "せかい"],
-              "answer": "いなか",
-              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
+              "choices": ["したい", "れんらくしたい", "つきたい"],
+              "answer": "したい",
+              "items": ["pattern:tai", "vocab:shimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Seandainya ada waktu, saya ingin pulang kampung."
+                "id": "Kalau hujan, saya tidak pergi."
               },
-              "tokens": ["もし", "時間", "が", "あったら", "いなか", "へ", "帰りたい", "です"],
-              "distractors": ["しめます", "で"],
-              "items": [
-                "pattern:moshi",
-                "pattern:tai",
-                "vocab:moshi",
-                "vocab:jikan",
-                "vocab:arimasu",
-                "vocab:inaka",
-                "vocab:kaerimasu"
-              ]
+              "tokens": ["雨", "が", "ふったら", "行きません"],
+              "distractors": ["くうこう", "まで"],
+              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "しょうらい、いなかにすみたいです。",
-                "audioText": "しょうらい いなかにすみたいです"
+                "jp": "もし時間があったら、いなかへ帰りたいです。",
+                "audioText": "もしじかんがあったら いなかへかえりたいです"
               },
               "choices": [
+                "Seandainya ada waktu, saya ingin pulang kampung.",
                 "Kelak saya ingin tinggal di desa.",
-                "Kelak Anda ingin menjadi apa?",
-                "Seandainya jadi orang kaya, saya ingin keliling dunia."
+                "Seandainya menang lotre, Anda beli apa?"
               ],
-              "answer": "Kelak saya ingin tinggal di desa.",
-              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Seandainya ada waktu, saya ingin pulang kampung."
-              },
-              "choices": [
-                "もし時間があったら、いなかへ帰りたいです。",
-                "しょうらい、いなかにすみたいです。",
-                "もしたからくじがあたったら、何を買いますか。"
-              ],
-              "answer": "もし時間があったら、いなかへ帰りたいです。",
+              "answer": "Seandainya ada waktu, saya ingin pulang kampung.",
               "items": [
                 "pattern:moshi",
                 "pattern:tai",
@@ -1173,39 +1149,17 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あめがふったら いきません",
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
+              },
               "choices": [
-                "雨がふったら、行きません。",
-                "今、雨がふっています。",
-                "雨がふっていますから、うちでテレビを見ます。"
+                "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "せかいりょこうをしたいです。",
+                "しゅうまつは何をしたいですか。"
               ],
-              "answer": "雨がふったら、行きません。",
-              "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "せかいりょこうをしたいです。",
-                "audioText": "せかいりょこうをしたいです"
-              },
-              "tokens": ["Saya", "ingin", "keliling", "dunia"],
-              "distractors": ["menutup", "bandara", "menghubungi"],
-              "items": ["pattern:tai", "vocab:shimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia.",
-                "before": "",
-                "after": "おかねもちになったら、せかいりょこうをしたいです。"
-              },
-              "choices": ["もし", "少し", "とても"],
-              "answer": "もし",
+              "answer": "もしおかねもちになったら、せかいりょこうをしたいです。",
               "items": [
                 "pattern:moshi",
                 "pattern:ni-narimasu",
@@ -1214,6 +1168,55 @@
                 "vocab:okanemochi",
                 "vocab:narimasu",
                 "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "もしたからくじがあたったら なにをかいますか",
+              "choices": [
+                "もしたからくじがあたったら、何を買いますか。",
+                "もし一億円あったら、何をしますか。",
+                "つくえの下に何がありますか。"
+              ],
+              "answer": "もしたからくじがあたったら、何を買いますか。",
+              "items": [
+                "pattern:moshi",
+                "pattern:desu-ka",
+                "vocab:moshi",
+                "vocab:takarakuji",
+                "vocab:atarimasu",
+                "vocab:kaimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "しょうらい、いなかにすみたいです。",
+                "audioText": "しょうらい いなかにすみたいです"
+              },
+              "tokens": ["Kelak", "saya", "ingin", "tinggal", "di", "desa"],
+              "distractors": ["dunia", "menutup", "menghubungi"],
+              "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau sudah sampai di bandara, tolong telepon.",
+                "before": "くうこうに",
+                "after": "、電話してください。"
+              },
+              "choices": ["ついたら", "あたったら", "しめたら"],
+              "answer": "ついたら",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:kuukou",
+                "vocab:tsukimasu",
+                "vocab:denwashimasu"
               ],
               "bare": true
             }
@@ -1252,7 +1255,7 @@
                 "jp": "いくら",
                 "audioText": "いくら"
               },
-              "choices": ["sebanyak apa pun; berapa", "seandainya", "belum, masih"],
+              "choices": ["sebanyak apa pun; berapa", "seandainya", "lurus"],
               "answer": "sebanyak apa pun; berapa",
               "items": ["vocab:ikura-temo"]
             },
@@ -1266,7 +1269,7 @@
               "choices": [
                 "Walaupun hujan, saya tetap pergi.",
                 "Kalau hujan, saya tidak pergi.",
-                "Menurut saya besok akan hujan."
+                "Karena sedang hujan, saya menonton TV di rumah."
               ],
               "answer": "Walaupun hujan, saya tetap pergi.",
               "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
@@ -1280,8 +1283,8 @@
               },
               "choices": [
                 "Sebanyak apa pun belajar, kanji tetap sulit.",
-                "Gim ini berapa?",
-                "Bahasa Jepang sulit, tetapi menarik."
+                "Kuenya berapa harganya?",
+                "Pulpen ini berapa harganya?"
               ],
               "answer": "Sebanyak apa pun belajar, kanji tetap sulit.",
               "items": [
@@ -1302,7 +1305,7 @@
               "choices": [
                 "もしたからくじがあたったら、何を買いますか。",
                 "もし一億円あったら、何をしますか。",
-                "みかんをいくつ買いますか。"
+                "すしを食べたことがありますか。"
               ],
               "answer": "もしたからくじがあたったら、何を買いますか。",
               "items": [
@@ -1322,7 +1325,7 @@
                 "before": "しょうらい、",
                 "after": "にすみたいです。"
               },
-              "choices": ["いなか", "くうこう", "たからくじ"],
+              "choices": ["いなか", "たからくじ", "おかねもち"],
               "answer": "いなか",
               "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
             },
@@ -1330,23 +1333,23 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Walaupun hari Minggu, saya tetap bekerja."
+                "id": "Walaupun mahal, saya beli."
               },
-              "tokens": ["日曜日", "でも", "はたらきます"],
-              "distractors": ["もし", "から"],
-              "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"]
+              "tokens": ["高くて", "も", "買います"],
+              "distractors": ["しめます", "と"],
+              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Walaupun mahal, saya beli.",
-                "before": "",
-                "after": "も、買います。"
+                "id": "Walaupun hari Minggu, saya tetap bekerja.",
+                "before": "日曜日でも、",
+                "after": "。"
               },
-              "choices": ["高くて", "大きくて", "おいしくて"],
-              "answer": "高くて",
-              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"]
+              "choices": ["はたらきます", "しめます", "つきます"],
+              "answer": "はたらきます",
+              "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"]
             },
             {
               "id": "q8",
@@ -1357,7 +1360,7 @@
               "choices": [
                 "雨がふったら、行きません。",
                 "雨がふっても、行きます。",
-                "雨でしたが、たのしかったです。"
+                "今、雨がふっています。"
               ],
               "answer": "雨がふったら、行きません。",
               "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
@@ -1368,8 +1371,8 @@
               "audioText": "にちようびでも はたらきます",
               "choices": [
                 "日曜日でも、はたらきます。",
-                "あしたはたらきますか。",
-                "日曜日にサッカーをしました。"
+                "日曜日に十時までねます。",
+                "九時から五時まではたらきます。"
               ],
               "answer": "日曜日でも、はたらきます。",
               "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"]
@@ -1378,10 +1381,21 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Sebanyak apa pun belajar, kanji tetap sulit."
+                "id": "Walaupun hujan, saya tetap pergi."
               },
-              "tokens": ["いくら", "べんきょうしても", "かんじ", "は", "むずかしい", "です"],
-              "distractors": ["しめます", "に"],
+              "tokens": ["雨", "が", "ふっても", "行きます"],
+              "distractors": ["せかい", "ください"],
+              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "いくらべんきょうしても、かんじはむずかしいです。",
+                "audioText": "いくらべんきょうしても かんじはむずかしいです"
+              },
+              "tokens": ["Sebanyak", "apa", "pun", "belajar", "kanji", "tetap", "sulit"],
+              "distractors": ["dunia", "menghubungi", "menutup"],
               "items": [
                 "pattern:ikura-temo",
                 "pattern:temo",
@@ -1389,18 +1403,7 @@
                 "vocab:benkyoushimasu",
                 "vocab:kanji",
                 "vocab:muzukashii"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "高くても、買います。",
-                "audioText": "たかくても かいます"
-              },
-              "tokens": ["Walaupun", "mahal", "saya", "beli"],
-              "distractors": ["dunia", "menutup", "bandara"],
-              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"],
+              ],
               "bare": true
             },
             {
@@ -1408,11 +1411,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Kalau hujan, saya tidak pergi.",
-                "before": "",
-                "after": "がふったら、行きません。"
+                "before": "雨が",
+                "after": "、行きません。"
               },
-              "choices": ["雨", "せかい", "おかねもち"],
-              "answer": "雨",
+              "choices": ["ふったら", "ついたら", "れんらくしたら"],
+              "answer": "ふったら",
               "items": ["pattern:tara", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"],
               "bare": true
             }
@@ -1427,7 +1430,7 @@
               "prompt": {
                 "id": "menyerah"
               },
-              "choices": ["あきらめます", "おかねもち", "くうこう", "れんらくします"],
+              "choices": ["あきらめます", "おかねもち", "つきます", "せかい"],
               "answer": "あきらめます",
               "items": ["vocab:akiramemasu"]
             },
@@ -1438,7 +1441,7 @@
               "prompt": {
                 "id": "berusaha, semangat"
               },
-              "choices": ["がんばります", "あきらめます", "つきます", "いなか"],
+              "choices": ["がんばります", "たからくじ", "せかい", "つきます"],
               "answer": "がんばります",
               "items": ["vocab:ganbarimasu"]
             },
@@ -1449,7 +1452,7 @@
               "prompt": {
                 "id": "mengantuk"
               },
-              "choices": ["ねむい", "がんばります", "つきます", "せかい"],
+              "choices": ["ねむい", "あきらめます", "つきます", "おかねもち"],
               "answer": "ねむい",
               "items": ["vocab:nemui"]
             },
@@ -1457,22 +1460,36 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Walaupun mahal, saya beli."
+                "id": "Ya, saya akan berusaha."
               },
-              "tokens": ["高くて", "も", "買います"],
-              "distractors": ["しめます", "か"],
-              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"]
+              "tokens": ["はい", "がんばります"],
+              "distractors": ["いなか", "で"],
+              "items": ["vocab:hai", "vocab:ganbarimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Sebanyak apa pun tidur, tetap mengantuk.",
-                "before": "いくらねても、",
-                "after": "です。"
+                "id": "Walaupun mahal, saya beli.",
+                "before": "",
+                "after": "も、買います。"
               },
-              "choices": ["ねむい", "いそがしい", "あかるい"],
-              "answer": "ねむい",
+              "choices": ["高くて", "ねむくて", "つまらなくて"],
+              "answer": "高くて",
+              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebanyak apa pun tidur, tetap mengantuk."
+              },
+              "choices": [
+                "いくらねても、ねむいです。",
+                "いくらべんきょうしても、かんじはむずかしいです。",
+                "このペンはいくらですか。"
+              ],
+              "answer": "いくらねても、ねむいです。",
               "items": [
                 "pattern:ikura-temo",
                 "pattern:temo",
@@ -1482,17 +1499,14 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Sebanyak apa pun belajar, kanji tetap sulit."
+                "jp": "いくらべんきょうしても、かんじはむずかしいです。",
+                "audioText": "いくらべんきょうしても かんじはむずかしいです"
               },
-              "choices": [
-                "いくらべんきょうしても、かんじはむずかしいです。",
-                "パンはいくらですか。",
-                "その本はいくらですか。"
-              ],
-              "answer": "いくらべんきょうしても、かんじはむずかしいです。",
+              "tokens": ["Sebanyak", "apa", "pun", "belajar", "kanji", "tetap", "sulit"],
+              "distractors": ["menutup", "menghubungi", "dunia"],
               "items": [
                 "pattern:ikura-temo",
                 "pattern:temo",
@@ -1503,49 +1517,45 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "むずかしくても、あきらめないでください。",
-                "audioText": "むずかしくても あきらめないでください"
-              },
-              "tokens": ["Walaupun", "sulit", "jangan", "menyerah"],
-              "distractors": ["bandara", "menutup", "dunia"],
-              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
-            },
-            {
               "id": "q8",
               "type": "L02",
-              "audioText": "がんばってください",
+              "audioText": "むずかしくても あきらめないでください",
               "choices": [
-                "がんばってください。",
-                "ひまだったら、いっしょに来てください。",
-                "わかったら、れんらくしてください。"
+                "むずかしくても、あきらめないでください。",
+                "すみません、水もください。",
+                "くうこうについたら、電話してください。"
               ],
-              "answer": "がんばってください。",
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+              "answer": "むずかしくても、あきらめないでください。",
+              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Ya, saya akan berusaha.",
-                "before": "はい、",
-                "after": "。"
+                "id": "Semangat, ya.",
+                "before": "",
+                "after": "ください。"
               },
-              "choices": ["がんばります", "あたります", "つきます"],
-              "answer": "がんばります",
-              "items": ["vocab:hai", "vocab:ganbarimasu"]
+              "choices": ["がんばって", "あきらめて", "ついて"],
+              "answer": "がんばって",
+              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ya, saya akan berusaha."
+                "id": "Sebanyak apa pun belajar, kanji tetap sulit."
               },
-              "tokens": ["はい", "がんばります"],
-              "distractors": ["つきます", "の"],
-              "items": ["vocab:hai", "vocab:ganbarimasu"]
+              "tokens": ["いくら", "べんきょうしても", "かんじ", "は", "むずかしい", "です"],
+              "distractors": ["もし", "も"],
+              "items": [
+                "pattern:ikura-temo",
+                "pattern:temo",
+                "vocab:ikura",
+                "vocab:benkyoushimasu",
+                "vocab:kanji",
+                "vocab:muzukashii"
+              ]
             },
             {
               "id": "q11",
@@ -1557,7 +1567,7 @@
               "choices": [
                 "Sebanyak apa pun tidur, tetap mengantuk.",
                 "Sebanyak apa pun belajar, kanji tetap sulit.",
-                "Rotinya berapa?"
+                "TV ini berapa harganya?"
               ],
               "answer": "Sebanyak apa pun tidur, tetap mengantuk.",
               "items": [
@@ -1573,15 +1583,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Walaupun sulit, jangan menyerah."
+                "id": "Walaupun mahal, saya beli."
               },
               "choices": [
-                "むずかしくても、あきらめないでください。",
-                "ペンもください。",
-                "高くても、買います。"
+                "高くても、買います。",
+                "大きいいえを買います。",
+                "もしたからくじがあたったら、何を買いますか。"
               ],
-              "answer": "むずかしくても、あきらめないでください。",
-              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"],
+              "answer": "高くても、買います。",
+              "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -1592,67 +1602,30 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Sebanyak apa pun tidur, tetap mengantuk."
+                "id": "Walaupun hari Minggu, saya tetap bekerja."
               },
-              "tokens": ["いくら", "ねても", "ねむい", "です"],
-              "distractors": ["たからくじ", "や"],
-              "items": [
-                "pattern:ikura-temo",
-                "pattern:temo",
-                "vocab:ikura",
-                "vocab:nemasu",
-                "vocab:nemui"
-              ]
+              "tokens": ["日曜日", "でも", "はたらきます"],
+              "distractors": ["しめます", "は"],
+              "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Walaupun hari Minggu, saya tetap bekerja.",
-                "before": "日曜日でも、",
-                "after": "。"
+                "id": "Walaupun sulit, jangan menyerah.",
+                "before": "むずかしくても、",
+                "after": "ください。"
               },
-              "choices": ["はたらきます", "あきらめます", "つきます"],
-              "answer": "はたらきます",
-              "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"]
+              "choices": ["あきらめないで", "つかないで", "がんばらないで"],
+              "answer": "あきらめないで",
+              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Seandainya ada waktu, saya ingin pulang kampung."
+                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
               },
-              "choices": [
-                "もし時間があったら、いなかへ帰りたいです。",
-                "もし一億円あったら、何をしますか。",
-                "もしおかねもちになったら、せかいりょこうをしたいです。"
-              ],
-              "answer": "もし時間があったら、いなかへ帰りたいです。",
-              "items": [
-                "pattern:moshi",
-                "pattern:tai",
-                "vocab:moshi",
-                "vocab:jikan",
-                "vocab:arimasu",
-                "vocab:inaka",
-                "vocab:kaerimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "雨がふっても、行きます。",
-                "audioText": "あめがふっても いきます"
-              },
-              "tokens": ["Walaupun", "hujan", "saya", "tetap", "pergi"],
-              "distractors": ["dunia", "mengantuk", "menutup"],
-              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "もしおかねもちになったら せかいりょこうをしたいです",
               "choices": [
                 "もしおかねもちになったら、せかいりょこうをしたいです。",
                 "せかいりょこうをしたいです。",
@@ -1670,40 +1643,26 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
+              "id": "q4",
+              "type": "L06",
               "prompt": {
-                "id": "Semangat, ya.",
-                "before": "",
-                "after": "ください。"
+                "jp": "がんばってください。",
+                "audioText": "がんばってください"
               },
-              "choices": ["がんばって", "あたって", "れんらくして"],
-              "answer": "がんばって",
+              "tokens": ["Semangat", "ya"],
+              "distractors": ["menutup", "mengantuk", "bandara"],
               "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Walaupun sulit, jangan menyerah."
-              },
-              "tokens": ["むずかしくて", "も", "あきらめないで", "ください"],
-              "distractors": ["つきます", "だけ"],
-              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "もし時間があったら、いなかへ帰りたいです。",
-                "audioText": "もしじかんがあったら いなかへかえりたいです"
-              },
+              "id": "q5",
+              "type": "L02",
+              "audioText": "もしじかんがあったら いなかへかえりたいです",
               "choices": [
-                "Seandainya ada waktu, saya ingin pulang kampung.",
-                "Kelak saya ingin tinggal di desa.",
-                "Seandainya punya seratus juta yen, Anda mau melakukan apa?"
+                "もし時間があったら、いなかへ帰りたいです。",
+                "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "もしたからくじがあたったら、何を買いますか。"
               ],
-              "answer": "Seandainya ada waktu, saya ingin pulang kampung.",
+              "answer": "もし時間があったら、いなかへ帰りたいです。",
               "items": [
                 "pattern:moshi",
                 "pattern:tai",
@@ -1715,53 +1674,98 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L04",
+              "id": "q6",
+              "type": "L09",
               "prompt": {
-                "id": "Semangat, ya."
+                "id": "Walaupun hujan, saya tetap pergi.",
+                "before": "雨がふっても、",
+                "after": "。"
+              },
+              "choices": ["行きます", "れんらくします", "あきらめます"],
+              "answer": "行きます",
+              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Sebanyak apa pun tidur, tetap mengantuk."
+              },
+              "tokens": ["いくら", "ねても", "ねむい", "です"],
+              "distractors": ["せかい", "や"],
+              "items": [
+                "pattern:ikura-temo",
+                "pattern:temo",
+                "vocab:ikura",
+                "vocab:nemasu",
+                "vocab:nemui"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "がんばってください。",
+                "audioText": "がんばってください"
               },
               "choices": [
-                "がんばってください。",
-                "むずかしくても、あきらめないでください。",
-                "くうこうについたら、電話してください。"
+                "Semangat, ya.",
+                "Kalau dingin, tolong tutup jendelanya.",
+                "Kalau senggang, ikutlah bersama kami."
               ],
-              "answer": "がんばってください。",
+              "answer": "Semangat, ya.",
               "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "むずかしくても あきらめないでください",
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Walaupun sulit, jangan menyerah."
+              },
               "choices": [
                 "むずかしくても、あきらめないでください。",
-                "ペンもください。",
-                "さむかったら、まどをしめてください。"
+                "すみません、水もください。",
+                "くうこうについたら、電話してください。"
               ],
               "answer": "むずかしくても、あきらめないでください。",
               "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
             },
             {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "いくらねても ねむいです",
+              "choices": [
+                "いくらねても、ねむいです。",
+                "いくらべんきょうしても、かんじはむずかしいです。",
+                "このペンはいくらですか。"
+              ],
+              "answer": "いくらねても、ねむいです。",
+              "items": [
+                "pattern:ikura-temo",
+                "pattern:temo",
+                "vocab:ikura",
+                "vocab:nemasu",
+                "vocab:nemui"
+              ]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "日曜日でも、はたらきます。",
-                "audioText": "にちようびでも はたらきます"
+                "jp": "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "audioText": "もしおかねもちになったら せかいりょこうをしたいです"
               },
-              "tokens": ["Walaupun", "hari", "Minggu", "saya", "tetap", "bekerja"],
-              "distractors": ["dunia", "menutup", "mengantuk"],
-              "items": ["pattern:temo", "vocab:nichiyoubi", "vocab:hatarakimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia.",
-                "before": "",
-                "after": "おかねもちになったら、せかいりょこうをしたいです。"
-              },
-              "choices": ["もし", "いくら", "たぶん"],
-              "answer": "もし",
+              "tokens": [
+                "Seandainya",
+                "jadi",
+                "orang",
+                "kaya",
+                "saya",
+                "ingin",
+                "keliling",
+                "dunia"
+              ],
+              "distractors": ["mengantuk", "menutup", "menghubungi"],
               "items": [
                 "pattern:moshi",
                 "pattern:ni-narimasu",
@@ -1770,6 +1774,27 @@
                 "vocab:okanemochi",
                 "vocab:narimasu",
                 "vocab:shimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Seandainya ada waktu, saya ingin pulang kampung.",
+                "before": "",
+                "after": "時間があったら、いなかへ帰りたいです。"
+              },
+              "choices": ["もし", "いくら", "少し"],
+              "answer": "もし",
+              "items": [
+                "pattern:moshi",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:jikan",
+                "vocab:arimasu",
+                "vocab:inaka",
+                "vocab:kaerimasu"
               ],
               "bare": true
             }
@@ -1789,7 +1814,7 @@
               "prompt": {
                 "id": "mimpi, cita-cita"
               },
-              "choices": ["ゆめ", "つきます", "がんばります", "あきらめます"],
+              "choices": ["ゆめ", "くうこう", "おかねもち", "ねむい"],
               "answer": "ゆめ",
               "items": ["vocab:yume"]
             },
@@ -1800,7 +1825,7 @@
               "prompt": {
                 "id": "kuliah di luar negeri"
               },
-              "choices": ["りゅうがくします", "あきらめます", "くうこう", "おかねもち"],
+              "choices": ["りゅうがくします", "ゆめ", "おかねもち", "あきらめます"],
               "answer": "りゅうがくします",
               "items": ["vocab:ryuugakushimasu"]
             },
@@ -1828,8 +1853,8 @@
               },
               "choices": [
                 "むずかしくても、あきらめないでください。",
-                "ペンもください。",
-                "がんばってください。"
+                "すみません、水もください。",
+                "さむかったら、まどをしめてください。"
               ],
               "answer": "むずかしくても、あきらめないでください。",
               "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
@@ -1842,7 +1867,7 @@
                 "before": "いくらねても、",
                 "after": "です。"
               },
-              "choices": ["ねむい", "おいしい", "古い"],
+              "choices": ["ねむい", "あかるい", "白い"],
               "answer": "ねむい",
               "items": [
                 "pattern:ikura-temo",
@@ -1859,7 +1884,7 @@
                 "id": "Mimpi saya adalah kuliah di Jepang."
               },
               "tokens": ["私", "の", "ゆめ", "は", "日本", "で", "りゅうがくする", "こと", "です"],
-              "distractors": ["あきらめます", "います"],
+              "distractors": ["がんばります", "な"],
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -1873,20 +1898,13 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kalau berusaha, saya yakin pasti bisa.",
+                "id": "Apa mimpi Anda?",
                 "before": "",
-                "after": "、きっとできると思います。"
+                "after": "は何ですか。"
               },
-              "choices": ["がんばったら", "ついたら", "あたったら"],
-              "answer": "がんばったら",
-              "items": [
-                "pattern:tara",
-                "pattern:to-omoimasu",
-                "vocab:ganbarimasu",
-                "vocab:kitto",
-                "vocab:dekimasu",
-                "vocab:omoimasu"
-              ]
+              "choices": ["ゆめ", "おかねもち", "せかい"],
+              "answer": "ゆめ",
+              "items": ["pattern:desu-ka", "vocab:yume"]
             },
             {
               "id": "q8",
@@ -1897,7 +1915,7 @@
               "choices": [
                 "もしりゅうがくできたら、毎日日本語を話したいです。",
                 "もしおかねもちになったら、せかいりょこうをしたいです。",
-                "もし一億円あったら、何をしますか。"
+                "日本語の先生になることです。"
               ],
               "answer": "もしりゅうがくできたら、毎日日本語を話したいです。",
               "items": [
@@ -1914,14 +1932,21 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "ゆめはなにですか",
+              "audioText": "がんばったら きっとできるとおもいます",
               "choices": [
-                "ゆめは何ですか。",
-                "しゅうまつは何をしたいですか。",
-                "これは日本語で何ですか。"
+                "がんばったら、きっとできると思います。",
+                "リナさんはきっと来ると思います。",
+                "そのニュースはほんとうだと思います。"
               ],
-              "answer": "ゆめは何ですか。",
-              "items": ["pattern:desu-ka", "vocab:yume"]
+              "answer": "がんばったら、きっとできると思います。",
+              "items": [
+                "pattern:tara",
+                "pattern:to-omoimasu",
+                "vocab:ganbarimasu",
+                "vocab:kitto",
+                "vocab:dekimasu",
+                "vocab:omoimasu"
+              ]
             },
             {
               "id": "q10",
@@ -1930,7 +1955,7 @@
                 "id": "Kalau berusaha, saya yakin pasti bisa."
               },
               "tokens": ["がんばったら", "きっと", "できる", "と", "思います"],
-              "distractors": ["おかねもち", "よ"],
+              "distractors": ["せかい", "な"],
               "items": [
                 "pattern:tara",
                 "pattern:to-omoimasu",
@@ -1948,7 +1973,7 @@
                 "audioText": "にほんごのせんせいになることです"
               },
               "tokens": ["Menjadi", "guru", "bahasa", "Jepang"],
-              "distractors": ["dunia", "menutup", "mengantuk"],
+              "distractors": ["mengantuk", "dunia", "menghubungi"],
               "items": ["pattern:ni-narimasu", "vocab:nihongo", "vocab:sensei", "vocab:narimasu"],
               "bare": true
             },
@@ -1956,13 +1981,22 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Apa mimpi Anda?",
+                "id": "Seandainya bisa kuliah di sana, saya ingin bicara bahasa Jepang setiap hari.",
                 "before": "",
-                "after": "は何ですか。"
+                "after": "りゅうがくできたら、毎日日本語を話したいです。"
               },
-              "choices": ["ゆめ", "たからくじ", "せかい"],
-              "answer": "ゆめ",
-              "items": ["pattern:desu-ka", "vocab:yume"],
+              "choices": ["もし", "いくら", "よく"],
+              "answer": "もし",
+              "items": [
+                "pattern:moshi",
+                "pattern:tara",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:dekimasu",
+                "vocab:mainichi",
+                "vocab:nihongo",
+                "vocab:hanashimasu"
+              ],
               "bare": true
             }
           ]
@@ -1976,7 +2010,7 @@
                 "jp": "たくさん",
                 "audioText": "たくさん"
               },
-              "choices": ["banyak sekali", "sebanyak apa pun; berapa", "seandainya"],
+              "choices": ["banyak sekali", "seandainya", "sebanyak apa pun; berapa"],
               "answer": "banyak sekali",
               "items": ["vocab:takusan"]
             },
@@ -2000,29 +2034,45 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Mimpi saya adalah kuliah di Jepang."
+                "id": "Walaupun sulit, jangan menyerah."
               },
-              "tokens": ["私", "の", "ゆめ", "は", "日本", "で", "りゅうがくする", "こと", "です"],
-              "distractors": ["りゅうがくします", "な"],
-              "items": [
-                "pattern:no",
-                "pattern:wa-desu",
-                "vocab:watashi",
-                "vocab:yume",
-                "vocab:nihon",
-                "vocab:ryuugakushimasu"
-              ]
+              "tokens": ["むずかしくて", "も", "あきらめないで", "ください"],
+              "distractors": ["しめます", "と"],
+              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Seandainya menang lotre, Anda beli apa?",
-                "before": "もしたからくじが",
-                "after": "、何を買いますか。"
+                "id": "Seandainya bisa kuliah di sana, saya ingin bicara bahasa Jepang setiap hari.",
+                "before": "",
+                "after": "りゅうがくできたら、毎日日本語を話したいです。"
               },
-              "choices": ["あたったら", "しめたら", "ついたら"],
-              "answer": "あたったら",
+              "choices": ["もし", "たくさん", "いくら"],
+              "answer": "もし",
+              "items": [
+                "pattern:moshi",
+                "pattern:tara",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:dekimasu",
+                "vocab:mainichi",
+                "vocab:nihongo",
+                "vocab:hanashimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Seandainya menang lotre, Anda beli apa?"
+              },
+              "choices": [
+                "もしたからくじがあたったら、何を買いますか。",
+                "もし一億円あったら、何をしますか。",
+                "休みの日は何をしますか。"
+              ],
+              "answer": "もしたからくじがあたったら、何を買いますか。",
               "items": [
                 "pattern:moshi",
                 "pattern:desu-ka",
@@ -2033,7 +2083,116 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "りゅうがくするまえに、たくさんべんきょうしなければなりません。",
+                "audioText": "りゅうがくするまえに たくさんべんきょうしなければなりません"
+              },
+              "tokens": [
+                "Sebelum",
+                "kuliah",
+                "di",
+                "luar",
+                "negeri",
+                "saya",
+                "harus",
+                "banyak",
+                "belajar"
+              ],
+              "distractors": ["dunia", "menghubungi", "mengantuk"],
+              "items": [
+                "pattern:nakereba",
+                "vocab:ryuugakushimasu",
+                "vocab:takusan",
+                "vocab:benkyoushimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "がんばったら きっとできるとおもいます",
+              "choices": [
+                "がんばったら、きっとできると思います。",
+                "リナさんはきっと来ると思います。",
+                "日本がかつと思います。"
+              ],
+              "answer": "がんばったら、きっとできると思います。",
+              "items": [
+                "pattern:tara",
+                "pattern:to-omoimasu",
+                "vocab:ganbarimasu",
+                "vocab:kitto",
+                "vocab:dekimasu",
+                "vocab:omoimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Mimpi saya adalah kuliah di Jepang.",
+                "before": "私の",
+                "after": "は日本でりゅうがくすることです。"
+              },
+              "choices": ["ゆめ", "せかい", "くうこう"],
+              "answer": "ゆめ",
+              "items": [
+                "pattern:no",
+                "pattern:wa-desu",
+                "vocab:watashi",
+                "vocab:yume",
+                "vocab:nihon",
+                "vocab:ryuugakushimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Sebelum kuliah di luar negeri, saya harus banyak belajar."
+              },
+              "tokens": [
+                "りゅうがくする",
+                "まえに",
+                "たくさん",
+                "べんきょうしなければ",
+                "なりません"
+              ],
+              "distractors": ["あたります", "ください"],
+              "items": [
+                "pattern:nakereba",
+                "vocab:ryuugakushimasu",
+                "vocab:takusan",
+                "vocab:benkyoushimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "がんばったら、きっとできると思います。",
+                "audioText": "がんばったら きっとできるとおもいます"
+              },
+              "choices": [
+                "Kalau berusaha, saya yakin pasti bisa.",
+                "Saya yakin Mbak Rina pasti datang.",
+                "Menurut saya berita itu benar."
+              ],
+              "answer": "Kalau berusaha, saya yakin pasti bisa.",
+              "items": [
+                "pattern:tara",
+                "pattern:to-omoimasu",
+                "vocab:ganbarimasu",
+                "vocab:kitto",
+                "vocab:dekimasu",
+                "vocab:omoimasu"
+              ]
+            },
+            {
+              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Seandainya bisa kuliah di sana, saya ingin bicara bahasa Jepang setiap hari."
@@ -2053,113 +2212,6 @@
                 "vocab:mainichi",
                 "vocab:nihongo",
                 "vocab:hanashimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "むずかしくても、あきらめないでください。",
-                "audioText": "むずかしくても あきらめないでください"
-              },
-              "tokens": ["Walaupun", "sulit", "jangan", "menyerah"],
-              "distractors": ["bandara", "menutup", "menghubungi"],
-              "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "がんばったら きっとできるとおもいます",
-              "choices": [
-                "がんばったら、きっとできると思います。",
-                "リナさんはきっと来ると思います。",
-                "しけんはかんたんだったと思います。"
-              ],
-              "answer": "がんばったら、きっとできると思います。",
-              "items": [
-                "pattern:tara",
-                "pattern:to-omoimasu",
-                "vocab:ganbarimasu",
-                "vocab:kitto",
-                "vocab:dekimasu",
-                "vocab:omoimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Sebelum kuliah di luar negeri, saya harus banyak belajar.",
-                "before": "りゅうがくするまえに、",
-                "after": "べんきょうしなければなりません。"
-              },
-              "choices": ["たくさん", "いくら", "もし"],
-              "answer": "たくさん",
-              "items": [
-                "pattern:nakereba",
-                "vocab:ryuugakushimasu",
-                "vocab:takusan",
-                "vocab:benkyoushimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau berusaha, saya yakin pasti bisa."
-              },
-              "tokens": ["がんばったら", "きっと", "できる", "と", "思います"],
-              "distractors": ["がんばります", "より"],
-              "items": [
-                "pattern:tara",
-                "pattern:to-omoimasu",
-                "vocab:ganbarimasu",
-                "vocab:kitto",
-                "vocab:dekimasu",
-                "vocab:omoimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "もしたからくじがあたったら、何を買いますか。",
-                "audioText": "もしたからくじがあたったら なにをかいますか"
-              },
-              "choices": [
-                "Seandainya menang lotre, Anda beli apa?",
-                "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
-                "Anda beli berapa jeruk?"
-              ],
-              "answer": "Seandainya menang lotre, Anda beli apa?",
-              "items": [
-                "pattern:moshi",
-                "pattern:desu-ka",
-                "vocab:moshi",
-                "vocab:takarakuji",
-                "vocab:atarimasu",
-                "vocab:kaimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Sebelum kuliah di luar negeri, saya harus banyak belajar."
-              },
-              "choices": [
-                "りゅうがくするまえに、たくさんべんきょうしなければなりません。",
-                "今日はべんきょうしなければなりません。",
-                "私のゆめは日本でりゅうがくすることです。"
-              ],
-              "answer": "りゅうがくするまえに、たくさんべんきょうしなければなりません。",
-              "items": [
-                "pattern:nakereba",
-                "vocab:ryuugakushimasu",
-                "vocab:takusan",
-                "vocab:benkyoushimasu",
-                "vocab:narimasu"
               ],
               "bare": true
             },
@@ -2171,7 +2223,7 @@
                 "audioText": "わたしのゆめはにほんでりゅうがくすることです"
               },
               "tokens": ["Mimpi", "saya", "adalah", "kuliah", "di", "Jepang"],
-              "distractors": ["mengantuk", "menutup", "dunia"],
+              "distractors": ["bandara", "dunia", "mengantuk"],
               "items": [
                 "pattern:no",
                 "pattern:wa-desu",
@@ -2222,19 +2274,69 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
+                "id": "Apa mimpi Anda?"
+              },
+              "tokens": ["ゆめ", "は", "何", "です", "か"],
+              "distractors": ["たくさん", "まで"],
+              "items": ["pattern:desu-ka", "vocab:yume"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau sudah sampai di bandara, tolong telepon.",
+                "before": "",
+                "after": "についたら、電話してください。"
+              },
+              "choices": ["くうこう", "たからくじ", "せかい"],
+              "answer": "くうこう",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:kuukou",
+                "vocab:tsukimasu",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebanyak apa pun belajar, kanji tetap sulit."
+              },
+              "choices": [
+                "いくらべんきょうしても、かんじはむずかしいです。",
+                "日本語はむずかしいですが、おもしろいです。",
+                "このおみやげはいくらですか。"
+              ],
+              "answer": "いくらべんきょうしても、かんじはむずかしいです。",
+              "items": [
+                "pattern:ikura-temo",
+                "pattern:temo",
+                "vocab:ikura",
+                "vocab:benkyoushimasu",
+                "vocab:kanji",
+                "vocab:muzukashii"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "audioText": "もしおかねもちになったら せかいりょこうをしたいです"
               },
               "tokens": [
-                "もし",
-                "おかねもち",
-                "に",
-                "なったら",
-                "せかいりょこう",
-                "を",
-                "したい",
-                "です"
+                "Seandainya",
+                "jadi",
+                "orang",
+                "kaya",
+                "saya",
+                "ingin",
+                "keliling",
+                "dunia"
               ],
-              "distractors": ["ゆめ", "が"],
+              "distractors": ["menutup", "bandara", "mengantuk"],
               "items": [
                 "pattern:moshi",
                 "pattern:ni-narimasu",
@@ -2246,57 +2348,13 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Sebanyak apa pun belajar, kanji tetap sulit.",
-                "before": "いくらべんきょうしても、かんじは",
-                "after": "です。"
-              },
-              "choices": ["むずかしい", "ねむい", "かわいい"],
-              "answer": "むずかしい",
-              "items": [
-                "pattern:ikura-temo",
-                "pattern:temo",
-                "vocab:ikura",
-                "vocab:benkyoushimasu",
-                "vocab:kanji",
-                "vocab:muzukashii"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Walaupun hujan, saya tetap pergi."
-              },
-              "choices": [
-                "雨がふっても、行きます。",
-                "雨がふったら、行きません。",
-                "雨がふっていますから、うちでテレビを見ます。"
-              ],
-              "answer": "雨がふっても、行きます。",
-              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "ゆめは何ですか。",
-                "audioText": "ゆめはなにですか"
-              },
-              "tokens": ["Apa", "mimpi", "Anda"],
-              "distractors": ["dunia", "mengantuk", "bandara"],
-              "items": ["pattern:desu-ka", "vocab:yume"]
-            },
-            {
               "id": "q7",
               "type": "L02",
               "audioText": "にほんごのせんせいになることです",
               "choices": [
                 "日本語の先生になることです。",
-                "母も日本語の先生です。",
-                "やまださんは日本語の先生です。"
+                "私のゆめは日本でりゅうがくすることです。",
+                "先生になりたいです。"
               ],
               "answer": "日本語の先生になることです。",
               "items": ["pattern:ni-narimasu", "vocab:nihongo", "vocab:sensei", "vocab:narimasu"]
@@ -2305,19 +2363,13 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kalau sudah sampai di bandara, tolong telepon.",
-                "before": "",
-                "after": "についたら、電話してください。"
+                "id": "Walaupun hujan, saya tetap pergi.",
+                "before": "雨がふっても、",
+                "after": "。"
               },
-              "choices": ["くうこう", "いなか", "せかい"],
-              "answer": "くうこう",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ]
+              "choices": ["行きます", "がんばります", "あきらめます"],
+              "answer": "行きます",
+              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
             },
             {
               "id": "q9",
@@ -2332,7 +2384,7 @@
                 "べんきょうしなければ",
                 "なりません"
               ],
-              "distractors": ["あたります", "も"],
+              "distractors": ["くうこう", "ね"],
               "items": [
                 "pattern:nakereba",
                 "vocab:ryuugakushimasu",
@@ -2345,64 +2397,55 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "いくらべんきょうしても、かんじはむずかしいです。",
-                "audioText": "いくらべんきょうしても かんじはむずかしいです"
+                "jp": "日本語の先生になることです。",
+                "audioText": "にほんごのせんせいになることです"
               },
               "choices": [
-                "Sebanyak apa pun belajar, kanji tetap sulit.",
-                "Ini berapa?",
-                "Rotinya berapa?"
+                "Menjadi guru bahasa Jepang.",
+                "Mimpi saya adalah kuliah di Jepang.",
+                "Saya ingin menjadi guru."
               ],
-              "answer": "Sebanyak apa pun belajar, kanji tetap sulit.",
-              "items": [
-                "pattern:ikura-temo",
-                "pattern:temo",
-                "vocab:ikura",
-                "vocab:benkyoushimasu",
-                "vocab:kanji",
-                "vocab:muzukashii"
-              ]
+              "answer": "Menjadi guru bahasa Jepang.",
+              "items": ["pattern:ni-narimasu", "vocab:nihongo", "vocab:sensei", "vocab:narimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Apa mimpi Anda?"
+                "id": "Seandainya jadi orang kaya, saya ingin keliling dunia."
               },
               "choices": [
-                "ゆめは何ですか。",
-                "しゅうまつは何をしたいですか。",
-                "これはえいごで何ですか。"
+                "もしおかねもちになったら、せかいりょこうをしたいです。",
+                "せかいりょこうをしたいです。",
+                "もしりゅうがくできたら、毎日日本語を話したいです。"
               ],
-              "answer": "ゆめは何ですか。",
-              "items": ["pattern:desu-ka", "vocab:yume"],
+              "answer": "もしおかねもちになったら、せかいりょこうをしたいです。",
+              "items": [
+                "pattern:moshi",
+                "pattern:ni-narimasu",
+                "pattern:tai",
+                "vocab:moshi",
+                "vocab:okanemochi",
+                "vocab:narimasu",
+                "vocab:shimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "りゅうがくするまえに、たくさんべんきょうしなければなりません。",
-                "audioText": "りゅうがくするまえに たくさんべんきょうしなければなりません"
+                "jp": "くうこうについたら、電話してください。",
+                "audioText": "くうこうについたら でんわしてください"
               },
-              "tokens": [
-                "Sebelum",
-                "kuliah",
-                "di",
-                "luar",
-                "negeri",
-                "saya",
-                "harus",
-                "banyak",
-                "belajar"
-              ],
-              "distractors": ["menghubungi", "dunia", "menutup"],
+              "tokens": ["Kalau", "sudah", "sampai", "di", "bandara", "tolong", "telepon"],
+              "distractors": ["menutup", "dunia", "mengantuk"],
               "items": [
-                "pattern:nakereba",
-                "vocab:ryuugakushimasu",
-                "vocab:takusan",
-                "vocab:benkyoushimasu",
-                "vocab:narimasu"
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:kuukou",
+                "vocab:tsukimasu",
+                "vocab:denwashimasu"
               ],
               "bare": true
             }
@@ -2421,7 +2464,7 @@
         "prompt": {
           "id": "menyerah"
         },
-        "choices": ["あきらめます", "しめます", "れんらくします"],
+        "choices": ["あきらめます", "がんばります", "れんらくします"],
         "answer": "あきらめます",
         "items": ["vocab:akiramemasu"]
       },
@@ -2432,7 +2475,7 @@
           "jp": "たくさん",
           "audioText": "たくさん"
         },
-        "choices": ["banyak sekali", "seandainya", "sebanyak apa pun; berapa", "sudah"],
+        "choices": ["banyak sekali", "seandainya", "sebanyak apa pun; berapa", "sekali lagi"],
         "answer": "banyak sekali",
         "items": ["vocab:takusan"]
       },
@@ -2476,7 +2519,7 @@
           "before": "駅に",
           "after": "、れんらくします。"
         },
-        "choices": ["ついたら", "あきらめたら", "あたったら"],
+        "choices": ["ついたら", "あきらめたら", "りゅうがくしたら"],
         "answer": "ついたら",
         "items": ["pattern:tara", "vocab:eki", "vocab:tsukimasu", "vocab:renrakushimasu"]
       },
@@ -2484,112 +2527,113 @@
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Setelah pulang, saya mandi."
+          "id": "Saya akan membeli rumah besar."
         },
-        "tokens": ["うち", "へ", "帰ったら", "シャワー", "を", "あびます"],
-        "distractors": ["たくさん", "くれました"],
-        "items": ["pattern:tara", "vocab:uchi", "vocab:kaerimasu", "vocab:shawaa", "vocab:abimasu"]
+        "tokens": ["大きい", "いえ", "を", "買います"],
+        "distractors": ["あたります", "ね"],
+        "items": ["pattern:wo-tabemasu", "vocab:ookii", "vocab:ie", "vocab:kaimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Walaupun mahal, saya beli."
+          "id": "Seandainya bisa kuliah di sana, saya ingin bicara bahasa Jepang setiap hari."
         },
         "choices": [
-          "高くても、買います。",
-          "もしたからくじがあたったら、何を買いますか。",
-          "大きいいえを買います。"
+          "もしりゅうがくできたら、毎日日本語を話したいです。",
+          "もしおかねもちになったら、せかいりょこうをしたいです。",
+          "もし一億円あったら、何をしますか。"
         ],
-        "answer": "高くても、買います。",
-        "items": ["pattern:temo", "vocab:takai", "vocab:kaimasu"]
+        "answer": "もしりゅうがくできたら、毎日日本語を話したいです。",
+        "items": [
+          "pattern:moshi",
+          "pattern:tara",
+          "pattern:tai",
+          "vocab:moshi",
+          "vocab:dekimasu",
+          "vocab:mainichi",
+          "vocab:nihongo",
+          "vocab:hanashimasu"
+        ]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "がんばってください",
+        "audioText": "ひまだったら いっしょにきてください",
         "choices": [
-          "がんばってください。",
-          "さむかったら、まどをしめてください。",
-          "わかったら、れんらくしてください。"
+          "ひまだったら、いっしょに来てください。",
+          "ぜひ来てください。",
+          "九時までに来てください。"
         ],
-        "answer": "がんばってください。",
-        "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+        "answer": "ひまだったら、いっしょに来てください。",
+        "items": ["pattern:tara", "pattern:te-kudasai", "vocab:hima", "vocab:issho", "vocab:kimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "くうこうについたら、電話してください。",
-          "audioText": "くうこうについたら でんわしてください"
+          "jp": "もしたからくじがあたったら、何を買いますか。",
+          "audioText": "もしたからくじがあたったら なにをかいますか"
         },
-        "tokens": ["Kalau", "sudah", "sampai", "di", "bandara", "tolong", "telepon"],
-        "distractors": ["menutup", "dunia", "mengantuk"],
+        "tokens": ["Seandainya", "menang", "lotre", "Anda", "beli", "apa"],
+        "distractors": ["dunia", "menutup", "bandara"],
         "items": [
-          "pattern:tara",
-          "pattern:te-kudasai",
-          "vocab:kuukou",
-          "vocab:tsukimasu",
-          "vocab:denwashimasu"
+          "pattern:moshi",
+          "pattern:desu-ka",
+          "vocab:moshi",
+          "vocab:takarakuji",
+          "vocab:atarimasu",
+          "vocab:kaimasu"
         ]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "もし時間があったら、いなかへ帰りたいです。",
-          "audioText": "もしじかんがあったら いなかへかえりたいです"
+          "jp": "もし一億円あったら、何をしますか。",
+          "audioText": "もしいちおくえんあったら なにをしますか"
         },
         "choices": [
-          "Seandainya ada waktu, saya ingin pulang kampung.",
           "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
-          "Kelak saya ingin tinggal di desa."
+          "Seandainya menang lotre, Anda beli apa?",
+          "Di hari libur Anda melakukan apa?"
         ],
-        "answer": "Seandainya ada waktu, saya ingin pulang kampung.",
+        "answer": "Seandainya punya seratus juta yen, Anda mau melakukan apa?",
         "items": [
           "pattern:moshi",
-          "pattern:tai",
+          "pattern:desu-ka",
           "vocab:moshi",
-          "vocab:jikan",
           "vocab:arimasu",
-          "vocab:inaka",
-          "vocab:kaerimasu"
+          "vocab:shimasu"
         ]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Kalau berusaha, saya yakin pasti bisa."
+          "id": "Sebelum kuliah di luar negeri, saya harus banyak belajar."
         },
-        "tokens": ["がんばったら", "きっと", "できる", "と", "思います"],
-        "distractors": ["あたります", "が"],
+        "tokens": ["りゅうがくする", "まえに", "たくさん", "べんきょうしなければ", "なりません"],
+        "distractors": ["れんらくします", "います"],
         "items": [
-          "pattern:tara",
-          "pattern:to-omoimasu",
-          "vocab:ganbarimasu",
-          "vocab:kitto",
-          "vocab:dekimasu",
-          "vocab:omoimasu"
+          "pattern:nakereba",
+          "vocab:ryuugakushimasu",
+          "vocab:takusan",
+          "vocab:benkyoushimasu",
+          "vocab:narimasu"
         ]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Kalau dingin, tolong tutup jendelanya.",
-          "before": "さむかったら、まどを",
-          "after": "ください。"
+          "id": "Iya, nanti saya telepon kalau sudah sampai.",
+          "before": "はい、",
+          "after": "電話します。"
         },
-        "choices": ["しめて", "りゅうがくして", "がんばって"],
-        "answer": "しめて",
-        "items": [
-          "pattern:tara",
-          "pattern:te-kudasai",
-          "vocab:samui",
-          "vocab:mado",
-          "vocab:shimemasu"
-        ]
+        "choices": ["ついたら", "しめたら", "れんらくしたら"],
+        "answer": "ついたら",
+        "items": ["pattern:tara", "vocab:hai", "vocab:tsukimasu", "vocab:denwashimasu"]
       },
       {
         "id": "t13",
@@ -2597,7 +2641,7 @@
         "audioText": "わかったら れんらくしてください",
         "choices": [
           "わかったら、れんらくしてください。",
-          "くうこうについたら、電話してください。",
+          "さむかったら、まどをしめてください。",
           "むずかしくても、あきらめないでください。"
         ],
         "answer": "わかったら、れんらくしてください。",
@@ -2607,32 +2651,33 @@
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Kelak saya ingin tinggal di desa."
+          "id": "Walaupun sulit, jangan menyerah."
         },
         "choices": [
-          "しょうらい、いなかにすみたいです。",
-          "しょうらい何になりたいですか。",
-          "もし時間があったら、いなかへ帰りたいです。"
+          "むずかしくても、あきらめないでください。",
+          "すみません、水もください。",
+          "さむかったら、まどをしめてください。"
         ],
-        "answer": "しょうらい、いなかにすみたいです。",
-        "items": ["pattern:tai", "vocab:shourai", "vocab:inaka", "vocab:sumimasu"]
+        "answer": "むずかしくても、あきらめないでください。",
+        "items": ["pattern:temo", "vocab:muzukashii", "vocab:akiramemasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Kalau senggang, ikutlah bersama kami.",
-          "before": "",
-          "after": "だったら、いっしょに来てください。"
+          "id": "Mimpi saya adalah kuliah di Jepang.",
+          "before": "私の",
+          "after": "は日本でりゅうがくすることです。"
         },
-        "choices": ["ひま", "にぎやか", "たいへん"],
-        "answer": "ひま",
+        "choices": ["ゆめ", "せかい", "いなか"],
+        "answer": "ゆめ",
         "items": [
-          "pattern:tara",
-          "pattern:te-kudasai",
-          "vocab:hima",
-          "vocab:issho",
-          "vocab:kimasu"
+          "pattern:no",
+          "pattern:wa-desu",
+          "vocab:watashi",
+          "vocab:yume",
+          "vocab:nihon",
+          "vocab:ryuugakushimasu"
         ],
         "bare": true
       },
@@ -2640,27 +2685,30 @@
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Saya ingin keliling dunia."
+          "id": "Apa mimpi Anda?"
         },
-        "choices": [
-          "せかいりょこうをしたいです。",
-          "もしおかねもちになったら、せかいりょこうをしたいです。",
-          "しゅうまつは何をしたいですか。"
-        ],
-        "answer": "せかいりょこうをしたいです。",
-        "items": ["pattern:tai", "vocab:shimasu"],
+        "choices": ["ゆめは何ですか。", "これは日本語で何ですか。", "しゅみは何ですか。"],
+        "answer": "ゆめは何ですか。",
+        "items": ["pattern:desu-ka", "vocab:yume"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "しゅくだいがおわったら、あそびましょう。",
-          "audioText": "しゅくだいがおわったら あそびましょう"
+          "jp": "いくらべんきょうしても、かんじはむずかしいです。",
+          "audioText": "いくらべんきょうしても かんじはむずかしいです"
         },
-        "tokens": ["Kalau", "PR", "sudah", "selesai", "ayo", "main"],
-        "distractors": ["bandara", "dunia", "menghubungi"],
-        "items": ["pattern:tara", "vocab:shukudai", "vocab:owarimasu", "vocab:asobimasu"],
+        "tokens": ["Sebanyak", "apa", "pun", "belajar", "kanji", "tetap", "sulit"],
+        "distractors": ["bandara", "dunia", "menutup"],
+        "items": [
+          "pattern:ikura-temo",
+          "pattern:temo",
+          "vocab:ikura",
+          "vocab:benkyoushimasu",
+          "vocab:kanji",
+          "vocab:muzukashii"
+        ],
         "bare": true
       }
     ]

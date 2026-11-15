@@ -12,7 +12,7 @@ import { moraLetter, voiceKey } from '../../src/domain/voice.ts'
 import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
-import unitK1U6 from '../../content/units/k1-u6.json' with { type: 'json' }
+import unitFU9 from '../../content/units/f-u9.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
@@ -847,12 +847,12 @@ test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya',
   const { readFileSync } = await import('node:fs')
   const unit = (id: string) => readFileSync(`content/units/${id}.json`, 'utf8')
   // Kota 1 tanpa kanji sama sekali.
-  const kota1 = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => unit(`k1-u${n}`)).join('')
+  const kota1 = Array.from({ length: 16 }, (_, i) => unit(`f-u${i + 1}`)).join('')
   expect(/[一-龯]/.test(kota1)).toBe(false)
   // Hiroshima Tahap 1 menamatkan kana, jadi juga tanpa kanji.
   expect(/[一-龯]/.test(unit('u3') + unit('u3b'))).toBe(false)
   // にほん dikenalkan dalam kana di Kota 1, lalu ditulis 日本 mulai Hiroshima Tahap 2 (u4).
-  expect(unit('k1-u5')).toContain('にほん')
+  expect(unit('f-u3')).toContain('にほん')
   expect(unit('u4')).toContain('日本')
   expect(unit('u4')).not.toMatch(/"にほんじん/)
   const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
@@ -1000,7 +1000,7 @@ test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', ()
   const dictionary = Object.fromEntries(
     (itemsJson as unknown as Item[]).map((item) => [item.id, item]),
   )
-  const lessons = (unitK1U6 as unknown as { lessons: { sessions: { questions: Question[] }[] }[] })
+  const lessons = (unitFU9 as unknown as { lessons: { sessions: { questions: Question[] }[] }[] })
     .lessons
   const pool = lessons.flatMap((lesson) => lesson.sessions.flatMap((session) => session.questions))
   const unitItems = [...new Set(pool.flatMap((question) => question.items))]

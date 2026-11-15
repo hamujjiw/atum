@@ -336,7 +336,7 @@ ONAKA = S('おなかいっぱいです。', 'Saya sudah kenyang.', "I'm full.")
 IIE_ONAKA = S('いいえ、おなかいっぱいです。', 'Tidak, saya sudah kenyang.', "No, I'm full.")
 ONAKA_GOCHI = S('おなかいっぱいです。ごちそうさまでした。', 'Saya sudah kenyang. Terima kasih atas makanannya.',
                 "I'm full. Thank you for the meal.")
-HAI_OKAWARI = S('はい、おねがいします。', 'Ya, boleh.', 'Yes, please.')
+HAI_OKAWARI = S('はい、おねがいします。', 'Ya, mau.', 'Yes, please.')
 
 P_WELCOME = R('Kamu masuk kedai udon. Pemiliknya bilang:', 'You walk into an udon shop. The owner says:',
               IRASSHAI, SUMI_UDON, [GOCHI, ITADAKI])

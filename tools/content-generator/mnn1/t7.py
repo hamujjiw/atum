@@ -425,7 +425,7 @@ def _s_kippu(s):
 
 
 lesson(
-    lambda: sesi(new=[michi, massugu, magaru], card=CARD_TO_COND,
+    lambda: sesi(new=[michi, magaru], card=CARD_TO_COND,
                  sents=[MICHI_MASSUGU, MIGI_MAGATTE, EKI_DOU_IKU, MASSUGU_IKU_TO, MIGI_MAGARU_TO]),
     lambda: sesi(new=[shingou, wataru, deru],
                  sents=[SHINGOU_WATATTE, EKI_DETE, MICHI_WATARU_TOKI, MICHI_MASSUGU, MIGI_MAGATTE, MASSUGU_IKU_TO],

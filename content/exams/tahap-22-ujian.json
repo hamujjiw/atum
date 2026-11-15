@@ -86,7 +86,7 @@
       "prompt": {
         "id": "pertama-tama"
       },
-      "choices": ["まず", "ぜったい", "まだ"],
+      "choices": ["まず", "ぜったい", "ゆっくり"],
       "answer": "まず",
       "items": ["vocab:mazu"]
     },
@@ -98,7 +98,7 @@
         "before": "いよいよあした、",
         "after": "。"
       },
-      "choices": ["引っ越します", "守ります", "分けます"],
+      "choices": ["引っ越します", "守ります", "捨てます"],
       "answer": "引っ越します",
       "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
     },
@@ -106,10 +106,82 @@
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Saya memutuskan membeli perabot minggu depan."
+        "id": "Saya memutuskan mencari apartemen yang sewanya murah."
       },
-      "tokens": ["かぐ", "は", "来週", "買う", "こと", "に", "しました"],
-      "distractors": ["かいらんばん", "ので"],
+      "tokens": ["やちん", "が", "安い", "アパート", "を", "さがす", "こと", "に", "しました"],
+      "distractors": ["かいらんばん", "ください"],
+      "items": [
+        "pattern:koto-ni-shimashita",
+        "vocab:yachin",
+        "vocab:yasui",
+        "vocab:apaato",
+        "vocab:sagashimasu",
+        "vocab:shimasu"
+      ]
+    },
+    {
+      "id": "e8",
+      "type": "L04",
+      "prompt": {
+        "id": "Saya memutuskan tinggal di apartemen dekat stasiun."
+      },
+      "choices": [
+        "駅の近くのアパートに住むことにしました。",
+        "ふどうさんやでアパートをさがすことにしました。",
+        "やちんが安いアパートをさがすことにしました。"
+      ],
+      "answer": "駅の近くのアパートに住むことにしました。",
+      "items": [
+        "pattern:koto-ni-shimashita",
+        "vocab:eki",
+        "vocab:chikai",
+        "vocab:apaato",
+        "vocab:sumimasu",
+        "vocab:shimasu"
+      ]
+    },
+    {
+      "id": "e9",
+      "type": "L02",
+      "audioText": "ふどうさんやでアパートをさがすことにしました",
+      "choices": [
+        "ふどうさんやでアパートをさがすことにしました。",
+        "やちんが安いアパートをさがすことにしました。",
+        "こうべでひとりぐらしをすることにしました。"
+      ],
+      "answer": "ふどうさんやでアパートをさがすことにしました。",
+      "items": [
+        "pattern:koto-ni-shimashita",
+        "vocab:fudousanya",
+        "vocab:apaato",
+        "vocab:sagashimasu",
+        "vocab:shimasu"
+      ]
+    },
+    {
+      "id": "e10",
+      "type": "L06",
+      "prompt": {
+        "jp": "この町のごみのルールはむずかしいです。",
+        "audioText": "このまちのごみのルールはむずかしいです"
+      },
+      "tokens": ["Aturan", "sampah", "di", "kota", "ini", "sulit"],
+      "distractors": ["kaleng", "malam", "mendung"],
+      "items": ["vocab:kono", "vocab:machi", "vocab:gomi", "vocab:ruuru", "vocab:muzukashii"]
+    },
+    {
+      "id": "e11",
+      "type": "L03",
+      "prompt": {
+        "jp": "かぐは来週買うことにしました。",
+        "audioText": "かぐはらいしゅうかうことにしました"
+      },
+      "choices": [
+        "Saya memutuskan membeli perabot minggu depan.",
+        "Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.",
+        "Aturannya, sampah dikeluarkan sebelum jam delapan pagi."
+      ],
+      "answer": "Saya memutuskan membeli perabot minggu depan.",
       "items": [
         "pattern:koto-ni-shimashita",
         "vocab:kagu",
@@ -119,133 +191,57 @@
       ]
     },
     {
-      "id": "e8",
-      "type": "L04",
-      "prompt": {
-        "id": "Saya membiasakan diri masak sendiri setiap hari."
-      },
-      "choices": [
-        "毎日、自分でごはんを作ることにしています。",
-        "毎朝、六時におきることにしています。",
-        "かいらんばんを読むようにしています。"
-      ],
-      "answer": "毎日、自分でごはんを作ることにしています。",
-      "items": [
-        "pattern:koto-ni-shiteimasu",
-        "vocab:mainichi",
-        "vocab:jibunde",
-        "vocab:gohan",
-        "vocab:tsukurimasu",
-        "vocab:shimasu",
-        "vocab:imasu"
-      ]
-    },
-    {
-      "id": "e9",
-      "type": "L02",
-      "audioText": "よる ごみをだしてもいいですか",
-      "choices": [
-        "夜、ごみを出してもいいですか。",
-        "このパソコンを使ってもいいですか。",
-        "としょかんで本を読んでもいいですか。"
-      ],
-      "answer": "夜、ごみを出してもいいですか。",
-      "items": ["pattern:desu-ka", "vocab:yoru", "vocab:gomi", "vocab:dashimasu"]
-    },
-    {
-      "id": "e10",
-      "type": "L06",
-      "prompt": {
-        "jp": "駅から遠いので、少しふべんです。",
-        "audioText": "えきからとおいので すこしふべんです"
-      },
-      "tokens": ["Jauh", "dari", "stasiun", "jadi", "agak", "tidak", "praktis"],
-      "distractors": ["aturan", "kaleng", "sampah"],
-      "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
-    },
-    {
-      "id": "e11",
-      "type": "L03",
-      "prompt": {
-        "jp": "近所にスーパーがあるので、べんりです。",
-        "audioText": "きんじょにスーパーがあるので べんりです"
-      },
-      "choices": [
-        "Ada supermarket di dekat rumah, jadi praktis.",
-        "Stasiunnya dekat, jadi tiap hari terasa ringan.",
-        "Kalau mau ke pulau, kapal itu praktis."
-      ],
-      "answer": "Ada supermarket di dekat rumah, jadi praktis.",
-      "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
-    },
-    {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Sampah daur ulang dibuang hari Rabu."
+        "id": "Ada supermarket di dekat rumah, jadi praktis."
       },
-      "tokens": ["しげんごみ", "は", "水曜日", "です"],
-      "distractors": ["ぜったい", "かどうか"],
-      "items": ["vocab:shigengomi", "vocab:suiyoubi"]
+      "tokens": ["近所", "に", "スーパー", "が", "ある", "ので", "べんり", "です"],
+      "distractors": ["音", "でしょう"],
+      "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Tolong usahakan tepat waktu.",
-        "before": "時間を",
-        "after": "ようにしてください。"
+        "id": "Karena pekerjaan, saya jadi pergi ke Kobe.",
+        "before": "しごとでこうべに行くことに",
+        "after": "。"
       },
-      "choices": ["守る", "分ける", "捨てる"],
-      "answer": "守る",
-      "items": ["pattern:youni-shite-kudasai", "vocab:jikan", "vocab:mamorimasu", "vocab:shimasu"]
+      "choices": ["なりました", "分けました", "守りました"],
+      "answer": "なりました",
+      "items": ["pattern:koto-ni-narimashita", "vocab:shigoto", "vocab:ikimasu", "vocab:narimasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "よるはおとにちゅういしてください",
+      "audioText": "よるははやくねるようにしています",
       "choices": [
-        "夜は音にちゅういしてください。",
-        "夜は大きい音を出さないようにしてください。",
-        "夜は静かにするようにしています。"
-      ],
-      "answer": "夜は音にちゅういしてください。",
-      "items": ["pattern:te-kudasai", "vocab:yoru", "vocab:oto", "vocab:chuui", "vocab:shimasu"]
-    },
-    {
-      "id": "e15",
-      "type": "L04",
-      "prompt": {
-        "id": "Saya berusaha bicara bahasa Jepang setiap hari."
-      },
-      "choices": [
-        "毎日、日本語で話すようにしています。",
-        "日本語が話せるように、毎日練習しています。",
+        "夜は早くねるようにしています。",
+        "夜は静かにするようにしています。",
         "ごみは分けて捨てるようにしています。"
       ],
-      "answer": "毎日、日本語で話すようにしています。",
+      "answer": "夜は早くねるようにしています。",
       "items": [
         "pattern:youni-shiteimasu",
-        "vocab:mainichi",
-        "vocab:nihongo",
-        "vocab:hanashimasu",
+        "vocab:yoru",
+        "vocab:nemasu",
         "vocab:shimasu",
         "vocab:imasu"
       ]
     },
     {
-      "id": "e16",
-      "type": "L03",
+      "id": "e15",
+      "type": "L04",
       "prompt": {
-        "jp": "ごみは分けて捨てるようにしています。",
-        "audioText": "ごみはわけてすてるようにしています"
+        "id": "Saya berusaha memilah sampah sebelum membuang."
       },
       "choices": [
-        "Saya berusaha memilah sampah sebelum membuang.",
-        "Saya berusaha tidur lebih awal di malam hari.",
-        "Malam hari saya berusaha tidak berisik."
+        "ごみは分けて捨てるようにしています。",
+        "夜は早くねるようにしています。",
+        "夜は静かにするようにしています。"
       ],
-      "answer": "Saya berusaha memilah sampah sebelum membuang.",
+      "answer": "ごみは分けて捨てるようにしています。",
       "items": [
         "pattern:youni-shiteimasu",
         "vocab:gomi",
@@ -256,49 +252,70 @@
       ]
     },
     {
+      "id": "e16",
+      "type": "L03",
+      "prompt": {
+        "jp": "夜は音にちゅういしてください。",
+        "audioText": "よるはおとにちゅういしてください"
+      },
+      "choices": [
+        "Malam hari tolong perhatikan suara.",
+        "Tolong usahakan tidak membuat suara keras di malam hari.",
+        "Malam hari saya berusaha tidak berisik."
+      ],
+      "answer": "Malam hari tolong perhatikan suara.",
+      "items": ["pattern:te-kudasai", "vocab:yoru", "vocab:oto", "vocab:chuui", "vocab:shimasu"]
+    },
+    {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Perabotnya tidak banyak, jadi kamarnya luas.",
-        "before": "",
-        "after": "があまりないので、部屋が広いです。"
+        "id": "Saya memutuskan membeli perabot minggu depan.",
+        "before": "かぐは",
+        "after": "買うことにしました。"
       },
-      "choices": ["かぐ", "びん", "かいらんばん"],
-      "answer": "かぐ",
-      "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"],
+      "choices": ["来週", "あした", "土曜日"],
+      "answer": "来週",
+      "items": [
+        "pattern:koto-ni-shimashita",
+        "vocab:kagu",
+        "vocab:raishuu",
+        "vocab:kaimasu",
+        "vocab:shimasu"
+      ],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Aturan sampah di kota ini sulit."
+        "id": "Stasiunnya dekat, jadi tiap hari terasa ringan."
       },
       "choices": [
-        "この町のごみのルールはむずかしいです。",
-        "このかばんはキムさんのですか。",
-        "このペンは私のです。"
+        "駅が近いので、毎日らくです。",
+        "かぐがあまりないので、部屋が広いです。",
+        "近所にスーパーがあるので、べんりです。"
       ],
-      "answer": "この町のごみのルールはむずかしいです。",
-      "items": ["vocab:kono", "vocab:machi", "vocab:gomi", "vocab:ruuru", "vocab:muzukashii"],
+      "answer": "駅が近いので、毎日らくです。",
+      "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "毎日、日本語で話すようにしています。",
-        "audioText": "まいにち にほんごではなすようにしています"
+        "jp": "やちんが安いアパートをさがすことにしました。",
+        "audioText": "やちんがやすいアパートをさがすことにしました"
       },
-      "tokens": ["Saya", "berusaha", "bicara", "bahasa", "Jepang", "setiap", "hari"],
-      "distractors": ["aturan", "kaleng", "kantong"],
+      "tokens": ["Saya", "memutuskan", "mencari", "apartemen", "yang", "sewanya", "murah"],
+      "distractors": ["malam", "aturan", "sampah"],
       "items": [
-        "pattern:youni-shiteimasu",
-        "vocab:mainichi",
-        "vocab:nihongo",
-        "vocab:hanashimasu",
-        "vocab:shimasu",
-        "vocab:imasu"
+        "pattern:koto-ni-shimashita",
+        "vocab:yachin",
+        "vocab:yasui",
+        "vocab:apaato",
+        "vocab:sagashimasu",
+        "vocab:shimasu"
       ],
       "bare": true
     },
@@ -306,16 +323,12 @@
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "何かあったら、言ってくださいね。",
-        "audioText": "なにかあったら いってくださいね"
+        "jp": "いよいよあした、引っ越します。",
+        "audioText": "いよいよあした ひっこします"
       },
-      "choices": [
-        "Kalau ada apa-apa, bilang saja.",
-        "Maaf, tolong katakan sekali lagi.",
-        "Jangan sampai lupa, ya."
-      ],
-      "answer": "Kalau ada apa-apa, bilang saja.",
-      "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"],
+      "choices": ["Akhirnya besok saya pindahan.", "Besok ada konser.", "Besok mungkin mendung."],
+      "answer": "Akhirnya besok saya pindahan.",
+      "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"],
       "bare": true
     }
   ]

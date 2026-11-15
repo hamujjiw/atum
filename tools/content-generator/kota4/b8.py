@@ -127,7 +127,7 @@ YAKU_TABI = S('パンをやくたびに、家族がよろこびます。', 'Seti
 lesson(
     lambda: sesi(new=[yasai, satou, shouyu], card=CARD_TABI,
                  sents=[TOKI_YASAI, TABI_YASAI, TABI_OBAASAN, TABI_OMIYAGE, SATOU_IRETE, SHOUYU_NAI, SHOUYU_SATOU]),
-    lambda: sesi(new=[nabe, yakimasu],
+    lambda: sesi(new=[nabe, yakimasu, 'vocab:niku'],
                  sents=[NABE_FUYU, NABE_TABI, YAKU_NIKU, YAKU_PAN, YAKU_TABI, TABI_YASAI, SATOU_IRETE]),
     lambda: sesi(sents=[TABI_OBAASAN, YAKU_TABI, SHOUYU_SATOU, NABE_TABI, TABI_OMIYAGE, YAKU_NIKU, SHOUYU_NAI,
                         KAWARI_HAHA]),
@@ -216,7 +216,7 @@ def _r_aji(s):
 
 
 lesson(
-    lambda: sesi(new=[yudemasu, tsukurikata],
+    lambda: sesi(new=[yudemasu, tsukurikata, 'vocab:tamago'],
                  sents=[TSUKURIKATA_NARAU, TSUKURIKATA_OSHIETE, TAMAGO_YUDETE, YUDERU_KAWARI, NABE_ZAIRYOU,
                         TABI_OBAASAN, TSUIDE_KAIMONO],
                  extra=[_r_aji]),

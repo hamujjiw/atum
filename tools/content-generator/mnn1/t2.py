@@ -44,6 +44,11 @@ kanji_form('watashi', '私')
 kanji('本', 'buku; asal', 'book; origin', 'ホン', 'もと')
 kanji('私', 'saya', None, 'シ', 'わたし、わたくし')
 
+# Kelompok pengecoh untuk kata Hiroshima (dulu di kota1/f1.py sampai f4.py).
+fill_group('いち', 'さん', 'よん', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう')
+fill_group('きょう', 'あした', 'きのう')
+fill_group('学校', '駅', 'スーパー', 'ぎんこう', 'こうえん', 'びょういん', 'デパート', 'としょかん', 'えいがかん')
+fill_group('毎日', '毎朝', '毎週')
 TO = 'pattern:to'  # dikenalkan di Fukuoka Unit 13 (kota1/g7.py)
 IMA = pattern('ima-nanji', 'いま〜じです', 'Sekarang jam ~', "It's ~ o'clock now", 'いまなんじですか')
 MASU = pattern('masu', 'Vます', 'kata kerja bentuk sopan', 'polite verb form', 'まいにちべんきょうします')
@@ -635,7 +640,7 @@ CARD_YO = card('〜よ',
                [HIKOUKI_YO, TANJOUBI_YO])
 
 lesson(
-    lambda: sesi(new=[densha, basu, aruite], card=CARD_DE,
+    lambda: sesi(new=[aruite], card=CARD_DE,
                  sents=[DENSHA_GAKKOU, BASU_KAERI, ARUITE_EKI, NANDE_IKI, BASU_IKI, DENSHA_Q, IIE_BASU]),
     lambda: sesi(new=[kazoku, hitoride, itsu], card=CARD_TO_WITH,
                  sents=[TOMO_IKI, DARE_TO, HITORI_IKI, KAZOKU_NIHON, ITSU_IKI, RAISHUU_IKI]),

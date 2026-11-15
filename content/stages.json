@@ -1,21 +1,21 @@
 {
-  "contentVersion": 9,
+  "contentVersion": 10,
   "cities": [
     {
       "id": "fukuoka",
       "name": "Fukuoka",
       "kanji": "福岡",
       "kana": "ふくおか",
-      "summary": "Mulai dari nol: semua huruf kana, makan dan minum, salam, angka, nama, dan tempat.",
+      "summary": "Mulai dari nol: salam, kenalan, makan, belanja, dan jalan-jalan di kota, sambil belajar semua kana.",
       "level": "Mulai dari nol",
       "canDo": [
-        "Membaca semua hiragana dan katakana",
-        "Minta makanan dan minuman, lalu berterima kasih",
-        "Menanyakan harga dan menyebut angka",
-        "Menyebut nama dan asalmu",
-        "Mencari toilet dan stasiun"
+        "Menyapa, berterima kasih, dan minta maaf sesuai situasi",
+        "Bilang tidak paham dan minta orang mengulang dengan pelan",
+        "Memperkenalkan diri: nama, asal, dan pekerjaan",
+        "Memesan makanan dan minuman, menanyakan harga, lalu membayar",
+        "Menanyakan tempat, naik kendaraan, dan membaca semua kana"
       ],
-      "stages": [1, 17, 18, 19]
+      "stages": [1, 18, 30, 17, 31, 19, 32, 33]
     },
     {
       "id": "hiroshima",
@@ -76,287 +76,490 @@
         "title": "Ujian Tahap 1",
         "badge": "siap-ke-jepang"
       },
-      "summary": "Minta makanan dan minuman, menyapa, dan bilang terima kasih.",
+      "summary": "Menyapa, berterima kasih, minta maaf, dan bilang kalau belum paham.",
       "units": [
         {
-          "id": "k1-u1",
+          "id": "f-u1",
           "stage": 1,
           "order": 1,
           "code": "1",
-          "title": "Makan dan Minum",
-          "goal": "Minta makanan dan minuman, lalu bilang enak",
+          "title": "Salam",
+          "goal": "Menyapa orang, pamit, dan bilang terima kasih",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u1-l1",
-              "title": "Minum apa?",
+              "id": "f-u1-l1",
+              "title": "Menyapa orang",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u1-l2",
-              "title": "Saya minta...",
+              "id": "f-u1-l2",
+              "title": "Pamit dan selamat malam",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u1-l3",
-              "title": "Enak!",
+              "id": "f-u1-l3",
+              "title": "Bilang terima kasih",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u1-l4",
-              "title": "Di kedai",
+              "id": "f-u1-l4",
+              "title": "Praktik: pagi di penginapan",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u1-test",
+            "id": "f-u1-test",
             "title": "Ulangan unit 1",
             "playable": true
           },
           "items": [
-            "vocab:mizu",
-            "vocab:ocha",
-            "vocab:sushi",
-            "vocab:oishii",
-            "vocab:gohan",
-            "vocab:hai",
-            "vocab:iie",
-            "pattern:wo-kudasai",
-            "vocab:niku",
-            "vocab:sakana",
-            "vocab:tamago",
-            "vocab:onigiri",
-            "pattern:desu-ka",
-            "vocab:soudesu",
-            "vocab:udon",
-            "vocab:misoshiru",
-            "vocab:sumimasen",
-            "vocab:onegaishimasu",
-            "vocab:irasshaimase",
-            "vocab:douzo"
-          ],
-          "words": [
-            "vocab:mizu",
-            "vocab:ocha",
-            "vocab:sushi",
-            "vocab:gohan",
-            "vocab:niku",
-            "vocab:sakana",
-            "vocab:tamago",
-            "vocab:onigiri",
-            "vocab:udon",
-            "vocab:misoshiru"
-          ]
-        },
-        {
-          "id": "k1-u2",
-          "stage": 1,
-          "order": 2,
-          "code": "2",
-          "title": "Salam dan Terima Kasih",
-          "goal": "Menyapa, berterima kasih, dan minta maaf",
-          "romajiMode": "always",
-          "lessons": [
-            {
-              "id": "k1-u2-l1",
-              "title": "Halo!",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u2-l2",
-              "title": "Makasih, ya",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u2-l3",
-              "title": "Selamat makan",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u2-l4",
-              "title": "Apa kabar?",
-              "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
-            }
-          ],
-          "test": {
-            "id": "k1-u2-test",
-            "title": "Ulangan unit 2",
-            "playable": true
-          },
-          "items": [
+            "pattern:san",
             "vocab:konnichiwa",
-            "vocab:arigatou-kasual",
             "vocab:ohayou",
             "vocab:konbanwa",
             "vocab:sayounara",
             "vocab:oyasuminasai",
+            "vocab:matane",
             "vocab:arigatou",
+            "vocab:arigatou-kasual",
             "vocab:doumo",
             "vocab:douitashimashite",
+            "vocab:ittekimasu",
+            "vocab:itterasshai"
+          ],
+          "words": []
+        },
+        {
+          "id": "f-u2",
+          "stage": 1,
+          "order": 2,
+          "code": "2",
+          "title": "Kalau Bingung",
+          "goal": "Minta maaf, bilang tidak paham, dan minta diulang",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u2-l1",
+              "title": "Minta maaf dan permisi",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u2-l2",
+              "title": "Bilang tidak paham",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u2-l3",
+              "title": "Ya, tidak, dan betul",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u2-l4",
+              "title": "Praktik: minta diulang",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u2-test",
+            "title": "Ulangan unit 2",
+            "playable": true
+          },
+          "items": [
+            "vocab:sumimasen",
             "vocab:gomennasai",
             "vocab:daijoubu",
+            "vocab:wakarimasen",
+            "vocab:mouichido",
+            "vocab:onegaishimasu",
+            "vocab:yukkuri",
+            "pattern:desu-ka",
+            "vocab:hai",
+            "vocab:iie",
+            "vocab:soudesu",
+            "vocab:chigaimasu",
+            "vocab:wakarimashita"
+          ],
+          "words": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "city": "fukuoka",
+      "number": 2,
+      "level": "N5",
+      "title": "Kenalan",
+      "exam": {
+        "id": "tahap-18-ujian",
+        "title": "Ujian Tahap 2",
+        "badge": "teman-baru"
+      },
+      "summary": "Memperkenalkan diri, menanyakan nama dan asal, lalu bercerita tentang dirimu.",
+      "units": [
+        {
+          "id": "f-u3",
+          "stage": 18,
+          "order": 1,
+          "code": "3",
+          "title": "Kenalan",
+          "goal": "Memperkenalkan diri dan menanyakan nama serta asal orang",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u3-l1",
+              "title": "Bilang nama",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u3-l2",
+              "title": "Menanyakan nama",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u3-l3",
+              "title": "Bilang asal negara",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u3-l4",
+              "title": "Praktik: kenalan di asrama",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u3-test",
+            "title": "Ulangan unit 3",
+            "playable": true
+          },
+          "items": [
+            "vocab:amerika",
+            "pattern:wa-desu",
+            "vocab:hajimemashite",
+            "vocab:watashi",
+            "vocab:yoroshiku",
+            "vocab:kochirakoso",
+            "vocab:onamae",
+            "vocab:shitsureidesuga",
+            "pattern:jin",
+            "vocab:indoneshia",
+            "vocab:nihon",
+            "vocab:kankoku",
+            "vocab:okuni",
+            "vocab:kochira"
+          ],
+          "words": [
+            "vocab:amerika",
+            "vocab:watashi",
+            "vocab:indoneshia",
+            "vocab:nihon",
+            "vocab:kankoku"
+          ]
+        },
+        {
+          "id": "f-u4",
+          "stage": 18,
+          "order": 2,
+          "code": "4",
+          "title": "Tentang Diriku",
+          "goal": "Bercerita tentang pekerjaan, bahasa, dan hal yang sama",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u4-l1",
+              "title": "Bilang pekerjaan dan sekolah",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u4-l2",
+              "title": "Bilang bahasa yang kamu bisa",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u4-l3",
+              "title": "Bilang \"aku juga\"",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u4-l4",
+              "title": "Praktik: kenalan di kelas",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u4-test",
+            "title": "Ulangan unit 4",
+            "playable": true
+          },
+          "items": [
+            "pattern:ja-arimasen",
+            "vocab:gakusei",
+            "vocab:sensei",
+            "vocab:kaishain",
+            "vocab:isha",
+            "vocab:nihongo",
+            "vocab:eigo",
+            "vocab:wakarimasu",
+            "vocab:sukoshi",
+            "pattern:mo",
+            "vocab:daigakusei",
+            "vocab:genki",
+            "vocab:okagesamade"
+          ],
+          "words": [
+            "vocab:gakusei",
+            "vocab:sensei",
+            "vocab:kaishain",
+            "vocab:isha",
+            "vocab:daigakusei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "city": "fukuoka",
+      "number": 3,
+      "level": "N5",
+      "title": "Makan dan Minum",
+      "exam": {
+        "id": "tahap-30-ujian",
+        "title": "Ujian Tahap 3",
+        "badge": "pencicip-kedai"
+      },
+      "summary": "Memesan minuman dan makanan, bertanya \"ini apa?\", dan bilang enak.",
+      "units": [
+        {
+          "id": "f-u5",
+          "stage": 30,
+          "order": 1,
+          "code": "5",
+          "title": "Minum Apa?",
+          "goal": "Memesan minuman dan bertanya \"ini apa?\"",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u5-l1",
+              "title": "Menyebut minuman",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u5-l2",
+              "title": "Memesan minuman",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u5-l3",
+              "title": "Bertanya \"ini apa?\"",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u5-l4",
+              "title": "Praktik: di kafe",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u5-test",
+            "title": "Ulangan unit 5",
+            "playable": true
+          },
+          "items": [
+            "vocab:gyuunyuu",
+            "vocab:mizu",
+            "vocab:ocha",
+            "vocab:koohii",
+            "vocab:juusu",
+            "vocab:nomimono",
+            "pattern:wo-kudasai",
+            "vocab:keeki",
+            "pattern:kore",
+            "vocab:kore",
+            "vocab:sore",
+            "vocab:nan",
+            "vocab:menyuu",
+            "vocab:irasshaimase",
+            "vocab:douzo"
+          ],
+          "words": [
+            "vocab:gyuunyuu",
+            "vocab:mizu",
+            "vocab:ocha",
+            "vocab:koohii",
+            "vocab:juusu",
+            "vocab:nomimono",
+            "vocab:keeki",
+            "vocab:menyuu"
+          ]
+        },
+        {
+          "id": "f-u6",
+          "stage": 30,
+          "order": 2,
+          "code": "6",
+          "title": "Makan di Kedai",
+          "goal": "Memesan makanan, bilang enak, dan berterima kasih atas makanannya",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u6-l1",
+              "title": "Menyebut makanan",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u6-l2",
+              "title": "Sebelum dan sesudah makan",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u6-l3",
+              "title": "Bilang enak",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u6-l4",
+              "title": "Praktik: di kedai udon",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u6-test",
+            "title": "Ulangan unit 6",
+            "playable": true
+          },
+          "items": [
+            "vocab:niku",
+            "vocab:sakana",
+            "vocab:tamago",
+            "vocab:misoshiru",
+            "vocab:gohan",
+            "vocab:sushi",
+            "vocab:udon",
+            "vocab:raamen",
             "vocab:itadakimasu",
             "vocab:gochisousama",
             "vocab:hashi",
+            "vocab:oishii",
+            "vocab:maamaa",
             "vocab:okawari",
-            "vocab:genki",
-            "vocab:matane"
+            "vocab:onakaippai"
           ],
-          "words": ["vocab:hashi"]
+          "words": [
+            "vocab:niku",
+            "vocab:sakana",
+            "vocab:tamago",
+            "vocab:misoshiru",
+            "vocab:gohan",
+            "vocab:sushi",
+            "vocab:udon",
+            "vocab:raamen",
+            "vocab:hashi"
+          ]
         }
       ]
     },
     {
       "id": 17,
       "city": "fukuoka",
-      "number": 2,
+      "number": 4,
       "level": "N5",
-      "title": "Ini Apa?",
+      "title": "Angka dan Belanja",
       "exam": {
         "id": "tahap-17-ujian",
-        "title": "Ujian Tahap 2",
+        "title": "Ujian Tahap 4",
         "badge": "pemburu-harga"
       },
-      "summary": "Menunjuk benda, bertanya ini atau itu, dan menanyakan harga.",
+      "summary": "Menyebut angka, menanyakan harga, dan memilih barang yang mau dibeli.",
       "units": [
         {
-          "id": "k1-u3",
+          "id": "f-u7",
           "stage": 17,
           "order": 1,
-          "code": "3",
-          "title": "Ini dan Itu",
-          "goal": "Menunjuk benda dan bertanya ini atau itu",
+          "code": "7",
+          "title": "Angka",
+          "goal": "Menyebut angka untuk nomor dan harga",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u3-l1",
-              "title": "Ini apa?",
+              "id": "f-u7-l1",
+              "title": "Angka 1 sampai 5",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u3-l2",
-              "title": "Sepatu ini",
+              "id": "f-u7-l2",
+              "title": "Angka 6 sampai 10",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u3-l3",
-              "title": "Atau?",
+              "id": "f-u7-l3",
+              "title": "Ratusan dan ribuan",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u3-l4",
-              "title": "Di toko payung",
+              "id": "f-u7-l4",
+              "title": "Praktik: nomor loker",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u3-test",
-            "title": "Ulangan unit 3",
-            "playable": true
-          },
-          "items": [
-            "pattern:kore",
-            "vocab:kore",
-            "vocab:sore",
-            "vocab:kasa",
-            "vocab:are",
-            "vocab:kaban",
-            "vocab:hon",
-            "vocab:nan",
-            "vocab:kagi",
-            "vocab:saifu",
-            "pattern:kono",
-            "vocab:kono",
-            "vocab:sono",
-            "vocab:kutsu",
-            "vocab:ano",
-            "vocab:tokei",
-            "vocab:megane",
-            "vocab:boushi",
-            "pattern:ka-ka",
-            "pattern:ja-arimasen",
-            "vocab:mise",
-            "vocab:ja",
-            "vocab:ii"
-          ],
-          "words": [
-            "vocab:kasa",
-            "vocab:kaban",
-            "vocab:hon",
-            "vocab:kagi",
-            "vocab:saifu",
-            "vocab:kutsu",
-            "vocab:tokei",
-            "vocab:megane",
-            "vocab:boushi",
-            "vocab:mise"
-          ]
-        },
-        {
-          "id": "k1-u4",
-          "stage": 17,
-          "order": 2,
-          "code": "4",
-          "title": "Angka dan Harga",
-          "goal": "Menyebut angka dan menanyakan harga",
-          "romajiMode": "always",
-          "lessons": [
-            {
-              "id": "k1-u4-l1",
-              "title": "Satu sampai lima",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u4-l2",
-              "title": "Sampai seribu",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u4-l3",
-              "title": "Berapa harganya?",
-              "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
-            },
-            {
-              "id": "k1-u4-l4",
-              "title": "Di pasar",
-              "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
-            }
-          ],
-          "test": {
-            "id": "k1-u4-test",
-            "title": "Ulangan unit 4",
+            "id": "f-u7-test",
+            "title": "Ulangan unit 7",
             "playable": true
           },
           "items": [
@@ -369,174 +572,228 @@
             "vocab:nana",
             "vocab:hachi",
             "vocab:kyuu",
-            "pattern:en",
             "vocab:juu",
+            "vocab:en",
             "vocab:hyaku",
             "vocab:sen-1000",
-            "vocab:en",
+            "pattern:en",
+            "vocab:nanban",
+            "vocab:rokkaa"
+          ],
+          "words": ["vocab:en", "vocab:rokkaa"]
+        },
+        {
+          "id": "f-u8",
+          "stage": 17,
+          "order": 2,
+          "code": "8",
+          "title": "Belanja",
+          "goal": "Menanyakan harga dan memilih barang yang mau dibeli",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u8-l1",
+              "title": "Menanyakan harga",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u8-l2",
+              "title": "Bilang mahal dan murah",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u8-l3",
+              "title": "Memilih yang ini atau itu",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u8-l4",
+              "title": "Praktik: di pasar buah",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u8-test",
+            "title": "Ulangan unit 8",
+            "playable": true
+          },
+          "items": [
             "pattern:ikura",
             "vocab:ikura",
+            "vocab:zenbude",
             "vocab:takai",
             "vocab:yasui",
+            "vocab:ii",
+            "pattern:kono",
+            "pattern:ka-ka",
+            "vocab:kono",
+            "vocab:sono",
+            "vocab:ano",
             "vocab:ringo",
             "vocab:mikan"
           ],
-          "words": ["vocab:en", "vocab:ringo", "vocab:mikan"]
+          "words": ["vocab:ringo", "vocab:mikan"]
         }
       ]
     },
     {
-      "id": 18,
+      "id": 31,
       "city": "fukuoka",
-      "number": 3,
+      "number": 5,
       "level": "N5",
-      "title": "Kenalan",
+      "title": "Barang dan Orang",
       "exam": {
-        "id": "tahap-18-ujian",
-        "title": "Ujian Tahap 3",
-        "badge": "teman-baru"
+        "id": "tahap-31-ujian",
+        "title": "Ujian Tahap 5",
+        "badge": "penjaga-barang"
       },
-      "summary": "Memperkenalkan diri, menyebut asal dan pekerjaan, dan bilang punya siapa.",
+      "summary": "Menyebut barang bawaanmu, bertanya punya siapa, dan bercerita tentang keluarga dan teman.",
       "units": [
         {
-          "id": "k1-u5",
-          "stage": 18,
+          "id": "f-u9",
+          "stage": 31,
           "order": 1,
-          "code": "5",
-          "title": "Nama dan Asal",
-          "goal": "Memperkenalkan diri, menyebut asal, dan menanyakan nama",
+          "code": "9",
+          "title": "Barang Bawaanku",
+          "goal": "Menyebut barang bawaan dan menanyakan punya siapa",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u5-l1",
-              "title": "Salam kenal",
+              "id": "f-u9-l1",
+              "title": "Menunjuk ini, itu, dan yang di sana",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u5-l2",
-              "title": "Pekerjaan",
+              "id": "f-u9-l2",
+              "title": "Menyebut isi tas",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u5-l3",
-              "title": "Dari mana?",
+              "id": "f-u9-l3",
+              "title": "Bertanya punya siapa",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u5-l4",
-              "title": "Kenalan di kota",
+              "id": "f-u9-l4",
+              "title": "Praktik: payung ketinggalan",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u5-test",
-            "title": "Ulangan unit 5",
+            "id": "f-u9-test",
+            "title": "Ulangan unit 9",
             "playable": true
           },
           "items": [
-            "pattern:wa-desu",
-            "pattern:san",
-            "vocab:hajimemashite",
-            "vocab:watashi",
-            "vocab:yoroshiku",
-            "vocab:kochira",
-            "vocab:onamae",
+            "vocab:kutsu",
+            "vocab:tokei",
+            "vocab:megane",
+            "vocab:boushi",
+            "vocab:are",
+            "vocab:kasa",
+            "vocab:kaban",
+            "vocab:hon",
+            "vocab:saifu",
+            "vocab:kagi",
+            "vocab:keitai",
+            "pattern:no",
+            "pattern:no-mono",
             "vocab:dare",
-            "vocab:anohito",
-            "vocab:gakusei",
-            "vocab:sensei",
-            "vocab:isha",
-            "pattern:jin",
-            "vocab:nihon",
-            "vocab:kankoku",
-            "vocab:indoneshia",
-            "vocab:amerika"
+            "vocab:wasuremono",
+            "vocab:ja"
           ],
           "words": [
-            "vocab:gakusei",
-            "vocab:sensei",
-            "vocab:isha",
-            "vocab:nihon",
-            "vocab:kankoku",
-            "vocab:indoneshia",
-            "vocab:amerika"
+            "vocab:kutsu",
+            "vocab:tokei",
+            "vocab:megane",
+            "vocab:boushi",
+            "vocab:kasa",
+            "vocab:kaban",
+            "vocab:hon",
+            "vocab:saifu",
+            "vocab:kagi",
+            "vocab:keitai"
           ]
         },
         {
-          "id": "k1-u6",
-          "stage": 18,
+          "id": "f-u10",
+          "stage": 31,
           "order": 2,
-          "code": "6",
-          "title": "Punya Siapa?",
-          "goal": "Menyebut milik, keluarga, dan teman",
+          "code": "10",
+          "title": "Keluarga dan Teman",
+          "goal": "Bercerita tentang keluarga, teman, dan hewan peliharaan",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u6-l1",
-              "title": "Milik saya",
+              "id": "f-u10-l1",
+              "title": "Mengenalkan keluargaku",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u6-l2",
-              "title": "Punya siapa?",
+              "id": "f-u10-l2",
+              "title": "Bercerita tentang temanku",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u6-l3",
-              "title": "Saya juga",
+              "id": "f-u10-l3",
+              "title": "Bercerita tentang hewan peliharaan",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u6-l4",
-              "title": "Keluargaku",
+              "id": "f-u10-l4",
+              "title": "Praktik: lihat foto keluarga",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u6-test",
-            "title": "Ulangan unit 6",
+            "id": "f-u10-test",
+            "title": "Ulangan unit 10",
             "playable": true
           },
           "items": [
-            "pattern:no",
-            "vocab:tomodachi",
-            "vocab:namae",
-            "vocab:nihongo",
-            "vocab:eigo",
-            "pattern:no-mono",
-            "vocab:keitai",
-            "pattern:mo",
-            "vocab:kazoku",
             "vocab:haha",
             "vocab:chichi",
+            "vocab:kazoku",
+            "vocab:tomodachi",
+            "vocab:anohito",
             "vocab:neko",
-            "vocab:inu"
+            "vocab:inu",
+            "vocab:petto",
+            "vocab:namae"
           ],
           "words": [
-            "vocab:tomodachi",
-            "vocab:namae",
-            "vocab:keitai",
-            "vocab:kazoku",
             "vocab:haha",
             "vocab:chichi",
+            "vocab:kazoku",
+            "vocab:tomodachi",
             "vocab:neko",
-            "vocab:inu"
+            "vocab:inu",
+            "vocab:petto",
+            "vocab:namae"
           ]
         }
       ]
@@ -544,143 +801,123 @@
     {
       "id": 19,
       "city": "fukuoka",
-      "number": 4,
+      "number": 6,
       "level": "N5",
-      "title": "Di Kota",
+      "title": "Tempat dan Arah",
       "exam": {
         "id": "tahap-19-ujian",
-        "title": "Ujian Tahap 4",
-        "badge": "jago-katakana"
+        "title": "Ujian Tahap 6",
+        "badge": "penunjuk-jalan"
       },
-      "summary": "Membaca katakana di menu dan papan, lalu mencari toilet, stasiun, dan toko.",
+      "summary": "Mengenali tempat penting di kota, menanyakan letaknya, dan memahami arah.",
       "units": [
         {
-          "id": "k1-u7",
+          "id": "f-u11",
           "stage": 19,
           "order": 1,
-          "code": "7",
-          "title": "Katakana di Kota",
-          "goal": "Membaca kata serapan di menu, papan, dan toko",
+          "code": "11",
+          "title": "Tempat di Kota",
+          "goal": "Mengenali dan menyebut tempat penting di kota",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u7-l1",
-              "title": "Kopi dan jus",
+              "id": "f-u11-l1",
+              "title": "Mencari toilet dan hotel",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u7-l2",
-              "title": "Naik apa?",
+              "id": "f-u11-l2",
+              "title": "Menyebut stasiun, rumah sakit, dan toko",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u7-l3",
-              "title": "Barang-barang",
+              "id": "f-u11-l3",
+              "title": "Mencari pintu masuk dan keluar",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u7-l4",
-              "title": "Di kafe",
+              "id": "f-u11-l4",
+              "title": "Praktik: membaca papan di stasiun",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u7-test",
-            "title": "Ulangan unit 7",
+            "id": "f-u11-test",
+            "title": "Ulangan unit 11",
             "playable": true
           },
           "items": [
-            "vocab:koohii",
-            "vocab:juusu",
-            "vocab:keeki",
-            "vocab:pan",
-            "vocab:sandoicchi",
-            "vocab:sarada",
-            "vocab:basu",
-            "vocab:takushii",
-            "vocab:hoteru",
             "vocab:toire",
-            "vocab:depaato",
+            "vocab:hoteru",
+            "vocab:eki",
+            "vocab:byouin",
+            "vocab:mise",
+            "vocab:deguchi",
+            "vocab:iriguchi",
             "vocab:erebeetaa",
-            "vocab:terebi",
-            "vocab:kamera",
-            "vocab:anime",
-            "vocab:geemu",
-            "vocab:nooto",
-            "vocab:pen",
-            "vocab:menyuu"
+            "vocab:kaisatsu",
+            "vocab:annaijo"
           ],
           "words": [
-            "vocab:koohii",
-            "vocab:juusu",
-            "vocab:keeki",
-            "vocab:pan",
-            "vocab:sandoicchi",
-            "vocab:sarada",
-            "vocab:basu",
-            "vocab:takushii",
-            "vocab:hoteru",
             "vocab:toire",
-            "vocab:depaato",
+            "vocab:hoteru",
+            "vocab:eki",
+            "vocab:byouin",
+            "vocab:mise",
             "vocab:erebeetaa",
-            "vocab:terebi",
-            "vocab:kamera",
-            "vocab:anime",
-            "vocab:geemu",
-            "vocab:nooto",
-            "vocab:pen",
-            "vocab:menyuu"
+            "vocab:kaisatsu",
+            "vocab:annaijo"
           ]
         },
         {
-          "id": "k1-u8",
+          "id": "f-u12",
           "stage": 19,
           "order": 2,
-          "code": "8",
+          "code": "12",
           "title": "Di Mana?",
-          "goal": "Mencari toilet, stasiun, dan toko",
+          "goal": "Menanyakan letak tempat dan memahami arah yang ditunjukkan",
           "romajiMode": "always",
           "lessons": [
             {
-              "id": "k1-u8-l1",
-              "title": "Di sini",
+              "id": "f-u12-l1",
+              "title": "Bilang di sini, di situ, dan di sana",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u8-l2",
-              "title": "Di mana?",
+              "id": "f-u12-l2",
+              "title": "Bertanya di mana",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u8-l3",
-              "title": "Di stasiun",
+              "id": "f-u12-l3",
+              "title": "Menunjukkan arah",
               "kind": "pola",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             },
             {
-              "id": "k1-u8-l4",
-              "title": "Tersesat",
+              "id": "f-u12-l4",
+              "title": "Praktik: tersesat di stasiun",
               "kind": "cerita",
-              "sessions": 3,
-              "playableSessions": 3
+              "sessions": 2,
+              "playableSessions": 2
             }
           ],
           "test": {
-            "id": "k1-u8-test",
-            "title": "Ulangan unit 8",
+            "id": "f-u12-test",
+            "title": "Ulangan unit 12",
             "playable": true
           },
           "items": [
@@ -690,13 +927,292 @@
             "vocab:asoko",
             "pattern:doko",
             "vocab:doko",
-            "vocab:deguchi",
-            "vocab:iriguchi",
-            "vocab:eki",
-            "vocab:byouin",
-            "vocab:kuruma"
+            "vocab:hoomu",
+            "vocab:achira",
+            "vocab:massugu",
+            "vocab:sugu"
           ],
-          "words": ["vocab:eki", "vocab:byouin", "vocab:kuruma"]
+          "words": ["vocab:hoomu"]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "city": "fukuoka",
+      "number": 7,
+      "level": "N5",
+      "title": "Toko dan Konbini",
+      "exam": {
+        "id": "tahap-32-ujian",
+        "title": "Ujian Tahap 7",
+        "badge": "raja-konbini"
+      },
+      "summary": "Belanja di minimarket dan toko: memilih, menjawab kasir, membayar, dan mencari barang.",
+      "units": [
+        {
+          "id": "f-u13",
+          "stage": 32,
+          "order": 1,
+          "code": "13",
+          "title": "Di Konbini",
+          "goal": "Membeli makanan di minimarket dan menjawab pertanyaan kasir",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u13-l1",
+              "title": "Memilih roti dan nasi kepal",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u13-l2",
+              "title": "Menjawab soal kantong dan dihangatkan",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u13-l3",
+              "title": "Membayar di kasir",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u13-l4",
+              "title": "Praktik: belanja di konbini",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u13-test",
+            "title": "Ulangan unit 13",
+            "playable": true
+          },
+          "items": [
+            "vocab:konbini",
+            "vocab:pan",
+            "vocab:onigiri",
+            "vocab:sandoicchi",
+            "vocab:sarada",
+            "vocab:fukuro",
+            "vocab:atatamemasuka",
+            "vocab:kaado",
+            "vocab:reshiito",
+            "pattern:to"
+          ],
+          "words": [
+            "vocab:konbini",
+            "vocab:pan",
+            "vocab:onigiri",
+            "vocab:sandoicchi",
+            "vocab:sarada",
+            "vocab:fukuro",
+            "vocab:kaado",
+            "vocab:reshiito"
+          ]
+        },
+        {
+          "id": "f-u14",
+          "stage": 32,
+          "order": 2,
+          "code": "14",
+          "title": "Di Toko",
+          "goal": "Mencari dan membeli barang di toko dan toserba",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u14-l1",
+              "title": "Mencari barang elektronik",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u14-l2",
+              "title": "Membeli alat tulis",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u14-l3",
+              "title": "Bertanya letak barang di toserba",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u14-l4",
+              "title": "Praktik: beli oleh-oleh",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u14-test",
+            "title": "Ulangan unit 14",
+            "playable": true
+          },
+          "items": [
+            "vocab:terebi",
+            "vocab:kamera",
+            "vocab:geemu",
+            "vocab:anime",
+            "vocab:nooto",
+            "vocab:pen",
+            "vocab:enpitsu",
+            "vocab:keshigomu",
+            "vocab:depaato",
+            "vocab:misetekudasai",
+            "vocab:omiyage"
+          ],
+          "words": [
+            "vocab:terebi",
+            "vocab:kamera",
+            "vocab:geemu",
+            "vocab:anime",
+            "vocab:nooto",
+            "vocab:pen",
+            "vocab:enpitsu",
+            "vocab:depaato",
+            "vocab:omiyage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "city": "fukuoka",
+      "number": 8,
+      "level": "N5",
+      "title": "Jalan-jalan",
+      "exam": {
+        "id": "tahap-33-ujian",
+        "title": "Ujian Tahap 8",
+        "badge": "penjelajah-fukuoka"
+      },
+      "summary": "Naik bus, kereta, dan taksi, lalu menjalani sehari penuh di Fukuoka dengan semua yang sudah kamu pelajari.",
+      "units": [
+        {
+          "id": "f-u15",
+          "stage": 33,
+          "order": 1,
+          "code": "15",
+          "title": "Naik Kendaraan",
+          "goal": "Memilih kendaraan dan minta diantar ke tujuan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u15-l1",
+              "title": "Mencari bus, taksi, dan kereta",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u15-l2",
+              "title": "Minta diantar ke tujuan",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u15-l3",
+              "title": "Bicara soal mobil dan sepeda",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u15-l4",
+              "title": "Praktik: naik taksi ke hotel",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u15-test",
+            "title": "Ulangan unit 15",
+            "playable": true
+          },
+          "items": [
+            "vocab:basu",
+            "vocab:takushii",
+            "vocab:densha",
+            "pattern:made-onegai",
+            "vocab:ekimae",
+            "vocab:kuruma",
+            "vocab:jitensha",
+            "vocab:otsuri",
+            "vocab:kokodeiidesu"
+          ],
+          "words": [
+            "vocab:basu",
+            "vocab:takushii",
+            "vocab:densha",
+            "vocab:kuruma",
+            "vocab:jitensha",
+            "vocab:otsuri"
+          ]
+        },
+        {
+          "id": "f-u16",
+          "stage": 33,
+          "order": 2,
+          "code": "16",
+          "title": "Sehari di Fukuoka",
+          "goal": "Menjalani sehari penuh di kota: bertemu orang, makan, belanja, dan mencari jalan",
+          "romajiMode": "always",
+          "lessons": [
+            {
+              "id": "f-u16-l1",
+              "title": "Menyapa dan kenalan lagi",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u16-l2",
+              "title": "Memesan dan membayar",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u16-l3",
+              "title": "Bertanya jalan",
+              "kind": "pola",
+              "sessions": 2,
+              "playableSessions": 2
+            },
+            {
+              "id": "f-u16-l4",
+              "title": "Praktik: hari terakhir di Fukuoka",
+              "kind": "cerita",
+              "sessions": 2,
+              "playableSessions": 2
+            }
+          ],
+          "test": {
+            "id": "f-u16-test",
+            "title": "Ulangan unit 16",
+            "playable": true
+          },
+          "items": [
+            "vocab:ohisashiburidesu",
+            "vocab:matakondo",
+            "vocab:osusume",
+            "vocab:okaikei",
+            "vocab:kado",
+            "vocab:mukou"
+          ],
+          "words": ["vocab:okaikei"]
         }
       ]
     },
@@ -757,7 +1273,6 @@
             "playable": true
           },
           "items": [
-            "pattern:to",
             "pattern:ima-nanji",
             "vocab:ima",
             "vocab:nanji",
@@ -917,7 +1432,6 @@
             "pattern:de-ikimasu",
             "pattern:to-ikimasu",
             "pattern:yo",
-            "vocab:densha",
             "vocab:aruite",
             "vocab:hitoride",
             "vocab:itsu",
@@ -928,14 +1442,7 @@
             "kanji:三",
             "kanji:四"
           ],
-          "words": [
-            "vocab:gakkou",
-            "vocab:uchi",
-            "vocab:suupaa",
-            "vocab:densha",
-            "vocab:tanjoubi",
-            "vocab:hikouki"
-          ]
+          "words": ["vocab:gakkou", "vocab:uchi", "vocab:suupaa", "vocab:tanjoubi", "vocab:hikouki"]
         },
         {
           "id": "u4b",
@@ -1073,7 +1580,6 @@
             "vocab:pasokon",
             "vocab:meeru",
             "vocab:okurimasu",
-            "vocab:raamen",
             "vocab:yatai",
             "vocab:mentaiko",
             "pattern:ni-agemasu",
@@ -1093,7 +1599,7 @@
             "vocab:korekara",
             "vocab:shukudai",
             "vocab:nimotsu",
-            "vocab:omiyage",
+            "vocab:tokei",
             "vocab:ryokou",
             "vocab:okaasan",
             "vocab:otousan",
@@ -1108,14 +1614,13 @@
             "vocab:supuun",
             "vocab:pasokon",
             "vocab:meeru",
-            "vocab:raamen",
             "vocab:yatai",
             "vocab:purezento",
             "vocab:hana",
             "vocab:hirugohan",
             "vocab:shukudai",
             "vocab:nimotsu",
-            "vocab:omiyage",
+            "vocab:tokei",
             "vocab:ryokou"
           ]
         },
@@ -1262,9 +1767,7 @@
             "vocab:jouzu",
             "vocab:heta",
             "vocab:ryouri",
-            "vocab:wakarimasu",
             "vocab:kanji",
-            "vocab:sukoshi",
             "pattern:ga-arimasu",
             "pattern:kara-alasan",
             "pattern:donna",
@@ -1626,7 +2129,6 @@
             "pattern:tai",
             "pattern:ni-ikimasu",
             "vocab:hoshii",
-            "vocab:jitensha",
             "vocab:umi",
             "vocab:kaimono",
             "vocab:oyogimasu",
@@ -1643,9 +2145,7 @@
             "pattern:te-kudasai",
             "vocab:machimasu",
             "vocab:misemasu",
-            "vocab:yukkuri",
             "vocab:hanashimasu",
-            "vocab:mouichido",
             "vocab:iimasu",
             "vocab:mado",
             "vocab:akemasu",
@@ -1665,7 +2165,6 @@
             "kanji:古"
           ],
           "words": [
-            "vocab:jitensha",
             "vocab:umi",
             "vocab:kaimono",
             "vocab:sanpo",
@@ -1729,6 +2228,7 @@
             "vocab:denwashimasu",
             "vocab:toshokan",
             "vocab:dame",
+            "vocab:kutsu",
             "pattern:te-imasu-keadaan",
             "vocab:sumimasu",
             "vocab:toukyou",
@@ -1751,7 +2251,6 @@
             "vocab:douyatte",
             "vocab:okane",
             "vocab:kippu",
-            "vocab:kaado",
             "vocab:iremasu",
             "vocab:me",
             "vocab:se",
@@ -1766,6 +2265,7 @@
           ],
           "words": [
             "vocab:toshokan",
+            "vocab:kutsu",
             "vocab:toukyou",
             "vocab:ginkou",
             "vocab:denwabangou",
@@ -1774,7 +2274,6 @@
             "vocab:te",
             "vocab:okane",
             "vocab:kippu",
-            "vocab:kaado",
             "vocab:me",
             "vocab:se"
           ]
@@ -2122,6 +2621,8 @@
             "playable": true
           },
           "items": [
+            "vocab:megane",
+            "vocab:boushi",
             "pattern:meishi-shuushoku",
             "vocab:kakemasu",
             "vocab:kaburimasu",
@@ -2140,7 +2641,6 @@
             "pattern:to-jouken",
             "pattern:wo-idou",
             "vocab:michi",
-            "vocab:massugu",
             "vocab:magarimasu",
             "vocab:shingou",
             "vocab:watarimasu",
@@ -2157,6 +2657,8 @@
             "kanji:道"
           ],
           "words": [
+            "vocab:megane",
+            "vocab:boushi",
             "vocab:ie",
             "vocab:shatsu",
             "vocab:zubon",
@@ -3203,6 +3705,7 @@
             "playable": true
           },
           "items": [
+            "vocab:sakana",
             "pattern:shieki",
             "vocab:tenchou",
             "pattern:shieki-kyoka",
@@ -3212,7 +3715,7 @@
             "vocab:epuron",
             "kanji:考"
           ],
-          "words": ["vocab:tenchou", "vocab:reji", "vocab:epuron"]
+          "words": ["vocab:sakana", "vocab:tenchou", "vocab:reji", "vocab:epuron"]
         }
       ]
     },
@@ -3626,7 +4129,6 @@
             "vocab:kan",
             "vocab:sutemasu",
             "vocab:wakemasu",
-            "vocab:fukuro",
             "vocab:ruuru",
             "vocab:kairanban",
             "kanji:夜",
@@ -3643,7 +4145,6 @@
             "vocab:shigengomi",
             "vocab:bin",
             "vocab:kan",
-            "vocab:fukuro",
             "vocab:kairanban"
           ]
         }
@@ -4229,7 +4730,6 @@
             "vocab:shimekiri",
             "pattern:niyotte",
             "pattern:toshite",
-            "vocab:chigaimasu",
             "vocab:sorezore",
             "vocab:borantia",
             "vocab:sankashimasu",
@@ -4738,6 +5238,7 @@
             "vocab:koutai",
             "vocab:obentou",
             "vocab:aji",
+            "vocab:niku",
             "pattern:tabi-ni",
             "vocab:yasai",
             "vocab:satou",
@@ -4749,6 +5250,7 @@
             "vocab:zairyou",
             "vocab:manaita",
             "vocab:kirimasu",
+            "vocab:tamago",
             "vocab:yudemasu",
             "vocab:tsukurikata",
             "kanji:当",
@@ -4763,12 +5265,14 @@
           "words": [
             "vocab:touban",
             "vocab:obentou",
+            "vocab:niku",
             "vocab:yasai",
             "vocab:satou",
             "vocab:shouyu",
             "vocab:nabe",
             "vocab:zairyou",
-            "vocab:manaita"
+            "vocab:manaita",
+            "vocab:tamago"
           ]
         },
         {
@@ -4852,8 +5356,8 @@
     {
       "id": "fokus-budaya",
       "reason": "budaya",
-      "requires": "k1-u8",
-      "stage": 19,
+      "requires": "f-u16",
+      "stage": 33,
       "order": 0,
       "code": "Fokus",
       "title": "Budaya Pop",
@@ -4885,8 +5389,8 @@
     {
       "id": "fokus-kerja",
       "reason": "kerja",
-      "requires": "k1-u8",
-      "stage": 19,
+      "requires": "f-u16",
+      "stage": 33,
       "order": 0,
       "code": "Fokus",
       "title": "Di Tempat Kerja",
@@ -4897,7 +5401,6 @@
         "vocab:yasumi",
         "vocab:shigoto",
         "vocab:denwa",
-        "vocab:wakarimashita",
         "vocab:otsukaresama"
       ],
       "lessons": [
@@ -4925,8 +5428,8 @@
     {
       "id": "fokus-studi",
       "reason": "studi",
-      "requires": "k1-u8",
-      "stage": 19,
+      "requires": "f-u16",
+      "stage": 33,
       "order": 0,
       "code": "Fokus",
       "title": "Di Sekolah",
@@ -4964,14 +5467,14 @@
     {
       "id": "fokus-penasaran",
       "reason": "penasaran",
-      "requires": "k1-u8",
-      "stage": 19,
+      "requires": "f-u16",
+      "stage": 33,
       "order": 0,
       "code": "Fokus",
       "title": "Jalan-jalan",
       "goal": "Bertanya tempat saat jalan-jalan di Jepang",
       "romajiMode": "always",
-      "items": ["vocab:densha", "vocab:kippu", "vocab:konbini", "vocab:chizu"],
+      "items": ["vocab:kippu", "vocab:chizu"],
       "lessons": [
         {
           "id": "fokus-penasaran-l1",

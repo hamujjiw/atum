@@ -37,7 +37,7 @@
                 "jp": "残念",
                 "audioText": "ざんねん"
               },
-              "choices": ["sayang sekali, kecewa", "benci, tidak suka", "benar, sungguh"],
+              "choices": ["sayang sekali, kecewa", "suka", "benci, tidak suka"],
               "answer": "sayang sekali, kecewa",
               "items": ["vocab:zannen"]
             },
@@ -48,7 +48,7 @@
                 "jp": "今度",
                 "audioText": "こんど"
               },
-              "choices": ["lain kali, nanti", "sama sekali (tidak)", "lebih, lagi"],
+              "choices": ["lain kali, nanti", "lurus", "sampai repot-repot"],
               "answer": "lain kali, nanti",
               "items": ["vocab:kondo"]
             },
@@ -62,7 +62,7 @@
               "choices": [
                 "Seharusnya saya datang lebih awal.",
                 "Sebaiknya datang lebih awal.",
-                "Saya tidak pandai bangun pagi."
+                "Saya ingin mendaki lebih tinggi lagi."
               ],
               "answer": "Seharusnya saya datang lebih awal.",
               "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
@@ -71,11 +71,17 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Sayang sekali, ya."
+                "id": "Lain kali, ayo makan bareng."
               },
-              "tokens": ["それ", "は", "残念", "です", "ね"],
-              "distractors": ["今度", "んですか"],
-              "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
+              "tokens": ["今度", "いっしょに", "ごはん", "を", "食べましょう"],
+              "distractors": ["残念", "だけ"],
+              "items": [
+                "pattern:mashou",
+                "vocab:kondo",
+                "vocab:issho",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q5",
@@ -85,7 +91,7 @@
                 "before": "もっと早く",
                 "after": "ほうがいいです。"
               },
-              "choices": ["来た", "てつだった", "くらべた"],
+              "choices": ["来た", "冷めた", "使った"],
               "answer": "来た",
               "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
             },
@@ -98,7 +104,7 @@
               "choices": [
                 "残念ですが、あしたは行けません。",
                 "それは残念ですね。",
-                "あしたは休みですか。"
+                "このシャツは母が買ったシャツです。"
               ],
               "answer": "残念ですが、あしたは行けません。",
               "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"]
@@ -107,11 +113,35 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "今度、いっしょにごはんを食べましょう。",
-                "audioText": "こんど いっしょにごはんをたべましょう"
+                "jp": "それは残念ですね。",
+                "audioText": "それはざんねんですね"
               },
-              "tokens": ["Lain", "kali", "ayo", "makan", "bareng"],
-              "distractors": ["donat", "hotel", "tiba-tiba"],
+              "tokens": ["Sayang", "sekali", "ya"],
+              "distractors": ["ringan", "kesehatan", "memancing"],
+              "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "ざんねんですが あしたはいけません",
+              "choices": [
+                "残念ですが、あしたは行けません。",
+                "それは残念ですね。",
+                "あしたのおべんとうは、私が作ります。"
+              ],
+              "answer": "残念ですが、あしたは行けません。",
+              "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Lain kali, ayo makan bareng.",
+                "before": "",
+                "after": "、いっしょにごはんを食べましょう。"
+              },
+              "choices": ["今度", "まっすぐ", "もし"],
+              "answer": "今度",
               "items": [
                 "pattern:mashou",
                 "vocab:kondo",
@@ -121,74 +151,44 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "もっとはやくきたほうがいいです",
-              "choices": [
-                "もっと早く来たほうがいいです。",
-                "ねぶそくのときは、早く寝たほうがいいです。",
-                "早く寝たほうがいいです。"
-              ],
-              "answer": "もっと早く来たほうがいいです。",
-              "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Sayang sekali, ya.",
-                "before": "それは",
-                "after": "ですね。"
-              },
-              "choices": ["残念", "じみ", "だいじょうぶ"],
-              "answer": "残念",
-              "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Seharusnya saya datang lebih awal."
+                "id": "Sayang sekali, ya."
               },
-              "tokens": ["もっと", "早く", "来れば", "よかった", "です"],
-              "distractors": ["今度", "で"],
-              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
+              "tokens": ["それ", "は", "残念", "です", "ね"],
+              "distractors": ["今度", "ところです"],
+              "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "残念ですが、あしたは行けません。",
-                "audioText": "ざんねんですが あしたはいけません"
+                "jp": "もっと早く来たほうがいいです。",
+                "audioText": "もっとはやくきたほうがいいです"
               },
               "choices": [
-                "Sayang sekali, besok saya tidak bisa pergi.",
-                "Sayang sekali, ya.",
-                "Saya payah dalam memasak."
+                "Sebaiknya datang lebih awal.",
+                "Kalau kurang tidur, sebaiknya tidur lebih cepat.",
+                "Hari ini sebaiknya tidur lebih awal."
               ],
-              "answer": "Sayang sekali, besok saya tidak bisa pergi.",
-              "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"],
+              "answer": "Sebaiknya datang lebih awal.",
+              "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Lain kali, ayo makan bareng."
+                "id": "Seharusnya saya datang lebih awal."
               },
               "choices": [
-                "今度、いっしょにごはんを食べましょう。",
-                "いっしょにごはんを食べませんか。",
-                "スプーンでごはんを食べます。"
+                "もっと早く来ればよかったです。",
+                "もっと早く来たほうがいいです。",
+                "もっと上まで登りたいです。"
               ],
-              "answer": "今度、いっしょにごはんを食べましょう。",
-              "items": [
-                "pattern:mashou",
-                "vocab:kondo",
-                "vocab:issho",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ],
+              "answer": "もっと早く来ればよかったです。",
+              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"],
               "bare": true
             }
           ]
@@ -202,7 +202,7 @@
                 "jp": "いっぱい",
                 "audioText": "いっぱい"
               },
-              "choices": ["banyak, penuh", "lain kali, nanti", "pertama kali"],
+              "choices": ["banyak, penuh", "lain kali, nanti", "segera; dekat sekali"],
               "answer": "banyak, penuh",
               "items": ["vocab:ippai"]
             },
@@ -231,82 +231,21 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Lain kali, ayo makan bareng."
+                "id": "Sayang sekali, ya."
               },
-              "tokens": ["今度", "いっしょに", "ごはん", "を", "食べましょう"],
-              "distractors": ["残念", "から"],
-              "items": [
-                "pattern:mashou",
-                "vocab:kondo",
-                "vocab:issho",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Seharusnya semalam saya tidak minum kopi.",
-                "before": "ゆうべ、コーヒーを",
-                "after": "よかったです。"
-              },
-              "choices": ["飲まなければ", "ゆれなければ", "歩かなければ"],
-              "answer": "飲まなければ",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:yuube",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya mengambil banyak foto."
-              },
-              "choices": [
-                "写真をいっぱいとりました。",
-                "写真をもっといっぱいとればよかったです。",
-                "ちゅうかがいで、写真をたくさんとりました。"
-              ],
-              "answer": "写真をいっぱいとりました。",
-              "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "それは残念ですね。",
-                "audioText": "それはざんねんですね"
-              },
-              "tokens": ["Sayang", "sekali", "ya"],
-              "distractors": ["hiragana", "kamar", "kanan"],
+              "tokens": ["それ", "は", "残念", "です", "ね"],
+              "distractors": ["いっぱい", "か"],
               "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "もっとはやくくればよかったです",
-              "choices": [
-                "もっと早く来ればよかったです。",
-                "写真をもっといっぱいとればよかったです。",
-                "もっと早く来たほうがいいです。"
-              ],
-              "answer": "もっと早く来ればよかったです。",
-              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
-            },
-            {
-              "id": "q8",
+              "id": "q4",
               "type": "L09",
               "prompt": {
                 "id": "Seharusnya saya mengambil lebih banyak foto.",
                 "before": "写真をもっと",
                 "after": "とればよかったです。"
               },
-              "choices": ["いっぱい", "今度", "たしか"],
+              "choices": ["いっぱい", "今度", "ずっと"],
               "answer": "いっぱい",
               "items": [
                 "pattern:ba-yokatta",
@@ -316,211 +255,9 @@
                 "vocab:torimasu",
                 "vocab:ii"
               ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Seharusnya semalam saya tidak minum kopi."
-              },
-              "tokens": ["ゆうべ", "コーヒー", "を", "飲まなければ", "よかった", "です"],
-              "distractors": ["残念", "ところです"],
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:yuube",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "写真をもっといっぱいとればよかったです。",
-                "audioText": "しゃしんをもっといっぱいとればよかったです"
-              },
-              "choices": [
-                "Seharusnya saya mengambil lebih banyak foto.",
-                "Seharusnya saya datang lebih awal.",
-                "Seharusnya saya tidak beli baju itu."
-              ],
-              "answer": "Seharusnya saya mengambil lebih banyak foto.",
-              "items": [
-                "pattern:ba-yokatta",
-                "vocab:shashin",
-                "vocab:motto",
-                "vocab:ippai",
-                "vocab:torimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Seharusnya saya tidak beli baju itu."
-              },
-              "choices": [
-                "あのふくを買わなければよかったです。",
-                "写真をもっといっぱいとればよかったです。",
-                "ゆうべ、コーヒーを飲まなければよかったです。"
-              ],
-              "answer": "あのふくを買わなければよかったです。",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:ano",
-                "vocab:fuku",
-                "vocab:kaimasu",
-                "vocab:ii"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "今度、いっしょにごはんを食べましょう。",
-                "audioText": "こんど いっしょにごはんをたべましょう"
-              },
-              "tokens": ["Lain", "kali", "ayo", "makan", "bareng"],
-              "distractors": ["memanggil", "festival", "terkenal"],
-              "items": [
-                "pattern:mashou",
-                "vocab:kondo",
-                "vocab:issho",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Seharusnya saya mengambil lebih banyak foto."
-              },
-              "tokens": ["写真", "を", "もっと", "いっぱい", "とれば", "よかった", "です"],
-              "distractors": ["残念", "ながら"],
-              "items": [
-                "pattern:ba-yokatta",
-                "vocab:shashin",
-                "vocab:motto",
-                "vocab:ippai",
-                "vocab:torimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya mengambil banyak foto.",
-                "before": "写真を",
-                "after": "とりました。"
-              },
-              "choices": ["いっぱい", "今度", "まっすぐ"],
-              "answer": "いっぱい",
-              "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Seharusnya saya tidak beli baju itu."
-              },
-              "choices": [
-                "あのふくを買わなければよかったです。",
-                "写真をもっといっぱいとればよかったです。",
-                "ゆうべ、コーヒーを飲まなければよかったです。"
-              ],
-              "answer": "あのふくを買わなければよかったです。",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:ano",
-                "vocab:fuku",
-                "vocab:kaimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "もっと早く来ればよかったです。",
-                "audioText": "もっとはやくくればよかったです"
-              },
-              "tokens": ["Seharusnya", "saya", "datang", "lebih", "awal"],
-              "distractors": ["masuk", "toko", "murah"],
-              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "ざんねんですが あしたはいけません",
-              "choices": [
-                "残念ですが、あしたは行けません。",
-                "それは残念ですね。",
-                "私は、じみな色のふくが好きです。"
-              ],
-              "answer": "残念ですが、あしたは行けません。",
-              "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Seharusnya semalam saya tidak minum kopi.",
-                "before": "",
-                "after": "、コーヒーを飲まなければよかったです。"
-              },
-              "choices": ["ゆうべ", "いじんかん", "男の子"],
-              "answer": "ゆうべ",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:yuube",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Sebaiknya datang lebih awal."
-              },
-              "tokens": ["もっと", "早く", "来た", "ほう", "が", "いいです"],
-              "distractors": ["いっぱい", "ね"],
-              "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "今度、いっしょにごはんを食べましょう。",
-                "audioText": "こんど いっしょにごはんをたべましょう"
-              },
-              "choices": [
-                "Lain kali, ayo makan bareng.",
-                "Maukah makan bersama?",
-                "Saya datang tanpa sarapan."
-              ],
-              "answer": "Lain kali, ayo makan bareng.",
-              "items": [
-                "pattern:mashou",
-                "vocab:kondo",
-                "vocab:issho",
-                "vocab:gohan",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Seharusnya semalam saya tidak minum kopi."
@@ -536,6 +273,257 @@
                 "vocab:yuube",
                 "vocab:koohii",
                 "vocab:nomimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "今度、いっしょにごはんを食べましょう。",
+                "audioText": "こんど いっしょにごはんをたべましょう"
+              },
+              "tokens": ["Lain", "kali", "ayo", "makan", "bareng"],
+              "distractors": ["besok", "bagaimana", "stasiun"],
+              "items": [
+                "pattern:mashou",
+                "vocab:kondo",
+                "vocab:issho",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "しゃしんをいっぱいとりました",
+              "choices": [
+                "写真をいっぱいとりました。",
+                "写真をもっといっぱいとればよかったです。",
+                "ちゅうかがいで、写真をたくさんとりました。"
+              ],
+              "answer": "写真をいっぱいとりました。",
+              "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Seharusnya saya datang lebih awal.",
+                "before": "もっと早く",
+                "after": "よかったです。"
+              },
+              "choices": ["来れば", "歩けば", "ふれば"],
+              "answer": "来れば",
+              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Seharusnya saya datang lebih awal."
+              },
+              "tokens": ["もっと", "早く", "来れば", "よかった", "です"],
+              "distractors": ["今度", "や"],
+              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "写真をいっぱいとりました。",
+                "audioText": "しゃしんをいっぱいとりました"
+              },
+              "choices": [
+                "Saya mengambil banyak foto.",
+                "Seharusnya saya mengambil lebih banyak foto.",
+                "Saya banyak foto-foto di Pecinan."
+              ],
+              "answer": "Saya mengambil banyak foto.",
+              "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Seharusnya saya mengambil lebih banyak foto."
+              },
+              "choices": [
+                "写真をもっといっぱいとればよかったです。",
+                "ゆうべ、コーヒーを飲まなければよかったです。",
+                "もっと早く来ればよかったです。"
+              ],
+              "answer": "写真をもっといっぱいとればよかったです。",
+              "items": [
+                "pattern:ba-yokatta",
+                "vocab:shashin",
+                "vocab:motto",
+                "vocab:ippai",
+                "vocab:torimasu",
+                "vocab:ii"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "あのふくを買わなければよかったです。",
+                "audioText": "あのふくをかわなければよかったです"
+              },
+              "tokens": ["Seharusnya", "saya", "tidak", "beli", "baju", "itu"],
+              "distractors": ["besar", "duduk", "dalam"],
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:ano",
+                "vocab:fuku",
+                "vocab:kaimasu",
+                "vocab:ii"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya mengambil banyak foto."
+              },
+              "tokens": ["写真", "を", "いっぱい", "とりました"],
+              "distractors": ["残念", "よ"],
+              "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Seharusnya saya datang lebih awal.",
+                "before": "もっと早く来れば",
+                "after": "です。"
+              },
+              "choices": ["よかった", "安かった", "忙しかった"],
+              "answer": "よかった",
+              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Seharusnya saya mengambil lebih banyak foto."
+              },
+              "choices": [
+                "写真をもっといっぱいとればよかったです。",
+                "もっと早く来ればよかったです。",
+                "ゆうべ、コーヒーを飲まなければよかったです。"
+              ],
+              "answer": "写真をもっといっぱいとればよかったです。",
+              "items": [
+                "pattern:ba-yokatta",
+                "vocab:shashin",
+                "vocab:motto",
+                "vocab:ippai",
+                "vocab:torimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "もっと早く来たほうがいいです。",
+                "audioText": "もっとはやくきたほうがいいです"
+              },
+              "tokens": ["Sebaiknya", "datang", "lebih", "awal"],
+              "distractors": ["supermarket", "menerima", "melakukan"],
+              "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "ゆうべ コーヒーをのまなければよかったです",
+              "choices": [
+                "ゆうべ、コーヒーを飲まなければよかったです。",
+                "あのふくを買わなければよかったです。",
+                "写真をもっといっぱいとればよかったです。"
+              ],
+              "answer": "ゆうべ、コーヒーを飲まなければよかったです。",
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:yuube",
+                "vocab:koohii",
+                "vocab:nomimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Seharusnya saya tidak beli baju itu.",
+                "before": "あのふくを",
+                "after": "よかったです。"
+              },
+              "choices": ["買わなければ", "できなければ", "動かなければ"],
+              "answer": "買わなければ",
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:ano",
+                "vocab:fuku",
+                "vocab:kaimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Sayang sekali, besok saya tidak bisa pergi."
+              },
+              "tokens": ["残念", "です", "が", "あした", "は", "行けません"],
+              "distractors": ["いっぱい", "から"],
+              "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "今度、いっしょにごはんを食べましょう。",
+                "audioText": "こんど いっしょにごはんをたべましょう"
+              },
+              "choices": [
+                "Lain kali, ayo makan bareng.",
+                "Maukah makan bersama?",
+                "Ayo makan bersama."
+              ],
+              "answer": "Lain kali, ayo makan bareng.",
+              "items": [
+                "pattern:mashou",
+                "vocab:kondo",
+                "vocab:issho",
+                "vocab:gohan",
+                "vocab:tabemasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Seharusnya saya tidak beli baju itu."
+              },
+              "choices": [
+                "あのふくを買わなければよかったです。",
+                "ゆうべ、コーヒーを飲まなければよかったです。",
+                "写真をもっといっぱいとればよかったです。"
+              ],
+              "answer": "あのふくを買わなければよかったです。",
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:ano",
+                "vocab:fuku",
+                "vocab:kaimasu",
                 "vocab:ii"
               ]
             },
@@ -559,7 +547,7 @@
                 "audioText": "ざんねんですが あしたはいけません"
               },
               "tokens": ["Sayang", "sekali", "besok", "saya", "tidak", "bisa", "pergi"],
-              "distractors": ["gunung", "membosankan", "menyentuh"],
+              "distractors": ["supermarket", "bertambah", "memancing"],
               "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"],
               "bare": true
             },
@@ -567,19 +555,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Seharusnya saya tidak beli baju itu.",
-                "before": "あのふくを買わなければ",
-                "after": "です。"
+                "id": "Sebaiknya datang lebih awal.",
+                "before": "もっと早く",
+                "after": "ほうがいいです。"
               },
-              "choices": ["よかった", "白かった", "すずしかった"],
-              "answer": "よかった",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:ano",
-                "vocab:fuku",
-                "vocab:kaimasu",
-                "vocab:ii"
-              ],
+              "choices": ["来た", "ためた", "付けた"],
+              "answer": "来た",
+              "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -622,7 +604,7 @@
               "prompt": {
                 "id": "acara perpisahan"
               },
-              "choices": ["お別れ会", "ざぶとん", "えきべん", "せんたくします"],
+              "choices": ["お別れ会", "医者", "作ります", "ゲーム"],
               "answer": "お別れ会",
               "items": ["vocab:owakarekai"]
             },
@@ -633,7 +615,7 @@
               "prompt": {
                 "id": "kartu pesan bersama"
               },
-              "choices": ["よせがき", "お別れ会", "七", "にわ"],
+              "choices": ["よせがき", "お別れ会", "かぎ", "上"],
               "answer": "よせがき",
               "items": ["vocab:yosegaki"]
             },
@@ -646,8 +628,8 @@
               },
               "choices": [
                 "Seharusnya saya menulis kartu pesannya lebih awal.",
-                "Seharusnya saya datang lebih awal.",
-                "Seharusnya saya belajar bahasa Jepang lebih banyak dulu."
+                "Seharusnya saya mengambil lebih banyak foto.",
+                "Seharusnya saya datang lebih awal."
               ],
               "answer": "Seharusnya saya menulis kartu pesannya lebih awal.",
               "items": [
@@ -676,11 +658,18 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Semua orang menulis kartu pesan untuk saya."
+                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu."
               },
-              "tokens": ["みんな", "が", "よせがき", "を", "書いて", "くれました"],
-              "distractors": ["今度", "で"],
-              "items": ["pattern:te-kuremasu", "vocab:yosegaki", "vocab:kakimasu", "vocab:kuremasu"]
+              "tokens": ["お別れ会", "の", "前", "に", "よせがき", "を", "書いて", "起きます"],
+              "distractors": ["いっぱい", "だけ"],
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:owakarekai",
+                "vocab:mae",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
+                "vocab:okimasu"
+              ]
             },
             {
               "id": "q6",
@@ -704,22 +693,15 @@
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu."
+                "id": "Semua orang menulis kartu pesan untuk saya."
               },
               "choices": [
+                "みんなが、よせがきを書いてくれました。",
                 "お別れ会の前に、よせがきを書いておきます。",
-                "隣のおばあさんが、お別れ会をしてくれました。",
-                "みんなが、よせがきを書いてくれました。"
+                "隣のおばあさんが、お別れ会をしてくれました。"
               ],
-              "answer": "お別れ会の前に、よせがきを書いておきます。",
-              "items": [
-                "pattern:te-okimasu",
-                "vocab:owakarekai",
-                "vocab:mae",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:okimasu"
-              ]
+              "answer": "みんなが、よせがきを書いてくれました。",
+              "items": ["pattern:te-kuremasu", "vocab:yosegaki", "vocab:kakimasu", "vocab:kuremasu"]
             },
             {
               "id": "q8",
@@ -729,7 +711,7 @@
                 "audioText": "となりのおばあさんが おわかれかいをしてくれました"
               },
               "tokens": ["Nenek", "sebelah", "mengadakan", "acara", "perpisahan", "untuk", "saya"],
-              "distractors": ["meneruskan", "memanggil", "bergegas"],
+              "distractors": ["sampah", "bunga", "sushi"],
               "items": [
                 "pattern:te-kuremasu",
                 "vocab:tonari",
@@ -742,13 +724,42 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "となりのおばあさんが おわかれかいをしてくれました",
+              "audioText": "おわかれかいのまえに よせがきをかいておきます",
               "choices": [
-                "隣のおばあさんが、お別れ会をしてくれました。",
-                "母がパーティーのじゅんびをしてくれました。",
-                "隣のおばあさんに、なべ料理のつくりかたをならいました。"
+                "お別れ会の前に、よせがきを書いておきます。",
+                "みんなが、よせがきを書いてくれました。",
+                "隣のおばあさんが、お別れ会をしてくれました。"
               ],
-              "answer": "隣のおばあさんが、お別れ会をしてくれました。",
+              "answer": "お別れ会の前に、よせがきを書いておきます。",
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:owakarekai",
+                "vocab:mae",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
+                "vocab:okimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Semua orang menulis kartu pesan untuk saya."
+              },
+              "tokens": ["みんな", "が", "よせがき", "を", "書いて", "くれました"],
+              "distractors": ["今度", "ながら"],
+              "items": ["pattern:te-kuremasu", "vocab:yosegaki", "vocab:kakimasu", "vocab:kuremasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Nenek sebelah mengadakan acara perpisahan untuk saya.",
+                "before": "隣のおばあさんが、",
+                "after": "をしてくれました。"
+              },
+              "choices": ["お別れ会", "よせがき", "かぐ"],
+              "answer": "お別れ会",
               "items": [
                 "pattern:te-kuremasu",
                 "vocab:tonari",
@@ -756,40 +767,6 @@
                 "vocab:owakarekai",
                 "vocab:shimasu",
                 "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Seharusnya saya belajar bahasa Jepang lebih banyak dulu."
-              },
-              "tokens": ["もっと", "日本語", "を", "べんきょうしておけば", "よかった", "です"],
-              "distractors": ["お別れ会", "かどうか"],
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:motto",
-                "vocab:nihongo",
-                "vocab:benkyoushimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Seharusnya saya menulis kartu pesannya lebih awal.",
-                "before": "もっと早く、",
-                "after": "を書いておけばよかったです。"
-              },
-              "choices": ["よせがき", "お別れ会", "しょうゆ"],
-              "answer": "よせがき",
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:motto",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:ii"
               ],
               "bare": true
             },
@@ -797,20 +774,21 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "みんなが、よせがきを書いてくれました。",
-                "audioText": "みんなが よせがきをかいてくれました"
+                "jp": "もっと日本語をべんきょうしておけばよかったです。",
+                "audioText": "もっとにほんごをべんきょうしておけばよかったです"
               },
               "choices": [
-                "Semua orang menulis kartu pesan untuk saya.",
-                "Sebelum acara perpisahan, saya tulis kartu pesannya dulu.",
-                "Nenek sebelah mengadakan acara perpisahan untuk saya."
+                "Seharusnya saya belajar bahasa Jepang lebih banyak dulu.",
+                "Seharusnya saya mengambil lebih banyak foto.",
+                "Seharusnya saya menulis kartu pesannya lebih awal."
               ],
-              "answer": "Semua orang menulis kartu pesan untuk saya.",
+              "answer": "Seharusnya saya belajar bahasa Jepang lebih banyak dulu.",
               "items": [
-                "pattern:te-kuremasu",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:kuremasu"
+                "pattern:te-okeba-yokatta",
+                "vocab:motto",
+                "vocab:nihongo",
+                "vocab:benkyoushimasu",
+                "vocab:ii"
               ],
               "bare": true
             }
@@ -825,7 +803,7 @@
                 "jp": "出発",
                 "audioText": "しゅっぱつ"
               },
-              "choices": ["keberangkatan, berangkat", "kartu pesan bersama", "acara perpisahan"],
+              "choices": ["keberangkatan, berangkat", "acara perpisahan", "kartu pesan bersama"],
               "answer": "keberangkatan, berangkat",
               "items": ["vocab:shuppatsu"]
             },
@@ -836,207 +814,9 @@
                 "jp": "戻ります",
                 "audioText": "もどります"
               },
-              "choices": ["kembali (ke tempat semula)", "berusaha, semangat", "sampai (kiriman)"],
+              "choices": ["kembali (ke tempat semula)", "makan", "ikut serta"],
               "answer": "kembali (ke tempat semula)",
               "items": ["vocab:modorimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu."
-              },
-              "choices": [
-                "お別れ会の前に、よせがきを書いておきます。",
-                "出発の前に、港を見ておけばよかったです。",
-                "みんなが、よせがきを書いてくれました。"
-              ],
-              "answer": "お別れ会の前に、よせがきを書いておきます。",
-              "items": [
-                "pattern:te-okimasu",
-                "vocab:owakarekai",
-                "vocab:mae",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:okimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe."
-              },
-              "tokens": ["なつやすみ", "に", "また", "神戸", "に", "戻ります"],
-              "distractors": ["今度", "います"],
-              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Semua orang menulis kartu pesan untuk saya.",
-                "before": "みんなが、",
-                "after": "を書いてくれました。"
-              },
-              "choices": ["よせがき", "お別れ会", "出発"],
-              "answer": "よせがき",
-              "items": ["pattern:te-kuremasu", "vocab:yosegaki", "vocab:kakimasu", "vocab:kuremasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya lupa payung, jadi saya kembali ke kamar."
-              },
-              "choices": [
-                "かさを忘れたので、部屋に戻りました。",
-                "電車にかさを忘れました。",
-                "友だちにかさを貸してあげました。"
-              ],
-              "answer": "かさを忘れたので、部屋に戻りました。",
-              "items": [
-                "pattern:node",
-                "vocab:kasa",
-                "vocab:wasuremasu",
-                "vocab:heya",
-                "vocab:modorimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "もっと早く、よせがきを書いておけばよかったです。",
-                "audioText": "もっとはやく よせがきをかいておけばよかったです"
-              },
-              "tokens": ["Seharusnya", "saya", "menulis", "kartu", "pesannya", "lebih", "awal"],
-              "distractors": ["sulit", "aturan", "kadang-kadang"],
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:motto",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "しゅっぱつは あしたのあさです",
-              "choices": [
-                "出発は、あしたの朝です。",
-                "出発の前に、港を見ておけばよかったです。",
-                "残念ですが、あしたは行けません。"
-              ],
-              "answer": "出発は、あしたの朝です。",
-              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Seharusnya saya datang lebih awal.",
-                "before": "",
-                "after": "早く来ればよかったです。"
-              },
-              "choices": ["もっと", "今度", "いっぱい"],
-              "answer": "もっと",
-              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu."
-              },
-              "tokens": ["出発", "の", "前", "に", "港", "を", "見ておけば", "よかった", "です"],
-              "distractors": ["残念", "でしょう"],
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:shuppatsu",
-                "vocab:mae",
-                "vocab:minato",
-                "vocab:mimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "出発の前に、港を見ておけばよかったです。",
-                "audioText": "しゅっぱつのまえに みなとをみておけばよかったです"
-              },
-              "choices": [
-                "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
-                "Sebelum acara perpisahan, saya tulis kartu pesannya dulu.",
-                "Seharusnya semalam saya tidak minum kopi."
-              ],
-              "answer": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:shuppatsu",
-                "vocab:mae",
-                "vocab:minato",
-                "vocab:mimasu",
-                "vocab:ii"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Seharusnya saya menulis kartu pesannya lebih awal."
-              },
-              "choices": [
-                "もっと早く、よせがきを書いておけばよかったです。",
-                "写真をもっといっぱいとればよかったです。",
-                "もっと日本語をべんきょうしておけばよかったです。"
-              ],
-              "answer": "もっと早く、よせがきを書いておけばよかったです。",
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:motto",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:ii"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Berangkatnya besok pagi."
-              },
-              "tokens": ["出発", "は", "あした", "の", "朝", "です"],
-              "distractors": ["よせがき", "ように"],
-              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu.",
-                "before": "お別れ会の前に、",
-                "after": "を書いておきます。"
-              },
-              "choices": ["よせがき", "出発", "買いもの"],
-              "answer": "よせがき",
-              "items": [
-                "pattern:te-okimasu",
-                "vocab:owakarekai",
-                "vocab:mae",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:okimasu"
-              ]
             },
             {
               "id": "q3",
@@ -1063,125 +843,69 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "もっと日本語をべんきょうしておけばよかったです。",
-                "audioText": "もっとにほんごをべんきょうしておけばよかったです"
+                "id": "Seharusnya saya menulis kartu pesannya lebih awal."
               },
-              "tokens": [
-                "Seharusnya",
-                "saya",
-                "belajar",
-                "bahasa",
-                "Jepang",
-                "lebih",
-                "banyak",
-                "dulu"
-              ],
-              "distractors": ["baru", "sumo", "siapa"],
+              "tokens": ["もっと", "早く", "よせがき", "を", "書いておけば", "よかった", "です"],
+              "distractors": ["残念", "で"],
               "items": [
                 "pattern:te-okeba-yokatta",
                 "vocab:motto",
-                "vocab:nihongo",
-                "vocab:benkyoushimasu",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
                 "vocab:ii"
               ]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "しゃしんをもっといっぱいとればよかったです",
-              "choices": [
-                "写真をもっといっぱいとればよかったです。",
-                "もっと早く、よせがきを書いておけばよかったです。",
-                "もっと日本語をべんきょうしておけばよかったです。"
-              ],
-              "answer": "写真をもっといっぱいとればよかったです。",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya lupa payung, jadi saya kembali ke kamar.",
+                "before": "かさを忘れたので、部屋に",
+                "after": "。"
+              },
+              "choices": ["戻りました", "かくれました", "引っ越しました"],
+              "answer": "戻りました",
               "items": [
-                "pattern:ba-yokatta",
-                "vocab:shashin",
-                "vocab:motto",
-                "vocab:ippai",
-                "vocab:torimasu",
-                "vocab:ii"
+                "pattern:node",
+                "vocab:kasa",
+                "vocab:wasuremasu",
+                "vocab:heya",
+                "vocab:modorimasu"
               ]
             },
             {
               "id": "q6",
-              "type": "L09",
+              "type": "L04",
               "prompt": {
-                "id": "Seharusnya saya tidak beli baju itu.",
-                "before": "",
-                "after": "ふくを買わなければよかったです。"
+                "id": "Seharusnya saya datang lebih awal."
               },
-              "choices": ["あの", "この", "その"],
-              "answer": "あの",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:ano",
-                "vocab:fuku",
-                "vocab:kaimasu",
-                "vocab:ii"
-              ]
+              "choices": [
+                "もっと早く来ればよかったです。",
+                "もっと早く、よせがきを書いておけばよかったです。",
+                "もっと日本語をべんきょうしておけばよかったです。"
+              ],
+              "answer": "もっと早く来ればよかったです。",
+              "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu."
+                "jp": "みんなが、よせがきを書いてくれました。",
+                "audioText": "みんなが よせがきをかいてくれました"
               },
-              "tokens": ["出発", "の", "前", "に", "港", "を", "見ておけば", "よかった", "です"],
-              "distractors": ["お別れ会", "いけません"],
-              "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:shuppatsu",
-                "vocab:mae",
-                "vocab:minato",
-                "vocab:mimasu",
-                "vocab:ii"
-              ]
+              "tokens": ["Semua", "orang", "menulis", "kartu", "pesan", "untuk", "saya"],
+              "distractors": ["jus", "mendung", "pelabuhan"],
+              "items": ["pattern:te-kuremasu", "vocab:yosegaki", "vocab:kakimasu", "vocab:kuremasu"]
             },
             {
               "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "なつやすみに、また神戸に戻ります。",
-                "audioText": "なつやすみに またこうべにもどります"
-              },
-              "choices": [
-                "Liburan musim panas nanti, saya kembali lagi ke Kobe.",
-                "Saya berencana ke pulau saat libur musim panas.",
-                "Liburan musim panas saya pergi mendaki gunung."
-              ],
-              "answer": "Liburan musim panas nanti, saya kembali lagi ke Kobe.",
-              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Seharusnya saya tidak beli baju itu."
-              },
-              "choices": [
-                "あのふくを買わなければよかったです。",
-                "ゆうべ、コーヒーを飲まなければよかったです。",
-                "もっと早く、よせがきを書いておけばよかったです。"
-              ],
-              "answer": "あのふくを買わなければよかったです。",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:ano",
-                "vocab:fuku",
-                "vocab:kaimasu",
-                "vocab:ii"
-              ]
-            },
-            {
-              "id": "q10",
               "type": "L02",
               "audioText": "しゅっぱつのまえに みなとをみておけばよかったです",
               "choices": [
                 "出発の前に、港を見ておけばよかったです。",
                 "お別れ会の前に、よせがきを書いておきます。",
-                "ゆうべ、コーヒーを飲まなければよかったです。"
+                "出発は、あしたの朝です。"
               ],
               "answer": "出発の前に、港を見ておけばよかったです。",
               "items": [
@@ -1194,34 +918,167 @@
               ]
             },
             {
-              "id": "q11",
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe.",
+                "before": "なつやすみに、また神戸に",
+                "after": "。"
+              },
+              "choices": ["戻ります", "こわれます", "あげます"],
+              "answer": "戻ります",
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
+            },
+            {
+              "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "隣のおばあさんが、お別れ会をしてくれました。",
-                "audioText": "となりのおばあさんが おわかれかいをしてくれました"
+                "id": "Berangkatnya besok pagi."
               },
-              "tokens": ["Nenek", "sebelah", "mengadakan", "acara", "perpisahan", "untuk", "saya"],
-              "distractors": ["pelangi", "pasti", "merah"],
-              "items": [
-                "pattern:te-kuremasu",
-                "vocab:tonari",
-                "vocab:obaasan",
-                "vocab:owakarekai",
-                "vocab:shimasu",
-                "vocab:kuremasu"
+              "tokens": ["出発", "は", "あした", "の", "朝", "です"],
+              "distractors": ["戻ります", "に"],
+              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "なつやすみに、また神戸に戻ります。",
+                "audioText": "なつやすみに またこうべにもどります"
+              },
+              "choices": [
+                "Liburan musim panas nanti, saya kembali lagi ke Kobe.",
+                "Apakah liburan musim panas Anda pergi ke suatu tempat?",
+                "Saya berencana ke pulau saat libur musim panas."
               ],
+              "answer": "Liburan musim panas nanti, saya kembali lagi ke Kobe.",
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"],
               "bare": true
             },
             {
               "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Berangkatnya besok pagi."
+              },
+              "choices": [
+                "出発は、あしたの朝です。",
+                "残念ですが、あしたは行けません。",
+                "出発の前に、港を見ておけばよかったです。"
+              ],
+              "answer": "出発は、あしたの朝です。",
+              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Berangkatnya besok pagi."
+              },
+              "tokens": ["出発", "は", "あした", "の", "朝", "です"],
+              "distractors": ["よせがき", "だけ"],
+              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"]
+            },
+            {
+              "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Seharusnya saya mengambil lebih banyak foto.",
-                "before": "写真をもっと",
-                "after": "とればよかったです。"
+                "id": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
+                "before": "",
+                "after": "の前に、港を見ておけばよかったです。"
               },
-              "choices": ["いっぱい", "今度", "まず"],
-              "answer": "いっぱい",
+              "choices": ["出発", "お別れ会", "よせがき"],
+              "answer": "出発",
+              "items": [
+                "pattern:te-okeba-yokatta",
+                "vocab:shuppatsu",
+                "vocab:mae",
+                "vocab:minato",
+                "vocab:mimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu."
+              },
+              "choices": [
+                "お別れ会の前に、よせがきを書いておきます。",
+                "出発の前に、港を見ておけばよかったです。",
+                "隣のおばあさんが、お別れ会をしてくれました。"
+              ],
+              "answer": "お別れ会の前に、よせがきを書いておきます。",
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:owakarekai",
+                "vocab:mae",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
+                "vocab:okimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "あのふくを買わなければよかったです。",
+                "audioText": "あのふくをかわなければよかったです"
+              },
+              "tokens": ["Seharusnya", "saya", "tidak", "beli", "baju", "itu"],
+              "distractors": ["mata", "hotel", "maaf"],
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:ano",
+                "vocab:fuku",
+                "vocab:kaimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "なつやすみに またこうべにもどります",
+              "choices": [
+                "なつやすみに、また神戸に戻ります。",
+                "なつやすみに山へ登りに行きます。",
+                "なつやすみにどこか行きましたか。"
+              ],
+              "answer": "なつやすみに、また神戸に戻ります。",
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Seharusnya saya belajar bahasa Jepang lebih banyak dulu.",
+                "before": "もっと日本語をべんきょうしておけば",
+                "after": "です。"
+              },
+              "choices": ["よかった", "白かった", "あまかった"],
+              "answer": "よかった",
+              "items": [
+                "pattern:te-okeba-yokatta",
+                "vocab:motto",
+                "vocab:nihongo",
+                "vocab:benkyoushimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Seharusnya saya mengambil lebih banyak foto."
+              },
+              "tokens": ["写真", "を", "もっと", "いっぱい", "とれば", "よかった", "です"],
+              "distractors": ["お別れ会", "じゃないです"],
               "items": [
                 "pattern:ba-yokatta",
                 "vocab:shashin",
@@ -1229,6 +1086,92 @@
                 "vocab:ippai",
                 "vocab:torimasu",
                 "vocab:ii"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "隣のおばあさんが、お別れ会をしてくれました。",
+                "audioText": "となりのおばあさんが おわかれかいをしてくれました"
+              },
+              "choices": [
+                "Nenek sebelah mengadakan acara perpisahan untuk saya.",
+                "Ibu menyiapkan pesta untuk saya.",
+                "Setiap kali ketemu nenek sebelah, saya dapat sayur."
+              ],
+              "answer": "Nenek sebelah mengadakan acara perpisahan untuk saya.",
+              "items": [
+                "pattern:te-kuremasu",
+                "vocab:tonari",
+                "vocab:obaasan",
+                "vocab:owakarekai",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe."
+              },
+              "choices": [
+                "なつやすみに、また神戸に戻ります。",
+                "なつやすみに島へ行こうと思っています。",
+                "なつやすみに山へ登りに行きます。"
+              ],
+              "answer": "なつやすみに、また神戸に戻ります。",
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "となりのおばあさんが おわかれかいをしてくれました",
+              "choices": [
+                "隣のおばあさんが、お別れ会をしてくれました。",
+                "母がパーティーのじゅんびをしてくれました。",
+                "隣のおばあさんに会うたびに、野菜をもらいます。"
+              ],
+              "answer": "隣のおばあさんが、お別れ会をしてくれました。",
+              "items": [
+                "pattern:te-kuremasu",
+                "vocab:tonari",
+                "vocab:obaasan",
+                "vocab:owakarekai",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "出発は、あしたの朝です。",
+                "audioText": "しゅっぱつは あしたのあさです"
+              },
+              "tokens": ["Berangkatnya", "besok", "pagi"],
+              "distractors": ["sekolah", "warna", "pesta"],
+              "items": ["vocab:shuppatsu", "vocab:ashita", "vocab:asa"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu.",
+                "before": "",
+                "after": "の前に、よせがきを書いておきます。"
+              },
+              "choices": ["お別れ会", "出発", "ラジオ"],
+              "answer": "お別れ会",
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:owakarekai",
+                "vocab:mae",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
+                "vocab:okimasu"
               ],
               "bare": true
             }
@@ -1272,7 +1215,7 @@
               "prompt": {
                 "id": "kenangan"
               },
-              "choices": ["思い出", "お別れ会", "よせがき", "せ"],
+              "choices": ["思い出", "お別れ会", "よせがき", "れんらく"],
               "answer": "思い出",
               "items": ["vocab:omoide"]
             },
@@ -1283,7 +1226,7 @@
               "prompt": {
                 "id": "album foto"
               },
-              "choices": ["アルバム", "思い出", "よせがき", "お別れ会"],
+              "choices": ["アルバム", "よせがき", "お別れ会", "思い出"],
               "answer": "アルバム",
               "items": ["vocab:arubamu"]
             },
@@ -1330,217 +1273,31 @@
                 "id": "Karena hujan, saya di rumah."
               },
               "tokens": ["雨", "なので", "家", "に", "います"],
-              "distractors": ["戻ります", "が"],
+              "distractors": ["アルバム", "か"],
               "items": ["pattern:node", "vocab:ame", "vocab:ie", "vocab:imasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat.",
-                "before": "神戸になれたのに、もう",
-                "after": "しなければなりません。"
+                "id": "Saya memasukkan foto ke album.",
+                "before": "",
+                "after": "に写真を入れました。"
               },
-              "choices": ["出発", "思い出", "お別れ会"],
-              "answer": "出発",
-              "items": [
-                "pattern:noni",
-                "pattern:nakereba",
-                "vocab:naremasu",
-                "vocab:mou",
-                "vocab:shuppatsu",
-                "vocab:shimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya memasukkan foto ke album."
-              },
-              "choices": [
-                "アルバムに写真を入れました。",
-                "ごみを出すついでに、ポストにてがみを入れました。",
-                "てがみをポストに入れました。"
-              ],
-              "answer": "アルバムに写真を入れました。",
+              "choices": ["アルバム", "出発", "よせがき"],
+              "answer": "アルバム",
               "items": ["vocab:arubamu", "vocab:shashin", "vocab:iremasu"]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "神戸には、いい思い出がいっぱいあります。",
-                "audioText": "こうべには いいおもいでがいっぱいあります"
-              },
-              "tokens": ["Saya", "punya", "banyak", "kenangan", "indah", "di", "Kobe"],
-              "distractors": ["memancing", "hotel", "empat"],
-              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "こうべには いいおもいでがいっぱいあります",
-              "choices": [
-                "神戸には、いい思い出がいっぱいあります。",
-                "ざいりょうは何階にありますか。",
-                "テーブルの上にケータイがあります。"
-              ],
-              "answer": "神戸には、いい思い出がいっぱいあります。",
-              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
+              "id": "q7",
+              "type": "L04",
               "prompt": {
                 "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat."
               },
-              "tokens": [
-                "神戸",
-                "に",
-                "なれた",
-                "のに",
-                "もう",
-                "出発",
-                "しなければ",
-                "なりません"
-              ],
-              "distractors": ["戻ります", "まで"],
-              "items": [
-                "pattern:noni",
-                "pattern:nakereba",
-                "vocab:naremasu",
-                "vocab:mou",
-                "vocab:shuppatsu",
-                "vocab:shimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Padahal hujan, semua datang ke acara perpisahan.",
-                "before": "雨なのに、みんなが",
-                "after": "に来てくれました。"
-              },
-              "choices": ["お別れ会", "よせがき", "出発"],
-              "answer": "お別れ会",
-              "items": [
-                "pattern:noni",
-                "pattern:te-kuremasu",
-                "vocab:ame",
-                "vocab:owakarekai",
-                "vocab:kimasu",
-                "vocab:kuremasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "雨なので、家にいます。",
-                "audioText": "あめなので いえにいます"
-              },
-              "choices": [
-                "Karena hujan, saya di rumah.",
-                "Kalau hujan, saya di rumah saja.",
-                "Padahal hujan, semua datang ke acara perpisahan."
-              ],
-              "answer": "Karena hujan, saya di rumah.",
-              "items": ["pattern:node", "vocab:ame", "vocab:ie", "vocab:imasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "なつかしい",
-                "audioText": "なつかしい"
-              },
-              "choices": ["bikin kangen, nostalgia", "banyak", "dingin (cuaca)"],
-              "answer": "bikin kangen, nostalgia",
-              "items": ["vocab:natsukashii"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "別れます",
-                "audioText": "わかれます"
-              },
-              "choices": ["berpisah", "kembali (ke tempat semula)", "kena, menang (lotre)"],
-              "answer": "berpisah",
-              "items": ["vocab:wakaremasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L06",
-              "prompt": {
-                "id": "Album ini bikin kangen, ya."
-              },
-              "tokens": ["この", "アルバム", "なつかしい", "です", "ね"],
-              "distractors": ["残念", "だけ"],
-              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Berpisah dengan teman itu sedih.",
-                "before": "友だちと",
-                "after": "のは、さびしいです。"
-              },
-              "choices": ["別れる", "戻る", "やむ"],
-              "answer": "別れる",
-              "items": ["vocab:tomodachi", "vocab:wakaremasu", "vocab:sabishii"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya punya banyak kenangan indah di Kobe."
-              },
-              "choices": [
-                "神戸には、いい思い出がいっぱいあります。",
-                "日曜日に、こうえんでイベントがあります。",
-                "かいだんは、非常口の隣にあります。"
-              ],
-              "answer": "神戸には、いい思い出がいっぱいあります。",
-              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "雨なのに、みんながお別れ会に来てくれました。",
-                "audioText": "あめなのに みんながおわかれかいにきてくれました"
-              },
-              "tokens": ["Padahal", "hujan", "semua", "datang", "ke", "acara", "perpisahan"],
-              "distractors": ["kursi", "gelap", "waktu"],
-              "items": [
-                "pattern:noni",
-                "pattern:te-kuremasu",
-                "vocab:ame",
-                "vocab:owakarekai",
-                "vocab:kimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "こうべになれたのに もうしゅっぱつしなければなりません",
               "choices": [
                 "神戸になれたのに、もう出発しなければなりません。",
-                "雨なのに、みんながお別れ会に来てくれました。",
-                "神戸には、いい思い出がいっぱいあります。"
+                "出発の前に、港を見ておけばよかったです。",
+                "なつやすみに、また神戸に戻ります。"
               ],
               "answer": "神戸になれたのに、もう出発しなければなりません。",
               "items": [
@@ -1555,54 +1312,168 @@
             },
             {
               "id": "q8",
-              "type": "L09",
+              "type": "L06",
               "prompt": {
-                "id": "Seharusnya saya mengambil lebih banyak foto.",
-                "before": "写真をもっと",
-                "after": "とればよかったです。"
+                "jp": "神戸には、いい思い出がいっぱいあります。",
+                "audioText": "こうべには いいおもいでがいっぱいあります"
               },
-              "choices": ["いっぱい", "今度", "だんだん"],
-              "answer": "いっぱい",
-              "items": [
-                "pattern:ba-yokatta",
-                "vocab:shashin",
-                "vocab:motto",
-                "vocab:ippai",
-                "vocab:torimasu",
-                "vocab:ii"
-              ]
+              "tokens": ["Saya", "punya", "banyak", "kenangan", "indah", "di", "Kobe"],
+              "distractors": ["hobi", "pria", "radio"],
+              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
             },
             {
               "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya berpisah dengan teman di stasiun."
-              },
-              "tokens": ["駅", "で", "友だち", "と", "別れました"],
-              "distractors": ["残念", "こと"],
-              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
+              "type": "L02",
+              "audioText": "こうべになれたのに もうしゅっぱつしなければなりません",
+              "choices": [
+                "神戸になれたのに、もう出発しなければなりません。",
+                "出発の前に、港を見ておけばよかったです。",
+                "なつやすみに、また神戸に戻ります。"
+              ],
+              "answer": "神戸になれたのに、もう出発しなければなりません。",
+              "items": [
+                "pattern:noni",
+                "pattern:nakereba",
+                "vocab:naremasu",
+                "vocab:mou",
+                "vocab:shuppatsu",
+                "vocab:shimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q10",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "このアルバム、なつかしいですね。",
-                "audioText": "このアルバム なつかしいですね"
+                "id": "Padahal hujan, semua datang ke acara perpisahan."
               },
-              "choices": [
-                "Album ini bikin kangen, ya.",
-                "Okonomiyaki ini enak, ya.",
-                "Nama kucingnya Mimi."
+              "tokens": [
+                "雨",
+                "な",
+                "のに",
+                "みんな",
+                "が",
+                "お別れ会",
+                "に",
+                "来て",
+                "くれました"
               ],
-              "answer": "Album ini bikin kangen, ya.",
-              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
+              "distractors": ["いっぱい", "ね"],
+              "items": [
+                "pattern:noni",
+                "pattern:te-kuremasu",
+                "vocab:ame",
+                "vocab:owakarekai",
+                "vocab:kimasu",
+                "vocab:kuremasu"
+              ]
             },
             {
               "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya punya banyak kenangan indah di Kobe.",
+                "before": "神戸には、いい",
+                "after": "がいっぱいあります。"
+              },
+              "choices": ["思い出", "アルバム", "出発"],
+              "answer": "思い出",
+              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "アルバムに写真を入れました。",
+                "audioText": "アルバムにしゃしんをいれました"
+              },
+              "choices": [
+                "Saya memasukkan foto ke album.",
+                "Saya memasukkan surat ke kotak pos.",
+                "Sekalian buang sampah, saya memasukkan surat ke kotak pos."
+              ],
+              "answer": "Saya memasukkan foto ke album.",
+              "items": ["vocab:arubamu", "vocab:shashin", "vocab:iremasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "なつかしい",
+                "audioText": "なつかしい"
+              },
+              "choices": ["bikin kangen, nostalgia", "membosankan", "banyak"],
+              "answer": "bikin kangen, nostalgia",
+              "items": ["vocab:natsukashii"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "別れます",
+                "audioText": "わかれます"
+              },
+              "choices": ["berpisah", "kembali (ke tempat semula)", "mengantarkan"],
+              "answer": "berpisah",
+              "items": ["vocab:wakaremasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Berpisah dengan teman itu sedih."
+              },
+              "tokens": ["友だち", "と", "別れる", "の", "は", "さびしい", "です"],
+              "distractors": ["アルバム", "だけ"],
+              "items": ["vocab:tomodachi", "vocab:wakaremasu", "vocab:sabishii"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Album ini bikin kangen, ya.",
+                "before": "このアルバム、",
+                "after": "ですね。"
+              },
+              "choices": ["なつかしい", "やさしい", "小さい"],
+              "answer": "なつかしい",
+              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
+            },
+            {
+              "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Seharusnya saya mengambil lebih banyak foto."
+                "id": "Saya punya banyak kenangan indah di Kobe."
               },
+              "choices": [
+                "神戸には、いい思い出がいっぱいあります。",
+                "駅は学校の前にあります。",
+                "ざいりょうは何階にありますか。"
+              ],
+              "answer": "神戸には、いい思い出がいっぱいあります。",
+              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "駅で友だちと別れました。",
+                "audioText": "えきでともだちとわかれました"
+              },
+              "tokens": ["Saya", "berpisah", "dengan", "teman", "di", "stasiun"],
+              "distractors": ["memancing", "tujuh", "itu"],
+              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "しゃしんをもっといっぱいとればよかったです",
               "choices": [
                 "写真をもっといっぱいとればよかったです。",
                 "もっと早く、よせがきを書いておけばよかったです。",
@@ -1616,7 +1487,83 @@
                 "vocab:ippai",
                 "vocab:torimasu",
                 "vocab:ii"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat.",
+                "before": "神戸になれたのに、もう",
+                "after": "しなければなりません。"
+              },
+              "choices": ["出発", "アルバム", "よせがき"],
+              "answer": "出発",
+              "items": [
+                "pattern:noni",
+                "pattern:nakereba",
+                "vocab:naremasu",
+                "vocab:mou",
+                "vocab:shuppatsu",
+                "vocab:shimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Padahal hujan, semua datang ke acara perpisahan."
+              },
+              "tokens": [
+                "雨",
+                "な",
+                "のに",
+                "みんな",
+                "が",
+                "お別れ会",
+                "に",
+                "来て",
+                "くれました"
               ],
+              "distractors": ["残念", "まで"],
+              "items": [
+                "pattern:noni",
+                "pattern:te-kuremasu",
+                "vocab:ame",
+                "vocab:owakarekai",
+                "vocab:kimasu",
+                "vocab:kuremasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "このアルバム、なつかしいですね。",
+                "audioText": "このアルバム なつかしいですね"
+              },
+              "choices": [
+                "Album ini bikin kangen, ya.",
+                "Nama kucing saya Tama.",
+                "Okonomiyaki ini enak, ya."
+              ],
+              "answer": "Album ini bikin kangen, ya.",
+              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Berpisah dengan teman itu sedih."
+              },
+              "choices": [
+                "友だちと別れるのは、さびしいです。",
+                "友だちとのおしゃべりは、楽しいです。",
+                "出発は、あしたの朝です。"
+              ],
+              "answer": "友だちと別れるのは、さびしいです。",
+              "items": ["vocab:tomodachi", "vocab:wakaremasu", "vocab:sabishii"],
               "bare": true
             },
             {
@@ -1627,7 +1574,7 @@
                 "audioText": "こうべには いいおもいでがいっぱいあります"
               },
               "tokens": ["Saya", "punya", "banyak", "kenangan", "indah", "di", "Kobe"],
-              "distractors": ["alamat", "perpustakaan", "rumah"],
+              "distractors": ["foto", "aman", "napas"],
               "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"],
               "bare": true
             }
@@ -1655,7 +1602,7 @@
               "choices": [
                 "神戸には、いい思い出がいっぱいあります。",
                 "部屋にベッドやテーブルがあります。",
-                "おんせんに入ったことがあります。"
+                "せんたくものはベランダにあります。"
               ],
               "answer": "神戸には、いい思い出がいっぱいあります。",
               "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
@@ -1667,20 +1614,20 @@
                 "id": "Saya memasukkan foto ke album."
               },
               "tokens": ["アルバム", "に", "写真", "を", "入れました"],
-              "distractors": ["なつかしい", "います"],
+              "distractors": ["戻ります", "でしょう"],
               "items": ["vocab:arubamu", "vocab:shashin", "vocab:iremasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Saya berpisah dengan teman di stasiun.",
-                "before": "駅で友だちと",
-                "after": "。"
+                "id": "Album ini bikin kangen, ya.",
+                "before": "この",
+                "after": "、なつかしいですね。"
               },
-              "choices": ["別れました", "戻りました", "迎えました"],
-              "answer": "別れました",
-              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
+              "choices": ["アルバム", "出発", "お別れ会"],
+              "answer": "アルバム",
+              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
             },
             {
               "id": "q5",
@@ -1691,7 +1638,7 @@
               "choices": [
                 "駅まで、友だちを迎えに行きます。",
                 "忙しいのに、友だちが駅まで来てくれました。",
-                "スーパーへ何を買いに行きますか。"
+                "駅までどうやって行きますか。"
               ],
               "answer": "駅まで、友だちを迎えに行きます。",
               "items": ["vocab:eki", "vocab:tomodachi", "vocab:mukaemasu", "vocab:ikimasu"]
@@ -1700,12 +1647,12 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "このアルバム、なつかしいですね。",
-                "audioText": "このアルバム なつかしいですね"
+                "jp": "駅で友だちと別れました。",
+                "audioText": "えきでともだちとわかれました"
               },
-              "tokens": ["Album", "ini", "bikin", "kangen", "ya"],
-              "distractors": ["belok", "kereta", "menjelaskan"],
-              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
+              "tokens": ["Saya", "berpisah", "dengan", "teman", "di", "stasiun"],
+              "distractors": ["maaf", "kenapa", "buku"],
+              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
             },
             {
               "id": "q7",
@@ -1723,20 +1670,18 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Padahal sibuk, teman saya datang ke stasiun.",
-                "before": "",
-                "after": "のに、友だちが駅まで来てくれました。"
+                "id": "Seharusnya saya menulis kartu pesannya lebih awal.",
+                "before": "もっと早く、",
+                "after": "を書いておけばよかったです。"
               },
-              "choices": ["忙しい", "なつかしい", "いい"],
-              "answer": "忙しい",
+              "choices": ["よせがき", "思い出", "お別れ会"],
+              "answer": "よせがき",
               "items": [
-                "pattern:noni",
-                "pattern:te-kuremasu",
-                "vocab:isogashii",
-                "vocab:tomodachi",
-                "vocab:eki",
-                "vocab:kimasu",
-                "vocab:kuremasu"
+                "pattern:te-okeba-yokatta",
+                "vocab:motto",
+                "vocab:yosegaki",
+                "vocab:kakimasu",
+                "vocab:ii"
               ]
             },
             {
@@ -1755,7 +1700,7 @@
                 "しなければ",
                 "なりません"
               ],
-              "distractors": ["迎えます", "の"],
+              "distractors": ["残念", "だけ"],
               "items": [
                 "pattern:noni",
                 "pattern:nakereba",
@@ -1770,56 +1715,50 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "もっと早く、よせがきを書いておけばよかったです。",
-                "audioText": "もっとはやく よせがきをかいておけばよかったです"
+                "jp": "忙しいのに、友だちが駅まで来てくれました。",
+                "audioText": "いそがしいのに ともだちがえきまできてくれました"
               },
               "choices": [
-                "Seharusnya saya menulis kartu pesannya lebih awal.",
-                "Seharusnya saya belajar bahasa Jepang lebih banyak dulu.",
-                "Seharusnya saya mengambil lebih banyak foto."
+                "Padahal sibuk, teman saya datang ke stasiun.",
+                "Padahal hujan, semua datang ke acara perpisahan.",
+                "Saya pergi ke stasiun untuk menjemput teman."
               ],
-              "answer": "Seharusnya saya menulis kartu pesannya lebih awal.",
+              "answer": "Padahal sibuk, teman saya datang ke stasiun.",
               "items": [
-                "pattern:te-okeba-yokatta",
-                "vocab:motto",
-                "vocab:yosegaki",
-                "vocab:kakimasu",
-                "vocab:ii"
+                "pattern:noni",
+                "pattern:te-kuremasu",
+                "vocab:isogashii",
+                "vocab:tomodachi",
+                "vocab:eki",
+                "vocab:kimasu",
+                "vocab:kuremasu"
               ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat."
+                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe."
               },
               "choices": [
-                "神戸になれたのに、もう出発しなければなりません。",
                 "なつやすみに、また神戸に戻ります。",
-                "出発の前に、港を見ておけばよかったです。"
+                "神戸には、いい思い出がいっぱいあります。",
+                "神戸になれたのに、もう出発しなければなりません。"
               ],
-              "answer": "神戸になれたのに、もう出発しなければなりません。",
-              "items": [
-                "pattern:noni",
-                "pattern:nakereba",
-                "vocab:naremasu",
-                "vocab:mou",
-                "vocab:shuppatsu",
-                "vocab:shimasu",
-                "vocab:narimasu"
-              ],
+              "answer": "なつやすみに、また神戸に戻ります。",
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "アルバムに写真を入れました。",
-                "audioText": "アルバムにしゃしんをいれました"
+                "jp": "このアルバム、なつかしいですね。",
+                "audioText": "このアルバム なつかしいですね"
               },
-              "tokens": ["Saya", "memasukkan", "foto", "ke", "album"],
-              "distractors": ["kamus", "tenggorokan", "tiga"],
-              "items": ["vocab:arubamu", "vocab:shashin", "vocab:iremasu"],
+              "tokens": ["Album", "ini", "bikin", "kangen", "ya"],
+              "distractors": ["hobi", "baterai", "aplikasi"],
+              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"],
               "bare": true
             }
           ]
@@ -1838,7 +1777,7 @@
                 "jp": "あっという間",
                 "audioText": "あっというま"
               },
-              "choices": ["sekejap, cepat sekali", "maaf", "sendirian"],
+              "choices": ["sekejap, cepat sekali", "ya", "sendirian"],
               "answer": "sekejap, cepat sekali",
               "items": ["vocab:attoiuma"]
             },
@@ -1849,7 +1788,7 @@
                 "jp": "またいつか",
                 "audioText": "またいつか"
               },
-              "choices": ["suatu hari nanti lagi", "sekejap, cepat sekali", "boleh juga, asyik"],
+              "choices": ["suatu hari nanti lagi", "sekejap, cepat sekali", "mau dihangatkan?"],
               "answer": "suatu hari nanti lagi",
               "items": ["vocab:mataitsuka"]
             },
@@ -1860,7 +1799,7 @@
                 "jp": "元気でね",
                 "audioText": "げんきでね"
               },
-              "choices": ["jaga diri, ya", "sekejap, cepat sekali", "suatu hari nanti lagi"],
+              "choices": ["jaga diri, ya", "suatu hari nanti lagi", "sekejap, cepat sekali"],
               "answer": "jaga diri, ya",
               "items": ["vocab:genkidene"]
             },
@@ -1902,7 +1841,7 @@
                 "before": "このアルバム、",
                 "after": "ですね。"
               },
-              "choices": ["なつかしい", "さびしい", "暗い"],
+              "choices": ["なつかしい", "やさしい", "さびしい"],
               "answer": "なつかしい",
               "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
             },
@@ -1910,30 +1849,42 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya punya banyak kenangan indah di Kobe."
+                "id": "Suatu hari nanti saya ingin datang lagi ke Kobe."
               },
-              "tokens": ["神戸", "に", "は", "いい", "思い出", "が", "いっぱい", "あります"],
-              "distractors": ["出発", "から"],
-              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
+              "tokens": ["またいつか", "神戸", "に", "来たい", "です"],
+              "distractors": ["なつかしい", "ために"],
+              "items": ["pattern:tai", "vocab:mataitsuka", "vocab:kimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Suatu hari nanti saya ingin datang lagi ke Kobe.",
-                "before": "",
-                "after": "、神戸に来たいです。"
+                "id": "Hari-hari di Kobe berlalu cepat sekali.",
+                "before": "神戸の毎日は、",
+                "after": "でした。"
               },
-              "choices": ["またいつか", "あっという間", "元気でね"],
-              "answer": "またいつか",
-              "items": ["pattern:tai", "vocab:mataitsuka", "vocab:kimasu"]
+              "choices": ["あっという間", "元気でね", "またいつか"],
+              "answer": "あっという間",
+              "items": ["vocab:mainichi", "vocab:attoiuma"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Padahal sibuk, teman saya datang ke stasiun."
+                "id": "Saya punya banyak kenangan indah di Kobe."
               },
+              "choices": [
+                "神戸には、いい思い出がいっぱいあります。",
+                "ときどき夜にせきが出ることがあります。",
+                "うちのちかくにスーパーがあります。"
+              ],
+              "answer": "神戸には、いい思い出がいっぱいあります。",
+              "items": ["vocab:ii", "vocab:omoide", "vocab:ippai", "vocab:arimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "いそがしいのに ともだちがえきまできてくれました",
               "choices": [
                 "忙しいのに、友だちが駅まで来てくれました。",
                 "雨なのに、みんながお別れ会に来てくれました。",
@@ -1951,40 +1902,28 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "こうべのまいにちは あっというまでした",
-              "choices": [
-                "神戸の毎日は、あっという間でした。",
-                "きのうの天気はどうでしたか。",
-                "ちょうじょうからの景色は、とてもきれいでした。"
-              ],
-              "answer": "神戸の毎日は、あっという間でした。",
-              "items": ["vocab:mainichi", "vocab:attoiuma"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "みんなと別れるのは、残念です。",
-                "audioText": "みんなとわかれるのは ざんねんです"
+                "jp": "元気でね。また会おう。",
+                "audioText": "げんきでねまたあおう"
               },
-              "tokens": ["Sayang", "sekali", "harus", "berpisah", "dengan", "semuanya"],
-              "distractors": ["sendok", "pencuri", "taksi"],
-              "items": ["vocab:wakaremasu", "vocab:zannen"],
+              "tokens": ["Jaga", "diri", "ya", "Nanti", "kita", "ketemu", "lagi"],
+              "distractors": ["kapan", "salad", "film"],
+              "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Jaga diri, ya. Nanti kita ketemu lagi.",
-                "before": "",
-                "after": "。また会おう。"
+                "id": "Sayang sekali harus berpisah dengan semuanya.",
+                "before": "みんなと別れるのは、",
+                "after": "です。"
               },
-              "choices": ["元気でね", "あっという間", "またいつか"],
-              "answer": "元気でね",
-              "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"],
+              "choices": ["残念", "本当", "きれい"],
+              "answer": "残念",
+              "items": ["vocab:wakaremasu", "vocab:zannen"],
               "bare": true
             }
           ]
@@ -2051,7 +1990,7 @@
                 "before": "",
                 "after": "。また会おう。"
               },
-              "choices": ["元気でね", "またいつか", "あっという間"],
+              "choices": ["元気でね", "あっという間", "またいつか"],
               "answer": "元気でね",
               "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"]
             },
@@ -2059,77 +1998,22 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe."
+                "id": "Sayang sekali harus berpisah dengan semuanya."
               },
-              "tokens": ["なつやすみ", "に", "また", "神戸", "に", "戻ります"],
-              "distractors": ["あっという間", "ほう"],
-              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
+              "tokens": ["みんな", "と", "別れる", "の", "は", "残念", "です"],
+              "distractors": ["アルバム", "んですか"],
+              "items": ["vocab:wakaremasu", "vocab:zannen"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Album ini bikin kangen, ya.",
-                "before": "この",
-                "after": "、なつかしいですね。"
+                "id": "Lain kali, ayo makan bareng.",
+                "before": "",
+                "after": "、いっしょにごはんを食べましょう。"
               },
-              "choices": ["アルバム", "お別れ会", "よせがき"],
-              "answer": "アルバム",
-              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat."
-              },
-              "choices": [
-                "神戸になれたのに、もう出発しなければなりません。",
-                "雨なのに、みんながお別れ会に来てくれました。",
-                "なつやすみに、また神戸に戻ります。"
-              ],
-              "answer": "神戸になれたのに、もう出発しなければなりません。",
-              "items": [
-                "pattern:noni",
-                "pattern:nakereba",
-                "vocab:naremasu",
-                "vocab:mou",
-                "vocab:shuppatsu",
-                "vocab:shimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "みんなと別れるのは、残念です。",
-                "audioText": "みんなとわかれるのは ざんねんです"
-              },
-              "tokens": ["Sayang", "sekali", "harus", "berpisah", "dengan", "semuanya"],
-              "distractors": ["berkurang", "menyentuh", "anime"],
-              "items": ["vocab:wakaremasu", "vocab:zannen"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "えきまで ともだちをむかえにいきます",
-              "choices": [
-                "駅まで、友だちを迎えに行きます。",
-                "忙しいのに、友だちが駅まで来てくれました。",
-                "ふざいひょうを持って、ゆうびんきょくに行きます。"
-              ],
-              "answer": "駅まで、友だちを迎えに行きます。",
-              "items": ["vocab:eki", "vocab:tomodachi", "vocab:mukaemasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Lain kali, ayo makan bareng."
-              },
-              "tokens": ["今度", "いっしょに", "ごはん", "を", "食べましょう"],
-              "distractors": ["またいつか", "と"],
+              "choices": ["今度", "いっぱい", "たくさん"],
+              "answer": "今度",
               "items": [
                 "pattern:mashou",
                 "vocab:kondo",
@@ -2139,22 +2023,77 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Seharusnya saya mengambil lebih banyak foto."
+              },
+              "choices": [
+                "写真をもっといっぱいとればよかったです。",
+                "もっと日本語をべんきょうしておけばよかったです。",
+                "もっと早く、よせがきを書いておけばよかったです。"
+              ],
+              "answer": "写真をもっといっぱいとればよかったです。",
+              "items": [
+                "pattern:ba-yokatta",
+                "vocab:shashin",
+                "vocab:motto",
+                "vocab:ippai",
+                "vocab:torimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "このアルバム、なつかしいですね。",
+                "audioText": "このアルバム なつかしいですね"
+              },
+              "tokens": ["Album", "ini", "bikin", "kangen", "ya"],
+              "distractors": ["catatan", "donat", "kunci"],
+              "items": ["pattern:ne", "vocab:kono", "vocab:arubamu", "vocab:natsukashii"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "えきまで ともだちをむかえにいきます",
+              "choices": [
+                "駅まで、友だちを迎えに行きます。",
+                "忙しいのに、友だちが駅まで来てくれました。",
+                "しゅうまつにえいがかんへ映画を見に行きます。"
+              ],
+              "answer": "駅まで、友だちを迎えに行きます。",
+              "items": ["vocab:eki", "vocab:tomodachi", "vocab:mukaemasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Liburan musim panas nanti, saya kembali lagi ke Kobe."
+              },
+              "tokens": ["なつやすみ", "に", "また", "神戸", "に", "戻ります"],
+              "distractors": ["思い出", "まで"],
+              "items": ["vocab:natsuyasumi", "vocab:modorimasu"]
+            },
+            {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
-                "before": "",
-                "after": "の前に、港を見ておけばよかったです。"
+                "id": "Padahal saya sudah terbiasa dengan Kobe, saya sudah harus berangkat.",
+                "before": "神戸になれたのに、もう",
+                "after": "しなければなりません。"
               },
-              "choices": ["出発", "思い出", "よせがき"],
+              "choices": ["出発", "よせがき", "アルバム"],
               "answer": "出発",
               "items": [
-                "pattern:te-okeba-yokatta",
+                "pattern:noni",
+                "pattern:nakereba",
+                "vocab:naremasu",
+                "vocab:mou",
                 "vocab:shuppatsu",
-                "vocab:mae",
-                "vocab:minato",
-                "vocab:mimasu",
-                "vocab:ii"
+                "vocab:shimasu",
+                "vocab:narimasu"
               ],
               "bare": true
             },
@@ -2162,21 +2101,21 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "写真をもっといっぱいとればよかったです。",
-                "audioText": "しゃしんをもっといっぱいとればよかったです"
+                "jp": "出発の前に、港を見ておけばよかったです。",
+                "audioText": "しゅっぱつのまえに みなとをみておけばよかったです"
               },
               "choices": [
-                "Seharusnya saya mengambil lebih banyak foto.",
-                "Seharusnya saya belajar bahasa Jepang lebih banyak dulu.",
-                "Seharusnya saya menulis kartu pesannya lebih awal."
+                "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
+                "Sebelum acara perpisahan, saya tulis kartu pesannya dulu.",
+                "Seharusnya saya mengambil lebih banyak foto."
               ],
-              "answer": "Seharusnya saya mengambil lebih banyak foto.",
+              "answer": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
               "items": [
-                "pattern:ba-yokatta",
-                "vocab:shashin",
-                "vocab:motto",
-                "vocab:ippai",
-                "vocab:torimasu",
+                "pattern:te-okeba-yokatta",
+                "vocab:shuppatsu",
+                "vocab:mae",
+                "vocab:minato",
+                "vocab:mimasu",
                 "vocab:ii"
               ],
               "bare": true
@@ -2227,66 +2166,20 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Jaga diri, ya. Nanti kita ketemu lagi."
+                "id": "Padahal hujan, semua datang ke acara perpisahan."
               },
-              "tokens": ["元気でね", "また", "会おう"],
-              "distractors": ["あっという間", "いけません"],
-              "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya berpisah dengan teman di stasiun.",
-                "before": "駅で友だちと",
-                "after": "。"
-              },
-              "choices": ["別れました", "迎えました", "戻りました"],
-              "answer": "別れました",
-              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Nenek sebelah mengadakan acara perpisahan untuk saya."
-              },
-              "choices": [
-                "隣のおばあさんが、お別れ会をしてくれました。",
-                "母がパーティーのじゅんびをしてくれました。",
-                "隣のおばあさんのかわりに、ごみの当番をします。"
+              "tokens": [
+                "雨",
+                "な",
+                "のに",
+                "みんな",
+                "が",
+                "お別れ会",
+                "に",
+                "来て",
+                "くれました"
               ],
-              "answer": "隣のおばあさんが、お別れ会をしてくれました。",
-              "items": [
-                "pattern:te-kuremasu",
-                "vocab:tonari",
-                "vocab:obaasan",
-                "vocab:owakarekai",
-                "vocab:shimasu",
-                "vocab:kuremasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "またいつか、神戸に来たいです。",
-                "audioText": "またいつか こうべにきたいです"
-              },
-              "tokens": ["Suatu", "hari", "nanti", "saya", "ingin", "datang", "lagi", "ke", "Kobe"],
-              "distractors": ["membuat", "majalah", "kabuki"],
-              "items": ["pattern:tai", "vocab:mataitsuka", "vocab:kimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "あめなのに みんながおわかれかいにきてくれました",
-              "choices": [
-                "雨なのに、みんながお別れ会に来てくれました。",
-                "忙しいのに、友だちが駅まで来てくれました。",
-                "みんなが、よせがきを書いてくれました。"
-              ],
-              "answer": "雨なのに、みんながお別れ会に来てくれました。",
+              "distractors": ["残念", "も"],
               "items": [
                 "pattern:noni",
                 "pattern:te-kuremasu",
@@ -2297,31 +2190,29 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Seharusnya semalam saya tidak minum kopi.",
-                "before": "ゆうべ、",
-                "after": "を飲まなければよかったです。"
+                "id": "Suatu hari nanti saya ingin datang lagi ke Kobe.",
+                "before": "",
+                "after": "、神戸に来たいです。"
               },
-              "choices": ["コーヒー", "ジュース", "おちゃ"],
-              "answer": "コーヒー",
-              "items": [
-                "pattern:nakereba-yokatta",
-                "vocab:yuube",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:ii"
-              ]
+              "choices": ["またいつか", "元気でね", "あっという間"],
+              "answer": "またいつか",
+              "items": ["pattern:tai", "vocab:mataitsuka", "vocab:kimasu"]
             },
             {
-              "id": "q9",
-              "type": "L06",
+              "id": "q5",
+              "type": "L04",
               "prompt": {
                 "id": "Seharusnya saya belajar bahasa Jepang lebih banyak dulu."
               },
-              "tokens": ["もっと", "日本語", "を", "べんきょうしておけば", "よかった", "です"],
-              "distractors": ["出発", "ながら"],
+              "choices": [
+                "もっと日本語をべんきょうしておけばよかったです。",
+                "写真をもっといっぱいとればよかったです。",
+                "もっと早く、よせがきを書いておけばよかったです。"
+              ],
+              "answer": "もっと日本語をべんきょうしておけばよかったです。",
               "items": [
                 "pattern:te-okeba-yokatta",
                 "vocab:motto",
@@ -2331,19 +2222,77 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ゆうべ、コーヒーを飲まなければよかったです。",
+                "audioText": "ゆうべ コーヒーをのまなければよかったです"
+              },
+              "tokens": ["Seharusnya", "semalam", "saya", "tidak", "minum", "kopi"],
+              "distractors": ["sumpit", "pendapat", "tujuh"],
+              "items": [
+                "pattern:nakereba-yokatta",
+                "vocab:yuube",
+                "vocab:koohii",
+                "vocab:nomimasu",
+                "vocab:ii"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "えきでともだちとわかれました",
+              "choices": [
+                "駅で友だちと別れました。",
+                "カフェで、友だちとおしゃべりしました。",
+                "ひさしぶりに、友だちとカフェでおしゃべりしました。"
+              ],
+              "answer": "駅で友だちと別れました。",
+              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Jaga diri, ya. Nanti kita ketemu lagi.",
+                "before": "",
+                "after": "。また会おう。"
+              },
+              "choices": ["元気でね", "またいつか", "あっという間"],
+              "answer": "元気でね",
+              "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari-hari di Kobe berlalu cepat sekali."
+              },
+              "tokens": ["神戸", "の", "毎日", "は", "あっという間", "でした"],
+              "distractors": ["いっぱい", "な"],
+              "items": ["vocab:mainichi", "vocab:attoiuma"]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "神戸の毎日は、あっという間でした。",
-                "audioText": "こうべのまいにちは あっというまでした"
+                "jp": "隣のおばあさんが、お別れ会をしてくれました。",
+                "audioText": "となりのおばあさんが おわかれかいをしてくれました"
               },
               "choices": [
-                "Hari-hari di Kobe berlalu cepat sekali.",
-                "Bagaimana cuaca kemarin?",
-                "Pemandangan dari puncak sangat indah."
+                "Nenek sebelah mengadakan acara perpisahan untuk saya.",
+                "Ibu menyiapkan pesta untuk saya.",
+                "Setiap kali ketemu nenek sebelah, saya dapat sayur."
               ],
-              "answer": "Hari-hari di Kobe berlalu cepat sekali.",
-              "items": ["vocab:mainichi", "vocab:attoiuma"]
+              "answer": "Nenek sebelah mengadakan acara perpisahan untuk saya.",
+              "items": [
+                "pattern:te-kuremasu",
+                "vocab:tonari",
+                "vocab:obaasan",
+                "vocab:owakarekai",
+                "vocab:shimasu",
+                "vocab:kuremasu"
+              ]
             },
             {
               "id": "q11",
@@ -2353,7 +2302,7 @@
               },
               "choices": [
                 "ゆうべ、コーヒーを飲まなければよかったです。",
-                "写真をもっといっぱいとればよかったです。",
+                "もっと早く、よせがきを書いておけばよかったです。",
                 "出発の前に、港を見ておけばよかったです。"
               ],
               "answer": "ゆうべ、コーヒーを飲まなければよかったです。",
@@ -2370,12 +2319,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "駅で友だちと別れました。",
-                "audioText": "えきでともだちとわかれました"
+                "jp": "神戸の毎日は、あっという間でした。",
+                "audioText": "こうべのまいにちは あっというまでした"
               },
-              "tokens": ["Saya", "berpisah", "dengan", "teman", "di", "stasiun"],
-              "distractors": ["okonomiyaki", "kemarin", "kota"],
-              "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"],
+              "tokens": ["Hari-hari", "di", "Kobe", "berlalu", "cepat", "sekali"],
+              "distractors": ["sibuk", "uang", "minuman"],
+              "items": ["vocab:mainichi", "vocab:attoiuma"],
               "bare": true
             }
           ]
@@ -2418,27 +2367,6 @@
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Kamu tidak bisa tidur dan menyesali kopi yang kamu minum. Kamu bilang:"
-        },
-        "choices": [
-          "ゆうべ、コーヒーを飲まなければよかったです。",
-          "写真をいっぱいとりました。",
-          "今度、いっしょにごはんを食べましょう。"
-        ],
-        "answer": "ゆうべ、コーヒーを飲まなければよかったです。",
-        "items": [
-          "pattern:nakereba-yokatta",
-          "vocab:yuube",
-          "vocab:koohii",
-          "vocab:nomimasu",
-          "vocab:ii"
-        ]
-      },
-      {
-        "id": "t4",
-        "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
-        "prompt": {
           "id": "Hari acara perpisahanmu hujan deras, tapi semua tetangga tetap datang. Kamu bilang:"
         },
         "choices": [
@@ -2457,70 +2385,47 @@
         ]
       },
       {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu bertanya apa yang kamu sesali selama di Jepang. Kamu menjawab:",
+          "jp": "それは残念ですね。"
+        },
+        "choices": [
+          "もっと日本語をべんきょうしておけばよかったです。",
+          "出発は、あしたの朝です。",
+          "みんなが、よせがきを書いてくれました。"
+        ],
+        "answer": "もっと日本語をべんきょうしておけばよかったです。",
+        "items": [
+          "pattern:te-okeba-yokatta",
+          "vocab:motto",
+          "vocab:nihongo",
+          "vocab:benkyoushimasu",
+          "vocab:ii"
+        ]
+      },
+      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Padahal sibuk, teman saya datang ke stasiun.",
-          "before": "",
-          "after": "のに、友だちが駅まで来てくれました。"
+          "id": "Sayang sekali harus berpisah dengan semuanya.",
+          "before": "みんなと別れるのは、",
+          "after": "です。"
         },
-        "choices": ["忙しい", "なつかしい", "古い"],
-        "answer": "忙しい",
-        "items": [
-          "pattern:noni",
-          "pattern:te-kuremasu",
-          "vocab:isogashii",
-          "vocab:tomodachi",
-          "vocab:eki",
-          "vocab:kimasu",
-          "vocab:kuremasu"
-        ]
+        "choices": ["残念", "危険", "上手"],
+        "answer": "残念",
+        "items": ["vocab:wakaremasu", "vocab:zannen"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Jaga diri, ya. Nanti kita ketemu lagi."
+          "id": "Seharusnya saya tidak beli baju itu."
         },
-        "tokens": ["元気でね", "また", "会おう"],
-        "distractors": ["戻ります", "じゃないです"],
-        "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"]
-      },
-      {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Lain kali, ayo makan bareng."
-        },
-        "choices": [
-          "今度、いっしょにごはんを食べましょう。",
-          "いっしょにごはんを食べませんか。",
-          "ごはんを食べる時間がありません。"
-        ],
-        "answer": "今度、いっしょにごはんを食べましょう。",
-        "items": ["pattern:mashou", "vocab:kondo", "vocab:issho", "vocab:gohan", "vocab:tabemasu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "みんなとわかれるのは ざんねんです",
-        "choices": [
-          "みんなと別れるのは、残念です。",
-          "友だちと別れるのは、さびしいです。",
-          "友だちとのおしゃべりは、楽しいです。"
-        ],
-        "answer": "みんなと別れるのは、残念です。",
-        "items": ["vocab:wakaremasu", "vocab:zannen"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "あのふくを買わなければよかったです。",
-          "audioText": "あのふくをかわなければよかったです"
-        },
-        "tokens": ["Seharusnya", "saya", "tidak", "beli", "baju", "itu"],
-        "distractors": ["kemarin", "gitar", "menu"],
+        "tokens": ["あの", "ふく", "を", "買わなければ", "よかった", "です"],
+        "distractors": ["いっぱい", "より"],
         "items": [
           "pattern:nakereba-yokatta",
           "vocab:ano",
@@ -2530,28 +2435,151 @@
         ]
       },
       {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Sebaiknya datang lebih awal."
+        },
+        "choices": [
+          "もっと早く来たほうがいいです。",
+          "ねぶそくのときは、早く寝たほうがいいです。",
+          "今日は早く寝たほうがいいですよ。"
+        ],
+        "answer": "もっと早く来たほうがいいです。",
+        "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "しゃしんをもっといっぱいとればよかったです",
+        "choices": [
+          "写真をもっといっぱいとればよかったです。",
+          "もっと日本語をべんきょうしておけばよかったです。",
+          "もっと早く、よせがきを書いておけばよかったです。"
+        ],
+        "answer": "写真をもっといっぱいとればよかったです。",
+        "items": [
+          "pattern:ba-yokatta",
+          "vocab:shashin",
+          "vocab:motto",
+          "vocab:ippai",
+          "vocab:torimasu",
+          "vocab:ii"
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "駅で友だちと別れました。",
+          "audioText": "えきでともだちとわかれました"
+        },
+        "tokens": ["Saya", "berpisah", "dengan", "teman", "di", "stasiun"],
+        "distractors": ["kemarin", "dua", "kepala"],
+        "items": ["vocab:eki", "vocab:tomodachi", "vocab:wakaremasu"]
+      },
+      {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "駅まで、友だちを迎えに行きます。",
-          "audioText": "えきまで ともだちをむかえにいきます"
+          "jp": "それは残念ですね。",
+          "audioText": "それはざんねんですね"
         },
         "choices": [
-          "Saya pergi ke stasiun untuk menjemput teman.",
-          "Padahal sibuk, teman saya datang ke stasiun.",
-          "Akhir pekan saya pergi ke bioskop untuk menonton film."
+          "Sayang sekali, ya.",
+          "Sayang sekali, besok saya tidak bisa pergi.",
+          "Sayang sekali harus berpisah dengan semuanya."
         ],
-        "answer": "Saya pergi ke stasiun untuk menjemput teman.",
-        "items": ["vocab:eki", "vocab:tomodachi", "vocab:mukaemasu", "vocab:ikimasu"]
+        "answer": "Sayang sekali, ya.",
+        "items": ["pattern:ne", "vocab:sore", "vocab:zannen"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
+          "id": "Sayang sekali, besok saya tidak bisa pergi."
+        },
+        "tokens": ["残念", "です", "が", "あした", "は", "行けません"],
+        "distractors": ["戻ります", "ください"],
+        "items": ["pattern:kanou-neg", "vocab:zannen", "vocab:ashita", "vocab:ikimasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Jaga diri, ya. Nanti kita ketemu lagi.",
+          "before": "",
+          "after": "。また会おう。"
+        },
+        "choices": ["元気でね", "またいつか", "あっという間"],
+        "answer": "元気でね",
+        "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "しゃしんをいっぱいとりました",
+        "choices": [
+          "写真をいっぱいとりました。",
+          "写真をもっといっぱいとればよかったです。",
+          "アルバムに写真を入れました。"
+        ],
+        "answer": "写真をいっぱいとりました。",
+        "items": ["vocab:shashin", "vocab:ippai", "vocab:torimasu"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Nenek sebelah mengadakan acara perpisahan untuk saya."
+        },
+        "choices": [
+          "隣のおばあさんが、お別れ会をしてくれました。",
+          "母がパーティーのじゅんびをしてくれました。",
+          "隣のおばあさんに、なべ料理のつくりかたをならいました。"
+        ],
+        "answer": "隣のおばあさんが、お別れ会をしてくれました。",
+        "items": [
+          "pattern:te-kuremasu",
+          "vocab:tonari",
+          "vocab:obaasan",
+          "vocab:owakarekai",
+          "vocab:shimasu",
+          "vocab:kuremasu"
+        ]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Padahal hujan, semua datang ke acara perpisahan.",
+          "before": "雨なのに、みんなが",
+          "after": "に来てくれました。"
+        },
+        "choices": ["お別れ会", "よせがき", "思い出"],
+        "answer": "お別れ会",
+        "items": [
+          "pattern:noni",
+          "pattern:te-kuremasu",
+          "vocab:ame",
+          "vocab:owakarekai",
+          "vocab:kimasu",
+          "vocab:kuremasu"
+        ],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
           "id": "Sebelum acara perpisahan, saya tulis kartu pesannya dulu."
         },
-        "tokens": ["お別れ会", "の", "前", "に", "よせがき", "を", "書いて", "起きます"],
-        "distractors": ["迎えます", "で"],
+        "choices": [
+          "お別れ会の前に、よせがきを書いておきます。",
+          "出発の前に、港を見ておけばよかったです。",
+          "隣のおばあさんが、お別れ会をしてくれました。"
+        ],
+        "answer": "お別れ会の前に、よせがきを書いておきます。",
         "items": [
           "pattern:te-okimasu",
           "vocab:owakarekai",
@@ -2559,97 +2587,19 @@
           "vocab:yosegaki",
           "vocab:kakimasu",
           "vocab:okimasu"
-        ]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Seharusnya sebelum berangkat saya lihat pelabuhan dulu.",
-          "before": "",
-          "after": "の前に、港を見ておけばよかったです。"
-        },
-        "choices": ["出発", "よせがき", "お別れ会"],
-        "answer": "出発",
-        "items": [
-          "pattern:te-okeba-yokatta",
-          "vocab:shuppatsu",
-          "vocab:mae",
-          "vocab:minato",
-          "vocab:mimasu",
-          "vocab:ii"
-        ]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "あめなので いえにいます",
-        "choices": [
-          "雨なので、家にいます。",
-          "雨がふれば、うちにいます。",
-          "雨なのに、みんながお別れ会に来てくれました。"
         ],
-        "answer": "雨なので、家にいます。",
-        "items": ["pattern:node", "vocab:ame", "vocab:ie", "vocab:imasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Sebaiknya datang lebih awal."
-        },
-        "choices": [
-          "もっと早く来たほうがいいです。",
-          "今日は早く寝たほうがいいですよ。",
-          "ねぶそくのときは、早く寝たほうがいいです。"
-        ],
-        "answer": "もっと早く来たほうがいいです。",
-        "items": ["pattern:ta-hou-ga-ii", "vocab:motto", "vocab:kimasu"]
-      },
-      {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Suatu hari nanti saya ingin datang lagi ke Kobe.",
-          "before": "",
-          "after": "、神戸に来たいです。"
-        },
-        "choices": ["またいつか", "あっという間", "元気でね"],
-        "answer": "またいつか",
-        "items": ["pattern:tai", "vocab:mataitsuka", "vocab:kimasu"],
-        "bare": true
-      },
-      {
-        "id": "t16",
-        "type": "L04",
-        "prompt": {
-          "id": "Jaga diri, ya. Nanti kita ketemu lagi."
-        },
-        "choices": [
-          "元気でね。また会おう。",
-          "なつやすみに、また神戸に戻ります。",
-          "また会いましょう。"
-        ],
-        "answer": "元気でね。また会おう。",
-        "items": ["pattern:ikou", "vocab:genkidene", "vocab:aimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "ゆうべ、コーヒーを飲まなければよかったです。",
-          "audioText": "ゆうべ コーヒーをのまなければよかったです"
+          "jp": "もっと早く来ればよかったです。",
+          "audioText": "もっとはやくくればよかったです"
         },
-        "tokens": ["Seharusnya", "semalam", "saya", "tidak", "minum", "kopi"],
-        "distractors": ["persiapan", "menunggu", "majalah"],
-        "items": [
-          "pattern:nakereba-yokatta",
-          "vocab:yuube",
-          "vocab:koohii",
-          "vocab:nomimasu",
-          "vocab:ii"
-        ],
+        "tokens": ["Seharusnya", "saya", "datang", "lebih", "awal"],
+        "distractors": ["enak", "lima", "salju"],
+        "items": ["pattern:ba-yokatta", "vocab:motto", "vocab:kimasu", "vocab:ii"],
         "bare": true
       }
     ]

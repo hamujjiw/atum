@@ -37,7 +37,7 @@
                 "jp": "間に合います",
                 "audioText": "まにあいます"
               },
-              "choices": ["sempat, keburu", "memakai (baju)", "berpikir, merasa"],
+              "choices": ["sempat, keburu", "menyanyi", "menjadi"],
               "answer": "sempat, keburu",
               "items": ["vocab:maniaimasu"]
             },
@@ -48,7 +48,7 @@
                 "jp": "助けます",
                 "audioText": "たすけます"
               },
-              "choices": ["menolong", "sempat, keburu", "terbiasa"],
+              "choices": ["menolong", "sempat, keburu", "mencari"],
               "answer": "menolong",
               "items": ["vocab:tasukemasu"]
             },
@@ -74,75 +74,56 @@
                 "id": "Karena dekat, saya jalan kaki."
               },
               "tokens": ["近い", "ので", "あるいて", "行きます"],
-              "distractors": ["助けます", "いけません"],
+              "distractors": ["間に合います", "か"],
               "items": ["pattern:node", "vocab:chikai", "vocab:aruite", "vocab:ikimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Ayo kita tolong bersama-sama.",
-                "before": "みんなで",
+                "id": "Kalau bergegas, masih sempat.",
+                "before": "急げば、",
                 "after": "。"
               },
-              "choices": ["助けましょう", "間に合いましょう", "わかりましょう"],
-              "answer": "助けましょう",
-              "items": ["pattern:mashou", "vocab:tasukemasu"]
+              "choices": ["間に合います", "助けます", "さがします"],
+              "answer": "間に合います",
+              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Kalau bergegas, masih sempat."
+                "id": "Saya tidak sempat naik bus."
               },
-              "choices": [
-                "急げば、間に合います。",
-                "みんなで助けましょう。",
-                "隣の人が助けてくれました。"
-              ],
-              "answer": "急げば、間に合います。",
-              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "薬を飲んだおかげで、よくなりました。",
-                "audioText": "くすりをのんだおかげで よくなりました"
-              },
-              "tokens": ["Berkat", "minum", "obat", "saya", "membaik"],
-              "distractors": ["menolong", "siapa", "ya"],
-              "items": [
-                "pattern:okagede",
-                "pattern:ni-narimasu",
-                "vocab:kusuri",
-                "vocab:nomimasu",
-                "vocab:yoku",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "バスにまにあいませんでした",
               "choices": [
                 "バスに間に合いませんでした。",
-                "どのバスに乗ればいいですか。",
+                "あのバスに乗ればいいです。",
                 "あのバスに乗れば、すぐですよ。"
               ],
               "answer": "バスに間に合いませんでした。",
               "items": ["vocab:basu", "vocab:maniaimasu"]
             },
             {
-              "id": "q9",
-              "type": "L09",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Berkat minum obat, saya membaik.",
-                "before": "",
-                "after": "を飲んだおかげで、よくなりました。"
+                "jp": "みんなで助けましょう。",
+                "audioText": "みんなでたすけましょう"
               },
-              "choices": ["薬", "るす", "時間"],
-              "answer": "薬",
+              "tokens": ["Ayo", "kita", "tolong", "bersama-sama"],
+              "distractors": ["perut", "kunci", "berenang"],
+              "items": ["pattern:mashou", "vocab:tasukemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "くすりをのんだおかげで よくなりました",
+              "choices": [
+                "薬を飲んだおかげで、よくなりました。",
+                "薬を飲んだほうがいいです。",
+                "薬を飲んだばかりです。"
+              ],
+              "answer": "薬を飲んだおかげで、よくなりました。",
               "items": [
                 "pattern:okagede",
                 "pattern:ni-narimasu",
@@ -151,6 +132,18 @@
                 "vocab:yoku",
                 "vocab:narimasu"
               ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya tidak sempat naik bus.",
+                "before": "バスに",
+                "after": "。"
+              },
+              "choices": ["間に合いませんでした", "助けませんでした", "見せませんでした"],
+              "answer": "間に合いませんでした",
+              "items": ["vocab:basu", "vocab:maniaimasu"]
             },
             {
               "id": "q10",
@@ -159,23 +152,30 @@
                 "id": "Berkat teman, saya sempat tepat waktu."
               },
               "tokens": ["友だち", "の", "おかげで", "間に合いました"],
-              "distractors": ["間に合います", "よ"],
+              "distractors": ["間に合います", "へ"],
               "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "バスに間に合いませんでした。",
-                "audioText": "バスにまにあいませんでした"
+                "jp": "薬を飲んだおかげで、よくなりました。",
+                "audioText": "くすりをのんだおかげで よくなりました"
               },
               "choices": [
-                "Saya tidak sempat naik bus.",
-                "Naik bus itu saja.",
-                "Saya akan naik bus."
+                "Berkat minum obat, saya membaik.",
+                "Saya baru saja minum obat.",
+                "Sebaiknya kamu minum obat."
               ],
-              "answer": "Saya tidak sempat naik bus.",
-              "items": ["vocab:basu", "vocab:maniaimasu"],
+              "answer": "Berkat minum obat, saya membaik.",
+              "items": [
+                "pattern:okagede",
+                "pattern:ni-narimasu",
+                "vocab:kusuri",
+                "vocab:nomimasu",
+                "vocab:yoku",
+                "vocab:narimasu"
+              ],
               "bare": true
             },
             {
@@ -187,7 +187,7 @@
               "choices": [
                 "みんなで助けましょう。",
                 "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
-                "としょかんで電話してはいけません。"
+                "どこで買えますか。"
               ],
               "answer": "みんなで助けましょう。",
               "items": ["pattern:mashou", "vocab:tasukemasu"],
@@ -204,7 +204,7 @@
                 "jp": "ほっと",
                 "audioText": "ほっと"
               },
-              "choices": ["lega", "sekali lagi", "tidak begitu"],
+              "choices": ["lega", "terus-menerus, dengan cepat", "tentu, pasti mau"],
               "answer": "lega",
               "items": ["vocab:hotto"]
             },
@@ -215,7 +215,7 @@
                 "jp": "ぎりぎり",
                 "audioText": "ぎりぎり"
               },
-              "choices": ["mepet, pas-pasan", "lega", "pelan-pelan"],
+              "choices": ["mepet, pas-pasan", "lega", "makin lama makin, sedikit demi sedikit"],
               "answer": "mepet, pas-pasan",
               "items": ["vocab:girigiri"]
             },
@@ -223,91 +223,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Berkat teman, saya sempat tepat waktu."
+                "id": "Saya sempat, tapi mepet sekali."
               },
-              "tokens": ["友だち", "の", "おかげで", "間に合いました"],
-              "distractors": ["助けます", "じゃないです"],
-              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
+              "tokens": ["ぎりぎり", "間に合いました"],
+              "distractors": ["助けます", "に"],
+              "items": ["vocab:girigiri", "vocab:maniaimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Tetangga sebelah menolong saya.",
-                "before": "隣の人が",
-                "after": "くれました。"
+                "id": "Berkat semua orang yang menolong, pindahannya cepat selesai.",
+                "before": "みんなが",
+                "after": "くれたおかげで、引っ越しが早く終わりました。"
               },
-              "choices": ["助けて", "間に合って", "考えて"],
+              "choices": ["助けて", "間に合って", "がんばって"],
               "answer": "助けて",
-              "items": ["pattern:te-kuremasu", "vocab:tonari", "vocab:tasukemasu", "vocab:kuremasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Setiap hari saya berangkat dari rumah mepet waktu."
-              },
-              "choices": [
-                "毎日ぎりぎりに家を出ます。",
-                "毎日、自分でごはんを作ることにしています。",
-                "友だちにかさを借りました。"
-              ],
-              "answer": "毎日ぎりぎりに家を出ます。",
-              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "間に合って、ほっとしました。",
-                "audioText": "まにあって ほっとしました"
-              },
-              "tokens": ["Saya", "lega", "karena", "sempat", "tepat", "waktu"],
-              "distractors": ["menolong", "catatan", "tiket"],
-              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "いそげば まにあいます",
-              "choices": [
-                "急げば、間に合います。",
-                "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
-                "友だちのおかげで、間に合いました。"
-              ],
-              "answer": "急げば、間に合います。",
-              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sempat, tapi mepet sekali.",
-                "before": "",
-                "after": "間に合いました。"
-              },
-              "choices": ["ぎりぎり", "ほっと", "だんだん"],
-              "answer": "ぎりぎり",
-              "items": ["vocab:girigiri", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Berkat semua orang yang menolong, pindahannya cepat selesai."
-              },
-              "tokens": [
-                "みんな",
-                "が",
-                "助けて",
-                "くれた",
-                "おかげで",
-                "引っ越し",
-                "が",
-                "早く",
-                "終わりました"
-              ],
-              "distractors": ["ほっと", "も"],
               "items": [
                 "pattern:okagede",
                 "pattern:te-kuremasu",
@@ -318,45 +249,109 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau bergegas, masih sempat."
+              },
+              "choices": [
+                "急げば、間に合います。",
+                "薬を飲んだおかげで、よくなりました。",
+                "バスに間に合いませんでした。"
+              ],
+              "answer": "急げば、間に合います。",
+              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "間に合って、ほっとしました。",
+                "audioText": "まにあって ほっとしました"
+              },
+              "tokens": ["Saya", "lega", "karena", "sempat", "tepat", "waktu"],
+              "distractors": ["menolong", "kafe", "dompet"],
+              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ともだちのおかげで まにあいました",
+              "choices": [
+                "友だちのおかげで、間に合いました。",
+                "友だちと、こうべのりょうりについて話しました。",
+                "薬を飲んだおかげで、よくなりました。"
+              ],
+              "answer": "友だちのおかげで、間に合いました。",
+              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Setiap hari saya berangkat dari rumah mepet waktu.",
+                "before": "毎日",
+                "after": "に家を出ます。"
+              },
+              "choices": ["ぎりぎり", "ほっと", "いちばん"],
+              "answer": "ぎりぎり",
+              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Tetangga sebelah menolong saya."
+              },
+              "tokens": ["隣", "の", "人", "が", "助けて", "くれました"],
+              "distractors": ["ぎりぎり", "ばかりです"],
+              "items": ["pattern:te-kuremasu", "vocab:tonari", "vocab:tasukemasu", "vocab:kuremasu"]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "友だちのおかげで、間に合いました。",
-                "audioText": "ともだちのおかげで まにあいました"
+                "jp": "間に合って、ほっとしました。",
+                "audioText": "まにあって ほっとしました"
               },
               "choices": [
-                "Berkat teman, saya sempat tepat waktu.",
-                "Saya mengobrol dengan teman tentang masakan Kobe.",
-                "Saya sempat, tapi mepet sekali."
+                "Saya lega karena sempat tepat waktu.",
+                "Kemarin saya bersih-bersih, membaca buku, dan lain-lain.",
+                "Saya memandu keliling kota sebagai sukarelawan."
               ],
-              "answer": "Berkat teman, saya sempat tepat waktu.",
-              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
+              "answer": "Saya lega karena sempat tepat waktu.",
+              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya sempat, tapi mepet sekali."
+                "id": "Tetangga sebelah menolong saya."
               },
               "choices": [
-                "ぎりぎり間に合いました。",
-                "友だちのおかげで、間に合いました。",
-                "毎日ぎりぎりに家を出ます。"
+                "隣の人が助けてくれました。",
+                "隣のおばあさんは毎日いるから、るすのはずがありません。",
+                "母がパーティーのじゅんびをしてくれました。"
               ],
-              "answer": "ぎりぎり間に合いました。",
-              "items": ["vocab:girigiri", "vocab:maniaimasu"],
+              "answer": "隣の人が助けてくれました。",
+              "items": [
+                "pattern:te-kuremasu",
+                "vocab:tonari",
+                "vocab:tasukemasu",
+                "vocab:kuremasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "毎日ぎりぎりに家を出ます。",
-                "audioText": "まいにちぎりぎりにいえをでます"
+                "jp": "急げば、間に合います。",
+                "audioText": "いそげば まにあいます"
               },
-              "tokens": ["Setiap", "hari", "saya", "berangkat", "dari", "rumah", "mepet", "waktu"],
-              "distractors": ["lega", "menolong", "peta"],
-              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"],
+              "tokens": ["Kalau", "bergegas", "masih", "sempat"],
+              "distractors": ["menolong", "lega", "alamat"],
+              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"],
               "bare": true
             }
           ]
@@ -370,7 +365,7 @@
                 "jp": "運転",
                 "audioText": "うんてん"
               },
-              "choices": ["menyetir, mengemudi", "demam", "sushi"],
+              "choices": ["menyetir, mengemudi", "shinkansen, kereta peluru", "jendela"],
               "answer": "menyetir, mengemudi",
               "items": ["vocab:unten"]
             },
@@ -378,10 +373,22 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Kalau hujan, tolong menyetir pelan-pelan."
+                "id": "Ayah saya pandai menyetir."
               },
-              "tokens": ["雨", "の", "とき", "は", "ゆっくり", "運転", "して", "ください"],
-              "distractors": ["間に合います", "ために"],
+              "tokens": ["父", "は", "運転", "が", "上手", "です"],
+              "distractors": ["間に合います", "ね"],
+              "items": ["vocab:chichi", "vocab:unten", "vocab:jouzu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau hujan, tolong menyetir pelan-pelan.",
+                "before": "雨のときは、ゆっくり",
+                "after": "してください。"
+              },
+              "choices": ["運転", "しか", "左"],
+              "answer": "運転",
               "items": [
                 "pattern:te-kudasai",
                 "vocab:ame",
@@ -392,23 +399,34 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Ayo kita tolong bersama-sama.",
-                "before": "みんなで",
-                "after": "。"
-              },
-              "choices": ["助けましょう", "間に合いましょう", "来ましょう"],
-              "answer": "助けましょう",
-              "items": ["pattern:mashou", "vocab:tasukemasu"]
-            },
-            {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Berkat minum obat, saya membaik."
+                "id": "Setiap hari saya berangkat dari rumah mepet waktu."
               },
+              "choices": [
+                "毎日ぎりぎりに家を出ます。",
+                "毎日、自分でごはんを作ることにしています。",
+                "子どもにさかなを食べさせます。"
+              ],
+              "answer": "毎日ぎりぎりに家を出ます。",
+              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "間に合って、ほっとしました。",
+                "audioText": "まにあって ほっとしました"
+              },
+              "tokens": ["Saya", "lega", "karena", "sempat", "tepat", "waktu"],
+              "distractors": ["menolong", "kamar", "menyentuh"],
+              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "くすりをのんだおかげで よくなりました",
               "choices": [
                 "薬を飲んだおかげで、よくなりました。",
                 "薬を飲んだばかりです。",
@@ -425,29 +443,6 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "父は運転が上手です。",
-                "audioText": "ちちはうんてんがじょうずです"
-              },
-              "tokens": ["Ayah", "saya", "pandai", "menyetir"],
-              "distractors": ["lega", "menolong", "buah"],
-              "items": ["vocab:chichi", "vocab:unten", "vocab:jouzu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "まいにちぎりぎりにいえをでます",
-              "choices": [
-                "毎日ぎりぎりに家を出ます。",
-                "毎日、自分でごはんを作ることにしています。",
-                "子どもに好きなことをさせます。"
-              ],
-              "answer": "毎日ぎりぎりに家を出ます。",
-              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
-            },
-            {
               "id": "q7",
               "type": "L09",
               "prompt": {
@@ -455,7 +450,7 @@
                 "before": "車の",
                 "after": "ができますか。"
               },
-              "choices": ["運転", "おふろ", "きびだんご"],
+              "choices": ["運転", "ごはん", "ギター"],
               "answer": "運転",
               "items": ["vocab:kuruma", "vocab:unten", "vocab:dekimasu"]
             },
@@ -476,7 +471,7 @@
                 "早く",
                 "終わりました"
               ],
-              "distractors": ["助けます", "ために"],
+              "distractors": ["間に合います", "んです"],
               "items": [
                 "pattern:okagede",
                 "pattern:te-kuremasu",
@@ -490,77 +485,54 @@
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "間に合って、ほっとしました。",
-                "audioText": "まにあって ほっとしました"
+                "jp": "みんなで助けましょう。",
+                "audioText": "みんなでたすけましょう"
               },
               "choices": [
-                "Saya lega karena sempat tepat waktu.",
-                "Saya memutuskan mencari apartemen yang sewanya murah.",
-                "Saya memutuskan pergi memberi salam ke tetangga."
+                "Ayo kita tolong bersama-sama.",
+                "Berkat semua orang yang menolong, pindahannya cepat selesai.",
+                "Saya lihat di prakiraan cuaca."
               ],
-              "answer": "Saya lega karena sempat tepat waktu.",
-              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
+              "answer": "Ayo kita tolong bersama-sama.",
+              "items": ["pattern:mashou", "vocab:tasukemasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "くすりをのんだおかげで よくなりました",
+              "audioText": "まいにちぎりぎりにいえをでます",
               "choices": [
-                "薬を飲んだおかげで、よくなりました。",
-                "薬を飲んだほうがいいです。",
-                "薬を飲んだばかりです。"
+                "毎日ぎりぎりに家を出ます。",
+                "毎日、自分でごはんを作ることにしています。",
+                "隣の人に荷物のことを頼みました。"
               ],
-              "answer": "薬を飲んだおかげで、よくなりました。",
-              "items": [
-                "pattern:okagede",
-                "pattern:ni-narimasu",
-                "vocab:kusuri",
-                "vocab:nomimasu",
-                "vocab:yoku",
-                "vocab:narimasu"
-              ]
+              "answer": "毎日ぎりぎりに家を出ます。",
+              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya lega karena sempat tepat waktu."
+                "id": "Ayah saya pandai menyetir."
               },
               "choices": [
-                "間に合って、ほっとしました。",
-                "やちんが安いアパートをさがすことにしました。",
-                "もうしゅくだいをしましたか。"
+                "父は運転が上手です。",
+                "リナさんはうたが上手です。",
+                "このアパートには、わかい人が多いです。"
               ],
-              "answer": "間に合って、ほっとしました。",
-              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"],
+              "answer": "父は運転が上手です。",
+              "items": ["vocab:chichi", "vocab:unten", "vocab:jouzu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
-                "audioText": "みんながたすけてくれたおかげで ひっこしがはやくおわりました"
+                "jp": "車の運転ができますか。",
+                "audioText": "くるまのうんてんができますか"
               },
-              "tokens": [
-                "Berkat",
-                "semua",
-                "orang",
-                "yang",
-                "menolong",
-                "pindahannya",
-                "cepat",
-                "selesai"
-              ],
-              "distractors": ["lega", "stasiun", "badai"],
-              "items": [
-                "pattern:okagede",
-                "pattern:te-kuremasu",
-                "vocab:tasukemasu",
-                "vocab:kuremasu",
-                "vocab:hikkoshimasu",
-                "vocab:owarimasu"
-              ],
+              "tokens": ["Kamu", "bisa", "menyetir", "mobil"],
+              "distractors": ["menolong", "lega", "toko"],
+              "items": ["vocab:kuruma", "vocab:unten", "vocab:dekimasu"],
               "bare": true
             }
           ]
@@ -603,7 +575,7 @@
               "prompt": {
                 "id": "kecelakaan"
               },
-              "choices": ["事故", "ぶたにく", "りょこう", "書きます"],
+              "choices": ["事故", "めがね", "つり", "のみもの"],
               "answer": "事故",
               "items": ["vocab:jiko"]
             },
@@ -614,7 +586,7 @@
               "prompt": {
                 "id": "kemacetan"
               },
-              "choices": ["じゅうたい", "事故", "パイロット", "店"],
+              "choices": ["じゅうたい", "事故", "乗り場", "いいえ"],
               "answer": "じゅうたい",
               "items": ["vocab:juutai"]
             },
@@ -642,7 +614,7 @@
               "choices": [
                 "車の運転ができますか。",
                 "どこでサッカーのしあいがありますか。",
-                "およぐことができますか。"
+                "かばんの中に何がありますか。"
               ],
               "answer": "車の運転ができますか。",
               "items": ["vocab:kuruma", "vocab:unten", "vocab:dekimasu"]
@@ -655,7 +627,7 @@
                 "before": "間に合って、",
                 "after": "しました。"
               },
-              "choices": ["ほっと", "ぎりぎり", "はじめて"],
+              "choices": ["ほっと", "ぎりぎり", "少し"],
               "answer": "ほっと",
               "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
             },
@@ -663,48 +635,22 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Karena macet, busnya belum datang."
+                "id": "Berkat teman, saya sempat tepat waktu."
               },
-              "tokens": ["じゅうたい", "で", "バス", "が", "来ません"],
-              "distractors": ["間に合います", "も"],
-              "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"]
+              "tokens": ["友だち", "の", "おかげで", "間に合いました"],
+              "distractors": ["事故", "ので"],
+              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Berkat teman, saya sempat tepat waktu.",
-                "before": "友だちのおかげで、",
-                "after": "。"
+                "id": "Gara-gara kecelakaan, jalanannya macet.",
+                "before": "",
+                "after": "のせいで、道がじゅうたいしています。"
               },
-              "choices": ["間に合いました", "助けました", "急ぎました"],
-              "answer": "間に合いました",
-              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya sempat, tapi mepet sekali."
-              },
-              "choices": [
-                "ぎりぎり間に合いました。",
-                "毎日ぎりぎりに家を出ます。",
-                "友だちのおかげで、間に合いました。"
-              ],
-              "answer": "ぎりぎり間に合いました。",
-              "items": ["vocab:girigiri", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "じこのせいで みちがじゅうたいしています",
-              "choices": [
-                "事故のせいで、道がじゅうたいしています。",
-                "駅の前で事故がありました。",
-                "雨のせいで、電車が遅れました。"
-              ],
-              "answer": "事故のせいで、道がじゅうたいしています。",
+              "choices": ["事故", "運転", "住所"],
+              "answer": "事故",
               "items": [
                 "pattern:seide",
                 "pattern:te-imasu",
@@ -716,38 +662,72 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
+              "id": "q8",
+              "type": "L04",
               "prompt": {
                 "id": "Saya sempat, tapi mepet sekali."
               },
-              "tokens": ["ぎりぎり", "間に合いました"],
-              "distractors": ["ほっと", "まで"],
+              "choices": [
+                "ぎりぎり間に合いました。",
+                "友だちのおかげで、間に合いました。",
+                "毎日ぎりぎりに家を出ます。"
+              ],
+              "answer": "ぎりぎり間に合いました。",
               "items": ["vocab:girigiri", "vocab:maniaimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "えきのまえでじこがありました",
+              "choices": [
+                "駅の前で事故がありました。",
+                "事故のせいで、道がじゅうたいしています。",
+                "町のおまつりについて、説明がありました。"
+              ],
+              "answer": "駅の前で事故がありました。",
+              "items": ["vocab:eki", "vocab:mae", "vocab:jiko", "vocab:arimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Gara-gara kecelakaan, jalanannya macet."
+              },
+              "tokens": ["事故", "の", "せいで", "道", "が", "じゅうたい", "して", "います"],
+              "distractors": ["ぎりぎり", "ので"],
+              "items": [
+                "pattern:seide",
+                "pattern:te-imasu",
+                "vocab:jiko",
+                "vocab:michi",
+                "vocab:juutai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "駅の前で事故がありました。",
-                "audioText": "えきのまえでじこがありました"
+                "jp": "じゅうたいで、バスが来ません。",
+                "audioText": "じゅうたいで バスがきません"
               },
-              "tokens": ["Ada", "kecelakaan", "di", "depan", "stasiun"],
-              "distractors": ["menolong", "lega", "oleh-oleh"],
-              "items": ["vocab:eki", "vocab:mae", "vocab:jiko", "vocab:arimasu"],
+              "tokens": ["Karena", "macet", "busnya", "belum", "datang"],
+              "distractors": ["menolong", "lega", "kecelakaan"],
+              "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Ada kecelakaan di depan stasiun.",
-                "before": "駅の前で",
-                "after": "がありました。"
+                "id": "Gara-gara hujan, keretanya terlambat.",
+                "before": "雨のせいで、電車が",
+                "after": "。"
               },
-              "choices": ["事故", "じゅうたい", "運転"],
-              "answer": "事故",
-              "items": ["vocab:eki", "vocab:mae", "vocab:jiko", "vocab:arimasu"],
+              "choices": ["遅れました", "助けました", "間に合いました"],
+              "answer": "遅れました",
+              "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"],
               "bare": true
             }
           ]
@@ -785,7 +765,7 @@
                 "jp": "ちこく",
                 "audioText": "ちこく"
               },
-              "choices": ["terlambat (datang)", "kecelakaan", "kemacetan"],
+              "choices": ["terlambat (datang)", "kecelakaan", "menyetir, mengemudi"],
               "answer": "terlambat (datang)",
               "items": ["vocab:chikoku"]
             },
@@ -796,7 +776,7 @@
                 "jp": "ねぼう",
                 "audioText": "ねぼう"
               },
-              "choices": ["kesiangan", "terlambat (datang)", "kemacetan"],
+              "choices": ["kesiangan", "kemacetan", "menyetir, mengemudi"],
               "answer": "kesiangan",
               "items": ["vocab:nebou"]
             },
@@ -810,7 +790,7 @@
               "choices": [
                 "Karena kecelakaan, keretanya tidak jalan.",
                 "Karena topan, keretanya tidak jalan.",
-                "Gara-gara hujan, keretanya terlambat."
+                "Karena kemacetan, busnya terlambat."
               ],
               "answer": "Karena kecelakaan, keretanya tidak jalan.",
               "items": [
@@ -830,8 +810,8 @@
               },
               "choices": [
                 "父は運転が上手です。",
-                "私はりょうりをするのが好きです。",
-                "ふざいひょうがあるから、荷物は来たはずです。"
+                "リナさんが住んでいる町は静かです。",
+                "リナさんは目が大きいです。"
               ],
               "answer": "父は運転が上手です。",
               "items": ["vocab:chichi", "vocab:unten", "vocab:jouzu"]
@@ -843,20 +823,20 @@
                 "id": "Besok jangan terlambat, ya."
               },
               "tokens": ["あした", "は", "ちこく", "しないで", "ください"],
-              "distractors": ["ほっと", "んですか"],
+              "distractors": ["助けます", "と"],
               "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Gara-gara kesiangan, saya terlambat.",
-                "before": "ねぼうしたせいで、",
-                "after": "しました。"
+                "id": "Hari ini saya kesiangan.",
+                "before": "今日は、",
+                "after": "してしまいました。"
               },
-              "choices": ["ちこく", "運転", "事故"],
-              "answer": "ちこく",
-              "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
+              "choices": ["ねぼう", "じゅうたい", "運転"],
+              "answer": "ねぼう",
+              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
             },
             {
               "id": "q7",
@@ -883,69 +863,62 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "雨のせいで、電車が遅れました。",
-                "audioText": "あめのせいで でんしゃがおくれました"
+                "jp": "ねぼうしたせいで、ちこくしました。",
+                "audioText": "ねぼうしたせいで ちこくしました"
               },
-              "tokens": ["Gara-gara", "hujan", "keretanya", "terlambat"],
-              "distractors": ["kecelakaan", "kesiangan", "lega"],
-              "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"]
+              "tokens": ["Gara-gara", "kesiangan", "saya", "terlambat"],
+              "distractors": ["kecelakaan", "lega", "menolong"],
+              "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "きょうは ねぼうしてしまいました",
+              "audioText": "にほんごをべんきょうするために こうべにきました",
               "choices": [
-                "今日は、ねぼうしてしまいました。",
-                "今日は、ちいきのイベントについて説明します。",
-                "今日は月曜日です。"
+                "日本語をべんきょうするために、こうべに来ました。",
+                "りょこうのために、ちょきんばこにお金を入れます。",
+                "母にこうべのおかしを送りました。"
               ],
-              "answer": "今日は、ねぼうしてしまいました。",
-              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
+              "answer": "日本語をべんきょうするために、こうべに来ました。",
+              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:kimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Hari ini saya kesiangan."
+                "id": "Gara-gara kesiangan, saya terlambat."
               },
-              "tokens": ["今日", "は", "ねぼう", "してしまいました"],
-              "distractors": ["じゅうたい", "なら"],
-              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
+              "tokens": ["ねぼう", "した", "せいで", "ちこく", "しました"],
+              "distractors": ["じゅうたい", "へ"],
+              "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Saya datang ke Kobe untuk belajar bahasa Jepang.",
-                "before": "日本語を",
-                "after": "ために、こうべに来ました。"
+                "id": "Gara-gara hujan, keretanya terlambat.",
+                "before": "雨のせいで、",
+                "after": "が遅れました。"
               },
-              "choices": ["べんきょうする", "助ける", "間に合う"],
-              "answer": "べんきょうする",
-              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:kimasu"],
+              "choices": ["電車", "じゅうたい", "運転"],
+              "answer": "電車",
+              "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "じゅうたいのために、バスが遅れています。",
-                "audioText": "じゅうたいのために バスがおくれています"
+                "jp": "日本語をべんきょうするために、こうべに来ました。",
+                "audioText": "にほんごをべんきょうするために こうべにきました"
               },
               "choices": [
-                "Karena kemacetan, busnya terlambat.",
-                "Gara-gara kecelakaan, jalanannya macet.",
-                "Karena kecelakaan, keretanya tidak jalan."
+                "Saya datang ke Kobe untuk belajar bahasa Jepang.",
+                "Saya memutuskan hidup sendiri di Kobe.",
+                "Saya belajar bahasa Jepang dari Bu Yamada."
               ],
-              "answer": "Karena kemacetan, busnya terlambat.",
-              "items": [
-                "pattern:tameni-riyuu",
-                "pattern:te-imasu",
-                "vocab:juutai",
-                "vocab:basu",
-                "vocab:okuremasu",
-                "vocab:imasu"
-              ],
+              "answer": "Saya datang ke Kobe untuk belajar bahasa Jepang.",
+              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -959,7 +932,7 @@
               "prompt": {
                 "id": "zebra cross, penyeberangan"
               },
-              "choices": ["おうだんほどう", "じゅうたい", "事故", "けいじばん"],
+              "choices": ["おうだんほどう", "事故", "じゅうたい", "うわさ"],
               "answer": "おうだんほどう",
               "items": ["vocab:oudanhodou"]
             },
@@ -967,83 +940,21 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Karena kecelakaan, keretanya tidak jalan."
+                "id": "Gara-gara kesiangan, saya terlambat."
               },
-              "tokens": ["事故", "の", "ために", "電車", "が", "動いて", "いません"],
-              "distractors": ["おうだんほどう", "まで"],
-              "items": [
-                "pattern:tameni-riyuu",
-                "pattern:te-imasu",
-                "vocab:jiko",
-                "vocab:densha",
-                "vocab:ugokimasu",
-                "vocab:imasu"
-              ]
+              "tokens": ["ねぼう", "した", "せいで", "ちこく", "しました"],
+              "distractors": ["助けます", "ね"],
+              "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
             },
             {
               "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Ayo menyeberang di zebra cross.",
-                "before": "",
-                "after": "をわたりましょう。"
-              },
-              "choices": ["おうだんほどう", "運転", "事故"],
-              "answer": "おうだんほどう",
-              "items": ["pattern:mashou", "vocab:oudanhodou", "vocab:watarimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Karena macet, busnya belum datang."
-              },
-              "choices": [
-                "じゅうたいで、バスが来ません。",
-                "じゅうたいのために、バスが遅れています。",
-                "事故のせいで、道がじゅうたいしています。"
-              ],
-              "answer": "じゅうたいで、バスが来ません。",
-              "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "おうだんほどうで、事故がありました。",
-                "audioText": "おうだんほどうで じこがありました"
-              },
-              "tokens": ["Ada", "kecelakaan", "di", "zebra", "cross"],
-              "distractors": ["menolong", "lega", "kesiangan"],
-              "items": ["vocab:oudanhodou", "vocab:jiko", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "しんごうをみてから おうだんほどうをわたります",
-              "choices": [
-                "しんごうを見てから、おうだんほどうをわたります。",
-                "しんごうをわたってから、左へまがってください。",
-                "おうだんほどうをわたりましょう。"
-              ],
-              "answer": "しんごうを見てから、おうだんほどうをわたります。",
-              "items": [
-                "pattern:te-kara",
-                "vocab:shingou",
-                "vocab:mimasu",
-                "vocab:oudanhodou",
-                "vocab:watarimasu"
-              ]
-            },
-            {
-              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Kalau hujan, tolong menyetir pelan-pelan.",
                 "before": "雨のときは、ゆっくり",
                 "after": "してください。"
               },
-              "choices": ["運転", "じゅうたい", "ちこく"],
+              "choices": ["運転", "事故", "ねぼう"],
               "answer": "運転",
               "items": [
                 "pattern:te-kudasai",
@@ -1055,32 +966,32 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
+              "id": "q4",
+              "type": "L04",
               "prompt": {
                 "id": "Besok jangan terlambat, ya."
               },
-              "tokens": ["あした", "は", "ちこく", "しないで", "ください"],
-              "distractors": ["ほっと", "ながら"],
+              "choices": [
+                "あしたは、ちこくしないでください。",
+                "雨のときは、ゆっくり運転してください。",
+                "せきが出るときは、マスクをしてください。"
+              ],
+              "answer": "あしたは、ちこくしないでください。",
               "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"]
             },
             {
-              "id": "q9",
-              "type": "L03",
+              "id": "q5",
+              "type": "L06",
               "prompt": {
-                "jp": "ねぼうしたせいで、ちこくしました。",
-                "audioText": "ねぼうしたせいで ちこくしました"
+                "jp": "おうだんほどうで、事故がありました。",
+                "audioText": "おうだんほどうで じこがありました"
               },
-              "choices": [
-                "Gara-gara kesiangan, saya terlambat.",
-                "Gara-gara hujan, keretanya terlambat.",
-                "Saya lega karena sempat tepat waktu."
-              ],
-              "answer": "Gara-gara kesiangan, saya terlambat.",
-              "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
+              "tokens": ["Ada", "kecelakaan", "di", "zebra", "cross"],
+              "distractors": ["lega", "menolong", "kesiangan"],
+              "items": ["vocab:oudanhodou", "vocab:jiko", "vocab:arimasu"]
             },
             {
-              "id": "q10",
+              "id": "q6",
               "type": "L02",
               "audioText": "じゅうたいで バスがきません",
               "choices": [
@@ -1090,6 +1001,75 @@
               ],
               "answer": "じゅうたいで、バスが来ません。",
               "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Ayo menyeberang di zebra cross.",
+                "before": "",
+                "after": "をわたりましょう。"
+              },
+              "choices": ["おうだんほどう", "事故", "じゅうたい"],
+              "answer": "おうだんほどう",
+              "items": ["pattern:mashou", "vocab:oudanhodou", "vocab:watarimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Karena kecelakaan, keretanya tidak jalan."
+              },
+              "tokens": ["事故", "の", "ために", "電車", "が", "動いて", "いません"],
+              "distractors": ["ちこく", "でしょう"],
+              "items": [
+                "pattern:tameni-riyuu",
+                "pattern:te-imasu",
+                "vocab:jiko",
+                "vocab:densha",
+                "vocab:ugokimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "しんごうを見てから、おうだんほどうをわたります。",
+                "audioText": "しんごうをみてから おうだんほどうをわたります"
+              },
+              "choices": [
+                "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross.",
+                "Setelah menyeberang di lampu lalu lintas, tolong belok kiri.",
+                "Ayo menyeberang di zebra cross."
+              ],
+              "answer": "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross.",
+              "items": [
+                "pattern:te-kara",
+                "vocab:shingou",
+                "vocab:mimasu",
+                "vocab:oudanhodou",
+                "vocab:watarimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "じこのために でんしゃがうごいていません",
+              "choices": [
+                "事故のために、電車が動いていません。",
+                "たいふうで、電車が動いていません。",
+                "雨のせいで、電車が遅れました。"
+              ],
+              "answer": "事故のために、電車が動いていません。",
+              "items": [
+                "pattern:tameni-riyuu",
+                "pattern:te-imasu",
+                "vocab:jiko",
+                "vocab:densha",
+                "vocab:ugokimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q11",
@@ -1116,19 +1096,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "雨のときは、ゆっくり運転してください。",
-                "audioText": "あめのときは ゆっくりうんてんしてください"
+                "jp": "じゅうたいで、バスが来ません。",
+                "audioText": "じゅうたいで バスがきません"
               },
-              "tokens": ["Kalau", "hujan", "tolong", "menyetir", "pelan-pelan"],
-              "distractors": ["kesiangan", "kecelakaan", "lega"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:ame",
-                "vocab:toki",
-                "vocab:yukkuri",
-                "vocab:unten",
-                "vocab:shimasu"
-              ],
+              "tokens": ["Karena", "macet", "busnya", "belum", "datang"],
+              "distractors": ["lega", "kecelakaan", "menolong"],
+              "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -1171,7 +1144,7 @@
                 "jp": "乗り遅れます",
                 "audioText": "のりおくれます"
               },
-              "choices": ["ketinggalan (kendaraan)", "menolong", "sempat, keburu"],
+              "choices": ["ketinggalan (kendaraan)", "sempat, keburu", "menolong"],
               "answer": "ketinggalan (kendaraan)",
               "items": ["vocab:noriokuremasu"]
             },
@@ -1196,7 +1169,7 @@
               "choices": [
                 "Hampir saja saya ketinggalan kereta.",
                 "Saya ingin mereka sedikit lebih tenang.",
-                "Payung saya ketinggalan di kereta."
+                "Karena topan, keretanya terlambat."
               ],
               "answer": "Hampir saja saya ketinggalan kereta.",
               "items": [
@@ -1229,7 +1202,7 @@
                 "before": "今日は、",
                 "after": "してしまいました。"
               },
-              "choices": ["ねぼう", "じゅうたい", "運転"],
+              "choices": ["ねぼう", "おうだんほどう", "運転"],
               "answer": "ねぼう",
               "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
             },
@@ -1237,81 +1210,70 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya ketinggalan bus."
+                "id": "Hampir saja saya terlambat."
               },
-              "tokens": ["バス", "に", "乗り遅れてしまいました"],
-              "distractors": ["乗り遅れます", "ので"],
-              "items": ["pattern:te-shimaimashita", "vocab:basu", "vocab:noriokuremasu"]
+              "tokens": ["あぶなく", "ちこく", "する", "ところでした"],
+              "distractors": ["ねぼう", "ように"],
+              "items": ["pattern:tokoro-deshita", "vocab:abunaku", "vocab:chikoku", "vocab:shimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Setiap hari saya berangkat dari rumah mepet waktu.",
-                "before": "毎日",
-                "after": "に家を出ます。"
+                "id": "Saya ketinggalan bus.",
+                "before": "バスに",
+                "after": "。"
               },
-              "choices": ["ぎりぎり", "あぶなく", "ほっと"],
-              "answer": "ぎりぎり",
-              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
+              "choices": ["乗り遅れてしまいました", "なってしまいました", "してしまいました"],
+              "answer": "乗り遅れてしまいました",
+              "items": ["pattern:te-shimaimashita", "vocab:basu", "vocab:noriokuremasu"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Saya baru mau keluar rumah."
+                "id": "Setiap hari saya berangkat dari rumah mepet waktu."
               },
               "choices": [
+                "毎日ぎりぎりに家を出ます。",
+                "毎日、自分でごはんを作ることにしています。",
+                "今、家を出るところです。"
+              ],
+              "answer": "毎日ぎりぎりに家を出ます。",
+              "items": ["vocab:mainichi", "vocab:girigiri", "vocab:ie", "vocab:demasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "いま いえをでるところです",
+              "choices": [
                 "今、家を出るところです。",
-                "今、しゅくだいをしているところです。",
-                "今から出るところです。"
+                "今から出るところです。",
+                "今、しゅくだいをしているところです。"
               ],
               "answer": "今、家を出るところです。",
               "items": ["pattern:tokoro", "vocab:ima", "vocab:ie", "vocab:demasu"]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "のりおくれないように はやくでます",
-              "choices": [
-                "乗り遅れないように、早く出ます。",
-                "遅れないように、早く寝ます。",
-                "夜は早く寝るようにしています。"
-              ],
-              "answer": "乗り遅れないように、早く出ます。",
-              "items": ["pattern:youni", "vocab:noriokuremasu", "vocab:demasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Hampir saja saya ketinggalan kereta."
+                "id": "Saya ketinggalan bus."
               },
-              "tokens": ["もう", "少し", "で", "電車", "に", "乗り遅れる", "ところでした"],
-              "distractors": ["じゅうたい", "ところです"],
-              "items": [
-                "pattern:tokoro-deshita",
-                "vocab:mou",
-                "vocab:sukoshi",
-                "vocab:densha",
-                "vocab:noriokuremasu"
-              ]
+              "tokens": ["バス", "に", "乗り遅れてしまいました"],
+              "distractors": ["ほっと", "か"],
+              "items": ["pattern:te-shimaimashita", "vocab:basu", "vocab:noriokuremasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "あぶなく、ちこくするところでした。",
-                "audioText": "あぶなく ちこくするところでした"
+                "jp": "乗り遅れないように、早く出ます。",
+                "audioText": "のりおくれないように はやくでます"
               },
-              "tokens": ["Hampir", "saja", "saya", "terlambat"],
-              "distractors": ["menolong", "lega", "kecelakaan"],
-              "items": [
-                "pattern:tokoro-deshita",
-                "vocab:abunaku",
-                "vocab:chikoku",
-                "vocab:shimasu"
-              ],
+              "tokens": ["Saya", "berangkat", "lebih", "awal", "supaya", "tidak", "ketinggalan"],
+              "distractors": ["lega", "menolong", "kecelakaan"],
+              "items": ["pattern:youni", "vocab:noriokuremasu", "vocab:demasu"],
               "bare": true
             },
             {
@@ -1343,7 +1305,7 @@
                 "jp": "落とします",
                 "audioText": "おとします"
               },
-              "choices": ["menjatuhkan", "ketinggalan (kendaraan)", "sempat, keburu"],
+              "choices": ["menjatuhkan", "ketinggalan (kendaraan)", "menolong"],
               "answer": "menjatuhkan",
               "items": ["vocab:otoshimasu"]
             },
@@ -1354,7 +1316,7 @@
                 "jp": "ぶつかります",
                 "audioText": "ぶつかります"
               },
-              "choices": ["menabrak, bertabrakan", "menolong", "menjatuhkan"],
+              "choices": ["menabrak, bertabrakan", "menolong", "sempat, keburu"],
               "answer": "menabrak, bertabrakan",
               "items": ["vocab:butsukarimasu"]
             },
@@ -1366,8 +1328,8 @@
               },
               "choices": [
                 "あぶなく、ちこくするところでした。",
-                "あしたは、ちこくしないでください。",
-                "自転車とぶつかるところでした。"
+                "ケータイを落とすところでした。",
+                "あしたは、ちこくしないでください。"
               ],
               "answer": "あぶなく、ちこくするところでした。",
               "items": ["pattern:tokoro-deshita", "vocab:abunaku", "vocab:chikoku", "vocab:shimasu"]
@@ -1380,7 +1342,7 @@
                 "before": "",
                 "after": "をわたりましょう。"
               },
-              "choices": ["おうだんほどう", "じゅうたい", "ねぼう"],
+              "choices": ["おうだんほどう", "ちこく", "ねぼう"],
               "answer": "おうだんほどう",
               "items": ["pattern:mashou", "vocab:oudanhodou", "vocab:watarimasu"]
             },
@@ -1388,23 +1350,29 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Mobil dan mobil bertabrakan."
+                "id": "Hampir saja saya ketinggalan kereta."
               },
-              "tokens": ["車", "と", "車", "が", "ぶつかりました"],
-              "distractors": ["じゅうたい", "じゃないです"],
-              "items": ["vocab:kuruma", "vocab:butsukarimasu"]
+              "tokens": ["もう", "少し", "で", "電車", "に", "乗り遅れる", "ところでした"],
+              "distractors": ["ちこく", "な"],
+              "items": [
+                "pattern:tokoro-deshita",
+                "vocab:mou",
+                "vocab:sukoshi",
+                "vocab:densha",
+                "vocab:noriokuremasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Hampir saja HP saya jatuh.",
-                "before": "ケータイを",
-                "after": "ところでした。"
+                "id": "Ada kecelakaan di depan stasiun.",
+                "before": "駅の前で",
+                "after": "がありました。"
               },
-              "choices": ["落とす", "間に合う", "ぶつかる"],
-              "answer": "落とす",
-              "items": ["pattern:tokoro-deshita", "vocab:keitai", "vocab:otoshimasu"]
+              "choices": ["事故", "運転", "じゅうたい"],
+              "answer": "事故",
+              "items": ["vocab:eki", "vocab:mae", "vocab:jiko", "vocab:arimasu"]
             },
             {
               "id": "q7",
@@ -1415,7 +1383,7 @@
               "choices": [
                 "自転車とぶつかるところでした。",
                 "新しい自転車を買おうと思っています。",
-                "あぶなく、ちこくするところでした。"
+                "もう少しで、電車に乗り遅れるところでした。"
               ],
               "answer": "自転車とぶつかるところでした。",
               "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"]
@@ -1424,68 +1392,62 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "駅の前で事故がありました。",
-                "audioText": "えきのまえでじこがありました"
+                "jp": "ケータイを落とすところでした。",
+                "audioText": "ケータイをおとすところでした"
               },
-              "tokens": ["Ada", "kecelakaan", "di", "depan", "stasiun"],
-              "distractors": ["lega", "kesiangan", "menolong"],
-              "items": ["vocab:eki", "vocab:mae", "vocab:jiko", "vocab:arimasu"]
+              "tokens": ["Hampir", "saja", "HP", "saya", "jatuh"],
+              "distractors": ["kecelakaan", "menolong", "kesiangan"],
+              "items": ["pattern:tokoro-deshita", "vocab:keitai", "vocab:otoshimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "もうすこしで でんしゃにのりおくれるところでした",
+              "audioText": "かぎをおとさないように きをつけてください",
               "choices": [
-                "もう少しで、電車に乗り遅れるところでした。",
-                "もう少し静かにしてほしいです。",
-                "急がなければ、電車に遅れますよ。"
+                "かぎを落とさないように、気をつけてください。",
+                "ルールを守るようにしてください。",
+                "夜は大きい音を出さないようにしてください。"
               ],
-              "answer": "もう少しで、電車に乗り遅れるところでした。",
-              "items": [
-                "pattern:tokoro-deshita",
-                "vocab:mou",
-                "vocab:sukoshi",
-                "vocab:densha",
-                "vocab:noriokuremasu"
-              ]
+              "answer": "かぎを落とさないように、気をつけてください。",
+              "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Hati-hati supaya kuncinya tidak jatuh."
+                "id": "Dompet saya jatuh entah di mana."
               },
-              "tokens": ["かぎ", "を", "落とさない", "ように", "気をつけて", "ください"],
-              "distractors": ["ぎりぎり", "より"],
-              "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
+              "tokens": ["さいふ", "を", "落としてしまいました"],
+              "distractors": ["落とします", "や"],
+              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Dompet saya jatuh entah di mana.",
-                "before": "さいふを",
+                "id": "Mobil dan mobil bertabrakan.",
+                "before": "車と車が",
                 "after": "。"
               },
-              "choices": ["落としてしまいました", "乗り遅れてしまいました", "してしまいました"],
-              "answer": "落としてしまいました",
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"],
+              "choices": ["ぶつかりました", "助けました", "乗り遅れました"],
+              "answer": "ぶつかりました",
+              "items": ["vocab:kuruma", "vocab:butsukarimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "車と車がぶつかりました。",
-                "audioText": "くるまとくるまがぶつかりました"
+                "jp": "自転車とぶつかるところでした。",
+                "audioText": "じてんしゃとぶつかるところでした"
               },
               "choices": [
-                "Mobil dan mobil bertabrakan.",
-                "Kamu bisa menyetir mobil?",
-                "Mana yang lebih cepat, kereta atau bus?"
+                "Hampir saja saya bertabrakan dengan sepeda.",
+                "Saya berencana beli sepeda baru.",
+                "Hampir saja saya ketinggalan kereta."
               ],
-              "answer": "Mobil dan mobil bertabrakan.",
-              "items": ["vocab:kuruma", "vocab:butsukarimasu"],
+              "answer": "Hampir saja saya bertabrakan dengan sepeda.",
+              "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"],
               "bare": true
             }
           ]
@@ -1499,7 +1461,7 @@
                 "jp": "すべります",
                 "audioText": "すべります"
               },
-              "choices": ["licin, terpeleset", "sempat, keburu", "menjatuhkan"],
+              "choices": ["licin, terpeleset", "menabrak, bertabrakan", "menjatuhkan"],
               "answer": "licin, terpeleset",
               "items": ["vocab:suberimasu"]
             },
@@ -1512,7 +1474,7 @@
               "choices": [
                 "バスに乗り遅れてしまいました。",
                 "バスに間に合いませんでした。",
-                "あのバスに乗れば、すぐですよ。"
+                "バスに乗ります。"
               ],
               "answer": "バスに乗り遅れてしまいました。",
               "items": ["pattern:te-shimaimashita", "vocab:basu", "vocab:noriokuremasu"]
@@ -1521,36 +1483,10 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Berkat teman, saya sempat tepat waktu."
-              },
-              "tokens": ["友だち", "の", "おかげで", "間に合いました"],
-              "distractors": ["落とします", "います"],
-              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Hampir saja saya bertabrakan dengan sepeda.",
-                "before": "自転車と",
-                "after": "ところでした。"
-              },
-              "choices": ["ぶつかる", "乗り遅れる", "助ける"],
-              "answer": "ぶつかる",
-              "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
                 "id": "Licin, jadi hati-hati."
               },
-              "choices": [
-                "すべりやすいので、気をつけてください。",
-                "かぎを落とさないように、気をつけてください。",
-                "体に気をつけてください。"
-              ],
-              "answer": "すべりやすいので、気をつけてください。",
+              "tokens": ["すべり", "安い", "ので", "気をつけて", "ください"],
+              "distractors": ["ほっと", "で"],
               "items": [
                 "pattern:yasui-nikui",
                 "pattern:node",
@@ -1560,49 +1496,75 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Berkat teman, saya sempat tepat waktu.",
+                "before": "友だちのおかげで、",
+                "after": "。"
+              },
+              "choices": ["間に合いました", "乗り遅れました", "助けました"],
+              "answer": "間に合いました",
+              "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Hampir saja saya bertabrakan dengan sepeda."
+              },
+              "choices": [
+                "自転車とぶつかるところでした。",
+                "新しい自転車を買おうと思っています。",
+                "もう少しで、電車に乗り遅れるところでした。"
+              ],
+              "answer": "自転車とぶつかるところでした。",
+              "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"]
+            },
+            {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "ケータイを落とすところでした。",
-                "audioText": "ケータイをおとすところでした"
+                "jp": "雨で、すべるところでした。",
+                "audioText": "あめで すべるところでした"
               },
-              "tokens": ["Hampir", "saja", "HP", "saya", "jatuh"],
-              "distractors": ["lega", "menolong", "kecelakaan"],
-              "items": ["pattern:tokoro-deshita", "vocab:keitai", "vocab:otoshimasu"]
+              "tokens": ["Karena", "hujan", "saya", "hampir", "terpeleset"],
+              "distractors": ["kesiangan", "lega", "menolong"],
+              "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "あめで すべるところでした",
+              "audioText": "あぶなく ちこくするところでした",
               "choices": [
-                "雨で、すべるところでした。",
-                "もう少しで、電車に乗り遅れるところでした。",
-                "雨がふっているから、タクシーで行きます。"
+                "あぶなく、ちこくするところでした。",
+                "ケータイを落とすところでした。",
+                "もう少しで、電車に乗り遅れるところでした。"
               ],
-              "answer": "雨で、すべるところでした。",
-              "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"]
+              "answer": "あぶなく、ちこくするところでした。",
+              "items": ["pattern:tokoro-deshita", "vocab:abunaku", "vocab:chikoku", "vocab:shimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Hampir saja saya terlambat.",
-                "before": "",
-                "after": "、ちこくするところでした。"
+                "id": "Kalau bersalju, jalannya licin.",
+                "before": "雪のときは、道が",
+                "after": "。"
               },
-              "choices": ["あぶなく", "ほっと", "ぎりぎり"],
-              "answer": "あぶなく",
-              "items": ["pattern:tokoro-deshita", "vocab:abunaku", "vocab:chikoku", "vocab:shimasu"]
+              "choices": ["すべります", "ぶつかります", "助けます"],
+              "answer": "すべります",
+              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kalau bersalju, jalannya licin."
+                "id": "Hampir saja HP saya jatuh."
               },
-              "tokens": ["雪", "の", "とき", "は", "道", "が", "すべります"],
-              "distractors": ["乗り遅れます", "か"],
-              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"]
+              "tokens": ["ケータイ", "を", "落とす", "ところでした"],
+              "distractors": ["ほっと", "へ"],
+              "items": ["pattern:tokoro-deshita", "vocab:keitai", "vocab:otoshimasu"]
             },
             {
               "id": "q10",
@@ -1623,27 +1585,33 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kalau bersalju, jalannya licin."
+                "id": "Karena hujan, saya hampir terpeleset."
               },
               "choices": [
-                "雪のときは、道がすべります。",
-                "ねぶそくのときは、早く寝たほうがいいです。",
-                "事故のせいで、道がじゅうたいしています。"
+                "雨で、すべるところでした。",
+                "もう少しで、電車に乗り遅れるところでした。",
+                "雨がふっていますから、うちでテレビを見ます。"
               ],
-              "answer": "雪のときは、道がすべります。",
-              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"],
+              "answer": "雨で、すべるところでした。",
+              "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "雨のせいで、電車が遅れました。",
-                "audioText": "あめのせいで でんしゃがおくれました"
+                "jp": "すべりやすいので、気をつけてください。",
+                "audioText": "すべりやすいので きをつけてください"
               },
-              "tokens": ["Gara-gara", "hujan", "keretanya", "terlambat"],
-              "distractors": ["kecelakaan", "lega", "menolong"],
-              "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"],
+              "tokens": ["Licin", "jadi", "hati-hati"],
+              "distractors": ["kesiangan", "lega", "kecelakaan"],
+              "items": [
+                "pattern:yasui-nikui",
+                "pattern:node",
+                "pattern:te-kudasai",
+                "vocab:suberimasu",
+                "vocab:yasui"
+              ],
               "bare": true
             }
           ]
@@ -1662,7 +1630,11 @@
                 "jp": "助かった",
                 "audioText": "たすかった"
               },
-              "choices": ["untung, tertolong", "(tidak) ke mana pun", "selamat malam"],
+              "choices": [
+                "untung, tertolong",
+                "terima kasih atas kerja kerasnya",
+                "selamat datang"
+              ],
               "answer": "untung, tertolong",
               "items": ["vocab:tasukatta"]
             },
@@ -1712,7 +1684,7 @@
               "choices": [
                 "さいふを落としてしまいました。",
                 "さいふを忘れたんです。",
-                "さいふを忘れてしまいました。"
+                "さいふをぬすまれました。"
               ],
               "answer": "さいふを落としてしまいました。",
               "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
@@ -1725,7 +1697,7 @@
                 "before": "自転車と",
                 "after": "ところでした。"
               },
-              "choices": ["ぶつかる", "間に合う", "落とす"],
+              "choices": ["ぶつかる", "すべる", "落とす"],
               "answer": "ぶつかる",
               "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"]
             },
@@ -1733,11 +1705,11 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pakai payung ini saja."
+                "id": "Karena hujan, saya hampir terpeleset."
               },
-              "tokens": ["この", "かさ", "使って", "ください"],
-              "distractors": ["ぶつかります", "で"],
-              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"]
+              "tokens": ["雨", "で", "すべる", "ところでした"],
+              "distractors": ["ぶつかります", "も"],
+              "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"]
             },
             {
               "id": "q7",
@@ -1747,7 +1719,7 @@
                 "before": "もう少しで、電車に",
                 "after": "ところでした。"
               },
-              "choices": ["乗り遅れる", "すべる", "ぶつかる"],
+              "choices": ["乗り遅れる", "ぶつかる", "助ける"],
               "answer": "乗り遅れる",
               "items": [
                 "pattern:tokoro-deshita",
@@ -1761,15 +1733,11 @@
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Hari ini saya kesiangan."
+                "id": "Untung banget. Makasih."
               },
-              "choices": [
-                "今日は、ねぼうしてしまいました。",
-                "今日は空がとてもきれいです。",
-                "今日はちゅうしゃをしますか。"
-              ],
-              "answer": "今日は、ねぼうしてしまいました。",
-              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
+              "choices": ["助かった。ありがとう。", "キムさん、ありがとう。", "水、ありがとう。"],
+              "answer": "助かった。ありがとう。",
+              "items": ["vocab:tasukatta", "vocab:arigatou-kasual"]
             },
             {
               "id": "q9",
@@ -1787,35 +1755,35 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Hari ini saya kesiangan."
+                "id": "Pakai payung ini saja."
               },
-              "tokens": ["今日", "は", "ねぼう", "してしまいました"],
-              "distractors": ["運転", "を"],
-              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"]
+              "tokens": ["この", "かさ", "使って", "ください"],
+              "distractors": ["ぎりぎり", "か"],
+              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "雨で、すべるところでした。",
-                "audioText": "あめで すべるところでした"
+                "jp": "今日は、ねぼうしてしまいました。",
+                "audioText": "きょうは ねぼうしてしまいました"
               },
-              "tokens": ["Karena", "hujan", "saya", "hampir", "terpeleset"],
-              "distractors": ["menolong", "lega", "kecelakaan"],
-              "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"],
+              "tokens": ["Hari", "ini", "saya", "kesiangan"],
+              "distractors": ["kecelakaan", "menolong", "lega"],
+              "items": ["pattern:te-shimaimashita", "vocab:kyou", "vocab:nebou", "vocab:shimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Untung banget. Makasih.",
-                "before": "",
-                "after": "。ありがとう。"
+                "id": "Pakai payung ini saja.",
+                "before": "このかさ、",
+                "after": "ください。"
               },
-              "choices": ["助かった", "何も", "いいですね"],
-              "answer": "助かった",
-              "items": ["vocab:tasukatta", "vocab:arigatou-kasual"],
+              "choices": ["使って", "ぶつかって", "すべって"],
+              "answer": "使って",
+              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"],
               "bare": true
             }
           ]
@@ -1862,7 +1830,7 @@
               "choices": [
                 "雨で、すべるところでした。",
                 "もう少しで、電車に乗り遅れるところでした。",
-                "雨がふっていますから、うちでテレビを見ます。"
+                "雨がふっているから、タクシーで行きます。"
               ],
               "answer": "雨で、すべるところでした。",
               "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"]
@@ -1871,64 +1839,40 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Berkat tetangga sebelah, saya sangat terbantu."
+                "id": "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross."
               },
-              "tokens": ["隣", "の", "人", "の", "おかげで", "とても", "助かります"],
-              "distractors": ["ねぼう", "に"],
-              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"]
+              "tokens": ["しんごう", "を", "見て", "から", "おうだんほどう", "を", "わたります"],
+              "distractors": ["運転", "と"],
+              "items": [
+                "pattern:te-kara",
+                "vocab:shingou",
+                "vocab:mimasu",
+                "vocab:oudanhodou",
+                "vocab:watarimasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Dompet saya jatuh entah di mana.",
-                "before": "さいふを",
-                "after": "。"
+                "id": "Untung banget. Makasih.",
+                "before": "",
+                "after": "。ありがとう。"
               },
-              "choices": ["落としてしまいました", "乗り遅れてしまいました", "忘れてしまいました"],
-              "answer": "落としてしまいました",
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
+              "choices": ["助かった", "助かります", "ここでいいです"],
+              "answer": "助かった",
+              "items": ["vocab:tasukatta", "vocab:arigatou-kasual"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Kalau hujan, tolong menyetir pelan-pelan."
+                "id": "Karena kemacetan, busnya terlambat."
               },
-              "choices": [
-                "雨のときは、ゆっくり運転してください。",
-                "せきが出るときは、マスクをしてください。",
-                "雪のときは、道がすべります。"
-              ],
-              "answer": "雨のときは、ゆっくり運転してください。",
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:ame",
-                "vocab:toki",
-                "vocab:yukkuri",
-                "vocab:unten",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "間に合って、ほっとしました。",
-                "audioText": "まにあって ほっとしました"
-              },
-              "tokens": ["Saya", "lega", "karena", "sempat", "tepat", "waktu"],
-              "distractors": ["kesiangan", "menolong", "kecelakaan"],
-              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "じゅうたいのために バスがおくれています",
               "choices": [
                 "じゅうたいのために、バスが遅れています。",
                 "事故のせいで、道がじゅうたいしています。",
-                "じゅうたいで、バスが来ません。"
+                "事故のために、電車が動いていません。"
               ],
               "answer": "じゅうたいのために、バスが遅れています。",
               "items": [
@@ -1941,46 +1885,70 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "さいふを落としてしまいました。",
+                "audioText": "さいふをおとしてしまいました"
+              },
+              "tokens": ["Dompet", "saya", "jatuh", "entah", "di", "mana"],
+              "distractors": ["kesiangan", "menolong", "lega"],
+              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "となりのひとがたすけてくれました",
+              "choices": [
+                "隣の人が助けてくれました。",
+                "隣の人のおかげで、とても助かります。",
+                "じちかいの人によると、来週おまつりがあるそうです。"
+              ],
+              "answer": "隣の人が助けてくれました。",
+              "items": ["pattern:te-kuremasu", "vocab:tonari", "vocab:tasukemasu", "vocab:kuremasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Tetangga sebelah menolong saya.",
-                "before": "隣の人が",
-                "after": "くれました。"
+                "id": "Berkat tetangga sebelah, saya sangat terbantu.",
+                "before": "隣の人のおかげで、とても",
+                "after": "。"
               },
-              "choices": ["助けて", "落として", "間に合って"],
-              "answer": "助けて",
-              "items": ["pattern:te-kuremasu", "vocab:tonari", "vocab:tasukemasu", "vocab:kuremasu"]
+              "choices": ["助かります", "助かった", "すみません"],
+              "answer": "助かります",
+              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Untung banget. Makasih."
+                "id": "Saya lega karena sempat tepat waktu."
               },
-              "tokens": ["助かった", "ありがとう"],
-              "distractors": ["おうだんほどう", "ところです"],
-              "items": ["vocab:tasukatta", "vocab:arigatou-kasual"]
+              "tokens": ["間に合って", "ほっと", "しました"],
+              "distractors": ["間に合います", "も"],
+              "items": ["vocab:maniaimasu", "vocab:hotto", "vocab:shimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "しんごうを見てから、おうだんほどうをわたります。",
-                "audioText": "しんごうをみてから おうだんほどうをわたります"
+                "jp": "雨のときは、ゆっくり運転してください。",
+                "audioText": "あめのときは ゆっくりうんてんしてください"
               },
               "choices": [
-                "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross.",
-                "Setelah menyeberang di lampu lalu lintas, tolong belok kiri.",
-                "Ayo menyeberang di zebra cross."
+                "Kalau hujan, tolong menyetir pelan-pelan.",
+                "Kalau batuk, tolong pakai masker.",
+                "Kalau bersalju, jalannya licin."
               ],
-              "answer": "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross.",
+              "answer": "Kalau hujan, tolong menyetir pelan-pelan.",
               "items": [
-                "pattern:te-kara",
-                "vocab:shingou",
-                "vocab:mimasu",
-                "vocab:oudanhodou",
-                "vocab:watarimasu"
+                "pattern:te-kudasai",
+                "vocab:ame",
+                "vocab:toki",
+                "vocab:yukkuri",
+                "vocab:unten",
+                "vocab:shimasu"
               ],
               "bare": true
             },
@@ -1988,15 +1956,21 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Berkat tetangga sebelah, saya sangat terbantu."
+                "id": "Saya melihat lampu lalu lintas dulu, baru menyeberang di zebra cross."
               },
               "choices": [
-                "隣の人のおかげで、とても助かります。",
-                "隣の人が助けてくれました。",
-                "ないようについて、隣の人に聞きました。"
+                "しんごうを見てから、おうだんほどうをわたります。",
+                "しんごうをわたってから、左へまがってください。",
+                "おうだんほどうをわたりましょう。"
               ],
-              "answer": "隣の人のおかげで、とても助かります。",
-              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"],
+              "answer": "しんごうを見てから、おうだんほどうをわたります。",
+              "items": [
+                "pattern:te-kara",
+                "vocab:shingou",
+                "vocab:mimasu",
+                "vocab:oudanhodou",
+                "vocab:watarimasu"
+              ],
               "bare": true
             }
           ]
@@ -2041,20 +2015,20 @@
                 "id": "Pakai payung ini saja."
               },
               "tokens": ["この", "かさ", "使って", "ください"],
-              "distractors": ["ぶつかります", "まで"],
+              "distractors": ["ぶつかります", "だけ"],
               "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Hati-hati supaya kuncinya tidak jatuh.",
-                "before": "かぎを",
-                "after": "ように、気をつけてください。"
+                "id": "Kalau bersalju, jalannya licin.",
+                "before": "雪のときは、道が",
+                "after": "。"
               },
-              "choices": ["落とさない", "助けない", "間に合わない"],
-              "answer": "落とさない",
-              "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
+              "choices": ["すべります", "間に合います", "乗り遅れます"],
+              "answer": "すべります",
+              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"]
             },
             {
               "id": "q5",
@@ -2064,8 +2038,8 @@
               },
               "choices": [
                 "ねぼうしたせいで、ちこくしました。",
-                "今日は、ねぼうしてしまいました。",
-                "事故のせいで、道がじゅうたいしています。"
+                "あしたは、ちこくしないでください。",
+                "今日は、ねぼうしてしまいました。"
               ],
               "answer": "ねぼうしたせいで、ちこくしました。",
               "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"]
@@ -2078,19 +2052,56 @@
                 "audioText": "のりおくれないように はやくでます"
               },
               "tokens": ["Saya", "berangkat", "lebih", "awal", "supaya", "tidak", "ketinggalan"],
-              "distractors": ["menolong", "kecelakaan", "kesiangan"],
+              "distractors": ["kecelakaan", "menolong", "kesiangan"],
               "items": ["pattern:youni", "vocab:noriokuremasu", "vocab:demasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "みんながたすけてくれたおかげで ひっこしがはやくおわりました",
+              "audioText": "となりのひとのおかげで とてもたすかります",
               "choices": [
-                "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
+                "隣の人のおかげで、とても助かります。",
                 "隣の人が助けてくれました。",
-                "早くおきるのがにがてです。"
+                "ないようについて、隣の人に聞きました。"
               ],
-              "answer": "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
+              "answer": "隣の人のおかげで、とても助かります。",
+              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Hati-hati supaya kuncinya tidak jatuh.",
+                "before": "かぎを",
+                "after": "ように、気をつけてください。"
+              },
+              "choices": ["落とさない", "すべらない", "間に合わない"],
+              "answer": "落とさない",
+              "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Kalau bergegas, masih sempat."
+              },
+              "tokens": ["急げば", "間に合います"],
+              "distractors": ["事故", "んですか"],
+              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "みんなが助けてくれたおかげで、引っ越しが早く終わりました。",
+                "audioText": "みんながたすけてくれたおかげで ひっこしがはやくおわりました"
+              },
+              "choices": [
+                "Berkat semua orang yang menolong, pindahannya cepat selesai.",
+                "Tetangga sebelah menolong saya.",
+                "Karena pindahan, uang saya berkurang."
+              ],
+              "answer": "Berkat semua orang yang menolong, pindahannya cepat selesai.",
               "items": [
                 "pattern:okagede",
                 "pattern:te-kuremasu",
@@ -2101,67 +2112,30 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau bergegas, masih sempat.",
-                "before": "急げば、",
-                "after": "。"
-              },
-              "choices": ["間に合います", "助けます", "ぶつかります"],
-              "answer": "間に合います",
-              "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau bersalju, jalannya licin."
-              },
-              "tokens": ["雪", "の", "とき", "は", "道", "が", "すべります"],
-              "distractors": ["助けます", "ところです"],
-              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "隣の人のおかげで、とても助かります。",
-                "audioText": "となりのひとのおかげで とてもたすかります"
-              },
-              "choices": [
-                "Berkat tetangga sebelah, saya sangat terbantu.",
-                "Tetangga sebelah menolong saya.",
-                "Saya bertanya ke tetangga sebelah tentang isinya."
-              ],
-              "answer": "Berkat tetangga sebelah, saya sangat terbantu.",
-              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"]
-            },
-            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Hati-hati supaya kuncinya tidak jatuh."
+                "id": "Kalau bersalju, jalannya licin."
               },
               "choices": [
-                "かぎを落とさないように、気をつけてください。",
-                "夜は大きい音を出さないようにしてください。",
-                "ルールを守るようにしてください。"
+                "雪のときは、道がすべります。",
+                "ねぶそくのときは、早く寝たほうがいいです。",
+                "雨のときは、ゆっくり運転してください。"
               ],
-              "answer": "かぎを落とさないように、気をつけてください。",
-              "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"],
+              "answer": "雪のときは、道がすべります。",
+              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "雪のときは、道がすべります。",
-                "audioText": "ゆきのときは みちがすべります"
+                "jp": "隣の人のおかげで、とても助かります。",
+                "audioText": "となりのひとのおかげで とてもたすかります"
               },
-              "tokens": ["Kalau", "bersalju", "jalannya", "licin"],
-              "distractors": ["lega", "menolong", "kesiangan"],
-              "items": ["vocab:yuki", "vocab:toki", "vocab:michi", "vocab:suberimasu"],
+              "tokens": ["Berkat", "tetangga", "sebelah", "saya", "sangat", "terbantu"],
+              "distractors": ["lega", "kesiangan", "kecelakaan"],
+              "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"],
               "bare": true
             }
           ]
@@ -2190,29 +2164,25 @@
           "jp": "あぶなく",
           "audioText": "あぶなく"
         },
-        "choices": [
-          "hampir saja (celaka)",
-          "mepet, pas-pasan",
-          "lega",
-          "makin lama makin, sedikit demi sedikit"
-        ],
+        "choices": ["hampir saja (celaka)", "mepet, pas-pasan", "lega", "akhirnya (tiba juga)"],
         "answer": "hampir saja (celaka)",
         "items": ["vocab:abunaku"]
       },
       {
         "id": "t3",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Orang asing memungut dompet yang kamu jatuhkan dan mengembalikannya. Kamu bilang:"
+          "id": "Temanmu bertanya apakah kamu sempat naik kereta pagi tadi. Kamu menjawab:",
+          "jp": "バスに間に合いませんでした。"
         },
         "choices": [
-          "助かった。ありがとう。",
-          "今日は、ねぼうしてしまいました。",
-          "あしたは、ちこくしないでください。"
+          "ぎりぎり間に合いました。",
+          "父は運転が上手です。",
+          "近いので、あるいて行きます。"
         ],
-        "answer": "助かった。ありがとう。",
-        "items": ["vocab:tasukatta", "vocab:arigatou-kasual"]
+        "answer": "ぎりぎり間に合いました。",
+        "items": ["vocab:girigiri", "vocab:maniaimasu"]
       },
       {
         "id": "t4",
@@ -2233,169 +2203,168 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Hati-hati supaya kuncinya tidak jatuh.",
-          "before": "かぎを",
-          "after": "ように、気をつけてください。"
+          "id": "Saya ketinggalan bus.",
+          "before": "バスに",
+          "after": "。"
         },
-        "choices": ["落とさない", "ぶつからない", "乗り遅れない"],
-        "answer": "落とさない",
-        "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
+        "choices": ["乗り遅れてしまいました", "落としてしまいました", "冷めてしまいました"],
+        "answer": "乗り遅れてしまいました",
+        "items": ["pattern:te-shimaimashita", "vocab:basu", "vocab:noriokuremasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Dompet saya jatuh entah di mana."
+          "id": "Karena hujan, saya hampir terpeleset."
         },
-        "tokens": ["さいふ", "を", "落としてしまいました"],
-        "distractors": ["事故", "います"],
-        "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
+        "tokens": ["雨", "で", "すべる", "ところでした"],
+        "distractors": ["じゅうたい", "も"],
+        "items": ["pattern:tokoro-deshita", "vocab:ame", "vocab:suberimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saya sempat, tapi mepet sekali."
+          "id": "Berkat tetangga sebelah, saya sangat terbantu."
         },
         "choices": [
-          "ぎりぎり間に合いました。",
-          "友だちのおかげで、間に合いました。",
-          "毎日ぎりぎりに家を出ます。"
+          "隣の人のおかげで、とても助かります。",
+          "隣の人が助けてくれました。",
+          "ないようについて、隣の人に聞きました。"
         ],
-        "answer": "ぎりぎり間に合いました。",
-        "items": ["vocab:girigiri", "vocab:maniaimasu"]
+        "answer": "隣の人のおかげで、とても助かります。",
+        "items": ["pattern:okagede", "vocab:tonari", "vocab:totemo", "vocab:tasukarimasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "あめのせいで でんしゃがおくれました",
+        "audioText": "ともだちのおかげで まにあいました",
         "choices": [
-          "雨のせいで、電車が遅れました。",
-          "事故のせいで、道がじゅうたいしています。",
-          "事故のために、電車が動いていません。"
+          "友だちのおかげで、間に合いました。",
+          "隣の人のおかげで、とても助かります。",
+          "友だちと、こうべのりょうりについて話しました。"
         ],
-        "answer": "雨のせいで、電車が遅れました。",
-        "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"]
+        "answer": "友だちのおかげで、間に合いました。",
+        "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "あしたは、ちこくしないでください。",
-          "audioText": "あしたは ちこくしないでください"
+          "jp": "かぎを落とさないように、気をつけてください。",
+          "audioText": "かぎをおとさないように きをつけてください"
         },
-        "tokens": ["Besok", "jangan", "terlambat", "ya"],
-        "distractors": ["kecelakaan", "kesiangan", "menolong"],
-        "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"]
+        "tokens": ["Hati-hati", "supaya", "kuncinya", "tidak", "jatuh"],
+        "distractors": ["menolong", "lega", "kesiangan"],
+        "items": ["pattern:youni", "pattern:te-kudasai", "vocab:kagi", "vocab:otoshimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "おうだんほどうで、事故がありました。",
-          "audioText": "おうだんほどうで じこがありました"
+          "jp": "このかさ、使ってください。",
+          "audioText": "このかさ つかってください"
         },
         "choices": [
-          "Ada kecelakaan di zebra cross.",
-          "Ada kecelakaan di depan stasiun.",
-          "Karena kecelakaan, keretanya tidak jalan."
+          "Pakai payung ini saja.",
+          "Kalau jalan kaki, ikuti jalan ini lurus terus.",
+          "Saya minta kamera ini."
         ],
-        "answer": "Ada kecelakaan di zebra cross.",
-        "items": ["vocab:oudanhodou", "vocab:jiko", "vocab:arimasu"]
+        "answer": "Pakai payung ini saja.",
+        "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Hampir saja saya bertabrakan dengan sepeda."
+          "id": "Kalau bergegas, masih sempat."
         },
-        "tokens": ["自転車", "と", "ぶつかる", "ところでした"],
-        "distractors": ["じゅうたい", "より"],
-        "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"]
+        "tokens": ["急げば", "間に合います"],
+        "distractors": ["おうだんほどう", "まで"],
+        "items": ["pattern:ba", "vocab:isogimasu", "vocab:maniaimasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Saya datang ke Kobe untuk belajar bahasa Jepang.",
-          "before": "日本語をべんきょうするために、こうべに",
-          "after": "。"
+          "id": "Besok jangan terlambat, ya.",
+          "before": "あしたは、",
+          "after": "しないでください。"
         },
-        "choices": ["来ました", "間に合いました", "すべりました"],
-        "answer": "来ました",
-        "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:kimasu"]
+        "choices": ["ちこく", "運転", "事故"],
+        "answer": "ちこく",
+        "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "あめのときは ゆっくりうんてんしてください",
+        "audioText": "すべりやすいので きをつけてください",
         "choices": [
-          "雨のときは、ゆっくり運転してください。",
-          "せきが出るときは、マスクをしてください。",
-          "雪のときは、道がすべります。"
+          "すべりやすいので、気をつけてください。",
+          "かぎを落とさないように、気をつけてください。",
+          "たいふうが来るので、窓をしめてください。"
         ],
-        "answer": "雨のときは、ゆっくり運転してください。",
+        "answer": "すべりやすいので、気をつけてください。",
         "items": [
+          "pattern:yasui-nikui",
+          "pattern:node",
           "pattern:te-kudasai",
-          "vocab:ame",
-          "vocab:toki",
-          "vocab:yukkuri",
-          "vocab:unten",
-          "vocab:shimasu"
+          "vocab:suberimasu",
+          "vocab:yasui"
         ]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Pakai payung ini saja."
+          "id": "Karena macet, busnya belum datang."
         },
         "choices": [
-          "このかさ、使ってください。",
-          "この薬は、ごはんのまえに飲まないでください。",
-          "このかさはいいですか。"
+          "じゅうたいで、バスが来ません。",
+          "じゅうたいのために、バスが遅れています。",
+          "駅の前で事故がありました。"
         ],
-        "answer": "このかさ、使ってください。",
-        "items": ["pattern:te-kudasai", "vocab:kono", "vocab:kasa", "vocab:tsukaimasu"]
+        "answer": "じゅうたいで、バスが来ません。",
+        "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Saya berangkat lebih awal supaya tidak ketinggalan.",
-          "before": "",
-          "after": "ように、早く出ます。"
+          "id": "Saya sempat, tapi mepet sekali.",
+          "before": "ぎりぎり",
+          "after": "。"
         },
-        "choices": ["乗り遅れない", "ぶつからない", "助けない"],
-        "answer": "乗り遅れない",
-        "items": ["pattern:youni", "vocab:noriokuremasu", "vocab:demasu"],
+        "choices": ["間に合いました", "すべりました", "乗り遅れました"],
+        "answer": "間に合いました",
+        "items": ["vocab:girigiri", "vocab:maniaimasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Hampir saja HP saya jatuh."
+          "id": "Gara-gara kesiangan, saya terlambat."
         },
         "choices": [
-          "ケータイを落とすところでした。",
-          "歩きながら、ケータイを見ないでください。",
-          "ケータイをなくしたんです。"
+          "ねぼうしたせいで、ちこくしました。",
+          "間に合って、ほっとしました。",
+          "あぶなく、ちこくするところでした。"
         ],
-        "answer": "ケータイを落とすところでした。",
-        "items": ["pattern:tokoro-deshita", "vocab:keitai", "vocab:otoshimasu"],
+        "answer": "ねぼうしたせいで、ちこくしました。",
+        "items": ["pattern:seide", "vocab:nebou", "vocab:shimasu", "vocab:chikoku"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "さいふを落としてしまいました。",
-          "audioText": "さいふをおとしてしまいました"
+          "jp": "あしたは、ちこくしないでください。",
+          "audioText": "あしたは ちこくしないでください"
         },
-        "tokens": ["Dompet", "saya", "jatuh", "entah", "di", "mana"],
-        "distractors": ["kesiangan", "menolong", "kecelakaan"],
-        "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"],
+        "tokens": ["Besok", "jangan", "terlambat", "ya"],
+        "distractors": ["lega", "menolong", "kesiangan"],
+        "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"],
         "bare": true
       }
     ]

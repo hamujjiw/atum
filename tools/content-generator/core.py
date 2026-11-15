@@ -214,7 +214,9 @@ def collect(kana, emoji, meaning, english):
         raise SystemExit(f'{uid}: paling banyak {COLLECT_MAX} kata koleksi per unit')
     key = romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
     id_ = f'vocab:{key}'
-    word(key, kana, kana, meaning, english, emoji, entry=False)
+    # Tulisannya masuk pemotong kalimat supaya kota sesudahnya bisa mengenalkan kata ini lewat `new=`; selama belum
+    # dikenalkan, kalimat yang memakainya tetap ditolak.
+    word(key, kana, kana, meaning, english, emoji)
     if not ITEMS[id_].get('emoji'):
         raise SystemExit(f'{uid}: kata koleksi {kana} butuh emoji')
     mine.append(id_)
@@ -1168,12 +1170,14 @@ def similar(sent, n, key):
     toks = set(sent.tokens)
     pool = pool_sents(sent)
     pool.sort(key=lambda x: (-len(toks & set(x.tokens)), 0 if x.unit == CUR['unit'] else 1))
-    out, seen = [], {getattr(sent, key)}
+    # Kalimat kana dan kalimat berkanji dengan bacaan sama tampil sama setelah dirender, jadi bacaannya juga dicek.
+    out, seen, heard = [], {getattr(sent, key)}, {sent.audio}
     for x in pool:
         v = getattr(x, key)
-        if v in seen:
+        if v in seen or x.audio in heard:
             continue
         seen.add(v)
+        heard.add(x.audio)
         out.append(x)
         if len(out) >= n:
             break
@@ -1264,7 +1268,7 @@ PROPER_EN = PROPER_ID | {'Japan', 'Japanese', 'Indonesian', 'Korean', 'English',
 def _lower_first(text, proper):
     first, _, rest = text.partition(' ')
     base = first[:-2] if first.endswith("'s") else first
-    if base.strip('.,?!') in proper or first == 'I' or first.startswith("I'"):
+    if base.strip('.,?!') in proper or base.rstrip(',') in ('Mr.', 'Ms.', 'Mrs.') or first == 'I' or first.startswith("I'"):
         return text
     return first[:1].lower() + first[1:] + (' ' + rest if rest else '')
 
