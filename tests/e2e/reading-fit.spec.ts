@@ -232,6 +232,22 @@ for (const size of SIZES)
                   `${key}: ubin 「${tile.textContent}」 ${cs.fontSize} ${cs.fontWeight} ${cs.padding} ${cs.height}`,
                 )
             }
+            // Ubin bekas di bank berukuran persis sama dengan ubin yang sudah dipindah ke area jawaban (≤ 1 px).
+            for (const area of section.querySelectorAll<HTMLElement>('[class*="answerArea"]')) {
+              const moved = [...area.querySelectorAll<HTMLElement>('button')]
+              for (const ghost of section.querySelectorAll<HTMLElement>(
+                '[class*="bank"] > button[aria-hidden]',
+              )) {
+                const twin = moved.find((tile) => tile.textContent === ghost.textContent)
+                if (!twin) continue
+                const g = ghost.getBoundingClientRect()
+                const t = twin.getBoundingClientRect()
+                if (Math.abs(g.width - t.width) > 1 || Math.abs(g.height - t.height) > 1)
+                  out.failures.push(
+                    `${key}: ubin bekas 「${ghost.textContent}」 ${Math.round(g.width)}x${Math.round(g.height)} beda dari ${Math.round(t.width)}x${Math.round(t.height)}`,
+                  )
+              }
+            }
             // Ubin di area jawaban duduk tepat di garisnya (selisih ≤ 1 px).
             for (const area of section.querySelectorAll<HTMLElement>('[class*="answerArea"]')) {
               const tiles = [...area.querySelectorAll<HTMLElement>('button')]
