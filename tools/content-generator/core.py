@@ -703,10 +703,15 @@ class S:
     """Kalimat Jepang dengan arti Indonesia dan Inggris. `alt`: urutan lain yang benar untuk bank kata Indonesia,
     `alt_en`: urutan lain untuk bank kata Inggris (kata yang sama, urutan berbeda)."""
 
-    def __init__(self, jp, id_, english, pats=(), alt=(), alt_en=()):
+    def __init__(self, jp, id_, english, pats=(), alt=(), alt_en=(), alt_jp=(), context=None, topic_itu=False):
         if id_[-1] not in '.?!':
             raise SystemExit(f'arti kalimat harus diakhiri tanda baca: "{id_}"')
         self.jp, self.id, self.en = jp, id_, english
+        self.alt_jp = [tokenize_ok(a) for a in alt_jp]
+        self.context = context
+        self.topic_itu = topic_itu
+        if context:
+            en(*context)
         self.alt = [id_words(a) for a in alt]
         self.tokens = tokenize(jp)
         USED_TOKENS.update(self.tokens)
@@ -727,6 +732,21 @@ class S:
 
     def __repr__(self):
         return self.jp
+
+
+def tokenize_ok(text):
+    """Jawaban Jepang setara (alt_jp): semua katanya harus dikenal."""
+    tokenize(text)
+    return text
+
+
+def extras(q, sent):
+    """Tulis alternatives_jp dan context ke soal hanya kalau kalimatnya mengisinya."""
+    if sent.alt_jp:
+        q['alternatives_jp'] = list(sent.alt_jp)
+    if sent.context:
+        q['context'] = sent.context[0]
+    return q
 
 
 def unit_index(uid):
@@ -1071,8 +1091,8 @@ def s_build(s, sent):
     random.shuffle(words)
     words.sort(key=lambda t: 0 if UNIT_OF.get(DICT[t].get('item')) == CUR['unit'] else 1)
     distractors = (words[:1] + spares[:1]) if spares else words[:2]
-    s.add({'type': 'L06', 'prompt': {'id': sent.id}, 'tokens': sent.tokens, 'distractors': distractors,
-           'items': sent.items})
+    s.add(extras({'type': 'L06', 'prompt': {'id': sent.id}, 'tokens': sent.tokens, 'distractors': distractors,
+                  'items': sent.items}, sent))
 
 
 def _plain_meaning(w):
@@ -1102,7 +1122,7 @@ def s_trans(s, sent, n=3):
          'distractors': words, 'items': sent.items}
     if sent.alt:
         q['alternatives'] = sent.alt
-    s.add(q)
+    s.add(extras(q, sent))
 
 
 # Kelompok kata utuh untuk soal isi bagian kosong yang menguji pola (bukan kosakata).
@@ -1714,18 +1734,21 @@ def end_unit():
 
 STAGE_META = {}
 # Kota: tiap tahap milik satu kota. Nomor tahap dan unit yang tampil dihitung per kota, id tahapnya tetap global.
+STRICT_CITIES = set()  # kota yang ditolak build bila melanggar Pedoman (pedoman.py)
 CITIES = {}
 CITY_STAGES = {}
 STAGE_CITY = {}
 UNIT_CITY = {}
 
 
-def city(cid, name, kanji, kana, summary, english_summary, beginner=False, level=None, can=()):
+def city(cid, name, kanji, kana, summary, english_summary, beginner=False, level=None, can=(), strict=False):
     """Mulai kota baru. Tahap yang ditulis sesudahnya masuk kota ini. `beginner`: huruf dikenalkan di pelajaran.
 
     `level`: (nama tingkat, terjemahan) dan `can`: 3 sampai 5 (kemampuan, terjemahan) untuk kartu kota.
     """
     CUR['city'] = cid
+    if strict:
+        STRICT_CITIES.add(cid)
     if beginner:
         KANA_CITIES.add(cid)
     CITIES[cid] = {'id': cid, 'name': name, 'kanji': kanji, 'kana': kana, 'summary': summary}

@@ -272,5 +272,8 @@ def summary():
 
 if __name__ == '__main__':
     run_specs()
+    import pedoman
+    pedoman_result = pedoman.enforce(core.STRICT_CITIES)
     write(core.ROOT)
     summary()
+    pedoman.print_summary(pedoman_result)

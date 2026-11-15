@@ -1,6 +1,6 @@
 """Audit isi konten tanpa menulis content/: python3 tools/content-generator/audit.py
 Menjalankan spesifikasi (build.run_specs) lalu mencetak kanji tanpa kartu, kata kana yang kanjinya sudah berkartu,
-dan jumlah kata, kosakata, serta kanji per kota dan per unit."""
+jumlah kata, kosakata, serta kanji per kota dan per unit, lalu angka Pedoman per kota (G4, G16, G19, G20; pedoman.py)."""
 import os
 import sys
 
@@ -104,6 +104,8 @@ def main():
     for id_, (kana, kanji_) in sorted(words.items()):
         print(f'  {id_}: {kana} -> {kanji_}')
     per_city()
+    import pedoman
+    pedoman.print_audit(pedoman.analyze())
 
 
 if __name__ == '__main__':

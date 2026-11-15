@@ -479,6 +479,68 @@ if (thinWords.length)
     `Peringatan: ${thinWords.length} kata muncul di kurang dari 3 sesi dalam 12 sesi sejak dikenalkan (${thinWords.slice(0, 6).join(', ')}).`,
   )
 
+// Pedoman G20 (docs/Pedoman_Kurikulum_atum.md): kata tunjuk setia, prompt satu frasa untuk 〜です, dan satu teks
+// Indonesia satu kalimat Jepang per kota. Masih peringatan; generator menolak kota `strict` (tools/content-generator/pedoman.py).
+{
+  const KOSOADO = /これ|それ|あれ|この|その|あの|ここ(?!のつ)|そこ|あそこ|こちら|そちら|あちら/
+  const KOSOADO_ID = /\b(ini|itu|sini|situ|sana)\b/i
+  const pairs = []
+  const cityOf = new Map(
+    stagesJson.stages.flatMap((stage) => stage.units.map((u) => [u.id, stage.city])),
+  )
+  const oneWord = []
+  for (const meta of mainUnits) {
+    const unit = read(`units/${meta.id}.json`)
+    for (const session of unit.lessons.flatMap((lesson) => lesson.sessions)) {
+      for (const q of session.questions ?? []) {
+        const p = q.prompt ?? {}
+        let jp, id
+        if (q.type === 'L06' && p.id && !p.jp) {
+          jp = (q.tokens ?? []).join('')
+          id = p.id
+          if (id.split(/\s+/).length <= 2 && q.tokens?.at(-1) === 'です' && !q.context)
+            oneWord.push(`${meta.id}: ${id} → ${jp}`)
+        } else if (q.type === 'L03' && p.jp && q.answer && /[ぁ-んァ-ヶ一-龯]{3,}/.test(p.jp)) {
+          jp = p.jp
+          id = q.answer
+        } else if (
+          q.type === 'L04' &&
+          p.id &&
+          !p.jp &&
+          q.layout !== 'picture' &&
+          !q.instruction?.startsWith('Ubah')
+        ) {
+          jp = q.answer
+          id = p.id
+        }
+        if (jp && id && /[。？]$/.test(jp)) pairs.push([meta.id, jp, id])
+      }
+    }
+  }
+  const mismatched = pairs.filter(([, jp, id]) => KOSOADO.test(jp) !== KOSOADO_ID.test(id))
+  const texts = new Map()
+  for (const [unit, jp, id] of pairs) {
+    const key = `${cityOf.get(unit)}|${id.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '')}`
+    texts.set(key, new Set([...(texts.get(key) ?? []), jp]))
+  }
+  const dupes = [...texts].filter(([, set]) => set.size > 1)
+  if (mismatched.length)
+    console.warn(
+      `Peringatan: ${mismatched.length} soal dengan kata tunjuk tidak setia (contoh: ${mismatched
+        .slice(0, 2)
+        .map(([, jp, id]) => `${jp} / ${id}`)
+        .join('; ')}).`,
+    )
+  if (oneWord.length)
+    console.warn(
+      `Peringatan: ${oneWord.length} soal susun dengan prompt satu frasa untuk 〜です (contoh: ${oneWord[0]}).`,
+    )
+  if (dupes.length)
+    console.warn(
+      `Peringatan: ${dupes.length} teks Indonesia dipakai untuk lebih dari satu kalimat Jepang per kota.`,
+    )
+}
+
 // Klip suara: hanya peringatan, karena membuat klip butuh kunci Azure Speech (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
