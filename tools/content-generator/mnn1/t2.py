@@ -44,7 +44,7 @@ kanji_form('watashi', '私')
 kanji('本', 'buku; asal', 'book; origin', 'ホン', 'もと')
 kanji('私', 'saya', None, 'シ', 'わたし、わたくし')
 
-TO = pattern('to', 'N1とN2', 'N1 dan N2', 'N1 and N2', 'さんとご')
+TO = 'pattern:to'  # dikenalkan di Fukuoka Unit 13 (kota1/g7.py)
 IMA = pattern('ima-nanji', 'いま〜じです', 'Sekarang jam ~', "It's ~ o'clock now", 'いまなんじですか')
 MASU = pattern('masu', 'Vます', 'kata kerja bentuk sopan', 'polite verb form', 'まいにちべんきょうします')
 JINI = pattern('ji-ni', 'N(waktu)にVます', 'V pada waktu N', 'V at time N', 'しちじにおきます')
