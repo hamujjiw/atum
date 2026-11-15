@@ -28,11 +28,19 @@ for (const size of SIZES)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       let texts = 0
       const failures: string[] = []
-      for (let part = 0; part < PARTS; part += 1) {
+      for (
+        let part = Number(process.env.P0 ?? 0);
+        part < Number(process.env.P1 ?? PARTS);
+        part += 1
+      ) {
         await page.goto(`/_bacaan?part=${part}&of=${PARTS}&romaji=${romaji ? 1 : 0}`)
         await page.locator('[data-q]').first().waitFor()
         await page.evaluate(() => document.fonts.ready)
+        await page.evaluate(() =>
+          Promise.all(document.getAnimations().map((animation) => animation.finished)),
+        )
         const report: Report = await page.evaluate(() => {
+          const w = window as unknown as { __capital: (word: string) => boolean }
           const out: Report = { texts: 0, failures: [] }
           const slack = 1
           const outside = (inner: DOMRect, outer: DOMRect) =>
@@ -102,6 +110,117 @@ for (const size of SIZES)
                 break
               }
             }
+            // Pemeriksaan 5 sampai 8 per satuan huruf (pedoman bagian 8).
+            const px = (value: string) => parseFloat(value)
+            const SCALE = [16, 18, 20, 22, 28, 40, 64]
+            const probe = document.createElement('span')
+            section.append(probe)
+            probe.style.color = 'var(--color-text)'
+            const textColor = getComputedStyle(probe).color
+            probe.style.color = 'var(--color-text-muted)'
+            const mutedColor = getComputedStyle(probe).color
+            probe.remove()
+            for (const root of section.querySelectorAll<HTMLElement>('[lang="ja"].text')) {
+              const rubies = [...root.querySelectorAll<HTMLElement>('ruby')]
+              const fontSize = px(getComputedStyle(root).fontSize)
+              out.texts += 1
+              // 2: ukuran dari skala
+              if (!SCALE.includes(Math.round(fontSize)) && fontSize !== 0)
+                out.failures.push(`${key}: ukuran ${fontSize} di luar skala`)
+              // 7: huruf paling jelas
+              if (rubies.length && fontSize < 16 - 0.5)
+                out.failures.push(`${key}: huruf ${fontSize} px di bawah 16`)
+              let previous: HTMLElement | null = null
+              for (const ruby of rubies) {
+                const rt = ruby.querySelector<HTMLElement>('rt')
+                const base = ruby.firstChild
+                if (!rt || !base) continue
+                const range = document.createRange()
+                range.selectNodeContents(base)
+                const letter = range.getBoundingClientRect()
+                const box = ruby.getBoundingClientRect()
+                const mark = /^[。、？！]/.test(base.textContent ?? '')
+                const read = (rt.textContent ?? '').replace(/​/g, '')
+                if (read) {
+                  const rtRange = document.createRange()
+                  rtRange.selectNodeContents(rt)
+                  const rtBox = rtRange.getBoundingClientRect()
+                  // 5: romaji di tengah hurufnya
+                  if (Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1)
+                    out.failures.push(`${key}: 「${read}」 tidak di tengah 「${base.textContent}」`)
+                  // 6: huruf tidak renggang, romaji tidak menempel
+                  const wanted = Math.max(letter.width, rtBox.width + 2)
+                  if (box.width - wanted > 1)
+                    out.failures.push(
+                      `${key}: satuan 「${base.textContent}」 renggang ${Math.round(box.width - wanted)} px`,
+                    )
+                  if (previous && Math.abs(previous.getBoundingClientRect().top - box.top) < 2) {
+                    const gap =
+                      rtBox.left - previous.querySelector('rt')!.getBoundingClientRect().right
+                    const before = previous.querySelector('rt')
+                    if (before && (before.textContent ?? '').trim() && gap < 1.5 && gap > -50)
+                      out.failures.push(`${key}: romaji 「${read}」 menempel ke sebelahnya`)
+                  }
+                  // 7: hierarki
+                  const rs = getComputedStyle(rt)
+                  if (
+                    px(rs.fontSize) !== 13 ||
+                    Number(rs.fontWeight) >= 700 ||
+                    rs.color !== mutedColor
+                  )
+                    out.failures.push(
+                      `${key}: gaya romaji 「${read}」 salah (${rs.fontSize} ${rs.fontWeight} ${rs.color})`,
+                    )
+                  if (getComputedStyle(ruby).color !== textColor && !root.closest('button'))
+                    out.failures.push(
+                      `${key}: warna huruf 「${base.textContent}」 bukan warna teks`,
+                    )
+                }
+                // 8: tanda baca tidak yatim
+                if (
+                  mark &&
+                  previous &&
+                  Math.abs(previous.getBoundingClientRect().top - box.top) > 3
+                )
+                  out.failures.push(`${key}: 「${base.textContent}」 yatim di baris baru`)
+                previous = ruby
+              }
+              // 2: jumlah baris terhitung tidak lebih sedikit dari yang tampil
+              const predicted = Number(root.dataset.lines ?? 0)
+              if (predicted > 0) {
+                const tops = new Set(
+                  [...root.querySelectorAll<HTMLElement>('[data-word]')].map((w) =>
+                    Math.round(w.getBoundingClientRect().top / 8),
+                  ),
+                )
+                if (tops.size > predicted)
+                  out.failures.push(`${key}: tampil ${tops.size} baris, terhitung ${predicted}`)
+              }
+            }
+            // 10: satu ukuran per soal (per papan pilihan, ubin, dan pasangan)
+            for (const group of section.querySelectorAll<HTMLElement>(
+              '[role="group"], [class*="matchGrid"]',
+            )) {
+              const sizes = new Set(
+                [...group.querySelectorAll<HTMLElement>('button [lang="ja"].text')].map(
+                  (el) => getComputedStyle(el).fontSize,
+                ),
+              )
+              if (sizes.size > 1)
+                out.failures.push(`${key}: ukuran pilihan tidak seragam ${[...sizes]}`)
+            }
+            // 9: kapital di bank kata Indonesia hanya nama diri
+            for (const tile of section.querySelectorAll<HTMLElement>(
+              '[class*="bank"] > button:not([lang])',
+            )) {
+              const word = (tile.textContent ?? '').trim()
+              if (
+                /^\p{Lu}/u.test(word) &&
+                !w.__capital(word) &&
+                tile.getAttribute('aria-hidden') === null
+              )
+                out.failures.push(`${key}: ubin 「${word}」 berkapital bukan nama diri`)
+            }
           }
           return out
         })
@@ -111,6 +230,6 @@ for (const size of SIZES)
       console.log(
         `${size.width}x${size.height} romaji ${romaji ? 'nyala' : 'mati'}: ${texts} teks diperiksa, ${failures.length} keluar kotak`,
       )
-      expect(texts).toBeGreaterThan(10_000)
+      if (!process.env.P1) expect(texts).toBeGreaterThan(10_000)
       expect(failures.slice(0, 30)).toEqual([])
     })

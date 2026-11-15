@@ -336,6 +336,10 @@ const NAMES = new Set([
 /** Sebutan yang berkapital hanya kalau langsung disusul nama orang (Pak Tanaka, Mbak Rina). */
 const TITLES = new Set(['Pak', 'Bu', 'Mbak', 'Mas', 'Bapak', 'Ibu', 'Guru'])
 
+/** Kata berkapital yang sah di ubin: nama diri, sebutan, dan singkatan. */
+export const isCapitalWord = (token: string) =>
+  NAMES.has(bare(token)) || TITLES.has(bare(token)) || isAcronym(bare(token))
+
 const bare = (token: string) => token.replace(/[.,?!]+$/u, '')
 const isAcronym = (token: string) => /^[A-Z]{2,}(-\w+)?$/.test(token)
 
