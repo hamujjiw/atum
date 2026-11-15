@@ -402,6 +402,8 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 
 Acuan tertinggi: **`docs/Pedoman_Kurikulum_atum.md`** (aturan G1 sampai G23 berbasis riset; daftar periksa unit di bagian 11). Rancangan lengkap: **`docs/Restrukturisasi_Kurikulum_atum.md`** (sudah disesuaikan dengan Pedoman di bagian 2.0) (audit bagian 1, struktur baru bagian 2, dampak dan migrasi bagian 3, keputusan pemilik bagian 4). Prinsipnya di `docs/Landasan_Kurikulum_atum.md` bagian 11 (P9 sampai P12), masih berstatus usulan. Ringkasan untuk pemilik: https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN
 
+**Status (15 November 2026): R0, R1, H1, dan R2 selesai. Pekerjaan dihentikan sementara atas permintaan pemilik setelah R2; langkah berikutnya (R3 dan seterusnya) menunggu arahan.**
+
 **Semua langkah menunggu R0.** Cakupan yang direkomendasikan: Fukuoka dirombak penuh, kota lain bertahap (pilihan B). Kalau pemilik memilih A (hanya Fukuoka), lewati R7 dan R8; kalau memilih 8 unit (keputusan 2), R2 tetap jalan dengan 8 unit x 4 paw dan id `f-u1` sampai `f-u8`.
 
 | Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
