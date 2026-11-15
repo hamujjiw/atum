@@ -1,6 +1,6 @@
 # Restrukturisasi Kurikulum atum
 
-Status: **usulan, menunggu persetujuan pemilik** (14 November 2026), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Belum ada perubahan di `src/`, `content/`, atau `tools/content-generator/`. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
+Status: **disetujui pemilik** (14 November 2026; R0 selesai, keputusan 1 sampai 11 di bagian 4), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Belum ada perubahan di `src/`, `content/`, atau `tools/content-generator/`. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
 
 Pemicu: masukan pemilik dari analisisnya terhadap pengguna Duolingo. Pengguna berhenti karena (1) terlalu banyak pengulangan dan (2) isi awal tidak relevan (sushi dan air, bukan salam dan perkenalan). Di atum, isi tiap paw terasa campur aduk dan tidak punya topik yang jelas. Contoh dari Fukuoka Unit 1: "Bukan, ini air." dengan jawaban 「いいえ、みずです。」 (これ hilang), "Air." dengan jawaban 「みずです。」 padahal 「みず」 juga masuk akal, dan pasangkan sushi, ikan, daging, nasi, air di sesi awal.
 
@@ -328,7 +328,7 @@ Prompt siap tempel ada di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisas
 
 | Langkah | Model | Ukuran | Isi |
 | --- | --- | --- | --- |
-| R0 | (pemilik) | | Menyetujui dokumen ini dan keputusan 4 |
+| R0 | (pemilik) | | Menyetujui dokumen ini dan keputusan 4. **Selesai 14 November 2026** |
 | R1 | Sonnet | sedang | Pemeriksa anti-rancu dan batas pengulangan di `core.py` dan `check:content` (peringatan untuk kota lama, penolakan untuk spesifikasi yang ditandai `strict`), laporan angka per kota |
 | R2 | **Opus** | besar | Spesifikasi Fukuoka baru 16 unit (`kota1/` ditulis ulang jadi `g1.py` sampai `g8.py`), huruf dilepas dari pemilihan kata, `alt_jp`, `context` |
 | R3 | **Opus** | sedang | Naskah obrolan kucing dan cerita bergambar Fukuoka 8 tahap, papan kota, surat Tegami yang terikat ke tahap Fukuoka |

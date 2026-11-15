@@ -406,7 +406,7 @@ Acuan tertinggi: **`docs/Pedoman_Kurikulum_atum.md`** (aturan G1 sampai G23 berb
 
 | Langkah | Model | Ukuran | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
 | --- | --- | --- | --- | --- | --- | --- |
-| R0 | (pemilik) | | Menyetujui Pedoman (termasuk bagian 13 sampai 16) dan Restrukturisasi bagian 4 (keputusan 1 sampai 11) | | | |
+| R0 | (pemilik) | | Menyetujui Pedoman (termasuk bagian 13 sampai 16) dan Restrukturisasi bagian 4 (keputusan 1 sampai 11). **Selesai 14 November 2026** | | | |
 | R1 | Sonnet | sedang | Pemeriksa Pedoman: anti-rancu (G20), batas pengulangan (G16), proporsi jenis soal (G19), soal bukti per paw (G4), `explanation` soal bentuk (G21); penolakan untuk spesifikasi bertanda `strict`, peringatan untuk kota lama; laporan per kota | `core.py`, `scripts/check-content.mjs`, `tools/content-generator/audit.py` | diff `content/` kosong; `audit.py` mencetak angka yang sama dengan Restrukturisasi bagian 1 | R0 |
 | R2 | **Opus** | besar | Spesifikasi Fukuoka baru 16 unit, 8 tahap, paw 2 sesi (unit katakana dibubarkan jadi Di konbini dan Di toko); huruf dilepas dari pemilihan kata; `alt_jp`, `context`; ulangan unit kumulatif; can-do kota baru | `kota1/g1.py` sampai `g8.py`, `core.py`, `build.py`, `content/` | `strict` lolos tanpa peringatan; `check:content` lolos; tabel isi per paw sama dengan Restrukturisasi 2.5 | R1 |
 | R3 | **Opus** | sedang | Naskah obrolan kucing (8), cerita bergambar (8), papan kota, dan surat yang terikat ke tahap Fukuoka | `kota1/chats1.py`, `stories1.py`, `mnn1/signs.py`, `tegami/naskah.py` | `tegami/check_cerita.py` dan `check_naskah.py` 0 masalah | R2 |
