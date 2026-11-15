@@ -78,14 +78,16 @@ Aturan pakai:
 
 ### 2.2 Skala Jepang
 
-Teks Jepang tampil lebih besar dari teks Latin di sekitarnya dan punya skala sendiri. Ketebalan mengikuti induk (font Jepang sistem), tinggi baris `--jp-leading` 1.35 kecuali ditulis lain di bawah.
+Teks Jepang tampil lebih besar dari teks Latin di sekitarnya dan punya skala sendiri. **Diperbarui 15 November 2026** (`docs/Pedoman_Tata_Letak_Soal_atum.md` bagian 2 dan 9): skala 16, 18, 20, 22, 28, 40, 64 px; judul soal 20 px lewat `--type-question` (desktop `--type-title`); angka di tabel di bawah mengikuti skala baru, dan ukuran di layar belajar dihitung dari jumlah huruf, bukan diukur. Ketebalan mengikuti induk (font Jepang sistem), tinggi baris `--jp-leading` 1.35 kecuali ditulis lain di bawah.
 
 | Token       | Ukuran | Dipakai untuk                                                                         | Menggantikan                         |
 | ----------- | -----: | ------------------------------------------------------------------------------------- | ------------------------------------ |
-| `--jp-sm`   |  20 px | kata Jepang di pilihan, bank kata, gelembung, contoh kecil, chip papan                | 17 sampai 22 px                      |
-| `--jp-md`   |  24 px | kalimat soal (tinggi baris 1.45), isian, kana di jari peta                            | `--jp-sentence`, 24 sampai 28 px     |
-| `--jp-lg`   |  32 px | kata di kartu, contoh besar, pilihan kana, pola tata bahasa                           | `--jp-word`, 30 sampai 36 px         |
-| `--jp-xl`   |  44 px | kata baru di kartu kenalan, kanji gelembung, papan nama kota                          | 40 sampai 52 px                      |
+| `--jp-xs`   |  16 px | batas bawah teks kartu dan kalimat panjang                                            | (pedoman tata letak soal)            |
+| `--jp-sm`   |  18 px | kata menengah di kartu, kalimat di gelembung                                          | 17 sampai 22 px                      |
+| `--jp-base` |  20 px | kata Jepang di pilihan, bank kata, gelembung, contoh kecil, chip papan                | 17 sampai 22 px                      |
+| `--jp-md`   |  22 px | kalimat soal (tinggi baris 1.45), isian, kana di jari peta                            | `--jp-sentence`, 24 sampai 28 px     |
+| `--jp-lg`   |  28 px | kata di kartu, contoh besar, pilihan kana, pola tata bahasa                           | `--jp-word`, 30 sampai 36 px         |
+| `--jp-xl`   |  40 px | kata baru di kartu kenalan, kanji gelembung, papan nama kota                          | 40 sampai 52 px                      |
 | `--jp-hero` |  64 px | satu huruf soal (kartu kana), huruf besar romaji di kartu kana Latin                  | `--jp-kana`, 64 px                   |
 
 Teks Jepang di tengah kalimat Latin tetap `Jp` dengan ukuran `inherit` (tidak berubah).

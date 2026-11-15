@@ -11,7 +11,7 @@ import { Button, IconButton, ProgressBar } from '@/components/ui'
 import { orderAnswerText } from '@/domain/answers'
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
-import { collect } from './ReadingSweep'
+import { collect } from './sweepData'
 
 /**
  * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau

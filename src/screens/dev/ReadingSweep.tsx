@@ -8,6 +8,9 @@ import { OrderExercise } from '@/components/exercises/OrderExercise'
 import playerStyles from '@/components/player/Player.module.css'
 import { ChoiceButton } from '@/components/ui'
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion, Question } from '@/domain/content'
+import { collect, type Entry } from './sweepData'
+import { isCapitalWord } from '@/domain/layoutScale'
+import { useChoiceSize } from '@/hooks/useLayoutScale'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import chatStyles from '@/screens/chat/Chat.module.css'
@@ -19,48 +22,6 @@ import chatStyles from '@/screens/chat/Chat.module.css'
  * Parameter: `part` dan `of` (potongan daftar), `q` dan `type` (soal pertama berjenis itu yang memuat teks
  * ini, untuk tangkapan layar), `romaji=0` untuk romaji mati.
  */
-const sources = import.meta.glob<unknown>(
-  [
-    '../../../content/units/*.json',
-    '../../../content/exams/*.json',
-    '../../../content/placement.json',
-  ],
-  { eager: true, import: 'default' },
-)
-const chats = import.meta.glob<{ chats: { unit: string; turns: Question[] }[] }>(
-  '../../../content/chats.json',
-  { eager: true, import: 'default' },
-)
-
-const SWEPT = new Set(['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L09', 'L10'])
-
-export type Entry = { key: string; question: Question; chat?: boolean }
-
-export function collect(): Entry[] {
-  const out: Entry[] = []
-  const walk = (value: unknown, where: string) => {
-    if (Array.isArray(value))
-      return value.forEach((entry, index) => walk(entry, `${where}/${index}`))
-    if (!value || typeof value !== 'object') return
-    const record = value as Record<string, unknown>
-    if (typeof record.type === 'string' && SWEPT.has(record.type) && typeof record.id === 'string')
-      out.push({ key: `${where} ${record.id}`, question: record as unknown as Question })
-    for (const [field, entry] of Object.entries(record)) walk(entry, `${where}.${field}`)
-  }
-  for (const [path, json] of Object.entries(sources)) walk(json, path.split('/content/')[1] ?? path)
-  for (const json of Object.values(chats))
-    for (const chat of json.chats)
-      chat.turns.forEach((turn, index) => {
-        if ('choices' in turn)
-          out.push({
-            key: `chats.json ${chat.unit} ${turn.id}#${index}`,
-            question: turn,
-            chat: true,
-          })
-      })
-  return out
-}
-
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 const noop = () => undefined
 
@@ -70,6 +31,15 @@ function answerOf(question: Question): string | undefined {
   return undefined
 }
 
+function ChatChoices({ choices }: { choices: string[] }) {
+  const size = useChoiceSize('list', choices)
+  return choices.map((choice) => (
+    <ChoiceButton key={choice} lang="ja" state="idle" className={chatStyles.choice}>
+      <HintText text={choice} hints={false} size={size} />
+    </ChoiceButton>
+  ))
+}
+
 function Sample({ entry }: { entry: Entry }) {
   const { question } = entry
   const answer = answerOf(question)
@@ -77,11 +47,7 @@ function Sample({ entry }: { entry: Entry }) {
     <section data-q={entry.key} className={playerStyles.body}>
       {entry.chat && 'choices' in question ? (
         <div className={chatStyles.choices}>
-          {question.choices.map((choice) => (
-            <ChoiceButton key={choice} lang="ja" state="idle" className={chatStyles.choice}>
-              <HintText text={choice} hints={false} size={20} />
-            </ChoiceButton>
-          ))}
+          <ChatChoices choices={question.choices} />
         </div>
       ) : question.type === 'L05' ? (
         <MatchExercise question={question as MatchQuestion} onDone={noop} />
@@ -112,6 +78,9 @@ function Sample({ entry }: { entry: Entry }) {
     </section>
   )
 }
+
+if (typeof window !== 'undefined')
+  (window as unknown as { __capital: typeof isCapitalWord }).__capital = isCapitalWord
 
 export function ReadingSweep() {
   const [params] = useSearchParams()
