@@ -136,10 +136,10 @@ export function splitKanjiRun(
 
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' }
 
-/** Konsonan yang digandakan っ: huruf pertama romaji berikutnya (ch jadi t, seperti tchi). */
+/** Konsonan yang digandakan っ: huruf pertama romaji berikutnya (ッチ jadi cchi). */
 function doubled(next: string | undefined): string {
   if (!next || !/^[a-z]/.test(next) || /^[aiueo]/.test(next)) return "'"
-  return next.startsWith('ch') ? 't' : (next[0] ?? '')
+  return next[0] ?? ''
 }
 
 /** Romaji satu satuan; `next` adalah romaji satuan sesudahnya, untuk っ di ujung. */
@@ -152,7 +152,10 @@ function romajiOfKana(kana: string, next: string | undefined): string {
   }
   const sokuon = body.endsWith('っ')
   if (sokuon) body = body.slice(0, -1)
-  let out = kanaToRomaji(body)
+  // っ di depan satuan (っしゃ, っち): konsonan pertama digandakan apa adanya, jadi ッチ cchi, bukan tchi.
+  const lead = /^っ+/.exec(body)?.[0].length ?? 0
+  const rest = kanaToRomaji(body.slice(lead))
+  let out = lead ? doubled(rest).repeat(lead) + rest : rest
   if (long > 0) out = out.replace(/[aiueo]$/, (vowel) => MACRON[vowel] ?? vowel)
   if (sokuon) out += doubled(next)
   return out
