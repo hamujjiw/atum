@@ -93,6 +93,10 @@ def per_city():
 
 def main():
     build.run_specs()
+    import pedoman
+    # Dianalisis sebelum render, sama dengan build.py: render menambah bacaan kana kata berkanji (五 -> ご) ke
+    # kamus, yang bisa mengubah potongan kalimat kana seperti ごはん.
+    result = pedoman.analyze()
     units, focus, exams, checkpoints, chats, stories = build.rendered()
     build.kanji_words(units)
     seen = kanji_without_card(units, focus, exams, checkpoints, chats, stories)
@@ -104,8 +108,7 @@ def main():
     for id_, (kana, kanji_) in sorted(words.items()):
         print(f'  {id_}: {kana} -> {kanji_}')
     per_city()
-    import pedoman
-    pedoman.print_audit(pedoman.analyze())
+    pedoman.print_audit(result)
 
 
 if __name__ == '__main__':

@@ -1,175 +1,247 @@
 # Kurikulum Kota 1 (Fukuoka) atum
 
-Status: **disetujui pemilik proyek (29 Oktober 2026)** dengan satu syarat: konteks kalimat harus bernuansa **kota** (Fukuoka), tapi tetap umum, tidak terlalu spesifik. Konten dikerjakan bertahap. Dokumen ini menggantikan `docs/Pemetaan_Kota1_atum.md` setelah disetujui.
+Isi Fukuoka sejak langkah R2 (15 November 2026): **16 unit dalam 8 tahap, 4 paw per unit, 2 sesi per paw (128 sesi)**. Rancangan di `docs/Restrukturisasi_Kurikulum_atum.md` bagian 2.5, aturan di `docs/Pedoman_Kurikulum_atum.md`. Spesifikasinya `tools/content-generator/kota1/g1.py` sampai `g8.py` (satu berkas per tahap) dengan `city('fukuoka', ..., strict=True)`: penyusun sesi strict memilih bentuk soal sesuai kuota G19 dan batas G16, dan build menolak pelanggaran G4, G16, G19, G20, dan G21. Dokumen ini menggantikan `docs/Pemetaan_Kota1_atum.md` untuk Fukuoka.
 
-## Prinsip
+## Ringkas
 
-0. **Konteks kota yang umum.** Setiap unit berlatar tempat dan kegiatan di kota (stasiun, pasar, kafe, toko, taman, rumah sakit, jalan), bukan nama tempat atau budaya yang terlalu spesifik. Cukup "stasiun", "pasar", "kafe", bukan "Stasiun Hakata, Nakasu, Canal City". Satu-dua ciri khas Fukuoka (yatai, ramen) boleh muncul sebagai warna, tapi pelajaran harus berguna di kota mana pun.
+- Id unit `f-u1` sampai `f-u16`; id tahap 1, 18, 30, 17, 31, 19, 32, 33 (urutan tampil). Semua id butir Fukuoka lama dipakai ulang; tabel butir per unit lama (`k1-u*`) dan baru ada di `content/migrations/fukuoka-v10.json` untuk migrasi R4. `contentVersion` 10.
+- Huruf tidak menentukan kata (G11, G12): ungkapan utuh boleh tampil sebelum hurufnya dikenalkan, dengan romaji dan suara. Tiap sesi mengenalkan paling banyak 3 huruf dari kata paw itu, pasangan mirip (シ/ツ, ソ/ン, ぬ/め, わ/れ/ね) tidak di sesi yang sama, dan semua kana tamat di `f-u16` (diperiksa generator).
+- Setiap paw punya minimal 2 soal bukti (situasi atau balasan) di sesi terakhirnya (G4). Ulangan unit memuat soal tugas dan, mulai Unit 3, soal dari dua unit sebelumnya (G22).
+- Unit 16 menggabungkan semua situasi. Karena penyusun strict menuntut butir baru di setiap sesi paw 1 sampai 3, tiap sesi itu membawa satu ungkapan kecil dari situasinya (おひさしぶりです, またこんど, おすすめ, おかいけい, かど, むこう).
+- Lencana tahap baru: Pencicip Kedai (30), Penunjuk Jalan (19, menggantikan Jago Katakana karena tahap ini tidak lagi tentang katakana), Penjaga Barang (31), Raja Konbini (32), Penjelajah Fukuoka (33). Nama dan syaratnya ditulis di `src/strings` pada R4.
 
-1. **Tangga pola yang rapi, kalimat alami.** Urutan pola tetap (itu yang sudah teruji bagi pemula), tapi isinya kalimat yang benar-benar diucapkan orang: salam, makan dan minum, barang di tas, toilet di mana, harga, jam, keluarga, perasaan.
-2. **Bukan khas turis, bukan khas orang yang tinggal di Jepang.** Tidak ada interogasi ("Anda karyawan bank?"), tidak ada profesi kaku di pelajaran awal. 学生 dan 先生 boleh ada tapi bukan pusat.
-3. **Tiap unit punya satu can-do** yang bisa dinyatakan pengguna ("aku bisa ...").
-4. **Ungkapan alami masuk sejak awal**: aizuchi dan sapaan yang membuat percakapan terasa hidup.
-5. **Ragam sopan yang wajar hari ini.** じゃないです untuk percakapan, ではありません hanya bila perlu (surat, pengumuman). ですます di seluruh Kota 1; bentuk biasa dikenalkan di Unit 12.
-6. **Kanji mengikuti kata** (tugas 19): kata ditulis kana sampai kanjinya dikenalkan.
-7. Tanpa klaim tingkat ujian di aplikasi. Perkiraan tingkat di bawah hanya catatan internal.
+## Kata yang dipindah ke Fukuoka
 
-## Ungkapan alami yang dikenalkan (sebar di unit)
+Dari kota sesudahnya, id tetap, intro di kota asal dicabut: もういちど, ゆっくり, カード, じてんしゃ (Hiroshima t5), すこし, ラーメン, おみやげ (t3), でんしゃ dan pola と (t2), まっすぐ (t7), ふくろ (Kobe b1), ちがいます (b5).
 
-| Ungkapan | Arti | Unit |
-| --- | --- | --- |
-| はじめまして、よろしくおねがいします | salam kenal | 1 |
-| すみません | permisi, maaf, tolong | 2 |
-| これ、おねがいします | tolong yang ini | 2 |
-| ありがとうございます / どうも | terima kasih | 2 |
-| そうですか / そうですね | oh begitu / iya ya | 3 |
-| なるほど | oh, begitu rupanya | 4 |
-| いいですね | bagus ya, boleh | 4 |
-| ちょっと…(menolak halus) | agak... | 4 |
-| だいじょうぶです | tidak apa-apa, cukup | 5 |
-| いただきます / ごちそうさまでした | sebelum dan sesudah makan | 5 |
-| おいしそう | kelihatannya enak | 6 |
-| ほんとうですか / えっ？ | masa? / hah? | 7 |
-| ちょっとまってください | tunggu sebentar | 9 |
-| おつかれさまです | basa-basi sesudah bekerja | 11 |
-| いいですよ / だめです | boleh / tidak boleh | 10 |
-| そうなんですか | oh, begitu, ya? | 13 |
+## Kata koleksi (tab Kata saja, G39)
 
-## Unit demi unit
+Kata benda bergambar Fukuoka lama yang tidak lagi dikenalkan di pelajaran: アメリカ (Unit 3), ぎゅうにゅう (Unit 5), にく, さかな, たまご, みそしる (Unit 6), くつ, とけい, めがね, ぼうし (Unit 9). Kota sesudahnya yang memakainya di kalimat mengenalkannya sendiri di sesi pertama pemakaiannya (とけい t3, くつ t5, さかな Okayama k6, にく dan たまご Kobe b8; めがね dan ぼうし sudah dikenalkan di t7).
 
-Pola mengikuti isi `stages.json` saat ini (tidak ada pola yang dibuang atau ditambah, hanya diurutkan ulang di dalam unit bila perlu). Yang berubah adalah kosakata dan situasi. Tingkat internal: Unit 1–8 kira-kira A1 awal sampai tengah, 9–16 kira-kira A1 akhir sampai A2 awal.
+## Isi per tahap, unit, dan paw
 
-### Tahap 1: Langkah Pertama
+Kolom "kata dan pola baru" dihitung dari soal yang dibangun (butir yang pertama kali muncul di Fukuoka pada paw itu). Kolom soal bukti menghitung soal situasi dan balasan di sesi terakhir paw, dengan satu contoh prompt.
 
-**Unit 1 · Perkenalan.** Can-do: memperkenalkan diri, menyebut asal, dan menanyakan nama.
-- Pola: N1はN2です, 〜さん, 〜ですか, じゃないです, 〜じん, Nの, Nも.
-- Kosakata baru yang diprioritaskan: わたし, なまえ, ともだち, こちら, だれ, はい, いいえ, そうです, negara (インドネシア, にほん, かんこく, アメリカ), あなた dihindari (diganti nama + さん). Kota, bahasa, dan umur ditambah. Profesi kaku (ぎんこういん, エンジニア, かいしゃいん) dipindah ke Unit 2–3 atau paket fokus Kerja.
-- Situasi: berkenalan di acara atau kafe, bertemu teman baru. Latar obrolan: taman.
+### Tahap 1: Hari Pertama (id 1)
 
-**Unit 2 · Benda dan Tempat.** Can-do: menanyakan benda dan tempat, serta meminta sesuatu.
-- Pola: これ・それ・あれ, この・その・あの + N, Nの, N1ですか、N2ですか, ここ・そこ・あそこ, どこですか, をください.
-- Kosakata: air, teh, kopi, HP, dompet, kunci, tas, payung, toilet, pintu keluar, toko; うけつけ dan きょうしつ dikurangi.
-- Situasi: di toko, di kafe, mencari toilet. Latar: konbini atau toko.
+Menyapa, berterima kasih, minta maaf, dan bilang kalau belum paham.
 
-### Tahap 2: Waktu dan Kegiatan
 
-**Unit 3 · Jam dan Hari.** Can-do: menyebut jam dan hari, bilang kapan melakukan sesuatu.
-- Pola: Nと, 今〜時です, Vます / ません / ました, Nに V, hari, からまで, 〜ね.
-- Kosakata: angka 1–10 dan jam, bangun, tidur, kerja, belajar, libur, kemarin, besok, hari dalam seminggu. しごと berarti pekerjaan umum, bukan jabatan.
-- Situasi: janjian, jadwal harian. Latar: rumah.
+#### Unit 1 Salam (`f-u1`)
 
-**Unit 4 · Pergi dan Kegiatan.** Can-do: bilang mau pergi ke mana, naik apa, bersama siapa, dan mengajak.
-- Pola: へ行きます, で行きます, と行きます, を食べます, でVます, Vませんか, Vましょう, Vましょうか.
-- Kosakata: pasar, stasiun, rumah teman, bus, kereta, jalan kaki, makan, minum, nonton, ngobrol. Ungkapan: いいですね, ちょっと…, なるほど.
-- Situasi: mengajak teman makan malam. Latar: stasiun.
+Can-do: Menyapa orang, pamit, dan bilang terima kasih.
 
-### Tahap 3: Barang dan Perasaan
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menyapa orang | こんにちは, おはようございます, こんばんは, 〜さん | 2, mis. "Jam tujuh pagi. Kamu bertemu Pak Tanaka di depan penginapan. Kamu bilang ..." |
+| 2 | Pamit dan selamat malam | さようなら, おやすみなさい, またね | 2, mis. "Kelas selesai. Kamu pamit ke gurumu, Bu Yamada. Kamu bilang ..." |
+| 3 | Bilang terima kasih | ありがとうございます, ありがとう, どうも, どういたしまして | 2, mis. "Bu Yamada mengembalikan payungmu yang ketinggalan. Kamu bilang ..." |
+| 4 | Praktik: pagi di penginapan | いってきます, いってらっしゃい | 4, mis. "Mbak Rina berangkat kuliah. Dia bilang:" |
 
-**Unit 5 · Memberi dan Menerima.** Can-do: bilang pakai apa, memberi, menerima, dan apakah sudah atau belum.
-- Pola: で (alat dan bahasa), ～語で何ですか, あげます, もらいます, もうVました.
-- Kosakata: makanan khas Fukuoka (ramen, mentaiko, mochi), oleh-oleh, hadiah, bunga. Pesan "pakai sumpit". Ungkapan makan: いただきます, ごちそうさまでした, だいじょうぶです.
-- Situasi: di warung (yatai), memberi oleh-oleh. Latar: restoran.
+#### Unit 2 Kalau Bingung (`f-u2`)
 
-**Unit 6 · Suka dan Bisa.** Can-do: bilang suka atau tidak suka, menilai sesuatu, dan memberi alasan.
-- Pola: kata sifat (い・な), とても・あまり, すきです, じょうずです, わかります, あります, から, が.
-- Kosakata: perasaan dan rasa (enak, pedas, manis, menarik, capek), hobi ringan, cuaca, kota. Ungkapan: おいしそう.
-- Situasi: ngobrol santai tentang makanan dan hobi. Latar: kafe atau jalan.
+Can-do: Minta maaf, bilang tidak paham, dan minta diulang.
 
-### Tahap 4: Di Sekitar Kita
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Minta maaf dan permisi | すみません, ごめんなさい, だいじょうぶ | 2, mis. "Di kereta, kamu tidak sengaja menginjak kaki Mbak Rina. Kamu bilang ..." |
+| 2 | Bilang tidak paham | わかりません, もういちど, おねがいします, ゆっくり | 2, mis. "Petugas stasiun menjelaskan arah dengan cepat sekali. Kamu bilang ..." |
+| 3 | Ya, tidak, dan betul | はい, いいえ, 〜ですか, そうです, ちがいます | 2, mis. "Kamu tersandung di tangga. Bu Yamada bertanya:" |
+| 4 | Praktik: minta diulang | わかりました | 5, mis. "Kamu melihat orang jatuh dari sepeda. Kamu bertanya ..." |
 
-**Unit 7 · Ada di Mana?** Can-do: bilang ada apa dan di mana, serta mencari barang.
-- Pola: あります・います, Nはにあります, うえ・した・なか, やなど.
-- Kosakata: barang di kamar dan di tas, hewan peliharaan, tempat umum (bank pos, rumah sakit, konbini). Ungkapan: ほんとうですか, えっ？
-- Situasi: mencari kunci yang hilang, bertanya letak toko. Latar: rumah atau jalan.
 
-**Unit 8 · Hitung dan Bandingkan.** Can-do: menyebut jumlah, durasi, dan membandingkan.
-- Pola: jumlah, 〜人, だけ, 時間・分かかります, 回, kata sifat lampau, より, どちらが, いちばん.
-- Kosakata: penghitung sehari-hari (buah, orang, kali), harga, makanan favorit, hari-hari kemarin.
-- Situasi: membeli beberapa barang, membandingkan dua pilihan. Latar: toko.
+### Tahap 2: Kenalan (id 18)
 
-### Tahap 5: Ingin dan Minta Tolong
+Memperkenalkan diri, menanyakan nama dan asal, lalu bercerita tentang dirimu.
 
-**Unit 9 · Ingin dan Tolong.** Can-do: bilang ingin sesuatu, ingin melakukan sesuatu, dan meminta tolong.
-- Pola: がほしい, Vたい, Vにいきます, 何か・どこか, Vてください, Vています.
-- Kosakata: keinginan sehari-hari, liburan kecil, aktivitas. Ungkapan: ちょっとまってください.
-- Situasi: minta tolong di stasiun, bilang mau pergi ke mana akhir pekan. Latar: stasiun.
 
-**Unit 10 · Boleh dan Cara.** Can-do: meminta izin, melarang dengan sopan, menjelaskan urutan, dan menanyakan cara.
-- Pola: Vてもいいですか, Vてはいけません, keadaan, V1てV2て, てから, くて, どうやって.
-- Kosakata: tata krama umum (foto, duduk, masuk), alamat, urutan memasak atau naik kereta. Ungkapan: いいですよ, だめです.
-- Situasi: tanya cara naik bus, minta izin foto. Latar: museum atau jalan.
+#### Unit 3 Kenalan (`f-u3`)
 
-### Tahap 6: Bentuk Kata Kerja
+Can-do: Memperkenalkan diri dan menanyakan nama serta asal orang.
 
-**Unit 11 · Harus dan Bisa.** Can-do: bilang harus atau tidak perlu, serta apa yang bisa dilakukan.
-- Pola: ないでください, なければなりません, なくてもいいです, までに, ことができます, しゅみは〜こと, まえに.
-- Kosakata: kesehatan sehari-hari, aturan, kemampuan, hobi. Ungkapan: おつかれさまです.
-- Situasi: ke dokter, janji dengan dokter, aturan di tempat umum. Latar: klinik.
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Bilang nama | はじめまして, わたし, N1はN2です, よろしくおねがいします, こちらこそ | 2, mis. "Hari pertama di asrama. Kamu bertemu teman baru dan mulai memperkenalkan diri. Kamu bilang ..." |
+| 2 | Menanyakan nama | おなまえ, しつれいですが | 2, mis. "Di pesta, kamu mau tahu nama orang di sebelahmu dengan sopan. Kamu bilang ..." |
+| 3 | Bilang asal negara | インドネシア, にほん, 〜じん, かんこく, おくに | 2, mis. "Kamu orang Indonesia. Teman baru bertanya:" |
+| 4 | Praktik: kenalan di asrama | こちら | 5, mis. "Bu Yamada bertanya tentang Mas Kim:" |
 
-**Unit 12 · Pengalaman dan Santai.** Can-do: bercerita tentang pengalaman, menyebut beberapa kegiatan, dan berbicara santai.
-- Pola: たことがあります, たり〜たりします, くなります・になります, bentuk biasa.
-- Kosakata: pengalaman (pernah ke, pernah makan), perubahan keadaan, hari libur.
-- Situasi: ngobrol dengan teman dekat. Latar: taman.
+#### Unit 4 Tentang Diriku (`f-u4`)
 
-### Tahap 7: Pendapat dan Cerita
+Can-do: Bercerita tentang pekerjaan, bahasa, dan hal yang sama.
 
-**Unit 13 · Menurut Saya.** Can-do: menyampaikan pendapat dan mengutip ucapan orang.
-- Pola: と思います, と言いました, でしょう？, でN があります.
-- Kosakata: pendapat sehari-hari, berita ringan, acara. Ungkapan: そうなんですか.
-- Situasi: ngobrol soal rencana, acara festival. Latar: museum atau jalan.
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Bilang pekerjaan dan sekolah | がくせい, せんせい, かいしゃいん, いしゃ, N1はN2じゃないです | 2, mis. "Kamu pelajar. Pak Tanaka bertanya:" |
+| 2 | Bilang bahasa yang kamu bisa | えいご, わかります, にほんご, すこし | 2, mis. "Pak Tanaka bertanya:" |
+| 3 | Bilang "aku juga" | N1もN2です, だいがくせい | 2, mis. "Kamu juga mahasiswa. Mas Kim bilang:" |
+| 4 | Praktik: kenalan di kelas | げんき, おかげさまで | 5, mis. "Bu Yamada bertanya:" |
 
-**Unit 14 · Yang Mana dan Kapan.** Can-do: menjelaskan orang dan benda dengan kalimat penjelas, serta kapan sesuatu terjadi.
-- Pola: V(biasa) + N, とき, と, をVます (lewat tempat).
-- Kosakata: pakaian, orang, ciri, petunjuk jalan. 
-- Situasi: menjelaskan siapa dan yang mana, memberi arah. Latar: jalan.
 
-### Tahap 8: Saling Membantu
+### Tahap 3: Makan dan Minum (id 30)
 
-**Unit 15 · Saling Membantu.** Can-do: bilang siapa memberi apa, menawarkan bantuan, dan berterima kasih.
-- Pola: くれます, てあげます, てもらいます, てくれます.
-- Kosakata: keluarga, ulang tahun, bantuan, hadiah.
-- Situasi: hari ulang tahun nenek, saling bantu. Latar: rumah.
+Memesan minuman dan makanan, bertanya "ini apa?", dan bilang enak.
 
-**Unit 16 · Kalau dan Seandainya.** Can-do: berandai-andai, menyatakan syarat, dan bercerita soal impian.
-- Pola: たら, もし〜たら, ても, いくら〜ても.
-- Kosakata: impian, rencana masa depan, syarat sederhana.
-- Situasi: ngobrol tentang impian dan rencana. Latar: bandara.
 
-## Kanji per unit (usulan, sinkron dengan tugas 19)
+#### Unit 5 Minum Apa? (`f-u5`)
 
-Aturan: paling banyak 8 kanji baru per unit, kata ditulis kana sampai kanjinya dikenalkan. Daftar akhir dikunci saat generator dijalankan, karena unit padat angka dan hari (Unit 3 dan 4) bisa meluap.
+Can-do: Memesan minuman dan bertanya "ini apa?".
 
-| Unit | Kanji baru |
-| --- | --- |
-| 1 | 私 人 日 本 国 名 友 |
-| 2 | 先 生 学 校 店 出 入 口 |
-| 3 | 一 二 三 四 五 六 七 八 |
-| 4 | 九 十 百 千 万 円 時 分 |
-| 5 | 半 午 前 後 今 毎 週 年 |
-| 6 | 大 小 高 安 新 古 多 少 |
-| 7 | 上 下 中 右 左 外 北 南 |
-| 8 | 東 西 長 好 月 火 水 木 |
-| 9 | 行 来 見 食 飲 買 休 |
-| 10 | 駅 道 町 金 土 曜 |
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menyebut minuman | みず, おちゃ, コーヒー, ジュース, のみもの | 2, mis. "Di restoran, kamu haus. Kamu memanggil pelayan dan minta air. Kamu bilang ..." |
+| 2 | Memesan minuman | Nをください, ケーキ | 2, mis. "Di kafe, kamu mau kopi. Kamu bilang ke pelayan ..." |
+| 3 | Bertanya "ini apa?" | これ, それ, これ・それ・あれ, なん, メニュー | 2, mis. "Di meja ada minuman yang kamu tidak kenal. Kamu bertanya ke pelayan ..." |
+| 4 | Praktik: di kafe | いらっしゃいませ, どうぞ | 4, mis. "Pelayan membawa kopimu:" |
 
-Unit 11–16 tidak menambah kanji dari daftar Kota 1 (kanji tambahan masuk Kota 2).
+#### Unit 6 Makan di Kedai (`f-u6`)
 
-## Rencana migrasi (tahap 2)
+Can-do: Memesan makanan, bilang enak, dan berterima kasih atas makanannya.
 
-- **Satu perubahan besar.** Konten baru dirilis bersamaan dengan struktur Kota (tugas 11), supaya pengguna hanya mengalami satu perubahan.
-- **Id dipertahankan.** Id pelajaran dan unit tetap (`u1` sampai `u16`, `u1-l1`). Butir yang masih ada mempertahankan id-nya. Kata baru dapat id baru. Kata yang dibuang dari unit tidak menghapus hafalannya: butir tetap ada di `items.json` dan hanya tidak lagi dipakai pelajaran.
-- **Perubahan tanpa reset.** Karena pola dan id unit tidak berubah, penggantian kosakata dan kalimat tidak memerlukan `resetCurriculum`. Pengguna melanjutkan di pelajaran yang sama dengan isi yang diperbarui.
-- **Bila reset tak terhindarkan** (misalnya pola dipindah antarunit), naikkan `CURRICULUM_VERSION` lalu pakai modal `notice` yang menjelaskan: yang tetap (XP, streak, kucing, lencana, riwayat) dan yang diulang (pelajaran, unit, tes awal, hafalan).
-- **Dampak ke tes penempatan.** Pos kosakata (`kosakata` di `placement.json`) dibuat ulang per tahap dari kalimat baru; `checkpoint(sid)` dan `check:content` tetap memastikan tiap unit terwakili 3 soal. Ujian tahap dan obrolan kucing (`chats.py`) ditulis ulang bersama.
-- **Suara.** Klip baru dibuat lewat pipeline yang diputuskan di tugas 02 (Azure). Teks Jepang yang tidak berubah memakai klip lama selama klip itu masih dipakai.
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menyebut makanan | ごはん, すし, うどん, ラーメン | 2, mis. "Di kedai, kamu mau makan udon. Kamu memanggil pelayan ..." |
+| 2 | Sebelum dan sesudah makan | いただきます, ごちそうさまでした, はし | 2, mis. "Ramen panas sudah di depanmu. Sebelum makan, kamu bilang ..." |
+| 3 | Bilang enak | おいしい, まあまあ | 2, mis. "Pemilik kedai bertanya. Ramennya memang enak:" |
+| 4 | Praktik: di kedai udon | おかわり, おなかいっぱい | 5, mis. "Pemilik kedai menawarkan tambahan. Kamu sudah kenyang:" |
 
-## Yang perlu kamu putuskan sebelum konten diubah
 
-1. Apakah **ragam sopan saja (ですます)** di seluruh Kota 1 sudah tepat?
-2. Apakah **profesi** boleh dipindah ke paket fokus Kerja dan Kosakata Kelas?
-3. Apakah **pembagian kanji per unit** di atas dipakai sebagai titik awal?
-4. Setuju **migrasi tanpa reset** selama pola dan id unit tidak bergeser?
+### Tahap 4: Angka dan Belanja (id 17)
 
-## Setelah disetujui
+Menyebut angka, menanyakan harga, dan memilih barang yang mau dibeli.
 
-Ubah spesifikasi `tools/content-generator/mnn1/` (t1–t8, `focus.py`, `chats.py`), jalankan `build.py`, rapikan dengan Prettier, jalankan `check:content`, lalu `npm run voice` (atau pipeline Azure), dan perbarui tes e2e yang memakai kalimat lama.
+
+#### Unit 7 Angka (`f-u7`)
+
+Can-do: Menyebut angka untuk nomor dan harga.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Angka 1 sampai 5 | いち, に, さん, よん, ご | 2, mis. "Di kedai, paket makan nomor dua kelihatan enak. Kamu bilang ke pelayan ..." |
+| 2 | Angka 6 sampai 10 | ろく, なな, はち, きゅう, じゅう | 2, mis. "Kamu mau paket makan nomor tujuh. Kamu bilang ..." |
+| 3 | Ratusan dan ribuan | えん, ひゃく, 〜えんです, せん | 2, mis. "Kasir bilang harganya seratus yen. Kamu memberikan uangnya dan bilang ..." |
+| 4 | Praktik: nomor loker | なんばん, ロッカー | 4, mis. "Di pemandian air panas, kamu mau tahu nomor lokermu. Kamu bertanya ..." |
+
+#### Unit 8 Belanja (`f-u8`)
+
+Can-do: Menanyakan harga dan memilih barang yang mau dibeli.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menanyakan harga | いくら, Nはいくらですか, ぜんぶで | 2, mis. "Kamu melihat kue di etalase, tapi tidak ada label harga. Kamu bertanya ke penjual ..." |
+| 2 | Bilang mahal dan murah | たかい, やすい, いい | 2, mis. "Harga tas itu sepuluh ribu yen. Menurutmu mahal. Kamu bilang ke temanmu ..." |
+| 3 | Memilih yang ini atau itu | この, その, この・その・あの + N, あの, N1ですか、N2ですか | 2, mis. "Kamu menunjuk kue di depanmu. Kamu mau membelinya. Kamu bilang ..." |
+| 4 | Praktik: di pasar buah | りんご, みかん | 5, mis. "Penjual bertanya. Kamu mau jeruk:" |
+
+
+### Tahap 5: Barang dan Orang (id 31)
+
+Menyebut barang bawaanmu, bertanya punya siapa, dan bercerita tentang keluarga dan teman.
+
+
+#### Unit 9 Barang Bawaanku (`f-u9`)
+
+Can-do: Menyebut barang bawaan dan menanyakan punya siapa.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menunjuk ini, itu, dan yang di sana | あれ, かさ, かばん, ほん | 2, mis. "Di ujung jalan ada benda besar berwarna merah. Kamu bertanya ke orang di sebelahmu ..." |
+| 2 | Menyebut isi tas | さいふ, かぎ, ケータイ | 2, mis. "Petugas hotel menyerahkan kunci kamarmu. Kamu bilang ..." |
+| 3 | Bertanya punya siapa | だれ, N1のN2, Nの | 2, mis. "Ada payung tertinggal di meja kafe. Kamu bertanya ke orang-orang di dekat situ ..." |
+| 4 | Praktik: payung ketinggalan | わすれもの, じゃ | 5, mis. "Petugas menunjukkan payung biru dan bertanya. Payungmu bukan yang biru:" |
+
+#### Unit 10 Keluarga dan Teman (`f-u10`)
+
+Can-do: Bercerita tentang keluarga, teman, dan hewan peliharaan.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Mengenalkan keluargaku | はは, ちち, かぞく | 2, mis. "Kamu menunjukkan foto keluargamu ke teman sekelas. Kamu bilang ..." |
+| 2 | Bercerita tentang temanku | ともだち, あのひと | 2, mis. "Kamu mengenalkan Mas Kim, temanmu, ke Pak Tanaka. Kamu bilang ..." |
+| 3 | Bercerita tentang hewan peliharaan | ねこ, いぬ, ペット | 2, mis. "Kamu menunjukkan foto kucingmu di HP ke teman baru. Kamu bilang ..." |
+| 4 | Praktik: lihat foto keluarga | なまえ | 4, mis. "Temanmu menunjuk seorang laki-laki di foto dan bertanya. Itu ayahmu:" |
+
+
+### Tahap 6: Tempat dan Arah (id 19)
+
+Mengenali tempat penting di kota, menanyakan letaknya, dan memahami arah.
+
+
+#### Unit 11 Tempat di Kota (`f-u11`)
+
+Can-do: Mengenali dan menyebut tempat penting di kota.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Mencari toilet dan hotel | トイレ, ホテル | 2, mis. "Kamu di kafe dan perlu ke toilet. Kamu bilang ke pelayan ..." |
+| 2 | Menyebut stasiun, rumah sakit, dan toko | えき, びょういん, みせ | 2, mis. "Kamu melihat gedung besar di ujung jalan dan menduga itu stasiun. Kamu bertanya ke temanmu ..." |
+| 3 | Mencari pintu masuk dan keluar | でぐち, いりぐち, エレベーター | 2, mis. "Kamu di dalam toserba dan mau pulang. Kamu bertanya singkat ke petugas ..." |
+| 4 | Praktik: membaca papan di stasiun | かいさつ, あんないじょ | 5, mis. "Kamu bingung membaca papan stasiun. Kamu mencari pusat informasi. Kamu bertanya ..." |
+
+#### Unit 12 Di Mana? (`f-u12`)
+
+Can-do: Menanyakan letak tempat dan memahami arah yang ditunjukkan.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Bilang di sini, di situ, dan di sana | ここ, そこ, Nはここです, あそこ | 2, mis. "Temanmu mencari hotel kalian. Hotelnya jauh di ujung jalan. Kamu bilang ..." |
+| 2 | Bertanya di mana | どこ, Nはどこですか, ホーム | 2, mis. "Kamu baru turun dari bus dan perlu ke toilet. Kamu bertanya ke petugas ..." |
+| 3 | Menunjukkan arah | あちら, まっすぐ | 2, mis. "Kamu bekerja di restoran. Kamu mengantar tamu ke mejanya dan bilang ..." |
+| 4 | Praktik: tersesat di stasiun | すぐ | 5, mis. "Petugas menunjukkan arah, tapi kamu tidak menangkapnya. Kamu bilang ..." |
+
+
+### Tahap 7: Toko dan Konbini (id 32)
+
+Belanja di minimarket dan toko: memilih, menjawab kasir, membayar, dan mencari barang.
+
+
+#### Unit 13 Di Konbini (`f-u13`)
+
+Can-do: Membeli makanan di minimarket dan menjawab pertanyaan kasir.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Memilih roti dan nasi kepal | コンビニ, パン, おにぎり, サンドイッチ, サラダ | 2, mis. "Kamu lapar dan mencari minimarket. Kamu bertanya ke orang yang lewat ..." |
+| 2 | Menjawab soal kantong dan dihangatkan | ふくろ, あたためますか | 2, mis. "Kamu membeli satu botol air. Kasir bertanya:" |
+| 3 | Membayar di kasir | カード, レシート | 2, mis. "Uang tunaimu habis. Di kasir, kamu bertanya ..." |
+| 4 | Praktik: belanja di konbini | N1とN2 | 5, mis. "Kamu meletakkan roti dan jus di meja kasir. Kamu ingin tahu totalnya ..." |
+
+#### Unit 14 Di Toko (`f-u14`)
+
+Can-do: Mencari dan membeli barang di toko dan toserba.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Mencari barang elektronik | テレビ, カメラ, ゲーム, アニメ | 2, mis. "Kamu masuk ke toko elektronik dan mencari kamera. Kamu bertanya ke petugas ..." |
+| 2 | Membeli alat tulis | ノート, ペン, えんぴつ, けしゴム | 2, mis. "Besok hari pertama kelas bahasa Jepang. Di toko, kamu bilang ..." |
+| 3 | Bertanya letak barang di toserba | デパート, みせてください | 2, mis. "Kamu mencari toserba di dekat stasiun. Kamu bertanya ke orang yang lewat ..." |
+| 4 | Praktik: beli oleh-oleh | おみやげ | 5, mis. "Kotak oleh-oleh di tanganmu tidak ada harganya. Kamu bertanya ..." |
+
+
+### Tahap 8: Jalan-jalan (id 33)
+
+Naik bus, kereta, dan taksi, lalu menjalani sehari penuh di Fukuoka dengan semua yang sudah kamu pelajari.
+
+
+#### Unit 15 Naik Kendaraan (`f-u15`)
+
+Can-do: Memilih kendaraan dan minta diantar ke tujuan.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Mencari bus, taksi, dan kereta | バス, タクシー, でんしゃ | 2, mis. "Kamu baru keluar dari stasiun dengan koper besar. Kamu mencari taksi. Kamu bertanya ..." |
+| 2 | Minta diantar ke tujuan | Nまでおねがいします, えきまえ | 2, mis. "Kamu naik taksi dan mau ke stasiun. Kamu bilang ke sopir ..." |
+| 3 | Bicara soal mobil dan sepeda | くるま, じてんしゃ | 2, mis. "Temanmu menunjuk mobil merah di parkiran dan bertanya. Itu mobil Pak Tanaka:" |
+| 4 | Praktik: naik taksi ke hotel | おつり, ここでいいです | 4, mis. "Hotelnya sudah kelihatan di ujung jalan dan kamu mau turun sekarang. Kamu bilang ..." |
+
+#### Unit 16 Sehari di Fukuoka (`f-u16`)
+
+Can-do: Menjalani sehari penuh di kota: bertemu orang, makan, belanja, dan mencari jalan.
+
+| Paw | Can-do (judul paw) | Kata dan pola baru | Soal bukti di sesi terakhir |
+| --- | --- | --- | --- |
+| 1 | Menyapa dan kenalan lagi | おひさしぶりです, またこんど | 2, mis. "Kamu bertemu teman lama yang sudah berbulan-bulan tidak kamu lihat. Dia bilang:" |
+| 2 | Memesan dan membayar | おすすめ, おかいけい | 2, mis. "Kamu masuk ke kedai yang menunya tidak kamu kenal. Kamu bertanya ke pelayan ..." |
+| 3 | Bertanya jalan | かど, むこう | 2, mis. "Seorang turis bertanya. Minimarketnya di pojok yang kalian lihat:" |
+| 4 | Praktik: hari terakhir di Fukuoka | (ulang, situasi baru) | 5, mis. "Di stasiun, kamu belum tahu peron kereta ke Hiroshima. Kamu bertanya ke petugas ..." |
+

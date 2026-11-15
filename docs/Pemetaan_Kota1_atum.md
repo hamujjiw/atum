@@ -1,5 +1,7 @@
 # Pemetaan kurikulum Kota 1 atum
 
+> **Digantikan untuk Fukuoka (R2, 15 November 2026).** Isi Fukuoka sekarang 16 unit baru di `docs/Kurikulum_Kota1_atum.md` (spesifikasi `kota1/g1.py` sampai `g8.py`). Dokumen ini disimpan sebagai riwayat keputusan bentuk soal lama.
+
 Acuan kerja kurikulum Kota 1 atum (16 unit, 8 tahap). Isinya akan ditulis ulang di `docs/Kurikulum_Kota1_atum.md` (tugas 09). Kota 2 dikerjakan belakangan sebagai dunia terpisah.
 
 Yang diambil dari buku hanya **urutan pola kalimat dan jenis tema kosakata** (dari daftar isi). Kalimat contoh, dialog, dan daftar kata ditulis sendiri; jangan disalin dari buku. Judul unit di aplikasi memakai nama sendiri, bukan judul bab buku.
