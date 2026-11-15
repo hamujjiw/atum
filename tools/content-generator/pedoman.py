@@ -317,7 +317,7 @@ def _check_translations(sents, viol):
         if uid not in core.UNIT_CITY or s.focus:
             continue
         cid = core.UNIT_CITY[uid]
-        jp = s.jp.replace('ここのつ', '').replace('こちらこそ', '')
+        jp = s.jp.replace('ここのつ', '').replace('こちらこそ', '').replace('ねこの', '')
         has_k = any(k in jp for k in KOSOADO)
         has_id = bool(KOSOADO_ID.search(s.id))
         if not getattr(s, 'topic_itu', False):
