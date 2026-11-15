@@ -3,6 +3,8 @@ import { Button, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { katakanaToHiragana } from '@/domain/romaji'
+import { JP_TOKEN } from '@/domain/layoutScale'
+import { useChoiceSize } from '@/hooks/useLayoutScale'
 import { audioService } from '@/services'
 import { cx } from '@/lib/cx'
 import { romajiOf } from '@/services/local/contentService'
@@ -166,6 +168,7 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
     pattern: t.teach.newPattern,
   }[item.type]
   const glyph = item.type === 'kana' || item.type === 'kanji'
+  const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
 
   return (
     <>
@@ -180,7 +183,11 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
               {item.emoji}
             </span>
           )}
-          <Jp glyph={glyph} className={glyph ? styles.kana : styles.word}>
+          <Jp
+            glyph={glyph}
+            className={glyph ? styles.kana : styles.word}
+            style={glyph ? undefined : { fontSize: `var(${JP_TOKEN[wordSize]})` }}
+          >
             {item.jp}
           </Jp>
           {item.type === 'kanji' ? (

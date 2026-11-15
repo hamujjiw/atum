@@ -4,7 +4,7 @@ import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { HintBox } from '@/components/exercises/HintBox'
-import { HintText } from '@/components/exercises/HintText'
+import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
 import { SpeakerMood } from '@/components/exercises/speakerMood'
@@ -347,7 +347,7 @@ export function LessonPlayer({
       <>
         <span>{t.feedback.correctAnswer}</span>
         <div className={styles.fbAnswer}>
-          {isJapanese(answer) ? <HintText text={answer} hints={false} fit /> : answer}
+          {isJapanese(answer) ? <FeedbackAnswer text={answer} /> : answer}
         </div>
         {glossLine && single && (
           <span>

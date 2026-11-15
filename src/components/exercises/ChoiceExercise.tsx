@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
+import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
+import { useChoiceSize, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
+import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import {
@@ -15,8 +18,7 @@ import {
 } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
-import { ListenButton } from './ListenButton'
-import { SpeakerCat, Speech } from './Speech'
+import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
 
@@ -100,6 +102,14 @@ export function ChoiceExercise({
       )) ||
     (kanjiDrill && choices.every((choice) => [...choice].length === 1))
   const introducing = hintIds.length > 0
+  // Ukuran huruf dari jumlah huruf pilihan terpanjang (Pedoman tata letak soal, bagian 4); satu ukuran per soal.
+  const { column } = useViewport()
+  const jpChoices = choices.filter((choice) => isJapanese(choice) && !kanaTexts.has(choice))
+  const choiceSize = useChoiceSize(grid || picture ? 'card' : 'list', jpChoices)
+  const promptSize = useChoiceSize('learn', question.type === 'L01' ? [question.prompt.jp] : [])
+  const fillText =
+    question.type === 'L09' ? question.prompt.before + question.answer + question.prompt.after : ''
+  const fillSize = useSentenceFit(fillText, column - 84).size
   // Arti kata baru terbuka di bawah kalimat soal, jadi pilihan perlu diberi jarak supaya tidak tertimpa.
   const roomy = question.type === 'L03' && openIds.length > 0
   const speaksChoices =
@@ -179,6 +189,51 @@ export function ChoiceExercise({
     Boolean(question.prompt.jp) &&
     question.prompt.id.trimEnd().endsWith(':')
 
+  const title = questionTitle(question)
+  const spoken = 'prompt' in question && 'jp' in question.prompt ? (question.prompt.jp ?? '') : ''
+  const single = kanjiDrill && [...spoken].length <= 2
+  let utterance: ReactNode = null
+  if (question.type === 'L03' && !question.sign) {
+    utterance = (
+      <Utterance
+        title={title}
+        text={question.prompt.jp}
+        audio={question.prompt.audioText ?? question.prompt.jp}
+        newIds={newIds}
+        openIds={openIds}
+        furigana={!kanjiDrill}
+        kanji={single}
+      />
+    )
+  } else if (situation) {
+    utterance = (
+      <Utterance
+        title={title}
+        before={<p className={styles.situation}>{question.prompt.id}</p>}
+        text={spoken}
+        audio={spoken}
+        newIds={newIds}
+        after={<p className={styles.situationAsk}>{t.questions.situationAsk}</p>}
+      />
+    )
+  } else if (question.type === 'L04' && !picture && !kanaPick) {
+    utterance = (
+      <Utterance
+        title={title}
+        context={spoken ? question.prompt.id : undefined}
+        plain={spoken ? undefined : question.prompt.id}
+        text={spoken || undefined}
+        audio={spoken && !question.reading ? spoken : undefined}
+        newIds={newIds}
+        hints={!question.reading}
+        furigana={!question.reading}
+        kanji={single}
+      />
+    )
+  } else if (question.type === 'L09' && question.prompt.id) {
+    utterance = <Utterance title={title} plain={question.prompt.id} />
+  }
+
   const label = (choice: string) => {
     const jp = isJapanese(choice)
     if (!jp) return choice
@@ -186,23 +241,32 @@ export function ChoiceExercise({
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
     return (
-      <HintText text={choice} hints={false} furigana={!kanjiDrill} fit className={styles.rubyBox} />
+      <HintText
+        text={choice}
+        hints={false}
+        furigana={!kanjiDrill}
+        size={choiceSize}
+        className={styles.rubyBox}
+      />
     )
   }
 
+  const wordPrompt = question.type === 'L01' && !kanaTexts.has(question.prompt.jp)
+
   return (
     <>
-      <h1 className={styles.title}>{questionTitle(question)}</h1>
+      {utterance ?? <h1 className={styles.title}>{title}</h1>}
 
       {question.type === 'L01' && (
         <Jp
           as="div"
           glyph
-          className={cx(
-            styles.kanaCard,
-            introducing && styles.kanaCardSmall,
-            !kanaTexts.has(question.prompt.jp) && styles.kanaCardWord,
-          )}
+          className={cx(styles.kanaCard, introducing && styles.kanaCardSmall)}
+          style={
+            wordPrompt
+              ? ({ '--glyph-size': `var(${JP_TOKEN[promptSize]})` } as CSSProperties)
+              : undefined
+          }
         >
           {question.prompt.jp}
         </Jp>
@@ -239,60 +303,8 @@ export function ChoiceExercise({
         </figure>
       )}
 
-      {question.type === 'L03' && !question.sign && (
-        <Speech>
-          <ListenButton text={question.prompt.audioText ?? question.prompt.jp} />
-          <span className={styles.bubbleStack}>
-            <HintText
-              text={question.prompt.jp}
-              newIds={newIds}
-              openIds={openIds}
-              furigana={!kanjiDrill}
-              className={kanjiDrill ? styles.bubbleKanji : styles.bubbleJp}
-            />
-          </span>
-        </Speech>
-      )}
-
       {kanaPick && question.type === 'L04' && (
         <div className={cx(styles.kanaCard, styles.kanaCardLatin)}>{question.prompt.id}</div>
-      )}
-
-      {situation && (
-        <>
-          <p className={styles.situation}>{question.prompt.id}</p>
-          <Speech>
-            <ListenButton text={question.prompt.jp ?? ''} />
-            <span className={styles.bubbleStack}>
-              <HintText
-                text={question.prompt.jp ?? ''}
-                newIds={newIds}
-                className={styles.bubbleJp}
-              />
-            </span>
-          </Speech>
-          <p className={styles.situationAsk}>{t.questions.situationAsk}</p>
-        </>
-      )}
-
-      {question.type === 'L04' && !picture && !kanaPick && !situation && (
-        <Speech>
-          {question.prompt.jp && !question.reading && <ListenButton text={question.prompt.jp} />}
-          <span className={styles.bubbleStack}>
-            <span className={question.prompt.jp ? styles.bubbleContext : styles.bubbleText}>
-              {question.prompt.id}
-            </span>
-            {question.prompt.jp && (
-              <HintText
-                text={question.prompt.jp}
-                newIds={newIds}
-                hints={!question.reading}
-                furigana={!question.reading}
-                className={kanjiDrill ? styles.bubbleKanji : styles.bubbleJp}
-              />
-            )}
-          </span>
-        </Speech>
       )}
 
       {question.type === 'L10' && word && (
@@ -305,17 +317,9 @@ export function ChoiceExercise({
         />
       )}
 
-      {question.type === 'L09' && question.prompt.id && (
-        <Speech>
-          <span className={styles.bubbleStack}>
-            <span className={styles.bubbleText}>{question.prompt.id}</span>
-          </span>
-        </Speech>
-      )}
-
       {question.type === 'L09' && (
         <p className={styles.fillSentence}>
-          <HintText text={question.prompt.before} newIds={newIds} />
+          <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
           <span
             className={cx(
               styles.blank,
@@ -324,9 +328,9 @@ export function ChoiceExercise({
             )}
             aria-label={selected ?? t.questions.blank}
           >
-            {selected && <HintText text={selected} hints={false} />}
+            {selected && <HintText text={selected} hints={false} size={fillSize} />}
           </span>
-          <HintText text={question.prompt.after} newIds={newIds} />
+          <HintText text={question.prompt.after} newIds={newIds} size={fillSize} />
         </p>
       )}
 
@@ -352,7 +356,12 @@ export function ChoiceExercise({
                   {pictureOf(choice)}
                 </span>
                 <span lang="ja" className={styles.pictureWord}>
-                  <HintText text={choice} hints={false} fit className={styles.rubyBox} />
+                  <HintText
+                    text={choice}
+                    hints={false}
+                    size={choiceSize}
+                    className={styles.rubyBox}
+                  />
                 </span>
               </span>
             </ChoiceButton>

@@ -7,15 +7,16 @@ import {
   type ReactNode,
 } from 'react'
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
+import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
+import { useChoiceSize, useViewport } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import { HintText } from './HintText'
-import { ListenButton } from './ListenButton'
-import { Speech } from './Speech'
+import { Utterance } from './Utterance'
 import styles from './Exercises.module.css'
 
 interface OrderExerciseProps {
@@ -49,8 +50,18 @@ export function OrderExercise({
       : shuffle(tiles)
   }, [question])
   const { audio } = useAid()
+  const { column } = useViewport()
   const { prompt } = question
   const translating = isTranslateOrder(question)
+  // Satu ukuran untuk semua ubin Jepang satu soal (Pedoman bagian 4); ubin Indonesia selalu 16 px.
+  const tileSize = useChoiceSize('bank', translating ? [] : bank, column - 28)
+  // Ubin Indonesia berhuruf kecil kecuali nama diri; tanda baca akhir yang hanya ada di satu ubin Jepang pindah
+  // ke garis jawaban. Hanya tampilan: nilai ubin dan penilaian tidak berubah (Pedoman bagian 7).
+  const names = useMemo(
+    () => properNames(question.tokens, question.distractors),
+    [question.tokens, question.distractors],
+  )
+  const endMark = useMemo(() => (translating ? null : trailingMark(bank)), [translating, bank])
   const sentence = 'jp' in prompt ? (prompt.audioText ?? prompt.jp) : null
 
   useEffect(() => {
@@ -107,39 +118,50 @@ export function OrderExercise({
     )
   }
 
-  const label = (token: string) =>
-    translating || question.kana ? (
-      token
+  const shown = (token: string, position: number) => {
+    if (translating) {
+      const word = tileCase(token, names)
+      return position === 0 ? capitalFirst(word) : word
+    }
+    return endMark && bank[endMark.index] === token
+      ? token.slice(0, token.length - endMark.mark.length)
+      : token
+  }
+
+  const label = (token: string, position: number) => {
+    const text = shown(token, position)
+    return translating ? (
+      text
     ) : (
-      <HintText text={token} hints={false} fit className={styles.rubyBox} />
+      <HintText
+        text={text}
+        hints={false}
+        size={tileSize}
+        furigana={!question.kana}
+        className={styles.rubyBox}
+      />
     )
+  }
+  const tileStyle = translating
+    ? undefined
+    : ({ fontSize: `var(${JP_TOKEN[tileSize] ?? '--jp-base'})` } as CSSProperties)
 
   return (
     <>
-      <h1 className={styles.title}>
-        {question.kana
-          ? question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
-            ? t.questions.kanjiBuild
-            : t.questions.L06Kana
-          : t.questions.L06}
-      </h1>
-      <Speech>
-        {'jp' in prompt ? (
-          <>
-            <ListenButton text={prompt.audioText ?? prompt.jp} />
-            <span className={styles.bubbleStack}>
-              <HintText
-                text={prompt.jp}
-                newIds={newIds}
-                openIds={openIds}
-                className={styles.bubbleJp}
-              />
-            </span>
-          </>
-        ) : (
-          <span className={styles.bubbleText}>{prompt.id}</span>
-        )}
-      </Speech>
+      <Utterance
+        title={
+          question.kana
+            ? question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
+              ? t.questions.kanjiBuild
+              : t.questions.L06Kana
+            : t.questions.L06
+        }
+        text={'jp' in prompt ? prompt.jp : undefined}
+        plain={'jp' in prompt ? undefined : prompt.id}
+        audio={'jp' in prompt ? (prompt.audioText ?? prompt.jp) : undefined}
+        newIds={newIds}
+        openIds={openIds}
+      />
       {intro}
       <div
         className={cx(styles.answerArea, translating && styles.answerWords)}
@@ -158,13 +180,21 @@ export function OrderExercise({
               correct && styles.tokenRight,
               correct && styles.win,
             )}
-            style={correct ? ({ '--i': order } as CSSProperties) : undefined}
+            style={{
+              ...tileStyle,
+              ...(correct ? ({ '--i': order } as CSSProperties) : null),
+            }}
             disabled={checked}
             onClick={() => update(picked.filter((value) => value !== index))}
           >
-            {label(bank[index] ?? '')}
+            {label(bank[index] ?? '', order)}
           </button>
         ))}
+        {endMark && picked.length > 0 && (
+          <span className={styles.endMark} lang="ja" style={tileStyle}>
+            {endMark.mark}
+          </span>
+        )}
       </div>
       <div className={styles.bank} role="group" aria-label={t.questions.wordBank}>
         {bank.map((token, index) => {
@@ -180,6 +210,7 @@ export function OrderExercise({
                 translating && styles.tokenWord,
                 used && styles.tokenEmpty,
               )}
+              style={tileStyle}
               disabled={checked || used}
               aria-hidden={used || undefined}
               tabIndex={used ? -1 : undefined}
@@ -188,7 +219,7 @@ export function OrderExercise({
                 update([...picked, index])
               }}
             >
-              {label(token)}
+              {label(token, -1)}
             </button>
           )
         })}

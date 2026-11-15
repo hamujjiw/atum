@@ -10,8 +10,7 @@
 
 /*
  * Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). Ruby dibuat kolom flex supaya
- * romaji selalu berpusat di atas hurufnya di semua browser, dan romaji yang lebih lebar dari hurufnya boleh
- * menjorok sedikit ke kiri dan kanan (margin negatif) tanpa merenggangkan jarak antarhuruf.
+ * romaji selalu berpusat di atas hurufnya di semua browser; hurufnya hanya direnggangkan sebanyak kelebihan romajinya.
  */
 .text ruby {
   display: inline-flex;
@@ -19,6 +18,8 @@
   align-items: center;
   color: inherit;
   font-weight: inherit;
+  /* Garis dasar di huruf, bukan di bacaannya, supaya tanda baca dan teks biasa sebaris dengan huruf. */
+  baseline-source: last;
 }
 
 /*
@@ -37,21 +38,21 @@
   text-wrap: balance;
 }
 
-.fit {
+.sized {
   display: inline-block;
   max-width: 100%;
+  line-height: 1.3;
 }
 
-/* Pengukuran useFitText: lebar alami kata tanpa dibungkus. */
-.text[data-measuring] .group,
-.text[data-measuring] .inner {
-  max-width: none;
-  white-space: nowrap;
+/* Kalimat yang terpaksa patah: baris sesedikit dan seimbang mungkin (Pedoman tata letak soal, bagian 4a). */
+.balance {
+  text-wrap: balance;
 }
 
 .text rt {
   display: block;
-  margin: 0 -4px 1px;
+  /* Romaji tidak menjorok: lebar satuan = yang lebih besar antara hurufnya dan romaji + 2 px (Pedoman bagian 3). */
+  margin: 0 1px 2px;
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--type-label);
@@ -62,9 +63,13 @@
 }
 
 .text rt.furigana {
-  margin-inline: -2px;
   font-family: var(--font-jp);
   letter-spacing: 0;
+}
+
+/* Satuan tanpa bacaan tetap setinggi satuan lain: bacaan kosong berisi satu spasi lebar nol. */
+.text rt.rtBlank::before {
+  content: '\200b';
 }
 
 .rtHidden {

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import { HintText } from '@/components/exercises/HintText'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
@@ -33,9 +34,9 @@ const chats = import.meta.glob<{ chats: { unit: string; turns: Question[] }[] }>
 
 const SWEPT = new Set(['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L09', 'L10'])
 
-type Entry = { key: string; question: Question; chat?: boolean }
+export type Entry = { key: string; question: Question; chat?: boolean }
 
-function collect(): Entry[] {
+export function collect(): Entry[] {
   const out: Entry[] = []
   const walk = (value: unknown, where: string) => {
     if (Array.isArray(value))
@@ -78,7 +79,7 @@ function Sample({ entry }: { entry: Entry }) {
         <div className={chatStyles.choices}>
           {question.choices.map((choice) => (
             <ChoiceButton key={choice} lang="ja" state="idle" className={chatStyles.choice}>
-              <HintText text={choice} hints={false} fit />
+              <HintText text={choice} hints={false} size={20} />
             </ChoiceButton>
           ))}
         </div>
@@ -104,7 +105,7 @@ function Sample({ entry }: { entry: Entry }) {
       {answer && isJapanese(answer) && (
         <div className={cx(playerStyles.bad)} data-feedback data-fit-box>
           <div className={playerStyles.fbAnswer}>
-            <HintText text={answer} hints={false} fit />
+            <FeedbackAnswer text={answer} />
           </div>
         </div>
       )}
