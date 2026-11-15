@@ -22,12 +22,13 @@ sys.path.insert(0, os.path.join(HERE, 'kota1'))
 import core  # noqa: E402
 import letters  # noqa: E402
 
-KOTA1 = ['f1', 'f2', 'f3', 'f4']
+# Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
+KOTA1 = [f'g{n}' for n in range(1, 9)]
 TAHAP = [f't{n}' for n in range(2, 9)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
-CONTENT_VERSION = 9
+CONTENT_VERSION = 10
 
 
 def run_specs():
@@ -36,8 +37,8 @@ def run_specs():
     # memakai kata dan pola Kota 1.
     for name in KOTA1:
         importlib.import_module(name)
-    importlib.import_module('chats1')
-    importlib.import_module('stories1')
+    # Obrolan kucing dan cerita bergambar Fukuoka ditulis ulang untuk 8 tahap baru di langkah R3; sampai saat itu
+    # Fukuoka tanpa obrolan dan cerita (kota1/chats1.py dan stories1.py masih untuk unit k1-u* lama).
     for name in TAHAP:
         if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
             importlib.import_module(name)
@@ -69,14 +70,42 @@ def unit_meta(uid, order):
         'id': uid, 'stage': stage, 'order': order, 'code': str(n), 'title': title, 'goal': goal,
         # Romaji di kalimat hanya sampai kana tamat (Kota 1 dan LETTER_UNITS); sesudahnya hanya lewat pengaturan.
         'romajiMode': 'always' if uid in core.PRE_KANJI else 'never',
-        'lessons': [{'id': f'{uid}-l{i + 1}', 'title': lt, 'kind': kind, 'sessions': 3, 'playableSessions': 3}
-                    for i, (lt, _, kind) in enumerate(lessons)],
+        'lessons': [{'id': f'{uid}-l{i + 1}', 'title': lt, 'kind': kind, 'sessions': n_sess(uid, i),
+                     'playableSessions': n_sess(uid, i)} for i, (lt, _, kind) in enumerate(lessons)],
         'test': {'id': f'{uid}-test', 'title': f'Ulangan unit {n}', 'playable': True},
         'items': core.UNIT_ITEMS[uid],
         # Kata benda bergambar untuk tab Kata, urut sesuai waktu dikenalkan di unit ini.
         'words': [i for i in core.UNIT_ITEMS[uid]
                   if i.startswith('vocab:') and core.POS.get(i) == 'n' and core.ITEMS[i].get('emoji')],
     }
+
+
+def n_sess(uid, i):
+    return len(core.OUT['units'][uid]['lessons'][i]['sessions'])
+
+
+def migration_table(root):
+    """Tabel butir per unit Fukuoka lama (k1-u*, disimpan sekali) dan baru (f-u*) untuk migrasi versi 10 (R4)."""
+    path = f'{root}/migrations/fukuoka-v10.json'
+    old = json.load(open(path))['old'] if os.path.exists(path) else {}
+    new = {uid: [i for i in core.UNIT_ITEMS[uid] if not i.startswith('kana:')]
+           for uid in core.UNITS if core.UNIT_CITY[uid] == 'fukuoka'}
+    dump(path, {'note': 'Butir per unit Fukuoka lama (k1-u*) dan baru (f-u*), untuk remapFukuoka (langkah R4). '
+                        'Kata koleksi tidak dihitung sebagai butir yang diajarkan.',
+                'old': old, 'new': {u: [i for i in items if i not in core.COLLECT.get(u, [])]
+                                    for u, items in new.items()},
+                'collect': {u: core.COLLECT[u] for u in new if core.COLLECT.get(u)},
+                'stages': {str(sid): core.STAGES[sid] for sid in core.CITY_STAGES['fukuoka']},
+                'badges': BADGES_NEW})
+
+
+# Lencana tahap Fukuoka baru (id di stages.json; nama dan syaratnya ditulis di src/strings pada langkah R4).
+BADGES_NEW = {
+    'pencicip-kedai': {'id': 'Pencicip Kedai', 'en': 'Food Stall Taster', 'stage': 30},
+    'penjaga-barang': {'id': 'Penjaga Barang', 'en': 'Keeper of Things', 'stage': 31},
+    'raja-konbini': {'id': 'Raja Konbini', 'en': 'Konbini Pro', 'stage': 32},
+    'penjelajah-fukuoka': {'id': 'Penjelajah Fukuoka', 'en': 'Fukuoka Explorer', 'stage': 33},
+}
 
 
 WORDS_PER_KANJI = 6
@@ -240,6 +269,8 @@ def write(root):
     dump(f'{root}/chats.json', {'chats': chats})
     # Daftar unit yang punya naskah obrolan, kecil supaya bisa dimuat langsung oleh nextChat.
     dump(f'{root}/chat-units.json', {'units': [c['unit'] for c in chats]})
+
+    migration_table(root)
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)

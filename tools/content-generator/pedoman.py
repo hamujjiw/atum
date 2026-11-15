@@ -314,10 +314,10 @@ def _check_translations(sents, viol):
     by_text = defaultdict(dict)
     for s in core.ALL_SENTS:
         uid = s.unit
-        if uid not in core.UNIT_CITY:
+        if uid not in core.UNIT_CITY or s.focus:
             continue
         cid = core.UNIT_CITY[uid]
-        jp = s.jp.replace('ここのつ', '')
+        jp = s.jp.replace('ここのつ', '').replace('こちらこそ', '')
         has_k = any(k in jp for k in KOSOADO)
         has_id = bool(KOSOADO_ID.search(s.id))
         if not getattr(s, 'topic_itu', False):
