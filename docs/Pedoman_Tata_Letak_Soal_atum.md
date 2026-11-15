@@ -1,9 +1,10 @@
 # Pedoman tata letak soal
 
-Status: **usulan, menunggu persetujuan pemilik**. Belum diterapkan ke kode. Lembar visualnya ada di artifact
-"Pedoman tata letak soal". Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9, `docs/PRD_Tata_Letak_atum.md`
-bagian 2 (skala tipografi), dan Keputusan bagian 1 (Bantuan romaji) dan 6 (Tata letak soal). Kalau pedoman ini
-disetujui, angka di sini menggantikan angka yang berbeda di dokumen-dokumen itu untuk layar belajar.
+Status: **berlaku**. Disetujui pemilik 15 November 2026 (lembar visual versi 3 di artifact "Pedoman tata letak
+soal"), dengan pilihan di bagian 9. Belum diterapkan ke kode; penerapannya dikerjakan sesi berikutnya mulai dari
+branch `claude/bacaan-per-huruf`. Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9,
+`docs/PRD_Tata_Letak_atum.md` bagian 2 (skala tipografi), dan Keputusan bagian 1 (Bantuan romaji) dan 6 (Tata
+letak soal). Angka di sini menggantikan angka yang berbeda di dokumen-dokumen itu untuk layar belajar.
 
 ## 1. Prinsip
 
@@ -186,9 +187,16 @@ soal situasi, pasangkan, bank kata dua arah, pilihan bergambar) di 360 px terang
 dengan daftar: hierarki, perataan romaji, aliran kalimat, ukuran seimbang, tanpa ruang kosong, tanpa bocoran.
 Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 
-## 9. Yang perlu diputuskan pemilik
+## 9. Keputusan pemilik (15 November 2026)
 
-1. Ubah token `--jp-*` lama (semua layar ikut turun) atau token baru khusus layar belajar.
-2. Judul soal turun ke 18 px di HP (huruf Jepang jadi elemen paling jelas) atau tetap 24 px.
-3. Kucing pembicara 96, 64, atau 40 px menurut panjang kalimat (tabel bagian 4a), menggantikan kucing tetap 132 px.
-4. Ukuran dipilih dari ambang jumlah huruf (usulan ini) menggantikan pengecilan terukur `useFitText` di branch.
+1. **Skala Jepang baru dipakai di seluruh aplikasi**: token `--jp-*` lama diubah ke skala bagian 2 (16, 18, 20,
+   22, 28, 40, 64), jadi tab Kata, Huruf, papan kanji, dan kartu kenalan ikut mengecil. Huruf besar kartu huruf
+   (`--jp-hero`) tetap 64 px.
+2. **Judul soal 20 px** di HP (ketebalan 700, tinggi baris 1.3), desktop tetap `--type-title` 24 px. Tidak ada
+   peran Latin 20 px di skala sekarang; penerapannya menambah satu token khusus judul soal di `tokens.css` (atau
+   peran baru) dan mencatatnya di PRD Tata Letak bagian 2 dan CLAUDE.md aturan 5. Angka 18 px untuk judul soal di
+   tabel bagian 5 diganti 20 px.
+3. **Tabel kucing bagian 4a seperti lembar versi 3**: 96, 64, atau 40 px; kucing 40 px tetap tampil (tidak
+   disembunyikan) di tingkat 3 sampai 5.
+4. **Ukuran dihitung dari tabel** (ambang jumlah huruf di bagian 4 dan lebar kalimat di bagian 4a, fungsi domain
+   murni), menggantikan pengecilan terukur `useFitText` di branch.
