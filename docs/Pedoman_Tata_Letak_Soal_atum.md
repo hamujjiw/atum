@@ -75,15 +75,21 @@ dihitung: lebar dalam kartu di 360 px. Untuk soal dengan beberapa pilihan, amban
 
 Tujuan utama: kalimat Jepang tampil **satu baris**. Ruang mendatar dimaksimalkan dulu, baru huruf diperkecil.
 
-1. **Ruang dulu.** Di soal yang berkalimat, kucing pembicara mengecil jadi 40 px dan pindah ke kiri baris judul.
-   Kalimat tidak lagi di gelembung sempit di samping kucing, tetapi di baris sendiri selebar kolom (324 px di HP
-   360 px, 480 px di desktop), rata kiri, dengan garis putus-putus tipis di bawahnya.
-2. **Sebaris dengan tombol suara.** Tombol suara kecil (ikon 32 px, area ketuk 44 px) di kiri kalimat. Ruang
-   kalimat 272 px. Coba 22, lalu 20, lalu 18 px.
-3. **Selebar kolom.** Kalau di 18 px belum muat, tombol suara pindah ke kanan baris judul dan kalimat memakai 324 px.
-   Coba 22, 20, 18, lalu 16 px.
-4. **Patah baris.** Kalau di 16 px pun tidak muat, kalimat dipatah di antara kata pada 18 px, dengan baris
-   sesedikit mungkin dan selebar mungkin sama (baris terlebar sekecil mungkin).
+Ukuran kucing pembicara dan ukuran huruf kalimat dipilih bersama dari satu tabel. Tingkat pertama yang membuat
+kalimat muat satu baris yang dipakai:
+
+| Tingkat | Kucing | Letak kalimat | Tombol suara | Ruang kalimat di 360 px | Ukuran huruf yang dicoba |
+| --- | --- | --- | --- | ---: | --- |
+| 1 | 96 px, di samping gelembung | di gelembung | sebaris, kiri | 138 px | 22, 20 |
+| 2 | 64 px, di samping gelembung | di gelembung | sebaris, kiri | 170 px | 22, 20, 18 |
+| 3 | 40 px, di kiri baris judul | baris sendiri selebar kolom | sebaris, kiri | 272 px | 22, 20, 18 |
+| 4 | 40 px, di kiri baris judul | baris sendiri selebar kolom | kanan baris judul | 324 px | 22, 20, 18, 16 |
+| 5 | 40 px, di kiri baris judul | dipatah di antara kata, baris sesedikit mungkin dan seimbang | kanan baris judul | 324 px per baris | 18 |
+
+Ruang gelembung = kolom − kucing − 6 px celah − 32 px (padding dan garis gelembung) − 52 px (tombol suara). Kolom
+324 px di HP 360 px dan 480 px di desktop (ruang tiap tingkat ikut melebar, jadi kucing lebih sering besar).
+Tombol suara: ikon 32 px, area ketuk 44 px. Baris kalimat selebar kolom rata kiri dengan garis putus-putus tipis di
+bawahnya.
 
 **Lebar kalimat** dihitung dari panjang totalnya, tanpa mengukur di browser (fungsi domain murni, bisa diuji):
 setiap satuan selebar yang lebih besar antara hurufnya (ukuran × jumlah huruf) dan romajinya + 2 px, ditambah 4 px
@@ -93,11 +99,13 @@ menentukan lebar.
 
 Contoh di 360 px (dihitung dengan font aslinya di artifact):
 
-| Kalimat | Hasil |
-| --- | --- |
-| まいあさ テニス を します。 | 20 px, satu baris, tombol suara sebaris |
-| 子どもを こうえんで あそばせます。 | 18 px, satu baris selebar kolom, tombol suara di baris judul |
-| 日本語が 話せる ように 毎日 練習して います。 | 18 px, dua baris seimbang, tombol suara di baris judul |
+| Kalimat | Tingkat | Kucing | Huruf | Baris |
+| --- | ---: | ---: | ---: | ---: |
+| どうぞ。 | 1 | 96 px | 22 px | 1 |
+| いらっしゃいませ。 | 2 | 64 px | 18 px | 1 |
+| まいあさ テニス を します。 | 3 | 40 px | 20 px | 1 |
+| 子どもを こうえんで あそばせます。 | 4 | 40 px | 18 px | 1 |
+| 日本語が 話せる ように 毎日 練習して います。 | 5 | 40 px | 18 px | 2 |
 
 Logika yang sama berlaku di semua tempat kalimat: soal dengar, situasi, terjemahan, isian, lembar umpan balik, dan
 contoh di kartu belajar, masing-masing dengan lebar ruangnya sendiri.
@@ -116,7 +124,7 @@ perkiraan tinggi untuk satu baris.
 | Judul soal | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke isi | tengah, maks. 2 baris | `--type-title` 24 |
 | Keterangan di bawah judul | `--type-caption` 14 / 1.45 | 600, muted | | | 4 px ke judul | tengah | sama |
 | Narasi situasi | `--type-body` 16 / 1.5 | 600, muted | | | 8 px ke gelembung | tengah, maks. 34 huruf per baris | sama |
-| Kucing pembicara | | | | soal berkalimat: 40 px di kiri baris judul; soal lain 80 px (dulu 132) | | kiri | sama |
+| Kucing pembicara | | | | 96, 64, atau 40 px menurut tabel bagian 4a (dulu selalu 132) | | samping gelembung atau kiri baris judul | sama |
 | Baris kalimat (pengganti gelembung) | kalimat Jepang bagian 4a | huruf `--color-text` | 4 px atas bawah | isi | 12 px ke elemen berikut | rata kiri, satu baris kalau mungkin | kolom 480 px |
 | Tombol suara | ikon 32 px | isi `--color-primary-soft` | | area ketuk 44 px | 8 px ke kalimat | di kiri kalimat, atau kanan baris judul (bagian 4a) | sama |
 | Pertanyaan situasi | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke pilihan | tengah | sama |
@@ -182,5 +190,5 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 
 1. Ubah token `--jp-*` lama (semua layar ikut turun) atau token baru khusus layar belajar.
 2. Judul soal turun ke 18 px di HP (huruf Jepang jadi elemen paling jelas) atau tetap 24 px.
-3. Di soal berkalimat, kucing pembicara 40 px di baris judul dan kalimat selebar kolom (bagian 4a), menggantikan gelembung di samping kucing 132 px.
+3. Kucing pembicara 96, 64, atau 40 px menurut panjang kalimat (tabel bagian 4a), menggantikan kucing tetap 132 px.
 4. Ukuran dipilih dari ambang jumlah huruf (usulan ini) menggantikan pengecilan terukur `useFitText` di branch.
