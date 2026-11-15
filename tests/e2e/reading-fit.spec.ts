@@ -84,7 +84,10 @@ for (const size of SIZES)
               const row = sized.filter((other) => Math.abs(other.box.top - box.top) < 2)
               const inner = card.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
               // Tinggi baris 1.3 menambah sekitar 0,3 × ukuran huruf di atas kotak huruf yang diukur Range.
-              const lead = inner ? parseFloat(getComputedStyle(inner).fontSize) * 0.3 : 0
+              const lead =
+                (inner ? parseFloat(getComputedStyle(inner).fontSize) * 0.3 : 0) +
+                // Teks Indonesia dua baris di pasangan: tinggi baris 1.5 lebih besar dari kotak yang diukur Range.
+                (/matchTile/.test(card.className) ? 8 : 0)
               const allowed = Math.max(...row.map((other) => other.need)) + 3 + lead
               if (box.height > allowed)
                 out.failures.push(
