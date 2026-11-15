@@ -123,13 +123,6 @@ for (const size of SIZES)
             // Pemeriksaan 5 sampai 8 per satuan huruf (pedoman bagian 8).
             const px = (value: string) => parseFloat(value)
             const SCALE = [16, 18, 20, 22, 28, 40, 64]
-            const probe = document.createElement('span')
-            section.append(probe)
-            probe.style.color = 'var(--color-text)'
-            const textColor = getComputedStyle(probe).color
-            probe.style.color = 'var(--color-text-muted)'
-            const mutedColor = getComputedStyle(probe).color
-            probe.remove()
             for (const root of section.querySelectorAll<HTMLElement>(
               '[lang="ja"][class*="text"]',
             )) {
@@ -152,7 +145,7 @@ for (const size of SIZES)
                 const letter = range.getBoundingClientRect()
                 const box = ruby.getBoundingClientRect()
                 const mark = /^[。、？！]/.test(base.textContent ?? '')
-                const read = (rt.textContent ?? '').replace(/​/g, '')
+                const read = (rt.textContent ?? '').replace(/[\u200b]/g, '')
                 if (read) {
                   const rtRange = document.createRange()
                   rtRange.selectNodeContents(rt)
@@ -182,10 +175,6 @@ for (const size of SIZES)
                   )
                     out.failures.push(
                       `${key}: gaya romaji 「${read}」 salah (${rs.fontSize} ${rs.fontWeight} ${rs.color})`,
-                    )
-                  if (false)
-                    out.failures.push(
-                      `${key}: warna huruf 「${base.textContent}」 bukan warna teks`,
                     )
                 }
                 // 8: tanda baca tidak yatim
