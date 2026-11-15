@@ -1,8 +1,7 @@
 # Pedoman tata letak soal
 
 Status: **berlaku**. Disetujui pemilik 15 November 2026 (lembar visual versi 3 di artifact "Pedoman tata letak
-soal"), dengan pilihan di bagian 9. Belum diterapkan ke kode; penerapannya dikerjakan sesi berikutnya mulai dari
-branch `claude/bacaan-per-huruf`. Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9,
+soal"), dengan pilihan di bagian 9. Diterapkan di branch `claude/bacaan-per-huruf` (`src/domain/layoutScale.ts`, `Utterance`, tes di `tests/e2e/layout-scale.spec.ts` dan `reading-fit.spec.ts`). Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9,
 `docs/PRD_Tata_Letak_atum.md` bagian 2 (skala tipografi), dan Keputusan bagian 1 (Bantuan romaji) dan 6 (Tata
 letak soal). Angka di sini menggantikan angka yang berbeda di dokumen-dokumen itu untuk layar belajar.
 
@@ -200,3 +199,11 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
    disembunyikan) di tingkat 3 sampai 5.
 4. **Ukuran dihitung dari tabel** (ambang jumlah huruf di bagian 4 dan lebar kalimat di bagian 4a, fungsi domain
    murni), menggantikan pengecilan terukur `useFitText` di branch.
+
+## 10. Tambahan dari pemeriksaan pemilik (15 November 2026)
+
+1. **Tanda baca bukan bacaan.** 、。？！「」・ tidak pernah masuk teks romaji atau furigana. Setiap satuan (kana, kanji, tanda baca) berbentuk ruby saat bacaan tampil, dengan bacaan kosong setinggi bacaan lain untuk tanda baca dan kana tanpa furigana, jadi tanda baca selalu di baris huruf dan di garis dasarnya. Diperiksa: tidak ada tanda baca Jepang di `rt` mana pun, dan dasar tanda baca sejajar dengan huruf sebelumnya.
+2. **Ubin bank kata Indonesia** persis: 16 px, 600, padding 8 px 14 px, tinggi 44 px, huruf kecil kecuali nama diri. Diperiksa otomatis untuk semua soal.
+3. **Romaji kanji.** Kanji berkelompok dibagi per kanji bila pembagian bacaannya pasti (毎 mai, 朝 asa), kalau tidak satu romaji berpusat di atas kelompoknya. Pusat romaji ≤ 1 px dari pusat hurufnya, juga untuk kanji.
+4. **Kucing di lembar umpan balik** 48 px, di dalam lembar di kanan atas (sejajar baris judul), tidak melewati tepi atas lembar dan tidak menutupi soal.
+5. **Garis jawaban.** Ubin Jepang dan Indonesia punya tinggi tetap (`--tile-h`: huruf × 1.3 + bacaan 15 px + padding dan garis 16 px untuk Jepang, 44 px untuk Indonesia). Jarak antargaris = tinggi ubin + 8 px, jadi setiap ubin duduk di garisnya berapa pun jumlah barisnya. Diperiksa: tepi bawah tiap ubin di area jawaban berjarak tetap (≤ 1 px) dari garisnya.

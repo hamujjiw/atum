@@ -40,7 +40,7 @@ function ChatChoices({ choices }: { choices: string[] }) {
   ))
 }
 
-function Sample({ entry }: { entry: Entry }) {
+function Sample({ entry, filled }: { entry: Entry; filled: boolean }) {
   const { question } = entry
   const answer = answerOf(question)
   return (
@@ -55,7 +55,20 @@ function Sample({ entry }: { entry: Entry }) {
         <OrderExercise
           question={question as OrderQuestion}
           checked={false}
-          picked={[]}
+          picked={
+            filled
+              ? Array.from(
+                  {
+                    length: Math.min(
+                      9,
+                      (question as OrderQuestion).tokens.length +
+                        ((question as OrderQuestion).distractors?.length ?? 0),
+                    ),
+                  },
+                  (_, index) => index,
+                )
+              : []
+          }
           onChange={noop}
           autoAudio={false}
         />
@@ -84,7 +97,12 @@ if (typeof window !== 'undefined')
 
 export function ReadingSweep() {
   const [params] = useSearchParams()
-  const all = useMemo(() => collect(), [])
+  const only = params.get('only')
+  const all = useMemo(
+    () => collect().filter((entry) => !only || entry.question.type === only),
+    [only],
+  )
+  const filled = params.get('picked') === '1'
   const of = Number(params.get('of') ?? 1)
   const part = Number(params.get('part') ?? 0)
   const size = Math.ceil(all.length / of)
@@ -104,7 +122,7 @@ export function ReadingSweep() {
     <AidContext value={{ ...FULL_AID, romaji }}>
       <main data-total={all.length} style={{ maxWidth: 480, margin: '0 auto' }}>
         {shown.map((entry) => (
-          <Sample key={entry.key} entry={entry} />
+          <Sample key={entry.key} entry={entry} filled={filled} />
         ))}
       </main>
     </AidContext>
