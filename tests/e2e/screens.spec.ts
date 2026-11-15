@@ -314,7 +314,7 @@ test('bacaan per huruf: setiap huruf ubin punya romajinya sendiri, furigana hany
   const [romaji, furigana] = [page.getByTestId('tiles').first(), page.getByTestId('tiles').nth(1)]
   await expect(romaji.locator('rt').first()).toBeVisible()
   const readings = await romaji
-    .locator('rt')
+    .locator('rt:not([class*="rtBlank"])')
     .evaluateAll((nodes) => nodes.map((node) => [node.getAttribute('lang'), node.textContent]))
   expect(readings.map(([, text]) => text)).toEqual([
     'yo',
@@ -329,5 +329,6 @@ test('bacaan per huruf: setiap huruf ubin punya romajinya sendiri, furigana hany
   ])
   expect(new Set(readings.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
   // Romaji mati: hanya kanji yang diberi furigana kana.
-  await expect(furigana.locator('rt')).toHaveText(['み'])
+  // Satuan tanpa furigana punya bacaan kosong (rtBlank) supaya garis dasar dan tinggi sama.
+  await expect(furigana.locator('rt:not([class*="rtBlank"])')).toHaveText(['み'])
 })
