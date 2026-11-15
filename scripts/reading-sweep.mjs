@@ -66,6 +66,13 @@ export function sweepReadings() {
     for (const word of words)
       letters += word.units.filter((unit) => unit.kind === 'kana' || unit.kind === 'kanji').length
     for (const unit of missingReadings(words)) failures.push({ where, text, unit: unit.text })
+    // Tanda baca bukan bunyi: tanpa romaji dan kana, dan tidak pernah masuk teks bacaan.
+    for (const unit of words.flatMap((word) => word.units))
+      if (
+        (unit.kind === 'mark' && (unit.romaji || unit.kana)) ||
+        /[。、？！「」・…]/.test(unit.romaji ?? '')
+      )
+        failures.push({ where, text, unit: unit.text })
   }
   return { texts: texts.length, letters, failures }
 }

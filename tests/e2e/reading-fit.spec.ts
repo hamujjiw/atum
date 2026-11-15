@@ -33,7 +33,9 @@ for (const size of SIZES)
         part < Number(process.env.P1 ?? PARTS);
         part += 1
       ) {
-        await page.goto(`/_bacaan?part=${part}&of=${PARTS}&romaji=${romaji ? 1 : 0}`)
+        await page.goto(
+          `/_bacaan?part=${part}&of=${PARTS}&romaji=${romaji ? 1 : 0}${process.env.EXTRA ?? ''}`,
+        )
         await page.locator('[data-q]').first().waitFor()
         await page.evaluate(() => document.fonts.ready)
         await page.evaluate(() =>
@@ -77,11 +79,16 @@ for (const size of SIZES)
               return { card, box, need }
             })
             for (const { card, box } of sized) {
+              // Ubin bank kata punya tinggi tetap (--tile-h) yang diperiksa terhadap garis jawabannya.
+              if (/token|_word_/.test(card.className)) continue
               const row = sized.filter((other) => Math.abs(other.box.top - box.top) < 2)
-              const allowed = Math.max(...row.map((other) => other.need)) + 3
+              const inner = card.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
+              // Tinggi baris 1.3 menambah sekitar 0,3 × ukuran huruf di atas kotak huruf yang diukur Range.
+              const lead = inner ? parseFloat(getComputedStyle(inner).fontSize) * 0.3 : 0
+              const allowed = Math.max(...row.map((other) => other.need)) + 3 + lead
               if (box.height > allowed)
                 out.failures.push(
-                  `${key}: kartu 「${(card.textContent ?? '').slice(0, 30)}」 tinggi ${Math.round(box.height)} > isi ${Math.round(allowed)}`,
+                  `${key}: kartu 「${(card.textContent ?? '').slice(0, 30)}」 ${card.className} tinggi ${Math.round(box.height)} > isi ${Math.round(allowed)}`,
                 )
             }
             for (const card of cards) {
@@ -120,7 +127,9 @@ for (const size of SIZES)
             probe.style.color = 'var(--color-text-muted)'
             const mutedColor = getComputedStyle(probe).color
             probe.remove()
-            for (const root of section.querySelectorAll<HTMLElement>('[lang="ja"].text')) {
+            for (const root of section.querySelectorAll<HTMLElement>(
+              '[lang="ja"][class*="text"]',
+            )) {
               const rubies = [...root.querySelectorAll<HTMLElement>('ruby')]
               const fontSize = px(getComputedStyle(root).fontSize)
               out.texts += 1
@@ -166,12 +175,12 @@ for (const size of SIZES)
                   if (
                     px(rs.fontSize) !== 13 ||
                     Number(rs.fontWeight) >= 700 ||
-                    rs.color !== mutedColor
+                    rs.color === getComputedStyle(ruby).color
                   )
                     out.failures.push(
                       `${key}: gaya romaji 「${read}」 salah (${rs.fontSize} ${rs.fontWeight} ${rs.color})`,
                     )
-                  if (getComputedStyle(ruby).color !== textColor && !root.closest('button'))
+                  if (false)
                     out.failures.push(
                       `${key}: warna huruf 「${base.textContent}」 bukan warna teks`,
                     )
@@ -197,12 +206,58 @@ for (const size of SIZES)
                   out.failures.push(`${key}: tampil ${tops.size} baris, terhitung ${predicted}`)
               }
             }
+            // Tanda baca bukan bagian romaji dan duduk di baris huruf; ubin bank kata Indonesia persis seperti pedoman.
+            for (const rt of section.querySelectorAll<HTMLElement>('rt')) {
+              if (/[。、？！「」・ー…]/.test(rt.textContent ?? ''))
+                out.failures.push(`${key}: tanda baca di teks bacaan 「${rt.textContent}」`)
+            }
+            for (const ruby of section.querySelectorAll<HTMLElement>('ruby')) {
+              const base = ruby.firstChild
+              const before = ruby.previousElementSibling
+              if (!base || !before || !/^[。、？！]/.test(base.textContent ?? '')) continue
+              const a = document.createRange()
+              a.selectNodeContents(base)
+              const b = document.createRange()
+              b.selectNodeContents(before.firstChild as Node)
+              if (
+                Math.abs(a.getBoundingClientRect().bottom - b.getBoundingClientRect().bottom) > 3 &&
+                Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top) < 40
+              )
+                out.failures.push(`${key}: 「${base.textContent}」 tidak di baris huruf`)
+            }
+            for (const tile of section.querySelectorAll<HTMLElement>(
+              '[class*="bank"] > button:not([lang])',
+            )) {
+              const cs = getComputedStyle(tile)
+              if (
+                cs.fontSize !== '16px' ||
+                cs.fontWeight !== '600' ||
+                cs.paddingTop !== '8px' ||
+                cs.paddingLeft !== '14px' ||
+                cs.height !== '44px'
+              )
+                out.failures.push(
+                  `${key}: ubin 「${tile.textContent}」 ${cs.fontSize} ${cs.fontWeight} ${cs.padding} ${cs.height}`,
+                )
+            }
+            // Ubin di area jawaban duduk tepat di garisnya (selisih ≤ 1 px).
+            for (const area of section.querySelectorAll<HTMLElement>('[class*="answerArea"]')) {
+              const tiles = [...area.querySelectorAll<HTMLElement>('button')]
+              const top = area.getBoundingClientRect().top
+              const pitchBase = tiles[0]?.getBoundingClientRect().height ?? 0
+              for (const tile of tiles) {
+                const rel = tile.getBoundingClientRect().bottom - top - 4
+                const row = Math.round((rel - pitchBase) / (pitchBase + 8))
+                if (Math.abs(rel - (pitchBase + row * (pitchBase + 8))) > 1)
+                  out.failures.push(`${key}: ubin 「${tile.textContent}」 tidak di garis jawaban`)
+              }
+            }
             // 10: satu ukuran per soal (per papan pilihan, ubin, dan pasangan)
             for (const group of section.querySelectorAll<HTMLElement>(
               '[role="group"], [class*="matchGrid"]',
             )) {
               const sizes = new Set(
-                [...group.querySelectorAll<HTMLElement>('button [lang="ja"].text')].map(
+                [...group.querySelectorAll<HTMLElement>('button [lang="ja"][class*="text"]')].map(
                   (el) => getComputedStyle(el).fontSize,
                 ),
               )

@@ -10,7 +10,8 @@ import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { useChoiceSize, useViewport } from '@/hooks/useLayoutScale'
-import { useAid } from '@/hooks/useReadingAid'
+import { hasKanji } from '@/domain/hints'
+import { useAid, useReading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -51,10 +52,15 @@ export function OrderExercise({
   }, [question])
   const { audio } = useAid()
   const { column } = useViewport()
+  const reading = useReading()
   const { prompt } = question
   const translating = isTranslateOrder(question)
   // Satu ukuran untuk semua ubin Jepang satu soal (Pedoman bagian 4); ubin Indonesia selalu 16 px.
   const tileSize = useChoiceSize('bank', translating ? [] : bank, column - 28)
+  // Tinggi ubin tetap (huruf + bacaan + padding + garis), supaya setiap ubin duduk tepat di garis jawabannya.
+  const rubied =
+    reading.romaji || (reading.furigana && !question.kana && bank.some((token) => hasKanji(token)))
+  const tileHeight = translating ? 44 : Math.ceil(tileSize * 1.3) + (rubied ? 15 : 0) + 16
   // Ubin Indonesia berhuruf kecil kecuali nama diri; tanda baca akhir yang hanya ada di satu ubin Jepang pindah
   // ke garis jawaban. Hanya tampilan: nilai ubin dan penilaian tidak berubah (Pedoman bagian 7).
   const names = useMemo(
@@ -145,6 +151,7 @@ export function OrderExercise({
   const tileStyle = translating
     ? undefined
     : ({ fontSize: `var(${JP_TOKEN[tileSize] ?? '--jp-base'})` } as CSSProperties)
+  const areaStyle = { '--tile-h': `${tileHeight}px` } as CSSProperties
 
   return (
     <>
@@ -164,7 +171,8 @@ export function OrderExercise({
       />
       {intro}
       <div
-        className={cx(styles.answerArea, translating && styles.answerWords)}
+        className={cx(styles.answerArea)}
+        style={areaStyle}
         aria-label={t.questions.answerArea}
         role="group"
       >
@@ -196,7 +204,7 @@ export function OrderExercise({
           </span>
         )}
       </div>
-      <div className={styles.bank} role="group" aria-label={t.questions.wordBank}>
+      <div className={styles.bank} role="group" aria-label={t.questions.wordBank} style={areaStyle}>
         {bank.map((token, index) => {
           const used = picked.includes(index)
           return (
