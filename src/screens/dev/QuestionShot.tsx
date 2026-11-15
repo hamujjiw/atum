@@ -8,6 +8,7 @@ import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import playerStyles from '@/components/player/Player.module.css'
 import { Button, IconButton, ProgressBar } from '@/components/ui'
+import { capitalFirst } from '@/domain/layoutScale'
 import { orderAnswerText } from '@/domain/answers'
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
@@ -111,7 +112,13 @@ export function QuestionShot() {
                   <>
                     <span>Jawaban yang benar:</span>
                     <div className={playerStyles.fbAnswer}>
-                      {/[぀-ヿ一-龯]/.test(answer) ? <FeedbackAnswer text={answer} /> : answer}
+                      {/[぀-ヿ一-龯]/.test(answer) ? (
+                        <FeedbackAnswer text={answer} />
+                      ) : question.type === 'L06' ? (
+                        capitalFirst(answer)
+                      ) : (
+                        answer
+                      )}
                     </div>
                   </>
                 ) : undefined

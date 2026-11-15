@@ -93,6 +93,11 @@ test('ubin Indonesia huruf kecil kecuali nama diri, dan kapital di awal garis ja
     'Jepang.',
   ])
   expect(capitalFirst('saya')).toBe('Saya')
+  // Jawaban benar dan baris jawaban dari ubin huruf kecil tampil sebagai kalimat utuh.
+  expect(capitalFirst(['apakah', 'di', 'sini', 'toiletnya'].join(' ') + '?')).toBe(
+    'Apakah di sini toiletnya?',
+  )
+  expect(capitalFirst('Rina')).toBe('Rina')
   expect(properNames(['Pak', 'Tanaka', 'guru'])).toEqual(new Set(['Pak', 'Tanaka']))
   expect(properNames(['Pak', 'guru'])).toEqual(new Set())
   expect([...properNames(['HP', 'baru'])]).toEqual(['HP'])

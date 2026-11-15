@@ -4,6 +4,7 @@ import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { HintBox } from '@/components/exercises/HintBox'
+import { capitalFirst } from '@/domain/layoutScale'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
@@ -347,7 +348,13 @@ export function LessonPlayer({
       <>
         <span>{t.feedback.correctAnswer}</span>
         <div className={styles.fbAnswer}>
-          {isJapanese(answer) ? <FeedbackAnswer text={answer} /> : answer}
+          {isJapanese(answer) ? (
+            <FeedbackAnswer text={answer} />
+          ) : question.type === 'L06' ? (
+            capitalFirst(answer)
+          ) : (
+            answer
+          )}
         </div>
         {glossLine && single && (
           <span>
