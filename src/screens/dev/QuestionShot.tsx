@@ -11,6 +11,7 @@ import { Button, IconButton, ProgressBar } from '@/components/ui'
 import { capitalFirst } from '@/domain/layoutScale'
 import { orderAnswerText } from '@/domain/answers'
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
+import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { collect } from './sweepData'
 
@@ -103,35 +104,41 @@ export function QuestionShot() {
               />
             ) : null}
           </div>
-          {checked ? (
-            <FeedbackPanel
-              correct={state === 'right'}
-              title={state === 'right' ? 'Betul!' : 'Belum tepat.'}
-              detail={
-                state === 'wrong' ? (
-                  <>
-                    <span>Jawaban yang benar:</span>
-                    <div className={playerStyles.fbAnswer}>
-                      {/[぀-ヿ一-龯]/.test(answer) ? (
-                        <FeedbackAnswer text={answer} />
-                      ) : question.type === 'L06' ? (
-                        capitalFirst(answer)
-                      ) : (
-                        answer
-                      )}
-                    </div>
-                  </>
-                ) : undefined
-              }
-              onContinue={noop}
-            />
-          ) : (
-            <div className={playerStyles.foot}>
-              <Button block disabled={state === 'idle'}>
-                Periksa
-              </Button>
-            </div>
-          )}
+          <div className={playerStyles.dock}>
+            {checked && (
+              <FeedbackPanel
+                correct={state === 'right'}
+                title={state === 'right' ? 'Betul!' : 'Belum tepat.'}
+                detail={
+                  state === 'wrong' ? (
+                    <>
+                      <span>Jawaban yang benar:</span>
+                      <div className={playerStyles.fbAnswer}>
+                        {/[぀-ヿ一-龯]/.test(answer) ? (
+                          <FeedbackAnswer text={answer} />
+                        ) : question.type === 'L06' ? (
+                          capitalFirst(answer)
+                        ) : (
+                          answer
+                        )}
+                      </div>
+                    </>
+                  ) : undefined
+                }
+                onContinue={noop}
+              />
+            )}
+            {question.type !== 'L05' && (
+              <div
+                className={cx(playerStyles.foot, checked && playerStyles.footHeld)}
+                aria-hidden={checked || undefined}
+              >
+                <Button block disabled={state === 'idle'}>
+                  Periksa
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </SpeakerMood>
     </AidContext>
