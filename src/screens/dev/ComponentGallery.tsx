@@ -105,7 +105,7 @@ export function ComponentGallery() {
         <p className={styles.typeLabel}>Label 13 · --type-label</p>
         <div className={styles.jpRow}>
           <Jp className={styles.jpSm}>ほん</Jp>
-          <span className={styles.typeLabel}>--jp-sm</span>
+          <span className={styles.typeLabel}>--jp-base</span>
           <Jp className={styles.jpMd}>これは</Jp>
           <span className={styles.typeLabel}>--jp-md</span>
           <Jp className={styles.jpLg}>ほん</Jp>
@@ -279,7 +279,7 @@ function ReadingSamples() {
       <HintText text="白いスカートをはいている人はだれですか。" />
       <div className={styles.row} data-testid="tiles">
         {TILE_SAMPLES.map((token) => (
-          <HintText key={token} text={token} hints={false} fit />
+          <HintText key={token} text={token} hints={false} size={20} />
         ))}
       </div>
       {READING_SAMPLES.map((text) => (

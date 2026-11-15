@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
+import { useChoiceSize } from '@/hooks/useLayoutScale'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { PlayerAnswer, PlayerResult } from '@/components/player/LessonPlayer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
@@ -70,6 +71,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const turn = turns[index]
   const typing = turn?.typed === true
   const choices = useMemo(() => (turn ? shuffle(turn.choices) : []), [turn])
+  const choiceSize = useChoiceSize('list', turn?.typed ? [] : choices)
   const name = t.mascots[partner].name
   const correct = phase === 'checked' && !typing && selected === turn?.answer
   // Setiap pindah tempat, kucingmu berjalan masuk dulu; lawan bicara melambai lalu baru bertanya.
@@ -394,7 +396,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                   className={styles.choice}
                   onClick={() => choose(choice)}
                 >
-                  <HintText text={choice} hints={false} fit />
+                  <HintText text={choice} hints={false} size={choiceSize} />
                 </ChoiceButton>
               ))}
             </div>
