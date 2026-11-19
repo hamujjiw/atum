@@ -46,7 +46,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
   await button(page, 'Skip').click()
   await button(page, 'Start learning').click()
-  await expect(page).toHaveURL(/\/pelajaran\/k1-u1-l1/)
+  await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan kartu huruf baru yang ikut berbahasa Inggris.
   await expect(page.getByText(NEW_LETTER).first()).toBeVisible()
   await expectNoHorizontalScroll(page)

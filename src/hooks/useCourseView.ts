@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { HIDDEN_CITIES } from '@/domain/city'
 import { buildCourseView } from '@/domain/courseView'
 import { course, itemList } from '@/services/local/contentService'
 import { useAdmin } from './useAdmin'
@@ -10,8 +11,8 @@ export function useCourseView() {
   const admin = useAdmin()
   // Semua kana sudah dipelajari (tab Huruf atau tes awal): gerbang kana tidak perlu ujian.
   const kanaReady = useMemo(() => kanaIds.every((id) => srs.items[id]), [srs])
-  return useMemo(
-    () => buildCourseView(course, progress, kanaReady, admin),
-    [progress, kanaReady, admin],
-  )
+  return useMemo(() => {
+    const view = buildCourseView(course, progress, kanaReady, admin)
+    return { ...view, cities: view.cities.filter((city) => !HIDDEN_CITIES.includes(city.meta.id)) }
+  }, [progress, kanaReady, admin])
 }

@@ -1,4 +1,4 @@
-import { citiesOf, cityOfStage, HIDDEN_CITIES, ticketPassed } from './city'
+import { citiesOf, cityOfStage, ticketPassed } from './city'
 import type { CityMeta, Course, LessonMeta, StageMeta, UnitMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 
@@ -180,25 +180,23 @@ export function buildCourseView(
   })
 
   let open = true
-  const cities = citiesOf(course)
-    .filter((city) => !HIDDEN_CITIES.includes(city.id))
-    .map((city, index): CityView => {
-      const own = stages.filter((stage) => stage.city === city.id)
-      const units = own.flatMap((stage) => stage.units)
-      const ticket = ticketPassed(progress, city.id)
-      // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan.
-      const unlocked =
-        openAll || index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
-      open = unlocked
-      return {
-        meta: city,
-        stages: own,
-        unlocked,
-        ticket,
-        unitsDone: units.filter((unit) => unit.status === 'completed').length,
-        unitsTotal: own.reduce((sum, stage) => sum + stage.units.length, 0),
-      }
-    })
+  const cities = citiesOf(course).map((city, index): CityView => {
+    const own = stages.filter((stage) => stage.city === city.id)
+    const units = own.flatMap((stage) => stage.units)
+    const ticket = ticketPassed(progress, city.id)
+    // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan.
+    const unlocked =
+      openAll || index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
+    open = unlocked
+    return {
+      meta: city,
+      stages: own,
+      unlocked,
+      ticket,
+      unitsDone: units.filter((unit) => unit.status === 'completed').length,
+      unitsTotal: own.reduce((sum, stage) => sum + stage.units.length, 0),
+    }
+  })
 
   const current = cities
     .filter((city) => city.unlocked)
