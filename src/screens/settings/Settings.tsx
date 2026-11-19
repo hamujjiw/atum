@@ -14,7 +14,7 @@ import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { useLetters } from '@/hooks/useLetters'
-import { furiganaMode } from '@/hooks/useReadingAid'
+import { aidOn } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import {
   audioService,
@@ -24,13 +24,11 @@ import {
   progressService,
   type Locale,
 } from '@/services'
-import type { RomajiAid, ThemeMode, VoiceSource } from '@/services/types'
+import type { ThemeMode, VoiceSource } from '@/services/types'
 import { t } from '@/strings'
 import { AdminRetention } from './AdminRetention'
 import styles from './Settings.module.css'
 
-const ROMAJI_OPTIONS: RomajiAid[] = ['auto', 'always', 'never']
-const FURIGANA_OPTIONS: RomajiAid[] = ['always', 'auto', 'never']
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
 const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
 /** Contoh kalimat saat jenis suara diganti, supaya bedanya langsung terdengar. */
@@ -97,16 +95,17 @@ export function Settings() {
               />
             </div>
           )}
-          <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>{t.settings.romaji}</span>
-            <Segmented<RomajiAid>
+          <div className={page.row}>
+            <span className={page.grow}>
+              <span>{t.settings.romaji}</span>
+              <span className={page.small}>{t.settings.romajiHint}</span>
+            </span>
+            <Switch
+              checked={aidOn(settings?.romaji)}
               label={t.settings.romaji}
-              value={settings?.romaji ?? 'auto'}
-              options={ROMAJI_OPTIONS.map((value) => ({
-                value,
-                label: t.settings.romajiModes[value],
-              }))}
-              onChange={(value) => void progressService.updateSettings({ romaji: value })}
+              onChange={(value) =>
+                void progressService.updateSettings({ romaji: value ? 'always' : 'never' })
+              }
             />
           </div>
           {TOGGLES.map((toggle) => (
@@ -148,16 +147,17 @@ export function Settings() {
               />
             )}
           </div>
-          <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>{t.settings.furigana}</span>
-            <Segmented<RomajiAid>
+          <div className={page.row}>
+            <span className={page.grow}>
+              <span>{t.settings.furigana}</span>
+              <span className={page.small}>{t.settings.furiganaHint}</span>
+            </span>
+            <Switch
+              checked={aidOn(settings?.furigana)}
               label={t.settings.furigana}
-              value={furiganaMode(settings?.furigana)}
-              options={FURIGANA_OPTIONS.map((value) => ({
-                value,
-                label: t.settings.romajiModes[value],
-              }))}
-              onChange={(value) => void progressService.updateSettings({ furigana: value })}
+              onChange={(value) =>
+                void progressService.updateSettings({ furigana: value ? 'always' : 'never' })
+              }
             />
           </div>
         </div>

@@ -11,6 +11,7 @@ import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { HintText } from '@/components/exercises/HintText'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -192,7 +193,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 <ul className={styles.signList}>
                   {signs.map((sign) => (
                     <li key={sign.jp} className={styles.signChip}>
-                      <Jp className={styles.signChipText}>{sign.jp}</Jp>
+                      <HintText text={sign.jp} hints={false} className={styles.signChipText} />
                       <span className={page.micro}>
                         {sign.place} · {sign.meaning}
                       </span>

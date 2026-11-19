@@ -3,6 +3,7 @@ import type { MatchQuestion } from '@/domain/content'
 import { kanaTexts } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { shuffle } from '@/domain/shuffle'
+import { useChoiceSizes } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { t } from '@/strings'
@@ -25,6 +26,11 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
   const right = useMemo(
     () => shuffle(question.pairs.map((pair, index) => ({ text: pair[1], index }))),
     [question],
+  )
+  // Ukuran tiap kartu Jepang dari panjang tekstnya sendiri; kartu tetap sama besar (Pedoman bagian 4).
+  const sizeOf = useChoiceSizes(
+    'card',
+    question.pairs.map((pair) => pair[0]).filter((text) => !kanaTexts.has(text)),
   )
   const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null)
   const [matched, setMatched] = useState<number[]>([])
@@ -106,6 +112,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
             text={entry.text}
             hints={false}
             furigana={!kanjiDrill}
+            size={sizeOf(entry.text)}
             className={styles.rubyBox}
           />
         ) : (
@@ -117,7 +124,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
 
   return (
     <>
-      <div>
+      <div className={styles.headText}>
         <h1 className={styles.title}>{t.questions.L05}</h1>
         <p className={styles.muted}>{t.questions.L05Hint}</p>
       </div>

@@ -208,15 +208,14 @@
 }
 
 .fbPeek {
-  --peek-size: 150px;
-  --peek-show: 0.86;
+  --peek-size: 48px;
 
   position: absolute;
-  right: 12px;
-  bottom: calc(100% - 2px);
+  top: 10px;
+  right: 14px;
   display: block;
-  height: calc(var(--peek-size) * var(--peek-show));
-  overflow: hidden;
+  width: var(--peek-size);
+  height: var(--peek-size);
   line-height: 0;
   pointer-events: none;
 }
@@ -453,7 +452,7 @@
 }
 
 .exampleJp {
-  font-size: var(--jp-sm);
+  font-size: var(--jp-base);
 }
 
 .dots {
@@ -624,9 +623,23 @@
     margin-inline: auto;
   }
 
+  /*
+   * Satu blok di tengah layar: bilah kemajuan, judul, isi, dan tombol utama. Margin otomatis di bilah (atas) dan
+   * dock (bawah) memusatkannya; kalau blok lebih tinggi dari layar, margin itu 0 dan blok mulai dari atas.
+   * Jarak bilah ke judul tetap --space-6 (Pedoman tata letak soal bagian 11).
+   */
+  .screen {
+    padding-block: var(--space-6);
+  }
+
+  .top {
+    position: static;
+    margin: auto auto var(--space-6);
+  }
+
   .screen > .body {
     flex: 0 0 auto;
-    margin-top: auto;
+    padding-top: 0;
     gap: var(--space-6);
   }
 
@@ -645,7 +658,7 @@
     flex-direction: row-reverse;
     justify-content: center;
     gap: var(--space-3);
-    padding: var(--space-8) var(--space-5);
+    padding: var(--space-8) var(--space-5) 0;
   }
 
   .foot > button {
@@ -655,7 +668,7 @@
   /* Menimpa bar bawah tanpa menambah tinggi blok, jadi pilihan tidak bergeser saat umpan balik muncul. */
   .feedback {
     position: absolute;
-    inset: var(--space-4) 0 auto;
+    inset: auto 0 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;

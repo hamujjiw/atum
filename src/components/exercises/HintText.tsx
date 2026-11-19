@@ -1,18 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import {
-  furiganaParts,
-  hasKanji,
-  isKanjiWord,
-  isWord,
-  pieces,
-  tokenize,
-  type Segment,
-} from '@/domain/hints'
-import { romajiModeFor } from '@/domain/readingMode'
-import { kanaToRomaji } from '@/domain/romaji'
-import { useAid, useFurigana, useReadingAid } from '@/hooks/useReadingAid'
+import type { Gloss } from '@/domain/hints'
+import { JP_TOKEN } from '@/domain/layoutScale'
+import { readingLetters, type LetterUnit, type WordLetters } from '@/domain/readingLetters'
+import { useAid, useReading, type Reading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
-import { displayGlossary } from '@/services/local/contentService'
+import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import styles from './Hint.module.css'
 
 interface HintTextProps {
@@ -20,39 +12,74 @@ interface HintTextProps {
   newIds?: string[]
   openIds?: string[]
   hints?: boolean
-  /** false untuk soal cara baca kanji: furigana disembunyikan. */
+  /** false untuk soal cara baca kanji: bacaan kanji disembunyikan. */
   furigana?: boolean
-  /** Teks lain yang tampil bersama (ubin satu soal): mode bacaan dihitung untuk semuanya sekaligus. */
-  group?: string[]
+  /** Ukuran huruf dalam skala --jp-* (16, 18, 20, 22, 28, 40), dari src/domain/layoutScale.ts; kosong: mengikuti pembungkus. */
+  size?: number
+  /** Kalimat yang terpaksa lebih dari satu baris: dipatah di antara kata dengan baris seimbang. */
+  balance?: boolean
+  /** Jumlah baris terhitung (src/domain/layoutScale.ts), dibaca tes tata letak. */
+  lines?: number
   className?: string
 }
 
-const SPACE = /^\s+$/
-
-/** Romaji satu kata utuh, termasuk okurigana dan konjugasinya (行きました jadi ikimashita). */
-function romajiOf(segment: Segment): string {
-  const { gloss } = segment
-  if (gloss?.romaji) return gloss.romaji
-  return kanaToRomaji(gloss?.kana ?? segment.text)
-}
+const isMarkOnly = (word: WordLetters) =>
+  word.units.length > 0 && word.units.every((unit) => unit.kind === 'mark' || unit.kind === 'space')
 
 /**
- * Satu aturan bacaan untuk semua tampilan: kalau ada kata yang perlu romaji, setiap kata (termasuk kata
- * berkanji) diberi romaji kata utuh dan tidak pernah furigana kana; kalau tidak, hanya kata berkanji diberi kana.
+ * Satu huruf (atau satu kanji, atau satu tanda baca) beserta bacaannya tepat di atasnya. Kalau bacaan tampil
+ * (`ruby`), setiap satuan berbentuk ruby, dengan bacaan kosong (setinggi bacaan lain) untuk kana tanpa furigana dan
+ * tanda baca, supaya semua satuan satu baris punya garis dasar dan tinggi yang sama.
  */
-function useRomajiMode(texts: string[], furigana = true): boolean {
-  const needsRomaji = useReadingAid()
-  const key = texts.join('\n')
-  return useMemo(
-    () => romajiModeFor(key.split('\n'), displayGlossary, needsRomaji, furigana),
-    [key, needsRomaji, furigana],
+function Letter({
+  unit,
+  reading,
+  hideKanji,
+  ruby,
+}: {
+  unit: LetterUnit
+  reading: Reading
+  hideKanji: boolean
+  ruby: boolean
+}) {
+  if (unit.kind === 'space' || !ruby) return unit.text
+  let text = ''
+  if (reading.romaji && unit.kind !== 'mark') text = unit.romaji ?? ''
+  else if (reading.furigana && !hideKanji && unit.kind === 'kanji') text = unit.kana ?? ''
+  return (
+    <ruby>
+      {unit.text}
+      <rt
+        lang={reading.romaji ? 'ja-Latn' : undefined}
+        className={cx(
+          !reading.romaji && styles.furigana,
+          !text && styles.rtBlank,
+          unit.kind === 'kanji' && hideKanji && styles.rtHidden,
+        )}
+      >
+        {text}
+      </rt>
+    </ruby>
   )
 }
 
-/**
- * Satu kata berkanji di papan Kata, Huruf, dan kartu belajar: romaji kata utuh kalau bantuan romaji aktif,
- * kalau tidak furigana di atas kanjinya.
- */
+function Letters({
+  units,
+  reading,
+  hideKanji,
+  ruby,
+}: {
+  units: LetterUnit[]
+  reading: Reading
+  hideKanji: boolean
+  ruby: boolean
+}) {
+  return units.map((unit, index) => (
+    <Letter key={index} unit={unit} reading={reading} hideKanji={hideKanji} ruby={ruby} />
+  ))
+}
+
+/** Kata berkanji di papan Kata, Huruf, dan kartu belajar: romaji per huruf, atau furigana per kanji kalau romaji mati. */
 export function ReadingWord({
   text,
   kana,
@@ -64,87 +91,51 @@ export function ReadingWord({
   romaji?: string
   rtClassName?: string
 }) {
-  const romajiOn = useRomajiMode([text])
-  if (romajiOn) {
-    return (
-      <ruby>
-        {text}
-        <rt lang="ja-Latn" className={rtClassName}>
-          {romaji || kanaToRomaji(kana)}
+  const shown = useReading()
+  const reading: Reading = shown.romaji ? shown : { romaji: false, furigana: true }
+  const units = useMemo(() => {
+    const dictionary = new Map<string, Gloss>([[text, { romaji: romaji ?? '', meaning: '', kana }]])
+    return readingLetters(text, dictionary, kanjiReadings).flatMap((word) => word.units)
+  }, [text, kana, romaji])
+  return units.map((unit, index) =>
+    unit.kind === 'kanji' || (reading.romaji && unit.kind === 'kana') ? (
+      <ruby key={index}>
+        {unit.text}
+        <rt
+          lang={reading.romaji ? 'ja-Latn' : undefined}
+          className={cx(!reading.romaji && styles.furigana, rtClassName)}
+        >
+          {reading.romaji ? unit.romaji : unit.kana}
         </rt>
       </ruby>
-    )
-  }
-  return (
-    <>
-      {furiganaParts(text, kana).map((part, index) =>
-        part.reading ? (
-          <ruby key={index}>
-            {part.text}
-            <rt className={rtClassName}>{part.reading}</rt>
-          </ruby>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
-    </>
+    ) : (
+      <span key={index}>{unit.text}</span>
+    ),
   )
 }
 
-/** Romaji di tengah atas satu kata utuh. */
-function WordRomaji({ segment, hidden }: { segment: Segment; hidden: boolean }) {
-  return (
-    <ruby>
-      {segment.text}
-      <rt lang="ja-Latn" className={cx(hidden && styles.rtHidden)}>
-        {romajiOf(segment)}
-      </rt>
-    </ruby>
-  )
-}
-
-/** Furigana di atas bagian kanji; okurigana di kata yang sama tampil biasa, seperti furigana di buku. */
-function Furigana({ segment }: { segment: Segment }) {
-  return (
-    <>
-      {furiganaParts(segment.text, segment.gloss?.kana ?? '').map((part, index) =>
-        part.reading ? (
-          <ruby key={index}>
-            {part.text}
-            <rt className={styles.furigana}>{part.reading}</rt>
-          </ruby>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
-    </>
-  )
-}
-
-/** Teks Jepang dengan romaji di atas tiap suku kata dan kata yang bisa diketuk untuk melihat arti. */
+/** Teks Jepang dengan bacaan per huruf (romaji atau furigana) dan kata yang bisa diketuk untuk melihat arti. */
 export function HintText({
   text,
   newIds = [],
   openIds = [],
   hints: hintsProp = true,
   furigana = true,
-  group,
+  size,
+  balance = false,
+  lines,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
   const hints = hintsProp && taps
-  const segments = useMemo(() => pieces(tokenize(text, displayGlossary)), [text])
-  const needsFurigana = useFurigana()
-  const withFurigana = (segment: Segment) =>
-    furigana && isKanjiWord(segment) && needsFurigana(segment.text)
-  const romajiShown = useRomajiMode(group ?? [text], furigana)
-  // Bacaan berlaku untuk seluruh kalimat: begitu satu kata perlu bantuan, semua kata diberi bacaan supaya
-  // tidak ada kata yang bolong di tengah kalimat.
-  const furiganaShown = !romajiShown && segments.some(withFurigana)
-  const showRuby = romajiShown || furiganaShown
+  const reading = useReading()
+  const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
+  const hasKanjiReading = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
+  const showRuby = reading.romaji || (reading.furigana && furigana && hasKanjiReading)
+  const hideKanji = !furigana
   const [open, setOpen] = useState<number | null>(() => {
     if (!hints) return null
-    const index = segments.findIndex((segment) => openIds.includes(segment.gloss?.id ?? ''))
+    const index = words.findIndex((word) => openIds.includes(word.segment.gloss?.id ?? ''))
     return index >= 0 ? index : null
   })
   const root = useRef<HTMLSpanElement>(null)
@@ -168,61 +159,100 @@ export function HintText({
     else if (rect.left < gutter) setShift(gutter - rect.left)
   }, [open])
 
-  const content = (segment: Segment) => {
-    if (!showRuby || !isWord(segment.text)) return segment.text
-    // Soal cara baca kanji: bacaan kata berkanji tidak boleh tampil.
-    const hidden = !furigana && hasKanji(segment.text)
-    if (romajiShown) return <WordRomaji segment={segment} hidden={hidden} />
-    if (isKanjiWord(segment) && !hidden) return <Furigana segment={segment} />
-    return segment.text
-  }
+  // Kata beserta tanda baca sesudahnya satu kelompok, supaya tanda baca tidak pernah jatuh sendirian di baris baru.
+  const groups: { index: number; word: WordLetters; tail: WordLetters[] }[] = []
+  words.forEach((word, index) => {
+    const last = groups.at(-1)
+    const spaces = word.units.filter((unit) => unit.kind === 'space')
+    if (isMarkOnly(word) && last) {
+      const marks = word.units.filter((unit) => unit.kind !== 'space')
+      if (marks.length) last.tail.push({ segment: word.segment, units: marks })
+      // Spasi sesudah tanda baca tetap di luar kelompok supaya baris boleh patah di situ.
+      if (spaces.length && !showRuby)
+        groups.push({ index, word: { segment: word.segment, units: spaces }, tail: [] })
+      return
+    }
+    if (showRuby && spaces.length === word.units.length) return
+    groups.push({ index, word, tail: [] })
+  })
+
+  const body = (word: WordLetters) => (
+    <Letters
+      units={word.units}
+      reading={showRuby ? reading : NO_READING}
+      hideKanji={hideKanji}
+      ruby={showRuby}
+    />
+  )
 
   return (
-    <span ref={root} lang="ja" className={cx(styles.text, showRuby && styles.withRuby, className)}>
-      {segments.map((segment, index) => {
-        const { gloss } = segment
-        if (showRuby && SPACE.test(segment.text)) return null
+    <span
+      ref={root}
+      lang="ja"
+      className={cx(
+        styles.text,
+        showRuby && styles.withRuby,
+        size !== undefined && styles.sized,
+        balance && styles.balance,
+        className,
+      )}
+      data-lines={lines}
+      style={size !== undefined ? { fontSize: `var(${JP_TOKEN[size] ?? '--jp-base'})` } : undefined}
+    >
+      {groups.map(({ index, word, tail }) => {
+        const { gloss } = word.segment
+        const marks = tail.map((mark, at) => (
+          <Letters key={at} units={mark.units} reading={NO_READING} hideKanji ruby={showRuby} />
+        ))
+        const spaceOnly = word.units.every((unit) => unit.kind === 'space')
+        if (spaceOnly)
+          return <span key={index}>{word.units.map((unit) => unit.text).join('')}</span>
         if (!gloss || !hints) {
           return (
-            <span key={index} className={cx(isWord(segment.text) && styles.plainWord)}>
-              {content(segment)}
+            <span key={index} className={cx(styles.group, showRuby && styles.spaced)} data-word>
+              <span className={styles.inner}>{body(word)}</span>
+              {marks}
             </span>
           )
         }
         const isOpen = open === index
         const isNew = gloss.id !== undefined && newIds.includes(gloss.id)
         return (
-          <button
-            key={index}
-            type="button"
-            className={cx(styles.word, isNew && styles.wordNew)}
-            aria-expanded={isOpen}
-            onClick={() => {
-              setShift(0)
-              setOpen(isOpen ? null : index)
-            }}
-          >
-            {content(segment)}
-            {isOpen && (
-              <span
-                ref={popover}
-                role="tooltip"
-                lang="id"
-                className={styles.popover}
-                style={{ '--shift': `${shift}px` } as CSSProperties}
-              >
-                {gloss.meaning}
-                {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
-                {isKanjiWord(segment) && !showRuby && (
-                  <span className={styles.reading} lang="ja">
-                    {gloss.kana}
-                  </span>
-                )}
-              </span>
-            )}
-          </button>
+          <span key={index} className={cx(styles.group, styles.spaced)} data-word>
+            <button
+              type="button"
+              className={cx(styles.word, styles.inner, isNew && styles.wordNew)}
+              aria-expanded={isOpen}
+              onClick={() => {
+                setShift(0)
+                setOpen(isOpen ? null : index)
+              }}
+            >
+              {body(word)}
+              {isOpen && (
+                <span
+                  ref={popover}
+                  role="tooltip"
+                  lang="id"
+                  className={styles.popover}
+                  style={{ '--shift': `${shift}px` } as CSSProperties}
+                >
+                  {gloss.meaning}
+                  {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
+                  {gloss.kana && !showRuby && word.units.some((unit) => unit.kind === 'kanji') && (
+                    <span className={styles.reading} lang="ja">
+                      {gloss.kana}
+                    </span>
+                  )}
+                </span>
+              )}
+            </button>
+            {marks}
+          </span>
         )
       })}
     </span>
   )
 }
+
+const NO_READING: Reading = { romaji: false, furigana: false }

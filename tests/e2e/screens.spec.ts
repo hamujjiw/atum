@@ -307,16 +307,28 @@ test('surat: preset demo Siap surat menawarkan surat pertama', async ({ page }) 
   })
 })
 
-test('mode romaji: ubin susun kalimat tidak mencampur romaji dan furigana kana', async ({
+test('bacaan per huruf: setiap huruf ubin punya romajinya sendiri, furigana hanya di kanji', async ({
   page,
 }) => {
   await page.goto('/_komponen')
-  const tiles = page.getByTestId('tiles').first()
-  await expect(tiles.locator('rt').first()).toBeVisible()
-  const kinds = await tiles
-    .locator('rt')
-    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('lang')))
-  expect(kinds.length).toBe(4)
-  expect(new Set(kinds)).toEqual(new Set(['ja-Latn']))
-  await expect(tiles).toContainText('mimasu')
+  const [romaji, furigana] = [page.getByTestId('tiles').first(), page.getByTestId('tiles').nth(1)]
+  await expect(romaji.locator('rt').first()).toBeVisible()
+  const readings = await romaji
+    .locator('rt:not([class*="rtBlank"])')
+    .evaluateAll((nodes) => nodes.map((node) => [node.getAttribute('lang'), node.textContent]))
+  expect(readings.map(([, text]) => text)).toEqual([
+    'yo',
+    'ku',
+    'e',
+    'i',
+    'ga',
+    'o',
+    'mi',
+    'ma',
+    'su',
+  ])
+  expect(new Set(readings.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
+  // Romaji mati: hanya kanji yang diberi furigana kana.
+  // Satuan tanpa furigana punya bacaan kosong (rtBlank) supaya garis dasar dan tinggi sama.
+  await expect(furigana.locator('rt:not([class*="rtBlank"])')).toHaveText(['み'])
 })

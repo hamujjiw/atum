@@ -12,6 +12,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
+import { kanjiReadingMap } from '@/domain/readingLetters'
 import glossaryJson from '../../../content/glossary.json'
 import courseJson from '../../../content/stages.json'
 import itemsJson from '../../../content/items.json'
@@ -139,6 +140,9 @@ export const speechGlossary = new Map<string, Gloss>([
   ),
   ...glossary,
 ])
+
+/** Bacaan on dan kun tiap kanji, untuk membagi furigana dan romaji kelompok kanji per huruf. */
+export const kanjiReadings = kanjiReadingMap(itemList)
 
 /** Kanji yang diajarkan, dari huruf ke id butir SRS-nya. */
 export const kanjiChars = new Map(
