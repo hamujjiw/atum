@@ -1,6 +1,558 @@
 {
   "chats": [
     {
+      "unit": "f-u1",
+      "scene": "rumah",
+      "intro": "Kamu menginap di penginapan kecil di Fukuoka. {nama} pemilik penginapannya.",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Masih pagi. {nama} menyapamu di ruang depan.",
+            "jp": "おはようございます。"
+          },
+          "choices": ["おはようございます。", "こんばんは。", "おやすみなさい。"],
+          "answer": "おはようございます。",
+          "items": ["vocab:ohayou"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu menemukan kunci {nama} di bawah meja. {nama} berterima kasih.",
+            "jp": "どうもありがとうございます。"
+          },
+          "choices": ["どういたしまして。", "いってきます。", "おやすみなさい。"],
+          "answer": "どういたしまして。",
+          "items": ["vocab:douitashimashite"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Malamnya kamu pulang ke penginapan.",
+            "jp": "こんばんは。"
+          },
+          "choices": ["こんばんは。", "おはようございます。", "いってらっしゃい。"],
+          "answer": "こんばんは。",
+          "items": ["vocab:konbanwa"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Sudah larut. Kamu mau tidur.",
+            "jp": "おやすみなさい。"
+          },
+          "choices": ["おやすみなさい。", "こんにちは。", "いってきます。"],
+          "answer": "おやすみなさい。",
+          "items": ["vocab:oyasuminasai"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "f-u3",
+      "scene": "rumah",
+      "intro": "Kamu baru pindah ke asrama. {nama} penghuni kamar sebelah.",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kalian baru pertama kali bertemu.",
+            "jp": "はじめまして。"
+          },
+          "choices": ["よろしくおねがいします。", "おやすみなさい。", "いいえ、ちがいます。"],
+          "answer": "よろしくおねがいします。",
+          "items": ["vocab:yoroshiku"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu dari Indonesia.",
+            "jp": "にほんじんですか。"
+          },
+          "choices": [
+            "いいえ、インドネシアじんです。",
+            "はい、そうです。",
+            "こちらはたなかさんです。"
+          ],
+          "answer": "いいえ、インドネシアじんです。",
+          "items": ["pattern:jin", "vocab:iie", "vocab:indoneshia"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} kurang jelas mendengar jawabanmu.",
+            "jp": "すみません、もういちどおねがいします。"
+          },
+          "choices": [
+            "わたしはインドネシアじんです。",
+            "わたしはかんこくじんです。",
+            "ごめんなさい、わかりません。"
+          ],
+          "answer": "わたしはインドネシアじんです。",
+          "items": ["pattern:wa-desu", "pattern:jin", "vocab:watashi", "vocab:indoneshia"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} bercerita tentang asalnya.",
+            "jp": "わたしはかんこくじんです。"
+          },
+          "choices": ["そうですか。", "ごめんなさい。", "いってきます。"],
+          "answer": "そうですか。",
+          "items": ["pattern:desu-ka", "vocab:soudesu"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Sudah malam. {nama} masuk ke kamarnya.",
+            "jp": "おやすみなさい。"
+          },
+          "choices": ["おやすみなさい。", "おはようございます。", "はじめまして。"],
+          "answer": "おやすみなさい。",
+          "items": ["vocab:oyasuminasai"],
+          "typed": true
+        }
+      ]
+    },
+    {
+      "unit": "f-u5",
+      "scene": "restoran",
+      "intro": "Kamu duduk di kafe dekat stasiun. {nama} pelayan kafenya.",
+      "outfits": {
+        "them": "celemek"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu belum tahu mau minum apa.",
+            "jp": "いらっしゃいませ。"
+          },
+          "choices": [
+            "すみません、メニュー、おねがいします。",
+            "これはおちゃです。",
+            "はい、コーヒーです。"
+          ],
+          "answer": "すみません、メニュー、おねがいします。",
+          "items": ["vocab:sumimasen", "vocab:menyuu", "vocab:onegaishimasu"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Ada gambar minuman yang tidak kamu kenal.",
+            "jp": "メニュー、どうぞ。"
+          },
+          "choices": ["すみません、これはなんですか。", "ありがとう。またね。", "はい、どうぞ。"],
+          "answer": "すみません、これはなんですか。",
+          "items": [
+            "pattern:kore",
+            "pattern:wa-desu",
+            "pattern:desu-ka",
+            "vocab:sumimasen",
+            "vocab:kore",
+            "vocab:nan"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau minum jus.",
+            "jp": "それはジュースです。"
+          },
+          "choices": ["ジュースをください。", "これはコーヒーじゃないです。", "のみものは？"],
+          "answer": "ジュースをください。",
+          "items": ["pattern:wo-kudasai", "vocab:juusu"],
+          "typed": true,
+          "accept": ["ジュース、おねがいします。"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} salah membawa kopi. Kamu tadi memesan jus.",
+            "jp": "コーヒー、どうぞ。"
+          },
+          "choices": [
+            "すみません、ジュースをください。",
+            "コーヒー、おねがいします。",
+            "はい、どうぞ。"
+          ],
+          "answer": "すみません、ジュースをください。",
+          "items": ["pattern:wo-kudasai", "vocab:sumimasen", "vocab:juusu"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu tidak marah.",
+            "jp": "ごめんなさい。"
+          },
+          "choices": ["だいじょうぶです。", "いらっしゃいませ。", "これはなんですか。"],
+          "answer": "だいじょうぶです。",
+          "items": ["vocab:daijoubu"],
+          "typed": true,
+          "accept": ["いいえ、だいじょうぶです。"]
+        }
+      ]
+    },
+    {
+      "unit": "f-u7",
+      "scene": "stasiun",
+      "intro": "Kamu mau menitipkan tas di loker stasiun. {nama} petugas stasiunnya.",
+      "outfits": {
+        "them": "petugas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu ingin tahu biaya lokernya.",
+            "jp": "こんにちは。"
+          },
+          "choices": [
+            "ロッカーはひゃくえんですか。",
+            "ロッカーはさんばんです。",
+            "はい、いちです。"
+          ],
+          "answer": "ロッカーはひゃくえんですか。",
+          "items": [
+            "pattern:wa-desu",
+            "pattern:en",
+            "pattern:desu-ka",
+            "vocab:rokkaa",
+            "vocab:hyaku",
+            "vocab:en"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu membayar sekarang.",
+            "jp": "はい、ひゃくえんです。"
+          },
+          "choices": ["ひゃくえん、どうぞ。", "いいえ、せんえんです。", "これはロッカーですか。"],
+          "answer": "ひゃくえん、どうぞ。",
+          "items": ["vocab:hyaku", "vocab:en", "vocab:douzo"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Loker nomor tiga masih kosong.",
+            "jp": "なんばんですか。"
+          },
+          "choices": ["さんばん、おねがいします。", "ひゃくえんです。", "はい、いちです。"],
+          "answer": "さんばん、おねがいします。",
+          "items": ["vocab:san-3", "vocab:onegaishimasu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} menunjuk loker yang benar.",
+            "jp": "それはさんばんです。"
+          },
+          "choices": [
+            "どうもありがとうございます。",
+            "いいえ、ごばんです。",
+            "ろくばんをください。"
+          ],
+          "answer": "どうもありがとうございます。",
+          "items": ["vocab:doumo", "vocab:arigatou"]
+        }
+      ]
+    },
+    {
+      "unit": "f-u9",
+      "scene": "stasiun",
+      "intro": "Payungmu tertinggal di kereta. Kamu datang ke loket barang ketinggalan. {nama} petugasnya.",
+      "outfits": {
+        "them": "petugas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau bilang ada barangmu yang ketinggalan.",
+            "jp": "こんにちは。"
+          },
+          "choices": ["すみません、わすれものです。", "あれはほんです。", "このほんはやすいです。"],
+          "answer": "すみません、わすれものです。",
+          "items": ["vocab:sumimasen", "vocab:wasuremono"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Payung yang ditunjukkan {nama} bukan punyamu.",
+            "jp": "このかさですか。"
+          },
+          "choices": ["わたしのじゃないです。", "はい、わすれものです。", "それはなんですか。"],
+          "answer": "わたしのじゃないです。",
+          "items": ["pattern:no-mono", "pattern:ja-arimasen", "vocab:watashi"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Payungmu yang biru ada di rak sana.",
+            "jp": "じゃ、あれですか。"
+          },
+          "choices": ["あのかさはわたしのです。", "あれはかばんですか。", "わたしのです。"],
+          "answer": "あのかさはわたしのです。",
+          "items": [
+            "pattern:kono",
+            "pattern:wa-desu",
+            "pattern:no-mono",
+            "vocab:ano",
+            "vocab:kasa",
+            "vocab:watashi"
+          ],
+          "typed": true,
+          "accept": ["あれです。"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} memberikan payungmu.",
+            "jp": "はい、どうぞ。"
+          },
+          "choices": [
+            "わたしのかさです。ありがとうございます。",
+            "これはだれのかさですか。",
+            "かさをください。"
+          ],
+          "answer": "わたしのかさです。ありがとうございます。",
+          "items": ["pattern:no", "vocab:watashi", "vocab:kasa", "vocab:arigatou"]
+        }
+      ]
+    },
+    {
+      "unit": "f-u11",
+      "scene": "stasiun",
+      "intro": "Kamu baru turun dari kereta di stasiun besar. {nama} petugas stasiun yang ramah.",
+      "outfits": {
+        "them": "petugas"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mencari toilet dulu.",
+            "jp": "こんにちは。"
+          },
+          "choices": ["すみません、トイレは？", "トイレはあれです。", "これはトイレじゃないです。"],
+          "answer": "すみません、トイレは？",
+          "items": ["vocab:sumimasen", "vocab:toire"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "{nama} menunjuk papan toilet.",
+            "jp": "トイレはあれです。"
+          },
+          "choices": [
+            "どうもありがとうございます。",
+            "いいえ、びょういんです。",
+            "すみません、ホテルは？"
+          ],
+          "answer": "どうもありがとうございます。",
+          "items": ["vocab:doumo", "vocab:arigatou"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Sesudah itu kamu mau keluar lewat gerbang tiket.",
+            "jp": "どういたしまして。"
+          },
+          "choices": [
+            "すみません、かいさつは？",
+            "かいさつはあれです。",
+            "はい、エレベーターです。"
+          ],
+          "answer": "すみません、かいさつは？",
+          "items": ["vocab:sumimasen", "vocab:kaisatsu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Gerbang tiketnya kelihatan.",
+            "jp": "かいさつはあれです。"
+          },
+          "choices": ["はい、わかりました。", "あれはえきですか。", "いいえ、それはでぐちです。"],
+          "answer": "はい、わかりました。",
+          "items": ["vocab:hai", "vocab:wakarimashita"]
+        }
+      ]
+    },
+    {
+      "unit": "f-u13",
+      "scene": "toko",
+      "intro": "Kamu belanja di konbini. {nama} kasirnya.",
+      "outfits": {
+        "them": "celemek"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau membeli nasi kepal dan teh.",
+            "jp": "いらっしゃいませ。"
+          },
+          "choices": ["おにぎりとおちゃをください。", "ふくろは？", "あたためますか。"],
+          "answer": "おにぎりとおちゃをください。",
+          "items": ["pattern:to", "pattern:wo-kudasai", "vocab:onigiri", "vocab:ocha"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau nasi kepalnya hangat.",
+            "jp": "おにぎり、あたためますか。"
+          },
+          "choices": ["はい、おねがいします。", "いいえ、さんえんです。", "レシートは？"],
+          "answer": "はい、おねがいします。",
+          "items": ["vocab:hai", "vocab:onegaishimasu"],
+          "typed": true
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu membawa tas sendiri.",
+            "jp": "ふくろは？"
+          },
+          "choices": ["ふくろはだいじょうぶです。", "ふくろはさんえんです。", "カード、どうぞ。"],
+          "answer": "ふくろはだいじょうぶです。",
+          "items": ["pattern:wa-desu", "vocab:fukuro", "vocab:daijoubu"],
+          "typed": true
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu mau membayar pakai kartu.",
+            "jp": "ぜんぶでよんひゃくえんです。"
+          },
+          "choices": ["カード、いいですか。", "おにぎりです。", "このパンはいくらですか。"],
+          "answer": "カード、いいですか。",
+          "items": ["pattern:desu-ka", "vocab:kaado", "vocab:ii"]
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kartu bisa dipakai.",
+            "jp": "はい、カード、だいじょうぶです。"
+          },
+          "choices": ["じゃ、カード、おねがいします。", "レシートは？", "ふくろ、おねがいします。"],
+          "answer": "じゃ、カード、おねがいします。",
+          "items": ["vocab:ja", "vocab:kaado", "vocab:onegaishimasu"]
+        }
+      ]
+    },
+    {
+      "unit": "f-u15",
+      "scene": "jalan",
+      "intro": "Kamu naik taksi. Hotelmu ada di depan stasiun. {nama} sopir taksinya.",
+      "turns": [
+        {
+          "id": "t1",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu menyebut tujuanmu.",
+            "jp": "どうぞ。"
+          },
+          "choices": ["えきまえまでおねがいします。", "ホテルはあそこです。", "バスはやすいです。"],
+          "answer": "えきまえまでおねがいします。",
+          "items": ["pattern:made-onegai", "vocab:ekimae", "vocab:onegaishimasu"],
+          "typed": true,
+          "accept": ["ホテルまでおねがいします。"]
+        },
+        {
+          "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu ingin tahu ongkosnya.",
+            "jp": "はい、えきまえまでです。"
+          },
+          "choices": ["えきまえまでいくらですか。", "いいえ、タクシーです。", "じてんしゃです。"],
+          "answer": "えきまえまでいくらですか。",
+          "items": ["pattern:made-onegai", "pattern:ikura", "vocab:ekimae", "vocab:ikura"]
+        },
+        {
+          "id": "t3",
+          "type": "L04",
+          "prompt": {
+            "id": "Ongkosnya pas dengan uangmu.",
+            "jp": "にせんえんです。"
+          },
+          "choices": ["はい、わかりました。", "いいえ、タクシーです。", "くるまはあそこです。"],
+          "answer": "はい、わかりました。",
+          "items": ["vocab:hai", "vocab:wakarimashita"]
+        },
+        {
+          "id": "t4",
+          "type": "L04",
+          "prompt": {
+            "id": "Hotelnya sudah kelihatan. Kamu mau turun di sini.",
+            "jp": "ホテルはあそこです。"
+          },
+          "choices": [
+            "ここでいいです。",
+            "ホテルはどこですか。",
+            "くるまですか、じてんしゃですか。"
+          ],
+          "answer": "ここでいいです。",
+          "items": ["vocab:kokodeiidesu"],
+          "typed": true
+        },
+        {
+          "id": "t5",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu membayar, lalu {nama} memberi kembalian.",
+            "jp": "おつり、どうぞ。"
+          },
+          "choices": [
+            "おつり、ありがとうございます。",
+            "えきまでおねがいします。",
+            "バスはどこですか。"
+          ],
+          "answer": "おつり、ありがとうございます。",
+          "items": ["vocab:otsuri", "vocab:arigatou"]
+        }
+      ]
+    },
+    {
       "unit": "u3",
       "scene": "stasiun",
       "intro": "Kamu menunggu kereta di stasiun Hiroshima. {nama} juga menunggu di sebelahmu.",

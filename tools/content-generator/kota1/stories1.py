@@ -29,7 +29,7 @@ story('f-u2', 'Malam di penginapan', 'A night at the inn', [
           [line('mochi', 'おやすみなさい。'), line('me', 'おやすみなさい。')]),
 ], [
     ask('Kapan kucingmu tiba di penginapan?', 'When does your cat arrive at the inn?',
-        'Malam hari', 'In the evening', [('Pagi hari', 'In the morning'), ('Siang hari', 'At noon')]),
+        'Malam hari', 'At night', [('Pagi hari', 'In the morning'), ('Siang hari', 'At noon')]),
     ask('Kucingmu minta Mochi melakukan apa?', 'What does your cat ask Mochi to do?',
         'Mengulang pelan-pelan', 'Say it again slowly',
         [('Membawakan teh', 'Bring some tea'), ('Menutup pintu', 'Close the door')]),
