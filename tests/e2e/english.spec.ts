@@ -8,7 +8,7 @@ import {
   summaryNext,
 } from './helpers.ts'
 
-const NEW_LETTER = /New character/
+const NEW_WORD = /New word/
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -47,8 +47,8 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Skip').click()
   await button(page, 'Start learning').click()
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
-  // Sesi pertama dibuka dengan kartu huruf baru yang ikut berbahasa Inggris.
-  await expect(page.getByText(NEW_LETTER).first()).toBeVisible()
+  // Sesi pertama dibuka dengan soal kata baru yang ikut berbahasa Inggris.
+  await expect(page.getByText(NEW_WORD).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')
   for (let card = 0; card < 4 && !(await choices.count()); card += 1) {
@@ -73,7 +73,9 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
   await button(page, 'Maybe later').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Lesson 1, Something to drink/ })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: /^Lesson 1, Greet people, continue/ }),
+  ).toBeVisible()
 })
 
 test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {

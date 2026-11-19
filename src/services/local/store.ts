@@ -124,9 +124,9 @@ interface CourseUnitLite {
   stage: number
   lessons: { id: string; sessions?: number }[]
 }
-const NEW_UNITS = (courseJson as unknown as Course).stages.flatMap(
-  (stage) => stage.units as unknown as CourseUnitLite[],
-)
+const NEW_UNITS = (courseJson as unknown as Course).stages
+  .flatMap((stage) => stage.units as unknown as CourseUnitLite[])
+  .filter((unit) => unit.id in fukuokaMap.new)
 const NEW_STAGE_UNITS = fukuokaMap.stages as Record<string, string[]>
 const OLD_UNIT_ITEMS = fukuokaMap.old as Record<string, string[]>
 const NEW_UNIT_ITEMS = fukuokaMap.new as Record<string, string[]>
