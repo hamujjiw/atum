@@ -1,5 +1,9 @@
 import { expect, test } from './base.ts'
+import { HIDDEN_CITIES } from '../../src/domain/city'
 import { applyPreset } from './helpers'
+
+// Kobe disembunyikan sampai siap (HIDDEN_CITIES); tesnya otomatis aktif lagi begitu penanda dikosongkan.
+const kobeHidden = HIDDEN_CITIES.includes('kobe')
 
 const button = (page: import('@playwright/test').Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -38,6 +42,7 @@ test('kota: layar pilih kota menampilkan Fukuoka dan Hiroshima yang masih terkun
 test('kota: Kobe tampil terkunci di daftar kota dan membuka tes tiket dari Okayama', async ({
   page,
 }) => {
+  test.skip(kobeHidden, 'Kobe disembunyikan sementara')
   await applyPreset(page, /^Siap tes tiket/)
   await page.goto('/kota')
   const kobe = page.getByRole('button', { name: /Papan stasiun Kobe/ })
@@ -66,6 +71,7 @@ test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka'
 test('kota: tamat Okayama, kucing tiba di Kobe lalu peta Kobe sampai Tahap 8 terbuka', async ({
   page,
 }) => {
+  test.skip(kobeHidden, 'Kobe disembunyikan sementara')
   await applyPreset(page, /^Mulai Kobe/)
   await expect(page).toHaveURL(/\/tiba\?kota=kobe/)
   await button(page, 'Lewati').click()
