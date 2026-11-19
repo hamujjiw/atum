@@ -4,7 +4,7 @@ import type { ChoiceQuestion } from '@/domain/content'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
-import { useChoiceSize, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
+import { useChoiceSize, useChoiceSizes, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
@@ -102,10 +102,10 @@ export function ChoiceExercise({
       )) ||
     (kanjiDrill && choices.every((choice) => [...choice].length === 1))
   const introducing = hintIds.length > 0
-  // Ukuran huruf dari jumlah huruf pilihan terpanjang (Pedoman tata letak soal, bagian 4); satu ukuran per soal.
+  // Ukuran huruf tiap pilihan dari jumlah hurufnya sendiri (Pedoman tata letak soal, bagian 4); kotaknya seragam.
   const { column } = useViewport()
   const jpChoices = choices.filter((choice) => isJapanese(choice) && !kanaTexts.has(choice))
-  const choiceSize = useChoiceSize(grid || picture ? 'card' : 'list', jpChoices)
+  const choiceSizeOf = useChoiceSizes(grid || picture ? 'card' : 'list', jpChoices)
   const promptSize = useChoiceSize('learn', question.type === 'L01' ? [question.prompt.jp] : [])
   const fillText =
     question.type === 'L09' ? question.prompt.before + question.answer + question.prompt.after : ''
@@ -245,7 +245,7 @@ export function ChoiceExercise({
         text={choice}
         hints={false}
         furigana={!kanjiDrill}
-        size={choiceSize}
+        size={choiceSizeOf(choice)}
         className={styles.rubyBox}
       />
     )
@@ -359,7 +359,7 @@ export function ChoiceExercise({
                   <HintText
                     text={choice}
                     hints={false}
-                    size={choiceSize}
+                    size={choiceSizeOf(choice)}
                     className={styles.rubyBox}
                   />
                 </span>

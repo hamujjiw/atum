@@ -9,8 +9,8 @@ import playerStyles from '@/components/player/Player.module.css'
 import { ChoiceButton } from '@/components/ui'
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion, Question } from '@/domain/content'
 import { collect, type Entry } from './sweepData'
-import { isCapitalWord } from '@/domain/layoutScale'
-import { useChoiceSize } from '@/hooks/useLayoutScale'
+import { isCapitalWord, letterCount, sizeByCount } from '@/domain/layoutScale'
+import { useChoiceSizes } from '@/hooks/useLayoutScale'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import chatStyles from '@/screens/chat/Chat.module.css'
@@ -32,10 +32,10 @@ function answerOf(question: Question): string | undefined {
 }
 
 function ChatChoices({ choices }: { choices: string[] }) {
-  const size = useChoiceSize('list', choices)
+  const sizeOf = useChoiceSizes('list', choices)
   return choices.map((choice) => (
     <ChoiceButton key={choice} lang="ja" state="idle" className={chatStyles.choice}>
-      <HintText text={choice} hints={false} size={size} />
+      <HintText text={choice} hints={false} size={sizeOf(choice)} />
     </ChoiceButton>
   ))
 }
@@ -92,8 +92,11 @@ function Sample({ entry, filled }: { entry: Entry; filled: boolean }) {
   )
 }
 
-if (typeof window !== 'undefined')
-  (window as unknown as { __capital: typeof isCapitalWord }).__capital = isCapitalWord
+if (typeof window !== 'undefined') {
+  const w = window as unknown as { __capital: typeof isCapitalWord; __fit: unknown }
+  w.__capital = isCapitalWord
+  w.__fit = { count: letterCount, size: sizeByCount }
+}
 
 export function ReadingSweep() {
   const [params] = useSearchParams()

@@ -12,7 +12,7 @@ letak soal). Angka di sini menggantikan angka yang berbeda di dokumen-dokumen it
 2. **Ukuran wajar, bukan besar.** Kana di kartu dan ubin 16 sampai 22 px. Hanya soal satu huruf dan kartu kenalan
    yang besar.
 3. **Ukuran mengikuti panjang teks, dengan ambang yang pasti.** Ukuran dipilih dari jumlah huruf (bukan diukur
-   ulang di browser), jadi sama di semua HP dan bisa diuji. Satu soal memakai satu ukuran untuk semua pilihannya.
+   ulang di browser), jadi sama di semua HP dan bisa diuji. Tiap teks memakai ukuran dari panjangnya sendiri, sedangkan kotak sejenis satu soal tetap sama besar.
 4. **Kartu setinggi isinya.** Tidak ada tinggi minimum yang hanya mengisi ruang. Kartu sebaris sama tinggi.
 5. **Romaji tepat di atas hurufnya dan tidak merenggangkan huruf.**
 6. **Kalimat satu baris kalau mungkin.** Ruang mendatar dimaksimalkan dulu, lalu ukuran diturunkan, dan baru patah di antara kata (seimbang) kalau di 16 px pun tidak muat (bagian 4a).
@@ -58,7 +58,12 @@ ubah token lama, lalu periksa tab Kata dan Huruf dengan tangkapan layar.
 ## 4. Ukuran teks Jepang menurut panjang
 
 "Huruf" = jumlah karakter kana dan kanji, tanpa tanda baca dan spasi (いらっしゃいませ = 8). Ruang yang
-dihitung: lebar dalam kartu di 360 px. Untuk soal dengan beberapa pilihan, ambangnya dari pilihan terpanjang.
+dihitung: lebar dalam kartu di 360 px. Ambang dihitung per teks, dari jumlah huruf teks itu sendiri. Kotak sejenis
+dalam satu soal (kartu pilihan, kartu pasangkan, pilihan dengar, ubin bank kata Jepang) sama besar: lebarnya dari
+kolom, tingginya setinggi kotak tertinggi (`grid-auto-rows: 1fr`, ubin bank kata memakai `--tile-h` dari ukuran
+terbesar). Yang mengecil hanya huruf teks yang lebih panjang; teks pendek di soal yang sama tetap besar. Contoh: kartu
+ソル, ウソ, ソウル sama besar, ソウル berhuruf lebih kecil. Kalau satu teks tetap tidak muat di ambangnya, hanya teks itu
+yang turun lagi (16 px paling kecil). Lebar ubin bank kata tetap mengikuti isi (pilihan pemilik masih ditunggu).
 
 | Tempat | Ruang di 360 px | Ambang dan ukuran | Desktop (≥ 1024 px) |
 | --- | ---: | --- | --- |
@@ -160,7 +165,7 @@ Semua warna dari `tokens.css`, terang dan gelap.
   Penilaian tidak berubah.
 - Ubin Jepang tidak memuat tanda baca akhir yang hanya ada di ubin terakhir (kalau ada, tanda baca masuk ke garis
   jawaban, bukan ubin).
-- Semua ubin satu soal memakai ukuran yang sama.
+- Semua ubin Jepang satu soal sama tinggi; ukuran huruf tiap ubin dari panjang teksnya sendiri.
 
 ## 8. Pemeriksaan otomatis
 
@@ -178,7 +183,7 @@ romaji Nyala dan Mati, plus satu lebar desktop 1280:
 | 7 | Hierarki | warna huruf = `--color-text`, warna `rt` = muted, `rt` 13 px dan tidak 700, huruf ≥ 16 px |
 | 8 | Tanpa tanda baca yatim | setiap 。、？！ berada di baris yang sama dengan huruf sebelumnya |
 | 9 | Tanpa bocoran kapital | di bank kata Indonesia, ubin berhuruf kapital hanya nama diri |
-| 10 | Satu ukuran per soal | semua pilihan atau ubin satu soal berukuran sama |
+| 10 | Kotak seragam, huruf per teks | dalam satu soal kotak sejenis selisih lebar dan tinggi ≤ 1 px; ukuran tiap teks ≤ ambang jumlah hurufnya sendiri dan tidak lebih kecil dari teks yang lebih panjang |
 | 11 | Muat tanpa gulir | layar soal muat di 375 x 660 (sudah di `screens.spec.ts`) |
 
 Selain otomatis: tangkapan layar setiap jenis soal (L01 sampai L09, kartu belajar, umpan balik benar dan salah,

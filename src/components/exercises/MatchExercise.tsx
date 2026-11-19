@@ -3,7 +3,7 @@ import type { MatchQuestion } from '@/domain/content'
 import { kanaTexts } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { shuffle } from '@/domain/shuffle'
-import { useChoiceSize } from '@/hooks/useLayoutScale'
+import { useChoiceSizes } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { t } from '@/strings'
@@ -27,8 +27,8 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
     () => shuffle(question.pairs.map((pair, index) => ({ text: pair[1], index }))),
     [question],
   )
-  // Satu ukuran untuk semua kartu Jepang satu soal, dari kartu terpanjang (Pedoman bagian 4).
-  const size = useChoiceSize(
+  // Ukuran tiap kartu Jepang dari panjang tekstnya sendiri; kartu tetap sama besar (Pedoman bagian 4).
+  const sizeOf = useChoiceSizes(
     'card',
     question.pairs.map((pair) => pair[0]).filter((text) => !kanaTexts.has(text)),
   )
@@ -112,7 +112,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
             text={entry.text}
             hints={false}
             furigana={!kanjiDrill}
-            size={size}
+            size={sizeOf(entry.text)}
             className={styles.rubyBox}
           />
         ) : (

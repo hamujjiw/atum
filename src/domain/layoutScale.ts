@@ -152,26 +152,23 @@ export function fitLine(
   return sizes.find((size) => lineWidth(groups, size, reading) <= room)
 }
 
-/** Ukuran satu soal untuk beberapa pilihan: ambang bagian 4, lalu turun selama pilihan terlebar tidak muat. */
-export function fitChoices(
+/** Ukuran satu teks: ambang jumlah hurufnya sendiri (bagian 4), lalu turun selama teks itu tidak muat di `room`. */
+export function fitText(
   kind: FitKind,
-  texts: readonly string[],
-  groupsOf: (text: string) => LetterUnit[][],
+  text: string,
+  groups: readonly (readonly LetterUnit[])[],
   reading: Reading,
   room: number,
   desktop: boolean,
 ): number {
-  const count = Math.max(0, ...texts.map(letterCount))
-  let size = sizeByCount(kind, count, desktop)
-  const all = texts.map(groupsOf)
-  const fits = (candidate: number) =>
-    all.every((groups) => {
-      // Satu kata lebih lebar dari kartu boleh patah; yang diukur adalah kata terlebar kalau kalimat bisa patah.
-      const widest = Math.max(0, ...groups.map((group) => groupWidth(group, candidate, reading)))
-      return kind === 'card' || kind === 'bank'
-        ? widest <= room
-        : lineWidth(groups, candidate, reading) <= room || widest <= room
-    })
+  let size = sizeByCount(kind, letterCount(text), desktop)
+  const fits = (candidate: number) => {
+    // Satu kata lebih lebar dari kartu boleh patah; yang diukur adalah kata terlebar kalau kalimat bisa patah.
+    const widest = Math.max(0, ...groups.map((group) => groupWidth(group, candidate, reading)))
+    return kind === 'card' || kind === 'bank'
+      ? widest <= room
+      : lineWidth(groups, candidate, reading) <= room || widest <= room
+  }
   while (size > SIZE_FLOOR && !fits(size)) size -= 2
   return Math.max(SIZE_FLOOR, size)
 }

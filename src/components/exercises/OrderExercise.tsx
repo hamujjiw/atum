@@ -9,7 +9,7 @@ import {
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import { useChoiceSize, useViewport } from '@/hooks/useLayoutScale'
+import { useChoiceSize, useChoiceSizes, useViewport } from '@/hooks/useLayoutScale'
 import { hasKanji } from '@/domain/hints'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
@@ -55,8 +55,10 @@ export function OrderExercise({
   const reading = useReading()
   const { prompt } = question
   const translating = isTranslateOrder(question)
-  // Satu ukuran untuk semua ubin Jepang satu soal (Pedoman bagian 4); ubin Indonesia selalu 16 px.
-  const tileSize = useChoiceSize('bank', translating ? [] : bank, column - 28)
+  // Ukuran tiap ubin Jepang dari panjang tekstnya sendiri (Pedoman bagian 4); ubin Indonesia selalu 16 px.
+  const tileTexts = translating ? [] : bank
+  const tileSizeOf = useChoiceSizes('bank', tileTexts, column - 28)
+  const tileSize = useChoiceSize('bank', tileTexts, column - 28)
   // Tinggi ubin tetap (huruf + bacaan + padding + garis), supaya setiap ubin duduk tepat di garis jawabannya.
   const rubied =
     reading.romaji || (reading.furigana && !question.kana && bank.some((token) => hasKanji(token)))
@@ -142,13 +144,17 @@ export function OrderExercise({
       <HintText
         text={text}
         hints={false}
-        size={tileSize}
+        size={tileSizeOf(token)}
         furigana={!question.kana}
         className={styles.rubyBox}
       />
     )
   }
-  const tileStyle = translating
+  const tileStyleOf = (token: string) =>
+    translating
+      ? undefined
+      : ({ fontSize: `var(${JP_TOKEN[tileSizeOf(token)] ?? '--jp-base'})` } as CSSProperties)
+  const endStyle = translating
     ? undefined
     : ({ fontSize: `var(${JP_TOKEN[tileSize] ?? '--jp-base'})` } as CSSProperties)
   const areaStyle = { '--tile-h': `${tileHeight}px` } as CSSProperties
@@ -189,7 +195,7 @@ export function OrderExercise({
               correct && styles.win,
             )}
             style={{
-              ...tileStyle,
+              ...tileStyleOf(bank[index] ?? ''),
               ...(correct ? ({ '--i': order } as CSSProperties) : null),
             }}
             disabled={checked}
@@ -199,7 +205,7 @@ export function OrderExercise({
           </button>
         ))}
         {endMark && picked.length > 0 && (
-          <span className={styles.endMark} lang="ja" style={tileStyle}>
+          <span className={styles.endMark} lang="ja" style={endStyle}>
             {endMark.mark}
           </span>
         )}
@@ -218,7 +224,7 @@ export function OrderExercise({
                 translating && styles.tokenWord,
                 used && styles.tokenEmpty,
               )}
-              style={tileStyle}
+              style={tileStyleOf(token)}
               disabled={checked || used}
               aria-hidden={used || undefined}
               tabIndex={used ? -1 : undefined}

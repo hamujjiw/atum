@@ -462,16 +462,19 @@
   align-content: flex-start;
   gap: 8px;
   /* Dua baris setinggi ubin + 8 px; garis di bawah tiap baris, jaraknya mengikuti tinggi ubin (--tile-h). */
-  min-height: calc(var(--tile-h) * 2 + 8px + 8px);
+  min-height: calc(var(--tile-h) * 2 + 8px + 12px);
   padding-top: 4px;
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(100% - 2px),
-    var(--color-border) calc(100% - 2px)
-  );
-  background-repeat: repeat-y;
-  background-position: 0 4px;
-  background-size: 100% calc(var(--tile-h) + 8px);
+  background-image:
+    linear-gradient(var(--color-border), var(--color-border)),
+    linear-gradient(var(--color-border), var(--color-border));
+  background-repeat: no-repeat;
+  /* Garis tepat di bawah bayangan ubin (tinggi + 4 padding + 4 bayangan + 2 jarak). */
+  background-position:
+    0 calc(var(--tile-h) + 10px),
+    0 calc(var(--tile-h) * 2 + 18px);
+  background-size:
+    100% 2px,
+    100% 2px;
 }
 
 .bank {
@@ -858,25 +861,6 @@
 
 .pairs .pairOn {
   background: var(--color-success);
-}
-
-.answerArea {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: var(--space-2);
-  min-height: 124px;
-  padding-top: 4px;
-  background-image:
-    linear-gradient(var(--color-border), var(--color-border)),
-    linear-gradient(var(--color-border), var(--color-border));
-  background-repeat: no-repeat;
-  background-position:
-    0 60px,
-    0 122px;
-  background-size:
-    100% 2px,
-    100% 2px;
 }
 
 .bank {
@@ -1442,4 +1426,19 @@
   .bubble {
     margin-bottom: 10px;
   }
+}
+
+/*
+ * Kotak sejenis dalam satu soal sama besar (Pedoman bagian 4): lebar dari kolom, tinggi dari baris tertinggi.
+ * Yang berubah per teks hanya ukuran hurufnya.
+ */
+.grid,
+.pictureGrid,
+.matchGrid {
+  grid-auto-rows: 1fr;
+}
+
+.list {
+  display: grid;
+  grid-auto-rows: 1fr;
 }

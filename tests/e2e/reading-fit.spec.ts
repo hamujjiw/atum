@@ -9,6 +9,7 @@ const PARTS = 40
 const SIZES = [
   { width: 360, height: 640 },
   { width: 375, height: 660 },
+  { width: 1280, height: 800 },
 ]
 
 interface Report {
@@ -42,7 +43,13 @@ for (const size of SIZES)
           Promise.all(document.getAnimations().map((animation) => animation.finished)),
         )
         const report: Report = await page.evaluate(() => {
-          const w = window as unknown as { __capital: (word: string) => boolean }
+          const w = window as unknown as {
+            __capital: (word: string) => boolean
+            __fit: {
+              count: (text: string) => number
+              size: (kind: string, count: number, desktop: boolean) => number
+            }
+          }
           const out: Report = { texts: 0, failures: [] }
           const slack = 1
           const outside = (inner: DOMRect, outer: DOMRect) =>
@@ -81,13 +88,18 @@ for (const size of SIZES)
             for (const { card, box } of sized) {
               // Ubin bank kata punya tinggi tetap (--tile-h) yang diperiksa terhadap garis jawabannya.
               if (/token|_word_/.test(card.className)) continue
-              const row = sized.filter((other) => Math.abs(other.box.top - box.top) < 2)
-              const inner = card.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
+              // Kotak sejenis satu soal sama tinggi, setinggi yang tertinggi isinya.
+              const row = sized
               // Tinggi baris 1.3 menambah sekitar 0,3 × ukuran huruf di atas kotak huruf yang diukur Range.
-              const lead =
-                (inner ? parseFloat(getComputedStyle(inner).fontSize) * 0.3 : 0) +
-                // Teks Indonesia dua baris di pasangan: tinggi baris 1.5 lebih besar dari kotak yang diukur Range.
-                (/matchTile/.test(card.className) ? 8 : 0)
+              const leadOf = (el: HTMLElement) => {
+                const inner = el.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
+                return (
+                  (inner ? parseFloat(getComputedStyle(inner).fontSize) * 0.3 : 0) +
+                  // Teks Indonesia dua baris di pasangan: tinggi baris 1.5 lebih besar dari kotak yang diukur Range.
+                  (/matchTile/.test(el.className) ? 8 : 0)
+                )
+              }
+              const lead = Math.max(...sized.map((other) => leadOf(other.card)))
               const allowed = Math.max(...row.map((other) => other.need)) + 3 + lead
               if (box.height > allowed)
                 out.failures.push(
@@ -260,17 +272,51 @@ for (const size of SIZES)
                   out.failures.push(`${key}: ubin 「${tile.textContent}」 tidak di garis jawaban`)
               }
             }
-            // 10: satu ukuran per soal (per papan pilihan, ubin, dan pasangan)
+            // 10: kotak sejenis sama besar (selisih ≤ 1 px), hanya hurufnya yang berbeda: ukuran tiap teks
+            // adalah fungsi dari jumlah hurufnya sendiri (tidak lebih besar dari ambangnya, tidak naik untuk
+            // teks yang lebih panjang, dan sama untuk teks sepanjang itu).
             for (const group of section.querySelectorAll<HTMLElement>(
               '[role="group"], [class*="matchGrid"]',
             )) {
-              const sizes = new Set(
-                [...group.querySelectorAll<HTMLElement>('button [lang="ja"][class*="text"]')].map(
-                  (el) => getComputedStyle(el).fontSize,
-                ),
-              )
-              if (sizes.size > 1)
-                out.failures.push(`${key}: ukuran pilihan tidak seragam ${[...sizes]}`)
+              const isBank = /bank|answerArea/.test(group.className)
+              const boxes = [...group.querySelectorAll<HTMLElement>(':scope > button')]
+              if (boxes.length > 1) {
+                const rects = boxes.map((box) => box.getBoundingClientRect())
+                const heights = rects.map((rect) => rect.height)
+                if (Math.max(...heights) - Math.min(...heights) > 1)
+                  out.failures.push(`${key}: tinggi kotak tidak seragam ${heights.map(Math.round)}`)
+                if (!isBank) {
+                  const spanning = /grid|Grid/.test(group.className) && boxes.length % 2 === 1
+                  const same = (spanning ? rects.slice(0, -1) : rects).map((rect) => rect.width)
+                  if (same.length && Math.max(...same) - Math.min(...same) > 1)
+                    out.failures.push(`${key}: lebar kotak tidak seragam ${same.map(Math.round)}`)
+                }
+              }
+              const kind = isBank
+                ? 'bank'
+                : /matchGrid|grid|Grid/.test(group.className)
+                  ? 'card'
+                  : 'list'
+              const seen: { count: number; size: number; text: string }[] = []
+              for (const el of group.querySelectorAll<HTMLElement>(
+                'button [lang="ja"][class*="text"], button[lang="ja"] [class*="text"]',
+              )) {
+                const text = el.textContent ?? ''
+                const clone = el.cloneNode(true) as HTMLElement
+                clone.querySelectorAll('rt').forEach((rt) => rt.remove())
+                const own = w.__fit.count(clone.textContent ?? '')
+                const size = px(getComputedStyle(el).fontSize)
+                const top = w.__fit.size(kind, own, window.innerWidth >= 1024)
+                if (size > top + 0.5)
+                  out.failures.push(`${key}: 「${text}」 ${size} px melebihi ambangnya ${top}`)
+                seen.push({ count: own, size, text })
+              }
+              for (const x of seen)
+                for (const y of seen)
+                  if (x.count < y.count && x.size < y.size - 0.5)
+                    out.failures.push(
+                      `${key}: 「${x.text}」 lebih pendek tapi lebih kecil dari 「${y.text}」`,
+                    )
             }
             // 9: kapital di bank kata Indonesia hanya nama diri
             for (const tile of section.querySelectorAll<HTMLElement>(

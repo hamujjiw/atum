@@ -18,7 +18,7 @@ import { collect } from './sweepData'
 /**
  * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau
  * lembar umpan balik), dipakai untuk tangkapan layar tata letak. Parameter: `q` (teks yang dimuat soal), `type`,
- * `n` (urutan kecocokan), `state` (idle, picked, right, wrong), `romaji=0`, `theme=dark`.
+ * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`.
  */
 const noop = () => undefined
 
@@ -71,7 +71,12 @@ export function QuestionShot() {
           : null
     : null
   const order = question.type === 'L06' ? (question as OrderQuestion) : null
-  const picked = order && state !== 'idle' ? order.tokens.map((_, index) => index) : []
+  const picked =
+    order && state !== 'idle'
+      ? order.tokens
+          .map((_, index) => index)
+          .slice(0, state === 'half' ? Math.ceil(order.tokens.length / 2) : undefined)
+      : []
   return (
     <AidContext value={{ ...FULL_AID, romaji }}>
       <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
