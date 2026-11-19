@@ -1,5 +1,13 @@
 import { useMemo } from 'react'
-import { balance, CLOSET_VERSION, emptyCloset, shopReady, type Closet } from '@/domain/closet'
+import {
+  adminCloset,
+  balance,
+  CLOSET_VERSION,
+  emptyCloset,
+  shopReady,
+  type Closet,
+} from '@/domain/closet'
+import { useAdmin } from './useAdmin'
 import { useAppState } from './useAppState'
 import { useCourseView } from './useCourseView'
 
@@ -7,7 +15,9 @@ const EMPTY = emptyCloset(CLOSET_VERSION)
 
 /** Kostum yang dimiliki, koban yang dibelanjakan, dan koban bonus. */
 export function useCloset(): Closet {
-  return useAppState().user?.closet ?? EMPTY
+  const closet = useAppState().user?.closet ?? EMPTY
+  const admin = useAdmin()
+  return useMemo(() => (admin ? adminCloset(closet) : closet), [admin, closet])
 }
 
 /** Saldo koban: XP total + koban bonus - koban yang sudah dibelanjakan. */

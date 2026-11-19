@@ -721,7 +721,8 @@ export const progressService: ProgressService = {
     store.setState((state) => {
       const closet = state.user?.closet
       if (!state.user || !closet) return state
-      const next = setWear(closet, id)
+      const admin = state.auth.admin === true || (state.demo.admin === true && !state.auth.uid)
+      const next = setWear(closet, id, admin)
       return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
     })
   },

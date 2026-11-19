@@ -3,8 +3,10 @@ import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
 import { CLOSET_VERSION, legacyCloset, migrateSetCloset } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
+import { FIRST_UNIT } from '@/domain/city'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
+import fukuokaMap from '../../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import courseJson from '../../../content/stages.json' with { type: 'json' }
 
 const KEY = 'atum:v1'
@@ -112,7 +114,93 @@ function splitUnits(state: AppState): AppState {
   }
   return {
     ...state,
-    user: { ...user, contentVersion: CURRICULUM_VERSION },
+    user: { ...user, contentVersion: 9 },
+    progress: { ...state.progress, lessons, units },
+  }
+}
+
+interface CourseUnitLite {
+  id: string
+  stage: number
+  lessons: { id: string; sessions?: number }[]
+}
+const NEW_UNITS = (courseJson as unknown as Course).stages.flatMap(
+  (stage) => stage.units as unknown as CourseUnitLite[],
+)
+const NEW_STAGE_UNITS = fukuokaMap.stages as Record<string, string[]>
+const OLD_UNIT_ITEMS = fukuokaMap.old as Record<string, string[]>
+const NEW_UNIT_ITEMS = fukuokaMap.new as Record<string, string[]>
+/** Kunci progres kota sesudah Fukuoka: pelajaran atau unit di Hiroshima dan seterusnya. */
+const LATER_CITY_KEY = /^(k[2-9]-|u\d+|cerita-k[2-9]-|cerita-u\d+)/
+
+/**
+ * Versi 10: Fukuoka disusun ulang jadi `f-u1` sampai `f-u16` (id `k1-u*` tidak dipakai lagi). Yang sudah lewat
+ * Fukuoka (tiket Hiroshima lulus atau ada progres di kota sesudahnya) mendapat semua unit, pelajaran, dan ujian
+ * tahap baru. Yang masih di tengah Fukuoka mendapat unit baru yang semua butirnya sudah diajarkan di unit lama
+ * yang ia tamatkan. Hafalan SRS, XP, streak, koban, kostum, lencana, surat, dan riwayat tidak disentuh, kecuali
+ * lencana `jago-katakana` yang dipetakan ke `penunjuk-jalan` (Tahap 19).
+ */
+function remapFukuoka(state: AppState, now: number): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= 10) return state
+  const lessons = { ...state.progress.lessons }
+  const units = { ...state.progress.units }
+  const oldKey = (id: string) => /^(cerita-)?k1-u\d+/.test(id)
+  const taught = new Set<string>()
+  for (const [unit, items] of Object.entries(OLD_UNIT_ITEMS)) {
+    const done = Object.entries(lessons).filter(
+      ([id, lesson]) => id.startsWith(`${unit}-l`) && lesson.completedAt !== null,
+    ).length
+    if (units[unit]?.status === 'completed' || done >= 4) items.forEach((item) => taught.add(item))
+  }
+  const past =
+    units['tiket-hiroshima']?.status === 'completed' ||
+    Object.keys(lessons).some((id) => LATER_CITY_KEY.test(id)) ||
+    Object.keys(units).some((id) => LATER_CITY_KEY.test(id))
+  const completeUnit = (unit: CourseUnitLite) => {
+    for (const lesson of unit.lessons) {
+      const old = lessons[lesson.id]
+      lessons[lesson.id] = {
+        completedAt: old?.completedAt ?? now,
+        bestAccuracy: old?.bestAccuracy ?? 1,
+        timesCompleted: Math.max(old?.timesCompleted ?? 0, 1),
+        sessionsDone: Math.max(old?.sessionsDone ?? 0, lesson.sessions ?? 1),
+      }
+    }
+    units[unit.id] = { status: 'completed', fromLegacy: true }
+  }
+  const finished = new Set<string>()
+  for (const unit of NEW_UNITS) {
+    const items = NEW_UNIT_ITEMS[unit.id] ?? []
+    if (past || (items.length > 0 && items.every((item) => taught.has(item)))) {
+      completeUnit(unit)
+      finished.add(unit.id)
+    }
+  }
+  for (const [stage, ids] of Object.entries(NEW_STAGE_UNITS)) {
+    const exam = `tahap-${stage}-ujian`
+    const passed = units[exam]?.status === 'completed'
+    if (past) units[exam] = { status: 'completed', fromLegacy: true }
+    else if (passed && !ids.every((id) => finished.has(id))) delete units[exam]
+  }
+  for (const id of Object.keys(lessons)) if (oldKey(id)) delete lessons[id]
+  for (const id of Object.keys(units)) if (oldKey(id)) delete units[id]
+  const badges = { ...user.badges }
+  if (badges['jago-katakana' as never] !== undefined) {
+    badges['penunjuk-jalan'] ??= badges['jago-katakana' as never]
+    delete badges['jago-katakana' as never]
+  }
+  const onboarding = user.onboarding
+    ? {
+        ...user.onboarding,
+        startUnit: user.onboarding.startUnit?.startsWith('k1-')
+          ? FIRST_UNIT
+          : user.onboarding.startUnit,
+      }
+    : user.onboarding
+  return {
+    ...state,
+    user: { ...user, contentVersion: CURRICULUM_VERSION, badges, onboarding },
     progress: { ...state.progress, lessons, units },
   }
 }
@@ -137,7 +225,10 @@ function migrateCloset(state: AppState, now: number): AppState {
 }
 
 export function migrate(input: AppState, now = Date.now()): AppState {
-  const base = migrateCloset(splitUnits(shiftCities(resetCurriculum(input))), now)
+  const base = migrateCloset(
+    remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now),
+    now,
+  )
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
   const state = progress === base.progress ? base : { ...base, progress }
   if (!state.user) return state

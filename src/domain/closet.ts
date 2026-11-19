@@ -1,6 +1,13 @@
 import { buildCourseView } from './courseView'
 import type { Course, StageMeta, UnitMeta } from './content'
-import { isSet, PLACEMENT_SETS, placementCostumes, type CostumeId, type SetId } from './costume'
+import {
+  isSet,
+  PLACEMENT_SETS,
+  SETS,
+  placementCostumes,
+  type CostumeId,
+  type SetId,
+} from './costume'
 import type { ProgressDoc } from './progressModel'
 
 /** Katalog set kostum dan ekonomi koban (docs/PRD_Kostum_Set_atum.md Bagian 2 dan 3). Logika murni tanpa React. */
@@ -121,15 +128,22 @@ export function normalizeCloset(input: unknown): Closet {
   }
 }
 
-/** Memakai (atau melepas, dengan `null`) satu set. Set yang belum dimiliki ditolak. */
-export function setWear(closet: Closet, id: SetId | null): Closet {
+/** Memakai (atau melepas, dengan `null`) satu set. Set yang belum dimiliki ditolak, kecuali `any` (akun admin). */
+export function setWear(closet: Closet, id: SetId | null, any = false): Closet {
   if (id === null) {
     const rest = { ...closet }
     delete rest.wear
     return rest
   }
-  if (!closet.owned[id]) return closet
+  if (!closet.owned[id] && !any) return closet
   return { ...closet, wear: id }
+}
+
+/** Lemari admin: semua set dianggap dimiliki tanpa memotong koban (hanya tampilan, tidak disimpan). */
+export function adminCloset(closet: Closet): Closet {
+  const owned = { ...closet.owned }
+  for (const id of SETS) owned[id] ??= { at: 0, price: 0, from: 'shop' }
+  return { ...closet, owned }
 }
 
 /** Setiap 1 XP yang didapat memberi 1 koban. */

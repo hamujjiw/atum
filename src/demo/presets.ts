@@ -35,8 +35,8 @@ const KATAKANA = kanaOrder(kanaTable, 'kata').map((cell) => cell.id)
 
 const unitItems = (unitId: string) =>
   allUnits(course).find((unit) => unit.id === unitId)?.items ?? []
-const U1_ITEMS = unitItems('k1-u1')
-const U2_ITEMS = unitItems('k1-u2')
+const U1_ITEMS = unitItems('f-u1')
+const U2_ITEMS = unitItems('f-u2')
 const U3_ITEMS = unitItems('u3')
 const U3_START = U3_ITEMS.slice(0, 6)
 // Seluruh Kota 1: preset di bawah ini mewakili pengguna yang sudah melewati tingkat pemula.
@@ -201,9 +201,9 @@ function guestAfterFirstSession(now: number): AppState {
     user,
     progress: {
       lessons: {
-        'k1-u1-l1': { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 },
+        'f-u1-l1': { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 },
       },
-      units: { 'k1-u1': { status: 'inProgress' } },
+      units: { 'f-u1': { status: 'inProgress' } },
       placement: null,
       guestLessonUsed: true,
     },
