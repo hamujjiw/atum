@@ -123,7 +123,10 @@ export function ReadingSweep() {
   const romaji = params.get('romaji') !== '0'
   return (
     <AidContext value={{ ...FULL_AID, romaji }}>
-      <main data-total={all.length} style={{ maxWidth: 480, margin: '0 auto' }}>
+      <main
+        data-total={all.length}
+        style={{ maxWidth: window.innerWidth >= 1024 ? 516 : 480, margin: '0 auto' }}
+      >
         {shown.map((entry) => (
           <Sample key={entry.key} entry={entry} filled={filled} />
         ))}
