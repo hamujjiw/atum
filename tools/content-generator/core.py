@@ -719,10 +719,12 @@ def kana_of(text):
     out = ''
     for t, kind in segment(text):
         if kind == 'p':
-            out += ' ' if t == '、' else ''
+            out += t if t in '、。？！' else ''
         else:
             out += DICT[t]['kana'] if t in DICT else t
-    return out.strip()
+    # Tanda baca di tengah tetap ada supaya suara memberi jeda (koma dan titik berbeda); yang di ujung dibuang.
+    out = re.sub(r'([、。？！])[、。？！]+', r'\1', out)
+    return out.strip('、。？！ ')
 
 
 def id_words(text):

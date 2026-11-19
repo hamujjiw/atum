@@ -3,6 +3,7 @@
 import { Mp3Encoder } from '@breezystack/lamejs'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { midMarks } from './shared.mjs'
 
 export const RATE = 24000
 const KBPS = 40
@@ -62,6 +63,7 @@ export function writePacks(texts, clipHash, speaker) {
   const packs = new Map()
   const notes = []
   const status = {}
+  const paused = []
   for (const entry of texts) {
     const hash = clipHash(entry)
     if (!existsSync(join(CACHE, `${hash}.mp3`))) {
@@ -77,6 +79,7 @@ export function writePacks(texts, clipHash, speaker) {
     const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
     packs.set(entry.pack, pack)
     clips[entry.key] = [entry.pack, pack.size, data.length]
+    if (midMarks(entry).length) paused.push(entry.key)
     pack.chunks.push(data)
     pack.size += data.length
   }
@@ -86,7 +89,7 @@ export function writePacks(texts, clipHash, speaker) {
     writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
     console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
   }
-  writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker, clips })}\n`)
+  writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker, clips, paused })}\n`)
   writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)
   console.log(
     `${texts.length} klip → ${OUT}/voice-*.bin (${Object.entries(status)
@@ -100,19 +103,22 @@ export function writePacks(texts, clipHash, speaker) {
  * Mengisi cache dari paket yang sudah ada. Cache tidak ikut git, jadi di sesi baru semua klip akan dianggap belum
  * ada padahal sudah tersimpan di src/assets/voice. Paket berisi MP3 yang sama persis dengan berkas cache (lihat
  * writePacks), jadi potongan bytenya cukup disalin. Hanya entri yang kuncinya sudah ada di index.json dan klipnya
- * belum ada di cache; teks yang kuncinya baru atau berubah tetap dibuat. Mengembalikan jumlah klip yang disalin.
+ * belum ada di cache (klip bertanda baca di tengah hanya kalau tercatat di `paused`); teks yang kuncinya baru atau berubah tetap dibuat. Mengembalikan jumlah klip yang disalin.
  */
 export function fillCacheFromPacks(texts, clipHash) {
   mkdirSync(CACHE, { recursive: true })
   const indexPath = join(OUT, 'index.json')
   if (!existsSync(indexPath)) return 0
-  const { clips } = JSON.parse(readFileSync(indexPath, 'utf8'))
+  const { clips, paused = [] } = JSON.parse(readFileSync(indexPath, 'utf8'))
+  const withPauses = new Set(paused)
   const packs = new Map()
   let taken = 0
   for (const entry of texts) {
     const target = join(CACHE, `${clipHash(entry)}.mp3`)
     const at = clips[entry.key]
     if (!at || existsSync(target)) continue
+    // Klip bertanda baca di tengah hanya cocok kalau paketnya dibuat dengan jeda eksplisit (daftar `paused`).
+    if (midMarks(entry).length && !withPauses.has(entry.key)) continue
     const [pack, offset, length] = at
     if (!packs.has(pack)) {
       const path = join(OUT, `voice-${pack}.bin`)
