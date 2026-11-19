@@ -14,7 +14,10 @@ export function useCity(view: CourseView): {
   const chosen = useAppState().user?.settings.city
   const open = view.cities.filter((city) => city.unlocked)
   const city =
-    open.find((entry) => entry.meta.id === chosen) ?? open.at(-1) ?? (view.cities[0] as CityView)
+    open.find((entry) => entry.meta.id === chosen) ??
+    open.filter((entry) => entry.reached).at(-1) ??
+    open.at(-1) ??
+    (view.cities[0] as CityView)
   const select = useCallback((id: string) => progressService.updateSettings({ city: id }), [])
   return { city, select }
 }

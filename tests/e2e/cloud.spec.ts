@@ -369,10 +369,9 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
   await expect(page).toHaveURL(/\/belajar/)
 
   await page.goto('/pelajaran/f-u1-l2')
-  // Sesi dibuka dengan kartu pola; tombol lapor baru ada di soal.
-  await expect(page.getByText(/^Pola baru/)).toBeVisible()
-  await expect(button(page, 'Laporkan soal')).toHaveCount(0)
-  await button(page, 'Lanjut').click()
+  // Sesi dibuka dengan kartu huruf baru; lanjut ke soal dulu sebelum melapor.
+  await expect(page.getByText(/^Huruf baru/)).toBeVisible()
+  await button(page, 'Oke, sudah kenal').click()
   const flag = button(page, 'Laporkan soal')
   await expect(flag).toBeVisible()
   const progress = page.getByRole('progressbar')

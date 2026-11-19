@@ -34,6 +34,8 @@ export interface CityView {
   stages: StageView[]
   /** Kota pertama, tiketnya sudah didapat, atau semua unit kota sebelumnya selesai. */
   unlocked: boolean
+  /** Terbuka lewat progres (tanpa pembukaan admin); dipakai untuk memilih kota bawaan. */
+  reached: boolean
   ticket: boolean
   unitsDone: number
   unitsTotal: number
@@ -185,13 +187,13 @@ export function buildCourseView(
     const units = own.flatMap((stage) => stage.units)
     const ticket = ticketPassed(progress, city.id)
     // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan.
-    const unlocked =
-      openAll || index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
-    open = unlocked
+    const reached = index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
+    open = reached
     return {
       meta: city,
       stages: own,
-      unlocked,
+      unlocked: openAll || reached,
+      reached,
       ticket,
       unitsDone: units.filter((unit) => unit.status === 'completed').length,
       unitsTotal: own.reduce((sum, stage) => sum + stage.units.length, 0),
@@ -199,7 +201,7 @@ export function buildCourseView(
   })
 
   const current = cities
-    .filter((city) => city.unlocked)
+    .filter((city) => city.reached)
     .map((city) => currentByCity.get(city.meta.id))
     .filter((entry) => entry !== undefined)
     .at(-1)

@@ -62,10 +62,7 @@ for (const [width, height] of SIZES) {
     await button(page, 'Mulai belajar').click()
     await expect(page).toHaveURL(/\/pelajaran\//)
     await settled(page)
-    // Pemula: sesi pertama dibuka dengan kartu huruf baru.
-    await expectFits(page, 'kartu huruf')
-    await button(page, 'Oke, sudah kenal').click()
-    await settled(page)
+    // Pemula: sesi pertama langsung soal kata baru (sapaan dengan romaji), tanpa kartu huruf.
     await expectFits(page, 'soal pertama')
   })
 }
