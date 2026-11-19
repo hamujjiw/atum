@@ -34,18 +34,26 @@ const done = (n: number) => ({
   sessionsDone: n,
 })
 
-/** Unit baru yang semua butirnya diajarkan di unit lama 1 sampai n (dihitung dari tabel migrasi). */
-function expectedFor(n: number): string[] {
+/** Pelajaran baru yang selesai bila unit lama 1 sampai n tamat (dihitung langsung dari tabel migrasi). */
+function expectedLessons(n: number): string[] {
   const taught = new Set<string>()
-  for (let u = 1; u <= n; u++)
-    for (const item of map.old[`k1-u${u}` as keyof typeof map.old]) taught.add(item)
-  return Object.entries(map.new)
-    .filter(([, items]) => items.every((item) => taught.has(item)))
-    .map(([id]) => id)
+  for (const [id, items] of Object.entries(map.oldLessons))
+    if (Number(id.slice(4, id.indexOf('-l'))) <= n) items.forEach((item) => taught.add(item))
+  const done: string[] = []
+  for (const unit of Object.keys(map.new)) {
+    let allDone = true
+    for (const [id, intro] of Object.entries(map.newLessons)) {
+      if (!id.startsWith(`${unit}-l`)) continue
+      const ok = intro.length > 0 ? intro.every((item) => taught.has(item)) : allDone
+      if (ok) done.push(id)
+      else allDone = false
+    }
+  }
+  return done
 }
 
 for (const n of [4, 8]) {
-  test(`tamat Unit 1 sampai ${n} lama: unit baru yang butirnya sudah diajarkan selesai`, () => {
+  test(`tamat Unit 1 sampai ${n} lama: pelajaran baru yang butir kenalannya sudah diajarkan selesai`, () => {
     const state = oldState(9, (s) => {
       for (let u = 1; u <= n; u++) {
         s.progress.units[`k1-u${u}`] = { status: 'completed' }
@@ -56,14 +64,21 @@ for (const n of [4, 8]) {
       s.srs.items['vocab:mizu'] = { lvl: 2, due: 1, ok: 1, ng: 0, last: 1 }
     })
     const next = migrate(state, NOW)
-    const complete = Object.entries(next.progress.units)
-      .filter(([id, u]) => id.startsWith('f-u') && u.status === 'completed')
-      .map(([id]) => id)
-    expect(complete.sort()).toEqual(expectedFor(n).sort())
-    for (const id of complete) expect(next.progress.units[id]?.fromLegacy).toBe(true)
+    const lessons = Object.keys(next.progress.lessons)
+      .filter((id) => id.startsWith('f-u'))
+      .sort()
+    expect(lessons).toEqual(expectedLessons(n).sort())
+    expect(lessons.length).toBeGreaterThan(0)
+    for (const [id, unit] of Object.entries(next.progress.units))
+      if (id.startsWith('f-u')) expect(unit.fromLegacy).toBe(true)
     expect(Object.keys(next.progress.lessons).some((id) => id.includes('k1-u'))).toBe(false)
-    expect(next.progress.lessons['f-u1-l1']?.completedAt).not.toBeNull()
-    expect(next.user!.badges['penunjuk-jalan']).toBe(123)
+    expect(next.progress.lessons['f-u1-l2']?.completedAt).not.toBeNull()
+    if (n === 4) {
+      // Hasil nyata: f-u1 pelajaran 2 dan 3 selesai, pelajaran 1 (pattern:san) dan 4 (ittekimasu) belum.
+      expect(lessons.filter((id) => id.startsWith('f-u1-'))).toEqual(['f-u1-l2', 'f-u1-l3'])
+      expect(next.progress.units['f-u1']).toBeUndefined()
+    }
+    expect((next.user!.badges as Record<string, number>)['penunjuk-jalan']).toBe(123)
     expect((next.user!.badges as Record<string, number>)['jago-katakana']).toBeUndefined()
     expect(next.user!.onboarding?.startUnit).toBe('f-u1')
     expect(next.user!.contentVersion).toBe(10)

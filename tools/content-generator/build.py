@@ -88,12 +88,27 @@ def n_sess(uid, i):
 def migration_table(root):
     """Tabel butir per unit Fukuoka lama (k1-u*, disimpan sekali) dan baru (f-u*) untuk migrasi versi 10 (R4)."""
     path = f'{root}/migrations/fukuoka-v10.json'
-    old = json.load(open(path))['old'] if os.path.exists(path) else {}
+    prev = json.load(open(path)) if os.path.exists(path) else {}
+    old, old_lessons = prev.get('old', {}), prev.get('oldLessons', {})
     new = {uid: [i for i in core.UNIT_ITEMS[uid] if not i.startswith('kana:')]
            for uid in core.UNITS if core.UNIT_CITY[uid] == 'fukuoka'}
+    # Butir yang pertama kali muncul di soal tiap pelajaran baru, hanya dari butir unit itu sendiri.
+    new_lessons = {}
+    for uid in new:
+        mine = set(core.UNIT_ITEMS[uid]) - set(core.COLLECT.get(uid, []))
+        seen = set()
+        for i, lesson in enumerate(core.OUT['units'][uid]['lessons']):
+            found = []
+            for sess in lesson['sessions']:
+                for q in sess['questions']:
+                    for item in q.get('items', []):
+                        if item in mine and item not in seen and item not in found:
+                            found.append(item)
+            seen.update(found)
+            new_lessons[f'{uid}-l{i + 1}'] = found
     dump(path, {'note': 'Butir per unit Fukuoka lama (k1-u*) dan baru (f-u*), untuk remapFukuoka (langkah R4). '
                         'Kata koleksi tidak dihitung sebagai butir yang diajarkan.',
-                'old': old, 'new': {u: [i for i in items if i not in core.COLLECT.get(u, [])]
+                'old': old, 'oldLessons': old_lessons, 'newLessons': new_lessons, 'new': {u: [i for i in items if i not in core.COLLECT.get(u, [])]
                                     for u, items in new.items()},
                 'collect': {u: core.COLLECT[u] for u in new if core.COLLECT.get(u)},
                 'stages': {str(sid): core.STAGES[sid] for sid in core.CITY_STAGES['fukuoka']},

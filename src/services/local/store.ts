@@ -128,16 +128,16 @@ const NEW_UNITS = (courseJson as unknown as Course).stages
   .flatMap((stage) => stage.units as unknown as CourseUnitLite[])
   .filter((unit) => unit.id in fukuokaMap.new)
 const NEW_STAGE_UNITS = fukuokaMap.stages as Record<string, string[]>
-const OLD_UNIT_ITEMS = fukuokaMap.old as Record<string, string[]>
-const NEW_UNIT_ITEMS = fukuokaMap.new as Record<string, string[]>
+const OLD_LESSON_ITEMS = fukuokaMap.oldLessons as Record<string, string[]>
+const NEW_LESSON_ITEMS = fukuokaMap.newLessons as Record<string, string[]>
 /** Kunci progres kota sesudah Fukuoka: pelajaran atau unit di Hiroshima dan seterusnya. */
 const LATER_CITY_KEY = /^(k[2-9]-|u\d+|cerita-k[2-9]-|cerita-u\d+)/
 
 /**
  * Versi 10: Fukuoka disusun ulang jadi `f-u1` sampai `f-u16` (id `k1-u*` tidak dipakai lagi). Yang sudah lewat
  * Fukuoka (tiket Hiroshima lulus atau ada progres di kota sesudahnya) mendapat semua unit, pelajaran, dan ujian
- * tahap baru. Yang masih di tengah Fukuoka mendapat unit baru yang semua butirnya sudah diajarkan di unit lama
- * yang ia tamatkan. Hafalan SRS, XP, streak, koban, kostum, lencana, surat, dan riwayat tidak disentuh, kecuali
+ * tahap baru. Yang masih di tengah Fukuoka mendapat pelajaran baru yang semua butir kenalannya sudah diajarkan di
+ * pelajaran lama yang ia selesaikan, dan unit baru yang semua pelajarannya selesai. Hafalan SRS, XP, streak, koban, kostum, lencana, surat, dan riwayat tidak disentuh, kecuali
  * lencana `jago-katakana` yang dipetakan ke `penunjuk-jalan` (Tahap 19).
  */
 function remapFukuoka(state: AppState, now: number): AppState {
@@ -147,33 +147,37 @@ function remapFukuoka(state: AppState, now: number): AppState {
   const units = { ...state.progress.units }
   const oldKey = (id: string) => /^(cerita-)?k1-u\d+/.test(id)
   const taught = new Set<string>()
-  for (const [unit, items] of Object.entries(OLD_UNIT_ITEMS)) {
-    const done = Object.entries(lessons).filter(
-      ([id, lesson]) => id.startsWith(`${unit}-l`) && lesson.completedAt !== null,
-    ).length
-    if (units[unit]?.status === 'completed' || done >= 4) items.forEach((item) => taught.add(item))
+  for (const [id, items] of Object.entries(OLD_LESSON_ITEMS)) {
+    const unit = id.slice(0, id.lastIndexOf('-l'))
+    if (lessons[id]?.completedAt != null || units[unit]?.status === 'completed')
+      items.forEach((item) => taught.add(item))
   }
   const past =
     units['tiket-hiroshima']?.status === 'completed' ||
     Object.keys(lessons).some((id) => LATER_CITY_KEY.test(id)) ||
     Object.keys(units).some((id) => LATER_CITY_KEY.test(id))
-  const completeUnit = (unit: CourseUnitLite) => {
-    for (const lesson of unit.lessons) {
-      const old = lessons[lesson.id]
-      lessons[lesson.id] = {
-        completedAt: old?.completedAt ?? now,
-        bestAccuracy: old?.bestAccuracy ?? 1,
-        timesCompleted: Math.max(old?.timesCompleted ?? 0, 1),
-        sessionsDone: Math.max(old?.sessionsDone ?? 0, lesson.sessions ?? 1),
-      }
+  const completeLesson = (lesson: { id: string; sessions?: number }) => {
+    const old = lessons[lesson.id]
+    lessons[lesson.id] = {
+      completedAt: old?.completedAt ?? now,
+      bestAccuracy: old?.bestAccuracy ?? 1,
+      timesCompleted: Math.max(old?.timesCompleted ?? 0, 1),
+      sessionsDone: Math.max(old?.sessionsDone ?? 0, lesson.sessions ?? 1),
     }
-    units[unit.id] = { status: 'completed', fromLegacy: true }
   }
   const finished = new Set<string>()
   for (const unit of NEW_UNITS) {
-    const items = NEW_UNIT_ITEMS[unit.id] ?? []
-    if (past || (items.length > 0 && items.every((item) => taught.has(item)))) {
-      completeUnit(unit)
+    // Pelajaran selesai kalau semua butir yang dikenalkannya sudah diajarkan di pelajaran lama yang selesai;
+    // pelajaran tanpa butir baru (praktik) ikut selesai kalau semua pelajaran sebelumnya di unit itu selesai.
+    let allDone = true
+    for (const lesson of unit.lessons) {
+      const intro = NEW_LESSON_ITEMS[lesson.id] ?? []
+      const done = past || (intro.length > 0 ? intro.every((item) => taught.has(item)) : allDone)
+      if (done) completeLesson(lesson)
+      else allDone = false
+    }
+    if (allDone) {
+      units[unit.id] = { status: 'completed', fromLegacy: true }
       finished.add(unit.id)
     }
   }
