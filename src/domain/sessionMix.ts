@@ -1,32 +1,34 @@
 import type { Item, Question } from './content'
 import { buildReviewQuestions } from './reviewQuestions'
-import { isSentence } from './sessionVariety'
+import { fitsAt, isSentence, settleRepeats } from './sessionVariety'
 import { shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
-/** Jumlah soal butir lama (dari pelajaran dan unit sebelumnya) per sesi pelajaran, sekitar sepertiga sesi. */
-const REFRESH_COUNT = 4
-/** Setelah sesi dengan akurasi di bawah batas ini, sesi berikutnya menambah soal ulang. */
+/** Soal butir lama (dari pelajaran dan unit sebelumnya) per sesi pelajaran, paling banyak ini (Pedoman G17). */
+export const REFRESH_COUNT = 3
+/** Butir yang sudah level ini ke atas hanya muncul di tab Ulangan, tidak disisipkan ke pelajaran. */
+export const REFRESH_MAX_LEVEL = 3
+/** Akurasi sesi di bawah batas ini membuat ringkasan menyarankan tab Ulangan; soal tidak ditambah. */
 export const SLOW_ACCURACY = 0.7
-const SLOW_REFRESH_COUNT = 6
 
-/** Butir lama untuk disisipkan: yang jatuh tempo dulu, lalu yang paling sering salah. */
+/** Butir lama untuk disisipkan: hanya yang jatuh tempo dan belum level 4 ke atas, yang paling lama menunggu dulu. */
 function refreshItemIds(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   exclude: Set<string>,
   now: number,
-  count: number,
 ): string[] {
   // Kanji diulang di tab Huruf, jadi yang disisipkan ke pelajaran hanya kata.
-  const entries = Object.entries(srs).filter(
-    ([id]) => !exclude.has(id) && dictionary[id]?.type === 'vocab',
-  )
-  const due = entries.filter(([, item]) => item.due <= now).sort(([, a], [, b]) => a.due - b.due)
-  const weak = entries
-    .filter(([, item]) => item.due > now && item.ng > 0)
-    .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - a.ng)
-  return [...due, ...weak].slice(0, count).map(([id]) => id)
+  return Object.entries(srs)
+    .filter(
+      ([id, item]) =>
+        !exclude.has(id) &&
+        dictionary[id]?.type === 'vocab' &&
+        item.due <= now &&
+        item.lvl <= REFRESH_MAX_LEVEL,
+    )
+    .sort(([, a], [, b]) => a.due - b.due)
+    .map(([id]) => id)
 }
 
 /**
@@ -48,7 +50,9 @@ function refreshQuestions(
         isSentence(question) &&
         !question.bare &&
         !used.has(question.id) &&
-        question.items.every((id) => srs[id]) &&
+        question.items.every(
+          (id) => srs[id] && (!id.startsWith('vocab:') || srs[id].lvl <= REFRESH_MAX_LEVEL),
+        ) &&
         (question.type !== 'L02' || !voiced || voiced(question.audioText)),
     ),
   )
@@ -73,25 +77,28 @@ export function mixLessonSession(
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
 ): { questions: Question[]; refreshed: number; slow: boolean } {
+  // Akurasi rendah tidak menambah soal; hanya ringkasan sesi yang menyarankan tab Ulangan.
   const slow = lastAccuracy !== undefined && lastAccuracy < SLOW_ACCURACY
   const exclude = new Set(questions.flatMap((question) => question.items))
-  const ids = refreshItemIds(
-    srs,
-    dictionary,
-    exclude,
-    now,
-    slow ? SLOW_REFRESH_COUNT : REFRESH_COUNT,
-  )
-  const extra = refreshQuestions(ids, questions, pool, srs, dictionary, voiced)
-  if (extra.length === 0) return { questions, refreshed: 0, slow: false }
+  const ids = refreshItemIds(srs, dictionary, exclude, now)
+  const known = new Set(Object.keys(srs))
 
   const main = questions.filter((question) => !question.bare)
   const ending = questions.filter((question) => question.bare)
   const start = Math.ceil(main.length / 2)
-  const step = Math.max(1, Math.floor((main.length - start) / extra.length))
   const mixed = [...main]
-  extra.forEach((question, index) => {
-    mixed.splice(Math.min(mixed.length, start + index * (step + 1)), 0, question)
-  })
-  return { questions: [...mixed, ...ending], refreshed: extra.length, slow }
+  let refreshed = 0
+  // Satu butir per giliran, dari yang paling lama jatuh tempo; soal yang melanggar batas sesi dibuang.
+  for (const id of ids) {
+    if (refreshed >= REFRESH_COUNT) break
+    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced)
+    if (!question) continue
+    const step = Math.max(1, Math.floor((main.length - start) / REFRESH_COUNT))
+    const at = Math.min(mixed.length, start + refreshed * (step + 1))
+    if (!fitsAt([...mixed, ...ending], question, at, known)) continue
+    mixed.splice(at, 0, { ...question, id: `r${refreshed}-${question.id.replace(/^r\d*-/, '')}` })
+    refreshed += 1
+  }
+  const settled = settleRepeats([...mixed, ...ending], known)
+  return { questions: settled, refreshed, slow }
 }

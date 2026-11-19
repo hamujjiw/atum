@@ -394,7 +394,7 @@ export const t: Strings = {
     badge: 'New badge',
     retryTest: 'Try again',
     backToMap: 'Back to the map',
-    slowNext: 'Next session has a few extra review questions to help it stick.',
+    slowNext: 'Still a bit slippery? Swing by the Review tab to help it stick.',
     skipFailedBody: (score: number) =>
       `You scored ${score}%, you need 80% to skip. No worries, going through the unit is fun too.`,
     skipLabel: (code: string) => `Unit ${code} skip test`,

@@ -415,7 +415,7 @@ export const t = {
     badge: 'Lencana baru',
     retryTest: 'Coba lagi',
     backToMap: 'Kembali ke peta',
-    slowNext: 'Sesi berikutnya ada tambahan soal ulang biar makin nempel.',
+    slowNext: 'Yang tadi masih licin? Coba mampir ke tab Ulangan biar makin nempel.',
     skipFailedBody: (score: number) =>
       `Skormu ${score}%, minimal 80% untuk melompat. Tenang, pelajari unitnya dari awal juga seru kok.`,
     skipLabel: (code: string) => `Tes lompat unit ${code}`,
