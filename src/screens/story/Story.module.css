@@ -232,7 +232,35 @@
 
 /* Arti terbuka di bawah tiap gelembung: panel dikecilkan supaya semuanya tetap muat satu layar. */
 .screen[data-meaning] .panel {
-  height: clamp(110px, 17dvh, 240px);
+  height: clamp(88px, 14dvh, 240px);
+}
+
+.screen[data-meaning] .lines {
+  gap: 4px;
+}
+
+.screen[data-meaning] .bubble {
+  padding-block: 4px;
+}
+
+/* Nama pembicara dan arti satu baris di bawah kalimat, supaya satu panel penuh tetap muat. */
+.screen[data-meaning] .bubbleText {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+
+.screen[data-meaning] .jp {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.screen[data-meaning] .who {
+  grid-row: 2;
+}
+
+.screen[data-meaning] .meaning {
+  grid-row: 2;
 }
 
 @media (max-height: 720px) {
