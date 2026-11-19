@@ -7,26 +7,15 @@
 // Supaya jumlah permintaan sedikit (paket F0 membatasi permintaan per menit), beberapa teks dikirim dalam satu
 // permintaan dengan jeda hening panjang di antaranya, lalu dipotong lagi di jeda itu. Kelompok yang jumlah
 // potongannya tidak cocok dibuat ulang satu per satu.
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CACHE, RATE, encode, fillCacheFromPacks, pcm16, writePacks } from './pack.mjs'
+import { VOICES, clipHash, spoken, voiceOf } from './shared.mjs'
 
-/** Suara tiap pembicara. `guide` dipakai soal pelajaran dan semua teks tanpa pembicara. */
-const VOICES = {
-  guide: 'ja-JP-NanamiNeural',
-  kana: 'ja-JP-NanamiNeural',
-  me: 'ja-JP-AoiNeural',
-  atum: 'ja-JP-MasaruMultilingualNeural',
-  ace: 'ja-JP-NaokiNeural',
-  miko: 'ja-JP-ShioriNeural',
-  mochi: 'ja-JP-MayuNeural',
-}
 const SLOW_RATE = 0.75
-const VERSION = 1
 const GAP_MS = 1500
 // Jeda di dalam satu teks (tanda 、 di versi pelan) jauh lebih pendek dari ini.
-const SPLIT_MS = 1000
+const SPLIT_MS = 1200
 const BATCH = 12
 const BATCH_CHARS = 300
 
@@ -36,17 +25,10 @@ if (!key || !region) throw new Error('AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION b
 const endpoint = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`
 
 const texts = JSON.parse(readFileSync('scripts/voice/texts.json', 'utf8'))
-const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
-const clipHash = (entry) =>
-  createHash('sha1')
-    .update(JSON.stringify([VERSION, 'azure', voiceOf(entry), entry.text, entry.slow]))
-    .digest('hex')
-
-const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const ssml = (voice, slow, items) =>
   `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP">` +
   `<voice name="${voice}"><prosody rate="${slow ? SLOW_RATE : 1}">` +
-  items.map((item) => `<s>${escape(item.text)}</s>`).join(`<break time="${GAP_MS}ms"/>`) +
+  items.map((item) => `<s>${spoken(item)}</s>`).join(`<break time="${GAP_MS}ms"/>`) +
   `</prosody></voice></speak>`
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms))
@@ -117,6 +99,7 @@ const jobs = texts
     id: clipHash(entry),
     text: entry.text,
     slow: entry.slow,
+    speaker: entry.speaker,
     voice: voiceOf(entry),
   }))
   .filter((job, index, all) => all.findIndex((other) => other.id === job.id) === index)
