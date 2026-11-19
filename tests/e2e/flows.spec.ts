@@ -798,7 +798,18 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   await applyPreset(page, /^Mulai kanji/)
   await page.goto('/cerita/f-u4')
   await expect(page.getByText('Hari pertama di kelas')).toBeVisible()
-  await expect(page.getByText('はじめまして').first()).toBeVisible()
+  // Romaji per huruf menyela teks Jepang, jadi bandingkan tanpa rt.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[lang="ja"]')].some((node) => {
+          const copy = node.cloneNode(true) as HTMLElement
+          copy.querySelectorAll('rt').forEach((rt) => rt.remove())
+          return copy.textContent?.includes('はじめまして')
+        }),
+      ),
+    )
+    .toBe(true)
   await page.getByRole('button', { name: 'Lihat artinya' }).click()
   await expect(page.getByText('Salam kenal.').first()).toBeVisible()
   // Satu panel, dengan artinya terbuka, muat di 375 x 660 tanpa gulir.

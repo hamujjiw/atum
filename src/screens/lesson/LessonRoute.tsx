@@ -135,7 +135,7 @@ export function LessonRoute() {
     return (
       <RomajiNotice
         onReady={() => {
-          void progressService.updateSettings({ romajiNotice: true })
+          void progressService.updateSettings({ romajiNotice: true, romaji: 'never' })
           setPhase('play')
         }}
         onKeepRomaji={() => {

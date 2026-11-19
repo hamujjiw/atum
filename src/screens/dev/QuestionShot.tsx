@@ -1,0 +1,151 @@
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router'
+import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import { MatchExercise } from '@/components/exercises/MatchExercise'
+import { OrderExercise } from '@/components/exercises/OrderExercise'
+import { SpeakerMood } from '@/components/exercises/speakerMood'
+import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
+import { FeedbackPanel } from '@/components/player/FeedbackPanel'
+import playerStyles from '@/components/player/Player.module.css'
+import { Button, IconButton, ProgressBar } from '@/components/ui'
+import { capitalFirst } from '@/domain/layoutScale'
+import { orderAnswerText } from '@/domain/answers'
+import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
+import { cx } from '@/lib/cx'
+import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
+import { collect } from './sweepData'
+
+/**
+ * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau
+ * lembar umpan balik), dipakai untuk tangkapan layar tata letak. Parameter: `q` (teks yang dimuat soal), `type`,
+ * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`.
+ */
+const noop = () => undefined
+
+export function QuestionShot() {
+  const [params] = useSearchParams()
+  const all = useMemo(() => collect().filter((entry) => !entry.chat), [])
+  const type = params.get('type')
+  const filter = params.get('q') ?? ''
+  const key = params.get('k')
+  const matches = all.filter(
+    (entry) =>
+      (!key || entry.key === key) &&
+      (!type || entry.question.type === type) &&
+      (!filter || JSON.stringify(entry.question).includes(filter)),
+  )
+  const say = params.get('say')
+  const entry = say
+    ? {
+        key: `say ${say}`,
+        question: {
+          id: 'say',
+          type: 'L03',
+          prompt: { jp: say, audioText: say },
+          choices: ['Arti pertama', 'Arti kedua'],
+          answer: 'Arti pertama',
+          items: [],
+        } as unknown as ChoiceQuestion,
+      }
+    : matches[Number(params.get('n') ?? 0)]
+  const state = params.get('state') ?? 'idle'
+  const romaji = params.get('romaji') !== '0'
+  if (!entry) return <p data-missing>tidak ada soal</p>
+  const { question } = entry
+  const choice =
+    question.type !== 'L05' && question.type !== 'L06' ? (question as ChoiceQuestion) : null
+  const answer = choice
+    ? choice.answer
+    : question.type === 'L06'
+      ? orderAnswerText(question as OrderQuestion)
+      : ''
+  const wrongPick = choice?.choices.find((c) => c !== choice.answer) ?? null
+  const checked = state === 'right' || state === 'wrong'
+  const selected = choice
+    ? state === 'right'
+      ? choice.answer
+      : state === 'wrong'
+        ? wrongPick
+        : state === 'picked'
+          ? choice.choices[0]
+          : null
+    : null
+  const order = question.type === 'L06' ? (question as OrderQuestion) : null
+  const picked =
+    order && state !== 'idle'
+      ? order.tokens
+          .map((_, index) => index)
+          .slice(0, state === 'half' ? Math.ceil(order.tokens.length / 2) : undefined)
+      : []
+  return (
+    <AidContext value={{ ...FULL_AID, romaji }}>
+      <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
+        <div className={playerStyles.screen} data-shot={entry.key}>
+          <div className={playerStyles.top}>
+            <IconButton icon="close" label="Keluar" />
+            <div className={playerStyles.barWrap}>
+              <ProgressBar value={0.4} label="Kemajuan" tone="success" flash={0} />
+            </div>
+          </div>
+          <div className={playerStyles.body}>
+            {choice ? (
+              <ChoiceExercise
+                question={choice}
+                checked={checked}
+                selected={selected ?? null}
+                onSelect={noop}
+                autoAudio={false}
+              />
+            ) : question.type === 'L05' ? (
+              <MatchExercise question={question as MatchQuestion} onDone={noop} />
+            ) : order ? (
+              <OrderExercise
+                question={order}
+                checked={checked}
+                correct={state === 'right'}
+                picked={picked}
+                onChange={noop}
+                autoAudio={false}
+              />
+            ) : null}
+          </div>
+          <div className={playerStyles.dock}>
+            {checked && (
+              <FeedbackPanel
+                correct={state === 'right'}
+                title={state === 'right' ? 'Betul!' : 'Belum tepat.'}
+                detail={
+                  state === 'wrong' ? (
+                    <>
+                      <span>Jawaban yang benar:</span>
+                      <div className={playerStyles.fbAnswer}>
+                        {/[぀-ヿ一-龯]/.test(answer) ? (
+                          <FeedbackAnswer text={answer} />
+                        ) : question.type === 'L06' ? (
+                          capitalFirst(answer)
+                        ) : (
+                          answer
+                        )}
+                      </div>
+                    </>
+                  ) : undefined
+                }
+                onContinue={noop}
+              />
+            )}
+            {question.type !== 'L05' && (
+              <div
+                className={cx(playerStyles.foot, checked && playerStyles.footHeld)}
+                aria-hidden={checked || undefined}
+              >
+                <Button block disabled={state === 'idle'}>
+                  Periksa
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </SpeakerMood>
+    </AidContext>
+  )
+}

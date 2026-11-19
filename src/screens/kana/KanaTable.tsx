@@ -14,6 +14,7 @@ import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
+import { HintText } from '@/components/exercises/HintText'
 import styles from './KanaTable.module.css'
 
 const SECTIONS: KanaSection[] = ['gojuon', 'dakuten', 'yoon']
@@ -186,7 +187,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   className={styles.exampleRow}
                   onClick={() => audioService.play(example.audioText)}
                 >
-                  <Jp className={styles.exampleJp}>{example.jp}</Jp>
+                  <HintText text={example.jp} hints={false} className={styles.exampleJp} />
                   <span className={page.grow}>
                     <span>{example.meaning}</span>
                     <span className={page.micro}>{example.romaji}</span>

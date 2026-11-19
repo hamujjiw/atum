@@ -4,7 +4,8 @@ import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { HintBox } from '@/components/exercises/HintBox'
-import { HintText } from '@/components/exercises/HintText'
+import { capitalFirst } from '@/domain/layoutScale'
+import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
 import { SpeakerMood } from '@/components/exercises/speakerMood'
@@ -25,7 +26,7 @@ import {
   runProgress,
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
-import { AidContext, FULL_AID, KANA_READER_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -106,8 +107,8 @@ export function LessonPlayer({
   const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const teaches = mode === 'lesson' || mode === 'learn'
   const silent = mode === 'placement'
-  // Unit sesudah kana tamat tidak memakai romaji di kalimat (kecuali pengaturan Romaji Selalu).
-  const aid = romajiMode === 'never' ? KANA_READER_AID : FULL_AID
+  // Romaji di kalimat hanya mengikuti pengaturan Romaji (Nyala atau Mati), di unit mana pun.
+  const aid = FULL_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(() => new Set(Object.keys(srs.items)))
@@ -347,7 +348,13 @@ export function LessonPlayer({
       <>
         <span>{t.feedback.correctAnswer}</span>
         <div className={styles.fbAnswer}>
-          {isJapanese(answer) ? <HintText text={answer} hints={false} /> : answer}
+          {isJapanese(answer) ? (
+            <FeedbackAnswer text={answer} />
+          ) : question.type === 'L06' ? (
+            capitalFirst(answer)
+          ) : (
+            answer
+          )}
         </div>
         {glossLine && single && (
           <span>

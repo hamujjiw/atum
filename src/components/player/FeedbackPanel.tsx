@@ -53,7 +53,11 @@ export function FeedbackPanel({
         </span>
         <div className={styles.fbText}>
           <span className={styles.fbTitle}>{title}</span>
-          {detail && <div className={styles.fbDetail}>{detail}</div>}
+          {detail && (
+            <div className={styles.fbDetail} data-fit-box>
+              {detail}
+            </div>
+          )}
         </div>
       </div>
       <Button

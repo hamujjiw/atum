@@ -301,6 +301,7 @@ export const t = {
   },
 
   questions: {
+    situationAsk: 'Kamu jawab apa?',
     L01: 'Pilih bunyi yang benar',
     L01Word: 'Baca kata ini',
     L02: 'Dengarkan, lalu pilih hurufnya',
@@ -644,7 +645,7 @@ export const t = {
 
   romajiNotice: {
     title: 'Kamu sudah bisa kana!',
-    body: 'Mulai sekarang kalimat tampil tanpa romaji. Kanji tetap dibantu furigana di atasnya.',
+    body: 'Kalau siap, romaji dimatikan dan kanji tetap dibantu furigana di atasnya. Romaji bisa dinyalakan lagi di Pengaturan.',
     ready: 'Siap!',
     keep: 'Tetap pakai romaji',
   },
@@ -1045,7 +1046,7 @@ export const t = {
     goalNames: { 1: 'Santai', 2: 'Normal', 4: 'Serius' },
     learning: 'Belajar',
     romaji: 'Bantuan romaji',
-    romajiModes: { auto: 'Otomatis', always: 'Selalu', never: 'Sembunyikan' },
+    romajiHint: 'Romaji di atas setiap huruf kana dan kanji.',
     appearance: 'Tampilan',
     theme: 'Mode gelap',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
@@ -1059,6 +1060,7 @@ export const t = {
     hapticsUnsupported:
       'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
     furigana: 'Furigana',
+    furiganaHint: 'Bacaan kana di atas kanji, saat romaji mati.',
     account: 'Akun',
     accountGuest: 'Tamu, belum terhubung',
     accountLinked: (provider: string, name: string) => `Terhubung dengan ${provider} · ${name}`,

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
+import { useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
@@ -95,7 +96,7 @@ function CardView({
                     label={`${t.common.listen} ${example.jp}`}
                   />
                   <span className={styles.cardRowText}>
-                    <HintText text={example.jp} className={styles.exampleJp} />
+                    <ExampleSentence text={example.jp} />
                     <span className={styles.muted}>{example.meaning}</span>
                   </span>
                 </li>
@@ -116,6 +117,13 @@ function CardView({
       </div>
     </section>
   )
+}
+
+/** Contoh kalimat di kartu pola: satu baris kalau muat (Pedoman bagian 4a), ruangnya kolom dikurangi isi kartu dan tombol suara. */
+function ExampleSentence({ text }: { text: string }) {
+  const { column } = useViewport()
+  const fit = useSentenceFit(text, column - 98)
+  return <HintText text={text} size={fit.size} balance={fit.lines > 1} lines={fit.lines} />
 }
 
 function CardDots({ total, index }: { total: number; index: number }) {

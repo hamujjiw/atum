@@ -15,15 +15,23 @@ interface JpProps {
    * dipakai), bukan `font-size`.
    */
   glyph?: boolean
+  style?: CSSProperties
 }
 
-export function Jp({ children, size = 'inherit', as: Tag = 'span', className, glyph }: JpProps) {
+export function Jp({
+  children,
+  size = 'inherit',
+  as: Tag = 'span',
+  className,
+  glyph,
+  style,
+}: JpProps) {
   const chars = glyph && typeof children === 'string' ? [...children].length : 1
   return (
     <Tag
       lang="ja"
       className={cx(glyph ? styles.glyph : styles[size], className)}
-      style={glyph ? ({ '--glyph-chars': chars } as CSSProperties) : undefined}
+      style={glyph ? ({ ...style, '--glyph-chars': chars } as CSSProperties) : style}
     >
       {children}
     </Tag>

@@ -29,14 +29,16 @@ export type { BuyResult, Closet } from '@/domain/closet'
 export type KanaKnowledge = 'none' | 'hiragana' | 'both'
 export type Provider = 'google' | 'email'
 
-export type RomajiAid = 'auto' | 'always' | 'never'
+/** Nyala ('always') atau Mati ('never'). Nilai lama 'auto' dan true dibaca Nyala (`aidOn`). */
+export type RomajiAid = 'always' | 'never'
+type LegacyAid = RomajiAid | 'auto' | boolean
 export type ThemeMode = 'system' | 'light' | 'dark'
 
 /** Sumber suara bahasa Jepang: rekaman atum (Azure, bawaan) atau suara bawaan perangkat. */
 export type VoiceSource = 'device' | 'recorded'
 
 export interface Settings {
-  romaji?: RomajiAid
+  romaji?: LegacyAid
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean
   theme?: ThemeMode
@@ -47,8 +49,8 @@ export interface Settings {
   haptics: boolean
   /** Musik latar di obrolan kucing. Kosong berarti menyala. */
   music?: boolean
-  /** Dulu boolean; nilai lama dibaca lewat furiganaMode(). */
-  furigana?: RomajiAid
+  /** Furigana kana di atas kanji saat romaji mati. Dulu boolean atau 'auto'; dibaca lewat `aidOn`. */
+  furigana?: LegacyAid
   /** Id kota yang animasi tibanya sudah diputar. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
   arrivals?: string[]
   /** Kota yang sedang dibuka di peta Belajar. */

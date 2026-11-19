@@ -1,44 +1,89 @@
 .text {
   position: relative;
+  color: var(--color-text);
+  font-weight: var(--font-weight);
 }
 
 .withRuby {
-  line-height: 2;
+  line-height: 1.3;
 }
 
-/* Bacaan di tengah atas kata utuh; kata tidak direnggangkan kalau romajinya lebih lebar. */
+/*
+ * Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). Ruby dibuat kolom flex supaya
+ * romaji selalu berpusat di atas hurufnya di semua browser; hurufnya hanya direnggangkan sebanyak kelebihan romajinya.
+ */
 .text ruby {
-  ruby-align: center;
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  color: inherit;
+  font-weight: inherit;
+  /* Garis dasar di huruf, bukan di bacaannya, supaya tanda baca dan teks biasa sebaris dengan huruf. */
+  baseline-source: last;
+}
+
+/*
+ * Satu kata beserta tanda baca sesudahnya: baris tidak patah di antara keduanya (white-space di kelompok),
+ * tapi kata yang lebih lebar dari kotaknya boleh patah di batas huruf (white-space di dalam kata).
+ */
+.group {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.inner {
+  white-space: normal;
+  /* Kalau kata terpaksa patah, barisnya seimbang (おはよう / ございます), tidak menyisakan satu huruf. */
+  text-wrap: balance;
+}
+
+.sized {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+/* Kalimat yang terpaksa patah: baris sesedikit dan seimbang mungkin (Pedoman tata letak soal, bagian 4a). */
+.balance {
+  text-wrap: balance;
 }
 
 .text rt {
-  padding: 0 2px;
+  display: block;
+  /* Romaji tidak menjorok: lebar satuan = yang lebih besar antara hurufnya dan romaji + 2 px (Pedoman bagian 3). */
+  margin: 0 1px 2px;
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
+  font-weight: var(--font-weight);
   line-height: 1;
-  ruby-position: over;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .text rt.furigana {
-  padding: 0;
   font-family: var(--font-jp);
   letter-spacing: 0;
+}
+
+/* Satuan tanpa bacaan tetap setinggi satuan lain: bacaan kosong berisi satu spasi lebar nol. */
+.text rt.rtBlank::before {
+  content: '\200b';
 }
 
 .rtHidden {
   visibility: hidden;
 }
 
-.plainWord {
-  margin: 0 2px;
+/* Jarak kata hanya di antara kata, supaya kata tunggal di kartu mendapat seluruh lebarnya. */
+.spaced + .spaced {
+  margin-inline-start: 4px;
 }
 
 .word {
   position: relative;
   display: inline;
-  margin: 0 2px;
   padding: 6px 0;
   background-image: linear-gradient(to right, var(--color-text-muted) 45%, transparent 45%);
   background-position: 0 calc(100% - 4px);
