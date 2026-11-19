@@ -37,11 +37,12 @@ def run_specs():
     # memakai kata dan pola Kota 1.
     for name in KOTA1:
         importlib.import_module(name)
-    # Obrolan kucing dan cerita bergambar Fukuoka ditulis ulang untuk 8 tahap baru di langkah R3; sampai saat itu
-    # Fukuoka tanpa obrolan dan cerita (kota1/chats1.py dan stories1.py masih untuk unit k1-u* lama).
     for name in TAHAP:
         if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
             importlib.import_module(name)
+    # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
+    importlib.import_module('chats1')
+    importlib.import_module('stories1')
     importlib.import_module('chats')
     importlib.import_module('signs')
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')

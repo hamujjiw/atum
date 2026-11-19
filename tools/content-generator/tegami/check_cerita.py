@@ -1,5 +1,6 @@
-"""Pemeriksa naskah cerita Okayama dan Kobe, serta naskah obrolan Kobe (dipakai saat menulis naskah, sebelum
-dipasang ke generator).
+"""Pemeriksa naskah cerita Okayama dan Kobe, naskah obrolan Kobe (dipakai saat menulis naskah, sebelum dipasang ke
+generator), serta obrolan dan cerita Fukuoka yang sudah terpasang (kota1/chats1.py dan stories1.py), termasuk tanda
+bacanya.
 
 Setiap baris Jepang harus persis kalimat yang sudah ada di pelajaran sampai unit cerita itu, supaya said() menemukannya
 dan rekamannya ada, dan butirnya sudah diajarkan. Bentuk cerita juga diperiksa (4 sampai 6 panel, 2 sampai 3 soal, latar,
@@ -13,6 +14,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+
+import re  # noqa: E402
 
 import build  # noqa: E402
 import core  # noqa: E402
@@ -117,6 +120,82 @@ def check_chats():
     return 0
 
 
+# Kata seru di awal kalimat yang selalu diikuti koma (はい、どうぞ。), kecuali berdiri sendiri (はい。).
+INTERJECTIONS = ['いいえ', 'はい', 'すみません', 'ええ', 'あのう', 'じゃ', 'でも', 'ごめんなさい']
+# Lanjutan yang membuat kata itu bukan kata seru (すみませんでした, じゃない).
+NOT_INTERJECTION = {'すみません': ('でした',), 'じゃ': ('ない',)}
+END = '。？！'
+
+
+def punctuation(jp):
+    """Masalah tanda baca satu teks Jepang: koma sesudah kata seru, tanda baca akhir di setiap kalimat, tanpa spasi,
+    tanpa tanda baca Latin, dan tanpa tanda baca ganda."""
+    bad = []
+    if re.search(r'[ \u3000]', jp):
+        bad.append('ada spasi')
+    if re.search(r'[,.?!]', jp):
+        bad.append('tanda baca Latin')
+    if re.search(r'[、。？！]{2,}', jp):
+        bad.append('tanda baca ganda')
+    if not jp or jp[-1] not in END:
+        bad.append('tanpa tanda baca akhir')
+    for sentence in re.findall(r'[^。？！]+[。？！]?', jp):
+        for word in INTERJECTIONS:
+            if not sentence.startswith(word):
+                continue
+            rest = sentence[len(word):]
+            if rest and rest[0] not in '、' + END and not rest.startswith(NOT_INTERJECTION.get(word, ())):
+                bad.append(f'koma sesudah {word}')
+            break
+    return [f'{b}: {jp}' for b in bad]
+
+
+def check_fukuoka():
+    """Obrolan (unit ganjil) dan cerita (unit genap) Fukuoka: satu per tahap, setiap kalimat sudah ada di pelajaran
+    sampai unit itu dan butirnya sudah diajarkan, nama kucing tidak di kalimat Jepang, tanda bacanya rapi."""
+    total = 0
+    fukuoka = [u for u in core.UNITS if core.UNIT_CITY[u] == 'fukuoka']
+    chats = [c for c in core.CHATS if c['unit'] in fukuoka]
+    stories = [s for s in core.STORIES if s['unit'] in fukuoka]
+    if [c['unit'] for c in chats] != fukuoka[0::2]:
+        print('obrolan Fukuoka harus di unit', fukuoka[0::2])
+        total += 1
+    if [s['unit'] for s in stories] != fukuoka[1::2]:
+        print('cerita Fukuoka harus di unit', fukuoka[1::2])
+        total += 1
+
+    def sentence(jp, uid):
+        known = {i for u in core.UNITS[:core.unit_index(uid) + 1] for i in core.UNIT_ITEMS.get(u, [])}
+        bad = punctuation(jp)
+        if any(n in jp for n in NAMES):
+            bad.append(f'nama kucing di kalimat: {jp}')
+        sent = find(jp, uid)
+        if sent is None:
+            bad.append(f'belum ada di pelajaran sampai {uid}: {jp}')
+        elif set(sent.items) - known:
+            bad.append(f'butir belum diajarkan {sorted(set(sent.items) - known)}: {jp}')
+        return bad
+
+    for c in chats:
+        bad = []
+        for t in c['turns']:
+            for jp in [t['prompt']['jp'], *t['choices'], *t.get('accept', [])]:
+                bad += sentence(jp, c['unit'])
+        print(f'{c["unit"]} obrolan Fukuoka: {len(c["turns"])} giliran, latar {c["scene"]}, masalah: {bad}')
+        total += len(bad)
+    for st in stories:
+        bad = []
+        lines = [ln for p in st['panels'] for ln in p['lines']]
+        for ln in lines:
+            bad += sentence(ln['jp'], st['unit'])
+        if 'me' not in {ln['who'] for ln in lines}:
+            bad.append('kucingmu tidak pernah bicara')
+        print(f'{st["unit"]} cerita Fukuoka {st["title"]}: {len(st["panels"])} panel, {len(lines)} baris, '
+              f'{len(st["questions"])} soal, masalah: {bad}')
+        total += len(bad)
+    return total
+
+
 if __name__ == '__main__':
     total = 0
     for stories, units in ((cerita_okayama.STORIES, UNITS), (cerita_kobe.STORIES, KOBE_STORIES)):
@@ -128,5 +207,6 @@ if __name__ == '__main__':
         for st in stories:
             total += len(check(st))
     total += check_chats()
+    total += check_fukuoka()
     print('Total masalah:', total)
     sys.exit(1 if total else 0)
