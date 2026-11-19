@@ -62,7 +62,11 @@ export function OrderExercise({
   // Tinggi ubin tetap (huruf + bacaan + padding + garis), supaya setiap ubin duduk tepat di garis jawabannya.
   const rubied =
     reading.romaji || (reading.furigana && !question.kana && bank.some((token) => hasKanji(token)))
-  const tileHeight = translating ? 44 : Math.ceil(tileSize * 1.3) + (rubied ? 15 : 0) + 16
+  // HP pendek (tinggi ≤ 720 px) memakai padding vertikal lebih tipis supaya bank 4 baris muat di atas tombol Periksa.
+  const compact = typeof window !== 'undefined' && window.matchMedia('(max-height: 720px)').matches
+  const tileHeight = translating
+    ? 44
+    : Math.max(44, Math.ceil(tileSize * 1.3) + (rubied ? 15 : 0) + (compact ? 8 : 16))
   // Ubin Indonesia berhuruf kecil kecuali nama diri; tanda baca akhir yang hanya ada di satu ubin Jepang pindah
   // ke garis jawaban. Hanya tampilan: nilai ubin dan penilaian tidak berubah (Pedoman bagian 7).
   const names = useMemo(

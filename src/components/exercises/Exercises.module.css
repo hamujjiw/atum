@@ -460,9 +460,11 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 8px;
+  --row-gap: 8px;
+
+  gap: var(--row-gap);
   /* Dua baris setinggi ubin + 8 px; garis di bawah tiap baris, jaraknya mengikuti tinggi ubin (--tile-h). */
-  min-height: calc(var(--tile-h) * 2 + 8px + 12px);
+  min-height: calc(var(--tile-h) * 2 + var(--row-gap) + 12px);
   padding-top: 4px;
   background-image:
     linear-gradient(var(--color-border), var(--color-border)),
@@ -471,7 +473,7 @@
   /* Garis tepat di bawah bayangan ubin (tinggi + 4 padding + 4 bayangan + 2 jarak). */
   background-position:
     0 calc(var(--tile-h) + 10px),
-    0 calc(var(--tile-h) * 2 + 18px);
+    0 calc(var(--tile-h) * 2 + var(--row-gap) + 10px);
   background-size:
     100% 2px,
     100% 2px;
@@ -867,7 +869,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: var(--bank-gap, 10px);
 }
 
 .token {
@@ -1424,7 +1426,26 @@
   }
 
   .bubble {
-    margin-bottom: 10px;
+    margin-bottom: 4px;
+  }
+
+  /* Bank kata panjang (4 baris) tetap di atas tombol Periksa. */
+  .answerArea {
+    --row-gap: 6px;
+
+    min-height: calc(var(--tile-h) * 2 + var(--row-gap) + 8px);
+    padding-top: 0;
+    background-position:
+      0 calc(var(--tile-h) + 6px),
+      0 calc(var(--tile-h) * 2 + var(--row-gap) + 6px);
+  }
+
+  .bank {
+    --bank-gap: 6px;
+  }
+
+  .token:not(.tokenWord) {
+    padding-block: 2px;
   }
 }
 

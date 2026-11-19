@@ -265,10 +265,11 @@ for (const size of SIZES)
               const tiles = [...area.querySelectorAll<HTMLElement>('button')]
               const top = area.getBoundingClientRect().top
               const pitchBase = tiles[0]?.getBoundingClientRect().height ?? 0
+              const rowGap = parseFloat(getComputedStyle(area).rowGap) || 8
               for (const tile of tiles) {
                 const rel = tile.getBoundingClientRect().bottom - top - 4
-                const row = Math.round((rel - pitchBase) / (pitchBase + 8))
-                if (Math.abs(rel - (pitchBase + row * (pitchBase + 8))) > 1)
+                const row = Math.round((rel - pitchBase) / (pitchBase + rowGap))
+                if (Math.abs(rel - (pitchBase + row * (pitchBase + rowGap))) > 1)
                   out.failures.push(`${key}: ubin 「${tile.textContent}」 tidak di garis jawaban`)
               }
             }
