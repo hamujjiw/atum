@@ -185,6 +185,7 @@ romaji Nyala dan Mati, plus satu lebar desktop 1280:
 | 9 | Tanpa bocoran kapital | di bank kata Indonesia, ubin berhuruf kapital hanya nama diri |
 | 10 | Kotak seragam, huruf per teks | dalam satu soal kotak sejenis selisih lebar dan tinggi ≤ 1 px; ukuran tiap teks ≤ ambang jumlah hurufnya sendiri dan tidak lebih kecil dari teks yang lebih panjang |
 | 11 | Muat tanpa gulir | layar soal muat di 375 x 660 (sudah di `screens.spec.ts`) |
+| 12 | Bank kata di atas tombol Periksa | semua 2.491 soal susun di `/_soal`, 360 x 640 dan 375 x 660: jarak bank ke tombol ≥ 0 dan tanpa gulir (`bank-gap.spec.ts`). Tingkat HP pendek (tinggi ≤ 720 px) merapatkan jarak ubin, area jawaban, dan padding ubin Jepang (tinggi ubin tetap ≥ 44 px) supaya bank 4 baris muat. |
 
 Selain otomatis: tangkapan layar setiap jenis soal (L01 sampai L09, kartu belajar, umpan balik benar dan salah,
 soal situasi, pasangkan, bank kata dua arah, pilihan bergambar) di 360 px terang dan gelap, dilihat satu per satu
