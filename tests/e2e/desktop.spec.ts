@@ -123,3 +123,27 @@ test('desktop: pembaca surat tampil sebagai kartu di tengah, lebar paling banyak
   expect(Math.abs(centre - 720)).toBeLessThan(200)
   await expectNoHorizontalScroll(page)
 })
+
+test('desktop: angka pintasan tidak tampil di kartu, tapi tombol angka tetap memilih', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Tahap 3/)
+  await page.goto('/belajar')
+  await button(page, 'Mulai belajar').click()
+  const choices = page.locator('[role="group"][aria-label="Jawabanmu"] button')
+  for (let step = 0; step < 60 && !(await choices.count()); step += 1) {
+    const next = page.getByRole('button', { name: /^(Oke, sudah kenal|Lanjut)$/ }).first()
+    if (await next.isVisible()) await next.click()
+    else await page.waitForTimeout(150)
+  }
+  await expect(choices.first()).toBeVisible()
+  await expect(choices.first()).toHaveAttribute('aria-keyshortcuts', '1')
+  await expect(choices.nth(1)).toHaveAttribute('aria-keyshortcuts', '2')
+  // Isi teks kartu tidak boleh memuat angka pintasan di depannya.
+  const labelOf = (index: number) => choices.nth(index).innerText()
+  expect((await labelOf(1)).trim()).not.toMatch(/^2\b/)
+  await page.waitForTimeout(400)
+  await page.keyboard.press('2')
+  await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await expect(choices.first()).toHaveAttribute('aria-pressed', 'false')
+})

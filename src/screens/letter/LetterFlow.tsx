@@ -211,12 +211,7 @@ function Quiz({
         <p className={styles.question}>{question.prompt}</p>
         <div className={styles.choices} role="group" aria-label={question.prompt}>
           {question.choices.map((choice, position) => (
-            <ChoiceButton
-              key={choice}
-              shortcut={position + 1}
-              state={stateOf(position)}
-              onClick={() => pick(position)}
-            >
+            <ChoiceButton key={choice} state={stateOf(position)} onClick={() => pick(position)}>
               {choice}
             </ChoiceButton>
           ))}

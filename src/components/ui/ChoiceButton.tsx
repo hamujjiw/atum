@@ -34,13 +34,9 @@ export function ChoiceButton({
       className={cx(styles.choice, styles[align], styles[state], className)}
       aria-pressed={checked ? undefined : state === 'selected'}
       disabled={checked || disabled}
+      aria-keyshortcuts={shortcut !== undefined ? String(shortcut) : undefined}
       {...rest}
     >
-      {shortcut !== undefined && (
-        <span className={styles.shortcut} aria-hidden="true">
-          {shortcut}
-        </span>
-      )}
       <span className={styles.label} lang={lang}>
         {children}
       </span>
