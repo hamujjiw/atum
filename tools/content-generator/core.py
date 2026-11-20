@@ -2194,9 +2194,17 @@ def strict_sesi(new, sents, card, fills, extra, tasks, target):
     for q in i_block:
         middle.insert(random.randint(min(len(middle), len(new_pats)), len(middle)), q)
     order = letter_qs + intro_block + middle + prod_block + task_block
-    s.qs = order
-    out = s.out()
-    _spread(out['questions'], where)
+    for _ in range(6):
+        s.qs = list(order)
+        out = s.out()
+        try:
+            _spread(out['questions'], where)
+            break
+        except SystemExit as e:
+            # Soal huruf tetap di depan, jadi kalimat yang sedikit tidak bisa lagi dipisah oleh soal huruf:
+            # ganti satu soal kalimat yang terulang dengan soal kata (bentuk kata tidak dihitung sebagai kalimat).
+            if 'terlalu dekat' not in str(e) or not _swap_dup(order, set(range(len(letter_qs + intro_block))), new, b):
+                raise
     for q in out['questions']:
         jp = _q_sent(q)
         if jp:
@@ -2234,6 +2242,27 @@ def _q_sent(q):
     return jp if jp in _SENT_BY_JP else None
 
 
+def _swap_dup(order, keep, words, b):
+    """Ganti satu soal kalimat yang dipakai dua kali (bukan soal huruf, kenalan, atau tanpa bantuan) dengan soal kata."""
+    uses = Counter(_q_sent(q) for q in order if _q_sent(q))
+    for n in range(len(order) - 1, -1, -1):
+        q = order[n]
+        jp = _q_sent(q)
+        if n in keep or not jp or uses[jp] < 2 or bare_ok(q) and q['type'] in ('L09', 'L06'):
+            continue
+        for w in words:
+            if not b.ok([w]):
+                continue
+            tmp = Sess()
+            if _word_q(tmp, w) and not any(x['type'] == tmp.qs[0]['type'] and x['items'] == tmp.qs[0]['items']
+                                          and x.get('answer') == tmp.qs[0].get('answer') for x in order):
+                tmp.qs[0]['_intro'] = False
+                b.take([w])
+                order[n] = tmp.qs[0]
+                return True
+    return False
+
+
 def _spread(qs, where):
     """Kalimat yang sama dua kali di satu sesi harus berjarak lebih dari 3 soal (G16). Soal tanpa bantuan tetap di
     akhir; soal lain disusun ulang secara acak dengan syarat kata dan pola baru tetap dikenalkan lebih dulu."""
@@ -2251,9 +2280,12 @@ def _spread(qs, where):
         return _renumber(qs)
     tail = [q for q in qs if q.get('bare')]
     head = [q for q in qs if not q.get('bare')]
+    # Soal huruf baru tetap di awal sesi, sebelum soal kata dan kalimat, dalam urutan dikenalkannya.
+    lead = [q for q in head if q['items'] and all(i.startswith('kana:') for i in q['items'])]
+    head = [q for q in head if not any(q is x for x in lead)]
     for _ in range(3000):
         rest = list(head)
-        seq = []
+        seq = list(lead)
         while rest:
             random.shuffle(rest)
             for q in rest:
