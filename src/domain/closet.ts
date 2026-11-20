@@ -21,7 +21,9 @@ export const PRICES = { biasa: 150, spesial: 300, langka: 600 } as const
 export const LEGACY_REFUND = PRICES.biasa
 
 /** Versi migrasi lemari. Naik tiap kali bentuk lemari berubah, supaya migrasi diulang di perangkat yang sudah menjalankan versi lama. */
-export const CLOSET_VERSION = 3
+export const CLOSET_VERSION = 4
+/** Versi lemari satu set (sebelum koban tercatat sendiri); dihasilkan `migrateLegacy` dan `migrateSetCloset`. */
+const SET_CLOSET_VERSION = 3
 
 export interface CatalogEntry {
   id: SetId
@@ -74,7 +76,7 @@ export interface OwnedItem {
   from: OwnedFrom
 }
 
-/** Lemari satu akun (`UserDoc.closet`). Saldo koban dihitung dari ini dan XP total, bukan disimpan. */
+/** Lemari satu akun (`UserDoc.closet`). Koban tercatat di sini (`legacy`, `earned`), bukan turunan XP. */
 export interface Closet {
   owned: Partial<Record<SetId, OwnedItem>>
   /** Set yang sedang dipakai; kosong berarti tanpa kostum. */
@@ -83,6 +85,14 @@ export interface Closet {
   spent: number
   /** Koban tambahan dari migrasi dan hadiah khusus. */
   bonus: number
+  /** Saldo XP yang dibekukan saat ekonomi koban baru dipasang (koban lama yang dipertahankan). */
+  legacy: number
+  /** Total koban dari sumber baru sejak ekonomi baru. Hanya bertambah. */
+  earned: number
+  /** Koban harian hari ini; tanggal lain dianggap 0. */
+  today?: { d: string; n: number }
+  /** Klaim sekali seumur akun, kuncinya seperti `unit:f-u3`, `tahap:3`, `surat:surat-h3`, `minggu:2026-W46`. */
+  claims: Record<string, 1>
   /** Versi migrasi lemari (`CLOSET_VERSION`); 0 berarti belum dimigrasi. */
   migrated: number
   /** 1 kalau kartu pemberitahuan migrasi di Lemari sudah dibaca. */
@@ -97,6 +107,9 @@ export const emptyCloset = (migrated = 0): Closet => ({
   owned: {},
   spent: 0,
   bonus: 0,
+  legacy: 0,
+  earned: 0,
+  claims: {},
   migrated,
 })
 
@@ -116,11 +129,22 @@ export function normalizeCloset(input: unknown): Closet {
   const wear = raw.wear
   const count = (value: unknown) =>
     typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
+  const claims: Closet['claims'] = {}
+  if (raw.claims && typeof raw.claims === 'object' && !Array.isArray(raw.claims)) {
+    for (const [key, value] of Object.entries(raw.claims)) if (value) claims[key] = 1
+  }
+  const day = raw.today as { d?: unknown; n?: unknown } | null | undefined
   return {
     owned,
     ...(isSet(wear) && owned[wear] ? { wear } : {}),
     spent: count(raw.spent),
     bonus: count(raw.bonus),
+    legacy: count(raw.legacy),
+    earned: count(raw.earned),
+    ...(day && typeof day.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day.d)
+      ? { today: { d: day.d, n: count(day.n) } }
+      : {}),
+    claims,
     migrated: count(raw.migrated),
     ...(raw.seen ? { seen: 1 } : {}),
     ...(raw.shopNudged ? { shopNudged: 1 } : {}),
@@ -146,12 +170,9 @@ export function adminCloset(closet: Closet): Closet {
   return { ...closet, owned }
 }
 
-/** Setiap 1 XP yang didapat memberi 1 koban. */
-export const kobanFromXp = (xp: number): number => Math.max(0, xp)
-
-/** Saldo koban = XP total + koban bonus - koban yang sudah dibelanjakan. Tidak pernah negatif. */
-export function balance(stats: { xpTotal: number }, closet: Closet): number {
-  return Math.max(0, stats.xpTotal + closet.bonus - closet.spent)
+/** Saldo koban = koban lama + koban baru + bonus - yang sudah dibelanjakan. Tidak pernah negatif. */
+export function balance(closet: Closet): number {
+  return Math.max(0, closet.legacy + closet.earned + closet.bonus - closet.spent)
 }
 
 export type BuyFailure = 'unknown' | 'unavailable' | 'notForSale' | 'locked' | 'owned' | 'balance'
@@ -173,12 +194,7 @@ export function inShop(entry: CatalogEntry, cities: readonly string[]): boolean 
   )
 }
 
-export function canBuy(
-  stats: { xpTotal: number },
-  closet: Closet,
-  id: string,
-  cities: readonly string[],
-): BuyCheck {
+export function canBuy(closet: Closet, id: string, cities: readonly string[]): BuyCheck {
   const entry = catalogEntry(id)
   if (!entry) return { ok: false, reason: 'unknown' }
   if (!entry.available) return { ok: false, reason: 'unavailable' }
@@ -186,7 +202,7 @@ export function canBuy(
   if (closet.owned[entry.id]) return { ok: false, reason: 'owned' }
   if (!inShop(entry, cities)) return { ok: false, reason: 'locked' }
   const price = priceOf(entry)
-  const have = balance(stats, closet)
+  const have = balance(closet)
   if (have < price) return { ok: false, reason: 'balance', short: price - have }
   return { ok: true, price }
 }
@@ -195,22 +211,16 @@ export type BuyResult =
   | { ok: true; closet: Closet; price: number; balance: number }
   | { ok: false; reason: BuyFailure; short?: number }
 
-/** Membeli satu set: koban bertambah di `spent`, XP tidak pernah berkurang. */
-export function buy(
-  stats: { xpTotal: number },
-  closet: Closet,
-  id: string,
-  cities: readonly string[],
-  now: number,
-): BuyResult {
-  const check = canBuy(stats, closet, id, cities)
+/** Membeli satu set: koban bertambah di `spent`, koban yang didapat tidak pernah berkurang. */
+export function buy(closet: Closet, id: string, cities: readonly string[], now: number): BuyResult {
+  const check = canBuy(closet, id, cities)
   if (!check.ok) return check
   const next: Closet = {
     ...closet,
     owned: { ...closet.owned, [id as SetId]: { at: now, price: check.price, from: 'shop' } },
     spent: closet.spent + check.price,
   }
-  return { ok: true, closet: next, price: check.price, balance: balance(stats, next) }
+  return { ok: true, closet: next, price: check.price, balance: balance(next) }
 }
 
 /** Kostum set lama yang diganti set baru: Samurai lama menjadi set `samurai`. */
@@ -221,7 +231,7 @@ const LEGACY_REPLACED: Partial<Record<CostumeId, SetId>> = { samurai: 'samurai' 
  * kostum; Samurai lama menjadi set `samurai`, hadiah tes awal.
  */
 export function migrateLegacy(oldOwned: readonly CostumeId[], options: { now: number }): Closet {
-  const closet = emptyCloset(CLOSET_VERSION)
+  const closet = emptyCloset(SET_CLOSET_VERSION)
   for (const id of new Set(oldOwned)) {
     const replacement = LEGACY_REPLACED[id]
     if (replacement) closet.owned[replacement] = { at: options.now, price: 0, from: 'placement' }
@@ -245,7 +255,7 @@ export function migrateSetCloset(old: unknown): Closet {
   }
   const count = (value: unknown) =>
     typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
-  const closet = emptyCloset(CLOSET_VERSION)
+  const closet = emptyCloset(SET_CLOSET_VERSION)
   closet.spent = count(raw.spent)
   closet.bonus = count(raw.bonus)
   let replaced = false
@@ -445,13 +455,9 @@ export function cheapestBuyable(
 }
 
 /** Titik merah dan pantulan ikon Toko (PRD Bagian 5): saldo cukup untuk set termurah yang belum dimiliki. */
-export function shopReady(
-  stats: { xpTotal: number },
-  closet: Closet,
-  cities: readonly string[],
-): boolean {
+export function shopReady(closet: Closet, cities: readonly string[]): boolean {
   const cheapest = cheapestBuyable(closet, cities)
-  return cheapest !== undefined && balance(stats, closet) >= priceOf(cheapest)
+  return cheapest !== undefined && balance(closet) >= priceOf(cheapest)
 }
 
 /** Isi `closet.shopSeen`: Toko sudah dibuka, titik merah hilang dan tidak kembali. */
@@ -461,3 +467,164 @@ export const markShopSeen = (closet: Closet): Closet =>
 /** Isi `closet.shopNudged`: ikon Toko sudah memantul sekali. */
 export const markShopNudged = (closet: Closet): Closet =>
   closet.shopNudged ? closet : { ...closet, shopNudged: 1 }
+
+/** Jumlah koban per sumber (Ekonomi Koban bagian 3). `daily` dibatasi `DAILY_CAP` per hari, sisanya tidak. */
+export const KOBAN = {
+  sesi: 2,
+  paw: 4,
+  huruf: 2,
+  target: 5,
+  ulangan: 3,
+  unit: 15,
+  tahap: 30,
+  tiket: 60,
+  surat: 10,
+  cerita: 5,
+  obrolan: 5,
+  kana: 25,
+  minggu: 20,
+} as const
+export const DAILY_CAP = 15
+
+export interface KobanAward {
+  /** Kunci klaim sekali seumur akun; tanpa kunci selalu diberikan. */
+  key?: string
+  amount: number
+  daily: boolean
+}
+
+/** Koban harian yang sudah didapat pada tanggal `today`. */
+export const kobanToday = (closet: Closet, today: string): number =>
+  closet.today?.d === today ? closet.today.n : 0
+
+/**
+ * Memberi koban. Award yang kuncinya sudah di `claims` dilewati; yang harian dipotong supaya total hari itu
+ * tidak melewati `DAILY_CAP`, dan kuncinya tetap dicatat walau terpotong jadi 0 supaya tidak bisa diklaim besok.
+ * `capped` benar kalau ada award harian yang terpotong.
+ */
+export function awardKoban(
+  closet: Closet,
+  awards: readonly KobanAward[],
+  today: string,
+): { closet: Closet; gained: number; capped: boolean } {
+  const claims = { ...closet.claims }
+  let day = kobanToday(closet, today)
+  let gained = 0
+  let capped = false
+  let touched = false
+  for (const award of awards) {
+    if (award.key && claims[award.key]) continue
+    if (award.key) {
+      claims[award.key] = 1
+      touched = true
+    }
+    let amount = Math.max(0, Math.floor(award.amount))
+    if (award.daily) {
+      const room = Math.max(0, DAILY_CAP - day)
+      if (amount > room) {
+        amount = room
+        capped = true
+      }
+      day += amount
+    }
+    gained += amount
+  }
+  if (!touched && gained === 0) return { closet, gained, capped }
+  return {
+    closet: {
+      ...closet,
+      earned: closet.earned + gained,
+      claims,
+      ...(day > 0 || closet.today?.d === today ? { today: { d: today, n: day } } : {}),
+    },
+    gained,
+    capped,
+  }
+}
+
+/** Kunci klaim dari progres yang sudah ada, supaya yang selesai sebelum ekonomi baru tidak bisa diklaim lagi. */
+export function claimsFromProgress(
+  progress: ProgressDoc,
+  badges: Readonly<Record<string, number | undefined>> = {},
+): Closet['claims'] {
+  const claims: Closet['claims'] = {}
+  for (const [id, lesson] of Object.entries(progress.lessons)) {
+    if (lesson.completedAt === null) {
+      for (let n = 1; n <= lesson.sessionsDone; n++) claims[`sesi:${id}:${n}`] = 1
+      continue
+    }
+    if (id.startsWith('surat-')) claims[`surat:${id}`] = 1
+    else if (id.startsWith('cerita-')) claims[`cerita:${id.slice(7)}`] = 1
+    else if (id.startsWith('ngobrol-')) claims[`obrolan:${id.slice(8)}`] = 1
+    else if (id !== 'ngobrol') {
+      for (let n = 1; n <= Math.max(lesson.sessionsDone, MAX_SESSIONS); n++)
+        claims[`sesi:${id}:${n}`] = 1
+      claims[`paw:${id}`] = 1
+    }
+  }
+  for (const [id, unit] of Object.entries(progress.units)) {
+    if (unit.status !== 'completed') continue
+    const exam = /^tahap-(\d+)-ujian$/.exec(id)
+    if (exam) claims[`tahap:${exam[1]}`] = 1
+    else if (id.startsWith('tiket-')) claims[`tiket:${id.slice(6)}`] = 1
+    else claims[`unit:${id}`] = 1
+  }
+  if (badges['penakluk-kana']) {
+    claims['kana:hira'] = 1
+    claims['kana:kata'] = 1
+  }
+  return claims
+}
+/** Sesi paling banyak dalam satu paw, untuk menandai semua sesi paw yang sudah selesai. */
+const MAX_SESSIONS = 6
+
+/**
+ * Lemari versi 3 menjadi versi 4 (Ekonomi Koban bagian 5.2): saldo XP dibekukan jadi `legacy` sehingga saldo yang
+ * terlihat sama persis, dan semua yang sudah selesai ditandai diklaim. Kartu pemberitahuan tampil sekali lagi.
+ */
+export function migrateKoban(
+  closet: Closet,
+  context: {
+    xpTotal: number
+    progress: ProgressDoc
+    badges?: Readonly<Record<string, number | undefined>>
+  },
+): Closet {
+  if (closet.migrated >= CLOSET_VERSION) return closet
+  const rest = { ...closet }
+  delete rest.seen
+  return {
+    ...rest,
+    legacy: Math.max(0, Math.floor(context.xpTotal)),
+    earned: 0,
+    claims: claimsFromProgress(context.progress, context.badges),
+    migrated: CLOSET_VERSION,
+  }
+}
+
+/**
+ * Menggabungkan lemari tamu ke lemari akun (keduanya sudah versi 4): saldo diambil yang terbesar, klaim
+ * digabung, `today` dari tanggal terbaru, set yang dimiliki digabung.
+ */
+export function mergeClosets(base: Closet, other: Closet): Closet {
+  const today =
+    !base.today || (other.today && other.today.d > base.today.d)
+      ? other.today
+      : other.today && other.today.d === base.today.d
+        ? { d: base.today.d, n: Math.max(base.today.n, other.today.n) }
+        : base.today
+  const wear = base.wear ?? other.wear
+  const owned = { ...other.owned, ...base.owned }
+  return {
+    ...base,
+    owned,
+    ...(wear && owned[wear] ? { wear } : {}),
+    spent: Math.max(base.spent, other.spent),
+    bonus: Math.max(base.bonus, other.bonus),
+    legacy: Math.max(base.legacy, other.legacy),
+    earned: Math.max(base.earned, other.earned),
+    claims: { ...other.claims, ...base.claims },
+    ...(today ? { today } : {}),
+    migrated: Math.max(base.migrated, other.migrated),
+  }
+}

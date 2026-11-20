@@ -301,15 +301,29 @@ function ticketReady(now: number): AppState {
 const withMascot = (state: AppState, mascot: MascotId): AppState =>
   state.user ? { ...state, user: { ...state.user, mascot } } : state
 
-/** Preset yang sudah punya beberapa kostum, supaya Lemari dan Toko bisa langsung dicoba (saldo = XP total). */
+/** Preset yang sudah punya beberapa kostum, supaya Lemari dan Toko bisa langsung dicoba (saldo awal = XP total). */
 const withCloset = (state: AppState, owned: SetId[], now: number): AppState => {
   if (!state.user) return state
-  const closet = emptyCloset(CLOSET_VERSION)
+  const closet = { ...emptyCloset(CLOSET_VERSION), legacy: state.user.stats.xpTotal }
   for (const id of owned) closet.owned[id] = { at: now, price: 150, from: 'shop' }
   return { ...state, user: { ...state.user, closet: { ...closet, seen: 1 } } }
 }
 
+/** Pengguna demo yang sudah punya XP memulai dengan saldo sebesar XP-nya, seperti pengguna lama yang dimigrasi. */
+const withLegacyBalance = (state: AppState): AppState => {
+  const closet = state.user?.closet
+  if (!state.user || !closet || closet.legacy > 0 || closet.migrated < CLOSET_VERSION) return state
+  return {
+    ...state,
+    user: { ...state.user, closet: { ...closet, legacy: state.user.stats.xpTotal } },
+  }
+}
+
 export function presetState(preset: Preset, now = Date.now()): AppState {
+  return withLegacyBalance(presetBase(preset, now))
+}
+
+function presetBase(preset: Preset, now: number): AppState {
   switch (preset) {
     case 'baru':
       return initialState()
@@ -342,5 +356,5 @@ export function presetState(preset: Preset, now = Date.now()): AppState {
 }
 
 export function existingAccount(provider: Provider, name: string): AppState {
-  return activeLearner(Date.now(), true, name, provider)
+  return withLegacyBalance(activeLearner(Date.now(), true, name, provider))
 }

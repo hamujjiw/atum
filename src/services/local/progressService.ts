@@ -732,7 +732,6 @@ export const progressService: ProgressService = {
     const user = state.user
     if (!user) return { ok: false, reason: 'noUser' }
     const result = buy(
-      user.stats,
       user.closet ?? emptyCloset(CLOSET_VERSION),
       id,
       openCities(course, state.progress),

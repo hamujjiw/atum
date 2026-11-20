@@ -29,17 +29,21 @@ import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessio
 import { placementCostumes } from '../../src/domain/costume.ts'
 import {
   availableIds,
+  awardKoban,
   balance,
   buy,
   canBuy,
   CATALOG,
   catalogEntry,
   cheapestBuyable,
+  type Closet,
   CLOSET_VERSION,
+  DAILY_CAP,
   emptyCloset,
   grantPlacement,
   inShop,
-  kobanFromXp,
+  KOBAN,
+  kobanToday,
   LEGACY_PIECES_PER_COSTUME,
   LEGACY_REFUND,
   legacyOwnedCostumes,
@@ -48,6 +52,8 @@ import {
   legacyStagePieces,
   markShopNudged,
   markShopSeen,
+  mergeClosets,
+  migrateKoban,
   migrateLegacy,
   migrateSetCloset,
   normalizeCloset,
@@ -235,15 +241,20 @@ test('kostum sistem keping lama (dasar migrasi): 3 per tahap, 6 keping, keping d
   }
 })
 
-test('koban: 1 XP = 1 koban dan saldo dihitung dari XP, bonus, dan yang dibelanjakan', () => {
-  expect(kobanFromXp(15)).toBe(15)
+test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelanjakan', () => {
   expect(PRICES).toEqual({ biasa: 150, spesial: 300, langka: 600 })
   expect(LEGACY_REFUND).toBe(150)
-  const closet = { ...emptyCloset(CLOSET_VERSION), bonus: 300, spent: 450 }
-  expect(balance({ xpTotal: 900 }, closet)).toBe(750)
-  // XP tidak pernah berkurang karena belanja, dan saldo tidak pernah negatif.
-  expect(balance({ xpTotal: 100 }, { ...emptyCloset(CLOSET_VERSION), spent: 150 })).toBe(0)
-  expect(balance({ xpTotal: 0 }, emptyCloset())).toBe(0)
+  const closet = {
+    ...emptyCloset(CLOSET_VERSION),
+    legacy: 700,
+    earned: 200,
+    bonus: 300,
+    spent: 450,
+  }
+  expect(balance(closet)).toBe(750)
+  // Saldo tidak pernah negatif.
+  expect(balance({ ...emptyCloset(CLOSET_VERSION), legacy: 100, spent: 150 })).toBe(0)
+  expect(balance(emptyCloset())).toBe(0)
 })
 
 test('katalog set: 16 set, tingkat, dan harga', () => {
@@ -271,38 +282,37 @@ test('katalog set: 16 set, tingkat, dan harga', () => {
 
 test('beli set: saldo kurang, sudah dimiliki, eksklusif, dan tidak dikenal', () => {
   const cities = ['fukuoka']
-  const stats = { xpTotal: 450 }
-  const empty = emptyCloset(CLOSET_VERSION)
+  const empty = { ...emptyCloset(CLOSET_VERSION), earned: 450 }
 
-  expect(canBuy(stats, empty, 'ramen', cities)).toEqual({ ok: true, price: 150 })
-  expect(canBuy({ xpTotal: 100 }, empty, 'ramen', cities)).toEqual({
+  expect(canBuy(empty, 'ramen', cities)).toEqual({ ok: true, price: 150 })
+  expect(canBuy({ ...empty, earned: 100 }, 'ramen', cities)).toEqual({
     ok: false,
     reason: 'balance',
     short: 50,
   })
-  expect(canBuy(stats, empty, 'kimono', cities)).toEqual({ ok: true, price: 300 })
-  expect(canBuy(stats, empty, 'peri', cities)).toEqual({
+  expect(canBuy(empty, 'kimono', cities)).toEqual({ ok: true, price: 300 })
+  expect(canBuy(empty, 'peri', cities)).toEqual({
     ok: false,
     reason: 'balance',
     short: 150,
   })
-  expect(canBuy(stats, empty, 'samurai', cities)).toEqual({ ok: false, reason: 'notForSale' })
-  expect(canBuy(stats, empty, 'katak', cities)).toEqual({ ok: false, reason: 'unknown' })
+  expect(canBuy(empty, 'samurai', cities)).toEqual({ ok: false, reason: 'notForSale' })
+  expect(canBuy(empty, 'katak', cities)).toEqual({ ok: false, reason: 'unknown' })
 
-  const bought = buy(stats, empty, 'ramen', cities, 1000)
+  const bought = buy(empty, 'ramen', cities, 1000)
   if (!bought.ok) throw new Error('seharusnya berhasil')
   expect(bought.closet.owned.ramen).toEqual({ at: 1000, price: 150, from: 'shop' })
   expect(bought.closet.spent).toBe(150)
   expect(bought.balance).toBe(300)
   // Closet awal tidak diubah, dan membeli lagi ditolak.
   expect(empty.owned).toEqual({})
-  expect(canBuy(stats, bought.closet, 'ramen', cities)).toEqual({ ok: false, reason: 'owned' })
+  expect(canBuy(bought.closet, 'ramen', cities)).toEqual({ ok: false, reason: 'owned' })
 
-  const second = buy(stats, bought.closet, 'kimono', cities, 2000)
+  const second = buy(bought.closet, 'kimono', cities, 2000)
   if (!second.ok) throw new Error('seharusnya berhasil')
   expect(second.closet.spent).toBe(450)
   expect(second.balance).toBe(0)
-  expect(buy(stats, second.closet, 'sekolah', cities, 3000)).toMatchObject({
+  expect(buy(second.closet, 'sekolah', cities, 3000)).toMatchObject({
     ok: false,
     reason: 'balance',
     short: 150,
@@ -310,10 +320,9 @@ test('beli set: saldo kurang, sudah dimiliki, eksklusif, dan tidak dikenal', () 
 })
 
 test('pakai set: satu set, harus dimiliki, null melepasnya', () => {
-  const stats = { xpTotal: 2000 }
-  let closet = emptyCloset(CLOSET_VERSION)
+  let closet = { ...emptyCloset(CLOSET_VERSION), earned: 2000 }
   for (const id of ['ramen', 'pelaut']) {
-    const result = buy(stats, closet, id, ['fukuoka'], 1)
+    const result = buy(closet, id, ['fukuoka'], 1)
     if (!result.ok) throw new Error('seharusnya berhasil')
     closet = result.closet
   }
@@ -336,19 +345,20 @@ test('pakai set: satu set, harus dimiliki, null melepasnya', () => {
 test('titik merah Toko: saldo pertama kali cukup untuk set termurah yang belum dimiliki', () => {
   const cities = ['fukuoka']
   const empty = emptyCloset(CLOSET_VERSION)
+  const rich = (closet: Closet, earned: number): Closet => ({ ...closet, earned })
   expect(cheapestBuyable(empty, cities)?.id).toBe('kerja')
-  expect(shopReady({ xpTotal: 149 }, empty, cities)).toBe(false)
-  expect(shopReady({ xpTotal: 150 }, empty, cities)).toBe(true)
+  expect(shopReady(rich(empty, 149), cities)).toBe(false)
+  expect(shopReady(rich(empty, 150), cities)).toBe(true)
   // Set termurah yang sudah dimiliki tidak dihitung: yang berikutnya (juga 150) yang jadi acuan.
   let closet = empty
   for (const entry of CATALOG.filter((item) => item.tier === 'biasa')) {
-    const result = buy({ xpTotal: 10000 }, closet, entry.id, cities, 1)
+    const result = buy(rich(closet, 10000 + closet.spent), entry.id, cities, 1)
     if (result.ok) closet = result.closet
   }
   // Semua yang Biasa dimiliki: acuan naik ke Spesial (300) dan saldo harus mencukupinya.
   expect(cheapestBuyable(closet, cities)?.tier).toBe('spesial')
-  expect(shopReady({ xpTotal: 900 + 299 }, closet, cities)).toBe(false)
-  expect(shopReady({ xpTotal: 900 + 300 }, closet, cities)).toBe(true)
+  expect(shopReady(rich(closet, 900 + 299), cities)).toBe(false)
+  expect(shopReady(rich(closet, 900 + 300), cities)).toBe(true)
   // Penanda sekali pakai.
   expect(markShopSeen(markShopSeen(empty)).shopSeen).toBe(1)
   expect(markShopNudged(empty).shopNudged).toBe(1)
@@ -384,13 +394,13 @@ test('tes tiket Kobe: 5 soal dari tiap ujian tahap Okayama', async () => {
 
 test('migrasi kostum set lama: dikembalikan 150 koban, Samurai jadi set samurai', () => {
   const closet = migrateLegacy(['katak', 'bebek', 'samurai', 'jam-weker', 'katak'], { now: 5 })
-  expect(closet.migrated).toBe(CLOSET_VERSION)
+  expect(closet.migrated).toBe(3)
   expect(closet.owned).toEqual({ samurai: { at: 5, price: 0, from: 'placement' } })
   // Tiga kostum biasa (katak, bebek, jam-weker); kostum kembar tidak dihitung dua kali.
   expect(closet.bonus).toBe(3 * LEGACY_REFUND)
   expect(closet.spent).toBe(0)
   expect(closet.wear).toBeUndefined()
-  expect(migrateLegacy([], { now: 1 })).toEqual(emptyCloset(CLOSET_VERSION))
+  expect(migrateLegacy([], { now: 1 })).toEqual(emptyCloset(3))
 
   const granted = grantPlacement(emptyCloset(CLOSET_VERSION), ['samurai'], 9)
   expect(granted.owned.samurai).toEqual({ at: 9, price: 0, from: 'placement' })
@@ -424,20 +434,22 @@ test('migrasi lemari versi 2 ke 3: aksesori dikembalikan penuh, kabuto jadi set 
     seen: 1,
   }
   const closet = normalizeCloset(old)
-  expect(closet.migrated).toBe(CLOSET_VERSION)
+  expect(closet.migrated).toBe(3)
   expect(closet.owned).toEqual({ samurai: { at: 3, price: 0, from: 'placement' } })
   expect(closet.wear).toBe('samurai')
   // Harga yang benar-benar dibayar dikembalikan ke bonus; spent tidak berubah, jadi saldo naik 750.
   expect(closet.bonus).toBe(150 + 150 + 600)
   expect(closet.spent).toBe(750)
   expect(closet.seen).toBeUndefined()
-  const stats = { xpTotal: 1000 }
-  expect(balance(stats, closet)).toBeGreaterThanOrEqual(balance(stats, old as never))
-  expect(balance(stats, closet) - balance(stats, old as never)).toBe(750)
-  // Data lokal versi 2 ikut berubah saat dimuat.
+  const oldBalance = 1000 + old.bonus - old.spent
+  // Lemari versi 3 belum membekukan XP, jadi saldonya dihitung sesudah naik ke versi 4.
+  const frozen = migrateKoban(closet, { xpTotal: 1000, progress: emptyProgress() })
+  expect(balance(frozen) - oldBalance).toBe(750)
+  // Data lokal versi 2 ikut berubah saat dimuat, sampai versi 4.
   const state = initialState()
   state.user = { ...newUser(1), closet: old as never }
-  expect(migrate(state, 9).user!.closet).toEqual(closet)
+  state.user.stats = { ...state.user.stats, xpTotal: 1000 }
+  expect(migrate(state, 9).user!.closet).toEqual(frozen)
   // Tanpa pembelian: kartu pemberitahuan yang sudah dibaca tetap terbaca; wear lain dikosongkan.
   const plain = migrateSetCloset({
     owned: {},
@@ -447,7 +459,7 @@ test('migrasi lemari versi 2 ke 3: aksesori dikembalikan penuh, kabuto jadi set 
     migrated: 2,
     seen: 1,
   })
-  expect(plain).toEqual({ ...emptyCloset(CLOSET_VERSION), seen: 1 })
+  expect(plain).toEqual({ ...emptyCloset(3), seen: 1 })
 })
 
 test('migrasi lemari saat dimuat: dari kepemilikan sistem keping, sekali per versi', () => {
@@ -470,7 +482,7 @@ test('migrasi lemari saat dimuat: dari kepemilikan sistem keping, sekali per ver
   expect(closet.bonus).toBe(6 * LEGACY_REFUND)
   expect(closet.migrated).toBe(CLOSET_VERSION)
   expect(closet.wear).toBeUndefined()
-  expect(balance(next.user!.stats, closet)).toBe(next.user!.stats.xpTotal + 900)
+  expect(balance(closet)).toBe(next.user!.stats.xpTotal + 900)
   // Hanya sekali: dimuat lagi tidak mengubah apa pun, juga setelah ada pembelian.
   expect(migrate(next, 99)).toEqual(next)
 
@@ -1248,4 +1260,234 @@ test('streak: satu kegiatan belajar sehari sudah menghitung, tanpa target XP', (
   const restart = applyStudied(second, '2026-11-17')
   expect(restart.streakCurrent).toBe(1)
   expect(restart.streakLongest).toBe(2)
+})
+
+test('awardKoban: klaim ganda dilewati dan sumber tanpa kunci selalu diberikan', () => {
+  const start = emptyCloset(CLOSET_VERSION)
+  const first = awardKoban(
+    start,
+    [{ key: 'sesi:f-u1-l1:1', amount: KOBAN.sesi, daily: true }],
+    '2026-11-14',
+  )
+  expect(first.gained).toBe(2)
+  expect(first.capped).toBe(false)
+  expect(first.closet.earned).toBe(2)
+  expect(first.closet.today).toEqual({ d: '2026-11-14', n: 2 })
+  expect(first.closet.claims['sesi:f-u1-l1:1']).toBe(1)
+  // Mengulang kunci yang sama memberi 0 dan tidak mengubah lemari.
+  const again = awardKoban(
+    first.closet,
+    [{ key: 'sesi:f-u1-l1:1', amount: KOBAN.sesi, daily: true }],
+    '2026-11-14',
+  )
+  expect(again.gained).toBe(0)
+  expect(again.capped).toBe(false)
+  expect(again.closet).toBe(first.closet)
+  // Tanpa kunci: tidak ada klaim, selalu diberikan.
+  const loose = awardKoban(first.closet, [{ amount: 1, daily: false }], '2026-11-14')
+  expect(loose.gained).toBe(1)
+  expect(loose.closet.earned).toBe(3)
+  expect(Object.keys(loose.closet.claims)).toEqual(['sesi:f-u1-l1:1'])
+  // Jumlah yang tidak masuk akal tidak merusak saldo.
+  expect(awardKoban(start, [{ amount: -5, daily: false }], '2026-11-14').closet.earned).toBe(0)
+})
+
+test('awardKoban: batas harian memotong, kunci tetap tercatat, ganti hari mulai dari nol', () => {
+  expect(DAILY_CAP).toBe(15)
+  let closet: Closet = {
+    ...emptyCloset(CLOSET_VERSION),
+    earned: 40,
+    today: { d: '2026-11-14', n: 13 },
+  }
+  const cut = awardKoban(
+    closet,
+    [
+      { key: 'paw:f-u1-l1', amount: KOBAN.paw, daily: true },
+      { key: 'target:2026-11-14', amount: KOBAN.target, daily: true },
+    ],
+    '2026-11-14',
+  )
+  expect(cut.gained).toBe(2)
+  expect(cut.capped).toBe(true)
+  expect(cut.closet.today).toEqual({ d: '2026-11-14', n: 15 })
+  expect(kobanToday(cut.closet, '2026-11-14')).toBe(15)
+  expect(cut.closet.earned).toBe(42)
+  // Yang terpotong jadi 0 tetap diklaim, jadi tidak bisa diambil besok.
+  expect(cut.closet.claims['target:2026-11-14']).toBe(1)
+  // Penuh: award harian baru memberi 0, tetap ditandai terpotong.
+  const full = awardKoban(
+    cut.closet,
+    [{ key: 'sesi:f-u1-l2:1', amount: KOBAN.sesi, daily: true }],
+    '2026-11-14',
+  )
+  expect(full.gained).toBe(0)
+  expect(full.capped).toBe(true)
+  // Pencapaian tidak dibatasi harian walau jatah penuh.
+  const big = awardKoban(
+    full.closet,
+    [
+      { key: 'unit:f-u1', amount: KOBAN.unit, daily: false },
+      { key: 'tahap:1', amount: KOBAN.tahap, daily: false },
+    ],
+    '2026-11-14',
+  )
+  expect(big.gained).toBe(45)
+  expect(big.capped).toBe(false)
+  expect(big.closet.today).toEqual({ d: '2026-11-14', n: 15 })
+  // Hari lain: jatah harian kembali, tanggal lama dianggap 0.
+  expect(kobanToday(big.closet, '2026-11-15')).toBe(0)
+  closet = big.closet
+  const next = awardKoban(
+    closet,
+    [{ key: 'sesi:f-u1-l2:2', amount: KOBAN.sesi, daily: true }],
+    '2026-11-15',
+  )
+  expect(next.gained).toBe(2)
+  expect(next.closet.today).toEqual({ d: '2026-11-15', n: 2 })
+  // Tanpa award baru dan tanpa hari ini, lemari tidak berubah.
+  expect(awardKoban(closet, [], '2026-11-16').closet).toBe(closet)
+})
+
+test('migrasi koban: saldo sebelum dan sesudah sama, yang sudah selesai tidak bisa diklaim lagi', () => {
+  const build = (xpTotal: number, bonus: number, spent: number) => {
+    const state = initialState()
+    state.user = {
+      ...newUser(1),
+      stats: { ...newUser(1).stats, xpTotal },
+      closet: { owned: {}, spent, bonus, migrated: 3, seen: 1 } as never,
+      badges: { 'penakluk-kana': 5 },
+    }
+    state.progress.lessons['f-u1-l1'] = {
+      completedAt: 10,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 2,
+    }
+    state.progress.lessons['f-u1-l2'] = {
+      completedAt: null,
+      bestAccuracy: 0.8,
+      timesCompleted: 0,
+      sessionsDone: 1,
+    }
+    state.progress.lessons['cerita-f-u1'] = {
+      completedAt: 11,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 0,
+    }
+    state.progress.lessons['ngobrol-f-u1'] = { ...state.progress.lessons['cerita-f-u1']! }
+    state.progress.lessons['surat-h3'] = { ...state.progress.lessons['cerita-f-u1']! }
+    state.progress.units['f-u1'] = { status: 'completed', testScore: 1 }
+    state.progress.units['tahap-2-ujian'] = { status: 'completed' }
+    state.progress.units['tiket-hiroshima'] = { status: 'completed' }
+    return state
+  }
+  for (const [xp, bonus, spent] of [
+    [1234, 150, 300],
+    [0, 0, 0],
+    [50, 0, 150],
+    [9000, 900, 4500],
+  ] as const) {
+    const state = build(xp, bonus, spent)
+    const before = Math.max(0, xp + bonus - spent)
+    const next = migrate(state, 99).user!.closet!
+    expect(balance(next)).toBe(before)
+    expect(next.migrated).toBe(CLOSET_VERSION)
+    expect(next.legacy).toBe(xp)
+    expect(next.earned).toBe(0)
+    expect(next.seen).toBeUndefined()
+    // Hanya sekali.
+    expect(migrate(migrate(state, 99), 100).user!.closet).toEqual(next)
+  }
+  const closet = migrate(build(10, 0, 0), 1).user!.closet!
+  for (const key of [
+    'sesi:f-u1-l1:1',
+    'sesi:f-u1-l1:2',
+    'paw:f-u1-l1',
+    'sesi:f-u1-l2:1',
+    'cerita:f-u1',
+    'obrolan:f-u1',
+    'surat:surat-h3',
+    'unit:f-u1',
+    'tahap:2',
+    'tiket:hiroshima',
+    'kana:hira',
+    'kana:kata',
+  ])
+    expect(closet.claims[key], key).toBe(1)
+  // Sesi kedua yang belum selesai dan paw yang belum selesai masih bisa diklaim.
+  expect(closet.claims['sesi:f-u1-l2:2']).toBeUndefined()
+  expect(closet.claims['paw:f-u1-l2']).toBeUndefined()
+  // Pengguna baru: saldo 0, tidak ada klaim.
+  const fresh = initialState()
+  fresh.user = newUser(5)
+  expect(migrate(fresh, 1).user!.closet).toMatchObject({ legacy: 0, earned: 0, claims: {} })
+  // Lemari versi 4 tidak diubah lagi walau XP bertambah.
+  const done = migrateKoban(emptyCloset(CLOSET_VERSION), {
+    xpTotal: 777,
+    progress: emptyProgress(),
+  })
+  expect(done.legacy).toBe(0)
+})
+
+test('normalizeCloset: data koban rusak jadi nol atau kosong', () => {
+  const clean = normalizeCloset({
+    legacy: -5,
+    earned: 'x',
+    today: { d: 'kemarin', n: 3 },
+    claims: ['a'],
+    migrated: 4,
+  })
+  expect(clean).toMatchObject({ legacy: 0, earned: 0, migrated: 4 })
+  expect(clean.today).toBeUndefined()
+  expect(clean.claims).toEqual({})
+  const ok = normalizeCloset({
+    legacy: 12.9,
+    earned: 7,
+    today: { d: '2026-11-14', n: 4 },
+    claims: { 'unit:a': 1, 'unit:b': 0 },
+    migrated: 4,
+  })
+  expect(ok.legacy).toBe(12)
+  expect(ok.today).toEqual({ d: '2026-11-14', n: 4 })
+  expect(ok.claims).toEqual({ 'unit:a': 1 })
+  expect(normalizeCloset(null)).toEqual(emptyCloset(0))
+})
+
+test('gabung lemari tamu ke akun: saldo terbesar, klaim digabung, today terbaru', () => {
+  const account: Closet = {
+    ...emptyCloset(CLOSET_VERSION),
+    legacy: 100,
+    earned: 20,
+    spent: 150,
+    owned: { ramen: { at: 1, price: 150, from: 'shop' } },
+    wear: 'ramen',
+    claims: { 'unit:a': 1 },
+    today: { d: '2026-11-13', n: 9 },
+  }
+  const guest: Closet = {
+    ...emptyCloset(CLOSET_VERSION),
+    legacy: 80,
+    earned: 60,
+    spent: 0,
+    bonus: 30,
+    owned: { kerja: { at: 2, price: 150, from: 'shop' } },
+    claims: { 'unit:b': 1 },
+    today: { d: '2026-11-14', n: 5 },
+  }
+  const merged = mergeClosets(account, guest)
+  expect(merged).toMatchObject({ legacy: 100, earned: 60, spent: 150, bonus: 30 })
+  expect(merged.claims).toEqual({ 'unit:a': 1, 'unit:b': 1 })
+  expect(Object.keys(merged.owned).sort()).toEqual(['kerja', 'ramen'])
+  expect(merged.wear).toBe('ramen')
+  expect(merged.today).toEqual({ d: '2026-11-14', n: 5 })
+  // Tanggal sama: yang terbesar; tidak ada today di satu sisi: yang ada dipakai.
+  expect(mergeClosets({ ...account, today: { d: '2026-11-14', n: 9 } }, guest).today).toEqual({
+    d: '2026-11-14',
+    n: 9,
+  })
+  expect(mergeClosets({ ...account, today: undefined }, guest).today).toEqual(guest.today)
+  expect(mergeClosets(account, { ...guest, today: undefined }).today).toEqual(account.today)
+  // Penggabungan tidak mengubah masukan.
+  expect(account.claims).toEqual({ 'unit:a': 1 })
 })

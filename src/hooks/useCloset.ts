@@ -20,10 +20,10 @@ export function useCloset(): Closet {
   return useMemo(() => (admin ? adminCloset(closet) : closet), [admin, closet])
 }
 
-/** Saldo koban: XP total + koban bonus - koban yang sudah dibelanjakan. */
+/** Saldo koban: koban lama + koban baru + bonus - yang sudah dibelanjakan. */
 export function useKoban(): number {
   const { user } = useAppState()
-  return useMemo(() => balance(user?.stats ?? { xpTotal: 0 }, user?.closet ?? EMPTY), [user])
+  return useMemo(() => balance(user?.closet ?? EMPTY), [user])
 }
 
 /** Ikon Toko: saldo cukup untuk set termurah yang belum dimiliki (titik merah) dan sudah pernah memantul. */
@@ -33,7 +33,7 @@ export function useShopReady(): { ready: boolean; dot: boolean; nudged: boolean 
   return useMemo(() => {
     const closet = user?.closet ?? EMPTY
     const cities = view.cities.filter((city) => city.unlocked).map((city) => city.meta.id)
-    const ready = shopReady(user?.stats ?? { xpTotal: 0 }, closet, cities)
+    const ready = shopReady(closet, cities)
     return { ready, dot: ready && !closet.shopSeen, nudged: Boolean(closet.shopNudged) }
   }, [user, view])
 }

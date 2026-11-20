@@ -137,7 +137,7 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
   await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
   const local = (await localState(page)).user
-  expect(local.closet.migrated).toBe(3)
+  expect(local.closet.migrated).toBe(4)
   expect(local.closet.owned).toEqual({})
   expect(local.closet.wear).toBeUndefined()
   expect(local.closet.bonus).toBe(900)
@@ -146,7 +146,7 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
   // Hasil migrasi dikirim balik ke akun tanpa menunggu perubahan lain.
   await expect
     .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
-    .toBe(3)
+    .toBe(4)
   const sent = server.tables.profiles.get(RINA.id)?.closet as {
     owned: Record<string, unknown>
     wear?: string
@@ -189,14 +189,14 @@ test('akun: lemari versi 2 (aksesori) diubah jadi satu set, dikembalikan penuh, 
   await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
   const local = (await localState(page)).user
-  expect(local.closet.migrated).toBe(3)
+  expect(local.closet.migrated).toBe(4)
   expect(Object.keys(local.closet.owned)).toEqual(['samurai'])
   expect(local.closet.wear).toBeUndefined()
   expect(local.closet.bonus).toBe(600)
   expect(local.closet.spent).toBe(600)
   await expect
     .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
-    .toBe(3)
+    .toBe(4)
   expect((server.tables.profiles.get(RINA.id)?.closet as { bonus: number }).bonus).toBe(600)
 })
 
@@ -224,8 +224,13 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
   // Akun dengan Hiroshima terbuka bisa langsung dialihkan ke animasi tiba.
   await expect(page).toHaveURL(/\/(belajar|tiba)/)
 
+  // Lemari versi 3 naik ke versi 4: saldo XP dibekukan jadi legacy, bonus dan belanja tetap.
   const local = (await localState(page)).user
-  expect(local.closet).toEqual(closet)
+  const migrated = { ...closet, migrated: 4, legacy: local.stats.xpTotal, earned: 0, claims: {} }
+  expect(local.closet).toMatchObject(migrated)
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { migrated?: number })?.migrated)
+    .toBe(4)
 
   // Perubahan lain mengirim lemari yang sama, tanpa pengembalian.
   await page.goto('/pengaturan')
@@ -235,7 +240,7 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
       () => (server.tables.profiles.get(RINA.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
     )
     .toBe(4)
-  expect(server.tables.profiles.get(RINA.id)?.closet).toEqual(closet)
+  expect(server.tables.profiles.get(RINA.id)?.closet).toMatchObject(migrated)
 })
 
 test('akun: lupa kata sandi mengirim tautan, lalu sandi baru dipakai untuk masuk', async ({

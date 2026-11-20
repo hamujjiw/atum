@@ -1,7 +1,13 @@
 import type { Course } from '@/domain/content'
 import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
-import { CLOSET_VERSION, legacyCloset, migrateSetCloset } from '@/domain/closet'
+import {
+  CLOSET_VERSION,
+  legacyCloset,
+  migrateKoban,
+  migrateSetCloset,
+  type Closet,
+} from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { FIRST_UNIT } from '@/domain/city'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
@@ -232,19 +238,28 @@ function flagLegacyLessons(state: AppState): AppState {
 /**
  * Lemari dimigrasi sekali per `CLOSET_VERSION`. Versi 0 dan 1 (kostum set lama, sistem keping) dihitung ulang dari
  * progres dan dikembalikan sebagai koban (Samurai lama jadi set `samurai`); versi 2 (aksesori tiga tempat) diubah
- * jadi lemari satu set (`migrateSetCloset`). Hasilnya ikut terkirim ke akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
+ * jadi lemari satu set (`migrateSetCloset`); versi 3 naik ke 4 (`migrateKoban`). Hasilnya ikut terkirim ke akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
  */
 function migrateCloset(state: AppState, now: number): AppState {
   const user = state.user
-  if (!user || (user.closet?.migrated ?? 0) >= CLOSET_VERSION) return state
-  if (user.closet?.migrated === 2)
-    return { ...state, user: { ...user, closet: migrateSetCloset(user.closet) } }
-  const { closet } = legacyCloset(
-    courseJson as unknown as Course,
-    state.progress,
-    user.createdAt,
-    now,
-  )
+  const version = user?.closet?.migrated ?? 0
+  if (!user || version >= CLOSET_VERSION) return state
+  let closet: Closet
+  if (version === 3 && user.closet) closet = user.closet
+  else if (version === 2) closet = migrateSetCloset(user.closet)
+  else
+    closet = legacyCloset(
+      courseJson as unknown as Course,
+      state.progress,
+      user.createdAt,
+      now,
+    ).closet
+  // Versi 4: koban tercatat sendiri; saldo XP dibekukan jadi `legacy`, yang sudah selesai ditandai diklaim.
+  closet = migrateKoban(closet, {
+    xpTotal: user.stats.xpTotal,
+    progress: state.progress,
+    badges: user.badges,
+  })
   return { ...state, user: { ...user, closet } }
 }
 

@@ -1,5 +1,5 @@
 import type { Session, User } from '@supabase/supabase-js'
-import { normalizeCloset } from '@/domain/closet'
+import { mergeClosets, normalizeCloset } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
@@ -244,7 +244,7 @@ export function createSync(supabase: SupabaseClient) {
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
     if (remote && !isBlank(remote)) {
-      const next = migrate({
+      const merged = migrate({
         ...initialState(),
         demo: { homeStatus: local.demo.homeStatus },
         ...remote,
@@ -256,6 +256,16 @@ export function createSync(supabase: SupabaseClient) {
           displayName: remote.user.displayName ?? info.name,
         },
       })
+      // Tamu yang masuk ke akun lama membawa lemarinya: saldo terbesar dan klaim digabung (Ekonomi Koban 5.2).
+      const guestCloset = local.auth.status === 'guest' ? migrate(local).user?.closet : undefined
+      const accountCloset = merged.user?.closet
+      const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
+      const closetChanged =
+        mixed !== null && JSON.stringify(mixed) !== JSON.stringify(accountCloset)
+      const next =
+        mixed && closetChanged && merged.user
+          ? { ...merged, user: { ...merged.user, closet: mixed } }
+          : merged
       apply(next)
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
@@ -263,7 +273,8 @@ export function createSync(supabase: SupabaseClient) {
       const reset =
         next.user?.contentVersion !== remote.user.contentVersion ||
         (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
-        next.user?.settings.look !== remote.user.settings?.look
+        next.user?.settings.look !== remote.user.settings?.look ||
+        closetChanged
       writeMeta({ uid, dirty: reset })
       if (reset) await flush()
       return

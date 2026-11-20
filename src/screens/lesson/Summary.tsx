@@ -2,7 +2,6 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { KobanIcon } from '@/components/app/KobanIcon'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
-import { kobanFromXp } from '@/domain/closet'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -240,7 +239,7 @@ export function Summary({
             )}
             <div className={styles.listRow}>
               <KobanIcon size={30} />
-              <span className={styles.flex}>{t.koban.gain(kobanFromXp(outcome.xpGained))}</span>
+              <span className={styles.flex}>{t.koban.gain(0)}</span>
             </div>
           </div>
         </div>

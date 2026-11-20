@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { kobanFromXp } from '@/domain/closet'
 import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
@@ -178,7 +177,7 @@ export function LessonRoute() {
         lessonTitle={found.lesson.title}
         finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
         done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
-        kobanGained={kobanFromXp(outcome.lessonXp)}
+        kobanGained={0}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )
