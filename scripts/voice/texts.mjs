@@ -16,6 +16,7 @@ const server = await createServer({
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
 const { voiceKey, isSilent } = await server.ssrLoadModule('/src/domain/voice.ts')
 const { MASCOTS } = await server.ssrLoadModule('/src/domain/mascot.ts')
+const { spokenSentence } = await server.ssrLoadModule('/src/domain/letters.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
@@ -138,7 +139,7 @@ for (const story of read('content/stories.json').stories)
     for (const line of panel.lines ?? [])
       addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1)
 // Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, kecuali surat-h9 yang memakai Mochi;
-// naskah tidak menandai pembicara per kalimat), tanpa versi pelan. Kalimat yang memuat {nama} tidak direkam; pemutar melompatinya.
+// naskah tidak menandai pembicara per kalimat), tanpa versi pelan. {nama}さん direkam sebagai あなた (spokenSentence).
 // Paketnya paket unit terakhir tahap pemicu surat.
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
@@ -150,7 +151,7 @@ for (const letter of read('content/letters.json').letters) {
     for (const para of sheet.paras) {
       if (para.kind !== 'body') continue
       for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? [])
-        if (!sentence.includes('{nama}')) addSpoken(sentence, speaker, pack)
+        addSpoken(spokenSentence(sentence), speaker, pack)
     }
 }
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.

@@ -59,6 +59,12 @@ export const READ_MAX_MS = 30 * 60 * 1000
 export const letterSpeaker = (letter: Pick<LetterScript, 'id' | 'sender'>): MascotId =>
   letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
 
+/**
+ * Kalimat surat seperti yang direkam: nama pembaca tidak bisa direkam lebih dulu, jadi `{nama}さん` dibacakan
+ * あなた. Sama dengan scripts/voice/texts.mjs dan scripts/check-content.mjs.
+ */
+export const spokenSentence = (jp: string): string => jp.replaceAll('{nama}さん', 'あなた')
+
 export const letterKey = (letterId: string) => letterId
 
 const stageOf = (course: Course, letter: LetterScript): StageMeta | undefined =>

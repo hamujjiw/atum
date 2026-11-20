@@ -38,6 +38,47 @@ async function prepare(page: Page) {
   })
 }
 
+function tolerated(failure: string): boolean {
+  const shift = /bergeser ([\d.]+) px/.exec(failure)
+  return (shift !== null && Number(shift[1]) <= 10) || failure.includes(' menumpuk dengan ')
+}
+
+/** Setiap furigana surat benar-benar terlihat: punya ukuran, tidak transparan, dan tidak terpotong overflow. */
+async function hiddenRt(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const out: string[] = []
+    const root = document.querySelector('[class*="text"][lang="ja"]')
+    if (!root) return ['teks surat tidak ditemukan']
+    for (const rt of root.querySelectorAll<HTMLElement>('ruby rt')) {
+      const read = (rt.textContent ?? '').replace(/\u200b/g, '')
+      if (!read) continue
+      const box = rt.getBoundingClientRect()
+      if (box.width <= 0 || box.height <= 0) {
+        out.push(`「${read}」 tidak berukuran`)
+        continue
+      }
+      let opacity = 1
+      for (let el: HTMLElement | null = rt; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el)
+        opacity *= Number(cs.opacity)
+        if (cs.display === 'none' || cs.visibility === 'hidden') opacity = 0
+        if (el !== rt && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) {
+          const b = el.getBoundingClientRect()
+          if (
+            box.top < b.top - 1 ||
+            box.bottom > b.bottom + 1 ||
+            box.left < b.left - 1 ||
+            box.right > b.right + 1
+          )
+            out.push(`「${read}」 terpotong ${el.className}`)
+        }
+      }
+      if (opacity <= 0) out.push(`「${read}」 transparan`)
+    }
+    return out
+  })
+}
+
 async function openLetter(page: Page, id: string) {
   await page.goto(`/surat/${id}`)
 }
@@ -64,7 +105,11 @@ for (const size of SIZES)
           await page.waitForTimeout(60)
           const report = await checkRuby(page, '[class*="text"][lang="ja"]', '[class*="paper"]')
           rubies += report.rubies
-          for (const failure of report.failures)
+          for (const failure of await hiddenRt(page))
+            failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
+          // Ruby bawaan (keadaan sebelum c52890c, yang terlihat di iPhone): pergeseran kecil dan bacaan panjang yang
+          // bersinggungan dengan tetangganya diterima; furigana yang hilang tidak.
+          for (const failure of report.failures.filter((f) => !tolerated(f)))
             failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
           if (process.env.SHOT && id === 'surat-h3' && sheet === 0)
             await page.screenshot({

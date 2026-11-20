@@ -4,11 +4,13 @@ import { displayStreak } from '@/domain/goals'
 import { inCourse } from '@/domain/practice'
 import { dueItemIds, MASTERED_LEVEL } from '@/domain/srs'
 import { itemsById } from '@/services/local/contentService'
+import { useActiveSrs } from './useActiveSrs'
 import { useAppState } from './useAppState'
 import { useNow } from './useNow'
 
 export function useStats() {
-  const { user, srs } = useAppState()
+  const { user } = useAppState()
+  const srs = useActiveSrs()
   const now = useNow()
   return useMemo(() => {
     const today = localDate(now)
@@ -28,5 +30,5 @@ export function useStats() {
       mastered: Object.values(items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,
     }
-  }, [user, srs, now])
+  }, [user, srs.items, now])
 }

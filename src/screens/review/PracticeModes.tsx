@@ -3,6 +3,7 @@ import page from '@/components/app/Page.module.css'
 import { Icon, type IconName } from '@/components/ui'
 import { FLASH_KEY, FLASH_MIN_WORDS, flashAvailable } from '@/domain/flash'
 import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
@@ -18,7 +19,8 @@ const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string 
 
 export function PracticeModes({ now }: { now: number }) {
   const navigate = useNavigate()
-  const { srs, progress } = useAppState()
+  const { progress } = useAppState()
+  const srs = useActiveSrs()
   const flash = flashAvailable(srs.items, itemsById)
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 

@@ -17,12 +17,14 @@ function refreshItemIds(
   dictionary: Record<string, Item>,
   exclude: Set<string>,
   now: number,
+  allowed: (id: string) => boolean,
 ): string[] {
   // Kanji diulang di tab Huruf, jadi yang disisipkan ke pelajaran hanya kata.
   return Object.entries(srs)
     .filter(
       ([id, item]) =>
         !exclude.has(id) &&
+        allowed(id) &&
         dictionary[id]?.type === 'vocab' &&
         item.due <= now &&
         item.lvl <= REFRESH_MAX_LEVEL,
@@ -42,6 +44,7 @@ function refreshQuestions(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   voiced?: (text: string) => boolean,
+  allowed: (id: string) => boolean = () => true,
 ): Question[] {
   const used = new Set(questions.map((question) => question.id))
   const sentences = shuffle(
@@ -51,7 +54,10 @@ function refreshQuestions(
         !question.bare &&
         !used.has(question.id) &&
         question.items.every(
-          (id) => srs[id] && (!id.startsWith('vocab:') || srs[id].lvl <= REFRESH_MAX_LEVEL),
+          (id) =>
+            srs[id] &&
+            allowed(id) &&
+            (!id.startsWith('vocab:') || srs[id].lvl <= REFRESH_MAX_LEVEL),
         ) &&
         (question.type !== 'L02' || !voiced || voiced(question.audioText)),
     ),
@@ -76,11 +82,13 @@ export function mixLessonSession(
   lastAccuracy: number | undefined,
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
+  /** Butir yang boleh disisipkan: hanya yang sudah diajarkan di jalur sekarang sebelum pelajaran ini. */
+  allowed: (id: string) => boolean = () => true,
 ): { questions: Question[]; refreshed: number; slow: boolean } {
   // Akurasi rendah tidak menambah soal; hanya ringkasan sesi yang menyarankan tab Ulangan.
   const slow = lastAccuracy !== undefined && lastAccuracy < SLOW_ACCURACY
   const exclude = new Set(questions.flatMap((question) => question.items))
-  const ids = refreshItemIds(srs, dictionary, exclude, now)
+  const ids = refreshItemIds(srs, dictionary, exclude, now, allowed)
   const known = new Set(Object.keys(srs))
 
   const main = questions.filter((question) => !question.bare)
@@ -91,7 +99,7 @@ export function mixLessonSession(
   // Satu butir per giliran, dari yang paling lama jatuh tempo; soal yang melanggar batas sesi dibuang.
   for (const id of ids) {
     if (refreshed >= REFRESH_COUNT) break
-    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced)
+    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced, allowed)
     if (!question) continue
     const step = Math.max(1, Math.floor((main.length - start) / REFRESH_COUNT))
     const at = Math.min(mixed.length, start + refreshed * (step + 1))

@@ -3,7 +3,7 @@ import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
 import { Icon, Paw } from '@/components/ui'
 import { allUnits } from '@/domain/courseView'
-import { useAppState } from '@/hooks/useAppState'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { audioService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -24,7 +24,7 @@ const courseOrder = new Map(
 const PRELOADED = 40
 
 export function WordList() {
-  const { srs } = useAppState()
+  const srs = useActiveSrs()
   const [filter, setFilter] = useState<Filter>('all')
   const [expanded, setExpanded] = useState(false)
 
@@ -39,7 +39,7 @@ export function WordList() {
           (a, b) =>
             (courseOrder.get(a.item.id) ?? Infinity) - (courseOrder.get(b.item.id) ?? Infinity),
         ),
-    [srs],
+    [srs.items],
   )
   // Kata di bagian atas daftar diunduh suaranya lebih awal supaya tombol dengar langsung berbunyi.
   useEffect(() => {

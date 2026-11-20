@@ -5,7 +5,7 @@ import { Button, Cat } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
 import { HOUR } from '@/domain/dates'
 import { MASTERED_LEVEL, nextReview } from '@/domain/srs'
-import { useAppState } from '@/hooks/useAppState'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useStats } from '@/hooks/useStats'
 import { itemsById } from '@/services/local/contentService'
 import { CatNap } from '@/components/app/CatNap'
@@ -22,7 +22,7 @@ function whenText(at: number, now: number) {
 
 export function Review() {
   const navigate = useNavigate()
-  const { srs } = useAppState()
+  const srs = useActiveSrs()
   const { due, now } = useStats()
   const items = inCourse(srs.items, itemsById)
   const all = Object.values(items)

@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
 import { furiganaParts, hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
-import { letterSpeaker, type LetterPara, type LetterScript } from '@/domain/letters'
+import { letterSpeaker, spokenSentence, type LetterPara, type LetterScript } from '@/domain/letters'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
 import { useFurigana } from '@/hooks/useReadingAid'
@@ -56,7 +56,7 @@ function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
     <>
       {furiganaParts(segment.text, reading).map((part, index) =>
         part.reading ? (
-          <ruby key={index} style={{ '--rtw': `${part.reading.length * 11}px` } as CSSProperties}>
+          <ruby key={index}>
             {part.text}
             <rt>{part.reading}</rt>
           </ruby>
@@ -152,9 +152,7 @@ export function LetterReader({
       (sheet?.paras ?? []).flatMap((para: LetterPara, paraIndex: number) =>
         para.kind !== 'body'
           ? []
-          : (para.jp.match(SENTENCE) ?? []).flatMap((jp, index) =>
-              jp.includes(NAME) ? [] : [{ paraIndex, index, jp }],
-            ),
+          : (para.jp.match(SENTENCE) ?? []).map((jp, index) => ({ paraIndex, index, jp })),
       ),
     [sheet],
   )
@@ -237,7 +235,7 @@ export function LetterReader({
         window.clearTimeout(timer)
       } else if (started) next()
     })
-    audioService.play(current.jp, { speaker })
+    audioService.play(spokenSentence(current.jp), { speaker })
     return () => {
       window.clearTimeout(timer)
       off()

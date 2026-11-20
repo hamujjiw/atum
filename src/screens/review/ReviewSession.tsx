@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { buildPractice, buildUnitPractice, isPracticeKind, practiceUnits } from '@/domain/practice'
-import { useAppState } from '@/hooks/useAppState'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
@@ -14,7 +14,7 @@ import { Summary, SummaryButton } from '../lesson/Summary'
 
 export function ReviewSession() {
   const navigate = useNavigate()
-  const { srs } = useAppState()
+  const srs = useActiveSrs()
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'

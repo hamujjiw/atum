@@ -13,6 +13,7 @@ import {
   type FlashScope,
 } from '@/domain/flash'
 import type { ChoiceQuestion } from '@/domain/content'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
@@ -36,7 +37,8 @@ interface Run {
 /** Tantangan kilat (tugas 23): 60 detik, soal datang terus, jawaban langsung dinilai tanpa lembar umpan balik. */
 export function FlashChallenge() {
   const navigate = useNavigate()
-  const { srs, progress } = useAppState()
+  const { progress } = useAppState()
+  const srs = useActiveSrs()
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())

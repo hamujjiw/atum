@@ -262,34 +262,24 @@
 
 .text ruby {
   position: relative;
-  display: inline-block;
-  min-width: var(--rtw, 0);
-  /* Kotak satuan setinggi huruf (bukan baris 34 px), supaya rt yang menempel di tepi atasnya tepat di atas kanji. */
-  line-height: 1.3;
   /* Indentasi paragraf (text-indent) tidak boleh ikut masuk ke dalam satuan ruby. */
-  text-align: center;
   text-indent: 0;
 }
 
-/* Furigana 11 px (pengecualian di Keputusan bagian 6) diletakkan di atas kanji tanpa ikut tata letak ruby, supaya
-   tinggi baris kertas tetap 34 px. Satuan ruby berupa inline-block (bukan ruby bawaan), jadi kotak acuan rt-nya
-   selalu satuan itu sendiri, juga di baris berindentasi dan di Safari, dan rt selebar satuan lalu rata tengah.
-   Lebar minimum satuan (`--rtw`, jumlah kana x 11 px dari LetterReader) mencegah furigana panjang menimpa tetangganya. */
+/* Furigana 11 px (pengecualian di Keputusan bagian 6) diletakkan di atas kanji tanpa ikut tata letak ruby,
+   supaya tinggi baris kertas tetap 34 px. */
 .text ruby rt {
   position: absolute;
-  right: 0;
   bottom: 100%;
-  left: 0;
-  margin-bottom: -1px;
+  left: 50%;
   font-family: var(--font-jp);
   font-size: 11px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
-  text-indent: 0;
-  text-align: center;
   white-space: nowrap;
   color: var(--letter-muted);
+  transform: translate(-50%, 1px);
 }
 
 .w {

@@ -637,16 +637,25 @@ if (existsSync(voiceIndex)) {
           ? [`${dir}/${entry.name}`]
           : [],
     )
-  // Surat dibacakan per kalimat isi (bukan per paragraf utuh), dan kalimat berisi {nama} tidak direkam
-  // (sama dengan scripts/voice/texts.mjs). Bagian surat lain (pembuka, tanda tangan, soal) tidak bersuara.
+  // Surat dibacakan per kalimat isi (bukan per paragraf utuh) dengan suara pengirimnya, dan {nama}さん direkam
+  // sebagai あなた (spokenSentence di src/domain/letters.ts, sama dengan scripts/voice/texts.mjs). Bagian surat lain
+  // (pembuka, tanda tangan, soal) tidak bersuara. Kalimat surat tanpa klip suara pengirimnya adalah galat: pemutar
+  // surat akan melompatinya.
+  const letterMissing = []
   const walkLetters = (letters) => {
-    for (const letter of letters)
+    for (const letter of letters) {
+      const speaker =
+        letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
       for (const sheet of letter.sheets)
         for (const para of sheet.paras) {
           if (para.kind !== 'body') continue
-          for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? [])
-            if (!sentence.includes('{nama}')) walk(sentence)
+          for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? []) {
+            const spoken = sentence.replaceAll('{nama}さん', 'あなた').trim()
+            const key = `${speaker}|${spoken.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')}`
+            if (!(key in clips)) letterMissing.push(`${letter.id}: ${spoken}`)
+          }
         }
+    }
   }
   for (const file of files('content'))
     if (file.endsWith('letters.json')) walkLetters(JSON.parse(readFileSync(file, 'utf8')).letters)
@@ -658,6 +667,12 @@ if (existsSync(voiceIndex)) {
         ),
       )
     else if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
+  if (letterMissing.length) {
+    console.error(
+      `Galat: ${letterMissing.length} kalimat surat tanpa klip suara (${letterMissing.slice(0, 5).join(' | ')}). Jalankan npm run voice.`,
+    )
+    process.exitCode = 1
+  }
   if (missing.size)
     console.warn(
       `Peringatan: ${missing.size} teks belum punya klip suara (${[...missing].slice(0, 5).join(', ')}). Jalankan npm run voice.`,

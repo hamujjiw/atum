@@ -21,6 +21,7 @@ import { RomajiNotice } from './RomajiNotice'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
+import { activeSrs, restedItems, taughtBefore } from '@/domain/taught'
 
 type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
@@ -59,6 +60,7 @@ export function LessonRoute() {
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [start] = useState(() => ({
     srs: srs.items,
+    rested: restedItems(course, progress),
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
   }))
@@ -80,9 +82,15 @@ export function LessonRoute() {
   const questions = useMemo(() => {
     if (!session) return []
     const voiced = audioService.hasVoice
-    const srsNow = Object.fromEntries(
-      Object.entries(start.srs).filter(([id]) => !introduced.has(id)),
+    // Butir kurikulum lama yang belum diajarkan di jalur sekarang diistirahatkan, dan sisipan hanya memakai
+    // butir dari pelajaran sebelum pelajaran ini.
+    const srsNow = activeSrs(
+      Object.fromEntries(Object.entries(start.srs).filter(([id]) => !introduced.has(id))),
+      start.rested,
     )
+    const before = taughtBefore(course, lessonId)
+    const allowed = (id: string) =>
+      before === null || !/^(vocab|pattern):/.test(id) || before.has(id)
     const known = new Set(Object.keys(srsNow))
     const pool = [unit.data, previous.data].flatMap(
       (content) =>
@@ -91,9 +99,17 @@ export function LessonRoute() {
     )
     const diverse = diversifyLesson(session.questions, pool, known, voiced)
     const varied = varyLesson(diverse, known, voiced)
-    return mixLessonSession(varied, srsNow, itemsById, start.now, start.lastAccuracy, voiced, pool)
-      .questions
-  }, [session, start, unit.data, previous.data, introduced])
+    return mixLessonSession(
+      varied,
+      srsNow,
+      itemsById,
+      start.now,
+      start.lastAccuracy,
+      voiced,
+      pool,
+      allowed,
+    ).questions
+  }, [session, start, unit.data, previous.data, introduced, lessonId])
 
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
