@@ -28,8 +28,6 @@ KOTA1 = [f'g{n}' for n in range(1, 9)]
 # Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/Pemetaan_Hiroshima_atum.md).
 # mnn1/t2.py sampai t8.py tinggal penerus nama untuk Okayama dan Kobe.
 KOTA2H = [f'h{n}' for n in range(1, 10)]
-# Obrolan, cerita, dan surat Hiroshima lama dinonaktifkan sampai naskahnya ditulis ulang untuk unit baru.
-letters.SKIP_STAGES.update({4, 5, 6, 7, 8, 20, 21})
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
@@ -47,6 +45,9 @@ def run_specs():
     # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
     importlib.import_module('chats1')
     importlib.import_module('stories1')
+    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/Naskah_Cerita_Hiroshima_atum.md).
+    importlib.import_module('chats2h')
+    importlib.import_module('stories2h')
     importlib.import_module('signs')
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')
     if os.path.exists(focus_path):

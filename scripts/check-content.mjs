@@ -279,8 +279,6 @@ const storyUnits = new Set(read('stories.json').stories.map((story) => story.uni
 for (const stage of stagesJson.stages) {
   // Obrolan dan cerita Kobe dipasang di langkah B14; sampai saat itu tahapnya belum ikut ritme.
   if (stage.city === 'kobe') continue
-  // Hiroshima baru (h-u1 sampai h-u18): obrolan dan cerita ditulis ulang di tahap 3 (docs/Pemetaan_Hiroshima_atum.md).
-  if (stage.city === 'hiroshima') continue
   stage.units.forEach((unit, index) => {
     const wantChat = index === 0
     const wantStory = index === 1
