@@ -18,11 +18,11 @@ Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Diperbarui
 ## Branch dan deploy
 
 - Branch default: `claude/new-session-2823kr` (tidak ada `main`).
-- Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `e3e40d4` (14 November 2026, sesudah A5). Sejak itu sudah masuk B3 perbaikan, Kobe B0 dan B1, dan rencana JLPT, **belum dideploy** (pemilik belum memberi izin untuk itu).
+- Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `d0bd5e8` (20 November 2026, deployment `dpl_2DKpUJNjzLhaMahXMBa9urWGHsMA`, READY, atas izin pemilik; berisi Fukuoka baru, lihat `docs/Rilis_atum.md`). Deploy sebelumnya `e3e40d4` (14 November 2026).
 
 ## Keadaan terbaru (20 November 2026)
 
-Fukuoka baru (16 unit) terpasang penuh dan **siap rilis**: suara lengkap (tanpa peringatan klip di `check:content`), seluruh e2e 193 lulus, 3 dilewati (tes Kobe), 0 gagal; typecheck, lint, format:check, check:content, dan build lulus. **Tidak ada sesi yang sedang berjalan.** Deploy tetap menunggu izin pemilik. Isi bagian di bawah adalah keadaan 15 November.
+Fukuoka baru (16 unit) terpasang penuh dan **siap rilis**: suara lengkap (tanpa peringatan klip di `check:content`), seluruh e2e 193 lulus, 3 dilewati (tes Kobe), 0 gagal; typecheck, lint, format:check, check:content, dan build lulus. **Tidak ada sesi yang sedang berjalan.** Fukuoka baru sudah dirilis ke production pada 20 November 2026 (`d0bd5e8`). Isi bagian di bawah adalah keadaan 15 November.
 
 ## Keadaan sekarang (per 15 November 2026)
 
@@ -52,7 +52,7 @@ Fukuoka baru (16 unit) terpasang penuh dan **siap rilis**: suara lengkap (tanpa 
 2. **Cek frekuensi kosakata Kobe** sudah dilakukan di B4 dengan `wordfreq` (BCCWJ tetap diblokir). Hasil dan usulan pengganti untuk Tahap 2 sampai 8 ada di Kurikulum Kota 4 bagian 4. wordfreq dipasang di venv sementara (`python3 -m venv`, `pip install wordfreq`), bukan di sistem. Ritme obrolan dan cerita di `check:content` sementara melewati Kobe; B14 mengaktifkannya lagi. `format:check` lulus setelah `npm ci` (kegagalan 7 berkas lama terjadi karena node_modules belum terpasang sehingga Prettier global versi lain yang dipakai).
 3. Playwright di kontainer kadang butuh tautan simbolik ke `chromium_headless_shell` dan dijalankan lewat `npm run test:e2e` (catatan B2).
 4. Naskah obrolan, cerita, dan surat Kobe (B12 sampai B13) butuh persetujuan pemilik sebelum dipasang (B14). Naskah B12 tidak menyebut asal kota teman yang menengok; surat B13 memakai Hiroshima (Atum, Ace) dan Okayama (Miko, Mochi), menunggu persetujuan. B14 memindahkan `LETTERS_KOBE` ke `LETTERS` di `naskah.py`.
-5. Deploy dan migrasi Supabase apa pun butuh izin pemilik. Deploy terakhir tetap `e3e40d4`; Fukuoka baru tidak boleh dideploy sebelum R4.
+5. Deploy dan migrasi Supabase apa pun butuh izin pemilik. Deploy terakhir `d0bd5e8` (20 November 2026); Fukuoka baru sudah dirilis.
 6. Prompt untuk sesi anak: Opus maksimal satu sesi, Sonnet maksimal dua pada satu waktu. Untuk perubahan tampilan, minta pemeriksaan otomatis menyeluruh dan tangkapan layar tiap jenis soal (termasuk keadaan terjawab dan lembar umpan balik).
 
 ## Hal kecil yang tertunda

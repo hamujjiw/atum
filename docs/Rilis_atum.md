@@ -2,6 +2,22 @@
 
 Ringkasan perubahan yang bisa dicoba pengguna, per calon deploy. Bagian terbaru di atas.
 
+## Rilis Fukuoka baru, 20 November 2026 (deploy `d0bd5e8`)
+
+Sudah di-deploy ke production atas izin pemilik: deployment `dpl_2DKpUJNjzLhaMahXMBa9urWGHsMA`, commit `d0bd5e8`, atumu.vercel.app, status READY. Deploy production sebelumnya `e3e40d4` (14 November 2026).
+
+### Yang baru untuk pengguna
+
+- **Fukuoka baru, 16 unit** (`f-u1` sampai `f-u16`) dengan suara lengkap, obrolan, dan cerita bergambar.
+- **Pindah soal tanpa kedip.** Soal lama memudar sampai habis sebelum soal berikutnya masuk, dan chip "Kata baru" tidak lenyap lebih dulu. Layout shift saat pindah soal 0 di iPhone 12, Pixel 5, dan 360 x 640.
+- **Adegan penanda** (soal diulang, tanpa bantuan): teks yang diketik tidak lagi melebarkan gelembung dan menggeser isi.
+- **Angka pintasan 1 sampai 9 tidak lagi tampil di kartu pilihan** (desktop). Tombol angkanya tetap berfungsi, dan pembaca layar mendapat `aria-keyshortcuts`.
+
+### Pemeriksaan sebelum deploy
+
+- Seluruh e2e lulus dengan 0 gagal (dijalankan per kelompok berkas); typecheck, lint, format:check, dan build lulus. Tes baru `tests/e2e/transition.spec.ts` menjaga transisi antarsoal.
+- Belum tercakup tes transisi: soal pasangkan, soal isian (hanya ada di tes tanpa umpan balik), dan kartu penjelasan.
+
 ## Calon rilis November 2026 (sesudah deploy `723b8ec`)
 
 Belum di-deploy. Berisi 80 commit sesudah deploy production terakhir (`723b8ec`, "Belajar tidak berkedip lagi, animasi pembuka atum"). Pemilik memutuskan deploy.
