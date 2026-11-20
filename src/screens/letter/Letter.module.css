@@ -391,27 +391,45 @@
   transform: translateY(-100%);
 }
 
+.pop::before,
 .pop::after {
-  content: '';
   position: absolute;
   left: var(--ax, 50%);
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-surface);
-  transform: translateX(-50%) rotate(45deg);
+  width: 24px;
+  height: 14px;
+  margin-left: -12px;
+  content: '';
+}
+
+/* Panah dua segitiga 45 derajat (tepi dan isi); isi menutup garis tepi di kakinya, lihat Hint.module.css. */
+.popBelow::before,
+.popBelow::after {
+  top: -14px;
+}
+
+.popBelow::before {
+  background: var(--color-border-strong);
+  clip-path: polygon(50% 0, 100% 12px, 0 12px);
 }
 
 .popBelow::after {
-  top: -8px;
-  border-right: 0;
-  border-bottom: 0;
+  background: var(--color-surface);
+  clip-path: polygon(50% 2.83px, 96.54% 14px, 3.46% 14px);
+}
+
+.popAbove::before,
+.popAbove::after {
+  bottom: -14px;
+}
+
+.popAbove::before {
+  background: var(--color-border-strong);
+  clip-path: polygon(50% 100%, 100% 2px, 0 2px);
 }
 
 .popAbove::after {
-  bottom: -8px;
-  border-top: 0;
-  border-left: 0;
+  background: var(--color-surface);
+  clip-path: polygon(50% calc(100% - 2.83px), 96.54% 0, 3.46% 0);
 }
 
 .popHead {

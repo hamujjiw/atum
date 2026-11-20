@@ -135,18 +135,29 @@
   animation: pop-in var(--duration-fast) var(--ease-out);
 }
 
-.popover::before {
+.popover::before,
+.popover::after {
   position: absolute;
-  top: -8px;
+  top: -14px;
   left: calc(50% - var(--shift, 0px));
-  width: 14px;
+  width: 24px;
   height: 14px;
-  border-top: 2px solid var(--color-border-strong);
-  border-left: 2px solid var(--color-border-strong);
-  border-top-left-radius: 3px;
-  background: var(--color-surface);
-  transform: translateX(-50%) rotate(45deg);
+  margin-left: -12px;
   content: '';
+}
+
+/*
+ * Panah ke atas = dua segitiga 45 derajat: segitiga tepi (warna garis) dan segitiga isi yang kakinya turun 2 px
+ * menutup garis tepi gelembung di bawahnya, jadi panah menyatu dengan gelembung tanpa garis melintas atau celah.
+ */
+.popover::before {
+  background: var(--color-border-strong);
+  clip-path: polygon(50% 0, 100% 12px, 0 12px);
+}
+
+.popover::after {
+  background: var(--color-surface);
+  clip-path: polygon(50% 2.83px, 96.54% 14px, 3.46% 14px);
 }
 
 .reading {

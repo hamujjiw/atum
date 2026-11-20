@@ -520,18 +520,26 @@
   pointer-events: none;
 }
 
+.tip::before,
 .tip::after {
   position: absolute;
-  bottom: -8px;
+  bottom: -14px;
   left: 50%;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
-  border-right: 2px solid var(--color-border);
-  border-bottom: 2px solid var(--color-border);
-  background: var(--color-surface);
-  transform: rotate(45deg);
+  width: 24px;
+  height: 14px;
+  margin-left: -12px;
   content: '';
+}
+
+/* Panah ke bawah dua segitiga 45 derajat (tepi dan isi) yang menutup garis tepi di kakinya, seperti Hint. */
+.tip::before {
+  background: var(--color-border);
+  clip-path: polygon(50% 100%, 100% 2px, 0 2px);
+}
+
+.tip::after {
+  background: var(--color-surface);
+  clip-path: polygon(50% calc(100% - 2.83px), 96.54% 0, 3.46% 0);
 }
 
 .pad {
