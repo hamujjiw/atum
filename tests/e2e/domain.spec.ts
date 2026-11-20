@@ -1115,6 +1115,7 @@ test('ngobrol: penghitung lama dimigrasi per unit, unit tanpa naskah dilompati',
       bestAccuracy: 1,
       timesCompleted: 1,
       sessionsDone: last.sessions,
+      xpEarned: 30,
     }
   }
   const state = initialState()

@@ -121,8 +121,13 @@ export async function playUntil(
         }),
       )
       const index = wanted ? texts.indexOf(wanted.replace(/\s+/g, '')) : -1
-      await choices.nth(Math.max(0, index)).click()
-      if (await visible(page, labels.check)) await button(page, labels.check).click()
+      // Layar bisa berganti (soal terakhir selesai) antara menghitung pilihan dan mengetuk; ulangi dari awal.
+      const clicked = await choices
+        .nth(Math.max(0, index))
+        .click({ timeout: 3000 })
+        .then(() => true)
+        .catch(() => false)
+      if (clicked && (await visible(page, labels.check))) await button(page, labels.check).click()
       continue
     }
     const bank = page.locator(

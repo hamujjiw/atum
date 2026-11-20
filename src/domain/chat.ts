@@ -36,7 +36,10 @@ const units = (course: Course): UnitMeta[] => course.stages.flatMap((stage) => s
 const talked = (progress: ProgressDoc, unit: UnitMeta) => {
   const last = unit.lessons.at(-1)
   const entry = last ? progress.lessons[last.id] : undefined
-  return entry !== undefined && entry.sessionsDone >= (last?.sessions ?? 1)
+  // Pelajaran yang hanya ditandai selesai oleh migrasi belum berarti pengguna sampai di unit ini.
+  return (
+    entry !== undefined && entry.fromLegacy !== true && entry.sessionsDone >= (last?.sessions ?? 1)
+  )
 }
 
 /** Kunci progres obrolan satu unit di `progress.lessons`. */

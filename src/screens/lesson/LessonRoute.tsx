@@ -21,6 +21,7 @@ import { Loading, NotReady } from './NotReady'
 import { RomajiNotice } from './RomajiNotice'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
+import { freshIntroItems } from '@/domain/freshIntro'
 
 type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
@@ -65,10 +66,25 @@ export function LessonRoute() {
   const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
     sessionIndex
   ]
+  const introduced = useMemo(
+    () =>
+      freshIntroItems(
+        lessonId,
+        progress.lessons[lessonId],
+        unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions ?? [],
+        sessionIndex,
+      ),
+    // Dibaca sekali per sesi: selesai satu sesi tidak boleh mengubah soal yang sedang berjalan.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lessonId, sessionIndex, unit.data],
+  )
   const questions = useMemo(() => {
     if (!session) return []
     const voiced = audioService.hasVoice
-    const known = new Set(Object.keys(start.srs))
+    const srsNow = Object.fromEntries(
+      Object.entries(start.srs).filter(([id]) => !introduced.has(id)),
+    )
+    const known = new Set(Object.keys(srsNow))
     const pool = [unit.data, previous.data].flatMap(
       (content) =>
         content?.lessons.flatMap((lesson) => lesson.sessions.flatMap((other) => other.questions)) ??
@@ -76,16 +92,9 @@ export function LessonRoute() {
     )
     const diverse = diversifyLesson(session.questions, pool, known, voiced)
     const varied = varyLesson(diverse, known, voiced)
-    return mixLessonSession(
-      varied,
-      start.srs,
-      itemsById,
-      start.now,
-      start.lastAccuracy,
-      voiced,
-      pool,
-    ).questions
-  }, [session, start, unit.data, previous.data])
+    return mixLessonSession(varied, srsNow, itemsById, start.now, start.lastAccuracy, voiced, pool)
+      .questions
+  }, [session, start, unit.data, previous.data, introduced])
 
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
@@ -151,6 +160,7 @@ export function LessonRoute() {
       <LessonPlayer
         questions={questions}
         cards={session.cards}
+        introduced={introduced}
         items={itemsById}
         romajiMode={found.unit.romajiMode}
         onExit={() => navigate('/belajar')}

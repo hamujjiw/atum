@@ -185,6 +185,11 @@ export function settleRepeats(questions: Question[], known: ReadonlySet<string>)
   const ending = questions.filter((question) => question.bare)
   let list = main
   const base = firstUse(questions, known)
+  // Soal pengenalan (kartu huruf, kenalan kata, penjelasan pola) tidak dipindah, dan soal lain tidak dipindah
+  // melewatinya: pengenalan tetap di posisi generator, dan pemindahan hanya antar-soal latihan.
+  const anchors = new Set(base.split('|').map((entry) => entry.slice(entry.lastIndexOf('@') + 1)))
+  const crossesAnchor = (from: number, to: number) =>
+    list.slice(Math.min(from, to), Math.max(from, to) + 1).some((entry) => anchors.has(entry.id))
   const keyAt = (at: number) => sentenceKey(list[at]!)
   for (let pass = 0; pass < 3 && crowdedPairs([...list, ...ending]) > 0; pass += 1) {
     for (let index = 0; index < list.length; index += 1) {
@@ -199,7 +204,7 @@ export function settleRepeats(questions: Question[], known: ReadonlySet<string>)
       for (const from of [index, ...mates]) {
         for (let distance = 1; distance < list.length && !moved; distance += 1)
           for (const to of [from + distance, from - distance]) {
-            if (to < 0 || to >= list.length) continue
+            if (to < 0 || to >= list.length || crossesAnchor(from, to)) continue
             const trial = [...list]
             trial.splice(to, 0, ...trial.splice(from, 1))
             if (

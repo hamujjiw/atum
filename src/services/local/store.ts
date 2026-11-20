@@ -163,6 +163,7 @@ function remapFukuoka(state: AppState, now: number): AppState {
       bestAccuracy: old?.bestAccuracy ?? 1,
       timesCompleted: Math.max(old?.timesCompleted ?? 0, 1),
       sessionsDone: Math.max(old?.sessionsDone ?? 0, lesson.sessions ?? 1),
+      ...(old ? {} : { fromLegacy: true }),
     }
   }
   const finished = new Set<string>()
@@ -210,6 +211,25 @@ function remapFukuoka(state: AppState, now: number): AppState {
 }
 
 /**
+ * Akun yang sudah dimigrasi `remapFukuoka` sebelum pelajaran diberi `fromLegacy`: entri pelajaran `f-u*` yang
+ * selesai tapi tanpa `xpEarned` (selalu diisi `completeLesson` saat dimainkan) berasal dari migrasi.
+ */
+function flagLegacyLessons(state: AppState): AppState {
+  const lessons = state.progress.lessons
+  const stale = Object.entries(lessons).filter(
+    ([id, lesson]) =>
+      /^f-u\d+-l\d+$/.test(id) &&
+      lesson.completedAt != null &&
+      lesson.xpEarned === undefined &&
+      lesson.fromLegacy === undefined,
+  )
+  if (stale.length === 0) return state
+  const next = { ...lessons }
+  for (const [id, lesson] of stale) next[id] = { ...lesson, fromLegacy: true }
+  return { ...state, progress: { ...state.progress, lessons: next } }
+}
+
+/**
  * Lemari dimigrasi sekali per `CLOSET_VERSION`. Versi 0 dan 1 (kostum set lama, sistem keping) dihitung ulang dari
  * progres dan dikembalikan sebagai koban (Samurai lama jadi set `samurai`); versi 2 (aksesori tiga tempat) diubah
  * jadi lemari satu set (`migrateSetCloset`). Hasilnya ikut terkirim ke akun lewat sinkron biasa. Hanya struktur kursus yang dipakai, jadi berkas aslinya (bukan terjemahan) sudah cukup.
@@ -230,7 +250,7 @@ function migrateCloset(state: AppState, now: number): AppState {
 
 export function migrate(input: AppState, now = Date.now()): AppState {
   const base = migrateCloset(
-    remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now),
+    flagLegacyLessons(remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now)),
     now,
   )
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)

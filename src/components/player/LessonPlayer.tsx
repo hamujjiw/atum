@@ -57,6 +57,8 @@ export interface PlayerResult {
 interface LessonPlayerProps {
   questions: Question[]
   cards?: Card[]
+  /** Butir yang harus dikenalkan sesi ini walau sudah ada di hafalan (sisa kurikulum lama). */
+  introduced?: ReadonlySet<string>
   items: Record<string, Item>
   mode?: PlayerMode
   label?: string
@@ -93,6 +95,7 @@ function textsOf(value: unknown, out: string[] = []): string[] {
 export function LessonPlayer({
   questions,
   cards = NO_CARDS,
+  introduced,
   items,
   mode = 'lesson',
   label,
@@ -111,7 +114,9 @@ export function LessonPlayer({
   const aid = FULL_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
-  const [known] = useState(() => new Set(Object.keys(srs.items)))
+  const [known] = useState(
+    () => new Set(Object.keys(srs.items).filter((id) => !introduced?.has(id))),
+  )
   const [exposures, setExposures] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [taught, setTaught] = useState<ReadonlySet<string>>(() => new Set())
 

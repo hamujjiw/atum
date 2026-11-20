@@ -3,6 +3,8 @@ export interface LessonProgress {
   bestAccuracy: number
   timesCompleted: number
   sessionsDone: number
+  /** Ditandai selesai oleh migrasi dari kurikulum lama (`remapFukuoka`); hilang begitu pelajarannya dimainkan. */
+  fromLegacy?: boolean
   /** XP dari sesi-sesi putaran yang sedang berjalan, untuk layar jari paw selesai. */
   xpEarned?: number
   /** Surat Tegami: kapan pertama dibuka (meski belum selesai), waktu baca tercepat dan terakhir (ms), dan karakter per menit terbaik. */
