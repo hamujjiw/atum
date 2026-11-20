@@ -1,6 +1,6 @@
 # Pemetaan Hiroshima baru atum
 
-Rancangan Hiroshima yang dirancang ulang dari nol seperti Fukuoka (langkah R2), bukan merapikan `mnn1/t2.py` sampai `t8.py`. Acuan: `docs/Pedoman_Kurikulum_atum.md` (G1 sampai G23, daftar periksa bagian 11), `docs/Restrukturisasi_Kurikulum_atum.md` 2.0 sampai 2.5 dan 3.1. Status: **tahap 1, menunggu persetujuan pemilik.** Angka kata per unit adalah rencana (selisih kira-kira 2); daftar pastinya ditulis di spesifikasi tahap 2.
+Rancangan Hiroshima yang dirancang ulang dari nol seperti Fukuoka (langkah R2), bukan merapikan `mnn1/t2.py` sampai `t8.py`. Acuan: `docs/Pedoman_Kurikulum_atum.md` (G1 sampai G23, daftar periksa bagian 11), `docs/Restrukturisasi_Kurikulum_atum.md` 2.0 sampai 2.5 dan 3.1. Status: **rancangan disetujui pemilik; tahap 2 (spesifikasi `kota2h/`) selesai, hasilnya di bagian 11.** Obrolan, cerita, surat, dan suara Hiroshima baru menyusul di tahap 3. Angka kata per unit adalah rencana (selisih kira-kira 2); daftar pastinya ditulis di spesifikasi tahap 2.
 
 Dirancang mundur (G2): can-do kota, tes tiket, can-do per unit, baru butir.
 
@@ -142,7 +142,7 @@ Hasil analisis isi sekarang (Hiroshima mengenalkan 321 kata, 97 pola, 103 kanji)
 
 ## 7. Dampak ke Okayama dan Kobe
 
-- **Spesifikasi Okayama (`kota2/`) dan Kobe (`kota4/`) tidak perlu diubah.** Semua kata dan pola yang mereka pakai tetap dikenalkan sebelumnya, dengan id yang sama, dan semua kanji yang tampil di kalimat mereka tetap diajarkan.
+- **Spesifikasi Okayama (`kota2/`) dan Kobe (`kota4/`) hampir tidak berubah.** Semua kata, pola, dan kanji yang mereka pakai dikenalkan sebelumnya, dengan id yang sama. Butir unit Okayama dan Kobe sama dengan sebelumnya, kecuali ふね, おこのみやき, dan ざんねん yang sekarang sudah diajarkan Hiroshima. Perubahan kecil di tahap 2: gloss つぎ di `kota2/k1.py` (dulu dari Hiroshima lama), arti untuk tiga baris cerita Okayama yang dulu memakai kalimat Hiroshima lama (`tegami/cerita_okayama.py`, `kota2/stories2.py`).
 - Yang perlu dicek ulang di tahap 3 (bukan tahap 2): surat Tegami `surat-h3` sampai `surat-h9` (pemicunya tahap 4 sampai 21, id tahap tetap tetapi isinya bisa memakai butir yang sekarang diajarkan lebih lambat), obrolan kucing `mnn1/chats.py`, cerita `mnn1/stories.py`, papan kota Hiroshima di `mnn1/signs.py`, dan paket fokus `mnn1/focus.py`. Semua masih terikat ke id unit lama dan ditulis ulang di tahap 3.
 - Tes penempatan: pos tahap 2 sampai 21 dihitung ulang dari unit baru (otomatis lewat `checkpoint()`).
 - Pengguna yang hafalan SRS-nya memuat 19 pola atau sekitar 20 kata yang tidak lagi ada di `items.json`: aplikasi harus mengabaikan id yang tidak dikenal (dicek di langkah migrasi aplikasi).
@@ -170,3 +170,51 @@ Hasil analisis isi sekarang (Hiroshima mengenalkan 321 kata, 97 pola, 103 kanji)
 2. 18 unit dalam 9 tahap (usulan, id tahap tetap), atau 16 unit dalam 8 tahap (lebih rapat: sekitar 5 pola per unit dan satu tahap lama dihapus beserta lencana dan suratnya).
 3. Judul tahap, unit, dan paw di bagian 4.
 4. Pola dan kata yang dibuang di bagian 6.
+
+## 11. Hasil tahap 2
+
+Spesifikasi `tools/content-generator/kota2h/h1.py` sampai `h9.py`. Build penuh lolos, `check:content` valid, `typecheck`, `lint`, dan `build` lolos. Pemeriksa Pedoman strict 0 pelanggaran untuk Fukuoka dan Hiroshima. Pemeriksa jembatan (`jembatan.py`) 0 pelanggaran.
+
+**Angka build (audit.py):**
+
+| Kota | Kata di pelajaran | Kata koleksi | Pola | Kanji |
+| --- | --- | --- | --- | --- |
+| Fukuoka | 179 (kosakata) | tab Kata 82 | | 0 |
+| Hiroshima | 257 | 41 | 76 | 98 |
+| Okayama | 120 | | | 36 |
+| Kobe | 251 | | | 114 |
+
+Hiroshima per unit (kata, pola, kanji tab Huruf): h-u1 9/2/3, h-u2 13/3/5, h-u3 13/2/7, h-u4 12/4/8, h-u5 13/5/8, h-u6 12/5/8, h-u7 12/5/8, h-u8 14/6/8, h-u9 14/4/8, h-u10 14/4/8, h-u11 13/6/8, h-u12 14/5/6, h-u13 16/3/6, h-u14 15/3/0, h-u15 16/5/2, h-u16 16/3/1, h-u17 17/5/2, h-u18 14/6/2.
+
+**Perubahan terhadap rancangan yang disetujui:**
+
+1. **Pola de-shudan, kai, dan madeni tetap diajarkan** (tidak ada di daftar pola bagian 4 maupun daftar 19 pola yang dibuang). Okayama dan Kobe memakainya: にほんごで話します (de-shudan), 三回 (kai, Kobe), 八時までに (madeni, Kobe). de-shudan di h-u13 paw 2 (minta dibantu dalam bahasa lain), kai dan madeni di h-u15 (一日に三回, 金曜日までにかえしてください). Pola shumi-koto tidak dipakai kota sesudahnya, jadi tidak diajarkan.
+2. **Kanji 98, bukan 103.** 目, 白, 億, 東, 京 tidak dipakai Okayama dan Kobe dan tidak punya kata di pelajaran Hiroshima, jadi tidak diajarkan. Papan 東口 dan 東京 dicabut dari `mnn1/signs.py`; 東京 tetap ada di tab Kata sebagai kata koleksi. 回, 聞, dan 長 dipakai Okayama dan Kobe, jadi tetap di Hiroshima lewat kata 何回 (h-u15), 新聞 (h-u13), dan 長い (h-u17). 名前 dan 来週 kembali berbentuk kanji (h-u8, h-u6) karena dipakai Kobe. Ramp kanji unit pertama 3, 5, 7 (dulu 5, 6, 7) supaya awal Hiroshima tidak melonjak dari Fukuoka yang tanpa kanji.
+3. **Kata tambahan di pelajaran:** くつ (h-u12, dipakai Okayama), 新聞, 長い, 何回. ドア, おもい, からだ, あたま, はじめて, うるさい, まだまだ, つくる, らいねん, ろめんでんしゃ, べんきょう (kata benda), しょうらい, いなか, きょうだい, dan チケット tidak lagi dipakai lewat gloss di Hiroshima karena menjadi butir di Okayama, Kobe, atau paket fokus; kalimatnya ditulis ulang.
+4. **Pola dipindah supaya beban naik bertahap:** 〜よ dan Vましょう dari h-u6 ke h-u5 (paw 4 dan paw 3). h-u6 sekarang 5 pola, bukan 7.
+5. **41 kata lama masuk tab Kata lewat `collect()`** di unit yang topiknya dekat (G39), jadi tidak ada kata yang hilang dari tab Kata.
+6. Tiga kalimat ditambahkan supaya surat Okayama tetap memakai bentuk yang sudah muncul di pelajaran: はたらいています (h-u13), 会いたいです (h-u12), さむくなると思います (h-u18).
+
+**Pemeriksa jembatan** (`python3 tools/content-generator/jembatan.py`, permintaan pemilik). Ukuran per sesi dan per unit: kata, pola, dan kanji baru, panjang kalimat rata-rata dan maksimal (huruf), proporsi pengenalan, pemahaman, produksi, dan tugas, bentuk kata kerja baru, porsi butir lama dan porsi butir kota sebelumnya (G3). Ukuran beban tidak boleh naik lebih dari 30 persen dari unit sebelumnya ditambah kelonggaran satu langkah belajar (3 kata, 2 pola, 3 kanji, 2 bentuk, 1,5 huruf rata-rata, 3 huruf maksimal, 5 poin produksi); porsi butir lama tidak boleh turun lebih dari 30 persen. Sesi dibandingkan dengan sesi berperan sama (sesi 1, sesi 2, paw 4) di unit sebelumnya.
+
+| Unit | Kata | Pola | Kanji | Pjg rata | Pjg maks | Produksi | Bentuk baru | Butir lama | Kota lalu |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| f-u15 | 8 | 1 | 0 | 11,3 | 20 | 27% | 0 | 81% | 0% |
+| f-u16 | 6 | 0 | 0 | 12,7 | 25 | 28% | 0 | 89% | 0% |
+| h-u1 | 9 | 2 | 3 | 8,8 | 20 | 28% | 0 | 71% | 71% |
+| h-u2 | 13 | 3 | 5 | 10,9 | 22 | 28% | 1 | 70% | 51% |
+| h-u3 | 13 | 2 | 7 | 10,9 | 20 | 28% | 0 | 63% | 29% |
+| h-u4 | 12 | 4 | 8 | 12,0 | 24 | 28% | 2 | 76% | 39% |
+| h-u5 | 13 | 5 | 8 | 10,6 | 24 | 28% | 1 | 73% | 31% |
+| h-u6 | 12 | 5 | 8 | 11,5 | 20 | 28% | 2 | 78% | 30% |
+| h-u9 | 14 | 4 | 8 | 11,2 | 19 | 28% | 0 | 75% | 46% |
+| h-u12 | 14 | 5 | 6 | 12,2 | 21 | 28% | 2 | 72% | 28% |
+| h-u15 | 16 | 5 | 2 | 12,2 | 21 | 28% | 3 | 76% | 33% |
+| h-u18 | 14 | 6 | 2 | 13,9 | 23 | 28% | 1 | 85% | 21% |
+| k2-u1 (Okayama lama) | 18 | 5 | 7 | 11,3 | 25 | 47% | 0 | 73% | 73% |
+| k2-u2 | 12 | 3 | 2 | 10,4 | 16 | 46% | 4 | 78% | 75% |
+
+Hasil: Fukuoka ke Hiroshima (f-u15 sampai h-u4, per unit dan per sesi) 0 pelanggaran; antar-unit Hiroshima 0 pelanggaran. Proporsi pengenalan, pemahaman, produksi, dan tugas sama di semua unit strict (21%, 34%, 28%, 17%).
+
+**Hiroshima ke Okayama lama (dicatat, belum diperbaiki), 14 catatan:** k2-u1 kanji 2 ke 7 (batas 5,6); porsi produksi 28% ke 47% per unit dan 42% sampai 58% per sesi (batas 38% sampai 48%), karena Okayama belum memakai proporsi G19; k2-u2 empat bentuk kata kerja baru sekaligus (batas 2); k2-u1 paw 3 sesi 1 butir lama 40% (batas 49%). Ini bahan saat Okayama dirancang ulang.
+
