@@ -17,7 +17,7 @@ export const VOICES = {
 // antarkata buatan (tanpa break); koma asli di teks pelan ditulis ， supaya bisa dibedakan.
 export const PAUSE = {
   normal: { comma: 300, stop: 600, mark: 500 },
-  slow: { comma: 600, stop: 900, mark: 800 },
+  slow: { comma: 750, stop: 950, mark: 850 },
 }
 
 const MARKS = /[、，。？！]/

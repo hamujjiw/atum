@@ -13,9 +13,9 @@ import { CACHE, RATE, encode, fillCacheFromPacks, pcm16, writePacks } from './pa
 import { VOICES, clipHash, spoken, voiceOf } from './shared.mjs'
 
 const SLOW_RATE = 0.75
-const GAP_MS = 1500
+const GAP_MS = 1800
 // Jeda di dalam satu teks (tanda 、 di versi pelan) jauh lebih pendek dari ini.
-const SPLIT_MS = 1200
+const SPLIT_MS = 1300
 const BATCH = 12
 const BATCH_CHARS = 300
 
