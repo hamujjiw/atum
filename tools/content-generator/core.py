@@ -205,18 +205,19 @@ COLLECT_MAX = 4
 COLLECT = {}  # unit -> id kata koleksi
 
 
-def collect(kana, emoji, meaning, english):
+def collect(kana, emoji, meaning, english, key=None, jp=None):
     """Kata koleksi untuk tab Kata (Pedoman G39): butir vocab biasa, ikut `words` unit yang sedang ditulis, tapi tidak
     dipakai soal pelajaran dan tidak dihitung "kenalkan dulu". Paling banyak COLLECT_MAX per unit."""
     uid = CUR['unit']
     mine = COLLECT.setdefault(uid, [])
     if len(mine) >= COLLECT_MAX:
         raise SystemExit(f'{uid}: paling banyak {COLLECT_MAX} kata koleksi per unit')
-    key = romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
+    # `key` dan `jp` untuk id lama yang tidak mengikuti romaji otomatis (パスポート) atau kata lama berkanji (花).
+    key = key or romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
     id_ = f'vocab:{key}'
     # Tulisannya masuk pemotong kalimat supaya kota sesudahnya bisa mengenalkan kata ini lewat `new=`; selama belum
     # dikenalkan, kalimat yang memakainya tetap ditolak.
-    word(key, kana, kana, meaning, english, emoji)
+    word(key, jp or kana, kana, meaning, english, emoji)
     if not ITEMS[id_].get('emoji'):
         raise SystemExit(f'{uid}: kata koleksi {kana} butuh emoji')
     mine.append(id_)
@@ -2386,7 +2387,7 @@ def _mixed(s, sents, plan, prefer=()):
 
 KANJI_PER_UNIT = 8
 # Kanji dikenalkan bertahap: sedikit di unit pertama yang berkanji, lalu naik sampai KANJI_PER_UNIT.
-KANJI_RAMP = {'h-u1': 5, 'h-u2': 6, 'h-u3': 7}
+KANJI_RAMP = {'h-u1': 3, 'h-u2': 5, 'h-u3': 7}
 KANJI_CARRY = []
 
 

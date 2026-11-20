@@ -32,6 +32,9 @@ unit('h-u9', 6, 'Ada di Mana?', 'Where Is It?',
          ('Praktik: mencari kunci', 'Practice: looking for your keys', 'cerita'),
      ])
 
+collect('テーブル', '🍽️', 'meja makan', 'table', key='teeburu')
+collect('スプーン', '🥄', 'sendok', 'spoon', key='supuun')
+
 NI_GA = pattern('ni-ga-arimasu', 'N(tempat)にNがあります・います', 'di tempat ada N', 'there is N at a place',
                 'にわにねこがいます')
 POS = pattern('ichi', 'Nのうえ・した・なか', 'di atas, di bawah, di dalam N', 'on, under, in N', 'つくえのうえ')
@@ -131,7 +134,7 @@ KAGI_NAKA_Q = S('かぎはかばんの中ですか。', 'Apakah kuncinya di dala
 
 T_WALLET = R('Teman sekamarmu bertanya. Dompetmu ada di dalam tas:', 'Your roommate asks. Your wallet is in your bag:',
              S('さいふはどこですか。', 'Dompetnya di mana?', "Where's your wallet?", [DOKO]),
-             S('かばんの中です。', 'Di dalam tas.', "It's in my bag.", [POS],
+             S('かばんの中です。', 'Di dalam tas.', 'In the bag.', [POS],
                context=('Jawaban untuk "Dompetnya di mana?"', 'Answer to "Where\'s your wallet?"')),
              [HAI_SHITA, NAKA_NANI])
 T_MEET_FRONT = SC('Kamu mau ketemu Mbak Rina di depan toko buku. Kamu bilang ...',
@@ -140,7 +143,7 @@ T_MEET_FRONT = SC('Kamu mau ketemu Mbak Rina di depan toko buku. Kamu bilang ...
 T_ON_DESK = R('Temanmu mencari bukunya dan bertanya. Bukunya ada di atas meja:',
               'Your friend is looking for their book and asks. It is on the desk:',
               S('本はどこですか。', 'Bukunya di mana?', "Where's the book?", [DOKO]),
-              S('つくえの上です。', 'Di atas meja.', "It's on the desk.", [POS],
+              S('つくえの上です。', 'Di atas meja.', 'On the desk.', [POS],
                 context=('Jawaban untuk "Bukunya di mana?"', 'Answer to "Where\'s the book?"')),
               [HAI_SHITA, TEREBI_UE])
 
@@ -260,6 +263,11 @@ unit('h-u10', 6, 'Berapa Banyak?', 'How Many?',
          ('Bilang berapa lama', 'Say how long it takes', 'pola'),
          ('Praktik: di kedai okonomiyaki', 'Practice: at an okonomiyaki shop', 'cerita'),
      ])
+
+collect('きょうだい', '👫', 'saudara kandung', 'siblings', key='kyoudai')
+collect('おとこのこ', '👦', 'anak laki-laki', 'boy', key='otokonoko', jp='男の子')
+collect('おんなのこ', '👧', 'anak perempuan', 'girl', key='onnanoko', jp='女の子')
+collect('おじいさん', '👴', 'kakek', 'grandfather', key='ojiisan')
 
 word('en', '円', 'えん')
 word('sen-1000', '千', 'せん')

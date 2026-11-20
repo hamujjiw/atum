@@ -35,7 +35,7 @@
               "choices": [
                 "Saya baru mau berangkat.",
                 "Saya sedang mencari tahu.",
-                "Saya sedang mengerjakan PR."
+                "Saya baru sampai di bandara."
               ],
               "answer": "Saya baru mau berangkat.",
               "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
@@ -44,208 +44,63 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Saya baru mau makan."
+                "id": "Sekarang kamu di mana?"
               },
-              "tokens": ["これから", "ごはん", "を", "食べる", "ところです"],
-              "distractors": ["できます", "か"],
-              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+              "tokens": ["今", "どこ", "に", "います", "か"],
+              "distractors": ["ひるごはん", "ください"],
+              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru sampai di bandara.",
-                "before": "今、",
-                "after": "についたところです。"
+                "id": "Saya sedang mengerjakan PR.",
+                "before": "今、しゅくだいをして",
+                "after": "ところです。"
               },
-              "choices": ["くうこう", "インドネシア", "めいし"],
-              "answer": "くうこう",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
+              "choices": ["いる", "考える", "おわる"],
+              "answer": "いる",
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Sekarang kamu di mana?"
-              },
-              "choices": [
-                "今、どこにいますか。",
-                "リナさんはどこにいますか。",
-                "どこにすんでいますか。"
-              ],
-              "answer": "今、どこにいますか。",
-              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "今、しゅくだいをしているところです。",
-                "audioText": "いま、しゅくだいをしているところです"
-              },
-              "tokens": ["Saya", "sedang", "mengerjakan", "PR"],
-              "distractors": ["membeli", "berbicara", "kantong"],
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "いま、しゅくだいをしているところです",
-              "choices": [
-                "今、しゅくだいをしているところです。",
-                "今、調べているところです。",
-                "リナさんはアルバイトをしていると言いました。"
-              ],
-              "answer": "今、しゅくだいをしているところです。",
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Sekarang kamu di mana?",
-                "before": "今、どこに",
-                "after": "か。"
-              },
-              "choices": ["います", "のぼります", "けします"],
-              "answer": "います",
-              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya baru mau berangkat."
-              },
-              "tokens": ["今", "から", "出る", "ところです"],
-              "distractors": ["あかい", "ために"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "今、くうこうについたところです。",
-                "audioText": "いま、くうこうについたところです"
-              },
-              "choices": [
-                "Saya baru sampai di bandara.",
-                "Saya baru mau berangkat.",
-                "Sekarang kamu di mana?"
-              ],
-              "answer": "Saya baru sampai di bandara.",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "いま、くうこうについたところです",
-              "choices": [
-                "今、くうこうについたところです。",
-                "今、調べているところです。",
-                "今、どこにいますか。"
-              ],
-              "answer": "今、くうこうについたところです。",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
-            },
-            {
-              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Saya baru mau makan."
               },
               "choices": [
                 "これからごはんを食べるところです。",
-                "ごはんを食べる時間がありません。",
-                "今、しゅくだいをしているところです。"
+                "今、しゅくだいをしているところです。",
+                "ごはんを食べます。"
               ],
               "answer": "これからごはんを食べるところです。",
-              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "今から出るところです。",
-                "audioText": "いまからでるところです"
-              },
-              "tokens": ["Saya", "baru", "mau", "berangkat"],
-              "distractors": ["mencuri", "kesehatan", "kopi"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya baru mau makan."
-              },
-              "tokens": ["これから", "ごはん", "を", "食べる", "ところです"],
-              "distractors": ["下", "だけ"],
               "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
             },
             {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sedang mencari tahu.",
-                "before": "今、",
-                "after": "いるところです。"
-              },
-              "choices": ["調べて", "あきらめて", "せつめいして"],
-              "answer": "調べて",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Sekarang kamu di mana?"
-              },
-              "choices": [
-                "今、どこにいますか。",
-                "どこにすんでいますか。",
-                "リナさんはどこにいますか。"
-              ],
-              "answer": "今、どこにいますか。",
-              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
-            },
-            {
-              "id": "q4",
+              "id": "q5",
               "type": "L06",
               "prompt": {
                 "jp": "今、くうこうについたところです。",
                 "audioText": "いま、くうこうについたところです"
               },
               "tokens": ["Saya", "baru", "sampai", "di", "bandara"],
-              "distractors": ["kartu", "kafe", "membantu"],
+              "distractors": ["besar", "supermarket", "minuman"],
               "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
-              "id": "q5",
+              "id": "q6",
               "type": "L02",
               "audioText": "いま、しゅくだいをしているところです",
               "choices": [
                 "今、しゅくだいをしているところです。",
                 "今、調べているところです。",
-                "リナさんはアルバイトをしていると言いました。"
+                "今、何をしていますか。"
               ],
               "answer": "今、しゅくだいをしているところです。",
               "items": [
@@ -257,55 +112,41 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru mau berangkat.",
-                "before": "",
-                "after": "から出るところです。"
+                "id": "Saya baru mau makan.",
+                "before": "これからごはんを",
+                "after": "ところです。"
               },
-              "choices": ["今", "毎朝", "さいきん"],
-              "answer": "今",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Sekarang kamu di mana?"
-              },
-              "tokens": ["今", "どこ", "に", "います", "か"],
-              "distractors": ["またね", "も"],
-              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
+              "choices": ["食べる", "べんきょうする", "おくる"],
+              "answer": "食べる",
+              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
             },
             {
               "id": "q8",
-              "type": "L03",
+              "type": "L06",
               "prompt": {
-                "jp": "今から出るところです。",
-                "audioText": "いまからでるところです"
+                "id": "Saya baru sampai di bandara."
               },
-              "choices": [
-                "Saya baru mau berangkat.",
-                "Saya sedang mencari tahu.",
-                "Saya sedang mengerjakan PR."
-              ],
-              "answer": "Saya baru mau berangkat.",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+              "tokens": ["今", "くうこう", "に", "ついた", "ところです"],
+              "distractors": ["着ます", "ので"],
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
               "id": "q9",
-              "type": "L04",
+              "type": "L03",
               "prompt": {
-                "id": "Saya baru mau makan."
+                "jp": "今、どこにいますか。",
+                "audioText": "いま、どこにいますか"
               },
               "choices": [
-                "これからごはんを食べるところです。",
-                "ごはんを食べる時間がありません。",
-                "今、しゅくだいをしているところです。"
+                "Sekarang kamu di mana?",
+                "Mbak Rina ada di mana?",
+                "Kamu tinggal di mana?"
               ],
-              "answer": "これからごはんを食べるところです。",
-              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+              "answer": "Sekarang kamu di mana?",
+              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
             },
             {
               "id": "q10",
@@ -314,39 +155,35 @@
               "choices": [
                 "今、くうこうについたところです。",
                 "今、どこにいますか。",
-                "今、しゅくだいをしているところです。"
+                "今、調べているところです。"
               ],
               "answer": "今、くうこうについたところです。",
               "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
               "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya baru mau berangkat."
+              },
+              "choices": [
+                "今から出るところです。",
+                "今、くうこうについたところです。",
+                "今、しゅくだいをしているところです。"
+              ],
+              "answer": "今から出るところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L06",
               "prompt": {
                 "jp": "今、しゅくだいをしているところです。",
                 "audioText": "いま、しゅくだいをしているところです"
               },
               "tokens": ["Saya", "sedang", "mengerjakan", "PR"],
-              "distractors": ["kota", "sesuatu", "waktu"],
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sedang mengerjakan PR.",
-                "before": "",
-                "after": "、しゅくだいをしているところです。"
-              },
-              "choices": ["今", "毎日", "毎朝"],
-              "answer": "今",
+              "distractors": ["penghapus", "berlatih", "meminjamkan"],
               "items": [
                 "pattern:tokoro",
                 "vocab:ima",
@@ -364,23 +201,29 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Bisakah Anda menunggu sebentar?"
+                "id": "Saya baru mau berangkat."
               },
-              "tokens": ["ちょっと", "まっていただけませんか"],
-              "distractors": ["着ます", "んです"],
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+              "tokens": ["今", "から", "出る", "ところです"],
+              "distractors": ["来週", "を"],
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru mau makan.",
-                "before": "これから",
-                "after": "を食べるところです。"
+                "id": "Saya sedang mengerjakan PR.",
+                "before": "",
+                "after": "、しゅくだいをしているところです。"
               },
-              "choices": ["ごはん", "うどん", "ラーメン"],
-              "answer": "ごはん",
-              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+              "choices": ["今", "毎朝", "しゅうまつ"],
+              "answer": "今",
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q3",
@@ -404,71 +247,77 @@
                 "audioText": "いま、どこにいますか"
               },
               "tokens": ["Sekarang", "kamu", "di", "mana"],
-              "distractors": ["wasabi", "pulpen", "roti"],
+              "distractors": ["bertemu", "pesta", "sushi"],
               "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "いま、しらべているところです",
+              "audioText": "これからごはんをたべるところです",
               "choices": [
-                "今、調べているところです。",
+                "これからごはんを食べるところです。",
                 "今、しゅくだいをしているところです。",
-                "今から出るところです。"
+                "駅へごはんを食べに行きます。"
               ],
-              "answer": "今、調べているところです。",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
+              "answer": "これからごはんを食べるところです。",
+              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru mau berangkat.",
-                "before": "今から",
+                "id": "Saya sedang mencari tahu.",
+                "before": "今、調べて",
                 "after": "ところです。"
               },
-              "choices": ["出る", "決める", "あげる"],
-              "answer": "出る",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+              "choices": ["いる", "べんきょうする", "話す"],
+              "answer": "いる",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya baru mau berangkat."
+                "id": "Saya sedang mengerjakan PR."
               },
-              "tokens": ["今", "から", "出る", "ところです"],
-              "distractors": ["まがります", "も"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+              "tokens": ["今", "しゅくだい", "を", "して", "いる", "ところです"],
+              "distractors": ["少し", "や"],
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "今、調べているところです。",
-                "audioText": "いま、しらべているところです"
+                "jp": "今から出るところです。",
+                "audioText": "いまからでるところです"
               },
               "choices": [
+                "Saya baru mau berangkat.",
                 "Saya sedang mencari tahu.",
-                "Saya sedang mengerjakan PR.",
                 "Saya baru sampai di bandara."
               ],
-              "answer": "Saya sedang mencari tahu.",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
+              "answer": "Saya baru mau berangkat.",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Bisakah Anda menunggu sebentar?"
+                "id": "Saya sedang mencari tahu."
               },
               "choices": [
-                "ちょっとまっていただけませんか。",
-                "ちょっとまってください。",
-                "でも、ちょっと高すぎますね。"
+                "今、調べているところです。",
+                "今、しゅくだいをしているところです。",
+                "今、くうこうについたところです。"
               ],
-              "answer": "ちょっとまっていただけませんか。",
-              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+              "answer": "今、調べているところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
             },
             {
               "id": "q10",
@@ -476,8 +325,8 @@
               "audioText": "いま、くうこうについたところです",
               "choices": [
                 "今、くうこうについたところです。",
-                "今、どこにいますか。",
-                "今、しゅくだいをしているところです。"
+                "今、しゅくだいをしているところです。",
+                "今、どこにいますか。"
               ],
               "answer": "今、くうこうについたところです。",
               "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
@@ -490,7 +339,7 @@
                 "audioText": "これからごはんをたべるところです"
               },
               "tokens": ["Saya", "baru", "mau", "makan"],
-              "distractors": ["mungkin", "apel", "menghubungi"],
+              "distractors": ["sepatu", "delapan", "membantu"],
               "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"],
               "bare": true
             },
@@ -502,7 +351,158 @@
                 "before": "",
                 "after": "、どこにいますか。"
               },
-              "choices": ["今", "毎朝", "毎日"],
+              "choices": ["今", "毎日", "毎週"],
+              "answer": "今",
+              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Bisakah Anda menunggu sebentar?"
+              },
+              "tokens": ["ちょっと", "まっていただけませんか"],
+              "distractors": ["店長", "いけません"],
+              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru mau berangkat.",
+                "before": "今から",
+                "after": "ところです。"
+              },
+              "choices": ["出る", "書く", "よやくする"],
+              "answer": "出る",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya baru sampai di bandara."
+              },
+              "choices": [
+                "今、くうこうについたところです。",
+                "今、どこにいますか。",
+                "今、しゅくだいをしているところです。"
+              ],
+              "answer": "今、くうこうについたところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "今、どこにいますか。",
+                "audioText": "いま、どこにいますか"
+              },
+              "tokens": ["Sekarang", "kamu", "di", "mana"],
+              "distractors": ["menghubungi", "bank", "minuman"],
+              "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "これからごはんをたべるところです",
+              "choices": [
+                "これからごはんを食べるところです。",
+                "今、しゅくだいをしているところです。",
+                "駅へごはんを食べに行きます。"
+              ],
+              "answer": "これからごはんを食べるところです。",
+              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya sedang mencari tahu.",
+                "before": "今、",
+                "after": "いるところです。"
+              },
+              "choices": ["調べて", "かりて", "ふって"],
+              "answer": "調べて",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya baru mau makan."
+              },
+              "tokens": ["これから", "ごはん", "を", "食べる", "ところです"],
+              "distractors": ["ドーナツ", "へ"],
+              "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "今から出るところです。",
+                "audioText": "いまからでるところです"
+              },
+              "choices": [
+                "Saya baru mau berangkat.",
+                "Saya baru sampai di bandara.",
+                "Saya sedang mencari tahu."
+              ],
+              "answer": "Saya baru mau berangkat.",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya sedang mencari tahu."
+              },
+              "choices": [
+                "今、調べているところです。",
+                "今、しゅくだいをしているところです。",
+                "今から出るところです。"
+              ],
+              "answer": "今、調べているところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "ちょっとまっていただけませんか",
+              "choices": [
+                "ちょっとまっていただけませんか。",
+                "ちょっとつかれたんです。",
+                "すみませんが、あしたはちょっと…。"
+              ],
+              "answer": "ちょっとまっていただけませんか。",
+              "items": ["pattern:te-itadakemasenka", "vocab:chotto", "vocab:machimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "今、くうこうについたところです。",
+                "audioText": "いま、くうこうについたところです"
+              },
+              "tokens": ["Saya", "baru", "sampai", "di", "bandara"],
+              "distractors": ["membuka", "masuk", "dompet"],
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekarang kamu di mana?",
+                "before": "",
+                "after": "、どこにいますか。"
+              },
+              "choices": ["今", "毎日", "毎朝"],
               "answer": "今",
               "items": ["vocab:ima", "vocab:doko", "vocab:imasu"],
               "bare": true
@@ -542,7 +542,7 @@
               "prompt": {
                 "id": "memulai"
               },
-              "choices": ["はじめます", "かちます", "お金", "てぶくろ"],
+              "choices": ["はじめます", "ノート", "れんらくします", "あたま"],
               "answer": "はじめます",
               "items": ["vocab:hajimemasu"]
             },
@@ -553,7 +553,7 @@
               "prompt": {
                 "id": "tadi"
               },
-              "choices": ["さっき", "はじめます", "しんぱいします", "おくれます"],
+              "choices": ["さっき", "はじめます", "学生", "えのぐ"],
               "answer": "さっき",
               "items": ["vocab:sakki"]
             },
@@ -566,8 +566,8 @@
               },
               "choices": [
                 "Saya baru saja datang ke Jepang.",
-                "Saya baru mulai memakai aplikasi ini.",
-                "Saya baru saja makan."
+                "Sebelum datang ke Jepang, saya belajar bahasa Jepang.",
+                "Sepatu ini baru saja saya beli."
               ],
               "answer": "Saya baru saja datang ke Jepang.",
               "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
@@ -576,23 +576,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Sepatu ini baru saja saya beli."
+                "id": "Saya baru mulai memakai aplikasi ini."
               },
-              "tokens": ["この", "くつ", "は", "買った", "ばかりです"],
-              "distractors": ["はじめます", "だけ"],
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
+              "tokens": ["この", "アプリ", "は", "はじめた", "ばかりです"],
+              "distractors": ["はじめます", "ところです"],
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini.",
-                "before": "このアプリは",
+                "id": "Sepatu ini baru saja saya beli.",
+                "before": "このくつは",
                 "after": "ばかりです。"
               },
-              "choices": ["はじめた", "こわした", "あたった"],
-              "answer": "はじめた",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+              "choices": ["買った", "はじめた", "べんきょうした"],
+              "answer": "買った",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
             },
             {
               "id": "q6",
@@ -602,8 +602,8 @@
               },
               "choices": [
                 "さっき食べたばかりです。",
-                "このくつは買ったばかりです。",
-                "日本へ来たばかりです。"
+                "日本へ来たばかりです。",
+                "このアプリははじめたばかりです。"
               ],
               "answer": "さっき食べたばかりです。",
               "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
@@ -612,76 +612,76 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "日本へ来たばかりです。",
-                "audioText": "にほんへきたばかりです"
+                "jp": "さっき食べたばかりです。",
+                "audioText": "さっきたべたばかりです"
               },
-              "tokens": ["Saya", "baru", "saja", "datang", "ke", "Jepang"],
-              "distractors": ["kapan", "pencuri", "kari"],
-              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
+              "tokens": ["Saya", "baru", "saja", "makan"],
+              "distractors": ["payung", "lupa", "hujan"],
+              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "さっきたべたばかりです",
+              "audioText": "このくつはかったばかりです",
               "choices": [
-                "さっき食べたばかりです。",
+                "このくつは買ったばかりです。",
                 "このアプリははじめたばかりです。",
-                "日本へ来たばかりです。"
+                "このくつは高いですね。"
               ],
-              "answer": "さっき食べたばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
+              "answer": "このくつは買ったばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Sepatu ini baru saja saya beli.",
-                "before": "この",
-                "after": "は買ったばかりです。"
+                "id": "Saya baru mulai memakai aplikasi ini.",
+                "before": "このアプリは",
+                "after": "ばかりです。"
               },
-              "choices": ["くつ", "さっき", "ニュース"],
-              "answer": "くつ",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
+              "choices": ["はじめた", "もうした", "れんらくした"],
+              "answer": "はじめた",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini."
+                "id": "Saya baru saja datang ke Jepang."
               },
-              "tokens": ["この", "アプリ", "は", "はじめた", "ばかりです"],
-              "distractors": ["はじめます", "も"],
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+              "tokens": ["日本", "へ", "来た", "ばかりです"],
+              "distractors": ["はじめます", "だけ"],
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "このアプリははじめたばかりです。",
-                "audioText": "このアプリははじめたばかりです"
+                "jp": "このくつは買ったばかりです。",
+                "audioText": "このくつはかったばかりです"
               },
               "choices": [
-                "Saya baru mulai memakai aplikasi ini.",
                 "Sepatu ini baru saja saya beli.",
-                "Aplikasi ini mudah dipakai."
+                "Saya baru mulai memakai aplikasi ini.",
+                "Sepatu ini susah dipakai jalan."
               ],
-              "answer": "Saya baru mulai memakai aplikasi ini.",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"],
+              "answer": "Sepatu ini baru saja saya beli.",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Sepatu ini baru saja saya beli."
+                "id": "Saya baru mulai memakai aplikasi ini."
               },
               "choices": [
-                "このくつは買ったばかりです。",
                 "このアプリははじめたばかりです。",
-                "このくつは歩きにくいです。"
+                "このくつは買ったばかりです。",
+                "このアプリはたくさんの人に使われています。"
               ],
-              "answer": "このくつは買ったばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"],
+              "answer": "このアプリははじめたばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"],
               "bare": true
             }
           ]
@@ -695,34 +695,34 @@
                 "id": "Saya baru saja datang ke Jepang."
               },
               "tokens": ["日本", "へ", "来た", "ばかりです"],
-              "distractors": ["さっき", "ながら"],
+              "distractors": ["さっき", "なら"],
               "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru bangun, jadi masih ngantuk.",
-                "before": "おきたばかりなので、まだ",
-                "after": "です。"
+                "id": "Saya baru saja makan.",
+                "before": "",
+                "after": "食べたばかりです。"
               },
-              "choices": ["ねむい", "さむい", "長い"],
-              "answer": "ねむい",
-              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
+              "choices": ["さっき", "ぎんこう", "パソコン"],
+              "answer": "さっき",
+              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Saya baru saja makan."
+                "id": "Saya baru bangun, jadi masih ngantuk."
               },
               "choices": [
-                "さっき食べたばかりです。",
-                "このアプリははじめたばかりです。",
-                "このくつは買ったばかりです。"
+                "おきたばかりなので、まだねむいです。",
+                "毎朝五時におきますから、ねむいです。",
+                "ねむいですか。"
               ],
-              "answer": "さっき食べたばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
+              "answer": "おきたばかりなので、まだねむいです。",
+              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
             },
             {
               "id": "q4",
@@ -732,177 +732,20 @@
                 "audioText": "いま、くうこうについたところです"
               },
               "tokens": ["Saya", "baru", "sampai", "di", "bandara"],
-              "distractors": ["kepala", "laporan", "mengirim"],
+              "distractors": ["dalam", "patung", "kepala"],
               "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "このくつはかったばかりです",
+              "audioText": "このアプリははじめたばかりです",
               "choices": [
-                "このくつは買ったばかりです。",
                 "このアプリははじめたばかりです。",
-                "このくつは大きすぎます。"
-              ],
-              "answer": "このくつは買ったばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini.",
-                "before": "このアプリは",
-                "after": "ばかりです。"
-              },
-              "choices": ["はじめた", "あんないした", "買った"],
-              "answer": "はじめた",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya baru bangun, jadi masih ngantuk."
-              },
-              "tokens": ["おきた", "ばかり", "なので", "まだ", "ねむい", "です"],
-              "distractors": ["さっき", "ように"],
-              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "さっき食べたばかりです。",
-                "audioText": "さっきたべたばかりです"
-              },
-              "choices": [
-                "Saya baru saja makan.",
-                "Saya baru saja datang ke Jepang.",
-                "Saya baru mulai memakai aplikasi ini."
-              ],
-              "answer": "Saya baru saja makan.",
-              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya baru saja datang ke Jepang."
-              },
-              "choices": [
-                "日本へ来たばかりです。",
                 "このくつは買ったばかりです。",
-                "さっき食べたばかりです。"
+                "このアプリはたくさんの人に使われています。"
               ],
-              "answer": "日本へ来たばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "いま、くうこうについたところです",
-              "choices": [
-                "今、くうこうについたところです。",
-                "今から出るところです。",
-                "今、どこにいますか。"
-              ],
-              "answer": "今、くうこうについたところです。",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "このアプリははじめたばかりです。",
-                "audioText": "このアプリははじめたばかりです"
-              },
-              "tokens": ["Saya", "baru", "mulai", "memakai", "aplikasi", "ini"],
-              "distractors": ["mencuri", "dalam", "kereta"],
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Sepatu ini baru saja saya beli.",
-                "before": "この",
-                "after": "は買ったばかりです。"
-              },
-              "choices": ["くつ", "さっき", "パスポート"],
-              "answer": "くつ",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini."
-              },
-              "tokens": ["この", "アプリ", "は", "はじめた", "ばかりです"],
-              "distractors": ["はじめます", "と"],
+              "answer": "このアプリははじめたばかりです。",
               "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya baru bangun, jadi masih ngantuk.",
-                "before": "おきたばかりなので、",
-                "after": "ねむいです。"
-              },
-              "choices": ["まだ", "すぐ", "これから"],
-              "answer": "まだ",
-              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya sedang mengerjakan PR."
-              },
-              "choices": [
-                "今、しゅくだいをしているところです。",
-                "今、調べているところです。",
-                "リナさんはアルバイトをしていると言いました。"
-              ],
-              "answer": "今、しゅくだいをしているところです。",
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "今から出るところです。",
-                "audioText": "いまからでるところです"
-              },
-              "tokens": ["Saya", "baru", "mau", "berangkat"],
-              "distractors": ["kimono", "ikan", "satu"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "さっきたべたばかりです",
-              "choices": [
-                "さっき食べたばかりです。",
-                "日本へ来たばかりです。",
-                "このアプリははじめたばかりです。"
-              ],
-              "answer": "さっき食べたばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
             },
             {
               "id": "q6",
@@ -920,32 +763,26 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya sedang mengerjakan PR."
+                "id": "Saya baru saja makan."
               },
-              "tokens": ["今", "しゅくだい", "を", "して", "いる", "ところです"],
-              "distractors": ["さっき", "ように"],
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
+              "tokens": ["さっき", "食べた", "ばかりです"],
+              "distractors": ["はじめます", "や"],
+              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
             },
             {
               "id": "q8",
               "type": "L03",
               "prompt": {
-                "jp": "今から出るところです。",
-                "audioText": "いまからでるところです"
+                "jp": "今、くうこうについたところです。",
+                "audioText": "いま、くうこうについたところです"
               },
               "choices": [
-                "Saya baru mau berangkat.",
+                "Saya baru sampai di bandara.",
                 "Saya sedang mengerjakan PR.",
-                "Saya sedang mencari tahu."
+                "Saya baru mau berangkat."
               ],
-              "answer": "Saya baru mau berangkat.",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+              "answer": "Saya baru sampai di bandara.",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
               "id": "q9",
@@ -967,8 +804,8 @@
               "audioText": "おきたばかりなので、まだねむいです",
               "choices": [
                 "おきたばかりなので、まだねむいです。",
-                "いいえ、まだです。",
-                "いくらねても、ねむいです。"
+                "ねむいですか。",
+                "すみません、まだです。"
               ],
               "answer": "おきたばかりなので、まだねむいです。",
               "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
@@ -981,7 +818,7 @@
                 "audioText": "このくつはかったばかりです"
               },
               "tokens": ["Sepatu", "ini", "baru", "saja", "saya", "beli"],
-              "distractors": ["lupa", "sendirian", "membantu"],
+              "distractors": ["tangan", "natto", "persiapan"],
               "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"],
               "bare": true
             },
@@ -989,13 +826,176 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru saja makan.",
-                "before": "",
-                "after": "食べたばかりです。"
+                "id": "Saya baru saja datang ke Jepang.",
+                "before": "日本へ",
+                "after": "ばかりです。"
               },
-              "choices": ["さっき", "つくえ", "いえ"],
-              "answer": "さっき",
-              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"],
+              "choices": ["来た", "はじめた", "いらっしゃった"],
+              "answer": "来た",
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya sedang mengerjakan PR."
+              },
+              "tokens": ["今", "しゅくだい", "を", "して", "いる", "ところです"],
+              "distractors": ["さっき", "と"],
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru mau berangkat.",
+                "before": "今から",
+                "after": "ところです。"
+              },
+              "choices": ["出る", "はじめる", "まつ"],
+              "answer": "出る",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya baru bangun, jadi masih ngantuk."
+              },
+              "choices": [
+                "おきたばかりなので、まだねむいです。",
+                "すみません、まだです。",
+                "ねむいですか。"
+              ],
+              "answer": "おきたばかりなので、まだねむいです。",
+              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "さっき食べたばかりです。",
+                "audioText": "さっきたべたばかりです"
+              },
+              "tokens": ["Saya", "baru", "saja", "makan"],
+              "distractors": ["donat", "membantu", "tas"],
+              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "このアプリははじめたばかりです",
+              "choices": [
+                "このアプリははじめたばかりです。",
+                "このくつは買ったばかりです。",
+                "このアプリは使いやすいです。"
+              ],
+              "answer": "このアプリははじめたばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Sepatu ini baru saja saya beli.",
+                "before": "",
+                "after": "くつは買ったばかりです。"
+              },
+              "choices": ["この", "あの", "その"],
+              "answer": "この",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Sepatu ini baru saja saya beli."
+              },
+              "tokens": ["この", "くつ", "は", "買った", "ばかりです"],
+              "distractors": ["はじめます", "いけません"],
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "このアプリははじめたばかりです。",
+                "audioText": "このアプリははじめたばかりです"
+              },
+              "choices": [
+                "Saya baru mulai memakai aplikasi ini.",
+                "Sepatu ini baru saja saya beli.",
+                "Aplikasi ini mudah dipakai."
+              ],
+              "answer": "Saya baru mulai memakai aplikasi ini.",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya sedang mengerjakan PR."
+              },
+              "choices": [
+                "今、しゅくだいをしているところです。",
+                "今、調べているところです。",
+                "今、何をしていますか。"
+              ],
+              "answer": "今、しゅくだいをしているところです。",
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "さっきたべたばかりです",
+              "choices": [
+                "さっき食べたばかりです。",
+                "このアプリははじめたばかりです。",
+                "日本へ来たばかりです。"
+              ],
+              "answer": "さっき食べたばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "今から出るところです。",
+                "audioText": "いまからでるところです"
+              },
+              "tokens": ["Saya", "baru", "mau", "berangkat"],
+              "distractors": ["guru", "maaf", "dunia"],
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru bangun, jadi masih ngantuk.",
+                "before": "おきたばかりなので、まだ",
+                "after": "です。"
+              },
+              "choices": ["ねむい", "いい", "小さい"],
+              "answer": "ねむい",
+              "items": ["pattern:ta-bakari", "vocab:okimasu", "vocab:mada", "vocab:nemui"],
               "bare": true
             }
           ]
@@ -1033,7 +1033,7 @@
               "prompt": {
                 "id": "bekal stasiun"
               },
-              "choices": ["えきべん", "さっき", "はじめます", "半"],
+              "choices": ["えきべん", "さっき", "はじめます", "うち"],
               "answer": "えきべん",
               "items": ["vocab:ekiben"]
             },
@@ -1044,7 +1044,7 @@
               "prompt": {
                 "id": "koper"
               },
-              "choices": ["スーツケース", "さっき", "はじめます", "えきべん"],
+              "choices": ["スーツケース", "さっき", "えきべん", "はじめます"],
               "answer": "スーツケース",
               "items": ["vocab:sutsukeesu"]
             },
@@ -1074,28 +1074,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Sementara saya tidur, hujan turun."
+                "id": "Selama libur musim panas, saya membaca banyak buku."
               },
-              "tokens": ["ねて", "いる", "あいだに", "雨", "が", "ふりました"],
-              "distractors": ["えきべん", "も"],
-              "items": [
-                "pattern:aida-ni",
-                "vocab:nemasu",
-                "vocab:imasu",
-                "vocab:ame",
-                "vocab:furimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Selama libur musim panas, saya membaca banyak buku.",
-                "before": "",
-                "after": "のあいだに、本をたくさん読みます。"
-              },
-              "choices": ["なつやすみ", "えきべん", "さっき"],
-              "answer": "なつやすみ",
+              "tokens": ["なつやすみ", "の", "あいだに", "本", "を", "たくさん", "読みます"],
+              "distractors": ["スーツケース", "で"],
               "items": [
                 "pattern:aida-ni",
                 "vocab:natsuyasumi",
@@ -1105,38 +1087,33 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Sementara saya tidur, hujan turun.",
+                "before": "",
+                "after": "いるあいだに、雨がふりました。"
+              },
+              "choices": ["ねて", "はじめて", "よんで"],
+              "answer": "ねて",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:nemasu",
+                "vocab:imasu",
+                "vocab:ame",
+                "vocab:furimasu"
+              ]
+            },
+            {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya baru selesai makan bekal stasiun."
+                "id": "Sementara ibu memasak, saya bersih-bersih."
               },
-              "choices": [
-                "えきべんを食べたところです。",
-                "これからごはんを食べるところです。",
-                "今、しゅくだいをしているところです。"
-              ],
-              "answer": "えきべんを食べたところです。",
-              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "スーツケースを買ったばかりです。",
-                "audioText": "スーツケースをかったばかりです"
-              },
-              "tokens": ["Saya", "baru", "saja", "beli", "koper"],
-              "distractors": ["aplikasi", "kereta", "maaf"],
-              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ははがりょうりをしているあいだに、わたしはそうじをしました",
               "choices": [
                 "母がりょうりをしているあいだに、私はそうじをしました。",
                 "私はりょうりをするのが好きです。",
-                "くろいセーターを着ている人は母です。"
+                "私がすんでいるいえは駅のちかくです。"
               ],
               "answer": "母がりょうりをしているあいだに、私はそうじをしました。",
               "items": [
@@ -1149,16 +1126,46 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "えきべんを食べたところです。",
+                "audioText": "えきべんをたべたところです"
+              },
+              "tokens": ["Saya", "baru", "selesai", "makan", "bekal", "stasiun"],
+              "distractors": ["koper", "pergi", "siapa"],
+              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "スーツケースをかったばかりです",
+              "choices": [
+                "スーツケースを買ったばかりです。",
+                "このくつは買ったばかりです。",
+                "このアプリははじめたばかりです。"
+              ],
+              "answer": "スーツケースを買ったばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru selesai makan bekal stasiun.",
-                "before": "",
-                "after": "を食べたところです。"
+                "id": "Sementara ibu memasak, saya bersih-bersih.",
+                "before": "母がりょうりをしているあいだに、私はそうじを",
+                "after": "。"
               },
-              "choices": ["えきべん", "さっき", "スーツケース"],
-              "answer": "えきべん",
-              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
+              "choices": ["しました", "はじめました", "始まりました"],
+              "answer": "しました",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:haha",
+                "vocab:ryouri",
+                "vocab:shimasu",
+                "vocab:imasu",
+                "vocab:watashi"
+              ]
             },
             {
               "id": "q10",
@@ -1167,242 +1174,43 @@
                 "id": "Saya baru saja beli koper."
               },
               "tokens": ["スーツケース", "を", "買った", "ばかりです"],
-              "distractors": ["さっき", "は"],
+              "distractors": ["さっき", "も"],
               "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "なつやすみのあいだに、本をたくさん読みます。",
-                "audioText": "なつやすみのあいだに、ほんをたくさんよみます"
+                "jp": "えきべんを食べたところです。",
+                "audioText": "えきべんをたべたところです"
               },
               "choices": [
-                "Selama libur musim panas, saya membaca banyak buku.",
-                "Di kafe saya membaca buku sambil minum teh.",
-                "Sementara ibu memasak, saya bersih-bersih."
+                "Saya baru selesai makan bekal stasiun.",
+                "Saya sedang mengerjakan PR.",
+                "Saya baru mau makan."
               ],
-              "answer": "Selama libur musim panas, saya membaca banyak buku.",
+              "answer": "Saya baru selesai makan bekal stasiun.",
+              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Selama libur musim panas, saya membaca banyak buku."
+              },
+              "choices": [
+                "なつやすみのあいだに、本をたくさん読みます。",
+                "日本語の本を読みたいです。",
+                "カフェでおちゃを飲みながら、本を読みます。"
+              ],
+              "answer": "なつやすみのあいだに、本をたくさん読みます。",
               "items": [
                 "pattern:aida-ni",
                 "vocab:natsuyasumi",
                 "vocab:hon",
                 "vocab:takusan",
                 "vocab:yomimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Sementara saya tidur, hujan turun."
-              },
-              "choices": [
-                "ねているあいだに、雨がふりました。",
-                "母がりょうりをしているあいだに、私はそうじをしました。",
-                "外は雨がふっているようです。"
-              ],
-              "answer": "ねているあいだに、雨がふりました。",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:nemasu",
-                "vocab:imasu",
-                "vocab:ame",
-                "vocab:furimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya baru selesai makan bekal stasiun."
-              },
-              "choices": [
-                "えきべんを食べたところです。",
-                "今、しゅくだいをしているところです。",
-                "これからごはんを食べるところです。"
-              ],
-              "answer": "えきべんを食べたところです。",
-              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya baru saja beli koper.",
-                "before": "",
-                "after": "を買ったばかりです。"
-              },
-              "choices": ["スーツケース", "えきべん", "さっき"],
-              "answer": "スーツケース",
-              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya baru saja datang ke Jepang."
-              },
-              "tokens": ["日本", "へ", "来た", "ばかりです"],
-              "distractors": ["はじめます", "に"],
-              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Sementara saya tidur, hujan turun.",
-                "before": "ねているあいだに、雨が",
-                "after": "。"
-              },
-              "choices": ["ふりました", "はじめました", "あげました"],
-              "answer": "ふりました",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:nemasu",
-                "vocab:imasu",
-                "vocab:ame",
-                "vocab:furimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Selama di Okayama, saya bertemu banyak orang."
-              },
-              "choices": [
-                "岡山にいるあいだに、いろいろな人に会いました。",
-                "日本にいるあいだに、ふじさんにのぼりたいです。",
-                "ねているあいだに、雨がふりました。"
-              ],
-              "answer": "岡山にいるあいだに、いろいろな人に会いました。",
-              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "日本にいるあいだに、ふじさんにのぼりたいです。",
-                "audioText": "にほんにいるあいだに、ふじさんにのぼりたいです"
-              },
-              "tokens": ["Selama", "di", "Jepang", "saya", "ingin", "mendaki", "Gunung", "Fuji"],
-              "distractors": ["koper", "berbicara", "hiragana"],
-              "items": [
-                "pattern:aida-ni",
-                "pattern:tai",
-                "vocab:nihon",
-                "vocab:imasu",
-                "vocab:fujisan",
-                "vocab:noborimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ははがりょうりをしているあいだに、わたしはそうじをしました",
-              "choices": [
-                "母がりょうりをしているあいだに、私はそうじをしました。",
-                "私はりょうりをするのが好きです。",
-                "私はりょうりが下手です。"
-              ],
-              "answer": "母がりょうりをしているあいだに、私はそうじをしました。",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:haha",
-                "vocab:ryouri",
-                "vocab:shimasu",
-                "vocab:imasu",
-                "vocab:watashi"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji.",
-                "before": "日本に",
-                "after": "あいだに、ふじさんにのぼりたいです。"
-              },
-              "choices": ["いる", "はじめる", "おくる"],
-              "answer": "いる",
-              "items": [
-                "pattern:aida-ni",
-                "pattern:tai",
-                "vocab:nihon",
-                "vocab:imasu",
-                "vocab:fujisan",
-                "vocab:noborimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Selama di Okayama, saya bertemu banyak orang."
-              },
-              "tokens": ["岡山", "に", "いる", "あいだに", "いろいろな", "人", "に", "会いました"],
-              "distractors": ["スーツケース", "を"],
-              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "母がりょうりをしているあいだに、私はそうじをしました。",
-                "audioText": "ははがりょうりをしているあいだに、わたしはそうじをしました"
-              },
-              "choices": [
-                "Sementara ibu memasak, saya bersih-bersih.",
-                "Saya suka memasak.",
-                "Ibu menyiapkan pesta untuk saya."
-              ],
-              "answer": "Sementara ibu memasak, saya bersih-bersih.",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:haha",
-                "vocab:ryouri",
-                "vocab:shimasu",
-                "vocab:imasu",
-                "vocab:watashi"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya baru saja datang ke Jepang."
-              },
-              "choices": [
-                "日本へ来たばかりです。",
-                "スーツケースを買ったばかりです。",
-                "このアプリははじめたばかりです。"
-              ],
-              "answer": "日本へ来たばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "ねているあいだに、雨がふりました。",
-                "audioText": "ねているあいだに、あめがふりました"
-              },
-              "tokens": ["Sementara", "saya", "tidur", "hujan", "turun"],
-              "distractors": ["koper", "buah", "nenek"],
-              "items": [
-                "pattern:aida-ni",
-                "vocab:nemasu",
-                "vocab:imasu",
-                "vocab:ame",
-                "vocab:furimasu"
               ],
               "bare": true
             }
@@ -1432,108 +1240,12 @@
                 "before": "",
                 "after": "を買ったばかりです。"
               },
-              "choices": ["スーツケース", "えきべん", "さっき"],
+              "choices": ["スーツケース", "さっき", "えきべん"],
               "answer": "スーツケース",
               "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
             },
             {
               "id": "q3",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya sedang mengerjakan PR."
-              },
-              "tokens": ["今", "しゅくだい", "を", "して", "いる", "ところです"],
-              "distractors": ["えきべん", "な"],
-              "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Selama libur musim panas, saya membaca banyak buku.",
-                "before": "",
-                "after": "のあいだに、本をたくさん読みます。"
-              },
-              "choices": ["なつやすみ", "スーツケース", "さっき"],
-              "answer": "なつやすみ",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:natsuyasumi",
-                "vocab:hon",
-                "vocab:takusan",
-                "vocab:yomimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Selama di Okayama, saya bertemu banyak orang."
-              },
-              "choices": [
-                "岡山にいるあいだに、いろいろな人に会いました。",
-                "日本にいるあいだに、ふじさんにのぼりたいです。",
-                "母がりょうりをしているあいだに、私はそうじをしました。"
-              ],
-              "answer": "岡山にいるあいだに、いろいろな人に会いました。",
-              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "日本にいるあいだに、ふじさんにのぼりたいです。",
-                "audioText": "にほんにいるあいだに、ふじさんにのぼりたいです"
-              },
-              "tokens": ["Selama", "di", "Jepang", "saya", "ingin", "mendaki", "Gunung", "Fuji"],
-              "distractors": ["koper", "baterai", "cepat"],
-              "items": [
-                "pattern:aida-ni",
-                "pattern:tai",
-                "vocab:nihon",
-                "vocab:imasu",
-                "vocab:fujisan",
-                "vocab:noborimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ねているあいだに、あめがふりました",
-              "choices": [
-                "ねているあいだに、雨がふりました。",
-                "母がりょうりをしているあいだに、私はそうじをしました。",
-                "雨がふっているから、タクシーで行きます。"
-              ],
-              "answer": "ねているあいだに、雨がふりました。",
-              "items": [
-                "pattern:aida-ni",
-                "vocab:nemasu",
-                "vocab:imasu",
-                "vocab:ame",
-                "vocab:furimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini.",
-                "before": "このアプリは",
-                "after": "ばかりです。"
-              },
-              "choices": ["はじめた", "まいった", "そうじした"],
-              "answer": "はじめた",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
-            },
-            {
-              "id": "q9",
               "type": "L06",
               "prompt": {
                 "id": "Sementara saya tidur, hujan turun."
@@ -1549,38 +1261,137 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru saja datang ke Jepang.",
+                "before": "",
+                "after": "へ来たばかりです。"
+              },
+              "choices": ["日本", "スーツケース", "さっき"],
+              "answer": "日本",
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji."
+              },
+              "choices": [
+                "日本にいるあいだに、ふじさんにのぼりたいです。",
+                "岡山にいるあいだに、いろいろな人に会いました。",
+                "山にのぼりたいです。"
+              ],
+              "answer": "日本にいるあいだに、ふじさんにのぼりたいです。",
+              "items": [
+                "pattern:aida-ni",
+                "pattern:tai",
+                "vocab:nihon",
+                "vocab:imasu",
+                "vocab:fujisan",
+                "vocab:noborimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "岡山にいるあいだに、いろいろな人に会いました。",
+                "audioText": "おかやまにいるあいだに、いろいろなひとにあいました"
+              },
+              "tokens": ["Selama", "di", "Okayama", "saya", "bertemu", "banyak", "orang"],
+              "distractors": ["koper", "berkata", "menghubungi"],
+              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ははがりょうりをしているあいだに、わたしはそうじをしました",
+              "choices": [
+                "母がりょうりをしているあいだに、私はそうじをしました。",
+                "私はりょうりをするのが好きです。",
+                "私がすんでいるいえは駅のちかくです。"
+              ],
+              "answer": "母がりょうりをしているあいだに、私はそうじをしました。",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:haha",
+                "vocab:ryouri",
+                "vocab:shimasu",
+                "vocab:imasu",
+                "vocab:watashi"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Sementara saya tidur, hujan turun.",
+                "before": "ねているあいだに、",
+                "after": "がふりました。"
+              },
+              "choices": ["雨", "スーツケース", "えきべん"],
+              "answer": "雨",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:nemasu",
+                "vocab:imasu",
+                "vocab:ame",
+                "vocab:furimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji."
+              },
+              "tokens": ["日本", "に", "いる", "あいだに", "ふじさん", "に", "のぼりたい", "です"],
+              "distractors": ["はじめます", "か"],
+              "items": [
+                "pattern:aida-ni",
+                "pattern:tai",
+                "vocab:nihon",
+                "vocab:imasu",
+                "vocab:fujisan",
+                "vocab:noborimasu"
+              ]
+            },
+            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "このアプリははじめたばかりです。",
-                "audioText": "このアプリははじめたばかりです"
+                "jp": "日本へ来たばかりです。",
+                "audioText": "にほんへきたばかりです"
               },
               "choices": [
-                "Saya baru mulai memakai aplikasi ini.",
-                "Sepatu ini baru saja saya beli.",
-                "Aplikasi ini dipakai banyak orang."
+                "Saya baru saja datang ke Jepang.",
+                "Sebelum datang ke Jepang, saya belajar bahasa Jepang.",
+                "Selama di Jepang, saya ingin mendaki Gunung Fuji."
               ],
-              "answer": "Saya baru mulai memakai aplikasi ini.",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+              "answer": "Saya baru saja datang ke Jepang.",
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya sedang mengerjakan PR."
+                "id": "Sementara ibu memasak, saya bersih-bersih."
               },
               "choices": [
-                "今、しゅくだいをしているところです。",
-                "今、調べているところです。",
-                "母がりょうりをしているあいだに、私はそうじをしました。"
+                "母がりょうりをしているあいだに、私はそうじをしました。",
+                "私はりょうりをするのが好きです。",
+                "私がすんでいるいえは駅のちかくです。"
               ],
-              "answer": "今、しゅくだいをしているところです。",
+              "answer": "母がりょうりをしているあいだに、私はそうじをしました。",
               "items": [
-                "pattern:tokoro",
-                "vocab:ima",
-                "vocab:shukudai",
+                "pattern:aida-ni",
+                "vocab:haha",
+                "vocab:ryouri",
                 "vocab:shimasu",
-                "vocab:imasu"
+                "vocab:imasu",
+                "vocab:watashi"
               ],
               "bare": true
             },
@@ -1588,17 +1399,208 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "なつやすみのあいだに、本をたくさん読みます。",
-                "audioText": "なつやすみのあいだに、ほんをたくさんよみます"
+                "jp": "日本へ来たばかりです。",
+                "audioText": "にほんへきたばかりです"
               },
-              "tokens": ["Selama", "libur", "musim", "panas", "saya", "membaca", "banyak", "buku"],
-              "distractors": ["koper", "menutup", "kantong"],
+              "tokens": ["Saya", "baru", "saja", "datang", "ke", "Jepang"],
+              "distractors": ["koper", "tenggorokan", "enak"],
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya baru selesai makan bekal stasiun."
+              },
+              "choices": [
+                "えきべんを食べたところです。",
+                "これからごはんを食べるところです。",
+                "今、しゅくだいをしているところです。"
+              ],
+              "answer": "えきべんを食べたところです。",
+              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru saja beli koper.",
+                "before": "",
+                "after": "を買ったばかりです。"
+              },
+              "choices": ["スーツケース", "えきべん", "さっき"],
+              "answer": "スーツケース",
+              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Selama di Okayama, saya bertemu banyak orang."
+              },
+              "tokens": ["岡山", "に", "いる", "あいだに", "いろいろな", "人", "に", "会いました"],
+              "distractors": ["えきべん", "ように"],
+              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Sementara saya tidur, hujan turun.",
+                "before": "",
+                "after": "いるあいだに、雨がふりました。"
+              },
+              "choices": ["ねて", "はじめて", "して"],
+              "answer": "ねて",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:nemasu",
+                "vocab:imasu",
+                "vocab:ame",
+                "vocab:furimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Selama libur musim panas, saya membaca banyak buku."
+              },
+              "choices": [
+                "なつやすみのあいだに、本をたくさん読みます。",
+                "日本語の本を読みたいです。",
+                "カフェでおちゃを飲みながら、本を読みます。"
+              ],
+              "answer": "なつやすみのあいだに、本をたくさん読みます。",
               "items": [
                 "pattern:aida-ni",
                 "vocab:natsuyasumi",
                 "vocab:hon",
                 "vocab:takusan",
                 "vocab:yomimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "今、しゅくだいをしているところです。",
+                "audioText": "いま、しゅくだいをしているところです"
+              },
+              "tokens": ["Saya", "sedang", "mengerjakan", "PR"],
+              "distractors": ["koper", "pria", "supermarket"],
+              "items": [
+                "pattern:tokoro",
+                "vocab:ima",
+                "vocab:shukudai",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "にほんにいるあいだに、ふじさんにのぼりたいです",
+              "choices": [
+                "日本にいるあいだに、ふじさんにのぼりたいです。",
+                "岡山にいるあいだに、いろいろな人に会いました。",
+                "山にのぼりたいです。"
+              ],
+              "answer": "日本にいるあいだに、ふじさんにのぼりたいです。",
+              "items": [
+                "pattern:aida-ni",
+                "pattern:tai",
+                "vocab:nihon",
+                "vocab:imasu",
+                "vocab:fujisan",
+                "vocab:noborimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya baru mulai memakai aplikasi ini.",
+                "before": "このアプリは",
+                "after": "ばかりです。"
+              },
+              "choices": ["はじめた", "いらっしゃった", "来た"],
+              "answer": "はじめた",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Selama libur musim panas, saya membaca banyak buku."
+              },
+              "tokens": ["なつやすみ", "の", "あいだに", "本", "を", "たくさん", "読みます"],
+              "distractors": ["さっき", "は"],
+              "items": [
+                "pattern:aida-ni",
+                "vocab:natsuyasumi",
+                "vocab:hon",
+                "vocab:takusan",
+                "vocab:yomimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "岡山にいるあいだに、いろいろな人に会いました。",
+                "audioText": "おかやまにいるあいだに、いろいろなひとにあいました"
+              },
+              "choices": [
+                "Selama di Okayama, saya bertemu banyak orang.",
+                "Selama di Jepang, saya ingin mendaki Gunung Fuji.",
+                "Sementara saya tidur, hujan turun."
+              ],
+              "answer": "Selama di Okayama, saya bertemu banyak orang.",
+              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji."
+              },
+              "choices": [
+                "日本にいるあいだに、ふじさんにのぼりたいです。",
+                "岡山にいるあいだに、いろいろな人に会いました。",
+                "山にのぼりたいです。"
+              ],
+              "answer": "日本にいるあいだに、ふじさんにのぼりたいです。",
+              "items": [
+                "pattern:aida-ni",
+                "pattern:tai",
+                "vocab:nihon",
+                "vocab:imasu",
+                "vocab:fujisan",
+                "vocab:noborimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "ねているあいだに、雨がふりました。",
+                "audioText": "ねているあいだに、あめがふりました"
+              },
+              "tokens": ["Sementara", "saya", "tidur", "hujan", "turun"],
+              "distractors": ["koper", "lagu", "sepeda"],
+              "items": [
+                "pattern:aida-ni",
+                "vocab:nemasu",
+                "vocab:imasu",
+                "vocab:ame",
+                "vocab:furimasu"
               ],
               "bare": true
             }
@@ -1618,7 +1620,7 @@
               "prompt": {
                 "id": "berikutnya"
               },
-              "choices": ["次", "スーツケース", "えきべん", "はじめます"],
+              "choices": ["次", "スーツケース", "さっき", "はじめます"],
               "answer": "次",
               "items": ["vocab:tsugi"]
             },
@@ -1665,54 +1667,58 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Terima kasih atas semua bantuannya."
+                "id": "Pesawatnya sebentar lagi berangkat."
               },
-              "tokens": ["いろいろ", "おせわになりました"],
-              "distractors": ["さっき", "でしょう"],
-              "items": []
+              "tokens": ["ひこうき", "は", "もうすぐ", "出ます"],
+              "distractors": ["はじめます", "か"],
+              "items": ["vocab:hikouki", "vocab:demasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Pesawatnya sebentar lagi berangkat.",
-                "before": "ひこうきはもうすぐ",
-                "after": "。"
+                "id": "Berikutnya kamu mau ke mana?",
+                "before": "",
+                "after": "はどこへ行くんですか。"
               },
-              "choices": ["出ます", "はじめます", "始まります"],
-              "answer": "出ます",
-              "items": ["vocab:hikouki", "vocab:demasu"]
+              "choices": ["次", "スーツケース", "さっき"],
+              "answer": "次",
+              "items": ["vocab:tsugi", "vocab:ikimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Berikutnya kamu mau ke mana?"
+                "id": "Saya baru mau berangkat."
               },
               "choices": [
-                "次はどこへ行くんですか。",
-                "どこへ行くんですか。",
-                "きっぷはどこで買えばいいですか。"
+                "今から出るところです。",
+                "今、くうこうについたところです。",
+                "今、しゅくだいをしているところです。"
               ],
-              "answer": "次はどこへ行くんですか。",
-              "items": ["vocab:tsugi", "vocab:doko", "vocab:ikimasu"]
+              "answer": "今から出るところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "気をつけて。",
-                "audioText": "きをつけて"
+                "jp": "いろいろおせわになりました。",
+                "audioText": "いろいろおせわになりました"
               },
-              "tokens": ["Hati-hati", "di", "jalan"],
-              "distractors": ["berikutnya", "koper", "bagaimana"],
+              "tokens": ["Terima", "kasih", "atas", "semua", "bantuannya"],
+              "distractors": ["berikutnya", "koper", "waktu"],
               "items": []
             },
             {
               "id": "q9",
               "type": "L02",
               "audioText": "またあいましょう",
-              "choices": ["また会いましょう。", "六時に会いましょう。", "駅で会いましょう。"],
+              "choices": [
+                "また会いましょう。",
+                "こうえんで会いましょう。",
+                "じゃ、十時に駅で会いましょう。"
+              ],
               "answer": "また会いましょう。",
               "items": ["vocab:aimasu"]
             },
@@ -1720,11 +1726,11 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya baru mau berangkat."
+                "id": "Berikutnya kamu mau ke mana?"
               },
-              "tokens": ["今", "から", "出る", "ところです"],
-              "distractors": ["次", "よ"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"]
+              "tokens": ["次", "は", "どこへ", "行く", "んですか"],
+              "distractors": ["はじめます", "ほう"],
+              "items": ["vocab:tsugi", "vocab:ikimasu"]
             },
             {
               "id": "q11",
@@ -1734,7 +1740,7 @@
                 "before": "",
                 "after": "から出るところです。"
               },
-              "choices": ["今", "さいきん", "毎朝"],
+              "choices": ["今", "毎週", "毎朝"],
               "answer": "今",
               "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"],
               "bare": true
@@ -1743,12 +1749,16 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "また会いましょう。",
-                "audioText": "またあいましょう"
+                "jp": "気をつけて。",
+                "audioText": "きをつけて"
               },
-              "choices": ["Sampai jumpa lagi.", "Ayo bertemu di stasiun.", "Ayo bertemu jam enam."],
-              "answer": "Sampai jumpa lagi.",
-              "items": ["vocab:aimasu"],
+              "choices": [
+                "Hati-hati di jalan.",
+                "Saya baru mau makan.",
+                "Terima kasih atas semua bantuannya."
+              ],
+              "answer": "Hati-hati di jalan.",
+              "items": [],
               "bare": true
             }
           ]
@@ -1795,46 +1805,46 @@
               "choices": [
                 "次はどこへ行くんですか。",
                 "どこへ行くんですか。",
-                "カメラはどこですか。"
+                "ろめんでんしゃで行くんですか。"
               ],
               "answer": "次はどこへ行くんですか。",
-              "items": ["vocab:tsugi", "vocab:doko", "vocab:ikimasu"]
+              "items": ["vocab:tsugi", "vocab:ikimasu"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Selama di Okayama, saya bertemu banyak orang."
+                "id": "Saya baru saja datang ke Jepang."
               },
-              "tokens": ["岡山", "に", "いる", "あいだに", "いろいろな", "人", "に", "会いました"],
-              "distractors": ["はじめます", "ように"],
-              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+              "tokens": ["日本", "へ", "来た", "ばかりです"],
+              "distractors": ["はじめます", "を"],
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru saja beli koper.",
+                "id": "Saya baru selesai makan bekal stasiun.",
                 "before": "",
-                "after": "を買ったばかりです。"
+                "after": "を食べたところです。"
               },
-              "choices": ["スーツケース", "えきべん", "さっき"],
-              "answer": "スーツケース",
-              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+              "choices": ["えきべん", "スーツケース", "次"],
+              "answer": "えきべん",
+              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya baru selesai makan bekal stasiun."
+                "id": "Saya baru saja beli koper."
               },
               "choices": [
-                "えきべんを食べたところです。",
-                "今、しゅくだいをしているところです。",
-                "これからごはんを食べるところです。"
+                "スーツケースを買ったばかりです。",
+                "このくつは買ったばかりです。",
+                "えきべんを食べたところです。"
               ],
-              "answer": "えきべんを食べたところです。",
-              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
+              "answer": "スーツケースを買ったばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
             },
             {
               "id": "q7",
@@ -1844,32 +1854,32 @@
                 "audioText": "いろいろおせわになりました"
               },
               "tokens": ["Terima", "kasih", "atas", "semua", "bantuannya"],
-              "distractors": ["berikutnya", "koper", "menang"],
+              "distractors": ["berikutnya", "koper", "foto"],
               "items": []
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "にほんへきたばかりです",
+              "audioText": "おかやまにいるあいだに、いろいろなひとにあいました",
               "choices": [
-                "日本へ来たばかりです。",
-                "このくつは買ったばかりです。",
-                "さっき食べたばかりです。"
+                "岡山にいるあいだに、いろいろな人に会いました。",
+                "日本にいるあいだに、ふじさんにのぼりたいです。",
+                "ねているあいだに、雨がふりました。"
               ],
-              "answer": "日本へ来たばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
+              "answer": "岡山にいるあいだに、いろいろな人に会いました。",
+              "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya baru mulai memakai aplikasi ini.",
-                "before": "このアプリは",
-                "after": "ばかりです。"
+                "id": "Saya baru sampai di bandara.",
+                "before": "",
+                "after": "、くうこうについたところです。"
               },
-              "choices": ["はじめた", "おわった", "かぶった"],
-              "answer": "はじめた",
-              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
+              "choices": ["今", "毎朝", "毎日"],
+              "answer": "今",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
             },
             {
               "id": "q10",
@@ -1878,38 +1888,38 @@
                 "id": "Sekarang kamu di mana?"
               },
               "tokens": ["今", "どこ", "に", "います", "か"],
-              "distractors": ["次", "なら"],
+              "distractors": ["次", "よ"],
               "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "今、くうこうについたところです。",
-                "audioText": "いま、くうこうについたところです"
+                "jp": "このアプリははじめたばかりです。",
+                "audioText": "このアプリははじめたばかりです"
               },
               "choices": [
-                "Saya baru sampai di bandara.",
-                "Saya baru mau berangkat.",
-                "Saya sedang mencari tahu."
+                "Saya baru mulai memakai aplikasi ini.",
+                "Sepatu ini baru saja saya beli.",
+                "Aplikasi ini dipakai banyak orang."
               ],
-              "answer": "Saya baru sampai di bandara.",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"],
+              "answer": "Saya baru mulai memakai aplikasi ini.",
+              "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya baru saja beli koper."
+                "id": "Saya baru saja datang ke Jepang."
               },
               "choices": [
-                "スーツケースを買ったばかりです。",
-                "このくつは買ったばかりです。",
-                "日本へ来たばかりです。"
+                "日本へ来たばかりです。",
+                "日本へ来るまえに、日本語をならいました。",
+                "このくつは買ったばかりです。"
               ],
-              "answer": "スーツケースを買ったばかりです。",
-              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"],
+              "answer": "日本へ来たばかりです。",
+              "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -1954,74 +1964,10 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji."
+                "id": "Selama libur musim panas, saya membaca banyak buku."
               },
-              "tokens": ["日本", "に", "いる", "あいだに", "ふじさん", "に", "のぼりたい", "です"],
-              "distractors": ["はじめます", "を"],
-              "items": [
-                "pattern:aida-ni",
-                "pattern:tai",
-                "vocab:nihon",
-                "vocab:imasu",
-                "vocab:fujisan",
-                "vocab:noborimasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya sedang mencari tahu.",
-                "before": "今、調べて",
-                "after": "ところです。"
-              },
-              "choices": ["いる", "はじめる", "乗る"],
-              "answer": "いる",
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya baru selesai makan bekal stasiun."
-              },
-              "choices": [
-                "えきべんを食べたところです。",
-                "これからごはんを食べるところです。",
-                "今、しゅくだいをしているところです。"
-              ],
-              "answer": "えきべんを食べたところです。",
-              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "次はどこへ行くんですか。",
-                "audioText": "つぎはどこへいくんですか"
-              },
-              "tokens": ["Berikutnya", "kamu", "mau", "ke", "mana"],
-              "distractors": ["koper", "pesta", "hiragana"],
-              "items": ["vocab:tsugi", "vocab:doko", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "またあいましょう",
-              "choices": ["また会いましょう。", "駅で会いましょう。", "六時に会いましょう。"],
-              "answer": "また会いましょう。",
-              "items": ["vocab:aimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Selama libur musim panas, saya membaca banyak buku.",
-                "before": "なつやすみのあいだに、本を",
-                "after": "読みます。"
-              },
-              "choices": ["たくさん", "もし", "ゆっくり"],
-              "answer": "たくさん",
+              "tokens": ["なつやすみ", "の", "あいだに", "本", "を", "たくさん", "読みます"],
+              "distractors": ["はじめます", "こと"],
               "items": [
                 "pattern:aida-ni",
                 "vocab:natsuyasumi",
@@ -2031,32 +1977,19 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
+              "id": "q4",
+              "type": "L09",
               "prompt": {
-                "id": "Saya baru saja beli koper."
+                "id": "Saya baru selesai makan bekal stasiun.",
+                "before": "",
+                "after": "を食べたところです。"
               },
-              "tokens": ["スーツケース", "を", "買った", "ばかりです"],
-              "distractors": ["さっき", "な"],
-              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+              "choices": ["えきべん", "次", "さっき"],
+              "answer": "えきべん",
+              "items": ["pattern:tokoro", "vocab:ekiben", "vocab:tabemasu"]
             },
             {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "気をつけて。",
-                "audioText": "きをつけて"
-              },
-              "choices": [
-                "Hati-hati di jalan.",
-                "Saat menyeberang jalan, hati-hati, ya.",
-                "Terima kasih atas semua bantuannya."
-              ],
-              "answer": "Hati-hati di jalan.",
-              "items": []
-            },
-            {
-              "id": "q11",
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Selama di Jepang, saya ingin mendaki Gunung Fuji."
@@ -2074,6 +2007,86 @@
                 "vocab:imasu",
                 "vocab:fujisan",
                 "vocab:noborimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "スーツケースを買ったばかりです。",
+                "audioText": "スーツケースをかったばかりです"
+              },
+              "tokens": ["Saya", "baru", "saja", "beli", "koper"],
+              "distractors": ["berikutnya", "panas", "menyenangkan"],
+              "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "いま、しらべているところです",
+              "choices": [
+                "今、調べているところです。",
+                "今、しゅくだいをしているところです。",
+                "今から出るところです。"
+              ],
+              "answer": "今、調べているところです。",
+              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Berikutnya kamu mau ke mana?",
+                "before": "",
+                "after": "はどこへ行くんですか。"
+              },
+              "choices": ["次", "えきべん", "さっき"],
+              "answer": "次",
+              "items": ["vocab:tsugi", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Sampai jumpa lagi."
+              },
+              "tokens": ["また", "会いましょう"],
+              "distractors": ["次", "ながら"],
+              "items": ["vocab:aimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "気をつけて。",
+                "audioText": "きをつけて"
+              },
+              "choices": [
+                "Hati-hati di jalan.",
+                "Saya baru saja datang ke Jepang.",
+                "Saya baru saja makan."
+              ],
+              "answer": "Hati-hati di jalan.",
+              "items": []
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Selama libur musim panas, saya membaca banyak buku."
+              },
+              "choices": [
+                "なつやすみのあいだに、本をたくさん読みます。",
+                "カフェでおちゃを飲みながら、本を読みます。",
+                "日本語の本を読みたいです。"
+              ],
+              "answer": "なつやすみのあいだに、本をたくさん読みます。",
+              "items": [
+                "pattern:aida-ni",
+                "vocab:natsuyasumi",
+                "vocab:hon",
+                "vocab:takusan",
+                "vocab:yomimasu"
               ],
               "bare": true
             },
@@ -2081,12 +2094,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "今、調べているところです。",
-                "audioText": "いま、しらべているところです"
+                "jp": "次はどこへ行くんですか。",
+                "audioText": "つぎはどこへいくんですか"
               },
-              "tokens": ["Saya", "sedang", "mencari", "tahu"],
-              "distractors": ["koper", "berikutnya", "menulis"],
-              "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"],
+              "tokens": ["Berikutnya", "kamu", "mau", "ke", "mana"],
+              "distractors": ["koper", "hotel", "menulis"],
+              "items": ["vocab:tsugi", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -2104,7 +2117,7 @@
         "prompt": {
           "id": "koper"
         },
-        "choices": ["スーツケース", "えきべん", "次"],
+        "choices": ["スーツケース", "さっき", "次"],
         "answer": "スーツケース",
         "items": ["vocab:sutsukeesu"]
       },
@@ -2115,12 +2128,28 @@
           "jp": "次",
           "audioText": "つぎ"
         },
-        "choices": ["berikutnya", "bekal stasiun", "tadi", "koper"],
+        "choices": ["berikutnya", "bekal stasiun", "koper", "tadi"],
         "answer": "berikutnya",
         "items": ["vocab:tsugi"]
       },
       {
         "id": "t3",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Temanmu menelepon dan bertanya kamu di mana. Kamu baru sampai di bandara:",
+          "jp": "今、どこにいますか。"
+        },
+        "choices": [
+          "今、くうこうについたところです。",
+          "これからごはんを食べるところです。",
+          "今、調べているところです。"
+        ],
+        "answer": "今、くうこうについたところです。",
+        "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
+      },
+      {
+        "id": "t4",
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
@@ -2135,200 +2164,165 @@
         "items": ["pattern:ta-bakari", "vocab:nihon", "vocab:kimasu"]
       },
       {
-        "id": "t4",
-        "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
-        "prompt": {
-          "id": "Temanmu bertanya keinginanmu selama di Jepang. Kamu ingin mendaki Gunung Fuji."
-        },
-        "choices": [
-          "日本にいるあいだに、ふじさんにのぼりたいです。",
-          "なつやすみのあいだに、本をたくさん読みます。",
-          "ねているあいだに、雨がふりました。"
-        ],
-        "answer": "日本にいるあいだに、ふじさんにのぼりたいです。",
-        "items": [
-          "pattern:aida-ni",
-          "pattern:tai",
-          "vocab:nihon",
-          "vocab:imasu",
-          "vocab:fujisan",
-          "vocab:noborimasu"
-        ]
-      },
-      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Saya baru saja makan.",
-          "before": "",
-          "after": "食べたばかりです。"
+          "id": "Sampai jumpa lagi.",
+          "before": "また",
+          "after": "。"
         },
-        "choices": ["さっき", "スーツケース", "次"],
-        "answer": "さっき",
-        "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
+        "choices": ["会いましょう", "はじめましょう", "こわれましょう"],
+        "answer": "会いましょう",
+        "items": ["vocab:aimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Terima kasih atas semua bantuannya."
+          "id": "Saya sedang mencari tahu."
         },
-        "tokens": ["いろいろ", "おせわになりました"],
-        "distractors": ["えきべん", "ところです"],
-        "items": []
+        "tokens": ["今", "調べて", "いる", "ところです"],
+        "distractors": ["さっき", "か"],
+        "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saya baru sampai di bandara."
+          "id": "Hati-hati di jalan."
         },
         "choices": [
-          "今、くうこうについたところです。",
-          "今、調べているところです。",
-          "今、しゅくだいをしているところです。"
-        ],
-        "answer": "今、くうこうについたところです。",
-        "items": ["pattern:tokoro", "vocab:ima", "vocab:kuukou", "vocab:tsukimasu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "きをつけて",
-        "choices": [
           "気をつけて。",
-          "道をわたるとき、気をつけてください。",
-          "なつやすみのあいだに、本をたくさん読みます。"
+          "えきべんを食べたところです。",
+          "母がりょうりをしているあいだに、私はそうじをしました。"
         ],
         "answer": "気をつけて。",
         "items": []
       },
       {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "おかやまにいるあいだに、いろいろなひとにあいました",
+        "choices": [
+          "岡山にいるあいだに、いろいろな人に会いました。",
+          "日本にいるあいだに、ふじさんにのぼりたいです。",
+          "ねているあいだに、雨がふりました。"
+        ],
+        "answer": "岡山にいるあいだに、いろいろな人に会いました。",
+        "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+      },
+      {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "今、しゅくだいをしているところです。",
-          "audioText": "いま、しゅくだいをしているところです"
+          "jp": "スーツケースを買ったばかりです。",
+          "audioText": "スーツケースをかったばかりです"
         },
-        "tokens": ["Saya", "sedang", "mengerjakan", "PR"],
-        "distractors": ["koper", "berikutnya", "lagu"],
-        "items": ["pattern:tokoro", "vocab:ima", "vocab:shukudai", "vocab:shimasu", "vocab:imasu"]
+        "tokens": ["Saya", "baru", "saja", "beli", "koper"],
+        "distractors": ["berikutnya", "polisi", "nenek"],
+        "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "これからごはんを食べるところです。",
-          "audioText": "これからごはんをたべるところです"
+          "jp": "さっき食べたばかりです。",
+          "audioText": "さっきたべたばかりです"
         },
         "choices": [
-          "Saya baru mau makan.",
-          "Saya tidak punya waktu untuk makan.",
-          "Saya sedang mengerjakan PR."
+          "Saya baru saja makan.",
+          "Saya baru selesai makan bekal stasiun.",
+          "Saya baru saja datang ke Jepang."
         ],
-        "answer": "Saya baru mau makan.",
-        "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"]
+        "answer": "Saya baru saja makan.",
+        "items": ["pattern:ta-bakari", "vocab:sakki", "vocab:tabemasu"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Selama di Okayama, saya bertemu banyak orang."
+          "id": "Sekarang kamu di mana?"
         },
-        "tokens": ["岡山", "に", "いる", "あいだに", "いろいろな", "人", "に", "会いました"],
-        "distractors": ["はじめます", "が"],
-        "items": ["pattern:aida-ni", "vocab:okayama", "vocab:imasu", "vocab:aimasu"]
+        "tokens": ["今", "どこ", "に", "います", "か"],
+        "distractors": ["はじめます", "かどうか"],
+        "items": ["vocab:ima", "vocab:doko", "vocab:imasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Sementara saya tidur, hujan turun.",
-          "before": "ねているあいだに、",
-          "after": "がふりました。"
+          "id": "Sepatu ini baru saja saya beli.",
+          "before": "",
+          "after": "くつは買ったばかりです。"
         },
-        "choices": ["雨", "えきべん", "スーツケース"],
-        "answer": "雨",
-        "items": ["pattern:aida-ni", "vocab:nemasu", "vocab:imasu", "vocab:ame", "vocab:furimasu"]
+        "choices": ["この", "その", "あの"],
+        "answer": "この",
+        "items": ["pattern:ta-bakari", "vocab:kono", "vocab:kutsu", "vocab:kaimasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "スーツケースをかったばかりです",
+        "audioText": "このアプリははじめたばかりです",
         "choices": [
-          "スーツケースを買ったばかりです。",
+          "このアプリははじめたばかりです。",
           "このくつは買ったばかりです。",
-          "母がりょうりをしているあいだに、私はそうじをしました。"
+          "このアプリはたくさんの人に使われています。"
         ],
-        "answer": "スーツケースを買ったばかりです。",
-        "items": ["pattern:ta-bakari", "vocab:sutsukeesu", "vocab:kaimasu"]
+        "answer": "このアプリははじめたばかりです。",
+        "items": ["pattern:ta-bakari", "vocab:kono", "vocab:apuri", "vocab:hajimemasu"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Selama libur musim panas, saya membaca banyak buku."
+          "id": "Berikutnya kamu mau ke mana?"
         },
         "choices": [
-          "なつやすみのあいだに、本をたくさん読みます。",
-          "カフェでおちゃを飲みながら、本を読みます。",
-          "母がりょうりをしているあいだに、私はそうじをしました。"
+          "次はどこへ行くんですか。",
+          "どこへ行くんですか。",
+          "なつやすみはどうするんですか。"
         ],
-        "answer": "なつやすみのあいだに、本をたくさん読みます。",
-        "items": [
-          "pattern:aida-ni",
-          "vocab:natsuyasumi",
-          "vocab:hon",
-          "vocab:takusan",
-          "vocab:yomimasu"
-        ]
+        "answer": "次はどこへ行くんですか。",
+        "items": ["vocab:tsugi", "vocab:ikimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Saya baru mau makan.",
-          "before": "",
-          "after": "ごはんを食べるところです。"
+          "id": "Saya baru mau berangkat.",
+          "before": "今から",
+          "after": "ところです。"
         },
-        "choices": ["これから", "ぜんぜん", "もう"],
-        "answer": "これから",
-        "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"],
+        "choices": ["出る", "はじめる", "およぐ"],
+        "answer": "出る",
+        "items": ["pattern:tokoro", "vocab:ima", "vocab:demasu"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Saya sedang mencari tahu."
+          "id": "Hati-hati di jalan."
         },
         "choices": [
-          "今、調べているところです。",
-          "今、しゅくだいをしているところです。",
+          "気をつけて。",
+          "ねているあいだに、雨がふりました。",
           "今、くうこうについたところです。"
         ],
-        "answer": "今、調べているところです。",
-        "items": ["pattern:tokoro", "vocab:ima", "vocab:shirabemasu", "vocab:imasu"],
+        "answer": "気をつけて。",
+        "items": [],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "母がりょうりをしているあいだに、私はそうじをしました。",
-          "audioText": "ははがりょうりをしているあいだに、わたしはそうじをしました"
+          "jp": "これからごはんを食べるところです。",
+          "audioText": "これからごはんをたべるところです"
         },
-        "tokens": ["Sementara", "ibu", "memasak", "saya", "bersih-bersih"],
-        "distractors": ["koper", "berikutnya", "mengirim"],
-        "items": [
-          "pattern:aida-ni",
-          "vocab:haha",
-          "vocab:ryouri",
-          "vocab:shimasu",
-          "vocab:imasu",
-          "vocab:watashi"
-        ],
+        "tokens": ["Saya", "baru", "mau", "makan"],
+        "distractors": ["berikutnya", "koper", "kamus"],
+        "items": ["pattern:tokoro", "vocab:korekara", "vocab:gohan", "vocab:tabemasu"],
         "bare": true
       }
     ]

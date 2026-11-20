@@ -291,6 +291,9 @@ unit('h-u2', 2, 'Rutinitasku', 'My Routine',
          ('Praktik: jadwal teman sekamar', "Practice: a roommate's schedule", 'cerita'),
      ])
 
+collect('シャワー', '🚿', 'pancuran, shower', 'shower', key='shawaa')
+collect('レポート', '📄', 'laporan', 'report', key='repooto')
+
 for _key, _jp, _kana in (('watashi', '私', 'わたし'), ('gakusei', '学生', 'がくせい'), ('sensei', '先生', 'せんせい')):
     word(_key, _jp, _kana)
 

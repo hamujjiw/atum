@@ -28,6 +28,11 @@ unit('h-u5', 4, 'Pergi ke Mana?', 'Where Are You Going?',
          ('Praktik: rencana ke Miyajima', 'Practice: a trip to Miyajima', 'cerita'),
      ])
 
+collect('えいがかん', '🎦', 'bioskop', 'movie theater', key='eigakan')
+collect('おんせん', '♨️', 'pemandian air panas', 'hot spring', key='onsen')
+collect('いなか', '🌾', 'desa, kampung halaman', 'countryside, hometown', key='inaka')
+collect('とうきょう', '🗼', 'Tokyo', 'Tokyo', key='toukyou', jp='東京')
+
 word('kuruma', '車', 'くるま')
 word('densha', '電車', 'でんしゃ')
 
@@ -182,16 +187,39 @@ T_ALONE = SC('Teman sekamarmu mau ikut nonton film, tapi kamu lebih suka sendiri
              'Your roommate wants to come to the movie, but you prefer going alone. You say you are going alone ...',
              HITORI_IKU, [TOMO_IKU, ITSU_IKU])
 
+MASHOU = pattern('mashou', 'Vましょう', 'ayo V', "let's V", 'いきましょう')
+IKIMASHOU = S('行きましょう。', 'Ayo pergi.', "Let's go.", [MASHOU])
+DENSHA_IKIMASHOU = S('でんしゃで行きましょう。', 'Ayo pergi naik kereta.', "Let's go by train.", [MASHOU])
+FUNE_IKIMASHOU = S('みやじまへはふねで行きましょう。', 'Ayo ke Miyajima naik kapal.', "Let's take the boat to Miyajima.",
+                   [MASHOU])
+RAISHUU_IKIMASHOU = S('らいしゅう、みやじまへ行きましょう。', 'Minggu depan ayo ke Miyajima.',
+                      "Let's go to Miyajima next week.", [MASHOU])
+CARD_MASHOU = card('Vましょう',
+                   'Ajakan yang sudah disepakati: ganti ます dengan ましょう, artinya "ayo": 行きましょう.',
+                   'For a plan you agree on, change ます to ましょう, meaning "let\'s": 行きましょう.',
+                   [DENSHA_IKIMASHOU, IKIMASHOU])
+
 lesson(
     lambda: sesi(new=[hitoride, itsu], card=CARD_TO_WITH,
                  sents=[TOMO_IKU, DARE_IKU, HITORI_IKU, ITSU_IKU, KAZOKU_KAERU, TANAKA_TO, ITSU_KAERU, DO_IKU,
                         HITORI_KINOU]),
-    lambda: sesi(new=[raishuu],
-                 sents=[RAISHUU_IKU, RAISHUU_KAERU, RAISHUU_Q, HAI_RAISHUU, ITSU_MIYAJIMA, RAISHUU_TOMO, DARE_IKU],
+    lambda: sesi(new=[raishuu], card=CARD_MASHOU,
+                 sents=[RAISHUU_IKU, RAISHUU_IKIMASHOU, DENSHA_IKIMASHOU, IKIMASHOU, RAISHUU_KAERU, RAISHUU_Q, HAI_RAISHUU,
+                        ITSU_MIYAJIMA, RAISHUU_TOMO, DARE_IKU],
                  tasks=[T_WHO_WITH, T_WHEN, T_ALONE]),
 )
 
 # ---------- Paw 4: praktik, rencana ke Miyajima ----------
+YO = pattern('yo', '〜よ', '..., lho (memberi tahu)', '..., you know (telling someone)', 'ふねでいきますよ')
+spare('よ', YO)
+P_FUNE_YO = S('ふねで行きますよ。', 'Kita naik kapal, lho.', "We're going by boat, you know.", [YO])
+P_MIYAJIMA_YO = S('みやじまはいいですよ。', 'Miyajima bagus, lho.', 'Miyajima is great, you know.', [YO])
+CARD_YO = card('〜よ',
+               'よ di akhir kalimat dipakai untuk memberi tahu hal yang belum diketahui lawan bicara: '
+               'ふねで行きますよ, kita naik kapal, lho.',
+               "よ at the end tells the listener something they don't know yet: ふねで行きますよ, we're going by "
+               'boat, you know.',
+               [P_FUNE_YO, P_MIYAJIMA_YO])
 P_MIYAJIMA_Q = S('しゅうまつはどこへ行きますか。', 'Akhir pekan kamu mau ke mana?', 'Where are you going this weekend?')
 P_MIYAJIMA = S('土曜日にみやじまへ行きます。', 'Hari Sabtu saya pergi ke Miyajima.', "I'm going to Miyajima on Saturday.")
 P_DENSHA_FUNE = S('でんしゃとふねで行きます。', 'Saya pergi naik kereta dan kapal.', "I'm going by train and boat.", [TO])
@@ -220,11 +248,13 @@ P_WITH_RINA = R('Ibu asrama bertanya lagi. Kamu pergi dengan Mbak Rina:', 'The d
                 DARE_IKU, P_TOMO_TO, [HITORI_IKU, KAZOKU_KAERU])
 
 lesson(
-    lambda: sesi(new=[ryokou],
-                 sents=[P_MIYAJIMA_Q, P_MIYAJIMA, P_DENSHA_FUNE, P_RYOKOU, P_RYOKOU_Q, P_RYOKOU_TOMO, FUNE_Q],
+    lambda: sesi(new=[ryokou], card=CARD_YO,
+                 sents=[P_MIYAJIMA_Q, P_MIYAJIMA, P_DENSHA_FUNE, P_FUNE_YO, P_MIYAJIMA_YO, P_RYOKOU, P_RYOKOU_Q,
+                        P_RYOKOU_TOMO, FUNE_Q],
                  tasks=[P_PLAN, P_HOW, T_WHERE, T_HOW_GO, T_WHEN, T_GO_HOME]),
     lambda: sesi(new=[junbi],
-                 sents=[P_NANJI_KAERU, P_GOGO_KAERU, P_TOMO_TO, P_JUNBI, P_JUNBI_Q, P_JUNBI_OWARU, TANAKA_TO],
+                 sents=[FUNE_IKIMASHOU, P_NANJI_KAERU, P_GOGO_KAERU, P_TOMO_TO, P_JUNBI,
+                        P_JUNBI_Q, P_JUNBI_OWARU, TANAKA_TO],
                  tasks=[P_BACK, P_WITH_RINA, T_WHO_WITH, T_WALK, T_BOAT, T_ALONE]),
 )
 end_unit()
@@ -239,17 +269,19 @@ unit('h-u6', 4, 'Mau Ikut?', 'Want to Come?',
          ('Praktik: nonton kembang api', 'Practice: fireworks plans', 'cerita'),
      ])
 
+collect('チケット', '🎟️', 'tiket (acara)', 'ticket (event)', key='chiketto')
+collect('おいわい', '🎉', 'perayaan, hadiah ucapan selamat', 'celebration, gift', key='oiwai')
+
+kanji_form('raishuu', '来週')
+
 MASENKA = pattern('masenka', 'Vませんか', 'maukah V? (mengajak)', 'would you like to V? (inviting)',
                   'いっしょにえいがをみませんか')
 NE = pattern('ne', '〜ね', '..., ya (mengajak setuju)', '..., right? (asking to agree)', 'たいへんですね')
 GA_DEMO = pattern('ga-shikashi', '〜が、〜', '~, tetapi ~', '~, but ~', 'むずかしいですが、おもしろいです')
 GA_ARU = pattern('ga-arimasu', 'Nがあります', 'punya N, ada N', 'have N', 'じかんがあります')
-MASHOU = pattern('mashou', 'Vましょう', 'ayo V', "let's V", 'いきましょう')
 MASHOUKA = pattern('mashouka', 'Vましょうか', 'bagaimana kalau V? (menentukan bersama)', 'shall we V? (deciding together)',
                    'どこであいましょうか')
-YO = pattern('yo', '〜よ', '..., lho (memberi tahu)', '..., you know (telling someone)', 'ひこうきでいきますよ')
 spare('ね', NE)
-spare('よ', YO)
 
 # ---------- Paw 1: mengajak ----------
 issho = word('issho', 'いっしょに', pos='exp')
@@ -367,20 +399,14 @@ renraku = verb('renrakushimasu', 'れんらくする', 'れんらくする', 'su
 
 EKI_AU = S('駅で会いましょう。', 'Ayo ketemu di stasiun.', "Let's meet at the station.", [MASHOU])
 ROKUJI_AU = S('六時に会いましょう。', 'Ayo ketemu jam enam.', "Let's meet at six.", [MASHOU])
-IKIMASHOU = S('行きましょう。', 'Ayo pergi.', "Let's go.", [MASHOU])
 TABEMASHOU = S('いっしょに食べましょう。', 'Ayo makan bareng.', "Let's eat together.", [MASHOU])
 KAERIMASHOU = S('五時です。帰りましょう。', 'Jam lima. Ayo pulang.', "It's five. Let's go home.", [MASHOU])
 KOUEN_AU = S('こうえんで会いましょう。', 'Ayo ketemu di taman.', "Let's meet at the park.", [MASHOU])
-DENSHA_IKIMASHOU = S('でんしゃで行きましょう。', 'Ayo pergi naik kereta.', "Let's go by train.", [MASHOU])
 KINOU_AU = S('きのうともだちに会いました。', 'Kemarin saya ketemu teman.', 'I met a friend yesterday.')
 RENRAKU = S('あとでれんらくします。', 'Nanti saya hubungi.', "I'll get in touch later.")
 RENRAKU_Q = S('何時にれんらくしましょうか。', 'Saya hubungi jam berapa?', 'What time should I contact you?', [MASHOUKA])
 RENRAKU_KUDASAI_MASHOU = S('土曜日にれんらくしましょう。', 'Ayo saling kabar hari Sabtu.', "Let's get in touch on Saturday.", [MASHOU])
 
-CARD_MASHOU = card('Vましょう',
-                   'Ajakan yang sudah disepakati: ganti ます dengan ましょう, artinya "ayo": 行きましょう.',
-                   'For a plan you agree on, change ます to ましょう, meaning "let\'s": 行きましょう.',
-                   [EKI_AU, IKIMASHOU])
 
 DOKO_AU = S('どこで会いましょうか。', 'Kita ketemu di mana?', 'Where shall we meet?', [MASHOUKA])
 NANJI_AU = S('何時に会いましょうか。', 'Kita ketemu jam berapa?', 'What time shall we meet?', [MASHOUKA])
@@ -411,7 +437,7 @@ T_MEET_TIME = R('Mbak Rina bertanya. Kamu mau ketemu jam enam:', 'Rina asks. You
                 NANJI_AU, ROKUJI_AU, [EKI_AU, KAERIMASHOU])
 
 lesson(
-    lambda: sesi(new=[au, renraku], card=CARD_MASHOU,
+    lambda: sesi(new=[au, renraku],
                  sents=[EKI_AU, ROKUJI_AU, IKIMASHOU, TABEMASHOU, KAERIMASHOU, KOUEN_AU, DENSHA_IKIMASHOU, KINOU_AU,
                         RENRAKU, RENRAKU_KUDASAI_MASHOU]),
     lambda: sesi(new=[korekara], card=CARD_MASHOUKA,
@@ -433,14 +459,7 @@ P_HANABI_NANJI = S('花火は何時からですか。', 'Kembang apinya mulai ja
 P_SHICHIJI_YO = S('七時半からですよ。', 'Mulai jam setengah delapan, lho.', 'They start at seven thirty.', [YO])
 P_MATSURI_Q = S('おまつりへ行きませんか。', 'Mau ke festival?', 'Want to go to the festival?', [MASENKA])
 P_MATSURI_YO = S('今日はおまつりですよ。', 'Hari ini ada festival, lho.', "There's a festival today, you know.", [YO])
-P_FUNE_YO = S('ふねで行きますよ。', 'Kita naik kapal, lho.', "We're going by boat, you know.", [YO])
 
-CARD_YO = card('〜よ',
-               'よ di akhir kalimat dipakai untuk memberi tahu hal yang belum diketahui lawan bicara: '
-               '花火がありますよ, ada kembang api, lho.',
-               "よ at the end tells the listener something they don't know yet: 花火がありますよ, there are "
-               'fireworks, you know.',
-               [P_HANABI_YO, P_SHICHIJI_YO])
 
 P_INVITE = SC('Kamu dengar ada kembang api di Miyajima hari Sabtu. Kamu mengajak Pak Tanaka ...',
               "You heard there are fireworks at Miyajima on Saturday. You invite Mr. Tanaka ...",
@@ -455,7 +474,7 @@ P_TELL_FEST = SC('Teman sekamarmu belum tahu ada festival hari ini. Kamu memberi
                  P_MATSURI_YO, [P_MATSURI_Q, ZANNEN_NE])
 
 lesson(
-    lambda: sesi(new=[hanabi], card=CARD_YO,
+    lambda: sesi(new=[hanabi],
                  sents=[P_HANABI_Q, P_HANABI_YO, P_HANABI_NANJI, P_SHICHIJI_YO, P_FUNE_YO, NANJI_AU],
                  tasks=[P_INVITE, P_TELL_TIME, T_INVITE_MOVIE, T_DECLINE, T_WHERE_MEET, T_AGREE]),
     lambda: sesi(new=[omatsuri],

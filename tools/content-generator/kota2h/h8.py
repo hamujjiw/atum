@@ -13,21 +13,20 @@ gloss('こと', 'こと', 'hal, (me-)', 'thing, -ing')
 gloss('まえに', 'まえに', 'sebelum', 'before')
 gloss('どうしましたか', 'どうしましたか', 'ada apa?', "what's wrong?", romaji='dō shimashita ka')
 gloss('一日', 'いちにち', 'sehari', 'a day')
-gloss('さんかい', 'さんかい', 'tiga kali', 'three times')
+for _jp, _kana, _id, _en in (('一回', 'いっかい', 'satu kali', 'once'), ('二回', 'にかい', 'dua kali', 'twice'),
+                             ('三回', 'さんかい', 'tiga kali', 'three times')):
+    gloss(_jp, _kana, _id, _en)
+gloss('までに', 'までに', 'paling lambat', 'by (deadline)')
 gloss('しんぱい', 'しんぱい', 'khawatir', 'worry')
 
-gloss('あたま', 'あたま', 'kepala', 'head')
 gloss('おさけ', 'おさけ', 'minuman beralkohol', 'alcohol')
 gloss('かみ', 'かみ', 'kertas', 'paper')
 gloss('はやく', 'はやく', 'cepat, lebih awal', 'early')
-gloss('なんかい', 'なんかい', 'berapa kali', 'how many times')
 gloss('ありがとうございました', 'ありがとうございました', 'terima kasih (atas yang sudah lewat)', 'thank you (for something done)')
 gloss('どの', 'どの', 'yang mana (+ benda)', 'which (+ noun)')
 gloss('まがる', 'まがる', 'belok (bentuk kamus)', 'turn (dictionary form)')
 gloss('まがって', 'まがって', 'belok (bentuk te)', 'turn (te-form)')
 gloss('あおになると', 'あおになると', 'kalau jadi hijau', 'when it turns green')
-gloss('ろめんでんしゃ', 'ろめんでんしゃ', 'trem', 'streetcar')
-gloss('べんきょう', 'べんきょう', 'belajar (kata benda)', 'study (noun)')
 
 # =====================================================================================================
 unit('h-u15', 20, 'Di Apotek', 'At the Pharmacy',
@@ -39,10 +38,16 @@ unit('h-u15', 20, 'Di Apotek', 'At the Pharmacy',
          ('Praktik: di apotek', 'Practice: at the pharmacy', 'cerita'),
      ])
 
+collect('め', '👁️', 'mata', 'eye', key='me', jp='目')
+collect('せ', '📏', 'tinggi badan', 'height (of a person)', key='se')
+collect('くだもの', '🍇', 'buah', 'fruit', key='kudamono')
+
 word('genki', '元気', 'げんき')
 
 NAIDE = pattern('naide-kudasai', 'Vないでください', 'tolong jangan V', "please don't V", 'しんぱいしないでください')
 NAKEREBA = pattern('nakereba', 'Vなければなりません', 'harus V', 'must V', 'くすりをのまなければなりません')
+KAI = pattern('kai', '〜に〜回', '~ kali dalam ~', '~ times per ~', 'いちにちにさんかい')
+MADENI = pattern('madeni', 'N(waktu)までに', 'paling lambat N', 'by N (deadline)', 'きんようびまでに')
 NAKUTEMO = pattern('nakutemo', 'Vなくてもいいです', 'tidak perlu V', "don't have to V", 'はらわなくてもいいです')
 spare('ください', NAIDE)
 
@@ -56,7 +61,6 @@ NODO_ITAI = S('のどがいたいです。', 'Tenggorokan saya sakit.', 'My thro
 NETSU_ARU = S('ねつがあります。', 'Saya demam.', 'I have a fever.')
 NETSU_ARU_Q = S('ねつがありますか。', 'Apakah kamu demam?', 'Do you have a fever?')
 IIE_NETSU = S('いいえ、ねつはありません。', 'Tidak, saya tidak demam.', "No, I don't have a fever.")
-ATAMA_ITAI = S('あたまがいたいです。', 'Kepala saya sakit.', 'I have a headache.')
 TE_ITAI = S('手がいたいです。', 'Tangan saya sakit.', 'My hand hurts.')
 KINOU_NETSU = S('きのうからねつがあります。', 'Saya demam sejak kemarin.', "I've had a fever since yesterday.")
 NODO_ITAKATTA = S('きのうはのどがいたかったです。', 'Kemarin tenggorokan saya sakit.', 'My throat hurt yesterday.')
@@ -67,7 +71,6 @@ kusuri = word('kusuri', 'くすり', meaning='obat', english='medicine', emoji='
 KAZE_DESU = S('かぜですね。', 'Masuk angin, ya.', "It's a cold, isn't it.", [NE])
 KUSURI_KUDASAI = S('かぜのくすりをください。', 'Saya minta obat flu.', "I'd like some cold medicine.", [NO, KU])
 KUSURI_NOMU = S('このくすりを飲んでください。', 'Tolong minum obat ini.', 'Please take this medicine.', [KONO, TE_KUDASAI])
-KUSURI_NANKAI = S('一日さんかい飲んでください。', 'Tolong minum tiga kali sehari.', 'Take it three times a day.', [TE_KUDASAI])
 KAZE_YASUMU = S('かぜですから、今日は休みます。', 'Karena masuk angin, hari ini saya libur.', "I have a cold, so I'm taking today off.",
                 [KARA])
 KUSURI_NONDA = S('くすりはもう飲みましたか。', 'Kamu sudah minum obat?', 'Have you taken your medicine yet?', [MOU])
@@ -83,9 +86,9 @@ T_NO_FEVER = R('Apoteker bertanya. Kamu tidak demam:', "The pharmacist asks. You
 
 lesson(
     lambda: sesi(new=[nodo, itai, netsu],
-                 sents=[DOUSHIMASHITA, NODO_ITAI, NETSU_ARU, NETSU_ARU_Q, IIE_NETSU, ATAMA_ITAI, TE_ITAI, NODO_ITAKATTA]),
+                 sents=[DOUSHIMASHITA, NODO_ITAI, NETSU_ARU, NETSU_ARU_Q, IIE_NETSU, KINOU_NETSU, TE_ITAI, NODO_ITAKATTA]),
     lambda: sesi(new=[kaze, kusuri],
-                 sents=[KAZE_DESU, KUSURI_KUDASAI, KUSURI_NOMU, KUSURI_NANKAI, KAZE_YASUMU, KUSURI_NONDA, KAZE_DAIJOUBU],
+                 sents=[KAZE_DESU, KUSURI_KUDASAI, KUSURI_NOMU, KAZE_YASUMU, KUSURI_NONDA, KAZE_DAIJOUBU],
                  tasks=[T_THROAT, T_COLD_MED, T_NO_FEVER]),
 )
 
@@ -113,8 +116,10 @@ CARD_NAIDE = card('Vないでください',
 dasu = verb('dashimasu', '出す', 'だす', 'u', 'menyerahkan, mengeluarkan', 'hand in, take out')
 kaesu = verb('kaeshimasu', 'かえす', 'かえす', 'u', 'mengembalikan', 'return (something)')
 
-HON_KAESU = S('この本をあしたかえしてください。', 'Tolong kembalikan buku ini besok.', 'Please return this book tomorrow.',
-              [KONO, TE_KUDASAI])
+HON_KAESU = S('この本は金曜日までにかえしてください。', 'Tolong kembalikan buku ini paling lambat hari Jumat.',
+              'Please return this book by Friday.', [KONO, MADENI, TE_KUDASAI])
+KUJI_MADENI = S('九時までに来てください。', 'Tolong datang paling lambat jam sembilan.', 'Please come by nine.',
+                [MADENI, TE_KUDASAI])
 KAADO_DASU = S('カードを出してください。', 'Tolong keluarkan kartunya.', 'Please take out your card.', [TE_KUDASAI])
 SHOHOU_DASU = S('ここにかみを出してください。', 'Tolong serahkan kertasnya di sini.', 'Please hand in the paper here.',
                 [TE_KUDASAI])
@@ -139,14 +144,24 @@ lesson(
     lambda: sesi(new=[wasureru, oku], card=CARD_NAIDE,
                  sents=[WASURENAIDE, OFURO_HAIRANAIDE, SHINPAI_SHINAIDE, KOKO_OKANAIDE, SAKE_NOMANAIDE, KAGI_WASURETA,
                         TSUKUE_OKU, KASA_WASURE]),
-    lambda: sesi(new=[dasu, kaesu],
-                 sents=[HON_KAESU, KAADO_DASU, SHOHOU_DASU, KASA_KAESU, KAESANAIDE, DASANAIDE, ITSU_KAESU],
+    lambda: sesi(new=[dasu, kaesu], card=card('N(waktu)までに',
+                                              'までに artinya paling lambat: 金曜日までにかえしてください (kembalikan '
+                                              'paling lambat hari Jumat). まで saja artinya sampai: 五時まではたらきます.',
+                                              'までに means by (a deadline): 金曜日までにかえしてください (return it by '
+                                              'Friday). まで alone means until: 五時まではたらきます.',
+                                              [HON_KAESU, KUJI_MADENI]),
+                 sents=[HON_KAESU, KUJI_MADENI, KAADO_DASU, SHOHOU_DASU, KASA_KAESU, KAESANAIDE, DASANAIDE, ITSU_KAESU],
                  tasks=[T_DONT_FORGET, T_NO_BATH, T_RETURN]),
 )
 
 # ---------- Paw 3: harus dan tidak perlu ----------
 harau = verb('haraimasu', 'はらう', 'はらう', 'u', 'membayar', 'pay', '💴')
 shukudai = word('shukudai', 'しゅくだい')
+nankai = word('nankai', '何回', 'なんかい', 'berapa kali', 'how many times', pos='q')
+
+KUSURI_NANKAI = S('一日に三回飲んでください。', 'Tolong minum tiga kali sehari.', 'Take it three times a day.', [KAI, TE_KUDASAI])
+NANKAI_NOMU_Q = S('一日に何回飲みますか。', 'Sehari minum berapa kali?', 'How many times a day do you take it?', [KAI])
+NIKAI_NOMU = S('一日に二回飲みます。', 'Saya minum dua kali sehari.', 'I take it twice a day.', [KAI])
 
 KUSURI_NOMANAKEREBA = S('毎日くすりを飲まなければなりません。', 'Saya harus minum obat setiap hari.',
                         'I have to take medicine every day.', [NAKEREBA])
@@ -189,9 +204,9 @@ T_MUST_GO = SC('Temanmu mengajak lanjut makan, tapi kamu besok ujian. Kamu bilan
                KAERANAKEREBA, [NEKEREBA, SHUKUDAI_NAKEREBA])
 
 lesson(
-    lambda: sesi(new=[harau, shukudai], card=CARD_NAKEREBA,
-                 sents=[KUSURI_NOMANAKEREBA, SHUKUDAI_NAKEREBA, HARAWANAKEREBA, KAERANAKEREBA, OKANE_HARAU, SHUKUDAI_OOI,
-                        NEKEREBA]),
+    lambda: sesi(new=[harau, shukudai, nankai], card=CARD_NAKEREBA,
+                 sents=[KUSURI_NOMANAKEREBA, SHUKUDAI_NAKEREBA, KUSURI_NANKAI, HARAWANAKEREBA, NANKAI_NOMU_Q, KAERANAKEREBA,
+                        NIKAI_NOMU, OKANE_HARAU, SHUKUDAI_OOI, NEKEREBA]),
     lambda: sesi(new=[zenbu, souji], card=card('Vなくてもいいです',
                                                 'Tidak perlu: bentuk ない, ganti ない dengan なくてもいいです. はらわない → '
                                                 'はらわなくてもいいです.',
@@ -214,13 +229,13 @@ P_IE_YASUMU = S('いえでゆっくり休んでください。', 'Tolong istirah
                 [TE_KUDASAI])
 P_MIZU_TAKUSAN = S('みずをたくさん飲んでください。', 'Tolong minum air yang banyak.', 'Please drink plenty of water.',
                    [TE_KUDASAI])
-P_NANKAI_Q = S('一日なんかい飲みますか。', 'Sehari diminum berapa kali?', 'How many times a day do I take it?')
-P_SANKAI = S('一日さんかい、ごはんを食べてから飲んでください。', 'Tiga kali sehari, diminum setelah makan.',
+P_NANKAI_Q = S('一日に何回飲みますか。', 'Sehari diminum berapa kali?', 'How many times a day do I take it?')
+P_SANKAI = S('一日に三回、ごはんを食べてから飲んでください。', 'Tiga kali sehari, diminum setelah makan.',
              'Three times a day, after meals.', [TEKARA, TE_KUDASAI])
 P_TAKUSAN_NEMASU = S('今日はたくさんねます。', 'Hari ini saya tidur yang banyak.', "I'll sleep a lot today.")
 
 P_TELL_SYMPTOM = R('Apoteker bertanya. Tenggorokanmu sakit dan kamu juga demam:', 'The pharmacist asks. Your throat hurts and you have a fever too:',
-                   P_DOUSHIMASHITA, P_NODO_NETSU, [ATAMA_ITAI, KAZE_DAIJOUBU])
+                   P_DOUSHIMASHITA, P_NODO_NETSU, [KINOU_NETSU, KAZE_DAIJOUBU])
 P_HOW_OFTEN = SC('Apoteker memberimu obat. Kamu bertanya berapa kali sehari harus diminum ...',
                  'The pharmacist gives you medicine. You ask how many times a day to take it ...',
                  P_NANKAI_Q, [KUSURI_NONDA, ZENBU_IKURA])
@@ -249,6 +264,10 @@ unit('h-u16', 20, 'Aku Bisa', 'I Can',
          ('Praktik: mesin tiket trem', 'Practice: the tram ticket machine', 'cerita'),
      ])
 
+collect('パイロット', '🧑‍✈️', 'pilot', 'pilot', key='pairotto')
+collect('ゆめ', '💭', 'mimpi, cita-cita', 'dream', key='yume')
+collect('しょうらい', '🔮', 'masa depan', 'the future', key='shourai')
+
 KOTO_DEKIRU = pattern('koto-ga-dekimasu', 'Vことができます', 'bisa V', 'can V', 'ピアノをひくことができます')
 MAENI = pattern('mae-ni', 'V(kamus)まえに', 'sebelum V', 'before V-ing', 'ねるまえに')
 TO_COND = pattern('to-jouken', 'V(kamus)と、〜', 'kalau V, (pasti) ~', 'when you V, ~ (always)', 'このボタンをおすと、きっぷがでます')
@@ -274,7 +293,7 @@ naraimasu = verb('naraimasu', 'ならう', 'ならう', 'u')
 oshieru = verb('oshiemasu', 'おしえる', 'おしえる', 'ru')
 
 OYOGU_KOTO = S('およぐことができます。', 'Saya bisa berenang.', 'I can swim.', [KOTO_DEKIRU])
-KANJI_YOMU_KOTO = S('かんじを読むことができますか。', 'Apakah kamu bisa membaca kanji?', 'Can you read kanji?', [KOTO_DEKIRU])
+KANJI_YOMU_KOTO = S('かんじを読むことができますか。', 'Apakah kamu bisa membaca kanji?', 'Are you able to read kanji?', [KOTO_DEKIRU])
 SUKOSHI_YOMU = S('すこし読むことができます。', 'Saya bisa membaca sedikit.', 'I can read a little.', [KOTO_DEKIRU])
 NARAU = S('毎週にほんごをならっています。', 'Setiap minggu saya belajar bahasa Jepang (di kursus).',
           "I'm taking Japanese lessons every week.", [TE_IMASU])
@@ -416,8 +435,8 @@ lesson(
 wataru = verb('watarimasu', 'わたる', 'わたる', 'u', 'menyeberang', 'cross')
 ganbaru = verb('ganbarimasu', 'がんばる', 'がんばる', 'u', 'berusaha, semangat', 'do your best', '💪')
 
-P_DENSHA_KIPPU = S('すみません、ろめんでんしゃのきっぷはどうやって買いますか。', 'Permisi, bagaimana cara membeli tiket trem?',
-                   'Excuse me, how do I buy a streetcar ticket?')
+P_DENSHA_KIPPU = S('すみません、でんしゃのきっぷはどうやって買いますか。', 'Permisi, bagaimana cara membeli tiket kereta?',
+                   'Excuse me, how do I buy a train ticket?')
 P_OKANE_IRERU_TO = S('お金を入れると、きっぷが出ます。', 'Kalau uangnya dimasukkan, tiketnya keluar.',
                      'When you put in the money, the ticket comes out.', [TO_COND])
 P_WATARU = S('道をわたってください。', 'Tolong seberangi jalannya.', 'Please cross the street.', [TE_KUDASAI])
@@ -425,8 +444,8 @@ P_WATARU_MAE = S('わたるまえに、右と左を見てください。', 'Sebe
                  'Look right and left before you cross.', [MAENI, TE_KUDASAI])
 GANBATTE = S('がんばってください。', 'Semangat, ya.', 'Do your best.', [TE_KUDASAI])
 GANBARIMASU = S('はい、がんばります。', 'Ya, saya akan berusaha.', "Yes, I'll do my best.")
-P_NIHONGO_GANBARU = S('にほんごのべんきょうをがんばります。', 'Saya akan berusaha belajar bahasa Jepang.',
-                      "I'll do my best studying Japanese.", [NO])
+P_NIHONGO_GANBARU = S('にほんごをがんばります。', 'Saya akan berusaha belajar bahasa Jepang.',
+                      "I'll do my best at Japanese.")
 
 P_TRAM_HOW = SC('Kamu mau naik trem di Hiroshima, tapi belum tahu cara beli tiketnya. Kamu bertanya ke petugas ...',
                 "You want to ride the Hiroshima streetcar but don't know how to buy a ticket. You ask the staff ...",

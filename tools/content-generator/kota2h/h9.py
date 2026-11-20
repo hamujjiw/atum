@@ -21,17 +21,11 @@ gloss('人', 'ひと', 'orang', 'person')
 gloss('だったら', 'だったら', 'kalau (benda, kata sifat -na)', 'if it is')
 gloss('でも', 'でも', 'walaupun; tapi', 'even if; but')
 
-gloss('チケット', 'チケット', 'tiket (acara)', 'ticket (event)')
 gloss('おとうとさん', 'おとうとさん', 'adik laki-laki (orang lain)', "(someone's) younger brother")
-gloss('きょうだい', 'きょうだい', 'saudara kandung', 'siblings')
-gloss('しょうらい', 'しょうらい', 'masa depan, nanti', 'in the future')
 gloss('あげる', 'あげる', '(untukmu)', '(for you)')
 gloss('いいよ', 'いいよ', 'boleh', 'sure')
 gloss('ほんとうに', 'ほんとうに', 'benar-benar', 'really')
 gloss('会えなくて', 'あえなくて', 'tidak bisa bertemu (dan)', "can't see (and)")
-gloss('らいねん', 'らいねん', 'tahun depan', 'next year')
-gloss('いなか', 'いなか', 'desa, kampung halaman', 'countryside, hometown')
-gloss('つくりました', 'つくりました', 'membuat (lampau)', 'made')
 gloss('いろいろ', 'いろいろ', 'macam-macam, banyak hal', 'lots of things')
 gloss('また', 'また', 'lagi', 'again')
 
@@ -64,7 +58,7 @@ KABUKI_MITAI = S('かぶきが見たいです。', 'Saya ingin menonton kabuki.'
 KABUKI_Q = S('かぶきを見ましたか。', 'Kamu sudah menonton kabuki?', 'Did you see the kabuki?')
 KIMONO_KIREI = S('そのきものはきれいですね。', 'Kimono itu indah, ya.', "That kimono is beautiful.", [KONO, NE])
 KIMONO_KITE = S('きものを着てください。', 'Silakan pakai kimononya.', 'Please put on the kimono.', [TE_KUDASAI])
-KABUKI_TAKAI = S('かぶきのチケットはたかいです。', 'Tiket kabuki mahal.', 'Kabuki tickets are expensive.', [NO])
+KABUKI_TAKAI = S('かぶきはたかいです。', 'Nonton kabuki mahal.', 'Kabuki is expensive.')
 
 fujisan = word('fujisan', 'ふじさん', meaning='Gunung Fuji', english='Mount Fuji', emoji='🗻')
 sugoi = adj_i('sugoi', 'すごい')
@@ -129,7 +123,7 @@ UN_IKU = S('うん、行く。', 'Iya, ayo.', "Yeah, let's go.", [FUTSUU])
 IMOUTO_KURU = S('いもうとも来る？', 'Adik perempuanmu ikut juga?', 'Is your little sister coming too?', [FUTSUU])
 UUN_KONAI = S('ううん、来ない。', 'Nggak, nggak ikut.', "Nah, she's not coming.", [FUTSUU])
 YATAI_OISHII = S('このやたい、おいしいね。', 'Warung tenda ini enak, ya.', 'This food stall is good, huh.', [FUTSUU, KONO, NE])
-KINOU_NANI_SHITA = S('きのう、何した？', 'Kemarin ngapain?', 'What did you do yesterday?', [FUTSUU])
+KINOU_NANI_SHITA = S('きのう、何した？', 'Kemarin ngapain?', "What'd you do yesterday?", [FUTSUU])
 EIGA_MITA = S('えいが見た。おもしろかったよ。', 'Nonton film. Seru, lho.', 'Watched a movie. It was fun.', [FUTSUU, YO])
 
 CARD_FUTSUU = card('bentuk biasa',
@@ -144,7 +138,7 @@ T_CUTE = SC('Kamu dan Mbak Rina melihat boneka kucing di toko. Kamu bilang ...',
             NUIGURUMI_KAWAII, [NUIGURUMI_HOSHII, NEKO_KAWAII])
 T_BROTHER = R('Pak Tanaka bertanya soal keluargamu. Kamu punya satu adik laki-laki:',
               'Mr. Tanaka asks about your family. You have one younger brother:',
-              S('きょうだいはいますか。', 'Apakah kamu punya saudara?', 'Do you have any siblings?'),
+              S('おとうとはいますか。', 'Apakah kamu punya adik laki-laki?', 'Do you have a younger brother?'),
               OTOUTO_IRU, [OTOUTO_KAWAII, NUIGURUMI_KAU])
 T_CASUAL_YES = R('Teman dekatmu mengajak dengan bahasa santai. Kamu mau ikut:', 'Your close friend invites you casually. You want to go:',
                  YATAI_IKU, UN_IKU, [EE_IIDESUNE, UUN_KONAI])
@@ -163,6 +157,8 @@ lesson(
 # なりません di 〜なければなりません (h-u15) tetap ungkapan bantu, bukan bentuk tidak dari なる.
 _NARIMASEN = dict(DICT['なりません'])
 naru = verb('narimasu', 'なる', 'なる', 'u', 'menjadi', 'become', '🌱')
+# Vなければなりませんか dipotong なりません + か, bukan ajakan なる (bentuk ajakan なる tidak dipakai).
+DICT.pop('なりませんか', None)
 DICT['なりません'] = _NARIMASEN
 akarui = adj_i('akarui', 'あかるい', meaning='terang, ceria', english='bright, cheerful', emoji='💡')
 
@@ -170,10 +166,15 @@ SAMUKU_NATTA = S('さむくなりましたね。', 'Sudah mulai dingin, ya.', "I
 NIHONGO_JOUZU_NATTA = S('にほんごが上手になりました。', 'Bahasa Jepangmu jadi bagus.', 'Your Japanese has gotten good.', [NARU])
 GENKI_NATTA = S('かぜはもうよくなりました。', 'Masuk anginnya sudah sembuh.', 'My cold is better now.', [NARU, MOU])
 AKARUKU_NARU = S('あさ六時にあかるくなります。', 'Jam enam pagi jadi terang.', 'It gets light at six in the morning.', [NARU])
-SENSEI_NARU = S('しょうらい、せんせいになりたいです。', 'Nanti saya ingin jadi guru.', 'I want to become a teacher someday.',
+SENSEI_NARU = S('せんせいになりたいです。', 'Saya ingin jadi guru.', 'I want to become a teacher.',
                 [NARU, TAI])
 AKARUI_HEYA = S('あかるいへやが好きです。', 'Saya suka kamar yang terang.', 'I like bright rooms.', [I_NOUN])
 NIGIYAKA_NATTA = S('えきまえはにぎやかになりました。', 'Depan stasiun jadi ramai.', 'The station area has gotten lively.', [NARU])
+
+nagai = adj_i('nagai', '長い', 'ながい', 'panjang, lama', 'long', '📏')
+YASUMI_NAGAKU = S('なつやすみが長くなりました。', 'Liburan musim panasnya jadi lebih panjang.', 'Summer vacation got longer.',
+                  [NARU])
+EIGA_NAGAI = S('このえいがは長いです。', 'Film ini panjang.', 'This movie is long.', [KONO])
 
 CARD_NARU = card('〜くなります・〜になります',
                  'Menjadi: kata sifat -i く + なります (さむくなりました), kata sifat -na dan benda に + なります '
@@ -206,9 +207,9 @@ T_KNOW_PLACE = SC('Kamu baru pindah dan mau makan enak. Kamu bertanya ke tetangg
                   MISE_SHITTE, [TANAKA_SHITTE, DOKO_SUNDE])
 
 lesson(
-    lambda: sesi(new=[naru, akarui], card=CARD_NARU,
+    lambda: sesi(new=[naru, akarui, nagai], card=CARD_NARU,
                  sents=[SAMUKU_NATTA, NIHONGO_JOUZU_NATTA, GENKI_NATTA, AKARUKU_NARU, SENSEI_NARU, AKARUI_HEYA,
-                        NIGIYAKA_NATTA]),
+                        NIGIYAKA_NATTA, YASUMI_NAGAKU, EIGA_NAGAI]),
     lambda: sesi(new=[sumu, shiru], card=card('Vています (keadaan)',
                                                'ています juga dipakai untuk keadaan yang berlangsung: すんでいます '
                                                '(tinggal), しっています (tahu, kenal). Bentuk tidaknya: しりません.',
@@ -277,6 +278,10 @@ unit('h-u18', 21, 'Menurutku', 'I Think',
          ('Praktik: pamit sebelum ke Okayama', 'Practice: saying goodbye before Okayama', 'cerita'),
      ])
 
+collect('いけん', '🗣️', 'pendapat', 'opinion', key='iken')
+collect('たからくじ', '🎟️', 'lotre', 'lottery ticket', key='takarakuji')
+collect('おかねもち', '🤑', 'orang kaya', 'rich person', key='okanemochi')
+
 TO_OMOU = pattern('to-omoimasu', '(biasa)と思います', 'menurut saya ~', 'I think ~', 'あしたはあめがふるとおもいます')
 DESHOU = pattern('deshou', '(biasa)でしょう？', '~, kan?', '~, right?', 'あしたもさむいでしょう？')
 TO_IU = pattern('to-iimasu', '(biasa)と言いました', '(orang) bilang ~', '(someone) said ~', 'あしたはやすみだといいました')
@@ -291,8 +296,8 @@ omou = verb('omoimasu', '思う', 'おもう', 'u', 'berpikir, merasa', 'think',
 honto = word('hontou', 'ほんとう', meaning='benar, sungguh', english='true, real', pos='an')
 
 AME_OMOU = S('あしたは雨がふると思います。', 'Menurut saya besok hujan.', 'I think it will rain tomorrow.', [TO_OMOU])
-OISHII_OMOU = S('ひろしまのおこのみやきはいちばんおいしいと思います。', 'Menurut saya okonomiyaki Hiroshima paling enak.',
-                'I think Hiroshima okonomiyaki is the best.', [TO_OMOU])
+OISHII_OMOU = S('ここのおこのみやきはいちばんおいしいと思います。', 'Menurut saya okonomiyaki di sini paling enak.',
+                'I think the okonomiyaki here is the best.', [TO_OMOU])
 DOU_OMOU = S('どう思いますか。', 'Bagaimana menurutmu?', 'What do you think?', [TO_OMOU])
 KONAI_OMOU = S('たなかさんは来ないと思います。', 'Menurut saya Pak Tanaka tidak datang.', "I don't think Mr. Tanaka is coming.",
                [SAN, TO_OMOU])
@@ -314,7 +319,7 @@ ryuugaku = verb('ryuugakushimasu', 'りゅうがくする', 'りゅうがくす�
 ASHITA_SAMUI_DESHOU = S('あしたもさむいでしょう？', 'Besok juga dingin, kan?', "It'll be cold tomorrow too, right?", [DESHOU])
 SABISHII_DESHOU = S('かぞくと会えなくて、さびしいでしょう？', 'Kamu kesepian karena tidak bisa ketemu keluarga, kan?',
                     "You must be lonely without your family, right?", [DESHOU])
-RYUUGAKU = S('らいねん、にほんへりゅうがくします。', 'Tahun depan saya kuliah di Jepang.', "I'm going to study in Japan next year.")
+RYUUGAKU = S('にほんへりゅうがくします。', 'Saya akan kuliah di Jepang.', "I'm going to study in Japan.")
 RYUUGAKU_DESHOU = S('リナさんはりゅうがくするでしょう？', 'Mbak Rina mau kuliah di luar negeri, kan?', 'Rina is going to study abroad, right?',
                     [SAN, DESHOU])
 SABISHII = S('すこしさびしいです。', 'Saya agak kesepian.', "I'm a little lonely.")
@@ -333,7 +338,9 @@ T_LONELY = R('Pak Tanaka bertanya soal hidupmu jauh dari keluarga:', 'Mr. Tanaka
 
 lesson(
     lambda: sesi(new=[omou, honto], card=CARD_TO_OMOU,
-                 sents=[AME_OMOU, OISHII_OMOU, DOU_OMOU, KONAI_OMOU, HONTOU_Q, HONTOU_SUGOI, KIREI_OMOU]),
+                 sents=[AME_OMOU, OISHII_OMOU, DOU_OMOU, KONAI_OMOU, HONTOU_Q, HONTOU_SUGOI, KIREI_OMOU,
+                        S('あしたはさむくなると思います。', 'Saya rasa besok akan jadi dingin.', "I think it'll get cold tomorrow.",
+                          [TO_OMOU, NARU])]),
     lambda: sesi(new=[sabishii, ryuugaku], card=card('(biasa)でしょう？',
                                                       'Memastikan sesuatu yang kamu kira benar: bentuk biasa + でしょう？ '
                                                       'dengan nada naik: さむいでしょう？, dingin, kan?',
@@ -357,7 +364,7 @@ OKASHI_OISHII = S('このおかしはおいしいですね。', 'Camilan ini ena
 OBAASAN_GENKI = S('おばあさんはげんきですか。', 'Apakah nenekmu sehat?', 'How is your grandmother?')
 OKASHI_HOSHII = S('おかしがほしいです。', 'Saya ingin camilan.', 'I want some snacks.', [HOSHII])
 NYUUSU_HANABI = S('ニュースで花火を見ました。', 'Saya melihat kembang api di berita.', 'I saw the fireworks on the news.')
-OBAASAN_SUNDE = S('おばあさんはいなかにすんでいます。', 'Nenek saya tinggal di desa.', 'My grandma lives in the countryside.',
+OBAASAN_SUNDE = S('おばあさんはひろしまにすんでいます。', 'Nenek saya tinggal di Hiroshima.', 'My grandma lives in Hiroshima.',
                   [TE_STATE])
 
 jibunde = word('jibunde', 'じぶんで', meaning='sendiri', english='by oneself', pos='adv')
@@ -368,10 +375,10 @@ NYUUSU_AME = S('ニュースはあしたは雨だと言いました。', 'Berita
 TANAKA_YASUMI = S('たなかさんはあしたは休みだと言いました。', 'Pak Tanaka bilang besok dia libur.',
                   'Mr. Tanaka said he is off tomorrow.', [SAN, TO_IU])
 OBAASAN_YOROKOBU = S('おばあさんはとてもよろこびました。', 'Nenek sangat senang.', 'Grandma was really happy.')
-JIBUNDE_TSUKUTTA = S('このおかしは自分でつくりました。', 'Camilan ini saya buat sendiri.', 'I made these sweets myself.', [KONO])
+JIBUNDE_TSUKUTTA = S('このしゃしんは自分でとりました。', 'Foto ini saya ambil sendiri.', 'I took this photo myself.', [KONO])
 RINA_IKU_TO_IU = S('リナさんはりょこうに行くと言いました。', 'Mbak Rina bilang dia mau jalan-jalan.',
                    'Rina said she is going on a trip.', [SAN, TO_IU])
-NAN_TO_ITTA = S('せんせいは何と言いましたか。', 'Gurunya bilang apa?', 'What did the teacher say?', [TO_IU])
+NAN_TO_ITTA = S('せんせいは何と言いましたか。', 'Gurunya bilang apa?', 'What did your teacher say?', [TO_IU])
 JIBUNDE_DEKIRU = S('自分でできます。', 'Saya bisa sendiri.', 'I can do it myself.')
 
 CARD_TO_IU = card('(biasa)と言いました',

@@ -11,9 +11,7 @@ gloss('まだまだ', 'まだまだ', 'masih jauh (merendah)', 'not there yet (m
 gloss('な', 'な', '(penghubung kata sifat -na)', '(na-adjective link)')
 gloss('ですから', 'ですから', 'karena', 'because')
 
-gloss('うるさい', 'うるさい', 'berisik', 'noisy')
 gloss('人', 'ひと', 'orang', 'person')
-gloss('つくります', 'つくります', 'membuat, memasak', 'make, cook')
 gloss('クラス', 'クラス', 'kelas', 'class')
 gloss('きれいで', 'きれいで', 'indah dan', 'pretty and')
 
@@ -26,6 +24,10 @@ unit('h-u7', 5, 'Hobiku', 'My Hobbies',
          ('Memberi alasan', 'Give a reason', 'pola'),
          ('Praktik: masuk klub', 'Practice: joining a club', 'cerita'),
      ])
+
+collect('ギター', '🎸', 'gitar', 'guitar', key='gitaa')
+collect('ピアノ', '🎹', 'piano', 'piano', key='piano')
+collect('すもう', '🤼', 'sumo', 'sumo', key='sumou')
 
 word('anohito', 'あの人', 'あのひと')
 word('nihongo', '日本語', 'にほんご')
@@ -64,7 +66,7 @@ ryouri = word('ryouri', 'りょうり')
 ONGAKU_SUKI = S('おんがくが好きです。', 'Saya suka musik.', 'I like music.')
 RYOURI_SUKI_Q = S('りょうりが好きですか。', 'Apakah kamu suka memasak?', 'Do you like cooking?')
 NIHON_RYOURI = S('にほんのりょうりが好きです。', 'Saya suka masakan Jepang.', 'I like Japanese food.', [NO])
-ONGAKU_KIRAI = S('うるさいおんがくはきらいです。', 'Saya tidak suka musik yang berisik.', "I don't like loud music.")
+ONGAKU_KIRAI = S('このおんがくはきらいです。', 'Saya tidak suka musik ini.', "I don't like this music.", [KONO])
 INDO_RYOURI = S('インドネシアのりょうりはおいしいです。', 'Masakan Indonesia enak.', 'Indonesian food is delicious.', [NO])
 MAINICHI_ONGAKU = S('ジョンさんはおんがくが好きです。', 'Mas John suka musik.', 'John likes music.', [SAN])
 
@@ -176,7 +178,7 @@ kanji_form('heta', '下手')
 
 RYOURI_JOUZU = S('リナさんはりょうりが上手です。', 'Mbak Rina pandai memasak.', 'Rina is good at cooking.', [SAN, GA_JOUZU])
 NIHONGO_JOUZU = S('にほんごが上手ですね。', 'Bahasa Jepangmu bagus, ya.', 'Your Japanese is good.', [GA_JOUZU, NE])
-IIE_HETA = S('いいえ、まだまだです。', 'Ah, masih jauh.', "Oh no, I'm not there yet.")
+IIE_HETA = S('いいえ、へたです。', 'Ah, saya masih payah.', "Oh no, I'm not good at it.")
 EIGO_HETA = S('わたしはえいごが下手です。', 'Saya payah bahasa Inggris.', "I'm bad at English.", [GA_JOUZU])
 TANAKA_JOUZU_Q = S('たなかさんはえいごが上手ですか。', 'Apakah Pak Tanaka pandai bahasa Inggris?',
                    'Is Mr. Tanaka good at English?', [SAN, GA_JOUZU])
@@ -199,9 +201,9 @@ lesson(
                         DOUSHITE_KIRAI, TAKAKUNAI_KARA]),
     lambda: sesi(new=[jouzu, heta], card=card('Nがじょうずです',
                                                'Pandai sesuatu: N が上手です. Payah: N が下手です. Kalau dipuji, '
-                                               'orang Jepang biasa menjawab いいえ、まだまだです.',
+                                               'orang Jepang biasa merendah: いいえ、へたです.',
                                                'Good at something: N が上手です. Bad at it: N が下手です. When praised, '
-                                               'people usually answer いいえ、まだまだです.',
+                                               'people usually play it down: いいえ、へたです.',
                                                [RYOURI_JOUZU, EIGO_HETA]),
                  sents=[RYOURI_JOUZU, NIHONGO_JOUZU, IIE_HETA, EIGO_HETA, TANAKA_JOUZU_Q, RYOURI_HETA_KARA, JOUZU_JA],
                  tasks=[T_WHY_JP, T_MODEST, T_NOT_GOING]),
@@ -215,7 +217,7 @@ P_SHUMI_ONGAKU = S('しゅみはおんがくです。', 'Hobi saya musik.', 'My 
 P_DONNA_Q = S('どんなアニメが好きですか。', 'Kamu suka anime yang seperti apa?', 'What kind of anime do you like?', [DONNA])
 P_ANIME_YO = S('アニメがとても好きですよ。', 'Saya sangat suka anime, lho.', 'I really love anime, you know.', [YO])
 P_SHUMI_RYOURI = S('しゅみはりょうりです。', 'Hobi saya memasak.', 'My hobby is cooking.')
-P_JOUZU_KARA = S('りょうりが好きですから、毎日つくります。', 'Karena saya suka memasak, setiap hari saya masak.',
+P_JOUZU_KARA = S('りょうりが好きですから、毎日りょうりをします。', 'Karena saya suka memasak, setiap hari saya masak.',
                  'I like cooking, so I cook every day.', [KARA])
 
 manga = word('manga', 'まんが')
@@ -254,6 +256,10 @@ unit('h-u8', 5, 'Kota Ini Bagaimana?', "How's This Town?",
          ('Bilang tidak begitu ...', "Say it's not so ...", 'pola'),
          ('Praktik: ditanya kesan Hiroshima', 'Practice: "how do you like Hiroshima?"', 'cerita'),
      ])
+
+collect('にわ', '🌿', 'halaman', 'garden, yard', key='niwa')
+collect('き', '🌳', 'pohon', 'tree', key='ki', jp='木')
+collect('はな', '💐', 'bunga', 'flower', key='hana', jp='花')
 
 adj_i('takai', '高い', 'たかい')
 adj_i('yasui', '安い', 'やすい')
@@ -445,6 +451,7 @@ lesson(
 # ---------- Paw 4: praktik, kesan tentang Hiroshima ----------
 dou = word('dou', 'どう', pos='q')
 yuumei = adj_na('yuumei', '有名', 'ゆうめい')
+kanji_form('namae', '名前')
 
 P_HIROSHIMA_DOU = S('ひろしまはどうですか。', 'Bagaimana Hiroshima?', 'How do you like Hiroshima?', [DOU])
 P_KIREI_NIGIYAKA = S('きれいでにぎやかな町です。', 'Kotanya indah dan ramai.', "It's a pretty, lively town.")

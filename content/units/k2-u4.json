@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "pintu"
               },
-              "choices": ["ドア", "はじめまして", "せんたくします", "おかいけい"],
+              "choices": ["ドア", "ペン", "だいがくせい", "ひこうき"],
               "answer": "ドア",
               "items": ["vocab:doa"]
             },
@@ -43,7 +43,7 @@
                 "jp": "開きます",
                 "audioText": "あきます"
               },
-              "choices": ["terbuka", "mandi (pancuran)", "mengambil; memotret"],
+              "choices": ["terbuka", "berenang", "melihat; menonton"],
               "answer": "terbuka",
               "items": ["vocab:akimasu"]
             },
@@ -54,7 +54,7 @@
                 "jp": "閉まります",
                 "audioText": "しまります"
               },
-              "choices": ["tertutup", "terbuka", "meminjam"],
+              "choices": ["tertutup", "terbuka", "mendaki, naik"],
               "answer": "tertutup",
               "items": ["vocab:shimarimasu"]
             },
@@ -62,36 +62,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Pintunya terbuka."
-              },
-              "tokens": ["ドア", "が", "開いて", "います"],
-              "distractors": ["開きます", "くれました"],
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Tidak, tertutup.",
-                "before": "いいえ、",
-                "after": "います。"
-              },
-              "choices": ["閉まって", "開いて", "かして"],
-              "answer": "閉まって",
-              "items": ["pattern:te-imasu-keadaan", "vocab:iie", "vocab:shimarimasu", "vocab:imasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
                 "id": "Tokonya sudah tutup, lho."
               },
-              "choices": [
-                "店はもう閉まっていますよ。",
-                "ねこはベッドの上にいますよ。",
-                "いいえ、閉まっています。"
-              ],
-              "answer": "店はもう閉まっていますよ。",
+              "tokens": ["店", "は", "もう", "閉まって", "います", "よ"],
+              "distractors": ["開きます", "も"],
               "items": [
                 "pattern:te-imasu-keadaan",
                 "vocab:mise",
@@ -101,14 +75,15 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q5",
+              "type": "L09",
               "prompt": {
-                "jp": "まどが開いていますか。",
-                "audioText": "まどがあいていますか"
+                "id": "Apakah jendelanya terbuka?",
+                "before": "まどが",
+                "after": "いますか。"
               },
-              "tokens": ["Apakah", "jendelanya", "terbuka"],
-              "distractors": ["pintu", "bermain", "obat"],
+              "choices": ["開いて", "閉まって", "りゅうがくして"],
+              "answer": "開いて",
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:desu-ka",
@@ -118,9 +93,11 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ドアがしまっています",
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Pintunya tertutup."
+              },
               "choices": [
                 "ドアが閉まっています。",
                 "ドアが開いています。",
@@ -130,30 +107,53 @@
               "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "ドアが開いています。",
+                "audioText": "ドアがあいています"
+              },
+              "tokens": ["Pintunya", "terbuka"],
+              "distractors": ["uang", "hobi", "menjadi"],
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "いいえ、しまっています",
+              "choices": [
+                "いいえ、閉まっています。",
+                "ドアが閉まっています。",
+                "店はもう閉まっていますよ。"
+              ],
+              "answer": "いいえ、閉まっています。",
+              "items": ["pattern:te-imasu-keadaan", "vocab:iie", "vocab:shimarimasu", "vocab:imasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Pintunya tertutup.",
-                "before": "",
-                "after": "が閉まっています。"
+                "id": "Pintunya terbuka.",
+                "before": "ドアが",
+                "after": "います。"
               },
-              "choices": ["ドア", "インドネシア", "かぶき"],
-              "answer": "ドア",
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+              "choices": ["開いて", "閉まって", "そうじして"],
+              "answer": "開いて",
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Tokonya sudah tutup, lho."
+                "id": "Apakah jendelanya terbuka?"
               },
-              "tokens": ["店", "は", "もう", "閉まって", "います", "よ"],
-              "distractors": ["閉まります", "でしょう"],
+              "tokens": ["まど", "が", "開いて", "います", "か"],
+              "distractors": ["ドア", "と"],
               "items": [
                 "pattern:te-imasu-keadaan",
-                "vocab:mise",
-                "vocab:mou",
-                "vocab:shimarimasu",
+                "pattern:desu-ka",
+                "vocab:mado",
+                "vocab:akimasu",
                 "vocab:imasu"
               ]
             },
@@ -161,20 +161,15 @@
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "まどが開いていますか。",
-                "audioText": "まどがあいていますか"
+                "jp": "ドアが閉まっています。",
+                "audioText": "ドアがしまっています"
               },
-              "choices": [
-                "Apakah jendelanya terbuka?",
-                "Pintunya terbuka.",
-                "Siapa yang ada di taman?"
-              ],
-              "answer": "Apakah jendelanya terbuka?",
+              "choices": ["Pintunya tertutup.", "Pintunya terbuka.", "Apakah jendelanya terbuka?"],
+              "answer": "Pintunya tertutup.",
               "items": [
                 "pattern:te-imasu-keadaan",
-                "pattern:desu-ka",
-                "vocab:mado",
-                "vocab:akimasu",
+                "vocab:doa",
+                "vocab:shimarimasu",
                 "vocab:imasu"
               ],
               "bare": true
@@ -183,15 +178,20 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Pintunya terbuka."
+                "id": "Tidak, tertutup."
               },
               "choices": [
-                "ドアが開いています。",
-                "まどが開いていますか。",
-                "ドアが閉まっています。"
+                "いいえ、閉まっています。",
+                "ドアが閉まっています。",
+                "店はもう閉まっていますよ。"
               ],
-              "answer": "ドアが開いています。",
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"],
+              "answer": "いいえ、閉まっています。",
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "vocab:iie",
+                "vocab:shimarimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -205,7 +205,7 @@
                 "jp": "こわれます",
                 "audioText": "こわれます"
               },
-              "choices": ["rusak", "terbuka", "tertutup"],
+              "choices": ["rusak", "tertutup", "terbuka"],
               "answer": "rusak",
               "items": ["vocab:kowaremasu"]
             },
@@ -213,22 +213,32 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Pintunya terbuka."
+                "id": "Kameranya rusak, nih."
               },
-              "tokens": ["ドア", "が", "開いて", "います"],
-              "distractors": ["閉まります", "んです"],
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
+              "tokens": ["カメラ", "が", "こわれた", "んです"],
+              "distractors": ["こわれます", "に"],
+              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Apakah jendelanya terbuka?",
-                "before": "まどが",
-                "after": "いますか。"
+                "id": "Tidak, tertutup.",
+                "before": "いいえ、",
+                "after": "います。"
               },
-              "choices": ["開いて", "こわれて", "閉まって"],
-              "answer": "開いて",
+              "choices": ["閉まって", "こわれて", "開いて"],
+              "answer": "閉まって",
+              "items": ["pattern:te-imasu-keadaan", "vocab:iie", "vocab:shimarimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Apakah jendelanya terbuka?"
+              },
+              "choices": ["まどが開いていますか。", "ドアが開いています。", "子どもがいますか。"],
+              "answer": "まどが開いていますか。",
               "items": [
                 "pattern:te-imasu-keadaan",
                 "pattern:desu-ka",
@@ -238,29 +248,15 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Tidak, tertutup."
-              },
-              "choices": [
-                "いいえ、閉まっています。",
-                "店はもう閉まっていますよ。",
-                "ドアが閉まっています。"
-              ],
-              "answer": "いいえ、閉まっています。",
-              "items": ["pattern:te-imasu-keadaan", "vocab:iie", "vocab:shimarimasu", "vocab:imasu"]
-            },
-            {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "カメラがこわれたんです。",
-                "audioText": "カメラがこわれたんです"
+                "jp": "ドアが開いています。",
+                "audioText": "ドアがあいています"
               },
-              "tokens": ["Kameranya", "rusak", "nih"],
-              "distractors": ["pintu", "belakang", "satu"],
-              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
+              "tokens": ["Pintunya", "terbuka"],
+              "distractors": ["menutup", "berenang", "kabuki"],
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
             },
             {
               "id": "q6",
@@ -268,7 +264,7 @@
               "audioText": "このいすはこわれています",
               "choices": [
                 "このいすはこわれています。",
-                "ねこはいすの後ろにいます。",
+                "このいすは古いです。",
                 "店はもう閉まっていますよ。"
               ],
               "answer": "このいすはこわれています。",
@@ -288,7 +284,7 @@
                 "before": "店はもう",
                 "after": "いますよ。"
               },
-              "choices": ["閉まって", "開いて", "こわれて"],
+              "choices": ["閉まって", "こわれて", "開いて"],
               "answer": "閉まって",
               "items": [
                 "pattern:te-imasu-keadaan",
@@ -302,58 +298,57 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Kameranya rusak, nih."
+                "id": "Tokonya sudah tutup, lho."
               },
-              "tokens": ["カメラ", "が", "こわれた", "んです"],
-              "distractors": ["閉まります", "に"],
-              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
+              "tokens": ["店", "は", "もう", "閉まって", "います", "よ"],
+              "distractors": ["閉まります", "も"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "vocab:mise",
+                "vocab:mou",
+                "vocab:shimarimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "ドアが開いています。",
-                "audioText": "ドアがあいています"
+                "jp": "カメラがこわれたんです。",
+                "audioText": "カメラがこわれたんです"
               },
-              "choices": ["Pintunya terbuka.", "Pintunya tertutup.", "Apakah jendelanya terbuka?"],
-              "answer": "Pintunya terbuka.",
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
+              "choices": ["Kameranya rusak, nih.", "Saya lapar.", "Saya ingin kamera baru."],
+              "answer": "Kameranya rusak, nih.",
+              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "まどがあいていますか",
+              "audioText": "ドアがあいています",
               "choices": [
-                "まどが開いていますか。",
                 "ドアが開いています。",
-                "へやにだれがいますか。"
+                "ドアが閉まっています。",
+                "まどが開いていますか。"
               ],
-              "answer": "まどが開いていますか。",
-              "items": [
-                "pattern:te-imasu-keadaan",
-                "pattern:desu-ka",
-                "vocab:mado",
-                "vocab:akimasu",
-                "vocab:imasu"
-              ]
+              "answer": "ドアが開いています。",
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kursi ini rusak."
+                "id": "Tidak, tertutup."
               },
               "choices": [
-                "このいすはこわれています。",
-                "ねこはいすの後ろにいます。",
-                "店はもう閉まっていますよ。"
+                "いいえ、閉まっています。",
+                "店はもう閉まっていますよ。",
+                "ドアが閉まっています。"
               ],
-              "answer": "このいすはこわれています。",
+              "answer": "いいえ、閉まっています。",
               "items": [
                 "pattern:te-imasu-keadaan",
-                "vocab:kono",
-                "vocab:isu",
-                "vocab:kowaremasu",
+                "vocab:iie",
+                "vocab:shimarimasu",
                 "vocab:imasu"
               ],
               "bare": true
@@ -362,15 +357,16 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "いいえ、閉まっています。",
-                "audioText": "いいえ、しまっています"
+                "jp": "まどが開いていますか。",
+                "audioText": "まどがあいていますか"
               },
-              "tokens": ["Tidak", "tertutup"],
-              "distractors": ["pintu", "membayar", "suka"],
+              "tokens": ["Apakah", "jendelanya", "terbuka"],
+              "distractors": ["pintu", "pulau", "peron"],
               "items": [
                 "pattern:te-imasu-keadaan",
-                "vocab:iie",
-                "vocab:shimarimasu",
+                "pattern:desu-ka",
+                "vocab:mado",
+                "vocab:akimasu",
                 "vocab:imasu"
               ],
               "bare": true
@@ -405,7 +401,7 @@
               "prompt": {
                 "id": "lampu, listrik"
               },
-              "choices": ["電気", "ドア", "車", "天気"],
+              "choices": ["電気", "ドア", "かんこく", "やたい"],
               "answer": "電気",
               "items": ["vocab:denki"]
             },
@@ -416,7 +412,7 @@
                 "jp": "けします",
                 "audioText": "けします"
               },
-              "choices": ["mematikan, menghapus", "tertutup", "terbuka"],
+              "choices": ["mematikan, menghapus", "rusak", "terbuka"],
               "answer": "mematikan, menghapus",
               "items": ["vocab:keshimasu"]
             },
@@ -429,8 +425,8 @@
               },
               "choices": [
                 "Jendelanya sudah dibuka.",
-                "Di sini sudah tertulis nama.",
-                "Lampunya sudah dimatikan."
+                "Lampunya sudah dimatikan.",
+                "Di sini sudah tertulis nama."
               ],
               "answer": "Jendelanya sudah dibuka.",
               "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
@@ -443,8 +439,8 @@
               },
               "choices": [
                 "カメラがこわれたんです。",
-                "あたまがいたいんです。",
-                "カメラがほしいです。"
+                "なつやすみに新しいカメラがほしいです。",
+                "あたまがいたいんです。"
               ],
               "answer": "カメラがこわれたんです。",
               "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
@@ -457,7 +453,7 @@
                 "before": "ドアが",
                 "after": "います。"
               },
-              "choices": ["開いて", "けして", "こわれて"],
+              "choices": ["開いて", "閉まって", "こわれて"],
               "answer": "開いて",
               "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
             },
@@ -465,36 +461,22 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pintunya tertutup."
+                "id": "Lampunya sudah dimatikan."
               },
-              "tokens": ["ドア", "が", "閉まって", "います"],
-              "distractors": ["けします", "くれました"],
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+              "tokens": ["電気", "が", "けして", "あります"],
+              "distractors": ["ドア", "んですか"],
+              "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Lampunya sudah dimatikan.",
-                "before": "",
-                "after": "がけしてあります。"
+                "id": "Kuncinya sudah ditaruh di atas meja.",
+                "before": "かぎはつくえの上において",
+                "after": "。"
               },
-              "choices": ["電気", "ドア", "せ"],
-              "answer": "電気",
-              "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Kuncinya sudah ditaruh di atas meja."
-              },
-              "choices": [
-                "かぎはつくえの上においてあります。",
-                "かぎはつくえの上にありますよ。",
-                "私のかぎはどこにありますか。"
-              ],
-              "answer": "かぎはつくえの上においてあります。",
+              "choices": ["あります", "開きます", "閉まります"],
+              "answer": "あります",
               "items": [
                 "pattern:te-arimasu",
                 "vocab:kagi",
@@ -505,13 +487,33 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Di sini sudah tertulis nama."
+              },
+              "choices": [
+                "ここに名前が書いてあります。",
+                "へやに何がありますか。",
+                "駅にコンビニがあります。"
+              ],
+              "answer": "ここに名前が書いてあります。",
+              "items": [
+                "pattern:te-arimasu",
+                "vocab:koko",
+                "vocab:namae",
+                "vocab:kakimasu",
+                "vocab:arimasu"
+              ]
+            },
+            {
               "id": "q9",
               "type": "L02",
               "audioText": "ここになまえがかいてあります",
               "choices": [
                 "ここに名前が書いてあります。",
-                "ここに名前を書いてください。",
-                "ここにつくえがあります。"
+                "駅にコンビニがあります。",
+                "つくえに本があります。"
               ],
               "answer": "ここに名前が書いてあります。",
               "items": [
@@ -526,27 +528,26 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Lampunya sudah dimatikan."
+                "id": "Jendelanya sudah dibuka."
               },
-              "tokens": ["電気", "が", "けして", "あります"],
-              "distractors": ["こわれます", "ね"],
-              "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
+              "tokens": ["まど", "が", "あけて", "あります"],
+              "distractors": ["ドア", "だけ"],
+              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "ここに名前が書いてあります。",
-                "audioText": "ここになまえがかいてあります"
+                "jp": "ドアが閉まっています。",
+                "audioText": "ドアがしまっています"
               },
-              "tokens": ["Di", "sini", "sudah", "tertulis", "nama"],
-              "distractors": ["pintu", "meja", "lagu"],
+              "tokens": ["Pintunya", "tertutup"],
+              "distractors": ["hiragana", "hotel", "koran"],
               "items": [
-                "pattern:te-arimasu",
-                "vocab:koko",
-                "vocab:namae",
-                "vocab:kakimasu",
-                "vocab:arimasu"
+                "pattern:te-imasu-keadaan",
+                "vocab:doa",
+                "vocab:shimarimasu",
+                "vocab:imasu"
               ],
               "bare": true
             },
@@ -554,19 +555,17 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kuncinya sudah ditaruh di atas meja.",
-                "before": "かぎはつくえの",
-                "after": "においてあります。"
+                "id": "Pintunya tertutup.",
+                "before": "ドアが",
+                "after": "います。"
               },
-              "choices": ["上", "電気", "ドア"],
-              "answer": "上",
+              "choices": ["閉まって", "けして", "こわれて"],
+              "answer": "閉まって",
               "items": [
-                "pattern:te-arimasu",
-                "vocab:kagi",
-                "vocab:tsukue",
-                "vocab:ue",
-                "vocab:okimasu-put",
-                "vocab:arimasu"
+                "pattern:te-imasu-keadaan",
+                "vocab:doa",
+                "vocab:shimarimasu",
+                "vocab:imasu"
               ],
               "bare": true
             }
@@ -605,7 +604,7 @@
               "prompt": {
                 "id": "memesan (tempat)"
               },
-              "choices": ["よやくします", "ドア", "電気", "せかい"],
+              "choices": ["よやくします", "電気", "ドア", "見ます"],
               "answer": "よやくします",
               "items": ["vocab:yoyakushimasu"]
             },
@@ -616,7 +615,7 @@
               "prompt": {
                 "id": "mencari tahu, memeriksa"
               },
-              "choices": ["調べます", "よやくします", "電気", "ドア"],
+              "choices": ["調べます", "よやくします", "ドア", "電気"],
               "answer": "調べます",
               "items": ["vocab:shirabemasu"]
             },
@@ -629,8 +628,8 @@
               },
               "choices": [
                 "Saya beli tiketnya dulu.",
-                "Kalau tombol ini ditekan, tiketnya keluar.",
-                "Saya membeli tiket di stasiun."
+                "Saya membeli tiket di stasiun.",
+                "Tolong perlihatkan tiketnya."
               ],
               "answer": "Saya beli tiketnya dulu.",
               "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
@@ -657,7 +656,7 @@
                 "before": "カメラが",
                 "after": "んです。"
               },
-              "choices": ["こわれた", "開いた", "けした"],
+              "choices": ["こわれた", "開いた", "よやくした"],
               "answer": "こわれた",
               "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
             },
@@ -665,11 +664,11 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya pesan penginapannya dulu."
+                "id": "Saya cari tahu jalannya dulu."
               },
-              "tokens": ["旅館", "を", "よやくしておきます"],
-              "distractors": ["よやくします", "か"],
-              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
+              "tokens": ["道", "を", "調べておきます"],
+              "distractors": ["閉まります", "じゃないです"],
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
             },
             {
               "id": "q7",
@@ -679,7 +678,7 @@
                 "before": "もう",
                 "after": "か。"
               },
-              "choices": ["よやくしました", "開きました", "こわれました"],
+              "choices": ["よやくしました", "こわれました", "閉まりました"],
               "answer": "よやくしました",
               "items": ["vocab:mou", "vocab:yoyakushimasu"]
             },
@@ -687,27 +686,27 @@
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Saya cari tahu jalannya dulu."
+                "id": "Saya siap-siap dulu."
               },
               "choices": [
-                "道を調べておきます。",
-                "この道をまっすぐ行ってください。",
-                "道を聞いてもいいですか。"
+                "じゅんびをしておきます。",
+                "りょこうのじゅんびをします。",
+                "道を調べておきます。"
               ],
-              "answer": "道を調べておきます。",
-              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
+              "answer": "じゅんびをしておきます。",
+              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "じゅんびをしておきます",
+              "audioText": "きっぷをかっておきます",
               "choices": [
-                "じゅんびをしておきます。",
-                "母がパーティーのじゅんびをしてくれました。",
-                "あしたのじゅんびをしなければなりません。"
+                "きっぷを買っておきます。",
+                "きっぷを買いたいんですが、どうやって買いますか。",
+                "きっぷを見せてください。"
               ],
-              "answer": "じゅんびをしておきます。",
-              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"]
+              "answer": "きっぷを買っておきます。",
+              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
             },
             {
               "id": "q10",
@@ -716,32 +715,32 @@
                 "id": "Sudah pesan?"
               },
               "tokens": ["もう", "よやくしました", "か"],
-              "distractors": ["けします", "から"],
+              "distractors": ["よやくします", "で"],
               "items": ["vocab:mou", "vocab:yoyakushimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "じゅんびをしておきます。",
-                "audioText": "じゅんびをしておきます"
+                "jp": "旅館をよやくしておきます。",
+                "audioText": "りょかんをよやくしておきます"
               },
-              "tokens": ["Saya", "siap-siap", "dulu"],
-              "distractors": ["pintu", "nenek", "sushi"],
-              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"],
+              "tokens": ["Saya", "pesan", "penginapannya", "dulu"],
+              "distractors": ["pintu", "peron", "sumpit"],
+              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya pesan penginapannya dulu.",
-                "before": "旅館を",
+                "id": "Saya cari tahu jalannya dulu.",
+                "before": "道を",
                 "after": "。"
               },
-              "choices": ["よやくしておきます", "調べておきます", "あけておきます"],
-              "answer": "よやくしておきます",
-              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"],
+              "choices": ["調べておきます", "よやくしておきます", "買っておきます"],
+              "answer": "調べておきます",
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"],
               "bare": true
             }
           ]
@@ -756,8 +755,8 @@
               },
               "choices": [
                 "電気がけしてあります。",
-                "ここに名前が書いてあります。",
-                "まどがあけてあります。"
+                "まどがあけてあります。",
+                "ここに名前が書いてあります。"
               ],
               "answer": "電気がけしてあります。",
               "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
@@ -766,147 +765,147 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Saya cari tahu jalannya dulu."
+                "id": "Sudah, kemarin saya pesan duluan."
               },
-              "tokens": ["道", "を", "調べておきます"],
-              "distractors": ["閉まります", "よ"],
-              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
+              "tokens": ["はい", "きのう", "よやくして", "おきました"],
+              "distractors": ["閉まります", "を"],
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:hai",
+                "vocab:kinou",
+                "vocab:yoyakushimasu",
+                "vocab:okimasu-put"
+              ]
             },
             {
               "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya taruh air di kulkas dulu.",
+                "before": "れいぞうこに水を",
+                "after": "。"
+              },
+              "choices": ["入れておきます", "調べておきます", "よやくしておきます"],
+              "answer": "入れておきます",
+              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Sudah pesan?"
+              },
+              "choices": [
+                "もうよやくしましたか。",
+                "もうひるごはんを食べましたか。",
+                "もう帰ってもいいですか。"
+              ],
+              "answer": "もうよやくしましたか。",
+              "items": ["vocab:mou", "vocab:yoyakushimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "きっぷを買っておきます。",
+                "audioText": "きっぷをかっておきます"
+              },
+              "tokens": ["Saya", "beli", "tiketnya", "dulu"],
+              "distractors": ["pintu", "pelajar", "taksi"],
+              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "みちをしらべておきます",
+              "choices": [
+                "道を調べておきます。",
+                "道をわたってください。",
+                "駅までの道をおしえてください。"
+              ],
+              "answer": "道を調べておきます。",
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
+            },
+            {
+              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Bagaimana kalau jendelanya saya buka dulu?",
                 "before": "まどをあけて",
                 "after": "。"
               },
-              "choices": ["おきましょうか", "こわれましょうか", "けしましょうか"],
+              "choices": ["おきましょうか", "調べましょうか", "こわれましょうか"],
               "answer": "おきましょうか",
               "items": ["vocab:mado", "vocab:akemasu", "vocab:okimasu-put"]
             },
             {
-              "id": "q4",
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya cari tahu jalannya dulu."
+              },
+              "tokens": ["道", "を", "調べておきます"],
+              "distractors": ["こわれます", "じゃないです"],
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "れいぞうこに水を入れておきます。",
+                "audioText": "れいぞうこにみずをいれておきます"
+              },
+              "choices": [
+                "Saya taruh air di kulkas dulu.",
+                "Di kulkas ada jus, kue, dan lain-lain.",
+                "Di kulkas ada apa?"
+              ],
+              "answer": "Saya taruh air di kulkas dulu.",
+              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "まどをあけておきましょうか",
+              "choices": [
+                "まどをあけておきましょうか。",
+                "まどをあけてください。",
+                "まどがあけてあります。"
+              ],
+              "answer": "まどをあけておきましょうか。",
+              "items": ["vocab:mado", "vocab:akemasu", "vocab:okimasu-put"]
+            },
+            {
+              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Saya beli tiketnya dulu."
               },
               "choices": [
                 "きっぷを買っておきます。",
-                "きっぷを買いたいんですが、どうやって買いますか。",
-                "駅できっぷを買いました。"
+                "きっぷを買ってから、入ってください。",
+                "お金を入れると、きっぷが出ます。"
               ],
               "answer": "きっぷを買っておきます。",
-              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "れいぞうこに水を入れておきます。",
-                "audioText": "れいぞうこにみずをいれておきます"
-              },
-              "tokens": ["Saya", "taruh", "air", "di", "kulkas", "dulu"],
-              "distractors": ["pintu", "sekolah", "foto"],
-              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "もうよやくしましたか",
-              "choices": [
-                "もうよやくしましたか。",
-                "もうしゅくだいをしましたか。",
-                "もうにもつをおくりましたか。"
-              ],
-              "answer": "もうよやくしましたか。",
-              "items": ["vocab:mou", "vocab:yoyakushimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Sudah, kemarin saya pesan duluan.",
-                "before": "はい、きのう",
-                "after": "おきました。"
-              },
-              "choices": ["よやくして", "調べて", "開いて"],
-              "answer": "よやくして",
-              "items": [
-                "pattern:te-okimasu",
-                "vocab:hai",
-                "vocab:kinou",
-                "vocab:yoyakushimasu",
-                "vocab:okimasu-put"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Sudah, kemarin saya pesan duluan."
-              },
-              "tokens": ["はい", "きのう", "よやくして", "おきました"],
-              "distractors": ["開きます", "へ"],
-              "items": [
-                "pattern:te-okimasu",
-                "vocab:hai",
-                "vocab:kinou",
-                "vocab:yoyakushimasu",
-                "vocab:okimasu-put"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "きっぷを買っておきます。",
-                "audioText": "きっぷをかっておきます"
-              },
-              "choices": [
-                "Saya beli tiketnya dulu.",
-                "Saya membeli tiket pakai kartu.",
-                "Bagaimana cara membeli tiket kereta?"
-              ],
-              "answer": "Saya beli tiketnya dulu.",
-              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "れいぞうこにみずをいれておきます",
-              "choices": [
-                "れいぞうこに水を入れておきます。",
-                "れいぞうこの中に水があります。",
-                "水を買いに行きます。"
-              ],
-              "answer": "れいぞうこに水を入れておきます。",
-              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya cari tahu jalannya dulu."
-              },
-              "choices": [
-                "道を調べておきます。",
-                "道をわたるとき、気をつけてください。",
-                "この道をまっすぐ行ってください。"
-              ],
-              "answer": "道を調べておきます。",
-              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"],
+              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "もうよやくしましたか。",
-                "audioText": "もうよやくしましたか"
+                "jp": "はい、きのうよやくしておきました。",
+                "audioText": "はい、きのうよやくしておきました"
               },
-              "tokens": ["Sudah", "pesan"],
-              "distractors": ["pintu", "murah", "pelajar"],
-              "items": ["vocab:mou", "vocab:yoyakushimasu"],
+              "tokens": ["Sudah", "kemarin", "saya", "pesan", "duluan"],
+              "distractors": ["pintu", "pensil", "taman"],
+              "items": [
+                "pattern:te-okimasu",
+                "vocab:hai",
+                "vocab:kinou",
+                "vocab:yoyakushimasu",
+                "vocab:okimasu-put"
+              ],
               "bare": true
             }
           ]
@@ -921,8 +920,8 @@
               },
               "choices": [
                 "道を調べておきます。",
-                "道をわたるとき、気をつけてください。",
-                "この道をまっすぐ行ってください。"
+                "道を聞いてもいいですか。",
+                "駅までの道をおしえてください。"
               ],
               "answer": "道を調べておきます。",
               "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
@@ -931,28 +930,59 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Di sini sudah tertulis nama."
+                "id": "Jendelanya sudah dibuka."
               },
-              "tokens": ["ここ", "に", "名前", "が", "書いて", "あります"],
-              "distractors": ["けします", "んですか"],
-              "items": [
-                "pattern:te-arimasu",
-                "vocab:koko",
-                "vocab:namae",
-                "vocab:kakimasu",
-                "vocab:arimasu"
-              ]
+              "tokens": ["まど", "が", "あけて", "あります"],
+              "distractors": ["閉まります", "ね"],
+              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Sudah, kemarin saya pesan duluan.",
-                "before": "はい、きのう",
-                "after": "おきました。"
+                "id": "Saya taruh air di kulkas dulu.",
+                "before": "",
+                "after": "に水を入れておきます。"
               },
-              "choices": ["よやくして", "調べて", "開いて"],
-              "answer": "よやくして",
+              "choices": ["れいぞうこ", "電気", "ドア"],
+              "answer": "れいぞうこ",
+              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya siap-siap dulu."
+              },
+              "choices": [
+                "じゅんびをしておきます。",
+                "りょこうのじゅんびをします。",
+                "旅館をよやくしておきます。"
+              ],
+              "answer": "じゅんびをしておきます。",
+              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "旅館をよやくしておきます。",
+                "audioText": "りょかんをよやくしておきます"
+              },
+              "tokens": ["Saya", "pesan", "penginapannya", "dulu"],
+              "distractors": ["pintu", "hiragana", "radio"],
+              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "はい、きのうよやくしておきました",
+              "choices": [
+                "はい、きのうよやくしておきました。",
+                "はい、おちゃを飲みます。",
+                "はい、ふっています。"
+              ],
+              "answer": "はい、きのうよやくしておきました。",
               "items": [
                 "pattern:te-okimasu",
                 "vocab:hai",
@@ -962,28 +992,15 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L04",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "id": "Saya taruh air di kulkas dulu."
+                "id": "Kuncinya sudah ditaruh di atas meja.",
+                "before": "かぎはつくえの",
+                "after": "においてあります。"
               },
-              "choices": [
-                "れいぞうこに水を入れておきます。",
-                "水を買いに行きます。",
-                "れいぞうこの中に水があります。"
-              ],
-              "answer": "れいぞうこに水を入れておきます。",
-              "items": ["pattern:te-okimasu", "vocab:reizouko", "vocab:mizu", "vocab:iremasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "かぎはつくえの上においてあります。",
-                "audioText": "かぎはつくえのうえにおいてあります"
-              },
-              "tokens": ["Kuncinya", "sudah", "ditaruh", "di", "atas", "meja"],
-              "distractors": ["pintu", "sangat", "sweter"],
+              "choices": ["上", "ドア", "電気"],
+              "answer": "上",
               "items": [
                 "pattern:te-arimasu",
                 "vocab:kagi",
@@ -994,52 +1011,13 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "りょかんをよやくしておきます",
-              "choices": [
-                "旅館をよやくしておきます。",
-                "まどをあけておきましょうか。",
-                "れいぞうこに水を入れておきます。"
-              ],
-              "answer": "旅館をよやくしておきます。",
-              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Jendelanya sudah dibuka.",
-                "before": "まどが",
-                "after": "あります。"
-              },
-              "choices": ["あけて", "よやくして", "閉まって"],
-              "answer": "あけて",
-              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
-            },
-            {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Saya siap-siap dulu."
+                "id": "Di sini sudah tertulis nama."
               },
-              "tokens": ["じゅんび", "を", "しておきます"],
-              "distractors": ["閉まります", "ながら"],
-              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "ここに名前が書いてあります。",
-                "audioText": "ここになまえがかいてあります"
-              },
-              "choices": [
-                "Di sini sudah tertulis nama.",
-                "Tolong tulis nama di sini.",
-                "Di sini ada meja."
-              ],
-              "answer": "Di sini sudah tertulis nama.",
+              "tokens": ["ここ", "に", "名前", "が", "書いて", "あります"],
+              "distractors": ["よやくします", "じゃないです"],
               "items": [
                 "pattern:te-arimasu",
                 "vocab:koko",
@@ -1049,16 +1027,31 @@
               ]
             },
             {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "じゅんびをしておきます。",
+                "audioText": "じゅんびをしておきます"
+              },
+              "choices": [
+                "Saya siap-siap dulu.",
+                "Saya bersiap untuk perjalanan.",
+                "Saya beli tiketnya dulu."
+              ],
+              "answer": "Saya siap-siap dulu.",
+              "items": ["pattern:te-okimasu", "vocab:junbi", "vocab:shimasu"]
+            },
+            {
               "id": "q10",
               "type": "L02",
-              "audioText": "まどがあけてあります",
+              "audioText": "りょかんをよやくしておきます",
               "choices": [
-                "まどがあけてあります。",
-                "ここに名前が書いてあります。",
-                "まどが開いていますか。"
+                "旅館をよやくしておきます。",
+                "道を調べておきます。",
+                "れいぞうこに水を入れておきます。"
               ],
-              "answer": "まどがあけてあります。",
-              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
+              "answer": "旅館をよやくしておきます。",
+              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
             },
             {
               "id": "q11",
@@ -1068,8 +1061,8 @@
               },
               "choices": [
                 "はい、きのうよやくしておきました。",
-                "きのう何時におきましたか。",
-                "はい、カード、だいじょうぶです。"
+                "はい、さいふです。",
+                "はい、ふっています。"
               ],
               "answer": "はい、きのうよやくしておきました。",
               "items": [
@@ -1085,12 +1078,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "旅館をよやくしておきます。",
-                "audioText": "りょかんをよやくしておきます"
+                "jp": "まどがあけてあります。",
+                "audioText": "まどがあけてあります"
               },
-              "tokens": ["Saya", "pesan", "penginapannya", "dulu"],
-              "distractors": ["pintu", "membantu", "uang"],
-              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"],
+              "tokens": ["Jendelanya", "sudah", "dibuka"],
+              "distractors": ["pintu", "uang", "lima"],
+              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"],
               "bare": true
             }
           ]
@@ -1128,7 +1121,7 @@
                 "jp": "こわします",
                 "audioText": "こわします"
               },
-              "choices": ["merusak", "mencari tahu, memeriksa", "tertutup"],
+              "choices": ["merusak", "memesan (tempat)", "rusak"],
               "answer": "merusak",
               "items": ["vocab:kowashimasu"]
             },
@@ -1150,7 +1143,7 @@
               "prompt": {
                 "id": "gunting"
               },
-              "choices": ["はさみ", "ドア", "電気", "よやくします"],
+              "choices": ["はさみ", "よやくします", "でんち", "ドア"],
               "answer": "はさみ",
               "items": ["vocab:hasami"]
             },
@@ -1164,7 +1157,7 @@
               "choices": [
                 "Waduh, dompet saya ketinggalan.",
                 "Dompet saya ketinggalan.",
-                "Saya pesan penginapannya dulu."
+                "Jusnya saya habiskan."
               ],
               "answer": "Waduh, dompet saya ketinggalan.",
               "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
@@ -1173,37 +1166,37 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli baterai dulu."
+                "id": "Saya merusak kameranya."
               },
-              "tokens": ["でんち", "を", "買っておきます"],
-              "distractors": ["開きます", "より"],
-              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
+              "tokens": ["カメラ", "を", "こわしてしまいました"],
+              "distractors": ["ドア", "で"],
+              "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Guntingku terlanjur hilang.",
-                "before": "",
-                "after": "をなくしてしまいました。"
+                "id": "Kunci saya hilang.",
+                "before": "かぎを",
+                "after": "。"
               },
-              "choices": ["はさみ", "でんち", "電気"],
-              "answer": "はさみ",
-              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
+              "choices": ["なくしてしまいました", "こわしてしまいました", "食べてしまいました"],
+              "answer": "なくしてしまいました",
+              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Kunci saya hilang."
+                "id": "Guntingku terlanjur hilang."
               },
               "choices": [
-                "かぎをなくしてしまいました。",
                 "はさみをなくしてしまいました。",
-                "道を調べておきます。"
+                "かぎをなくしてしまいました。",
+                "カメラをこわしてしまいました。"
               ],
-              "answer": "かぎをなくしてしまいました。",
-              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
+              "answer": "はさみをなくしてしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
             },
             {
               "id": "q8",
@@ -1213,30 +1206,30 @@
                 "audioText": "どうしたんですか"
               },
               "tokens": ["Ada", "apa"],
-              "distractors": ["pintu", "baterai", "gunting"],
+              "distractors": ["baterai", "pintu", "gunting"],
               "items": ["vocab:dou", "vocab:shimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "カメラをこわしてしまいました",
+              "audioText": "でんちをかっておきます",
               "choices": [
-                "カメラをこわしてしまいました。",
-                "このカメラをください。",
-                "そのカメラをみせてください。"
+                "でんちを買っておきます。",
+                "きっぷを買っておきます。",
+                "まどをあけておきましょうか。"
               ],
-              "answer": "カメラをこわしてしまいました。",
-              "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
+              "answer": "でんちを買っておきます。",
+              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya merusak kameranya."
+                "id": "Kunci saya hilang."
               },
-              "tokens": ["カメラ", "を", "こわしてしまいました"],
-              "distractors": ["けします", "へ"],
-              "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
+              "tokens": ["かぎ", "を", "なくしてしまいました"],
+              "distractors": ["こわれます", "や"],
+              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
             },
             {
               "id": "q11",
@@ -1255,12 +1248,16 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "どうしたんですか。",
-                "audioText": "どうしたんですか"
+                "jp": "でんちを買っておきます。",
+                "audioText": "でんちをかっておきます"
               },
-              "choices": ["Ada apa?", "Kapalnya berangkat jam berapa?", "Kemarin ngapain?"],
-              "answer": "Ada apa?",
-              "items": ["vocab:dou", "vocab:shimasu"],
+              "choices": [
+                "Saya beli baterai dulu.",
+                "Saya beli tiketnya dulu.",
+                "Saya pesan penginapannya dulu."
+              ],
+              "answer": "Saya beli baterai dulu.",
+              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -1275,8 +1272,8 @@
               },
               "choices": [
                 "カメラをこわしてしまいました。",
-                "このカメラをください。",
-                "そのカメラをみせてください。"
+                "そのカメラをみせてください。",
+                "このカメラをつかってもいいですか。"
               ],
               "answer": "カメラをこわしてしまいました。",
               "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
@@ -1289,7 +1286,7 @@
                 "before": "",
                 "after": "を買っておきます。"
               },
-              "choices": ["でんち", "ドア", "はさみ"],
+              "choices": ["でんち", "はさみ", "電気"],
               "answer": "でんち",
               "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
             },
@@ -1303,7 +1300,7 @@
               "choices": [
                 "Guntingku terlanjur hilang.",
                 "Kunci saya hilang.",
-                "Saya pesan penginapannya dulu."
+                "Bagaimana kalau jendelanya saya buka dulu?"
               ],
               "answer": "Guntingku terlanjur hilang.",
               "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
@@ -1312,112 +1309,112 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kuenya saya habiskan semua."
+                "id": "Jusnya saya habiskan."
               },
-              "tokens": ["ケーキ", "を", "ぜんぶ", "食べてしまいました"],
-              "distractors": ["けします", "へ"],
-              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
+              "tokens": ["ジュース", "を", "ぜんぶ", "飲んでしまいました"],
+              "distractors": ["調べます", "も"],
+              "items": ["pattern:te-shimaimashita", "vocab:juusu", "vocab:zenbu", "vocab:nomimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Waduh, dompet saya ketinggalan.",
-                "before": "",
-                "after": "をわすれてしまいました。"
+                "id": "Kameranya rusak, nih.",
+                "before": "カメラが",
+                "after": "んです。"
               },
-              "choices": ["さいふ", "かぎ", "ケータイ"],
-              "answer": "さいふ",
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
+              "choices": ["こわれた", "こわした", "調べた"],
+              "answer": "こわれた",
+              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Maaf."
+                "id": "Tidak apa-apa kok."
               },
               "choices": [
-                "ごめんなさい。",
-                "やまださん、ごめんなさい。",
-                "リナさん、ごめんなさい。"
+                "だいじょうぶですよ。",
+                "ふねはバスよりはやいですよ。",
+                "あさは人がすくないですよ。"
               ],
-              "answer": "ごめんなさい。",
-              "items": ["vocab:gomennasai"]
+              "answer": "だいじょうぶですよ。",
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "だいじょうぶですよ。",
-                "audioText": "だいじょうぶですよ"
+                "jp": "さいふをわすれてしまいました。",
+                "audioText": "さいふをわすれてしまいました"
               },
-              "tokens": ["Tidak", "apa-apa", "kok"],
+              "tokens": ["Waduh", "dompet", "saya", "ketinggalan"],
               "distractors": ["baterai", "gunting", "pintu"],
-              "items": ["pattern:yo", "vocab:daijoubu"]
+              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "カメラがこわれたんです",
+              "audioText": "ケーキをぜんぶたべてしまいました",
               "choices": [
-                "カメラがこわれたんです。",
-                "のどがかわいたんです。",
-                "カメラがほしいですか。"
+                "ケーキをぜんぶ食べてしまいました。",
+                "ジュースをぜんぶ飲んでしまいました。",
+                "ケーキを二つください。"
               ],
-              "answer": "カメラがこわれたんです。",
-              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
+              "answer": "ケーキをぜんぶ食べてしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Jusnya saya habiskan.",
-                "before": "ジュースをぜんぶ",
+                "id": "Maaf.",
+                "before": "",
                 "after": "。"
               },
-              "choices": ["飲んでしまいました", "こわしてしまいました", "なくしてしまいました"],
-              "answer": "飲んでしまいました",
-              "items": ["pattern:te-shimaimashita", "vocab:juusu", "vocab:zenbu", "vocab:nomimasu"]
+              "choices": ["ごめんなさい", "どういたしまして", "すみません"],
+              "answer": "ごめんなさい",
+              "items": ["vocab:gomennasai"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Waduh, dompet saya ketinggalan."
+                "id": "Kuenya saya habiskan semua."
               },
-              "tokens": ["さいふ", "を", "わすれてしまいました"],
-              "distractors": ["開きます", "な"],
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
+              "tokens": ["ケーキ", "を", "ぜんぶ", "食べてしまいました"],
+              "distractors": ["閉まります", "より"],
+              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "ケーキをぜんぶ食べてしまいました。",
-                "audioText": "ケーキをぜんぶたべてしまいました"
+                "jp": "さいふをわすれてしまいました。",
+                "audioText": "さいふをわすれてしまいました"
               },
               "choices": [
-                "Kuenya saya habiskan semua.",
-                "Jusnya saya habiskan.",
-                "Permisi, saya minta kue."
+                "Waduh, dompet saya ketinggalan.",
+                "Dompet saya ketinggalan.",
+                "Jusnya saya habiskan."
               ],
-              "answer": "Kuenya saya habiskan semua.",
-              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"],
+              "answer": "Waduh, dompet saya ketinggalan.",
+              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kameranya rusak, nih."
+                "id": "Jusnya saya habiskan."
               },
               "choices": [
-                "カメラがこわれたんです。",
-                "カメラがほしいですか。",
-                "カメラがほしいです。"
+                "ジュースをぜんぶ飲んでしまいました。",
+                "ケーキをぜんぶ食べてしまいました。",
+                "ジュースをください。"
               ],
-              "answer": "カメラがこわれたんです。",
-              "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"],
+              "answer": "ジュースをぜんぶ飲んでしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:juusu", "vocab:zenbu", "vocab:nomimasu"],
               "bare": true
             }
           ]
@@ -1446,7 +1443,7 @@
                 "before": "",
                 "after": "をなくしてしまいました。"
               },
-              "choices": ["はさみ", "電気", "ドア"],
+              "choices": ["はさみ", "でんち", "電気"],
               "answer": "はさみ",
               "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
             },
@@ -1457,30 +1454,53 @@
                 "id": "Ada apa?"
               },
               "tokens": ["どう", "した", "んですか"],
-              "distractors": ["はさみ", "が"],
+              "distractors": ["はさみ", "ながら"],
               "items": ["vocab:dou", "vocab:shimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Pintunya tertutup.",
-                "before": "",
-                "after": "が閉まっています。"
+                "id": "Kuenya saya habiskan semua.",
+                "before": "ケーキをぜんぶ",
+                "after": "。"
               },
-              "choices": ["ドア", "でんち", "はさみ"],
-              "answer": "ドア",
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+              "choices": ["食べてしまいました", "こわしてしまいました", "飲んでしまいました"],
+              "answer": "食べてしまいました",
+              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kursi ini rusak."
+                "id": "Pintunya tertutup."
               },
               "choices": [
+                "ドアが閉まっています。",
+                "ドアが開いています。",
+                "店はもう閉まっていますよ。"
+              ],
+              "answer": "ドアが閉まっています。",
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "カメラをこわしてしまいました。",
+                "audioText": "カメラをこわしてしまいました"
+              },
+              "tokens": ["Saya", "merusak", "kameranya"],
+              "distractors": ["gunting", "baterai", "pintu"],
+              "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "このいすはこわれています",
+              "choices": [
                 "このいすはこわれています。",
-                "ねこはいすの後ろにいます。",
+                "このいすは古いです。",
                 "店はもう閉まっていますよ。"
               ],
               "answer": "このいすはこわれています。",
@@ -1493,86 +1513,73 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "カメラをこわしてしまいました。",
-                "audioText": "カメラをこわしてしまいました"
-              },
-              "tokens": ["Saya", "merusak", "kameranya"],
-              "distractors": ["pintu", "gunting", "baterai"],
-              "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ケーキをぜんぶたべてしまいました",
-              "choices": [
-                "ケーキをぜんぶ食べてしまいました。",
-                "ジュースをぜんぶ飲んでしまいました。",
-                "すみません、ケーキをください。"
-              ],
-              "answer": "ケーキをぜんぶ食べてしまいました。",
-              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
-            },
-            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Tidak apa-apa kok.",
-                "before": "",
-                "after": "ですよ。"
+                "id": "Kunci saya hilang.",
+                "before": "かぎを",
+                "after": "。"
               },
-              "choices": ["だいじょうぶ", "はい", "ありがとうございます"],
-              "answer": "だいじょうぶ",
-              "items": ["pattern:yo", "vocab:daijoubu"]
+              "choices": ["なくしてしまいました", "こわしてしまいました", "わすれてしまいました"],
+              "answer": "なくしてしまいました",
+              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kunci saya hilang."
+                "id": "Tidak apa-apa kok."
               },
-              "tokens": ["かぎ", "を", "なくしてしまいました"],
-              "distractors": ["開きます", "に"],
-              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
+              "tokens": ["だいじょうぶ", "です", "よ"],
+              "distractors": ["でんち", "んです"],
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "ドアが閉まっています。",
-                "audioText": "ドアがしまっています"
+                "jp": "ケーキをぜんぶ食べてしまいました。",
+                "audioText": "ケーキをぜんぶたべてしまいました"
               },
-              "choices": ["Pintunya tertutup.", "Pintunya terbuka.", "Apakah jendelanya terbuka?"],
-              "answer": "Pintunya tertutup.",
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+              "choices": [
+                "Kuenya saya habiskan semua.",
+                "Jusnya saya habiskan.",
+                "Permisi, saya minta kue."
+              ],
+              "answer": "Kuenya saya habiskan semua.",
+              "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Tidak apa-apa kok."
+                "id": "Ada apa?"
               },
               "choices": [
-                "だいじょうぶですよ。",
-                "あしたはたんじょうびですよ。",
-                "だいじょうぶですか。"
+                "どうしたんですか。",
+                "ひろしまのラーメンはどうですか。",
+                "みやじまの天気はどうでしたか。"
               ],
-              "answer": "だいじょうぶですよ。",
-              "items": ["pattern:yo", "vocab:daijoubu"],
+              "answer": "どうしたんですか。",
+              "items": ["vocab:dou", "vocab:shimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "どうしたんですか。",
-                "audioText": "どうしたんですか"
+                "jp": "このいすはこわれています。",
+                "audioText": "このいすはこわれています"
               },
-              "tokens": ["Ada", "apa"],
+              "tokens": ["Kursi", "ini", "rusak"],
               "distractors": ["gunting", "pintu", "baterai"],
-              "items": ["vocab:dou", "vocab:shimasu"],
+              "items": [
+                "pattern:te-imasu-keadaan",
+                "vocab:kono",
+                "vocab:isu",
+                "vocab:kowaremasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -1640,59 +1647,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli tiketnya dulu."
+                "id": "Persiapannya sudah beres?"
               },
-              "tokens": ["きっぷ", "を", "買っておきます"],
-              "distractors": ["電気", "に"],
-              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
+              "tokens": ["じゅんび", "は", "もう", "できました", "か"],
+              "distractors": ["電気", "んです"],
+              "items": ["vocab:junbi", "vocab:mou", "vocab:dekimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya cari tahu jalannya dulu.",
-                "before": "道を",
-                "after": "。"
+                "id": "Barang-barangnya sudah dimasukkan ke tas.",
+                "before": "",
+                "after": "はかばんに入れてあります。"
               },
-              "choices": ["調べておきます", "よやくしておきます", "入れておきます"],
-              "answer": "調べておきます",
-              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Ya, sudah beres."
-              },
-              "choices": [
-                "はい、もうできました。",
-                "じゅんびはもうできましたか。",
-                "はい、もう食べました。"
-              ],
-              "answer": "はい、もうできました。",
-              "items": ["vocab:hai", "vocab:mou", "vocab:dekimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "じゅんびはもうできましたか。",
-                "audioText": "じゅんびはもうできましたか"
-              },
-              "tokens": ["Persiapannya", "sudah", "beres"],
-              "distractors": ["gunting", "baterai", "pintu"],
-              "items": ["vocab:junbi", "vocab:mou", "vocab:dekimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "にもつはかばんにいれてあります",
-              "choices": [
-                "にもつはかばんに入れてあります。",
-                "さいふはかばんの中にあります。",
-                "かぎはつくえの上においてあります。"
-              ],
-              "answer": "にもつはかばんに入れてあります。",
+              "choices": ["にもつ", "電気", "でんち"],
+              "answer": "にもつ",
               "items": [
                 "pattern:te-arimasu",
                 "vocab:nimotsu",
@@ -1700,6 +1670,43 @@
                 "vocab:iremasu",
                 "vocab:arimasu"
               ]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya cari tahu jalannya dulu."
+              },
+              "choices": [
+                "道を調べておきます。",
+                "道を聞いてもいいですか。",
+                "駅までの道をおしえてください。"
+              ],
+              "answer": "道を調べておきます。",
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "はい、もうできました。",
+                "audioText": "はい、もうできました"
+              },
+              "tokens": ["Ya", "sudah", "beres"],
+              "distractors": ["baterai", "gunting", "pintu"],
+              "items": ["vocab:hai", "vocab:mou", "vocab:dekimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "きっぷをかっておきます",
+              "choices": [
+                "きっぷを買っておきます。",
+                "でんちを買っておきます。",
+                "このボタンをおすと、きっぷが出ます。"
+              ],
+              "answer": "きっぷを買っておきます。",
+              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
             },
             {
               "id": "q9",
@@ -1709,7 +1716,7 @@
                 "before": "旅館を",
                 "after": "。"
               },
-              "choices": ["よやくしておきます", "調べておきます", "入れておきます"],
+              "choices": ["よやくしておきます", "調べておきます", "読んでおきます"],
               "answer": "よやくしておきます",
               "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
             },
@@ -1717,47 +1724,41 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Barang-barangnya sudah dimasukkan ke tas."
+                "id": "Saya pesan penginapannya dulu."
               },
-              "tokens": ["にもつ", "は", "かばん", "に", "入れて", "あります"],
-              "distractors": ["こわれます", "ね"],
-              "items": [
-                "pattern:te-arimasu",
-                "vocab:nimotsu",
-                "vocab:kaban",
-                "vocab:iremasu",
-                "vocab:arimasu"
-              ]
+              "tokens": ["旅館", "を", "よやくしておきます"],
+              "distractors": ["けします", "や"],
+              "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "きっぷを買っておきます。",
-                "audioText": "きっぷをかっておきます"
+                "jp": "道を調べておきます。",
+                "audioText": "みちをしらべておきます"
               },
               "choices": [
-                "Saya beli tiketnya dulu.",
-                "Saya beli baterai dulu.",
-                "Saya membeli tiket di stasiun."
+                "Saya cari tahu jalannya dulu.",
+                "Tolong seberangi jalannya.",
+                "Tolong beri tahu jalan ke stasiun."
               ],
-              "answer": "Saya beli tiketnya dulu.",
-              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"],
+              "answer": "Saya cari tahu jalannya dulu.",
+              "items": ["pattern:te-okimasu", "vocab:michi", "vocab:shirabemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Persiapannya sudah beres?"
+                "id": "Saya beli tiketnya dulu."
               },
               "choices": [
-                "じゅんびはもうできましたか。",
-                "店はもう閉まっていますよ。",
-                "もうよやくしましたか。"
+                "きっぷを買っておきます。",
+                "でんちを買っておきます。",
+                "お金を入れてから、きっぷをとります。"
               ],
-              "answer": "じゅんびはもうできましたか。",
-              "items": ["vocab:junbi", "vocab:mou", "vocab:dekimasu"],
+              "answer": "きっぷを買っておきます。",
+              "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -1827,10 +1828,36 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
+                "id": "Pintunya tertutup."
+              },
+              "tokens": ["ドア", "が", "閉まって", "います"],
+              "distractors": ["こわします", "んです"],
+              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Jendelanya sudah dibuka.",
+                "before": "まどがあけて",
+                "after": "。"
+              },
+              "choices": ["あります", "けします", "調べます"],
+              "answer": "あります",
+              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
                 "id": "Kuncinya sudah ditaruh di atas meja."
               },
-              "tokens": ["かぎ", "は", "つくえ", "の", "上", "に", "おいて", "あります"],
-              "distractors": ["電気", "より"],
+              "choices": [
+                "かぎはつくえの上においてあります。",
+                "つくえの上に本があります。",
+                "つくえの上に何がありますか。"
+              ],
+              "answer": "かぎはつくえの上においてあります。",
               "items": [
                 "pattern:te-arimasu",
                 "vocab:kagi",
@@ -1841,52 +1868,14 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Jendelanya sudah dibuka.",
-                "before": "まどがあけて",
-                "after": "。"
-              },
-              "choices": ["あります", "閉まります", "こわします"],
-              "answer": "あります",
-              "items": ["pattern:te-arimasu", "vocab:mado", "vocab:akemasu", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Lampunya sudah dimatikan."
-              },
-              "choices": [
-                "電気がけしてあります。",
-                "まどがあけてあります。",
-                "ここに名前が書いてあります。"
-              ],
-              "answer": "電気がけしてあります。",
-              "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
-            },
-            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "はさみをなくしてしまいました。",
-                "audioText": "はさみをなくしてしまいました"
+                "jp": "店はもう閉まっていますよ。",
+                "audioText": "みせはもうしまっていますよ"
               },
-              "tokens": ["Guntingku", "terlanjur", "hilang"],
-              "distractors": ["baterai", "pintu", "tenggorokan"],
-              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "みせはもうしまっていますよ",
-              "choices": [
-                "店はもう閉まっていますよ。",
-                "ねこはベッドの上にいますよ。",
-                "じゅんびはもうできましたか。"
-              ],
-              "answer": "店はもう閉まっていますよ。",
+              "tokens": ["Tokonya", "sudah", "tutup", "lho"],
+              "distractors": ["gunting", "pintu", "baterai"],
               "items": [
                 "pattern:te-imasu-keadaan",
                 "vocab:mise",
@@ -1896,26 +1885,38 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "でんきがけしてあります",
+              "choices": [
+                "電気がけしてあります。",
+                "ここに名前が書いてあります。",
+                "まどがあけてあります。"
+              ],
+              "answer": "電気がけしてあります。",
+              "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya beli baterai dulu.",
+                "id": "Guntingku terlanjur hilang.",
                 "before": "",
-                "after": "を買っておきます。"
+                "after": "をなくしてしまいました。"
               },
-              "choices": ["でんち", "電気", "ドア"],
-              "answer": "でんち",
-              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
+              "choices": ["はさみ", "でんち", "ドア"],
+              "answer": "はさみ",
+              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Pintunya tertutup."
+                "id": "Saya beli baterai dulu."
               },
-              "tokens": ["ドア", "が", "閉まって", "います"],
-              "distractors": ["閉まります", "くれました"],
-              "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:shimarimasu", "vocab:imasu"]
+              "tokens": ["でんち", "を", "買っておきます"],
+              "distractors": ["けします", "に"],
+              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
             },
             {
               "id": "q11",
@@ -1933,22 +1934,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kuncinya sudah ditaruh di atas meja."
+                "id": "Guntingku terlanjur hilang."
               },
               "choices": [
-                "かぎはつくえの上においてあります。",
-                "かぎはつくえの上にありますよ。",
-                "私のかぎはどこにありますか。"
+                "はさみをなくしてしまいました。",
+                "かぎをなくしてしまいました。",
+                "まどをあけておきましょうか。"
               ],
-              "answer": "かぎはつくえの上においてあります。",
-              "items": [
-                "pattern:te-arimasu",
-                "vocab:kagi",
-                "vocab:tsukue",
-                "vocab:ue",
-                "vocab:okimasu-put",
-                "vocab:arimasu"
-              ],
+              "answer": "はさみをなくしてしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"],
               "bare": true
             }
           ]
@@ -1991,23 +1985,23 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Ada apa?"
+                "id": "Saya beli baterai dulu."
               },
-              "tokens": ["どう", "した", "んですか"],
-              "distractors": ["調べます", "じゃないです"],
-              "items": ["vocab:dou", "vocab:shimasu"]
+              "tokens": ["でんち", "を", "買っておきます"],
+              "distractors": ["こわします", "から"],
+              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Waduh, dompet saya ketinggalan.",
-                "before": "さいふを",
-                "after": "。"
+                "id": "Ada apa?",
+                "before": "どう",
+                "after": "んですか。"
               },
-              "choices": ["わすれてしまいました", "こわしてしまいました", "飲んでしまいました"],
-              "answer": "わすれてしまいました",
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
+              "choices": ["した", "よやくした", "調べた"],
+              "answer": "した",
+              "items": ["vocab:dou", "vocab:shimasu"]
             },
             {
               "id": "q5",
@@ -2017,8 +2011,8 @@
               },
               "choices": [
                 "じゅんびはもうできましたか。",
-                "はい、もうできました。",
-                "店はもう閉まっていますよ。"
+                "くすりはもう飲みましたか。",
+                "プレゼントはもう買いましたか。"
               ],
               "answer": "じゅんびはもうできましたか。",
               "items": ["vocab:junbi", "vocab:mou", "vocab:dekimasu"]
@@ -2027,87 +2021,83 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "だいじょうぶですよ。",
-                "audioText": "だいじょうぶですよ"
+                "jp": "かぎをなくしてしまいました。",
+                "audioText": "かぎをなくしてしまいました"
               },
-              "tokens": ["Tidak", "apa-apa", "kok"],
-              "distractors": ["pintu", "gunting", "baterai"],
-              "items": ["pattern:yo", "vocab:daijoubu"]
+              "tokens": ["Kunci", "saya", "hilang"],
+              "distractors": ["pintu", "baterai", "gunting"],
+              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "でんちをかっておきます",
+              "audioText": "さいふをわすれてしまいました",
               "choices": [
-                "でんちを買っておきます。",
-                "きっぷを買っておきます。",
-                "じゅんびをしておきます。"
+                "さいふをわすれてしまいました。",
+                "さいふをわすれたんです。",
+                "まどをあけておきましょうか。"
               ],
-              "answer": "でんちを買っておきます。",
-              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"]
+              "answer": "さいふをわすれてしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Maaf.",
+                "id": "Guntingku terlanjur hilang.",
                 "before": "",
-                "after": "。"
+                "after": "をなくしてしまいました。"
               },
-              "choices": ["ごめんなさい", "すみません", "ありがとうございます"],
-              "answer": "ごめんなさい",
-              "items": ["vocab:gomennasai"]
+              "choices": ["はさみ", "でんち", "電気"],
+              "answer": "はさみ",
+              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Guntingku terlanjur hilang."
+                "id": "Tidak apa-apa kok."
               },
-              "tokens": ["はさみ", "を", "なくしてしまいました"],
-              "distractors": ["開きます", "へ"],
-              "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
+              "tokens": ["だいじょうぶ", "です", "よ"],
+              "distractors": ["調べます", "から"],
+              "items": ["pattern:yo", "vocab:daijoubu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "かぎをなくしてしまいました。",
-                "audioText": "かぎをなくしてしまいました"
+                "jp": "ごめんなさい。",
+                "audioText": "ごめんなさい"
               },
-              "choices": [
-                "Kunci saya hilang.",
-                "Guntingku terlanjur hilang.",
-                "Kuncinya sudah ditaruh di atas meja."
-              ],
-              "answer": "Kunci saya hilang.",
-              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"]
+              "choices": ["Maaf.", "Maaf, Mbak Rina.", "Maaf, Bu Yamada."],
+              "answer": "Maaf.",
+              "items": ["vocab:gomennasai"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ada apa?"
+                "id": "Kunci saya hilang."
               },
               "choices": [
-                "どうしたんですか。",
-                "きのうの天気はどうでしたか。",
-                "ふねは何時に出るんですか。"
+                "かぎをなくしてしまいました。",
+                "はさみをなくしてしまいました。",
+                "かぎをわすれました。"
               ],
-              "answer": "どうしたんですか。",
-              "items": ["vocab:dou", "vocab:shimasu"],
+              "answer": "かぎをなくしてしまいました。",
+              "items": ["pattern:te-shimaimashita", "vocab:kagi", "vocab:nakushimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "さいふをわすれてしまいました。",
-                "audioText": "さいふをわすれてしまいました"
+                "jp": "でんちを買っておきます。",
+                "audioText": "でんちをかっておきます"
               },
-              "tokens": ["Waduh", "dompet", "saya", "ketinggalan"],
-              "distractors": ["pintu", "gunting", "baterai"],
-              "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"],
+              "tokens": ["Saya", "beli", "baterai", "dulu"],
+              "distractors": ["gunting", "pintu", "bank"],
+              "items": ["pattern:te-okimasu", "vocab:denchi", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -2125,7 +2115,7 @@
         "prompt": {
           "id": "merusak"
         },
-        "choices": ["こわします", "よやくします", "閉まります"],
+        "choices": ["こわします", "こわれます", "開きます"],
         "answer": "こわします",
         "items": ["vocab:kowashimasu"]
       },
@@ -2136,7 +2126,7 @@
           "jp": "開きます",
           "audioText": "あきます"
         },
-        "choices": ["terbuka", "memesan (tempat)", "mematikan, menghapus", "tertutup"],
+        "choices": ["terbuka", "memesan (tempat)", "mencari tahu, memeriksa", "tertutup"],
         "answer": "terbuka",
         "items": ["vocab:akimasu"]
       },
@@ -2145,30 +2135,49 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Di kasir, temanmu melihatmu panik. Dompetmu ketinggalan:",
-          "jp": "どうしたんですか。"
+          "id": "Kamu merusak kamera temanmu dan minta maaf. Temanmu menjawab:",
+          "jp": "カメラをこわしてしまいました。"
         },
         "choices": [
+          "だいじょうぶですよ。",
           "さいふをわすれてしまいました。",
-          "ケーキをぜんぶ食べてしまいました。",
-          "きっぷを買っておきます。"
+          "ドアが開いています。"
         ],
-        "answer": "さいふをわすれてしまいました。",
-        "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
+        "answer": "だいじょうぶですよ。",
+        "items": ["pattern:yo", "vocab:daijoubu"]
       },
       {
         "id": "t4",
         "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
+        "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Temanmu mau belanja, tapi tokonya sudah tutup."
+          "id": "Temanmu bertanya soal penginapan. Kamu sudah memesannya kemarin:",
+          "jp": "もうよやくしましたか。"
         },
         "choices": [
-          "店はもう閉まっていますよ。",
-          "ドアが開いています。",
-          "カメラがこわれたんです。"
+          "はい、きのうよやくしておきました。",
+          "道を調べておきます。",
+          "きっぷを買っておきます。"
         ],
-        "answer": "店はもう閉まっていますよ。",
+        "answer": "はい、きのうよやくしておきました。",
+        "items": [
+          "pattern:te-okimasu",
+          "vocab:hai",
+          "vocab:kinou",
+          "vocab:yoyakushimasu",
+          "vocab:okimasu-put"
+        ]
+      },
+      {
+        "id": "t5",
+        "type": "L09",
+        "prompt": {
+          "id": "Tokonya sudah tutup, lho.",
+          "before": "店はもう",
+          "after": "いますよ。"
+        },
+        "choices": ["閉まって", "開いて", "けして"],
+        "answer": "閉まって",
         "items": [
           "pattern:te-imasu-keadaan",
           "vocab:mise",
@@ -2178,43 +2187,116 @@
         ]
       },
       {
-        "id": "t5",
-        "type": "L09",
-        "prompt": {
-          "id": "Kuncinya sudah ditaruh di atas meja.",
-          "before": "かぎは",
-          "after": "の上においてあります。"
-        },
-        "choices": ["つくえ", "電気", "ドア"],
-        "answer": "つくえ",
-        "items": [
-          "pattern:te-arimasu",
-          "vocab:kagi",
-          "vocab:tsukue",
-          "vocab:ue",
-          "vocab:okimasu-put",
-          "vocab:arimasu"
-        ]
-      },
-      {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Bagaimana kalau jendelanya saya buka dulu?"
+          "id": "Persiapannya sudah beres?"
         },
-        "tokens": ["まど", "を", "あけて", "おきましょうか"],
-        "distractors": ["電気", "で"],
-        "items": ["vocab:mado", "vocab:akemasu", "vocab:okimasu-put"]
+        "tokens": ["じゅんび", "は", "もう", "できました", "か"],
+        "distractors": ["けします", "んですか"],
+        "items": ["vocab:junbi", "vocab:mou", "vocab:dekimasu"]
       },
       {
         "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Ya, sudah beres."
+        },
+        "choices": [
+          "はい、もうできました。",
+          "じゅんびはもうできましたか。",
+          "はい、もう食べました。"
+        ],
+        "answer": "はい、もうできました。",
+        "items": ["vocab:hai", "vocab:mou", "vocab:dekimasu"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "きっぷをかっておきます",
+        "choices": [
+          "きっぷを買っておきます。",
+          "でんちを買っておきます。",
+          "お金を入れてから、きっぷをとります。"
+        ],
+        "answer": "きっぷを買っておきます。",
+        "items": ["pattern:te-okimasu", "vocab:kippu", "vocab:kaimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "はさみをなくしてしまいました。",
+          "audioText": "はさみをなくしてしまいました"
+        },
+        "tokens": ["Guntingku", "terlanjur", "hilang"],
+        "distractors": ["baterai", "pintu", "berbicara"],
+        "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "さいふをわすれてしまいました。",
+          "audioText": "さいふをわすれてしまいました"
+        },
+        "choices": [
+          "Waduh, dompet saya ketinggalan.",
+          "Dompet saya ketinggalan.",
+          "Saya siap-siap dulu."
+        ],
+        "answer": "Waduh, dompet saya ketinggalan.",
+        "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:wasuremasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Ada apa?"
+        },
+        "tokens": ["どう", "した", "んですか"],
+        "distractors": ["はさみ", "だけ"],
+        "items": ["vocab:dou", "vocab:shimasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Apakah jendelanya terbuka?",
+          "before": "まどが",
+          "after": "いますか。"
+        },
+        "choices": ["開いて", "調べて", "よやくして"],
+        "answer": "開いて",
+        "items": [
+          "pattern:te-imasu-keadaan",
+          "pattern:desu-ka",
+          "vocab:mado",
+          "vocab:akimasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "カメラがこわれたんです",
+        "choices": [
+          "カメラがこわれたんです。",
+          "新しいカメラがほしいです。",
+          "なつやすみに新しいカメラがほしいです。"
+        ],
+        "answer": "カメラがこわれたんです。",
+        "items": ["pattern:ndesu", "vocab:kamera", "vocab:kowaremasu"]
+      },
+      {
+        "id": "t14",
         "type": "L04",
         "prompt": {
           "id": "Kursi ini rusak."
         },
         "choices": [
           "このいすはこわれています。",
-          "ねこはいすの後ろにいます。",
+          "このいすは古いです。",
           "店はもう閉まっていますよ。"
         ],
         "answer": "このいすはこわれています。",
@@ -2227,77 +2309,20 @@
         ]
       },
       {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "いいえ、しまっています",
-        "choices": [
-          "いいえ、閉まっています。",
-          "ドアが閉まっています。",
-          "店はもう閉まっていますよ。"
-        ],
-        "answer": "いいえ、閉まっています。",
-        "items": ["pattern:te-imasu-keadaan", "vocab:iie", "vocab:shimarimasu", "vocab:imasu"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "どうしたんですか。",
-          "audioText": "どうしたんですか"
-        },
-        "tokens": ["Ada", "apa"],
-        "distractors": ["pintu", "gunting", "baterai"],
-        "items": ["vocab:dou", "vocab:shimasu"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "まどが開いていますか。",
-          "audioText": "まどがあいていますか"
-        },
-        "choices": ["Apakah jendelanya terbuka?", "Pintunya terbuka.", "Siapa yang ada di taman?"],
-        "answer": "Apakah jendelanya terbuka?",
-        "items": [
-          "pattern:te-imasu-keadaan",
-          "pattern:desu-ka",
-          "vocab:mado",
-          "vocab:akimasu",
-          "vocab:imasu"
-        ]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Kuenya saya habiskan semua."
-        },
-        "tokens": ["ケーキ", "を", "ぜんぶ", "食べてしまいました"],
-        "distractors": ["調べます", "います"],
-        "items": ["pattern:te-shimaimashita", "vocab:keeki", "vocab:zenbu", "vocab:tabemasu"]
-      },
-      {
-        "id": "t12",
+        "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Lampunya sudah dimatikan.",
-          "before": "電気が",
-          "after": "あります。"
+          "id": "Maaf.",
+          "before": "",
+          "after": "。"
         },
-        "choices": ["けして", "調べて", "よやくして"],
-        "answer": "けして",
-        "items": ["pattern:te-arimasu", "vocab:denki", "vocab:keshimasu", "vocab:arimasu"]
+        "choices": ["ごめんなさい", "ありがとうございます", "どういたしまして"],
+        "answer": "ごめんなさい",
+        "items": ["vocab:gomennasai"],
+        "bare": true
       },
       {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "ドアがあいています",
-        "choices": ["ドアが開いています。", "まどが開いていますか。", "ドアが閉まっています。"],
-        "answer": "ドアが開いています。",
-        "items": ["pattern:te-imasu-keadaan", "vocab:doa", "vocab:akimasu", "vocab:imasu"]
-      },
-      {
-        "id": "t14",
+        "id": "t16",
         "type": "L04",
         "prompt": {
           "id": "Guntingku terlanjur hilang."
@@ -2305,49 +2330,28 @@
         "choices": [
           "はさみをなくしてしまいました。",
           "かぎをなくしてしまいました。",
-          "きっぷを買っておきます。"
+          "れいぞうこに水を入れておきます。"
         ],
         "answer": "はさみをなくしてしまいました。",
-        "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"]
-      },
-      {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Ada apa?",
-          "before": "どう",
-          "after": "んですか。"
-        },
-        "choices": ["した", "よやくした", "調べた"],
-        "answer": "した",
-        "items": ["vocab:dou", "vocab:shimasu"],
-        "bare": true
-      },
-      {
-        "id": "t16",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya merusak kameranya."
-        },
-        "choices": [
-          "カメラをこわしてしまいました。",
-          "このカメラをください。",
-          "そのカメラをみせてください。"
-        ],
-        "answer": "カメラをこわしてしまいました。",
-        "items": ["pattern:te-shimaimashita", "vocab:kamera", "vocab:kowashimasu"],
+        "items": ["pattern:te-shimaimashita", "vocab:hasami", "vocab:nakushimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "旅館をよやくしておきます。",
-          "audioText": "りょかんをよやくしておきます"
+          "jp": "にもつはかばんに入れてあります。",
+          "audioText": "にもつはかばんにいれてあります"
         },
-        "tokens": ["Saya", "pesan", "penginapannya", "dulu"],
-        "distractors": ["baterai", "gunting", "pintu"],
-        "items": ["pattern:te-okimasu", "vocab:ryokan", "vocab:yoyakushimasu"],
+        "tokens": ["Barang-barangnya", "sudah", "dimasukkan", "ke", "tas"],
+        "distractors": ["baterai", "pintu", "gunting"],
+        "items": [
+          "pattern:te-arimasu",
+          "vocab:nimotsu",
+          "vocab:kaban",
+          "vocab:iremasu",
+          "vocab:arimasu"
+        ],
         "bare": true
       }
     ]

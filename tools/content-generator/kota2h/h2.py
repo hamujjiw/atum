@@ -11,7 +11,7 @@ stage(3, 'Minggu Ini', 'This Week',
 gloss('何曜日', 'なんようび', 'hari apa', 'what day')
 gloss('何', 'なに', 'apa', 'what')
 gloss('けさ', 'けさ', 'tadi pagi', 'this morning')
-gloss('ちかく', 'ちかく', 'dekat', 'near')
+gloss('ちかく', 'ちかく', 'dekat', 'near, nearby')
 fill_group('月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日')
 fill_group('きょう', 'あした', 'きのう')
 
@@ -24,6 +24,9 @@ unit('h-u3', 3, 'Hari Apa?', 'What Day Is It?',
          ('Bertanya hari libur', 'Ask about days off', 'pola'),
          ('Praktik: toko tutup hari apa?', 'Practice: which day is the shop closed?', 'cerita'),
      ])
+
+collect('やすみのひ', '📅', 'hari libur', 'day off', key='yasuminohi', jp='休みの日')
+collect('しけん', '📋', 'ujian', 'exam', key='shiken')
 
 YOUBI = pattern('youbi', 'Nは〜ようびです', 'N hari ~', 'N is ~day', 'きょうはげつようびです')
 DESHITA = pattern('deshita', 'Nでした', 'N (lampau, sopan)', 'was N (polite)', 'やすみでした')
@@ -64,6 +67,7 @@ CARD_YOUBI = card('Nは〜ようびです',
 
 getsu = word('getsuyoubi', '月曜日', 'げつようび', pos='day')
 sui = word('suiyoubi', '水曜日', 'すいようび', pos='day')
+kanji_form('mizu', '水')
 
 GETSU_SUI = S('月曜日から水曜日まではたらきます。', 'Saya kerja dari hari Senin sampai Rabu.',
               'I work from Monday to Wednesday.')
@@ -256,6 +260,11 @@ unit('h-u4', 3, 'Akhir Pekanku', 'My Weekend',
          ('Bilang tidak ke mana-mana', 'Say you stayed in', 'pola'),
          ('Praktik: obrolan Senin pagi', 'Practice: Monday morning chat', 'cerita'),
      ])
+
+collect('テニス', '🎾', 'tenis', 'tennis', key='tenisu')
+collect('サッカー', '⚽', 'sepak bola', 'soccer', key='sakkaa')
+collect('しあい', '🏟️', 'pertandingan', 'match, game', key='shiai')
+collect('コンサート', '🎤', 'konser', 'concert', key='konsaato')
 
 word('eki', '駅', 'えき')
 word('tomodachi', '友だち', 'ともだち')

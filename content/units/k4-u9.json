@@ -37,7 +37,7 @@
               "prompt": {
                 "id": "pengumuman"
               },
-              "choices": ["お知らせ", "うわさ", "荷物", "エプロン"],
+              "choices": ["お知らせ", "車", "おれい", "もみじまんじゅう"],
               "answer": "お知らせ",
               "items": ["vocab:oshirase"]
             },
@@ -48,7 +48,7 @@
               "prompt": {
                 "id": "papan pengumuman"
               },
-              "choices": ["けいじばん", "お知らせ", "家", "ロッカー"],
+              "choices": ["けいじばん", "お知らせ", "上", "ハイキング"],
               "answer": "けいじばん",
               "items": ["vocab:keijiban"]
             },
@@ -61,8 +61,8 @@
               },
               "choices": [
                 "Ada pengumuman tentang aturan sampah.",
-                "Sesekali saya lupa minum obat.",
-                "Ada buku di atas meja."
+                "Aturan sampah di kota ini sulit.",
+                "Sesekali saya lupa minum obat."
               ],
               "answer": "Ada pengumuman tentang aturan sampah.",
               "items": [
@@ -80,7 +80,7 @@
                 "id": "Saya mengobrol dengan teman tentang masakan Kobe."
               },
               "tokens": ["友だち", "と", "こうべ", "の", "りょうり", "について", "話しました"],
-              "distractors": ["お知らせ", "や"],
+              "distractors": ["お知らせ", "いけません"],
               "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
             },
             {
@@ -91,7 +91,7 @@
                 "before": "こうべの",
                 "after": "を買いました。"
               },
-              "choices": ["地図", "お知らせ", "けいじばん"],
+              "choices": ["地図", "けいじばん", "お知らせ"],
               "answer": "地図",
               "items": ["vocab:chizu", "vocab:kaimasu"]
             },
@@ -99,60 +99,66 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya ingin tahu lebih banyak tentang Kobe."
+                "id": "Tolong lihat pengumuman di papan pengumuman."
               },
               "choices": [
-                "こうべについて、もっと知りたいです。",
-                "友だちと、こうべのりょうりについて話しました。",
-                "こうべと広島をくらべると、どちらが好きですか。"
+                "けいじばんのお知らせを見てください。",
+                "窓のそとを見てください。雨ですよ。",
+                "日本のうたをおしえてください。"
               ],
-              "answer": "こうべについて、もっと知りたいです。",
-              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
+              "answer": "けいじばんのお知らせを見てください。",
+              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "けいじばんのお知らせを見てください。",
-                "audioText": "けいじばんのおしらせをみてください"
+                "jp": "けいじばんは、駅の前にあります。",
+                "audioText": "けいじばんは、えきのまえにあります"
               },
-              "tokens": ["Tolong", "lihat", "pengumuman", "di", "papan", "pengumuman"],
-              "distractors": ["selimut", "kunci", "satu"],
-              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
+              "tokens": ["Papan", "pengumumannya", "ada", "di", "depan", "stasiun"],
+              "distractors": ["oleh-oleh", "sesuatu", "udara"],
+              "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "けいじばんは、えきのまえにあります",
+              "audioText": "こうべについて、もっとしりたいです",
               "choices": [
-                "けいじばんは、駅の前にあります。",
-                "駅は学校の前にあります。",
-                "さいふはかばんの中にあります。"
+                "こうべについて、もっと知りたいです。",
+                "友だちと、こうべのりょうりについて話しました。",
+                "もっと上まで登りたいです。"
               ],
-              "answer": "けいじばんは、駅の前にあります。",
-              "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
+              "answer": "こうべについて、もっと知りたいです。",
+              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya mengobrol dengan teman tentang masakan Kobe.",
+                "id": "Tolong lihat pengumuman di papan pengumuman.",
                 "before": "",
-                "after": "と、こうべのりょうりについて話しました。"
+                "after": "のお知らせを見てください。"
               },
-              "choices": ["友だち", "お知らせ", "けいじばん"],
-              "answer": "友だち",
-              "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+              "choices": ["けいじばん", "れんらく", "物"],
+              "answer": "けいじばん",
+              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Papan pengumumannya ada di depan stasiun."
+                "id": "Ada pengumuman tentang aturan sampah."
               },
-              "tokens": ["けいじばん", "は", "駅", "の", "前", "に", "あります"],
-              "distractors": ["お知らせ", "か"],
-              "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
+              "tokens": ["ごみ", "の", "ルール", "について", "お知らせ", "が", "あります"],
+              "distractors": ["けいじばん", "より"],
+              "items": [
+                "pattern:nitsuite",
+                "vocab:gomi",
+                "vocab:ruuru",
+                "vocab:oshirase",
+                "vocab:arimasu"
+              ]
             },
             {
               "id": "q11",
@@ -164,7 +170,7 @@
               "choices": [
                 "Saya membeli peta Kobe.",
                 "Saya membeli masker di toko depan stasiun.",
-                "Saya mengirim kue khas Kobe ke ibu saya."
+                "Saya membeli hadiah untuk teman."
               ],
               "answer": "Saya membeli peta Kobe.",
               "items": ["vocab:chizu", "vocab:kaimasu"],
@@ -174,21 +180,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Ada pengumuman tentang aturan sampah."
+                "id": "Saya mengobrol dengan teman tentang masakan Kobe."
               },
               "choices": [
+                "友だちと、こうべのりょうりについて話しました。",
                 "ごみのルールについて、お知らせがあります。",
-                "駅の左にこうえんがあります。",
-                "つくえの下に何がありますか。"
+                "こうべの地図を買いました。"
               ],
-              "answer": "ごみのルールについて、お知らせがあります。",
-              "items": [
-                "pattern:nitsuite",
-                "vocab:gomi",
-                "vocab:ruuru",
-                "vocab:oshirase",
-                "vocab:arimasu"
-              ],
+              "answer": "友だちと、こうべのりょうりについて話しました。",
+              "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"],
               "bare": true
             }
           ]
@@ -202,7 +202,7 @@
                 "jp": "説明",
                 "audioText": "せつめい"
               },
-              "choices": ["penjelasan", "pengumuman", "papan pengumuman"],
+              "choices": ["penjelasan", "papan pengumuman", "pengumuman"],
               "answer": "penjelasan",
               "items": ["vocab:setsumei"]
             },
@@ -213,7 +213,7 @@
                 "jp": "ないよう",
                 "audioText": "ないよう"
               },
-              "choices": ["isi (tulisan, acara)", "papan pengumuman", "penjelasan"],
+              "choices": ["isi (tulisan, acara)", "penjelasan", "papan pengumuman"],
               "answer": "isi (tulisan, acara)",
               "items": ["vocab:naiyou"]
             },
@@ -223,19 +223,68 @@
               "prompt": {
                 "id": "Tolong jelaskan sekali lagi."
               },
-              "tokens": ["もう", "一度", "説明", "して", "ください"],
-              "distractors": ["けいじばん", "だけ"],
-              "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+              "tokens": ["もう一度", "説明", "して", "ください"],
+              "distractors": ["ないよう", "は"],
+              "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
             },
             {
               "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya kurang paham isi pengumumannya.",
+                "before": "お知らせの",
+                "after": "が、よくわかりません。"
+              },
+              "choices": ["ないよう", "説明", "けいじばん"],
+              "answer": "ないよう",
+              "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Tolong lihat pengumuman di papan pengumuman."
+              },
+              "choices": [
+                "けいじばんのお知らせを見てください。",
+                "窓のそとを見てください。雨ですよ。",
+                "みやじまのしゃしんを見せてください。"
+              ],
+              "answer": "けいじばんのお知らせを見てください。",
+              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "ないようについて、隣の人に聞きました。",
+                "audioText": "ないようについて、となりのひとにききました"
+              },
+              "tokens": ["Saya", "bertanya", "ke", "tetangga", "sebelah", "tentang", "isinya"],
+              "distractors": ["penjelasan", "berlatih", "langit"],
+              "items": ["pattern:nitsuite", "vocab:naiyou", "vocab:tonari", "vocab:kikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "せつめいがわかりやすかったです",
+              "choices": [
+                "説明がわかりやすかったです。",
+                "町のおまつりについて、説明がありました。",
+                "のみもので何がいちばん好きですか。"
+              ],
+              "answer": "説明がわかりやすかったです。",
+              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
+            },
+            {
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Ada pengumuman tentang aturan sampah.",
                 "before": "ごみのルールについて、",
                 "after": "があります。"
               },
-              "choices": ["お知らせ", "説明", "けいじばん"],
+              "choices": ["お知らせ", "ないよう", "説明"],
               "answer": "お知らせ",
               "items": [
                 "pattern:nitsuite",
@@ -246,173 +295,13 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong lihat pengumuman di papan pengumuman."
-              },
-              "choices": [
-                "けいじばんのお知らせを見てください。",
-                "しんさつのまえに、ほけんしょうを出してください。",
-                "荷物のひょうじをよく読んでください。"
-              ],
-              "answer": "けいじばんのお知らせを見てください。",
-              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "町のおまつりについて、説明がありました。",
-                "audioText": "まちのおまつりについて、せつめいがありました"
-              },
-              "tokens": ["Ada", "penjelasan", "tentang", "festival", "kota"],
-              "distractors": ["masuk", "cepat", "bertambah"],
-              "items": [
-                "pattern:nitsuite",
-                "vocab:machi",
-                "vocab:omatsuri",
-                "vocab:setsumei",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "せつめいがわかりやすかったです",
-              "choices": [
-                "説明がわかりやすかったです。",
-                "町のおまつりについて、説明がありました。",
-                "駅が近いので、毎日らくです。"
-              ],
-              "answer": "説明がわかりやすかったです。",
-              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya bertanya ke tetangga sebelah tentang isinya.",
-                "before": "",
-                "after": "について、隣の人に聞きました。"
-              },
-              "choices": ["ないよう", "お知らせ", "けいじばん"],
-              "answer": "ないよう",
-              "items": ["pattern:nitsuite", "vocab:naiyou", "vocab:tonari", "vocab:kikimasu"]
-            },
-            {
               "id": "q9",
               "type": "L06",
-              "prompt": {
-                "id": "Saya kurang paham isi pengumumannya."
-              },
-              "tokens": ["お知らせ", "の", "ないよう", "が", "よく", "わかりません"],
-              "distractors": ["けいじばん", "よ"],
-              "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "もう一度説明してください。",
-                "audioText": "もういちどせつめいしてください"
-              },
-              "choices": [
-                "Tolong jelaskan sekali lagi.",
-                "Tolong bernapas pelan-pelan.",
-                "Tolong usahakan tidak membuat suara keras di malam hari."
-              ],
-              "answer": "Tolong jelaskan sekali lagi.",
-              "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Ada pengumuman tentang aturan sampah."
-              },
-              "choices": [
-                "ごみのルールについて、お知らせがあります。",
-                "町のおまつりについて、説明がありました。",
-                "お知らせのないようが、よくわかりません。"
-              ],
-              "answer": "ごみのルールについて、お知らせがあります。",
-              "items": [
-                "pattern:nitsuite",
-                "vocab:gomi",
-                "vocab:ruuru",
-                "vocab:oshirase",
-                "vocab:arimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "お知らせのないようが、よくわかりません。",
-                "audioText": "おしらせのないようが、よくわかりません"
-              },
-              "tokens": ["Saya", "kurang", "paham", "isi", "pengumumannya"],
-              "distractors": ["penjelasan", "bergegas", "kunci"],
-              "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "acara"
-              },
-              "choices": ["イベント", "けいじばん", "お知らせ", "寝ます"],
-              "answer": "イベント",
-              "items": ["vocab:ibento"]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "id": "Di papan pengumuman ada pengumuman tentang acaranya."
-              },
-              "tokens": ["イベント", "について", "けいじばん", "に", "お知らせ", "が", "あります"],
-              "distractors": ["ないよう", "んです"],
-              "items": [
-                "pattern:nitsuite",
-                "vocab:ibento",
-                "vocab:keijiban",
-                "vocab:oshirase",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya mengobrol dengan teman tentang masakan Kobe.",
-                "before": "友だちと、こうべのりょうりについて",
-                "after": "。"
-              },
-              "choices": ["話しました", "頼みました", "持ちました"],
-              "answer": "話しました",
-              "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
               "prompt": {
                 "id": "Ada penjelasan tentang festival kota."
               },
-              "choices": [
-                "町のおまつりについて、説明がありました。",
-                "ごみのルールについて、お知らせがあります。",
-                "イベントについて、けいじばんにお知らせがあります。"
-              ],
-              "answer": "町のおまつりについて、説明がありました。",
+              "tokens": ["町", "の", "おまつり", "について", "説明", "が", "ありました"],
+              "distractors": ["ないよう", "と"],
               "items": [
                 "pattern:nitsuite",
                 "vocab:machi",
@@ -422,82 +311,19 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "説明がわかりやすかったです。",
-                "audioText": "せつめいがわかりやすかったです"
-              },
-              "tokens": ["Penjelasannya", "mudah", "dipahami"],
-              "distractors": ["acara", "tiket", "menulis"],
-              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "おしらせのないようが、よくわかりません",
-              "choices": [
-                "お知らせのないようが、よくわかりません。",
-                "ごみのルールについて、お知らせがあります。",
-                "イベントについて、けいじばんにお知らせがあります。"
-              ],
-              "answer": "お知らせのないようが、よくわかりません。",
-              "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Hari Minggu ada acara di taman.",
-                "before": "日曜日に、こうえんで",
-                "after": "があります。"
-              },
-              "choices": ["イベント", "説明", "けいじばん"],
-              "answer": "イベント",
-              "items": ["vocab:nichiyoubi", "vocab:kouen", "vocab:ibento", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya ingin tahu lebih banyak tentang Kobe."
-              },
-              "tokens": ["こうべ", "について", "もっと", "知りたい", "です"],
-              "distractors": ["お知らせ", "ので"],
-              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
-            },
-            {
-              "id": "q9",
+              "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "そのイベントに行ってみたいです。",
-                "audioText": "そのイベントにいってみたいです"
+                "jp": "けいじばんのお知らせを見てください。",
+                "audioText": "けいじばんのおしらせをみてください"
               },
               "choices": [
-                "Saya ingin coba datang ke acara itu.",
-                "Di papan pengumuman ada pengumuman tentang acaranya.",
-                "Hari Minggu ada acara di taman."
+                "Tolong lihat pengumuman di papan pengumuman.",
+                "Coba lihat ke luar jendela. Hujan, lho.",
+                "Tolong tuliskan nama hotelnya."
               ],
-              "answer": "Saya ingin coba datang ke acara itu.",
-              "items": [
-                "pattern:te-mimasu",
-                "pattern:tai",
-                "vocab:sono",
-                "vocab:ibento",
-                "vocab:ikimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ともだちと、こうべのりょうりについてはなしました",
-              "choices": [
-                "友だちと、こうべのりょうりについて話しました。",
-                "ないようについて、隣の人に聞きました。",
-                "こうべの地図を買いました。"
-              ],
-              "answer": "友だちと、こうべのりょうりについて話しました。",
-              "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+              "answer": "Tolong lihat pengumuman di papan pengumuman.",
+              "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"]
             },
             {
               "id": "q11",
@@ -518,12 +344,192 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "日曜日に、こうえんでイベントがあります。",
-                "audioText": "にちようびに、こうえんでイベントがあります"
+                "jp": "説明がわかりやすかったです。",
+                "audioText": "せつめいがわかりやすかったです"
               },
-              "tokens": ["Hari", "Minggu", "ada", "acara", "di", "taman"],
-              "distractors": ["penjelasan", "pendapat", "empat"],
-              "items": ["vocab:nichiyoubi", "vocab:kouen", "vocab:ibento", "vocab:arimasu"],
+              "tokens": ["Penjelasannya", "mudah", "dipahami"],
+              "distractors": ["nyenyak", "membaca", "belanja"],
+              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "acara"
+              },
+              "choices": ["イベント", "お知らせ", "けいじばん", "左"],
+              "answer": "イベント",
+              "items": ["vocab:ibento"]
+            },
+            {
+              "id": "q2",
+              "type": "L06",
+              "prompt": {
+                "id": "Penjelasannya mudah dipahami."
+              },
+              "tokens": ["説明", "が", "わかり", "安かった", "です"],
+              "distractors": ["ないよう", "んです"],
+              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Hari Minggu ada acara di taman.",
+                "before": "日曜日に、こうえんで",
+                "after": "があります。"
+              },
+              "choices": ["イベント", "お知らせ", "ないよう"],
+              "answer": "イベント",
+              "items": ["vocab:nichiyoubi", "vocab:kouen", "vocab:ibento", "vocab:arimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya ingin tahu lebih banyak tentang Kobe."
+              },
+              "choices": [
+                "こうべについて、もっと知りたいです。",
+                "友だちと、こうべのりょうりについて話しました。",
+                "もっと上まで登りたいです。"
+              ],
+              "answer": "こうべについて、もっと知りたいです。",
+              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "イベントについて、けいじばんにお知らせがあります。",
+                "audioText": "イベントについて、けいじばんにおしらせがあります"
+              },
+              "tokens": ["Di", "papan", "pengumuman", "ada", "pengumuman", "tentang", "acaranya"],
+              "distractors": ["penjelasan", "melakukan", "teh"],
+              "items": [
+                "pattern:nitsuite",
+                "vocab:ibento",
+                "vocab:keijiban",
+                "vocab:oshirase",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "そのイベントにいってみたいです",
+              "choices": [
+                "そのイベントに行ってみたいです。",
+                "日曜日に、こうえんでイベントがあります。",
+                "イベントについて、けいじばんにお知らせがあります。"
+              ],
+              "answer": "そのイベントに行ってみたいです。",
+              "items": [
+                "pattern:te-mimasu",
+                "pattern:tai",
+                "vocab:sono",
+                "vocab:ibento",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya kurang paham isi pengumumannya.",
+                "before": "お知らせの",
+                "after": "が、よくわかりません。"
+              },
+              "choices": ["ないよう", "けいじばん", "説明"],
+              "answer": "ないよう",
+              "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Ada penjelasan tentang festival kota."
+              },
+              "tokens": ["町", "の", "おまつり", "について", "説明", "が", "ありました"],
+              "distractors": ["ないよう", "ので"],
+              "items": [
+                "pattern:nitsuite",
+                "vocab:machi",
+                "vocab:omatsuri",
+                "vocab:setsumei",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "友だちと、こうべのりょうりについて話しました。",
+                "audioText": "ともだちと、こうべのりょうりについてはなしました"
+              },
+              "choices": [
+                "Saya mengobrol dengan teman tentang masakan Kobe.",
+                "Ada penjelasan tentang festival kota.",
+                "Saya ingin tahu lebih banyak tentang Kobe."
+              ],
+              "answer": "Saya mengobrol dengan teman tentang masakan Kobe.",
+              "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "イベントについて、けいじばんにおしらせがあります",
+              "choices": [
+                "イベントについて、けいじばんにお知らせがあります。",
+                "ごみのルールについて、お知らせがあります。",
+                "日曜日に、こうえんでイベントがあります。"
+              ],
+              "answer": "イベントについて、けいじばんにお知らせがあります。",
+              "items": [
+                "pattern:nitsuite",
+                "vocab:ibento",
+                "vocab:keijiban",
+                "vocab:oshirase",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Ada penjelasan tentang festival kota."
+              },
+              "choices": [
+                "町のおまつりについて、説明がありました。",
+                "ごみのルールについて、お知らせがあります。",
+                "友だちと、こうべのりょうりについて話しました。"
+              ],
+              "answer": "町のおまつりについて、説明がありました。",
+              "items": [
+                "pattern:nitsuite",
+                "vocab:machi",
+                "vocab:omatsuri",
+                "vocab:setsumei",
+                "vocab:arimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "こうべについて、もっと知りたいです。",
+                "audioText": "こうべについて、もっとしりたいです"
+              },
+              "tokens": ["Saya", "ingin", "tahu", "lebih", "banyak", "tentang", "Kobe"],
+              "distractors": ["penjelasan", "acara", "hiragana"],
+              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"],
               "bare": true
             }
           ]
@@ -566,7 +572,7 @@
                 "jp": "ちいき",
                 "audioText": "ちいき"
               },
-              "choices": ["daerah, lingkungan", "isi (tulisan, acara)", "acara"],
+              "choices": ["daerah, lingkungan", "acara", "penjelasan"],
               "answer": "daerah, lingkungan",
               "items": ["vocab:chiiki"]
             },
@@ -577,7 +583,7 @@
                 "jp": "じちかい",
                 "audioText": "じちかい"
               },
-              "choices": ["perkumpulan warga", "penjelasan", "daerah, lingkungan"],
+              "choices": ["perkumpulan warga", "penjelasan", "pengumuman"],
               "answer": "perkumpulan warga",
               "items": ["vocab:jichikai"]
             },
@@ -590,8 +596,8 @@
               },
               "choices": [
                 "Menurut pengumuman, katanya besok air tidak mengalir.",
-                "Besok saya punya waktu.",
-                "Menurut saya besok akan hujan."
+                "Hari ini saya tidak punya waktu, tapi besok ada.",
+                "Apakah besok turun hujan?"
               ],
               "answer": "Menurut pengumuman, katanya besok air tidak mengalir.",
               "items": [
@@ -611,8 +617,8 @@
               },
               "choices": [
                 "そのイベントに行ってみたいです。",
-                "日曜日に、こうえんでイベントがあります。",
-                "イベントについて、けいじばんにお知らせがあります。"
+                "イベントについて、けいじばんにお知らせがあります。",
+                "日曜日に、こうえんでイベントがあります。"
               ],
               "answer": "そのイベントに行ってみたいです。",
               "items": [
@@ -627,13 +633,13 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Penjelasannya mudah dipahami.",
-                "before": "",
-                "after": "がわかりやすかったです。"
+                "id": "Tolong jelaskan sekali lagi.",
+                "before": "もう一度",
+                "after": "してください。"
               },
-              "choices": ["説明", "ちいき", "イベント"],
+              "choices": ["説明", "お知らせ", "ないよう"],
               "answer": "説明",
-              "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
+              "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
             },
             {
               "id": "q6",
@@ -645,7 +651,7 @@
               "choices": [
                 "Saya kurang paham isi pengumumannya.",
                 "Ada pengumuman tentang aturan sampah.",
-                "Di papan pengumuman ada pengumuman tentang acaranya."
+                "Ada penjelasan tentang festival kota."
               ],
               "answer": "Saya kurang paham isi pengumumannya.",
               "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
@@ -654,28 +660,19 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Ada pengumuman tentang aturan sampah."
+                "id": "Menurut orang perkumpulan warga, katanya minggu depan ada festival."
               },
-              "tokens": ["ごみ", "の", "ルール", "について", "お知らせ", "が", "あります"],
-              "distractors": ["ないよう", "んですか"],
-              "items": [
-                "pattern:nitsuite",
-                "vocab:gomi",
-                "vocab:ruuru",
-                "vocab:oshirase",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Menurut orang perkumpulan warga, katanya minggu depan ada festival.",
-                "before": "",
-                "after": "の人によると、来週おまつりがあるそうです。"
-              },
-              "choices": ["じちかい", "イベント", "ないよう"],
-              "answer": "じちかい",
+              "tokens": [
+                "じちかい",
+                "の",
+                "人",
+                "によると",
+                "来週",
+                "おまつり",
+                "が",
+                "あるそうです"
+              ],
+              "distractors": ["イベント", "か"],
               "items": [
                 "pattern:niyoruto",
                 "vocab:jichikai",
@@ -685,6 +682,18 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya bergabung dengan perkumpulan warga.",
+                "before": "",
+                "after": "に入りました。"
+              },
+              "choices": ["じちかい", "ないよう", "けいじばん"],
+              "answer": "じちかい",
+              "items": ["vocab:jichikai", "vocab:hairimasu"]
+            },
+            {
               "id": "q9",
               "type": "L04",
               "prompt": {
@@ -692,8 +701,8 @@
               },
               "choices": [
                 "このちいきは、静かだそうです。",
-                "この町は静かで、きれいです。",
-                "この町は静かじゃないです。"
+                "このこうえんは静かです。",
+                "ちいきの人は、みんなしんせつです。"
               ],
               "answer": "このちいきは、静かだそうです。",
               "items": ["pattern:sou-denbun", "vocab:kono", "vocab:chiiki", "vocab:shizuka"]
@@ -704,8 +713,8 @@
               "audioText": "ちいきのひとは、みんなしんせつです",
               "choices": [
                 "ちいきの人は、みんなしんせつです。",
-                "こちらは友だちのキムさんです。",
-                "はいたつは六時のはずです。"
+                "たなかさんはしんせつな人です。",
+                "隣の人はだれですか。"
               ],
               "answer": "ちいきの人は、みんなしんせつです。",
               "items": ["vocab:chiiki", "vocab:shinsetsu"]
@@ -714,25 +723,31 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "じちかいに入りました。",
-                "audioText": "じちかいにはいりました"
+                "jp": "ごみのルールについて、お知らせがあります。",
+                "audioText": "ごみのルールについて、おしらせがあります"
               },
-              "tokens": ["Saya", "bergabung", "dengan", "perkumpulan", "warga"],
-              "distractors": ["penjelasan", "acara", "pagi"],
-              "items": ["vocab:jichikai", "vocab:hairimasu"],
+              "tokens": ["Ada", "pengumuman", "tentang", "aturan", "sampah"],
+              "distractors": ["penjelasan", "acara", "makan"],
+              "items": [
+                "pattern:nitsuite",
+                "vocab:gomi",
+                "vocab:ruuru",
+                "vocab:oshirase",
+                "vocab:arimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Orang-orang di lingkungan ini semuanya baik.",
-                "before": "",
-                "after": "の人は、みんなしんせつです。"
+                "id": "Katanya daerah ini tenang.",
+                "before": "この",
+                "after": "は、静かだそうです。"
               },
-              "choices": ["ちいき", "説明", "ないよう"],
+              "choices": ["ちいき", "お知らせ", "説明"],
               "answer": "ちいき",
-              "items": ["vocab:chiiki", "vocab:shinsetsu"],
+              "items": ["pattern:sou-denbun", "vocab:kono", "vocab:chiiki", "vocab:shizuka"],
               "bare": true
             }
           ]
@@ -746,7 +761,7 @@
                 "jp": "予定",
                 "audioText": "よてい"
               },
-              "choices": ["rencana, jadwal", "pengumuman", "perkumpulan warga"],
+              "choices": ["rencana, jadwal", "pengumuman", "acara"],
               "answer": "rencana, jadwal",
               "items": ["vocab:yotei"]
             },
@@ -757,7 +772,7 @@
               "prompt": {
                 "id": "selebaran"
               },
-              "choices": ["ちらし", "お知らせ", "けいじばん", "イベント"],
+              "choices": ["ちらし", "イベント", "お知らせ", "けいじばん"],
               "answer": "ちらし",
               "items": ["vocab:chirashi"]
             },
@@ -769,8 +784,8 @@
               },
               "choices": [
                 "このちいきは、静かだそうです。",
-                "この町は静かで、きれいです。",
-                "この町は静かじゃないです。"
+                "このこうえんは静かです。",
+                "ちいきの人は、みんなしんせつです。"
               ],
               "answer": "このちいきは、静かだそうです。",
               "items": ["pattern:sou-denbun", "vocab:kono", "vocab:chiiki", "vocab:shizuka"]
@@ -782,61 +797,31 @@
                 "id": "Besok ada rencana?"
               },
               "tokens": ["あした", "は", "何か", "予定", "が", "あります", "か"],
-              "distractors": ["説明", "います"],
+              "distractors": ["ちらし", "ところです"],
               "items": ["vocab:ashita", "vocab:nanika", "vocab:yotei", "vocab:arimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Menurut pengumuman, katanya besok air tidak mengalir.",
-                "before": "",
-                "after": "によると、あしたは水が出ないそうです。"
+                "id": "Saya dapat selebaran di stasiun.",
+                "before": "駅で",
+                "after": "をもらいました。"
               },
-              "choices": ["お知らせ", "じちかい", "予定"],
-              "answer": "お知らせ",
-              "items": [
-                "pattern:niyoruto",
-                "vocab:oshirase",
-                "vocab:ashita",
-                "vocab:mizu",
-                "vocab:demasu",
-                "vocab:soudesu"
-              ]
+              "choices": ["ちらし", "予定", "イベント"],
+              "answer": "ちらし",
+              "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Saya dapat selebaran di stasiun."
+                "id": "Menurut orang perkumpulan warga, katanya minggu depan ada festival."
               },
-              "choices": [
-                "駅でちらしをもらいました。",
-                "日本語でメールを書きました。",
-                "こうべでひとりぐらしをすることにしました。"
-              ],
-              "answer": "駅でちらしをもらいました。",
-              "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "予定が変わりました。",
-                "audioText": "よていがかわりました"
-              },
-              "tokens": ["Rencananya", "berubah"],
-              "distractors": ["acara", "selebaran", "penjelasan"],
-              "items": ["vocab:yotei", "vocab:kawarimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "じちかいのひとによると、らいしゅうおまつりがあるそうです",
               "choices": [
                 "じちかいの人によると、来週おまつりがあるそうです。",
                 "町のおまつりについて、説明がありました。",
-                "来週、おまつりがあるそうです。"
+                "おまつりは人が多いらしいです。"
               ],
               "answer": "じちかいの人によると、来週おまつりがあるそうです。",
               "items": [
@@ -848,6 +833,42 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "お知らせによると、あしたは水が出ないそうです。",
+                "audioText": "おしらせによると、あしたはみずがでないそうです"
+              },
+              "tokens": ["Menurut", "pengumuman", "katanya", "besok", "air", "tidak", "mengalir"],
+              "distractors": ["penjelasan", "acara", "selebaran"],
+              "items": [
+                "pattern:niyoruto",
+                "vocab:oshirase",
+                "vocab:ashita",
+                "vocab:mizu",
+                "vocab:demasu",
+                "vocab:soudesu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "ちらしによると、イベントはじゅうじにはじまるそうです",
+              "choices": [
+                "ちらしによると、イベントは十時に始まるそうです。",
+                "お知らせによると、あしたは水が出ないそうです。",
+                "たなかさんは十時に寝ます。"
+              ],
+              "answer": "ちらしによると、イベントは十時に始まるそうです。",
+              "items": [
+                "pattern:niyoruto",
+                "vocab:chirashi",
+                "vocab:ibento",
+                "vocab:hajimarimasu",
+                "vocab:soudesu"
+              ]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
@@ -855,7 +876,7 @@
                 "before": "イベントについて、",
                 "after": "にお知らせがあります。"
               },
-              "choices": ["けいじばん", "ないよう", "ちいき"],
+              "choices": ["けいじばん", "ないよう", "説明"],
               "answer": "けいじばん",
               "items": [
                 "pattern:nitsuite",
@@ -869,62 +890,47 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Menurut selebaran, katanya acaranya mulai jam sepuluh."
+                "id": "Rencananya berubah."
               },
-              "tokens": [
-                "ちらし",
-                "によると",
-                "イベント",
-                "は",
-                "十時",
-                "に",
-                "始まる",
-                "そうです"
-              ],
-              "distractors": ["ないよう", "んですか"],
-              "items": [
-                "pattern:niyoruto",
-                "vocab:chirashi",
-                "vocab:ibento",
-                "vocab:hajimarimasu",
-                "vocab:soudesu"
-              ]
+              "tokens": ["予定", "が", "変わりました"],
+              "distractors": ["じちかい", "ために"],
+              "items": ["vocab:yotei", "vocab:kawarimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "じちかいの人によると、来週おまつりがあるそうです。",
-                "audioText": "じちかいのひとによると、らいしゅうおまつりがあるそうです"
+                "jp": "駅でちらしをもらいました。",
+                "audioText": "えきでちらしをもらいました"
               },
               "choices": [
-                "Menurut orang perkumpulan warga, katanya minggu depan ada festival.",
-                "Ada penjelasan tentang festival kota.",
-                "Kalau hujan turun, orang di taman berkurang."
+                "Saya dapat selebaran di stasiun.",
+                "Saya makan onigiri di taman.",
+                "Kamu makan siang di mana?"
               ],
-              "answer": "Menurut orang perkumpulan warga, katanya minggu depan ada festival.",
-              "items": [
-                "pattern:niyoruto",
-                "vocab:jichikai",
-                "vocab:raishuu",
-                "vocab:omatsuri",
-                "vocab:arimasu"
-              ],
+              "answer": "Saya dapat selebaran di stasiun.",
+              "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Rencananya berubah."
+                "id": "Menurut selebaran, katanya acaranya mulai jam sepuluh."
               },
               "choices": [
-                "予定が変わりました。",
-                "あしたは何か予定がありますか。",
-                "急に天気が変わりました。"
+                "ちらしによると、イベントは十時に始まるそうです。",
+                "お知らせによると、あしたは水が出ないそうです。",
+                "たなかさんは十時に寝ます。"
               ],
-              "answer": "予定が変わりました。",
-              "items": ["vocab:yotei", "vocab:kawarimasu"],
+              "answer": "ちらしによると、イベントは十時に始まるそうです。",
+              "items": [
+                "pattern:niyoruto",
+                "vocab:chirashi",
+                "vocab:ibento",
+                "vocab:hajimarimasu",
+                "vocab:soudesu"
+              ],
               "bare": true
             }
           ]
@@ -938,7 +944,7 @@
                 "jp": "しめきり",
                 "audioText": "しめきり"
               },
-              "choices": ["batas waktu", "penjelasan", "daerah, lingkungan"],
+              "choices": ["batas waktu", "penjelasan", "rencana, jadwal"],
               "answer": "batas waktu",
               "items": ["vocab:shimekiri"]
             },
@@ -950,8 +956,8 @@
               },
               "choices": [
                 "じちかいに入りました。",
-                "しめきりの前に、出してください。",
-                "ちらしによると、イベントは十時に始まるそうです。"
+                "じちかいの人によると、来週おまつりがあるそうです。",
+                "しめきりの前に、出してください。"
               ],
               "answer": "じちかいに入りました。",
               "items": ["vocab:jichikai", "vocab:hairimasu"]
@@ -960,37 +966,37 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Menurut pengumuman, katanya batas waktunya hari Jumat."
+                "id": "Saya bertanya ke tetangga sebelah tentang isinya."
               },
-              "tokens": ["お知らせ", "によると", "しめきり", "は", "金曜日", "だそうです"],
-              "distractors": ["ちいき", "かどうか"],
-              "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"]
+              "tokens": ["ないよう", "について", "隣", "の", "人", "に", "聞きました"],
+              "distractors": ["じちかい", "かどうか"],
+              "items": ["pattern:nitsuite", "vocab:naiyou", "vocab:tonari", "vocab:kikimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Tolong serahkan sebelum batas waktu.",
-                "before": "",
-                "after": "の前に、出してください。"
+                "id": "Katanya daerah ini tenang.",
+                "before": "この",
+                "after": "は、静かだそうです。"
               },
-              "choices": ["しめきり", "予定", "ないよう"],
-              "answer": "しめきり",
-              "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
+              "choices": ["ちいき", "ないよう", "しめきり"],
+              "answer": "ちいき",
+              "items": ["pattern:sou-denbun", "vocab:kono", "vocab:chiiki", "vocab:shizuka"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya dapat selebaran di stasiun."
+                "id": "Tolong serahkan sebelum batas waktu."
               },
               "choices": [
-                "駅でちらしをもらいました。",
-                "母にかばんをもらいました。",
-                "しゃしんをとってもらいました。"
+                "しめきりの前に、出してください。",
+                "けいじばんは、駅の前にあります。",
+                "駅の前にタクシーがいます。"
               ],
-              "answer": "駅でちらしをもらいました。",
-              "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"]
+              "answer": "しめきりの前に、出してください。",
+              "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
             },
             {
               "id": "q6",
@@ -1000,83 +1006,83 @@
                 "audioText": "イベントはなんじからですか"
               },
               "tokens": ["Acaranya", "mulai", "jam", "berapa"],
-              "distractors": ["selebaran", "penjelasan", "koper"],
+              "distractors": ["penjelasan", "selebaran", "wanita"],
               "items": ["vocab:ibento", "vocab:nanji"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "このちいきは、しずかだそうです",
+              "audioText": "しめきりはいつですか",
               "choices": [
-                "このちいきは、静かだそうです。",
-                "この町は静かで、きれいです。",
-                "この町は静かじゃないです。"
+                "しめきりはいつですか。",
+                "なつやすみはいつからですか。",
+                "たんじょうびはいつですか。"
               ],
-              "answer": "このちいきは、静かだそうです。",
-              "items": ["pattern:sou-denbun", "vocab:kono", "vocab:chiiki", "vocab:shizuka"]
+              "answer": "しめきりはいつですか。",
+              "items": ["vocab:shimekiri", "vocab:itsu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Rencananya berubah.",
-                "before": "",
-                "after": "が変わりました。"
+                "id": "Saya dapat selebaran di stasiun.",
+                "before": "駅で",
+                "after": "をもらいました。"
               },
-              "choices": ["予定", "ちらし", "ないよう"],
-              "answer": "予定",
-              "items": ["vocab:yotei", "vocab:kawarimasu"]
+              "choices": ["ちらし", "予定", "ないよう"],
+              "answer": "ちらし",
+              "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Batas waktunya kapan?"
+                "id": "Rencananya berubah."
               },
-              "tokens": ["しめきり", "は", "いつ", "です", "か"],
-              "distractors": ["イベント", "より"],
-              "items": ["vocab:shimekiri", "vocab:itsu"]
+              "tokens": ["予定", "が", "変わりました"],
+              "distractors": ["お知らせ", "と"],
+              "items": ["vocab:yotei", "vocab:kawarimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "ないようについて、隣の人に聞きました。",
-                "audioText": "ないようについて、となりのひとにききました"
+                "jp": "お知らせによると、しめきりは金曜日だそうです。",
+                "audioText": "おしらせによると、しめきりはきんようびだそうです"
               },
               "choices": [
-                "Saya bertanya ke tetangga sebelah tentang isinya.",
-                "Saya minta tolong tetangga sebelah soal paket.",
-                "Saya jadi tinggal di kamar sebelah."
+                "Menurut pengumuman, katanya batas waktunya hari Jumat.",
+                "Menurut pengumuman, katanya besok air tidak mengalir.",
+                "Menurut prakiraan cuaca, katanya besok hujan."
               ],
-              "answer": "Saya bertanya ke tetangga sebelah tentang isinya.",
-              "items": ["pattern:nitsuite", "vocab:naiyou", "vocab:tonari", "vocab:kikimasu"]
+              "answer": "Menurut pengumuman, katanya batas waktunya hari Jumat.",
+              "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Acaranya mulai jam berapa?"
+                "id": "Batas waktunya kapan?"
               },
               "choices": [
-                "イベントは何時からですか。",
-                "コンサートは何時からですか。",
-                "しんさつは何時からですか。"
+                "しめきりはいつですか。",
+                "燃えるごみはいつですか。",
+                "なつやすみはいつからですか。"
               ],
-              "answer": "イベントは何時からですか。",
-              "items": ["vocab:ibento", "vocab:nanji"],
+              "answer": "しめきりはいつですか。",
+              "items": ["vocab:shimekiri", "vocab:itsu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "お知らせによると、しめきりは金曜日だそうです。",
-                "audioText": "おしらせによると、しめきりはきんようびだそうです"
+                "jp": "予定が変わりました。",
+                "audioText": "よていがかわりました"
               },
-              "tokens": ["Menurut", "pengumuman", "katanya", "batas", "waktunya", "hari", "Jumat"],
-              "distractors": ["selebaran", "acara", "penjelasan"],
-              "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"],
+              "tokens": ["Rencananya", "berubah"],
+              "distractors": ["penjelasan", "selebaran", "acara"],
+              "items": ["vocab:yotei", "vocab:kawarimasu"],
               "bare": true
             }
           ]
@@ -1119,7 +1125,7 @@
                 "jp": "それぞれ",
                 "audioText": "それぞれ"
               },
-              "choices": ["masing-masing", "seandainya", "semua"],
+              "choices": ["masing-masing", "nyenyak", "sering; dengan baik"],
               "answer": "masing-masing",
               "items": ["vocab:sorezore"]
             },
@@ -1152,8 +1158,8 @@
               },
               "choices": [
                 "しめきりはいつですか。",
-                "たんじょうびはいつですか。",
-                "花火はいつですか。"
+                "燃えるごみはいつですか。",
+                "たんじょうびはいつですか。"
               ],
               "answer": "しめきりはいつですか。",
               "items": ["vocab:shimekiri", "vocab:itsu"]
@@ -1166,7 +1172,7 @@
                 "before": "",
                 "after": "が変わりました。"
               },
-              "choices": ["予定", "けいじばん", "お知らせ"],
+              "choices": ["予定", "お知らせ", "けいじばん"],
               "answer": "予定",
               "items": ["vocab:yotei", "vocab:kawarimasu"]
             },
@@ -1179,8 +1185,8 @@
               },
               "choices": [
                 "Saya dapat selebaran di stasiun.",
-                "Saya membeli tiket pakai kartu.",
-                "Saya menonton TV di rumah."
+                "Di sini tidak boleh memotret.",
+                "Kalau hujan, ayo nonton film di rumah."
               ],
               "answer": "Saya dapat selebaran di stasiun.",
               "items": ["vocab:eki", "vocab:chirashi", "vocab:moraimasu"]
@@ -1189,48 +1195,30 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Aturannya berbeda-beda di tiap kota."
+                "id": "Pengumumannya sampai ke masing-masing rumah."
               },
-              "tokens": ["町", "によって", "ルール", "が", "それぞれ", "違います"],
-              "distractors": ["しめきり", "ばかりです"],
-              "items": [
-                "pattern:niyotte",
-                "vocab:machi",
-                "vocab:ruuru",
-                "vocab:sorezore",
-                "vocab:chigaimasu"
-              ]
+              "tokens": ["それぞれ", "の", "家", "に", "お知らせ", "が", "届きます"],
+              "distractors": ["イベント", "ために"],
+              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Pengumumannya sampai ke masing-masing rumah.",
-                "before": "",
-                "after": "の家に、お知らせが届きます。"
+                "id": "Ini beda dengan payung saya.",
+                "before": "これは、",
+                "after": "のかさと違います。"
               },
-              "choices": ["それぞれ", "すぐ", "よく"],
-              "answer": "それぞれ",
-              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
+              "choices": ["私", "ちいき", "ちらし"],
+              "answer": "私",
+              "items": ["vocab:kore", "vocab:watashi", "vocab:kasa", "vocab:chigaimasu"]
             },
             {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Ini beda dengan payung saya."
+                "id": "Pendapat tiap orang berbeda-beda."
               },
-              "choices": [
-                "これは、私のかさと違います。",
-                "これは私のかさです。",
-                "あのかさは私のです。"
-              ],
-              "answer": "これは、私のかさと違います。",
-              "items": ["vocab:kore", "vocab:watashi", "vocab:kasa", "vocab:chigaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ひとによって、かんがえがちがいます",
               "choices": [
                 "人によって、考えが違います。",
                 "ちいきによって、ごみのルールが違います。",
@@ -1240,13 +1228,15 @@
               "items": ["pattern:niyotte", "vocab:kangaemasu", "vocab:chigaimasu"]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Menurut pengumuman, katanya besok air tidak mengalir."
-              },
-              "tokens": ["お知らせ", "によると", "あした", "は", "水", "が", "出ない", "そうです"],
-              "distractors": ["しめきり", "なら"],
+              "id": "q9",
+              "type": "L02",
+              "audioText": "おしらせによると、あしたはみずがでないそうです",
+              "choices": [
+                "お知らせによると、あしたは水が出ないそうです。",
+                "ちらしによると、イベントは十時に始まるそうです。",
+                "お知らせによると、しめきりは金曜日だそうです。"
+              ],
+              "answer": "お知らせによると、あしたは水が出ないそうです。",
               "items": [
                 "pattern:niyoruto",
                 "vocab:oshirase",
@@ -1257,21 +1247,30 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Ini beda dengan payung saya."
+              },
+              "tokens": ["これ", "は", "私", "の", "かさ", "と", "違います"],
+              "distractors": ["ちいき", "を"],
+              "items": ["vocab:kore", "vocab:watashi", "vocab:kasa", "vocab:chigaimasu"]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "お知らせによると、あしたは水が出ないそうです。",
-                "audioText": "おしらせによると、あしたはみずがでないそうです"
+                "jp": "町によって、ルールがそれぞれ違います。",
+                "audioText": "まちによって、ルールがそれぞれちがいます"
               },
-              "tokens": ["Menurut", "pengumuman", "katanya", "besok", "air", "tidak", "mengalir"],
-              "distractors": ["penjelasan", "acara", "selebaran"],
+              "tokens": ["Aturannya", "berbeda-beda", "di", "tiap", "kota"],
+              "distractors": ["penjelasan", "selebaran", "acara"],
               "items": [
-                "pattern:niyoruto",
-                "vocab:oshirase",
-                "vocab:ashita",
-                "vocab:mizu",
-                "vocab:demasu",
-                "vocab:soudesu"
+                "pattern:niyotte",
+                "vocab:machi",
+                "vocab:ruuru",
+                "vocab:sorezore",
+                "vocab:chigaimasu"
               ],
               "bare": true
             },
@@ -1279,17 +1278,17 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Aturannya berbeda-beda di tiap kota.",
-                "before": "町によって、ルールが",
-                "after": "違います。"
+                "id": "Aturan sampah berbeda-beda tergantung daerahnya.",
+                "before": "",
+                "after": "によって、ごみのルールが違います。"
               },
-              "choices": ["それぞれ", "もし", "いくら"],
-              "answer": "それぞれ",
+              "choices": ["ちいき", "説明", "予定"],
+              "answer": "ちいき",
               "items": [
                 "pattern:niyotte",
-                "vocab:machi",
+                "vocab:chiiki",
+                "vocab:gomi",
                 "vocab:ruuru",
-                "vocab:sorezore",
                 "vocab:chigaimasu"
               ],
               "bare": true
@@ -1329,7 +1328,7 @@
               "prompt": {
                 "id": "sukarelawan"
               },
-              "choices": ["ボランティア", "イベント", "けいじばん", "ちらし"],
+              "choices": ["ボランティア", "イベント", "お知らせ", "けいじばん"],
               "answer": "ボランティア",
               "items": ["vocab:borantia"]
             },
@@ -1340,7 +1339,7 @@
                 "jp": "さんかします",
                 "audioText": "さんかします"
               },
-              "choices": ["ikut serta", "mencari tahu, memeriksa", "mencuci"],
+              "choices": ["ikut serta", "sampai (kiriman)", "terbuka"],
               "answer": "ikut serta",
               "items": ["vocab:sankashimasu"]
             },
@@ -1354,7 +1353,7 @@
               "choices": [
                 "Saya ikut festival sebagai sukarelawan.",
                 "Saya ingin jadi sukarelawan.",
-                "Maukah pergi ke festival bersama?"
+                "Saya tidak tahu festivalnya mulai jam berapa."
               ],
               "answer": "Saya ikut festival sebagai sukarelawan.",
               "items": ["pattern:toshite", "vocab:borantia", "vocab:omatsuri", "vocab:sankashimasu"]
@@ -1367,8 +1366,8 @@
               },
               "choices": [
                 "しめきりはいつですか。",
-                "たんじょうびはいつですか。",
-                "燃えるごみはいつですか。"
+                "燃えるごみはいつですか。",
+                "なつやすみはいつからですか。"
               ],
               "answer": "しめきりはいつですか。",
               "items": ["vocab:shimekiri", "vocab:itsu"]
@@ -1377,48 +1376,48 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Mau ikut bersama?"
+                "id": "Banyak orang ikut acaranya."
               },
-              "tokens": ["いっしょに", "さんかしませんか"],
-              "distractors": ["ボランティア", "います"],
-              "items": ["pattern:masenka", "vocab:issho", "vocab:sankashimasu"]
+              "tokens": ["イベント", "に", "は", "たくさん", "の", "人", "が", "さんかしました"],
+              "distractors": ["ないよう", "から"],
+              "items": ["vocab:ibento", "vocab:takusan", "vocab:sankashimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Banyak orang ikut acaranya.",
-                "before": "イベントには、たくさんの人が",
-                "after": "。"
+                "id": "Pengumumannya sampai ke masing-masing rumah.",
+                "before": "",
+                "after": "の家に、お知らせが届きます。"
               },
-              "choices": ["さんかしました", "決めました", "よやくしました"],
-              "answer": "さんかしました",
-              "items": ["vocab:ibento", "vocab:takusan", "vocab:sankashimasu"]
+              "choices": ["それぞれ", "たまに", "まだ"],
+              "answer": "それぞれ",
+              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Pengumumannya sampai ke masing-masing rumah."
+                "id": "Saya ingin jadi sukarelawan."
               },
               "choices": [
-                "それぞれの家に、お知らせが届きます。",
-                "イベントには、たくさんの人がさんかしました。",
-                "お知らせのないようが、よくわかりません。"
+                "ボランティアになりたいです。",
+                "先生になりたいです。",
+                "ボランティアとして、おまつりにさんかします。"
               ],
-              "answer": "それぞれの家に、お知らせが届きます。",
-              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
+              "answer": "ボランティアになりたいです。",
+              "items": ["pattern:tai", "vocab:borantia", "vocab:narimasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "ボランティアになりたいです。",
-                "audioText": "ボランティアになりたいです"
+                "jp": "いっしょにさんかしませんか。",
+                "audioText": "いっしょにさんかしませんか"
               },
-              "tokens": ["Saya", "ingin", "jadi", "sukarelawan"],
-              "distractors": ["penjelasan", "acara", "selebaran"],
-              "items": ["pattern:tai", "vocab:borantia", "vocab:narimasu"]
+              "tokens": ["Mau", "ikut", "bersama"],
+              "distractors": ["selebaran", "acara", "sukarelawan"],
+              "items": ["pattern:masenka", "vocab:issho", "vocab:sankashimasu"]
             },
             {
               "id": "q9",
@@ -1445,7 +1444,7 @@
                 "id": "Pengumumannya sampai ke masing-masing rumah."
               },
               "tokens": ["それぞれ", "の", "家", "に", "お知らせ", "が", "届きます"],
-              "distractors": ["ちいき", "で"],
+              "distractors": ["ちらし", "かどうか"],
               "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
             },
             {
@@ -1453,11 +1452,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Sebagai orang Indonesia, saya memasak masakan Indonesia.",
-                "before": "インドネシア人として、インドネシアのりょうりを",
-                "after": "。"
+                "before": "インドネシア人として、インドネシアの",
+                "after": "を作りました。"
               },
-              "choices": ["作りました", "さんかしました", "あげました"],
-              "answer": "作りました",
+              "choices": ["りょうり", "けいじばん", "お知らせ"],
+              "answer": "りょうり",
               "items": ["pattern:toshite", "vocab:indoneshia", "vocab:ryouri", "vocab:tsukurimasu"],
               "bare": true
             },
@@ -1470,8 +1469,8 @@
               },
               "choices": [
                 "Saya ingin jadi sukarelawan.",
-                "Saya ingin cepat jadi dewasa.",
-                "Saya ingin menjadi guru."
+                "Saya ingin jadi guru.",
+                "Saya ikut festival sebagai sukarelawan."
               ],
               "answer": "Saya ingin jadi sukarelawan.",
               "items": ["pattern:tai", "vocab:borantia", "vocab:narimasu"],
@@ -1488,7 +1487,7 @@
                 "jp": "案内",
                 "audioText": "あんない"
               },
-              "choices": ["pemanduan, menunjukkan jalan", "selebaran", "acara"],
+              "choices": ["pemanduan, menunjukkan jalan", "rencana, jadwal", "perkumpulan warga"],
               "answer": "pemanduan, menunjukkan jalan",
               "items": ["vocab:annai"]
             },
@@ -1499,7 +1498,7 @@
                 "jp": "さんかひ",
                 "audioText": "さんかひ"
               },
-              "choices": ["biaya ikut serta", "rencana, jadwal", "batas waktu"],
+              "choices": ["biaya ikut serta", "penjelasan", "daerah, lingkungan"],
               "answer": "biaya ikut serta",
               "items": ["vocab:sankahi"]
             },
@@ -1527,48 +1526,48 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya ingin tahu lebih banyak tentang Kobe."
+                "id": "Saya antar sampai stasiun."
               },
-              "tokens": ["こうべ", "について", "もっと", "知りたい", "です"],
-              "distractors": ["ちらし", "んですか"],
-              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
+              "tokens": ["駅", "まで", "案内", "します"],
+              "distractors": ["ちらし", "いけません"],
+              "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya antar sampai stasiun.",
-                "before": "駅まで",
-                "after": "します。"
+                "id": "Tolong serahkan sebelum batas waktu.",
+                "before": "",
+                "after": "の前に、出してください。"
               },
-              "choices": ["案内", "説明", "イベント"],
-              "answer": "案内",
-              "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
+              "choices": ["しめきり", "ボランティア", "お知らせ"],
+              "answer": "しめきり",
+              "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Pendapat tiap orang berbeda-beda."
+                "id": "Saya ikut festival sebagai sukarelawan."
               },
               "choices": [
-                "人によって、考えが違います。",
-                "町によって、ルールがそれぞれ違います。",
-                "ちいきによって、ごみのルールが違います。"
+                "ボランティアとして、おまつりにさんかします。",
+                "ボランティアになりたいです。",
+                "ボランティアとして、町を案内しました。"
               ],
-              "answer": "人によって、考えが違います。",
-              "items": ["pattern:niyotte", "vocab:kangaemasu", "vocab:chigaimasu"]
+              "answer": "ボランティアとして、おまつりにさんかします。",
+              "items": ["pattern:toshite", "vocab:borantia", "vocab:omatsuri", "vocab:sankashimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "しめきりの前に、出してください。",
-                "audioText": "しめきりのまえに、だしてください"
+                "jp": "こうべについて、もっと知りたいです。",
+                "audioText": "こうべについて、もっとしりたいです"
               },
-              "tokens": ["Tolong", "serahkan", "sebelum", "batas", "waktu"],
-              "distractors": ["acara", "selebaran", "sukarelawan"],
-              "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
+              "tokens": ["Saya", "ingin", "tahu", "lebih", "banyak", "tentang", "Kobe"],
+              "distractors": ["sukarelawan", "acara", "selebaran"],
+              "items": ["pattern:nitsuite", "pattern:tai", "vocab:motto", "vocab:shirimasu"]
             },
             {
               "id": "q8",
@@ -1576,8 +1575,8 @@
               "audioText": "ボランティアとして、まちをあんないしました",
               "choices": [
                 "ボランティアとして、町を案内しました。",
-                "ボランティアとして、おまつりにさんかします。",
-                "インドネシア人として、インドネシアのりょうりを作りました。"
+                "インドネシア人として、インドネシアのりょうりを作りました。",
+                "ボランティアとして、おまつりにさんかします。"
               ],
               "answer": "ボランティアとして、町を案内しました。",
               "items": [
@@ -1592,13 +1591,13 @@
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya ikut festival sebagai sukarelawan.",
-                "before": "ボランティアとして、おまつりに",
-                "after": "。"
+                "id": "Biaya ikutnya berapa?",
+                "before": "",
+                "after": "はいくらですか。"
               },
-              "choices": ["さんかします", "かわきます", "作ります"],
-              "answer": "さんかします",
-              "items": ["pattern:toshite", "vocab:borantia", "vocab:omatsuri", "vocab:sankashimasu"]
+              "choices": ["さんかひ", "説明", "けいじばん"],
+              "answer": "さんかひ",
+              "items": ["vocab:sankahi", "vocab:ikura"]
             },
             {
               "id": "q10",
@@ -1607,43 +1606,38 @@
                 "id": "Biaya ikutnya tergantung acaranya."
               },
               "tokens": ["さんかひ", "は", "イベント", "によって", "違います"],
-              "distractors": ["けいじばん", "が"],
+              "distractors": ["案内", "から"],
               "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "さんかひはいくらですか。",
-                "audioText": "さんかひはいくらですか"
+                "jp": "人によって、考えが違います。",
+                "audioText": "ひとによって、かんがえがちがいます"
               },
               "choices": [
-                "Biaya ikutnya berapa?",
-                "Ini berapa harganya?",
-                "Penghapus ini berapa harganya?"
+                "Pendapat tiap orang berbeda-beda.",
+                "Aturannya berbeda-beda di tiap kota.",
+                "Aturan sampah berbeda-beda tergantung daerahnya."
               ],
-              "answer": "Biaya ikutnya berapa?",
-              "items": ["vocab:sankahi", "vocab:ikura"],
+              "answer": "Pendapat tiap orang berbeda-beda.",
+              "items": ["pattern:niyotte", "vocab:kangaemasu", "vocab:chigaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya ikut festival sebagai sukarelawan."
+                "id": "Pendapat tiap orang berbeda-beda."
               },
               "choices": [
-                "ボランティアとして、おまつりにさんかします。",
-                "ボランティアになりたいです。",
-                "ボランティアとして、町を案内しました。"
+                "人によって、考えが違います。",
+                "ちいきによって、ごみのルールが違います。",
+                "町によって、ルールがそれぞれ違います。"
               ],
-              "answer": "ボランティアとして、おまつりにさんかします。",
-              "items": [
-                "pattern:toshite",
-                "vocab:borantia",
-                "vocab:omatsuri",
-                "vocab:sankashimasu"
-              ],
+              "answer": "人によって、考えが違います。",
+              "items": ["pattern:niyotte", "vocab:kangaemasu", "vocab:chigaimasu"],
               "bare": true
             }
           ]
@@ -1664,11 +1658,11 @@
                 "jp": "さんかひはいくらですか。"
               },
               "choices": [
-                "ちらしによると、ごひゃくえんだそうです。",
+                "ちらしによると、ごひゃく円だそうです。",
                 "じちかいに入りました。",
                 "そのイベントに行ってみたいです。"
               ],
-              "answer": "ちらしによると、ごひゃくえんだそうです。",
+              "answer": "ちらしによると、ごひゃく円だそうです。",
               "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
             },
             {
@@ -1684,7 +1678,7 @@
                 "こうべの地図を買いました。"
               ],
               "answer": "もう一度説明してください。",
-              "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+              "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
             },
             {
               "id": "q3",
@@ -1692,7 +1686,7 @@
               "prompt": {
                 "id": "Saya antar sampai stasiun."
               },
-              "choices": ["駅まで案内します。", "駅までおねがいします。", "駅までいくらですか。"],
+              "choices": ["駅まで案内します。", "駅までいくらですか。", "駅までおねがいします。"],
               "answer": "駅まで案内します。",
               "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
             },
@@ -1704,7 +1698,7 @@
                 "before": "",
                 "after": "は、イベントによって違います。"
               },
-              "choices": ["さんかひ", "じちかい", "ボランティア"],
+              "choices": ["さんかひ", "説明", "お知らせ"],
               "answer": "さんかひ",
               "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
             },
@@ -1717,8 +1711,8 @@
               },
               "choices": [
                 "Saya ingin jadi sukarelawan.",
-                "Saya ingin menjadi pilot.",
-                "Saya ingin cepat jadi dewasa."
+                "Saya ingin jadi guru.",
+                "Saya ikut festival sebagai sukarelawan."
               ],
               "answer": "Saya ingin jadi sukarelawan.",
               "items": ["pattern:tai", "vocab:borantia", "vocab:narimasu"]
@@ -1727,22 +1721,64 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pengumumannya sampai ke masing-masing rumah."
+                "id": "Ada yang ingin ditanyakan?"
               },
-              "tokens": ["それぞれ", "の", "家", "に", "お知らせ", "が", "届きます"],
-              "distractors": ["さんかひ", "ので"],
-              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
+              "tokens": ["何か", "聞きたい", "こと", "は", "あります", "か"],
+              "distractors": ["案内", "んですか"],
+              "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Hari ini saya akan menjelaskan tentang acara di lingkungan kita.",
-                "before": "今日は、ちいきのイベントについて",
-                "after": "します。"
+                "id": "Menurut orang perkumpulan warga, katanya minggu depan ada festival.",
+                "before": "",
+                "after": "の人によると、来週おまつりがあるそうです。"
               },
-              "choices": ["説明", "ちらし", "予定"],
-              "answer": "説明",
+              "choices": ["じちかい", "ちいき", "説明"],
+              "answer": "じちかい",
+              "items": [
+                "pattern:niyoruto",
+                "vocab:jichikai",
+                "vocab:raishuu",
+                "vocab:omatsuri",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Pengumumannya sampai ke masing-masing rumah."
+              },
+              "choices": [
+                "それぞれの家に、お知らせが届きます。",
+                "イベントについて、けいじばんにお知らせがあります。",
+                "イベントには、たくさんの人がさんかしました。"
+              ],
+              "answer": "それぞれの家に、お知らせが届きます。",
+              "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "よていがかわりました",
+              "choices": [
+                "予定が変わりました。",
+                "あしたは何か予定がありますか。",
+                "急に天気が変わりました。"
+              ],
+              "answer": "予定が変わりました。",
+              "items": ["vocab:yotei", "vocab:kawarimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Hari ini saya akan menjelaskan tentang acara di lingkungan kita."
+              },
+              "tokens": ["今日", "は", "ちいき", "の", "イベント", "について", "説明", "します"],
+              "distractors": ["お知らせ", "んですか"],
               "items": [
                 "pattern:nitsuite",
                 "vocab:kyou",
@@ -1753,48 +1789,6 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Rencananya berubah."
-              },
-              "choices": [
-                "予定が変わりました。",
-                "あしたは何か予定がありますか。",
-                "急に天気が変わりました。"
-              ],
-              "answer": "予定が変わりました。",
-              "items": ["vocab:yotei", "vocab:kawarimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "じちかいのひとによると、らいしゅうおまつりがあるそうです",
-              "choices": [
-                "じちかいの人によると、来週おまつりがあるそうです。",
-                "町のおまつりについて、説明がありました。",
-                "イベントには、たくさんの人がさんかしました。"
-              ],
-              "answer": "じちかいの人によると、来週おまつりがあるそうです。",
-              "items": [
-                "pattern:niyoruto",
-                "vocab:jichikai",
-                "vocab:raishuu",
-                "vocab:omatsuri",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Ada yang ingin ditanyakan?"
-              },
-              "tokens": ["何か", "聞きたい", "こと", "は", "あります", "か"],
-              "distractors": ["しめきり", "ので"],
-              "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
@@ -1802,7 +1796,7 @@
                 "audioText": "わたしも、さんかしたいです"
               },
               "tokens": ["Saya", "juga", "mau", "ikut"],
-              "distractors": ["acara", "sukarelawan", "penjelasan"],
+              "distractors": ["selebaran", "sukarelawan", "penjelasan"],
               "items": ["pattern:tai", "vocab:watashi", "vocab:sankashimasu"],
               "bare": true
             },
@@ -1812,9 +1806,9 @@
               "prompt": {
                 "id": "Menurut selebaran, katanya lima ratus yen.",
                 "before": "",
-                "after": "によると、ごひゃくえんだそうです。"
+                "after": "によると、ごひゃく円だそうです。"
               },
-              "choices": ["ちらし", "じちかい", "しめきり"],
+              "choices": ["ちらし", "ボランティア", "しめきり"],
               "answer": "ちらし",
               "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"],
               "bare": true
@@ -1868,8 +1862,8 @@
               },
               "choices": [
                 "さんかひはいくらですか。",
-                "これはいくらですか。",
-                "このケーキはいくらですか。"
+                "やちんはいくらですか。",
+                "これはいくらですか。"
               ],
               "answer": "さんかひはいくらですか。",
               "items": ["vocab:sankahi", "vocab:ikura"]
@@ -1878,47 +1872,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Batas waktunya kapan?"
+                "id": "Papan pengumumannya ada di depan stasiun."
               },
-              "tokens": ["しめきり", "は", "いつ", "です", "か"],
-              "distractors": ["さんかします", "が"],
-              "items": ["vocab:shimekiri", "vocab:itsu"]
+              "tokens": ["けいじばん", "は", "駅", "の", "前", "に", "あります"],
+              "distractors": ["さんかします", "ほう"],
+              "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Papan pengumumannya ada di depan stasiun.",
-                "before": "",
-                "after": "は、駅の前にあります。"
+                "id": "Aturannya berbeda-beda di tiap kota.",
+                "before": "町によって、ルールが",
+                "after": "違います。"
               },
-              "choices": ["けいじばん", "ないよう", "予定"],
-              "answer": "けいじばん",
-              "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Banyak orang ikut acaranya."
-              },
-              "choices": [
-                "イベントには、たくさんの人がさんかしました。",
-                "このアプリはたくさんの人に使われています。",
-                "このアパートには、わかい人が多いです。"
-              ],
-              "answer": "イベントには、たくさんの人がさんかしました。",
-              "items": ["vocab:ibento", "vocab:takusan", "vocab:sankashimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "町によって、ルールがそれぞれ違います。",
-                "audioText": "まちによって、ルールがそれぞれちがいます"
-              },
-              "tokens": ["Aturannya", "berbeda-beda", "di", "tiap", "kota"],
-              "distractors": ["penjelasan", "sukarelawan", "selebaran"],
+              "choices": ["それぞれ", "すぐ", "必ず"],
+              "answer": "それぞれ",
               "items": [
                 "pattern:niyotte",
                 "vocab:machi",
@@ -1928,43 +1897,40 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "ボランティアとして、まちをあんないしました",
-              "choices": [
-                "ボランティアとして、町を案内しました。",
-                "ボランティアとして、おまつりにさんかします。",
-                "インドネシア人として、インドネシアのりょうりを作りました。"
-              ],
-              "answer": "ボランティアとして、町を案内しました。",
-              "items": [
-                "pattern:toshite",
-                "vocab:borantia",
-                "vocab:machi",
-                "vocab:annai",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "id": "Saya kurang paham isi pengumumannya.",
-                "before": "",
-                "after": "のないようが、よくわかりません。"
+                "id": "Saya kurang paham isi pengumumannya."
               },
-              "choices": ["お知らせ", "ちらし", "予定"],
-              "answer": "お知らせ",
+              "choices": [
+                "お知らせのないようが、よくわかりません。",
+                "ごみのルールについて、お知らせがあります。",
+                "それぞれの家に、お知らせが届きます。"
+              ],
+              "answer": "お知らせのないようが、よくわかりません。",
               "items": ["vocab:oshirase", "vocab:naiyou", "vocab:yoku", "vocab:wakarimasen"]
             },
             {
-              "id": "q10",
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Saya ingin coba datang ke acara itu."
+                "jp": "しめきりはいつですか。",
+                "audioText": "しめきりはいつですか"
               },
-              "tokens": ["その", "イベント", "に", "行ってみたいです"],
-              "distractors": ["しめきり", "が"],
+              "tokens": ["Batas", "waktunya", "kapan"],
+              "distractors": ["penjelasan", "selebaran", "acara"],
+              "items": ["vocab:shimekiri", "vocab:itsu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "そのイベントにいってみたいです",
+              "choices": [
+                "そのイベントに行ってみたいです。",
+                "ちらしによると、イベントは十時に始まるそうです。",
+                "イベントには、たくさんの人がさんかしました。"
+              ],
+              "answer": "そのイベントに行ってみたいです。",
               "items": [
                 "pattern:te-mimasu",
                 "pattern:tai",
@@ -1974,24 +1940,52 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L03",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "jp": "今日は、ちいきのイベントについて説明します。",
-                "audioText": "きょうは、ちいきのイベントについてせつめいします"
+                "id": "Hari ini saya akan menjelaskan tentang acara di lingkungan kita.",
+                "before": "今日は、ちいきの",
+                "after": "について説明します。"
               },
-              "choices": [
-                "Hari ini saya akan menjelaskan tentang acara di lingkungan kita.",
-                "Ada penjelasan tentang festival kota.",
-                "Orang-orang di lingkungan ini semuanya baik."
-              ],
-              "answer": "Hari ini saya akan menjelaskan tentang acara di lingkungan kita.",
+              "choices": ["イベント", "けいじばん", "予定"],
+              "answer": "イベント",
               "items": [
                 "pattern:nitsuite",
                 "vocab:kyou",
                 "vocab:chiiki",
                 "vocab:ibento",
                 "vocab:setsumei",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Banyak orang ikut acaranya."
+              },
+              "tokens": ["イベント", "に", "は", "たくさん", "の", "人", "が", "さんかしました"],
+              "distractors": ["案内", "だけ"],
+              "items": ["vocab:ibento", "vocab:takusan", "vocab:sankashimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "ボランティアとして、町を案内しました。",
+                "audioText": "ボランティアとして、まちをあんないしました"
+              },
+              "choices": [
+                "Saya memandu keliling kota sebagai sukarelawan.",
+                "Sebagai orang Indonesia, saya memasak masakan Indonesia.",
+                "Saya ikut festival sebagai sukarelawan."
+              ],
+              "answer": "Saya memandu keliling kota sebagai sukarelawan.",
+              "items": [
+                "pattern:toshite",
+                "vocab:borantia",
+                "vocab:machi",
+                "vocab:annai",
                 "vocab:shimasu"
               ],
               "bare": true
@@ -2000,20 +1994,20 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya memandu keliling kota sebagai sukarelawan."
+                "id": "Saya ingin coba datang ke acara itu."
               },
               "choices": [
-                "ボランティアとして、町を案内しました。",
-                "ボランティアとして、おまつりにさんかします。",
-                "インドネシア人として、インドネシアのりょうりを作りました。"
+                "そのイベントに行ってみたいです。",
+                "日曜日に、こうえんでイベントがあります。",
+                "イベントについて、けいじばんにお知らせがあります。"
               ],
-              "answer": "ボランティアとして、町を案内しました。",
+              "answer": "そのイベントに行ってみたいです。",
               "items": [
-                "pattern:toshite",
-                "vocab:borantia",
-                "vocab:machi",
-                "vocab:annai",
-                "vocab:shimasu"
+                "pattern:te-mimasu",
+                "pattern:tai",
+                "vocab:sono",
+                "vocab:ibento",
+                "vocab:ikimasu"
               ],
               "bare": true
             }
@@ -2034,7 +2028,7 @@
                 "こうべの地図を買いました。"
               ],
               "answer": "もう一度説明してください。",
-              "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+              "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
             },
             {
               "id": "q2",
@@ -2045,83 +2039,79 @@
                 "jp": "さんかひはいくらですか。"
               },
               "choices": [
-                "ちらしによると、ごひゃくえんだそうです。",
+                "ちらしによると、ごひゃく円だそうです。",
                 "じちかいに入りました。",
                 "そのイベントに行ってみたいです。"
               ],
-              "answer": "ちらしによると、ごひゃくえんだそうです。",
+              "answer": "ちらしによると、ごひゃく円だそうです。",
               "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
             },
             {
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Biaya ikutnya tergantung acaranya."
+                "id": "Menurut pengumuman, katanya batas waktunya hari Jumat."
               },
-              "tokens": ["さんかひ", "は", "イベント", "によって", "違います"],
-              "distractors": ["案内", "でしょう"],
-              "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
+              "tokens": ["お知らせ", "によると", "しめきり", "は", "金曜日", "だそうです"],
+              "distractors": ["予定", "ために"],
+              "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"]
             },
             {
               "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Biaya ikutnya tergantung acaranya.",
+                "before": "",
+                "after": "は、イベントによって違います。"
+              },
+              "choices": ["さんかひ", "ないよう", "しめきり"],
+              "answer": "さんかひ",
+              "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya antar sampai stasiun."
+              },
+              "choices": ["駅まで案内します。", "駅までおねがいします。", "駅までいくらですか。"],
+              "answer": "駅まで案内します。",
+              "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "あしたは何か予定がありますか。",
+                "audioText": "あしたはなにかよていがありますか"
+              },
+              "tokens": ["Besok", "ada", "rencana"],
+              "distractors": ["penjelasan", "acara", "sukarelawan"],
+              "items": ["vocab:ashita", "vocab:nanika", "vocab:yotei", "vocab:arimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ちいきのひとは、みんなしんせつです",
+              "choices": [
+                "ちいきの人は、みんなしんせつです。",
+                "隣の人はだれですか。",
+                "たなかさんはしんせつな人です。"
+              ],
+              "answer": "ちいきの人は、みんなしんせつです。",
+              "items": ["vocab:chiiki", "vocab:shinsetsu"]
+            },
+            {
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Saya juga mau ikut.",
                 "before": "私も、",
                 "after": "です。"
               },
-              "choices": ["さんかしたい", "しかりたい", "べんきょうしたい"],
+              "choices": ["さんかしたい", "ぬすみたい", "電話したい"],
               "answer": "さんかしたい",
               "items": ["pattern:tai", "vocab:watashi", "vocab:sankashimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Menurut selebaran, katanya lima ratus yen."
-              },
-              "choices": [
-                "ちらしによると、ごひゃくえんだそうです。",
-                "ちらしによると、イベントは十時に始まるそうです。",
-                "お知らせによると、しめきりは金曜日だそうです。"
-              ],
-              "answer": "ちらしによると、ごひゃくえんだそうです。",
-              "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "ちいきの人は、みんなしんせつです。",
-                "audioText": "ちいきのひとは、みんなしんせつです"
-              },
-              "tokens": ["Orang-orang", "di", "lingkungan", "ini", "semuanya", "baik"],
-              "distractors": ["selebaran", "sukarelawan", "acara"],
-              "items": ["vocab:chiiki", "vocab:shinsetsu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "あしたはなにかよていがありますか",
-              "choices": [
-                "あしたは何か予定がありますか。",
-                "何か聞きたいことはありますか。",
-                "あしたは時間があります。"
-              ],
-              "answer": "あしたは何か予定がありますか。",
-              "items": ["vocab:ashita", "vocab:nanika", "vocab:yotei", "vocab:arimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Ada yang ingin ditanyakan?",
-                "before": "何か聞きたいことは",
-                "after": "か。"
-              },
-              "choices": ["あります", "さんかします", "伝えます"],
-              "answer": "あります",
-              "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"]
             },
             {
               "id": "q9",
@@ -2139,49 +2129,49 @@
                 "を",
                 "作りました"
               ],
-              "distractors": ["ないよう", "へ"],
+              "distractors": ["案内", "ね"],
               "items": ["pattern:toshite", "vocab:indoneshia", "vocab:ryouri", "vocab:tsukurimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "駅まで案内します。",
-                "audioText": "えきまであんないします"
+                "jp": "ちらしによると、ごひゃく円だそうです。",
+                "audioText": "ちらしによると、ごひゃくえんだそうです"
               },
               "choices": [
-                "Saya antar sampai stasiun.",
-                "Sampai stasiun berapa?",
-                "Tolong ke stasiun."
+                "Menurut selebaran, katanya lima ratus yen.",
+                "Menurut selebaran, katanya acaranya mulai jam sepuluh.",
+                "Menurut pengumuman, katanya batas waktunya hari Jumat."
               ],
-              "answer": "Saya antar sampai stasiun.",
-              "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
+              "answer": "Menurut selebaran, katanya lima ratus yen.",
+              "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Menurut pengumuman, katanya batas waktunya hari Jumat."
+                "id": "Ada yang ingin ditanyakan?"
               },
               "choices": [
-                "お知らせによると、しめきりは金曜日だそうです。",
-                "お知らせによると、あしたは水が出ないそうです。",
-                "天気よほうによると、あしたは雨だそうです。"
+                "何か聞きたいことはありますか。",
+                "あしたは何か予定がありますか。",
+                "トイレはどこにありますか。"
               ],
-              "answer": "お知らせによると、しめきりは金曜日だそうです。",
-              "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"],
+              "answer": "何か聞きたいことはありますか。",
+              "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ちらしによると、ごひゃくえんだそうです。",
-                "audioText": "ちらしによると、ごひゃくえんだそうです"
+                "jp": "さんかひは、イベントによって違います。",
+                "audioText": "さんかひは、イベントによってちがいます"
               },
-              "tokens": ["Menurut", "selebaran", "katanya", "lima", "ratus", "yen"],
-              "distractors": ["acara", "penjelasan", "sukarelawan"],
-              "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"],
+              "tokens": ["Biaya", "ikutnya", "tergantung", "acaranya"],
+              "distractors": ["selebaran", "sukarelawan", "penjelasan"],
+              "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"],
               "bare": true
             }
           ]
@@ -2199,7 +2189,7 @@
         "prompt": {
           "id": "papan pengumuman"
         },
-        "choices": ["けいじばん", "ちいき", "ボランティア"],
+        "choices": ["けいじばん", "ちらし", "ちいき"],
         "answer": "けいじばん",
         "items": ["vocab:keijiban"]
       },
@@ -2210,34 +2200,12 @@
           "jp": "予定",
           "audioText": "よてい"
         },
-        "choices": ["rencana, jadwal", "selebaran", "acara", "isi (tulisan, acara)"],
+        "choices": ["rencana, jadwal", "penjelasan", "daerah, lingkungan", "selebaran"],
         "answer": "rencana, jadwal",
         "items": ["vocab:yotei"]
       },
       {
         "id": "t3",
-        "type": "L04",
-        "instruction": "Pilih jawaban yang pas",
-        "prompt": {
-          "id": "Tetanggamu bertanya jam berapa acara di taman mulai. Kamu baru membaca selebarannya. Kamu menjawab:",
-          "jp": "イベントは何時からですか。"
-        },
-        "choices": [
-          "ちらしによると、イベントは十時に始まるそうです。",
-          "じちかいに入りました。",
-          "けいじばんは、駅の前にあります。"
-        ],
-        "answer": "ちらしによると、イベントは十時に始まるそうです。",
-        "items": [
-          "pattern:niyoruto",
-          "vocab:chirashi",
-          "vocab:ibento",
-          "vocab:hajimarimasu",
-          "vocab:soudesu"
-        ]
-      },
-      {
-        "id": "t4",
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
@@ -2249,124 +2217,43 @@
           "こうべの地図を買いました。"
         ],
         "answer": "もう一度説明してください。",
-        "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+        "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
+      },
+      {
+        "id": "t4",
+        "type": "L04",
+        "instruction": "Pilih kalimat yang pas",
+        "prompt": {
+          "id": "Petugas festival bertanya apakah kamu datang sebagai pengunjung. Kamu menjelaskan:"
+        },
+        "choices": [
+          "ボランティアとして、おまつりにさんかします。",
+          "さんかひはいくらですか。",
+          "これは、私のかさと違います。"
+        ],
+        "answer": "ボランティアとして、おまつりにさんかします。",
+        "items": ["pattern:toshite", "vocab:borantia", "vocab:omatsuri", "vocab:sankashimasu"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Saya mengobrol dengan teman tentang masakan Kobe.",
-          "before": "友だちと、こうべの",
-          "after": "について話しました。"
+          "id": "Penjelasannya mudah dipahami.",
+          "before": "",
+          "after": "がわかりやすかったです。"
         },
-        "choices": ["りょうり", "ちいき", "けいじばん"],
-        "answer": "りょうり",
-        "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+        "choices": ["説明", "ボランティア", "案内"],
+        "answer": "説明",
+        "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Penjelasannya mudah dipahami."
-        },
-        "tokens": ["説明", "が", "わかり", "安かった", "です"],
-        "distractors": ["さんかします", "ために"],
-        "items": ["pattern:yasui-nikui", "vocab:setsumei", "vocab:wakarimasu", "vocab:yasui"]
-      },
-      {
-        "id": "t7",
-        "type": "L04",
-        "prompt": {
-          "id": "Orang-orang di lingkungan ini semuanya baik."
-        },
-        "choices": [
-          "ちいきの人は、みんなしんせつです。",
-          "今日は、ちいきのイベントについて説明します。",
-          "イベントには、たくさんの人がさんかしました。"
-        ],
-        "answer": "ちいきの人は、みんなしんせつです。",
-        "items": ["vocab:chiiki", "vocab:shinsetsu"]
-      },
-      {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "あしたはなにかよていがありますか",
-        "choices": [
-          "あしたは何か予定がありますか。",
-          "何か聞きたいことはありますか。",
-          "あしたは時間があります。"
-        ],
-        "answer": "あしたは何か予定がありますか。",
-        "items": ["vocab:ashita", "vocab:nanika", "vocab:yotei", "vocab:arimasu"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "いっしょにさんかしませんか。",
-          "audioText": "いっしょにさんかしませんか"
-        },
-        "tokens": ["Mau", "ikut", "bersama"],
-        "distractors": ["selebaran", "acara", "sukarelawan"],
-        "items": ["pattern:masenka", "vocab:issho", "vocab:sankashimasu"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "駅まで案内します。",
-          "audioText": "えきまであんないします"
-        },
-        "choices": ["Saya antar sampai stasiun.", "Tolong ke stasiun.", "Sampai stasiun berapa?"],
-        "answer": "Saya antar sampai stasiun.",
-        "items": ["vocab:eki", "vocab:annai", "vocab:shimasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Tolong serahkan sebelum batas waktu."
-        },
-        "tokens": ["しめきり", "の", "前", "に", "出して", "ください"],
-        "distractors": ["説明", "ながら"],
-        "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Biaya ikutnya tergantung acaranya.",
-          "before": "さんかひは、",
-          "after": "によって違います。"
-        },
-        "choices": ["イベント", "予定", "ないよう"],
-        "answer": "イベント",
-        "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "こうべのちずをかいました",
-        "choices": [
-          "こうべの地図を買いました。",
-          "母にこうべのおかしを送りました。",
-          "駅の前の店でマスクを買いました。"
-        ],
-        "answer": "こうべの地図を買いました。",
-        "items": ["vocab:chizu", "vocab:kaimasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
           "id": "Menurut pengumuman, katanya besok air tidak mengalir."
         },
-        "choices": [
-          "お知らせによると、あしたは水が出ないそうです。",
-          "あしたは何か予定がありますか。",
-          "ちらしによると、イベントは十時に始まるそうです。"
-        ],
-        "answer": "お知らせによると、あしたは水が出ないそうです。",
+        "tokens": ["お知らせ", "によると", "あした", "は", "水", "が", "出ない", "そうです"],
+        "distractors": ["ないよう", "より"],
         "items": [
           "pattern:niyoruto",
           "vocab:oshirase",
@@ -2377,50 +2264,155 @@
         ]
       },
       {
+        "id": "t7",
+        "type": "L04",
+        "prompt": {
+          "id": "Tolong jelaskan sekali lagi."
+        },
+        "choices": [
+          "もう一度説明してください。",
+          "夜は大きい音を出さないようにしてください。",
+          "せきが出るときは、マスクをしてください。"
+        ],
+        "answer": "もう一度説明してください。",
+        "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "にちようびに、こうえんでイベントがあります",
+        "choices": [
+          "日曜日に、こうえんでイベントがあります。",
+          "イベントについて、けいじばんにお知らせがあります。",
+          "イベントには、たくさんの人がさんかしました。"
+        ],
+        "answer": "日曜日に、こうえんでイベントがあります。",
+        "items": ["vocab:nichiyoubi", "vocab:kouen", "vocab:ibento", "vocab:arimasu"]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "ちいきの人は、みんなしんせつです。",
+          "audioText": "ちいきのひとは、みんなしんせつです"
+        },
+        "tokens": ["Orang-orang", "di", "lingkungan", "ini", "semuanya", "baik"],
+        "distractors": ["sukarelawan", "acara", "selebaran"],
+        "items": ["vocab:chiiki", "vocab:shinsetsu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "けいじばんは、駅の前にあります。",
+          "audioText": "けいじばんは、えきのまえにあります"
+        },
+        "choices": [
+          "Papan pengumumannya ada di depan stasiun.",
+          "Bank ada di depan stasiun.",
+          "Konbini ada di sebelah bank."
+        ],
+        "answer": "Papan pengumumannya ada di depan stasiun.",
+        "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Batas waktunya kapan?"
+        },
+        "tokens": ["しめきり", "は", "いつ", "です", "か"],
+        "distractors": ["予定", "ので"],
+        "items": ["vocab:shimekiri", "vocab:itsu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Saya mengobrol dengan teman tentang masakan Kobe.",
+          "before": "",
+          "after": "と、こうべのりょうりについて話しました。"
+        },
+        "choices": ["友だち", "ちらし", "さんかひ"],
+        "answer": "友だち",
+        "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "まちのおまつりについて、せつめいがありました",
+        "choices": [
+          "町のおまつりについて、説明がありました。",
+          "ごみのルールについて、お知らせがあります。",
+          "今日は、ちいきのイベントについて説明します。"
+        ],
+        "answer": "町のおまつりについて、説明がありました。",
+        "items": [
+          "pattern:nitsuite",
+          "vocab:machi",
+          "vocab:omatsuri",
+          "vocab:setsumei",
+          "vocab:arimasu"
+        ]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Tolong serahkan sebelum batas waktu."
+        },
+        "choices": [
+          "しめきりの前に、出してください。",
+          "けいじばんは、駅の前にあります。",
+          "ぎんこうは駅の前にあります。"
+        ],
+        "answer": "しめきりの前に、出してください。",
+        "items": ["pattern:te-kudasai", "vocab:shimekiri", "vocab:mae", "vocab:dashimasu"]
+      },
+      {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Saya ikut festival sebagai sukarelawan.",
+          "id": "Menurut pengumuman, katanya batas waktunya hari Jumat.",
           "before": "",
-          "after": "として、おまつりにさんかします。"
+          "after": "によると、しめきりは金曜日だそうです。"
         },
-        "choices": ["ボランティア", "ないよう", "けいじばん"],
-        "answer": "ボランティア",
-        "items": ["pattern:toshite", "vocab:borantia", "vocab:omatsuri", "vocab:sankashimasu"],
+        "choices": ["お知らせ", "じちかい", "説明"],
+        "answer": "お知らせ",
+        "items": ["pattern:niyoruto", "vocab:oshirase", "vocab:shimekiri", "vocab:kinyoubi"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Hari ini saya akan menjelaskan tentang acara di lingkungan kita."
+          "id": "Ada yang ingin ditanyakan?"
         },
         "choices": [
-          "今日は、ちいきのイベントについて説明します。",
-          "ちいきの人は、みんなしんせつです。",
-          "イベントには、たくさんの人がさんかしました。"
+          "何か聞きたいことはありますか。",
+          "あしたは何か予定がありますか。",
+          "はきけはありますか。"
         ],
-        "answer": "今日は、ちいきのイベントについて説明します。",
-        "items": [
-          "pattern:nitsuite",
-          "vocab:kyou",
-          "vocab:chiiki",
-          "vocab:ibento",
-          "vocab:setsumei",
-          "vocab:shimasu"
-        ],
+        "answer": "何か聞きたいことはありますか。",
+        "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "けいじばんのお知らせを見てください。",
-          "audioText": "けいじばんのおしらせをみてください"
+          "jp": "ボランティアとして、町を案内しました。",
+          "audioText": "ボランティアとして、まちをあんないしました"
         },
-        "tokens": ["Tolong", "lihat", "pengumuman", "di", "papan", "pengumuman"],
+        "tokens": ["Saya", "memandu", "keliling", "kota", "sebagai", "sukarelawan"],
         "distractors": ["penjelasan", "selebaran", "acara"],
-        "items": ["pattern:te-kudasai", "vocab:keijiban", "vocab:oshirase", "vocab:mimasu"],
+        "items": [
+          "pattern:toshite",
+          "vocab:borantia",
+          "vocab:machi",
+          "vocab:annai",
+          "vocab:shimasu"
+        ],
         "bare": true
       }
     ]

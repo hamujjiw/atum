@@ -13,7 +13,7 @@ import cerita_okayama  # noqa: E402
 for s in cerita_okayama.STORIES:
     story(s['unit'], s['title'], s['title_en'], [
         panel(p['scene'], p['caption'], p['caption_en'], p['cats'],
-              [line(who, jp) for who, jp in p['lines']], outfits=p['outfits'] or None)
+              [line(*ln) for ln in p['lines']], outfits=p['outfits'] or None)
         for p in s['panels']
     ], [
         ask(q['prompt'], q['prompt_en'], q['answer'][0], q['answer'][1], q['wrong'])

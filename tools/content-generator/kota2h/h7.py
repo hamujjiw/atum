@@ -13,17 +13,15 @@ gloss('も', 'も', 'juga; (walaupun)', 'also, too; (even)')
 
 gloss('何と', 'なんと', 'apa (sebutannya)', 'what (is it called)')
 gloss('そと', 'そと', 'luar', 'outside')
-gloss('ドア', 'ドア', 'pintu', 'door')
 gloss('おもい', 'おもい', 'berat', 'heavy')
 gloss('きいて', 'きいて', 'tanya (bentuk te)', 'ask (te-form)')
 gloss('毎晩', 'まいばん', 'setiap malam', 'every night')
 gloss('からだ', 'からだ', 'badan', 'body')
 gloss('おさら', 'おさら', 'piring', 'dish')
-gloss('はじめて', 'はじめて', 'pertama kali', 'first time')
 gloss('すくない', 'すくない', 'sedikit (jumlahnya)', 'few')
 
 # =====================================================================================================
-unit('h-u13', 8, 'Tolong, Ya', 'Could You Please',
+unit('h-u13', 8, 'Tolong, Ya', 'Could You?',
      'Minta tolong dengan sopan di toko, hotel, dan jalan',
      'Ask for help politely at shops, hotels, and on the street', [
          ('Minta tolong', 'Ask someone to do something', 'pola'),
@@ -32,10 +30,14 @@ unit('h-u13', 8, 'Tolong, Ya', 'Could You Please',
          ('Praktik: di meja depan hotel', 'Practice: at the hotel front desk', 'cerita'),
      ])
 
+collect('でんわばんごう', '☎️', 'nomor telepon', 'phone number', key='denwabangou')
+
 word('mouichido', 'もう一度', 'もういちど')
 
 TE_KUDASAI = pattern('te-kudasai', 'Vてください', 'tolong V', 'please V', 'ちょっとまってください')
 TE_IMASU = pattern('te-imasu', 'Vています', 'sedang V', 'be V-ing', 'あめがふっています')
+DE_TOOL = pattern('de-shudan', 'N(alat, bahasa)でVます', 'V dengan N, V dalam bahasa N', 'V with N, V in language N',
+                  'えいごではなします')
 spare('ください', TE_KUDASAI)
 spare('います', TE_IMASU)
 
@@ -103,7 +105,9 @@ MOU_ICHIDO_ITTE = S('もういちど言ってください。', 'Tolong katakan s
 KAITE = S('ここに書いてください。', 'Tolong tulis di sini.', 'Please write it here.', [TE_KUDASAI])
 NAMAE_KAITE = S('なまえを書いてください。', 'Tolong tulis nama Anda.', 'Please write your name.', [TE_KUDASAI])
 EIGO_HANASU = S('えいごを話しますか。', 'Apakah kamu bicara bahasa Inggris?', 'Do you speak English?')
-NIHONGO_HANASU = S('毎日にほんごで話します。', 'Setiap hari saya bicara dalam bahasa Jepang.', 'I speak in Japanese every day.')
+NIHONGO_HANASU = S('毎日にほんごで話します。', 'Setiap hari saya bicara dalam bahasa Jepang.', 'I speak in Japanese every day.',
+                   [DE_TOOL])
+EIGO_DE = S('えいごで話してください。', 'Tolong bicara dalam bahasa Inggris.', 'Please speak in English.', [DE_TOOL, TE_KUDASAI])
 NAN_TO_IU = S('これは何と言いますか。', 'Ini disebut apa?', 'What do you call this?', [KORE])
 SUKOSHI_HANASU = S('にほんごをすこし話します。', 'Saya bicara bahasa Jepang sedikit.', 'I speak a little Japanese.')
 
@@ -113,6 +117,12 @@ CARD_YUKKURI = card('ゆっくり話してください',
                     "When you don't understand: ゆっくり話してください (speak slowly), もういちど言ってください (once more), "
                     '書いてください (please write it).',
                     [YUKKURI_HANASHITE, MOU_ICHIDO_ITTE])
+CARD_DE_TOOL = card('N(alat, bahasa)でVます',
+                    'で setelah bahasa atau alat artinya dengan atau dalam: えいごで話してください (bicara dalam bahasa '
+                    'Inggris), かんじで書いてください (tulis dengan kanji).',
+                    'で after a language or tool means in or with: えいごで話してください (speak in English), '
+                    'かんじで書いてください (write it in kanji).',
+                    [EIGO_DE, NIHONGO_HANASU])
 
 yomu = verb('yomimasu', '読む', 'よむ', 'u', emoji='📖')
 kanji_w = word('kanji', 'かんじ')
@@ -122,7 +132,7 @@ YONDE = S('このかんじを読んでください。', 'Tolong bacakan kanji in
 KANJI_MUZUKASHII = S('かんじはむずかしいですね。', 'Kanji sulit, ya.', 'Kanji is hard, huh.', [NE])
 HON_YOMU = S('毎日本を読みます。', 'Setiap hari saya membaca buku.', 'I read books every day.')
 KANJI_SUKI = S('かんじが好きです。', 'Saya suka kanji.', 'I like kanji.')
-KANJI_KAITE = S('かんじで書いてください。', 'Tolong tulis dengan kanji.', 'Please write it in kanji.', [TE_KUDASAI])
+KANJI_KAITE = S('かんじで書いてください。', 'Tolong tulis dengan kanji.', 'Please write it in kanji.', [DE_TOOL, TE_KUDASAI])
 NIHONGO_YOMU = S('にほんごの本を読みたいです。', 'Saya ingin membaca buku bahasa Jepang.', 'I want to read Japanese books.', [NO])
 
 T_SLOWLY = SC('Petugas menjelaskan arah terlalu cepat. Kamu bilang ...', 'The staff member explains the way too fast. You say ...',
@@ -136,16 +146,16 @@ T_READ_KANJI = SC('Kamu melihat kanji di papan yang belum kamu tahu. Kamu bertan
 
 lesson(
     lambda: sesi(new=[hanasu, iu, kaku], card=CARD_YUKKURI,
-                 sents=[YUKKURI_HANASHITE, MOU_ICHIDO_ITTE, KAITE, NAMAE_KAITE, EIGO_HANASU, NIHONGO_HANASU, NAN_TO_IU,
-                        SUKOSHI_HANASU]),
-    lambda: sesi(new=[yomu, kanji_w],
-                 sents=[KANJI_YOMU_Q, YONDE, KANJI_MUZUKASHII, HON_YOMU, KANJI_SUKI, KANJI_KAITE, NIHONGO_YOMU],
+                 sents=[YUKKURI_HANASHITE, MOU_ICHIDO_ITTE, KAITE, NAMAE_KAITE, EIGO_HANASU, NAN_TO_IU, SUKOSHI_HANASU]),
+    lambda: sesi(new=[yomu, kanji_w], card=CARD_DE_TOOL,
+                 sents=[EIGO_DE, NIHONGO_HANASU, KANJI_YOMU_Q, YONDE, KANJI_MUZUKASHII, HON_YOMU, KANJI_SUKI, KANJI_KAITE, NIHONGO_YOMU],
                  tasks=[T_SLOWLY, T_WRITE_IT, T_READ_KANJI]),
 )
 
 # ---------- Paw 3: sedang terjadi ----------
 furu = verb('furimasu', 'ふる', 'ふる', 'u', 'turun (hujan, salju)', 'fall (rain, snow)', '🌧️')
 mado = word('mado', 'まど', meaning='jendela', english='window', emoji='🪟')
+shinbun = word('shinbun', '新聞', 'しんぶん', 'koran', 'newspaper', '📰')
 
 AME_FUTTE = S('雨がふっています。', 'Sedang hujan.', "It's raining.", [TE_IMASU])
 NANI_SHITE = S('今、何をしていますか。', 'Sekarang kamu sedang apa?', 'What are you doing now?', [TE_IMASU])
@@ -157,6 +167,9 @@ TANAKA_MATTE = S('たなかさんが駅でまっています。', 'Pak Tanaka se
 MADO_AME = S('まどのそとを見てください。雨ですよ。', 'Coba lihat ke luar jendela. Hujan, lho.', "Look out the window. It's raining.",
              [TE_KUDASAI, YO])
 GOHAN_TABETE_IRU = S('今ごはんを食べています。', 'Sekarang saya sedang makan.', "I'm eating right now.", [TE_IMASU])
+SHINBUN_YONDE = S('たなかさんは新聞を読んでいます。', 'Pak Tanaka sedang membaca koran.', 'Mr. Tanaka is reading the paper.',
+                  [SAN, TE_IMASU])
+MAIASA_SHINBUN = S('毎朝新聞を読みます。', 'Setiap pagi saya membaca koran.', 'I read the paper every morning.')
 AME_FUTTE_IRU_Q = S('そとは雨がふっていますか。', 'Apakah di luar sedang hujan?', 'Is it raining outside?', [TE_IMASU])
 
 CARD_TE_IMASU = card('Vています',
@@ -173,7 +186,7 @@ MADO_SHIMETE = S('雨ですから、まどをしめてください。', 'Karena 
 MISE_SHIMERU = S('みせは九時にしめます。', 'Tokonya tutup jam sembilan.', 'The shop closes at nine.')
 DOA_AKERU = S('あついですね。まどをあけましょう。', 'Panas, ya. Ayo buka jendela.', "It's hot, isn't it. Let's open the window.",
               [NE, MASHOU])
-SHIMETE_KUDASAI = S('ドアをしめてください。', 'Tolong tutup pintunya.', 'Please close the door.', [TE_KUDASAI])
+SHIMETE_KUDASAI = S('まどをしめてください。', 'Tolong tutup jendelanya.', 'Please close the window.', [TE_KUDASAI])
 GINKOU_SHIMERU_Q = S('ぎんこうは何時にしめますか。', 'Bank tutup jam berapa?', 'What time does the bank close?')
 
 T_RAINING = R('Temanmu menelepon dan bertanya. Di luar sedang hujan:', "Your friend calls and asks. It's raining outside:",
@@ -186,11 +199,13 @@ T_CLOSE_WIN = SC('Hujan masuk lewat jendela kelas. Kamu minta teman di dekat jen
                  MADO_SHIMETE, [MADO_AKETE, DOA_AKERU])
 
 lesson(
-    lambda: sesi(new=[furu, mado], card=CARD_TE_IMASU,
-                 sents=[AME_FUTTE, NANI_SHITE, TEREBI_MITE, RINA_BENKYOU_TE, TANAKA_MATTE, MADO_AME, GOHAN_TABETE_IRU,
-                        AME_FUTTE_IRU_Q]),
+    lambda: sesi(new=[furu, mado, shinbun], card=CARD_TE_IMASU,
+                 sents=[AME_FUTTE, NANI_SHITE, TEREBI_MITE, SHINBUN_YONDE, TANAKA_MATTE, MADO_AME, MAIASA_SHINBUN,
+                        AME_FUTTE_IRU_Q, RINA_BENKYOU_TE]),
     lambda: sesi(new=[akeru, shimeru],
-                 sents=[MADO_AKETE, MADO_SHIMETE, MISE_SHIMERU, DOA_AKERU, SHIMETE_KUDASAI, GINKOU_SHIMERU_Q, NANI_SHITE],
+                 sents=[MADO_AKETE, MADO_SHIMETE, MISE_SHIMERU, DOA_AKERU, SHIMETE_KUDASAI, GINKOU_SHIMERU_Q, NANI_SHITE,
+                        S('父はぎんこうではたらいています。', 'Ayah saya bekerja di bank.', 'My father works at a bank.',
+                          [TE_IMASU])],
                  tasks=[T_RAINING, T_DOING, T_CLOSE_WIN]),
 )
 
@@ -200,8 +215,8 @@ ekiin = word('ekiin', 'えきいん', meaning='petugas stasiun', english='statio
 
 P_HOTERU_MATTE = S('すみません、ちょっとまってください。', 'Permisi, tolong tunggu sebentar.', 'Excuse me, please wait a moment.',
                    [TE_KUDASAI])
-P_NIMOTSU_TETSUDAU = S('にもつがおもいです。てつだってください。', 'Barangnya berat. Tolong bantu saya.',
-                       'My bag is heavy. Please help me.', [TE_KUDASAI])
+P_NIMOTSU_TETSUDAU = S('にもつが大きいです。てつだってください。', 'Barangnya besar. Tolong bantu saya.',
+                       'My bag is big. Please help me.', [TE_KUDASAI])
 P_TETSUDAIMASU = S('てつだいましょうか。', 'Mau saya bantu?', 'Shall I help you?', [MASHOUKA])
 P_CHIZU_MISETE = S('みやじまのしゃしんを見せてください。', 'Tolong perlihatkan foto Miyajima.', 'Please show me a picture of Miyajima.',
                    [NO, TE_KUDASAI])
@@ -275,7 +290,7 @@ hairu = verb('hairimasu', '入る', 'はいる', 'u', 'masuk', 'enter', '🚪')
 KASA_KARITEMO = S('かさをかりてもいいですか。', 'Bolehkah saya pinjam payung?', 'May I borrow an umbrella?', [TEMOII])
 PEN_KARIRU = S('ペンをかりてもいいですか。', 'Bolehkah saya pinjam pena?', 'May I borrow a pen?', [TEMOII])
 HAITTEMO = S('入ってもいいですか。', 'Bolehkah saya masuk?', 'May I come in?', [TEMOII])
-HAITTE_KUDASAI = S('どうぞ、入ってください。', 'Silakan masuk.', 'Please come in.', [TE_KUDASAI])
+HAITTE_KUDASAI = S('どうぞ、入ってください。', 'Silakan, masuk saja.', 'Go ahead, come in.', [TE_KUDASAI])
 HON_KARIRU = S('としょかんで本をかりました。', 'Saya meminjam buku di perpustakaan.', 'I borrowed a book from the library.')
 HEYA_HAIRU = S('へやに入ります。', 'Saya masuk ke kamar.', "I'm going into the room.")
 SUMIMASEN_KARIRU = S('すみません、トイレをかりてもいいですか。', 'Permisi, bolehkah saya numpang ke toilet?',
@@ -327,7 +342,7 @@ arau = verb('araimasu', 'あらう', 'あらう', 'u', 'mencuci', 'wash', '🧼'
 
 OFURO_TAORU = S('おふろでおよいではいけません。', 'Di bak mandi tidak boleh berenang.', "You can't swim in the bath.", [TEWA])
 OFURO_HAIRU = S('毎晩おふろに入ります。', 'Setiap malam saya berendam di bak mandi.', 'I take a bath every night.')
-KARADA_ARAU = S('からだをあらってください。', 'Tolong basuh badan dulu.', 'Please wash your body.', [TE_KUDASAI])
+KARADA_ARAU = S('ここであらってください。', 'Tolong cuci di sini.', 'Please wash here.', [TE_KUDASAI])
 OFURO_SHASHIN = S('おふろでしゃしんをとってはいけません。', 'Di pemandian tidak boleh memotret.',
                   "You can't take pictures in the bath.", [TEWA])
 OFURO_ATSUI = S('おふろはあついですね。', 'Air bak mandinya panas, ya.', "The bath is hot, isn't it.", [NE])
@@ -411,8 +426,8 @@ yoku = word('yoku', 'よく', meaning='sering; dengan baik', english='often; wel
 asa = word('asa', 'あさ')
 
 P_YOKU_KURU = S('みやじまへよく来ますか。', 'Apakah kamu sering datang ke Miyajima?', 'Do you come to Miyajima often?')
-P_HAJIMETE = S('いいえ、今日がはじめてです。', 'Tidak, hari ini yang pertama.', "No, today's my first time.")
-P_JINJA_TOTTEMO = S('ここでしゃしんをとってもいいですか。', 'Bolehkah saya memotret di sini?', 'May I take a picture here?',
+P_HAJIMETE = S('いいえ、あまり来ません。', 'Tidak, jarang.', 'No, not very often.')
+P_JINJA_TOTTEMO = S('ここでしゃしんをとってもいいですか。', 'Bolehkah saya memotret di sini?', 'May I take photos here?',
                     [TEMOII])
 P_KOKO_DAME = S('この中に入ってはいけません。', 'Tidak boleh masuk ke dalam sini.', "You can't go inside here.", [KONO, TEWA])
 P_ASA_KURU = S('あさは人がすくないですよ。', 'Pagi hari orangnya sedikit, lho.', "There are fewer people in the morning, you know.",

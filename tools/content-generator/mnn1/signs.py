@@ -4,9 +4,7 @@ from core import sign
 
 sign('出口', 'でぐち', 'pintu keluar', 'exit', 'stasiun')
 sign('入口', 'いりぐち', 'pintu masuk', 'entrance', 'stasiun')
-sign('東口', 'ひがしぐち', 'pintu timur', 'east exit', 'stasiun')
 sign('電車', 'でんしゃ', 'kereta', 'train', 'stasiun')
-sign('東京', 'とうきょう', 'Tokyo', 'Tokyo', 'stasiun')
 sign('男', 'おとこ', 'toilet pria', "men's restroom", 'toilet')
 sign('女', 'おんな', 'toilet wanita', "women's restroom", 'toilet')
 sign('上', 'うえ', 'ke atas', 'up', 'lift')

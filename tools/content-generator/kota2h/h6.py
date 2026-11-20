@@ -26,6 +26,8 @@ unit('h-u11', 7, 'Liburan Kemarin', 'My Last Holiday',
          ('Praktik: memilih tujuan liburan', 'Practice: picking a destination', 'cerita'),
      ])
 
+collect('パスポート', '🛂', 'paspor', 'passport', key='pasupooto')
+
 KATTA = pattern('katta', '(い)かったです', '~ (kata sifat -i, lampau)', 'was ~ (i-adjective)', 'さむかったです')
 KUTE = pattern('kute-de', '(い)くて・(な)で', 'sambungan kata sifat (dan)', 'linking adjectives (and)',
                'ひろくて、あかるいです')
@@ -263,6 +265,11 @@ unit('h-u12', 7, 'Aku Ingin ...', 'I Want To ...',
          ('Praktik: rencana liburan musim panas', 'Practice: summer plans', 'cerita'),
      ])
 
+collect('セーター', '🧶', 'sweter', 'sweater', key='seetaa')
+collect('シャツ', '👔', 'kemeja', 'shirt', key='shatsu')
+collect('スカート', '👗', 'rok', 'skirt', key='sukaato')
+collect('ズボン', '👖', 'celana panjang', 'pants', key='zubon')
+
 word('haha', '母', 'はは')
 word('chichi', '父', 'ちち')
 
@@ -277,10 +284,12 @@ form_pattern('verb', 'tai', TAI)
 # ---------- Paw 1: ingin punya ----------
 hoshii = adj_i('hoshii', 'ほしい', meaning='ingin (punya)', english='want (to have)', emoji='🤩')
 purezento = word('purezento', 'プレゼント', meaning='hadiah', english='present, gift', emoji='🎁')
+kutsu = word('kutsu', 'くつ', meaning='sepatu', english='shoes', emoji='👟')
 
 KAMERA_HOSHII = S('新しいカメラがほしいです。', 'Saya ingin kamera baru.', 'I want a new camera.', [HOSHII])
 NANI_HOSHII = S('何がほしいですか。', 'Kamu ingin apa?', 'What do you want?', [HOSHII])
-KUTSU_HOSHII = S('大きいかばんがほしいです。', 'Saya ingin tas besar.', 'I want a big bag.', [HOSHII])
+KUTSU_HOSHII = S('新しいくつがほしいです。', 'Saya ingin sepatu baru.', 'I want new shoes.', [HOSHII])
+KUTSU_TAKAI = S('このくつは高いですね。', 'Sepatu ini mahal, ya.', "These shoes are expensive, aren't they.", [KONO, NE])
 PUREZENTO_NANI = S('プレゼントは何がいいですか。', 'Hadiahnya apa yang bagus?', 'What would be a good present?')
 NANIMO_HOSHIKUNAI = S('今は何もほしくないです。', 'Sekarang saya tidak ingin apa-apa.', "I don't want anything right now.",
                       [HOSHII])
@@ -324,8 +333,8 @@ T_NOTHING = R('Di toko, temanmu bertanya. Kamu sedang tidak ingin apa-apa:', "At
               NANI_HOSHII, NANIMO_HOSHIKUNAI, [HOSHII_KAMERA_YO, KEEKI_HOSHII])
 
 lesson(
-    lambda: sesi(new=[hoshii, purezento], card=CARD_HOSHII,
-                 sents=[KAMERA_HOSHII, NANI_HOSHII, KUTSU_HOSHII, PUREZENTO_NANI, NANIMO_HOSHIKUNAI, KEEKI_HOSHII,
+    lambda: sesi(new=[hoshii, purezento, kutsu], card=CARD_HOSHII,
+                 sents=[KAMERA_HOSHII, NANI_HOSHII, KUTSU_HOSHII, KUTSU_TAKAI, PUREZENTO_NANI, NANIMO_HOSHIKUNAI, KEEKI_HOSHII,
                         PUREZENTO_KAU, HOSHII_KAMERA_YO]),
     lambda: sesi(new=[tanjoubi, natsuyasumi],
                  sents=[TANJOUBI_ITSU, TANJOUBI_NANI, TANJOUBI_KAMERA, TANJOUBI_PAATII, TANJOUBI_PUREZENTO,
@@ -379,10 +388,12 @@ T_MOUNTAIN = R('Temanmu bertanya. Kamu lebih suka gunung:', 'Your friend asks. Y
 
 lesson(
     lambda: sesi(new=[oyogu, umi], card=CARD_TAI,
-                 sents=[UMI_OYOGITAI, NANI_SHITAI, RAAMEN_TABETAI, MIYAJIMA_IKITAI, NANI_TABETAI, EIGA_MITAI, IKITAKUNAI,
+                 sents=[UMI_OYOGITAI, NANI_SHITAI, RAAMEN_TABETAI, MIYAJIMA_IKITAI, NANI_TABETAI, EIGA_MITAI,
                         UMI_OYOGU]),
     lambda: sesi(new=[yama, noboru],
-                 sents=[YAMA_NOBORITAI, MIYAJIMA_YAMA, YAMA_UMI_Q, YAMA_NO_HOU, NOBORIMASHITA, NOBORITAI_Q, TSUKARE_TAI],
+                 sents=[YAMA_NOBORITAI, MIYAJIMA_YAMA, S('ともだちに会いたいです。', 'Saya ingin ketemu teman.',
+                                                        'I want to see my friends.', [TAI]),
+                        YAMA_UMI_Q, YAMA_NO_HOU, NOBORIMASHITA, NOBORITAI_Q],
                  tasks=[T_WANT_SWIM, T_WANT_EAT, T_MOUNTAIN]),
 )
 

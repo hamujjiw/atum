@@ -71,7 +71,7 @@
       "prompt": {
         "id": "handuk basah"
       },
-      "choices": ["おしぼり", "ざぶとん", "ゲーム"],
+      "choices": ["おしぼり", "ざぶとん", "サラダ"],
       "answer": "おしぼり",
       "items": ["vocab:oshibori"]
     },
@@ -79,128 +79,86 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Saya Kim yang sudah memesan.",
-        "before": "",
-        "after": "キムです。"
+        "id": "Apakah Bapak Guru ada sekarang?",
+        "before": "先生は今",
+        "after": "か。"
       },
-      "choices": ["よやくした", "いらっしゃった", "おっしゃった"],
-      "answer": "よやくした",
-      "items": ["vocab:yoyakushimasu"]
+      "choices": ["いらっしゃいます", "めしあがります", "おっしゃいます"],
+      "answer": "いらっしゃいます",
+      "items": [
+        "pattern:sonkeigo",
+        "pattern:desu-ka",
+        "vocab:sensei",
+        "vocab:ima",
+        "vocab:irasshaimasu"
+      ]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Silakan dinikmati."
+        "id": "Manajernya sudah pulang."
       },
-      "tokens": ["どうぞ", "めしあがって", "ください"],
-      "distractors": ["ざぶとん", "よ"],
-      "items": ["pattern:sonkeigo", "pattern:te-kudasai", "vocab:douzo", "vocab:meshiagarimasu"]
+      "tokens": ["店長", "は", "お帰りになりました"],
+      "distractors": ["ざぶとん", "で"],
+      "items": ["pattern:o-ni-narimasu", "vocab:tenchou", "vocab:kaerimasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Silakan tunggu di sini."
+        "id": "Silakan tulis nama Anda."
       },
       "choices": [
-        "こちらでおまちください。",
-        "こちらをお使いください。",
-        "この町はしずかで、きれいです。"
+        "おなまえをお書きください。",
+        "おしぼりをお使いください。",
+        "何をめしあがりますか。"
       ],
-      "answer": "こちらでおまちください。",
-      "items": ["pattern:o-kudasai", "vocab:kochira", "vocab:machimasu"]
+      "answer": "おなまえをお書きください。",
+      "items": ["pattern:o-kudasai", "vocab:onamae", "vocab:kakimasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "じゃ、しらべてみます",
+      "audioText": "みせがあいているかどうか、しらべます",
       "choices": [
-        "じゃ、調べてみます。",
-        "そうですか。じゃ、あしたもういちど来ます。",
-        "じゃ、カード、おねがいします。"
+        "店が開いているかどうか、調べます。",
+        "雨がふっているから、タクシーで行きます。",
+        "私がすんでいるいえは駅のちかくです。"
       ],
-      "answer": "じゃ、調べてみます。",
-      "items": ["vocab:ja", "vocab:shirabemasu"]
+      "answer": "店が開いているかどうか、調べます。",
+      "items": [
+        "pattern:ka-dou-ka",
+        "vocab:mise",
+        "vocab:akimasu",
+        "vocab:imasu",
+        "vocab:shirabemasu"
+      ]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "どこで買えるか、おしえてください。",
-        "audioText": "どこでかえるか、おしえてください"
+        "jp": "おそくなるので、先に帰ってください。",
+        "audioText": "おそくなるので、さきにかえってください"
       },
-      "tokens": ["Tolong", "beri", "tahu", "di", "mana", "bisa", "membelinya"],
-      "distractors": ["enak", "kimono", "koran"],
-      "items": [
-        "pattern:ka-umekomi",
-        "pattern:te-kudasai",
-        "vocab:doko",
-        "vocab:kaimasu",
-        "vocab:oshiemasu"
-      ]
+      "tokens": ["Saya", "akan", "telat", "jadi", "silakan", "pulang", "duluan"],
+      "distractors": ["berenang", "kenapa", "nenek"],
+      "items": ["pattern:node", "pattern:te-kudasai", "vocab:narimasu", "vocab:kaerimasu"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "おへやへごあんないします。",
-        "audioText": "おへやへごあんないします"
+        "jp": "おまつりは何時に始まるか、わかりません。",
+        "audioText": "おまつりはなんじにはじまるか、わかりません"
       },
       "choices": [
-        "Saya antar ke kamar Anda.",
-        "Besok Bapak Guru pergi ke Hiroshima.",
-        "Ya, saya pergi ke taman untuk jalan-jalan."
+        "Saya tidak tahu festivalnya mulai jam berapa.",
+        "Kerja paruh waktunya selesai jam berapa?",
+        "Mbak Rina setiap pagi bangun jam berapa?"
       ],
-      "answer": "Saya antar ke kamar Anda.",
-      "items": []
-    },
-    {
-      "id": "e12",
-      "type": "L06",
-      "prompt": {
-        "id": "Saya akan tanya apakah ada cat lukis atau tidak."
-      },
-      "tokens": ["えのぐ", "が", "ある", "かどうか", "聞きます"],
-      "distractors": ["めしあがります", "でしょう"],
-      "items": ["pattern:ka-dou-ka", "vocab:enogu", "vocab:arimasu", "vocab:kikimasu"]
-    },
-    {
-      "id": "e13",
-      "type": "L09",
-      "prompt": {
-        "id": "Jalan pagi di taman itu menyegarkan.",
-        "before": "朝、こうえんを",
-        "after": "のはきもちがいいです。"
-      },
-      "choices": ["歩く", "おっしゃる", "めしあがる"],
-      "answer": "歩く",
-      "items": ["pattern:no-wa", "vocab:asa", "vocab:kouen", "vocab:arukimasu"]
-    },
-    {
-      "id": "e14",
-      "type": "L02",
-      "audioText": "おそくなるので、さきにかえってください",
-      "choices": [
-        "おそくなるので、先に帰ってください。",
-        "どうぞめしあがってください。",
-        "ここに名前を書いてください。"
-      ],
-      "answer": "おそくなるので、先に帰ってください。",
-      "items": ["pattern:node", "pattern:te-kudasai", "vocab:narimasu", "vocab:kaerimasu"]
-    },
-    {
-      "id": "e15",
-      "type": "L04",
-      "prompt": {
-        "id": "Saya tidak tahu festivalnya mulai jam berapa."
-      },
-      "choices": [
-        "おまつりは何時に始まるか、わかりません。",
-        "スーパーはどこにありますか。",
-        "男の子はどこにいますか。"
-      ],
-      "answer": "おまつりは何時に始まるか、わかりません。",
+      "answer": "Saya tidak tahu festivalnya mulai jam berapa.",
       "items": [
         "pattern:ka-umekomi",
         "vocab:omatsuri",
@@ -210,58 +168,98 @@
       ]
     },
     {
+      "id": "e12",
+      "type": "L06",
+      "prompt": {
+        "id": "Anda mau minum kopi?"
+      },
+      "tokens": ["コーヒー", "を", "めしあがります", "か"],
+      "distractors": ["おしぼり", "なら"],
+      "items": ["pattern:sonkeigo", "pattern:desu-ka", "vocab:koohii", "vocab:meshiagarimasu"]
+    },
+    {
+      "id": "e13",
+      "type": "L09",
+      "prompt": {
+        "id": "Maaf, di sini jangan memotret.",
+        "before": "",
+        "after": "、ここではとらないでください。"
+      },
+      "choices": ["すみません", "どういたしまして", "ありがとうございます"],
+      "answer": "すみません",
+      "items": ["vocab:sumimasen", "vocab:koko", "vocab:torimasu"]
+    },
+    {
+      "id": "e14",
+      "type": "L02",
+      "audioText": "どうぞおはいりください",
+      "choices": [
+        "どうぞお入りください。",
+        "いらっしゃいませ。どうぞお入りください。",
+        "どうぞめしあがってください。"
+      ],
+      "answer": "どうぞお入りください。",
+      "items": ["pattern:o-kudasai", "vocab:douzo", "vocab:hairimasu"]
+    },
+    {
+      "id": "e15",
+      "type": "L04",
+      "prompt": {
+        "id": "Silakan duduk di bantal duduk ini."
+      },
+      "choices": [
+        "ざぶとんにおかけください。",
+        "どうぞ、おかけください。",
+        "きのう何時にねましたか。"
+      ],
+      "answer": "ざぶとんにおかけください。",
+      "items": ["pattern:o-kudasai", "vocab:zabuton"]
+    },
+    {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "はじめてなので、よくわかりません。",
-        "audioText": "はじめてなので、よくわかりません"
+        "jp": "どうぞ、おかけください。",
+        "audioText": "どうぞ、おかけください"
       },
-      "choices": [
-        "Karena baru pertama kali, saya kurang paham.",
-        "Ini pertama kalinya ke Hiroshima?",
-        "Saya tidak mengerti kanji."
-      ],
-      "answer": "Karena baru pertama kali, saya kurang paham.",
-      "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasen"]
+      "choices": ["Silakan duduk.", "Silakan dinikmati.", "Silakan duduk di bantal duduk ini."],
+      "answer": "Silakan duduk.",
+      "items": ["pattern:o-kudasai", "vocab:douzo"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Silakan pakai yang ini.",
+        "id": "Karena baru pertama kali, saya kurang paham.",
         "before": "",
-        "after": "をお使いください。"
+        "after": "なので、よくわかりません。"
       },
-      "choices": ["こちら", "おしぼり", "ざぶとん"],
-      "answer": "こちら",
-      "items": ["pattern:o-kudasai", "vocab:kochira", "vocab:tsukaimasu"],
+      "choices": ["はじめて", "もう一度", "まっすぐ"],
+      "answer": "はじめて",
+      "items": ["pattern:node", "vocab:hajimete", "vocab:yoku", "vocab:wakarimasen"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Silakan pakai handuk basah ini."
+        "id": "Anda mau minum kopi?"
       },
-      "choices": [
-        "おしぼりをお使いください。",
-        "こちらをお使いください。",
-        "お名前をお書きください。"
-      ],
-      "answer": "おしぼりをお使いください。",
-      "items": ["pattern:o-kudasai", "vocab:oshibori", "vocab:tsukaimasu"],
+      "choices": ["コーヒーをめしあがりますか。", "何をめしあがりますか。", "おちゃを飲みますか。"],
+      "answer": "コーヒーをめしあがりますか。",
+      "items": ["pattern:sonkeigo", "pattern:desu-ka", "vocab:koohii", "vocab:meshiagarimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "雨なので、うちにいます。",
-        "audioText": "あめなので、うちにいます"
+        "jp": "ありがとうございます。いただきます。",
+        "audioText": "ありがとうございます。いただきます"
       },
-      "tokens": ["Karena", "hujan", "saya", "di", "rumah"],
-      "distractors": ["kacamata", "mengirim", "anime"],
-      "items": ["pattern:node", "vocab:ame", "vocab:uchi", "vocab:imasu"],
+      "tokens": ["Terima", "kasih", "Selamat", "makan"],
+      "distractors": ["donat", "besok", "baterai"],
+      "items": ["vocab:arigatou", "vocab:itadakimasu"],
       "bare": true
     },
     {
@@ -273,8 +271,8 @@
       },
       "choices": [
         "Apakah Anda sudah membaca buku ini?",
-        "Saya minta kue ini.",
-        "Kalau tombol ini ditekan, tiketnya keluar."
+        "Apakah kamu membeli payung ini?",
+        "Boleh saya coba pakai kimono ini?"
       ],
       "answer": "Apakah Anda sudah membaca buku ini?",
       "items": ["pattern:o-ni-narimasu", "vocab:kono", "vocab:hon", "vocab:yomimasu"],
