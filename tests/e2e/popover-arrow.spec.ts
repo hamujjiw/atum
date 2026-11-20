@@ -17,7 +17,7 @@ interface Arrow {
   box: { left: number; right: number }
 }
 
-async function measure(page: Page, word: ReturnType<Page['locator']>, tip: string): Promise<Arrow> {
+async function measure(word: ReturnType<Page['locator']>, tip: string): Promise<Arrow> {
   return word.evaluate((node, sel) => {
     const pop =
       node.parentElement!.querySelector<HTMLElement>(sel) ??
@@ -64,7 +64,7 @@ for (const c of CONFIGS)
         if (!(await word.isVisible())) continue
         await word.click()
         await page.waitForTimeout(260)
-        const arrow = await measure(page, word, '[role="tooltip"]')
+        const arrow = await measure(word, '[role="tooltip"]')
         checked += 1
         expect(
           Math.abs(arrow.tipX - arrow.wordX),
