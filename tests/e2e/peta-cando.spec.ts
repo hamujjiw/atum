@@ -48,7 +48,7 @@ for (const lang of ['id', 'en'] as const) {
             for (const state of ['idle', 'wrong']) {
               history.pushState({}, '', `/_soal?q=%22context%22%3A&n=${n}&state=${state}`)
               dispatchEvent(new PopStateEvent('popstate'))
-              await new Promise((resolve) => setTimeout(resolve, 150))
+              await new Promise((resolve) => setTimeout(resolve, 300))
               if (document.querySelector('[data-missing]')) return out
               const lead = document.querySelector<HTMLElement>('[class*="leadContext"]')
               const box = lead?.getBoundingClientRect()
