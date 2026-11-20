@@ -51,8 +51,12 @@ export function MarkerScene({ kind, retries, onContinue }: MarkerSceneProps) {
             {kind === 'bare' ? t.lesson.bareJp : t.lesson.retryJp}
           </Jp>
           <h1 className={styles.title} aria-label={title}>
-            <span aria-hidden="true">{title.slice(0, typed)}</span>
-            {!done && <span className={styles.caret} aria-hidden="true" />}
+            <span aria-hidden="true">
+              {title.slice(0, typed)}
+              {!done && <span className={styles.caret} />}
+              {/* Sisa teks tetap ikut ditata (tak terlihat), supaya gelembung tidak melebar saat mengetik. */}
+              <span className={styles.untyped}>{title.slice(typed)}</span>
+            </span>
           </h1>
         </div>
         <div className={styles.catArea}>

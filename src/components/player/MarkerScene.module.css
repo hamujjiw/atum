@@ -74,13 +74,26 @@
 }
 
 .caret {
+  position: relative;
   display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+/* Kursor digambar di luar aliran teks, supaya hilangnya tidak mengubah tinggi baris. */
+.caret::after {
+  position: absolute;
+  top: -0.85em;
+  left: 2px;
   width: 2px;
   height: 1em;
-  margin-left: 2px;
-  vertical-align: -2px;
   background: var(--color-primary-ink);
+  content: '';
   animation: blink 700ms steps(1, end) infinite;
+}
+
+.untyped {
+  visibility: hidden;
 }
 
 .catArea {
