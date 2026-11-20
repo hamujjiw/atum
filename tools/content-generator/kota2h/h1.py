@@ -38,6 +38,8 @@ fill_group('ぎんこう', 'としょかん', 'デパート', 'コンビニ', '�
 
 gloss('で', 'で', 'di (tempat kegiatan)', 'at (where something happens)')
 
+gloss('きいてください', 'きいてください', 'silakan tanya', 'please ask')
+
 # =====================================================================================================
 unit('h-u1', 2, 'Jam Berapa?', 'What Time Is It?',
      'Menanyakan jam dan jam buka tempat',
@@ -228,6 +230,16 @@ lesson(
 )
 
 # ---------- Paw 4: praktik, di loket informasi ----------
+# Kanji papan toilet (男, 女) masuk lewat kata orang di loket.
+otoko = word('otokonohito', '男の人', 'おとこのひと', emoji='🧔')
+onna = word('onnanohito', '女の人', 'おんなのひと', meaning='wanita', english='woman', emoji='👩')
+P_OTOKO_DARE = S('あの男の人はだれですか。', 'Siapa pria yang di sana itu?', 'Who is that man over there?', [KONO])
+P_OTOKO_TANAKA = S('あの男の人はたなかさんです。', 'Pria yang di sana itu adalah Pak Tanaka.', 'That man over there is Mr. Tanaka.',
+                   [KONO, SAN])
+P_ONNA_GINKOU = S('あの女の人にきいてください。', 'Silakan tanya ke wanita yang di sana itu.', 'Please ask that woman over there.',
+                  [KONO])
+P_ONNA_Q = S('あの女の人はやまださんですか。', 'Apakah wanita yang di sana itu Bu Yamada?', 'Is that woman over there Ms. Yamada?',
+             [KONO, SAN])
 SUMI_GINKOU_MADE = S('すみません、ぎんこうは何時までですか。', 'Permisi, bank buka sampai jam berapa?',
                      'Excuse me, what time does the bank close?', [KARAMADE])
 GOGO_SANJI_MADE = S('午後三時までです。', 'Sampai jam tiga sore.', 'Until 3 p.m.', [KARAMADE],
@@ -260,10 +272,11 @@ P_DEPT_A = R('Temanmu bertanya. Papan department store bertuliskan 10.00 sampai 
              DEPAATO_NANJI_MADE, DEPAATO_HACHIJI, [DEPAATO_KARA, KONBINI_KARA])
 
 lesson(
-    lambda: sesi(sents=[SUMI_GINKOU_MADE, GOGO_SANJI_MADE, IMA_GOGO_NIJI_HAN, KONBINI_KARA, GINKOU_NANJI_KARA,
-                        IMA_KUJI_HAN_Q],
+    lambda: sesi(new=[otoko],
+                 sents=[SUMI_GINKOU_MADE, GOGO_SANJI_MADE, IMA_GOGO_NIJI_HAN, KONBINI_KARA, P_OTOKO_DARE, P_OTOKO_TANAKA],
                  tasks=[P_BANK_CLOSE, P_BANK_ANSWER, P_NOW, T_ASK_TIME, T_BANK_OPEN, T_EVENING]),
-    lambda: sesi(sents=[DEPAATO_NANJI_MADE, DEPAATO_HACHIJI, KONBINI_KARA, TOSHOKAN_KARA, GOGO_SANJI_Q, MISE_KARA],
+    lambda: sesi(new=[onna],
+                 sents=[DEPAATO_NANJI_MADE, DEPAATO_HACHIJI, P_ONNA_GINKOU, P_ONNA_Q, TOSHOKAN_KARA, MISE_KARA],
                  tasks=[P_AGAIN_TIME, P_DEPT, P_DEPT_A, T_LIB_CLOSE, T_AM_PM, T_HALF]),
 )
 end_unit()
@@ -277,6 +290,9 @@ unit('h-u2', 2, 'Rutinitasku', 'My Routine',
          ('Bilang yang tidak kamu lakukan', "Say what you don't do", 'pola'),
          ('Praktik: jadwal teman sekamar', "Practice: a roommate's schedule", 'cerita'),
      ])
+
+for _key, _jp, _kana in (('watashi', '私', 'わたし'), ('gakusei', '学生', 'がくせい'), ('sensei', '先生', 'せんせい')):
+    word(_key, _jp, _kana)
 
 MASU = pattern('masu', 'Vます', 'kata kerja bentuk sopan', 'polite verb form', 'まいにちべんきょうします')
 JINI = pattern('ji-ni', 'N(waktu)にVます', 'V pada waktu N', 'V at time N', 'しちじにおきます')

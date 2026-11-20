@@ -40,6 +40,8 @@ WA_NI = pattern('wa-ni-arimasu', 'NはN(tempat)にあります・います', 'N 
 YA = pattern('ya', 'N1やN2(など)', 'N1, N2, dan lain-lain', 'N1, N2, and so on', 'ほんやしゃしんなど')
 spare('や', YA)
 word('inu', '犬', 'いぬ')
+word('deguchi', '出口', 'でぐち')
+word('iriguchi', '入口', 'いりぐち')
 
 # ---------- Paw 1: ada apa di kamar ----------
 heya = word('heya', 'へや', meaning='kamar', english='room', emoji='🚪')
@@ -259,6 +261,9 @@ unit('h-u10', 6, 'Berapa Banyak?', 'How Many?',
          ('Praktik: di kedai okonomiyaki', 'Practice: at an okonomiyaki shop', 'cerita'),
      ])
 
+word('en', '円', 'えん')
+word('sen-1000', '千', 'せん')
+
 KAZU = pattern('kazoeru', 'Nを(jumlah)ください', 'minta N sejumlah ~', 'N, (number) please', 'りんごをひとつください')
 NINZU = pattern('ninzu', '〜人', 'jumlah orang', 'number of people', 'ふたりいます')
 KIKAN = pattern('kikan', '〜時間・〜分かかります', 'memakan waktu ~', 'takes ~ (time)', 'じゅっぷんかかります')
@@ -439,6 +444,7 @@ P_KODOMO_IRU = S('子どもがいますか。', 'Apakah ada anak-anak?', 'Do you
 P_OKONOMI_FUTATSU = S('おこのみやきを二つください。', 'Saya minta okonomiyaki dua.', 'Two okonomiyaki, please.', [KAZU])
 P_JIKAN_Q = S('どのくらいかかりますか。', 'Makan waktu berapa lama?', 'How long will it take?', [KIKAN])
 P_JUUGOFUN = S('十五分ぐらいかかります。', 'Sekitar lima belas menit.', 'About fifteen minutes.', [KIKAN])
+P_OKONOMI_SEN = S('おこのみやきは一つ千円です。', 'Okonomiyaki satu seribu yen.', 'Okonomiyaki is 1,000 yen each.')
 P_OKONOMI_OISHII = S('ひろしまのおこのみやきはおいしいですね。', 'Okonomiyaki Hiroshima enak, ya.',
                      "Hiroshima okonomiyaki is delicious, isn't it.", [NO, NE])
 
@@ -459,7 +465,7 @@ lesson(
                  sents=[P_IRASSHAI, P_OTONA_KODOMO, P_KODOMO_IRU, OTONA_FUTARI, NANNIN_Q, RINGO_HITOTSU],
                  tasks=[P_PARTY, T_TABLE_TWO, T_TWO_ONIGIRI, T_FAMILY, T_HOW_LONG, T_CONFIRM]),
     lambda: sesi(new=[okonomiyaki],
-                 sents=[P_OKONOMI_FUTATSU, P_JIKAN_Q, P_JUUGOFUN, P_OKONOMI_OISHII, DONOKURAI_Q, HITOTSU_DAKE],
+                 sents=[P_OKONOMI_FUTATSU, P_JIKAN_Q, P_JUUGOFUN, P_OKONOMI_OISHII, P_OKONOMI_SEN, HITOTSU_DAKE],
                  tasks=[P_ORDER_TWO, P_WAIT, P_TASTY, T_ADULT_PRICE, T_SHORT, T_JUST_ONE]),
 )
 end_unit()

@@ -258,6 +258,7 @@ unit('h-u4', 3, 'Akhir Pekanku', 'My Weekend',
      ])
 
 word('eki', '駅', 'えき')
+word('tomodachi', '友だち', 'ともだち')
 
 WO = pattern('wo-tabemasu', 'NをVます', 'V N (を menandai yang dikenai)', 'V N (を marks the object)', 'ごはんをたべます')
 MASHITA = pattern('mashita', 'Vました', 'V (lampau, sopan)', 'V-ed (past, polite)', 'ねました')

@@ -16,7 +16,6 @@ gloss('そと', 'そと', 'luar', 'outside')
 gloss('ドア', 'ドア', 'pintu', 'door')
 gloss('おもい', 'おもい', 'berat', 'heavy')
 gloss('きいて', 'きいて', 'tanya (bentuk te)', 'ask (te-form)')
-gloss('あとで', 'あとで', 'nanti', 'later')
 gloss('毎晩', 'まいばん', 'setiap malam', 'every night')
 gloss('からだ', 'からだ', 'badan', 'body')
 gloss('おさら', 'おさら', 'piring', 'dish')
@@ -32,6 +31,8 @@ unit('h-u13', 8, 'Tolong, Ya', 'Could You Please',
          ('Bercerita yang sedang terjadi', "Say what's happening now", 'pola'),
          ('Praktik: di meja depan hotel', 'Practice: at the hotel front desk', 'cerita'),
      ])
+
+word('mouichido', 'もう一度', 'もういちど')
 
 TE_KUDASAI = pattern('te-kudasai', 'Vてください', 'tolong V', 'please V', 'ちょっとまってください')
 TE_IMASU = pattern('te-imasu', 'Vています', 'sedang V', 'be V-ing', 'あめがふっています')

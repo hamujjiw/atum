@@ -39,6 +39,8 @@ unit('h-u15', 20, 'Di Apotek', 'At the Pharmacy',
          ('Praktik: di apotek', 'Practice: at the pharmacy', 'cerita'),
      ])
 
+word('genki', '元気', 'げんき')
+
 NAIDE = pattern('naide-kudasai', 'Vないでください', 'tolong jangan V', "please don't V", 'しんぱいしないでください')
 NAKEREBA = pattern('nakereba', 'Vなければなりません', 'harus V', 'must V', 'くすりをのまなければなりません')
 NAKUTEMO = pattern('nakutemo', 'Vなくてもいいです', 'tidak perlu V', "don't have to V", 'はらわなくてもいいです')

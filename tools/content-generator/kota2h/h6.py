@@ -263,6 +263,9 @@ unit('h-u12', 7, 'Aku Ingin ...', 'I Want To ...',
          ('Praktik: rencana liburan musim panas', 'Practice: summer plans', 'cerita'),
      ])
 
+word('haha', '母', 'はは')
+word('chichi', '父', 'ちち')
+
 HOSHII = pattern('hoshii', 'Nがほしいです', 'ingin punya N', 'want N', 'カメラがほしいです')
 TAI = pattern('tai', 'Vたいです', 'ingin V', 'want to V', 'ラーメンがたべたいです')
 NI_IKU = pattern('ni-ikimasu', 'N(tempat)へVにいきます', 'pergi ke tempat untuk V', 'go somewhere to V',
@@ -306,6 +309,9 @@ TANJOUBI_PUREZENTO = S('たんじょうびのプレゼントです。どうぞ�
 NATSUYASUMI_ITSU = S('なつやすみはいつからですか。', 'Liburan musim panasnya mulai kapan?', 'When does summer vacation start?')
 NATSUYASUMI_HOSHII = S('なつやすみに新しいカメラがほしいです。', 'Saat liburan musim panas saya ingin kamera baru.',
                        'I want a new camera for summer vacation.', [HOSHII])
+CHICHI_TANJOUBI = S('父のたんじょうびは土曜日です。', 'Ulang tahun ayah saya hari Sabtu.', "My dad's birthday is on Saturday.",
+                    [NO])
+HAHA_PUREZENTO = S('母にプレゼントを買いました。', 'Saya membeli hadiah untuk ibu.', 'I bought a present for my mom.')
 RAISHUU_TANJOUBI = S('らいしゅうはリナさんのたんじょうびです。', 'Minggu depan ulang tahun Mbak Rina.',
                      "Next week is Rina's birthday.", [SAN, NO])
 
@@ -323,7 +329,8 @@ lesson(
                         PUREZENTO_KAU, HOSHII_KAMERA_YO]),
     lambda: sesi(new=[tanjoubi, natsuyasumi],
                  sents=[TANJOUBI_ITSU, TANJOUBI_NANI, TANJOUBI_KAMERA, TANJOUBI_PAATII, TANJOUBI_PUREZENTO,
-                        RAISHUU_TANJOUBI, NATSUYASUMI_ITSU, NATSUYASUMI_HOSHII],
+                        RAISHUU_TANJOUBI, NATSUYASUMI_ITSU, NATSUYASUMI_HOSHII, CHICHI_TANJOUBI,
+                        HAHA_PUREZENTO],
                  tasks=[T_WANT_WHAT, T_GIFT_IDEA, T_NOTHING]),
 )
 

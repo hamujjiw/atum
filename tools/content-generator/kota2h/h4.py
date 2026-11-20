@@ -28,6 +28,8 @@ unit('h-u7', 5, 'Hobiku', 'My Hobbies',
      ])
 
 word('anohito', 'あの人', 'あのひと')
+word('nihongo', '日本語', 'にほんご')
+word('sukoshi', '少し', 'すこし')
 
 GA_SUKI = pattern('ga-suki', 'Nがすきです', 'suka N', 'like N', 'おんがくがすきです')
 DONNA = pattern('donna', 'どんなN', 'N seperti apa', 'what kind of N', 'どんなえいがですか')
@@ -252,6 +254,10 @@ unit('h-u8', 5, 'Kota Ini Bagaimana?', "How's This Town?",
          ('Bilang tidak begitu ...', "Say it's not so ...", 'pola'),
          ('Praktik: ditanya kesan Hiroshima', 'Practice: "how do you like Hiroshima?"', 'cerita'),
      ])
+
+adj_i('takai', '高い', 'たかい')
+adj_i('yasui', '安い', 'やすい')
+word('mise', '店', 'みせ')
 
 I_DESU = pattern('i-desu', 'Nは(い)です', 'N itu ~ (kata sifat -i)', 'N is ~ (i-adjective)', 'このくるまはたかいです')
 NA_DESU = pattern('na-desu', 'Nは(な)です', 'N itu ~ (kata sifat -na)', 'N is ~ (na-adjective)', 'このはなはきれいです')
