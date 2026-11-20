@@ -177,7 +177,8 @@ def analyze():
         # G19
         non_letter = sum(v for k, v in groups.items() if k != 'huruf')
         row = 'paw4' if li == 3 else ('sesi1' if si == 0 else 'sesi2')
-        _check_proportion(uid, where, groups, non_letter, PROPORTION[row], add)
+        ranges = core.AUTO_SESI2 if row == 'sesi2' and cid in core.AUTO_TASKS else PROPORTION[row]
+        _check_proportion(uid, where, groups, non_letter, ranges, add)
         l6 = [n for n, q in enumerate(qs) if q['type'] == 'L06']
         if len(l6) > 3:
             add(uid, 'G19-L06', where, f'{len(l6)} soal susun (batas 3)')

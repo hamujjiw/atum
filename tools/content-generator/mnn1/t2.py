@@ -102,7 +102,7 @@ kyou = word('kyou', 'きょう', 'きょう', pos='day')
 kanji_form('kyou', '今日')
 ashita = word('ashita', 'あした', 'あした', pos='day')
 
-NANJI_Q = S('何時ですか。', 'Jam berapa?', 'What time is it?', [KA])
+NANJI_Q = S('何時ですか。', 'Jam berapa, ya?', 'What time is it, I wonder?', [KA])
 SANJI = S('三時です。', 'Jam tiga.', "It's three o'clock.")
 YOJI_Q = S('四時ですか。', 'Apakah jam empat?', 'Is it four o\'clock?', [KA])
 IIE_GOJI = S('いいえ、五時です。', 'Bukan, jam lima.', "No, it's five o'clock.",
@@ -461,6 +461,45 @@ lesson(
     lambda: sesi(sents=[NANJI_OKI, MAIASA_ROKU, JUUICHI_NE, KINOU_NE, KINOU_OKI_Q, ASHITA_HATA_Q, ASHITA_HATA_NEG]),
 )
 
+
+# ---------- Tugas tambahan unit ini: dipilih otomatis per sesi sesuai kata yang sudah dikenal ----------
+HAI_BEN = S('はい、毎日べんきょうします。', 'Ya, saya belajar setiap hari.', 'Yes, I study every day.', [MASU],
+            context=('Jawaban untuk "Apakah Anda belajar setiap hari?"', 'Answer to "Do you study every day?"'))
+KINOU_ROKUJI = S('きのう六時におきました。', 'Kemarin saya bangun jam enam.', 'I got up at six yesterday.', [JINI, MASHITA])
+SUI_KIN = S('水曜日から金曜日まではたらきます。', 'Saya bekerja dari hari Rabu sampai Jumat.', 'I work from Wednesday to Friday.',
+            [KARAMADE])
+T_WAKE_7 = R('Temanmu bertanya. Kamu bangun jam tujuh:', 'Your friend asks. You get up at seven:', NANJI_OKI, SHICHIJI_OKI,
+             [JUUICHI_NE, MAINICHI_HATA])
+T_SLEEP_11 = R('Temanmu bertanya jam berapa kamu tidur. Kamu tidur jam sebelas:',
+               'Your friend asks what time you go to bed. At eleven:', NANJI_NE, JUUICHI_NE, [SHICHIJI_OKI, MAIASA_ROKU])
+T_SAY_MAIASA = SC('Kamu bilang ke temanmu bahwa setiap pagi kamu bangun jam enam.',
+                  'You tell your friend you get up at six every morning.', MAIASA_ROKU, [JUUICHI_NE, NANJI_OKI])
+T_STUDY_YES = R('Temanmu bertanya. Kamu memang belajar setiap hari:', 'Your friend asks. You do study every day:', BEN_Q,
+                HAI_BEN, [IIE_BEN_NEG, MAINICHI_HATA])
+T_WORK_DAILY = SC('Kamu bilang ke temanmu bahwa kamu bekerja setiap hari.', 'You tell your friend you work every day.',
+                  MAINICHI_HATA, [ASHITA_HATA_NEG, BEN_Q])
+T_NOT_WORK_TOMORROW = SC('Temanmu mengajak pergi besok. Besok kamu tidak bekerja. Kamu bilang ...',
+                         "Your friend invites you out tomorrow. You are not working tomorrow. You say ...",
+                         ASHITA_HATA_NEG, [MAINICHI_BEN, ASHITA_HATA_Q])
+T_END_5 = R('Temanmu bertanya soal kelasmu. Kelasnya selesai jam lima:', 'Your friend asks about your class. It ends at five:',
+            NANJI_OWARI, GOJI_OWARI, [SHICHIJI_OKI, JUUICHI_NE])
+T_YESTERDAY_OFF = SC('Temanmu bertanya kenapa kamu tidak datang kemarin. Kemarin kamu libur. Kamu bilang ...',
+                     "Your friend asks why you didn't come yesterday. You had the day off. You say ...",
+                     KINOU_YASUMI, [KINOU_NE, ASHITA_HATA_NEG])
+T_YESTERDAY_WAKE = R('Temanmu bertanya. Kemarin kamu bangun jam enam:', 'Your friend asks. Yesterday you got up at six:',
+                     KINOU_OKI_Q, KINOU_ROKUJI, [KINOU_NE, SHICHIJI_OKI])
+T_YESTERDAY_NE = SC('Kamu bilang ke temanmu bahwa kemarin kamu tidur jam sepuluh.',
+                    'You tell your friend you went to bed at ten yesterday.', KINOU_NE, [KINOU_YASUMI, JUUICHI_NE])
+T_TODAY_MON = SC('Temanmu bertanya hari ini hari apa. Hari ini Senin. Kamu bilang ...',
+                 "Your friend asks what day it is. It's Monday. You say ...", KYOU_GETSU, [SUI_YASUMI, GETSU_HATA])
+T_WED_OFF = SC('Kamu bilang ke rekan kerjamu bahwa hari Rabu kamu libur.', 'You tell your coworker Wednesday is your day off.',
+               SUI_YASUMI, [KYOU_GETSU, GETSU_HATA])
+T_WORK_WED_FRI = SC('Kamu menjelaskan bahwa kamu bekerja dari Rabu sampai Jumat.',
+                    'You explain that you work from Wednesday to Friday.', SUI_KIN, [GETSU_KIN, SUI_YASUMI])
+T_THU_STUDY = SC('Temanmu bertanya kapan kamu belajar. Kamu belajar hari Kamis. Kamu bilang ...',
+                 'Your friend asks when you study. You study on Thursday. You say ...', MOKU_BEN, [GETSU_HATA, SUI_YASUMI])
+T_SUN_TEN = SC('Kamu bilang ke temanmu bahwa hari Minggu kamu tidur sampai jam sepuluh.',
+               'You tell your friend you sleep until ten on Sunday.', NICHI_NE, [MOKU_BEN, DO_YASUMI])
 
 end_unit()
 

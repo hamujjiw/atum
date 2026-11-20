@@ -1721,6 +1721,9 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
     """
     if len(new) > INTRO_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {INTRO_MAX} kata baru per sesi: {new}')
+    if CAPTURE is not None:
+        CAPTURE.append({'new': list(new), 'sents': list(sents), 'card': card, 'tasks': tasks, 'extra': list(extra)})
+        return None
     if strict():
         if tasks is None:
             tasks = _auto_tasks(new, sents) if UNIT_CITY.get(CUR['unit']) in AUTO_TASKS else ()
@@ -1790,6 +1793,7 @@ STRICT_MIX = {
     'paw4': ((0, 10), (20, 30), (20, 30), (40, 50)),
     'ulangan': ((0, 15), (25, 35), (20, 30), (30, 100)),
 }
+AUTO_SESI2 = ((10, 25), (25, 35), (25, 40), (15, 25))  # Hiroshima: sesi 2 boleh 3 kata baru bila ada 3 tugas
 STRICT_SEEN = set()  # butir yang sudah muncul di soal pelajaran kota strict
 UNIT_SENT_USE = {}  # unit -> Counter kalimat di soal pelajaran
 PAW_SENTS = {}  # (unit, pelajaran) -> kalimat yang sudah dipakai di paw itu
@@ -1806,6 +1810,8 @@ def _fits(n, counts, ranges):
 def _quota(role, n, n_new, n_tasks, need_tasks):
     """Jumlah soal pengenalan, pemahaman, produksi, dan tugas untuk `n` soal (tanpa huruf)."""
     ranges = STRICT_MIX[role]
+    if role == 'sesi2' and UNIT_CITY.get(CUR['unit']) in AUTO_TASKS:
+        ranges = AUTO_SESI2
     mids = [(lo + hi) / 2 if hi < 100 else lo + 6 for lo, hi in ranges]
     best = None
     for i in range(n_new, n + 1):
@@ -2046,6 +2052,8 @@ def _auto_tasks(new, sents):
     avail = set(STRICT_SEEN) | set(new) | pats
     pool = [fn for fn in TASK_POOL.get(CUR['unit'], []) if TASK_ALL[fn] <= avail]
     pool.sort(key=lambda fn: TASK_USE[fn])
+    if os.environ.get('ATUM_DEBUG'):
+        print('TUGAS', CUR['unit'], CUR['lesson'], CUR['sess'] + 1, len(pool), 'dari', len(TASK_POOL.get(CUR['unit'], [])))
     return pool
 
 
@@ -2076,7 +2084,7 @@ def strict_sesi(new, sents, card, fills, extra, tasks, target):
     fresh = [w for w in new if w not in STRICT_SEEN] + new_pats
     if li < 4 and not fresh:
         raise SystemExit(f'{where}: sesi tanpa butir baru (G16)')
-    need = 2 if last else 0
+    need = 3 if (role == 'sesi2' and len(new) > 2 and UNIT_CITY[uid] in AUTO_TASKS) else (2 if last else 0)
     qi, qc, qp, qt = _quota(role, n, len(new), len(tasks), need)
     b = _Budget(new_pats)
     unit_use = UNIT_SENT_USE.setdefault(uid, Counter())
@@ -2370,8 +2378,36 @@ def unit(uid, stage, title, english_title, goal, english_goal, lessons):
     random.seed(f'atum-{uid}')
 
 
+CAPTURE = None  # daftar argumen sesi() yang ditangkap (kota AUTO_TASKS), disusun ulang oleh _replan di end_unit
+PENDING = {}
+SLOT_CAPS = [3, 3, 3, 3, 3, 3, 1, 1]  # kata baru per sesi: paw 1 sampai 3 (sesi 1 dan 2) lalu paw 4
+SLOT_ORDER = [0, 2, 4, 1, 3, 5, 6, 7]
+
+
 def lesson(*sessions):
-    """Tambah satu pelajaran (tiga sesi) ke unit yang sedang ditulis. Sesi dibuat berurutan."""
+    """Tambah satu pelajaran ke unit yang sedang ditulis. Kota AUTO_TASKS: sesinya hanya ditangkap, lalu disusun
+    ulang menjadi 4 paw x 2 sesi di `end_unit` (`_replan`)."""
+    uid = CUR['unit']
+    if UNIT_CITY.get(uid) in AUTO_TASKS and strict():
+        global CAPTURE
+        CAPTURE = []
+        try:
+            for make in sessions:
+                make()
+            PENDING.setdefault(uid, []).append(CAPTURE)
+        finally:
+            CAPTURE = None
+        CUR['lesson'] += 1
+        return
+    _lesson_now(*sessions)
+
+
+def collect_existing(*ids):
+    """Kata yang sudah punya id jadi kata koleksi unit yang sedang ditulis (tab Kata): tidak dipakai soal pelajaran."""
+    COLLECT.setdefault(CUR['unit'], []).extend(i for i in ids if i not in COLLECT.get(CUR['unit'], []))
+
+
+def _lesson_now(*sessions):
     uid = CUR['unit']
     CUR['lesson'] += 1
     lid = f'{uid}-l{CUR["lesson"]}'
@@ -2383,6 +2419,95 @@ def lesson(*sessions):
         out.append(make() if callable(make) else make)
     OUT['units'][uid]['lessons'].append({'id': lid, 'sessions': out})
     UNIT_ITEMS[uid] += [i for i in ITEMS if i in TAUGHT - before]
+
+
+def _replan(uid):
+    """Susun ulang sesi unit dari spesifikasi lama: kata dibagi ke 8 sesi (4 paw x 2), kalimat dan kartu mengikuti."""
+    pend = PENDING.pop(uid)
+    caps = [c for les in pend for c in les]
+    coll = set(COLLECT.get(uid, []))
+    words = list(dict.fromkeys(w for c in caps for w in c['new'] if w not in coll and w not in STRICT_SEEN))
+    n = len(words)
+    if n > sum(SLOT_CAPS):
+        raise SystemExit(f'{uid}: {n} kata baru, kapasitas {sum(SLOT_CAPS)}: jadikan koleksi {n - sum(SLOT_CAPS)} kata')
+    counts = [1 if n >= 6 and k < 6 else 0 for k in range(8)]
+    if n < 6:
+        counts = [1 if k < n else 0 for k in range(8)]
+    left = n - sum(counts)
+    while left > 0:
+        moved = False
+        for k in SLOT_ORDER:
+            if left > 0 and counts[k] < SLOT_CAPS[k]:
+                counts[k] += 1
+                left -= 1
+                moved = True
+        if not moved:
+            break
+    slot_words, slot_of, at = [], {}, 0
+    for k, c in enumerate(counts):
+        slot_words.append(words[at:at + c])
+        for w in words[at:at + c]:
+            slot_of[w] = k
+        at += c
+    # kalimat unit: urutan kemunculan, tanpa kata koleksi
+    sents = []
+    for c in caps:
+        for x in c['sents']:
+            if x not in sents and not (set(x.items) & coll):
+                sents.append(x)
+    unit_new = set(slot_of) | coll
+
+    def slot(x):
+        return max([slot_of[i] for i in x.items if i in slot_of], default=0)
+
+    # pola baru: tertahan sampai ada cukup kalimat (minimal 4) untuk mengenalkannya
+    pats = list(dict.fromkeys(i for x in sents for i in x.items if i.startswith('pattern:') and i not in STRICT_SEEN))
+    first_pat = {}
+    for pt in pats:
+        sl = sorted(slot(x) for x in sents if pt in x.items)
+        first_pat[pt] = sl[min(3, len(sl) - 1)]
+    used = Counter()
+    plan = []
+    taken = set()
+    for k in range(8):
+        ready = [x for x in sents if slot(x) <= k
+                 and all(first_pat[i] <= k for i in x.items if i in first_pat)]
+        fresh = [x for x in ready if x.jp not in taken]
+        newp = [pt for pt in pats if first_pat[pt] == k]
+        forced = []
+        for pt in newp:
+            forced += [x for x in fresh if pt in x.items][:5]
+        forced = list(dict.fromkeys(forced))
+        with_new = [x for x in fresh if slot(x) == k and x not in forced]
+        pick = list(forced)
+        for x in with_new + [x for x in fresh if x not in forced and x not in with_new]:
+            if len(pick) >= 9:
+                break
+            pick.append(x)
+        if len(pick) < 8:
+            old = sorted((x for x in ready if x not in pick), key=lambda x: (used[x.jp], random.random()))
+            pick += old[:8 - len(pick)]
+        for x in pick:
+            used[x.jp] += 1
+            taken.add(x.jp)
+        plan.append(pick)
+    # kartu: di sesi pertama yang memuat salah satu kalimat contohnya
+    card_at = {}
+    cards = []
+    for c in caps:
+        if c['card']:
+            cards.append(c['card'])
+    for cd in cards:
+        ex = {e['jp'] for item in cd for e in item['examples']}
+        at_k = next((k for k, pk in enumerate(plan) if any(x.jp in ex for x in pk)), 0)
+        card_at.setdefault(at_k, []).extend(cd)
+    CUR['lesson'] = 0
+    for paw in range(4):
+        makers = []
+        for si in range(2):
+            k = paw * 2 + si
+            makers.append(lambda k=k: sesi(new=slot_words[k], sents=plan[k], card=card_at.get(k)))
+        _lesson_now(*makers)
 
 
 def exam_extra(fn):
@@ -2420,6 +2545,8 @@ KANJI_CARRY = []
 def end_unit():
     """Tutup unit: semua kata unit harus sudah diajarkan, lalu buat ulangan unit (16 soal)."""
     uid = CUR['unit']
+    if uid in PENDING:
+        _replan(uid)
     if (LETTER_UNITS and uid == LETTER_UNITS[-1]) or uid == KANA_END:
         left = [c for c in LETTER_QUEUE if c not in KANA_TAUGHT]
         if left:
