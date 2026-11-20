@@ -216,6 +216,71 @@ lesson(
     lambda: sesi(sents=[HEYA_YA, KOUEN_YA, RINA_DOKO, KYOU_NAKA, NANI_ARIMASU, REIZOUKO_MIZU, TOIRE_MIGI],
                  extra=[change(SAIFU_KABAN, 'neg')]),
 )
+
+# ---------- Tugas tambahan unit ini ----------
+T_CAT_THERE = SC('Kamu melihat kucing di ujung jalan dan bilang ke temanmu ...', 'You see a cat down the road and tell your friend ...',
+                 ASOKO_NEKO, [KOKO_INU, NIWA_NEKO])
+T_DOG_HERE = SC('Ada anjing di sampingmu dan kamu menunjuknya. Kamu bilang ...', 'There is a dog right next to you and you point at it. You say ...',
+                KOKO_INU, [ASOKO_NEKO, KYOU_SENSEI])
+T_ASK_CAT = SC('Kamu mau tahu apakah ada kucing di sini. Kamu bertanya ...', 'You want to know if there is a cat here. You ask ...',
+               NEKO_Q, [ISU_Q, SOKO_INU_Q])
+T_TEACHER = SC('Temanmu bertanya di sekolah ada siapa. Ada guru. Kamu bilang ...', 'Your friend asks who is at school. A teacher. You say ...',
+               KYOU_SENSEI, [KOKO_INU, NIWA_NEKO])
+T_DESK_HERE = SC('Kamu menunjuk meja di dekatmu. Kamu bilang ...', 'You point at a desk next to you. You say ...',
+                 KYOU_TSUKUE, [NIWA_HANA, KOKO_INU])
+T_ISU_NEG = R('Temanmu bertanya apakah ada kursi. Tidak ada:', 'Your friend asks if there is a chair. There is not:', ISU_Q,
+              ISU_NEG, [IIE_IMASEN, NIWA_HANA])
+T_FLOWERS_GARDEN = SC('Kamu melihat halaman yang penuh bunga. Kamu bilang ...', 'You see a garden full of flowers. You say ...',
+                      NIWA_HANA, [KOUEN_KI, NIWA_NEKO])
+T_PARK_TREES = SC('Kamu berdiri di taman dan melihat pohon-pohon. Kamu bilang ...', 'You stand in the park and see trees. You say ...',
+                  KOUEN_KI, [NIWA_HANA, KI_TO_HANA])
+T_WHAT_GARDEN = SC('Kamu mau tahu isi halaman. Kamu bertanya ...', 'You want to know what is in the garden. You ask ...',
+                   NANI_ARIMASU, [DARE_IMASU, NEKO_Q])
+T_WHO_PARK = SC('Kamu mau tahu siapa yang ada di taman. Kamu bertanya ...', 'You want to know who is in the park. You ask ...',
+                DARE_IMASU, [NANI_ARIMASU, SOKO_INU_Q])
+T_BOOK_DESK = SC('Temanmu mencari bukunya. Buku itu di atas meja. Kamu bilang ...', 'Your friend is looking for a book. It is on the desk. You say ...',
+                 TSUKUE_UE, [ISU_SHITA, KABAN_PEN])
+T_CAT_UNDER = SC('Kamu menemukan kucing bersembunyi di bawah kursi. Kamu bilang ...', 'You find a cat hiding under the chair. You say ...',
+                 ISU_SHITA, [TSUKUE_UE, NEKO_USHIRO])
+T_WALLET_BAG = SC('Temanmu mencari dompet. Dompet itu di dalam tas. Kamu bilang ...', 'Your friend is looking for a wallet. It is in the bag. You say ...',
+                  KABAN_PEN, [TSUKUE_UE, TSUKUE_SHITA_Q])
+T_WHAT_BAG = SC('Kamu mau tahu isi tas temanmu. Kamu bertanya ...', 'You want to know what is in your friend bag. You ask ...',
+                KABAN_NAKA_Q, [TSUKUE_SHITA_Q, KOUEN_KI])
+T_STATION_SCHOOL = SC('Turis bertanya di mana stasiun. Stasiunnya di depan sekolah. Kamu bilang ...', 'A tourist asks where the station is. In front of the school. You say ...',
+                      EKI_MAE, [BYOUIN_TONARI, TOIRE_MIGI])
+T_WHERE_SUPER = SC('Kamu mencari supermarket. Kamu bertanya ke orang di jalan ...', 'You are looking for a supermarket. You ask someone on the street ...',
+                   SUUPAA_DOKO, [RINA_DOKO, SAIFU_Q])
+T_WHERE_RINA = SC('Kamu mencari Mbak Rina. Kamu bertanya ...', 'You are looking for Rina. You ask ...',
+                  RINA_DOKO, [SUUPAA_DOKO, SHASHIN_DOKO])
+T_RINA_INSIDE = R('Temanmu bertanya Mbak Rina ada di mana. Dia ada di dalam toko:', 'Your friend asks where Rina is. She is inside the shop:',
+                  RINA_DOKO, KYOU_NAKA, [BYOUIN_TONARI, TEEBURU_UE])
+T_TOILET = SC('Kamu mencari toilet. Toilet ada di sebelah kanan lift. Kamu bilang ke turis ...', 'You are looking for the restroom. It is to the right of the lift. You tell a tourist ...',
+              TOIRE_MIGI, [EKI_MAE, UCHI_CHIKAKU])
+T_NEAR_HOME = SC('Temanmu bertanya apakah ada toko dekat rumahmu. Ada supermarket. Kamu bilang ...', 'Your friend asks if there is a shop near your home. A supermarket. You say ...',
+                 UCHI_CHIKAKU, [EKI_MAE, BYOUIN_TONARI])
+T_BED_ROOM = SC('Kamu menjelaskan isi kamarmu. Ada tempat tidur. Kamu bilang ...', 'You describe your room. There is a bed. You say ...',
+                HEYA_BEDDO, [HEYA_NANIMO, REIZOUKO_MIZU])
+T_FRIDGE_WATER = SC('Temanmu haus. Ada air di dalam kulkas. Kamu bilang ...', 'Your friend is thirsty. There is water in the fridge. You say ...',
+                    REIZOUKO_MIZU, [HEYA_BEDDO, TEEBURU_UE])
+T_ROOM_EMPTY = SC('Kamu baru pindah dan kamarmu masih kosong. Kamu bilang ...', 'You just moved and your room is still empty. You say ...',
+                  HEYA_NANIMO, [HEYA_BEDDO, REIZOUKO_MIZU])
+T_WHAT_FRIDGE = SC('Kamu mau tahu isi kulkas. Kamu bertanya ...', 'You want to know what is in the fridge. You ask ...',
+                   REIZOUKO_Q, [HEYA_DARE, KABAN_NAKA_Q])
+T_KIDS_PARK = SC('Kamu melihat anak-anak bermain di taman. Kamu bilang ...', 'You see kids playing in the park. You say ...',
+                 KOUEN_KODOMO, [KOUEN_KI, NIWA_NEKO])
+T_PHOTO_TABLE = R('Temanmu bertanya fotonya ada di mana. Fotonya di atas meja:', 'Your friend asks where the photo is. On the table:',
+                  SHASHIN_DOKO, TEEBURU_UE, [NIWA_HANA, SAIFU_KABAN])
+T_WALLET_WHERE = R('Temanmu bertanya dompetnya di mana. Di dalam tas:', 'Your friend asks where the wallet is. In the bag:',
+                   SAIFU_Q, SAIFU_KABAN, [KAGI_TSUKUE, TEEBURU_UE])
+T_KEYS_WHERE = SC('Kamu mencari kunci. Kamu bertanya ke temanmu ...', 'You are looking for your keys. You ask your friend ...',
+                  KAGI_DOKO, [SAIFU_Q, SHASHIN_DOKO])
+T_PHONE_BED = SC('Kamu menemukan HP temanmu di bawah tempat tidur. Kamu bilang ...', "You found your friend's phone under the bed. You say ...",
+                 KEITAI_BEDDO, [TEEBURU_KEITAI, KEITAI_NAI])
+T_PHONE_TABLE = SC('Temanmu mencari HP. HP itu di atas meja. Kamu bilang ...', 'Your friend is looking for a phone. It is on the table. You say ...',
+                   TEEBURU_KEITAI, [KEITAI_BEDDO, KAGI_TSUKUE])
+T_CAT_ON_BED = SC('Temanmu mencari kucingnya. Kucing itu di atas tempat tidur. Kamu bilang ...', 'Your friend is looking for their cat. It is on the bed. You say ...',
+                  NEKO_BEDDO, [NEKO_USHIRO, ISU_SHITA])
+
 end_unit()
 
 stage_exam(5)
@@ -417,6 +482,55 @@ lesson(
 )
 
 kanji('回', 'kali', 'times, round', 'カイ、エ', 'まわ（る）')
+
+# ---------- Tugas tambahan unit ini ----------
+T_ONE_APPLE = SC('Di toko buah, kamu minta satu apel. Kamu bilang ...', 'At the fruit stand you ask for one apple. You say ...',
+                 RINGO_HITOTSU, [MIKAN_MITTSU, RINGO_FUTATSU])
+T_ATE_TWO = SC('Temanmu bertanya kamu makan apa tadi. Dua apel. Kamu bilang ...', 'Your friend asks what you ate. Two apples. You say ...',
+               RINGO_FUTATSU, [RINGO_HITOTSU, MITTSU_KAI])
+T_HOW_MANY_APPLES = SC('Kamu mau tahu berapa apel yang ada. Kamu bertanya ...', 'You want to know how many apples there are. You ask ...',
+                       RINGO_IKUTSU, [IKUTSU_KAI, KITTE_SANMAI])
+T_TWO_LEFT = R('Penjual bertanya soal stok apel. Tinggal dua:', 'The seller asks about the apples in stock. There are two left:',
+               RINGO_IKUTSU, FUTATSU_ARU, [MITTSU_KAI, GOMAI])
+T_HOW_MANY_BUY = SC('Penjual ingin tahu kamu mau beli berapa jeruk. Dia bertanya ...', 'The seller wants to know how many mandarins you will buy. They ask ...',
+                    IKUTSU_KAI, [RINGO_IKUTSU, HAGAKI_NANMAI])
+T_THREE_MANDARINS = SC('Di toko buah, kamu mau beli tiga jeruk. Kamu bilang ...', 'At the fruit stand you want to buy three mandarins. You say ...',
+                       MIKAN_MITTSU, [RINGO_HITOTSU, RINGO_FUTATSU])
+T_TICKETS_THREE = SC('Di loket, kamu mau beli tiga tiket. Kamu bilang ...', 'At the ticket window you want three tickets. You say ...',
+                     KITTE_SANMAI, [KITTE_NIMAI, MIKAN_MITTSU])
+T_BOUGHT_TWO_TIX = SC('Temanmu bertanya kamu beli apa. Dua tiket. Kamu bilang ...', 'Your friend asks what you bought. Two tickets. You say ...',
+                      KITTE_NIMAI, [KITTE_SANMAI, GOMAI])
+T_TIX_FIVE = R('Temanmu bertanya kamu beli berapa tiket. Lima:', 'Your friend asks how many tickets you bought. Five:',
+               HAGAKI_NANMAI, GOMAI, [MITTSU_KAI, FUTATSU_ARU])
+T_FAMILY_FOUR = R('Temanmu bertanya keluargamu berapa orang. Empat orang:', 'Your friend asks how many are in your family. Four:',
+                  KAZOKU_NANNIN, YONIN, [SANNIN, SHUU_IKKAI])
+T_ONE_CHILD = SC('Temanmu bertanya soal anakmu. Kamu punya satu anak. Kamu bilang ...', 'Your friend asks about your kids. You have one. You say ...',
+                 KODOMO_HITORI, [KYOUDAI_FUTARI, HITORI_DAKE])
+T_TWO_SIBLINGS = SC('Temanmu bertanya apakah kamu punya saudara. Dua orang. Kamu bilang ...', 'Your friend asks if you have siblings. Two. You say ...',
+                    KYOUDAI_FUTARI, [KODOMO_HITORI, SANNIN])
+T_ROOM_COUNT = SC('Kamu mau tahu ada berapa orang di kamar. Kamu bertanya ...', 'You want to know how many people are in the room. You ask ...',
+                  KYOUSHITSU_NANNIN, [KAZOKU_NANNIN, EKI_DONOKURAI])
+T_THREE_PEOPLE = R('Temanmu bertanya ada berapa orang di kamar. Ada tiga:', 'Your friend asks how many people are in the room. Three:',
+                   KYOUSHITSU_NANNIN, SANNIN, [YONIN, HITORI_DAKE])
+T_ONLY_ONE = SC('Kamu mengintip kamar dan hanya ada satu orang. Kamu bilang ...', 'You peek into the room and there is only one person. You say ...',
+                HITORI_DAKE, [SANNIN, YONIN])
+T_HOW_LONG = SC('Kamu mau tahu lama perjalanan ke stasiun. Kamu bertanya ...', 'You want to know how long it takes to the station. You ask ...',
+                EKI_DONOKURAI, [KAZOKU_NANNIN, NANKAI_Q])
+T_TEN_MIN = R('Temanmu bertanya ke stasiun jalan kaki berapa lama. Sepuluh menit:', 'Your friend asks how long to walk to the station. Ten minutes:',
+              EKI_DONOKURAI, JUPPUN_KAKARU, [NIJIKAN_KAKARU, SHUU_IKKAI])
+T_TWO_HOURS = SC('Temanmu bertanya perjalanan naik kereta. Dua jam. Kamu bilang ...', 'Your friend asks about the train ride. Two hours. You say ...',
+                 NIJIKAN_KAKARU, [JUPPUN_KAKARU, ICHIJIKAN_DAKE])
+T_STUDY_ONE_HOUR = SC('Gurumu bertanya berapa lama kamu belajar. Hanya satu jam. Kamu bilang ...', 'Your teacher asks how long you studied. Only one hour. You say ...',
+                      ICHIJIKAN_DAKE, [NIJIKAN_KAKARU, HITORI_DAKE])
+T_TENNIS_TWICE = SC('Temanmu bertanya seberapa sering kamu main tenis. Dua kali seminggu. Kamu bilang ...', 'Your friend asks how often you play tennis. Twice a week. You say ...',
+                    SHUU_NIKAI, [SHUU_IKKAI, MAISHUU_TENISU])
+T_TENNIS_WEEKLY = SC('Kamu bilang ke temanmu bahwa kamu main tenis setiap minggu.', 'You tell your friend you play tennis every week.',
+                     MAISHUU_TENISU, [SHUU_NIKAI, SHUU_IKKAI])
+T_HOW_OFTEN = SC('Kamu mau tahu seberapa sering temanmu main tenis. Kamu bertanya ...', 'You want to know how often your friend plays tennis. You ask ...',
+                 NANKAI_Q, [EKI_DONOKURAI, KAZOKU_NANNIN])
+T_ONCE_WEEK = R('Temanmu bertanya seberapa sering kamu main tenis. Sekali seminggu:', 'Your friend asks how often you play tennis. Once a week:',
+                NANKAI_Q, SHUU_IKKAI, [SHUU_NIKAI, JUPPUN_KAKARU])
+
 end_unit()
 
 # =====================================================================================================
