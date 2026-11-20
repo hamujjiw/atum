@@ -155,5 +155,8 @@ export async function expectNoHorizontalScroll(page: Page) {
 /** Ringkasan sesi punya dua layar: tombol pertama membuka layar kedua (streak, target, dan koban yang didapat). */
 export async function summaryNext(page: Page, label = 'Lanjut') {
   await page.getByRole('button', { name: label, exact: true }).click()
-  await expect(page.getByText(/^\+\d+ koban$/)).toBeVisible()
+  // Layar kedua ringkasan: target harian atau streak (baris koban hanya tampil kalau ada koban).
+  await expect(
+    page.getByText(/pelajaran hari ini|Target hari ini|streak|beruntun/i).first(),
+  ).toBeVisible()
 }

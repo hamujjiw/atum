@@ -184,7 +184,10 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
 
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
-  await setUser(page, 'user.stats.xpTotal = 100')
+  await setUser(
+    page,
+    'user.closet.legacy = 100; user.closet.earned = 0; user.closet.bonus = 0; user.closet.spent = 0',
+  )
   await page.reload()
   await openWardrobe(page)
   await tab(page, 'Toko').click()
@@ -203,14 +206,15 @@ test('lemari: lemari lama dimigrasi sekali, aksesori dikembalikan, dan kartu bis
   )
   await page.reload()
   await openWardrobe(page)
-  await expect(page.getByText(/Barang lama ditukar jadi 150 koban/)).toBeVisible()
+  // Lemari versi 2 naik sampai versi 4: kartu pemberitahuan koban baru tampil sekali.
+  await expect(page.getByText(/Koban sekarang didapat dari pelajaran baru/)).toBeVisible()
   await expect(page.getByText('Tanpa kostum').first()).toBeVisible()
   await button(page, 'Oke').click()
   expect(await savedWear(page)).toBeNull()
-  expect((await savedCloset(page)).migrated).toBe(3)
-  await expect(page.getByText(/Barang lama ditukar/)).toHaveCount(0)
+  expect((await savedCloset(page)).migrated).toBe(4)
+  await expect(page.getByText(/Koban sekarang didapat/)).toHaveCount(0)
   await page.reload()
-  await expect(page.getByText(/Barang lama ditukar/)).toHaveCount(0)
+  await expect(page.getByText(/Koban sekarang didapat/)).toHaveCount(0)
 })
 
 test('ikon toko: titik merah, pantulan sekali, dan hilang setelah Toko dibuka', async ({
@@ -219,7 +223,7 @@ test('ikon toko: titik merah, pantulan sekali, dan hilang setelah Toko dibuka', 
   await applyPreset(page, /^Siap ujian tahap/)
   await setUser(
     page,
-    'user.stats.xpTotal = 100; user.closet.owned = {}; user.closet.spent = 0; user.closet.bonus = 0; delete user.closet.shopSeen; delete user.closet.shopNudged',
+    'user.closet.legacy = 100; user.closet.earned = 0; user.closet.owned = {}; user.closet.spent = 0; user.closet.bonus = 0; delete user.closet.shopSeen; delete user.closet.shopNudged',
   )
   await page.reload()
   await page.goto('/belajar')
@@ -227,7 +231,7 @@ test('ikon toko: titik merah, pantulan sekali, dan hilang setelah Toko dibuka', 
   await expect(shop).toBeVisible()
   await expect(shop).not.toContainText('ada set baru')
   // Saldo pertama kali cukup untuk set termurah (150): titik merah dan satu pantulan.
-  await setUser(page, 'user.stats.xpTotal = 150')
+  await setUser(page, 'user.closet.legacy = 150')
   await page.reload()
   const ready = page.getByRole('link', { name: /^Toko, 150 koban, ada set baru yang bisa dibeli/ })
   await expect(ready).toBeVisible()
