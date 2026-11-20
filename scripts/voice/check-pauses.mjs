@@ -2,7 +2,7 @@
 // di dalamnya, serta ujian tahapnya, termasuk versi pelan). Klip dibaca dari paket di src/assets/voice, jadi yang
 // diperiksa persis yang diputar aplikasi. Pakai: `node scripts/voice/check-pauses.mjs [--json hasil.json] [--all]`
 // (--all memeriksa semua paket). Jeda diukur sebagai hening di dalam rekaman (setelah hening ujung dipangkas).
-// Aturan: jumlah jeda terdeteksi = jumlah tanda baca di tengah teks; jeda koma ≥ 220 ms; jeda titik, tanya,
+// Aturan: jumlah jeda panjang = jumlah tanda baca di tengah teks (jeda lain di bawah 220 ms, mis. penutupan っ, diabaikan); jeda koma ≥ 220 ms; jeda titik, tanya,
 // seru ≥ 450 ms dan lebih panjang dari jeda koma di klip yang sama; di versi pelan jeda asli minimal 1,3 kali
 // jeda antarsuku kata atau antarkata buatan yang terpanjang.
 import { execFileSync } from 'node:child_process'
@@ -83,25 +83,19 @@ function judge(entry, found) {
   const problems = []
   let commas = []
   let stops = []
+  // Jeda asli adalah yang terpanjang; sisanya jeda buatan (versi pelan) atau penutupan konsonan rangkap (っ).
+  const ranked = found.map((ms, at) => ({ ms, at })).sort((a, b) => b.ms - a.ms)
+  const real = ranked.slice(0, marks.length).sort((a, b) => a.at - b.at)
+  const rest = ranked.slice(marks.length)
+  if (found.length < marks.length)
+    problems.push(`jeda ${found.length} < tanda baca ${marks.length}`)
+  real.forEach((gap, i) => (isComma(marks[i] ?? '') ? commas : stops).push(gap.ms))
+  const longestRest = Math.max(0, ...rest.map((gap) => gap.ms))
   if (entry.slow) {
-    // Jeda asli adalah yang terpanjang; sisanya jeda buatan antarsuku kata atau antarkata.
-    const ranked = found.map((ms, at) => ({ ms, at })).sort((a, b) => b.ms - a.ms)
-    const real = ranked.slice(0, marks.length)
-    const fake = ranked.slice(marks.length)
-    if (found.length < marks.length)
-      problems.push(`jeda ${found.length} < tanda baca ${marks.length}`)
-    const ordered = real.sort((a, b) => a.at - b.at)
-    ordered.forEach((gap, i) => (isComma(marks[i] ?? '') ? commas : stops).push(gap.ms))
-    const longestFake = Math.max(0, ...fake.map((gap) => gap.ms))
-    if (real.length && Math.min(...real.map((gap) => gap.ms)) < SLOW_RATIO * longestFake)
-      problems.push(`jeda asli tidak jelas lebih panjang dari jeda buatan (${longestFake} ms)`)
-  } else {
-    if (found.length !== marks.length)
-      problems.push(`jeda ${found.length} ≠ tanda baca ${marks.length}`)
-    found
-      .slice(0, marks.length)
-      .forEach((ms, i) => (isComma(marks[i] ?? '') ? commas : stops).push(ms))
-  }
+    if (real.length && Math.min(...real.map((gap) => gap.ms)) < SLOW_RATIO * longestRest)
+      problems.push(`jeda asli tidak jelas lebih panjang dari jeda buatan (${longestRest} ms)`)
+  } else if (longestRest >= COMMA_MIN)
+    problems.push(`jeda tambahan ${longestRest} ms tanpa tanda baca`)
   if (commas.some((ms) => ms < COMMA_MIN)) problems.push(`jeda koma < ${COMMA_MIN} ms`)
   if (stops.some((ms) => ms < STOP_MIN)) problems.push(`jeda titik < ${STOP_MIN} ms`)
   if (commas.length && stops.length && Math.min(...stops) <= Math.max(...commas))
