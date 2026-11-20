@@ -138,8 +138,8 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Lewati').click()
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
-  // Sesi pertama dibuka dengan kartu kata baru: Fukuoka mulai dari sapaan, dengan romaji.
-  await expect(page.getByText(/Kata baru/).first()).toBeVisible()
+  // Sesi pertama dibuka dengan kartu huruf baru (huruf selalu di awal sesi): Fukuoka mulai dari sapaan, dengan romaji.
+  await expect(page.getByText(/(Kata|Huruf) baru/).first()).toBeVisible()
   await playUntil(page, /Siap tanpa bantuan/)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Tanpa bantuan')).toBeVisible()

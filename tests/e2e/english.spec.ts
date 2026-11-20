@@ -8,7 +8,7 @@ import {
   summaryNext,
 } from './helpers.ts'
 
-const NEW_WORD = /New word/
+const NEW_WORD = /New (word|character)/
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -47,7 +47,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Skip').click()
   await button(page, 'Start learning').click()
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
-  // Sesi pertama dibuka dengan soal kata baru yang ikut berbahasa Inggris.
+  // Sesi pertama dibuka dengan soal huruf baru yang ikut berbahasa Inggris.
   await expect(page.getByText(NEW_WORD).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')

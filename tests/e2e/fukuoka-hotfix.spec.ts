@@ -149,7 +149,7 @@ test('B: pengguna migrasi melihat pengenalan di pelajaran pertama f-u1', async (
   await seed(page, { kind: 'migrasi', legacyUnits: 8 })
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/pelajaran/f-u1-l1')
-  await expect(page.getByText(/^Kata baru$/i).first()).toBeVisible()
+  await expect(page.getByText(/^(Kata|Huruf) baru$/i).first()).toBeVisible()
   await page.waitForTimeout(1200)
   await page.screenshot({ path: '/tmp/claude-0/f-u1-l1-migrasi-375x660.png' })
 })

@@ -2354,6 +2354,11 @@ def _choice_items(text):
 
 
 # ---------- unit ----------
+# Cadangan: unit yang urutan acaknya menghasilkan sesi yang melanggar batas kalimat (dihitung tanpa tanda baca)
+# diberi garam supaya disusun ulang.
+SEED_SALT = {'f-u6': '-c'}
+
+
 def unit(uid, stage, title, english_title, goal, english_goal, lessons):
     """Mulai unit. `lessons`: empat (judul, judul Inggris, jenis)."""
     CUR['unit'] = uid
@@ -2372,7 +2377,7 @@ def unit(uid, stage, title, english_title, goal, english_goal, lessons):
     OUT['units'][uid] = {'id': uid, 'lessons': []}
     UNIT_EXTRA[uid] = []
     UNIT_ITEMS[uid] = []
-    random.seed(f'atum-{uid}')
+    random.seed(f'atum-{uid}{SEED_SALT.get(uid, "")}')
 
 
 def lesson(*sessions):
