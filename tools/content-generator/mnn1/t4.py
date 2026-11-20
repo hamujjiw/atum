@@ -689,6 +689,51 @@ lesson(
                         KINOU_AME_NEG]),
     lambda: sesi(sents=[NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, NATSU_ATSUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI]),
 )
+
+# ---------- Tugas tambahan unit ini ----------
+T_COLD_YEST = SC('Kemarin dingin sekali dan kamu cerita ke temanmu. Kamu bilang ...', 'It was freezing yesterday and you tell your friend. You say ...',
+                 KINOU_SAMUI, [KINOU_ATSUI, KYOU_ATSUI])
+T_HOT_TODAY = SC('Hari ini panas sekali dan kamu mengeluh ke temanmu. Kamu bilang ...', 'It is very hot today and you complain to your friend. You say ...',
+                 KYOU_ATSUI, [KINOU_SAMUI, II_TENKI])
+T_WEATHER_Q = SC('Kamu mau tahu bagaimana cuaca kemarin. Kamu bertanya ...', 'You want to know how the weather was yesterday. You ask ...',
+                 TENKI_DOU, [PAATII_DOU, SHIKEN_DOU])
+T_VERY_HOT_YEST = SC('Temanmu bertanya cuaca kemarin. Panas sekali. Kamu bilang ...', 'Your friend asks about yesterday. Very hot. You say ...',
+                     KINOU_ATSUI, [SAMUKUNAKATTA, KINOU_SAMUI])
+T_RAIN_YEST = SC('Temanmu bertanya kenapa kamu tidak keluar kemarin. Kemarin hujan. Kamu bilang ...', "Your friend asks why you stayed in yesterday. It rained. You say ...",
+                 KINOU_AME, [KINOU_AME_NEG, KINOU_II_TENKI])
+T_NO_RAIN_YEST = SC('Temanmu mengira kemarin hujan. Tidak hujan. Kamu bilang ...', 'Your friend thinks it rained yesterday. It did not. You say ...',
+                    KINOU_AME_NEG, [KINOU_AME, KINOU_SAMUI])
+T_NICE_WEATHER = SC('Pagi ini cerah. Kamu menyapa tetanggamu soal cuaca ...', "It's sunny this morning. You greet your neighbor about the weather ...",
+                    II_TENKI, [KYOU_ATSUI, KINOU_II_TENKI])
+T_NICE_YEST = SC('Kamu bilang ke temanmu bahwa kemarin cuacanya bagus.', 'You tell your friend the weather was nice yesterday.',
+                 KINOU_II_TENKI, [KINOU_AME, II_TENKI])
+T_PARTY_FUN = R('Temanmu bertanya soal pesta kemarin. Pestanya seru:', "Your friend asks about yesterday's party. It was fun:",
+                PAATII_DOU, PAATII_TANOSHII, [SHIKEN_KANTAN, KINOU_AME])
+T_PARTY_RAIN = SC('Pestanya kehujanan tapi tetap seru. Kamu bercerita ke temanmu ...', 'The party got rained on but was still fun. You tell your friend ...',
+                  AME_PAATII, [PAATII_TANOSHII, KINOU_AME])
+T_EXAM_EASY = R('Temanmu bertanya soal ujianmu. Ujiannya mudah:', 'Your friend asks about your exam. It was easy:',
+                SHIKEN_DOU, SHIKEN_KANTAN, [PAATII_TANOSHII, SHIKEN_KUNAKATTA])
+T_EXAM_NOT_HARD = SC('Temanmu mengira ujiannya sulit. Menurutmu tidak sulit. Kamu bilang ...', 'Your friend thinks the exam was hard. You think not. You say ...',
+                     SHIKEN_KUNAKATTA, [SHIKEN_KANTAN, PAATII_TANOSHII])
+T_TRAIN_FASTER = SC('Temanmu bertanya mana yang lebih cepat. Menurutmu kereta lebih cepat daripada bus. Kamu bilang ...', 'Your friend asks which is faster. You think trains beat buses. You say ...',
+                    DENSHA_YORI, [DENSHA_HOU, FUYU_SAMUI])
+T_WHICH_FASTER = SC('Kamu mau tahu mana yang lebih cepat, kereta atau bus. Kamu bertanya ...', 'You want to know which is faster, the train or the bus. You ask ...',
+                    DENSHA_BASU_Q, [NATSU_FUYU_Q, KUDAMONO_ICHIBAN])
+T_TRAIN_IS = R('Temanmu bertanya mana yang lebih cepat. Menurutmu kereta:', 'Your friend asks which is faster. You think the train:',
+               DENSHA_BASU_Q, DENSHA_HOU, [NATSU_HOU, RINGO_ICHIBAN])
+T_SUMMER_FAV = R('Temanmu bertanya kamu lebih suka musim apa. Musim panas:', 'Your friend asks which season you prefer. Summer:',
+                 NATSU_FUYU_Q, NATSU_HOU, [DENSHA_HOU, RINGO_ICHIBAN])
+T_WINTER_COLDER = SC('Kamu bilang ke temanmu bahwa musim dingin lebih dingin daripada musim panas.', 'You tell your friend winter is colder than summer.',
+                     FUYU_SAMUI, [NATSU_ATSUI, DENSHA_YORI])
+T_SUMMER_HOT = SC('Temanmu bertanya soal musim panas di kotamu. Panas sekali. Kamu bilang ...', 'Your friend asks about summer in your town. Very hot. You say ...',
+                  NATSU_ATSUI, [FUYU_SAMUI, NATSU_HOU])
+T_FRUIT_Q = SC('Kamu mau tahu buah favorit temanmu. Kamu bertanya ...', "You want to know your friend's favorite fruit. You ask ...",
+               KUDAMONO_ICHIBAN, [NATSU_FUYU_Q, KAZOKU_ICHIBAN])
+T_APPLE_FAV = R('Temanmu bertanya buah apa yang paling kamu suka. Apel:', 'Your friend asks which fruit you like best. Apples:',
+                KUDAMONO_ICHIBAN, RINGO_ICHIBAN, [NATSU_HOU, DENSHA_HOU])
+T_MIKAN_CHEAP = SC('Kamu bandingkan harga buah. Jeruk lebih murah daripada apel. Kamu bilang ...', 'You compare fruit prices. Mandarins are cheaper than apples. You say ...',
+                   MIKAN_YORI, [RINGO_ICHIBAN, FUYU_SAMUI])
+
 end_unit()
 
 stage_exam(6)
