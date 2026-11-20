@@ -13,7 +13,7 @@
               "prompt": {
                 "id": "nasi"
               },
-              "choices": ["ごはん", "ジュース", "コーヒー", "がくせい"],
+              "choices": ["ごはん", "おちゃ", "インドネシア", "にほん"],
               "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
@@ -24,7 +24,7 @@
               "prompt": {
                 "id": "sushi"
               },
-              "choices": ["すし", "ごはん", "インドネシア", "メニュー"],
+              "choices": ["すし", "ごはん", "かんこく", "がくせい"],
               "answer": "すし",
               "items": ["vocab:sushi"]
             },
@@ -35,7 +35,7 @@
               "prompt": {
                 "id": "udon (mi tebal)"
               },
-              "choices": ["うどん", "ごはん", "すし", "わたし"],
+              "choices": ["うどん", "ごはん", "すし", "おちゃ"],
               "answer": "うどん",
               "items": ["vocab:udon"]
             },
@@ -43,86 +43,20 @@
               "id": "q4",
               "type": "L02",
               "audioText": "ごはん",
-              "choices": ["ごはん", "うどん", "すし"],
+              "choices": ["ごはん", "すし", "うどん"],
               "answer": "ごはん",
               "items": ["vocab:gohan"]
             },
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "これはすしですか",
+              "audioText": "これはすしじゃないです",
               "choices": [
+                "これはすしじゃないです。",
                 "これはすしですか。",
-                "これはみずですか。",
-                "すみません、これはなんですか。"
+                "これはコーヒーじゃないです。"
               ],
-              "answer": "これはすしですか。",
-              "items": [
-                "pattern:kore",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:sushi"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "これはうどんです。",
-                "audioText": "これはうどんです"
-              },
-              "choices": ["Ini adalah udon.", "Apakah ini sushi?", "Ini adalah teh."],
-              "answer": "Ini adalah udon.",
-              "items": ["pattern:kore", "pattern:wa-desu", "vocab:kore", "vocab:udon"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "ごはんはすこし、おねがいします",
-              "choices": [
-                "ごはんはすこし、おねがいします。",
-                "それはごはんですか。",
-                "えいごはすこしわかります。"
-              ],
-              "answer": "ごはんはすこし、おねがいします。",
-              "items": ["vocab:gohan", "vocab:sukoshi", "vocab:onegaishimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah itu nasi?"
-              },
-              "choices": ["それはごはんですか。", "それはなんですか。", "それはコーヒーですか。"],
-              "answer": "それはごはんですか。",
-              "items": [
-                "pattern:kore",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:sore",
-                "vocab:gohan"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "すし、おねがいします。",
-                "audioText": "すし、おねがいします"
-              },
-              "choices": ["Tolong sushinya.", "Nasinya sedikit saja, ya.", "Ini bukan sushi."],
-              "answer": "Tolong sushinya.",
-              "items": ["vocab:sushi", "vocab:onegaishimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Ini bukan sushi."
-              },
-              "tokens": ["これ", "は", "すし", "じゃないです"],
-              "distractors": ["ごはん", "か"],
+              "answer": "これはすしじゃないです。",
               "items": [
                 "pattern:kore",
                 "pattern:wa-desu",
@@ -132,29 +66,93 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L03",
+              "prompt": {
+                "jp": "すみません、うどん、おねがいします。",
+                "audioText": "すみません、うどん、おねがいします"
+              },
+              "choices": [
+                "Permisi, tolong udonnya.",
+                "Permisi, tolong menunya.",
+                "Permisi, tolong airnya."
+              ],
+              "answer": "Permisi, tolong udonnya.",
+              "items": ["vocab:sumimasen", "vocab:udon", "vocab:onegaishimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ごはんはすこし、おねがいします",
+              "choices": [
+                "ごはんはすこし、おねがいします。",
+                "それはごはんですか。",
+                "にほんごは、すこしです。"
+              ],
+              "answer": "ごはんはすこし、おねがいします。",
+              "items": ["vocab:gohan", "vocab:sukoshi", "vocab:onegaishimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya minta nasi."
+              },
+              "choices": ["ごはんをください。", "うどんをください。", "コーヒーをください。"],
+              "answer": "ごはんをください。",
+              "items": ["pattern:wo-kudasai", "vocab:gohan"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "これはすしですか。",
+                "audioText": "これはすしですか"
+              },
+              "choices": ["Apakah ini sushi?", "Ini apa?", "Apakah ini air?"],
+              "answer": "Apakah ini sushi?",
+              "items": [
+                "pattern:kore",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:kore",
+                "vocab:sushi"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya minta udon."
+              },
+              "tokens": ["うどん", "を", "ください"],
+              "distractors": ["ごはん", "も"],
+              "items": ["pattern:wo-kudasai", "vocab:udon"]
+            },
+            {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Permisi, tolong udonnya.",
-                "before": "すみません、",
+                "id": "Tolong sushinya.",
+                "before": "",
                 "after": "、おねがいします。"
               },
-              "choices": ["うどん", "ケーキ", "すし"],
-              "answer": "うどん",
-              "items": ["vocab:sumimasen", "vocab:udon", "vocab:onegaishimasu"],
+              "choices": ["すし", "うどん", "ケーキ"],
+              "answer": "すし",
+              "items": ["vocab:sushi", "vocab:onegaishimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta udon.",
-                "before": "",
-                "after": "をください。"
+                "id": "Ini adalah udon.",
+                "before": "これは",
+                "after": "です。"
               },
-              "choices": ["うどん", "ケーキ", "すし"],
+              "choices": ["うどん", "すし", "ごはん"],
               "answer": "うどん",
-              "items": ["pattern:wo-kudasai", "vocab:udon"],
+              "items": ["pattern:kore", "pattern:wa-desu", "vocab:kore", "vocab:udon"],
               "bare": true
             }
           ]
@@ -167,86 +165,47 @@
               "prompt": {
                 "jp": "ラ"
               },
-              "choices": ["ra", "hi", "mu", "nyu"],
+              "choices": ["ra", "do", "shi", "ke"],
               "answer": "ra",
               "items": ["kana:kata:ra"]
             },
             {
               "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "jp": "すし、おねがいします。",
-                "audioText": "すし、おねがいします"
-              },
-              "tokens": ["tolong", "sushinya"],
-              "distractors": ["sushi", "nasi", "ramen"],
-              "items": ["vocab:sushi", "vocab:onegaishimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Silakan.",
-                "before": "",
-                "after": "。"
-              },
-              "choices": ["どうぞ", "いってらっしゃい", "はい"],
-              "answer": "どうぞ",
-              "items": ["vocab:douzo"]
-            },
-            {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Bukan, udon.",
-                "before": "いいえ、",
-                "after": "です。"
-              },
-              "choices": ["うどん", "すし", "ごはん"],
-              "answer": "うどん",
-              "items": ["vocab:iie", "vocab:udon"]
-            },
-            {
-              "id": "q5",
-              "type": "L03",
-              "prompt": {
-                "jp": "コーヒー、どうぞ。",
-                "audioText": "コーヒー、どうぞ"
-              },
-              "choices": ["Silakan, kopinya.", "Apakah itu kopi?", "Ya, silakan."],
-              "answer": "Silakan, kopinya.",
-              "items": ["vocab:koohii", "vocab:douzo"]
-            },
-            {
-              "id": "q6",
               "type": "L04",
               "layout": "picture",
               "prompt": {
                 "id": "ramen"
               },
-              "choices": ["ラーメン", "ごはん", "すし", "うどん"],
+              "choices": ["ラーメン", "うどん", "ごはん", "すし"],
               "answer": "ラーメン",
               "items": ["vocab:raamen"]
             },
             {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "すみません、ラーメン、おねがいします",
-              "choices": [
-                "すみません、ラーメン、おねがいします。",
-                "すみません、うどん、おねがいします。",
-                "すみません、ゆっくりおねがいします。"
-              ],
-              "answer": "すみません、ラーメン、おねがいします。",
-              "items": ["vocab:sumimasen", "vocab:raamen", "vocab:onegaishimasu"]
+              "id": "q3",
+              "type": "L03",
+              "prompt": {
+                "jp": "どうぞ。",
+                "audioText": "どうぞ"
+              },
+              "choices": ["Silakan.", "Apakah ini sushi?", "Saya minta ramen."],
+              "answer": "Silakan.",
+              "items": ["vocab:douzo"]
             },
             {
-              "id": "q8",
+              "id": "q4",
+              "type": "L02",
+              "audioText": "ラーメン",
+              "choices": ["ラーメン", "ごはん", "うどん"],
+              "answer": "ラーメン",
+              "items": ["vocab:raamen"]
+            },
+            {
+              "id": "q5",
               "type": "L04",
               "prompt": {
                 "id": "Apakah ini ramen?"
               },
-              "choices": ["これはラーメンですか。", "それはラーメンですか。", "これはすしですか。"],
+              "choices": ["これはラーメンですか。", "これはすしですか。", "それはラーメンですか。"],
               "answer": "これはラーメンですか。",
               "items": [
                 "pattern:kore",
@@ -257,22 +216,67 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Bukan, udon.",
+                "before": "いいえ、",
+                "after": "です。"
+              },
+              "choices": ["うどん", "ラーメン", "ケーキ"],
+              "answer": "うどん",
+              "items": ["vocab:iie", "vocab:udon"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "すみません、ラーメン、おねがいします",
+              "choices": [
+                "すみません、ラーメン、おねがいします。",
+                "すみません、うどん、おねがいします。",
+                "すみません、コーヒー、おねがいします。"
+              ],
+              "answer": "すみません、ラーメン、おねがいします。",
+              "items": ["vocab:sumimasen", "vocab:raamen", "vocab:onegaishimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "すし、おねがいします。",
+                "audioText": "すし、おねがいします"
+              },
+              "tokens": ["tolong", "sushinya"],
+              "distractors": ["sushi", "nasi", "ramen"],
+              "items": ["vocab:sushi", "vocab:onegaishimasu"]
+            },
+            {
               "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah itu nasi?",
+                "before": "それは",
+                "after": "ですか。"
+              },
+              "choices": ["ごはん", "すし", "うどん"],
+              "answer": "ごはん",
+              "items": [
+                "pattern:kore",
+                "pattern:wa-desu",
+                "pattern:desu-ka",
+                "vocab:sore",
+                "vocab:gohan"
+              ]
+            },
+            {
+              "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Tolong sushinya."
               },
               "tokens": ["すし", "おねがいします"],
-              "distractors": ["ラーメン", "も"],
+              "distractors": ["ごはん", "か"],
               "items": ["vocab:sushi", "vocab:onegaishimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "ラーメン",
-              "choices": ["ラーメン", "すし", "うどん"],
-              "answer": "ラーメン",
-              "items": ["vocab:raamen"]
             },
             {
               "id": "q11",
@@ -319,7 +323,7 @@
                 "jp": "いただきます",
                 "audioText": "いただきます"
               },
-              "choices": ["selamat makan", "terima kasih (sopan)", "saya tidak paham"],
+              "choices": ["selamat makan", "saya berangkat dulu", "sama-sama"],
               "answer": "selamat makan",
               "items": ["vocab:itadakimasu"]
             },
@@ -330,7 +334,7 @@
                 "jp": "ごちそうさまでした",
                 "audioText": "ごちそうさまでした"
               },
-              "choices": ["terima kasih atas makanannya", "selamat makan", "baik, saya mengerti"],
+              "choices": ["terima kasih atas makanannya", "selamat makan", "selamat malam"],
               "answer": "terima kasih atas makanannya",
               "items": ["vocab:gochisousama"]
             },
@@ -338,7 +342,7 @@
               "id": "q3",
               "type": "L02",
               "audioText": "いただきます",
-              "choices": ["いただきます", "ごちそうさまでした", "こんにちは"],
+              "choices": ["いただきます", "ごちそうさまでした", "よろしくおねがいします"],
               "answer": "いただきます",
               "items": ["vocab:itadakimasu"]
             },
@@ -346,7 +350,7 @@
               "id": "q4",
               "type": "L02",
               "audioText": "ごちそうさまでした",
-              "choices": ["ごちそうさまでした", "いただきます", "おねがいします"],
+              "choices": ["ごちそうさまでした", "いただきます", "いってらっしゃい"],
               "answer": "ごちそうさまでした",
               "items": ["vocab:gochisousama"]
             },
@@ -354,7 +358,11 @@
               "id": "q5",
               "type": "L02",
               "audioText": "うどん、いただきます",
-              "choices": ["うどん、いただきます。", "うどんをください。", "いいえ、うどんです。"],
+              "choices": [
+                "うどん、いただきます。",
+                "いいえ、うどんです。",
+                "すみません、うどん、おねがいします。"
+              ],
               "answer": "うどん、いただきます。",
               "items": ["vocab:udon", "vocab:itadakimasu"]
             },
@@ -364,7 +372,7 @@
               "prompt": {
                 "id": "Ini adalah udon."
               },
-              "choices": ["これはうどんです。", "これはラーメンですか。", "これはすしですか。"],
+              "choices": ["これはうどんです。", "これはすしですか。", "これはラーメンですか。"],
               "answer": "これはうどんです。",
               "items": ["pattern:kore", "pattern:wa-desu", "vocab:kore", "vocab:udon"]
             },
@@ -378,7 +386,7 @@
               "choices": [
                 "Bu Yamada, terima kasih atas makanannya.",
                 "Maaf, apakah Anda Bu Yamada?",
-                "Apakah Bu Yamada adalah guru?"
+                "Bu Yamada, saya berangkat dulu."
               ],
               "answer": "Bu Yamada, terima kasih atas makanannya.",
               "items": ["pattern:san", "vocab:gochisousama"]
@@ -386,48 +394,46 @@
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "ごちそうさまでした",
-              "choices": ["ごちそうさまでした。", "うどんをください。", "いいえ、うどんです。"],
-              "answer": "ごちそうさまでした。",
-              "items": ["vocab:gochisousama"]
+              "audioText": "いただきます",
+              "choices": ["いただきます。", "これはすしですか。", "ラーメンはそれです。"],
+              "answer": "いただきます。",
+              "items": ["vocab:itadakimasu"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Selamat makan."
+                "id": "Terima kasih atas makanannya. Terima kasih banyak."
               },
-              "choices": ["いただきます。", "ラーメンはそれです。", "ごちそうさまでした。"],
-              "answer": "いただきます。",
-              "items": ["vocab:itadakimasu"]
+              "choices": [
+                "ごちそうさまでした。ありがとうございます。",
+                "やまださん、ごちそうさまでした。",
+                "どうもありがとうございます。"
+              ],
+              "answer": "ごちそうさまでした。ありがとうございます。",
+              "items": ["vocab:gochisousama", "vocab:arigatou"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Ramennya yang itu."
+                "id": "Saya minta udon."
               },
-              "tokens": ["ラーメン", "は", "それ", "です"],
-              "distractors": ["すし", "も"],
-              "items": ["pattern:kore", "pattern:wa-desu", "vocab:raamen", "vocab:sore"]
+              "tokens": ["うどん", "を", "ください"],
+              "distractors": ["すし", "じゃないです"],
+              "items": ["pattern:wo-kudasai", "vocab:udon"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Ini bukan sushi.",
-                "before": "これは",
-                "after": "じゃないです。"
+                "id": "Ramennya yang itu.",
+                "before": "",
+                "after": "はそれです。"
               },
-              "choices": ["すし", "うどん", "ごはん"],
-              "answer": "すし",
-              "items": [
-                "pattern:kore",
-                "pattern:wa-desu",
-                "pattern:ja-arimasen",
-                "vocab:kore",
-                "vocab:sushi"
-              ],
+              "choices": ["ラーメン", "ケーキ", "うどん"],
+              "answer": "ラーメン",
+              "items": ["pattern:kore", "pattern:wa-desu", "vocab:raamen", "vocab:sore"],
               "bare": true
             },
             {
@@ -438,7 +444,7 @@
                 "before": "これは",
                 "after": "です。"
               },
-              "choices": ["うどん", "すし", "ケーキ"],
+              "choices": ["うどん", "すし", "ラーメン"],
               "answer": "うどん",
               "items": ["pattern:kore", "pattern:wa-desu", "vocab:kore", "vocab:udon"],
               "bare": true
@@ -454,7 +460,7 @@
               "prompt": {
                 "id": "sumpit"
               },
-              "choices": ["はし", "ラーメン", "うどん", "すし"],
+              "choices": ["はし", "ごはん", "すし", "うどん"],
               "answer": "はし",
               "items": ["vocab:hashi"]
             },
@@ -462,7 +468,7 @@
               "id": "q2",
               "type": "L02",
               "audioText": "はし",
-              "choices": ["はし", "ラーメン", "ごはん"],
+              "choices": ["はし", "すし", "うどん"],
               "answer": "はし",
               "items": ["vocab:hashi"]
             },
@@ -470,7 +476,7 @@
               "id": "q3",
               "type": "L02",
               "audioText": "はい、いただきます",
-              "choices": ["はい、いただきます。", "うどん、いただきます。", "はい、さくらです。"],
+              "choices": ["はい、いただきます。", "うどん、いただきます。", "はい、わかりました。"],
               "answer": "はい、いただきます。",
               "items": ["vocab:hai", "vocab:itadakimasu"]
             },
@@ -478,66 +484,52 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Terima kasih atas makanannya. Terima kasih banyak."
+                "id": "Saya minta sumpit."
               },
-              "choices": [
-                "ごちそうさまでした。ありがとうございます。",
-                "やまださん、ごちそうさまでした。",
-                "たなかさん、どうもありがとうございます。"
-              ],
-              "answer": "ごちそうさまでした。ありがとうございます。",
-              "items": ["vocab:gochisousama", "vocab:arigatou"]
+              "choices": ["はしをください。", "ごはんをください。", "うどんをください。"],
+              "answer": "はしをください。",
+              "items": ["pattern:wo-kudasai", "vocab:hashi"]
             },
             {
               "id": "q5",
               "type": "L03",
               "prompt": {
-                "jp": "すみません、はし、おねがいします。",
-                "audioText": "すみません、はし、おねがいします"
+                "jp": "はし、どうぞ。",
+                "audioText": "はし、どうぞ"
               },
-              "choices": [
-                "Permisi, tolong sumpitnya.",
-                "Permisi, tolong ramennya.",
-                "Permisi, tolong udonnya."
-              ],
-              "answer": "Permisi, tolong sumpitnya.",
-              "items": ["vocab:sumimasen", "vocab:hashi", "vocab:onegaishimasu"]
+              "choices": ["Silakan, sumpitnya.", "Apakah ini sumpit?", "Saya minta sumpit."],
+              "answer": "Silakan, sumpitnya.",
+              "items": ["vocab:hashi", "vocab:douzo"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "これははしですか",
-              "choices": ["これははしですか。", "これはすしですか。", "これはラーメンですか。"],
-              "answer": "これははしですか。",
-              "items": [
-                "pattern:kore",
-                "pattern:wa-desu",
-                "pattern:desu-ka",
-                "vocab:kore",
-                "vocab:hashi"
-              ]
+              "audioText": "ラーメンをください",
+              "choices": ["ラーメンをください。", "ごはんをください。", "うどんをください。"],
+              "answer": "ラーメンをください。",
+              "items": ["pattern:wo-kudasai", "vocab:raamen"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta ramen.",
+                "id": "Terima kasih atas makanannya.",
                 "before": "",
-                "after": "をください。"
+                "after": "。"
               },
-              "choices": ["ラーメン", "うどん", "すし"],
-              "answer": "ラーメン",
-              "items": ["pattern:wo-kudasai", "vocab:raamen"]
+              "choices": ["ごちそうさまでした", "いただきます", "ありがとう"],
+              "answer": "ごちそうさまでした",
+              "items": ["vocab:gochisousama"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Ramennya yang itu."
+                "id": "Terima kasih atas makanannya. Terima kasih banyak."
               },
-              "tokens": ["ラーメン", "は", "それ", "です"],
-              "distractors": ["はし", "を"],
-              "items": ["pattern:kore", "pattern:wa-desu", "vocab:raamen", "vocab:sore"]
+              "tokens": ["ごちそうさまでした", "ありがとうございます"],
+              "distractors": ["ラーメン", "か"],
+              "items": ["vocab:gochisousama", "vocab:arigatou"]
             },
             {
               "id": "q9",
@@ -547,7 +539,7 @@
                 "before": "はい、",
                 "after": "。"
               },
-              "choices": ["いただきます", "ごちそうさまでした", "おかげさまで"],
+              "choices": ["いただきます", "ごちそうさまでした", "またね"],
               "answer": "いただきます",
               "items": ["vocab:hai", "vocab:itadakimasu"]
             },
@@ -559,7 +551,7 @@
                 "audioText": "ごちそうさまでした。ありがとうございます"
               },
               "tokens": ["terima", "kasih", "atas", "makanannya", "Terima", "kasih", "banyak"],
-              "distractors": ["nasi", "sushi", "ramen"],
+              "distractors": ["sumpit", "nasi", "sushi"],
               "items": ["vocab:gochisousama", "vocab:arigatou"]
             },
             {
@@ -606,7 +598,7 @@
               "prompt": {
                 "id": "enak"
               },
-              "choices": ["おいしい", "ラーメン", "すし", "はし"],
+              "choices": ["おいしい", "ラーメン", "うどん", "ごはん"],
               "answer": "おいしい",
               "items": ["vocab:oishii"]
             },
@@ -614,53 +606,30 @@
               "id": "q2",
               "type": "L02",
               "audioText": "おいしい",
-              "choices": ["おいしい", "いただきます", "すし"],
+              "choices": ["おいしい", "ラーメン", "うどん"],
               "answer": "おいしい",
               "items": ["vocab:oishii"]
             },
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "はし",
-              "choices": ["はし", "ラーメン", "うどん"],
-              "answer": "はし",
-              "items": ["vocab:hashi"]
+              "audioText": "すしはおいしいです",
+              "choices": [
+                "すしはおいしいです。",
+                "うどんはおいしいです。",
+                "それはおいしいですか。"
+              ],
+              "answer": "すしはおいしいです。",
+              "items": ["pattern:wa-desu", "vocab:sushi", "vocab:oishii"]
             },
             {
               "id": "q4",
-              "type": "L02",
-              "audioText": "はし、どうぞ",
-              "choices": [
-                "はし、どうぞ。",
-                "はしをください。",
-                "すみません、はし、おねがいします。"
-              ],
-              "answer": "はし、どうぞ。",
-              "items": ["vocab:hashi", "vocab:douzo"]
-            },
-            {
-              "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Terima kasih atas makanannya."
+                "id": "Apakah ini sumpit?"
               },
-              "choices": [
-                "ごちそうさまでした。",
-                "すし、おねがいします。",
-                "すみません、はし、おねがいします。"
-              ],
-              "answer": "ごちそうさまでした。",
-              "items": ["vocab:gochisousama"]
-            },
-            {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "これははしですか。",
-                "audioText": "これははしですか"
-              },
-              "choices": ["Apakah ini sumpit?", "Apakah ini ramen?", "Apakah ini sushi?"],
-              "answer": "Apakah ini sumpit?",
+              "choices": ["これははしですか。", "これはすしですか。", "これはラーメンですか。"],
+              "answer": "これははしですか。",
               "items": [
                 "pattern:kore",
                 "pattern:wa-desu",
@@ -670,24 +639,43 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L03",
+              "prompt": {
+                "jp": "ごちそうさまでした。",
+                "audioText": "ごちそうさまでした"
+              },
+              "choices": ["Terima kasih atas makanannya.", "Saya minta udon.", "Tolong sushinya."],
+              "answer": "Terima kasih atas makanannya.",
+              "items": ["vocab:gochisousama"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "はし、どうぞ",
+              "choices": [
+                "はし、どうぞ。",
+                "すみません、はし、おねがいします。",
+                "これははしですか。"
+              ],
+              "answer": "はし、どうぞ。",
+              "items": ["vocab:hashi", "vocab:douzo"]
+            },
+            {
               "id": "q7",
               "type": "L02",
-              "audioText": "ごはん",
-              "choices": ["ごはん", "うどん", "ラーメン"],
-              "answer": "ごはん",
-              "items": ["vocab:gohan"]
+              "audioText": "はし",
+              "choices": ["はし", "すし", "うどん"],
+              "answer": "はし",
+              "items": ["vocab:hashi"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "ケーキ、おいしいです",
-              "choices": [
-                "ケーキ、おいしいです。",
-                "コーヒーはおいしいですか。",
-                "これはおいしいです。"
-              ],
-              "answer": "ケーキ、おいしいです。",
-              "items": ["vocab:keeki", "vocab:oishii"]
+              "audioText": "はし",
+              "choices": ["はし", "ごはん", "ラーメン"],
+              "answer": "はし",
+              "items": ["vocab:hashi"]
             },
             {
               "id": "q9",
@@ -695,11 +683,7 @@
               "prompt": {
                 "id": "Ya, enak."
               },
-              "choices": [
-                "はい、おいしいです。",
-                "ケーキ、おいしいです。",
-                "それはおいしいですか。"
-              ],
+              "choices": ["はい、おいしいです。", "すしはおいしいです。", "うどんはおいしいです。"],
               "answer": "はい、おいしいです。",
               "items": ["vocab:hai", "vocab:oishii"]
             },
@@ -707,11 +691,11 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya minta sumpit."
+                "id": "Udonnya, saya makan, ya."
               },
-              "tokens": ["はし", "を", "ください"],
-              "distractors": ["うどん", "か"],
-              "items": ["pattern:wo-kudasai", "vocab:hashi"]
+              "tokens": ["うどん", "いただきます"],
+              "distractors": ["すし", "も"],
+              "items": ["vocab:udon", "vocab:itadakimasu"]
             },
             {
               "id": "q11",
@@ -721,7 +705,7 @@
                 "before": "すみません、",
                 "after": "、おねがいします。"
               },
-              "choices": ["ラーメン", "ケーキ", "うどん"],
+              "choices": ["ラーメン", "ごはん", "ケーキ"],
               "answer": "ラーメン",
               "items": ["vocab:sumimasen", "vocab:raamen", "vocab:onegaishimasu"],
               "bare": true
@@ -730,13 +714,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Saya minta nasi.",
+                "id": "Selamat datang.",
                 "before": "",
-                "after": "をください。"
+                "after": "。"
               },
-              "choices": ["ごはん", "ケーキ", "ラーメン"],
-              "answer": "ごはん",
-              "items": ["pattern:wo-kudasai", "vocab:gohan"],
+              "choices": ["いらっしゃいませ", "いただきます", "ごちそうさまでした"],
+              "answer": "いらっしゃいませ",
+              "items": ["vocab:irasshaimase"],
               "bare": true
             }
           ]
@@ -750,7 +734,7 @@
                 "jp": "まあまあ",
                 "audioText": "まあまあ"
               },
-              "choices": ["lumayan", "sushi", "selamat makan"],
+              "choices": ["lumayan", "sumpit", "enak"],
               "answer": "lumayan",
               "items": ["vocab:maamaa"]
             },
@@ -758,21 +742,21 @@
               "id": "q2",
               "type": "L02",
               "audioText": "まあまあ",
-              "choices": ["まあまあ", "すこし", "もういちど"],
+              "choices": ["まあまあ", "もういちど", "ゆっくり"],
               "answer": "まあまあ",
               "items": ["vocab:maamaa"]
             },
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "すしはおいしいです",
+              "audioText": "すみません、はし、おねがいします",
               "choices": [
-                "すしはおいしいです。",
-                "それはおいしいですか。",
-                "うどんはおいしいです。"
+                "すみません、はし、おねがいします。",
+                "すみません、うどん、おねがいします。",
+                "すみません、ラーメン、おねがいします。"
               ],
-              "answer": "すしはおいしいです。",
-              "items": ["pattern:wa-desu", "vocab:sushi", "vocab:oishii"]
+              "answer": "すみません、はし、おねがいします。",
+              "items": ["vocab:sumimasen", "vocab:hashi", "vocab:onegaishimasu"]
             },
             {
               "id": "q4",
@@ -782,8 +766,8 @@
               },
               "choices": [
                 "それはおいしいですか。",
-                "それはラーメンですか。",
-                "コーヒーはおいしいですか。"
+                "それはごはんですか。",
+                "それはラーメンですか。"
               ],
               "answer": "それはおいしいですか。",
               "items": [
@@ -798,22 +782,18 @@
               "id": "q5",
               "type": "L03",
               "prompt": {
-                "jp": "すみません、はし、おねがいします。",
-                "audioText": "すみません、はし、おねがいします"
+                "jp": "ごはんをください。",
+                "audioText": "ごはんをください"
               },
-              "choices": [
-                "Permisi, tolong sumpitnya.",
-                "Permisi, tolong udonnya.",
-                "Permisi, tolong ramennya."
-              ],
-              "answer": "Permisi, tolong sumpitnya.",
-              "items": ["vocab:sumimasen", "vocab:hashi", "vocab:onegaishimasu"]
+              "choices": ["Saya minta nasi.", "Saya minta ramen.", "Saya minta sumpit."],
+              "answer": "Saya minta nasi.",
+              "items": ["pattern:wo-kudasai", "vocab:gohan"]
             },
             {
               "id": "q6",
               "type": "L02",
               "audioText": "まあまあです",
-              "choices": ["まあまあです。", "うどんはおいしいです。", "コーヒーはおいしいですか。"],
+              "choices": ["まあまあです。", "ラーメンはおいしいですか。", "それはごはんですか。"],
               "answer": "まあまあです。",
               "items": ["vocab:maamaa"]
             },
@@ -825,7 +805,7 @@
                 "before": "",
                 "after": "をください。"
               },
-              "choices": ["ラーメン", "すし", "ケーキ"],
+              "choices": ["ラーメン", "すし", "うどん"],
               "answer": "ラーメン",
               "items": ["pattern:wo-kudasai", "vocab:raamen"]
             },
@@ -833,34 +813,34 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Terima kasih atas makanannya. Terima kasih banyak."
+                "id": "Tolong sushinya."
               },
-              "tokens": ["ごちそうさまでした", "ありがとうございます"],
-              "distractors": ["ラーメン", "を"],
-              "items": ["vocab:gochisousama", "vocab:arigatou"]
+              "tokens": ["すし", "おねがいします"],
+              "distractors": ["はし", "も"],
+              "items": ["vocab:sushi", "vocab:onegaishimasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Tolong sushinya.",
+                "id": "Terima kasih atas makanannya. Terima kasih banyak.",
                 "before": "",
-                "after": "、おねがいします。"
+                "after": "。ありがとうございます。"
               },
-              "choices": ["すし", "うどん", "ラーメン"],
-              "answer": "すし",
-              "items": ["vocab:sushi", "vocab:onegaishimasu"]
+              "choices": ["ごちそうさまでした", "いただきます", "またね"],
+              "answer": "ごちそうさまでした",
+              "items": ["vocab:gochisousama", "vocab:arigatou"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "jp": "ラーメンはおいしいですか。",
-                "audioText": "ラーメンはおいしいですか"
+                "jp": "うどんはおいしいです。",
+                "audioText": "うどんはおいしいです"
               },
-              "tokens": ["apakah", "ramennya", "enak"],
-              "distractors": ["sumpit", "nasi", "sushi"],
-              "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:raamen", "vocab:oishii"]
+              "tokens": ["udonnya", "enak"],
+              "distractors": ["sushi", "nasi", "ramen"],
+              "items": ["pattern:wa-desu", "vocab:udon", "vocab:oishii"]
             },
             {
               "id": "q11",
@@ -904,7 +884,7 @@
                 "jp": "おかわり",
                 "audioText": "おかわり"
               },
-              "choices": ["tambah lagi (makanan)", "ramen", "nasi"],
+              "choices": ["tambah lagi (makanan)", "udon (mi tebal)", "nasi"],
               "answer": "tambah lagi (makanan)",
               "items": ["vocab:okawari"]
             },
@@ -912,7 +892,7 @@
               "id": "q2",
               "type": "L02",
               "audioText": "おかわりは",
-              "choices": ["おかわりは？", "コーヒーはまあまあです。", "これはうどんです。"],
+              "choices": ["おかわりは？", "これははしですか。", "うどんはおいしいです。"],
               "answer": "おかわりは？",
               "items": ["vocab:okawari"]
             },
@@ -936,8 +916,8 @@
               },
               "choices": [
                 "はい、おねがいします。",
-                "すみません、おかわり、おねがいします。",
-                "はい、まあまあです。"
+                "おかわり、おねがいします。",
+                "すみません、うどん、おねがいします。"
               ],
               "answer": "はい、おねがいします。",
               "items": ["vocab:hai", "vocab:onegaishimasu"]
@@ -950,7 +930,7 @@
                 "before": "",
                 "after": "、おねがいします。"
               },
-              "choices": ["おかわり", "ラーメン", "うどん"],
+              "choices": ["おかわり", "はし", "ごはん"],
               "answer": "おかわり",
               "items": ["vocab:okawari", "vocab:onegaishimasu"]
             },
@@ -961,7 +941,7 @@
                 "id": "Apakah ini sushi?"
               },
               "tokens": ["これ", "は", "すし", "です", "か"],
-              "distractors": ["はし", "を"],
+              "distractors": ["いただきます", "も"],
               "items": [
                 "pattern:kore",
                 "pattern:wa-desu",
@@ -978,7 +958,7 @@
                 "before": "",
                 "after": "はおいしいですか。"
               },
-              "choices": ["コーヒー", "ジュース", "みず"],
+              "choices": ["コーヒー", "みず", "おちゃ"],
               "answer": "コーヒー",
               "items": ["pattern:wa-desu", "pattern:desu-ka", "vocab:koohii", "vocab:oishii"]
             },
@@ -1074,7 +1054,7 @@
               "prompt": {
                 "jp": "ぱ"
               },
-              "choices": ["pa", "sha", "ja", "zu"],
+              "choices": ["pa", "da", "i", "wa"],
               "answer": "pa",
               "items": ["kana:hira:pa"]
             },
@@ -1093,7 +1073,11 @@
               "id": "q3",
               "type": "L02",
               "audioText": "おなかいっぱいです",
-              "choices": ["おなかいっぱいです。", "おいしいです。", "ラーメンはそれです。"],
+              "choices": [
+                "おなかいっぱいです。",
+                "それはごはんですか。",
+                "コーヒーはおいしいですか。"
+              ],
               "answer": "おなかいっぱいです。",
               "items": ["vocab:onakaippai"]
             },
@@ -1101,7 +1085,7 @@
               "id": "q4",
               "type": "L02",
               "audioText": "まあまあです",
-              "choices": ["まあまあです。", "ラーメンはそれです。", "ラーメンはおいしいですか。"],
+              "choices": ["まあまあです。", "これはおいしいです。", "これはすしですか。"],
               "answer": "まあまあです。",
               "items": ["vocab:maamaa"]
             },
@@ -1109,14 +1093,26 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Apakah itu nasi?"
+                "id": "Kuenya enak."
               },
               "choices": [
-                "それはごはんですか。",
-                "それはラーメンですか。",
-                "それはおいしいですか。"
+                "ケーキ、おいしいです。",
+                "はい、おいしいです。",
+                "ラーメンはおいしいですか。"
               ],
-              "answer": "それはごはんですか。",
+              "answer": "ケーキ、おいしいです。",
+              "items": ["vocab:keeki", "vocab:oishii"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah itu nasi?",
+                "before": "それは",
+                "after": "ですか。"
+              },
+              "choices": ["ごはん", "うどん", "ケーキ"],
+              "answer": "ごはん",
               "items": [
                 "pattern:kore",
                 "pattern:wa-desu",
@@ -1126,26 +1122,14 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Kuenya enak.",
-                "before": "",
-                "after": "、おいしいです。"
-              },
-              "choices": ["ケーキ", "うどん", "ごはん"],
-              "answer": "ケーキ",
-              "items": ["vocab:keeki", "vocab:oishii"]
-            },
-            {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Mau tambah lagi?"
+                "id": "Tolong tambah lagi."
               },
-              "tokens": ["おかわり", "は"],
-              "distractors": ["ラーメン", "を"],
-              "items": ["vocab:okawari"]
+              "tokens": ["おかわり", "おねがいします"],
+              "distractors": ["おいしい", "は"],
+              "items": ["vocab:okawari", "vocab:onegaishimasu"]
             },
             {
               "id": "q8",
