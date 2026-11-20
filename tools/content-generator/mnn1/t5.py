@@ -245,6 +245,105 @@ lesson(
     lambda: sesi(sents=[AME_YANDA, MEERU_KAITE, TANAKA_NANI_Q, MOUICHIDO_ITTE, RAAMEN_TAI, DEPAATO_KAIMONO,
                         NATSU_YAMA]),
 )
+
+# ---------- Tugas tambahan unit ini ----------
+T_WANT_CAMERA = SC('Temanmu bertanya kamu ingin apa untuk ulang tahun. Kamera. Kamu bilang ...', 'Your friend asks what you want for your birthday. A camera. You say ...',
+                   KAMERA_HOSHII, [JITENSHA_HOSHII, KURUMA_HOSHIKUNAI])
+T_WANT_BIKE = SC('Kamu mau minta sepeda baru ke orang tuamu. Kamu bilang ...', 'You want to ask your parents for a new bike. You say ...',
+                 JITENSHA_HOSHII, [KAMERA_HOSHII, KURUMA_HOSHIKUNAI])
+T_NO_CAR = SC('Temanmu menawarkan mobil. Kamu tidak ingin mobil. Kamu bilang ...', "Your friend offers you a car. You don't want one. You say ...",
+              KURUMA_HOSHIKUNAI, [KAMERA_HOSHII, JITENSHA_HOSHII])
+T_ASK_WANT = SC('Kamu mau tahu temanmu ingin apa. Kamu bertanya ...', 'You want to know what your friend wants. You ask ...',
+                NANI_HOSHII, [NANI_TABETAI, NOMITAI_Q])
+T_CAMERA_YES = R('Temanmu bertanya. Kamu memang ingin kamera:', 'Your friend asks. You do want a camera:', KAMERA_Q,
+                 KAMERA_HOSHII, [KURUMA_HOSHIKUNAI, SUSHI_TAI])
+T_EAT_RAMEN = SC('Temanmu bertanya kamu ingin makan apa. Ramen. Kamu bilang ...', 'Your friend asks what you want to eat. Ramen. You say ...',
+                 RAAMEN_TAI, [SUSHI_TAI, UMI_IKITAI])
+T_EAT_SUSHI = SC('Kamu lewat kedai sushi dan ingin makan. Kamu bilang ...', 'You walk past a sushi place and want to eat. You say ...',
+                 SUSHI_TAI, [RAAMEN_TAI, OYOGITAI])
+T_WHAT_EAT = SC('Kamu mau tahu temanmu ingin makan apa. Kamu bertanya ...', 'You want to know what your friend wants to eat. You ask ...',
+                NANI_TABETAI, [NOMITAI_Q, NANI_HOSHII])
+T_WHAT_DRINK = SC('Kamu mau tahu temanmu ingin minum apa. Kamu bertanya ...', 'You want to know what your friend wants to drink. You ask ...',
+                  NOMITAI_Q, [NANI_TABETAI, NANI_HOSHII])
+T_GO_BEACH = SC('Kamu mengajak keluarga ke pantai. Kamu bilang kamu ingin ke pantai ...', 'You suggest the beach to your family. You say you want to go ...',
+                UMI_IKITAI, [OYOGITAI, SUSHI_TAI])
+T_NOTHING = SC('Temanmu mengajak keluar, tapi kamu lelah. Kamu bilang ...', "Your friend invites you out but you're tired. You say ...",
+               NANIMO_SHITAKUNAI, [UMI_IKITAI, OYOGITAI])
+T_SWIM_WANT = SC('Kamu melihat kolam renang dan ingin berenang. Kamu bilang ...', 'You see a swimming pool and want to swim. You say ...',
+                 OYOGITAI, [UMI_IKITAI, RAAMEN_TAI])
+T_MALL_SHOP = SC('Temanmu bertanya kamu mau ke mana. Kamu mau belanja di mal. Kamu bilang ...', 'Your friend asks where you are heading. Shopping at the mall. You say ...',
+                 DEPAATO_KAIMONO, [UMI_OYOGI, MIZU_KAI])
+T_BEACH_SWIM = SC('Temanmu bertanya kamu mau apa ke pantai. Berenang. Kamu bilang ...', 'Your friend asks what you will do at the beach. Swim. You say ...',
+                  UMI_OYOGI, [DEPAATO_KAIMONO, MIZU_KAI])
+T_BUY_WATER = SC('Temanmu bertanya kamu mau ke mana. Beli air. Kamu bilang ...', 'Your friend asks where you are going. To buy water. You say ...',
+                 MIZU_KAI, [UMI_OYOGI, DEPAATO_KAIMONO])
+T_WHAT_BUY = SC('Kamu mau tahu temanmu ke supermarket untuk beli apa. Kamu bertanya ...', 'You want to know what your friend is buying at the supermarket. You ask ...',
+                SUUPAA_KAI, [NANI_HOSHII, NANI_TABETAI])
+T_TOMORROW_WHERE = R('Temanmu bertanya. Besok kamu mau jalan-jalan ke taman:', "Your friend asks. Tomorrow you're going for a walk in the park:",
+                     DOKOKA_Q, SANPO_IKI, [UMI_IKIMASHITA, NANIMO_NEG])
+T_ATE_ANYTHING = R('Temanmu bertanya apakah kamu sudah makan sesuatu. Belum makan apa-apa:', 'Your friend asks if you ate something. Nothing yet:',
+                   NANIKA_Q, NANIMO_NEG, [SANPO_IKI, UMI_IKIMASHITA])
+T_WANT_SOMETHING = SC('Kamu haus dan mau minum sesuatu. Kamu bilang ...', 'You are thirsty and want something to drink. You say ...',
+                      NANIKA_NOMITAI, [NANIMO_SHITAKUNAI, NOMITAI_Q])
+T_MOVIE_WEEKEND = SC('Temanmu bertanya rencana akhir pekan. Nonton film di bioskop. Kamu bilang ...', 'Your friend asks about weekend plans. A movie at the cinema. You say ...',
+                     SHUUMATSU_EIGA, [TOMO_ASOBI, NATSU_YAMA])
+T_HANGOUT = SC('Kamu bilang ke temanmu bahwa kamu mau main dengan teman.', 'You tell your friend you are going out to play with friends.',
+               TOMO_ASOBI, [SHUUMATSU_EIGA, SANPO_IKI])
+T_WEEKEND_Q = SC('Kamu mau tahu temanmu ingin apa di akhir pekan. Kamu bertanya ...', 'You want to know what your friend wants to do on the weekend. You ask ...',
+                 SHUUMATSU_TAI_Q, [DOKOKA_Q, NANI_TABETAI])
+T_WANT_PLAY = SC('Kamu bilang kamu ingin main dengan teman ...', 'You say you want to hang out with friends ...',
+                 ASOBITAI, [TOMO_AITAI, OYOGITAI])
+T_CLIMB = SC('Liburan musim panas nanti kamu mau mendaki gunung. Kamu bilang ...', 'This summer vacation you plan to climb a mountain. You say ...',
+             NATSU_YAMA, [TOMO_ASOBI, UMI_OYOGI])
+T_SUMMER_WHERE = SC('Kamu mau tahu apakah temanmu pergi ke suatu tempat saat liburan musim panas. Kamu bertanya ...', 'You want to know if your friend went somewhere over summer vacation. You ask ...',
+                    NATSU_DOKOKA_Q, [DOKOKA_Q, NANIKA_Q])
+T_WENT_BEACH = R('Temanmu bertanya apakah liburan musim panas kamu pergi ke suatu tempat. Ya, ke pantai:', 'Your friend asks if you went somewhere over summer vacation. Yes, to the beach:',
+                 NATSU_DOKOKA_Q, UMI_IKIMASHITA, [SANPO_IKI, NANIMO_NEG])
+T_WANT_MOUNTAIN = SC('Kamu bilang ke temanmu bahwa kamu ingin mendaki gunung.', 'You tell your friend you want to climb a mountain.',
+                     YAMA_NOBORITAI, [TOMO_AITAI, NATSU_YAMA])
+T_WANT_SEE_FRIENDS = SC('Kamu kangen dan bilang ingin bertemu teman ...', 'You miss your friends and say you want to see them ...',
+                        TOMO_AITAI, [YAMA_NOBORITAI, ASOBITAI])
+T_WAIT = SC('Temanmu mau pergi padahal kamu belum siap. Kamu bilang ...', "Your friend is about to leave but you're not ready. You say ...",
+            CHOTTO_MATTE, [EKI_MATTE, ONEGAI])
+T_WAIT_STATION = SC('Kamu minta temanmu menunggu di stasiun. Kamu bilang ...', 'You ask your friend to wait at the station. You say ...',
+                    EKI_MATTE, [CHOTTO_MATTE, NAMAE_KAITE])
+T_SHOW_PHOTO = SC('Petugas imigrasi di bandara. Kamu minta dia memperlihatkan foto di paspor. Kamu bilang ...', 'At the airport you ask the officer to show you the photo. You say ...',
+                  SHASHIN_MISETE, [KORE_MISETE, NAMAE_OSHIETE])
+T_WRITE_NAME = SC('Petugas hotel meminta kamu menulis nama di formulir. Dia bilang ...', 'The hotel clerk asks you to write your name on the form. They say ...',
+                  NAMAE_KAITE, [NAMAE_OSHIETE, EKI_MATTE])
+T_SLOWLY = SC('Orang Jepang bicara terlalu cepat. Kamu minta dia bicara pelan. Kamu bilang ...', 'Someone speaks Japanese too fast. You ask them to slow down. You say ...',
+              YUKKURI_HANASHITE, [MOUICHIDO, NIHONGO_HANASHITE])
+T_AGAIN = SC('Kamu tidak mendengar kalimat tadi. Kamu minta sekali lagi. Kamu bilang ...', "You didn't catch that sentence. You ask for it once more. You say ...",
+             MOUICHIDO, [YUKKURI_HANASHITE, NIHONGO_HANASHITE])
+T_IN_JAPANESE = SC('Kamu minta lawan bicaramu memakai bahasa Jepang. Kamu bilang ...', 'You ask the other person to use Japanese. You say ...',
+                   NIHONGO_HANASHITE, [MOUICHIDO, NAMAE_OSHIETE])
+T_ASK_NAME = SC('Kamu minta tahu nama seseorang. Kamu bilang ...', "You ask for someone's name. You say ...",
+                NAMAE_OSHIETE, [NAMAE_KAITE, KORE_MISETE])
+T_OPEN_WINDOW = SC('Di kamar terasa pengap. Kamu minta temanmu membuka jendela. Kamu bilang ...', 'The room is stuffy. You ask your friend to open the window. You say ...',
+                   MADO_AKETE, [MADO_AKEMASU, CHOTTO_MATTE])
+T_SORRY_AGAIN = SC('Kamu sopan minta pelayan mengulang. Kamu bilang ...', 'You politely ask the server to repeat. You say ...',
+                   MOUICHIDO_ITTE, [YUKKURI_HANASHITE, SHASHIN_MISETE])
+T_HOW_SAY = SC('Kamu mau tahu bagaimana bilang sesuatu dalam bahasa Jepang. Kamu bertanya ...', 'You want to know how to say something in Japanese. You ask ...',
+               NIHONGO_NAN_ITTE, [NAMAE_OSHIETE, MOUICHIDO])
+T_RAINING = SC('Temanmu bertanya kenapa kamu di rumah. Sedang hujan. Kamu bilang ...', 'Your friend asks why you are at home. It is raining. You say ...',
+               AME_FUTTE, [AME_YANDA, TEREBI_MITE])
+T_WATCH_TV = R('Temanmu menelepon dan bertanya kamu sedang apa. Menonton TV:', "Your friend calls and asks what you're doing. Watching TV:",
+               NANI_SHITE, TEREBI_MITE, [MEERU_KAITE, AME_FUTTE])
+T_WHAT_TANAKA = SC('Kamu mau tahu Pak Tanaka sedang apa. Kamu bertanya ...', 'You want to know what Mr. Tanaka is doing. You ask ...',
+                   TANAKA_NANI_Q, [NANI_SHITE, SUUPAA_KAI])
+T_RINA_READ = SC('Temanmu bertanya Mbak Rina sedang apa. Dia sedang membaca buku. Kamu bilang ...', 'Your friend asks what Rina is doing. Reading a book. You say ...',
+                 RINA_YONDE, [MEERU_KAITE, TEREBI_MITE])
+T_DAD_PAPER = SC('Temanmu bertanya ayahmu sedang apa. Membaca koran. Kamu bilang ...', 'Your friend asks what your dad is doing. Reading the paper. You say ...',
+                 SHINBUN_YONDE, [RINA_YONDE, TEREBI_MITE])
+T_HELP_OFFER = SC('Temanmu membawa barang berat. Kamu menawarkan bantuan. Kamu bilang ...', 'Your friend carries heavy things. You offer to help. You say ...',
+                  TETSUDAIMASHOUKA, [TETSUDATTE, NIMOTSU_MOCHI])
+T_CARRY_OFFER = SC('Kamu menawarkan membawakan tas temanmu. Kamu bilang ...', "You offer to carry your friend's bag. You say ...",
+                   NIMOTSU_MOCHI, [TETSUDAIMASHOUKA, EE_ONEGAI])
+T_ACCEPT_HELP = SC('Temanmu menawarkan bantuan dan kamu menerimanya. Kamu bilang ...', 'Your friend offers help and you accept. You say ...',
+                   EE_ONEGAI, [TETSUDAIMASHOUKA, CHOTTO_MATTE])
+T_ASK_HELP = SC('Kamu butuh bantuan sebentar dari temanmu. Kamu bilang ...', 'You need a hand from your friend for a moment. You say ...',
+                TETSUDATTE, [TETSUDAIMASHOUKA, EE_ONEGAI])
+
 end_unit()
 
 # =====================================================================================================
