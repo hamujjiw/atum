@@ -133,6 +133,7 @@ export function LessonPlayer({
   const [pagesShown, setPagesShown] = useState<ReadonlySet<ComboPage>>(() => new Set())
   const [leaving, setLeaving] = useState(false)
   const leaveTimer = useRef(0)
+  const leaveCommit = useRef<(() => void) | null>(null)
   const [exitOpen, setExitOpen] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
   const location = useLocation()
@@ -249,30 +250,44 @@ export function LessonPlayer({
 
   useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
 
+  // Soal lama dicabut setelah animasi keluarnya selesai, bukan lewat timer yang bisa mendahului bingkai terakhir.
+  function finishLeave() {
+    const commit = leaveCommit.current
+    if (!commit) return
+    leaveCommit.current = null
+    window.clearTimeout(leaveTimer.current)
+    setLeaving(false)
+    commit()
+  }
+
   const next = () => {
     if (lastCorrect === null || leaving) return
-    if (question) {
-      setExposures((previous) => {
-        const next = new Map(previous)
-        for (const id of question.items) next.set(id, (next.get(id) ?? 0) + 1)
-        return next
-      })
-    }
+    const answered = question
     // Kombo 5 dan 10 dirayakan dengan pop singkat; soal berikutnya (dan suaranya) menunggu pop selesai.
     if (pageAhead !== null) {
       setPagesShown((shown) => new Set([...shown, pageAhead]))
       setPop(pageAhead)
     }
     const after = nextRun()
-    if (reducedMotion()) {
+    // Hitungan tampil baru berubah saat soal diganti, supaya chip "kata baru" tidak lenyap di soal yang masih terlihat.
+    const commit = () => {
+      if (answered) {
+        setExposures((previous) => {
+          const next = new Map(previous)
+          for (const id of answered.items) next.set(id, (next.get(id) ?? 0) + 1)
+          return next
+        })
+      }
       advance(after)
+    }
+    if (reducedMotion()) {
+      commit()
       return
     }
     setLeaving(true)
-    leaveTimer.current = window.setTimeout(() => {
-      setLeaving(false)
-      advance(after)
-    }, LEAVE_MS)
+    leaveCommit.current = commit
+    // Cadangan bila animasi keluar tidak sempat selesai (tab di latar belakang).
+    leaveTimer.current = window.setTimeout(finishLeave, LEAVE_MS + 200)
   }
 
   const closePop = useCallback(() => setPop(null), [])
@@ -453,6 +468,9 @@ export function LessonPlayer({
                     className={cx(styles.body, leaving && styles.leave)}
                     key={questionKey}
                     inert={leaving}
+                    onAnimationEnd={(event) => {
+                      if (leaving && event.animationName.includes('q-leave')) finishLeave()
+                    }}
                   >
                     {entry?.retry && !silent && (
                       <span className={cx(styles.newChip, styles.retryChip)}>
