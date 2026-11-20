@@ -36,6 +36,8 @@ for _jp, _kana, _n in (('五分', 'ごふん', 5), ('十分', 'じゅっぷん',
 fill_group(*[f'{k}時' for k in KAN[1:]])
 fill_group('ぎんこう', 'としょかん', 'デパート', 'コンビニ', 'えき', 'ホテル', 'びょういん', 'みせ')
 
+gloss('で', 'で', 'di (tempat kegiatan)', 'at (where something happens)')
+
 # =====================================================================================================
 unit('h-u1', 2, 'Jam Berapa?', 'What Time Is It?',
      'Menanyakan jam dan jam buka tempat',
@@ -347,7 +349,6 @@ GOGO_BENKYOU = S('午後一時から三時までべんきょうします。', 'S
                  'I study from 1 to 3 p.m.', [MASU, KARAMADE])
 RINA_BENKYOU = S('リナさんはとしょかんでべんきょうします。', 'Mbak Rina belajar di perpustakaan.',
                  'Rina studies at the library.', [SAN, MASU])
-gloss('で', 'で', 'di (tempat kegiatan)', 'at (where something happens)')
 
 CARD_JINI = card('N(waktu)にVます',
                  'Jam yang tepat ditandai に (八時にべんきょうします). Dengan から dan まで, に tidak dipakai.',
@@ -463,6 +464,12 @@ P_BENKYOU_MADE = S('十一時までべんきょうします。', 'Saya belajar s
 P_DAIJOUBU = S('だいじょうぶです。毎日はたらきません。', 'Tidak apa-apa. Saya tidak kerja setiap hari.',
                "It's fine. I don't work every day.", [MASEN])
 
+nemui = adj_i('nemui', 'ねむい', meaning='mengantuk', english='sleepy', emoji='😪')
+P_NEMUI = S('ねむいです。ねます。', 'Saya ngantuk. Saya tidur dulu.', "I'm sleepy. I'm going to bed.")
+P_NEMUI_Q = S('ねむいですか。', 'Apakah kamu ngantuk?', 'Are you sleepy?')
+P_NEMUI_KARA = S('毎朝五時におきますから、ねむいです。', 'Saya ngantuk karena setiap pagi bangun jam lima.',
+                 "I get up at five every morning, so I'm sleepy.")
+
 P_ROOMMATE_ASK = SC('Kamar asramamu dipakai berdua. Kamu mau tahu jam bangun Mbak Rina supaya tidak berisik. Kamu bertanya ...',
                     "You share your dorm room. You want to know when Rina gets up so you don't wake her. You ask ...",
                     P_OKI_Q, [P_GOJI_HAN, NANJI_NE])
@@ -483,7 +490,8 @@ lesson(
     lambda: sesi(new=[maiasa],
                  sents=[P_OKI_Q, P_GOJI_HAN, P_HAYAI, MAIASA_OKI, MAIASA_BENKYOU, SHIGOTO_NANJI, NANJI_BENKYOU],
                  tasks=[P_ROOMMATE_ASK, P_ROOMMATE_A, T_STUDY_DAILY, T_DAY_OFF, T_NOT_TOUGH, T_TELL_WAKE]),
-    lambda: sesi(sents=[P_KYOU_NE, P_BENKYOU_MADE, P_DAIJOUBU, OWARU, MAIASA_BENKYOU, RINA_OKI],
+    lambda: sesi(new=[nemui],
+                 sents=[P_KYOU_NE, P_BENKYOU_MADE, P_DAIJOUBU, P_NEMUI, P_NEMUI_Q, OWARU, MAIASA_BENKYOU],
                  tasks=[P_TONIGHT, P_STUDY_LATE, P_NOT_EVERYDAY, T_ENDS, T_WORK_HOURS, T_ASK_BED]),
 )
 end_unit()

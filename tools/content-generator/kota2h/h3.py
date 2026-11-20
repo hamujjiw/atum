@@ -16,6 +16,8 @@ gloss('らいげつ', 'らいげつ', 'bulan depan', 'next month')
 gloss('ですから', 'ですから', 'jadi, karena itu', 'so, therefore')
 gloss('でも', 'でも', 'tapi', 'but')
 
+gloss('もう', 'もう', 'sudah', 'already')
+
 # =====================================================================================================
 unit('h-u5', 4, 'Pergi ke Mana?', 'Where Are You Going?',
      'Bilang pergi ke mana, naik apa, dengan siapa, dan kapan',
@@ -196,6 +198,15 @@ P_NANJI_KAERU = S('何時ごろ帰りますか。', 'Kira-kira jam berapa kamu p
 P_GOGO_KAERU = S('午後六時ごろ帰ります。', 'Saya pulang sekitar jam enam sore.', "I'll be back around 6 p.m.")
 P_TOMO_TO = S('リナさんと行きます。', 'Saya pergi dengan Mbak Rina.', "I'm going with Rina.", [SAN])
 
+ryokou = word('ryokou', 'りょこう', meaning='perjalanan wisata', english='trip, travel', emoji='🧳')
+junbi = word('junbi', 'じゅんび', meaning='persiapan', english='preparation', emoji='📝')
+P_RYOKOU = S('しゅうまつはりょこうです。', 'Akhir pekan saya jalan-jalan.', "I'm going on a trip this weekend.")
+P_RYOKOU_Q = S('りょこうはどこへ行きますか。', 'Jalan-jalannya ke mana?', 'Where are you going on your trip?')
+P_RYOKOU_TOMO = S('ともだちとりょこうに行きます。', 'Saya pergi jalan-jalan dengan teman.', "I'm going on a trip with a friend.")
+P_JUNBI = S('りょこうのじゅんびをします。', 'Saya bersiap untuk perjalanan.', "I'm getting ready for the trip.", [NO])
+P_JUNBI_Q = S('じゅんびはたいへんですか。', 'Apakah persiapannya repot?', 'Is the preparation a lot of work?')
+P_JUNBI_OWARU = S('じゅんびはもうおわりました。', 'Persiapannya sudah selesai.', 'The preparations are done.')
+
 P_PLAN = R('Pak Tanaka bertanya rencanamu. Kamu ke Miyajima hari Sabtu:', 'Mr. Tanaka asks your plans. You are going to Miyajima on Saturday:',
            P_MIYAJIMA_Q, P_MIYAJIMA, [P_GOGO_KAERU, RAISHUU_KAERU])
 P_HOW = R('Pak Tanaka bertanya kamu naik apa. Kamu naik kereta, lalu kapal:', 'Mr. Tanaka asks how you get there. You take the train, then the boat:',
@@ -206,9 +217,11 @@ P_WITH_RINA = R('Ibu asrama bertanya lagi. Kamu pergi dengan Mbak Rina:', 'The d
                 DARE_IKU, P_TOMO_TO, [HITORI_IKU, KAZOKU_KAERU])
 
 lesson(
-    lambda: sesi(sents=[P_MIYAJIMA_Q, P_MIYAJIMA, P_DENSHA_FUNE, P_ASA_KURU, FUNE_Q, GINKOU_IKU],
+    lambda: sesi(new=[ryokou],
+                 sents=[P_MIYAJIMA_Q, P_MIYAJIMA, P_DENSHA_FUNE, P_RYOKOU, P_RYOKOU_Q, P_RYOKOU_TOMO, FUNE_Q],
                  tasks=[P_PLAN, P_HOW, T_WHERE, T_HOW_GO, T_WHEN, T_GO_HOME]),
-    lambda: sesi(sents=[P_NANJI_KAERU, P_GOGO_KAERU, P_TOMO_TO, RAISHUU_TOMO, KUSHIMA_JITENSHA, TANAKA_TO],
+    lambda: sesi(new=[junbi],
+                 sents=[P_NANJI_KAERU, P_GOGO_KAERU, P_TOMO_TO, P_JUNBI, P_JUNBI_Q, P_JUNBI_OWARU, TANAKA_TO],
                  tasks=[P_BACK, P_WITH_RINA, T_WHO_WITH, T_WALK, T_BOAT, T_ALONE]),
 )
 end_unit()

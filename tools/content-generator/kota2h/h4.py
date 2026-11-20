@@ -216,6 +216,11 @@ P_SHUMI_RYOURI = S('しゅみはりょうりです。', 'Hobi saya memasak.', 'M
 P_JOUZU_KARA = S('りょうりが好きですから、毎日つくります。', 'Karena saya suka memasak, setiap hari saya masak.',
                  'I like cooking, so I cook every day.', [KARA])
 
+manga = word('manga', 'まんが')
+P_MANGA = S('まんがが好きです。', 'Saya suka manga.', 'I like manga.')
+P_MANGA_Q = S('どんなまんがが好きですか。', 'Kamu suka manga yang seperti apa?', 'What kind of manga do you like?', [DONNA])
+P_MANGA_NIHONGO = S('まんがでにほんごをべんきょうします。', 'Saya belajar bahasa Jepang lewat manga.', 'I study Japanese with manga.')
+
 P_HOBBY = R('Di klub kampus, ketua klub bertanya. Hobimu musik:', 'At a campus club, the club leader asks. Your hobby is music:',
             P_SHUMI_Q, P_SHUMI_ONGAKU, [P_SHUMI_RYOURI, NANI_SUKI])
 P_KIND = R('Ketua klub bertanya lebih jauh. Kamu sangat suka anime:',
@@ -232,7 +237,8 @@ lesson(
     lambda: sesi(new=[shumi],
                  sents=[P_SHUMI_Q, P_SHUMI_ONGAKU, P_DONNA_Q, P_ANIME_YO, DONNA_RYOURI, ONGAKU_TOTEMO],
                  tasks=[P_HOBBY, P_KIND, T_LIKE_WHAT, T_KIND_MUSIC, T_WHY_JP, T_NO_COFFEE]),
-    lambda: sesi(sents=[P_SHUMI_RYOURI, P_JOUZU_KARA, RYOURI_JOUZU, TOTEMO_SUKI, AMARI_SUKI_JA, NIHONGO_JOUZU],
+    lambda: sesi(new=[manga],
+                 sents=[P_SHUMI_RYOURI, P_JOUZU_KARA, P_MANGA, P_MANGA_Q, P_MANGA_NIHONGO, RYOURI_JOUZU, NIHONGO_JOUZU],
                  tasks=[P_ASK_HOBBY, P_COOK, T_LIKE_RAMEN, T_NOT_REALLY, T_MODEST, T_NOT_GOING]),
 )
 end_unit()

@@ -217,6 +217,11 @@ P_HAI_SUI = S('はい、水曜日です。', 'Ya, hari Rabu.', "Yes, it's Wednes
 P_KYOU_KA = S('今日は火曜日ですね。', 'Hari ini hari Selasa, ya.', "Today's Tuesday, right?")
 P_NICHI_KARA = S('日曜日は十時からです。', 'Hari Minggu buka mulai jam sepuluh.', 'On Sundays it opens at ten.')
 
+hima = adj_na('hima', 'ひま')
+P_HIMA_Q = S('土曜日はひまですか。', 'Apakah hari Sabtu kamu senggang?', 'Are you free on Saturday?')
+P_HIMA_A = S('はい、ひまです。休みですから。', 'Ya, senggang. Karena libur.', "Yes, I'm free. It's my day off.")
+P_HIMA_JA = S('今日はひまじゃないです。', 'Hari ini saya tidak senggang.', "I'm not free today.", [JA])
+
 P_SHOP_DAY = SC('Kamu suka kedai okonomiyaki di dekat asrama. Kamu bertanya ke pemiliknya kapan kedainya libur ...',
                 'You love the okonomiyaki shop near your dorm. You ask the owner when the shop is closed ...',
                 P_MISE_YASUMI_Q, [YASUMI_NANYOUBI, MISE_KARA])
@@ -234,7 +239,8 @@ P_SUNDAY = SC('Kamu memberi tahu temanmu bahwa hari Minggu kedai itu buka mulai 
               P_NICHI_KARA, [MAISHUU_GETSU_YASUMI, KYOU_YASUMI])
 
 lesson(
-    lambda: sesi(sents=[P_MISE_YASUMI_Q, P_MISE_SUI, P_MISE_KARA, KYOU_NANYOUBI, MOKU_YASUMI, GETSU_SUI],
+    lambda: sesi(new=[hima],
+                 sents=[P_MISE_YASUMI_Q, P_MISE_SUI, P_MISE_KARA, P_HIMA_Q, P_HIMA_A, P_HIMA_JA, KYOU_NANYOUBI],
                  tasks=[P_SHOP_DAY, P_SHOP_HOURS, T_JOB_DAY, T_TODAY, T_ASK_OFF, T_NOT_MON]),
     lambda: sesi(sents=[P_ASHITA_SUI_Q, P_HAI_SUI, P_KYOU_KA, P_NICHI_KARA, KINOU_YASUMI, MAISHUU_DO],
                  tasks=[P_TOMORROW_WED, P_SUNDAY, T_YESTERDAY, T_NOT_FRI, T_WEEKLY, T_OFF_TOMORROW]),
@@ -422,6 +428,16 @@ P_DO_EIGA = S('土曜日にえいがを見ました。日曜日はうちでね�
 P_DOKO_EIGA_Q = S('どこでえいがを見ましたか。', 'Kamu menonton film di mana?', 'Where did you watch the movie?')
 P_EKI_EIGA = S('駅のちかくで見ました。', 'Saya menontonnya di dekat stasiun.', 'I watched it near the station.')
 P_TANAKA_Q = S('たなかさんは？', 'Kalau Pak Tanaka?', 'How about you, Mr. Tanaka?')
+tsukareru = verb('tsukaremasu', 'つかれる', 'つかれる', 'ru', 'lelah', 'get tired', '😮‍💨')
+asobu = verb('asobimasu', 'あそぶ', 'あそぶ', 'u')
+P_TSUKARE = S('つかれましたか。', 'Kamu capek?', 'Are you tired?')
+P_TSUKARE_A = S('はい、しゅうまつはアルバイトでしたから、つかれました。', 'Iya, akhir pekan saya kerja paruh waktu, jadi capek.',
+                'Yes, I had my part-time job on the weekend, so I got tired.')
+P_TSUKARE_TA = S('きのうはつかれました。', 'Kemarin saya capek.', 'I was tired yesterday.')
+P_ASOBU = S('日曜日はともだちとあそびました。', 'Hari Minggu saya main dengan teman.', 'I hung out with friends on Sunday.')
+P_ASOBU_Q = S('こうえんであそびましたか。', 'Kamu main di taman?', 'Did you play in the park?')
+P_ASOBU_KODOMO = S('こうえんであそびます。', 'Saya main di taman.', 'I play in the park.')
+
 P_MONDAY = R('Senin pagi di kantor, Pak Tanaka menyapamu:', 'Monday morning at the office, Mr. Tanaka greets you:',
              P_GETSU_ASA, P_DO_EIGA, [NANIMO_NOMI, NICHI_NANI])
 P_ASK_BACK = SC('Kamu sudah bercerita. Sekarang kamu balik bertanya ke Pak Tanaka ...',
@@ -431,9 +447,11 @@ P_WHERE_MOVIE = R('Pak Tanaka tertarik dengan filmnya dan bertanya:', 'Mr. Tanak
                   P_DOKO_EIGA_Q, P_EKI_EIGA, [UCHI_TEREBI, TOSHOKAN_BENKYOU])
 
 lesson(
-    lambda: sesi(sents=[P_GETSU_ASA, P_DO_EIGA, P_TANAKA_Q, KINOU_EIGA, HIRU_NANI, NICHI_NANI],
+    lambda: sesi(new=[tsukareru],
+                 sents=[P_GETSU_ASA, P_DO_EIGA, P_TANAKA_Q, P_TSUKARE, P_TSUKARE_A, P_TSUKARE_TA, HIRU_NANI],
                  tasks=[P_MONDAY, P_ASK_BACK, T_WEEKEND, T_WHAT_DRINK, T_NOTHING, T_SLEPT_IN]),
-    lambda: sesi(sents=[P_DOKO_EIGA_Q, P_EKI_EIGA, UCHI_NANIMO, SHUUMATSU_ARUBAITO, KOUEN_BENTOU, MIZU_NOMI],
+    lambda: sesi(new=[asobu],
+                 sents=[P_DOKO_EIGA_Q, P_EKI_EIGA, P_ASOBU, P_ASOBU_Q, P_ASOBU_KODOMO, SHUUMATSU_ARUBAITO, MIZU_NOMI],
                  tasks=[P_WHERE_MOVIE, T_ATE, T_LUNCH, T_NO_BREAKFAST, T_WHERE_LUNCH, T_COFFEE]),
 )
 end_unit()
