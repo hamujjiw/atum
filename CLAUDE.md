@@ -7,6 +7,7 @@ Dokumen acuan (baca bila perlu detail):
 - `docs/PRD_Fase1_Mockup_Manabi.md`: apa yang dibangun di Fase 1 dan bagaimana tampilannya.
 - `docs/Master_Konsep_Kurikulum_V1_Manabi.md`: konsep produk, kurikulum, jenis latihan.
 - `docs/Landasan_Kurikulum_atum.md`: landasan kurikulum berbasis riset (prinsip, aturan per sesi, pelajaran, unit, dan kota) yang diikuti semua spesifikasi konten.
+- `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G43, berlaku sejak 14 November 2026); kalau berbeda dengan Landasan, Pedoman yang berlaku.
 - `docs/Pemetaan_Kota1_atum.md`: kurikulum Kota 1 sekarang, 16 unit dalam 8 tahap, beserta keputusan bentuk soalnya.
 - `docs/Silabus_N5_atum.md`: silabus N5 lama (56 unit). Kurikulumnya sudah diganti, tapi ritme sesi dan algoritma soal di sana masih jadi latar.
 - `docs/Catatan_Sistem_Fase2_Manabi.md`: **hanya konteks**, supaya kode siap untuk Fase 2. Jangan dikerjakan.
@@ -87,7 +88,7 @@ src/styles/           tokens.css, reset.css, global.css
 tests/                playwright.config.ts dan tsconfig.json untuk tes
 tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSupabase.ts) di server uji port 5198
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
-                      spesifikasi kurikulum per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah),
+                      spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah),
                       letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
 tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi klip tiba
 ```

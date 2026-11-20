@@ -639,6 +639,13 @@ if (existsSync(voiceIndex)) {
   }
   for (const file of files('content'))
     if (file.endsWith('letters.json')) walkLetters(JSON.parse(readFileSync(file, 'utf8')).letters)
+    else if (file.endsWith('stories.json'))
+      // Cerita memutar `jp` dengan suara kucing; audioText tidak dibunyikan, jadi tidak diperiksa.
+      walk(
+        JSON.parse(readFileSync(file, 'utf8'), (key, value) =>
+          key === 'audioText' ? undefined : value,
+        ),
+      )
     else if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
   if (missing.size)
     console.warn(
