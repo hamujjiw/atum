@@ -70,7 +70,7 @@ XP dipakai untuk streak, target harian, grafik, dan rasa kemajuan. Kalau XP diku
 
 ### 6.2 Aturan
 
-- **Mendapat koban:** setiap XP yang didapat juga memberi koban dalam jumlah yang sama (1 XP = 1 koban), dari semua sumber (pelajaran, ulangan, ulangan unit, ujian tahap, huruf, kata, obrolan, surat).
+- **Mendapat koban:** setiap XP yang didapat juga memberi koban dalam jumlah yang sama (1 XP = 1 koban; **digantikan** `docs/Ekonomi_Koban_atum.md`), dari semua sumber (pelajaran, ulangan, ulangan unit, ujian tahap, huruf, kata, obrolan, surat).
 - **Saldo** dihitung, bukan disimpan sebagai angka bebas:
   `saldo = xpTotal + kobanBonus − kobanSpent`
   - `kobanBonus`: koban tambahan dari migrasi (Bagian 8) dan hadiah khusus di masa depan.
