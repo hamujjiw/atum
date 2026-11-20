@@ -76,7 +76,22 @@ test('akun lama di f-u3: hai boleh disisipkan, atarashii dan eiga tidak', () => 
   expect(refreshedItems).not.toContain('vocab:eiga')
 })
 
-test('pelajaran yang hanya ditandai migrasi tidak mengajarkan butir', () => {
+test('posisi: pelajaran selesai karena migrasi dihitung sampai celah pertama', () => {
+  // Fukuoka selesai karena migrasi sampai f-u3: hai (f-u2) aktif, atarashii (kota lain) tetap istirahat.
   const rested = restedItems(course, progressUntil('f-u3', true))
-  expect(Object.keys(activeSrs(oldSrs(), rested))).toEqual([])
+  expect(Object.keys(activeSrs(oldSrs(), rested))).toEqual(['vocab:hai'])
+  // Celah di depan menahan posisi: f-u1-l2 belum selesai, jadi butir f-u2 belum dianggap diajarkan.
+  const gap = progressUntil('f-u3', true)
+  delete gap.lessons['f-u1-l2']
+  expect(Object.keys(activeSrs(oldSrs(), restedItems(course, gap)))).toEqual([])
+})
+
+test('pengguna di Hiroshima: semua kata Fukuoka aktif', () => {
+  const units = allUnits(course)
+  const hiroshima = units.find((unit) => !unit.id.startsWith('f-'))!
+  const rested = restedItems(course, progressUntil(hiroshima.id, true))
+  const fukuoka = units.filter((unit) => unit.id.startsWith('f-')).flatMap((unit) => unit.items)
+  expect(fukuoka.length).toBeGreaterThan(100)
+  expect(fukuoka.filter((id) => rested.has(id))).toEqual([])
+  expect(rested.has('vocab:atarashii')).toBe(true)
 })

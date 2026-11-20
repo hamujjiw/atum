@@ -27,15 +27,29 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
 }
 
 /**
- * Butir yang sudah diajarkan di jalur sekarang: pelajaran yang benar-benar dimainkan atau unit yang diselesaikan
- * (bukan yang hanya ditandai migrasi kurikulum lama).
+ * Butir yang sudah diajarkan di jalur sekarang: butir pelajaran yang urutannya sebelum posisi pengguna (pelajaran
+ * pertama yang belum selesai; selesai karena migrasi kurikulum lama ikut dihitung, tapi celah di depan menahan
+ * posisi), ditambah pelajaran dan unit yang benar-benar dikerjakan di jalur ini (juga paket fokus).
  */
 export function taughtItems(course: Course, progress: ProgressDoc): Set<string> {
   const taught = new Set<string>()
-  // Paket fokus juga mengajarkan butir.
+  let beforePosition = true
+  for (const unit of allUnits(course)) {
+    const unitDone = progress.units[unit.id]?.status === 'completed'
+    for (const lesson of unit.lessons) {
+      const entry = progress.lessons[lesson.id]
+      const done =
+        unitDone || (entry?.sessionsDone ?? 0) >= lesson.sessions || entry?.completedAt != null
+      if (!done) beforePosition = false
+      if (beforePosition) for (const id of lessonItems(unit, lesson.id)) taught.add(id)
+    }
+    // Unit yang seluruhnya sebelum posisi: semua butirnya, termasuk kata koleksi di luar tabel kenalan.
+    if (beforePosition) for (const id of unit.items) taught.add(id)
+  }
   for (const unit of [...allUnits(course), ...(course.focus ?? [])]) {
     const entry = progress.units[unit.id]
     const unitDone = entry?.status === 'completed' && entry.fromLegacy !== true
+    if (unitDone) for (const id of unit.items) taught.add(id)
     for (const lesson of unit.lessons) {
       const played = progress.lessons[lesson.id]
       const done =
