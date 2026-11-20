@@ -128,11 +128,10 @@ test('desktop: angka pintasan tidak tampil di kartu, tapi tombol angka tetap mem
   page,
 }) => {
   await applyPreset(page, /^Mulai Tahap 3/)
-  await page.goto('/belajar')
-  await button(page, 'Mulai belajar').click()
+  await page.goto('/pelajaran/u5-l1')
   const choices = page.locator('[role="group"][aria-label="Jawabanmu"] button')
   for (let step = 0; step < 60 && !(await choices.count()); step += 1) {
-    const next = page.getByRole('button', { name: /^(Oke, sudah kenal|Lanjut)$/ }).first()
+    const next = page.getByRole('button', { name: /^(Oke, sudah kenal|Siap!|Lanjut)$/ }).first()
     if (await next.isVisible()) await next.click()
     else await page.waitForTimeout(150)
   }
