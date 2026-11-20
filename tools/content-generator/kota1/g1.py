@@ -102,7 +102,7 @@ T_KIM_MORNING = SC('Pagi-pagi Mas Kim keluar dari kamarnya. Kamu bilang ...',
                    K_OHAYOU, [T_KONBANWA, R_KONNICHIWA])
 
 lesson(
-    lambda: sesi(new=[konnichiwa, ohayou, konbanwa], sents=[KONNICHIWA, OHAYOU, KONBANWA]),
+    lambda: sesi(new=[konnichiwa, ohayou, konbanwa], sents=[KONNICHIWA, OHAYOU, KONBANWA], target=13),
     lambda: sesi(card=CARD_SAN,
                  sents=[T_OHAYOU, Y_KONNICHIWA, R_KONNICHIWA, Y_KONBANWA, T_KONBANWA, R_OHAYOU, K_OHAYOU,
                         T_KONNICHIWA],

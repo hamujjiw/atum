@@ -158,9 +158,20 @@ for (const stage of read('stages.json').stages) {
     for (const lessonMeta of unitMeta.lessons) {
       const lesson = unit.lessons.find((entry) => entry.id === lessonMeta.id)
       lesson?.sessions.forEach((session, index) => {
-        session.questions.forEach((question) =>
-          teachOrder(question, `${lesson.id}#${index + 1}`, true),
-        )
+        // Huruf dan kanji baru dikenalkan di awal sesi, sebelum soal kata atau kalimat apa pun.
+        let afterOther = false
+        session.questions.forEach((question) => {
+          const where = `${lesson.id}#${index + 1}`
+          const freshLetters = (question.items ?? []).filter(
+            (id) => !seen.has(id) && ['kana', 'kanji'].includes(byId.get(id)?.type),
+          )
+          if (freshLetters.length && afterOther)
+            problems.push(
+              `${where} ${question.id}: ${freshLetters.join(', ')} dikenalkan sesudah soal lain, taruh di awal sesi`,
+            )
+          if (!freshLetters.length) afterOther = true
+          teachOrder(question, where, true)
+        })
       })
     }
     unit.test?.questions.forEach((question) => teachOrder(question, `${unit.id} ujian`, false))

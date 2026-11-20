@@ -18,6 +18,10 @@ const dictionary = Object.fromEntries(
 const units = Array.from({ length: 16 }, (_, i) =>
   read<UnitContent>(`content/units/f-u${i + 1}.json`),
 )
+// Semua unit semua kota yang aktif, urut kurikulum.
+const allUnits = read<{ stages: { units: { id: string }[] }[] }>('content/stages.json')
+  .stages.flatMap((stage) => stage.units)
+  .map((unit) => read<UnitContent>(`content/units/${unit.id}.json`))
 const introMap = read<{ newLessons: Record<string, string[]> }>(
   'content/migrations/fukuoka-v10.json',
 ).newLessons
@@ -37,16 +41,28 @@ function seeded(seed: number) {
 
 interface Found {
   sessions: number
+  /** Sesi yang menaruh soal huruf atau kanji baru sesudah soal lain. */
+  hurufTengah: number
+  hurufContoh: string[]
   pelanggaran: number
   kana: number
   contoh: string[]
 }
 
-function sweep(seed: number): Found {
+function sweep(seed: number, units: UnitContent[]): Found {
   const random = seeded(seed)
   const original = Math.random
   Math.random = random
-  const found: Found = { sessions: 0, pelanggaran: 0, kana: 0, contoh: [] }
+  const found: Found = {
+    sessions: 0,
+    hurufTengah: 0,
+    hurufContoh: [],
+    pelanggaran: 0,
+    kana: 0,
+    contoh: [],
+  }
+  // Huruf dan kanji yang sudah dikenalkan sesi sebelumnya (urut kurikulum).
+  const introduced = new Set<string>()
   try {
     for (const state of STATES) {
       const srs: Record<string, SrsItem> = {}
@@ -88,6 +104,25 @@ function sweep(seed: number): Found {
               pool,
             ).questions
             found.sessions += 1
+            let afterOther = false
+            let broken = false
+            for (const q of out) {
+              const fresh = q.items.filter(
+                (id) => (id.startsWith('kana:') || id.startsWith('kanji:')) && !introduced.has(id),
+              )
+              if (fresh.length && afterOther) broken = true
+              if (!fresh.length) afterOther = true
+            }
+            if (broken) {
+              found.hurufTengah += 1
+              if (found.hurufContoh.length < 6)
+                found.hurufContoh.push(
+                  `${state} ${lesson.id}#${sessionIndex + 1}: ${out.map((x) => x.items[0]).join(' ')}`,
+                )
+            }
+            for (const q of session.questions)
+              for (const id of q.items)
+                if (id.startsWith('kana:') || id.startsWith('kanji:')) introduced.add(id)
             const generator = session.questions
             const kept = new Set(out.map((q) => q.id))
             const sharedGen = generator.filter((q) => kept.has(q.id))
@@ -134,9 +169,16 @@ function sweep(seed: number): Found {
 }
 
 test('semua sesi Fukuoka: pengenalan butir tidak berpindah dari urutan generator', () => {
-  const total: Found = { sessions: 0, pelanggaran: 0, kana: 0, contoh: [] }
+  const total: Found = {
+    sessions: 0,
+    hurufTengah: 0,
+    hurufContoh: [],
+    pelanggaran: 0,
+    kana: 0,
+    contoh: [],
+  }
   for (const seed of [1, 2, 3, 4, 5]) {
-    const found = sweep(seed)
+    const found = sweep(seed, units)
     total.sessions += found.sessions
     total.pelanggaran += found.pelanggaran
     total.kana += found.kana
@@ -146,4 +188,20 @@ test('semua sesi Fukuoka: pengenalan butir tidak berpindah dari urutan generator
     `sesi ${total.sessions}, pelanggaran pengenalan ${total.pelanggaran} (huruf ${total.kana})\n${total.contoh.slice(0, 6).join('\n')}`,
   )
   expect(total.pelanggaran).toBe(0)
+})
+
+test('semua sesi semua kota: huruf dan kanji baru selalu di awal sesi', () => {
+  let sessions = 0
+  let tengah = 0
+  const contoh: string[] = []
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const found = sweep(seed, allUnits)
+    sessions += found.sessions
+    tengah += found.hurufTengah
+    contoh.push(...found.hurufContoh)
+  }
+  console.log(
+    `sesi ${sessions}, huruf/kanji baru sesudah soal lain: ${tengah}\n${contoh.slice(0, 6).join('\n')}`,
+  )
+  expect(tengah).toBe(0)
 })
