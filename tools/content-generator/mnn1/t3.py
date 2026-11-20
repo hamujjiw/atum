@@ -18,7 +18,7 @@ unit('u5', 4, 'Memberi dan Menerima', 'Giving and Receiving',
          ('Oleh-oleh', 'Souvenirs', 'cerita'),
      ])
 
-collect_existing('vocab:pasokon', 'vocab:meeru', 'vocab:purezento')
+collect_existing('vocab:okaasan', 'vocab:otousan')
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
 kanji_form('tomodachi', '友だち')
@@ -482,6 +482,50 @@ lesson(
                         SHIZUKA_KYOU]),
 )
 
+
+# ---------- Tugas tambahan unit ini ----------
+T_EXPENSIVE_CAR = SC('Kamu melihat mobil di dealer dan harganya sangat tinggi. Kamu bilang ...', 'You see a car at a dealership and the price is very high. You say ...',
+                     KURUMA_TAKAI, [KABAN_OOKII, PEN_YASUI])
+T_CHEAP_UMB = SC('Kamu menemukan payung dengan harga murah. Kamu bilang ke temanmu ...', 'You find an umbrella at a cheap price. You tell your friend ...',
+                 PEN_YASUI, [KURUMA_TAKAI, GAKKOU_FURUI])
+T_NEW_BAG = SC('Temanmu bertanya tas apa itu. Tas itu baru. Kamu bilang ...', 'Your friend asks about your bag. It is new. You say ...',
+               ATARASHII_KABAN, [CHIISAI_KURUMA, TAKAI_TOKEI_NE])
+T_BIG_BAG = SC('Kamu melihat tasmu yang sangat besar dan bilang ...', 'You look at your very large bag and say ...',
+               KABAN_OOKII, [PC_FURUI, ATARASHII_KABAN])
+T_SMALL_CAR = SC('Temanmu bertanya mobilmu besar atau kecil. Mobilmu kecil. Kamu bilang ...', 'Your friend asks if your car is big or small. Small. You say ...',
+                 CHIISAI_KURUMA, [KURUMA_TAKAI, ATARASHII_KABAN])
+T_OLD_SCHOOL = SC('Kamu melihat gedung sekolah yang sudah tua. Kamu bilang ...', 'You look at a very old school building. You say ...',
+                  GAKKOU_FURUI, [KABAN_OOKII, KURUMA_TAKAI])
+T_OLD_PC = R('Temanmu bertanya soal komputermu. Komputermu sudah lama:', 'Your friend asks about your computer. It is old:',
+             ATARASHII_PC_Q, PC_FURUI,
+             [ATARASHII_KABAN, KABAN_OOKII])
+T_FUN_MOVIE = SC('Kamu baru nonton film yang seru dan bilang ke temanmu ...', 'You just saw a fun movie and tell your friend ...',
+                 EIGA_OMOSHIROI, [HON_KUNAI, TSUMARANAI_EIGA])
+T_BORING_BOOK = SC('Kamu baru baca buku yang tidak menarik. Kamu bilang ...', "You just read a book that isn't interesting. You say ...",
+                   HON_KUNAI, [EIGA_OMOSHIROI, GOHAN_OISHII])
+T_TASTY = SC('Kamu makan nasi di kedai dan rasanya enak. Kamu bilang ...', 'You eat rice at a diner and it tastes good. You say ...',
+             GOHAN_OISHII, [TAKAKUNAI, EIGA_OMOSHIROI])
+T_NOT_PRICEY = SC('Temanmu bertanya jam ini mahal atau tidak. Jam ini tidak mahal. Kamu bilang ...', "Your friend asks if the watch is pricey. It isn't. You say ...",
+                  TAKAKUNAI, [TAKAI_TOKEI_NE, KURUMA_TAKAI])
+T_PRETTY_FLOWERS = SC('Kamu melihat bunga yang indah di taman. Kamu bilang ...', 'You see pretty flowers in the park. You say ...',
+                      HANA_KIREI, [EKI_NIGIYAKA, SHIZUKA_KYOU])
+T_LIVELY_STATION = SC('Kamu sampai di stasiun yang ramai sekali. Kamu bilang ...', 'You arrive at a very lively station. You say ...',
+                      EKI_NIGIYAKA, [HANA_KIREI, MACHI_SHIZUKA])
+T_QUIET_SHOP = SC('Kamu masuk toko kecil yang tenang dan bilang ke temanmu ...', 'You walk into a quiet little shop and tell your friend ...',
+                  SHIZUKA_KYOU, [KIREI_HANA, EKI_NIGIYAKA])
+T_KIND_TEACHER = SC('Kamu bercerita ke temanmu bahwa Bu Yamada orang yang ramah. Kamu bilang ...', 'You tell your friend that Ms. Yamada is kind. You say ...',
+                    YAMADA_SHINSETSU, [SHINSETSU_SENSEI, MACHI_SHIZUKA])
+T_MY_TOWN = SC('Temanmu bertanya soal kotamu. Kotamu tenang. Kamu bilang ...', 'Your friend asks about your town. It is quiet. You say ...',
+               MACHI_SHIZUKA, [MACHI_NEG, MACHI_TOTEMO])
+T_FAMOUS_Q = SC('Kamu mau tahu apakah kota ini terkenal. Kamu bertanya ...', 'You want to know if this town is famous. You ask ...',
+                YUUMEI_MACHI_Q, [MACHI_DOU, KYOU_SHIZUKA_Q])
+T_HOW_TOWN = SC('Kamu mau tahu bagaimana kota temanmu. Kamu bertanya ...', "You want to know what your friend's town is like. You ask ...",
+                MACHI_DOU, [NIHONGO_DOU, YUUMEI_MACHI_Q])
+T_VERY_PRETTY = SC('Kamu bilang ke temanmu bahwa kota ini sangat indah.', 'You tell your friend this town is very pretty.',
+                   MACHI_TOTEMO, [MACHI_NEG, AMARI_TAKAKUNAI])
+T_NOT_VERY_QUIET = R('Temanmu bertanya apakah kotamu tenang. Tidak begitu tenang:', "Your friend asks if your town is quiet. Not very quiet:",
+                     KYOU_SHIZUKA_Q, AMARI_SHIZUKA_NEG, [MACHI_SHIZUKA, TOTEMO_OMOSHIROI])
+
 end_unit()
 
 stage_exam(4)
@@ -674,5 +718,38 @@ lesson(
     lambda: sesi(sents=[DOUSHITE_Q, JIKAN_KARA, ISOGASHII_KARA, SHIGOTO_KARA, KYOU_JIKAN_NEG, ASHITA_JIKAN,
                         DONNA_MACHI, SHIZUKA_MACHI]),
 )
+
+# ---------- Tugas tambahan unit ini ----------
+T_LIKE_MUSIC = SC('Temanmu bertanya kamu suka apa. Kamu suka musik. Kamu bilang ...', 'Your friend asks what you like. Music. You say ...',
+                  ONGAKU_SUKI, [SHUKUDAI_KIRAI, RYOURI_SUKI])
+T_HATE_HW = SC('Kamu paling tidak suka PR. Kamu bilang ke temanmu ...', 'You really dislike homework. You tell your friend ...',
+               SHUKUDAI_KIRAI, [ONGAKU_SUKI, W_RYOURI_HETA])
+T_LOVE_SOCCER = R('Temanmu bertanya. Kamu suka sekali sepak bola:', 'Your friend asks. You love soccer:', SAKKAA_SUKI_Q,
+                  HAI_TOTEMO_SUKI, [SHUKUDAI_KIRAI, ONGAKU_KIRAI_NEG])
+T_NOT_HATE = SC('Temanmu mengira kamu benci musik. Kamu bilang tidak benci. Kamu bilang ...', 'Your friend thinks you hate music. You say you do not. You say ...',
+                ONGAKU_KIRAI_NEG, [ONGAKU_SUKI, SHUKUDAI_KIRAI])
+T_LIKE_MOVIES = SC('Kamu mau tahu apakah temanmu suka film. Kamu bertanya ...', 'You want to know if your friend likes movies. You ask ...',
+                   EIGA_SUKI_Q, [SAKKAA_SUKI_Q, KANJI_WAKARU_Q])
+T_RINA_COOK = SC('Kamu memuji Mbak Rina yang pandai memasak. Kamu bilang ke temanmu ...', 'You tell your friend that Rina is great at cooking. You say ...',
+                 RINA_RYOURI, [W_RYOURI_HETA, KIM_SAKKAA])
+T_I_COOK_BAD = SC('Temanmu minta kamu masak. Kamu payah memasak. Kamu bilang ...', "Your friend asks you to cook. You're bad at it. You say ...",
+                  W_RYOURI_HETA, [RINA_RYOURI, RYOURI_SUKI])
+T_PRAISE_JP = SC('Temanmu bicara bahasa Jepang dengan lancar. Kamu memujinya ...', 'Your friend speaks fluent Japanese. You compliment them ...',
+                 NIHONGO_JOUZU, [KIM_SAKKAA, RINA_RYOURI])
+T_PRAISE_KIM = SC('Mas Kim baru saja mencetak gol. Kamu memujinya ...', 'Kim just scored a goal. You compliment him ...',
+                  KIM_SAKKAA, [NIHONGO_JOUZU, W_RYOURI_HETA])
+T_LIKE_COOKING = SC('Temanmu bertanya hobimu. Kamu suka memasak. Kamu bilang ...', 'Your friend asks about your hobby. You like cooking. You say ...',
+                    RYOURI_SUKI, [W_RYOURI_HETA, ONGAKU_SUKI])
+T_KANJI_Q = SC('Kamu mau tahu apakah temanmu mengerti kanji. Kamu bertanya ...', 'You want to know if your friend understands kanji. You ask ...',
+               KANJI_WAKARU_Q, [EIGA_SUKI_Q, SAKKAA_SUKI_Q])
+T_A_LITTLE = R('Gurumu bertanya apakah kamu mengerti kanji. Hanya sedikit:', 'Your teacher asks if you understand kanji. Only a little:',
+               KANJI_WAKARU_Q, SUKOSHI_WAKARU, [KANJI_WAKARANAI, EIGO_WAKARU])
+T_EN_OK = SC('Temanmu bertanya kamu mengerti bahasa apa. Kamu mengerti bahasa Inggris. Kamu bilang ...', 'Your friend asks what language you understand. English. You say ...',
+             EIGO_WAKARU, [NIHONGO_SUKOSHI, KANJI_WAKARANAI])
+T_NO_KANJI = SC('Gurumu menunjuk kanji yang tidak kamu kenal. Kamu bilang ...', "Your teacher points at a kanji you don't know. You say ...",
+                KANJI_WAKARANAI, [SUKOSHI_WAKARU, EIGO_WAKARU])
+T_JP_LITTLE = SC('Seseorang bicara bahasa Jepang cepat. Kamu hanya mengerti sedikit. Kamu bilang ...', 'Someone speaks fast Japanese. You only understand a little. You say ...',
+                 NIHONGO_SUKOSHI, [EIGO_WAKARU, KANJI_WAKARANAI])
+
 end_unit()
 

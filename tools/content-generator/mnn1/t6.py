@@ -21,7 +21,7 @@ unit('u11', 8, 'Harus dan Bisa', 'Musts and Abilities',
          ('Di dokter', 'At the doctor', 'cerita'),
      ])
 
-collect_existing('vocab:pasupooto', 'vocab:repooto')
+
 
 NAIDE = pattern('naide-kudasai', 'Vないでください', 'tolong jangan V', "please don't V", 'しんぱいしないでください')
 NAKEREBA = pattern('nakereba', 'Vなければなりません', 'harus V', 'must V', 'くすりをのまなければなりません')

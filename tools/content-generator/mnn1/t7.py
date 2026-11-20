@@ -219,7 +219,7 @@ unit('u14', 20, 'Yang Mana dan Kapan', 'Which One and When',
          ('Di jalan', 'On the street', 'cerita'),
      ])
 
-collect_existing('vocab:shatsu', 'vocab:zubon')
+collect_existing('vocab:sukaato')
 
 MOD = pattern('meishi-shuushoku', 'V(biasa) + N', 'N yang V', 'N that V', 'わたしがとったしゃしん')
 TOKI = pattern('toki', '〜とき、〜', 'ketika ~', 'when ~', 'ひまなとき')

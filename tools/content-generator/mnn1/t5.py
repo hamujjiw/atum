@@ -20,7 +20,7 @@ unit('u9', 7, 'Ingin dan Tolong', 'Wants and Favors',
          ('Sedang apa?', 'What are you doing?', 'cerita'),
      ])
 
-collect_existing('vocab:kaimono', 'vocab:natsuyasumi', 'vocab:shinbun')
+collect_existing('vocab:shinbun')
 
 HOSHII = pattern('hoshii', 'Nがほしいです', 'ingin punya N', 'want N', 'カメラがほしいです')
 TAI = pattern('tai', 'Vたいです', 'ingin V', 'want to V', 'ラーメンがたべたいです')
@@ -257,7 +257,7 @@ unit('u10', 7, 'Boleh dan Cara', 'Permission and How-To',
          ('Bagaimana caranya?', 'How do I do it?', 'cerita'),
      ])
 
-collect_existing('vocab:toshokan', 'vocab:toukyou', 'vocab:ginkou', 'vocab:denwabangou', 'vocab:shawaa')
+collect_existing('vocab:denwabangou')
 
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
 kanji_form('densha', '電車')
