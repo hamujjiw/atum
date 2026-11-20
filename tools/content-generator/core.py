@@ -526,7 +526,7 @@ KANJI_FORMS = {}
 JP_RE = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
 # Kanji baru dipakai mulai unit ini, setelah kana tamat di Hiroshima Tahap 1. Unit sebelumnya (PRE_KANJI) ditulis
 # kana walau spesifikasinya memakai kanji, dan bentuk kanji yang ditetapkan di sana baru berlaku mulai unit ini.
-KANJI_START = 'u4'
+KANJI_START = 'h-u1'
 PRE_KANJI = set()
 
 
@@ -2386,7 +2386,7 @@ def _mixed(s, sents, plan, prefer=()):
 
 KANJI_PER_UNIT = 8
 # Kanji dikenalkan bertahap: sedikit di unit pertama yang berkanji, lalu naik sampai KANJI_PER_UNIT.
-KANJI_RAMP = {'u4': 4, 'u4b': 4, 'u5': 6, 'u6': 6}
+KANJI_RAMP = {'h-u1': 5, 'h-u2': 6, 'h-u3': 7}
 KANJI_CARRY = []
 
 

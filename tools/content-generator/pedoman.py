@@ -319,7 +319,9 @@ def _check_translations(sents, viol):
         cid = core.UNIT_CITY[uid]
         jp = s.jp.replace('ここのつ', '').replace('こちらこそ', '').replace('ねこの', '')
         has_k = any(k in jp for k in KOSOADO)
-        has_id = bool(KOSOADO_ID.search(s.id))
+        # "hari ini", "minggu ini", dan sejenisnya adalah kata waktu (今日, 今週), bukan kata tunjuk.
+        idt = re.sub(r'\b(hari|minggu|malam|pagi|siang|sore|bulan|tahun) ini\b', '', s.id, flags=re.I)
+        has_id = bool(KOSOADO_ID.search(idt))
         if not getattr(s, 'topic_itu', False):
             if has_id and not has_k:
                 viol.append((cid, 'G20-kata-tunjuk', uid, s.jp, f'"{s.id}" memuat ini/itu/sini/sana tanpa kata tunjuk'))

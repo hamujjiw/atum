@@ -18,13 +18,18 @@ sys.path.insert(0, os.path.join(HERE, 'mnn1'))
 sys.path.insert(0, os.path.join(HERE, 'kota2'))
 sys.path.insert(0, os.path.join(HERE, 'kota4'))
 sys.path.insert(0, os.path.join(HERE, 'kota1'))
+sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 
 import core  # noqa: E402
 import letters  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
-TAHAP = [f't{n}' for n in range(2, 9)]
+# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/Pemetaan_Hiroshima_atum.md).
+# mnn1/t2.py sampai t8.py tinggal penerus nama untuk Okayama dan Kobe.
+KOTA2H = [f'h{n}' for n in range(1, 10)]
+# Obrolan, cerita, dan surat Hiroshima lama dinonaktifkan sampai naskahnya ditulis ulang untuk unit baru.
+letters.SKIP_STAGES.update({4, 5, 6, 7, 8, 20, 21})
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
@@ -37,13 +42,11 @@ def run_specs():
     # memakai kata dan pola Kota 1.
     for name in KOTA1:
         importlib.import_module(name)
-    for name in TAHAP:
-        if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
-            importlib.import_module(name)
+    for name in KOTA2H:
+        importlib.import_module(name)
     # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
     importlib.import_module('chats1')
     importlib.import_module('stories1')
-    importlib.import_module('chats')
     importlib.import_module('signs')
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')
     if os.path.exists(focus_path):
@@ -52,7 +55,6 @@ def run_specs():
     for name in KOTA2:
         importlib.import_module(name)
     importlib.import_module('chats2')
-    importlib.import_module('stories')
     importlib.import_module('stories2')
     for name in KOTA4:
         importlib.import_module(name)
