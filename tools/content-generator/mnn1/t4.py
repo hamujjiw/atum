@@ -15,6 +15,8 @@ unit('u7', 5, 'Ada di Mana?', 'Where Is It?',
          ('Mencari barang', 'Looking for things', 'cerita'),
      ])
 
+collect_existing('vocab:isu', 'vocab:niwa', 'vocab:hidari', 'vocab:beddo')
+
 NI_GA = pattern('ni-ga-arimasu', 'N(tempat)にNがあります・います', 'di tempat ada N', 'there is N at a place',
                 'にわにねこがいます')
 WA_NI = pattern('wa-ni-arimasu', 'NはN(tempat)にあります・います', 'N ada di tempat', 'N is at a place',

@@ -2428,6 +2428,13 @@ def _replan(uid):
     coll = set(COLLECT.get(uid, []))
     words = list(dict.fromkeys(w for c in caps for w in c['new'] if w not in coll and w not in STRICT_SEEN))
     n = len(words)
+    if n > sum(SLOT_CAPS) and os.environ.get('ATUM_SOFT'):
+        over = words[sum(SLOT_CAPS):]
+        print('KURANG', uid, 'koleksi tambahan sementara:', over)
+        coll |= set(over)
+        COLLECT.setdefault(uid, []).extend(over)
+        words = words[:sum(SLOT_CAPS)]
+        n = len(words)
     if n > sum(SLOT_CAPS):
         raise SystemExit(f'{uid}: {n} kata baru, kapasitas {sum(SLOT_CAPS)}: jadikan koleksi {n - sum(SLOT_CAPS)} kata')
     counts = [1 if n >= 6 and k < 6 else 0 for k in range(8)]

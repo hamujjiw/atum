@@ -18,6 +18,8 @@ unit('u5', 4, 'Memberi dan Menerima', 'Giving and Receiving',
          ('Oleh-oleh', 'Souvenirs', 'cerita'),
      ])
 
+collect_existing('vocab:pasokon', 'vocab:meeru', 'vocab:purezento')
+
 # Bentuk kanji (tugas 19): mulai unit ini kata berikut ditulis dengan kanji, sebelumnya kana.
 kanji_form('tomodachi', '友だち')
 kanji_form('deguchi', '出口')
@@ -243,6 +245,61 @@ lesson(
                         RYOKOU_OMIYAGE],
                  extra=[change(HAI_HAHA, 'neg')]),
 )
+
+# ---------- Tugas tambahan unit ini: dipilih otomatis per sesi sesuai kata yang sudah dikenal ----------
+T_SPOON = SC('Kamu makan nasi dan tidak ada sumpit, hanya sendok. Kamu bilang ...',
+             "You're eating rice and there are only spoons, no chopsticks. You say ...", SUPUUN_GOHAN, [HASHI_TABE, RAAMEN_HASHI])
+T_CHOP = SC('Temanmu heran kamu pakai alat makan apa. Kamu makan pakai sumpit. Kamu bilang ...',
+            'Your friend wonders what you eat with. It is chopsticks. You say ...', HASHI_TABE, [SUPUUN_GOHAN, NANDE_TABE])
+T_JP_WRITE = R('Temanmu bertanya. Kamu menulis dalam bahasa Jepang:', 'Your friend asks. You write in Japanese:',
+               NIHONGO_KAKI_Q, HAI_NIHONGO, [EIGO_KAKI, HASHI_TABE])
+T_EN_WRITE = SC('Temanmu bertanya kamu menulis pakai bahasa apa. Kamu menulis dalam bahasa Inggris. Kamu bilang ...',
+                'Your friend asks what language you write in. English. You say ...', EIGO_KAKI, [HAI_NIHONGO, HASHI_TABE])
+T_ASK_WITH = SC('Kamu mau tahu temanmu makan pakai apa. Kamu bertanya ...', 'You want to know what your friend eats with. You ask ...',
+                NANDE_TABE, [KAMI_KIRI_Q, SUPUUN_GOHAN])
+T_RAMEN_Q = SC('Kamu mau tahu ramen dimakan pakai apa. Kamu bertanya ...', 'You want to know what ramen is eaten with. You ask ...',
+               KAMI_KIRI_Q, [NANDE_TABE, YATAI_NANI])
+T_YATAI = SC('Temanmu bertanya kamu makan di mana. Kamu makan ramen di warung tenda. Kamu bilang ...',
+             'Your friend asks where you eat. Ramen at a food stall. You say ...', YATAI_RAAMEN, [RAAMEN_HASHI, YATAI_NANI])
+T_FLOWER = SC('Kamu memberi bunga kepada temanmu. Kamu bilang ...', 'You give flowers to your friend. You say ...',
+              TOMO_HANA, [HAHA_HANA, DARE_AGE])
+T_WHO_FLOWER = R('Temanmu bertanya bunga itu untuk siapa. Untuk Mbak Rina:', 'Your friend asks who the flowers are for. For Rina:',
+                 DARE_AGE, HAHA_AGE, [KIM_MORAI, TOMO_HANA])
+T_FROM_KIM = R('Temanmu bertanya soal hadiahmu. Hadiah itu dari Mas Kim:', 'Your friend asks about your present. It was from Kim:',
+               DARE_MORAI, KIM_MORAI, [HAHA_AGE, TOMO_KASA_KARI])
+T_BORROW_UMB = SC('Kamu meminjam payung dari temanmu. Kamu bilang ...', 'You borrowed an umbrella from a friend. You say ...',
+                  TOMO_KASA_KARI, [KIM_PEN_KASHI, TOMO_HANA])
+T_LEND_BOOK = SC('Kamu meminjamkan buku kepada Mbak Rina. Kamu bilang ...', 'You lend Rina a book. You say ...',
+                 HON_KASHI, [JISHO_KARI_Q, RINA_OSHIE])
+T_TEACH = SC('Kamu mengajari Mbak Rina bahasa Inggris. Kamu bilang ...', 'You teach Rina English. You say ...',
+             RINA_OSHIE, [YAMADA_NARAI, HON_KASHI])
+T_LEARN_FROM = R('Temanmu bertanya kamu belajar dari siapa. Dari Bu Guru Yamada:', 'Your friend asks who you learn from. Ms. Yamada:',
+                 DARE_NARAI, SENSEI_NARAI, [KIM_MORAI, HAHA_AGE])
+T_ALREADY_EAT = SC('Temanmu bertanya kamu sudah makan siang. Sudah. Kamu bilang ...', 'Your friend asks if you ate lunch. You did. You say ...',
+                   MOU_HIRU, [KOREKARA_TABE, IIE_MADA])
+T_NOT_HW = R('Temanmu bertanya apakah PR-mu sudah selesai. Belum, kamu mau mengerjakannya sekarang:',
+             "Your friend asks if your homework is done. Not yet, you're about to:", MOU_SHUKU_Q, KOREKARA_SHUKU,
+             [HAI_MOU, IIE_MADA])
+T_SENT_PKG = SC('Kamu bilang ke temanmu bahwa paketnya sudah kamu kirim.', 'You tell your friend you already sent the package.',
+                MOU_NIMOTSU, [NIMOTSU_Q, KOREKARA_TABE])
+T_MOM_BAG = SC('Temanmu memuji tasmu. Tas itu dari ibumu. Kamu bilang ...', 'Your friend compliments your bag. It is from your mom. You say ...',
+               HAHA_MORAI, [CHICHI_MEERU, HAHA_HANA])
+T_GIVE_MOM = R('Temanmu bertanya. Kamu memberi bunga kepada ibu:', 'Your friend asks. You gave flowers to your mom:',
+               S('ともだちに花をあげましたか。', 'Apakah Anda memberi bunga kepada teman?', 'Did you give flowers to a friend?', [AGERU, MASHITA, KA]),
+               HAHA_HANA, [CHICHI_MEERU, HAHA_MORAI])
+T_ITADAKI = SC('Makanan sudah datang dan kamu mau mulai makan. Kamu bilang ...', 'The food has arrived and you are about to eat. You say ...',
+               ITADAKI_S, [GOCHI_S, DAIJOUBU_S])
+T_GOCHI = SC('Kamu selesai makan di kedai dan mau berterima kasih. Kamu bilang ...', "You've finished eating and want to say thanks. You say ...",
+             GOCHI_S, [ITADAKI_S, DAIJOUBU_S])
+T_NO_WATER = SC('Pelayan menawarimu air, tapi kamu sudah punya teh. Kamu bilang ...', 'The server offers you water, but you already have tea. You say ...',
+                MIZU_DAIJOUBU, [OCHA_DOUZO, DAIJOUBU_S])
+T_SOUVENIR_GIVE = SC('Kamu memberi oleh-oleh kepada temanmu. Kamu bilang ...', "You're giving a souvenir to your friend. You say ...",
+                     OMIYAGE_DOUZO, [OMIYAGE_KAI, ARIGATOU_S])
+T_SOUVENIR_FROM = SC('Temanmu bertanya itu oleh-oleh dari mana. Dari perjalananmu. Kamu bilang ...', 'Your friend asks where the souvenir is from. Your trip. You say ...',
+                     RYOKOU_OMIYAGE, [OMIYAGE_KAI, OMIYAGE_DOUZO])
+T_DAD_WATCH = R('Temanmu bertanya kamu menerima apa dari ayah. Sebuah jam:', 'Your friend asks what you got from your dad. A watch:',
+                OTOUSAN_Q, CHICHI_TOKEI, [HAHA_MORAI, HAHA_HANA])
+
 end_unit()
 
 # =====================================================================================================
