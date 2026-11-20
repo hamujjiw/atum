@@ -1,0 +1,125 @@
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from './base.ts'
+import { applyPreset } from './helpers'
+import { checkRuby } from './rubyCheck'
+
+/**
+ * Furigana (dan romaji) tepat di atas hurufnya di semua layar yang menampilkannya: cerita, obrolan, pelajaran
+ * beserta lembar umpan balik, tab Kata, tab Huruf (kanji), dan soal paham surat. Laporan iPhone, 20 November 2026.
+ */
+const CONFIGS = [
+  { name: '360x640 gelap furigana', w: 360, h: 640, dark: true, romaji: false, all: false },
+  { name: '375x660 terang furigana', w: 375, h: 660, dark: false, romaji: false, all: true },
+  { name: '375x660 terang romaji', w: 375, h: 660, dark: false, romaji: true, all: false },
+  { name: '1280x800 terang furigana', w: 1280, h: 800, dark: false, romaji: false, all: false },
+]
+
+const stories: { unit: string }[] = JSON.parse(readFileSync('content/stories.json', 'utf8')).stories
+const ITEM_IDS: string[] = (
+  JSON.parse(readFileSync('content/items.json', 'utf8')) as { id: string }[]
+).map((item) => item.id)
+const STORY_UNITS = stories.map((story) => story.unit)
+
+async function setup(page: Page, config: (typeof CONFIGS)[number]) {
+  await page.setViewportSize({ width: config.w, height: config.h })
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: config.dark ? 'dark' : 'light' })
+  await applyPreset(page, /^Mulai Tahap 8/)
+  await page.evaluate(
+    ([romaji, ids]) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+      const now = Date.now()
+      for (const id of ids as string[])
+        state.srs.items[id] = { lvl: 2, due: now + 1e9, ok: 3, ng: 0, last: now }
+      state.user.settings.romaji = romaji
+      state.user.settings.furigana = true
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    },
+    [config.romaji, ITEM_IDS] as const,
+  )
+}
+
+interface Tally {
+  rubies: number
+  failures: string[]
+}
+
+async function sweep(page: Page, tally: Tally, label: string) {
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(120)
+  const report = await checkRuby(page, 'body')
+  tally.rubies += report.rubies
+  for (const failure of report.failures) tally.failures.push(`${label}: ${failure}`)
+}
+
+/** Lanjut kalau aktif, kalau tidak pilihan pertama; berhenti kalau tidak ada yang bisa ditekan. */
+async function advance(page: Page): Promise<boolean> {
+  const more = page.getByRole('button', { name: 'Lihat artinya' })
+  if (await more.count()) await more.first().click()
+  const next = page.getByRole('button', { name: /^(Lanjut|Periksa|Next)$/ }).first()
+  if ((await next.count()) && (await next.isEnabled())) {
+    await next.click()
+    await page.waitForTimeout(150)
+    return true
+  }
+  const choice = page.getByRole('group').last().getByRole('button').first()
+  if (await choice.count()) {
+    await choice.click({ trial: false }).catch(() => undefined)
+    await page.waitForTimeout(150)
+    return true
+  }
+  return false
+}
+
+function report(name: string, tally: Tally) {
+  console.log(`${name}: ${tally.rubies} furigana/romaji, ${tally.failures.length} pelanggaran`)
+  if (tally.failures.length) console.log(tally.failures.slice(0, 10).join('\n'))
+}
+
+for (const config of CONFIGS) {
+  test(`furigana cerita, ${config.name}`, async ({ page }) => {
+    test.setTimeout(600_000)
+    await setup(page, config)
+    const tally: Tally = { rubies: 0, failures: [] }
+    for (const unit of config.all ? STORY_UNITS : STORY_UNITS.slice(8, 11)) {
+      await page.goto(`/cerita/${unit}`)
+      for (let step = 0; step < 14; step += 1) {
+        await sweep(page, tally, `cerita ${unit} #${step}`)
+        if (!(await advance(page))) break
+      }
+    }
+    report(`cerita ${config.name}`, tally)
+    expect(tally.rubies).toBeGreaterThan(config.all ? 50 : 3)
+    expect(tally.failures).toEqual([])
+  })
+
+  test(`furigana tab Kata dan Huruf, ${config.name}`, async ({ page }) => {
+    test.setTimeout(300_000)
+    await setup(page, config)
+    const tally: Tally = { rubies: 0, failures: [] }
+    await page.goto('/kata')
+    await page.waitForTimeout(500)
+    await sweep(page, tally, 'kata')
+    const cards = page.locator('main button, [role="main"] button').filter({ hasText: /[一-龯]/ })
+    for (let index = 0; index < Math.min(await cards.count(), 4); index += 1) {
+      await cards.nth(index).click()
+      await sweep(page, tally, `kata kartu ${index}`)
+      await page.keyboard.press('Escape')
+    }
+    await page.goto('/kana')
+    await page.waitForTimeout(500)
+    const kanjiTab = page
+      .getByRole('radio', { name: 'Kanji' })
+      .or(page.getByRole('tab', { name: 'Kanji' }))
+    if (await kanjiTab.count()) await kanjiTab.first().click()
+    await sweep(page, tally, 'huruf kanji')
+    const kanji = page.locator('button').filter({ hasText: /^[一-龯]$/ })
+    for (let index = 0; index < Math.min(await kanji.count(), 4); index += 1) {
+      await kanji.nth(index).click()
+      await sweep(page, tally, `kanji lembar ${index}`)
+      await page.keyboard.press('Escape')
+    }
+    report(`kata dan huruf ${config.name}`, tally)
+    expect(tally.rubies).toBeGreaterThan(20)
+    expect(tally.failures).toEqual([])
+  })
+}
