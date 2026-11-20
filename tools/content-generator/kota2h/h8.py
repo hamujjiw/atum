@@ -225,7 +225,7 @@ P_HOW_OFTEN = SC('Apoteker memberimu obat. Kamu bertanya berapa kali sehari haru
 P_DOSAGE = R('Kamu bertanya cara minum obatnya. Apoteker menjawab:', 'You ask how to take the medicine. The pharmacist answers:',
              P_NANKAI_Q, P_SANKAI, [KUSURI_NANKAI, ZENBU_NOMANAKUTEMO])
 P_REST = R('Apoteker memberi saran terakhir. Dia bilang:', 'The pharmacist gives one last piece of advice. She says:',
-           P_IE_YASUMU, S('はい、ありがとうございます。', 'Baik, terima kasih.', 'OK, thank you.'), [P_TAKUSAN_NEMASU, KAZE_YASUMU])
+           P_IE_YASUMU, S('はい、ありがとうございます。', 'Baik, terima kasih.', 'OK, thank you.'), [NODO_ITAI, KAZE_YASUMU])
 
 lesson(
     lambda: sesi(new=[ie],

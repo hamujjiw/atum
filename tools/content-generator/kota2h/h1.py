@@ -409,8 +409,7 @@ NANJI_OWARU = S('アルバイトは何時におわりますか。', 'Kerja paruh
                 'What time does your part-time job end?', [MASU, JINI])
 YASUMIMASEN = S('わたしは休みません。毎日はたらきます。', 'Saya tidak libur. Saya kerja setiap hari.',
                 "I don't take days off. I work every day.", [MASEN, MASU])
-OKIMASEN = S('七時におきません。九時におきます。', 'Saya tidak bangun jam tujuh. Saya bangun jam sembilan.',
-             "I don't get up at seven. I get up at nine.", [MASEN, JINI])
+OKIMASEN = S('わたしはここではたらきません。', 'Saya tidak kerja di sini.', "I don't work here.", [MASEN])
 
 CARD_MASEN = card('Vません',
                   'Untuk bilang "tidak", ます diganti ません: はたらきます (kerja), はたらきません (tidak kerja).',

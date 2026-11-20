@@ -323,7 +323,7 @@ KINOU_EIGA = S('きのうえいがを見ました。', 'Kemarin saya menonton fi
 KINOU_NANI_TABE = S('きのう何を食べましたか。', 'Kemarin kamu makan apa?', 'What did you eat yesterday?', [MASHITA])
 KINOU_RAAMEN = S('きのうラーメンを食べました。', 'Kemarin saya makan ramen.', 'I had ramen yesterday.', [MASHITA])
 KINOU_NE_JUUJI = S('きのう十時にねました。', 'Kemarin saya tidur jam sepuluh.', 'I went to bed at ten yesterday.', [MASHITA])
-KINOU_OKI_Q = S('きのう何時におきましたか。', 'Kemarin kamu bangun jam berapa?', 'What time did you get up yesterday?',
+KINOU_OKI_Q = S('きのう何時にねましたか。', 'Kemarin kamu tidur jam berapa?', 'What time did you go to bed yesterday?',
                 [MASHITA])
 TEREBI_MI = S('テレビを見ます。', 'Saya menonton TV.', 'I watch TV.')
 EIGA_Q = S('えいがを見ますか。', 'Apakah kamu menonton film?', 'Do you watch movies?')
