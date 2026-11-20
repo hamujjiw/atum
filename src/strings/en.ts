@@ -715,8 +715,7 @@ export const t: Strings = {
     guide: (code: string) => `Unit ${code} guide`,
     unitPassed: 'Passed',
     locked: 'Locked',
-    tipStart: 'Start',
-    tipContinue: 'Continue',
+    pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Unit test',
     padPassed: 'Passed',
     lessonLabel: (index: number, title: string, status: string) =>
@@ -746,6 +745,8 @@ export const t: Strings = {
     minutes: (value: number) => `about ${value} min`,
     start: (xp: number) => `Start · +${xp} XP`,
     replay: 'Replay · +10 XP',
+    example: 'Example:',
+    canDoList: 'Steps along the way',
     testTitle: 'Unit test',
     testBody: 'A mix of everything in this unit. You need at least 80% to pass.',
     status: { done: 'Done', current: 'Next up', locked: 'Locked' },

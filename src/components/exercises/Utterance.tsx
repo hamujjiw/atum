@@ -16,6 +16,8 @@ interface UtteranceProps {
   audio?: string
   /** Keterangan kecil di atas kalimat. */
   context?: string
+  /** Konteks soal (`question.context`): baris kecil di atas ucapan, mis. kalimat yang sedang dijawab. */
+  lead?: string
   /** Narasi di antara judul dan kalimat. */
   before?: ReactNode
   /** Elemen sesudah kalimat (pertanyaan situasi). */
@@ -40,6 +42,7 @@ export function Utterance({
   plain,
   audio,
   context,
+  lead,
   before,
   after,
   newIds,
@@ -62,7 +65,13 @@ export function Utterance({
     />
   ) : null
   const listen = audio !== undefined ? <ListenButton text={audio} /> : null
-  const note = context ? <span className={styles.bubbleContext}>{context}</span> : null
+  const note =
+    context || lead ? (
+      <>
+        {lead && <span className={cx(styles.bubbleContext, styles.leadContext)}>{lead}</span>}
+        {context && <span className={styles.bubbleContext}>{context}</span>}
+      </>
+    ) : null
   const heading = <h1 className={styles.title}>{title}</h1>
 
   if (!text || kanji || tier.bubble) {

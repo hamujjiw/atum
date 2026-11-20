@@ -220,6 +220,7 @@ export function ChoiceExercise({
     utterance = (
       <Utterance
         title={title}
+        lead={question.context}
         context={spoken ? question.prompt.id : undefined}
         plain={spoken ? undefined : question.prompt.id}
         text={spoken || undefined}

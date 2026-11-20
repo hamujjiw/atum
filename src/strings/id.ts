@@ -741,8 +741,7 @@ export const t = {
     guide: (code: string) => `Panduan unit ${code}`,
     unitPassed: 'Lulus',
     locked: 'Terkunci',
-    tipStart: 'Mulai',
-    tipContinue: 'Lanjut',
+    pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Ulangan unit',
     padPassed: 'Lulus',
     lessonLabel: (index: number, title: string, status: string) =>
@@ -772,6 +771,8 @@ export const t = {
     minutes: (value: number) => `±${value} menit`,
     start: (xp: number) => `Mulai · +${xp} XP`,
     replay: 'Ulangi · +10 XP',
+    example: 'Contoh:',
+    canDoList: 'Langkah-langkahnya',
     testTitle: 'Ulangan unit',
     testBody: 'Campuran semua soal di unit ini. Lulus minimal 80%.',
     status: { done: 'Selesai', current: 'Berikutnya', locked: 'Terkunci' },

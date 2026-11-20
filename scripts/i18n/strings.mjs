@@ -11,7 +11,7 @@ const LATIN = /[a-z]/i
  * - bank: kalimat soal terjemahan (L06), ditulis tanpa tanda baca di akhir karena dipecah per kata
  * - word: kata pengecoh di bank kata L06
  * - choice: pilihan jawaban dan pasangan
- * - prompt, instruction, explanation: teks soal
+ * - prompt, instruction, explanation, context: teks soal
  * - card, example: kartu penjelasan pola dan contohnya
  * - meaning: arti kata, kanji, dan glosarium
  * - title: judul dan tujuan tahap, unit, dan pelajaran
@@ -31,6 +31,7 @@ export function collectContentStrings(root = 'content') {
   function question(q) {
     add(q.instruction, 'instruction')
     add(q.explanation, 'explanation')
+    add(q.context, 'context')
     switch (q.type) {
       case 'L06':
         if (!q.prompt.jp) add(q.prompt.id, 'prompt')

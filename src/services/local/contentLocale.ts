@@ -38,6 +38,7 @@ export function contentTranslator(dictionary: Dictionary) {
       ...source,
       ...(source.instruction ? { instruction: tr(source.instruction) } : {}),
       ...(source.explanation ? { explanation: tr(source.explanation) } : {}),
+      ...(source.context ? { context: tr(source.context) } : {}),
     }
     switch (q.type) {
       case 'L06': {

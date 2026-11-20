@@ -50,6 +50,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
               {t.story.open}
             </Button>
           )}
+          <p className={styles.small}>{t.lessonCard.canDoList}</p>
           <ol className={styles.lessonList}>
             {unit.lessons.map((lesson) => (
               <li

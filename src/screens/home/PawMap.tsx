@@ -244,6 +244,7 @@ function UnitBar({
               )}
             </span>
             <span className={styles.barTitle}>{unit.meta.title}</span>
+            <span className={styles.barGoal}>{unit.meta.goal}</span>
           </span>
           <button
             type="button"
@@ -367,15 +368,14 @@ function UnitBlock({
         {current && !openHere && (
           <span
             className={styles.tip}
+            data-toe-index={current.index}
             style={{
               left: `calc(var(--u) * ${toePosition(current.index).x})`,
               top: `calc(var(--u) * ${toePosition(current.index).y - 44})`,
             }}
             aria-hidden="true"
           >
-            {current.sessionsDone > 0 || unit.lessonsDone > 0
-              ? t.home.tipContinue
-              : t.home.tipStart}
+            {t.home.pawTopic(current.index + 1, current.meta.title)}
           </span>
         )}
 

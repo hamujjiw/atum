@@ -72,13 +72,30 @@ def unit_meta(uid, order):
         # Romaji di kalimat hanya sampai kana tamat (Kota 1 dan LETTER_UNITS); sesudahnya hanya lewat pengaturan.
         'romajiMode': 'always' if uid in core.PRE_KANJI else 'never',
         'lessons': [{'id': f'{uid}-l{i + 1}', 'title': lt, 'kind': kind, 'sessions': n_sess(uid, i),
-                     'playableSessions': n_sess(uid, i)} for i, (lt, _, kind) in enumerate(lessons)],
+                     'playableSessions': n_sess(uid, i), **lesson_examples(uid, i)}
+                    for i, (lt, _, kind) in enumerate(lessons)],
         'test': {'id': f'{uid}-test', 'title': f'Ulangan unit {n}', 'playable': True},
         'items': core.UNIT_ITEMS[uid],
         # Kata benda bergambar untuk tab Kata, urut sesuai waktu dikenalkan di unit ini.
         'words': [i for i in core.UNIT_ITEMS[uid]
                   if i.startswith('vocab:') and core.POS.get(i) == 'n' and core.ITEMS[i].get('emoji')],
     }
+
+
+def lesson_examples(uid, i):
+    """Satu baris contoh di popover peta: dua kata atau ungkapan yang pertama kali muncul di pelajaran ini."""
+    mine = set(core.UNIT_ITEMS[uid]) - set(core.COLLECT.get(uid, []))
+    seen = set()
+    for lesson in core.OUT['units'][uid]['lessons'][:i + 1]:
+        found = []
+        for sess in lesson['sessions']:
+            for q in sess['questions']:
+                for item in q.get('items', []):
+                    if item in mine and item not in seen and item not in found:
+                        found.append(item)
+        seen.update(found)
+    texts = [core.ITEMS[x]['jp'] for x in found if x.startswith('vocab:') and core.ITEMS.get(x, {}).get('jp')]
+    return {'examples': texts[:2]} if texts else {}
 
 
 def n_sess(uid, i):

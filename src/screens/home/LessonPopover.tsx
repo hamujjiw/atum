@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { HintText } from '@/components/exercises/HintText'
 import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
@@ -81,7 +82,19 @@ export function LessonPopover({
       <h2 id="judul-pelajaran" className={styles.popTitle}>
         {lesson.meta.title}
       </h2>
-      <p className={styles.popBody}>{t.lessonKind[lesson.meta.kind]}</p>
+      {lesson.meta.examples?.length ? (
+        <p className={styles.popBody}>
+          {t.lessonCard.example}{' '}
+          {lesson.meta.examples.map((text, index) => (
+            <span key={text}>
+              {index > 0 && ', '}
+              <HintText text={text} hints={false} size={16} />
+            </span>
+          ))}
+        </p>
+      ) : (
+        <p className={styles.popBody}>{t.lessonKind[lesson.meta.kind]}</p>
+      )}
       <div className={styles.chips}>
         {lesson.meta.sessions > 1 && !admin && (
           <span className={styles.chip}>

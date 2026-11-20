@@ -30,6 +30,7 @@ export function isChoiceCorrect(question: ChoiceQuestion, choice: string | null)
   return choice === question.answer
 }
 
+const JP_MARKS = /[。、？！\s]/g
 const foldWords = (tokens: string[]) => tokens.join(' ').toLowerCase()
 
 export function isOrderCorrect(question: OrderQuestion, tokens: string[]): boolean {
@@ -37,7 +38,11 @@ export function isOrderCorrect(question: OrderQuestion, tokens: string[]): boole
   if (isTranslateOrder(question)) {
     return options.some((option) => foldWords(option) === foldWords(tokens))
   }
-  return options.some((option) => option.join('') === tokens.join(''))
+  const built = tokens.join('')
+  return (
+    options.some((option) => option.join('') === built) ||
+    (question.alternatives_jp ?? []).some((text) => text.replace(JP_MARKS, '') === built)
+  )
 }
 
 export function orderAnswerText(question: OrderQuestion): string {

@@ -173,6 +173,7 @@ export function OrderExercise({
               : t.questions.L06Kana
             : t.questions.L06
         }
+        lead={question.context}
         text={'jp' in prompt ? prompt.jp : undefined}
         plain={'jp' in prompt ? undefined : prompt.id}
         audio={'jp' in prompt ? (prompt.audioText ?? prompt.jp) : undefined}

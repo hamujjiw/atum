@@ -52,6 +52,8 @@ interface QuestionBase {
   explanation?: string
   instruction?: string
   bare?: boolean
+  /** Baris konteks kecil di atas prompt, misalnya `Jawaban untuk "Apakah ini payung?"`. */
+  context?: string
 }
 
 export interface ChoiceQuestionL01 extends QuestionBase {
@@ -106,6 +108,8 @@ export interface OrderQuestion extends QuestionBase {
   tokens: string[]
   distractors?: string[]
   alternatives?: string[][]
+  /** Jawaban Jepang setara untuk soal susun dari arti: kalimat utuh yang boleh jadi jawaban lain yang benar. */
+  alternatives_jp?: string[]
   kana?: boolean
 }
 
@@ -192,6 +196,8 @@ export interface LessonMeta {
   title: string
   kind: LessonKind
   glyph?: string
+  /** Satu atau dua kata Jepang contoh isi pelajaran, tampil di popover peta. */
+  examples?: string[]
   sessions: number
   playableSessions: number
 }
