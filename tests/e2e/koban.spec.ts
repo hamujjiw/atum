@@ -32,12 +32,45 @@ async function seed(page: Page, closet: { today?: number; claimed?: boolean; leg
   }, closet)
 }
 
-async function finishLesson(page: Page) {
+async function finishLesson(page: Page, fitSummary = false) {
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
+  if (fitSummary) {
+    // Ringkasan layar kedua dengan kalimat koban penuh tetap muat di semua ukuran.
+    await expect(page.getByText(/Koban harian sudah penuh/)).toBeVisible()
+    await fitsEverywhere(page, 'ringkasan')
+    await page.setViewportSize({ width: 390, height: 844 })
+  }
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
+}
+
+const SIZES = [
+  [360, 640],
+  [375, 660],
+  [375, 667],
+  [390, 844],
+  [412, 915],
+  [430, 932],
+] as const
+
+/** Layar satu langkah muat tanpa gulir di semua ukuran HP yang diuji (CLAUDE.md aturan 9). */
+async function fitsEverywhere(page: Page, label: string) {
+  for (const [width, height] of SIZES) {
+    await page.setViewportSize({ width, height })
+    // Ukuran baru dipasang dulu, lalu tata letak diberi waktu menyesuaikan sebelum diukur.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => [
+            document.documentElement.scrollWidth <= window.innerWidth,
+            document.documentElement.scrollHeight <= window.innerHeight,
+          ]),
+        { message: `${label} ${width}x${height}: gulir`, timeout: 3000 },
+      )
+      .toEqual([true, true])
+  }
 }
 
 const saved = (page: Page) =>
@@ -63,16 +96,18 @@ test.describe('layar jari selesai: koban harian', () => {
     await expect(page.getByText(`${3 + gained}/15 koban hari ini`)).toBeVisible()
     await expect(page.getByText('Koban hari ini sudah penuh')).toHaveCount(0)
     expect((await saved(page)).today?.n).toBe(3 + gained)
+    await fitsEverywhere(page, 'dapat koban')
   })
 
   test('sisa jatah terpotong, lalu kalimat penuh tampil', async ({ page }) => {
     await applyPreset(page, /^Mulai kanji/)
     await seed(page, { today: 13 })
-    await finishLesson(page)
+    await finishLesson(page, true)
     await expect(page.getByText('+2 koban')).toBeVisible()
     await expect(page.getByText('15/15 koban hari ini')).toBeVisible()
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
     await expect(page.getByText(/Ulangan unit dan ujian tetap memberi koban/)).toBeVisible()
+    await fitsEverywhere(page, 'sisa jatah')
   })
 
   test('jatah sudah penuh: tanpa tambahan, bilah 15/15 dan kalimat penuh', async ({ page }) => {
@@ -84,6 +119,7 @@ test.describe('layar jari selesai: koban harian', () => {
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
     // Koban dari sesi ini tidak masuk saldo sama sekali, tapi pencapaian tetap bisa nanti.
     expect((await saved(page)).earned).toBe(0)
+    await fitsEverywhere(page, 'penuh')
   })
 
   test('mengulang: baris koban tidak tampil, hanya XP', async ({ page }) => {
@@ -94,6 +130,7 @@ test.describe('layar jari selesai: koban harian', () => {
     await expect(page.getByText(/^\+\d+ koban$/)).toHaveCount(0)
     await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible()
     expect((await saved(page)).earned).toBe(0)
+    await fitsEverywhere(page, 'ulang')
   })
 
   test('gerak dikurangi: langsung keadaan akhir', async ({ page }) => {
