@@ -273,7 +273,7 @@ export function isSentence(question: Question): boolean {
         : question.type === 'L02'
           ? question.audioText
           : ''
-  return /[。？！]|\S\s+\S/.test(jp.trim())
+  return /[。、？！]|\S\s+\S/.test(jp.trim())
 }
 
 /** Kalimat Jepang di dalam soal, tanpa spasi dan tanda baca, supaya kalimat yang sama tidak muncul dua kali. */

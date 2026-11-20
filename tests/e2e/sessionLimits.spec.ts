@@ -58,7 +58,7 @@ const isSentenceQ = (question: Question) => {
         : question.type === 'L02'
           ? question.audioText
           : ''
-  return /[。？！]|\S\s+\S/.test(raw.trim())
+  return /[。、？！]|\S\s+\S/.test(raw.trim())
 }
 function category(question: Question): string {
   if (question.type === 'L01' || question.type === 'L08') return 'huruf'
