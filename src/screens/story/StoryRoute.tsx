@@ -159,13 +159,8 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           <span className={styles.kicker}>{t.story.question}</span>
           <h1 className={styles.prompt}>{question.prompt}</h1>
           <div className={styles.choices}>
-            {(choices[index - panels] ?? []).map((choice, position) => (
-              <ChoiceButton
-                key={choice}
-                shortcut={position + 1}
-                state={stateOf(choice)}
-                onClick={() => choose(choice)}
-              >
+            {(choices[index - panels] ?? []).map((choice) => (
+              <ChoiceButton key={choice} state={stateOf(choice)} onClick={() => choose(choice)}>
                 {choice}
               </ChoiceButton>
             ))}
