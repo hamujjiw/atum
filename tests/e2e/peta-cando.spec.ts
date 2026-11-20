@@ -15,6 +15,10 @@ const SIZES = [
 async function setLang(page: Page, lang: string) {
   await page.evaluate((value) => localStorage.setItem('atum:lang', value), lang)
   await page.reload()
+  // Tawaran ngobrol muncul sendiri setelah peta dibuka.
+  await page.waitForSelector('dialog[open]', { timeout: 5000 }).catch(() => undefined)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
 }
 
 async function shot(page: Page, name: string) {
@@ -93,7 +97,8 @@ test('semua L06 dengan alternatives_jp menerima jawaban setara', async ({ page }
   console.log(`L06 dengan alternatives_jp: ${count}`)
   await page.goto('/')
   const ok = await page.evaluate(async () => {
-    const { isOrderCorrect } = await import('/src/domain/answers.ts')
+    const path = '/src/domain/answers.ts'
+    const { isOrderCorrect } = await import(/* @vite-ignore */ path)
     const q = {
       id: 'x',
       type: 'L06',
@@ -124,6 +129,7 @@ for (const lang of ['id', 'en'] as const) {
       .flatMap((stage) => stage.units.flatMap((unit) => unit.lessons.map((l) => l.title)))
     await applyPreset(page, /^Pelajar aktif/)
     await setLang(page, lang)
+    await expect(page.locator('[class*="tip"]').first()).toBeVisible()
     const rows = await page.evaluate(
       ({ titles, en, lang }) => {
         const holder = document.createElement('div')
@@ -164,7 +170,6 @@ for (const lang of ['id', 'en'] as const) {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await applyPreset(page, /^Pelajar aktif/)
       await setLang(page, lang)
-      await page.keyboard.press('Escape')
       const tip = page.locator('[data-toe-index]')
       await expect(tip).toBeVisible()
       await expect(tip).toContainText('Paw')
@@ -194,3 +199,26 @@ for (const lang of ['id', 'en'] as const) {
     })
   }
 }
+
+test('tangkapan soal ber-context (L04 dan L06, terang dan gelap, id dan en)', async ({ page }) => {
+  test.skip(!SHOTS, 'hanya bila SHOTS diisi')
+  test.setTimeout(300_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const lang of ['id', 'en']) {
+    await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
+    for (const size of SIZES) {
+      await page.setViewportSize(size)
+      for (const type of ['L04', 'L06']) {
+        for (const state of ['idle', 'wrong']) {
+          for (const theme of ['light', 'dark'] as const) {
+            await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+            await page.goto(`/_soal?type=${type}&q=%22context%22%3A&n=0&state=${state}`)
+            await page.waitForSelector('[data-shot]', { timeout: 60_000 })
+            await page.waitForTimeout(300)
+            await shot(page, `soal-${type}-${state}-${theme}-${lang}-${size.name}`)
+          }
+        }
+      }
+    }
+  }
+})
