@@ -86,10 +86,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_tabetai(s):
-    reply(s, 'Temanmu bertanya. Kamu ingin makan ramen:', 'Your friend asks. You want ramen:', NANI_TABETAI,
-          RAAMEN_TAI, [KAMERA_HOSHII, OYOGITAI])
+_r_tabetai = R('Temanmu bertanya. Kamu ingin makan ramen:', 'Your friend asks. You want ramen:', NANI_TABETAI, RAAMEN_TAI, [KAMERA_HOSHII, OYOGITAI])
 
 
 # ---------- Pelajaran 2: pergi untuk apa? ----------
@@ -143,10 +140,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_dokoka(s):
-    reply(s, 'Temanmu bertanya. Besok kamu mau jalan-jalan ke taman:', "Your friend asks. Tomorrow you're going for a walk in the park:",
-          DOKOKA_Q, SANPO_IKI, [NANIMO_NEG, UMI_IKIMASHITA])
+_r_dokoka = R('Temanmu bertanya. Besok kamu mau jalan-jalan ke taman:', "Your friend asks. Tomorrow you're going for a walk in the park:", DOKOKA_Q, SANPO_IKI, [NANIMO_NEG, UMI_IKIMASHITA])
 
 
 # ---------- Pelajaran 3: tolong, ya ----------
@@ -199,16 +193,10 @@ lesson(
 )
 
 
-@exam_extra
-def _s_yukkuri(s):
-    scene(s, 'Orang Jepang bicara terlalu cepat. Kamu minta dia bicara pelan.', 'A Japanese person is talking too fast. You ask them to slow down.',
-          YUKKURI_HANASHITE, [MOUICHIDO, CHOTTO_MATTE])
+_s_yukkuri = SC('Orang Jepang bicara terlalu cepat. Kamu minta dia bicara pelan.', 'A Japanese person is talking too fast. You ask them to slow down.', YUKKURI_HANASHITE, [MOUICHIDO, CHOTTO_MATTE])
 
 
-@exam_extra
-def _s_matte(s):
-    scene(s, 'Temanmu mau pergi, padahal kamu belum siap.', "Your friend is about to leave, but you're not ready.",
-          CHOTTO_MATTE, [EKI_MATTE, ONEGAI])
+_s_matte = SC('Temanmu mau pergi, padahal kamu belum siap.', "Your friend is about to leave, but you're not ready.", CHOTTO_MATTE, [EKI_MATTE, ONEGAI])
 
 
 # ---------- Pelajaran 4: sedang apa? ----------
@@ -241,27 +229,19 @@ CARD_TE_IMASU = card('Vています',
                      [AME_FUTTE, RINA_YONDE])
 
 
-@exam_extra
-def _r_nani(s):
-    reply(s, 'Temanmu menelepon dan bertanya. Kamu sedang menonton TV:', "Your friend calls and asks. You're watching TV:",
-          NANI_SHITE, TEREBI_MITE, [SHINBUN_YONDE, TETSUDAIMASHOUKA])
+_r_nani = R('Temanmu menelepon dan bertanya. Kamu sedang menonton TV:', "Your friend calls and asks. You're watching TV:", NANI_SHITE, TEREBI_MITE, [SHINBUN_YONDE, TETSUDAIMASHOUKA])
 
 
-@exam_extra
-def _r_mochi(s):
-    reply(s, 'Barangmu berat. Temanmu menawarkan bantuan:', 'Your bag is heavy. Your friend offers to help:',
-          NIMOTSU_MOCHI, EE_ONEGAI, [NANI_SHITE, MOUICHIDO])
+_r_mochi = R('Barangmu berat. Temanmu menawarkan bantuan:', 'Your bag is heavy. Your friend offers to help:', NIMOTSU_MOCHI, EE_ONEGAI, [NANI_SHITE, MOUICHIDO])
 
 
 lesson(
     lambda: sesi(new=[furu, yomu, shinbun], card=CARD_TE_IMASU,
                  sents=[AME_FUTTE, RINA_YONDE, NANI_SHITE, TEREBI_MITE, SHINBUN_YONDE, TANAKA_NANI_Q]),
     lambda: sesi(new=[tetsudau, motsu],
-                 sents=[TETSUDAIMASHOUKA, NIMOTSU_MOCHI, EE_ONEGAI, TETSUDATTE, MEERU_KAITE, AME_YANDA],
-                 extra=[_r_mochi]),
+                 sents=[TETSUDAIMASHOUKA, NIMOTSU_MOCHI, EE_ONEGAI, TETSUDATTE, MEERU_KAITE, AME_YANDA]),
     lambda: sesi(sents=[AME_YANDA, MEERU_KAITE, TANAKA_NANI_Q, MOUICHIDO_ITTE, RAAMEN_TAI, DEPAATO_KAIMONO,
-                        NATSU_YAMA],
-                 extra=[_r_nani, _s_yukkuri, _r_tabetai]),
+                        NATSU_YAMA]),
 )
 end_unit()
 
@@ -341,16 +321,10 @@ lesson(
 )
 
 
-@exam_extra
-def _r_temoii(s):
-    reply(s, 'Kamu petugas museum. Pengunjung mau memotret, dan kamu mengizinkan:', 'You work at a museum. A visitor wants to take photos, and you say yes:',
-          SHASHIN_TEMOII, HAI_II_YO, [DAME_DESU, HEYA_HAITTE_NEG])
+_r_temoii = R('Kamu petugas museum. Pengunjung mau memotret, dan kamu mengizinkan:', 'You work at a museum. A visitor wants to take photos, and you say yes:', SHASHIN_TEMOII, HAI_II_YO, [DAME_DESU, HEYA_HAITTE_NEG])
 
 
-@exam_extra
-def _s_haitte(s):
-    scene(s, 'Kamu mengetuk pintu ruang guru dan minta izin masuk.', "You knock on the teachers' room door and ask to come in.",
-          HAITTE_Q, [SUWATTE_Q, HEYA_HAITTE_NEG])
+_s_haitte = SC('Kamu mengetuk pintu ruang guru dan minta izin masuk.', "You knock on the teachers' room door and ask to come in.", HAITTE_Q, [SUWATTE_Q, HEYA_HAITTE_NEG])
 
 
 # ---------- Pelajaran 2: tinggal di mana? ----------
@@ -397,16 +371,10 @@ lesson(
 )
 
 
-@exam_extra
-def _r_sunde(s):
-    reply(s, 'Teman barumu bertanya. Kamu tinggal di Tokyo:', 'Your new friend asks. You live in Tokyo:', DOKO_SUNDE,
-          TOUKYOU_SUNDE, [HAI_SHITTE, GINKOU_HATARAITE])
+_r_sunde = R('Teman barumu bertanya. Kamu tinggal di Tokyo:', 'Your new friend asks. You live in Tokyo:', DOKO_SUNDE, TOUKYOU_SUNDE, [HAI_SHITTE, GINKOU_HATARAITE])
 
 
-@exam_extra
-def _r_shitte(s):
-    reply(s, 'Temanmu bertanya. Kamu tidak kenal orang itu:', "Your friend asks. You don't know that person:",
-          TANAKA_SHITTE_Q, IIE_SHIRIMASEN, [HAI_SHITTE, IIE_KEKKON])
+_r_shitte = R('Temanmu bertanya. Kamu tidak kenal orang itu:', "Your friend asks. You don't know that person:", TANAKA_SHITTE_Q, IIE_SHIRIMASEN, [HAI_SHITTE, IIE_KEKKON])
 
 
 # ---------- Pelajaran 3: lalu... ----------
@@ -458,10 +426,7 @@ lesson(
 )
 
 
-@exam_extra
-def _s_chain(s):
-    scene(s, 'Kamu menceritakan pagimu: bangun, mandi, lalu ke sekolah.', 'You describe your morning: get up, shower, then school.',
-          ASA_CHAIN, [SHAWAA_ABI, TABETE_KARA])
+_s_chain = SC('Kamu menceritakan pagimu: bangun, mandi, lalu ke sekolah.', 'You describe your morning: get up, shower, then school.', ASA_CHAIN, [SHAWAA_ABI, TABETE_KARA])
 
 
 # ---------- Pelajaran 4: bagaimana caranya? ----------
@@ -498,21 +463,16 @@ CARD_DOUYATTE = card('どうやってVますか・N1はN2が〜です',
                      [DOUYATTE_OROSU, KIM_SE])
 
 
-@exam_extra
-def _r_douyatte(s):
-    reply(s, 'Temanmu bertanya cara membeli tiket kereta:', 'Your friend asks how to buy a train ticket:',
-          DOUYATTE_OROSU, KAADO_IRETE, [GINKOU_OROSU, KAADO_IRETE_KUDASAI])
+_r_douyatte = R('Temanmu bertanya cara membeli tiket kereta:', 'Your friend asks how to buy a train ticket:', DOUYATTE_OROSU, KAADO_IRETE, [GINKOU_OROSU, KAADO_IRETE_KUDASAI])
 
 
 lesson(
     lambda: sesi(new=[douyatte, okane, kippu], card=CARD_DOUYATTE,
                  sents=[DOUYATTE_OROSU, GINKOU_OROSU, DOUYATTE_IKU, BASU_NOTTE, TABETE_KARA]),
     lambda: sesi(new=[ireru],
-                 sents=[KAADO_IRETE, KAADO_IRETE_KUDASAI, KAADO_KAU, DOUYATTE_OROSU, GINKOU_OROSU, ASA_CHAIN, TOUKYOU_HITO],
-                 extra=[_r_douyatte]),
+                 sents=[KAADO_IRETE, KAADO_IRETE_KUDASAI, KAADO_KAU, DOUYATTE_OROSU, GINKOU_OROSU, ASA_CHAIN, TOUKYOU_HITO]),
     lambda: sesi(new=[me, se],
-                 sents=[KIM_SE, RINA_ME, NEKO_ME, TOUKYOU_HITO, HEYA_HIROKUTE, SHASHIN_TEMOII],
-                 extra=[_r_temoii, _r_sunde]),
+                 sents=[KIM_SE, RINA_ME, NEKO_ME, TOUKYOU_HITO, HEYA_HIROKUTE, SHASHIN_TEMOII]),
 )
 end_unit()
 

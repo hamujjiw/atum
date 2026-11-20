@@ -83,10 +83,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_neko(s):
-    reply(s, 'Temanmu bertanya. Kamu tidak melihat kucing:', "Your friend asks. You don't see a cat:", NEKO_Q,
-          IIE_IMASEN, [ISU_NEG, ASOKO_NEKO])
+_r_neko = R('Temanmu bertanya. Kamu tidak melihat kucing:', "Your friend asks. You don't see a cat:", NEKO_Q, IIE_IMASEN, [ISU_NEG, ASOKO_NEKO])
 
 
 # ---------- Pelajaran 2: di atas, di bawah ----------
@@ -142,11 +139,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_suupaa(s):
-    reply(s, 'Orang di jalan bertanya. Supermarketnya di sebelah rumah sakit:',
-          'Someone on the street asks. The supermarket is next to the hospital:', SUUPAA_DOKO, BYOUIN_TONARI,
-          [KABAN_PEN, NEKO_USHIRO])
+_r_suupaa = R('Orang di jalan bertanya. Supermarketnya di sebelah rumah sakit:', 'Someone on the street asks. The supermarket is next to the hospital:', SUUPAA_DOKO, BYOUIN_TONARI, [KABAN_PEN, NEKO_USHIRO])
 
 
 # ---------- Pelajaran 3: kamarku ----------
@@ -208,26 +201,18 @@ NEKO_BEDDO = S('ねこはベッドの上にいますよ。', 'Kucingnya ada di a
                [WA_NI, POS, YO])
 
 
-@exam_extra
-def _r_kagi(s):
-    reply(s, 'Ibumu mencari kuncinya. Kamu melihatnya di atas meja:', 'Your mom is looking for her keys. You saw them on the desk:',
-          KAGI_DOKO, KAGI_TSUKUE, [KEITAI_NAI, SAIFU_KABAN])
+_r_kagi = R('Ibumu mencari kuncinya. Kamu melihatnya di atas meja:', 'Your mom is looking for her keys. You saw them on the desk:', KAGI_DOKO, KAGI_TSUKUE, [KEITAI_NAI, SAIFU_KABAN])
 
 
-@exam_extra
-def _s_keitai(s):
-    scene(s, 'HP-mu hilang. Kamu bilang ke temanmu.', "Your phone is missing. You tell your friend.", KEITAI_NAI,
-          [TEEBURU_KEITAI, SAIFU_Q])
+_s_keitai = SC('HP-mu hilang. Kamu bilang ke temanmu.', "Your phone is missing. You tell your friend.", KEITAI_NAI, [TEEBURU_KEITAI, SAIFU_Q])
 
 
 lesson(
     lambda: sesi(
-                 sents=[KAGI_DOKO, KAGI_TSUKUE, KEITAI_NAI, SAIFU_KABAN, SAIFU_Q, TEEBURU_KEITAI],
-                 extra=[_r_kagi]),
-    lambda: sesi(sents=[KEITAI_BEDDO, NEKO_BEDDO, SHASHIN_DOKO, TEEBURU_UE, KAGI_TSUKUE, UCHI_CHIKAKU, EKI_MAE],
-                 extra=[_s_keitai, _r_suupaa]),
+                 sents=[KAGI_DOKO, KAGI_TSUKUE, KEITAI_NAI, SAIFU_KABAN, SAIFU_Q, TEEBURU_KEITAI]),
+    lambda: sesi(sents=[KEITAI_BEDDO, NEKO_BEDDO, SHASHIN_DOKO, TEEBURU_UE, KAGI_TSUKUE, UCHI_CHIKAKU, EKI_MAE]),
     lambda: sesi(sents=[HEYA_YA, KOUEN_YA, RINA_DOKO, KYOU_NAKA, NANI_ARIMASU, REIZOUKO_MIZU, TOIRE_MIGI],
-                 extra=[_r_neko, change(SAIFU_KABAN, 'neg')]),
+                 extra=[change(SAIFU_KABAN, 'neg')]),
 )
 end_unit()
 
@@ -329,10 +314,7 @@ lesson(
 )
 
 
-@exam_extra
-def _s_ringo(s):
-    scene(s, 'Di toko buah, kamu mau beli tiga jeruk.', 'At the fruit stand, you want to buy three mandarins.',
-          MIKAN_MITTSU, [RINGO_HITOTSU, MITTSU_KAI])
+_s_ringo = SC('Di toko buah, kamu mau beli tiga jeruk.', 'At the fruit stand, you want to buy three mandarins.', MIKAN_MITTSU, [RINGO_HITOTSU, MITTSU_KAI])
 
 
 # ---------- Pelajaran 2: berapa orang? berapa lama? ----------
@@ -387,78 +369,49 @@ lesson(
 )
 
 
-@exam_extra
-def _r_kazoku(s):
-    reply(s, 'Temanmu bertanya. Keluargamu empat orang:', 'Your friend asks. There are four people in your family:',
-          KAZOKU_NANNIN, YONIN, [SANNIN, KYOUDAI_FUTARI])
+_r_kazoku = R('Temanmu bertanya. Keluargamu empat orang:', 'Your friend asks. There are four people in your family:', KAZOKU_NANNIN, YONIN, [SANNIN, KYOUDAI_FUTARI])
 
 
-@exam_extra
-def _r_donokurai(s):
-    reply(s, 'Temanmu bertanya. Ke stasiun kamu jalan kaki sepuluh menit:', 'Your friend asks. You walk to the station in ten minutes:',
-          EKI_DONOKURAI, JUPPUN_KAKARU, [NIJIKAN_KAKARU, ICHIJIKAN_DAKE])
+_r_donokurai = R('Temanmu bertanya. Ke stasiun kamu jalan kaki sepuluh menit:', 'Your friend asks. You walk to the station in ten minutes:', EKI_DONOKURAI, JUPPUN_KAKARU, [NIJIKAN_KAKARU, ICHIJIKAN_DAKE])
 
 
 # ---------- Pelajaran 3: latihan berhitung ----------
-@exam_extra
-def _r_ikutsu(s):
-    reply(s, 'Penjual bertanya kamu mau beli berapa jeruk. Kamu mau tiga:',
-          'The seller asks how many mandarins you want. You want three:', IKUTSU_KAI, MITTSU_KAI,
-          [FUTATSU_ARU, GOMAI])
+_r_ikutsu = R('Penjual bertanya kamu mau beli berapa jeruk. Kamu mau tiga:', 'The seller asks how many mandarins you want. You want three:', IKUTSU_KAI, MITTSU_KAI, [FUTATSU_ARU, GOMAI])
 
 
-def _r_nankai(s):
-    reply(s, 'Temanmu bertanya seberapa sering kamu main tenis. Sekali seminggu:',
-          'Your friend asks how often you play tennis. Once a week:', NANKAI_Q, SHUU_IKKAI, [SANNIN, NIJIKAN_KAKARU])
+_r_nankai = R('Temanmu bertanya seberapa sering kamu main tenis. Sekali seminggu:', 'Your friend asks how often you play tennis. Once a week:', NANKAI_Q, SHUU_IKKAI, [SANNIN, NIJIKAN_KAKARU])
 
 
-def _r_nanmai(s):
-    reply(s, 'Temanmu bertanya kamu beli berapa tiket. Kamu beli lima:',
-          'Your friend asks how many tickets you bought. You bought five:', HAGAKI_NANMAI, GOMAI,
-          [MITTSU_KAI, YONIN])
+_r_nanmai = R('Temanmu bertanya kamu beli berapa tiket. Kamu beli lima:', 'Your friend asks how many tickets you bought. You bought five:', HAGAKI_NANMAI, GOMAI, [MITTSU_KAI, YONIN])
 
 
 lesson(
     lambda: sesi(sents=[RINGO_HITOTSU, RINGO_FUTATSU, MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, IKUTSU_KAI, MITTSU_KAI,
-                        KITTE_SANMAI, HAGAKI_NANMAI, GOMAI, KITTE_NIMAI],
-                 extra=[_s_ringo, _r_ikutsu]),
+                        KITTE_SANMAI, HAGAKI_NANMAI, GOMAI, KITTE_NIMAI]),
     lambda: sesi(sents=[KAZOKU_NANNIN, YONIN, KODOMO_HITORI, KYOUDAI_FUTARI, KYOUSHITSU_NANNIN, SANNIN, HITORI_DAKE,
-                        ICHIJIKAN_DAKE],
-                 extra=[_r_kazoku, _r_nanmai]),
+                        ICHIJIKAN_DAKE]),
     lambda: sesi(sents=[EKI_DONOKURAI, JUPPUN_KAKARU, NIJIKAN_KAKARU, SHUU_NIKAI, MAISHUU_TENISU, NANKAI_Q, SHUU_IKKAI,
-                        ICHIJIKAN_DAKE],
-                 extra=[_r_donokurai, _r_nankai]),
+                        ICHIJIKAN_DAKE]),
 )
 
 
 # ---------- Pelajaran 4: di toko buah ----------
-def _s_ringo_hitotsu(s):
-    scene(s, 'Di toko buah, kamu cuma mau satu apel.', 'At the fruit stand, you just want one apple.', RINGO_HITOTSU,
-          [RINGO_FUTATSU, MIKAN_MITTSU])
+_s_ringo_hitotsu = SC('Di toko buah, kamu cuma mau satu apel.', 'At the fruit stand, you just want one apple.', RINGO_HITOTSU, [RINGO_FUTATSU, MIKAN_MITTSU])
 
 
-def _r_ringo(s):
-    reply(s, 'Penjual bertanya soal stok apel. Tinggal dua:', 'The seller asks about the apples in stock. There are two left:',
-          RINGO_IKUTSU, FUTATSU_ARU, [MITTSU_KAI, YONIN])
+_r_ringo = R('Penjual bertanya soal stok apel. Tinggal dua:', 'The seller asks about the apples in stock. There are two left:', RINGO_IKUTSU, FUTATSU_ARU, [MITTSU_KAI, YONIN])
 
 
-def _s_chiketto(s):
-    scene(s, 'Di loket, kamu mau beli tiga tiket.', 'At the ticket window, you want three tickets.', KITTE_SANMAI,
-          [KITTE_NIMAI, GOMAI])
+_s_chiketto = SC('Di loket, kamu mau beli tiga tiket.', 'At the ticket window, you want three tickets.', KITTE_SANMAI, [KITTE_NIMAI, GOMAI])
 
 
-def _r_heya(s):
-    reply(s, 'Temanmu bertanya ada berapa orang di kamar. Ada tiga:', 'Your friend asks how many people are in the room. Three:',
-          KYOUSHITSU_NANNIN, SANNIN, [HITORI_DAKE, YONIN])
+_r_heya = R('Temanmu bertanya ada berapa orang di kamar. Ada tiga:', 'Your friend asks how many people are in the room. Three:', KYOUSHITSU_NANNIN, SANNIN, [HITORI_DAKE, YONIN])
 
 
 lesson(
-    lambda: sesi(sents=[RINGO_HITOTSU, MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, IKUTSU_KAI, MITTSU_KAI, RINGO_FUTATSU],
-                 extra=[_s_ringo_hitotsu, _r_ringo, _r_ikutsu]),
-    lambda: sesi(sents=[KITTE_SANMAI, KITTE_NIMAI, HAGAKI_NANMAI, GOMAI, NIJIKAN_KAKARU, EKI_DONOKURAI, JUPPUN_KAKARU],
-                 extra=[_s_chiketto, _r_nanmai, _r_donokurai]),
-    lambda: sesi(sents=[KAZOKU_NANNIN, YONIN, KYOUDAI_FUTARI, KODOMO_HITORI, KYOUSHITSU_NANNIN, SANNIN, HITORI_DAKE],
-                 extra=[_r_kazoku, _r_heya, _r_nankai]),
+    lambda: sesi(sents=[RINGO_HITOTSU, MIKAN_MITTSU, RINGO_IKUTSU, FUTATSU_ARU, IKUTSU_KAI, MITTSU_KAI, RINGO_FUTATSU]),
+    lambda: sesi(sents=[KITTE_SANMAI, KITTE_NIMAI, HAGAKI_NANMAI, GOMAI, NIJIKAN_KAKARU, EKI_DONOKURAI, JUPPUN_KAKARU]),
+    lambda: sesi(sents=[KAZOKU_NANNIN, YONIN, KYOUDAI_FUTARI, KODOMO_HITORI, KYOUSHITSU_NANNIN, SANNIN, HITORI_DAKE]),
 )
 
 kanji('回', 'kali', 'times, round', 'カイ、エ', 'まわ（る）')
@@ -523,16 +476,10 @@ lesson(
 )
 
 
-@exam_extra
-def _r_paatii(s):
-    reply(s, 'Temanmu bertanya soal pesta kemarin. Pestanya seru:', "Your friend asks about yesterday's party. It was fun:",
-          PAATII_DOU, PAATII_TANOSHII, [KINOU_AME_NEG, SHIKEN_KANTAN])
+_r_paatii = R('Temanmu bertanya soal pesta kemarin. Pestanya seru:', "Your friend asks about yesterday's party. It was fun:", PAATII_DOU, PAATII_TANOSHII, [KINOU_AME_NEG, SHIKEN_KANTAN])
 
 
-@exam_extra
-def _s_samui(s):
-    scene(s, 'Kemarin dingin sekali. Kamu cerita ke temanmu.', 'It was freezing yesterday. You tell your friend.',
-          KINOU_SAMUI, [KYOU_ATSUI, SAMUKUNAKATTA])
+_s_samui = SC('Kemarin dingin sekali. Kamu cerita ke temanmu.', 'It was freezing yesterday. You tell your friend.', KINOU_SAMUI, [KYOU_ATSUI, SAMUKUNAKATTA])
 
 
 # ---------- Pelajaran 4: mana yang lebih? ----------
@@ -574,87 +521,57 @@ CARD_ICHIBAN = card('Nで何がいちばん〜ですか',
                     [KUDAMONO_ICHIBAN, RINGO_ICHIBAN])
 
 
-@exam_extra
-def _r_dochira(s):
-    reply(s, 'Temanmu bertanya. Kamu lebih suka musim panas:', 'Your friend asks. You prefer summer:', NATSU_FUYU_Q,
-          NATSU_HOU, [FUYU_SAMUI, NATSU_ATSUI])
+_r_dochira = R('Temanmu bertanya. Kamu lebih suka musim panas:', 'Your friend asks. You prefer summer:', NATSU_FUYU_Q, NATSU_HOU, [FUYU_SAMUI, NATSU_ATSUI])
 
 
-@exam_extra
-def _r_ichiban(s):
-    reply(s, 'Temanmu bertanya. Buah favoritmu apel:', 'Your friend asks. Your favorite fruit is apples:',
-          KUDAMONO_ICHIBAN, RINGO_ICHIBAN, [MIKAN_YORI, RINGO_HITOTSU])
+_r_ichiban = R('Temanmu bertanya. Buah favoritmu apel:', 'Your friend asks. Your favorite fruit is apples:', KUDAMONO_ICHIBAN, RINGO_ICHIBAN, [MIKAN_YORI, RINGO_HITOTSU])
 
 
 lesson(
     lambda: sesi(new=[dochira, natsu, fuyu], card=CARD_DOCHIRA,
                  sents=[NATSU_FUYU_Q, NATSU_HOU, NATSU_ATSUI, KYOU_ATSUI, KINOU_SAMUI]),
     lambda: sesi(new=[hayai], card=CARD_YORI,
-                 sents=[DENSHA_YORI, FUYU_SAMUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI, NATSU_HOU],
-                 extra=[_r_dochira]),
+                 sents=[DENSHA_YORI, FUYU_SAMUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI, NATSU_HOU]),
     lambda: sesi(new=[ichiban, kudamono], card=CARD_ICHIBAN,
-                 sents=[KUDAMONO_ICHIBAN, RINGO_ICHIBAN, KAZOKU_ICHIBAN, MIKAN_YORI, DENSHA_HOU, PAATII_TANOSHII],
-                 extra=[_r_ichiban, _r_paatii]),
+                 sents=[KUDAMONO_ICHIBAN, RINGO_ICHIBAN, KAZOKU_ICHIBAN, MIKAN_YORI, DENSHA_HOU, PAATII_TANOSHII]),
 )
 
 
 # ---------- Pelajaran 3: latihan lampau dan banding ----------
-@exam_extra
-def _r_shiken(s):
-    reply(s, 'Temanmu bertanya soal ujianmu. Ujiannya mudah:', 'Your friend asks about your exam. It was easy:', SHIKEN_DOU,
-          SHIKEN_KANTAN, [KINOU_AME, PAATII_TANOSHII])
+_r_shiken = R('Temanmu bertanya soal ujianmu. Ujiannya mudah:', 'Your friend asks about your exam. It was easy:', SHIKEN_DOU, SHIKEN_KANTAN, [KINOU_AME, PAATII_TANOSHII])
 
 
-def _r_tenki(s):
-    reply(s, 'Temanmu bertanya soal cuaca kemarin. Tidak begitu dingin:',
-          "Your friend asks about yesterday's weather. It wasn't very cold:", TENKI_DOU, SAMUKUNAKATTA,
-          [KYOU_ATSUI, NATSU_ATSUI])
+_r_tenki = R('Temanmu bertanya soal cuaca kemarin. Tidak begitu dingin:', "Your friend asks about yesterday's weather. It wasn't very cold:", TENKI_DOU, SAMUKUNAKATTA, [KYOU_ATSUI, NATSU_ATSUI])
 
 
-def _r_hayai(s):
-    reply(s, 'Temanmu bertanya mana yang lebih cepat. Menurutmu kereta:', 'Your friend asks which is faster. You think the train is:',
-          DENSHA_BASU_Q, DENSHA_HOU, [DENSHA_YORI, NATSU_HOU])
+_r_hayai = R('Temanmu bertanya mana yang lebih cepat. Menurutmu kereta:', 'Your friend asks which is faster. You think the train is:', DENSHA_BASU_Q, DENSHA_HOU, [DENSHA_YORI, NATSU_HOU])
 
 
 lesson(
     lambda: sesi(sents=[KINOU_SAMUI, KYOU_ATSUI, TENKI_DOU, SAMUKUNAKATTA, KINOU_ATSUI, KINOU_AME, KINOU_AME_NEG,
-                        II_TENKI, KINOU_II_TENKI],
-                 extra=[_s_samui, _r_tenki]),
+                        II_TENKI, KINOU_II_TENKI]),
     lambda: sesi(sents=[PAATII_TANOSHII, PAATII_DOU, AME_PAATII, SHIKEN_KANTAN, SHIKEN_KUNAKATTA, SHIKEN_DOU,
-                        KINOU_AME],
-                 extra=[_r_paatii, _r_shiken]),
+                        KINOU_AME]),
     lambda: sesi(sents=[DENSHA_YORI, NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, DENSHA_BASU_Q, DENSHA_HOU,
-                        KUDAMONO_ICHIBAN, RINGO_ICHIBAN, MIKAN_YORI, KAZOKU_ICHIBAN],
-                 extra=[_r_dochira, _r_hayai]),
+                        KUDAMONO_ICHIBAN, RINGO_ICHIBAN, MIKAN_YORI, KAZOKU_ICHIBAN]),
 )
 
 
 # ---------- Pelajaran 4: gimana kemarin? ----------
-def _s_ii_tenki(s):
-    scene(s, 'Pagi ini cerah. Kamu menyapa tetanggamu soal cuaca.', "It's sunny this morning. You greet your neighbor about the weather.",
-          II_TENKI, [KINOU_AME, TENKI_DOU])
+_s_ii_tenki = SC('Pagi ini cerah. Kamu menyapa tetanggamu soal cuaca.', "It's sunny this morning. You greet your neighbor about the weather.", II_TENKI, [KINOU_AME, TENKI_DOU])
 
 
-def _s_ame_paatii(s):
-    scene(s, 'Kemarin pestanya kehujanan, tapi tetap seru. Kamu bercerita.',
-          'It rained at the party yesterday, but it was still fun. You tell someone.', AME_PAATII,
-          [PAATII_TANOSHII, KINOU_AME_NEG])
+_s_ame_paatii = SC('Kemarin pestanya kehujanan, tapi tetap seru. Kamu bercerita.', 'It rained at the party yesterday, but it was still fun. You tell someone.', AME_PAATII, [PAATII_TANOSHII, KINOU_AME_NEG])
 
 
-def _r_kazoku_ichiban(s):
-    reply(s, 'Temanmu bertanya buah apa yang paling kamu suka. Kamu paling suka apel:',
-          'Your friend asks which fruit you like most. You like apples the most:', KUDAMONO_ICHIBAN, RINGO_ICHIBAN,
-          [MIKAN_YORI, NATSU_HOU])
+_r_kazoku_ichiban = R('Temanmu bertanya buah apa yang paling kamu suka. Kamu paling suka apel:', 'Your friend asks which fruit you like most. You like apples the most:', KUDAMONO_ICHIBAN, RINGO_ICHIBAN, [MIKAN_YORI, NATSU_HOU])
 
 
 lesson(
-    lambda: sesi(sents=[TENKI_DOU, KINOU_SAMUI, SAMUKUNAKATTA, KINOU_II_TENKI, II_TENKI, KINOU_AME, KYOU_ATSUI],
-                 extra=[_s_ii_tenki, _r_tenki, _s_samui]),
+    lambda: sesi(sents=[TENKI_DOU, KINOU_SAMUI, SAMUKUNAKATTA, KINOU_II_TENKI, II_TENKI, KINOU_AME, KYOU_ATSUI]),
     lambda: sesi(sents=[PAATII_DOU, PAATII_TANOSHII, AME_PAATII, SHIKEN_DOU, SHIKEN_KANTAN, SHIKEN_KUNAKATTA,
-                        KINOU_AME_NEG],
-                 extra=[_s_ame_paatii, _r_paatii, _r_shiken]),
-    lambda: sesi(sents=[NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, NATSU_ATSUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI],
-                 extra=[_r_dochira, _r_hayai, _r_kazoku_ichiban]),
+                        KINOU_AME_NEG]),
+    lambda: sesi(sents=[NATSU_FUYU_Q, NATSU_HOU, FUYU_SAMUI, NATSU_ATSUI, DENSHA_BASU_Q, DENSHA_HOU, MIKAN_YORI]),
 )
 end_unit()
 

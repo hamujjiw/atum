@@ -1711,7 +1711,7 @@ def _word_fill(s, new, target, asked):
             break
 
 
-def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGET, gentle=False, kana='', tasks=()):
+def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGET, gentle=False, kana='', tasks=None):
     """Satu sesi: kenalkan kata baru (maksimal 3), kenalkan pola lewat arti kalimat, lalu latihan kalimat.
 
     `fills`: (kalimat, kata kosong, [pengecoh]) yang ditentukan sendiri. `forms`: (asal, hasil, [pengecoh], jenis).
@@ -1722,6 +1722,8 @@ def sesi(new=(), sents=(), card=None, fills=(), forms=(), extra=(), target=TARGE
     if len(new) > INTRO_MAX:
         raise SystemExit(f'{CUR["unit"]}: paling banyak {INTRO_MAX} kata baru per sesi: {new}')
     if strict():
+        if tasks is None:
+            tasks = _auto_tasks(new, sents) if UNIT_CITY.get(CUR['unit']) in AUTO_TASKS else ()
         return strict_sesi(new, sents, card, fills, extra, tasks, target)
     s = Sess(card)
     if letters_mode():
@@ -2009,19 +2011,42 @@ class _Budget:
             self.kinds.add((kind, jp))
 
 
-def task(fn, items, jp):
+TASK_POOL = {}  # unit -> fungsi tugas yang ditulis di unit itu (kota dengan AUTO_TASKS memilih darinya)
+TASK_ALL = {}  # fungsi tugas -> semua butir yang dipakai soalnya (pertanyaan, jawaban, pengecoh)
+TASK_USE = Counter()
+AUTO_TASKS = set()  # kota yang sesi tanpa `tasks=` memilih tugas sendiri dari TASK_POOL unitnya
+
+
+def task(fn, items, jp, all_items=None):
     TASK_ITEMS[fn] = (list(items), jp)
+    TASK_ALL[fn] = set(all_items if all_items is not None else items)
+    TASK_POOL.setdefault(CUR['unit'], []).append(fn)
     return exam_extra(fn)
+
+
+def _items_of(*sents):
+    return {i for x in sents for i in x.items}
 
 
 def R(who, english, line, answer, wrong):
     """Soal tugas balasan: `who` mengucapkan `line`, pengguna memilih balasan `answer`."""
-    return task(lambda s: reply(s, who, english, line, answer, wrong), answer.items, answer.jp)
+    return task(lambda s: reply(s, who, english, line, answer, wrong), answer.items, answer.jp,
+                _items_of(line, answer, *wrong))
 
 
 def SC(text, english, answer, wrong):
     """Soal tugas situasi: "Kamu ... Kamu bilang ...", pengguna memilih kalimat `answer`."""
-    return task(lambda s: scene(s, text, english, answer, wrong), answer.items, answer.jp)
+    return task(lambda s: scene(s, text, english, answer, wrong), answer.items, answer.jp,
+                _items_of(answer, *wrong))
+
+
+def _auto_tasks(new, sents):
+    """Tugas unit ini yang semua butirnya sudah dikenal di sesi ini, yang paling jarang dipakai dulu."""
+    pats = {i for x in sents for i in x.items if i.startswith('pattern:')}
+    avail = set(STRICT_SEEN) | set(new) | pats
+    pool = [fn for fn in TASK_POOL.get(CUR['unit'], []) if TASK_ALL[fn] <= avail]
+    pool.sort(key=lambda fn: TASK_USE[fn])
+    return pool
 
 
 def _role():
@@ -2065,6 +2090,8 @@ def strict_sesi(new, sents, card, fills, extra, tasks, target):
             chosen_tasks.append(fn)
     if len(chosen_tasks) < qt:
         raise SystemExit(f'{where}: soal tugas yang muat batas G16 kurang ({len(chosen_tasks)} dari {qt})')
+    for fn in chosen_tasks:
+        TASK_USE[fn] += 1
     # 1. Kenalkan kata baru.
     intro_kind = {}
     for w in new:

@@ -69,11 +69,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_kureta(s):
-    reply(s, 'Temanmu bertanya siapa yang memberimu camilan. Itu dari nenek:',
-          'Your friend asks who gave you the snacks. They are from your grandma:',
-          DARE_KURETA, OBAASAN_KURETA, [TOMO_KURETA, ZENBU_TABETA])
+_r_kureta = R('Temanmu bertanya siapa yang memberimu camilan. Itu dari nenek:', 'Your friend asks who gave you the snacks. They are from your grandma:', DARE_KURETA, OBAASAN_KURETA, [TOMO_KURETA, ZENBU_TABETA])
 
 
 # ---------- Pelajaran 2: aku bantu, ya ----------
@@ -112,8 +108,7 @@ lesson(
     lambda: sesi(new=[imouto, annai, shoukai],
                  sents=[IMOUTO_YONDE, MACHI_ANNAI, SHOUKAI_SHITE, IMOUTO_SHASHIN, OTOUTO_NAOSHITE, KASA_KASHITE]),
     lambda: sesi(sents=[MACHI_ANNAI, SHOUKAI_SHITE, IMOUTO_SHASHIN, JIBUNDE_NAOSU, NAOSHIMASHOUKA, NUIGURUMI_KURETA,
-                        IMOUTO_YONDE],
-                 extra=[_r_kureta]),
+                        IMOUTO_YONDE]),
 )
 
 
@@ -146,16 +141,10 @@ CARD_TE_MORAU = card('Vてもらいます・Vてくれます',
                      [TOMO_TETSUDATTE, SENSEI_OSHIETE])
 
 
-@exam_extra
-def _r_tetsudai(s):
-    reply(s, 'Temanmu bertanya siapa yang membantumu mengerjakan PR:', 'Your friend asks who helped you with your homework:',
-          DARE_TETSUDATTA, TOMO_TETSUDATTE, [SENSEI_OSHIETE, RINA_KASHITE])
+_r_tetsudai = R('Temanmu bertanya siapa yang membantumu mengerjakan PR:', 'Your friend asks who helped you with your homework:', DARE_TETSUDATTA, TOMO_TETSUDATTE, [SENSEI_OSHIETE, RINA_KASHITE])
 
 
-@exam_extra
-def _s_kasa(s):
-    scene(s, 'Kamu bercerita Mbak Rina meminjamimu payung.', 'You tell someone Rina lent you an umbrella.', RINA_KASHITE,
-          [KASA_KASHITE, TOMO_KURETA])
+_s_kasa = SC('Kamu bercerita Mbak Rina meminjamimu payung.', 'You tell someone Rina lent you an umbrella.', RINA_KASHITE, [KASA_KASHITE, TOMO_KURETA])
 
 
 lesson(
@@ -165,8 +154,7 @@ lesson(
                  sents=[HAHA_JUNBI, CHICHI_TSURETE, SHASHIN_TOTTE_MORAU, JUNBI_SHINAKEREBA, SENSEI_OSHIETE,
                         TOMO_TETSUDATTE]),
     lambda: sesi(sents=[RINA_KASHITE, TANAKA_SETSUMEI, CHICHI_TSURETE, HAHA_JUNBI, SHASHIN_TOTTE_MORAU, MACHI_ANNAI,
-                        DARE_TETSUDATTA],
-                 extra=[_r_tetsudai, _s_kasa]),
+                        DARE_TETSUDATTA]),
 )
 
 
@@ -187,21 +175,16 @@ KEEKI_TSUKUTTE = S('母がケーキを買ってくれました。', 'Ibu membeli
                    'My mom bought a cake for me.', [TE_KURERU, MASHITA])
 
 
-@exam_extra
-def _r_oiwai(s):
-    reply(s, 'Ibumu bertanya hadiah untuk nenek. Kamu usul bunga:', 'Your mom asks about a present for grandma. You suggest flowers:',
-          OIWAI_KAU, HANA_AGEMASHOU, [TEGAMI_KAITE, ZENBU_TABETA])
+_r_oiwai = R('Ibumu bertanya hadiah untuk nenek. Kamu usul bunga:', 'Your mom asks about a present for grandma. You suggest flowers:', OIWAI_KAU, HANA_AGEMASHOU, [TEGAMI_KAITE, ZENBU_TABETA])
 
 
 lesson(
     lambda: sesi(new=[iwai, tegami, yorokobu],
-                 sents=[OBAASAN_TANJOUBI, TEGAMI_KAITE, OIWAI_KAU, HANA_AGEMASHOU, KEEKI_TSUKUTTE],
-                 extra=[_r_oiwai]),
+                 sents=[OBAASAN_TANJOUBI, TEGAMI_KAITE, OIWAI_KAU, HANA_AGEMASHOU, KEEKI_TSUKUTTE]),
     lambda: sesi(sents=[OBAASAN_YOROKONDE, KEEKI_TSUKUTTE, TEGAMI_KAITE, HAHA_JUNBI, OBAASAN_KURETA, IMOUTO_SHASHIN,
                         OIWAI_KAU]),
     lambda: sesi(sents=[OBAASAN_TANJOUBI, OBAASAN_YOROKONDE, TOMO_TETSUDATTE, OTOUTO_NAOSHITE, NANI_KURETA_Q,
-                        CHICHI_TSURETE, HANA_AGEMASHOU],
-                 extra=[_r_tetsudai]),
+                        CHICHI_TSURETE, HANA_AGEMASHOU]),
 )
 end_unit()
 
@@ -261,11 +244,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_tsuitara(s):
-    reply(s, 'Ibumu berpesan sebelum kamu terbang:', 'Your mom says before your flight:', KUUKOU_TSUITARA,
-          S('はい、ついたら電話します。', 'Iya, nanti saya telepon kalau sudah sampai.', "Okay, I'll call when I land.", [TARA]),
-          [AME_FUTTARA, KAETTARA_SHAWAA])
+_r_tsuitara = R('Ibumu berpesan sebelum kamu terbang:', 'Your mom says before your flight:', KUUKOU_TSUITARA, S('はい、ついたら電話します。', 'Iya, nanti saya telepon kalau sudah sampai.', "Okay, I'll call when I land.", [TARA]), [AME_FUTTARA, KAETTARA_SHAWAA])
 
 
 # ---------- Pelajaran 2: seandainya... ----------
@@ -306,10 +285,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_moshi(s):
-    reply(s, 'Temanmu bertanya. Kamu mau beli rumah besar:', 'Your friend asks. You would buy a big house:', TAKARAKUJI_Q,
-          IE_KAU, [INAKA_SUMITAI, AME_FUTTARA])
+_r_moshi = R('Temanmu bertanya. Kamu mau beli rumah besar:', 'Your friend asks. You would buy a big house:', TAKARAKUJI_Q, IE_KAU, [INAKA_SUMITAI, AME_FUTTARA])
 
 
 # ---------- Pelajaran 3: walaupun... ----------
@@ -345,10 +321,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_ganbatte(s):
-    reply(s, 'Gurumu menyemangatimu sebelum ujian:', 'Your teacher cheers you on before the exam:', GANBATTE,
-          GANBARIMASU, [AKIRAMENAIDE, NETEMO_NEMUI])
+_r_ganbatte = R('Gurumu menyemangatimu sebelum ujian:', 'Your teacher cheers you on before the exam:', GANBATTE, GANBARIMASU, [AKIRAMENAIDE, NETEMO_NEMUI])
 
 
 # ---------- Pelajaran 4: mimpiku ----------
@@ -369,22 +342,16 @@ RYUUGAKU_MAE = S('りゅうがくするまえに、たくさんべんきょう�
                  'Before studying abroad, I have to study a lot.', [NAKEREBA])
 
 
-@exam_extra
-def _r_yume(s):
-    reply(s, 'Teman barumu bertanya. Kamu ingin jadi guru bahasa Jepang:', 'Your new friend asks. You want to be a Japanese teacher:',
-          YUME_Q, NIHONGO_SENSEI, [GANBARIMASU, INAKA_SUMITAI])
+_r_yume = R('Teman barumu bertanya. Kamu ingin jadi guru bahasa Jepang:', 'Your new friend asks. You want to be a Japanese teacher:', YUME_Q, NIHONGO_SENSEI, [GANBARIMASU, INAKA_SUMITAI])
 
 
 lesson(
     lambda: sesi(new=[yume, ryuugaku],
-                 sents=[YUME_RYUUGAKU, YUME_Q, NIHONGO_SENSEI, DEKITARA, GANBATTARA],
-                 extra=[_r_yume]),
+                 sents=[YUME_RYUUGAKU, YUME_Q, NIHONGO_SENSEI, DEKITARA, GANBATTARA]),
     lambda: sesi(new=[takusan],
-                 sents=[RYUUGAKU_MAE, DEKITARA, GANBATTARA, YUME_RYUUGAKU, AKIRAMENAIDE, TAKARAKUJI_Q],
-                 extra=[_r_moshi]),
+                 sents=[RYUUGAKU_MAE, DEKITARA, GANBATTARA, YUME_RYUUGAKU, AKIRAMENAIDE, TAKARAKUJI_Q]),
     lambda: sesi(sents=[YUME_Q, NIHONGO_SENSEI, KUUKOU_TSUITARA, AME_FUTTEMO, IKURA_BENKYOU, OKANEMOCHI,
-                        RYUUGAKU_MAE],
-                 extra=[_r_ganbatte, _r_tsuitara]),
+                        RYUUGAKU_MAE]),
 )
 kanji('億', 'seratus juta', 'hundred million', 'オク', '')
 end_unit()

@@ -80,10 +80,7 @@ lesson(
 )
 
 
-@exam_extra
-def _s_shinpai(s):
-    scene(s, 'Temanmu cemas soal ujian. Kamu menenangkannya.', "Your friend is anxious about an exam. You reassure them.",
-          SHINPAI_NAIDE, [DAIJOUBU_Q, SAWARANAIDE])
+_s_shinpai = SC('Temanmu cemas soal ujian. Kamu menenangkannya.', "Your friend is anxious about an exam. You reassure them.", SHINPAI_NAIDE, [DAIJOUBU_Q, SAWARANAIDE])
 
 
 # ---------- Pelajaran 2: harus atau tidak perlu? ----------
@@ -132,10 +129,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_harau(s):
-    reply(s, 'Kamu petugas museum. Pengunjung bertanya. Masuknya gratis:', 'You work at a museum. A visitor asks. Entry is free:', HARAU_Q, HARAWANAKUTE,
-          [REPOOTO_DASU, KUJI_MADENI])
+_r_harau = R('Kamu petugas museum. Pengunjung bertanya. Masuknya gratis:', 'You work at a museum. A visitor asks. Entry is free:', HARAU_Q, HARAWANAKUTE, [REPOOTO_DASU, KUJI_MADENI])
 
 
 # ---------- Pelajaran 3: bisa dan hobi ----------
@@ -182,16 +176,10 @@ lesson(
 )
 
 
-@exam_extra
-def _r_shumi(s):
-    reply(s, 'Teman barumu bertanya. Kamu suka menonton film:', 'Your new friend asks. You love watching movies:', SHUMI_Q,
-          SHUMI_EIGA, [PIANO_DEKIRU, UTA_JOUZU])
+_r_shumi = R('Teman barumu bertanya. Kamu suka menonton film:', 'Your new friend asks. You love watching movies:', SHUMI_Q, SHUMI_EIGA, [PIANO_DEKIRU, UTA_JOUZU])
 
 
-@exam_extra
-def _r_oyogu(s):
-    reply(s, 'Temanmu bertanya. Kamu tidak bisa berenang:', "Your friend asks. You can't swim:", OYOGU_DEKIRU_Q,
-          IIE_DEKINAI, [NIHONGO_DEKIRU, ZEHI_IKITAI])
+_r_oyogu = R('Temanmu bertanya. Kamu tidak bisa berenang:', "Your friend asks. You can't swim:", OYOGU_DEKIRU_Q, IIE_DEKINAI, [NIHONGO_DEKIRU, ZEHI_IKITAI])
 
 
 # ---------- Pelajaran 4: di dokter ----------
@@ -213,27 +201,18 @@ NETSU_YASUMU = S('ねつがありますから、しごとを休みます。', 'K
                  "I have a fever, so I'm taking the day off work.", [KARA])
 
 
-@exam_extra
-def _r_isha(s):
-    reply(s, 'Dokter bertanya. Tenggorokanmu sakit:', 'The doctor asks. Your throat hurts:', DOU_SHIMASHITA, NODO_ITAI,
-          [NETSU_YASUMU, KUSURI_NONDE])
+_r_isha = R('Dokter bertanya. Tenggorokanmu sakit:', 'The doctor asks. Your throat hurts:', DOU_SHIMASHITA, NODO_ITAI, [NETSU_YASUMU, KUSURI_NONDE])
 
 
-@exam_extra
-def _r_kusuri(s):
-    reply(s, 'Kamu dokternya. Pasien bertanya soal obat. Obatnya cukup tiga hari:', "You're the doctor. A patient asks about the medicine. Three days is enough:",
-          MAINICHI_KUSURI, MIKKA_NOMU, [OFURO_NAIDE, NODO_ITAI])
+_r_kusuri = R('Kamu dokternya. Pasien bertanya soal obat. Obatnya cukup tiga hari:', "You're the doctor. A patient asks about the medicine. Three days is enough:", MAINICHI_KUSURI, MIKKA_NOMU, [OFURO_NAIDE, NODO_ITAI])
 
 
 lesson(
     lambda: sesi(new=[nodo, itai, netsu],
-                 sents=[NODO_ITAI, NETSU_ARU, DOU_SHIMASHITA, KUSURI_NONDE, NETSU_YASUMU, KAZE_KUSURI],
-                 extra=[_r_isha]),
+                 sents=[NODO_ITAI, NETSU_ARU, DOU_SHIMASHITA, KUSURI_NONDE, NETSU_YASUMU, KAZE_KUSURI]),
     lambda: sesi(new=[ofuro],
-                 sents=[OFURO_NAIDE, MAINICHI_KUSURI, MIKKA_NOMU, KUSURI_NONDE, SHINPAI_NAIDE, DAIJOUBU_YO],
-                 extra=[_r_kusuri]),
-    lambda: sesi(sents=[NETSU_YASUMU, HARAWANAKUTE, REPOOTO_DASU, NERU_MAE, SHUMI_UTA, PASU_NAIDE, OYOGU_DEKIRU_Q],
-                 extra=[_r_oyogu, _s_shinpai, _r_harau]),
+                 sents=[OFURO_NAIDE, MAINICHI_KUSURI, MIKKA_NOMU, KUSURI_NONDE, SHINPAI_NAIDE, DAIJOUBU_YO]),
+    lambda: sesi(sents=[NETSU_YASUMU, HARAWANAKUTE, REPOOTO_DASU, NERU_MAE, SHUMI_UTA, PASU_NAIDE, OYOGU_DEKIRU_Q]),
 )
 end_unit()
 
@@ -305,10 +284,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_itta(s):
-    reply(s, 'Temanmu bertanya. Kamu sudah sekali ke Jepang:', "Your friend asks. You've been to Japan once:",
-          NIHON_ITTA_Q, HAI_ICHIDO, [ICHIDO_MO, FUJI_MITAI])
+_r_itta = R('Temanmu bertanya. Kamu sudah sekali ke Jepang:', "Your friend asks. You've been to Japan once:", NIHON_ITTA_Q, HAI_ICHIDO, [ICHIDO_MO, FUJI_MITAI])
 
 
 # ---------- Pelajaran 2: ini dan itu ----------
@@ -346,15 +322,11 @@ lesson(
     lambda: sesi(new=[yasuminohi, geemu],
                  sents=[YASUMI_NANI_Q, GEEMU_TARI, GEEMU_SUKI, YASUMI_TARI, SOUJI_TARI, KINOU_TARI]),
     lambda: sesi(new=[gitaa],
-                 sents=[GITAA_TARI, YASUMI_TARI, KINOU_TARI, SOUJI_NAKEREBA, ONSEN_HAITTA, GEEMU_TARI, SENTAKU_Q],
-                 extra=[_r_itta]),
+                 sents=[GITAA_TARI, YASUMI_TARI, KINOU_TARI, SOUJI_NAKEREBA, ONSEN_HAITTA, GEEMU_TARI, SENTAKU_Q]),
 )
 
 
-@exam_extra
-def _r_yasumi(s):
-    reply(s, 'Temanmu bertanya soal hari liburmu:', 'Your friend asks about your days off:', YASUMI_NANI_Q, GEEMU_TARI,
-          [SOUJI_NAKEREBA, GEEMU_SUKI])
+_r_yasumi = R('Temanmu bertanya soal hari liburmu:', 'Your friend asks about your days off:', YASUMI_NANI_Q, GEEMU_TARI, [SOUJI_NAKEREBA, GEEMU_SUKI])
 
 
 # ---------- Pelajaran 3: jadi... ----------
@@ -392,15 +364,11 @@ lesson(
     lambda: sesi(new=[shourai, pairotto],
                  sents=[SHOURAI_Q, PAIROTTO, NIHONGO_JOUZU_NARU, HATACHI, SENSEI_NARITAI, GENKI_NARU]),
     lambda: sesi(new=[otona],
-                 sents=[OTONA_NARITAI, HEYA_KIREI, ATSUKU_NARU, NIHONGO_JOUZU_NARU, SOUJI_TARI, SHOURAI_Q, HATACHI],
-                 extra=[_r_yasumi]),
+                 sents=[OTONA_NARITAI, HEYA_KIREI, ATSUKU_NARU, NIHONGO_JOUZU_NARU, SOUJI_TARI, SHOURAI_Q, HATACHI]),
 )
 
 
-@exam_extra
-def _r_shourai(s):
-    reply(s, 'Gurumu bertanya cita-citamu. Kamu ingin jadi pilot:', 'Your teacher asks about your dream job. You want to be a pilot:',
-          SHOURAI_Q, PAIROTTO, [GENKI_NARU, HEYA_KIREI])
+_r_shourai = R('Gurumu bertanya cita-citamu. Kamu ingin jadi pilot:', 'Your teacher asks about your dream job. You want to be a pilot:', SHOURAI_Q, PAIROTTO, [GENKI_NARU, HEYA_KIREI])
 
 
 # ---------- Pelajaran 4: ngobrol santai ----------
@@ -431,28 +399,20 @@ CARD_FUTSUU = card('Bentuk biasa',
                    [ASHITA_HIMA, EIGA_MINAI], 'Plain form')
 
 
-@exam_extra
-def _r_hima(s):
-    reply(s, 'Teman dekatmu bertanya santai. Besok kamu senggang:', "Your close friend asks casually. You're free tomorrow:",
-          ASHITA_HIMA, UN_HIMA, [UUN_IKANAI, EIGA_MITA])
+_r_hima = R('Teman dekatmu bertanya santai. Besok kamu senggang:', "Your close friend asks casually. You're free tomorrow:", ASHITA_HIMA, UN_HIMA, [UUN_IKANAI, EIGA_MITA])
 
 
-@exam_extra
-def _r_eiga(s):
-    reply(s, 'Teman dekatmu mengajak nonton film. Kamu mau:', 'Your close friend asks you to a movie. You want to go:',
-          EIGA_MINAI, UN_MIRU, [UUN_OISHIKUNAI, KINOU_NANI_SHITA])
+_r_eiga = R('Teman dekatmu mengajak nonton film. Kamu mau:', 'Your close friend asks you to a movie. You want to go:', EIGA_MINAI, UN_MIRU, [UUN_OISHIKUNAI, KINOU_NANI_SHITA])
 
 
 lesson(
     lambda: sesi(new=[hima], card=CARD_FUTSUU,
                  sents=[ASHITA_HIMA, UN_HIMA, EIGA_MINAI, UN_MIRU, KINOU_NANI_SHITA, EIGA_MITA]),
     lambda: sesi(new=[keeki],
-                 sents=[KEEKI_OISHII, UUN_OISHIKUNAI, ISOGASHII_Q, UUN_DAIJOUBU, ASHITA_IKU_Q, UUN_IKANAI],
-                 extra=[_r_hima]),
+                 sents=[KEEKI_OISHII, UUN_OISHIKUNAI, ISOGASHII_Q, UUN_DAIJOUBU, ASHITA_IKU_Q, UUN_IKANAI]),
     lambda: sesi(new=[sugoi, kawaii],
                  sents=[NEKO_KAWAII, SUGOI_NE, EIGA_MITA, ASHITA_IKU_Q, UN_HIMA, KEEKI_OISHII, UUN_IKANAI],
-                 extra=[_r_eiga, change_to(POLITE_EIGA, 'plain', 'きのうえいがを見た。',
-                                           ['きのうえいがを見る。', 'きのうえいがを見ない。'], [FUTSUU])]),
+                 extra=[change_to(POLITE_EIGA, 'plain', 'きのうえいがを見た。', ['きのうえいがを見る。', 'きのうえいがを見ない。'], [FUTSUU])]),
 )
 kanji('度', 'kali; derajat', 'times; degree', 'ド、ト', 'たび')
 end_unit()

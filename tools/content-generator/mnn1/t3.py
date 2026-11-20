@@ -93,10 +93,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_nande(s):
-    reply(s, 'Temanmu bertanya. Kamu makan pakai sumpit:', "Your friend asks. You're eating with chopsticks:",
-          NANDE_TABE, HASHI_TABE, [SUPUUN_GOHAN, HASAMI_DESU])
+_r_nande = R('Temanmu bertanya. Kamu makan pakai sumpit:', "Your friend asks. You're eating with chopsticks:", NANDE_TABE, HASHI_TABE, [SUPUUN_GOHAN, HASAMI_DESU])
 
 
 # ---------- Pelajaran 2: memberi dan menerima ----------
@@ -151,10 +148,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_morai(s):
-    reply(s, 'Temanmu bertanya soal hadiahmu. Hadiah itu dari Mas Kim:', 'Your friend asks about your present. It was from Kim:',
-          DARE_MORAI, KIM_MORAI, [HAHA_AGE, PURE_AGE])
+_r_morai = R('Temanmu bertanya soal hadiahmu. Hadiah itu dari Mas Kim:', 'Your friend asks about your present. It was from Kim:', DARE_MORAI, KIM_MORAI, [HAHA_AGE, PURE_AGE])
 
 
 # ---------- Pelajaran 3: sudah atau belum? ----------
@@ -199,10 +193,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_mou(s):
-    reply(s, 'Temanmu bertanya. Kamu belum makan siang:', "Your friend asks. You haven't had lunch yet:", MOU_HIRU_Q,
-          IIE_MADA, [HAI_MOU, KOREKARA_SHUKU])
+_r_mou = R('Temanmu bertanya. Kamu belum makan siang:', "Your friend asks. You haven't had lunch yet:", MOU_HIRU_Q, IIE_MADA, [HAI_MOU, KOREKARA_SHUKU])
 
 
 # ---------- Pelajaran 4: oleh-oleh ----------
@@ -233,36 +224,24 @@ OTOUSAN_Q = S('お父さんに何をもらいましたか。', 'Anda menerima ap
 CHICHI_TOKEI = S('父にとけいをもらいました。', 'Saya menerima jam dari ayah.', 'I got a watch from my dad.', [MORAU, MASHITA])
 
 
-@exam_extra
-def _r_douzo(s):
-    reply(s, 'Temanmu memberimu oleh-oleh:', 'Your friend gives you a souvenir:', OMIYAGE_DOUZO, ARIGATOU_S,
-          [IIE_MADA, OMIYAGE_KAI])
+_r_douzo = R('Temanmu memberimu oleh-oleh:', 'Your friend gives you a souvenir:', OMIYAGE_DOUZO, ARIGATOU_S, [IIE_MADA, OMIYAGE_KAI])
 
 
-@exam_extra
-def _r_mizu(s):
-    reply(s, 'Di warung, pelayan menawarimu air. Kamu sudah punya teh:',
-          'At the eatery, the staff offers you water. You already have tea:',
-          OCHA_DOUZO, MIZU_DAIJOUBU, [GOCHI_S, IIE_MADA])
+_r_mizu = R('Di warung, pelayan menawarimu air. Kamu sudah punya teh:', 'At the eatery, the staff offers you water. You already have tea:', OCHA_DOUZO, MIZU_DAIJOUBU, [GOCHI_S, IIE_MADA])
 
 
-@exam_extra
-def _s_omiyage(s):
-    scene(s, 'Kamu memberi oleh-oleh kepada temanmu.', "You're giving a souvenir to your friend.", OMIYAGE_DOUZO,
-          [OMIYAGE_KAI, ARIGATOU_S])
+_s_omiyage = SC('Kamu memberi oleh-oleh kepada temanmu.', "You're giving a souvenir to your friend.", OMIYAGE_DOUZO, [OMIYAGE_KAI, ARIGATOU_S])
 
 
 lesson(
     lambda: sesi(new=['vocab:tokei', douzo],
-                 sents=[OMIYAGE_DOUZO, ARIGATOU_S, OMIYAGE_KAI, TOMO_HANA, PURE_AGE],
-                 extra=[_r_douzo]),
+                 sents=[OMIYAGE_DOUZO, ARIGATOU_S, OMIYAGE_KAI, TOMO_HANA, PURE_AGE]),
     lambda: sesi(new=[ryokou, okaasan, otousan],
-                 sents=[RYOKOU_OMIYAGE, OKAASAN_AGE, HAI_HAHA, OTOUSAN_Q, CHICHI_TOKEI, HAHA_MORAI],
-                 extra=[_s_omiyage]),
+                 sents=[RYOKOU_OMIYAGE, OKAASAN_AGE, HAI_HAHA, OTOUSAN_Q, CHICHI_TOKEI, HAHA_MORAI]),
     lambda: sesi(new=[itadaki, gochisou, daijoubu],
                  sents=[ITADAKI_S, GOCHI_S, DAIJOUBU_S, MIZU_DAIJOUBU, OCHA_DOUZO, MOU_HIRU_Q, KOREKARA_TABE,
                         RYOKOU_OMIYAGE],
-                 extra=[_r_mou, _r_mizu, change(HAI_HAHA, 'neg')]),
+                 extra=[change(HAI_HAHA, 'neg')]),
 )
 end_unit()
 
@@ -348,10 +327,7 @@ lesson(
 )
 
 
-@exam_extra
-def _s_takai(s):
-    scene(s, 'Harga jam itu tinggi sekali. Kamu kaget.', 'That watch is really pricey. You are surprised.',
-          TAKAI_TOKEI_NE, [PEN_YASUI, TAKAKUNAI])
+_s_takai = SC('Harga jam itu tinggi sekali. Kamu kaget.', 'That watch is really pricey. You are surprised.', TAKAI_TOKEI_NE, [PEN_YASUI, TAKAKUNAI])
 
 
 # ---------- Pelajaran 2: kota yang tenang ----------
@@ -404,73 +380,49 @@ lesson(
 )
 
 
-@exam_extra
-def _r_dou(s):
-    reply(s, 'Temanmu bertanya. Menurutmu bahasa Jepang seru sekali:', 'Your friend asks. You think Japanese is really fun:',
-          NIHONGO_DOU, TOTEMO_OMOSHIROI, [AMARI_TAKAKUNAI, MACHI_NEG])
+_r_dou = R('Temanmu bertanya. Menurutmu bahasa Jepang seru sekali:', 'Your friend asks. You think Japanese is really fun:', NIHONGO_DOU, TOTEMO_OMOSHIROI, [AMARI_TAKAKUNAI, MACHI_NEG])
 
 
 # ---------- Pelajaran 3: latihan kata sifat ----------
-def _r_pc(s):
-    reply(s, 'Temanmu bertanya soal komputermu. Komputermu sudah lama:', 'Your friend asks about your computer. It is old:',
-          ATARASHII_PC_Q, PC_FURUI, [ATARASHII_KABAN, CHIISAI_KURUMA])
+_r_pc = R('Temanmu bertanya soal komputermu. Komputermu sudah lama:', 'Your friend asks about your computer. It is old:', ATARASHII_PC_Q, PC_FURUI, [ATARASHII_KABAN, CHIISAI_KURUMA])
 
 
-@exam_extra
-def _r_machi_dou(s):
-    reply(s, 'Temanmu bertanya soal kotamu. Kotamu cantik sekali:', 'Your friend asks about your town. It is really pretty:',
-          MACHI_DOU, MACHI_TOTEMO, [MACHI_NEG, EKI_NIGIYAKA])
+_r_machi_dou = R('Temanmu bertanya soal kotamu. Kotamu cantik sekali:', 'Your friend asks about your town. It is really pretty:', MACHI_DOU, MACHI_TOTEMO, [MACHI_NEG, EKI_NIGIYAKA])
 
 
-def _r_shizuka(s):
-    reply(s, 'Temanmu bertanya. Toko itu agak ramai:', 'Your friend asks. That shop is a bit busy:', KYOU_SHIZUKA_Q,
-          AMARI_SHIZUKA_NEG, [SHIZUKA_KYOU, HANA_KIREI])
+_r_shizuka = R('Temanmu bertanya. Toko itu agak ramai:', 'Your friend asks. That shop is a bit busy:', KYOU_SHIZUKA_Q, AMARI_SHIZUKA_NEG, [SHIZUKA_KYOU, HANA_KIREI])
 
 
 lesson(
     lambda: sesi(sents=[KURUMA_TAKAI, PEN_YASUI, ATARASHII_KABAN, KABAN_OOKII, CHIISAI_KURUMA, GAKKOU_FURUI, PC_FURUI,
-                        OOKII_EKI, TAKAKUNAI, ATARASHII_PC_Q],
-                 extra=[_s_takai, _r_pc]),
+                        OOKII_EKI, TAKAKUNAI, ATARASHII_PC_Q]),
     lambda: sesi(sents=[EIGA_OMOSHIROI, HON_KUNAI, GOHAN_OISHII, TSUMARANAI_EIGA, HANA_KIREI, KIREI_HANA,
                         EKI_NIGIYAKA, SHIZUKA_KYOU, KYOU_SHIZUKA_Q, MACHI_SHIZUKA],
-                 extra=[_r_shizuka, change(GOHAN_OISHII, 'neg')]),
+                 extra=[change(GOHAN_OISHII, 'neg')]),
     lambda: sesi(sents=[YAMADA_SHINSETSU, YUUMEI_MACHI_Q, SHINSETSU_SENSEI, MACHI_NEG, NIHONGO_DOU, TOTEMO_OMOSHIROI,
-                        AMARI_TAKAKUNAI, MACHI_TOTEMO, AMARI_SHIZUKA_NEG, MACHI_DOU],
-                 extra=[_r_dou, _r_machi_dou]),
+                        AMARI_TAKAKUNAI, MACHI_TOTEMO, AMARI_SHIZUKA_NEG, MACHI_DOU]),
 )
 
 
 # ---------- Pelajaran 4: bagaimana kotanya? ----------
-def _s_hana(s):
-    scene(s, 'Kamu melihat bunga yang cantik di taman dan bilang ke temanmu.',
-          'You see some pretty flowers in the park and say so to your friend.', KIREI_HANA, [HANA_KIREI, SHIZUKA_KYOU])
+_s_hana = SC('Kamu melihat bunga yang cantik di taman dan bilang ke temanmu.', 'You see some pretty flowers in the park and say so to your friend.', KIREI_HANA, [HANA_KIREI, SHIZUKA_KYOU])
 
 
-def _s_eki(s):
-    scene(s, 'Kamu baru sampai di stasiun yang sangat besar dan kagum.', 'You just arrived at a huge station and are amazed.',
-          OOKII_EKI, [EKI_NIGIYAKA, GAKKOU_FURUI])
+_s_eki = SC('Kamu baru sampai di stasiun yang sangat besar dan kagum.', 'You just arrived at a huge station and are amazed.', OOKII_EKI, [EKI_NIGIYAKA, GAKKOU_FURUI])
 
 
-def _s_sensei(s):
-    scene(s, 'Kamu bercerita ke temanmu bahwa gurumu yang baru baik hati.',
-          'You tell your friend that your new teacher is kind.', SHINSETSU_SENSEI, [YUUMEI_MACHI_Q, TSUMARANAI_EIGA])
+_s_sensei = SC('Kamu bercerita ke temanmu bahwa gurumu yang baru baik hati.', 'You tell your friend that your new teacher is kind.', SHINSETSU_SENSEI, [YUUMEI_MACHI_Q, TSUMARANAI_EIGA])
 
 
-def _s_eiga(s):
-    scene(s, 'Kamu baru selesai menonton film yang membosankan dan bercerita ke temanmu.',
-          'You just watched a boring movie and tell your friend about it.', TSUMARANAI_EIGA,
-          [EIGA_OMOSHIROI, TOTEMO_OMOSHIROI])
+_s_eiga = SC('Kamu baru selesai menonton film yang membosankan dan bercerita ke temanmu.', 'You just watched a boring movie and tell your friend about it.', TSUMARANAI_EIGA, [EIGA_OMOSHIROI, TOTEMO_OMOSHIROI])
 
 
 lesson(
-    lambda: sesi(sents=[MACHI_DOU, MACHI_TOTEMO, MACHI_SHIZUKA, MACHI_NEG, YUUMEI_MACHI_Q, OOKII_EKI, EKI_NIGIYAKA],
-                 extra=[_r_machi_dou, _s_eki, _s_hana]),
+    lambda: sesi(sents=[MACHI_DOU, MACHI_TOTEMO, MACHI_SHIZUKA, MACHI_NEG, YUUMEI_MACHI_Q, OOKII_EKI, EKI_NIGIYAKA]),
     lambda: sesi(sents=[NIHONGO_DOU, TOTEMO_OMOSHIROI, AMARI_TAKAKUNAI, SHINSETSU_SENSEI, YAMADA_SHINSETSU,
-                        TAKAI_TOKEI_NE, TAKAKUNAI],
-                 extra=[_r_dou, _s_sensei, _s_takai]),
+                        TAKAI_TOKEI_NE, TAKAKUNAI]),
     lambda: sesi(sents=[EIGA_OMOSHIROI, TSUMARANAI_EIGA, HON_KUNAI, GOHAN_OISHII, KYOU_SHIZUKA_Q, AMARI_SHIZUKA_NEG,
-                        SHIZUKA_KYOU],
-                 extra=[_r_shizuka, _r_pc, _s_eiga]),
+                        SHIZUKA_KYOU]),
 )
 
 end_unit()
@@ -557,16 +509,10 @@ lesson(
 )
 
 
-@exam_extra
-def _r_suki(s):
-    reply(s, 'Temanmu bertanya. Kamu suka sekali sepak bola:', 'Your friend asks. You love soccer:', SAKKAA_SUKI_Q,
-          HAI_TOTEMO_SUKI, [SHUKUDAI_KIRAI, SUKOSHI_WAKARU])
+_r_suki = R('Temanmu bertanya. Kamu suka sekali sepak bola:', 'Your friend asks. You love soccer:', SAKKAA_SUKI_Q, HAI_TOTEMO_SUKI, [SHUKUDAI_KIRAI, SUKOSHI_WAKARU])
 
 
-@exam_extra
-def _r_kanji(s):
-    reply(s, 'Gurumu bertanya. Kamu baru sedikit mengerti kanji:', 'Your teacher asks. You only understand a little kanji:',
-          KANJI_WAKARU_Q, SUKOSHI_WAKARU, [HAI_TOTEMO_SUKI, EIGO_WAKARU])
+_r_kanji = R('Gurumu bertanya. Kamu baru sedikit mengerti kanji:', 'Your teacher asks. You only understand a little kanji:', KANJI_WAKARU_Q, SUKOSHI_WAKARU, [HAI_TOTEMO_SUKI, EIGO_WAKARU])
 
 
 # ---------- Pelajaran 4: kenapa? ----------
@@ -614,93 +560,62 @@ CARD_DONNA = card('どんなN・〜が、〜',
                   [DONNA_EIGA, MUZUKASHII_GA])
 
 
-@exam_extra
-def _r_doushite(s):
-    reply(s, 'Temanmu bertanya kenapa kamu tidak datang. Kamu tidak punya waktu:',
-          "Your friend asks why you didn't come. You didn't have time:", DOUSHITE_Q, JIKAN_KARA,
-          [ASHITA_JIKAN, YOKU_WAKARU])
+_r_doushite = R('Temanmu bertanya kenapa kamu tidak datang. Kamu tidak punya waktu:', "Your friend asks why you didn't come. You didn't have time:", DOUSHITE_Q, JIKAN_KARA, [ASHITA_JIKAN, YOKU_WAKARU])
 
 
-@exam_extra
-def _r_donna(s):
-    reply(s, 'Temanmu bertanya soal kotamu. Kotamu tenang:', 'Your friend asks about your town. It is quiet:',
-          DONNA_MACHI, SHIZUKA_MACHI, [MACHI_NEG, NIHONGO_DOU])
+_r_donna = R('Temanmu bertanya soal kotamu. Kotamu tenang:', 'Your friend asks about your town. It is quiet:', DONNA_MACHI, SHIZUKA_MACHI, [MACHI_NEG, NIHONGO_DOU])
 
 
 lesson(
     lambda: sesi(new=[doushite, jikan, aru], card=CARD_KARA,
                  sents=[JIKAN_Q, KYOU_JIKAN_NEG, DOUSHITE_Q, JIKAN_KARA, ASHITA_JIKAN, SHIGOTO_KARA]),
     lambda: sesi(new=[isogashii, zenzen, yoku],
-                 sents=[ISOGASHII_KARA, ZENZEN_WAKARANAI, YOKU_EIGA, YOKU_WAKARU, DOUSHITE_ISOGASHII, JIKAN_KARA],
-                 extra=[_r_doushite]),
+                 sents=[ISOGASHII_KARA, ZENZEN_WAKARANAI, YOKU_EIGA, YOKU_WAKARU, DOUSHITE_ISOGASHII, JIKAN_KARA]),
     lambda: sesi(new=[donna, muzukashii], card=CARD_DONNA,
-                 sents=[DONNA_EIGA, OMOSHIROI_EIGA_SUKI, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI, ONGAKU_SUKI],
-                 extra=[_r_donna, _r_suki]),
+                 sents=[DONNA_EIGA, OMOSHIROI_EIGA_SUKI, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI, ONGAKU_SUKI]),
 )
 
 
 # ---------- Pelajaran 3: latihan suka dan alasan ----------
-def _r_eiga_suki(s):
-    reply(s, 'Temanmu bertanya. Kamu suka film yang lucu:', 'Your friend asks. You like funny movies:', DONNA_EIGA,
-          OMOSHIROI_EIGA_SUKI, [EIGA_SUKI_Q, YOKU_EIGA])
+_r_eiga_suki = R('Temanmu bertanya. Kamu suka film yang lucu:', 'Your friend asks. You like funny movies:', DONNA_EIGA, OMOSHIROI_EIGA_SUKI, [EIGA_SUKI_Q, YOKU_EIGA])
 
 
-@exam_extra
-def _r_isogashii(s):
-    reply(s, 'Temanmu bertanya kenapa kamu sibuk. Ada pekerjaan:', 'Your friend asks why you are busy. You have work:',
-          DOUSHITE_ISOGASHII, SHIGOTO_KARA, [JIKAN_Q, ASHITA_JIKAN])
+_r_isogashii = R('Temanmu bertanya kenapa kamu sibuk. Ada pekerjaan:', 'Your friend asks why you are busy. You have work:', DOUSHITE_ISOGASHII, SHIGOTO_KARA, [JIKAN_Q, ASHITA_JIKAN])
 
 
-def _r_jikan(s):
-    reply(s, 'Temanmu bertanya. Hari ini kamu tidak sempat:', "Your friend asks. You don't have time today:", JIKAN_Q,
-          KYOU_JIKAN_NEG, [ASHITA_JIKAN, YOKU_WAKARU])
+_r_jikan = R('Temanmu bertanya. Hari ini kamu tidak sempat:', "Your friend asks. You don't have time today:", JIKAN_Q, KYOU_JIKAN_NEG, [ASHITA_JIKAN, YOKU_WAKARU])
 
 
 lesson(
     lambda: sesi(sents=[ONGAKU_SUKI, SAKKAA_SUKI_Q, HAI_TOTEMO_SUKI, SHUKUDAI_KIRAI, EIGA_SUKI_Q, ONGAKU_KIRAI_NEG,
-                        RYOURI_SUKI, RINA_RYOURI, W_RYOURI_HETA, NIHONGO_JOUZU],
-                 extra=[_r_suki, _r_eiga_suki]),
+                        RYOURI_SUKI, RINA_RYOURI, W_RYOURI_HETA, NIHONGO_JOUZU]),
     lambda: sesi(sents=[KANJI_WAKARU_Q, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, EIGO_WAKARU, KANJI_WAKARANAI,
-                        ZENZEN_WAKARANAI, YOKU_WAKARU, KIM_SAKKAA, JIKAN_Q, KYOU_JIKAN_NEG],
-                 extra=[_r_kanji, _r_jikan]),
+                        ZENZEN_WAKARANAI, YOKU_WAKARU, KIM_SAKKAA, JIKAN_Q, KYOU_JIKAN_NEG]),
     lambda: sesi(sents=[DOUSHITE_Q, JIKAN_KARA, ISOGASHII_KARA, ASHITA_JIKAN, DOUSHITE_ISOGASHII, SHIGOTO_KARA,
-                        DONNA_EIGA, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI],
-                 extra=[_r_doushite, _r_isogashii]),
+                        DONNA_EIGA, MUZUKASHII_GA, DONNA_MACHI, SHIZUKA_MACHI]),
 )
 
 
 # ---------- Pelajaran 4: hobimu apa? ----------
-def _s_jouzu(s):
-    scene(s, 'Temanmu baru saja bicara bahasa Jepang dengan lancar. Kamu memujinya.',
-          'Your friend just spoke Japanese smoothly. You compliment them.', NIHONGO_JOUZU, [EIGO_WAKARU, SUKOSHI_WAKARU])
+_s_jouzu = SC('Temanmu baru saja bicara bahasa Jepang dengan lancar. Kamu memujinya.', 'Your friend just spoke Japanese smoothly. You compliment them.', NIHONGO_JOUZU, [EIGO_WAKARU, SUKOSHI_WAKARU])
 
 
-def _s_heta(s):
-    scene(s, 'Temanmu memintamu memasak. Kamu bilang kamu payah memasak.',
-          "Your friend asks you to cook. You say you're bad at cooking.", W_RYOURI_HETA, [RYOURI_SUKI, RINA_RYOURI])
+_s_heta = SC('Temanmu memintamu memasak. Kamu bilang kamu payah memasak.', "Your friend asks you to cook. You say you're bad at cooking.", W_RYOURI_HETA, [RYOURI_SUKI, RINA_RYOURI])
 
 
-def _r_nihongo(s):
-    reply(s, 'Gurumu bertanya pendapatmu soal bahasa Jepang. Sulit, tapi seru:',
-          'Your teacher asks what you think of Japanese. Hard, but fun:', NIHONGO_DOU, MUZUKASHII_GA,
-          [ZENZEN_WAKARANAI, SHUKUDAI_KIRAI])
+_r_nihongo = R('Gurumu bertanya pendapatmu soal bahasa Jepang. Sulit, tapi seru:', 'Your teacher asks what you think of Japanese. Hard, but fun:', NIHONGO_DOU, MUZUKASHII_GA, [ZENZEN_WAKARANAI, SHUKUDAI_KIRAI])
 
 
-def _r_eiga_q(s):
-    reply(s, 'Temanmu bertanya. Kamu sering menonton film:', 'Your friend asks. You watch movies a lot:', EIGA_SUKI_Q,
-          YOKU_EIGA, [ONGAKU_KIRAI_NEG, KANJI_WAKARANAI])
+_r_eiga_q = R('Temanmu bertanya. Kamu sering menonton film:', 'Your friend asks. You watch movies a lot:', EIGA_SUKI_Q, YOKU_EIGA, [ONGAKU_KIRAI_NEG, KANJI_WAKARANAI])
 
 
 lesson(
     lambda: sesi(sents=[ONGAKU_SUKI, EIGA_SUKI_Q, YOKU_EIGA, DONNA_EIGA, OMOSHIROI_EIGA_SUKI, HAI_TOTEMO_SUKI,
-                        SAKKAA_SUKI_Q],
-                 extra=[_r_eiga_q, _r_eiga_suki, _r_suki]),
+                        SAKKAA_SUKI_Q]),
     lambda: sesi(sents=[NIHONGO_JOUZU, SUKOSHI_WAKARU, NIHONGO_SUKOSHI, MUZUKASHII_GA, KIM_SAKKAA, RINA_RYOURI,
-                        W_RYOURI_HETA],
-                 extra=[_s_jouzu, _s_heta, _r_nihongo]),
+                        W_RYOURI_HETA]),
     lambda: sesi(sents=[DOUSHITE_Q, JIKAN_KARA, ISOGASHII_KARA, SHIGOTO_KARA, KYOU_JIKAN_NEG, ASHITA_JIKAN,
-                        DONNA_MACHI, SHIZUKA_MACHI],
-                 extra=[_r_doushite, _r_isogashii, _r_donna]),
+                        DONNA_MACHI, SHIZUKA_MACHI]),
 )
 end_unit()
 

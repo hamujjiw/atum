@@ -77,10 +77,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_omou(s):
-    reply(s, 'Temanmu bertanya soal bahasa Jepang. Menurutmu menarik:', 'Your friend asks about Japanese. You think it is interesting:',
-          DOU_OMOU, NIHONGO_OMOU, [HONTOU_Q, RINA_KONAI])
+_r_omou = R('Temanmu bertanya soal bahasa Jepang. Menurutmu menarik:', 'Your friend asks about Japanese. You think it is interesting:', DOU_OMOU, NIHONGO_OMOU, [HONTOU_Q, RINA_KONAI])
 
 
 # ---------- Pelajaran 2: katanya... ----------
@@ -124,15 +121,11 @@ lesson(
     lambda: sesi(new=[kaigi, bucho],
                  sents=[BUCHO_KAIGI, KAIGI_NANJI, ITADAKIMASU_IU, SENSEI_YASUMI, NAN_TO_ITTA, RINA_ISOGASHII]),
     lambda: sesi(new=[arubaito],
-                 sents=[RINA_ARUBAITO, KIM_WAKARANAI, TANAKA_IKU, BUCHO_KAIGI, AME_FURU, KAIGI_NANJI, NYUUSU_HONTOU],
-                 extra=[_r_omou]),
+                 sents=[RINA_ARUBAITO, KIM_WAKARANAI, TANAKA_IKU, BUCHO_KAIGI, AME_FURU, KAIGI_NANJI, NYUUSU_HONTOU]),
 )
 
 
-@exam_extra
-def _r_itta(s):
-    reply(s, 'Temanmu bertanya. Mbak Rina tadi bilang dia sibuk:', 'Your friend asks. Rina said she was busy:',
-          NAN_TO_ITTA, RINA_ISOGASHII, [KAIGI_NANJI, TANAKA_IKU])
+_r_itta = R('Temanmu bertanya. Mbak Rina tadi bilang dia sibuk:', 'Your friend asks. Rina said she was busy:', NAN_TO_ITTA, RINA_ISOGASHII, [KAIGI_NANJI, TANAKA_IKU])
 
 
 # ---------- Pelajaran 3: ..., kan? ----------
@@ -171,15 +164,11 @@ lesson(
                         EE_IKIMASU]),
     lambda: sesi(new=[kitto, saikin],
                  sents=[SAIKIN_ISOGASHII, KITTO_KURU, TSUKARETA_DESHOU, NIHONGO_MUZUKASHII_DESHOU, IIE_OMOSHIROI,
-                        DOU_OMOU],
-                 extra=[_r_itta]),
+                        DOU_OMOU]),
 )
 
 
-@exam_extra
-def _r_deshou(s):
-    reply(s, 'Temanmu bertanya. Menurutmu bahasa Jepang malah seru:', 'Your friend asks. You actually think Japanese is fun:',
-          NIHONGO_MUZUKASHII_DESHOU, IIE_OMOSHIROI, [TSUKAREMASHITA, EE_IKIMASU])
+_r_deshou = R('Temanmu bertanya. Menurutmu bahasa Jepang malah seru:', 'Your friend asks. You actually think Japanese is fun:', NIHONGO_MUZUKASHII_DESHOU, IIE_OMOSHIROI, [TSUKAREMASHITA, EE_IKIMASU])
 
 
 # ---------- Pelajaran 4: ada acara ----------
@@ -202,16 +191,10 @@ ISSHO_MATSURI = S('いっしょにおまつりに行きませんか。', 'Maukah
 KAIGI_ARU = S('あしたコンサートがあります。', 'Besok ada konser.', "There's a concert tomorrow.", [GA_ARU])
 
 
-@exam_extra
-def _r_hanabi(s):
-    reply(s, 'Temanmu bertanya. Kembang apinya hari Sabtu:', 'Your friend asks. The fireworks are on Saturday:',
-          HANABI_ITSU, DOYOUBI_HANABI, [HANABI_MITAI, KOUEN_MATSURI])
+_r_hanabi = R('Temanmu bertanya. Kembang apinya hari Sabtu:', 'Your friend asks. The fireworks are on Saturday:', HANABI_ITSU, DOYOUBI_HANABI, [HANABI_MITAI, KOUEN_MATSURI])
 
 
-@exam_extra
-def _s_matsuri(s):
-    scene(s, 'Kamu memberi tahu temanmu ada festival di taman.', "You tell your friend there's a festival in the park.",
-          KOUEN_MATSURI, [ISSHO_MATSURI, MATSURI_TANOSHII])
+_s_matsuri = SC('Kamu memberi tahu temanmu ada festival di taman.', "You tell your friend there's a festival in the park.", KOUEN_MATSURI, [ISSHO_MATSURI, MATSURI_TANOSHII])
 
 
 lesson(
@@ -221,10 +204,8 @@ lesson(
                                                    [KOUEN_MATSURI, GAKKOU_SHIAI]),
                  sents=[KOUEN_MATSURI, DOKO_SHIAI, GAKKOU_SHIAI, ISSHO_MATSURI, KAIGI_ARU]),
     lambda: sesi(new=[hanabi],
-                 sents=[HANABI_MITAI, MATSURI_TANOSHII, HANABI_ITSU, DOYOUBI_HANABI, KOUEN_MATSURI, PAATII_IKU_DESHOU],
-                 extra=[_r_hanabi]),
-    lambda: sesi(sents=[ISSHO_MATSURI, DOKO_SHIAI, MATSURI_TANOSHII, BUCHO_KAIGI, TSUKARETA_DESHOU, NIHON_TAKAI],
-                 extra=[_s_matsuri, _r_deshou]),
+                 sents=[HANABI_MITAI, MATSURI_TANOSHII, HANABI_ITSU, DOYOUBI_HANABI, KOUEN_MATSURI, PAATII_IKU_DESHOU]),
+    lambda: sesi(sents=[ISSHO_MATSURI, DOKO_SHIAI, MATSURI_TANOSHII, BUCHO_KAIGI, TSUKARETA_DESHOU, NIHON_TAKAI]),
 )
 end_unit()
 
@@ -293,10 +274,7 @@ lesson(
 )
 
 
-@exam_extra
-def _r_megane(s):
-    reply(s, 'Temanmu bertanya. Orang berkacamata itu Pak Tanaka:', 'Your friend asks. The person in glasses is Mr. Tanaka:',
-          MEGANE_HITO, MEGANE_TANAKA, [BOUSHI_RINA, WATASHI_TOTTA])
+_r_megane = R('Temanmu bertanya. Orang berkacamata itu Pak Tanaka:', 'Your friend asks. The person in glasses is Mr. Tanaka:', MEGANE_HITO, MEGANE_TANAKA, [BOUSHI_RINA, WATASHI_TOTTA])
 
 
 # ---------- Pelajaran 2: baju dan gaya ----------
@@ -325,15 +303,11 @@ lesson(
                  sents=[ZUBON_KIM, SHATSU_HAHA, ZUBON_HOSHII, KUTSU_HAKU_Q, AKAI_KUTSU]),
     lambda: sesi(new=[sukaato, shiroi, seetaa],
                  sents=[SHATSU_KITE, SUKAATO_HITO, SEETAA_HAHA, SEETAA_KATTA, ZUBON_KIM, BOUSHI_RINA]),
-    lambda: sesi(sents=[SUKAATO_HITO, SEETAA_HAHA, SHATSU_HAHA, MEGANE_TANAKA, RINA_MACHI, TABERU_JIKAN, KUTSU_HAKU_Q],
-                 extra=[_r_megane]),
+    lambda: sesi(sents=[SUKAATO_HITO, SEETAA_HAHA, SHATSU_HAHA, MEGANE_TANAKA, RINA_MACHI, TABERU_JIKAN, KUTSU_HAKU_Q]),
 )
 
 
-@exam_extra
-def _s_seetaa(s):
-    scene(s, 'Kamu menunjuk ibumu di keramaian. Dia memakai sweter hitam.', 'You point out your mom in a crowd. She is in a black sweater.',
-          SEETAA_HAHA, [SEETAA_KATTA, SUKAATO_HITO])
+_s_seetaa = SC('Kamu menunjuk ibumu di keramaian. Dia memakai sweter hitam.', 'You point out your mom in a crowd. She is in a black sweater.', SEETAA_HAHA, [SEETAA_KATTA, SUKAATO_HITO])
 
 
 # ---------- Pelajaran 3: ketika... ----------
@@ -365,15 +339,11 @@ lesson(
     lambda: sesi(new=[sabishii],
                  sents=[SABISHII_TOKI, NIHON_ITTA_TOKI, HIMA_TOKI, SAMUI_TOKI, KODOMO_TOKI, RINA_MACHI]),
     lambda: sesi(sents=[NERU_TOKI, NIHON_ITTA_TOKI, SABISHII_TOKI, HIMA_TOKI_Q, SHATSU_KITE, TABERU_JIKAN,
-                        KINOU_MITA_EIGA],
-                 extra=[_s_seetaa]),
+                        KINOU_MITA_EIGA]),
 )
 
 
-@exam_extra
-def _r_hima(s):
-    reply(s, 'Temanmu bertanya. Kalau senggang kamu main gim:', 'Your friend asks. When you are free you play games:',
-          HIMA_TOKI_Q, HIMA_TOKI, [SABISHII_TOKI, KODOMO_TOKI])
+_r_hima = R('Temanmu bertanya. Kalau senggang kamu main gim:', 'Your friend asks. When you are free you play games:', HIMA_TOKI_Q, HIMA_TOKI, [SABISHII_TOKI, KODOMO_TOKI])
 
 
 # ---------- Pelajaran 4: di jalan ----------
@@ -412,27 +382,19 @@ CARD_TO_COND = card('V(kamus)と、〜・N(tempat)をVます',
                     [BOTAN_OSU, MICHI_MASSUGU])
 
 
-@exam_extra
-def _r_michi(s):
-    reply(s, 'Turis bertanya letak stasiun. Stasiunnya ada kalau belok kanan:', 'A tourist asks where the station is. It is to the right:',
-          EKI_DOU_IKU, MIGI_MAGARU_TO, [BOTAN_OSU, KIPPU_KAU])
+_r_michi = R('Turis bertanya letak stasiun. Stasiunnya ada kalau belok kanan:', 'A tourist asks where the station is. It is to the right:', EKI_DOU_IKU, MIGI_MAGARU_TO, [BOTAN_OSU, KIPPU_KAU])
 
 
-@exam_extra
-def _s_kippu(s):
-    scene(s, 'Kamu menjelaskan cara memakai mesin tiket.', "You explain how to use the ticket machine.", BOTAN_OSU,
-          [KIPPU_KAU, MIGI_MAGARU_TO])
+_s_kippu = SC('Kamu menjelaskan cara memakai mesin tiket.', "You explain how to use the ticket machine.", BOTAN_OSU, [KIPPU_KAU, MIGI_MAGARU_TO])
 
 
 lesson(
     lambda: sesi(new=[michi, magaru], card=CARD_TO_COND,
                  sents=[MICHI_MASSUGU, MIGI_MAGATTE, EKI_DOU_IKU, MASSUGU_IKU_TO, MIGI_MAGARU_TO]),
     lambda: sesi(new=[shingou, wataru, deru],
-                 sents=[SHINGOU_WATATTE, EKI_DETE, MICHI_WATARU_TOKI, MICHI_MASSUGU, MIGI_MAGATTE, MASSUGU_IKU_TO],
-                 extra=[_r_michi]),
+                 sents=[SHINGOU_WATATTE, EKI_DETE, MICHI_WATARU_TOKI, MICHI_MASSUGU, MIGI_MAGATTE, MASSUGU_IKU_TO]),
     lambda: sesi(new=[botan, osu],
-                 sents=[BOTAN_OSU, KIPPU_KAU, MIGI_MAGARU_TO, EKI_DETE, MICHI_WATARU_TOKI, HIMA_TOKI],
-                 extra=[_s_kippu, _r_hima]),
+                 sents=[BOTAN_OSU, KIPPU_KAU, MIGI_MAGARU_TO, EKI_DETE, MICHI_WATARU_TOKI, HIMA_TOKI]),
 )
 end_unit()
 
