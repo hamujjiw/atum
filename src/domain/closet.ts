@@ -542,6 +542,32 @@ export function awardKoban(
   }
 }
 
+/** Kunci klaim ujian tahap: `tahap-3-ujian` menjadi `tahap:3`. */
+export const examClaim = (examId: string): string =>
+  `tahap:${examId.replace(/^tahap-/, '').replace(/-ujian$/, '')}`
+
+const dayMs = 86_400_000
+const dateMs = (date: string): number => {
+  const [y, m, d] = date.split('-').map(Number)
+  return Date.UTC(y!, (m ?? 1) - 1, d ?? 1)
+}
+const dateOf = (ms: number): string => new Date(ms).toISOString().slice(0, 10)
+
+/** Tujuh tanggal minggu Senin sampai Minggu yang memuat `date` (YYYY-MM-DD). */
+export function weekDates(date: string): string[] {
+  const ms = dateMs(date)
+  const monday = ms - ((new Date(ms).getUTCDay() + 6) % 7) * dayMs
+  return Array.from({ length: 7 }, (_, i) => dateOf(monday + i * dayMs))
+}
+
+/** Kunci minggu ISO, mis. `2026-W46`; tahunnya tahun Kamis di minggu itu. */
+export function weekKey(date: string): string {
+  const thursday = dateMs(weekDates(date)[3]!)
+  const year = new Date(thursday).getUTCFullYear()
+  const week = Math.floor((thursday - Date.UTC(year, 0, 1)) / dayMs / 7) + 1
+  return `${year}-W${String(week).padStart(2, '0')}`
+}
+
 /** Kunci klaim dari progres yang sudah ada, supaya yang selesai sebelum ekonomi baru tidak bisa diklaim lagi. */
 export function claimsFromProgress(
   progress: ProgressDoc,
@@ -564,8 +590,7 @@ export function claimsFromProgress(
   }
   for (const [id, unit] of Object.entries(progress.units)) {
     if (unit.status !== 'completed') continue
-    const exam = /^tahap-(\d+)-ujian$/.exec(id)
-    if (exam) claims[`tahap:${exam[1]}`] = 1
+    if (/^tahap-\d+-ujian$/.test(id)) claims[examClaim(id)] = 1
     else if (id.startsWith('tiket-')) claims[`tiket:${id.slice(6)}`] = 1
     else claims[`unit:${id}`] = 1
   }

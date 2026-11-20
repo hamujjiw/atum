@@ -61,7 +61,10 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       void progressService
         .completeStory({ unitId, correct, total: story.questions.length })
         .then((outcome) => {
-          if (outcome.streak.increased) setRewards([{ kind: 'streak', amount: 1 }])
+          const earned: Reward[] = []
+          if (outcome.streak.increased) earned.push({ kind: 'streak', amount: 1 })
+          if (outcome.kobanGained) earned.push({ kind: 'koban', amount: outcome.kobanGained })
+          setRewards(earned)
         })
     }
     setIndex(index + 1)

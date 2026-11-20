@@ -65,6 +65,11 @@ export function UnitPassed({
           <span className={styles.microGold}>{label}</span>
           <h1 className={cx(styles.display, styles.shine)}>{title}</h1>
           {canDo && <p className={styles.canDo}>{t.unitPassed.canDo(canDo)}</p>}
+          {outcome.kobanGained > 0 && (
+            <p className={styles.canDo}>
+              <b>{t.koban.gain(outcome.kobanGained)}</b>
+            </p>
+          )}
         </div>
         <div className={styles.awards}>
           <Award

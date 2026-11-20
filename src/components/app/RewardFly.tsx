@@ -4,11 +4,12 @@ import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
 import { audioService } from '@/services'
 import { t } from '@/strings'
+import { KobanIcon } from './KobanIcon'
 import { XpIcon } from './StatsBar'
 import styles from './RewardFly.module.css'
 
 export interface Reward {
-  kind: 'xp' | 'streak'
+  kind: 'xp' | 'streak' | 'koban'
   amount: number
 }
 
@@ -39,6 +40,7 @@ const CONFETTI = Array.from({ length: 12 }, (_, index) => {
 const holdOf = (rewards: Reward[]) => ({
   xp: rewards.filter((reward) => reward.kind === 'xp').reduce((sum, r) => sum + r.amount, 0),
   streak: rewards.filter((reward) => reward.kind === 'streak').length,
+  koban: rewards.filter((reward) => reward.kind === 'koban').reduce((sum, r) => sum + r.amount, 0),
 })
 
 /** Penghitung yang sedang terlihat: bar atas di HP, panel kanan di desktop. */
@@ -78,7 +80,7 @@ function RewardStep({
   const trail = useRef<HTMLSpanElement[]>([])
   const [flying, setFlying] = useState(false)
   const [spot] = useState(() => spotOf(reward.kind))
-  const shown = useCountUp(reward.amount, 220, reward.kind === 'xp' ? 500 : 220)
+  const shown = useCountUp(reward.amount, 220, reward.kind === 'streak' ? 220 : 500)
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -168,9 +170,21 @@ function RewardStep({
       <div ref={flyer} className={styles.flyer}>
         <div ref={lift}>
           <div className={styles.badge} aria-hidden="true">
-            {reward.kind === 'xp' ? <XpIcon /> : <Paw size={26} />}
+            {reward.kind === 'xp' ? (
+              <XpIcon />
+            ) : reward.kind === 'koban' ? (
+              <KobanIcon size={26} />
+            ) : (
+              <Paw size={26} />
+            )}
             <b>+{shown}</b>
-            <small>{reward.kind === 'xp' ? t.reward.xpUnit : t.reward.streakUnit}</small>
+            <small>
+              {reward.kind === 'xp'
+                ? t.reward.xpUnit
+                : reward.kind === 'koban'
+                  ? t.reward.kobanUnit
+                  : t.reward.streakUnit}
+            </small>
           </div>
         </div>
       </div>
@@ -181,7 +195,7 @@ function RewardStep({
 /**
  * Hadiah setelah sesi: lencana kecil meletup tepat di bawah penghitungnya di bar atas, angkanya
  * menghitung naik, lalu melompat masuk ke ikon penghitung yang membesar sebentar dan baru bertambah saat
- * hadiah tiba. Streak yang bertambah tampil lebih dulu, lalu XP.
+ * hadiah tiba. Streak yang bertambah tampil lebih dulu, lalu XP, lalu koban.
  */
 export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () => void }) {
   const [index, setIndex] = useState(0)
@@ -203,7 +217,7 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
 
   useLayoutEffect(() => {
     setRewardHold(holdOf(rewards))
-    return () => setRewardHold({ xp: 0, streak: 0 })
+    return () => setRewardHold({ xp: 0, streak: 0, koban: 0 })
   }, [rewards])
 
   const reward = rewards[index]
@@ -227,7 +241,7 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
   return (
     <div className={styles.overlay}>
       <span className="sr-only" role="status">
-        {t.reward.announce(total.xp, total.streak > 0)}
+        {t.reward.announce(total.xp, total.streak > 0, total.koban)}
       </span>
       {ready && reward && <RewardStep key={index} reward={reward} onLanded={landed} />}
       {landings.map((landing) => (
@@ -242,6 +256,7 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
           <span className={styles.plus}>
             +{landing.amount}
             {landing.kind === 'xp' ? ` ${t.reward.xpUnit}` : ''}
+            {landing.kind === 'koban' ? ` ${t.reward.kobanUnit}` : ''}
           </span>
         </span>
       ))}

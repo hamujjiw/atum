@@ -18,6 +18,15 @@ import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
 import {
+  awardKoban,
+  examClaim,
+  KOBAN,
+  kobanToday,
+  weekDates,
+  weekKey,
+  type KobanAward,
+} from '@/domain/closet'
+import {
   applyStudied,
   displayStreak,
   lessonXp,
@@ -66,6 +75,9 @@ function knownItem(level: number, now: number, index: number, spread = 12): SrsI
 /** Paling banyak sekitar 25 butir lama jatuh tempo per hari. */
 const MAX_DUE_PER_DAY = 25
 
+/** Latihan Ulangan memberi koban kalau minimal sebanyak ini butirnya benar-benar jatuh tempo. */
+const REVIEW_DUE_FOR_KOBAN = 5
+
 function kanaBadge(items: Record<string, SrsItem>): BadgeId[] {
   return ALL_KANA_IDS.every((id) => items[id]) ? ['penakluk-kana'] : []
 }
@@ -89,6 +101,8 @@ interface Activity {
   reviews: number
   newItemIds: string[]
   extraBadges?: BadgeId[]
+  /** Koban dari sumber kegiatan ini; target harian, minggu aktif, dan lencana kana ditambahkan otomatis. */
+  koban?: KobanAward[]
 }
 
 function applyActivity(state: AppState, activity: Activity, now: number) {
@@ -122,13 +136,30 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const newBadges = earned.filter((badge) => !badges[badge])
   for (const badge of newBadges) badges[badge] = now
 
+  const history = trimHistory({ ...user.history, [today]: nextDay })
+  const awards: KobanAward[] = [...(activity.koban ?? [])]
+  if (reachedNow) {
+    awards.push({ key: `target:${today}`, amount: KOBAN.target, daily: true })
+    // Minggu aktif: target tercapai minimal 5 hari dalam minggu Senin sampai Minggu.
+    const active = weekDates(today).filter((date) => (history[date]?.lessons ?? 0) >= target)
+    if (active.length >= 5)
+      awards.push({ key: `minggu:${weekKey(today)}`, amount: KOBAN.minggu, daily: false })
+  }
+  if (newBadges.includes('penakluk-kana')) {
+    awards.push({ key: 'kana:hira', amount: KOBAN.kana, daily: false })
+    awards.push({ key: 'kana:kata', amount: KOBAN.kana, daily: false })
+  }
+  const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
+  const given = awardKoban(closetNow, awards, today)
+
   const nextState: AppState = {
     ...state,
     user: {
       ...user,
       stats,
       badges,
-      history: trimHistory({ ...user.history, [today]: nextDay }),
+      history,
+      ...(given.closet === closetNow && user.closet ? {} : { closet: given.closet }),
     },
     srs: { ...state.srs, items: srsItems },
   }
@@ -140,6 +171,9 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     goal: { done: nextDay.lessons, target, reachedNow },
     streak: { current: streakAfter, increased: streakAfter > streakBefore },
     badges: newBadges,
+    kobanGained: given.gained,
+    kobanCapped: given.capped,
+    kobanToday: kobanToday(given.closet, today),
   }
   return { nextState, outcome }
 }
@@ -236,6 +270,17 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: result.itemIds,
         extraBadges: firstEver ? ['langkah-pertama'] : [],
+        // Sesi dan paw dihitung sekali; mengulang yang sudah selesai kuncinya sudah diklaim.
+        koban: [
+          {
+            key: `sesi:${result.lessonId}:${sessionsDone}`,
+            amount: KOBAN.sesi,
+            daily: true,
+          },
+          ...(lessonCompleted
+            ? [{ key: `paw:${result.lessonId}`, amount: KOBAN.paw, daily: true }]
+            : []),
+        ],
       },
       now,
     )
@@ -303,6 +348,7 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         extraBadges: passed && firstUnit ? ['unit-pertama'] : [],
+        koban: passed ? [{ key: `unit:${result.unitId}`, amount: KOBAN.unit, daily: false }] : [],
       },
       now,
     )
@@ -337,6 +383,11 @@ export const progressService: ProgressService = {
     )
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
+    // Hanya butir yang benar-benar jatuh tempo sebelum latihan ini yang dihitung (minimal 5).
+    const due = [...firstAnswers.keys()].filter((id) => {
+      const item = state.srs.items[id]
+      return item !== undefined && item.due <= now
+    }).length
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
       {
@@ -344,6 +395,10 @@ export const progressService: ProgressService = {
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
         reviews: total,
         newItemIds: [],
+        koban:
+          due >= REVIEW_DUE_FOR_KOBAN && !result.noKoban
+            ? [{ key: `ulangan:${localDate(now)}`, amount: KOBAN.ulangan, daily: true }]
+            : [],
       },
       now,
     )
@@ -354,7 +409,13 @@ export const progressService: ProgressService = {
   async completeStory(result) {
     const { nextState, outcome } = applyActivity(
       store.getState(),
-      { xp: 0, lessons: 0, reviews: 0, newItemIds: [] },
+      {
+        xp: 0,
+        lessons: 0,
+        reviews: 0,
+        newItemIds: [],
+        koban: [{ key: `cerita:${result.unitId}`, amount: KOBAN.cerita, daily: false }],
+      },
       Date.now(),
     )
     const state = nextState
@@ -384,7 +445,11 @@ export const progressService: ProgressService = {
   async completeFlash(result) {
     const before = store.getState().progress.lessons[FLASH_KEY]
     const previousBest = before?.bestAccuracy ?? 0
-    const outcome = await this.completeReview({ answers: result.answers, durationMs: 0 })
+    const outcome = await this.completeReview({
+      answers: result.answers,
+      durationMs: 0,
+      noKoban: true,
+    })
     const state = store.getState()
     store.replace({
       ...state,
@@ -428,6 +493,10 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         extraBadges: kanaBadge(items),
+        // Hanya sesi yang mengenalkan huruf baru; latihan huruf lama memberi 0.
+        koban: result.newItemIds.length
+          ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
+          : [],
       },
       now,
     )
@@ -455,7 +524,13 @@ export const progressService: ProgressService = {
     const { items } = applyAnswers(state.srs.items, result.answers, now)
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
-      { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
+      {
+        xp: lessonXp(result.perfect),
+        lessons: 1,
+        reviews: 0,
+        newItemIds: [],
+        koban: [{ key: `obrolan:${result.unitId}`, amount: KOBAN.obrolan, daily: false }],
+      },
       now,
     )
     const previous = state.progress.lessons[CHAT_KEY]
@@ -521,6 +596,7 @@ export const progressService: ProgressService = {
         lessons: first ? 1 : 0,
         reviews: 0,
         newItemIds: [],
+        koban: [{ key: `surat:${result.letterId}`, amount: KOBAN.surat, daily: false }],
       },
       now,
     )
@@ -595,6 +671,7 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         extraBadges: passed && result.badge ? [result.badge] : [],
+        koban: passed ? [{ key: examClaim(result.examId), amount: KOBAN.tahap, daily: false }] : [],
       },
       now,
     )
@@ -635,6 +712,18 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         extraBadges: passed ? result.badges : [],
+        // Lompat tahap memberi satu hadiah ujian tahap, bukan satu per tahap yang dilewati.
+        koban: passed
+          ? [
+              {
+                key: result.examIds[0]
+                  ? examClaim(result.examIds[0])
+                  : `tahap:lompat:${result.unitIds[0]}`,
+                amount: KOBAN.tahap,
+                daily: false,
+              },
+            ]
+          : [],
       },
       now,
     )
@@ -655,7 +744,13 @@ export const progressService: ProgressService = {
     const items = applyAnswers(state.srs.items, result.answers, now).items
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
-      { xp: passed ? XP.stageExam : 0, lessons: 1, reviews: 0, newItemIds: [] },
+      {
+        xp: passed ? XP.stageExam : 0,
+        lessons: 1,
+        reviews: 0,
+        newItemIds: [],
+        koban: passed ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }] : [],
+      },
       now,
     )
     const id = ticketId(result.city)

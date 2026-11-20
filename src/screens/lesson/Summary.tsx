@@ -237,10 +237,18 @@ export function Summary({
                 </span>
               </div>
             )}
-            <div className={styles.listRow}>
-              <KobanIcon size={30} />
-              <span className={styles.flex}>{t.koban.gain(0)}</span>
-            </div>
+            {outcome.kobanGained > 0 && (
+              <div className={styles.listRow}>
+                <KobanIcon size={30} />
+                <span className={styles.flex}>{t.koban.gain(outcome.kobanGained)}</span>
+              </div>
+            )}
+            {outcome.kobanCapped && (
+              <div className={styles.listRow}>
+                {outcome.kobanGained === 0 && <KobanIcon size={30} />}
+                <span className={cx(styles.flex, styles.muted)}>{t.koban.capped}</span>
+              </div>
+            )}
           </div>
         </div>
         <div className={styles.footer}>{actions}</div>

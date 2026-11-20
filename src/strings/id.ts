@@ -291,8 +291,10 @@ export const t = {
   reward: {
     xpUnit: 'XP',
     streakUnit: 'hari',
-    announce: (xp: number, streakUp: boolean) =>
-      streakUp ? `Dapat ${xp} XP dan streak bertambah 1 hari` : `Dapat ${xp} XP`,
+    kobanUnit: 'koban',
+    announce: (xp: number, streakUp: boolean, koban = 0) =>
+      (streakUp ? `Dapat ${xp} XP dan streak bertambah 1 hari` : `Dapat ${xp} XP`) +
+      (koban > 0 ? `, ditambah ${koban} koban` : ''),
   },
 
   comboPop: {
@@ -633,7 +635,7 @@ export const t = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · jari paw selesai`,
     title: (finger: number) => `Jari ke-${finger} selesai!`,
-    total: 'Saldo koban kamu',
+    xp: (xp: number) => `+${xp} XP`,
   },
 
   koban: {
@@ -641,6 +643,18 @@ export const t = {
     amount: (koban: number) => `${formatNumber(koban)} koban`,
     /** Koban yang baru didapat, sama banyak dengan XP-nya. */
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
+    /** Ringkasan harian satu baris di layar jari selesai, misalnya "8/15 koban hari ini". */
+    today: (n: number, cap: number) => `${n}/${cap} koban hari ini`,
+    /** Baris kecil di Toko. */
+    dailyRow: (n: number, cap: number) => `Hari ini: ${n} dari ${cap} koban harian`,
+    /** Satu kalimat di ringkasan sesi saat jatah harian terpotong. */
+    capped:
+      'Koban harian sudah penuh. Besok dapat lagi, ulangan unit dan ujian tetap memberi koban.',
+    fullHead: 'Koban hari ini sudah penuh',
+    full: 'Besok dapat lagi. Ulangan unit dan ujian tetap memberi koban.',
+    /** Kartu sekali di Toko untuk pengguna lama. */
+    migrateNotice:
+      'Koban sekarang didapat dari pelajaran baru, ulangan unit, ujian, dan target harian. Saldomu tetap.',
   },
 
   romajiNotice: {

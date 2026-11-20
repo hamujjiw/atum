@@ -5,7 +5,8 @@ import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
-import { CATALOG, CLOSET_VERSION, inShop, priceOf } from '@/domain/closet'
+import { CATALOG, CLOSET_VERSION, DAILY_CAP, inShop, kobanToday, priceOf } from '@/domain/closet'
+import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -108,6 +109,8 @@ export function Wardrobe() {
   const closet = useCloset()
   const worn = closet.wear ?? null
   const koban = useKoban()
+  const [dateNow] = useState(() => localDate(Date.now()))
+  const daily = kobanToday(closet, dateNow)
   const view = useCourseView()
   const cities = useMemo(
     () => view.cities.filter((city) => city.unlocked).map((city) => city.meta.id),
@@ -148,7 +151,8 @@ export function Wardrobe() {
   const trying = tab === 'shop' && preview !== null
   const stagedWear = trying ? preview : worn
   const stagedName = stagedWear ? t.sets[stagedWear].name : t.wardrobe.nothing
-  const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.bonus > 0
+  // Pengguna lama (yang punya koban lama) membaca kartu ini sekali setelah ekonomi koban baru dipasang.
+  const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.legacy > 0
 
   const pick = (next: Tab) => {
     setTab(next)
@@ -185,6 +189,7 @@ export function Wardrobe() {
               <span className={styles.balance} aria-label={t.wardrobe.balance(koban)}>
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
+              <span className={styles.daily}>{t.koban.dailyRow(daily, DAILY_CAP)}</span>
               <Cat
                 wear={stagedWear}
                 mood={cheering ? 'cheer' : 'idle'}
@@ -204,7 +209,7 @@ export function Wardrobe() {
             <div className={styles.side}>
               {showNotice && (
                 <div className={styles.notice} role="status">
-                  <p>{t.wardrobe.notice(closet.bonus)}</p>
+                  <p>{t.koban.migrateNotice}</p>
                   <Button
                     variant="secondary"
                     onClick={() => void progressService.dismissClosetNotice()}

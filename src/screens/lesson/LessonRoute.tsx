@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { findLesson, isLessonDone, previousUnitId } from '@/domain/courseView'
+import { findLesson, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -129,6 +129,9 @@ export function LessonRoute() {
     const rewards: Reward[] = []
     if (outcome?.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
     if (outcome?.xpGained) rewards.push({ kind: 'xp', amount: outcome.xpGained })
+    // Layar jari selesai sudah menerbangkan kobannya sendiri.
+    if (outcome?.kobanGained && !outcome.lessonCompleted)
+      rewards.push({ kind: 'koban', amount: outcome.kobanGained })
     navigate('/belajar', { state: { rewards } })
   }
 
@@ -176,8 +179,10 @@ export function LessonRoute() {
         unitCode={found.unit.code}
         lessonTitle={found.lesson.title}
         finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
-        done={found.unit.lessons.map((lesson) => isLessonDone(progress, lesson))}
-        kobanGained={0}
+        kobanGained={outcome.kobanGained}
+        kobanToday={outcome.kobanToday}
+        kobanCapped={outcome.kobanCapped}
+        xp={outcome.xpGained}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
       />
     )

@@ -134,6 +134,12 @@ export interface Outcome {
   goal: { done: number; target: number; reachedNow: boolean }
   streak: { current: number; increased: boolean }
   badges: BadgeId[]
+  /** Koban yang benar-benar didapat dari kegiatan ini, setelah dipotong batas harian. */
+  kobanGained: number
+  /** Ada koban harian yang terpotong batas, jadi kalimat "koban harian sudah penuh" tampil. */
+  kobanCapped: boolean
+  /** Total koban harian hari ini sesudah kegiatan ini, semua sumber. */
+  kobanToday: number
 }
 
 export interface LessonResult {
@@ -174,6 +180,8 @@ export interface TestOutcome extends Outcome {
 export interface ReviewResult {
   answers: { itemId: string; correct: boolean }[]
   durationMs: number
+  /** Tantangan kilat memakai jalur yang sama tapi tidak memberi koban Ulangan. */
+  noKoban?: boolean
 }
 
 export interface KanaSessionResult {

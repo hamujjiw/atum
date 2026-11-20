@@ -274,8 +274,10 @@ export const t: Strings = {
   reward: {
     xpUnit: 'XP',
     streakUnit: 'days',
-    announce: (xp: number, streakUp: boolean) =>
-      streakUp ? `Got ${xp} XP and your streak grew by 1 day` : `Got ${xp} XP`,
+    kobanUnit: 'koban',
+    announce: (xp: number, streakUp: boolean, koban = 0) =>
+      (streakUp ? `Got ${xp} XP and your streak grew by 1 day` : `Got ${xp} XP`) +
+      (koban > 0 ? `, plus ${koban} koban` : ''),
   },
 
   comboPop: {
@@ -611,12 +613,19 @@ export const t: Strings = {
   fingerDone: {
     chip: (code: string) => `Unit ${code} · paw toe done`,
     title: (finger: number) => `Toe ${finger} done!`,
-    total: 'Your koban balance',
+    xp: (xp: number) => `+${xp} XP`,
   },
 
   koban: {
     amount: (koban: number) => `${formatNumber(koban)} koban`,
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
+    today: (n: number, cap: number) => `${n}/${cap} koban today`,
+    dailyRow: (n: number, cap: number) => `Today: ${n} of ${cap} daily koban`,
+    capped: 'Daily koban are full. More tomorrow, and unit tests and exams still give koban.',
+    fullHead: "Today's koban are all collected",
+    full: 'More tomorrow. Unit tests and exams still give koban.',
+    migrateNotice:
+      'Koban now come from new lessons, unit tests, exams, and your daily goal. Your balance stays the same.',
   },
 
   romajiNotice: {

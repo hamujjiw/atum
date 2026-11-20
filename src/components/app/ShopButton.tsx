@@ -32,13 +32,13 @@ export function ShopIcon({ size = 26, className }: { size?: number; className?: 
 
 /**
  * Tombol Toko di bar statistik (HP) dan panel kanan (desktop): ikon kedai, angka koban, dan titik merah saat
- * koban pertama kali cukup untuk set termurah. Memantul sekali setelah hadiah XP yang terbang mendarat.
+ * koban pertama kali cukup untuk set termurah. Memantul sekali setelah hadiah yang terbang mendarat; angkanya menunggu koban yang terbang tiba.
  */
 export function ShopButton({ className }: { className?: string }) {
   const koban = useKoban()
   const { ready, dot, nudged } = useShopReady()
   const hold = useRewardHold()
-  const hopping = ready && !nudged && !hold.xp && !hold.streak
+  const hopping = ready && !nudged && !hold.xp && !hold.streak && !hold.koban
   // Pantulan berlangsung sekitar 700 ms; sesudahnya ikon ditandai sudah memantul supaya tidak diulang.
   useEffect(() => {
     if (!hopping) return
@@ -55,7 +55,9 @@ export function ShopButton({ className }: { className?: string }) {
         <ShopIcon />
         {dot && <span className={styles.dot} aria-hidden="true" />}
       </span>
-      <span className={styles.amount}>{formatNumber(koban)}</span>
+      <span className={styles.amount} data-reward-target="koban">
+        {formatNumber(Math.max(0, koban - hold.koban))}
+      </span>
     </Link>
   )
 }

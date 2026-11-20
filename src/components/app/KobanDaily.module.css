@@ -1,0 +1,215 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.coinbox {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 72px;
+  perspective: 600px;
+}
+
+/* Keadaan akhir adalah gaya dasar; urutan gerak hanya dipasang kalau gerak tidak dikurangi. */
+.coin {
+  width: 120px;
+  height: 150px;
+  transform: scale(0.48);
+  transform-origin: 50% 100%;
+}
+
+.spin {
+  width: 100%;
+  height: 100%;
+}
+
+.gain {
+  color: var(--color-done-text);
+  font-size: var(--type-display);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 300px;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.bar {
+  flex: 1;
+  height: 8px;
+  min-width: 64px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-locked);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-done);
+  box-shadow: inset 0 -2px 0 var(--color-done-edge);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.text {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  white-space: nowrap;
+}
+
+.fullWrap {
+  min-height: 0;
+}
+
+.full {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 30ch;
+  text-align: center;
+}
+
+.full strong {
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+}
+
+.full span {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+}
+
+.flyer {
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 27px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    animation: spin 900ms cubic-bezier(0.15, 0.7, 0.25, 1) both;
+  }
+
+  .coinbox {
+    animation: box 350ms var(--ease-out) 1400ms both;
+  }
+
+  .coin {
+    animation: shrink 350ms var(--ease-out) 1400ms both;
+  }
+
+  .gain {
+    animation: pop var(--duration-slow) var(--ease-spring) 900ms both;
+  }
+
+  .daily {
+    animation: fade var(--duration-base) var(--ease-out) 1550ms both;
+  }
+
+  /* Jatah sudah penuh: tanpa putaran, hanya baris dan kalimat yang memudar masuk. */
+  .calm .spin,
+  .calm .coinbox,
+  .calm .coin {
+    animation: none;
+  }
+
+  .calm .daily {
+    animation: fade 350ms var(--ease-out) both;
+  }
+
+  .full {
+    animation: rise var(--duration-base) var(--ease-out) both;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: scale(0.4) rotateY(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotateY(720deg);
+  }
+}
+
+@keyframes box {
+  from {
+    height: 150px;
+  }
+
+  to {
+    height: 72px;
+  }
+}
+
+@keyframes shrink {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.48);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

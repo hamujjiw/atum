@@ -20,6 +20,7 @@ interface Summary {
   readMs: number
   previousBest: number | undefined
   xp: number
+  koban: number
   streakUp: boolean
 }
 
@@ -62,6 +63,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
       readMs: info.readMs,
       previousBest,
       xp: outcome.xpGained,
+      koban: outcome.kobanGained,
       streakUp: outcome.streak.increased,
     })
     setPhase('done')
@@ -123,6 +125,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const rewards: Reward[] = []
   if (summary.streakUp) rewards.push({ kind: 'streak', amount: 1 })
   if (summary.xp) rewards.push({ kind: 'xp', amount: summary.xp })
+  if (summary.koban) rewards.push({ kind: 'koban', amount: summary.koban })
   return (
     <div className={styles.card} role="dialog" aria-label={t.letters.stored}>
       <div className={styles.done}>
