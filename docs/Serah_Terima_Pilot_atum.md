@@ -20,6 +20,10 @@ Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Diperbarui
 - Branch default: `claude/new-session-2823kr` (tidak ada `main`).
 - Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `e3e40d4` (14 November 2026, sesudah A5). Sejak itu sudah masuk B3 perbaikan, Kobe B0 dan B1, dan rencana JLPT, **belum dideploy** (pemilik belum memberi izin untuk itu).
 
+## Keadaan terbaru (20 November 2026)
+
+Fukuoka baru (16 unit) terpasang penuh dan **siap rilis**: suara lengkap (tanpa peringatan klip di `check:content`), seluruh e2e 193 lulus, 3 dilewati (tes Kobe), 0 gagal; typecheck, lint, format:check, check:content, dan build lulus. **Tidak ada sesi yang sedang berjalan.** Deploy tetap menunggu izin pemilik. Isi bagian di bawah adalah keadaan 15 November.
+
 ## Keadaan sekarang (per 15 November 2026)
 
 **Disetujui pemilik:** `docs/Pedoman_Kurikulum_atum.md` (G1 sampai G43, acuan tertinggi; romaji dan furigana hanya Nyala/Mati, tanpa penyusutan otomatis), restrukturisasi Fukuoka (`docs/Restrukturisasi_Kurikulum_atum.md`), `docs/Ekonomi_Koban_atum.md` (koban dipisah dari XP, batas 15 per hari plus pencapaian), streak terhitung kalau belajar di hari itu (sudah diterapkan, `baf01f4`), bahasa bawaan Inggris (`bc6d5fa`), `docs/Pedoman_Tata_Letak_Soal_atum.md` (di branch `claude/bacaan-per-huruf`, Keputusan bagian 9).
