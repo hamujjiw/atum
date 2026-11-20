@@ -38,15 +38,12 @@ async function prepare(page: Page) {
   })
 }
 
-function tolerated(failure: string): boolean {
-  const shift = /bergeser ([\d.]+) px/.exec(failure)
-  return (shift !== null && Number(shift[1]) <= 10) || failure.includes(' menumpuk dengan ')
-}
-
 /** Setiap furigana surat benar-benar terlihat: punya ukuran, tidak transparan, dan tidak terpotong overflow. */
 async function hiddenRt(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const out: string[] = []
+    const offsets: number[] = []
+    const labels: string[] = []
     const root = document.querySelector('[class*="text"][lang="ja"]')
     if (!root) return ['teks surat tidak ditemukan']
     for (const rt of root.querySelectorAll<HTMLElement>('ruby rt')) {
@@ -74,6 +71,35 @@ async function hiddenRt(page: Page): Promise<string[]> {
         }
       }
       if (opacity <= 0) out.push(`「${read}」 transparan`)
+    }
+    // Furigana tidak boleh membuat baris melar: setiap kanji berfurigana duduk di garis kertas, yang mengikuti baris
+    // pertama (titik ukur data-probe), jadi jaraknya dari baris pertama kelipatan tinggi baris.
+    const lh = parseFloat(getComputedStyle(root).lineHeight)
+    const probe = root.querySelector('[data-probe]')?.getBoundingClientRect().bottom
+    if (probe !== undefined)
+      for (const ruby of root.querySelectorAll<HTMLElement>('ruby')) {
+        const base = ruby.firstChild
+        if (!base) continue
+        const range = document.createRange()
+        range.selectNodeContents(base)
+        const rect = [...range.getClientRects()].find((r) => r.width > 0)
+        if (!rect) continue
+        const top = (rect.top + rect.bottom) / 2 - probe
+        const off = top - Math.round(top / lh) * lh
+        offsets.push(off)
+        labels.push(ruby.textContent ?? '')
+      }
+    // Baris terakhir tetap di dalam kertas.
+    const paper = root.closest('[class*="paper"]')?.getBoundingClientRect()
+    const last = [...root.querySelectorAll('p')].at(-1)?.getBoundingClientRect()
+    if (paper && last && last.bottom > paper.bottom + 1)
+      out.push(`baris terakhir terpotong kertas (${(last.bottom - paper.bottom).toFixed(1)} px)`)
+    if (offsets.length) {
+      const spread = Math.max(...offsets) - Math.min(...offsets)
+      if (spread > 1)
+        out.push(
+          `baris tidak sejajar garis kertas (selisih ${spread.toFixed(1)} px, ${labels[offsets.indexOf(Math.max(...offsets))]})`,
+        )
     }
     return out
   })
@@ -107,9 +133,7 @@ for (const size of SIZES)
           rubies += report.rubies
           for (const failure of await hiddenRt(page))
             failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
-          // Ruby bawaan (keadaan sebelum c52890c, yang terlihat di iPhone): pergeseran kecil dan bacaan panjang yang
-          // bersinggungan dengan tetangganya diterima; furigana yang hilang tidak.
-          for (const failure of report.failures.filter((f) => !tolerated(f)))
+          for (const failure of report.failures)
             failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
           if (process.env.SHOT && id === 'surat-h3' && sheet === 0)
             await page.screenshot({
