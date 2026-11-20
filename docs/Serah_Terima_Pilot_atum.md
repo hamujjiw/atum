@@ -1,6 +1,6 @@
 # Serah Terima Pilot
 
-Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Diperbarui 15 November 2026 oleh pilot sebelumnya.
+Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Diperbarui 20 November 2026 oleh pilot sebelumnya.
 
 ## Peran pilot
 
@@ -18,11 +18,30 @@ Untuk sesi pilot baru (Opus) yang mengatur sesi-sesi pengerjaan atum. Diperbarui
 ## Branch dan deploy
 
 - Branch default: `claude/new-session-2823kr` (tidak ada `main`).
-- Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `d0bd5e8` (20 November 2026, deployment `dpl_2DKpUJNjzLhaMahXMBa9urWGHsMA`, READY, atas izin pemilik; berisi Fukuoka baru, lihat `docs/Rilis_atum.md`). Deploy sebelumnya `e3e40d4` (14 November 2026).
+- Deploy: proyek Vercel `atum` (tim `hamujjiws-projects`), manual per commit lewat konektor Vercel (`create_deployment` dengan `gitSource` github `hamujjiw/atum`, ref branch default, sha commit, target `production`). Deploy terakhir: `55bf1e2` (20 November 2026, deployment `dpl_2sD5YvRjTvcHJG1Ujf1yWxPM571j`; berisi koban, huruf di awal, panah, furigana, dan hotfix pengenalan, lihat `docs/Rilis_atum.md`). Sebelumnya `d0bd5e8` (Fukuoka baru, `dpl_2DKpUJNjzLhaMahXMBa9urWGHsMA`). Deploy sebelumnya `e3e40d4` (14 November 2026).
 
 ## Keadaan terbaru (20 November 2026)
 
-Fukuoka baru (16 unit) terpasang penuh dan **siap rilis**: suara lengkap (tanpa peringatan klip di `check:content`), seluruh e2e 193 lulus, 3 dilewati (tes Kobe), 0 gagal; typecheck, lint, format:check, check:content, dan build lulus. **Tidak ada sesi yang sedang berjalan.** Fukuoka baru sudah dirilis ke production pada 20 November 2026 (`d0bd5e8`). Isi bagian di bawah adalah keadaan 15 November.
+**PROYEK DIJEDA atas keputusan pemilik.** Tidak ada sesi yang sedang berjalan. Fukuoka baru dan ekonomi koban sudah dirilis (`55bf1e2`, lihat `docs/Rilis_atum.md`). Rilis koban hanya melewati gerbang minimum atas perintah pemilik; sapuan tata letak belum diulang.
+
+**Tersimpan, belum dikerjakan:**
+
+- **Hiroshima baru** di branch `claude/hiroshima-baru` (`5200b63`). Sisa: migrasi v11 di aplikasi, pos tes penempatan Hiroshima baru, suara, dan e2e. Arsip `claude/r7-hiroshima` tidak dipakai.
+
+**Sisa polesan:**
+
+- tip peta;
+- gelembung ucap `.bubble`;
+- sapuan ruby di layar lain;
+- sapuan tata letak ulang sesudah koban (`reading-fit`, `layout-scale`, `furigana-*`, `peta-cando`, `desktop-center`, `bank-gap`).
+
+**Pelajaran:**
+
+- Tes ditulis dari aturan pemilik, bukan dari perilaku kode yang ada.
+- Uji akun baru dan akun dengan progres lama.
+- Cek merge-base cabang sesi sebelum menilai tes gagal: `claude/koban` sempat tertinggal 33 commit dari cabang default sehingga dua tes cloud tampak gagal di basis.
+
+Isi bagian di bawah adalah keadaan 15 November.
 
 ## Keadaan sekarang (per 15 November 2026)
 

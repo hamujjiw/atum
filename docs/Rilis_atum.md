@@ -2,6 +2,23 @@
 
 Ringkasan perubahan yang bisa dicoba pengguna, per calon deploy. Bagian terbaru di atas.
 
+## Rilis 20 November 2026 (sesudah `d0bd5e8`, sampai `55bf1e2`)
+
+Dirilis oleh pilot (deployment `dpl_2sD5YvRjTvcHJG1Ujf1yWxPM571j`, commit `55bf1e2`). Berisi lima perubahan sesudah deploy `d0bd5e8`.
+
+### Yang baru untuk pengguna
+
+- **Koban dari pencapaian** (`55bf1e2`). Koban tidak lagi sama dengan XP: didapat dari sesi dan paw baru, huruf baru, target harian, dan Ulangan jatuh tempo (batas 15 per hari), serta pencapaian (ulangan unit, ujian tahap, tiket kota, surat, cerita, obrolan, kana, minggu aktif) tanpa batas harian. Saldo lama dipertahankan persis. Layar jari paw selesai menampilkan koban berputar yang terbang ke bilah harian, Toko menampilkan "Hari ini: N dari 15 koban harian", dan pengguna lama melihat kartu pemberitahuan sekali. `CLOSET_VERSION` 4, tanpa migrasi skema Supabase.
+- **Huruf baru di awal sesi** (`2949e6f`, dan hotfix sebelumnya). Soal huruf baru selalu di awal sesi; sesi `f-u6` disusun ulang agar tidak melanggar batas kalimat.
+- **Panah gelembung arti ketuk** (`43aa4c4`) menyatu dengan gelembung dan menunjuk pusat kata.
+- **Furigana surat** (`c52890c`) tepat di atas kanjinya.
+- **Hotfix pengenalan** (`20f013e`): migrasi Fukuoka tidak lagi memicu ajakan ngobrol, kartu pengenalan selalu tampil, dan penyusun sesi tidak memindahkan pengenalan.
+
+### Pemeriksaan sebelum deploy
+
+- **Rilis koban hanya lewat gerbang minimum atas perintah pemilik.** Lulus: typecheck, lint, format:check, check:content, build, dan e2e domain (saldo sama sesudah migrasi), cloud, costume, koban, migrate, migrasi, city, flows (32), desktop, map, letters, lang, english, screens, sessionLimits, transition, fukuoka-hotfix, introOrder, dan popover-arrow, tanpa gagal.
+- **Sapuan tata letak belum diulang** sesudah koban: `reading-fit`, `layout-scale`, `furigana-*`, `peta-cando`, `desktop-center`, dan `bank-gap` tidak dijalankan di basis akhir. Layar jari selesai dan ringkasan koban diuji muat tanpa gulir di 360 x 640 sampai 430 x 932 oleh `koban.spec.ts`.
+
 ## Rilis Fukuoka baru, 20 November 2026 (deploy `d0bd5e8`)
 
 Sudah di-deploy ke production atas izin pemilik: deployment `dpl_2DKpUJNjzLhaMahXMBa9urWGHsMA`, commit `d0bd5e8`, atumu.vercel.app, status READY. Deploy production sebelumnya `e3e40d4` (14 November 2026).
