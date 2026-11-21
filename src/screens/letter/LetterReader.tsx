@@ -56,24 +56,50 @@ function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
     <>
       {furiganaParts(segment.text, reading).map((part, index) =>
         part.reading ? (
-          <ruby
-            key={index}
-            style={
-              {
-                '--rt-n': part.reading.length,
-                '--base-n': [...part.text].length,
-              } as CSSProperties
-            }
-          >
-            {part.text}
-            <rt>{part.reading}</rt>
-          </ruby>
+          <span key={index} className={styles.rubyUnit}>
+            <ruby>
+              {part.text}
+              <rt>
+                <span>{part.reading}</span>
+              </rt>
+            </ruby>
+          </span>
         ) : (
           <span key={index}>{part.text}</span>
         ),
       )}
     </>
   )
+}
+
+/** Bacaan boleh melebar di atas kana. Sisakan jarak hanya bila dua bacaan berdampingan. */
+function spaceAdjacentReadings(text: HTMLElement) {
+  const rubies = [...text.querySelectorAll('ruby')]
+  const between = document.createRange()
+  const overhang = (ruby: HTMLElement) => {
+    const reading = ruby.querySelector<HTMLElement>('rt span')
+    if (!reading) return 0
+    return (reading.offsetWidth - ruby.offsetWidth) / 2
+  }
+
+  const clearances = rubies.map((ruby, index) => {
+    const next = rubies[index + 1]
+    if (!next || ruby.closest('p') !== next.closest('p')) return 0
+    between.setStartAfter(ruby)
+    between.setEndBefore(next)
+    if (between.toString()) return 0
+    // offsetWidth membulatkan ke piksel penuh.
+    const overlap = overhang(ruby) + overhang(next)
+    return overlap >= 0 ? overlap + 1 : 0
+  })
+  rubies.forEach((ruby, index) => {
+    const clearance = clearances[index] ?? 0
+    const unit = ruby.parentElement
+    if (!unit) return
+    unit.toggleAttribute('data-ruby-gap', clearance > 0)
+    if (clearance > 0) unit.style.setProperty('--ruby-gap', `${clearance}px`)
+    else unit.style.removeProperty('--ruby-gap')
+  })
 }
 
 /**
@@ -209,6 +235,10 @@ export function LetterReader({
     const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
     setRuleShift(Math.round((baseline - 31) * 10) / 10)
   }, [sheetIndex, catName])
+
+  useLayoutEffect(() => {
+    if (text.current) spaceAdjacentReadings(text.current)
+  }, [needsFurigana, tokens])
 
   useEffect(() => {
     if (!pop) return
