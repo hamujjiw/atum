@@ -26,6 +26,15 @@ export default defineConfig({
       },
     },
     {
+      name: 'webkit-kata',
+      testMatch: 'word-card.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        launchOptions: {},
+      },
+    },
+    {
       name: 'webkit-topbar',
       testMatch: 'topbar-wardrobe.spec.ts',
       use: {

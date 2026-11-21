@@ -152,7 +152,7 @@ test('toko: coba set tanpa membeli, beli, saldo berkurang tapi XP tetap, lalu pa
   // Pratinjau memakaikan set di panggung tanpa mengubah yang dipakai.
   await expect(page.getByText('Mencoba: Koki Ramen')).toBeVisible()
   expect(await savedWear(page)).toBe('pelaut')
-  await button(page, 'Beli · 150').click()
+  await button(page, 'Beli Koki Ramen, 150 koban').click()
   await expect(page.getByText('Saldo setelah beli: 60 koban')).toBeVisible()
   await button(page, 'Beli').click()
   await expect(page.getByRole('heading', { name: 'Set baru!' })).toBeVisible()
@@ -169,7 +169,7 @@ test('toko: coba set tanpa membeli, beli, saldo berkurang tapi XP tetap, lalu pa
   )
   expect(saved.stats.xpTotal).toBe(360)
   expect(saved.closet.spent).toBe(300)
-  await expect(button(page, 'Beli · 150')).toHaveCount(0)
+  await expect(button(page, 'Beli Koki Ramen, 150 koban')).toHaveCount(0)
 })
 
 test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page }) => {
@@ -192,7 +192,8 @@ test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
   await openWardrobe(page)
   await tab(page, 'Toko').click()
   await button(page, 'Coba Kerja Mungil').click()
-  await expect(button(page, 'Kurang 50 koban')).toBeDisabled()
+  await expect(button(page, 'Beli Kerja Mungil, 150 koban')).toBeDisabled()
+  await expect(page.getByText('Kurang 50 koban', { exact: true })).toBeVisible()
 })
 
 test('lemari: lemari lama dimigrasi sekali, aksesori dikembalikan, dan kartu bisa ditutup', async ({
