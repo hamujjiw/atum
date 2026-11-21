@@ -84,7 +84,6 @@ interface LessonPlayerProps {
     detail?: ReactNode
   }
   label?: string
-  numberedQuestions?: boolean
   romajiMode?: RomajiMode
   onExit: () => void
   onFinish: (result: PlayerResult) => void
@@ -127,7 +126,6 @@ export function LessonPlayer({
   centerExercises = false,
   gradeTyped,
   label,
-  numberedQuestions = false,
   romajiMode = 'always',
   onExit,
   onFinish,
@@ -471,17 +469,7 @@ export function LessonPlayer({
               </span>
             )}
           </div>
-          {(label || (numberedQuestions && entry && phase !== 'cards')) && (
-            <span className={styles.topLabel}>
-              {label}
-              {numberedQuestions && entry && phase !== 'cards' && (
-                <>
-                  {label && ' · '}
-                  {t.lesson.questionNumber(entry.index + 1, questions.length)}
-                </>
-              )}
-            </span>
-          )}
+          {label && <span className={styles.topLabel}>{label}</span>}
           {question && !silent && (phase === 'answering' || phase === 'checked') && (
             <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
           )}

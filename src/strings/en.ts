@@ -272,7 +272,6 @@ export const t: Strings = {
     exitLeave: 'Leave',
     exitLabel: 'Leave lesson',
     progressLabel: 'Lesson progress',
-    questionNumber: (index: number, total: number) => `${index} of ${total}`,
     reviewTitle: 'Review',
     combo: (count: number) => `${count} correct in a row`,
     comboLabel: (count: number) => `Combo x${count}`,

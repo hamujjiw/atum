@@ -203,7 +203,6 @@ export function PawLesson() {
       fixedTeaching
       centerExercises
       label={copy.title}
-      numberedQuestions
       retryMistakes={false}
       retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
       gradeTyped={(question, value) => gradeTyped(step, question, value)}

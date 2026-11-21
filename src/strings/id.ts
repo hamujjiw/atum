@@ -289,7 +289,6 @@ export const t = {
     exitLeave: 'Keluar',
     exitLabel: 'Keluar dari pelajaran',
     progressLabel: 'Progres pelajaran',
-    questionNumber: (index: number, total: number) => `${index} dari ${total}`,
     reviewTitle: 'Ulangan',
     combo: (count: number) => `${count} benar berturut-turut`,
     comboLabel: (count: number) => `Kombo x${count}`,
