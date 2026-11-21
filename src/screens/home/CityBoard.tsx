@@ -180,7 +180,7 @@ function Skyline({ city }: { city: string }) {
   )
 }
 
-/** Papan nama stasiun (ekimeihyō): kanji besar, kana, romaji, dan stasiun sebelum dan sesudahnya. */
+/** Papan nama stasiun (ekimeihyō): kanji besar, romaji, dan stasiun sebelum dan sesudahnya. */
 export function StationSign({
   city,
   compact = false,
@@ -198,9 +198,6 @@ export function StationSign({
       aria-label={t.city.sign(city.kanji, city.name)}
     >
       <Skyline city={city.id} />
-      <span className={styles.signKana} lang="ja">
-        {city.kana}
-      </span>
       <span className={styles.signKanji} lang="ja">
         <KanjiRuby text={city.kanji} kana={city.kana} />
       </span>
