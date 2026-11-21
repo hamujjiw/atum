@@ -33,7 +33,7 @@ const examFiles = import.meta.glob<{ default: ExamContent }>('../../../content/e
 const translator: ContentTranslator | null =
   localeService.locale === 'en'
     ? contentTranslator(
-        (await import('../../../content/i18n/en.json')).default as unknown as Dictionary,
+        JSON.parse((await import('../../../content/i18n/en.json?raw')).default) as Dictionary,
       )
     : null
 
