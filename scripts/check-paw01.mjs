@@ -62,7 +62,7 @@ export function checkPaw01(paw) {
         if (card.pattern === 'identity')
           for (const language of ['id', 'en'])
             need(
-              /は.*\bwa\b.*\bha\b/.test(card.body[language]),
+              /^(?=[^\n]{1,32}$).*は.*\bwa\b.*\bha\b/.test(card.body[language]),
               'jelaskan は dibaca wa, diketik ha',
             )
         for (const example of card.examples) checkLine(example, `kartu ${card.pattern}`)

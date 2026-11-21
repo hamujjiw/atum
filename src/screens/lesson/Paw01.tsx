@@ -1,8 +1,15 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ListenButton } from '@/components/exercises/ListenButton'
+import { HintText } from '@/components/exercises/HintText'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
-import { Button, Cat, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/components/ui'
+import { PatternExample } from '@/components/player/CardDeck'
+import { FeedbackPanel } from '@/components/player/FeedbackPanel'
+import { TeachCard } from '@/components/player/TeachCard'
+import player from '@/components/player/Player.module.css'
+import { Button, Cat, ChoiceButton, IconButton, Jp, ProgressBar } from '@/components/ui'
+import type { Item } from '@/domain/content'
+import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
 import {
   gradePawWrite,
   paw01,
@@ -18,6 +25,7 @@ import {
 } from '@/domain/paw01'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
+import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
 import { AidContext, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { localeService } from '@/services/local/localeService'
@@ -28,6 +36,24 @@ import styles from './Paw01.module.css'
 const copy = t.paw01
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const japanese = '([぀-ヿ一-鿿ー]+)'
+const noReading = { romaji: false, furigana: false }
+type PatternCard = Extract<PawStep['cards'][number], { pattern: string }>
+const teaching = paw01.steps.map(({ cards }) =>
+  cards.flatMap<Item | PatternCard>((card) =>
+    'words' in card
+      ? card.words.map((id) => {
+          const word = pawWords[id]!
+          return {
+            id,
+            type: 'vocab',
+            jp: word.jp,
+            audioText: word.jp,
+            meaning: local(word.meaning),
+          }
+        })
+      : [card],
+  ),
+)
 
 function InlineText({ text }: { text: string }) {
   return text
@@ -35,80 +61,52 @@ function InlineText({ text }: { text: string }) {
     .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
 }
 
-function Correction({
-  grade,
-  example,
-}: {
-  grade: PawGrade
-  example?: ReturnType<typeof pawCorrection>
-}) {
-  const correct = grade.status === 'correct'
-  const fragment = grade.status === 'retry' ? grade.fragment : undefined
+function Sentence({ text, reserve = 0 }: { text: string; reserve?: number }) {
+  const { column } = useViewport()
+  const fit = fitSentence(groupsOfText(text), noReading, column - reserve)
   return (
-    <p role="status" className={styles.feedback} data-correct={correct}>
-      <Icon name={correct ? 'check' : 'close'} />
-      <span>
-        {fragment && (
-          <>
-            <Jp>{fragment}</Jp>
-            {': '}
-          </>
-        )}
-        <InlineText text={correct ? copy.correct : copy.reasons[grade.reason]} />
-        {example && (
-          <>
-            <br />
-            <Jp>{example.jp}</Jp>
-            <br />
-            {copy[example.pattern](local(example.roleMeaning))}
-          </>
-        )}
-      </span>
-    </p>
+    <HintText
+      text={text}
+      hints={false}
+      reading={noReading}
+      size={fit.size}
+      balance={fit.lines > 1}
+      lines={fit.lines}
+    />
   )
 }
 
-function Teaching({ card, onNext }: { card: PawStep['cards'][number]; onNext: () => void }) {
+function Teaching({ card, onNext }: { card: Item | PatternCard; onNext: () => void }) {
+  const { column } = useViewport()
+  if ('type' in card) return <TeachCard item={card} autoAudio={false} compact onContinue={onNext} />
+  const pattern = card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです'
+  const fit = fitSentence(groupsOfText(pattern), noReading, column, [40, 28, 22, 20])
+  const note = local(card.body)
   return (
     <>
-      {'words' in card ? (
-        <dl className={styles.words}>
-          {card.words.map((id) => {
-            const word = pawWords[id]!
-            return (
-              <div key={id}>
-                <dt lang="ja">{word.jp}</dt>
-                <dd>{local(word.meaning)}</dd>
-              </div>
-            )
-          })}
-        </dl>
-      ) : (
-        <>
-          <h2 className={styles.jp} lang="ja">
-            {card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです'}
-          </h2>
-          <p className={styles.explanation}>
-            <InlineText text={local(card.body)} />
-          </p>
-          <ul className={styles.examples}>
-            {card.examples.map((example) => {
-              const jp = pawLine(example)
-              const meaning = copy[example.pattern](local(pawWords[example.predicate]!.meaning))
-              return (
-                <li key={jp}>
-                  <span>
-                    <Jp>{jp}</Jp>
-                    <br />
-                    {meaning}
-                  </span>
-                  <ListenButton text={jp} />
-                </li>
-              )
-            })}
-          </ul>
-        </>
-      )}
+      <section className={styles.pattern}>
+        <header className={player.patternIntro}>
+          <h1
+            className={player.patternTitle}
+            lang="ja"
+            style={{ fontSize: `var(${JP_TOKEN[fit.size]})` }}
+          >
+            {pattern}
+          </h1>
+          {note && (
+            <p className={player.patternSummary}>
+              <InlineText text={note} />
+            </p>
+          )}
+        </header>
+        {card.examples.map((example) => {
+          const jp = pawLine(example)
+          const meaning = copy[example.pattern](local(pawWords[example.predicate]!.meaning))
+          return (
+            <PatternExample key={jp} example={{ jp, meaning, audioText: jp }} allowAid={false} />
+          )
+        })}
+      </section>
       <Button block onClick={onNext}>
         {t.common.continue}
       </Button>
@@ -131,6 +129,11 @@ function Writing({
   const [value, setValue] = useState('')
   const [grade, setGrade] = useState<PawGrade | null>(null)
   const kanaInput = useKanaInput(setValue)
+  const advance = () => {
+    if (grade?.status === 'correct' || (grade && proof)) onNext(value)
+    else setGrade(null)
+  }
+  const example = grade?.status === 'retry' ? pawCorrection(question, value) : undefined
   return (
     <form
       className={styles.exercise}
@@ -140,15 +143,13 @@ function Writing({
           const result = gradePawWrite(question, value)
           if (result.status === 'retry') onMistake()
           setGrade(result)
-        } else if (grade?.status === 'correct' || (grade?.status === 'retry' && proof))
-          onNext(value)
-        else if (grade) setGrade(null)
+        } else if (grade) advance()
       }}
     >
       {question.npc && (
         <div className={styles.npc}>
           <Cat mood="happy" size={64} label="" />
-          <Jp>{pawLine(question.npc)}</Jp>
+          <Sentence text={pawLine(question.npc)} reserve={64} />
         </div>
       )}
       <label className={styles.prompt} htmlFor={id}>
@@ -167,19 +168,35 @@ function Writing({
         readOnly={grade !== null}
         {...kanaInput}
       />
-      {grade && (
-        <Correction
-          grade={grade}
-          example={grade.status === 'retry' ? pawCorrection(question, value) : undefined}
-        />
+      {grade ? (
+        <div className={styles.feedbackDock}>
+          <FeedbackPanel
+            correct={grade.status === 'correct'}
+            title={grade.status === 'correct' ? copy.correct : copy.wrong}
+            detail={
+              grade.status === 'retry' && (
+                <>
+                  <InlineText text={copy.reasons[grade.reason]} />
+                  {example && (
+                    <>
+                      <br />
+                      <Sentence text={example.jp} reserve={122} />
+                      <br />
+                      {copy[example.pattern](local(example.roleMeaning))}
+                    </>
+                  )}
+                </>
+              )
+            }
+            actionLabel={grade.status === 'retry' && !proof ? copy.tryAgain : undefined}
+            onContinue={advance}
+          />
+        </div>
+      ) : (
+        <Button block type="submit" disabled={!value.trim()}>
+          {t.common.check}
+        </Button>
       )}
-      <Button block type="submit" disabled={!value.trim()}>
-        {!grade
-          ? t.common.check
-          : grade.status === 'correct' || (grade.status === 'retry' && proof)
-            ? t.common.continue
-            : copy.tryAgain}
-      </Button>
     </form>
   )
 }
@@ -198,6 +215,14 @@ function Understanding({
   const [selected, setSelected] = useState<number | null>(null)
   const [checked, setChecked] = useState(false)
   const correct = selected === question.answer
+  const advance = () => {
+    if (selected === null) return
+    if (correct || proof) onNext(selected)
+    else {
+      setChecked(false)
+      setSelected(null)
+    }
+  }
   return (
     <div className={styles.exercise}>
       <h2 className={styles.prompt}>{copy[question.kind]}</h2>
@@ -208,9 +233,7 @@ function Understanding({
           ))}
         </div>
       ) : (
-        <p className={styles.jp} lang="ja">
-          {question.lines.map(pawLine).join('。')}
-        </p>
+        <Sentence text={question.lines.map(pawLine).join('。')} />
       )}
       {question.choices.map((choice, index) => (
         <ChoiceButton
@@ -233,24 +256,27 @@ function Understanding({
             .join(' / ')}
         </ChoiceButton>
       ))}
-      {checked && <p role="status">{correct ? copy.correct : copy.wrong}</p>}
-      <Button
-        block
-        disabled={selected === null}
-        onClick={() => {
-          if (selected === null) return
-          if (!checked) {
+      {checked ? (
+        <div className={styles.feedbackDock}>
+          <FeedbackPanel
+            correct={correct}
+            title={correct ? copy.correct : copy.wrong}
+            actionLabel={correct || proof ? undefined : copy.tryAgain}
+            onContinue={advance}
+          />
+        </div>
+      ) : (
+        <Button
+          block
+          disabled={selected === null}
+          onClick={() => {
             if (!correct) onMistake()
             setChecked(true)
-          } else if (correct || proof) onNext(selected)
-          else {
-            setChecked(false)
-            setSelected(null)
-          }
-        }}
-      >
-        {!checked ? t.common.check : correct || proof ? t.common.continue : copy.tryAgain}
-      </Button>
+          }}
+        >
+          {t.common.check}
+        </Button>
+      )}
     </div>
   )
 }
@@ -301,10 +327,12 @@ export function Paw01() {
   const [hadMistake, setHadMistake] = useState(false)
   const current = paw01.steps[section]
   const waiting = current?.key === 'review' && !pawReviewReady(progress)
-  const card = current?.cards[position]
-  const question = current?.exercises[position - current.cards.length]
+  const cards = teaching[section] ?? []
+  const card = cards[position]
+  const question = current?.exercises[position - cards.length]
   const proof = current?.key === 'palm' || current?.key === 'review'
-  const count = current ? current.cards.length + current.exercises.length : 0
+  const count = current ? cards.length + current.exercises.length : 0
+  const stepProgress = count > 0 && !waiting ? position / count : 0
   const back = () => navigate('/belajar')
   const markMistake = () => setHadMistake(true)
   useEffect(() => () => audioService.stop(), [section, position])
@@ -333,12 +361,18 @@ export function Paw01() {
       <main className={styles.screen}>
         <header className={styles.top}>
           <IconButton icon="chevronLeft" label={t.common.back} onClick={back} />
-          <ProgressBar value={section / paw01.steps.length} label={copy.title} tone="primary" />
+          <ProgressBar
+            value={(section + stepProgress) / paw01.steps.length}
+            label={copy.title}
+            tone="primary"
+          />
         </header>
         <div className={styles.body}>
-          <h1 className={styles.title}>
-            {current && !waiting ? local(current.title) : copy.title}
-          </h1>
+          {(!card || 'type' in card) && (
+            <h1 className={styles.title}>
+              {current && !waiting ? local(current.title) : copy.title}
+            </h1>
+          )}
           {waiting || !current ? (
             <>
               <Cat mood="cheer" size={120} label="" />
@@ -362,7 +396,7 @@ export function Paw01() {
               </Button>
             </>
           ) : card ? (
-            <Teaching card={card} onNext={() => setPosition(position + 1)} />
+            <Teaching key={position} card={card} onNext={() => setPosition(position + 1)} />
           ) : question?.kind === 'write' ? (
             <Writing
               key={question.key}

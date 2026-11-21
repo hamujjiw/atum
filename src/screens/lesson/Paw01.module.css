@@ -11,8 +11,7 @@
 
 .top,
 .npc,
-.audio,
-.feedback {
+.audio {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -24,8 +23,7 @@
 
 .body,
 .exercise,
-.examples,
-.words {
+.pattern {
   display: grid;
   gap: var(--space-3);
 }
@@ -36,8 +34,7 @@
 }
 
 .exercise,
-.words,
-.examples,
+.pattern,
 .input {
   width: 100%;
   min-width: 0;
@@ -55,38 +52,11 @@
   line-height: var(--type-question-leading);
 }
 
-.words,
-.examples {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: start;
+.pattern {
+  gap: var(--space-6);
 }
 
-.words > div,
-.examples li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
-}
-
-.words dt {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.words dd {
-  margin: 0;
-}
-
-.jp,
-.words dt,
-.input,
-.npc [lang='ja'] {
+.input {
   font-family: var(--font-jp);
   font-size: var(--jp-base);
 }
@@ -100,21 +70,18 @@
   border-radius: var(--radius-card);
 }
 
-.explanation {
-  text-align: start;
-}
-
 .npc,
-.audio,
-.feedback {
+.audio {
   justify-content: center;
 }
 
-.feedback {
-  margin: 0;
+.feedbackDock {
+  min-height: var(--tap-min);
   text-align: start;
 }
 
-.feedback > svg {
-  flex-shrink: 0;
+@media (min-width: 1024px) {
+  .feedbackDock > section {
+    position: static;
+  }
 }

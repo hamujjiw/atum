@@ -58,13 +58,13 @@ PAW01 = {
         word('indonesia', 'インドネシア', 'Indonesia', 'Indonesia'),
         word('country', 'くに', 'negara', 'country'),
         word('hello', 'こんにちは', 'halo', 'hello'),
-        word('pleased', 'はじめまして', 'salam saat pertama bertemu', 'nice to meet you'),
-        word('regards', 'よろしく', 'salam akrab setelah kenalan', 'informal greeting after an introduction'),
-        word('morning', 'おはよう', 'selamat pagi (akrab)', 'good morning (informal)'),
-        word('evening', 'こんばんは', 'selamat malam (saat menyapa)', 'good evening'),
+        word('pleased', 'はじめまして', 'salam kenal', 'nice to meet you'),
+        word('regards', 'よろしく', 'salam akrab', 'let’s get along'),
+        word('morning', 'おはよう', 'selamat pagi', 'good morning'),
+        word('evening', 'こんばんは', 'selamat malam', 'good evening'),
         word('thanks', 'ありがとう', 'terima kasih', 'thank you'),
         word('sorry', 'すみません', 'permisi atau maaf', 'excuse me or sorry'),
-        word('title', 'さん', 'sapaan sopan setelah nama orang lain', 'polite title after another person’s name'),
+        word('title', 'さん', 'sapaan setelah nama', 'polite title'),
         word('please', 'どうぞ', 'silakan', 'go ahead'),
     ],
     'patterns': {
@@ -75,14 +75,7 @@ PAW01 = {
         step('one', 'Sebutkan peranmu', 'Say what you are', [
             {'words': CORE_WORDS},
             {'pattern': 'identity',
-             'body': text('Pakai は untuk menandai topik. Sebagai partikel, は dibaca wa, tapi ketik ha. '
-                          'Dalam kata はな, bunyinya ha. Untuk topik “saya”, mulai dengan わたしは. '
-                          'Akhiri dengan です agar terdengar sopan. '
-                          'Saat kenalan, kamu juga boleh langsung bilang nama lalu です.',
-                          'Use は to mark the topic. As a particle, は sounds like wa, but type ha. '
-                          'In the word はな, it sounds like ha. To make “I” the topic, start with わたしは. '
-                          'End with です to sound polite. '
-                          'When introducing yourself, you can also say just your name followed by です.'),
+             'body': text('は dibaca wa, ketik ha', 'Read は as wa, type ha'),
              'examples': [STUDENT, TEACHER]},
         ], [
             understand('read-student', 'read', [STUDENT], [[TEACHER]], 1),
@@ -90,8 +83,7 @@ PAW01 = {
         ]),
         step('two', 'Sangkal sebuah peran', 'Say what you aren’t', [
             {'pattern': 'deny',
-             'body': text('Untuk bilang bukan, pakai じゃないです setelah peran, bukan です.',
-                          'To say you aren’t something, put じゃないです after the role instead of です.'),
+             'body': text('', ''),
              'examples': [NOT_TEACHER]},
         ], [
             understand('read-denial', 'read', [NOT_TEACHER], [[TEACHER], [NOT_STUDENT]], 1),
@@ -99,11 +91,11 @@ PAW01 = {
         ]),
         step('three', 'Kenalkan dirimu', 'Introduce yourself', [], [
             write('first-intro', 'introduce',
-                  'Kenalkan dirimu dengan satu kalimat memakai です.',
-                  'Introduce yourself in one sentence using です.'),
+                  'Kenalkan dirimu dengan です.',
+                  'Introduce yourself using です.'),
             write('first-denial', 'deny',
-                  'Kartu peranmu mahasiswa. Bilang bahwa kamu bukan guru.',
-                  'Your role card says you’re a college student. Say that you aren’t a teacher.',
+                  'Bilang kamu bukan guru.',
+                  'Say you aren’t a teacher.',
                   role='teacher'),
         ]),
         step('four', 'Balas kenalan', 'Respond to an introduction', [
@@ -111,30 +103,30 @@ PAW01 = {
         ], [
             *(match(f'practice-words-{i}', words) for i, words in enumerate(EXTENSION_WORDS, 1)),
             write('respond', 'topic',
-                  'Teman barumu menyebut perannya. Balas sebagai mahasiswa. Sebutkan “saya” sebagai topik.',
-                  'Your new friend says what they are. Reply as a college student. Say “I” as the topic.',
+                  'Balas sebagai mahasiswa. Sebut “saya”.',
+                  'Reply as a student. Say “I”.',
                   role='student', npc=TEACHER),
         ]),
         step('palm', 'Bukti kenalan', 'Show what you can do', [], [
             write('palm-intro', 'topic',
-                  'Di pertemuan pertama, sebutkan “saya” sebagai topik dan perkenalkan diri sebagai guru.',
-                  'At a first meeting, say “I” as the topic and introduce yourself as a teacher.',
+                  'Kenalkan diri sebagai guru. Sebut “saya”.',
+                  'Introduce yourself as a teacher. Say “I”.',
                   role='teacher'),
             write('palm-denial', 'deny',
-                  'Kartu peranmu guru. Bilang bahwa kamu bukan mahasiswa.',
-                  'Your role card says you’re a teacher. Say that you aren’t a college student.',
+                  'Bilang kamu bukan mahasiswa.',
+                  'Say you aren’t a student.',
                   role='student'),
             understand('palm-dialog', 'listen', [STUDENT, NOT_TEACHER],
                        [[TEACHER, NOT_STUDENT], [NOT_STUDENT, TEACHER]], 2),
         ]),
         step('review', 'Ulang kenalan', 'Review introductions', [], [
             write('review-intro', 'topic',
-                  'Dalam pertemuan kelas, sebutkan “saya” sebagai topik. Kenalkan diri sebagai mahasiswa.',
-                  'At a class meeting, say “I” as the topic. Introduce yourself as a college student.',
+                  'Kenalan di kelas sebagai mahasiswa. Sebut “saya”.',
+                  'Introduce yourself in class as a student. Say “I”.',
                   role='student'),
             write('review-denial', 'deny',
-                  'Temanmu salah menebak peranmu. Bilang bahwa kamu bukan guru.',
-                  'Your new friend gets your role wrong. Say that you aren’t a teacher.',
+                  'Temanmu salah tebak. Bilang kamu bukan guru.',
+                  'Your friend guessed wrong. Say you aren’t a teacher.',
                   role='teacher'),
             understand('review-dialog', 'listen', [NOT_TEACHER, TEACHER],
                        [[NOT_STUDENT, TEACHER], [NOT_TEACHER, STUDENT]], 1),

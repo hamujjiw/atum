@@ -155,10 +155,12 @@ function PatternCard({
   )
 }
 
-function PatternExample({
+export function PatternExample({
   example,
+  allowAid = true,
 }: {
   example: { jp: string; meaning: string; audioText: string }
+  allowAid?: boolean
 }) {
   const { column } = useViewport()
   const reading = useReading()
@@ -170,7 +172,13 @@ function PatternExample({
     ),
   )
   const fit = fitSentence([groupsOfText(example.jp).flat()], NO_READING, column - 52)
-  const aid = reading.romaji ? readingOf(example.jp) : reading.furigana ? kanaOf(example.jp) : ''
+  const aid = !allowAid
+    ? ''
+    : reading.romaji
+      ? readingOf(example.jp)
+      : reading.furigana
+        ? kanaOf(example.jp)
+        : ''
   const sentence = (
     <HintText
       text={example.jp}
@@ -185,7 +193,7 @@ function PatternExample({
     <div className={styles.patternExample}>
       <div className={styles.patternRow}>
         <div className={styles.patternSentence}>
-          {aid || (taps && glosses.size > 0) ? (
+          {allowAid && (aid || (taps && glosses.size > 0)) ? (
             <button
               type="button"
               className={styles.patternHint}

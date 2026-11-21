@@ -14,6 +14,7 @@ import styles from './Teach.module.css'
 interface TeachCardProps {
   item: Item
   autoAudio: boolean
+  compact?: boolean
   onContinue: () => void
 }
 
@@ -152,7 +153,7 @@ const play = (item: Item) =>
     ? audioService.play(item.jp, { speaker: 'kana' })
     : audioService.play(item.audioText)
 
-export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
+export function TeachCard({ item, autoAudio, compact = false, onContinue }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -172,7 +173,7 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
 
   return (
     <>
-      <div className={styles.body}>
+      <div className={cx(styles.body, compact && styles.compact)}>
         <span className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
@@ -202,8 +203,8 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
             </>
           ) : (
             <>
-              <Breakdown word={item.jp} />
-              {item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
+              {!compact && <Breakdown word={item.jp} />}
+              {!compact && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}
@@ -215,7 +216,7 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
             >
               {t.common.listen}
             </Button>
-            {item.type !== 'kana' && (
+            {item.type !== 'kana' && !compact && (
               <Button
                 variant="secondary"
                 icon={<Icon name="turtle" size={20} />}
@@ -235,9 +236,9 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
           </p>
         )}
       </div>
-      <div className={styles.foot}>
+      <div className={cx(styles.foot, compact && styles.compactFoot)}>
         <Button ref={button} block onClick={onContinue}>
-          {t.teach.gotIt}
+          {compact ? t.common.continue : t.teach.gotIt}
         </Button>
       </div>
     </>

@@ -14,6 +14,7 @@ interface FeedbackPanelProps {
   peek?: boolean
   /** Catatan tanpa benar atau salah, misalnya koreksi balasan yang diketik di obrolan. */
   note?: boolean
+  actionLabel?: string
   onContinue: () => void
 }
 
@@ -24,6 +25,7 @@ export function FeedbackPanel({
   leaving = false,
   peek = true,
   note = false,
+  actionLabel = t.common.continue,
   onContinue,
 }: FeedbackPanelProps) {
   const button = useRef<HTMLButtonElement>(null)
@@ -38,7 +40,6 @@ export function FeedbackPanel({
         note ? styles.note : correct ? styles.ok : styles.bad,
         leaving && styles.leave,
       )}
-      aria-live="polite"
       inert={leaving}
     >
       {/* Kucing berdiri di balik lembar: kepala, kostum, dan tangannya terlihat di atas tepi. */}
@@ -47,8 +48,8 @@ export function FeedbackPanel({
           <Cat mood={correct ? 'happy' : 'sad'} size="var(--peek-size)" label="" />
         </span>
       )}
-      <div className={styles.fbHead}>
-        <span className={styles.fbIcon}>
+      <div className={styles.fbHead} role="status">
+        <span className={styles.fbIcon} aria-hidden="true">
           <Icon name={note ? 'bulb' : correct ? 'check' : 'close'} size={26} strokeWidth={3.2} />
         </span>
         <div className={styles.fbText}>
@@ -67,7 +68,7 @@ export function FeedbackPanel({
         aria-disabled={leaving || undefined}
         onClick={onContinue}
       >
-        {t.common.continue}
+        {actionLabel}
       </Button>
     </section>
   )
