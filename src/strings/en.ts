@@ -730,6 +730,7 @@ export const t: Strings = {
     dailyGoalAria: (done: number, goal: number) => `Today's goal: ${done} of ${goal} lessons`,
     reviewStart: 'Start',
     reviewEmpty: 'Reviews done',
+    streakName: 'Streak',
     streakLabel: (days: number) => `${days}-day streak`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
     catLabel: (name: string) => name,

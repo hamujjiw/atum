@@ -1,7 +1,8 @@
 .shop {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding: 0 var(--space-2);
@@ -14,53 +15,47 @@
   text-decoration: none;
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.amount > svg {
+  flex-shrink: 0;
+}
+
+.amount > span {
+  min-width: 0;
+}
+
 .iconWrap {
   position: relative;
   display: inline-grid;
+  flex-shrink: 0;
   transform-origin: 50% 100%;
 }
 
 .icon {
   flex-shrink: 0;
   overflow: visible;
-}
-
-/* Warna tetap dari palet (sama di terang dan gelap), persis draf T1 di lembar gaya kostum. */
-.wall {
-  fill: var(--yama-100);
-  stroke: var(--cha);
-  stroke-width: 1.8;
-}
-
-.roof {
-  fill: var(--ai-600);
-  stroke: var(--ai-800);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-
-.noren {
-  fill: var(--ai-300);
-  stroke: var(--ai-600);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.split {
-  fill: none;
-  stroke: var(--ai-600);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-
-.dotMark {
-  fill: var(--color-on-color);
-}
-
-.desk {
-  fill: var(--cha-100);
-  stroke: var(--cha);
-  stroke-width: 1.2;
+  color: var(--color-primary-ink);
 }
 
 .dot {

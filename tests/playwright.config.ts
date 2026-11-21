@@ -16,6 +16,15 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-topbar',
+      testMatch: 'topbar-wardrobe.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-review',
       testMatch: 'active-srs.spec.ts',
       grep: /Review only taught items/,

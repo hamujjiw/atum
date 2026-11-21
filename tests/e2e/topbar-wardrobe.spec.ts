@@ -1,0 +1,165 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount } from './accounts'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel'
+import { expectNoHorizontalScroll } from './helpers'
+
+const NOW = 1_800_000_000_000
+const TODAY = new Date(NOW).toISOString().slice(0, 10)
+const SIZES = [360, 375, 390, 412, 430]
+
+test.describe('Top bar and wardrobe', () => {
+  test.use({ viewport: { width: 375, height: 660 }, timezoneId: 'UTC' })
+
+  for (const lang of ['id', 'en'] as const) {
+    test.describe(lang, () => {
+      test.use({ defaultLang: lang })
+      test('large balances stay on one line with the exact amount available', async ({ page }) => {
+        const now = Date.now()
+        const state = accountState('migrated', now)
+        Object.assign(state.user!.closet!, { earned: 987_654_321, legacy: 0, spent: 0, bonus: 0 })
+        Object.assign(state.user!.stats, {
+          streakCurrent: 123_456,
+          streakLongest: 123_456,
+          lastGoalDate: new Date(now).toISOString().slice(0, 10),
+        })
+        await seedAccount(page, state)
+        await page.goto('/belajar')
+        const full = lang === 'id' ? '987.654.321' : '987,654,321'
+        const name = lang === 'id' ? 'Toko' : 'Shop'
+        for (const width of [360, 1280]) {
+          await page.setViewportSize({ width, height: 850 })
+          const parent = width === 360 ? page.locator('header') : page.locator('aside')
+          const shop = parent.getByRole('link', { name: new RegExp(`^${name}, ${full} koban`) })
+          const amount = shop.getByTitle(`${full} koban`)
+          await expect(amount).toBeVisible()
+          await expect(amount).toHaveText(lang === 'id' ? /987,7\s?jt/ : '987.7M')
+          const singleLine = await amount.locator('span').evaluate((element) => {
+            const range = document.createRange()
+            range.selectNodeContents(element)
+            const rect = range.getBoundingClientRect()
+            const box = element.getBoundingClientRect()
+            return range.getClientRects().length === 1 && rect.width <= box.width + 1
+          })
+          expect(singleLine).toBe(true)
+          await expectNoHorizontalScroll(page)
+        }
+      })
+    })
+  }
+
+  for (const account of ['new', 'migrated'] as const) {
+    test(`${account}: labeled navigation, profile stats, and readable daily koban`, async ({
+      page,
+    }) => {
+      await page.clock.setFixedTime(NOW)
+      const state = accountState(account, NOW)
+      const user = state.user!
+      const migrated = account === 'migrated'
+      expect(user.contentVersion).toBe(migrated ? 9 : CURRICULUM_VERSION)
+      if (migrated) {
+        Object.assign(user.stats, {
+          xpTotal: 155,
+          streakCurrent: 3,
+          streakLongest: 3,
+          lastGoalDate: TODAY,
+        })
+        user.history[TODAY] = { xp: 10, lessons: 1, reviews: 0 }
+        Object.assign(user.closet!, { earned: 24, today: { d: TODAY, n: 8 } })
+      }
+      await seedAccount(page, state)
+      await page.goto('/belajar')
+      const header = page.locator('header')
+      await expect(header.getByText('Profil', { exact: true })).toBeVisible()
+      await expect(header.getByText('Streak', { exact: true })).toBeVisible()
+      await expect(header.getByText('Toko', { exact: true })).toBeVisible()
+      // XP and the daily target have a named destination, not unlabeled numbers in the bar.
+      await expect(header.getByText('Total XP', { exact: true })).toHaveCount(0)
+      const profile = header.getByRole('link', { name: /^Profil,/ })
+      const streak = header.getByRole('button', { name: `Streak ${migrated ? 3 : 0} hari` })
+      const shop = header.getByRole('link', { name: /^Toko,/ })
+      for (const target of [profile, streak, shop]) {
+        const box = await target.boundingBox()
+        expect(box!.width).toBeGreaterThanOrEqual(44)
+        expect(box!.height).toBeGreaterThanOrEqual(44)
+      }
+      for (const width of SIZES) {
+        await page.setViewportSize({ width, height: 660 })
+        await expectNoHorizontalScroll(page)
+      }
+      await streak.click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('dialog')).not.toBeVisible()
+      await profile.click()
+      await expect(page).toHaveURL(/\/profil$/)
+      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      await expect(
+        page.getByRole('progressbar', {
+          name: `Target hari ini: ${migrated ? 1 : 0} dari 2 pelajaran`,
+        }),
+      ).toHaveAttribute('aria-valuenow', migrated ? '50' : '0')
+      await page.goto('/belajar')
+      await shop.click()
+      await expect(page).toHaveURL(/\/lemari\?tab=toko$/)
+      const daily = page.getByText(`Hari ini: ${migrated ? 8 : 0} dari 15 koban harian`, {
+        exact: true,
+      })
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate(
+          (theme) => document.documentElement.setAttribute('data-theme', theme),
+          theme,
+        )
+        await expect(daily).toBeVisible()
+        const contrast = await daily.evaluate((element) => {
+          const style = getComputedStyle(element)
+          const luminance = (color: string) => {
+            const rgb = color.match(/[\d.]+/g)!.map(Number)
+            const values = rgb.slice(0, 3).map((n) => {
+              const c = n / 255
+              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+            })
+            return values[0]! * 0.2126 + values[1]! * 0.7152 + values[2]! * 0.0722
+          }
+          // An opaque backing avoids relying on which mizutama dot is under a letter.
+          const bg = style.backgroundColor
+          const a = bg.match(/[\d.]+/g)!
+          const foreground = luminance(style.color)
+          const background = luminance(bg)
+          return {
+            alpha: a.length === 4 ? Number(a[3]) : 1,
+            ratio:
+              (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05),
+            fontSize: parseFloat(style.fontSize),
+          }
+        })
+        expect(contrast.alpha).toBe(1)
+        expect(contrast.ratio).toBeGreaterThanOrEqual(4.5)
+        expect(contrast.fontSize).toBeGreaterThanOrEqual(13)
+        await expectNoHorizontalScroll(page)
+      }
+    })
+
+    test(`${account}: XP still lands at the visible profile destination`, async ({ page }) => {
+      await page.clock.setFixedTime(NOW)
+      const state = accountState(account, NOW)
+      state.user!.stats.xpTotal = 155
+      await seedAccount(page, state)
+      await page.goto('/profil')
+      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      await page.evaluate(async () => {
+        const path = '/src/app/router.tsx'
+        const { router } = await import(path)
+        await router.navigate('/belajar', { state: { rewards: [{ kind: 'xp', amount: 10 }] } })
+      })
+      const header = page.locator('header')
+      await expect(header.getByRole('link', { name: /145 XP$/ })).toBeVisible()
+      await expect(header.locator('[data-reward-target="xp"]')).toBeVisible()
+      const rewardStatus = page.getByRole('status').filter({ hasText: 'Dapat 10 XP' })
+      await expect(rewardStatus).toBeAttached()
+      await expect(header.getByRole('link', { name: /155 XP$/ })).toBeVisible({ timeout: 10_000 })
+      // The landing marker only appears when a visible target was actually reached.
+      await expect(page.getByText('+10 XP', { exact: true })).toBeVisible()
+      await expect(rewardStatus).toHaveCount(0, { timeout: 10_000 })
+    })
+  }
+})
