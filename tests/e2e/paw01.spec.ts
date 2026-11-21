@@ -225,6 +225,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     }
   }
   await expect(heading(page, 'Kata baru')).toBeVisible()
+  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   await button(page, 'Keluar dari pelajaran').click()
   await expect(page.getByRole('alertdialog', { name: 'Keluar dari pelajaran?' })).toBeVisible()
   await capture('exit')
@@ -240,6 +241,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('pattern')
   await forward(page)
   await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
+  await expect(page.getByText(/Kenalkan diri · 1 dari \d+/)).toBeVisible()
   await expect(page.getByText('わたしはがくせいです')).toBeVisible()
   await capture('read')
   await button(page, 'Laporkan soal').click()
@@ -349,8 +351,15 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await input(page).fill('私 は 先 生 です。')
   await check(page)
   const wrongRole = page.locator('mark')
-  await expect(wrongRole).toHaveText('先 生')
-  await expect(wrongRole.locator('..')).toHaveText('私 は 先 生 です。')
+  await expect(wrongRole.locator('rt')).toHaveText('せんせい')
+  await expect(wrongRole.locator('..').locator('rt')).toHaveText(['わたし', 'せんせい'])
+  expect(
+    await wrongRole.locator('..').evaluate((answer) => {
+      const copy = answer.cloneNode(true) as HTMLElement
+      copy.querySelectorAll('rt').forEach((reading) => reading.remove())
+      return copy.textContent
+    }),
+  ).toBe('私 は 先 生 です。')
   const model = page
     .getByRole('status')
     .locator('[lang="ja"]')
@@ -365,6 +374,11 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const markedAnswer = (await wrongRole.locator('..').boundingBox())!
   const sheet = (await page.getByRole('status').boundingBox())!
   const questionMidpoint = (title.y + markedAnswer.y + markedAnswer.height) / 2
+  const prompt = (await page
+    .getByText('わたしはせんせいです', { exact: true })
+    .first()
+    .boundingBox())!
+  expect(markedAnswer.y - (prompt.y + prompt.height)).toBeGreaterThanOrEqual(16)
   const availableMidpoint = (topBar.y + topBar.height + sheet.y) / 2
   expect(Math.abs(questionMidpoint - availableMidpoint)).toBeLessThan(16)
   await capture('wrong-role')

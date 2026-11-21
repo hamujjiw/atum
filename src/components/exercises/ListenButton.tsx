@@ -20,6 +20,12 @@ export function ListenButton({
   return options?.slow ? (
     <IconButton icon="turtle" variant="soft" label={label} onClick={play} />
   ) : (
-    <Button size="icon" icon={<Icon name="volume" />} aria-label={label} onClick={play} />
+    <Button
+      size="icon"
+      icon={<Icon name="volume" />}
+      aria-label={label}
+      title={label}
+      onClick={play}
+    />
   )
 }

@@ -74,6 +74,17 @@
   margin-block: var(--exercise-answer-margin, auto);
 }
 
+.grid,
+.list,
+.pictureGrid,
+.matchGrid {
+  margin-block-start: var(--exercise-prompt-gap, var(--exercise-answer-margin, auto));
+}
+
+.typeField {
+  margin-block-start: var(--exercise-prompt-gap, 0);
+}
+
 .roomy {
   padding-top: clamp(calc(var(--space-8) + var(--space-2)), 7vh, calc(var(--space-8) * 2));
 }
@@ -869,6 +880,10 @@
 .submittedAnswer {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.submittedAnswer rt {
+  font-size: var(--type-caption);
 }
 
 .answerFragment {

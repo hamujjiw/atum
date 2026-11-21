@@ -174,7 +174,7 @@ export function PawLesson() {
     return (
       <Summary
         title={play.perfect ? t.summary.perfectTitle : t.summary.title}
-        subtitle={play.perfect ? t.summary.perfectBody : local(step.title)}
+        subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
         perfect={play.perfect}
         outcome={outcome}
         stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
@@ -202,6 +202,8 @@ export function PawLesson() {
       items={itemsById}
       fixedTeaching
       centerExercises
+      label={copy.title}
+      numberedQuestions
       retryMistakes={false}
       retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
       gradeTyped={(question, value) => gradeTyped(step, question, value)}

@@ -29,6 +29,7 @@ interface IntroSlide {
 export const t = {
   paw01: {
     title: 'Kenalkan diri',
+    wrongAttempts: (count: number) => `Percobaan salah: ${count}`,
     listen: 'Apa yang kamu dengar?',
     read: 'Apa artinya?',
     audioLine: (n: number) => `Dengar pembicara ${n}`,
@@ -288,6 +289,7 @@ export const t = {
     exitLeave: 'Keluar',
     exitLabel: 'Keluar dari pelajaran',
     progressLabel: 'Progres pelajaran',
+    questionNumber: (index: number, total: number) => `${index} dari ${total}`,
     reviewTitle: 'Ulangan',
     combo: (count: number) => `${count} benar berturut-turut`,
     comboLabel: (count: number) => `Kombo x${count}`,

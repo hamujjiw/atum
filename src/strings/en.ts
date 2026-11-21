@@ -10,6 +10,7 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 
 export const t: Strings = {
   paw01: {
+    wrongAttempts: (count: number) => `Wrong attempts: ${count}`,
     title: 'Introduce yourself',
     listen: 'What did you hear?',
     read: 'What does it mean?',
@@ -271,6 +272,7 @@ export const t: Strings = {
     exitLeave: 'Leave',
     exitLabel: 'Leave lesson',
     progressLabel: 'Lesson progress',
+    questionNumber: (index: number, total: number) => `${index} of ${total}`,
     reviewTitle: 'Review',
     combo: (count: number) => `${count} correct in a row`,
     comboLabel: (count: number) => `Combo x${count}`,
