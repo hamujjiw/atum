@@ -190,7 +190,7 @@ export interface ReviewResult {
 
 export interface KanaSessionResult {
   newItemIds: string[]
-  answers: { itemIds: string[]; correct: boolean }[]
+  answers: { itemIds: string[]; correct: boolean; production?: boolean }[]
   perfect: boolean
 }
 

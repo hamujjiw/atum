@@ -79,7 +79,8 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
       const next = done + 1
       setDone(next)
       setMisses(0)
-      if (next >= paths.length) window.setTimeout(() => onDone(mistakes > MISTAKE_LIMIT), 300)
+      if (next >= paths.length)
+        window.setTimeout(() => onDone(guided ? mistakes > MISTAKE_LIMIT : mistakes > 0), 300)
       return
     }
     setMisses(misses + 1)
@@ -109,6 +110,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
               refs.current[index] = element
             }}
             d={d}
+            visibility={!guided && index >= done ? 'hidden' : undefined}
             className={cx(styles.traceBase, index < done && styles.traceDone)}
           />
         ))}
@@ -150,18 +152,22 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
     <>
       <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
       <div className={styles.traceHead}>
-        <Jp glyph className={styles.traceKana}>
-          {question.kana}
-        </Jp>
+        {(question.guided || !kanji) && (
+          <Jp glyph className={styles.traceKana}>
+            {question.kana}
+          </Jp>
+        )}
         {question.label && <span className={styles.traceLabel}>{question.label}</span>}
       </div>
-      <p className={styles.traceHelp}>
-        {question.guided ? t.questions.traceGuided : t.questions.traceFree}
-      </p>
+      {!kanji && (
+        <p className={styles.traceHelp}>
+          {question.guided ? t.questions.traceGuided : t.questions.traceFree}
+        </p>
+      )}
       {paths ? (
         <Tracer
           key={question.id}
-          kana={question.kana}
+          kana={!question.guided && kanji ? (question.label ?? '') : question.kana}
           paths={paths}
           viewBox={data.data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}

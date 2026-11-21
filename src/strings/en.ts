@@ -1032,6 +1032,9 @@ export const t: Strings = {
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     learnKanjiDone: 'New kanji learned!',
     kanjiTitle: 'Kanji',
+    library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', later: 'Later' },
+    paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
+    masteredCount: (count: number) => `${count} mastered`,
     stamped: (count: number, total: number) => `${count} / ${total} stamped`,
     shelves: {
       angka: 'Numbers and prices',

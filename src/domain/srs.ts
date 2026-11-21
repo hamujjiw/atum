@@ -15,6 +15,7 @@ export function isKanjiLearned(items: Readonly<Record<string, SrsItem>>, char: s
 
 const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
 export const MASTERED_LEVEL = 6
+export const KANJI_RECOGNITION_CAP = MASTERED_LEVEL - 1
 export const REVIEW_SESSION_SIZE = 15
 
 const hoursFor = (level: number) => INTERVAL_HOURS[level] ?? 4
@@ -54,18 +55,35 @@ export function markDue(items: Record<string, SrsItem>, id: string, now: number)
 /** Menerapkan jawaban pertama tiap butir. Butir yang belum ada di SRS dilewati. */
 export function applyAnswers(
   items: Record<string, SrsItem>,
-  answers: { itemIds: string[]; correct: boolean }[],
+  answers: { itemIds: string[]; correct: boolean; production?: boolean }[],
   now: number,
 ): { items: Record<string, SrsItem>; leveledUp: number } {
   const next = { ...items }
   const seen = new Set<string>()
+  const production = new Map<string, { correct: boolean }>()
+  for (const answer of answers)
+    if (answer.production)
+      for (const id of answer.itemIds)
+        if (id.startsWith('kanji:') && !production.has(id)) production.set(id, answer)
   let leveledUp = 0
   for (const answer of answers) {
     for (const id of answer.itemIds) {
       const item = next[id]
       if (!item || seen.has(id)) continue
       seen.add(id)
-      next[id] = answerItem(item, answer.correct, now)
+      const produced = production.get(id)
+      next[id] = answerItem(item, produced?.correct ?? answer.correct, now)
+      if (
+        id.startsWith('kanji:') &&
+        !produced &&
+        item.lvl < MASTERED_LEVEL &&
+        next[id].lvl > KANJI_RECOGNITION_CAP
+      )
+        next[id] = {
+          ...next[id],
+          lvl: KANJI_RECOGNITION_CAP,
+          due: now + hoursFor(KANJI_RECOGNITION_CAP) * HOUR,
+        }
       if ((next[id]?.lvl ?? 0) > item.lvl) leveledUp += 1
     }
   }

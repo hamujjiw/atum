@@ -282,6 +282,23 @@
   gap: var(--space-2);
 }
 
+.pawGroup {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pawTitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.tile[data-state='locked'] {
+  border-style: dashed;
+}
+
 .tile {
   position: relative;
   display: grid;
@@ -308,7 +325,7 @@
 }
 
 .tileGlyph {
-  font-size: clamp(var(--jp-base), 7vw, 30px);
+  font-size: var(--jp-lg);
   font-weight: var(--font-weight-heavy);
   line-height: 1;
 }

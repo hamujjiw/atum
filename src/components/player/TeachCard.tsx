@@ -17,6 +17,7 @@ interface TeachCardProps {
   autoAudio: boolean
   compact?: boolean
   onContinue: () => void
+  showRomaji?: boolean
 }
 
 function Breakdown({ word }: { word: string }) {
@@ -110,7 +111,20 @@ function Relation({ item }: { item: Item }) {
 const KANJI_CARD_WORDS = 3
 
 /** Arti, bacaan on dan kun, serta kata-kata yang memakai kanji baru ini (tugas 19). */
-function KanjiFacts({ item }: { item: Item }) {
+function KanjiFacts({ item, compact }: { item: Item; compact: boolean }) {
+  if (compact) {
+    const word = item.carrier ?? item.words?.[0]
+    return word ? (
+      <span className={styles.meaning}>
+        <Jp>
+          <ReadingWord text={word.jp} kana={word.kana} />
+        </Jp>{' '}
+        · {word.meaning}
+      </span>
+    ) : (
+      <span className={styles.meaning}>{item.meaning}</span>
+    )
+  }
   const words = (item.words ?? []).slice(0, KANJI_CARD_WORDS)
   return (
     <>
@@ -154,7 +168,7 @@ const play = (item: Item) =>
     ? audioService.play(item.jp, { speaker: 'kana' })
     : audioService.play(item.audioText)
 
-export function TeachCard({ item, autoAudio, compact = false, onContinue }: TeachCardProps) {
+export function TeachCard({ item, autoAudio, compact = false, onContinue, showRomaji = true }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -194,7 +208,7 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
             {item.jp}
           </Jp>
           {item.type === 'kanji' ? (
-            <KanjiFacts item={item} />
+            <KanjiFacts item={item} compact={!showRomaji} />
           ) : item.type === 'kana' ? (
             <>
               <span className={styles.reading}>
@@ -205,8 +219,8 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
             </>
           ) : (
             <>
-              {!compact && <Breakdown word={item.jp} />}
-              {!compact && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
+              {!compact && showRomaji && <Breakdown word={item.jp} />}
+              {!compact && showRomaji && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}

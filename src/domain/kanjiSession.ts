@@ -22,7 +22,7 @@ const BARE_ENDING = 2
 let counter = 0
 const nextId = () => `kj${(counter += 1)}`
 
-/** Urutan belajar kanji per konteks (rak tema), lalu urutan kemunculannya di pelajaran. */
+/** Cakupan per paw, lalu kanji lain dalam urutan tema sebelumnya. */
 export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
   const all = Object.values(dictionary).filter((item) => item.type === 'kanji')
   const rank = (item: Item) => {
@@ -31,7 +31,17 @@ export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
   }
   return all
     .map((item, index) => ({ item, index }))
-    .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
+    .sort((a, b) => {
+      const left = a.item.jlpt === 'N5'
+      const right = b.item.jlpt === 'N5'
+      if (left !== right) return left ? -1 : 1
+      if (left)
+        return (
+          (a.item.paw ?? 0) - (b.item.paw ?? 0) ||
+          (a.item.coverageOrder ?? a.index) - (b.item.coverageOrder ?? b.index)
+        )
+      return rank(a.item) - rank(b.item) || a.index - b.index
+    })
     .map(({ item }) => item)
 }
 
@@ -39,9 +49,10 @@ export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
 export function nextKanjiToLearn(
   dictionary: Record<string, Item>,
   srs: Record<string, SrsItem>,
+  available?: ReadonlySet<string>,
 ): Item[] {
   return kanjiOrder(dictionary)
-    .filter((item) => !srs[item.id])
+    .filter((item) => !srs[item.id] && (!available || available.has(item.id)))
     .slice(0, KANJI_BATCH)
 }
 
@@ -84,6 +95,24 @@ export const kanjiWordId = (jp: string) => `kanjiword:${jp}`
 export const isKanjiWordId = (id: string) => id.startsWith('kanjiword:')
 
 const wordsOf = (kanji: Item): KanjiWord[] => kanji.words ?? []
+export function kanjiSessionDictionary(dictionary: Record<string, Item>): Record<string, Item> {
+  const carriers = kanjiOrder(dictionary).flatMap((item) => {
+    const word = item.carrier ? (item.words?.[0] ?? item.carrier) : item.words?.[0]
+    return word
+      ? [
+          {
+            id: `kanjicarrier:${item.jp}`,
+            type: 'vocab' as const,
+            jp: word.kana,
+            kana: word.kana,
+            audioText: word.kana.split('・')[0] ?? word.kana,
+            meaning: word.meaning,
+          },
+        ]
+      : []
+  })
+  return { ...dictionary, ...Object.fromEntries(carriers.map((item) => [item.id, item])) }
+}
 /** Pengecoh dari kata yang tidak memakai kanji yang sama (出ます dan 出します terlalu mirip untuk dibedakan). */
 const apart = (pool: KanjiWord[], kanji: Item) => pool.filter((word) => !word.jp.includes(kanji.jp))
 
@@ -207,6 +236,7 @@ export function planKanjiSession(
   dictionary: Record<string, Item>,
   signs: CitySign[] = [],
   wordSrs: Record<string, SrsItem> = {},
+  available?: ReadonlySet<string>,
 ): KanjiPlan {
   // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan.
   const weakestWord = (kanji: Item): KanjiWord | undefined =>
@@ -228,7 +258,7 @@ export function planKanjiSession(
   const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
   if (mode === 'learn') {
-    const fresh = nextKanjiToLearn(dictionary, srs)
+    const fresh = nextKanjiToLearn(dictionary, srs, available)
     const warm = sample(learned, 2)
     const known = [...fresh, ...learned]
     const pool = poolOf(known)
@@ -236,6 +266,24 @@ export function planKanjiSession(
     const questions: Question[] = []
     for (const kanji of fresh) {
       const [first, second] = wordsOf(kanji)
+      if (first)
+        questions.push({
+          id: nextId(),
+          type: 'L03',
+          prompt: { jp: first.kana, audioText: first.kana.split('・')[0] },
+          choices: [
+            first.meaning,
+            ...apart(words, kanji)
+              .map((word) => word.meaning)
+              .filter(
+                (meaning, index, list) =>
+                  meaning !== first.meaning && list.indexOf(meaning) === index,
+              )
+              .slice(0, 2),
+          ],
+          answer: first.meaning,
+          items: [`kanjicarrier:${kanji.jp}`],
+        })
       questions.push(meaning(kanji, pool, 2), trace(kanji, true))
       if (first) questions.push(wordMeaning(kanji, first, words))
       if (second) questions.push(wordMeaning(kanji, second, words))
@@ -258,7 +306,10 @@ export function planKanjiSession(
       questions.push(pickKanji(kanji, pool, 3))
       questions.push(first ? wordMeaning(kanji, first, words) : meaning(kanji, pool, 3))
     }
-    return { questions: withBareEnding(questions), freshIds: fresh.map((item) => item.id) }
+    return {
+      questions: [...withBareEnding(questions), ...fresh.map((item) => trace(item, false))],
+      freshIds: fresh.map((item) => item.id),
+    }
   }
 
   const weakest = [...learned]

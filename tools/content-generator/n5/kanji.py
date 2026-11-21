@@ -14,7 +14,6 @@ _DATA = """
 2|国|国|くに|negara|negara
 3|学|学生|がくせい|belajar|pelajar
 3|生|学生|がくせい|hidup; lahir|pelajar
-21|先|先生|せんせい|depan; lebih dulu|guru
 3|何|何|なん・なに|apa|apa
 3|本|本|ほん|buku; asal|buku
 4|一|一|いち|satu|satu
@@ -29,7 +28,6 @@ _DATA = """
 5|十|十|じゅう|sepuluh|sepuluh
 5|百|百|ひゃく|seratus|seratus
 5|千|千|せん|seribu|seribu
-29|万|万|まん|sepuluh ribu|sepuluh ribu
 5|円|円|えん|yen; lingkaran|yen
 6|食|食べる|たべる|makan; makanan|makan
 6|飲|飲む|のむ|minum|minum
@@ -37,10 +35,6 @@ _DATA = """
 7|大|大きい|おおきい|besar|besar
 7|小|小さい|ちいさい|kecil|kecil
 7|高|高い|たかい|tinggi; mahal|tinggi; mahal
-27|安|安い|やすい|murah; tenang|murah
-22|男|男|おとこ|laki-laki|laki-laki
-22|女|女|おんな|perempuan|perempuan
-28|子|子供|こども|anak|anak
 9|上|上|うえ|atas|atas
 9|下|下|した|bawah|bawah
 9|中|中|なか|dalam; tengah|dalam; tengah
@@ -59,42 +53,47 @@ _DATA = """
 12|後|午後|ごご|belakang; sesudah|siang, sore (p.m.)
 12|間|時間|じかん|antara; waktu|waktu
 12|曜|日曜日|にちようび|hari dalam seminggu|hari Minggu
-26|白|白い|しろい|putih|putih
-27|赤|赤い|あかい|merah|merah
-32|青|青い|あおい|biru|biru
 14|行|行く|いく|pergi|pergi
 14|来|来る|くる|datang|datang
 15|駅|駅|えき|stasiun|stasiun
 15|車|車|くるま|mobil|mobil
 15|電|電車|でんしゃ|listrik|kereta
 16|見|見る|みる|melihat|melihat
-23|休|休む|やすむ|istirahat; libur|beristirahat
 18|天|天気|てんき|langit|cuaca
 18|気|天気|てんき|semangat; udara|cuaca
-23|入|入口|いりぐち|masuk|pintu masuk
-23|出|出口|でぐち|keluar|pintu keluar
-24|口|口|くち|mulut; pintu|mulut
 20|目|目|め|mata|mata
 21|話|話す|はなす|bicara; cerita|berbicara
 21|語|日本語|にほんご|bahasa; kata|bahasa Jepang
 21|聞|聞く|きく|dengar|mendengar
+21|先|先生|せんせい|depan; lebih dulu|guru
 22|校|学校|がっこう|sekolah|sekolah
 22|店|店|みせ|toko|toko
+22|男|男|おとこ|laki-laki|laki-laki
+22|女|女|おんな|perempuan|perempuan
 23|今|今|いま|sekarang|sekarang
+23|休|休む|やすむ|istirahat; libur|beristirahat
+23|入|入口|いりぐち|masuk|pintu masuk
+23|出|出口|でぐち|keluar|pintu keluar
 24|東|東|ひがし|timur|timur
 24|西|西|にし|barat|barat
 24|北|北|きた|utara|utara
 24|南|南|みなみ|selatan|selatan
+24|口|口|くち|mulut; pintu|mulut
 25|書|書く|かく|menulis|menulis
 25|読|読む|よむ|membaca|membaca
 26|山|山|やま|gunung|gunung
 26|川|川|かわ|sungai|sungai
+26|白|白い|しろい|putih|putih
 27|多|多い|おおい|banyak|banyak
 27|少|少ない|すくない|sedikit|sedikit
+27|赤|赤い|あかい|merah|merah
+27|安|安い|やすい|murah; tenang|murah
 28|魚|魚|さかな|ikan|ikan
 28|花|花|はな|bunga|bunga
+28|子|子供|こども|anak|anak
 29|新|新しい|あたらしい|baru|baru
 29|金|お金|おかね|emas; uang|uang
+29|万|万|まん|sepuluh ribu|sepuluh ribu
 30|空|空|そら|langit, kosong|langit
 10|半|一時半|いちじはん|setengah|jam setengah dua
 18|雨|雨|あめ|hujan|hujan
@@ -104,6 +103,7 @@ _DATA = """
 31|手|手|て|tangan|tangan
 32|会|会社|かいしゃ|bertemu; perkumpulan|perusahaan
 32|長|長い|ながい|panjang; kepala|panjang, lama
+32|青|青い|あおい|biru|biru
 33|外|外|そと|luar|luar
 34|父|父|ちち|ayah|ayah (saya)
 34|母|母|はは|ibu|ibu (saya)
@@ -153,7 +153,7 @@ def apply(items, en):
                              ('satu tahun', 'one year'), ('jam satu', 'one o’clock'),
                              ('jam setengah dua', 'half past one'), ('mulut', 'mouth')]:
         en(meaning, english)
-    for entry in KANJI:
+    for index, entry in enumerate(KANJI):
         char, carrier = entry['char'], entry['carrier']
         key = f'kanji:{char}'
         if key not in items:
@@ -162,7 +162,7 @@ def apply(items, en):
                           'meaning': entry['meaning'], 'on': on, 'kun': kun}
             en(entry['meaning'], english)
         item = items[key]
-        item.update(jlpt='N5', paw=entry['paw'], carrier=dict(carrier))
+        item.update(jlpt='N5', paw=entry['paw'], carrier=dict(carrier), coverageOrder=index)
         item['words'] = ([dict(carrier)] + [w for w in item.get('words', []) if w['jp'] != carrier['jp']])[:6]
         item['example'] = carrier['jp']
         item['audioText'] = carrier['kana'].split('・')[0]

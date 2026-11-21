@@ -190,7 +190,9 @@ export function LessonPlayer({
   const unfamiliar = (id: string) => teaches && !known.has(id) && id in items
   const isKana = (id: string) => items[id]?.type === 'kana'
   // Di tab Huruf, kanji baru dikenalkan lewat kartu seperti huruf kana.
-  const hasCard = (id: string) => isKana(id) || (mode === 'learn' && items[id]?.type === 'kanji')
+  const hasCard = (id: string) =>
+    isKana(id) ||
+    (mode === 'learn' && (items[id]?.type === 'kanji' || id.startsWith('kanjicarrier:')))
   const newItems = (limit: number) =>
     question
       ? question.items.filter((id) => unfamiliar(id) && (exposures.get(id) ?? 0) < limit)
@@ -353,14 +355,15 @@ export function LessonPlayer({
       if (!question || phase !== 'answering') return
       // Pasangan (L05) sudah berbunyi per pasangan; menulis huruf (L08) berbunyi sekali di akhir.
       if (question.type === 'L08' && !skipped) audioService.cue(hadMistake ? 'wrong' : 'correct')
+      const correct = !hadMistake && !skipped
       answers.current.push({
         questionId: question.id,
         itemIds: question.items,
-        correct: !hadMistake,
+        correct,
         ...(itemResults && { itemResults }),
       })
-      setLastCorrect(!hadMistake)
-      setCombo((value) => (hadMistake ? 0 : value + 1))
+      setLastCorrect(correct)
+      setCombo((value) => (correct ? value + 1 : 0))
       setPhase('checked')
     },
     [question, phase],
@@ -401,6 +404,12 @@ export function LessonPlayer({
 
   const feedbackDetail = () => {
     if (!question || lastCorrect === null) return undefined
+    const kanjiSession = question.items.some(
+      (id) =>
+        id.startsWith('kanji:') || id.startsWith('kanjicarrier:') || id.startsWith('kanjiword:'),
+    )
+    if (kanjiSession && (lastCorrect || question.type === 'L08' || question.type === 'L05'))
+      return undefined
     if (question.type === 'L05') return lastCorrect ? t.feedback.matchDone : undefined
     if (question.type === 'L08') return lastCorrect ? t.feedback.traceDone : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
@@ -420,22 +429,24 @@ export function LessonPlayer({
         : null
     return (
       <>
-        <span>{t.feedback.correctAnswer}</span>
+        {!kanjiSession && <span>{t.feedback.correctAnswer}</span>}
         <div className={styles.fbAnswer}>
           {isJapanese(answer) ? (
-            <FeedbackAnswer text={answer} />
+            <AidContext value={aid}>
+              <FeedbackAnswer text={answer} />
+            </AidContext>
           ) : question.type === 'L06' ? (
             capitalFirst(answer)
           ) : (
             answer
           )}
         </div>
-        {glossLine && single && (
+        {!kanjiSession && glossLine && single && (
           <span>
             <Jp>{single.jp}</Jp> {glossLine}
           </span>
         )}
-        {question.explanation && <span>{question.explanation}</span>}
+        {!kanjiSession && question.explanation && <span>{question.explanation}</span>}
       </>
     )
   }
@@ -508,12 +519,15 @@ export function LessonPlayer({
         )}
 
         {question && toTeach && items[toTeach] && !pop && (
-          <TeachCard
-            key={toTeach}
-            item={items[toTeach]}
-            autoAudio={autoAudio}
-            onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
-          />
+          <AidContext value={aid}>
+            <TeachCard
+              showRomaji={romajiMode !== 'never'}
+              key={toTeach}
+              item={items[toTeach]}
+              autoAudio={autoAudio}
+              onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
+            />
+          </AidContext>
         )}
 
         {question &&
