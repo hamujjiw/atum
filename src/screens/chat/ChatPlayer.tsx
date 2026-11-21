@@ -15,6 +15,7 @@ import { toKana } from '@/domain/romaji'
 import type { SceneId } from '@/domain/scene'
 import { shuffle } from '@/domain/shuffle'
 import { useAppState } from '@/hooks/useAppState'
+import { useKanaInput } from '@/hooks/useKanaInput'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { useSpeaking } from '@/hooks/useSpeaking'
 import { cx } from '@/lib/cx'
@@ -59,7 +60,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
   const [typed, setTyped] = useState('')
-  const [composing, setComposing] = useState(false)
+  const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const [phase, setPhase] = useState<Phase>('answering')
   const [speaker, setSpeaker] = useState<Speaker>('them')
@@ -158,7 +159,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
     const onKey = (event: KeyboardEvent) => {
       if (exitOpen) return
       const target = event.target as HTMLElement | null
-      if (event.key === 'Enter' && !composing && !target?.closest('button, a')) {
+      if (event.key === 'Enter' && !event.isComposing && !target?.closest('button, a')) {
         if (phase === 'answering') check()
         else next()
         return
@@ -357,14 +358,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
               placeholder={t.chat.typePlaceholder}
               disabled={entering}
               readOnly={phase === 'checked'}
-              onCompositionStart={() => setComposing(true)}
-              onCompositionEnd={(event) => {
-                setComposing(false)
-                setTyped(toKana(event.currentTarget.value))
-              }}
-              onChange={(event) =>
-                setTyped(composing ? event.target.value : toKana(event.target.value))
-              }
+              {...kanaInput}
             />
           ) : (
             <div className={styles.choices} role="group" aria-label={t.chat.pick}>

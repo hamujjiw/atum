@@ -1,4 +1,6 @@
 import { expect, test } from './base.ts'
+import { toKana } from '../../src/domain/romaji.ts'
+
 import { initialState, migrate } from '../../src/services/local/store.ts'
 import {
   colorOptions,
@@ -98,6 +100,49 @@ import type { CitySign, Item, Question } from '../../src/domain/content.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
 import { buildCourseView } from '../../src/domain/courseView.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
+
+test('romaji: pending n supports incremental conversion and existing kana', () => {
+  for (const raw of [
+    'na',
+    'ni',
+    'nya',
+    'janai',
+    'jannai',
+    'gakuseijanaidesu',
+    'konnichiha',
+    'honnwo',
+    "n'",
+    "kin'en",
+    'gakkou',
+    'shinjuku',
+    '',
+  ]) {
+    let incremental = ''
+    for (const char of raw) incremental = toKana(incremental + char)
+    expect(incremental, raw).toBe(toKana(raw))
+    expect(toKana(incremental, { final: true }), raw).toBe(toKana(raw, { final: true }))
+  }
+  for (const [raw, pending, final] of [
+    ['n', 'n', 'ん'],
+    ['nn', 'nn', 'ん'],
+    ['jann', 'じゃnn', 'じゃん'],
+    ['じゃnい', 'じゃnい', 'じゃんい'],
+    ['じゃnnい', 'じゃnnい', 'じゃんい'],
+    ['じゃnnaい', 'じゃんない', 'じゃんない'],
+    ['じゃnあ', 'じゃnあ', 'じゃんあ'],
+    ['じゃnaい', 'じゃない', 'じゃない'],
+    ['konnichiha', 'こんにちは', 'こんにちは'],
+    ['honnwo', 'ほんを', 'ほんを'],
+    ["kin'en", 'きんえn', 'きんえん'],
+    ["n'", 'ん', 'ん'],
+    ['', '', ''],
+    ['#', '#', '#'],
+  ]) {
+    expect(toKana(raw!), raw).toBe(pending)
+    expect(toKana(raw!, { final: true }), raw).toBe(final)
+  }
+  expect(toKana('じゃnい', { katakana: true })).toBe('ジャnイ')
+})
 
 const upcoming = (run: ReturnType<typeof createRun>) =>
   run.entries.slice(run.position).map((entry) => entry.index)

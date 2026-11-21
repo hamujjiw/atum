@@ -7,6 +7,7 @@ import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
 import { useAppState } from '@/hooks/useAppState'
+import { useKanaInput } from '@/hooks/useKanaInput'
 import { audioService, progressService } from '@/services'
 import { randomPraise, t } from '@/strings'
 import { LetterReader } from './LetterReader'
@@ -270,7 +271,7 @@ function Reply({
 }) {
   const inputId = useId()
   const [typed, setTyped] = useState('')
-  const [composing, setComposing] = useState(false)
+  const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const kana = toKana(typed, { final: true }).trim()
   const send = () => {
@@ -309,15 +310,8 @@ function Reply({
             spellCheck={false}
             enterKeyHint="send"
             readOnly={grade !== null}
-            onCompositionStart={() => setComposing(true)}
-            onCompositionEnd={(event) => {
-              setComposing(false)
-              setTyped(toKana(event.currentTarget.value))
-            }}
-            onChange={(event) =>
-              setTyped(composing ? event.target.value : toKana(event.target.value))
-            }
-            onKeyDown={(event) => event.key === 'Enter' && !composing && send()}
+            {...kanaInput}
+            onKeyDown={(event) => event.key === 'Enter' && !event.nativeEvent.isComposing && send()}
           />
           <span className={exerciseStyles.muted}>{t.chat.typeHint}</span>
         </div>

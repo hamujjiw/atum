@@ -163,6 +163,16 @@ export function toKana(
     const next = text[i + 1]
 
     if (
+      !options.final &&
+      (/^nn(?:$|[ぁ-ゖァ-ヶ])/.test(text.slice(i)) ||
+        (char === 'n' && next && /[ぁ-ゖァ-ヶ]/.test(next)))
+    ) {
+      out += char
+      i += 1
+      continue
+    }
+
+    if (
       char === 'n' &&
       next !== undefined &&
       next !== 'n' &&
