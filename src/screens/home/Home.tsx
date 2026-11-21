@@ -16,12 +16,12 @@ import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
-import { useArrivalSeen } from '@/hooks/useArrival'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
+import { progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -52,19 +52,19 @@ export function Home() {
   const navigate = useNavigate()
   const location = useLocation()
   const [toast, showToast] = useToast()
-  const arrivalSeen = useArrivalSeen(FIRST_CITY)
   const signedUp = state.user?.onboarding != null
   const { city, select } = useCity(view)
   const arrivals = state.user?.settings.arrivals
   const cityArrived = city.meta.id === FIRST_CITY || (arrivals?.includes(city.meta.id) ?? false)
-  // Tiap kota menyambut sekali saat pertama dibuka: Fukuoka dengan animasi kereta, kota berikutnya dengan
-  // sambutannya sendiri. Yang mulai langsung di Hiroshima tidak dipaksa menonton animasi Fukuoka.
+  // New cities get a one-tap learning handoff; existing learners never detour through Fukuoka.
   useEffect(() => {
     if (!signedUp) return
-    if (city.meta.id === FIRST_CITY) {
-      if (!arrivalSeen) navigate(arrivalPath(), { replace: true })
-    } else if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
-  }, [signedUp, arrivalSeen, cityArrived, city.meta.id, navigate])
+    if (city.meta.id === FIRST_CITY && !arrivals?.includes(FIRST_CITY)) {
+      void progressService.markArrival(FIRST_CITY)
+      return
+    }
+    if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
+  }, [signedUp, cityArrived, city.meta.id, arrivals, navigate])
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards

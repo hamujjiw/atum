@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { CatLooks } from '@/components/app/CatLooks'
 import { KobanAmount } from '@/components/app/KobanIcon'
+import { JlptBadge } from '@/components/app/JlptBadge'
 import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
@@ -205,10 +206,11 @@ export function Profile() {
             <h2 id="perjalanan" className={page.cardTitle}>
               {t.profile.journeyTitle}
             </h2>
-            <span className={styles.stageChip}>
-              {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
-            </span>
+            <JlptBadge city={journey.cityId} />
           </div>
+          <p className={cx(page.small, styles.center)}>
+            {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
+          </p>
           <ProgressBar
             value={journey.unitsDone / Math.max(1, journey.unitsTotal)}
             label={t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal)}
@@ -216,6 +218,9 @@ export function Profile() {
           <p className={cx(page.small, styles.center)} aria-hidden="true">
             {journey.unitsDone} / {journey.unitsTotal}
           </p>
+          <Button block variant="secondary" onClick={() => navigate('/belajar')}>
+            {t.review.startLearning}
+          </Button>
         </section>
 
         <section className={page.card} aria-labelledby="cap-stasiun">

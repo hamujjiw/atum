@@ -59,7 +59,7 @@ for (const [width, height] of SIZES) {
     await button(page, 'Lanjut').click()
     await expect(page).toHaveURL(/\/tiba/)
     await expectFits(page, 'tiba')
-    await button(page, 'Lewati').click()
+    await expect(button(page, 'Mulai belajar')).toBeEnabled()
     await button(page, 'Mulai belajar').click()
     await expect(page).toHaveURL(/\/pelajaran\//)
     await settled(page)

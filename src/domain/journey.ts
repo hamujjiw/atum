@@ -7,6 +7,7 @@ import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
 interface Journey {
+  cityId: string
   city: string
   stageNumber: number
   stageCount: number
@@ -34,6 +35,7 @@ export function journeyOf(
   const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
   const remaining = unitsTotal - unitsDone
   return {
+    cityId: city,
     city: citiesOf(course).find((entry) => entry.id === city)?.name ?? city,
     stageNumber: current ? stageNumber(current) : 1,
     stageCount: stages.length,

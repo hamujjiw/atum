@@ -5,6 +5,13 @@ import type { ProgressDoc } from './progressModel'
 export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama', 'kobe'] as const
 export type CityId = (typeof CITY_IDS)[number]
 
+/** Approved path targets, not a claim that the current content completes an exam level. */
+export function cityJlptLevel(city: string): 'N5' | 'N4' | undefined {
+  if (city === 'fukuoka' || city === 'hiroshima') return 'N5'
+  if (city === 'okayama' || city === 'kobe') return 'N4'
+  return undefined
+}
+
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
 export const HIDDEN_CITIES: readonly string[] = ['kobe']
 

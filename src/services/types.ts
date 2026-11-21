@@ -391,9 +391,6 @@ export interface ProgressService {
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
 
-/** Efek dan tempat di layar tiba di kota, untuk suara latarnya. */
-export type ArrivalPlace = 'peron' | 'plaza' | 'yatai' | 'momochi'
-
 export interface AudioService {
   readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */

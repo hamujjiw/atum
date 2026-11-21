@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { TabHost } from '@/components/app/TabHost'
 import page from '@/components/app/Page.module.css'
-import { Button, Cat, Icon } from '@/components/ui'
+import { Button, Icon } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
 import { HOUR } from '@/domain/dates'
 import { MASTERED_LEVEL, nextReview } from '@/domain/srs'
@@ -44,12 +44,15 @@ export function Review() {
 
       {all.length === 0 ? (
         <section className={styles.empty}>
-          <Cat mood="sleep" size={150} label="" />
+          <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
           <p className={page.muted}>{t.review.nothingYet}</p>
-          <Button onClick={() => navigate('/belajar')}>{t.review.startLearning}</Button>
+          <Button block onClick={() => navigate('/belajar')}>
+            {t.review.startLearning}
+          </Button>
         </section>
       ) : due.length > 0 ? (
-        <section className={styles.summary} aria-label={t.review.readyNow}>
+        <section className={styles.summary} data-ready aria-label={t.review.readyNow}>
+          <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
           <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
           <Button className={styles.startButton} onClick={() => navigate('/ulangan/sesi')}>
             {t.review.start}
@@ -57,6 +60,7 @@ export function Review() {
         </section>
       ) : (
         <section className={styles.summary} aria-label={t.review.doneTitle}>
+          <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
           <Icon name="check" className={styles.doneIcon} />
           <span className={styles.summaryCount}>{t.review.doneTitle}</span>
           {upcoming && (
@@ -64,10 +68,11 @@ export function Review() {
               {t.review.next(upcoming.count, whenText(upcoming.at, now))}
             </span>
           )}
+          <Button block variant="secondary" onClick={() => navigate('/belajar')}>
+            {t.review.startLearning}
+          </Button>
         </section>
       )}
-
-      <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
 
       {all.length > 0 && <PracticeModes now={now} />}
 

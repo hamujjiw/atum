@@ -1,12 +1,19 @@
-.summary {
+.summary,
+.empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-3);
   padding: var(--space-4);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   text-align: center;
+}
+
+.summary[data-ready] {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-faint);
 }
 
 .summaryCount {
@@ -17,20 +24,10 @@
 
 .startButton {
   align-self: stretch;
-  margin-top: var(--space-3);
 }
 
 .doneIcon {
   color: var(--color-success-strong);
-}
-
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-6) var(--space-4);
-  text-align: center;
 }
 
 .words,

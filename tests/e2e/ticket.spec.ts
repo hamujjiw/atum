@@ -160,7 +160,8 @@ for (const account of ['baru', 'migrasi'] as const) {
     })
     await page.getByRole('button', { name: 'Naik Shinkansen', exact: true }).click()
     await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
-    await page.getByRole('button', { name: 'Lewati', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Selamat datang di Hiroshima!' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeEnabled()
+    await expect(page.getByRole('img', { name: 'JLPT N5' })).toBeVisible()
   })
 }

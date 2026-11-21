@@ -24,7 +24,7 @@
   box-shadow: 0 4px 0 var(--color-primary-border);
 }
 
-/* Kepala kartu: hanya plang stasiun; penanda status menempel di pojoknya. Seluruhnya tombol buka-tutup. */
+/* Level and status stay visible even when a city's learning goals are collapsed. */
 .header {
   position: relative;
   display: block;
@@ -38,11 +38,15 @@
 }
 
 .badges {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
   gap: var(--space-1);
+}
+
+.badges > :first-child {
+  margin-right: auto;
 }
 
 .progress {
@@ -183,20 +187,6 @@
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
-}
-
-.replay {
-  align-self: center;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-3);
-  border: 0;
-  background: transparent;
-  color: var(--color-primary-ink);
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
+import { JlptBadge } from '@/components/app/JlptBadge'
 import { Button, Icon, IconButton } from '@/components/ui'
-import { arrivalPath, FIRST_CITY, ticketWait } from '@/domain/city'
+import { ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
@@ -24,7 +25,6 @@ export function CityPicker() {
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [openId, setOpenId] = useState<string | null>(current.meta.id)
   const cards = useRef(new Map<string, HTMLElement>())
-  const arrivals = user?.settings.arrivals ?? []
   const guestBlocked = auth.status === 'guest' && progress.guestLessonUsed
 
   /** Satu kota terbuka sekaligus; kartu yang baru terbuka digulir ke layar setelah geraknya selesai. */
@@ -61,7 +61,6 @@ export function CityPicker() {
           const fraction = city.unitsDone / Math.max(1, city.unitsTotal)
           const goals = (city.meta.canDo ?? []).slice(0, 3)
           const done = city.unitsTotal > 0 && city.unitsDone === city.unitsTotal
-          const arrived = city.meta.id === FIRST_CITY || arrivals.includes(city.meta.id)
           return (
             <section
               key={city.meta.id}
@@ -78,8 +77,8 @@ export function CityPicker() {
                 aria-controls={`kota-${city.meta.id}`}
                 onClick={() => toggle(city.meta.id)}
               >
-                <StationSign city={city.meta} compact />
                 <span className={styles.badges}>
+                  <JlptBadge city={city.meta.id} />
                   {!city.unlocked && (
                     <span className={cx(styles.chip, styles.lockBadge)}>
                       <Icon name="lock" size={16} />
@@ -94,6 +93,7 @@ export function CityPicker() {
                     </span>
                   )}
                 </span>
+                <StationSign city={city.meta} compact />
               </button>
               <div
                 className={styles.reveal}
@@ -131,15 +131,6 @@ export function CityPicker() {
                         >
                           {t.city.enter(city.meta.name)}
                         </Button>
-                        {arrived && (
-                          <button
-                            type="button"
-                            className={styles.replay}
-                            onClick={() => navigate(arrivalPath('/kota', city.meta.id))}
-                          >
-                            {t.city.replay}
-                          </button>
-                        )}
                       </div>
                     ) : (
                       <div className={styles.actions}>

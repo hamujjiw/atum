@@ -43,8 +43,8 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Continue').click()
 
   // Layar tiba di kota ikut berbahasa Inggris.
-  await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
-  await button(page, 'Skip').click()
+  await expect(page.getByRole('heading', { name: 'Welcome to Fukuoka!' })).toBeVisible()
+  await expect(button(page, 'Start learning')).toBeEnabled()
   await button(page, 'Start learning').click()
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan soal huruf baru yang ikut berbahasa Inggris.

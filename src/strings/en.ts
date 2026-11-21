@@ -419,7 +419,7 @@ export const t: Strings = {
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,
     ticketTake: 'Take the ticket test',
     ticketWait: (hours: number) => `You can retake the ticket test in ${hours} h`,
-    replay: 'Replay the arrival',
+
     gateTitle: (from: string, to: string) => `${from} → ${to}`,
     gateLabel: 'Shinkansen',
     gateOpen: (to: string) => `Go on to ${to}`,
@@ -447,32 +447,7 @@ export const t: Strings = {
   },
   cityArrival: {
     title: (name: string) => `Welcome to ${name}!`,
-    stamp: 'Station stamp collected',
-    body: (name: string) => `Your cat has arrived in ${name}. New lessons are waiting.`,
     start: 'Start learning',
-    skip: 'Skip',
-    waiting: (name: string) => `Arriving in ${name}...`,
-    factLabel: 'Did you know?',
-    nextFact: 'Another fact',
-    facts: {
-      hiroshima: [
-        'The giant torii at Miyajima is not buried in the seabed. It stands under its own weight and seems to float at high tide.',
-        'Hiroshima okonomiyaki is built in layers: a thin crepe, cabbage, noodles, then egg. Nothing gets mixed together.',
-        'The Atomic Bomb Dome and Itsukushima Shrine both became UNESCO World Heritage Sites in 1996.',
-        'Momiji manju, a maple leaf cake filled with red bean paste, comes from Miyajima.',
-      ],
-      okayama: [
-        'Okayama Castle is nicknamed Crow Castle because of its black walls. A gold-plated shachi fish sits on its highest roof.',
-        'Korakuen in Okayama is one of the three most famous gardens in Japan. Cranes are kept there.',
-        'Okayama is called the Land of Sunshine because it gets some of the fewest rainy days in Japan.',
-        'The folktale of Momotaro, the boy born from a peach, comes from Okayama. Kibidango dumplings are his packed lunch.',
-      ],
-      kobe: [
-        'Kobe is one of the oldest ports in Japan. It opened to foreign ships in 1868.',
-        'From Mount Rokko, the lights of Kobe look like a spread of jewels. People call it the ten million dollar night view.',
-        "Nankinmachi, Kobe's Chinatown, is full of steamed bun stalls and street snacks. Its red gate is a favorite photo spot.",
-      ],
-    },
   },
 
   letters: {
@@ -1302,35 +1277,6 @@ export const t: Strings = {
     loadFailed: 'Something went wrong. Try again.',
   },
 
-  arrival: {
-    title: 'You made it!',
-    waiting: 'The train is pulling into Fukuoka...',
-    walking: 'Take a walk around Fukuoka. Tap the cats you meet.',
-    found: (found: number, total: number) => `Host cats found: ${found} of ${total}`,
-    allFound: 'You found all the host cats. Ready to learn?',
-    start: 'Start learning',
-    walkOn: 'Keep walking',
-    skip: 'Skip',
-    factLabel: 'Did you know?',
-    facts: {
-      peron:
-        'Hakata Station is the end of the Sanyō Shinkansen. Direct trains run from here to Tokyo in about 5 hours.',
-      plaza:
-        'Hakata was a merchant town and Fukuoka a castle town. They merged in 1889, but the station kept the name Hakata.',
-      yatai:
-        'Fukuoka has about 100 yatai, the most in Japan. These street stalls go up every evening and come down before morning.',
-      momochi:
-        'Fukuoka Tower is 234 meters tall and covered in 8,000 mirrors. It is the tallest seaside tower in Japan.',
-    },
-    soundOn: 'Turn sound on',
-    soundOff: 'Turn sound off',
-    host: {
-      atum: "Welcome to Fukuoka! I'm Atum, your host.",
-      miko: 'Yawn... tired? Sit down for a bit, no rush.',
-      ace: 'Hakata ramen is the best! That broth, slurp!',
-      mochi: 'Nice breeze. Carry me later? My paws are tired.',
-    },
-  },
   look: {
     preview: 'Your cat',
     nameLabel: 'Your cat’s name',

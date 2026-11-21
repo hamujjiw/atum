@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { JlptBadge } from '@/components/app/JlptBadge'
 import { Button, Icon, Jp } from '@/components/ui'
 import { ROUTE_KANA, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
@@ -228,13 +229,16 @@ export function CityHeader({
     <header className={styles.header}>
       <StationSign city={city.meta} />
       <div className={styles.headerRow}>
-        <span className={styles.headerSub}>
-          {t.city.number(index + 1, total)} · {t.city.units(city.unitsDone, city.unitsTotal)}
-        </span>
-        <button type="button" className={styles.change} onClick={onChange}>
-          <Icon name="map" size={18} strokeWidth={2.2} />
-          {t.city.change}
-        </button>
+        <div className={styles.headerProgress}>
+          <JlptBadge city={city.meta.id} />
+          <span className={styles.headerSub}>
+            <span className="sr-only">{t.city.number(index + 1, total)} · </span>
+            {t.city.units(city.unitsDone, city.unitsTotal)}
+          </span>
+        </div>
+        <Button variant="secondary" size="icon" aria-label={t.city.change} onClick={onChange}>
+          <Icon name="map" size={20} />
+        </Button>
       </div>
     </header>
   )

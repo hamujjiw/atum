@@ -134,9 +134,9 @@ function placementAnswers(failFrom?: number): Answerer {
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
-  // Sebelum pelajaran pertama, kucingmu tiba di Fukuoka; animasinya bisa dilewati.
+  // Tautan tiba lama tetap bekerja tanpa video atau penantian.
   await expect(page).toHaveURL(/\/tiba/)
-  await button(page, 'Lewati').click()
+  await expect(button(page, 'Mulai belajar')).toBeEnabled()
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan kartu huruf baru (huruf selalu di awal sesi): Fukuoka mulai dari sapaan, dengan romaji.
@@ -154,39 +154,42 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Menyapa orang/ })).toBeVisible()
 })
 
-test('tiba di Fukuoka: kucing tuan rumah bisa diketuk, lalu lanjut ke peta', async ({ page }) => {
+test('tiba di Fukuoka: belajar langsung aktif dan cap tetap tersimpan', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
   await page.goto('/tiba')
-  // Selama animasi berjalan, tombol mulai belum bisa dipakai.
-  await expect(page.getByRole('heading', { name: 'Kamu sudah tiba!' })).toBeVisible()
-  await expect(button(page, 'Mulai belajar')).toBeDisabled()
-  await button(page, 'Lewati').click()
+  await expect(page.getByRole('heading', { name: 'Selamat datang di Fukuoka!' })).toBeVisible()
   await expect(button(page, 'Mulai belajar')).toBeEnabled()
-  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 0 dari 4' })).toBeVisible()
-  await page.getByRole('button', { name: 'Mochi' }).click()
-  await expect(page.getByRole('status').getByText(/Anginnya adem/)).toBeVisible()
-  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 1 dari 4' })).toBeVisible()
+  await expect(button(page, 'Lewati')).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'JLPT N5' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
-  // Sudah tercatat: membuka peta lagi tidak mengulang animasinya.
   await page.reload()
   await expect(page).toHaveURL(/\/belajar/)
 })
 
-test('pengguna lama yang belum melihat animasi tiba diarahkan ke sana dari peta', async ({
+test('pengguna lama tanpa penanda tiba tetap di peta dan mendapat cap Fukuoka', async ({
   page,
 }) => {
   await applyPreset(page, /^Pelajar aktif/)
-  await page.evaluate(() => {
-    const raw = localStorage.getItem('atum:v1')
-    if (!raw) throw new Error('state belum ada')
-    const state = JSON.parse(raw)
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('arrival-cleared')) return
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
     delete state.user.settings.arrivals
+    state.user.settings.city = 'fukuoka'
     localStorage.setItem('atum:v1', JSON.stringify(state))
+    sessionStorage.setItem('arrival-cleared', '1')
   })
   await page.goto('/belajar')
-  await expect(page).toHaveURL(/\/tiba/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').user.settings.arrivals,
+      ),
+    )
+    .toContain('fukuoka')
 })
 
 test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
@@ -219,7 +222,7 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*h-u9-l1/)
-  await button(page, 'Lewati').click()
+  await expect(button(page, 'Mulai belajar')).toBeEnabled()
   await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/h-u9-l1/)
   const saved = await page.evaluate(
