@@ -11,6 +11,17 @@ async function capture(page: Page, info: TestInfo, name: string) {
   await page.screenshot({ path: info.outputPath(`${name}-375x660.png`), animations: 'disabled' })
 }
 
+async function expectFlatAudio(page: Page) {
+  const controls = page.getByRole('button', { name: /^Dengarkan/ })
+  expect(await controls.count()).toBeGreaterThan(0)
+  for (const control of await controls.all()) {
+    await expect(control).toHaveCSS('box-shadow', 'none')
+    const box = (await control.boundingBox())!
+    expect(box.width).toBeGreaterThanOrEqual(44)
+    expect(box.height).toBeGreaterThanOrEqual(44)
+  }
+}
+
 async function sessionScreens(page: Page, info: TestInfo, mode: string, captured: Set<string>) {
   const take = async (name: string) => {
     if (captured.has(name)) return
@@ -27,6 +38,7 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
       return
     const gotIt = page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })
     if (await gotIt.isVisible()) {
+      await expectFlatAudio(page)
       const kanji = await page.getByText('Kanji baru', { exact: true }).isVisible()
       if (kanji) {
         await expect(page.locator('ruby')).toHaveCount(0)
@@ -125,6 +137,7 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
       .evaluate((glyph) => parseFloat(getComputedStyle(glyph).fontSize)),
   ).toBeGreaterThanOrEqual(40)
   await capture(page, info, 'detail')
+  await expectFlatAudio(page)
   expect(
     (await page.getByRole('dialog').locator('[class*="exampleJp"]').allTextContents()).join(''),
   ).not.toMatch(/\p{Script=Han}/u)

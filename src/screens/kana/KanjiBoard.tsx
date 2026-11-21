@@ -185,6 +185,7 @@ export function KanjiBoard() {
                     key={word.jp}
                     type="button"
                     className={styles.exampleRow}
+                    aria-label={`${t.common.listen} ${word.kana}`}
                     onClick={() => audioService.play(word.kana)}
                   >
                     <WithReading word={word} />

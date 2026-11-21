@@ -166,6 +166,7 @@ const play = (item: Item) =>
     : audioService.play(item.audioText)
 
 export function TeachCard({ item, autoAudio, compact = false, onContinue, showRomaji = true }: TeachCardProps) {
+  const flatAudio = item.type === 'kanji' || item.id.startsWith('kanjicarrier:')
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -222,15 +223,20 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
             </>
           )}
           <div className={styles.listen}>
-            <ListenButton
-              text={item.type === 'kana' ? item.jp : item.audioText}
-              options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
-            />
-            {item.type !== 'kana' && !compact && (
-              <ListenButton
-                text={item.audioText}
-                label={t.common.listenSlow}
-                options={{ slow: true }}
+            <Button
+              variant={flatAudio ? 'ghost' : 'secondary'}
+              icon={<Icon name="volume" size={20} />}
+              aria-label={t.common.listen}
+              onClick={() => play(item)}
+            >
+              {t.common.listen}
+            </Button>
+            {item.type !== 'kana' && (
+              <Button
+                variant={flatAudio ? 'ghost' : 'secondary'}
+                icon={<Icon name="turtle" size={20} />}
+                aria-label={t.common.listenSlow}
+                onClick={() => audioService.play(item.audioText, { slow: true })}
               />
             )}
           </div>
