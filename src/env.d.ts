@@ -1,4 +1,5 @@
 declare const __APP_VERSION__: string
+declare const __MAINTENANCE_LOCK__: boolean
 
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
