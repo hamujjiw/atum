@@ -9,7 +9,13 @@ import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { itemsById, kanaOfRomaji, kanaTexts, pictureOf } from '@/services/local/contentService'
+import {
+  displayGlossary,
+  itemsById,
+  kanaOfRomaji,
+  kanaTexts,
+  pictureOf,
+} from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
 import { Utterance } from './Utterance'
@@ -79,6 +85,12 @@ export function ChoiceExercise({
   const choices = useMemo(() => shuffle(question.choices), [question])
   const picture = question.type === 'L04' && question.layout === 'picture'
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
+  const meaningAudio =
+    question.type === 'L03' && !question.sign
+      ? kanjiDrill && [...question.prompt.jp].length === 1
+        ? displayGlossary.get(question.prompt.jp)?.kana
+        : (question.prompt.audioText ?? question.prompt.jp)
+      : undefined
   // Soal huruf: hurufnya tidak dibacakan saat soal tampil, supaya tidak membocorkan jawaban. Bunyinya terdengar
   // saat pilihan diketuk, dan tidak diulang setelah Periksa.
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
@@ -122,8 +134,7 @@ export function ChoiceExercise({
     if (question.type === 'L02' && sound)
       audioService.play(question.audioText, letterAudio ? { speaker: 'kana' } : undefined)
     // Papan kota tidak dibacakan, seperti papan sungguhan.
-    if (question.type === 'L03' && sound && !question.sign)
-      audioService.play(question.prompt.audioText ?? question.prompt.jp)
+    if (sound && meaningAudio) audioService.play(meaningAudio)
     // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
     if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
       audioService.play(question.prompt.jp)
@@ -131,7 +142,7 @@ export function ChoiceExercise({
     if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
       audioService.play(word.audioText)
     return () => audioService.stop()
-  }, [question, sound])
+  }, [question, sound, meaningAudio])
 
   // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
   // dan pilihan romaji di soal baca huruf dibacakan lewat hurufnya.
@@ -191,7 +202,7 @@ export function ChoiceExercise({
       <Utterance
         title={title}
         text={question.prompt.jp}
-        audio={question.prompt.audioText ?? question.prompt.jp}
+        audio={meaningAudio}
         newIds={newIds}
         openIds={openIds}
         kanji={single}

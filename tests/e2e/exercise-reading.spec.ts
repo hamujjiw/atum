@@ -1,5 +1,5 @@
 import { expect, test } from './base'
-import { applyPreset } from './helpers'
+import { applyPreset, playUntil } from './helpers'
 
 test('lesson vocabulary takes precedence over menu signs', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
@@ -9,6 +9,40 @@ test('lesson vocabulary takes precedence over menu signs', async ({ page }) => {
     return displayGlossary.get('中')
   })
   expect(glossary).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
+})
+
+test('a standalone kanji meaning drill plays the same reading it shows', async ({ page }) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(async () => {
+    const contentPath = '/src/services/local/contentService.ts'
+    const sessionPath = '/src/domain/kanjiSession.ts'
+    const { itemsById } = await import(/* @vite-ignore */ contentPath)
+    const { kanjiOrder } = await import(/* @vite-ignore */ sessionPath)
+    const ordered = kanjiOrder(itemsById) as { id: string }[]
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.user.settings.autoAudio = false
+    state.srs.items = Object.fromEntries(
+      ordered
+        .slice(
+          0,
+          ordered.findIndex(({ id }) => id === 'kanji:日'),
+        )
+        .map(({ id }) => [id, { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }]),
+    )
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { audioService } = await import(/* @vite-ignore */ path)
+    audioService.play = (text: string) => sessionStorage.setItem('test-spoken', text)
+  })
+  await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
+  await playUntil(page, /^Apa arti kanji ini\?$/)
+  await expect(page.locator('rt').filter({ hasText: /^にち$/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Dengarkan', exact: true }).click()
+  expect(await page.evaluate(() => sessionStorage.getItem('test-spoken'))).toBe('にち')
 })
 
 for (const romaji of ['always', 'never'] as const) {
