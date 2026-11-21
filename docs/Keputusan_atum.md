@@ -123,7 +123,7 @@ Tab Kata (`/kata`, `src/screens/words/`, `src/domain/wordSession.ts`): koleksi k
 
 ### Tab Ulangan
 
-Tab Ulangan: kartu ulangan jatuh tempo (SRS), lalu "Latihan pilihan" (Kata lemah, Latihan dengar, Tanpa bantuan, Pasangkan cepat) lewat `/ulangan/sesi?jenis=weak|listen|bare|pairs`, kartu lebar **Tantangan kilat** (`/ulangan/kilat`), lalu daftar "Kosakata kamu" (dengar, saring, tanda paw sesuai level) dan grafik tingkat hafalan. Soal latihan dibuat di `src/domain/practice.ts`.
+Tab Ulangan: ringkasan jatuh tempo (SRS) dengan satu hitungan dan tombol Mulai ulangan, tanpa gelembung tuan rumah yang mengulang statusnya. "Latihan pilihan" tertutup saat halaman dibuka; ketuk untuk membuka baris ringkas Kata lemah, Latihan dengar, Tanpa bantuan, Pasangkan cepat (`/ulangan/sesi?jenis=weak|listen|bare|pairs`), dan Tantangan kilat (`/ulangan/kilat`). Daftar "Kosakatamu" (dengar, saring, tanda sesuai level) langsung menyusul, lalu grafik tingkat hafalan. Soal latihan dibuat di `src/domain/practice.ts`.
 
 ### Tantangan kilat
 

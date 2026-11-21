@@ -1,15 +1,13 @@
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import page from '@/components/app/Page.module.css'
-import { Button, Cat } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
 import { HOUR } from '@/domain/dates'
 import { MASTERED_LEVEL, nextReview } from '@/domain/srs'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useStats } from '@/hooks/useStats'
 import { itemsById } from '@/services/local/contentService'
-import { CatNap } from '@/components/app/CatNap'
-import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
@@ -50,44 +48,31 @@ export function Review() {
           <Button onClick={() => navigate('/belajar')}>{t.review.startLearning}</Button>
         </section>
       ) : due.length > 0 ? (
-        <section className={`${styles.hero} mizutama`}>
-          <span className={styles.heroSub}>{t.review.readyNow}</span>
-          <span className={styles.heroCount}>{t.review.count(due.length)}</span>
-          <Cat mood="cheer" size={104} label="" className={styles.heroCat} />
-          <Button
-            variant="secondary"
-            className={styles.heroButton}
-            onClick={() => navigate('/ulangan/sesi')}
-          >
+        <section className={styles.summary} aria-label={t.review.readyNow}>
+          <span className={page.small}>{t.review.readyNow}</span>
+          <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
+          <Button className={styles.startButton} onClick={() => navigate('/ulangan/sesi')}>
             {t.review.start}
           </Button>
         </section>
       ) : (
-        <section className={`${styles.hero} ${styles.heroDone}`}>
-          <div className={styles.doneText}>
-            <span className={styles.doneTitle}>{t.review.doneTitle}</span>
-            {upcoming && (
-              <span className={page.small}>
-                {t.review.next(upcoming.count, whenText(upcoming.at, now))}
-              </span>
-            )}
-          </div>
-          <CatNap label="" />
+        <section className={styles.summary} aria-label={t.review.doneTitle}>
+          <Icon name="check" className={styles.doneIcon} />
+          <span className={styles.summaryCount}>{t.review.doneTitle}</span>
+          {upcoming && (
+            <span className={page.small}>
+              {t.review.next(upcoming.count, whenText(upcoming.at, now))}
+            </span>
+          )}
         </section>
       )}
-      <TabHost
-        tab="ulangan"
-        lines={
-          all.length === 0 ? [] : due.length > 0 ? [t.hosts.due(due.length)] : [t.hosts.nothingDue]
-        }
-      />
 
       {all.length > 0 && <PracticeModes now={now} />}
 
       <WordList />
 
       {all.length > 0 && (
-        <section className={page.card}>
+        <section className={styles.levels}>
           <div className={page.cardHead}>
             <h2 className={page.cardTitle}>{t.review.levels}</h2>
           </div>

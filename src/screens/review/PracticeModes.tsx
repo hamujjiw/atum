@@ -25,13 +25,14 @@ export function PracticeModes({ now }: { now: number }) {
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
   return (
-    <section className={styles.modes} aria-labelledby="practice-title">
-      <div className={page.cardHead}>
+    <details className={styles.modes}>
+      <summary className={styles.modesToggle}>
         <h2 id="practice-title" className={page.cardTitle}>
           {t.review.practiceTitle}
         </h2>
-      </div>
-      <div className={styles.modeGrid}>
+        <Icon name="chevronRight" size={20} className={styles.disclosureIcon} />
+      </summary>
+      <div className={styles.modeList}>
         {MODES.map((mode) => {
           const size = practiceSize(mode.kind, srs.items, itemsById, now)
           const copy = t.review.modes[mode.kind]
@@ -46,32 +47,36 @@ export function PracticeModes({ now }: { now: number }) {
               <span className={cx(styles.modeIcon, styles[mode.tone])}>
                 <Icon name={size === 0 ? 'lock' : mode.icon} size={22} />
               </span>
-              <span className={styles.modeName}>{copy.name}</span>
-              {size === 0 && (
-                <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
-              )}
+              <span className={styles.modeText}>
+                <span className={styles.modeName}>{copy.name}</span>
+                <span className={styles.modeDetail}>
+                  {size === 0 ? t.review.modeLocked(MIN_WORDS) : copy.detail}
+                </span>
+              </span>
+              {size > 0 && <Icon name="chevronRight" size={20} />}
             </button>
           )
         })}
+        <button
+          type="button"
+          className={styles.mode}
+          disabled={!flash}
+          onClick={() => navigate('/ulangan/kilat')}
+        >
+          <span className={cx(styles.modeIcon, styles.toneDone)}>
+            <Icon name={flash ? 'bolt' : 'lock'} size={22} />
+          </span>
+          <span className={styles.modeText}>
+            <span className={styles.modeName}>{t.review.flash.name}</span>
+            {(!flash || best > 0) && (
+              <span className={styles.modeDetail}>
+                {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
+              </span>
+            )}
+          </span>
+          {flash && <Icon name="chevronRight" size={20} />}
+        </button>
       </div>
-      <button
-        type="button"
-        className={cx(styles.mode, styles.modeWide)}
-        disabled={!flash}
-        onClick={() => navigate('/ulangan/kilat')}
-      >
-        <span className={cx(styles.modeIcon, styles.toneDone)}>
-          <Icon name={flash ? 'bolt' : 'lock'} size={22} />
-        </span>
-        <span className={styles.modeText}>
-          <span className={styles.modeName}>{t.review.flash.name}</span>
-          {(!flash || best > 0) && (
-            <span className={styles.modeDetail}>
-              {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
-            </span>
-          )}
-        </span>
-      </button>
-    </section>
+    </details>
   )
 }
