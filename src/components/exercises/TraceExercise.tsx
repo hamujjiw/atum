@@ -151,7 +151,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   return (
     <>
       <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
-      <div className={styles.traceHead}>
+      <div className={cx(styles.traceHead, !question.guided && kanji && styles.traceMemoryHead)}>
         {(question.guided || !kanji) && (
           <Jp glyph className={styles.traceKana}>
             {question.kana}

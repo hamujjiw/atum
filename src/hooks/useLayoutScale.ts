@@ -14,6 +14,7 @@ import {
 import { readingLetters, type LetterUnit } from '@/domain/readingLetters'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { useReading as useReadingRaw } from './useReadingAid'
+import { useDisplayText } from './useExerciseDisplay'
 
 /** Pengaturan bacaan dengan identitas stabil, supaya hasil hitungan tidak dihitung ulang tiap render. */
 function useReading() {
@@ -58,12 +59,16 @@ export function useChoiceSizes(
   const { column, desktop } = useViewport()
   const reading = useReading()
   const key = texts.join('|')
+  const display = useDisplayText()
   const sizes = useMemo(() => {
     const space = room ?? cardRoom(kind === 'list' ? 'list' : 'card', column)
     return new Map(
-      texts.map((text) => [text, fitText(kind, text, groupsOfText(text), reading, space, desktop)]),
+      texts.map((text) => {
+        const shown = display(text)
+        return [text, fitText(kind, shown, groupsOfText(shown), reading, space, desktop)]
+      }),
     )
-  }, [kind, key, reading, room, column, desktop]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [kind, key, reading, room, column, desktop, display]) // eslint-disable-line react-hooks/exhaustive-deps
   const fallback = sizeByCount(kind, 0, desktop)
   return (text) => sizes.get(text) ?? fallback
 }
@@ -76,19 +81,23 @@ export function useChoiceSize(kind: FitKind, texts: readonly string[], room?: nu
 
 /** Kucing pembicara, ukuran huruf, dan letak tombol suara untuk satu kalimat (Pedoman bagian 4a). */
 export function useSentenceTier(text: string, button = true): SentenceTier {
+  const display = useDisplayText()
+  const shown = display(text)
   const { column } = useViewport()
   const reading = useReading()
   return useMemo(
-    () => sentenceTier(groupsOfText(text), reading, column, button),
-    [text, reading, column, button],
+    () => sentenceTier(groupsOfText(shown), reading, column, button),
+    [shown, reading, column, button],
   )
 }
 
 /** Kalimat di ruang tertentu tanpa kucing (jawaban umpan balik, isian, contoh di kartu belajar). */
 export function useSentenceFit(text: string, room: number, sizes?: readonly number[]) {
+  const display = useDisplayText()
+  const shown = display(text)
   const reading = useReading()
   return useMemo(
-    () => fitSentence(groupsOfText(text), reading, room, sizes),
-    [text, reading, room, sizes],
+    () => fitSentence(groupsOfText(shown), reading, room, sizes),
+    [shown, reading, room, sizes],
   )
 }

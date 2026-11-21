@@ -42,6 +42,16 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
       const guided = await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()
       await expect(page.locator('[class*="traceHelp"]')).toHaveCount(0)
       await take(guided ? 'L08-guided' : 'L08-memory')
+      if (!guided) {
+        const prompt = page.locator('[class*="traceMemoryHead"]')
+        await expect(prompt).toHaveCSS('text-align', 'center')
+        await expect
+          .poll(async () => {
+            const box = await prompt.boundingBox()
+            return Math.abs(box!.x + box!.width / 2 - 375 / 2)
+          })
+          .toBeLessThan(2)
+      }
       await page
         .getByRole('button', { name: 'Lewati, tidak bisa menulis sekarang', exact: true })
         .click()
@@ -98,6 +108,11 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await capture(page, info, 'library')
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
+  expect(
+    await page
+      .locator('[class*="sheetKana"]')
+      .evaluate((glyph) => parseFloat(getComputedStyle(glyph).fontSize)),
+  ).toBeGreaterThanOrEqual(40)
   await capture(page, info, 'detail')
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()

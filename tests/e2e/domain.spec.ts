@@ -1,5 +1,25 @@
 import { expect, test } from './base.ts'
 import { toKana } from '../../src/domain/romaji.ts'
+import { exerciseSpelling } from '../../src/domain/exerciseDisplay.ts'
+
+test('ejaan soal: semua kanji kata harus sudah dipelajari, tanpa bergantung pada hafalan kata', () => {
+  expect(exerciseSpelling('学校', 'がっこう', new Set())).toBe('がっこう')
+  expect(exerciseSpelling('学校', 'がっこう', new Set(['学']))).toBe('がっこう')
+  expect(exerciseSpelling('学校', 'がっこう', new Set(['学', '校']))).toBe('学校')
+  expect(exerciseSpelling('行きます', 'いきます', new Set())).toBe('いきます')
+  expect(exerciseSpelling('行きます', 'いきます', new Set(['行']))).toBe('行きます')
+  expect(exerciseSpelling('人々', 'ひとびと', new Set(['人']))).toBe('人々')
+  expect(exerciseSpelling('𠮷田', 'よしだ', new Set(['田']))).toBe('よしだ')
+})
+
+test('ejaan soal: kana, tanda baca, kosong, dan bacaan yang hilang', () => {
+  expect(exerciseSpelling('', undefined, new Set())).toBe('')
+  expect(exerciseSpelling('カフェ。', undefined, new Set())).toBe('カフェ。')
+  expect(() => exerciseSpelling('未知', undefined, new Set())).toThrow(
+    'Missing exercise reading: 未知',
+  )
+  expect(() => exerciseSpelling('未知', '', new Set())).toThrow('Missing exercise reading: 未知')
+})
 
 import { initialState, migrate } from '../../src/services/local/store.ts'
 import {

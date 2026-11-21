@@ -155,7 +155,9 @@ export function KanjiBoard() {
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
-              <Jp className={styles.sheetKana}>{open.jp}</Jp>
+              <Jp glyph className={styles.sheetKana}>
+                {open.jp}
+              </Jp>
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>
