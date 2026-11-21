@@ -114,6 +114,39 @@ function Teaching({ card, onNext }: { card: Item | PatternCard; onNext: () => vo
   )
 }
 
+function MarkedRole({ value, fragment }: { value: string; fragment: string }) {
+  const letters = [...value.matchAll(/.[\p{M}\uFF9E\uFF9F]*/gsu)].flatMap(({ 0: raw, index }) =>
+    raw
+      .normalize('NFKC')
+      .replace(/[\s、,]/g, '')
+      .split('')
+      .map((letter) => ({
+        letter,
+        start: index,
+        end: index + raw.length,
+      })),
+  )
+  const match = letters
+    .map(({ letter }) => letter)
+    .join('')
+    .indexOf(fragment)
+  const start = letters[match]?.start
+  const end = letters[match + fragment.length - 1]?.end
+  return (
+    <p className={`${styles.input} ${styles.submitted}`} lang="ja">
+      {start === undefined ? (
+        value
+      ) : (
+        <>
+          {value.slice(0, start)}
+          <mark className={styles.wrongRole}>{value.slice(start, end)}</mark>
+          {value.slice(end)}
+        </>
+      )}
+    </p>
+  )
+}
+
 function Writing({
   question,
   proof,
@@ -134,6 +167,9 @@ function Writing({
     else setGrade(null)
   }
   const example = grade?.status === 'retry' ? pawCorrection(question, value) : undefined
+  const wrongRole =
+    grade?.status === 'retry' && grade.reason === 'role' ? grade.fragment : undefined
+  const prompt = <InlineText text={local(question.prompt)} />
   return (
     <form
       className={styles.exercise}
@@ -152,22 +188,31 @@ function Writing({
           <Sentence text={pawLine(question.npc)} reserve={64} />
         </div>
       )}
-      <label className={styles.prompt} htmlFor={id}>
-        <InlineText text={local(question.prompt)} />
-      </label>
-      <input
-        id={id}
-        className={styles.input}
-        lang="ja"
-        value={value}
-        autoComplete="off"
-        autoCapitalize="off"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="done"
-        readOnly={grade !== null}
-        {...kanaInput}
-      />
+      {wrongRole ? (
+        <>
+          <p className={styles.prompt}>{prompt}</p>
+          <MarkedRole value={value} fragment={wrongRole} />
+        </>
+      ) : (
+        <>
+          <label className={styles.prompt} htmlFor={id}>
+            {prompt}
+          </label>
+          <input
+            id={id}
+            className={styles.input}
+            lang="ja"
+            value={value}
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            readOnly={grade !== null}
+            {...kanaInput}
+          />
+        </>
+      )}
       {grade ? (
         <div className={styles.feedbackDock}>
           <FeedbackPanel
@@ -176,10 +221,10 @@ function Writing({
             detail={
               grade.status !== 'correct' && (
                 <>
-                  <InlineText text={copy.reasons[grade.reason]} />
+                  {!wrongRole && <InlineText text={copy.reasons[grade.reason]} />}
                   {example && (
                     <>
-                      <br />
+                      {!wrongRole && <br />}
                       <Sentence text={example.jp} reserve={122} />
                       <br />
                       {copy[example.pattern](local(example.roleMeaning))}
