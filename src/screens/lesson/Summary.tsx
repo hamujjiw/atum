@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
@@ -130,14 +130,29 @@ function Banner() {
   )
 }
 
-/** Judul yang muncul huruf demi huruf setelah spanduk berhenti. */
+/** Judul yang muncul huruf demi huruf setelah spanduk berhenti; huruf satu kata tidak terpisah baris. */
 function Letters({ text, start }: { text: string; start: number }) {
+  const words = text.split(' ').map((word) => [...word])
+  const firsts = words.map((_, w) =>
+    words.slice(0, w).reduce((sum, word) => sum + word.length + 1, 0),
+  )
   return (
     <>
-      {[...text].map((letter, index) => (
-        <span key={index} className={styles.letter} style={delay(start + index * LETTER_STEP)}>
-          {letter}
-        </span>
+      {words.map((word, w) => (
+        <Fragment key={w}>
+          {w > 0 && ' '}
+          <span className={styles.word}>
+            {word.map((letter, index) => (
+              <span
+                key={index}
+                className={styles.letter}
+                style={delay(start + ((firsts[w] ?? 0) + index) * LETTER_STEP)}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
+        </Fragment>
       ))}
     </>
   )

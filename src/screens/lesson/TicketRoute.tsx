@@ -49,9 +49,13 @@ export function TicketRoute() {
     [exams.data],
   )
 
-  if (!to || !from || to.unlocked || wait > 0) return <NotReady />
-  if (exams.status === 'loading') return <Loading />
-  if (!loaded || loaded.length !== examIds.length || questions.length === 0) return <NotReady />
+  if (!to || !from) return <NotReady />
+  // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
+  if (!outcome) {
+    if (to.unlocked || wait > 0) return <NotReady />
+    if (exams.status === 'loading') return <Loading />
+    if (!loaded || loaded.length !== examIds.length || questions.length === 0) return <NotReady />
+  }
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeTicket({
