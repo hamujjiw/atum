@@ -98,6 +98,7 @@ export function buildPractice(
   now: number,
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
+  fallbackIds: readonly string[] = [],
 ): Question[] {
   srs = inCourse(srs, dictionary)
   const all = Object.values(dictionary)
@@ -105,7 +106,14 @@ export function buildPractice(
   const words = learnedWords(srs, dictionary)
 
   if (kind === 'due' || kind === 'weak') {
-    return buildReviewQuestions(reviewIds(kind, srs, now), srs, dictionary, voiced, pool)
+    return buildReviewQuestions(
+      reviewIds(kind, srs, now),
+      srs,
+      dictionary,
+      voiced,
+      pool,
+      fallbackIds,
+    )
   }
 
   if (kind === 'pairs') {

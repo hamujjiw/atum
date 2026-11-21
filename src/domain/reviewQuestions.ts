@@ -42,7 +42,12 @@ export function distractors(
 type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
 
 /** Bentuk soal kata sesuai levelnya: makin hafal, makin banyak bentuk yang menuntut mengingat sendiri. */
-function wordFormat(item: Item, level: number, voiced?: (text: string) => boolean): WordFormat {
+function wordFormat(
+  item: Item,
+  level: number,
+  voiced: ((text: string) => boolean) | undefined,
+  available: (format: WordFormat) => boolean,
+): WordFormat | undefined {
   const katakana = hiraganaToKatakana(item.jp) === item.jp
   const listen = Boolean(voiced?.(item.audioText)) && !isOneMora(item.audioText)
   const options: WordFormat[] =
@@ -55,7 +60,8 @@ function wordFormat(item: Item, level: number, voiced?: (text: string) => boolea
             ...(listen ? (['listen'] as const) : []),
             ...(katakana ? [] : (['type'] as const)),
           ]
-  return options[Math.floor(Math.random() * options.length)] ?? 'meaning'
+  const usable = options.filter(available)
+  return usable[Math.floor(Math.random() * usable.length)]
 }
 
 /**
@@ -106,10 +112,16 @@ export function buildReviewQuestions(
     if (item.type === 'pattern') return patternQuestion(id, srs, pool, used, voiced)
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`
+    const enough = (pick: (other: Item) => string) =>
+      distractors(items, item, learned, pick).length === 3
 
     if (item.type === 'kana') {
       const romaji = item.romaji ?? ''
-      if (level <= 2 && Math.random() < 0.6) {
+      if (
+        level <= 2 &&
+        enough((other) => other.romaji ?? '') &&
+        (Math.random() < 0.6 || !enough((other) => other.jp))
+      ) {
         return [
           {
             id: qid,
@@ -137,7 +149,12 @@ export function buildReviewQuestions(
     }
 
     const meaning = item.meaning ?? ''
-    if (item.type === 'kanji' && level >= 3 && Math.random() < 0.5) {
+    if (
+      item.type === 'kanji' &&
+      level >= 3 &&
+      enough((other) => other.jp) &&
+      (Math.random() < 0.5 || !enough((other) => other.meaning ?? ''))
+    ) {
       return [
         {
           id: qid,
@@ -150,7 +167,18 @@ export function buildReviewQuestions(
       ]
     }
 
-    const format = item.type === 'vocab' ? wordFormat(item, level, voiced) : 'meaning'
+    const format =
+      item.type === 'vocab'
+        ? wordFormat(
+            item,
+            level,
+            voiced,
+            (format) =>
+              format === 'type' ||
+              enough((other) => (format === 'meaning' ? (other.meaning ?? '') : other.jp)),
+          )
+        : 'meaning'
+    if (!format) return []
     if (format === 'pick' || format === 'listen') {
       const choices = shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)])
       return [

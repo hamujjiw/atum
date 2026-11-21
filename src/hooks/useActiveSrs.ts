@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { activeSrs } from '@/domain/taught'
+import { activeSrs, taughtItems } from '@/domain/taught'
 import { course } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 
@@ -10,5 +10,6 @@ export function useActiveSrs() {
     () => activeSrs(course, progress, srs.items, srs.words),
     [srs.items, srs.words, progress],
   )
-  return { items }
+  const taught = useMemo(() => [...taughtItems(course, progress)], [progress])
+  return { items, taught }
 }

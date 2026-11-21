@@ -260,7 +260,9 @@ for (const account of ['new', 'migrated'] as Account[]) {
       localStorage.setItem('atum:v1', JSON.stringify(state))
     })
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(
+      account === 'migrated' ? 1 : 0,
+    )
     await expect(page.locator('[lang="ja"]').filter({ hasText: /アメリカ|みそしる/ })).toHaveCount(
       0,
     )
@@ -356,6 +358,15 @@ for (const account of ['new', 'migrated'] as Account[]) {
   })
 
   test(`review, practice, flash: no dictionary fallback or untaught pattern sentence — ${account}`, () => {
+    for (let i = 0; i < 100; i++) {
+      const questions = buildReviewQuestions(
+        ['vocab:ohayou'],
+        { 'vocab:ohayou': { ...due, lvl: 3 } },
+        dictionary,
+      )
+      expect(questions).toHaveLength(1)
+      expect(questions[0]?.type).toBe('L07')
+    }
     const state = migrate(accountState(account, NOW), NOW)
     for (const unit of course.stages[0]!.units.slice(0, 4))
       state.progress.units[unit.id] = { status: 'completed' }
