@@ -9,6 +9,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   block?: boolean
   loading?: boolean
   icon?: ReactNode
+  size?: 'default' | 'icon'
   ref?: Ref<HTMLButtonElement>
 }
 
@@ -17,6 +18,7 @@ export function Button({
   block = false,
   loading = false,
   icon,
+  size = 'default',
   className,
   children,
   disabled,
@@ -26,7 +28,13 @@ export function Button({
   return (
     <button
       type={type}
-      className={cx(styles.button, styles[variant], block && styles.block, className)}
+      className={cx(
+        styles.button,
+        styles[variant],
+        size === 'icon' && styles.icon,
+        block && styles.block,
+        className,
+      )}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...rest}

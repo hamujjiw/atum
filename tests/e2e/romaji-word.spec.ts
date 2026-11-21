@@ -120,9 +120,14 @@ for (const legacy of [false, true])
     await page.goto('/kata')
     await expect(page.locator('rt').filter({ hasText: /^indoneshia$/ })).toBeVisible()
     await page.goto('/pelajaran/k2-u1-l2')
-    // Kartu pola memakai satu bacaan kalimat, bukan ruby yang memecah tampilan contoh.
-    await expect(page.locator('li p[lang="ja-Latn"]')).toHaveText([
-      'dokohe iku ndesuka.',
-      'hai, hajimete nandesu.',
-    ])
+    // Satu contoh per langkah; bacaan lengkap baru dibuka saat kalimat diketuk.
+    for (const reading of ['dokohe iku ndesuka.', 'hai, hajimete nandesu.']) {
+      await expect(page.locator('p[lang="ja-Latn"]:visible')).toHaveCount(0)
+      await page.getByRole('button', { name: /^Petunjuk:/ }).click()
+      const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
+      await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveText(reading)
+      await sheet.getByRole('button', { name: 'Tutup', exact: true }).click()
+      await expect(sheet).not.toBeVisible()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
   })

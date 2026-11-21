@@ -13,7 +13,7 @@ for (const account of ['new', 'migrated'] as const) {
       { width: 360, height: 640 },
       { width: 375, height: 660 },
     ]) {
-      test(`Pola baru: contoh terbaca dan terjemahan lebar penuh — ${account}, ${romaji}, ${viewport.width}`, async ({
+      test(`Pola baru: satu contoh, detail saat diketuk — ${account}, ${romaji}, ${viewport.width}`, async ({
         page,
         browserName,
         isMobile,
@@ -24,7 +24,7 @@ for (const account of ['new', 'migrated'] as const) {
         await page.goto('/pelajaran/h-u1-l3')
         const title = page.getByRole('heading', { name: 'N1からN2まで', exact: true })
         await expect(title).toBeVisible()
-        await expect(page.getByText('Pola baru', { exact: true })).toBeVisible()
+        await expect(page.getByText('Pola baru · 1 / 2', { exact: true })).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
         if (browserName === 'webkit') {
           expect(isMobile).toBe(true)
@@ -32,17 +32,38 @@ for (const account of ['new', 'migrated'] as const) {
           expect(await page.evaluate(() => navigator.userAgent)).toMatch(/iPhone.*Mobile/)
         }
         expect(await page.evaluate(() => innerWidth)).toBe(viewport.width)
+        await expect(page.getByText('dari … sampai …', { exact: true })).toBeVisible()
+        const pattern = title.getByRole('button')
+        const patternBox = (await pattern.boundingBox())!
+        expect(patternBox.width).toBeGreaterThanOrEqual(44)
+        expect(patternBox.height).toBeGreaterThanOrEqual(44)
+        if (browserName === 'webkit') await pattern.tap()
+        else await pattern.click()
+        const explanation = page.getByRole('dialog', { name: 'N1からN2まで', exact: true })
+        await expect(explanation).toContainText('から artinya')
+        await explanation.getByRole('button', { name: 'Tutup', exact: true }).click()
+        await expect(explanation).not.toBeVisible()
         await expectNoHorizontalScroll(page)
         await expect
           .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
           .toBeLessThanOrEqual(1)
 
         for (const meaning of meanings) {
+          await expect(page.locator('p[lang="ja-Latn"]:visible')).toHaveCount(0)
           const translation = page.getByText(meaning, { exact: true })
-          const row = page.getByRole('listitem').filter({ has: translation })
+          const row = translation.locator('..')
           const audio = row.getByRole('button', { name: /^Dengarkan / })
           await expect(translation).toBeVisible()
           await expect(audio).toBeVisible()
+          // Suara memakai kedalaman, kilau, dan sudut Button bersama, bukan tombol datar.
+          const nextStyle = page.getByRole('button', { name: 'Lanjut', exact: true })
+          for (const property of ['box-shadow', 'border-radius', 'background-color']) {
+            const shared = await nextStyle.evaluate(
+              (element, property) => getComputedStyle(element).getPropertyValue(property),
+              property,
+            )
+            await expect(audio).toHaveCSS(property, shared)
+          }
           const rowBox = (await row.boundingBox())!
           const meaningBox = (await translation.boundingBox())!
           const audioBox = (await audio.boundingBox())!
@@ -91,6 +112,10 @@ for (const account of ['new', 'migrated'] as const) {
             if (browserName === 'webkit') await hint.tap()
             else await hint.click()
             const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
+            await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveCount(
+              romaji === 'always' ? 1 : 0,
+            )
+            if (romaji === 'always') await expect(sheet.locator('p[lang="ja-Latn"]')).toBeVisible()
             await expect(sheet.getByText('bank', { exact: true })).toBeVisible()
             await expect(sheet.locator('dt', { hasText: 'ぎんこう' })).toBeVisible()
             const close = sheet.getByRole('button', { name: 'Tutup', exact: true })
@@ -98,13 +123,12 @@ for (const account of ['new', 'migrated'] as const) {
             else await close.click()
             await expect(sheet).not.toBeVisible()
           }
+          const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+          await expect(next).toBeInViewport({ ratio: 1 })
+          await next.click()
+          await expect(translation).toHaveCount(0)
         }
 
-        await expect(page.locator('li p[lang="ja-Latn"]')).toHaveCount(romaji === 'always' ? 2 : 0)
-
-        const next = page.getByRole('button', { name: 'Lanjut', exact: true })
-        await expect(next).toBeInViewport({ ratio: 1 })
-        await next.click()
         await expect(title).toHaveCount(0)
         await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
       })
