@@ -355,7 +355,7 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await summaryNext(page)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByText(/^2 \/ \d+ tercap$/)).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
   // Seperti kana, semua rak kanji langsung terbuka tanpa menunggu unit di peta.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
@@ -371,7 +371,7 @@ test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => 
   )
   await tab(page, 'Kata').click()
   await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
-  await expect(page.getByText(/^0 dari \d+ kata dipelajari/)).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: /^0 dari \d+ kata dipelajari/ })).toBeVisible()
   await button(page, /^Pelajari kata/).click()
   // Kartu kata baru bisa dibalik untuk melihat artinya sebelum menjawab.
   await expect(page.getByText('Kata baru').first()).toBeVisible()
@@ -380,7 +380,7 @@ test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => 
   await playUntil(page, /Kata baru terkumpul|Nilai sempurna/)
   for (let step = 0; step < 3 && !page.url().endsWith('/kata'); step += 1)
     await button(page, 'Lanjut').click()
-  await expect(page.getByText(/^3 dari \d+ kata dipelajari/)).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: /^3 dari \d+ kata dipelajari/ })).toBeVisible()
   // Progres tab Kata disimpan terpisah dan tidak menambah butir pelajaran.
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
   expect(Object.keys(saved.words)).toHaveLength(3)

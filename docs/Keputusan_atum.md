@@ -249,7 +249,11 @@ Tentang dibagi tiga halaman: `/tentang` (apa itu atum, cara belajar, gratis, isi
 
 ### Profil
 
-Profil dibuat ringkas: kepala hidup, nama dan label tujuan serta target, tiga angka (streak, XP, kata dipelajari), kartu "Perjalanan belajar" (tahap, bilah unit, satu baris unit, huruf, kanji, dan perkiraan bulan semua unit selesai sesuai target), kartu kucing (nama, level, bilah ke level berikutnya, Ubah penampilan, dan Lemari), kartu Aktivitas berisi baris minggu ini dan tombol "Lihat progres bulananmu" (lembar bawah dengan pilihan Kalender lima minggu atau XP 7 hari), kartu Lencana berisi 3 chip pertama (yang sudah didapat di depan) dan tombol "Lihat semua lencana" (lembar bawah dengan nama dan syarat tiap lencana), lalu Pengaturan dan Keluar. Hitungannya di `src/domain/journey.ts`.
+Profil dibuat ringkas: kepala hidup dan nama, tanpa chip paket fokus dan target karena pengaturannya sudah tersedia dan target harian punya kartu sendiri. Tiga statistik (streak, XP, kata dipelajari) menampilkan ikon dan angka dengan nama lengkap untuk pembaca layar, tanpa caption berulang. Kartu "Perjalanan belajar" mempertahankan kota, tahap, bilah, dan jumlah unit ringkas; hitungan huruf/kanji sudah ada di tab Huruf, dan proyeksi bulan selesai dihapus. Kartu kucing (nama, level, bilah ke level berikutnya, Ubah penampilan, dan Lemari), kartu Aktivitas berisi baris minggu ini dan tombol "Lihat progres bulananmu" (lembar bawah dengan pilihan Kalender lima minggu atau XP 7 hari), kartu Lencana berisi 3 chip pertama (yang sudah didapat di depan) dan tombol "Lihat semua lencana" (lembar bawah dengan nama dan syarat tiap lencana), lalu Pengaturan dan Keluar. Hitungannya di `src/domain/journey.ts`.
+
+Petak koleksi Kata mengikuti lebar minimum isi, bukan dipaksa empat atau lima kolom. Kata Jepang dan bacaannya tetap satu baris utuh, tanpa pemenggalan di tengah kata, pemotongan, atau mengecilkan bacaan di bawah 13 px.
+
+Gelembung kepala Profil memakai lebar pita di bawah tombol ikon, dengan sapaan Jepang dan romaji yang tidak terpotong. Petak cap stasiun cukup lebar untuk nama kota lengkap dalam satu baris. Garis pemisah menu desktop mengikuti tinggi seluruh halaman, bukan hanya menu lengket setinggi layar.
 
 ### Kepala profil hidup
 

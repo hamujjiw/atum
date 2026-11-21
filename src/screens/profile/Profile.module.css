@@ -53,14 +53,14 @@
 
 /*
  * Gelembung tepat di atas kepala kucing (tinggi kepala per bentuk lewat --cat-head), ekornya menunjuk ke kucing.
- * Jarak kiri dan kanan sama dengan lebar tombol ikon supaya tidak menimpa ikon Lemari dan Pengaturan.
+ * Tombol ikon ada di atas gelembung; sapaan memakai lebar pita supaya kata dan bacaannya tetap utuh.
  */
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  right: 108px;
+  right: var(--space-4);
   bottom: calc(var(--cat-head) + 4px);
-  left: 108px;
+  left: var(--space-4);
   display: flex;
   justify-content: center;
 }
@@ -99,6 +99,7 @@
 }
 
 .bubbleJp {
+  white-space: nowrap;
   color: var(--color-text);
   font-size: var(--type-body);
   font-weight: var(--type-body-weight);
@@ -111,6 +112,10 @@
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
+}
+
+.bubbleRomaji {
+  white-space: nowrap;
 }
 
 .bubbleId {
@@ -341,28 +346,6 @@
   color: var(--color-error-text);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: var(--space-2);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-}
-
 .stageChip {
   flex-shrink: 0;
   white-space: nowrap;
@@ -530,7 +513,7 @@
 /* Buku cap stasiun: satu lingkaran per stasiun di jalur Shinkansen, tercap merah setelah dikunjungi. */
 .stamps {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -545,10 +528,10 @@
   border-radius: 50%;
   color: var(--color-text-muted);
   font-family: var(--font-jp);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
+  font-size: var(--jp-xs);
+  line-height: 1.5;
   text-align: center;
+  white-space: nowrap;
 }
 
 .stampDone {

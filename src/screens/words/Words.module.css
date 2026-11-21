@@ -19,7 +19,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 6px;
 }
 
@@ -67,11 +67,14 @@
 }
 
 .word {
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  overflow-wrap: anywhere;
+  font-size: var(--jp-xs);
+  line-height: 1.5;
   text-align: center;
+}
+
+.word,
+.sheetWord {
+  white-space: nowrap;
 }
 
 .word rt,
@@ -135,12 +138,6 @@
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
 }
 
 /* Judul kota di papan kata. */
