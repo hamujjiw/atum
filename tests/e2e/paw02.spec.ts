@@ -253,6 +253,8 @@ test('Paw 02 grading distinguishes a statement, a relationship and “too”', (
   expect(gradePaw02Write(also, '友達も学生です')).toBe('correct')
   expect(gradePaw02Write(also, '私の友達も学生です')).toBe('correct')
   expect(gradePaw02Write(also, 'わたしのともだちもがくせいです')).toBe('correct')
+  expect(gradePaw02Write(also, '僕の友達も学生です')).toBe('correct')
+  expect(gradePaw02Write(also, 'わたくしの友達も学生です')).toBe('correct')
   expect(gradePaw02Write(also, 'あなたの友達も学生です')).toBe('also')
   expect(gradePaw02Write(also, '私の妹も学生です')).toBe('also')
   expect(gradePaw02Write(also, '友達は学生です')).toBe('also')
