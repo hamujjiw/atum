@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { XpIcon } from '@/components/app/StatsBar'
-import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
+import { Button, Cat, Icon, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -210,7 +210,7 @@ export function Summary({
           <div className={cx(styles.nextHero, styles.popIn)}>
             {streak ? (
               <>
-                <Paw size={112} className={styles.pawStreak} />
+                <Icon name="flame" size={112} className={styles.pawStreak} />
                 <span className={styles.nextCount}>{formatNumber(outcome.streak.current)}</span>
                 <span className={styles.nextLabel}>
                   {t.summary.streakUp(outcome.streak.current)}

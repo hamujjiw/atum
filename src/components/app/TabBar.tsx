@@ -1,13 +1,5 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type AnimationEvent,
-  type MouseEvent,
-  type ReactNode,
-} from 'react'
+import { type AnimationEvent, type MouseEvent, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { Cat } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
@@ -15,9 +7,7 @@ import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { t } from '@/strings'
 import styles from './App.module.css'
-import { KanaIcon, LearnIcon, ReviewIcon, WordsIcon } from './TabIcons'
-
-const REACTION_MS = 1600
+import { KanaIcon, LearnIcon, ProfileIcon, ReviewIcon, WordsIcon } from './TabIcons'
 
 /** Lima tujuan utama, dipakai bar tab HP dan menu desktop. */
 export function NavItems({
@@ -40,17 +30,6 @@ export function NavItems({
   const { srs } = useAppState()
   const { pathname, search } = useLocation()
   const inShop = shopItem && search.includes('tab=toko')
-  const [taps, setTaps] = useState(0)
-  const [happy, setHappy] = useState(false)
-  const reset = useRef(0)
-  useEffect(() => () => window.clearTimeout(reset.current), [])
-  // Wajah kucing bereaksi seperti kucing di header Profil saat diketuk (squish dan wajah senang).
-  const pet = () => {
-    setTaps((value) => value + 1)
-    setHappy(true)
-    window.clearTimeout(reset.current)
-    reset.current = window.setTimeout(() => setHappy(false), REACTION_MS)
-  }
   const hasNewLetter = useLetters().fresh.length > 0
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
   const link = ({ isActive }: { isActive: boolean }) => cx(itemClass, isActive && activeClass)
@@ -64,6 +43,7 @@ export function NavItems({
     <>
       <NavLink
         to="/belajar"
+        aria-current={pathname.startsWith('/kota') ? 'page' : undefined}
         className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
         {...jellyProps}
       >
@@ -101,6 +81,12 @@ export function NavItems({
       {beforeProfile}
       <NavLink
         to="/profil"
+        aria-current={
+          (pathname.startsWith('/lemari') && !inShop) ||
+          (settingsInProfile && pathname.startsWith('/pengaturan'))
+            ? 'page'
+            : undefined
+        }
         className={({ isActive }) =>
           link({
             isActive:
@@ -109,12 +95,10 @@ export function NavItems({
               (settingsInProfile && pathname.startsWith('/pengaturan')),
           })
         }
-        onClick={pet}
+        {...jellyProps}
       >
         <span className={styles.iconWrap}>
-          <span key={taps} className={cx(taps > 0 && styles.catSquish)}>
-            <Cat face mood={happy ? 'happy' : 'idle'} size={30} animated={false} label="" />
-          </span>
+          <ProfileIcon />
           {hasNewLetter && <span className={styles.dot} aria-hidden="true" />}
         </span>
         <span className={styles.navLabel}>{t.nav.profile}</span>

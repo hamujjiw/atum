@@ -7,7 +7,7 @@ import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
-import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, ProgressBar } from '@/components/ui'
 import type { CatLook } from '@/domain/catLook'
 import { dayTime, lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
@@ -59,7 +59,7 @@ function CalendarGrid({
               day > today && styles.calendarFuture,
             )}
           >
-            {on ? <Paw size={16} /> : Number(day.slice(8))}
+            {on ? <Icon name="flame" size={16} /> : Number(day.slice(8))}
           </span>
         )
       })}
@@ -165,7 +165,11 @@ export function Profile() {
 
         <div className={styles.stats}>
           <div className={styles.stat}>
-            <Paw size={26} className={stats.streak > 0 ? styles.streakOn : styles.streakOff} />
+            <Icon
+              name="flame"
+              size={26}
+              className={stats.streak > 0 ? styles.streakOn : styles.streakOff}
+            />
             <span className={styles.statValue}>{stats.streak}</span>
             <span className={page.micro}>{t.profile.stats.streak}</span>
           </div>

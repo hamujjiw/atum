@@ -71,11 +71,9 @@
   padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
   border-top: 2px solid var(--color-border);
   background: var(--color-background);
-  /* Di HP ikon lebih besar karena tanpa tulisan; di desktop tetap ukuran token. */
-  --tab-icon: 38px;
+  --tab-icon: 24px;
 }
 
-/* Ikon ilustrasi tanpa kotak; tab aktif sedikit membesar dan bertitik, ikon bergoyang kenyal saat ditekan. */
 .tab {
   position: relative;
   display: flex;
@@ -83,11 +81,11 @@
   align-items: center;
   justify-content: center;
   min-height: 62px;
+  gap: var(--space-1);
   color: var(--color-text-2);
 }
 
 .tab > :first-child {
-  scale: 0.9;
   transition: scale var(--duration-base) var(--ease-spring);
 }
 
@@ -100,25 +98,17 @@
   animation: tab-jelly 420ms var(--ease-out);
 }
 
-.tab::after {
-  position: absolute;
-  bottom: 3px;
-  width: var(--tab-dot);
-  height: var(--tab-dot);
-  border-radius: 50%;
-  content: '';
+.tab .iconWrap {
+  min-width: var(--tap-min);
+  justify-content: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
 }
-
 .tabActive {
-  color: var(--color-text);
+  color: var(--color-primary-ink);
 }
-
-.tabActive > :first-child {
-  scale: 1.1;
-}
-
-.tabActive::after {
-  background: var(--color-text);
+.tabActive .iconWrap {
+  background: var(--color-primary-soft);
 }
 
 @keyframes tab-jelly {
@@ -157,38 +147,10 @@
   }
 }
 
-/* Di HP tab hanya ikon; namanya tetap dibaca pembaca layar. Di desktop tampil di samping ikon. */
-@media (max-width: 1023px) {
-  .navLabel {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-/* Wajah kucing di tab Profil bereaksi seperti kucing di header Profil saat diketuk. */
-.catSquish {
-  display: inline-flex;
-  animation: tab-squish 250ms var(--ease-spring);
-}
-
-@keyframes tab-squish {
-  40% {
-    transform: scale(1.08, 0.92);
-  }
-
-  70% {
-    transform: scale(0.96, 1.05);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .catSquish {
-    animation: none;
-  }
+.navLabel {
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
 }
 
 .toastRegion {

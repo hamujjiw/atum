@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { Cat, Icon, Paw } from '@/components/ui'
+import { Cat, Icon } from '@/components/ui'
 import { colorLabel, patternLabel } from './catLookLabels'
 import {
   CAT_NAME_MAX,
@@ -32,7 +32,7 @@ interface CatLooksProps {
 }
 
 const TAB_ICONS: Record<Tab, ReactNode> = {
-  trait: <Paw size={22} />,
+  trait: <Icon name="star" size={22} />,
   pattern: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="8.5" />

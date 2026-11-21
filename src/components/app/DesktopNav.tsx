@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { Button, Cat, Icon, Logo, Paw, ProgressRing } from '@/components/ui'
+import { Button, Cat, Icon, Logo, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { useShopReady } from '@/hooks/useCloset'
 import { useCatName } from '@/hooks/useMascot'
@@ -29,7 +29,7 @@ function StatRow() {
         aria-label={t.home.streakLabel(streak)}
         data-reward-target="streak"
       >
-        <Paw size={24} />
+        <Icon name="flame" size={24} />
         {streak}
       </span>
       <span

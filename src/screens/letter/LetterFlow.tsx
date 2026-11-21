@@ -2,7 +2,7 @@ import { KobanDaily } from '@/components/app/KobanDaily'
 import { useId, useMemo, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { Reward } from '@/components/app/RewardFly'
-import { Button, ChoiceButton, Icon, IconButton, Paw, type ChoiceState } from '@/components/ui'
+import { Button, ChoiceButton, Icon, IconButton, type ChoiceState } from '@/components/ui'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
@@ -136,7 +136,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
     <div className={styles.card} role="dialog" aria-label={t.letters.stored}>
       <div className={styles.done}>
         <span className={styles.stamp} aria-hidden="true">
-          <Paw size={38} />
+          <Icon name="seal" size={38} />
         </span>
         <h2 className={styles.doneTitle}>{t.letters.stored}</h2>
         <div className={styles.stats}>

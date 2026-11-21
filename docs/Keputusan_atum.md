@@ -193,7 +193,7 @@ Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPil
 
 ### Identitas
 
-Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) sengaja rata dan bersih (tanpa kilau, tepi tebal, atau tempelan stiker) dengan satu bentuk utama per tab: Belajar satu paw biru (bentuk paw logo), Ulangan panah putar hijau yang tebal, Huruf ubin kuning bersudut bulat dengan あ, Kata ubin merah dengan onigiri putih; warnanya sama di mode terang dan gelap. Profil tetap wajah kucingmu.
+Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon garis seragam: buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan orang untuk Profil. Bar HP menampilkan label singkat di bawah ikon; tab aktif berwarna utama dengan latar pil lembut.
 
 ### Tombol gaya mochi
 
@@ -201,7 +201,7 @@ Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradas
 
 ### Pemakaian paw
 
-Paw dipakai untuk: logo, ikon bar tab, simpul peta yang selesai (emas), ikon streak, animasi memuat, dan tanda huruf dikuasai (jari terisi level 2 sampai 5, bantalan di level 6). Jangan dipakai untuk tanda benar atau salah.
+Paw hanya dipakai untuk identitas merek (logo, cap surat, sambutan) dan simpul pelajaran di peta. Streak memakai api, penguasaan huruf memakai segel centang, dan memuat memakai indikator netral. Jangan dipakai untuk tanda benar atau salah.
 
 ### Latar mizutama
 
