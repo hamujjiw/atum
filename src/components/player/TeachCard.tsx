@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Button, Card, Icon, IconButton, Jp } from '@/components/ui'
+import { Button, Card, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -166,7 +166,7 @@ const play = (item: Item) =>
     : audioService.play(item.audioText)
 
 export function TeachCard({ item, autoAudio, compact = false, onContinue, showRomaji = true }: TeachCardProps) {
-  const flatAudio = item.type === 'kanji' || item.id.startsWith('kanjicarrier:')
+  const carrier = item.id.startsWith('kanjicarrier:')
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -219,38 +219,29 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
             <>
               {!compact && showRomaji && <Breakdown word={item.jp} />}
               {!compact && showRomaji && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
-              {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
+              {item.meaning && (
+                <span className={carrier ? styles.reading : styles.meaning}>
+                  {carrier ? item.meaning : `= ${item.meaning}`}
+                </span>
+              )}
             </>
           )}
           <div className={styles.listen}>
-            {flatAudio ? (
-              <>
-                <ListenButton text={item.audioText} flat />
-                <IconButton
-                  icon="turtle"
-                  label={t.common.listenSlow}
-                  onClick={() => audioService.play(item.audioText, { slow: true })}
-                />
-              </>
-            ) : (
-              <>
-                <Button
-                  variant="secondary"
-                  icon={<Icon name="volume" size={20} />}
-                  aria-label={t.common.listen}
-                  onClick={() => play(item)}
-                >
-                  {t.common.listen}
-                </Button>
-                {item.type !== 'kana' && (
-                  <Button
-                    variant="secondary"
-                    icon={<Icon name="turtle" size={20} />}
-                    aria-label={t.common.listenSlow}
-                    onClick={() => audioService.play(item.audioText, { slow: true })}
-                  />
-                )}
-              </>
+            <Button
+              variant="secondary"
+              icon={<Icon name="volume" size={20} />}
+              aria-label={t.common.listen}
+              onClick={() => play(item)}
+            >
+              {t.common.listen}
+            </Button>
+            {item.type !== 'kana' && item.type !== 'kanji' && !carrier && (
+              <Button
+                variant="secondary"
+                icon={<Icon name="turtle" size={20} />}
+                aria-label={t.common.listenSlow}
+                onClick={() => audioService.play(item.audioText, { slow: true })}
+              />
             )}
           </div>
         </Card>

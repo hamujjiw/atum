@@ -92,7 +92,11 @@ async function capture(page: Page, info: TestInfo, name: string) {
     }
   }
   await settled(page)
-  if (await page.getByRole('button', { name: /^Dengarkan/ }).count()) await expectFlatAudio(page)
+  if (await page.getByRole('button', { name: /^Dengarkan/ }).count()) {
+    if (await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).isVisible())
+      await expectIntroAudio(page)
+    else await expectFlatAudio(page)
+  }
   await page.screenshot({
     path: info.outputPath(`${name}-375x660.png`),
     animations: 'disabled',
@@ -111,6 +115,13 @@ async function expectFlatAudio(page: Page) {
   }
 }
 
+async function expectIntroAudio(page: Page) {
+  const listen = page.getByRole('button', { name: 'Dengarkan', exact: true })
+  await expect(listen).toHaveText('Dengarkan')
+  await expect(listen).toHaveClass(/secondary/)
+  await expect(page.getByRole('button', { name: 'Putar pelan', exact: true })).toHaveCount(0)
+}
+
 async function sessionScreens(page: Page, info: TestInfo, mode: string, captured: Set<string>) {
   const take = async (name: string) => {
     if (captured.has(name)) return
@@ -127,13 +138,17 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
       return
     const gotIt = page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })
     if (await gotIt.isVisible()) {
-      await expectFlatAudio(page)
+      await expectIntroAudio(page)
       const kanji = await page.getByText('Kanji baru', { exact: true }).isVisible()
       if (kanji) {
         await expect(page.locator('ruby')).toHaveCount(0)
         await expect(page.locator('[class*="meaning"]').filter({ hasText: '·' })).toHaveText(
           /.+ · .+/,
         )
+      } else {
+        const meaning = page.locator('[class*="reading"]')
+        await expect(meaning).toHaveText(/\S/)
+        await expect(meaning).not.toContainText('=')
       }
       await take(kanji ? 'kanji-intro' : 'carrier-intro')
       await expect(page.getByText('Bacaan on')).toHaveCount(0)
