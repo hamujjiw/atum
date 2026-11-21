@@ -53,20 +53,13 @@ export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
       </section>
 
       <div className={styles.body}>
-        <span className={cx(styles.chip, styles.step)} style={delay(850)}>
-          {t.skipCelebration.chip}
-        </span>
         <h1 className={cx(styles.title, styles.step)} style={delay(950)}>
           {t.skipCelebration.title(unit?.code ?? '')}
         </h1>
-        <p className={cx(styles.text, styles.step)} style={delay(1100)}>
-          {t.skipCelebration.body}
-        </p>
 
         <div className={cx(styles.rare, styles.step)} style={delay(1300)}>
           <span className={styles.rareLabel}>{t.skipCelebration.rare}</span>
           <span className={styles.rareName}>{name}</span>
-          <span className={styles.rareNote}>{t.skipCelebration.rareNote}</span>
         </div>
       </div>
 

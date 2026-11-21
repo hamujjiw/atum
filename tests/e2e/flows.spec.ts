@@ -38,11 +38,11 @@ async function onboard(page: Page, kana: RegExp) {
 }
 
 async function beginPlacement(page: Page) {
-  await onboard(page, /Sudah bisa hiragana Lanjut belajar/)
+  await onboard(page, /^Hiragana$/)
   await seedVerifiedKana(page)
   await button(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(page.getByRole('heading', { name: 'Sekarang tes kosakata dasar' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cek kosakata' })).toBeVisible()
 }
 
 const stagesById = new Map(stages.stages.map((stage) => [stage.id, stage.number]))
@@ -129,7 +129,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await onboard(page, /Belum sama sekali/)
   await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
   await seedVerifiedKana(page)
-  await button(page, 'Mulai dari dasar').click()
+  await button(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
   await page.goto('/pelajaran/f-u1-l1')
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
@@ -189,20 +189,23 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await recordSpeech(page)
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
+  await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
   // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
-  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Makan dan Minum: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 4 Angka dan Belanja: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Kenalan/)).toHaveCount(0)
-  await button(page, 'Coba tes Hiroshima').click()
-  await playUntil(page, /Kamu mulai di Hiroshima/, placementAnswers())
+  await expect(page.getByText('Fukuoka · Kosakata 1: 6/6')).toBeVisible()
+  await expect(page.getByText('Fukuoka · Kosakata 3: 6/6')).toBeVisible()
+  await expect(page.getByText(/Fukuoka · Kosakata 4: [56]\/6/)).toBeVisible()
+  await expect(page.getByText(/Fukuoka · Kosakata 2:/)).toHaveCount(0)
+  await button(page, 'Coba Hiroshima').click()
+  await playUntil(page, /Hiroshima · Unit/, placementAnswers())
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
-  await expect(page.getByText(/Hiroshima · Tahap 1 Hari-hariku: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Tahap 4 Yang Kusuka: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Tahap 5 /)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Hiroshima, Unit 9:/ })).toBeVisible()
-  await expect(page.getByText(/Semua unit Fukuoka dan Hiroshima Unit 1 sampai 8/)).toBeVisible()
+  await expect(page.getByText(/Hiroshima · Kosakata 1: [56]\/6/)).toBeVisible()
+  await expect(page.getByText(/Hiroshima · Kosakata 4: [56]\/6/)).toBeVisible()
+  await expect(page.getByText(/Hiroshima · Kosakata 5:/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Hiroshima · Unit 9' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+    page.viewportSize()!.height,
+  )
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
   await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
@@ -226,21 +229,25 @@ test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async
   await recordSpeech(page)
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
+  await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
   await button(page, 'Mulai dari Fukuoka').click()
-  await expect(page.getByRole('heading', { name: /Kamu mulai dari Unit 1:/ })).toBeVisible()
-  await expect(page.getByText(/ditandai selesai di peta/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 01' })).toBeVisible()
+  await button(page, 'Mulai').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.units),
+  ).toEqual({})
 })
 
 test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
   await recordSpeech(page)
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
-  await expect(page.getByRole('heading', { name: /Unit 5:/ })).toBeVisible()
-  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Kenalan: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Makan dan Minum: 0 dari 6/)).toBeVisible()
+  await playUntil(page, /Fukuoka · Unit/, placementAnswers(3))
+  await expect(page.getByRole('heading', { name: 'Fukuoka · Unit 5' })).toBeVisible()
+  await expect(page.getByText('Fukuoka · Kosakata 1: 6/6')).toBeVisible()
+  await expect(page.getByText('Fukuoka · Kosakata 2: 6/6')).toBeVisible()
+  await expect(page.getByText('Fukuoka · Kosakata 3: 0/6')).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -250,22 +257,22 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
   // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
   let stageTwo = 0
   const base = placementAnswers(3)
-  await playUntil(page, /Kamu mulai dari Unit/, async (current) => {
-    const label = await current.getByText(/^Kosakata · Tahap 2$/).count()
+  await playUntil(page, /Fukuoka · Unit/, async (current) => {
+    const label = await current.getByText('Fukuoka · Kosakata 2', { exact: true }).count()
     if (label > 0) {
       stageTwo += 1
       if (stageTwo > 2) return DONT_KNOW
     }
     return base(current)
   })
-  await expect(page.getByText(/Tahap 2 Kenalan: 2 dari 6/)).toBeVisible()
+  await expect(page.getByText('Fukuoka · Kosakata 2: 2/6')).toBeVisible()
   // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
   await expect(page.getByText(/^Unit 3 /)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Unit (3|4):/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Fukuoka · Unit [34]$/ })).toBeVisible()
 })
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
-  await onboard(page, /Sudah bisa hiragana Lanjut belajar/)
+  await onboard(page, /^Hiragana$/)
   await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
   await page.goto('/pelajaran/paw-01')
   await expect(page).toHaveURL(/\/persiapan-kana$/)

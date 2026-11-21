@@ -84,9 +84,10 @@ const firstCityCap = (scores: PlacementScores) =>
       ? cityAt(0).stages.length
       : cityAt(0).stages.length - 1,
   )
+const startsAtPaw = (unitId: string) => unitId === (unitOrder[0] ?? FIRST_UNIT)
 /** Layar tiba kota tempat pengguna mulai, lalu pelajaran pertamanya. */
 const arriveAt = (unitId: string) => {
-  if (unitId === (unitOrder[0] ?? FIRST_UNIT)) return BEGINNER_PAW_PATH
+  if (startsAtPaw(unitId)) return BEGINNER_PAW_PATH
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
   return arrivalPath(
     `/pelajaran/${firstLessonOf(unitId)}`,
@@ -179,9 +180,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     const total = answered + Math.max(remaining(), step.questions.length)
     const label =
       step.part === 'vocab'
-        ? step.city === 1
-          ? t.placement.cityStagePart(cityAt(1).name, step.stage)
-          : t.placement.stagePart(step.stage)
+        ? t.placement.cityStagePart(cityAt(step.city).name, step.stage)
         : t.placement.unitPart(unitCode(step.unit))
     return (
       <LessonPlayer
@@ -227,9 +226,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       <main className={styles.screen}>
         <div className={styles.body}>
           <Cat mood="cheer" size={170} label="" />
-          <span className={styles.micro}>{t.placement.bridgeChip}</span>
           <h1 className={styles.title}>{t.placement.bridgeTitle}</h1>
-          <p className={styles.muted}>{t.placement.bridgeBody}</p>
         </div>
         <div className={styles.foot}>
           <Button
@@ -308,21 +305,16 @@ function PlacementTest({ content }: { content: PlacementContent }) {
 
   return (
     <main className={styles.screen}>
-      <div className={styles.body}>
+      <div className={cx(styles.body, styles.resultBody)}>
         <Cat mood={skipped.length > 0 ? 'cheer' : 'happy'} size={160} label="" />
-        <span className={styles.micro}>
-          {offer ? t.placement.offerChip(cityAt(0).name) : t.placement.resultTitle}
-        </span>
+        {!offer && <span className={styles.micro}>{t.placement.resultTitle}</span>}
         <h1 className={styles.title}>
           {offer
             ? t.placement.offerTitle(cityAt(1).name)
-            : !startUnit
-              ? t.placement.resultBeginner
-              : startCity !== FIRST_CITY
-                ? t.placement.resultStartCity(cityName, startUnit.code, startUnit.title)
-                : t.placement.resultStart(startUnit.code, startUnit.title)}
+            : startsAtPaw(startUnitId) || !startUnit
+              ? t.placement.resultStartPaw(cityName)
+              : t.placement.resultStartCity(cityName, startUnit.code)}
         </h1>
-        {offer && <p className={styles.muted}>{t.placement.offerBody(cityAt(0).name)}</p>}
         <ul className={styles.scores}>
           {([0, 1] as const).flatMap((city) =>
             [...((city === 1 ? second : scores)?.stages ?? [])]
@@ -330,13 +322,12 @@ function PlacementTest({ content }: { content: PlacementContent }) {
               .map((score) =>
                 row(
                   `tahap-${city}-${score.stage}`,
-                  (city === 1 ? `${cityAt(1).name} · ` : '') +
-                    t.placement.stageScore(
-                      score.stage,
-                      stageAt(city, score.stage)?.title ?? '',
-                      score.correct,
-                      score.total,
-                    ),
+                  t.placement.stageScore(
+                    cityAt(city).name,
+                    score.stage,
+                    score.correct,
+                    score.total,
+                  ),
                   stagePassed(score) ? 'fluent' : 'none',
                 ),
               ),
@@ -354,17 +345,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
             ),
           )}
         </ul>
-        {!offer && skipped.length > 0 && (
-          <p className={styles.muted}>
-            {startCity === FIRST_CITY
-              ? t.placement.skipped(skipped.at(-1)?.code ?? '')
-              : t.placement.skippedCity(
-                  cityAt(0).name,
-                  cityName,
-                  skipped.filter((unit) => unitCity(unit.id) === startCity).at(-1)?.code ?? '',
-                )}
-          </p>
-        )}
       </div>
       <div className={styles.foot}>
         {offer ? (

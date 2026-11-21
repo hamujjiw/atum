@@ -157,14 +157,11 @@ export const t = {
       4: { name: 'Serius', detail: '4 pelajaran · ±20 menit' },
     },
     recommended: 'Disarankan',
-    kanaTitle: 'Seberapa kenal kamu dengan huruf Jepang?',
+    kanaTitle: 'Kana apa yang sudah kamu bisa?',
     kana: {
-      none: { name: 'Belum sama sekali', detail: 'Belajar hiragana dan katakana' },
-      hiragana: { name: 'Sudah bisa hiragana', detail: 'Lanjut belajar katakana' },
-      both: {
-        name: 'Sudah bisa hiragana dan katakana',
-        detail: 'Coba tes kana',
-      },
+      none: 'Belum sama sekali',
+      hiragana: 'Hiragana',
+      both: 'Hiragana dan katakana',
     },
   },
 
@@ -181,13 +178,13 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
-    intro: 'Baca dan ketik hiragana dan katakana untuk membuka paw.',
+    intro: 'Lulus tes kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',
     tryAgain: 'Tes ulang bagian ini',
     passed: 'Kana lulus',
     notYet: 'Latih bagian ini lagi',
-    basics: 'Mulai dari dasar',
+    basics: 'Mulai dari dasar N5',
     findLevel: 'Cari levelmu',
     resume: 'Lanjutkan pelajaran',
     back: 'Kembali',
@@ -199,7 +196,7 @@ export const t = {
     checkGroup: 'Cek bagian ini',
     doneGroup: 'Lulus',
     progress: (n: number, total: number) => `${n} dari ${total}`,
-    questions: (n: number) => `${n} soal baca dan ketik. Siapkan audio.`,
+    questions: (n: number) => `${n} soal. Nyalakan audio.`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
     groups: {
       basic: 'Huruf dasar',
@@ -210,52 +207,30 @@ export const t = {
       loan: 'Bunyi serapan',
     },
     explanations: {
-      'hira-basic': 'Ketuk huruf untuk dengar. Ketik ka untuk か. Partikel は tetap diketik ha.',
-      'kata-basic': 'Katakana sering dipakai untuk kata serapan. Ketik bunyinya, misalnya ka → カ.',
-      'hira-marks':
-        'Dua garis mengubah bunyi, seperti か → が dan は → ば. Lingkaran memberi p: は → ぱ.',
-      'kata-marks':
-        'Dua garis mengubah bunyi, seperti カ → ガ dan ハ → バ. Lingkaran memberi p: ハ → パ.',
-      'hira-small':
-        'ゃ・ゅ・ょ kecil melebur dengan huruf sebelumnya: し + ゃ → しゃ. Ketik sha, bukan shiya.',
-      'kata-small':
-        'ャ・ュ・ョ kecil melebur dengan huruf sebelumnya: シ + ャ → シャ. Ketik sha, bukan shiya.',
-      'hira-double':
-        'っ kecil menahan konsonan berikutnya. きって punya jeda sebelum te. Ketik kitte.',
-      'kata-double':
-        'ッ kecil menahan konsonan berikutnya. カップ punya jeda sebelum pu. Ketik kappu.',
-      'hira-long':
-        'Tahan vokalnya lebih lama: ああ、いい、うう、えい、おう atau おお. Ketik ejaan yang tepat, bukan sekadar bunyinya.',
-      'kata-long':
-        'Tanda ー memanjangkan vokal sebelumnya. Ketik tanda hubung untuk ー: ko-hi- → コーヒー.',
-      'kata-loan':
-        'ァ・ィ・ゥ・ェ・ォ kecil mengubah bunyi sebelumnya. Ketik fe untuk フェ, thi untuk ティ, dan we untuk ウェ.',
+      'hira-basic': 'Ketik ka → か. Partikel は tetap ha.',
+      'kata-basic': 'Ketik bunyinya: ka → カ.',
+      'hira-marks': 'Dengar bedanya: か → が, は → ば → ぱ.',
+      'kata-marks': 'Dengar bedanya: カ → ガ, ハ → バ → パ.',
+      'hira-small': 'Gabungkan し + ゃ. Ketik sha → しゃ.',
+      'kata-small': 'Gabungkan シ + ャ. Ketik sha → シャ.',
+      'hira-double': 'Ketik kitte → きって. Gandakan t untuk っ.',
+      'kata-double': 'Ketik kappu → カップ. Gandakan p untuk ッ.',
+      'hira-long': 'Tahan vokalnya. Ikuti ejaan: えい・おう・おお.',
+      'kata-long': 'Ketik ko-hi- → コーヒー.',
+      'kata-loan': 'Ketik fe → フェ, thi → ティ, we → ウェ.',
     },
   },
   placement: {
-    label: 'Tes penempatan',
+    label: 'Cek kosakata',
     parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Kosakata dasar' },
     dontKnow: 'Aku belum tahu',
     note: 'Jawaban tidak dinilai satu per satu supaya cepat. Hasilnya muncul di akhir.',
-    bridgeChip: 'Hurufmu sudah lancar',
-    bridgeTitle: 'Sekarang tes kosakata dasar',
-    bridgeBody: 'Mulai dari Tahap 1. Kalau lulus, kamu lompat ke tahap yang lebih tinggi.',
-    stagePart: (stage: number) => `Kosakata · Tahap ${stage}`,
-    cityStagePart: (city: string, stage: number) => `Kosakata · ${city} Tahap ${stage}`,
-    offerChip: (city: string) => `${city} beres!`,
-    offerTitle: (city: string) => `Mau coba tes untuk ${city}?`,
-    offerBody: (city: string) =>
-      `Hampir semua jawabanmu di ${city} benar. Tesnya singkat, dan hasilmu tadi tidak berkurang.`,
-    offerYes: (city: string) => `Coba tes ${city}`,
+    bridgeTitle: 'Cek kosakata',
+    cityStagePart: (city: string, stage: number) => `${city} · Kosakata ${stage}`,
+    offerTitle: (city: string) => `Cek kosakata ${city}?`,
+    offerYes: (city: string) => `Coba ${city}`,
     offerNo: (city: string) => `Mulai dari ${city}`,
-    resultStartCity: (city: string, code: string, title: string) =>
-      `Kamu mulai di ${city}, Unit ${code}: ${title}`,
-    skippedCity: (first: string, city: string, code: string) =>
-      code === ''
-        ? `Semua unit ${first} ditandai selesai di peta.`
-        : code === '1'
-          ? `Semua unit ${first} dan ${city} Unit 1 ditandai selesai di peta.`
-          : `Semua unit ${first} dan ${city} Unit 1 sampai ${code} ditandai selesai di peta.`,
+    resultStartCity: (city: string, code: string) => `${city} · Unit ${code}`,
     unitPart: (code: string) => `Kalimat · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -266,14 +241,13 @@ export const t = {
       `${script}: lulus ${passed} dari ${total} tingkat`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
-    stageScore: (stage: number, title: string, correct: number, total: number) =>
-      `Tahap ${stage} ${title}: ${correct} dari ${total}`,
+    stageScore: (city: string, stage: number, correct: number, total: number) =>
+      `${city} · Kosakata ${stage}: ${correct}/${total}`,
     unitScore: (code: string, title: string, correct: number, total: number) =>
       `Unit ${code} ${title}: ${correct} dari ${total}`,
     skipVocab: 'Lewati, mulai dari Unit 1',
-    resultTitle: 'Hasil tesmu',
-    resultStart: (code: string, title: string) => `Kamu mulai dari Unit ${code}: ${title}`,
-    resultBeginner: 'Kita mulai dari awal. Pelan-pelan saja.',
+    resultTitle: 'Saran mulai',
+    resultStartPaw: (city: string) => `${city} · Paw 01`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} dari ${total} benar`,
     kanaFromStart:
@@ -281,20 +255,13 @@ export const t = {
     kanaFluent: (script: string) => `${script} ditandai sudah kamu kuasai di tab Huruf.`,
     kanaPartial: (count: number, script: string) =>
       `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
-    skipped: (code: string) =>
-      code === '1'
-        ? 'Unit 1 ditandai selesai di peta.'
-        : `Unit 1 sampai ${code} ditandai selesai di peta.`,
     fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
   },
 
   skipCelebration: {
-    chip: 'Lolos tes awal',
     title: (code: string) => `Langsung ke Unit ${code}!`,
-    body: 'Dasar-dasarnya udah kamu kuasai. Ini hadiah khusus buat kamu.',
     rare: 'Aksesori langka',
-    rareNote: 'Cuma bisa didapat dari tes awal',
     wear: (name: string) => `Pakai ${name} dan mulai`,
     start: 'Mulai tanpa aksesori',
   },
@@ -1504,7 +1471,6 @@ export const t = {
       ],
     } satisfies Record<MascotId, string[]>,
     streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
-    kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
     due: (count: number) => `${count} kata nunggu diulang. Gas!`,
     reviewGreeting: 'Ulang sebentar, aku temani.',
     nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',

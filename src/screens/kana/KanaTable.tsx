@@ -1,5 +1,5 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
@@ -41,12 +41,6 @@ export function KanaTable() {
   const location = useLocation()
   const back = location.state as { script?: unknown } | null
   const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
-  const { srs } = useAppState()
-  const known = Object.entries(srs.items).filter(
-    ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
-  ).length
-  // Miko menyapa di bawah tombol belajar dan latihan, bukan di atas, supaya isi tab tampil lebih dulu.
-  const host = <TabHost tab="huruf" lines={known > 0 ? [t.hosts.kana(known)] : []} />
 
   return (
     <main className={page.page}>
@@ -61,15 +55,15 @@ export function KanaTable() {
         onChange={setScript}
       />
       {script === 'kanji' ? (
-        <KanjiBoard host={host} />
+        <KanjiBoard host={<TabHost tab="huruf" lines={[]} />} />
       ) : (
-        <KanaBoard key={script} script={script} host={host} />
+        <KanaBoard key={script} script={script} />
       )}
     </main>
   )
 }
 
-function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
+function KanaBoard({ script }: { script: KanaScript }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
   const [open, setOpen] = useState<KanaCell | null>(null)
@@ -123,7 +117,6 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           </Button>
         )}
       </section>
-      {host}
 
       {SECTIONS.map((section) => (
         <section key={section} className={styles.section}>

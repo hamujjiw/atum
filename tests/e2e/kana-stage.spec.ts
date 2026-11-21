@@ -94,14 +94,21 @@ test('new learner studies a section, then completes the independent kana test', 
   await tap(page, 'Tes kana').click()
   await tap(page, 'Lanjut').click()
   const evidence = (await saved(page)).progress.kana!
+  expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
   await answerQuestions(
     page,
     KANA_GROUPS.filter(({ id }) => !evidence.passed[id]),
     evidence,
   )
   await expect(heading(page, 'Kana lulus')).toBeVisible()
-  expect((await saved(page)).srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
-  expect((await saved(page)).srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
+  const completed = await saved(page)
+  expect(completed.srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
+  expect(completed.srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
+  expect(completed.user?.badges['penakluk-kana']).toEqual(expect.any(Number))
+  expect(completed.user?.closet).toMatchObject({
+    earned: 50,
+    claims: { 'kana:hira': 1, 'kana:kata': 1 },
+  })
   await page.goto('/kana')
   const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
@@ -110,13 +117,14 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
-  await expect(tap(page, 'Mulai dari dasar')).toBeVisible()
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Sekarang tes kosakata dasar')).toBeVisible()
+  await expect(heading(page, 'Cek kosakata')).toBeVisible()
   await tap(page, 'Kembali').click()
-  await tap(page, 'Mulai dari dasar').click()
+  await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
 })
 
 test('migrated learner keeps prior progress but old kana SRS and placement cannot open paws', async ({

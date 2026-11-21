@@ -46,7 +46,9 @@ function Option({
       className={cx(styles.option, selected && styles.selected)}
       onClick={onSelect}
     >
-      <span className={styles.optionIcon}>{icon}</span>
+      <span className={styles.optionIcon} aria-hidden="true">
+        {icon}
+      </span>
       <span className={styles.optionText}>
         <span>{title}</span>
         {detail && <span className={styles.detail}>{detail}</span>}
@@ -147,8 +149,7 @@ export function Onboarding() {
                 selected={kana === item.value}
                 onSelect={() => setKana(item.value)}
                 icon={<Jp>{item.glyph}</Jp>}
-                title={t.onboarding.kana[item.value].name}
-                detail={t.onboarding.kana[item.value].detail}
+                title={t.onboarding.kana[item.value]}
               />
             ))}
           </>

@@ -140,14 +140,11 @@ export const t: Strings = {
       4: { name: 'Serious', detail: '4 lessons · about 20 min' },
     },
     recommended: 'Recommended',
-    kanaTitle: 'How well do you know the Japanese characters?',
+    kanaTitle: 'Which kana do you know?',
     kana: {
-      none: { name: 'Not at all', detail: 'Learn hiragana and katakana' },
-      hiragana: { name: 'I can read hiragana', detail: 'Keep learning with katakana' },
-      both: {
-        name: 'I can read hiragana and katakana',
-        detail: 'Try the kana test',
-      },
+      none: 'None yet',
+      hiragana: 'Hiragana',
+      both: 'Hiragana and katakana',
     },
   },
 
@@ -164,13 +161,13 @@ export const t: Strings = {
 
   kanaGate: {
     title: 'Kana first',
-    intro: 'Read and type hiragana and katakana to unlock paws.',
+    intro: 'Pass the kana test to unlock Paw.',
     learn: 'Learn kana',
     test: 'Kana test',
     tryAgain: 'Retest this section',
     passed: 'Kana passed',
     notYet: 'Practice these sections again',
-    basics: 'Start with the basics',
+    basics: 'Start with N5 basics',
     findLevel: 'Find your level',
     resume: 'Resume lessons',
     back: 'Back',
@@ -182,7 +179,7 @@ export const t: Strings = {
     checkGroup: 'Check this section',
     doneGroup: 'Passed',
     progress: (n: number, total: number) => `${n} of ${total}`,
-    questions: (n: number) => `${n} reading and typing questions. Turn sound on.`,
+    questions: (n: number) => `${n} questions. Turn sound on.`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
     groups: {
       basic: 'Basic kana',
@@ -193,50 +190,30 @@ export const t: Strings = {
       loan: 'Loanword sounds',
     },
     explanations: {
-      'hira-basic': 'Tap a letter to hear it. Type ka for か. For the particle は, type ha.',
-      'kata-basic': 'Katakana often spells loanwords. Type its sound, for example ka → カ.',
-      'hira-marks':
-        'Two strokes change the sound, as in か → が and は → ば. The circle gives p: は → ぱ.',
-      'kata-marks':
-        'Two strokes change the sound, as in カ → ガ and ハ → バ. The circle gives p: ハ → パ.',
-      'hira-small':
-        'Small ゃ・ゅ・ょ blend with the previous letter: し + ゃ → しゃ. Type sha, not shiya.',
-      'kata-small':
-        'Small ャ・ュ・ョ blend with the previous letter: シ + ャ → シャ. Type sha, not shiya.',
-      'hira-double': 'Small っ holds the next consonant. きって has a pause before te. Type kitte.',
-      'kata-double': 'Small ッ holds the next consonant. カップ has a pause before pu. Type kappu.',
-      'hira-long':
-        'Hold the vowel longer: ああ、いい、うう、えい、おう or おお. Type the spelling, not just the sound.',
-      'kata-long':
-        'The mark ー extends the previous vowel. Type a hyphen for ー: ko-hi- → コーヒー.',
-      'kata-loan':
-        'Small ァ・ィ・ゥ・ェ・ォ change the preceding sound. Type fe for フェ, thi for ティ, and we for ウェ.',
+      'hira-basic': 'Type ka → か. For the particle は, type ha.',
+      'kata-basic': 'Type the sound: ka → カ.',
+      'hira-marks': 'Hear the change: か → が, は → ば → ぱ.',
+      'kata-marks': 'Hear the change: カ → ガ, ハ → バ → パ.',
+      'hira-small': 'Combine し + ゃ. Type sha → しゃ.',
+      'kata-small': 'Combine シ + ャ. Type sha → シャ.',
+      'hira-double': 'Type kitte → きって. Double t for っ.',
+      'kata-double': 'Type kappu → カップ. Double p for ッ.',
+      'hira-long': 'Hold the vowel. Follow the spelling: えい・おう・おお.',
+      'kata-long': 'Type ko-hi- → コーヒー.',
+      'kata-loan': 'Type fe → フェ, thi → ティ, we → ウェ.',
     },
   },
   placement: {
-    label: 'Placement test',
+    label: 'Vocabulary check',
     parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Basic vocab' },
     dontKnow: "I don't know yet",
     note: 'Answers aren’t graded one by one so this goes fast. You’ll see the results at the end.',
-    bridgeChip: 'Your characters are solid',
-    bridgeTitle: 'Now a basic vocab test',
-    bridgeBody: 'Start at Stage 1. Pass to jump to a higher stage.',
-    stagePart: (stage: number) => `Vocab · Stage ${stage}`,
-    cityStagePart: (city: string, stage: number) => `Vocabulary · ${city} Stage ${stage}`,
-    offerChip: (city: string) => `${city} done!`,
-    offerTitle: (city: string) => `Want to try the ${city} test?`,
-    offerBody: (city: string) =>
-      `You got almost everything right in ${city}. The test is short, and your results so far stay.`,
-    offerYes: (city: string) => `Try the ${city} test`,
+    bridgeTitle: 'Vocabulary check',
+    cityStagePart: (city: string, stage: number) => `${city} · Vocab ${stage}`,
+    offerTitle: (city: string) => `Check ${city} vocabulary?`,
+    offerYes: (city: string) => `Try ${city}`,
     offerNo: (city: string) => `Start in ${city}`,
-    resultStartCity: (city: string, code: string, title: string) =>
-      `You start in ${city}, Unit ${code}: ${title}`,
-    skippedCity: (first: string, city: string, code: string) =>
-      code === ''
-        ? `Every ${first} unit is marked done on the map.`
-        : code === '1'
-          ? `Every ${first} unit and ${city} Unit 1 are marked done on the map.`
-          : `Every ${first} unit and ${city} Units 1 to ${code} are marked done on the map.`,
+    resultStartCity: (city: string, code: string) => `${city} · Unit ${code}`,
     unitPart: (code: string) => `Sentences · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -247,14 +224,13 @@ export const t: Strings = {
       `${script}: passed ${passed} of ${total} levels`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} marked as learned. Pick up from ${next} in the Characters tab.`,
-    stageScore: (stage: number, title: string, correct: number, total: number) =>
-      `Stage ${stage} ${title}: ${correct} of ${total}`,
+    stageScore: (city: string, stage: number, correct: number, total: number) =>
+      `${city} · Vocab ${stage}: ${correct}/${total}`,
     unitScore: (code: string, title: string, correct: number, total: number) =>
       `Unit ${code} ${title}: ${correct} of ${total}`,
     skipVocab: 'Skip, start from Unit 1',
-    resultTitle: 'Your results',
-    resultStart: (code: string, title: string) => `You’re starting at Unit ${code}: ${title}`,
-    resultBeginner: 'We’ll start from the beginning. Nice and easy.',
+    resultTitle: 'Suggested start',
+    resultStartPaw: (city: string) => `${city} · Paw 01`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} of ${total} correct`,
     kanaFromStart:
@@ -262,20 +238,13 @@ export const t: Strings = {
     kanaFluent: (script: string) => `${script} is marked as mastered in the Characters tab.`,
     kanaPartial: (count: number, script: string) =>
       `The ${count} ${script} characters you got right are marked as learned. Learn the rest in the Characters tab.`,
-    skipped: (code: string) =>
-      code === '1'
-        ? 'Unit 1 is marked as done on the map.'
-        : `Units 1 to ${code} are marked as done on the map.`,
     fromStart: 'Just start from the beginning',
     exit: 'Close test',
   },
 
   skipCelebration: {
-    chip: 'Passed the placement test',
     title: (code: string) => `Straight to Unit ${code}!`,
-    body: 'You’ve got the basics down. Here’s a special gift for you.',
     rare: 'Rare accessory',
-    rareNote: 'Only available from the placement test',
     wear: (name: string) => `Wear ${name} and start`,
     start: 'Start without an accessory',
   },
@@ -1471,7 +1440,6 @@ export const t: Strings = {
       ],
     },
     streak: (days: number) => `${days} days in a row. Keep going!`,
-    kana: (count: number) => `You know ${count} hiragana and katakana. Stay sharp.`,
     due: (count: number) => `${count} words are waiting for review. Let’s go!`,
     reviewGreeting: 'A quick review? I’m here with you.',
     nothingDue: 'Nothing to review yet. Try a practice mode?',
