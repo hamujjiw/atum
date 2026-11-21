@@ -87,6 +87,47 @@ async function migrated(page: Page) {
   }, map.oldLessons)
 }
 
+const SIZES = [
+  { width: 360, height: 640 },
+  { width: 375, height: 660 },
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+]
+
+/** Kata judul yang terbelah ke dua baris, dan berapa px pita (termasuk ujungnya) menutupi judul. */
+async function titleLayout(page: Page) {
+  return page.locator('h1').evaluate((title) => {
+    const tops: number[] = []
+    const range = document.createRange()
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
+    let text = ''
+    for (let node = walker.nextNode(); node; node = walker.nextNode())
+      for (let i = 0; i < (node.textContent ?? '').length; i++) {
+        range.setStart(node, i)
+        range.setEnd(node, i + 1)
+        const letter = node.parentElement
+        // Huruf yang sedang beranimasi diukur dari posisi tata letaknya, bukan posisi transformasinya.
+        tops.push(letter && letter !== title ? letter.offsetTop : range.getBoundingClientRect().top)
+        text += node.textContent?.[i]
+      }
+    const splitWords: string[] = []
+    let start = 0
+    for (let i = 0; i <= text.length; i++)
+      if (i === text.length || text[i] === ' ') {
+        const word = tops.slice(start, i)
+        if (word.length && Math.max(...word) - Math.min(...word) > 2)
+          splitWords.push(text.slice(start, i))
+        start = i + 1
+      }
+    const band = [...document.querySelectorAll('[class*="bannerBand"], [class*="bannerTail"]')]
+    const bottom = Math.max(...band.map((part) => part.getBoundingClientRect().bottom))
+    return {
+      splitWords,
+      bannerOverlap: Math.max(0, Math.round(bottom - title.getBoundingClientRect().top)),
+    }
+  })
+}
+
 for (const account of ['baru', 'migrasi'] as const) {
   test(`tes tiket lulus (akun ${account}): layar hasil dengan koban, lalu naik ke Hiroshima`, async ({
     page,
@@ -100,6 +141,13 @@ for (const account of ['baru', 'migrasi'] as const) {
     await expect(page.getByText('Konten pelajaran ini sedang disiapkan')).toHaveCount(0)
     await expect(page.getByText('Tiket didapat')).toBeVisible()
     await expect(page.getByText(/^(8[5-9]|9\d|100)%$/)).toBeVisible()
+    const layouts = []
+    for (const size of SIZES) {
+      await page.setViewportSize(size)
+      layouts.push({ ...size, ...(await titleLayout(page)) })
+    }
+    await page.setViewportSize(SIZES[1])
+    expect(layouts).toEqual(SIZES.map((size) => ({ ...size, splitWords: [], bannerOverlap: 0 })))
     await page.screenshot({
       path: test.info().outputPath('hasil-tiket.png'),
       animations: 'disabled',
