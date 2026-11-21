@@ -22,6 +22,7 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
       if (lesson.id === lessonId) return taught
       for (const id of lessonItems(unit, lesson.id)) taught.add(id)
     }
+    for (const id of unit.items) taught.add(id)
   }
   return null
 }
@@ -29,7 +30,7 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
 /**
  * Butir yang sudah diajarkan di jalur sekarang: butir pelajaran yang urutannya sebelum posisi pengguna (pelajaran
  * pertama yang belum selesai; selesai karena migrasi kurikulum lama ikut dihitung, tapi celah di depan menahan
- * posisi), ditambah pelajaran dan unit yang benar-benar dikerjakan di jalur ini (juga paket fokus).
+ * posisi), ditambah pelajaran yang benar-benar dimainkan dan paket fokus.
  */
 export function taughtItems(course: Course, progress: ProgressDoc): Set<string> {
   const taught = new Set<string>()
@@ -47,41 +48,39 @@ export function taughtItems(course: Course, progress: ProgressDoc): Set<string> 
     if (beforePosition) for (const id of unit.items) taught.add(id)
   }
   for (const unit of [...allUnits(course), ...(course.focus ?? [])]) {
-    const entry = progress.units[unit.id]
-    const unitDone = entry?.status === 'completed' && entry.fromLegacy !== true
+    const unitEntry = progress.units[unit.id]
+    const unitDone = unitEntry?.status === 'completed' && unitEntry.fromLegacy !== true
     if (unitDone) for (const id of unit.items) taught.add(id)
     for (const lesson of unit.lessons) {
-      const played = progress.lessons[lesson.id]
-      const done =
-        played !== undefined &&
-        played.fromLegacy !== true &&
-        (played.sessionsDone > 0 || played.completedAt != null)
-      if (unitDone || done) for (const id of lessonItems(unit, lesson.id)) taught.add(id)
+      const entry = progress.lessons[lesson.id]
+      if (
+        unitDone ||
+        (entry &&
+          entry.fromLegacy !== true &&
+          (entry.sessionsDone > 0 || entry.completedAt != null))
+      )
+        for (const id of lessonItems(unit, lesson.id)) taught.add(id)
     }
   }
   return taught
 }
 
-const LESSON_ITEM = /^(vocab|pattern):/
-
-/**
- * Butir pelajaran yang belum diajarkan di jalur sekarang. Kalau ada di hafalan, butir itu sisa kurikulum lama:
- * "diistirahatkan" sampai pelajarannya dimainkan (kartu kenalannya tampil seperti biasa).
- */
-export function restedItems(course: Course, progress: ProgressDoc): Set<string> {
-  const taught = taughtItems(course, progress)
-  const rested = new Set<string>()
-  for (const unit of allUnits(course))
-    for (const lesson of unit.lessons)
-      for (const id of lessonItems(unit, lesson.id))
-        if (LESSON_ITEM.test(id) && !taught.has(id)) rested.add(id)
-  return rested
-}
-
-/** Hafalan tanpa butir yang diistirahatkan. Datanya tidak dihapus. */
+/** Hanya hafalan yang sudah diajarkan di jalur sekarang; sisanya tetap tersimpan. */
 export function activeSrs(
+  course: Course,
+  progress: ProgressDoc,
   srs: Record<string, SrsItem>,
-  rested: ReadonlySet<string>,
+  words: Record<string, SrsItem> = {},
 ): Record<string, SrsItem> {
-  return Object.fromEntries(Object.entries(srs).filter(([id]) => !rested.has(id)))
+  const taught = taughtItems(course, progress)
+  return Object.fromEntries(
+    Object.entries({ ...srs, ...words }).filter(
+      ([id, item]) =>
+        taught.has(id) ||
+        id.startsWith('kana:') ||
+        id.startsWith('kanji:') ||
+        item.savedFrom === 'letter' ||
+        words[id] !== undefined,
+    ),
+  )
 }

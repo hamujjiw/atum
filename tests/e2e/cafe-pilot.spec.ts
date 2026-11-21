@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import items from '../../content/items.json' with { type: 'json' }
 import unit from '../../content/units/f-u5.json' with { type: 'json' }
 import {
@@ -70,6 +70,16 @@ async function fitsMobile(page: Page) {
       return scrollWidth <= innerWidth && scrollHeight <= innerHeight
     }),
   ).toBe(true)
+}
+
+async function bubbleNearSpeaker(scene: Locator, line: string) {
+  const bubble = await scene.getByText(line, { exact: true }).boundingBox()
+  const speaker = await scene.locator('[data-side="them"]').boundingBox()
+  expect(bubble).not.toBeNull()
+  expect(speaker).not.toBeNull()
+  const gap = speaker!.y - (bubble!.y + bubble!.height)
+  expect(gap).toBeGreaterThanOrEqual(0)
+  expect(gap).toBeLessThanOrEqual(48)
 }
 
 test('orders match the requested drink and polite intent, not the closest phrase', () => {
@@ -170,8 +180,12 @@ for (const migrated of [false, true]) {
     if (!migrated) await next.click()
     await page.getByRole('button', { name: 'Pesan di kafe', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`${CAFE_PATH}$`))
+    const cafeScene = page.getByRole('region', { name: 'Pesan di kafe' })
+    await expect(cafeScene.locator('img[src*="restoran.svg"]')).toBeVisible()
+    await expect(cafeScene.getByText('のみものは？')).toBeInViewport({ ratio: 1 })
+    await bubbleNearSpeaker(cafeScene, 'のみものは？')
     const input = page.getByRole('textbox', { name: 'Ketik pesananmu' })
-    await expect(input).toBeVisible()
+    await expect(input).toBeInViewport({ ratio: 1 })
     await expect(page.getByRole('button', { name: 'Kirim pesanan' })).toBeDisabled()
     await expect(page.getByText('おちゃをください。', { exact: true })).toHaveCount(0)
     await fitsMobile(page)
@@ -182,7 +196,8 @@ for (const migrated of [false, true]) {
     const before = await stateOf(page)
     if (migrated) expect(before.progress.lessons['f-u1-l1']?.fromLegacy).toBe(true)
     await input.fill(migrated ? 'コーヒーをください' : 'すみません、お茶をお願いします。')
-    await page.getByRole('button', { name: 'Kirim pesanan' }).click()
+    if (migrated) await page.getByRole('button', { name: 'Kirim pesanan' }).click()
+    else await input.press('Enter')
     if (migrated) {
       await expect(page.getByText('コーヒー、どうぞ。')).toBeVisible()
       await expect(page.getByText('おちゃをください。', { exact: true })).toBeVisible()
@@ -194,6 +209,10 @@ for (const migrated of [false, true]) {
       await expect(page.getByText('おちゃ、どうぞ。')).toBeVisible()
       await expect(page.getByText('Pesananmu sesuai')).toBeVisible()
     }
+    await bubbleNearSpeaker(cafeScene, migrated ? 'コーヒー、どうぞ。' : 'おちゃ、どうぞ。')
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport({
+      ratio: 1,
+    })
     await fitsMobile(page)
     const after = await stateOf(page)
     expect(after.progress.lessons[cafeKey('practice')]?.bestAccuracy).toBe(migrated ? 0 : 1)
@@ -210,6 +229,10 @@ for (const migrated of [false, true]) {
     const check = page.getByRole('button', { name: 'Cek pesanan di tempat baru' })
     await expect(check).toBeInViewport()
     await check.click()
+    const stationScene = page.getByRole('region', { name: 'Cek pesanan di tempat baru' })
+    await expect(stationScene.locator('img[src*="stasiun.svg"]')).toBeVisible()
+    await expect(stationScene.getByText('メニュー、どうぞ。')).toBeInViewport({ ratio: 1 })
+    await bubbleNearSpeaker(stationScene, 'メニュー、どうぞ。')
     await expect(page.getByText(/kios minuman di stasiun/)).toBeVisible()
     await expect(page.getByText('みずをください。', { exact: true })).toHaveCount(0)
     await fitsMobile(page)

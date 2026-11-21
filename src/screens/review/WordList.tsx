@@ -1,7 +1,8 @@
+import { Mastery } from '@/components/ui/Mastery'
 import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
-import { Icon, Paw } from '@/components/ui'
+import { Icon } from '@/components/ui'
 import { allUnits } from '@/domain/courseView'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { audioService } from '@/services'
@@ -89,7 +90,7 @@ export function WordList() {
                   {item.romaji ? `${item.romaji} · ${item.meaning ?? ''}` : item.meaning}
                 </span>
               </span>
-              <Paw size={24} filled={level - 1} label={t.review.levelOf(level)} />
+              <Mastery level={level} size={24} label={t.review.levelOf(level)} />
             </li>
           ))}
         </ul>

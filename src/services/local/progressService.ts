@@ -40,6 +40,7 @@ import { kanaOrder } from '@/domain/kanaSession'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
+import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -263,9 +264,10 @@ export const progressService: ProgressService = {
     const finishedRound = sessionsDone >= result.sessionsTotal
     const firstEver = Object.keys(state.progress.lessons).length === 0
     const answered = applyAnswers(state.srs.items, result.answers, now).items
+    const words = applyAnswers(state.srs.words ?? {}, result.answers, now).items
 
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items: answered } },
+      { ...state, srs: { ...state.srs, items: answered, words } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -375,24 +377,35 @@ export const progressService: ProgressService = {
   async completeReview(result) {
     const now = Date.now()
     const state = store.getState()
+    const active = activeSrs(course, state.progress, state.srs.items, state.srs.words)
     const firstAnswers = new Map<string, boolean>()
     for (const answer of result.answers) {
       if (!firstAnswers.has(answer.itemId)) firstAnswers.set(answer.itemId, answer.correct)
     }
-    const { items, leveledUp } = applyAnswers(
-      state.srs.items,
-      [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct })),
-      now,
-    )
+    const answers = [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct }))
+    const { items } = applyAnswers(state.srs.items, answers, now)
+    const { items: words } = applyAnswers(state.srs.words ?? {}, answers, now)
+    const leveledUp = [...firstAnswers.keys()].filter(
+      (id) =>
+        (items[id]?.lvl ?? 0) > (state.srs.items[id]?.lvl ?? 0) ||
+        (words[id]?.lvl ?? 0) > (state.srs.words?.[id]?.lvl ?? 0),
+    ).length
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     // Hanya butir yang benar-benar jatuh tempo sebelum latihan ini yang dihitung (minimal 5).
     const due = [...firstAnswers.keys()].filter((id) => {
-      const item = state.srs.items[id]
+      const item = active[id]
       return item !== undefined && item.due <= now
     }).length
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items } },
+      {
+        ...state,
+        srs: {
+          ...state.srs,
+          items,
+          words,
+        },
+      },
       {
         xp: reviewXp(correct),
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
@@ -671,17 +684,38 @@ export const progressService: ProgressService = {
       ...state,
       srs: {
         ...state.srs,
-        items: { ...state.srs.items, [itemId]: markDue(state.srs.items, itemId, now) },
+        items: {
+          ...state.srs.items,
+          [itemId]: { ...markDue(state.srs.items, itemId, now), savedFrom: 'letter' },
+        },
+        ...(state.srs.words?.[itemId]
+          ? {
+              words: {
+                ...state.srs.words,
+                [itemId]: markDue(state.srs.words, itemId, now),
+              },
+            }
+          : {}),
       },
     })
   },
 
-  async restoreWord(itemId, previous) {
+  async restoreWord(itemId, previous, previousWord) {
     const state = store.getState()
     const items = { ...state.srs.items }
     if (previous) items[itemId] = previous
     else delete items[itemId]
-    store.replace({ ...state, srs: { ...state.srs, items } })
+    const words = { ...state.srs.words }
+    if (previousWord) words[itemId] = previousWord
+    else delete words[itemId]
+    store.replace({
+      ...state,
+      srs: {
+        ...state.srs,
+        items,
+        ...(state.srs.words || previousWord ? { words } : {}),
+      },
+    })
   },
 
   async completeStageExam(result) {

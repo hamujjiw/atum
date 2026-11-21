@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react'
-import { Cat, Paw, PAW_PAD } from '@/components/ui'
+import { Cat, Icon, PAW_PAD } from '@/components/ui'
 import { PAW_TOES } from '@/components/ui/pawShape'
 import type { LetterSender } from '@/domain/letters'
 import { cx } from '@/lib/cx'
@@ -103,7 +103,7 @@ export function Envelope({
       <span className={styles.stamp}>
         <span className={styles.stampFace}>
           {sender === 'bersama' ? (
-            <Paw size={22} />
+            <Icon name="user" size={22} />
           ) : (
             <Cat mascot={sender} face size={32} animated={false} label="" />
           )}

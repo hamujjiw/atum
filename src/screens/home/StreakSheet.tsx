@@ -1,4 +1,4 @@
-import { BottomSheet, Paw } from '@/components/ui'
+import { BottomSheet, Icon } from '@/components/ui'
 import { lastDays, weekday } from '@/domain/dates'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
@@ -15,7 +15,7 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
     <BottomSheet open={open} onClose={onClose} title={t.streak.title(streak)}>
       <div className={styles.sheetBody}>
         <div className={styles.streakHero}>
-          <Paw size={56} className={streak > 0 ? styles.pawStreak : styles.pawOff} />
+          <Icon name="flame" size={56} className={streak > 0 ? styles.pawStreak : styles.pawOff} />
           <span className={styles.streakNumber}>{streak}</span>
         </div>
         <div className={styles.week} role="list">
@@ -31,7 +31,7 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
               >
                 <span>{isToday ? t.streak.today : t.streak.week[weekday(day)]}</span>
                 {met ? (
-                  <Paw size={30} className={styles.pawDone} />
+                  <Icon name="flame" size={30} className={styles.pawDone} />
                 ) : (
                   <span className={cx(styles.weekEmpty, isToday && styles.weekToday)} />
                 )}

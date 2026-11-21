@@ -7,13 +7,14 @@ import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
-import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, ProgressBar } from '@/components/ui'
 import type { CatLook } from '@/domain/catLook'
 import { dayTime, lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
@@ -58,7 +59,7 @@ function CalendarGrid({
               day > today && styles.calendarFuture,
             )}
           >
-            {on ? <Paw size={16} /> : Number(day.slice(8))}
+            {on ? <Icon name="flame" size={16} /> : Number(day.slice(8))}
           </span>
         )
       })}
@@ -87,7 +88,8 @@ export function Profile() {
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | null>(null)
-  const { auth, user, progress, srs } = useAppState()
+  const { auth, user, progress } = useAppState()
+  const activeItems = useActiveSrs()
   const stats = useStats()
   const koban = useKoban()
   const mascot = useMascot()
@@ -116,7 +118,7 @@ export function Profile() {
   const reason = user?.onboarding?.reason
   const journey = journeyOf(course, progress, goal, stats.today)
   const visited = user?.settings.arrivals ?? []
-  const counts = learningCounts(srs.items, itemsById)
+  const counts = learningCounts(activeItems.items, itemsById)
   const calendar = calendarDays(stats.today)
   const active = (day: string) =>
     (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0
@@ -132,7 +134,7 @@ export function Profile() {
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
-        srs={srs.items}
+        srs={activeItems.items}
       />
 
       <div className={styles.identity}>
@@ -163,7 +165,11 @@ export function Profile() {
 
         <div className={styles.stats}>
           <div className={styles.stat}>
-            <Paw size={26} className={stats.streak > 0 ? styles.streakOn : styles.streakOff} />
+            <Icon
+              name="flame"
+              size={26}
+              className={stats.streak > 0 ? styles.streakOn : styles.streakOff}
+            />
             <span className={styles.statValue}>{stats.streak}</span>
             <span className={page.micro}>{t.profile.stats.streak}</span>
           </div>

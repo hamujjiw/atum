@@ -1,8 +1,9 @@
+import { Mastery } from '@/components/ui/Mastery'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
-import { BottomSheet, Button, Icon, Jp, Paw, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanaCell, KanaScript, KanaSection } from '@/domain/content'
 import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
@@ -144,7 +145,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   </Jp>
                   <span className={styles.romaji}>{cell.romaji}</span>
                   {level(cell.id) > 0 && (
-                    <Paw size={18} filled={level(cell.id) - 1} className={styles.cellPaw} />
+                    <Mastery level={level(cell.id)} size={18} className={styles.cellPaw} />
                   )}
                 </button>
               ) : (
@@ -173,7 +174,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 <span className={styles.sheetRomaji}>{open.romaji}</span>
                 <span className={styles.sheetLevel}>
                   {openLevel > 0 && (
-                    <Paw size={20} filled={openLevel - 1} className={styles.cellPaw} />
+                    <Mastery level={openLevel} size={20} className={styles.cellPaw} />
                   )}
                   {levelText(openLevel)}
                 </span>

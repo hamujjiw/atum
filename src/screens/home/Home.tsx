@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
-import { Button, Cat, Icon, Paw, Skeleton } from '@/components/ui'
+import { Button, Cat, Icon, Skeleton } from '@/components/ui'
 import { nextChat } from '@/domain/chat'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { arrivalPath, FIRST_CITY } from '@/domain/city'
@@ -193,7 +193,7 @@ export function Home() {
             <Skeleton height={76} />
             <div className={styles.walk} aria-hidden="true">
               {[0, 1, 2, 3].map((index) => (
-                <Paw key={index} size={34} className={styles.walkPaw} />
+                <Icon name="spinner" key={index} size={34} className={styles.walkPaw} />
               ))}
             </div>
             <p className={styles.muted}>{t.home.loadingWalk}</p>

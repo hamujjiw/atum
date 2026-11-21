@@ -22,6 +22,32 @@ export interface WordLetters {
   units: LetterUnit[]
 }
 
+/** Romaji mengikuti batas kata kamus, bukan batas furigana atau mora. */
+export function romajiUnits(word: WordLetters): LetterUnit[] {
+  const result: LetterUnit[] = []
+  const suffix = /です(?:か)?$/.exec(word.segment.text)
+  const boundaries = new Set<number>()
+  if (suffix) {
+    boundaries.add(suffix.index)
+    if (suffix[0].endsWith('か')) boundaries.add(word.segment.text.length - 1)
+  }
+  let offset = 0
+  let previousKana = ''
+  for (const unit of word.units) {
+    const previous = result.at(-1)
+    if (unit.romaji && previous?.romaji && !boundaries.has(offset)) {
+      previous.text += unit.text
+      const separator = /[んン]$/.test(previousKana) && /^[aiueoy]/.test(unit.romaji) ? "'" : ''
+      previous.romaji += separator + unit.romaji
+    } else result.push({ ...unit })
+    offset += unit.text.length
+    previousKana = unit.kana ?? ''
+  }
+  if (result.length === 1 && result[0]?.romaji && word.segment.gloss?.romaji)
+    result[0].romaji = word.segment.gloss.romaji
+  return result
+}
+
 /** Bacaan kana tiap kanji (on dan kun, dalam hiragana), dipakai untuk membagi bacaan kelompok kanji. */
 export type KanjiReadings = ReadonlyMap<string, readonly string[]>
 
@@ -154,7 +180,7 @@ function romajiOfKana(kana: string, next: string | undefined): string {
   if (sokuon) body = body.slice(0, -1)
   // っ di depan satuan (っしゃ, っち): konsonan pertama digandakan apa adanya, jadi ッチ cchi, bukan tchi.
   const lead = /^っ+/.exec(body)?.[0].length ?? 0
-  const rest = kanaToRomaji(body.slice(lead))
+  const rest = kanaToRomaji(body.slice(lead).replace(/ん(?=[あいうえおやゆよ])/g, "ん'"))
   let out = lead ? doubled(rest).repeat(lead) + rest : rest
   if (long > 0) out = out.replace(/[aiueo]$/, (vowel) => MACRON[vowel] ?? vowel)
   if (sokuon) out += doubled(next)

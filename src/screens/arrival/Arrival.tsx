@@ -5,7 +5,7 @@ import clipTrain from '@/assets/kota/tiba-kereta.png'
 import closeUp from '@/assets/kota/tiba-dekat.jpg'
 import closeUpOpen from '@/assets/kota/tiba-dekat-buka.jpg'
 import farShot from '@/assets/kota/tiba-jauh.jpg'
-import { Button, Cat, Icon, Paw } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import type { MascotId } from '@/domain/mascot'
 import { citiesOf, FIRST_CITY, safeNext } from '@/domain/city'
 import { useAppState } from '@/hooks/useAppState'
@@ -388,7 +388,7 @@ function FukuokaArrival({ next }: { next: string }) {
               aria-label={t.arrival.found(found.length, PLACES.length)}
             >
               {PLACES.map(({ host }) => (
-                <Paw key={host.id} size={20} filled={found.includes(host.id) ? 5 : 0} />
+                <Icon name={found.includes(host.id) ? 'seal' : 'user'} key={host.id} size={20} />
               ))}
             </span>
           )}

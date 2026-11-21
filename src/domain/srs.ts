@@ -6,6 +6,7 @@ export interface SrsItem {
   ok: number
   ng: number
   last: number
+  savedFrom?: 'letter'
 }
 
 const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
@@ -21,6 +22,7 @@ export function newSrsItem(now: number): SrsItem {
 function reviewItem(item: SrsItem, correct: boolean, now: number): SrsItem {
   const lvl = correct ? Math.min(MASTERED_LEVEL, item.lvl + 1) : Math.max(1, item.lvl - 2)
   return {
+    ...item,
     lvl,
     ok: item.ok + (correct ? 1 : 0),
     ng: item.ng + (correct ? 0 : 1),

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { Paw } from '@/components/ui'
+import { Icon } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
 import { audioService } from '@/services'
@@ -175,7 +175,7 @@ function RewardStep({
             ) : reward.kind === 'koban' ? (
               <KobanIcon size={26} />
             ) : (
-              <Paw size={26} />
+              <Icon name="flame" size={26} />
             )}
             <b>+{shown}</b>
             <small>
