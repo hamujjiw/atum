@@ -643,6 +643,7 @@ export const t = {
     amount: (koban: number) => `${formatNumber(koban)} koban`,
     /** Koban yang baru didapat, sama banyak dengan XP-nya. */
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
+    achievement: (koban: number) => `Pencapaian: +${formatNumber(koban)} koban`,
     /** Ringkasan harian satu baris di layar jari selesai, misalnya "8/15 koban hari ini". */
     today: (n: number, cap: number) => `${n}/${cap} koban hari ini`,
     /** Baris kecil di Toko. */

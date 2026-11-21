@@ -16,6 +16,7 @@ interface FingerDoneProps {
   kobanGained: number
   /** Total koban hari ini setelah sesi ini. */
   kobanToday: number
+  kobanBefore: number
   /** Ada koban harian yang terpotong batas. */
   kobanCapped: boolean
   /** XP sesi ini, ditampilkan kalau tidak ada koban (mengulang). */
@@ -34,6 +35,7 @@ export function FingerDone({
   finger,
   kobanGained,
   kobanToday,
+  kobanBefore,
   kobanCapped,
   xp,
   onContinue,
@@ -51,7 +53,13 @@ export function FingerDone({
         </div>
         {showKoban ? (
           // Kobannya sudah terbang di ringkasan sesi sebelum layar ini, jadi di sini cukup baris diam.
-          <KobanDaily still gained={kobanGained} today={kobanToday} capped={kobanCapped} />
+          <KobanDaily
+            still
+            gained={kobanGained}
+            today={kobanToday}
+            before={kobanBefore}
+            capped={kobanCapped}
+          />
         ) : (
           <p className={cx(styles.xp, lesson.rise)} style={delay(250)}>
             {t.fingerDone.xp(xp)}

@@ -24,6 +24,7 @@ interface Summary {
   koban: number
   kobanCapped: boolean
   kobanToday: number
+  kobanBefore: number
   streakUp: boolean
 }
 
@@ -69,6 +70,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
       koban: outcome.kobanGained,
       kobanCapped: outcome.kobanCapped,
       kobanToday: outcome.kobanToday,
+      kobanBefore: outcome.kobanBefore,
       streakUp: outcome.streak.increased,
     })
     setPhase('done')
@@ -162,6 +164,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
             compact
             gained={summary.koban}
             today={summary.kobanToday}
+            before={summary.kobanBefore}
             capped={summary.kobanCapped}
           />
         )}

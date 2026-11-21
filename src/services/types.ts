@@ -140,6 +140,8 @@ export interface Outcome {
   kobanCapped: boolean
   /** Total koban harian hari ini sesudah kegiatan ini, semua sumber. */
   kobanToday: number
+  /** Total koban harian sebelum kegiatan ini. */
+  kobanBefore: number
 }
 
 export interface LessonResult {

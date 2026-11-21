@@ -195,6 +195,7 @@ export function LessonRoute() {
         finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
         kobanGained={outcome.kobanGained}
         kobanToday={outcome.kobanToday}
+        kobanBefore={outcome.kobanBefore}
         kobanCapped={outcome.kobanCapped}
         xp={outcome.xpGained}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}

@@ -19,6 +19,7 @@ interface KobanDailyProps {
   gained: number
   /** Total koban hari ini setelah sesi ini, semua sumber. */
   today: number
+  before: number
   /** Ada koban harian yang terpotong batas. */
   capped: boolean
   /** Ukuran kecil untuk layar ringkasan yang isinya lebih banyak. */
@@ -35,26 +36,27 @@ interface KobanDailyProps {
 export function KobanDaily({
   gained,
   today,
+  before,
   capped,
   compact = false,
   still: quiet = false,
 }: KobanDailyProps) {
   // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
-  const daily = Math.min(gained, today)
-  const before = today - daily
+  const daily = today - before
+  const achievement = gained - daily
   const [still] = useState(() => quiet || reducedMotion())
   const [count, setCount] = useState(still ? today : before)
   const [showFull, setShowFull] = useState(still)
   const coin = useRef<HTMLDivElement>(null)
   const icon = useRef<HTMLSpanElement>(null)
   const flyers = useRef<(HTMLSpanElement | null)[]>([])
-  const flights = Math.min(gained, MAX_FLIGHTS)
+  const flights = Math.min(daily, MAX_FLIGHTS)
 
   useEffect(() => {
     if (still) return
     const timers: number[] = []
     const animations: Animation[] = []
-    if (gained === 0) {
+    if (daily === 0) {
       timers.push(window.setTimeout(() => setShowFull(true), 350))
     } else {
       timers.push(
@@ -144,9 +146,18 @@ export function KobanDaily({
             </div>
           </div>
         )}
-        {!full && <p className={styles.gain}>{t.koban.gain(gained)}</p>}
+        {!full && (
+          <div className={styles.earnings}>
+            <p className={styles.gain}>{t.koban.gain(gained)}</p>
+            {achievement > 0 && (
+              <p className={cx(styles.text, styles.achievement)}>
+                {t.koban.achievement(achievement)}
+              </p>
+            )}
+          </div>
+        )}
       </div>
-      <div className={styles.daily}>
+      <div className={styles.daily} data-koban-daily={still || daily === 0 ? 'still' : 'play'}>
         <span className={styles.icon} ref={icon} aria-hidden="true">
           <KobanIcon size={25} />
         </span>
