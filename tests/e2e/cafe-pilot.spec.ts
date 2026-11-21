@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test'
+import items from '../../content/items.json' with { type: 'json' }
+import unit from '../../content/units/f-u5.json' with { type: 'json' }
 import {
   CAFE_CHECK_PATH,
   CAFE_DELAY,
@@ -71,14 +73,18 @@ async function fitsMobile(page: Page) {
 }
 
 test('orders match the requested drink and polite intent, not the closest phrase', () => {
-  const tea = { jp: 'おちゃ', kanji: 'お茶' }
+  const matches = (text: string, id: string) => {
+    const item = items.find((item) => item.id === id)!
+    return isDrinkOrder(text, item)
+  }
   for (const text of [
     'おちゃをください',
     'おちゃ、おねがいします',
+    'お茶をください',
     'すみません、お茶をお願いします。',
     'ocha wo kudasai',
   ])
-    expect(isDrinkOrder(text, tea)).toBe(true)
+    expect(matches(text, unit.cafe.practice.drink)).toBe(true)
   for (const text of [
     'コーヒーをください',
     'おちゃですか？',
@@ -86,7 +92,9 @@ test('orders match the requested drink and polite intent, not the closest phrase
     'おちをください',
     'ください',
   ])
-    expect(isDrinkOrder(text, tea)).toBe(false)
+    expect(matches(text, unit.cafe.practice.drink)).toBe(false)
+  expect(matches('お水をください。', unit.cafe.delayed.drink)).toBe(true)
+  expect(matches('お茶をください。', unit.cafe.delayed.drink)).toBe(false)
 })
 
 test('session variety retains questions whose approved context or feedback would be lost', () => {
@@ -173,7 +181,7 @@ for (const migrated of [false, true]) {
 
     const before = await stateOf(page)
     if (migrated) expect(before.progress.lessons['f-u1-l1']?.fromLegacy).toBe(true)
-    await input.fill(migrated ? 'コーヒーをください' : 'おちゃ、おねがいします')
+    await input.fill(migrated ? 'コーヒーをください' : 'すみません、お茶をお願いします。')
     await page.getByRole('button', { name: 'Kirim pesanan' }).click()
     if (migrated) {
       await expect(page.getByText('コーヒー、どうぞ。')).toBeVisible()
@@ -209,7 +217,7 @@ for (const migrated of [false, true]) {
       await page.screenshot({ path: testInfo.outputPath('cek-pesanan.png') })
     }
     const beforeCheck = await stateOf(page)
-    await input.fill(migrated ? 'みずですか' : 'mizu wo kudasai')
+    await input.fill(migrated ? 'みずですか' : 'お水をください。')
     await page.getByRole('button', { name: 'Kirim pesanan' }).click()
     if (migrated) {
       await expect(page.getByText(/^Aku belum bisa memastikan/)).toBeVisible()

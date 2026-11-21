@@ -33,8 +33,13 @@ export function cafeCheckReady(progress: ProgressDoc, now: number) {
   return dueAt !== null && now >= dueAt && !progress.lessons[cafeKey('delayed')]
 }
 
+const drinkInputSpellings: Partial<Record<string, string[]>> = {
+  おちゃ: ['お茶'],
+  みず: ['おみず', 'お水'],
+}
+
 export function isDrinkOrder(typed: string, drink: { jp: string; kana?: string; kanji?: string }) {
-  const accept = [drink.jp, drink.kana, drink.kanji]
+  const accept = [drink.jp, drink.kana, drink.kanji, ...(drinkInputSpellings[drink.jp] ?? [])]
     .filter((name) => name !== undefined)
     .flatMap((name) =>
       ['', 'すみません'].flatMap((prefix) =>
