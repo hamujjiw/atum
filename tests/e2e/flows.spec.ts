@@ -417,8 +417,13 @@ test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk 
   }
   // Pelajar aktif sedang di Hiroshima Tahap 1 (id 2), jadi lompat ke Tahap 3 (id 4) menguji tahap id 2 dan 3.
   await applyPreset(page, /^Pelajar aktif/)
-  await expect(button(page, 'Lompat ke Tahap 1')).toHaveCount(0)
-  await button(page, 'Lompat ke Tahap 3').click()
+  const jump = button(page, 'Lompat tahap')
+  await expect(jump).toHaveCount(1)
+  await jump.click()
+  const destination = page.getByRole('combobox', { name: 'Tahap tujuan' })
+  await expect(destination.locator('option').filter({ hasText: /^Tahap 1 ·/ })).toHaveCount(0)
+  await expect(button(page, 'Mulai tes')).toBeDisabled()
+  await destination.selectOption('4')
   await expect(page.getByText('Kerjakan tes berisi materi Tahap 1 sampai 2.')).toBeVisible()
   await button(page, 'Mulai tes').click()
   await expect(page).toHaveURL(/\/lompat-tahap\/4/)

@@ -3,7 +3,6 @@ import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
-import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { reducedMotion } from '@/lib/motion'
@@ -30,12 +29,13 @@ interface MapHandlers {
   onPad: (unit: UnitView) => void
   onGuide: (unit: UnitView) => void
   onExam: (stage: StageView) => void
-  /** Lompat ke tahap yang masih terkunci lewat tes berisi materi tahap yang dilewati. */
-  onSkipStage: (stage: StageView) => void
 }
 
 interface PawMapProps extends MapHandlers {
   stages: StageView[]
+  admin: boolean
+  firstSkipStageId?: number
+  onSkipStage: () => void
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
@@ -45,6 +45,9 @@ interface PawMapProps extends MapHandlers {
 
 export function PawMap({
   stages,
+  admin,
+  firstSkipStageId,
+  onSkipStage,
   openLessonId,
   popover,
   currentRef,
@@ -146,13 +149,25 @@ export function PawMap({
       )}
       {stages.map((stage, stageIndex) => (
         <section key={stage.meta.id} className={styles.stage} data-tahap={tahapOf(stage.meta)}>
-          <StageBanner stage={stage} onSkip={handlers.onSkipStage} />
+          {stage.meta.id === firstSkipStageId && (
+            <button
+              type="button"
+              className={styles.skipStage}
+              aria-haspopup="dialog"
+              onClick={onSkipStage}
+            >
+              {t.skipStage.button}
+              <Icon name="chevronRight" size={18} />
+            </button>
+          )}
+          <StageBanner stage={stage} />
           {stage.units.map((unit, unitIndex) => {
             const step = (offsets[stageIndex] ?? 0) + unitIndex + 1
             return (
               <Fragment key={unit.meta.id}>
                 <UnitBlock
                   unit={unit}
+                  admin={admin}
                   first={unitIndex === 0}
                   side={step % 2 === 0 ? 'right' : 'left'}
                   openLessonId={openLessonId}
@@ -164,26 +179,38 @@ export function PawMap({
               </Fragment>
             )
           })}
-          {stage.exam && (
-            <div className={styles.exam}>
-              <button
-                type="button"
-                className={cx(
-                  styles.examNode,
-                  stage.exam.status === 'done' && styles.examDone,
-                  stage.exam.status === 'current' && styles.examCurrent,
-                )}
-                aria-label={t.home.examLabel(stage.exam.title, t.home.status[stage.exam.status])}
-                onClick={() => handlers.onExam(stage)}
-              >
-                <Icon name="trophy" size={34} strokeWidth={2.2} />
-              </button>
+          {stage.exam?.status === 'locked' && !admin ? (
+            <button
+              type="button"
+              className={styles.lockedRow}
+              onClick={() => handlers.onExam(stage)}
+            >
+              <Icon name="lock" size={18} />
               <span>{stage.exam.title}</span>
-            </div>
+              <span className={styles.rowStatus}>{t.home.locked}</span>
+            </button>
+          ) : (
+            stage.exam && (
+              <div className={styles.exam}>
+                <button
+                  type="button"
+                  className={cx(
+                    styles.examNode,
+                    stage.exam.status === 'done' && styles.examDone,
+                    stage.exam.status === 'current' && styles.examCurrent,
+                  )}
+                  aria-label={t.home.examLabel(stage.exam.title, t.home.status[stage.exam.status])}
+                  onClick={() => handlers.onExam(stage)}
+                >
+                  <Icon name="trophy" size={34} strokeWidth={2.2} />
+                </button>
+                <span>{stage.exam.title}</span>
+              </div>
+            )
           )}
         </section>
       ))}
-      {settled && jump && (
+      {settled && jump && openLessonId === null && (
         <div className={styles.jumpWrap}>
           <button
             type="button"
@@ -260,18 +287,16 @@ function UnitBar({
   )
 }
 
-function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: StageView) => void }) {
+function StageBanner({ stage }: { stage: StageView }) {
   return (
-    <div className={styles.stageBanner} data-banner>
+    <div
+      className={styles.stageBanner}
+      data-banner
+      data-locked={stage.units.every((unit) => unit.status === 'locked') || undefined}
+    >
       <span className={styles.stageText}>
         <span className={styles.stageSub}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
         <span className={styles.stageTitle}>{stage.meta.title}</span>
-        {canSkipTo(stage) && (
-          <button type="button" className={styles.skipStage} onClick={() => onSkip(stage)}>
-            {t.skipStage.button(stageNumber(stage.meta))}
-            <Icon name="chevronRight" size={16} strokeWidth={2.6} />
-          </button>
-        )}
       </span>
     </div>
   )
@@ -280,6 +305,7 @@ function StageBanner({ stage, onSkip }: { stage: StageView; onSkip: (stage: Stag
 interface UnitBlockProps extends MapHandlers {
   /** Unit pertama di tahapnya: dimulai dari banner tahap. */
   first: boolean
+  admin: boolean
   unit: UnitView
   side: 'left' | 'right'
   openLessonId: string | null
@@ -289,6 +315,7 @@ interface UnitBlockProps extends MapHandlers {
 
 function UnitBlock({
   unit,
+  admin,
   first,
   side,
   openLessonId,
@@ -301,19 +328,50 @@ function UnitBlock({
   const { meta } = unit
   const done = unit.status === 'completed'
   const locked = unit.status === 'locked'
+  const [expanded, setExpanded] = useState(false)
+  const canExpand = admin || unit.lessonsDone > 0
+  const block = {
+    className: styles.unitBlock,
+    'data-unit': meta.id,
+    'data-first': first || undefined,
+    'data-locked': locked || undefined,
+  }
+  const row = locked && (
+    <button
+      type="button"
+      className={styles.lockedRow}
+      aria-label={t.home.lockedUnit(meta.code, meta.title)}
+      aria-expanded={canExpand ? expanded : undefined}
+      onClick={() => (canExpand ? setExpanded((value) => !value) : onGuide(unit))}
+    >
+      <Icon name="lock" size={18} />
+      <span>{meta.title}</span>
+      <span className={styles.rowStatus}>{t.home.unitNumber(meta.code)}</span>
+      {canExpand && <Icon className={styles.disclosure} name="chevronRight" size={18} />}
+    </button>
+  )
+  if (locked && (!canExpand || !expanded)) return <div {...block}>{row}</div>
+
   const current = unit.lessons.find((lesson) => lesson.status === 'current')
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
 
   return (
-    <div className={styles.unitBlock} data-unit={meta.id} data-first={first || undefined}>
-      <button
-        type="button"
-        className={cx(styles.divider, done && styles.dividerDone, locked && styles.dividerLocked)}
-        aria-label={t.home.guide(meta.code)}
-        onClick={() => onGuide(unit)}
-      >
-        <span className={styles.dividerText}>{meta.title}</span>
-      </button>
+    <div {...block}>
+      {row}
+      {(!locked || admin) && (
+        <button
+          type="button"
+          className={cx(
+            styles.divider,
+            done && styles.dividerDone,
+            !locked && !done && styles.dividerCurrent,
+          )}
+          aria-label={t.home.guide(meta.code)}
+          onClick={() => onGuide(unit)}
+        >
+          <span className={styles.dividerText}>{meta.title}</span>
+        </button>
+      )}
 
       <section
         className={cx(styles.paw, side === 'left' ? styles.left : styles.right)}
@@ -334,6 +392,7 @@ function UnitBlock({
                 styles[`j${lesson.index + 1}` as 'j1'],
                 lesson.status === 'done' && styles.toeDone,
                 lesson.status === 'locked' && styles.toeLocked,
+                isCurrent && styles.toeActive,
                 isCurrent && !isOpen && styles.toeCurrent,
                 isOpen && styles.toeOpen,
               )}
@@ -371,7 +430,7 @@ function UnitBlock({
             data-toe-index={current.index}
             style={{
               left: `calc(var(--u) * ${toePosition(current.index).x})`,
-              top: `calc(var(--u) * ${toePosition(current.index).y - 44})`,
+              top: `calc(var(--u) * ${toePosition(current.index).y - 50})`,
             }}
             aria-hidden="true"
           >

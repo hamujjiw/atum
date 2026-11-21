@@ -71,7 +71,7 @@ export function Home() {
   })
   const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
-  const [skipTarget, setSkipTarget] = useState<StageView | null>(null)
+  const [skipChoice, setSkipChoice] = useState<number | 'choose' | null>(null)
   const [streakOpen, setStreakOpen] = useState(false)
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
@@ -178,10 +178,9 @@ export function Home() {
     else navigate(path)
   }
 
-  const onSkipStage = (stage: StageView) => setSkipTarget(stage)
-
   const onGuide = (unit: UnitView) => {
-    if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
+    if (unit.status === 'locked' && !admin)
+      showToast(unit.gated ? t.home.kanaGate : t.home.nodeLocked)
     else setSheetUnit(unit)
   }
 
@@ -235,6 +234,10 @@ export function Home() {
     )
 
   const cityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  const skipDestinations = cityStages.filter(
+    (stage) => skippedStages(view, stage.meta.id).length > 0,
+  )
+  const skipTarget = skipDestinations.find((stage) => stage.meta.id === skipChoice)
   // Atum menyapa tepat di bawah unit yang sedang berjalan, karena peta langsung digulir ke sana.
   // Kalau semua unit di kota ini sudah selesai, ia menunggu di bawah peta.
   const currentUnit = cityStages
@@ -264,7 +267,7 @@ export function Home() {
     rewards === null &&
     open === null &&
     sheetUnit === null &&
-    skipTarget === null &&
+    skipChoice === null &&
     ticketTo === null &&
     !streakOpen &&
     loginFor === null &&
@@ -292,6 +295,8 @@ export function Home() {
         </div>
         <PawMap
           stages={cityStages}
+          admin={admin}
+          firstSkipStageId={skipDestinations[0]?.meta.id}
           slots={slots}
           openLessonId={open?.lesson.meta.id ?? null}
           currentRef={currentRef}
@@ -299,7 +304,7 @@ export function Home() {
           onPad={onPad}
           onExam={onExam}
           onGuide={onGuide}
-          onSkipStage={onSkipStage}
+          onSkipStage={() => setSkipChoice('choose')}
           popover={
             open && (
               <LessonPopover
@@ -346,11 +351,14 @@ export function Home() {
         }}
       />
       <SkipStageSheet
+        open={skipChoice !== null}
+        destinations={skipDestinations}
         stage={skipTarget}
         skipped={skipTarget ? skippedStages(view, skipTarget.meta.id) : []}
-        onClose={() => setSkipTarget(null)}
+        onSelect={(id) => setSkipChoice(id ?? 'choose')}
+        onClose={() => setSkipChoice(null)}
         onStart={(stage) => {
-          setSkipTarget(null)
+          setSkipChoice(null)
           const path = `/lompat-tahap/${stage.meta.id}`
           if (guestBlocked) setLoginFor(path)
           else navigate(path)

@@ -53,7 +53,14 @@ export function LessonPopover({
   useEffect(() => {
     const card = ref.current
     if (!card) return
-    card.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' })
+    const { top, bottom } = card.getBoundingClientRect()
+    const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card)
+    const behavior = reducedMotion() ? 'auto' : 'smooth'
+    if (bottom + parseFloat(scrollMarginBottom) > window.innerHeight) {
+      card.scrollIntoView({ block: 'end', behavior })
+    } else if (top < parseFloat(scrollMarginTop)) {
+      card.scrollIntoView({ block: 'start', behavior })
+    }
     card.querySelector<HTMLElement>('[data-start]')?.focus({ preventScroll: true })
   }, [])
 

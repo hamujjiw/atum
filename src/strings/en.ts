@@ -404,8 +404,9 @@ export const t: Strings = {
   },
 
   skipStage: {
-    button: (stage: number) => `Jump to Stage ${stage}`,
-    title: (stage: number) => `Jump to Stage ${stage}?`,
+    button: 'Jump to a stage',
+    destination: 'Destination stage',
+    choose: 'Choose a stage',
     body: (from: number, to: number) =>
       from === to ? `Take a test on Stage ${from}.` : `Take a test on Stages ${from} to ${to}.`,
     rule: 'Score 80% and every unit you skip is done.',
@@ -743,6 +744,8 @@ export const t: Strings = {
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
     guide: (code: string) => `Unit ${code} guide`,
+    unitNumber: (code: string) => `Unit ${code}`,
+    lockedUnit: (code: string, title: string) => `Unit ${code}, ${title}, locked`,
     unitPassed: 'Passed',
     locked: 'Locked',
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,

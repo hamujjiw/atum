@@ -1,8 +1,10 @@
 .map {
+  --map-gap: var(--space-6);
+
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--map-gap);
   padding: var(--space-3) var(--space-4) var(--space-8);
 }
 
@@ -10,12 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
-}
-
-/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke banner tahap berikutnya. */
-.stage + .stage {
-  margin-top: 40px;
+  gap: var(--space-3);
 }
 
 .stageBanner {
@@ -53,6 +50,17 @@
   position: relative;
 }
 
+.stageBanner[data-locked] {
+  border-inline-start: var(--space-1) solid var(--tahap);
+  background: var(--color-surface);
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+.stageBanner[data-locked]::before {
+  content: none;
+}
+
 .stageText {
   display: flex;
   flex: 1;
@@ -75,18 +83,16 @@
   line-height: var(--type-heading-leading);
 }
 
-/* Tombol lompat tahap di spanduk tahap yang masih terkunci. */
 .skipStage {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
-  margin-top: var(--space-2);
-  gap: 2px;
+  align-self: flex-end;
+  gap: var(--space-1);
   min-height: var(--tap-min);
   padding: 0 var(--space-2) 0 var(--space-3);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 22%, transparent);
-  color: inherit;
+  background: var(--color-primary-faint);
+  color: var(--color-primary-ink);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -94,7 +100,7 @@
 }
 
 .skipStage:active {
-  background: color-mix(in srgb, var(--color-on-color) 32%, transparent);
+  background: var(--color-primary-border);
 }
 
 .unitBlock {
@@ -103,6 +109,46 @@
   align-items: center;
   gap: 52px;
   width: 100%;
+}
+
+.unitBlock[data-locked] {
+  gap: var(--space-3);
+}
+
+.lockedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: start;
+}
+
+.lockedRow:active {
+  background: var(--color-locked);
+}
+
+.lockedRow svg {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.rowStatus {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.lockedRow[aria-expanded='true'] .disclosure {
+  transform: rotate(90deg);
 }
 
 .divider {
@@ -136,8 +182,11 @@
   color: var(--color-done-text);
 }
 
-.dividerLocked {
-  color: var(--color-text-2);
+.dividerCurrent {
+  color: var(--tahap-ink);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }
 
 /* Kartu unit yang menempel di bawah bar atas dan berganti saat peta digulir. Pita latar di atasnya
@@ -147,7 +196,7 @@
   top: 64px;
   z-index: 4;
   height: 0;
-  margin: 0 calc(-1 * var(--space-4)) -40px;
+  margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--map-gap));
 }
 
 .barWrap[data-hidden] {
@@ -288,7 +337,7 @@
   align-self: flex-end;
   width: 52px;
   height: 0;
-  margin-top: -40px;
+  margin-top: calc(-1 * var(--map-gap));
 }
 
 .jump {
@@ -460,6 +509,12 @@
   animation: glow 2.2s ease-in-out infinite;
 }
 
+.toeActive {
+  z-index: 2;
+  width: calc(var(--u) * 80);
+  height: calc(var(--u) * 86);
+}
+
 .toeOpen {
   box-shadow:
     0 5px 0 var(--tahap-edge),
@@ -505,13 +560,13 @@
   min-height: 40px;
   max-width: calc(var(--u) * 200);
   padding: 4px 12px;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--tahap);
   border-radius: var(--radius-small);
-  background: var(--color-surface);
-  color: var(--tahap-ink);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
+  background: var(--tahap);
+  color: var(--color-on-color);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-body-leading);
   text-align: center;
   text-wrap: balance;
   width: max-content;
@@ -520,26 +575,16 @@
   pointer-events: none;
 }
 
-.tip::before,
-.tip::after {
+.tip::before {
   position: absolute;
   bottom: -14px;
   left: 50%;
   width: 24px;
   height: 14px;
   margin-left: -12px;
+  background: var(--tahap);
+  clip-path: polygon(50% 100%, 100% 0, 0 0);
   content: '';
-}
-
-/* Panah ke bawah dua segitiga 45 derajat (tepi dan isi) yang menutup garis tepi di kakinya, seperti Hint. */
-.tip::before {
-  background: var(--color-border);
-  clip-path: polygon(50% 100%, 100% 2px, 0 2px);
-}
-
-.tip::after {
-  background: var(--color-surface);
-  clip-path: polygon(50% calc(100% - 2.83px), 96.54% 0, 3.46% 0);
 }
 
 .pad {

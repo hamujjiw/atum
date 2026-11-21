@@ -425,8 +425,9 @@ export const t = {
   },
 
   skipStage: {
-    button: (stage: number) => `Lompat ke Tahap ${stage}`,
-    title: (stage: number) => `Lompat ke Tahap ${stage}?`,
+    button: 'Lompat tahap',
+    destination: 'Tahap tujuan',
+    choose: 'Pilih tahap',
     body: (from: number, to: number) =>
       from === to
         ? `Kerjakan tes berisi materi Tahap ${from}.`
@@ -774,6 +775,8 @@ export const t = {
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
     guide: (code: string) => `Panduan unit ${code}`,
+    unitNumber: (code: string) => `Unit ${code}`,
+    lockedUnit: (code: string, title: string) => `Unit ${code}, ${title}, terkunci`,
     unitPassed: 'Lulus',
     locked: 'Terkunci',
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
