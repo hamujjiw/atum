@@ -1139,10 +1139,10 @@
             {
               "id": "q5",
               "type": "L02",
-              "audioText": "どうぞ",
-              "choices": ["どうぞ。", "ケーキをください。", "これはおちゃです。"],
-              "answer": "どうぞ。",
-              "items": ["vocab:douzo"]
+              "audioText": "みずをください",
+              "choices": ["みずをください。", "おちゃをください。", "コーヒーをください。"],
+              "answer": "みずをください。",
+              "items": ["pattern:wo-kudasai", "vocab:mizu"]
             },
             {
               "id": "q6",
@@ -1173,7 +1173,7 @@
                 "id": "Saya minta menu."
               },
               "tokens": ["メニュー", "を", "ください"],
-              "distractors": ["いらっしゃいませ", "じゃないです"],
+              "distractors": ["コーヒー"],
               "items": ["pattern:wo-kudasai", "vocab:menyuu"]
             },
             {
@@ -1217,7 +1217,8 @@
               ],
               "answer": "すみません、みずもください。",
               "items": ["pattern:wo-kudasai", "pattern:mo", "vocab:sumimasen", "vocab:mizu"],
-              "bare": true
+              "bare": true,
+              "explanation": "Partikel setelah kata air berarti “juga”. Kamu minta air tanpa mengganti pesanan."
             },
             {
               "id": "q12",
@@ -1230,13 +1231,28 @@
               "choices": ["いいえ、おちゃです。", "はい、そうです。", "はい、コーヒーです。"],
               "answer": "いいえ、おちゃです。",
               "items": ["vocab:iie", "vocab:ocha"],
-              "bare": true
+              "bare": true,
+              "explanation": "Jawab “bukan”, lalu sebutkan teh agar pelayan tahu minuman yang kamu pesan."
             }
-          ]
+          ],
+          "fixedOrder": true
         }
       ]
     }
   ],
+  "cafe": {
+    "practice": {
+      "audioText": "のみものは",
+      "line": "のみものは？",
+      "drink": "vocab:ocha"
+    },
+    "delayed": {
+      "audioText": "メニュー、どうぞ",
+      "line": "メニュー、どうぞ。",
+      "drink": "vocab:mizu"
+    },
+    "drinks": ["vocab:mizu", "vocab:ocha", "vocab:koohii", "vocab:juusu"]
+  },
   "test": {
     "id": "f-u5-test",
     "passScore": 0.8,

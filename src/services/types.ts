@@ -1,3 +1,4 @@
+import type { CafeAttempt } from '@/domain/cafe'
 import type {
   Course,
   ExamContent,
@@ -148,6 +149,7 @@ export interface LessonResult {
   unitId: string
   lessonId: string
   sessionsTotal: number
+  cafePrepared?: boolean
   accuracy: number
   perfect: boolean
   itemIds: string[]
@@ -360,6 +362,7 @@ export interface ProgressService {
   completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Mencatat obrolan unit selesai, dan menambah hitungan di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>
+  recordCafeAttempt(attempt: CafeAttempt, matched: boolean): Promise<void>
   /** Mencatat surat sudah dibuka (`openedAt`), sekali saja; surat itu tidak lagi ditawarkan sebagai surat baru. */
   openLetter(letterId: string): Promise<void>
   /** Surat selesai dibaca: XP, target harian, nilai soal paham, dan waktu baca di `progress.lessons[<id surat>]`. */

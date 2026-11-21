@@ -2,6 +2,7 @@ import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } f
 import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
+import { CafeRoute } from '@/screens/chat/CafeRoute'
 import { CityPicker } from '@/screens/city/CityPicker'
 import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
@@ -84,6 +85,7 @@ const routes: RouteObject[] = [
           { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
           { path: 'tiket/:city', element: <TicketRoute /> },
           { path: 'ngobrol', element: <ChatRoute /> },
+          { path: 'ngobrol/kafe', element: <CafeRoute /> },
           { path: 'surat/:id', element: <LetterRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'ulangan/kilat', element: <FlashChallenge /> },

@@ -185,14 +185,39 @@ P_NOT_COFFEE = R('Pelayan menaruh minuman di depanmu dan bertanya. Kamu pesan te
                  SORE_KOOHII_Q,
                  IIE_OCHA, [HAI_SOU, HAI_KOOHII])
 
+
+def cafe_practice():
+    practice = sesi(new=[douzo],
+                    sents=[DOUZO, MENYUU_DOUZO, KOOHII_DOUZO, HAI_DOUZO, KEEKI_KU, JUUSU_ARIGATOU],
+                    tasks=[P_SERVED, P_GIVE, P_WATER_TOO, P_NOT_COFFEE, T_MENU, T_TEA_THANKS])
+    practice['fixedOrder'] = True
+    for q in practice['questions']:
+        if q['type'] == 'L02' and q['audioText'] == DOUZO.audio:
+            q.update(audioText=MIZU_KU.audio, items=MIZU_KU.items,
+                     choices=[MIZU_KU.jp, OCHA_KU.jp, KOOHII_KU.jp],
+                     answer=MIZU_KU.jp)
+        elif q['type'] == 'L06' and q['prompt'].get('id') == MENYUU_KU.id:
+            q['distractors'] = [ITEMS[koohii]['jp']]
+        elif q.get('answer') == 'すみません、みずもください。':
+            q['explanation'] = 'Partikel setelah kata air berarti “juga”. Kamu minta air tanpa mengganti pesanan.'
+            en(q['explanation'], 'The particle after water means “too”. You are adding water, not changing your order.')
+        elif q.get('answer') == IIE_OCHA.jp and q.get('prompt', {}).get('jp') == SORE_KOOHII_Q.jp:
+            q['explanation'] = 'Jawab “bukan”, lalu sebutkan teh agar pelayan tahu minuman yang kamu pesan.'
+            en(q['explanation'], 'Say “no”, then name the tea so the server knows what you ordered.')
+    return practice
+
+
 lesson(
     lambda: sesi(new=[irasshai],
                  sents=[IRASSHAI, SUMI_MENYUU, NOMIMONO_Q, KEEKI_ONEGAI, SORE_NAN, OCHA_KU, MIZU_ONEGAI],
                  tasks=[P_ENTER, P_ORDER, P_WHAT, P_ITS_JUICE, T_THIRSTY, T_ORDER_CAKE]),
-    lambda: sesi(new=[douzo],
-                 sents=[DOUZO, MENYUU_DOUZO, KOOHII_DOUZO, HAI_DOUZO, KEEKI_KU, JUUSU_ARIGATOU],
-                 tasks=[P_SERVED, P_GIVE, P_WATER_TOO, P_NOT_COFFEE, T_MENU, T_TEA_THANKS]),
+    cafe_practice,
 )
+OUT['units']['f-u5']['cafe'] = {
+    'practice': {'audioText': NOMIMONO_Q.audio, 'line': NOMIMONO_Q.jp, 'drink': ocha},
+    'delayed': {'audioText': MENYUU_DOUZO.audio, 'line': MENYUU_DOUZO.jp, 'drink': mizu},
+    'drinks': [mizu, ocha, koohii, juusu],
+}
 end_unit()
 
 # =====================================================================================================

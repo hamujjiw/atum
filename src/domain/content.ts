@@ -170,6 +170,7 @@ export type Card =
 interface Session {
   cards?: Card[]
   questions: Question[]
+  fixedOrder?: boolean
 }
 
 export interface LessonContent {
@@ -187,6 +188,19 @@ export interface UnitContent {
   id: string
   lessons: LessonContent[]
   test?: UnitTestContent
+  cafe?: CafeScript
+}
+
+export interface CafeScript {
+  practice: CafeOrder
+  delayed: CafeOrder
+  drinks: string[]
+}
+
+interface CafeOrder {
+  audioText: string
+  line: string
+  drink: string
 }
 
 export type LessonKind = 'huruf' | 'kata' | 'pola' | 'dengar' | 'cerita' | 'campur'

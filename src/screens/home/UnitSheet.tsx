@@ -1,6 +1,16 @@
 import { BottomSheet, Button, Icon } from '@/components/ui'
 import { tahapOf } from '@/domain/city'
+import {
+  CAFE_CHECK_PATH,
+  CAFE_PATH,
+  CAFE_UNIT,
+  cafeAvailable,
+  cafeCheckReady,
+  cafeKey,
+} from '@/domain/cafe'
 import type { UnitView } from '@/domain/courseView'
+import { useAppState } from '@/hooks/useAppState'
+import { useNow } from '@/hooks/useNow'
 import { useNavigate } from 'react-router'
 import { course, storyOf } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
@@ -17,6 +27,11 @@ interface UnitSheetProps {
 export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
   const stage = unit ? course.stages.find((item) => item.id === unit.meta.stage) : undefined
   const navigate = useNavigate()
+  const { progress } = useAppState()
+  const now = useNow()
+  const showCafe = unit?.meta.id === CAFE_UNIT && cafeAvailable(course, progress)
+  const practiced = progress.lessons[cafeKey('practice')]
+  const checked = progress.lessons[cafeKey('delayed')]
   const story = unit ? storyOf(unit.meta.id) : undefined
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
   const canSkip =
@@ -44,6 +59,29 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
       {unit && (
         <div className={styles.sheetBody} data-tahap={stage && tahapOf(stage)}>
           <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+          {showCafe && (
+            <>
+              <Button block variant="secondary" onClick={() => navigate(CAFE_PATH)}>
+                {t.cafe.practiceTitle}
+              </Button>
+              {practiced && (
+                <p className={styles.small}>
+                  {practiced.bestAccuracy === 1 ? t.cafe.firstMatched : t.cafe.firstUnconfirmed}
+                </p>
+              )}
+              {checked ? (
+                <p className={styles.small}>
+                  {checked.bestAccuracy === 1 ? t.cafe.delayedMatched : t.cafe.delayedUnconfirmed}
+                </p>
+              ) : cafeCheckReady(progress, now) ? (
+                <Button block variant="secondary" onClick={() => navigate(CAFE_CHECK_PATH)}>
+                  {t.cafe.delayedTitle}
+                </Button>
+              ) : (
+                practiced && <p className={styles.small}>{t.cafe.dueLater}</p>
+              )}
+            </>
+          )}
           {story && unit.status === 'completed' && (
             <Button block variant="secondary" onClick={() => navigate(`/cerita/${unit.meta.id}`)}>
               <Icon name="book" size={20} />

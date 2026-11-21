@@ -1,3 +1,4 @@
+import { cafeReplaySession } from '@/domain/cafe'
 import type { LessonView } from '@/domain/courseView'
 
 const TOE_POSITIONS = [
@@ -10,5 +11,7 @@ const TOE_POSITIONS = [
 export const toePosition = (index: number) => TOE_POSITIONS[index] ?? TOE_POSITIONS[0]
 
 export function nextSessionIndex(lesson: LessonView) {
-  return lesson.sessionsDone >= lesson.meta.sessions ? 0 : lesson.sessionsDone
+  return lesson.sessionsDone >= lesson.meta.sessions
+    ? cafeReplaySession(lesson.meta.id, lesson.meta.sessions)
+    : lesson.sessionsDone
 }
