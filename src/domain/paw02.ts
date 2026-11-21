@@ -89,7 +89,12 @@ export function gradePaw02Write(question: Paw02Write, value: string): Paw02Grade
     return [{ noun: phrase.slice(at + 1), owner: phrase.slice(0, at) }]
   })
   const matchingSubject = parsed.filter(({ owner }) =>
-    subject ? isWord(owner, subject) : owner !== 'わたし' && !isWord(owner, 'self'),
+    subject
+      ? isWord(owner, subject) ||
+        (target === 'also' &&
+          owner.lastIndexOf('の') > 0 &&
+          isWord(owner.slice(owner.lastIndexOf('の') + 1), subject))
+      : owner !== 'わたし' && !isWord(owner, 'self'),
   )
   if (clauses.length > 1 && matchingSubject.length > 1) return 'clarify'
   if (matchingSubject.some(({ noun }) => isWord(noun, predicate))) return 'correct'
