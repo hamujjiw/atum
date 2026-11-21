@@ -70,6 +70,29 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
 
 async function capture(page: Page, info: TestInfo, name: string) {
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 375, height: 660 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(viewport.width)
+    if (!['library', 'detail', 'migrated-library'].includes(name)) {
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
+        .toBeLessThanOrEqual(viewport.height)
+      for (const button of await page.locator('button:not([aria-expanded])').all()) {
+        if (!(await button.isVisible())) continue
+        const box = await button.boundingBox()
+        expect(Math.round(box!.width * 1000) / 1000).toBeGreaterThanOrEqual(44)
+        expect(Math.round(box!.height * 1000) / 1000).toBeGreaterThanOrEqual(44)
+      }
+    }
+  }
+  await settled(page)
+  if (await page.getByRole('button', { name: /^Dengarkan/ }).count()) await expectFlatAudio(page)
   await page.screenshot({
     path: info.outputPath(`${name}-375x660.png`),
     animations: 'disabled',
@@ -78,13 +101,13 @@ async function capture(page: Page, info: TestInfo, name: string) {
 }
 
 async function expectFlatAudio(page: Page) {
-  const controls = page.getByRole('button', { name: /^Dengarkan/ })
+  const controls = page.getByRole('button', { name: /^(Dengarkan|Putar pelan)/ })
   expect(await controls.count()).toBeGreaterThan(0)
   for (const control of await controls.all()) {
     await expect(control).toHaveCSS('box-shadow', 'none')
     const box = (await control.boundingBox())!
-    expect(box.width).toBeGreaterThanOrEqual(44)
-    expect(box.height).toBeGreaterThanOrEqual(44)
+    expect(Math.round(box.width * 1000) / 1000).toBeGreaterThanOrEqual(44)
+    expect(Math.round(box.height * 1000) / 1000).toBeGreaterThanOrEqual(44)
   }
 }
 
@@ -129,7 +152,7 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
       await expect(page.locator('[class*="traceHelp"]')).toHaveCount(0)
       await take(guided ? 'L08-guided' : 'L08-memory')
       if (!guided) {
-        const prompt = page.locator('[class*="traceMemoryHead"]')
+        const prompt = page.locator('[class*="headText"]')
         await expect(prompt).toHaveCSS('text-align', 'center')
         await expect
           .poll(async () => {

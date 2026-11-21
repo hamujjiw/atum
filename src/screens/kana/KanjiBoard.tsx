@@ -103,7 +103,7 @@ export function KanjiBoard() {
         {learned > 0 && (
           <Button
             block
-            variant={upcoming.length > 0 ? 'secondary' : 'primary'}
+            variant={upcoming.length > 0 ? 'ghost' : 'primary'}
             onClick={() => navigate('/latihan-kana/kanji')}
           >
             {t.kana.practiceTitle}

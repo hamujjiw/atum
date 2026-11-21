@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Button, Card, Icon, Jp } from '@/components/ui'
+import { Button, Card, Icon, IconButton, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -223,21 +223,34 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
             </>
           )}
           <div className={styles.listen}>
-            <Button
-              variant={flatAudio ? 'ghost' : 'secondary'}
-              icon={<Icon name="volume" size={20} />}
-              aria-label={t.common.listen}
-              onClick={() => play(item)}
-            >
-              {t.common.listen}
-            </Button>
-            {item.type !== 'kana' && (
-              <Button
-                variant={flatAudio ? 'ghost' : 'secondary'}
-                icon={<Icon name="turtle" size={20} />}
-                aria-label={t.common.listenSlow}
-                onClick={() => audioService.play(item.audioText, { slow: true })}
-              />
+            {flatAudio ? (
+              <>
+                <ListenButton text={item.audioText} flat />
+                <IconButton
+                  icon="turtle"
+                  label={t.common.listenSlow}
+                  onClick={() => audioService.play(item.audioText, { slow: true })}
+                />
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="secondary"
+                  icon={<Icon name="volume" size={20} />}
+                  aria-label={t.common.listen}
+                  onClick={() => play(item)}
+                >
+                  {t.common.listen}
+                </Button>
+                {item.type !== 'kana' && (
+                  <Button
+                    variant="secondary"
+                    icon={<Icon name="turtle" size={20} />}
+                    aria-label={t.common.listenSlow}
+                    onClick={() => audioService.play(item.audioText, { slow: true })}
+                  />
+                )}
+              </>
             )}
           </div>
         </Card>

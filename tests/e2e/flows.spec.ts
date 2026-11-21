@@ -415,8 +415,8 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Fukuoka', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Hiroshima', exact: true })).toBeAttached()
+  await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
   await expect(page.getByText('2/54', { exact: true })).toBeVisible()
   // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
