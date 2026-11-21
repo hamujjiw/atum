@@ -69,10 +69,11 @@ test.describe('Top bar and wardrobe', () => {
       await seedAccount(page, state)
       await page.goto('/belajar')
       const header = page.locator('header')
-      await expect(header.getByText('Profil', { exact: true })).toBeVisible()
+      await expect(header.getByText('Profil', { exact: true })).toHaveCount(0)
       // XP and the daily target have a named destination, not unlabeled numbers in the bar.
       await expect(header.getByText('Total XP', { exact: true })).toHaveCount(0)
-      const profile = header.getByRole('link', { name: /^Profil,/ })
+      const profile = header.getByRole('link', { name: /^Profil, .+, \d+ XP$/ })
+      await expect(profile.locator('svg')).toBeVisible()
       const streak = header.getByRole('button', { name: `Streak ${migrated ? 3 : 0} hari` })
       const balance = migrated ? 24 : 0
       const shop = header.getByRole('link', { name: `Toko, ${balance} koban`, exact: true })

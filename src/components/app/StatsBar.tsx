@@ -39,7 +39,6 @@ export function StatsBar({
           <span data-reward-target="xp">
             <Cat face size={32} animated={false} label="" />
           </span>
-          <span>{t.nav.profile}</span>
         </Link>
       )}
       <div className={styles.statGroup}>

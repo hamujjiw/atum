@@ -13,12 +13,14 @@ import { KanaIcon, LearnIcon, ProfileIcon, ReviewIcon, WordsIcon } from './TabIc
 export function NavItems({
   itemClass,
   activeClass,
+  showLabels = true,
   settingsInProfile = true,
   shopItem = false,
   beforeProfile,
 }: {
   itemClass?: string
   activeClass?: string
+  showLabels?: boolean
   /** Di HP Pengaturan dibuka dari Profil, jadi tab Profil ikut menyala. */
   settingsInProfile?: boolean
   /** Desktop punya item Toko sendiri, jadi Profil tidak ikut menyala di Toko. */
@@ -32,6 +34,7 @@ export function NavItems({
   const inShop = shopItem && search.includes('tab=toko')
   const hasNewLetter = useLetters().fresh.length > 0
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
+  const labelClass = showLabels ? styles.navLabel : 'sr-only'
   const link = ({ isActive }: { isActive: boolean }) => cx(itemClass, isActive && activeClass)
   const jellyProps = {
     onClick: (event: MouseEvent<HTMLAnchorElement>) => jelly(event.currentTarget),
@@ -50,7 +53,7 @@ export function NavItems({
         <span className={styles.iconWrap}>
           <LearnIcon />
         </span>
-        <span className={styles.navLabel}>{t.nav.learn}</span>
+        <span className={labelClass}>{t.nav.learn}</span>
       </NavLink>
       <NavLink to="/ulangan" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
@@ -61,7 +64,7 @@ export function NavItems({
             </span>
           )}
         </span>
-        <span className={styles.navLabel}>{t.nav.review}</span>
+        <span className={labelClass}>{t.nav.review}</span>
         {due.length > 0 && <span className="sr-only">, {t.nav.reviewBadge(due.length)}</span>}
       </NavLink>
       <NavLink to="/kana" className={link} {...jellyProps}>
@@ -69,14 +72,14 @@ export function NavItems({
           <KanaIcon />
           {!kanaStarted && <span className={styles.dot} aria-hidden="true" />}
         </span>
-        <span className={styles.navLabel}>{t.nav.kana}</span>
+        <span className={labelClass}>{t.nav.kana}</span>
         {!kanaStarted && <span className="sr-only">, {t.nav.kanaBadge.toLowerCase()}</span>}
       </NavLink>
       <NavLink to="/kata" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
           <WordsIcon />
         </span>
-        <span className={styles.navLabel}>{t.nav.words}</span>
+        <span className={labelClass}>{t.nav.words}</span>
       </NavLink>
       {beforeProfile}
       <NavLink
@@ -101,7 +104,7 @@ export function NavItems({
           <ProfileIcon />
           {hasNewLetter && <span className={styles.dot} aria-hidden="true" />}
         </span>
-        <span className={styles.navLabel}>{t.nav.profile}</span>
+        <span className={labelClass}>{t.nav.profile}</span>
         {hasNewLetter && <span className="sr-only">, {t.nav.letterBadge.toLowerCase()}</span>}
       </NavLink>
     </>
@@ -111,7 +114,7 @@ export function NavItems({
 export function TabBar() {
   return (
     <nav className={styles.tabbar} aria-label={t.nav.label}>
-      <NavItems itemClass={styles.tab} activeClass={styles.tabActive} />
+      <NavItems itemClass={styles.tab} activeClass={styles.tabActive} showLabels={false} />
     </nav>
   )
 }
