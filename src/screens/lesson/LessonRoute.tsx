@@ -83,13 +83,18 @@ export function LessonRoute() {
     const voiced = audioService.hasVoice
     // Butir kurikulum lama yang belum diajarkan di jalur sekarang diistirahatkan, dan sisipan hanya memakai
     // butir dari pelajaran sebelum pelajaran ini.
-    const srsNow = Object.fromEntries(
-      Object.entries(start.srs).filter(([id]) => !introduced.has(id)),
-    )
     const before = taughtBefore(course, lessonId)
     const allowed = (id: string) =>
       before === null || !/^(vocab|pattern):/.test(id) || before.has(id)
-    const known = new Set(Object.keys(srsNow))
+    const earlier =
+      unit.data?.lessons
+        .find((lesson) => lesson.id === lessonId)
+        ?.sessions.slice(0, sessionIndex)
+        .flatMap((other) => other.questions.flatMap((question) => question.items)) ?? []
+    const srsNow = Object.fromEntries(
+      Object.entries(start.srs).filter(([id]) => !introduced.has(id) && allowed(id)),
+    )
+    const known = new Set([...Object.keys(srsNow), ...earlier])
     const pool = [unit.data, previous.data].flatMap(
       (content) =>
         content?.lessons.flatMap((lesson) => lesson.sessions.flatMap((other) => other.questions)) ??
@@ -106,8 +111,9 @@ export function LessonRoute() {
       voiced,
       pool,
       allowed,
+      earlier,
     ).questions
-  }, [session, start, unit.data, previous.data, introduced, lessonId])
+  }, [session, start, unit.data, previous.data, introduced, lessonId, sessionIndex])
 
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />

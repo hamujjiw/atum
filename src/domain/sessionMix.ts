@@ -85,12 +85,14 @@ export function mixLessonSession(
   pool: Question[] = [],
   /** Butir yang boleh disisipkan: hanya yang sudah diajarkan di jalur sekarang sebelum pelajaran ini. */
   allowed: (id: string) => boolean = () => true,
+  introducedBefore: readonly string[] = [],
 ): { questions: Question[]; refreshed: number; slow: boolean } {
+  srs = Object.fromEntries(Object.entries(srs).filter(([id]) => allowed(id)))
   // Akurasi rendah tidak menambah soal; hanya ringkasan sesi yang menyarankan tab Ulangan.
   const slow = lastAccuracy !== undefined && lastAccuracy < SLOW_ACCURACY
   const exclude = new Set(questions.flatMap((question) => question.items))
   const ids = refreshItemIds(srs, dictionary, exclude, now, allowed)
-  const known = new Set(Object.keys(srs))
+  const known = new Set([...Object.keys(srs), ...introducedBefore])
 
   const main = questions.filter((question) => !question.bare)
   const ending = questions.filter((question) => question.bare)
@@ -100,12 +102,20 @@ export function mixLessonSession(
   // Satu butir per giliran, dari yang paling lama jatuh tempo; soal yang melanggar batas sesi dibuang.
   for (const id of ids) {
     if (refreshed >= REFRESH_COUNT) break
-    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced, allowed, [
-      ...exclude,
-    ])
-    if (!question) continue
     const step = Math.max(1, Math.floor((main.length - start) / REFRESH_COUNT))
     const at = Math.min(mixed.length, start + refreshed * (step + 1))
+    const introduced = [...introducedBefore, ...mixed.slice(0, at).flatMap((q) => q.items)]
+    const [question] = refreshQuestions(
+      [id],
+      mixed,
+      pool,
+      srs,
+      dictionary,
+      voiced,
+      allowed,
+      introduced,
+    )
+    if (!question) continue
     if (!fitsAt([...mixed, ...ending], question, at, known)) continue
     mixed.splice(at, 0, { ...question, id: `r${refreshed}-${question.id.replace(/^r\d*-/, '')}` })
     refreshed += 1

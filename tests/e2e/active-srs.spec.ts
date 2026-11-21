@@ -9,7 +9,8 @@ import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
 import { buildPractice, buildUnitPractice, PRACTICE_KINDS } from '../../src/domain/practice.ts'
 import { buildFlashDeck } from '../../src/domain/flash.ts'
 import { mixLessonSession } from '../../src/domain/sessionMix.ts'
-import { activeSrs, taughtItems } from '../../src/domain/taught.ts'
+import { diversifyLesson, varyLesson } from '../../src/domain/sessionVariety.ts'
+import { activeSrs, taughtBefore, taughtItems } from '../../src/domain/taught.ts'
 import { migrate } from '../../src/services/local/store.ts'
 
 const course = stages as unknown as Course
@@ -49,7 +50,149 @@ function assertWithin(questions: Question[], allowed: Set<string>) {
   }
 }
 
+function seeded<T>(seed: number, run: () => T): T {
+  const random = Math.random
+  Math.random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+  try {
+    return run()
+  } finally {
+    Math.random = random
+  }
+}
+
 for (const account of ['new', 'migrated'] as Account[]) {
+  test(`exact f-u1-l2 session 1 has no future distractors — ${account}`, () => {
+    const state = migrate(accountState(account, NOW), NOW)
+    state.progress.lessons['f-u1-l1'] = {
+      sessionsDone: 2,
+      completedAt: NOW,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+    }
+    for (const id of units[0]!.lessons[0]!.sessions.flatMap((s) =>
+      s.questions.flatMap((q) => q.items),
+    ))
+      state.srs.items[id] = { ...due }
+    const active = activeSrs(course, state.progress, state.srs.items)
+    const before = taughtBefore(course, 'f-u1-l2')!
+    const session = units[0]!.lessons[1]!.sessions[0]!
+    console.log(
+      'EXACT_POSITION',
+      account,
+      'doumo active',
+      !!active['vocab:doumo'],
+      'doumo before lesson',
+      before.has('vocab:doumo'),
+      'doumo fallback',
+      session.questions.flatMap((q) => q.items).includes('vocab:doumo'),
+    )
+    let inserts = 0
+    for (let run = 1; run <= 64; run++) {
+      const mixed = seeded(run, () =>
+        mixLessonSession(
+          session.questions,
+          active,
+          dictionary,
+          NOW,
+          undefined,
+          () => true,
+          [],
+          (id) => before.has(id),
+        ),
+      )
+      const introduced = new Set(before)
+      for (const q of mixed.questions) {
+        if (/^r\d+-/.test(q.id)) {
+          assertWithin([q], introduced)
+          inserts++
+        } else for (const id of q.items) introduced.add(id)
+      }
+    }
+    expect(inserts).toBeGreaterThan(0)
+  })
+  test(`every refresh choice respects its introduction point, 32 seeds per session — ${account}`, () => {
+    const state = migrate(accountState(account, NOW), NOW)
+    let checked = 0,
+      sessions = 0
+    const formats = new Set<string>()
+    for (const [unitIndex, unit] of units.entries())
+      for (const lesson of unit.lessons) {
+        const before = taughtBefore(course, lesson.id)!
+        for (const [sessionIndex, session] of lesson.sessions.entries()) {
+          for (const id of [...Object.keys(state.srs.items), ...foreign])
+            state.srs.items[id] = { ...due }
+          const active = activeSrs(course, state.progress, state.srs.items)
+          const earlier = lesson.sessions
+            .slice(0, sessionIndex)
+            .flatMap((s) => s.questions.flatMap((q) => q.items))
+          const eligible = Object.fromEntries(
+            Object.entries(active).filter(([id]) => before.has(id)),
+          )
+          const known = new Set([...Object.keys(eligible), ...earlier])
+          const pool = [units[unitIndex - 1], unit].flatMap(
+            (u) => u?.lessons.flatMap((l) => l.sessions.flatMap((s) => s.questions)) ?? [],
+          )
+          for (let seed = 1; seed <= 32; seed++)
+            seeded(seed, () => {
+              const varied = varyLesson(
+                diversifyLesson(session.questions, pool, known, () => true),
+                known,
+                () => true,
+              )
+              const mixed = mixLessonSession(
+                varied,
+                active,
+                dictionary,
+                NOW,
+                undefined,
+                () => true,
+                pool,
+                (id) => before.has(id),
+                earlier,
+              )
+              const introduced = new Set([...before, ...earlier])
+              for (const q of mixed.questions) {
+                if (/^r\d+-/.test(q.id)) {
+                  assertWithin([q], introduced)
+                  for (const id of q.items)
+                    expect(
+                      before.has(id),
+                      `${lesson.id} s${sessionIndex + 1}, seed ${seed}: ${id}`,
+                    ).toBe(true)
+                  checked++
+                  formats.add(q.type)
+                } else for (const id of q.items) introduced.add(id)
+              }
+            })
+          for (const q of session.questions)
+            for (const id of q.items) state.srs.items[id] ??= { ...due }
+          state.progress.lessons[lesson.id] = {
+            completedAt: sessionIndex + 1 === lesson.sessions.length ? NOW : null,
+            sessionsDone: sessionIndex + 1,
+            bestAccuracy: 1,
+            timesCompleted: 1,
+          }
+          sessions++
+        }
+      }
+    expect(sessions).toBe(32)
+    expect(checked).toBeGreaterThan(0)
+    expect(formats.has('L02')).toBe(true)
+    expect(formats.has('L03')).toBe(true)
+    expect(formats.has('L04')).toBe(true)
+    console.log(
+      'TEMPORAL_CHOICES',
+      account,
+      sessions,
+      'sessions x 32 seeds;',
+      checked,
+      'inserts; formats',
+      [...formats].sort().join(','),
+    )
+  })
   for (const scenario of [
     'unanswered collision',
     'Kata refresh answer',
