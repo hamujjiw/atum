@@ -136,7 +136,11 @@ export function gradePawWrite(question: Write, value: string): PawGrade {
 
   for (const clause of clauses.slice(1)) {
     const extra = splitSentence(clause)
-    if (extra?.end !== undefined && extra.end !== end && extra.predicate === predicate)
+    if (
+      extra &&
+      extra.end !== end &&
+      (extra.predicate === predicate || (role !== undefined && knownRole(extra.predicate) === role))
+    )
       return { status: 'clarify', reason: 'clarify' }
   }
   return { status: 'correct' }

@@ -257,5 +257,8 @@ test('Paw 01: grades the requested function without demanding a prepared answer'
   expect(gradePawWrite(deny, '私は学生じゃないです。私は学生です。')).toMatchObject({
     status: 'clarify',
   })
+  expect(gradePawWrite(deny, '私はがくせいじゃないです。私は学生です。')).toMatchObject({
+    status: 'clarify',
+  })
   expect(gradePawWrite(deny, 'がくせいじゃないです')).toEqual({ status: 'correct' })
 })
