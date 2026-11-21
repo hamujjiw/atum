@@ -7,6 +7,31 @@ import { playUntil } from './helpers.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
+for (const romaji of [false, true]) {
+  test(`kartu penjelasan: unit tanpa romaji tetap mengikuti pengaturan ${romaji}`, async ({
+    page,
+  }) => {
+    const state = accountState('new')
+    for (const stage of (stages as unknown as Course).stages) {
+      if (stage.kanaGate) state.progress.units[stage.kanaGate] = { status: 'completed' }
+      for (const unit of stage.units) {
+        if (unit.id === 'h-u1') break
+        state.progress.units[unit.id] = { status: 'completed' }
+      }
+      if (stage.units.some((unit) => unit.id === 'h-u1')) break
+      if (stage.exam) state.progress.units[stage.exam.id] = { status: 'completed' }
+    }
+    state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
+    state.user!.settings.romaji = romaji ? 'always' : 'never'
+    await seedAccount(page, state)
+    await page.goto('/pelajaran/h-u1-l3')
+    await expect(page.getByRole('heading', { name: 'N1からN2まで', exact: true })).toBeVisible()
+    await page.locator('button[aria-haspopup="dialog"]').filter({ hasText: 'ぎんこう' }).click()
+    await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(romaji ? 1 : 0)
+    if (romaji) await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toBeVisible()
+  })
+}
+
 for (const learned of [false, true]) {
   test(`ejaan pelajaran: kanji ${learned ? 'dipelajari' : 'belum dipelajari'}, bantuan baca tidak ditumpuk`, async ({
     page,
