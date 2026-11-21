@@ -22,6 +22,7 @@ interface FingerDoneProps {
   /** XP sesi ini, ditampilkan kalau tidak ada koban (mengulang). */
   xp: number
   onContinue: () => void
+  onCafe?: () => void
 }
 
 /**
@@ -39,6 +40,7 @@ export function FingerDone({
   kobanCapped,
   xp,
   onContinue,
+  onCafe,
 }: FingerDoneProps) {
   useScrollTop()
   const showKoban = kobanGained > 0 || kobanCapped
@@ -67,7 +69,17 @@ export function FingerDone({
         )}
       </div>
       <div className={cx(lesson.footer, lesson.rise)} style={delay(showKoban ? 650 : 400)}>
-        <Button block onClick={onContinue} autoFocus>
+        {onCafe && (
+          <Button block autoFocus onClick={onCafe}>
+            {t.cafe.practiceTitle}
+          </Button>
+        )}
+        <Button
+          block
+          variant={onCafe ? 'secondary' : 'primary'}
+          onClick={onContinue}
+          autoFocus={!onCafe}
+        >
           {t.common.continue}
         </Button>
       </div>

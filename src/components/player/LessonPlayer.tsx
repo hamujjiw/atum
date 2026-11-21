@@ -61,6 +61,7 @@ interface LessonPlayerProps {
   introduced?: ReadonlySet<string>
   items: Record<string, Item>
   mode?: PlayerMode
+  retryMistakes?: boolean
   label?: string
   romajiMode?: RomajiMode
   onExit: () => void
@@ -98,6 +99,7 @@ export function LessonPlayer({
   introduced,
   items,
   mode = 'lesson',
+  retryMistakes = true,
   label,
   romajiMode = 'always',
   onExit,
@@ -107,7 +109,7 @@ export function LessonPlayer({
 }: LessonPlayerProps) {
   const { user, srs } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
-  const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
+  const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = mode === 'lesson' || mode === 'learn'
   const silent = mode === 'placement'
   // Romaji di kalimat hanya mengikuti pengaturan Romaji (Nyala atau Mati), di unit mana pun.

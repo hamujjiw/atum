@@ -19,9 +19,12 @@ type Format = 'meaning' | 'pick' | 'listen'
 const sameItems = (a: string[], b: string[]) =>
   a.length === b.length && a.every((id) => b.includes(id))
 
+const authored = (question: Question) =>
+  !!(question.instruction || question.context || question.explanation)
+
 /** Pasangan kalimat Jepang dan artinya dari soal yang isinya bisa dibentuk ulang. */
 function entryOf(question: Question): Entry | null {
-  if (question.instruction || question.items.every((id) => id.startsWith('kanji:'))) return null
+  if (authored(question) || question.items.every((id) => id.startsWith('kanji:'))) return null
   if (question.type === 'L03')
     return { jp: question.prompt.jp, meaning: question.answer, items: question.items }
   if (question.type === 'L04' && !question.layout && !question.reading && !question.prompt.jp)
@@ -399,8 +402,9 @@ export function diversifyLesson(
     const introduces = question.items.some((id) => !seen.has(id))
     question.items.forEach((id) => seen.add(id))
     usableAt.push(new Set(seen))
-    fixed.push(introduces || question.type === 'L05')
-    if (!introduces && question.type !== 'L05' && !isSentence(question)) {
+    const keep = introduces || question.type === 'L05' || authored(question)
+    fixed.push(keep)
+    if (!keep && !isSentence(question)) {
       const over = capped(question).some((id) => (counts.get(id) ?? 0) >= MAX_REPEAT)
       const swap = over ? replacement(question.items, seen) : undefined
       if (swap) {

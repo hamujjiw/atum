@@ -584,6 +584,26 @@ export const t = {
     score: (correct: number, total: number) => `${correct} dari ${total} pertanyaan benar.`,
     back: 'Kembali ke peta',
   },
+  cafe: {
+    practiceTitle: 'Pesan di kafe',
+    delayedTitle: 'Cek pesanan di tempat baru',
+    practiceGoal: 'Kamu di kafe. Pesan teh dalam bahasa Jepang.',
+    delayedGoal: 'Kamu mampir ke kios minuman di stasiun. Pesan air dalam bahasa Jepang.',
+    typeOrder: 'Ketik pesananmu',
+    inputHelp: 'Bisa pakai kana atau ketik dengan huruf Latin.',
+    send: 'Kirim pesanan',
+    served: 'Pesananmu sesuai',
+    otherDrink: (drink: string, target: string) =>
+      `Kamu memesan ${drink}, tapi kali ini kamu ingin ${target}.`,
+    exampleTitle: 'Contoh pesanan',
+    exampleBody:
+      'Aku belum bisa memastikan maksud pesananmu. Coba sebut nama minuman, lalu tambahkan ungkapan untuk meminta.',
+    dueLater: 'Cek lagi setelah tujuh hari, di tempat dan dengan pesanan yang berbeda.',
+    firstMatched: 'Pesanan kafe sesuai pada percobaan pertama.',
+    firstUnconfirmed: 'Pesanan kafe belum terkonfirmasi pada percobaan pertama.',
+    delayedMatched: 'Pesanan di tempat baru sesuai pada percobaan pertama.',
+    delayedUnconfirmed: 'Pesanan di tempat baru belum terkonfirmasi pada percobaan pertama.',
+  },
   chat: {
     offerChip: 'Ngobrol',
     offerTitle: (name: string) => `Mau coba ngobrol dengan ${name}?`,
