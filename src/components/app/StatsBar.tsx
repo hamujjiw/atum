@@ -4,7 +4,7 @@ import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
-import { formatNumber, t } from '@/strings'
+import { formatCompactNumber, formatNumber, t } from '@/strings'
 import { ShopButton } from './ShopButton'
 import styles from './App.module.css'
 
@@ -27,18 +27,16 @@ export function StatsBar({
   return (
     <header className={styles.topbar}>
       {showLogo ? (
-        <Link to="/profil" aria-label={t.nav.profile} data-reward-target="xp">
+        <Link to="/profil" aria-label={t.nav.profile}>
           <Logo size="sm" />
         </Link>
       ) : (
         <Link
           to="/profil"
           className={cx(styles.stat, styles.statCat)}
-          aria-label={`${t.nav.profile}, ${t.home.catLabel(catName)}, ${t.home.xpLabel(xp)}`}
+          aria-label={`${t.nav.profile}, ${t.home.catLabel(catName)}`}
         >
-          <span data-reward-target="xp">
-            <Cat face size={32} animated={false} label="" />
-          </span>
+          <Cat face size={32} animated={false} label="" />
         </Link>
       )}
       <div className={styles.statGroup}>
@@ -51,6 +49,15 @@ export function StatsBar({
           <Icon name="flame" size={26} />
           <span data-reward-target="streak">{formatNumber(streak)}</span>
         </button>
+        <span
+          className={cx(styles.stat, styles.statXp)}
+          aria-label={t.home.xpLabel(xp)}
+          title={t.home.xpLabel(xp)}
+          data-reward-target="xp"
+        >
+          <XpIcon />
+          {formatCompactNumber(xp)}
+        </span>
         <ShopButton />
       </div>
     </header>
