@@ -39,7 +39,6 @@ export function StatsBar({
           <span data-reward-target="xp">
             <Cat face size={32} animated={false} label="" />
           </span>
-          <span>{t.nav.profile}</span>
         </Link>
       )}
       <div className={styles.statGroup}>
@@ -50,12 +49,9 @@ export function StatsBar({
           onClick={onStreak}
         >
           <Icon name="flame" size={26} />
-          <span className={styles.statText}>
-            <span className={styles.statLabel}>{t.home.streakName}</span>
-            <span data-reward-target="streak">{formatNumber(streak)}</span>
-          </span>
+          <span data-reward-target="streak">{formatNumber(streak)}</span>
         </button>
-        <ShopButton />
+        <ShopButton showLabel={false} />
       </div>
     </header>
   )

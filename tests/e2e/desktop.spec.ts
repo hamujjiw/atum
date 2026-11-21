@@ -75,6 +75,10 @@ test('desktop: menu kiri berurutan Toko lalu Profil, Pengaturan paling bawah', a
   await applyPreset(page, /^Pelajar aktif/)
   const links = page.locator('nav[aria-label] a:visible')
   await expect(links.first()).toBeVisible()
+  for (const label of ['Belajar', 'Ulangan', 'Huruf', 'Kata', 'Profil']) {
+    const box = await links.getByText(label, { exact: true }).boundingBox()
+    expect(box?.height).toBeGreaterThanOrEqual(13)
+  }
   const names = (await links.allTextContents()).map((text) => text.trim())
   const at = (prefix: string) => names.findIndex((name) => name.startsWith(prefix))
   expect(at('Toko')).toBeGreaterThan(at('Kata'))
