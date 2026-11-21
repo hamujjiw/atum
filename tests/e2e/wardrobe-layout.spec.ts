@@ -25,8 +25,20 @@ for (const account of ['new', 'migrated'] as const) {
     })
     expect(legacy).toBe(account === 'migrated')
     await page.getByRole('button', { name: 'Coba Kerja Mungil', exact: true }).click()
-    const buy = page.getByRole('button', { name: 'Beli · 150', exact: true })
+    const buy = page.getByRole('button', { name: 'Beli Kerja Mungil, 150 koban', exact: true })
     await expect(buy).toBeAttached()
+    const tray = page.locator('footer')
+    await expect(tray).toBeVisible()
+    await tray.evaluate((node) => Promise.all(node.getAnimations().map((a) => a.finished)))
+    const surface = await tray.evaluate((node) => {
+      const color = getComputedStyle(node).backgroundColor
+      const rect = node.getBoundingClientRect()
+      const column = node.parentElement!.getBoundingClientRect()
+      return { color, width: rect.width, x: rect.x, columnWidth: column.width, columnX: column.x }
+    })
+    expect.soft(surface.color, 'tray background is opaque').toMatch(/^rgb\([^/]*\)$/)
+    expect(surface.width).toBeCloseTo(surface.columnWidth, 0)
+    expect(surface.x).toBeCloseTo(surface.columnX, 0)
     const cards = page.locator('button[aria-label^="Coba "], button[aria-label$="sedang dicoba"]')
     expect(await cards.count()).toBeGreaterThan(0)
     for (const position of ['top', 'middle', 'bottom'] as const) {
@@ -40,24 +52,53 @@ for (const account of ['new', 'migrated'] as const) {
           path: `/home/ubuntu/shots/${process.env.LAYOUT_SHOTS}-${testInfo.project.name}-${account}-${position}.png`,
         })
       }
-      const box = await buy.boundingBox()
-      expect(box).not.toBeNull()
-      const contents = await cards.locator(':scope > span').evaluateAll((nodes) =>
-        nodes
-          .filter((node) => !node.hasAttribute('aria-hidden'))
-          .map((node) => {
-            const { x, y, width, height } = node.getBoundingClientRect()
-            return { text: node.textContent, x, y, width, height }
-          }),
-      )
-      for (const content of contents) {
-        const intersects =
-          box!.x < content.x + content.width &&
-          box!.x + box!.width > content.x &&
-          box!.y < content.y + content.height &&
-          box!.y + box!.height > content.y
-        expect.soft(intersects, `${position}: ${content.text}`).toBe(false)
+      const coverage = await tray.evaluate((tray) => {
+        const box = tray.getBoundingClientRect()
+        const opaque = /^rgb\([^/]*\)$/.test(getComputedStyle(tray).backgroundColor)
+        const tiles = [...document.querySelectorAll('button[aria-pressed][aria-label]')].filter(
+          (tile) => tile.getAttribute('aria-label')?.match(/^Coba |sedang dicoba$/),
+        )
+        const intersection = (rect: DOMRect) => {
+          const left = Math.max(box.left, rect.left)
+          const right = Math.min(box.right, rect.right)
+          const top = Math.max(box.top, rect.top)
+          const bottom = Math.min(box.bottom, rect.bottom)
+          return left < right && top < bottom
+            ? { x: (left + right) / 2, y: (top + bottom) / 2 }
+            : null
+        }
+        return {
+          tileOverlaps: tiles.filter((tile) => intersection(tile.getBoundingClientRect())).length,
+          text: tiles
+            .flatMap((tile) => [...tile.querySelectorAll(':scope > span')])
+            .filter((node) => !node.hasAttribute('aria-hidden'))
+            .flatMap((node) => {
+              const point = intersection(node.getBoundingClientRect())
+              if (!point) return []
+              const hit = document.elementFromPoint(point.x, point.y)
+              return [{ name: node.textContent, covered: opaque && !!hit && tray.contains(hit) }]
+            }),
+        }
+      })
+      for (const text of coverage.text) {
+        expect.soft(text.covered, `${position}: tray must occlude ${text.name}`).toBe(true)
       }
+      if (position === 'bottom') expect(coverage.tileOverlaps).toBe(0)
+      const nav = await page.getByRole('navigation').last().boundingBox()
+      const trayBox = await tray.boundingBox()
+      expect(trayBox!.y + trayBox!.height, 'tray flush with tab bar').toBeCloseTo(nav!.y, 0)
     }
+    await page.getByRole('button', { name: 'Coba Peri', exact: true }).click()
+    await expect(
+      page.getByRole('button', { name: 'Beli Peri, 600 koban', exact: true }),
+    ).toBeDisabled()
+    await expect(tray.getByText('Kurang 300 koban', { exact: true })).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    if (process.env.LAYOUT_SHOTS)
+      await page.screenshot({
+        path: `/home/ubuntu/shots/${process.env.LAYOUT_SHOTS}-${testInfo.project.name}-${account}-short.png`,
+      })
+    await page.getByRole('radio', { name: 'Punyaku', exact: true }).click()
+    await expect(page.locator('footer')).toHaveCount(0)
   })
 }

@@ -243,7 +243,80 @@ button.tile:active {
 }
 
 .bar {
-  padding: var(--space-3) var(--space-4);
+  position: sticky;
+  /* Tab bar: 62px targets, 8px padding, 2px border. */
+  bottom: calc(var(--tap-min) + var(--space-6) + var(--space-1) + env(safe-area-inset-bottom));
+  z-index: var(--z-header);
+  border-top: 2px solid var(--color-border);
+  background: var(--color-background);
+  animation: tray-in var(--duration-base) var(--ease-out);
+}
+
+.withTray {
+  padding-bottom: var(--space-3);
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: calc(var(--tap-min) + var(--space-4) + var(--space-2));
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.barRow > :first-child {
+  flex-shrink: 0;
+}
+
+.barText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.barName {
+  overflow: hidden;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-body-leading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barPrice {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.barButton {
+  flex-shrink: 0;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+}
+
+@keyframes tray-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bar {
+    bottom: 0;
+  }
 }
 
 .failed {

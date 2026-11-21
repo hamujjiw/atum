@@ -182,7 +182,7 @@ export function Wardrobe() {
         <h1 className={page.topTitle}>{t.wardrobe.title}</h1>
         <span aria-hidden="true" />
       </header>
-      <main className={styles.body}>
+      <main className={cx(styles.body, trying && styles.withTray)}>
         <div className={styles.shell}>
           <div className={styles.layout}>
             <section className={cx(styles.preview, 'mizutama')}>
@@ -314,19 +314,38 @@ export function Wardrobe() {
       </main>
       {tab === 'shop' && preview && (selected || owned[preview]) && (
         <footer className={styles.bar}>
-          {selected && !owned[preview] ? (
-            <Button block disabled={!canAfford} onClick={() => setConfirming(true)}>
-              {canAfford ? t.wardrobe.buy(price) : t.wardrobe.short(price - koban)}
-            </Button>
-          ) : (
-            <Button
-              block
-              disabled={worn === preview}
-              onClick={() => void progressService.setWear(preview)}
-            >
-              {worn === preview ? t.wardrobe.inUse : t.wardrobe.wear(t.sets[preview].name)}
-            </Button>
-          )}
+          <div className={styles.barRow}>
+            <Cat wear={preview} size={44} animated={false} label="" />
+            <div className={styles.barText}>
+              <span className={styles.barName}>{t.sets[preview].name}</span>
+              <span className={styles.barPrice}>
+                {!owned[preview] && !canAfford ? (
+                  t.wardrobe.short(price - koban)
+                ) : (
+                  <KobanAmount size={14}>{price}</KobanAmount>
+                )}
+              </span>
+            </div>
+            {selected && !owned[preview] ? (
+              <Button
+                className={styles.barButton}
+                disabled={!canAfford}
+                aria-label={`${t.wardrobe.buyAction} ${t.sets[preview].name}, ${t.koban.amount(price)}`}
+                onClick={() => setConfirming(true)}
+              >
+                {t.wardrobe.buyAction}
+              </Button>
+            ) : (
+              <Button
+                className={styles.barButton}
+                aria-label={`${t.wardrobe.wear(t.sets[preview].name)}, ${t.koban.amount(price)}`}
+                disabled={worn === preview}
+                onClick={() => void progressService.setWear(preview)}
+              >
+                {worn === preview ? t.wardrobe.inUse : t.wardrobe.wearAction}
+              </Button>
+            )}
+          </div>
         </footer>
       )}
       <BottomSheet
