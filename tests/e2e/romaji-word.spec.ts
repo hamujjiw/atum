@@ -37,43 +37,46 @@ test('ReadingWord tanpa romaji memisahkan ん sebelum vokal dan y', async ({ pag
   await expect(page.locator('#word-regression rt')).toHaveText("pan'ya")
 })
 
-test('soal baca お金 menyembunyikan bacaan kanji saat romaji menyala', async ({ page }) => {
+test('soal baca お金 tidak menampilkan bantuan bacaan', async ({ page }) => {
   await page.goto('/_soal?say=お金')
   await page.evaluate(async () => {
     const reactPath = '/node_modules/.vite/deps/react.js'
     const domPath = '/node_modules/.vite/deps/react-dom_client.js'
     const exercisePath = '/src/components/exercises/ChoiceExercise.tsx'
-    const [{ default: React }, { default: ReactDOM }, { ChoiceExercise }] = await Promise.all([
+    const aidPath = '/src/hooks/useReadingAid.ts'
+    const [{ default: React }, { default: ReactDOM }, { ChoiceExercise }, aid] = await Promise.all([
       import(reactPath),
       import(domPath),
       import(exercisePath),
+      import(aidPath),
     ])
     const host = document.createElement('div')
     host.id = 'reading-regression'
     document.body.append(host)
     ReactDOM.createRoot(host).render(
-      React.createElement(ChoiceExercise, {
-        question: {
-          id: 'reading-money',
-          type: 'L04',
-          reading: true,
-          prompt: { id: 'uang', jp: 'お金' },
-          choices: ['おかね', 'やま', 'かわ'],
-          answer: 'おかね',
-          items: [],
-        },
-        checked: false,
-        selected: null,
-        onSelect: () => {},
-        autoAudio: false,
-      }),
+      React.createElement(
+        aid.AidContext,
+        { value: aid.EXERCISE_AID },
+        React.createElement(ChoiceExercise, {
+          question: {
+            id: 'reading-money',
+            type: 'L04',
+            reading: true,
+            prompt: { id: 'uang', jp: 'お金' },
+            choices: ['おかね', 'やま', 'かわ'],
+            answer: 'おかね',
+            items: [],
+          },
+          checked: false,
+          selected: null,
+          onSelect: () => {},
+          autoAudio: false,
+        }),
+      ),
     )
   })
-  const prompt = page.locator('#reading-regression ruby').filter({ hasText: '金' })
-  await expect(prompt).toBeVisible()
-  await expect(prompt.locator('rt')).toHaveText('kane')
-  await expect(prompt.locator('rt')).toBeHidden()
-  await expect(page.locator('#reading-regression rt').filter({ hasText: /^o$/ })).toBeVisible()
+  await expect(page.locator('#reading-regression').getByText('お金', { exact: true })).toBeVisible()
+  await expect(page.locator('#reading-regression ruby, #reading-regression rt')).toHaveCount(0)
 })
 
 test('romaji mengikuti kata, bukan kana atau bagian kanji', () => {

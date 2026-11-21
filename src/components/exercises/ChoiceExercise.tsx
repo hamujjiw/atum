@@ -9,13 +9,7 @@ import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import {
-  itemsById,
-  kanaOfRomaji,
-  kanaTexts,
-  pictureOf,
-  readingOf,
-} from '@/services/local/contentService'
+import { itemsById, kanaOfRomaji, kanaTexts, pictureOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
 import { Utterance } from './Utterance'
@@ -399,11 +393,6 @@ export function ChoiceExercise({
                 >
                   {label(choice)}
                 </span>
-                {jp && introducing && question.type === 'L02' && kanaTexts.has(choice) && (
-                  <span className={styles.choiceHint} lang="id">
-                    {readingOf(choice)}
-                  </span>
-                )}
               </ChoiceButton>
             )
           })}

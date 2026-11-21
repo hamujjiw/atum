@@ -5,15 +5,15 @@ import { useAppState } from './useAppState'
 
 interface Aid {
   romaji: boolean
+  furigana: boolean
   taps: boolean
   audio: boolean
 }
 
-export const FULL_AID: Aid = { romaji: true, taps: true, audio: true }
-/** Tes penempatan: romaji dan arti ketuk dimatikan supaya tidak membocorkan jawaban. */
-export const PLACEMENT_AID: Aid = { romaji: false, taps: false, audio: true }
-/** Bagian "Tanpa bantuan" di akhir ulangan: tanpa romaji, arti ketuk, dan suara. */
-export const NO_AID: Aid = { romaji: false, taps: false, audio: false }
+export const FULL_AID: Aid = { romaji: true, furigana: true, taps: true, audio: true }
+export const EXERCISE_AID: Aid = { ...FULL_AID, romaji: false, furigana: false }
+export const PLACEMENT_AID: Aid = { ...EXERCISE_AID, taps: false }
+export const NO_AID: Aid = { ...PLACEMENT_AID, audio: false }
 
 export const AidContext = createContext<Aid>(FULL_AID)
 
@@ -33,9 +33,12 @@ export interface Reading {
 /** Bantuan baca yang berlaku di tampilan ini, dari pengaturan Romaji dan Furigana serta konteks bantuan. */
 export function useReading(): Reading {
   const { user } = useAppState()
-  const { romaji } = useAid()
+  const { romaji, furigana } = useAid()
   const romajiShown = romaji && aidOn(user?.settings.romaji)
-  return { romaji: romajiShown, furigana: !romajiShown && aidOn(user?.settings.furigana) }
+  return {
+    romaji: romajiShown,
+    furigana: furigana && !romajiShown && aidOn(user?.settings.furigana),
+  }
 }
 
 /** Furigana surat Tegami: semua kata berkanji, kalau pengaturan Furigana menyala. */

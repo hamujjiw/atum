@@ -136,7 +136,7 @@ export function HintText({
   reading: readingOverride,
   className,
 }: HintTextProps) {
-  const { taps } = useAid()
+  const { taps, furigana: readingAid } = useAid()
   const hints = hintsProp && taps
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
@@ -250,11 +250,14 @@ export function HintText({
                 >
                   {gloss.meaning}
                   {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
-                  {gloss.kana && !showRuby && word.units.some((unit) => unit.kind === 'kanji') && (
-                    <span className={styles.reading} lang="ja">
-                      {gloss.kana}
-                    </span>
-                  )}
+                  {readingAid &&
+                    gloss.kana &&
+                    !showRuby &&
+                    word.units.some((unit) => unit.kind === 'kanji') && (
+                      <span className={styles.reading} lang="ja">
+                        {gloss.kana}
+                      </span>
+                    )}
                 </span>
               )}
             </button>
