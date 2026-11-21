@@ -87,9 +87,10 @@ export function gradePaw02Write(question: Paw02Write, value: string): Paw02Grade
   if (at === -1 && target !== 'ask') return target
   const noun = phrase.slice(at + 1)
   const owner = at === -1 ? '' : phrase.slice(0, at)
-  const possessive = target === 'also' ? owner.lastIndexOf('の') : -1
+  const subjectNoun =
+    target === 'also' && subject === 'friend' ? owner.replace(/^(?:わたし|私)の/u, '') : owner
   const matchingSubject = subject
-    ? isWord(owner, subject) || (possessive > 0 && isWord(owner.slice(possessive + 1), subject))
+    ? isWord(subjectNoun, subject)
     : owner !== 'わたし' && !isWord(owner, 'self')
   if (!matchingSubject) return target
   return isWord(noun, predicate) ? 'correct' : 'role'
