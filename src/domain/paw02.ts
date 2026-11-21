@@ -71,35 +71,28 @@ function isWord(value: string, key: string) {
 type Paw02Grade = 'correct' | 'ask' | 'relation' | 'also' | 'role' | 'clarify'
 
 export function gradePaw02Write(question: Paw02Write, value: string): Paw02Grade {
-  const clauses = normalize(value)
+  const [clause, ...extra] = normalize(value)
     .split(/[。.!！？?]+/u)
     .filter(Boolean)
-  if (!clauses.length || clauses.some((clause) => !japanese.test(clause))) return 'clarify'
+  if (!clause || extra.length || !japanese.test(clause)) return 'clarify'
   const { target, subject, predicate } = question
   const ending = target === 'ask' ? 'ですか' : 'です'
+  if (!clause.endsWith(ending)) return target
   const particle = target === 'also' ? 'も' : target === 'relation' ? 'の' : 'は'
-  const parsed = clauses.flatMap((clause) => {
-    if (!clause.endsWith(ending)) return []
-    const body = clause.slice(0, -ending.length)
-    // Explicit subjects are optional in an identity question; a name before は is optional
-    // when introducing a relationship. The owner of a relationship still has to be present.
-    const phrase = target === 'relation' ? body.replace(/^.+?は(?=.+の)/u, '') : body
-    const at = phrase.lastIndexOf(particle)
-    if (at === -1) return target === 'ask' ? [{ noun: phrase, owner: '' }] : []
-    return [{ noun: phrase.slice(at + 1), owner: phrase.slice(0, at) }]
-  })
-  const matchingSubject = parsed.filter(({ owner }) =>
-    subject
-      ? isWord(owner, subject) ||
-        (target === 'also' &&
-          owner.lastIndexOf('の') > 0 &&
-          isWord(owner.slice(owner.lastIndexOf('の') + 1), subject))
-      : owner !== 'わたし' && !isWord(owner, 'self'),
-  )
-  if (clauses.length > 1 && matchingSubject.length > 1) return 'clarify'
-  if (matchingSubject.some(({ noun }) => isWord(noun, predicate))) return 'correct'
-  if (matchingSubject.length) return 'role'
-  return target
+  const body = clause.slice(0, -ending.length)
+  // Explicit subjects are optional in an identity question; a name before は is optional
+  // when introducing a relationship. The owner of a relationship still has to be present.
+  const phrase = target === 'relation' ? body.replace(/^.+?は(?=.+の)/u, '') : body
+  const at = phrase.lastIndexOf(particle)
+  if (at === -1 && target !== 'ask') return target
+  const noun = phrase.slice(at + 1)
+  const owner = at === -1 ? '' : phrase.slice(0, at)
+  const possessive = target === 'also' ? owner.lastIndexOf('の') : -1
+  const matchingSubject = subject
+    ? isWord(owner, subject) || (possessive > 0 && isWord(owner.slice(possessive + 1), subject))
+    : owner !== 'わたし' && !isWord(owner, 'self')
+  if (!matchingSubject) return target
+  return isWord(noun, predicate) ? 'correct' : 'role'
 }
 
 export function paw02Example({ target, subject, predicate }: Paw02Write) {

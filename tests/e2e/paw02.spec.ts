@@ -256,3 +256,13 @@ test('Paw 02 grading distinguishes a statement, a relationship and “too”', (
   expect(gradePaw02Write(also, '友達は学生です')).toBe('also')
   expect(gradePaw02Write(also, '友達も学生です。友達も先生です。')).toBe('clarify')
 })
+
+test('Paw 02 grading rejects extra clauses in a single-answer prompt', () => {
+  const review = paw02.steps
+    .flatMap((step) => step.exercises)
+    .find((entry) => entry.key === 'review-also')
+  if (review?.kind !== 'write') throw new Error('Missing review production prompt')
+  expect(gradePaw02Write(review, '私も先生です。')).toBe('correct')
+  expect(gradePaw02Write(review, '私も先生です。私は先生じゃないです')).toBe('clarify')
+  expect(gradePaw02Write(review, '私は学生です。私も先生です')).toBe('clarify')
+})
