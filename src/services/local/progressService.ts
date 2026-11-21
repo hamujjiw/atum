@@ -37,13 +37,7 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
-import {
-  pawEvidence,
-  pawReviewReady,
-  pawStepId,
-  pawStepWordIds,
-  type PawStep,
-} from '@/domain/paw01'
+import { pawEvidence, pawReviewReady, pawStepId } from '@/domain/paw01'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -189,7 +183,9 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
 }
 
 export function finishPawStep(
-  step: PawStep,
+  pawId: string,
+  step: { key: string; exercises: { key: string; kind: string; words?: string[] }[] },
+  newItemIds: string[],
   result: {
     answers: { questionId: string; itemIds: string[]; correct: boolean; itemResults?: boolean[] }[]
     accuracy: number
@@ -208,12 +204,16 @@ export function finishPawStep(
   const now = Date.now()
   const state = store.getState()
   const { progress } = state
-  if ((review && !pawReviewReady(progress)) || !passed || pawEvidence(progress, step.key))
+  if (
+    (review && !pawReviewReady(progress, undefined, pawId)) ||
+    !passed ||
+    pawEvidence(progress, step.key, pawId)
+  )
     return null
 
-  const lessonId = pawStepId(step.key)
+  const lessonId = pawStepId(step.key, pawId)
   const weights = step.exercises.map((question) =>
-    question.kind === 'match' ? question.words.length : 1,
+    question.kind === 'match' ? (question.words?.length ?? 1) : 1,
   )
   const reviewed = weights.reduce((total, count) => total + count, 0)
   const recalled = weights.reduce((total, count, index) => total + (correct[index] ? count : 0), 0)
@@ -232,7 +232,7 @@ export function finishPawStep(
       xp: review ? reviewXp(recalled) : lessonXp(result.perfect),
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
       reviews: review ? reviewed : 0,
-      newItemIds: pawStepWordIds(step),
+      newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
       koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],
     },

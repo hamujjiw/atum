@@ -4,6 +4,7 @@ import { checkLocale } from './i18n/check.mjs'
 import { readingGaps } from './reading-audit.mjs'
 import { sweepReadings } from './reading-sweep.mjs'
 import { checkPaw01 } from './check-paw01.mjs'
+import { checkPaw02 } from './check-paw02.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -15,6 +16,7 @@ const problems = checkPaw01(paw)
 const pilotClips = JSON.parse(
   readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
 ).clips
+problems.push(...checkPaw02(read('paw-02.json'), paw, pilotClips))
 const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))
 for (const step of paw.steps) {
   const lines = [

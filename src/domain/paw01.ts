@@ -36,7 +36,7 @@ export const paw01 = data as {
   steps: PawStep[]
 }
 export const pawWords = Object.fromEntries(paw01.words.map((word) => [word.key, word]))
-export const pawStepId = (key: string) => `${paw01.id}:${key}`
+export const pawStepId = (key: string, id = paw01.id) => `${id}:${key}`
 export const pawWordId = (key: string) => `vocab:${paw01.id}:${key}`
 
 export const pawStepWordIds = (step: PawStep) =>
@@ -47,13 +47,13 @@ export function pawLine({ pattern, topic, predicate }: Line): string {
   return `${pawWords[topic]?.jp}${particle}${pawWords[predicate]?.jp}${ending}`
 }
 
-export function pawEvidence(progress: ProgressDoc, step: string) {
-  const evidence = progress.lessons[pawStepId(step)]
+export function pawEvidence(progress: ProgressDoc, step: string, id = paw01.id) {
+  const evidence = progress.lessons[pawStepId(step, id)]
   return evidence?.sessionsDone === 1 ? evidence : undefined
 }
 
-export function pawReviewReady(progress: ProgressDoc, today = localDate()): boolean {
-  const palm = pawEvidence(progress, 'palm')
+export function pawReviewReady(progress: ProgressDoc, today = localDate(), id = paw01.id): boolean {
+  const palm = pawEvidence(progress, 'palm', id)
   return palm?.completedAt != null && today > localDate(palm.completedAt)
 }
 

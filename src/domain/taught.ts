@@ -2,7 +2,8 @@ import fukuokaMap from '../../content/migrations/fukuoka-v10.json' with { type: 
 import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { type: 'json' }
 import type { Course, UnitMeta } from './content'
 import { allUnits } from './courseView'
-import { paw01, pawEvidence, pawStepWordIds } from './paw01'
+import { pawEvidence } from './paw01'
+import { pawTeaching } from './pawSteps'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -39,8 +40,8 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
  */
 export function taughtItems(course: Course, progress: ProgressDoc): Set<string> {
   const taught = new Set<string>()
-  for (const step of paw01.steps) {
-    if (pawEvidence(progress, step.key)) pawStepWordIds(step).forEach((id) => taught.add(id))
+  for (const { id, key, items } of pawTeaching) {
+    if (pawEvidence(progress, key, id)) items.forEach((item) => taught.add(item))
   }
   let beforePosition = true
   for (const unit of allUnits(course)) {

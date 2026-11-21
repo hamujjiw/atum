@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 import core  # noqa: E402
 import letters  # noqa: E402
 from paw01 import PAW01  # noqa: E402
+from paw02 import PAW02  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
@@ -251,6 +252,7 @@ def rendered():
 
 def write(root):
     dump(f'{root}/paw-01.json', PAW01)
+    dump(f'{root}/paw-02.json', PAW02)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
     letters_data = letters.compile_letters(units)

@@ -1,29 +1,22 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { paw02 } from '@/domain/paw02'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
-import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Jp } from '@/components/ui'
 import type { Card, Question, TypeQuestion } from '@/domain/content'
 import {
   gradePawWrite,
   paw01,
   pawCorrection,
-  pawEvidence,
   pawLine,
-  pawReviewReady,
+  pawStepWordIds,
   pawWordId,
   pawWords,
   type PawStep,
 } from '@/domain/paw01'
-import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
-import { finishPawStep } from '@/services/local/progressService'
-import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { resultStats, newItemsText } from './format'
-import { NotReady } from './NotReady'
-import { Summary, SummaryButton } from './Summary'
+import { PawFlow } from './PawFlow'
 
 const copy = t.paw01
 const local = (text: { id: string; en: string }) => text[localeService.locale]
@@ -105,7 +98,6 @@ const sessions = paw01.steps.map((step) => ({
   cards: cardsFor(step),
   questions: questionsFor(step),
 }))
-const questionTotal = sessions.reduce((total, { questions }) => total + questions.length, 0)
 
 function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
   const original = step.exercises.find((entry) => entry.key === question.id)
@@ -143,82 +135,19 @@ function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
 
 export function PawLesson() {
   const navigate = useNavigate()
-  const { progress } = useAppState()
-  const [section, setSection] = useState(() => {
-    const next = paw01.steps.findIndex(({ key }) => !pawEvidence(progress, key))
-    return next === -1 ? paw01.steps.length : next
-  })
-  const [attempt, setAttempt] = useState(0)
-  const [result, setResult] = useState<{ play: PlayerResult; outcome: Outcome | null }>()
-  const step = paw01.steps[section]
-  const session = sessions[section]
-
-  const exit = () => navigate('/belajar')
-  if (!step || !session) return <NotReady message={copy.mastered} />
-  if (step.key === 'review' && !pawReviewReady(progress)) return <NotReady message={copy.wait} />
-  if (result) {
-    const { play, outcome } = result
-    if (!outcome) {
-      return (
-        <NotReady
-          message={copy.productionRetry}
-          action={{
-            label: copy.sectionRetry,
-            onClick: () => {
-              setAttempt(attempt + 1)
-              setResult(undefined)
-            },
-          }}
-        />
-      )
-    }
-    return (
-      <Summary
-        title={play.perfect ? t.summary.perfectTitle : t.summary.title}
-        subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
-        perfect={play.perfect}
-        outcome={outcome}
-        stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
-        items={newItemsText(outcome.newItems)}
-        actions={
-          <SummaryButton
-            onClick={() => {
-              setSection(section + 1)
-              setAttempt(0)
-              setResult(undefined)
-            }}
-          >
-            {t.common.continue}
-          </SummaryButton>
-        }
-      />
-    )
-  }
-
-  const completedQuestions = sessions
-    .slice(0, section)
-    .reduce((total, { questions }) => total + questions.length, 0)
   return (
-    <LessonPlayer
-      key={`${step.key}:${attempt}`}
-      cards={session.cards}
-      questions={session.questions}
-      items={itemsById}
-      fixedTeaching
-      centerExercises
-      label={copy.title}
-      progressRange={[
-        completedQuestions / questionTotal,
-        (completedQuestions + session.questions.length) / questionTotal,
-      ]}
-      retryMistakes={false}
-      retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
-      gradeTyped={(question, value) => gradeTyped(step, question, value)}
-      onExit={exit}
-      onFinish={(result) => {
-        const play = attempt > 0 ? { ...result, perfect: false } : result
-        setResult({ play, outcome: finishPawStep(step, play) })
+    <PawFlow
+      id={paw01.id}
+      title={copy.title}
+      next={{
+        label: local(paw02.title),
+        onClick: () => navigate('/pelajaran/paw-02'),
       }}
+      steps={paw01.steps}
+      sessions={sessions}
+      items={itemsById}
+      taught={(index) => pawStepWordIds(paw01.steps[index]!)}
+      gradeTyped={(index, question, value) => gradeTyped(paw01.steps[index]!, question, value)}
     />
   )
 }

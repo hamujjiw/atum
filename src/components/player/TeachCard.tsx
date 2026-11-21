@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Button, Card, Icon, Jp } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -191,7 +192,11 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
             className={glyph ? styles.kana : styles.word}
             style={glyph ? undefined : { fontSize: `var(${JP_TOKEN[wordSize]})` }}
           >
-            {item.jp}
+            {item.type === 'kanji' && item.kana ? (
+              <KanjiRuby text={item.jp} kana={item.kana} />
+            ) : (
+              item.jp
+            )}
           </Jp>
           {item.type === 'kanji' ? (
             <KanjiFacts item={item} />
