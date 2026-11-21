@@ -342,6 +342,33 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await expect(page.getByRole('progressbar', { name: '5 dari 104 huruf dipelajari' })).toBeVisible()
 })
 
+test('huruf: kanji menu signs use their own reading without changing lesson vocabulary', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    delete state.srs.items['kanji:中']
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await button(page, /^中[,、]/).click()
+  const menu = page.getByRole('listitem').filter({ hasText: /Menu restoran.*porsi sedang/ })
+  await expect(menu.locator('rt')).toHaveText('ちゅう')
+
+  const lessonWord = await page.evaluate(async () => {
+    const contentPath = '/src/services/local/contentService.ts'
+    const hintsPath = '/src/domain/hints.ts'
+    const { displayGlossary } = await import(/* @vite-ignore */ contentPath)
+    const { tokenize } = await import(/* @vite-ignore */ hintsPath)
+    return tokenize('かばんの中に本やケータイがあります。', displayGlossary).find(
+      ({ text }: { text: string }) => text === '中',
+    )?.gloss
+  })
+  expect(lessonWord).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
+})
+
 test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
   await tab(page, 'Huruf').click()
