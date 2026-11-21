@@ -461,6 +461,28 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
   }
 })
 
+test('huruf: tes baca tidak memberi furigana pada gabungan kanji yang sudah dikenal', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.999
+  })
+  const state = accountState('new')
+  for (const [char, lvl] of [
+    ['人', 1],
+    ['今', 1],
+    ['日', 2],
+  ] as const)
+    state.srs.items[`kanji:${char}`] = { lvl, due: 0, ok: 1, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/latihan-kana/kanji')
+  await playUntil(page, /^Pilih cara bacanya$/)
+  const prompt = page.locator('[class*="bubbleStack"] [lang="ja"]')
+  await expect(prompt).toContainText('今日')
+  await expect(prompt.locator('rt')).toHaveCount(0)
+  await expect(page.getByRole('group', { name: 'Jawabanmu' }).getByText('きょう')).toBeVisible()
+})
+
 test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
   const lessonItems = await page.evaluate(

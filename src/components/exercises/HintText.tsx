@@ -7,7 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import type { Gloss } from '@/domain/hints'
+import { hasKanji, type Gloss } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import {
   readingLetters,
@@ -40,6 +40,11 @@ interface HintTextProps {
 
 const isMarkOnly = (word: WordLetters) =>
   word.units.length > 0 && word.units.every((unit) => unit.kind === 'mark' || unit.kind === 'space')
+
+const needsFurigana = (unit: LetterUnit, learnedKanji?: ReadonlySet<string> | null) =>
+  unit.kind === 'kanji' &&
+  (!learnedKanji ||
+    [...unit.text].some((char) => hasKanji(char) && char !== '々' && !learnedKanji.has(char)))
 
 /**
  * Satu huruf (atau satu kanji, atau satu tanda baca) beserta bacaannya tepat di atasnya. Kalau bacaan tampil
@@ -97,7 +102,7 @@ function Letters({
       unit={unit}
       reading={reading}
       hideKanji={hideKanji}
-      ruby={ruby && !(unit.kind === 'kanji' && learnedKanji?.has(unit.text))}
+      ruby={ruby && (unit.kind !== 'kanji' || needsFurigana(unit, learnedKanji))}
     />
   ))
 }
@@ -124,8 +129,7 @@ export function ReadingWord({
     )
   }, [text, kana, romaji, reading.romaji])
   return units.map((unit, index) =>
-    (unit.kind === 'kanji' && !learnedKanji?.has(unit.text)) ||
-    (reading.romaji && unit.kind === 'kana') ? (
+    needsFurigana(unit, learnedKanji) || (reading.romaji && unit.kind === 'kana') ? (
       <ruby key={index}>
         {unit.text}
         <rt
@@ -172,7 +176,7 @@ export function HintText({
   const reading = learnedKanji ? shownReading : (readingOverride ?? shownReading)
   const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
   const hasKanjiReading = words.some((word) =>
-    word.units.some((unit) => unit.kind === 'kanji' && !learnedKanji?.has(unit.text)),
+    word.units.some((unit) => needsFurigana(unit, learnedKanji)),
   )
   const hideKanji = !learnedKanji && !furigana
   const showRuby = reading.romaji || (reading.furigana && !hideKanji && hasKanjiReading)
