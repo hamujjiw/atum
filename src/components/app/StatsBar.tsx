@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Cat, Icon, Logo, ProgressRing } from '@/components/ui'
+import { Cat, Icon, Logo } from '@/components/ui'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
@@ -9,11 +9,7 @@ import { ShopButton } from './ShopButton'
 import styles from './App.module.css'
 
 export function XpIcon() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={styles.statIcon}>
-      <path d="M18.5 2 6 18.5h8.5L12.5 30 26 13h-9z" className={styles.bolt} />
-    </svg>
-  )
+  return <Icon name="bolt" size={26} className={styles.statIcon} />
 }
 
 export function StatsBar({
@@ -24,56 +20,41 @@ export function StatsBar({
   showLogo?: boolean
 }) {
   const stats = useStats()
-  const { goal, goalDone } = stats
   const hold = useRewardHold()
   const streak = stats.streak - hold.streak
   const xp = stats.xp - hold.xp
   const catName = useCatName()
-  const goalReached = goalDone >= goal
   return (
     <header className={styles.topbar}>
       {showLogo ? (
-        <Logo size="sm" />
+        <Link to="/profil" aria-label={t.nav.profile} data-reward-target="xp">
+          <Logo size="sm" />
+        </Link>
       ) : (
         <Link
           to="/profil"
           className={cx(styles.stat, styles.statCat)}
-          aria-label={t.home.catLabel(catName)}
+          aria-label={`${t.nav.profile}, ${t.home.catLabel(catName)}, ${t.home.xpLabel(xp)}`}
         >
-          <Cat face size={32} animated={false} label="" />
+          <span data-reward-target="xp">
+            <Cat face size={32} animated={false} label="" />
+          </span>
+          <span>{t.nav.profile}</span>
         </Link>
       )}
       <div className={styles.statGroup}>
-        <span
-          className={styles.stat}
-          role="img"
-          aria-label={t.home.dailyGoalAria(Math.min(goalDone, goal), goal)}
-        >
-          <ProgressRing
-            value={goalDone / Math.max(1, goal)}
-            size={26}
-            strokeWidth={5}
-            tone={goalReached ? 'success' : 'streak'}
-          />
-        </span>
         <button
           type="button"
           className={cx(styles.stat, streak > 0 ? styles.statStreak : styles.statOff)}
           aria-label={t.home.streakLabel(streak)}
-          data-reward-target="streak"
           onClick={onStreak}
         >
           <Icon name="flame" size={26} />
-          {streak}
+          <span className={styles.statText}>
+            <span className={styles.statLabel}>{t.home.streakName}</span>
+            <span data-reward-target="streak">{formatNumber(streak)}</span>
+          </span>
         </button>
-        <span
-          className={cx(styles.stat, styles.statXp)}
-          aria-label={t.home.xpLabel(xp)}
-          data-reward-target="xp"
-        >
-          <XpIcon />
-          {formatNumber(xp)}
-        </span>
         <ShopButton />
       </div>
     </header>
