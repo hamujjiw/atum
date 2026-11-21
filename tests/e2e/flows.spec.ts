@@ -912,6 +912,12 @@ for (const mistake of [false, true]) {
     if (mistake) await drawStroke(page, 0, true)
     await drawStroke(page, 0)
     await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+    const nativeDragAllowed = await canvas.evaluate((svg) =>
+      [svg, svg.querySelector('[class*="traceDone"]')!].map((target) =>
+        target.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true })),
+      ),
+    )
+    expect(nativeDragAllowed).toEqual([false, false])
     await drawStroke(page, 1)
     await expect(button(page, 'Lanjut')).toBeVisible()
     await expect(page.getByText(/Hurufnya jadi, tapi/)).toHaveCount(0)

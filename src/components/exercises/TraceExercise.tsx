@@ -102,6 +102,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
         className={cx(styles.traceCanvas, shake && styles.traceShake)}
         role="img"
         aria-label={t.questions.traceArea(kana)}
+        onDragStart={(event) => event.preventDefault()}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
