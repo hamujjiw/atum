@@ -20,10 +20,9 @@ const OPEN_MS = 1100
 type Stage = 'offer' | 'opening' | 'reading'
 
 /**
- * Pop-up surat baru di Belajar. Sama dengan tawaran ngobrol (muncul saat peta tenang, Nanti saja menundanya),
- * tetapi didahulukan dan paling banyak satu pop-up per kali buka peta (`onShown` memberi tahu Home).
+ * Pop-up surat baru di Belajar, muncul saat peta tenang. Nanti saja menundanya.
  */
-export function LetterOffer({ ready, onShown }: { ready: boolean; onShown: () => void }) {
+export function LetterOffer({ ready }: { ready: boolean }) {
   const offer = useLetterOffer()
   const navigate = useNavigate()
   const [shown, setShown] = useState(false)
@@ -38,10 +37,6 @@ export function LetterOffer({ ready, onShown }: { ready: boolean; onShown: () =>
     const id = window.setTimeout(() => setShown(true), reducedMotion() ? 0 : POP_DELAY_MS)
     return () => window.clearTimeout(id)
   }, [ready, pending, current])
-
-  useEffect(() => {
-    if (shown) onShown()
-  }, [shown, onShown])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 

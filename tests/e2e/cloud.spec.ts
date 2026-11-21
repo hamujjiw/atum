@@ -338,8 +338,6 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   await page.waitForTimeout(2000)
   expect(server.writes.length).toBe(writes)
   expect(server.tables.profiles.get(RINA.id)?.display_name).toBe('Rina')
-  // Pelajar aktif punya obrolan yang menunggu: pop-up tawarannya ditutup dulu.
-  await button(page, 'Lain kali').click()
   await page.getByRole('button', { name: 'Kembali ke akunku' }).click()
   await expect(page.getByText(/Kamu sedang memakai data demo/)).toHaveCount(0)
   await expect

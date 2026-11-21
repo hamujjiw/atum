@@ -312,15 +312,6 @@
   line-height: var(--type-caption-leading);
 }
 
-/* Pop-up tawaran ngobrol: adegan dua kucing di sebuah tempat di atas jendela. */
-dialog.chatPop {
-  --offer-cat: 104px;
-}
-
-dialog.chatPop[open] {
-  animation: offer-pop var(--duration-slow) var(--ease-spring);
-}
-
 @keyframes offer-pop {
   from {
     opacity: 0;
@@ -328,61 +319,23 @@ dialog.chatPop[open] {
   }
 }
 
-.chatScene {
-  position: relative;
-  height: 168px;
-  overflow: hidden;
-}
-
-.chatSceneImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-  filter: var(--scene-dim);
-}
-
-.chatChip {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+.chatEntry {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-success-fill);
-  color: var(--color-on-color);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-}
-
-.chatCats {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 2px;
-  display: flex;
+  align-self: center;
   justify-content: center;
-  gap: 18%;
-}
-
-@media (min-width: 1024px) {
-  dialog.chatPop {
-    --offer-cat: 120px;
-  }
-
-  .chatScene {
-    height: 188px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  dialog.chatPop[open] {
-    animation: none;
-  }
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  cursor: pointer;
 }
 
 .demoReturn {

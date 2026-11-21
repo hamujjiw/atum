@@ -583,12 +583,7 @@ export const t: Strings = {
     delayedUnconfirmed: 'Order in a new place wasn’t confirmed on the first attempt.',
   },
   chat: {
-    offerChip: 'Chat',
-    offerTitle: (name: string) => `Wanna try chatting with ${name}?`,
-    offerBody: (unit: string) =>
-      `Use the sentences from Unit ${unit}. It's quick, about five turns.`,
-    start: 'Start chatting',
-    later: 'Maybe later',
+    homeEntry: (name: string) => `Chat with ${name}`,
     title: (name: string) => `Chat with ${name}`,
     close: 'Leave the chat',
     musicOn: 'Turn music on',
