@@ -2,6 +2,7 @@ import { expect, test, type Page } from './base.ts'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
+import { accountState, type Account } from './accounts.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
 test.use({ baseURL: 'http://localhost:5198' })
@@ -81,6 +82,45 @@ async function signInWithEmail(page: Page, email: string, password: string) {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Kata sandi', { exact: true }).fill(password)
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+}
+
+for (const account of ['new', 'migrated'] as Account[]) {
+  test(`akun: asal kata surat terkirim dan ditarik kembali — ${account}`, async ({ page }) => {
+    const server = await fakeSupabase(page, [RINA])
+    const state = accountState(account)
+    seedProfile(server, RINA.id, 'Rina', state.user!.contentVersion)
+    server.seed('progress', {
+      user_id: RINA.id,
+      lessons: state.progress.lessons,
+      units: state.progress.units,
+      placement: null,
+      guest_lesson_used: false,
+    })
+    server.seed('srs', { user_id: RINA.id, items: state.srs.items })
+    await start(page)
+    await signInWithEmail(page, RINA.email, RINA.password)
+    await expect(page).toHaveURL(/\/belajar/)
+    await page.evaluate(async () => {
+      const path = '/src/services/local/progressService.ts'
+      const { progressService } = await import(path)
+      await progressService.saveWord('vocab:amerika')
+    })
+    await expect
+      .poll(() => server.tables.srs.get(RINA.id)?.items)
+      .toMatchObject({
+        'vocab:amerika': { savedFrom: 'letter' },
+      })
+    await page.evaluate(() => {
+      localStorage.removeItem('atum:v1')
+      localStorage.removeItem('atum:sync')
+    })
+    await page.reload()
+    await expect
+      .poll(async () => (await localState(page))?.srs.items['vocab:amerika']?.savedFrom)
+      .toBe('letter')
+    await page.goto('/ulangan')
+    await expect(page.getByRole('button', { name: 'Dengar アメリカ', exact: true })).toBeVisible()
+  })
 }
 
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {

@@ -168,7 +168,9 @@ export function LetterReader({
   const [turned, setTurned] = useState(false)
   const [pop, setPop] = useState<PopState | null>(null)
   /** Kata yang disimpan selama surat terbuka, dengan keadaan SRS sebelumnya untuk pembatalan. */
-  const [saved, setSaved] = useState<ReadonlyMap<string, SrsItem | null>>(new Map())
+  const [saved, setSaved] = useState<
+    ReadonlyMap<string, { item: SrsItem | null; word: SrsItem | null }>
+  >(new Map())
   const wrap = useRef<HTMLDivElement>(null)
   const popover = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
@@ -323,11 +325,12 @@ export function LetterReader({
 
   const toggleSave = (id: string) => {
     const next = new Map(saved)
-    if (saved.has(id)) {
-      void progressService.restoreWord(id, saved.get(id) ?? null)
+    const previous = saved.get(id)
+    if (previous) {
+      void progressService.restoreWord(id, previous.item, previous.word)
       next.delete(id)
     } else {
-      next.set(id, srs.items[id] ?? null)
+      next.set(id, { item: srs.items[id] ?? null, word: srs.words?.[id] ?? null })
       void progressService.saveWord(id)
     }
     setSaved(next)

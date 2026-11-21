@@ -22,7 +22,7 @@ export function ReviewSession() {
   const unitMeta = course.stages
     .flatMap((stage) => stage.units)
     .find((unit) => unit.id === params.get('unit'))
-  const [start] = useState(() => ({ srs: srs.items, now: Date.now() }))
+  const [start] = useState(() => ({ srs: srs.items, taught: srs.taught, now: Date.now() }))
   const pool = useAsync(async () => {
     const unitIds = unitMeta
       ? [unitMeta.id]
@@ -40,7 +40,7 @@ export function ReviewSession() {
     const voiced = audioService.hasVoice
     return unitMeta
       ? buildUnitPractice(unitMeta.items, start.srs, itemsById, pool.data ?? [], start.now, voiced)
-      : buildPractice(kind, start.srs, itemsById, start.now, voiced, pool.data ?? [])
+      : buildPractice(kind, start.srs, itemsById, start.now, voiced, pool.data ?? [], start.taught)
   }, [kind, start, unitMeta, pool.status, pool.data])
   const back = () => navigate(unitMeta ? '/belajar' : '/ulangan')
   const [outcome, setOutcome] = useState<ReviewOutcome | null>(null)

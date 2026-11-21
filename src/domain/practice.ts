@@ -69,7 +69,7 @@ export function practiceSize(
 
 /** Butir yang diulang di latihan jatuh tempo dan kata lemah. */
 function reviewIds(kind: PracticeKind, srs: Record<string, SrsItem>, now: number): string[] {
-  if (kind === 'due') return dueItemIds(srs, now).slice(0, REVIEW_SESSION_SIZE)
+  if (kind === 'due') return dueItemIds(srs, now)
   if (kind === 'weak') return weakestIds(srs)
   return []
 }
@@ -98,6 +98,7 @@ export function buildPractice(
   now: number,
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
+  fallbackIds: readonly string[] = [],
 ): Question[] {
   srs = inCourse(srs, dictionary)
   const all = Object.values(dictionary)
@@ -105,7 +106,15 @@ export function buildPractice(
   const words = learnedWords(srs, dictionary)
 
   if (kind === 'due' || kind === 'weak') {
-    return buildReviewQuestions(reviewIds(kind, srs, now), srs, dictionary, voiced, pool)
+    const questions = buildReviewQuestions(
+      reviewIds(kind, srs, now),
+      srs,
+      dictionary,
+      voiced,
+      pool,
+      fallbackIds,
+    )
+    return kind === 'due' ? questions.slice(0, REVIEW_SESSION_SIZE) : questions
   }
 
   if (kind === 'pairs') {
