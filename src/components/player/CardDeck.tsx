@@ -183,22 +183,24 @@ function PatternExample({
   )
   return (
     <div className={styles.patternExample}>
-      <div className={styles.patternSentence}>
-        {aid || (taps && glosses.size > 0) ? (
-          <button
-            type="button"
-            className={styles.patternHint}
-            aria-label={`${t.teach.hint}: ${example.jp}`}
-            aria-haspopup="dialog"
-            onClick={() => setShowMeanings(true)}
-          >
-            {sentence}
-          </button>
-        ) : (
-          sentence
-        )}
+      <div className={styles.patternRow}>
+        <div className={styles.patternSentence}>
+          {aid || (taps && glosses.size > 0) ? (
+            <button
+              type="button"
+              className={styles.patternHint}
+              aria-label={`${t.teach.hint}: ${example.jp}`}
+              aria-haspopup="dialog"
+              onClick={() => setShowMeanings(true)}
+            >
+              {sentence}
+            </button>
+          ) : (
+            sentence
+          )}
+        </div>
+        <ListenButton text={example.audioText} label={`${t.common.listen} ${example.jp}`} />
       </div>
-      <ListenButton text={example.audioText} label={`${t.common.listen} ${example.jp}`} />
       <p className={styles.patternMeaning}>{example.meaning}</p>
       <BottomSheet open={showMeanings} onClose={() => setShowMeanings(false)} title={t.teach.hint}>
         <div className={styles.patternAid}>

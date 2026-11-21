@@ -72,6 +72,11 @@ for (const account of ['new', 'migrated'] as const) {
           const audioBox = (await audio.boundingBox())!
           const sentence = row.locator('[lang="ja"][data-lines]')
           const sentenceBox = (await sentence.boundingBox())!
+          const group = (await audio.locator('..').boundingBox())!
+          // Kalimat dan suara satu kelompok rapat pada sumbu tengah, bukan dua ujung baris.
+          expect(Math.abs(group.x + group.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(1)
+          expect(audioBox.x - sentenceBox.x - sentenceBox.width).toBeGreaterThanOrEqual(7)
+          expect(audioBox.x - sentenceBox.x - sentenceBox.width).toBeLessThanOrEqual(9)
           const lineHeight = await sentence.evaluate((element) =>
             parseFloat(getComputedStyle(element).lineHeight),
           )

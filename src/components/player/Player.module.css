@@ -468,13 +468,14 @@
 .patternHint {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-width: var(--tap-min);
   max-width: 100%;
   min-height: var(--tap-min);
   padding: 0;
   color: inherit;
   font: inherit;
-  text-align: start;
+  text-align: center;
 }
 
 .patternGlosses {
@@ -510,10 +511,18 @@
 }
 
 .patternExample {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-2);
+}
+
+.patternRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
 }
 
 .patternSentence {
@@ -524,7 +533,7 @@
 }
 
 .patternMeaning {
-  grid-column: 1 / -1;
+  width: 100%;
   color: var(--color-text-muted);
   text-align: center;
 }
