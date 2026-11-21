@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
-import { Button, Icon, IconButton } from '@/components/ui'
+import page from '@/components/app/Page.module.css'
+import exercise from '@/components/exercises/Exercises.module.css'
+import { SpeakerCat } from '@/components/exercises/Speech'
+import player from '@/components/player/Player.module.css'
+import { Button, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/components/ui'
 import {
   kanaAnswerCorrect,
   kanaPassed,
@@ -15,10 +19,12 @@ import {
 } from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
+import { cx } from '@/lib/cx'
 import { audioService, localeService, progressService } from '@/services'
 import { kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaStage.module.css'
+import board from './KanaTable.module.css'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
 const copy = t.kanaGate
@@ -67,27 +73,24 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
 
   if (mode === 'learn') {
     return (
-      <main className={styles.screen}>
-        <Header back={KANA_STAGE_PATH} />
-        <h1>{copy.learn}</h1>
-        <p>{copy.progress(KANA_GROUPS.length - remaining.length, KANA_GROUPS.length)}</p>
-        {scripts.map((script) => (
-          <section key={script} className={styles.list}>
-            <h2>{copy.script[script]}</h2>
-            {KANA_GROUPS.filter((group) => group.script === script).map((group) => (
-              <Link key={group.id} className={styles.row} to={groupPath(group)}>
-                <span>
-                  <MixedText text={copy.groups[group.family]} />
-                </span>
-                {evidence.passed[group.id] && (
-                  <span className={styles.passed}>
-                    <Icon name="check" size={17} /> {copy.doneGroup}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </section>
-        ))}
+      <main className={styles.page}>
+        <Header back={KANA_STAGE_PATH} title={copy.learn} />
+        <div className={page.page}>
+          <ProgressBar
+            value={(KANA_GROUPS.length - remaining.length) / KANA_GROUPS.length}
+            label={copy.progress(KANA_GROUPS.length - remaining.length, KANA_GROUPS.length)}
+          />
+          {scripts.map((script) => (
+            <section key={script} className={board.section}>
+              <h2 className={page.sectionLabel}>{copy.script[script]}</h2>
+              <div className={page.list}>
+                {KANA_GROUPS.filter((group) => group.script === script).map((group) => (
+                  <GroupLink key={group.id} group={group} passed={evidence.passed[group.id]} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </main>
     )
   }
@@ -110,27 +113,55 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     )
 
   return (
-    <main className={styles.screen} data-step>
-      <h1>{copy.title}</h1>
-      <p>{copy.intro}</p>
-      <div className={styles.actions}>
-        <Button block onClick={() => navigate(learnPath)}>
-          {copy.learn}
-        </Button>
-        <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
-          {copy.test}
-        </Button>
-      </div>
-    </main>
+    <LearningHandoff title={copy.title} detail={copy.intro} mood="idle">
+      <Button block onClick={() => navigate(learnPath)}>
+        {copy.learn}
+      </Button>
+      <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
+        {copy.test}
+      </Button>
+    </LearningHandoff>
   )
 }
 
-function Header({ back, children }: { back: string; children?: string }) {
+function GroupLink({
+  group,
+  passed,
+  showScript,
+}: {
+  group: KanaGroup
+  passed?: boolean
+  showScript?: boolean
+}) {
+  return (
+    <Link className={cx(page.row, page.rowButton)} to={groupPath(group)}>
+      <span className={styles.grow}>
+        {showScript && `${copy.script[group.script]} · `}
+        <span>
+          <MixedText text={copy.groups[group.family]} />
+        </span>
+      </span>
+      {passed ? (
+        <span className={cx(page.chip, styles.passed)}>
+          <Icon name="check" size={16} /> {copy.doneGroup}
+        </span>
+      ) : (
+        <Icon name="chevronRight" size={18} className={page.muted} />
+      )}
+    </Link>
+  )
+}
+
+function Header({ back, title }: { back: string; title?: string }) {
   const navigate = useNavigate()
   return (
-    <header className={styles.header}>
+    <header className={page.topBar}>
       <IconButton icon="chevronLeft" label={copy.back} onClick={() => navigate(back)} />
-      {children && <span>{children}</span>}
+      {title && (
+        <h1 className={page.topTitle}>
+          <MixedText text={title} />
+        </h1>
+      )}
     </header>
   )
 }
@@ -147,59 +178,62 @@ function KanaGroupLesson({ group }: { group: KanaGroup }) {
       ? kanaTable[group.script][section[family]]
       : []
   return (
-    <main className={styles.screen}>
-      <Header back={learnPath}>{copy.script[group.script]}</Header>
-      <h1>
-        <MixedText text={copy.groups[group.family]} />
-      </h1>
-      <p>
-        <MixedText text={copy.explanations[group.id]} />
-      </p>
-      {rows.length > 0 && (
-        <div className={styles.chart} data-small={family === 'small'}>
-          {rows.flat().map((cell, index) =>
-            cell ? (
-              <button
-                key={cell.id}
-                type="button"
-                lang="ja"
-                onClick={() => audioService.play(cell.kana, { speaker: 'kana' })}
-              >
-                {cell.kana}
-              </button>
-            ) : (
-              <span key={index} />
-            ),
-          )}
-        </div>
-      )}
-      <ul className={styles.words}>
-        {group.banks
-          .flatMap((bank) =>
-            bank.filter(
-              (_, index) => index === 0 || (bank.length > 3 && index === bank.length - 1),
-            ),
-          )
-          .map(([word, id, en]) => (
-            <li key={word}>
-              <button type="button" onClick={() => audioService.play(word)}>
-                <span lang="ja">{word}</span>
-                <span>{localeService.locale === 'en' ? en : id}</span>
-                <Icon name="volume" size={19} />
-              </button>
-            </li>
-          ))}
-      </ul>
-      <Button
-        block
-        onClick={() => {
-          audioService.stop()
-          setTesting(true)
-          window.scrollTo(0, 0)
-        }}
-      >
-        {copy.checkGroup}
-      </Button>
+    <main className={styles.page}>
+      <Header back={learnPath} title={copy.groups[group.family]} />
+      <div className={page.page}>
+        <p className={cx(page.small, styles.center)}>
+          <MixedText text={copy.explanations[group.id]} />
+        </p>
+        {rows.length > 0 && (
+          <div className={cx(board.grid, family === 'small' && board.grid3)}>
+            {rows.flat().map((cell, index) =>
+              cell ? (
+                <button
+                  key={cell.id}
+                  type="button"
+                  className={cx(board.cell, styles.cell)}
+                  onClick={() => audioService.play(cell.kana, { speaker: 'kana' })}
+                >
+                  <Jp glyph className={board.kana}>
+                    {cell.kana}
+                  </Jp>
+                </button>
+              ) : (
+                <span key={index} />
+              ),
+            )}
+          </div>
+        )}
+        <ul className={page.list}>
+          {group.banks
+            .flatMap((bank) =>
+              bank.filter(
+                (_, index) => index === 0 || (bank.length > 3 && index === bank.length - 1),
+              ),
+            )
+            .map(([word, id, en]) => (
+              <li key={word}>
+                <Jp>{word}</Jp>
+                <span className={page.grow}>{localeService.locale === 'en' ? en : id}</span>
+                <IconButton
+                  icon="volume"
+                  label={`${copy.hear} ${word}`}
+                  onClick={() => audioService.play(word)}
+                />
+              </li>
+            ))}
+        </ul>
+        <Button
+          block
+          onClick={() => {
+            audioService.stop()
+            setTesting(true)
+            window.scrollTo(0, 0)
+          }}
+        >
+          {copy.checkGroup}
+        </Button>
+      </div>
     </main>
   )
 }
@@ -222,43 +256,46 @@ function KanaAttempt({ groups, back }: { groups: readonly KanaGroup[]; back: str
 
   if (result) {
     const canStart = kanaPassed(progress.kana)
+    if (!result.length)
+      return (
+        <LearningHandoff title={canStart ? copy.passed : copy.doneGroup}>
+          <Button
+            block
+            onClick={() => navigate(canStart ? KANA_STAGE_PATH : back, { replace: true })}
+          >
+            {t.common.continue}
+          </Button>
+        </LearningHandoff>
+      )
+
     const wrong = questions.flatMap((entry, i) =>
       kanaAnswerCorrect(entry, answers[i] ?? '') ? [] : [{ entry, typed: answers[i] ?? '' }],
     )
     return (
-      <main className={styles.screen}>
-        <Header back={back} />
-        <h1>{result.length ? copy.notYet : canStart ? copy.passed : copy.doneGroup}</h1>
-        {result.length > 0 && (
-          <ul className={styles.list}>
+      <main className={styles.page}>
+        <Header back={back} title={copy.notYet} />
+        <div className={page.page}>
+          <div className={page.list}>
             {KANA_GROUPS.filter((group) => result.includes(group.id)).map((group) => (
-              <li key={group.id}>
-                <Link className={styles.row} to={groupPath(group)}>
-                  <span>
-                    {copy.script[group.script]} · <MixedText text={copy.groups[group.family]} />
+              <GroupLink key={group.id} group={group} showScript />
+            ))}
+          </div>
+          {wrong.length > 0 && (
+            <ul className={page.list}>
+              {wrong.map(({ entry, typed }, i) => (
+                <li key={i}>
+                  <span className={cx(page.grow, styles.correction)} lang="ja">
+                    <Correction actual={typed} expected={entry.answer} />
                   </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        {wrong.length > 0 && (
-          <ul className={styles.list}>
-            {wrong.map(({ entry, typed }, i) => (
-              <li className={styles.correction} key={i}>
-                <span lang="ja">
-                  <Correction actual={typed} expected={entry.answer} />
-                </span>
-                <IconButton
-                  icon="volume"
-                  label={copy.hear}
-                  onClick={() => audioService.play(entry.answer)}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-        {result.length > 0 ? (
+                  <IconButton
+                    icon="volume"
+                    label={copy.hear}
+                    onClick={() => audioService.play(entry.answer)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
           <Button
             block
             onClick={() => {
@@ -275,46 +312,39 @@ function KanaAttempt({ groups, back }: { groups: readonly KanaGroup[]; back: str
           >
             {copy.tryAgain}
           </Button>
-        ) : (
-          <Button
-            block
-            onClick={() => navigate(canStart ? KANA_STAGE_PATH : back, { replace: true })}
-          >
-            {t.common.continue}
-          </Button>
-        )}
+        </div>
       </main>
     )
   }
 
   if (!question) return <Navigate to={back} replace />
+  if (!started)
+    return (
+      <LearningHandoff title={copy.test} detail={copy.questions(questions.length)} mood="idle">
+        <Button block onClick={() => setStarted(true)}>
+          {t.common.continue}
+        </Button>
+        <Button block variant="ghost" onClick={() => navigate(back)}>
+          {copy.back}
+        </Button>
+      </LearningHandoff>
+    )
+
   return (
-    <main className={styles.screen} data-step>
-      <Header back={back}>
-        {started ? copy.progress(answers.length + 1, questions.length) : undefined}
-      </Header>
-      {started ? (
-        <KanaPrompt
-          key={answers.length}
-          question={question}
-          onAnswer={(answer) => {
-            audioService.stop()
-            const next = [...answers, answer]
-            setAnswers(next)
-            if (next.length === questions.length)
-              setResult(progressService.recordKanaAttempt(attempt.ids, next))
-          }}
-        />
-      ) : (
-        <>
-          <h1>{copy.test}</h1>
-          <p>{copy.questions(questions.length)}</p>
-          <Button block onClick={() => setStarted(true)}>
-            {t.common.continue}
-          </Button>
-        </>
-      )}
-    </main>
+    <KanaPrompt
+      key={answers.length}
+      question={question}
+      position={answers.length + 1}
+      count={questions.length}
+      onBack={() => navigate(back)}
+      onAnswer={(answer) => {
+        audioService.stop()
+        const next = [...answers, answer]
+        setAnswers(next)
+        if (next.length === questions.length)
+          setResult(progressService.recordKanaAttempt(attempt.ids, next))
+      }}
+    />
   )
 }
 
@@ -345,9 +375,15 @@ function Correction({ actual, expected }: { actual: string; expected: string }) 
 
 function KanaPrompt({
   question,
+  position,
+  count,
+  onBack,
   onAnswer,
 }: {
   question: KanaQuestion
+  position: number
+  count: number
+  onBack: () => void
   onAnswer: (answer: string) => void
 }) {
   const [value, setValue] = useState('')
@@ -358,82 +394,104 @@ function KanaPrompt({
 
   return (
     <form
-      className={styles.prompt}
+      className={player.screen}
       onSubmit={(event) => {
         event.preventDefault()
         if (value.trim()) onAnswer(value)
       }}
     >
-      <h1 id="kana-prompt">{question.kind === 'read' ? copy.read : copy.type}</h1>
-      {question.kind === 'read' ? (
-        <>
-          <span className={styles.glyph} lang="ja">
-            {question.answer}
-          </span>
-          <div className={styles.options}>
-            {question.options.map((option, index) => (
-              <div key={option} className={styles.option}>
+      <header className={player.top}>
+        <IconButton icon="close" label={copy.back} onClick={onBack} />
+        <div className={player.barWrap}>
+          <ProgressBar value={(position - 1) / count} label={t.lesson.progressLabel} />
+        </div>
+        <span className={player.topLabel}>{copy.progress(position, count)}</span>
+      </header>
+      <div className={player.body}>
+        <h1 id="kana-prompt" className={exercise.title}>
+          {question.kind === 'read' ? copy.read : copy.type}
+        </h1>
+        {question.kind === 'read' ? (
+          <>
+            <Jp as="div" glyph className={exercise.kanaCard}>
+              {question.answer}
+            </Jp>
+            <div className={exercise.list} role="group" aria-label={t.questions.yourAnswer}>
+              {question.options.map((option, index) => (
+                <div key={option} className={styles.option}>
+                  <IconButton
+                    icon="volume"
+                    label={copy.playOption(index + 1)}
+                    onClick={() => {
+                      audioService.play(option)
+                      setPlayed((heard) => [...heard, index])
+                    }}
+                  />
+                  <ChoiceButton
+                    align="center"
+                    state={value === option ? 'selected' : 'idle'}
+                    className={exercise.rowChoice}
+                    disabled={!played.includes(index)}
+                    onClick={() => setValue(option)}
+                  >
+                    {copy.option(index + 1)}
+                  </ChoiceButton>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className={cx(exercise.speech, styles.speech)}>
+              <SpeakerCat />
+              <div className={exercise.bubble}>
                 <IconButton
                   icon="volume"
-                  label={copy.playOption(index + 1)}
+                  variant="soft"
+                  label={copy.hear}
                   onClick={() => {
-                    audioService.play(option)
-                    setPlayed((heard) => [...heard, index])
+                    audioService.play(question.answer)
+                    setPlayed([0])
                   }}
                 />
-                <Button
-                  block
-                  variant={value === option ? 'primary' : 'secondary'}
-                  aria-pressed={value === option}
-                  disabled={!played.includes(index)}
-                  onClick={() => setValue(option)}
-                >
-                  {copy.option(index + 1)}
-                </Button>
+                <span className={exercise.bubbleText}>
+                  {copy.script[question.script]} ·{' '}
+                  {question.meaning[localeService.locale === 'en' ? 1 : 0]}
+                </span>
               </div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <Button
-            variant="secondary"
-            icon={<Icon name="volume" />}
-            onClick={() => {
-              audioService.play(question.answer)
-              setPlayed([0])
-            }}
-          >
-            {copy.hear}
+            </div>
+            <input
+              {...input}
+              className={exercise.typeInput}
+              lang="ja"
+              value={value}
+              aria-labelledby="kana-prompt"
+              disabled={!played.length}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Enter' &&
+                  (event.nativeEvent.isComposing || event.keyCode === 229)
+                )
+                  event.preventDefault()
+              }}
+            />
+          </>
+        )}
+      </div>
+      <div className={player.dock}>
+        <div className={player.foot}>
+          <Button block type="submit" disabled={!value.trim()}>
+            {t.common.continue}
           </Button>
-          <p>
-            {copy.script[question.script]} ·{' '}
-            {question.meaning[localeService.locale === 'en' ? 1 : 0]}
-          </p>
-          <input
-            {...input}
-            className={styles.input}
-            lang="ja"
-            value={value}
-            aria-labelledby="kana-prompt"
-            disabled={!played.length}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229))
-                event.preventDefault()
-            }}
-          />
-        </>
-      )}
-      <Button block type="submit" disabled={!value.trim()}>
-        {t.common.continue}
-      </Button>
-      <Button block variant="ghost" onClick={() => onAnswer('')}>
-        {t.placement.dontKnow}
-      </Button>
+          <Button block variant="ghost" onClick={() => onAnswer('')}>
+            {t.placement.dontKnow}
+          </Button>
+        </div>
+      </div>
     </form>
   )
 }

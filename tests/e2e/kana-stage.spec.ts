@@ -171,29 +171,46 @@ test('migrated learner keeps prior progress but old kana SRS and placement canno
   expect((await saved(page)).srs.items['kana:hira:a']).toEqual(sample)
 })
 
-test('kana question fits a 375 × 660 viewport and accepts IME composition', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 660 })
-  const state = accountState('new')
-  delete state.progress.kana
-  await seedAccount(page, state)
-  await page.goto('/persiapan-kana/tes')
-  await tap(page, 'Lanjut').click()
-  const first = kanaQuestions(KANA_GROUPS)[0]!
-  if (first.kind !== 'read') throw new Error('Expected reading first')
-  const i = first.options.indexOf(first.answer) + 1
-  await expect(tap(page, `Pilih ${i}`)).toBeDisabled()
-  await tap(page, `Putar pilihan ${i}`).click()
-  await tap(page, `Pilih ${i}`).click()
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(661)
-  await tap(page, 'Lanjut').click()
-  await tap(page, 'Putar audio').click()
-  const input = page.getByRole('textbox')
-  await input.dispatchEvent('compositionstart')
-  await input.fill('さか')
-  await input.dispatchEvent('compositionend', { data: 'さか' })
-  await expect(input).toHaveValue('さか')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
-})
+for (const [viewportWidth, viewportHeight] of [
+  [360, 640],
+  [375, 660],
+]) {
+  test(`kana question fits a ${viewportWidth} × ${viewportHeight} viewport and accepts IME composition`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: viewportWidth, height: viewportHeight })
+    const state = accountState('new')
+    delete state.progress.kana
+    await seedAccount(page, state)
+    const fits = async () => {
+      await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
+      const { width, height } = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+      }))
+      expect(width).toBe(viewportWidth)
+      expect(height).toBeLessThanOrEqual(viewportHeight + 1)
+    }
+    await page.goto('/persiapan-kana/tes')
+    await fits()
+    await tap(page, 'Lanjut').click()
+    const first = kanaQuestions(KANA_GROUPS)[0]!
+    if (first.kind !== 'read') throw new Error('Expected reading first')
+    const i = first.options.indexOf(first.answer) + 1
+    await expect(tap(page, `Pilih ${i}`)).toBeDisabled()
+    await tap(page, `Putar pilihan ${i}`).click()
+    await tap(page, `Pilih ${i}`).click()
+    await fits()
+    await tap(page, 'Lanjut').click()
+    await tap(page, 'Putar audio').click()
+    const input = page.getByRole('textbox')
+    await input.dispatchEvent('compositionstart')
+    await input.fill('さか')
+    await input.dispatchEvent('compositionend', { data: 'さか' })
+    await expect(input).toHaveValue('さか')
+    await fits()
+  })
+}
 
 async function answerQuestions(
   page: Page,
