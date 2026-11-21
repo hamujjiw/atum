@@ -185,7 +185,7 @@ export function HintText({
 
   const body = (word: WordLetters) => (
     <Letters
-      units={reading.romaji ? romajiUnits(word) : word.units}
+      units={reading.romaji && !hideKanji ? romajiUnits(word) : word.units}
       reading={showRuby ? reading : NO_READING}
       hideKanji={hideKanji}
       ruby={showRuby}
