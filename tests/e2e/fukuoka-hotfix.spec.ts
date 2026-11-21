@@ -144,7 +144,7 @@ for (const kind of ['baru', 'srsPenuh'] as const) {
       await seed(page, kind === 'baru' ? { kind } : { kind, played })
       await page.goto(`/pelajaran/f-u${unit}-l1`)
       const intro = page
-        .getByText(/^(?:Kata baru|Pola baru(?: · \d+ \/ \d+)?)$/i)
+        .getByText(/^(?:(?:Kata|Huruf) baru|Pola baru(?: · \d+ \/ \d+)?)$/i)
         .or(page.getByRole('button', { name: 'Oke, sudah kenal' }))
       await expect(intro.first(), `f-u${unit}-l1`).toBeVisible({ timeout: 8000 })
     }
