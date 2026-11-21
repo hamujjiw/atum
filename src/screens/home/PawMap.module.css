@@ -498,7 +498,10 @@
 }
 
 .tip {
+  --tip-center: clamp(calc(var(--u) * 100), var(--tip-x), calc(var(--u) * 258));
+
   position: absolute;
+  left: var(--tip-center);
   z-index: 2;
   display: flex;
   align-items: center;
@@ -524,7 +527,7 @@
 .tip::after {
   position: absolute;
   bottom: -14px;
-  left: 50%;
+  left: calc(50% + var(--tip-x) - var(--tip-center));
   width: 24px;
   height: 14px;
   margin-left: -12px;

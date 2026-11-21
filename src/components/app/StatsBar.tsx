@@ -58,7 +58,7 @@ export function StatsBar({
           <XpIcon />
           {formatCompactNumber(xp)}
         </span>
-        <ShopButton />
+        <ShopButton className={styles.statShop} />
       </div>
     </header>
   )
