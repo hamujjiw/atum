@@ -1,5 +1,6 @@
 const kana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+const kanji = /[\p{Script=Han}々〆]/u
 const keysOnly = (record, keys) => Object.keys(record).every((key) => keys.includes(key))
 
 export function checkPaw01(paw) {
@@ -54,6 +55,10 @@ export function checkPaw01(paw) {
           learnedWords.add(word)
         }
       } else {
+        need(
+          Object.values(card.body).every((line) => !kanji.test(line)),
+          `kartu ${card.pattern}: penjelasan tidak boleh memakai kanji`,
+        )
         need(
           Object.hasOwn(intendedPatterns, card.pattern),
           `kartu memakai pola lain: ${card.pattern}`,

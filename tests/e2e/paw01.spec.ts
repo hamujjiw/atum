@@ -351,7 +351,14 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const wrongRole = page.locator('mark')
   await expect(wrongRole).toHaveText('先 生')
   await expect(wrongRole.locator('..')).toHaveText('私 は 先 生 です。')
-  await expect(page.getByRole('status')).toContainText('私はがくせいです')
+  const model = page
+    .getByRole('status')
+    .locator('[lang="ja"]')
+    .filter({
+      hasText: /^わたしはがくせいです$/,
+    })
+  await expect(model).toHaveText('わたしはがくせいです')
+  await expect(model).not.toHaveText(/[\p{Script=Han}々]/u)
   await expect(page.getByRole('status')).toContainText('Saya adalah mahasiswa.')
   await capture('wrong-role')
   await button(page, 'Coba lagi').click()
@@ -571,6 +578,8 @@ test('Paw 01: identifies second-person topics and corrects them to first person'
   }
   const unknownRole = 'あなたはエンジニアです'
   expect(pawCorrection(intro, unknownRole)).toMatchObject({ jp: 'わたしはエンジニアです' })
+  expect(pawCorrection(intro, '貴方は教師です')).toMatchObject({ jp: 'わたしはせんせいです' })
+  expect(pawCorrection(intro, '貴方は画家です')).toBeUndefined()
   expect(gradePawWrite(intro, 'わたしはせんせいです。あなたはせんせいじゃないです。')).toEqual({
     status: 'correct',
   })

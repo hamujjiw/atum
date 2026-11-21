@@ -70,6 +70,7 @@ export type PawGrade =
 const self = /^(?:わたし|わたくし|あたし|ぼく|おれ|私|僕|俺)/
 const secondPerson = /^(?:あなた|貴方|貴女|貴男|きみ|君|おまえ|お前)(?=は)/
 const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
+const pawKana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・]+$/u
 const roles: Record<string, readonly string[]> = {
   student: ['がくせい', '学生', 'だいがくせい', '大学生'],
   teacher: ['せんせい', '先生', 'きょうし', '教師'],
@@ -108,12 +109,10 @@ export function pawCorrection(question: Write, value: string) {
   if (!word && !(parsed?.otherTopic && isPredicate(parsed.predicate))) return undefined
 
   const pattern: Pattern = question.target === 'deny' ? 'deny' : 'identity'
-  const predicate = parsed && givenRole === role ? parsed.predicate : word?.jp
+  const predicate = word?.jp ?? parsed?.predicate
   if (!predicate) return undefined
-  const topic =
-    parsed?.otherTopic || (question.target === 'topic' && !parsed?.topic)
-      ? pawWords.self!.jp
-      : parsed?.topic
+  if (!pawKana.test(predicate)) return undefined
+  const topic = parsed?.topic || question.target === 'topic' ? pawWords.self!.jp : undefined
   const { topic: particle, ending } = paw01.patterns[pattern]
   const jp = `${topic ? topic + particle : ''}${predicate}${ending}`
   return { jp, pattern, roleMeaning: word ? word.meaning : undefined }
