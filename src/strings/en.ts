@@ -213,7 +213,6 @@ export const t: Strings = {
     offerTitle: (city: string) => `Check ${city} vocabulary?`,
     offerYes: (city: string) => `Try ${city}`,
     offerNo: (city: string) => `Start in ${city}`,
-    resultStartCity: (city: string, code: string) => `${city} · Unit ${code}`,
     unitPart: (code: string) => `Sentences · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -224,13 +223,9 @@ export const t: Strings = {
       `${script}: passed ${passed} of ${total} levels`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} marked as learned. Pick up from ${next} in the Characters tab.`,
-    stageScore: (city: string, stage: number, correct: number, total: number) =>
-      `${city} · Vocab ${stage}: ${correct}/${total}`,
-    unitScore: (code: string, title: string, correct: number, total: number) =>
-      `Unit ${code} ${title}: ${correct} of ${total}`,
+    vocabScore: (correct: number, total: number) => `Vocabulary: ${correct}/${total}`,
     skipVocab: 'Skip, start from Unit 1',
-    resultTitle: 'Suggested start',
-    resultStartPaw: (city: string) => `${city} · Paw 01`,
+    resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} of ${total} correct`,
     kanaFromStart:

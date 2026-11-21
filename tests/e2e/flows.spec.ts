@@ -189,19 +189,25 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await recordSpeech(page)
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
+  const checkpoints = new Set<string>()
+  const answer: Answerer = async (current) => {
+    for (const label of await current
+      .getByText(/^(Fukuoka|Hiroshima) · Kosakata \d$/)
+      .allTextContents())
+      checkpoints.add(label)
+    return placementAnswers()(current)
+  }
+  await playUntil(page, /Cek kosakata Hiroshima/, answer)
   // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
-  await expect(page.getByText('Fukuoka · Kosakata 1: 6/6')).toBeVisible()
-  await expect(page.getByText('Fukuoka · Kosakata 3: 6/6')).toBeVisible()
-  await expect(page.getByText(/Fukuoka · Kosakata 4: [56]\/6/)).toBeVisible()
-  await expect(page.getByText(/Fukuoka · Kosakata 2:/)).toHaveCount(0)
+  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Fukuoka · Kosakata ${stage}`))
+  await expect(page.getByText(/^Kosakata: 1[78]\/18$/)).toBeVisible()
+  checkpoints.clear()
   await button(page, 'Coba Hiroshima').click()
-  await playUntil(page, /Hiroshima · Unit/, placementAnswers())
+  await playUntil(page, /Hiroshima · Paw/, answer)
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
-  await expect(page.getByText(/Hiroshima · Kosakata 1: [56]\/6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Kosakata 4: [56]\/6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Kosakata 5:/)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: 'Hiroshima · Unit 9' })).toBeVisible()
+  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
+  await expect(page.getByText(/^Kosakata: 1[678]\/18$/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hiroshima · Paw 09' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
     page.viewportSize()!.height,
@@ -243,11 +249,9 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', asy
   await recordSpeech(page)
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Fukuoka · Unit/, placementAnswers(3))
-  await expect(page.getByRole('heading', { name: 'Fukuoka · Unit 5' })).toBeVisible()
-  await expect(page.getByText('Fukuoka · Kosakata 1: 6/6')).toBeVisible()
-  await expect(page.getByText('Fukuoka · Kosakata 2: 6/6')).toBeVisible()
-  await expect(page.getByText('Fukuoka · Kosakata 3: 0/6')).toBeVisible()
+  await playUntil(page, /Fukuoka · Paw/, placementAnswers(3))
+  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 05' })).toBeVisible()
+  await expect(page.getByText('Kosakata: 12/18')).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -256,8 +260,10 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
   await button(page, 'Lanjut').click()
   // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
   let stageTwo = 0
+  let probedUnitThree = false
   const base = placementAnswers(3)
-  await playUntil(page, /Fukuoka · Unit/, async (current) => {
+  await playUntil(page, /Fukuoka · Paw/, async (current) => {
+    if (await current.getByText('Kalimat · Unit 3', { exact: true }).count()) probedUnitThree = true
     const label = await current.getByText('Fukuoka · Kosakata 2', { exact: true }).count()
     if (label > 0) {
       stageTwo += 1
@@ -265,10 +271,10 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
     }
     return base(current)
   })
-  await expect(page.getByText('Fukuoka · Kosakata 2: 2/6')).toBeVisible()
+  await expect(page.getByText('Kosakata: 8/18')).toBeVisible()
   // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
-  await expect(page.getByText(/^Unit 3 /)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Fukuoka · Unit [34]$/ })).toBeVisible()
+  expect(probedUnitThree).toBe(true)
+  await expect(page.getByRole('heading', { name: /Fukuoka · Paw 0[34]$/ })).toBeVisible()
 })
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {

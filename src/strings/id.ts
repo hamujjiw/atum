@@ -230,7 +230,6 @@ export const t = {
     offerTitle: (city: string) => `Cek kosakata ${city}?`,
     offerYes: (city: string) => `Coba ${city}`,
     offerNo: (city: string) => `Mulai dari ${city}`,
-    resultStartCity: (city: string, code: string) => `${city} · Unit ${code}`,
     unitPart: (code: string) => `Kalimat · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -241,13 +240,9 @@ export const t = {
       `${script}: lulus ${passed} dari ${total} tingkat`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
-    stageScore: (city: string, stage: number, correct: number, total: number) =>
-      `${city} · Kosakata ${stage}: ${correct}/${total}`,
-    unitScore: (code: string, title: string, correct: number, total: number) =>
-      `Unit ${code} ${title}: ${correct} dari ${total}`,
+    vocabScore: (correct: number, total: number) => `Kosakata: ${correct}/${total}`,
     skipVocab: 'Lewati, mulai dari Unit 1',
-    resultTitle: 'Saran mulai',
-    resultStartPaw: (city: string) => `${city} · Paw 01`,
+    resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} dari ${total} benar`,
     kanaFromStart:

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { Button, Icon, IconButton } from '@/components/ui'
 import {
   kanaAnswerCorrect,
@@ -91,35 +92,34 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     )
   }
 
+  if (ready)
+    return (
+      <LearningHandoff title={copy.passed}>
+        <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
+          {copy.basics}
+        </Button>
+        <Button block variant="secondary" onClick={() => go('/tes')}>
+          {copy.findLevel}
+        </Button>
+        {returning && (
+          <Button block variant="ghost" onClick={() => go('/belajar')}>
+            {copy.resume}
+          </Button>
+        )}
+      </LearningHandoff>
+    )
+
   return (
     <main className={styles.screen} data-step>
-      <h1>{ready ? copy.passed : copy.title}</h1>
-      {!ready && <p>{copy.intro}</p>}
+      <h1>{copy.title}</h1>
+      <p>{copy.intro}</p>
       <div className={styles.actions}>
-        {ready ? (
-          <>
-            <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
-              {copy.basics}
-            </Button>
-            <Button block variant="secondary" onClick={() => go('/tes')}>
-              {copy.findLevel}
-            </Button>
-            {returning && (
-              <Button block variant="ghost" onClick={() => go('/belajar')}>
-                {copy.resume}
-              </Button>
-            )}
-          </>
-        ) : (
-          <>
-            <Button block onClick={() => navigate(learnPath)}>
-              {copy.learn}
-            </Button>
-            <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
-              {copy.test}
-            </Button>
-          </>
-        )}
+        <Button block onClick={() => navigate(learnPath)}>
+          {copy.learn}
+        </Button>
+        <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
+          {copy.test}
+        </Button>
       </div>
     </main>
   )

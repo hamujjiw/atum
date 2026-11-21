@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { arrivalPath, citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
+import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { Button, Cat, Icon, type IconName } from '@/components/ui'
+import { Button } from '@/components/ui'
 import type { PlacementContent, Question } from '@/domain/content'
 import { placementCostumes, type SetId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
@@ -12,24 +13,20 @@ import {
   nextUnitProbe,
   placementStartUnit,
   probeUnits,
-  stagePassed,
   MAX_SKIP_STAGE,
   STAGE_PASS,
   STAGE_SIZE,
   UNIT_PASS,
   UNIT_PROBE_SIZE,
-  unitPassed,
   unitProbeQuestions,
   type PlacementScores,
 } from '@/domain/placement'
 import { useAsync } from '@/hooks/useAsync'
-import { cx } from '@/lib/cx'
 import { contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { Loading } from '../lesson/NotReady'
 import { SkipCelebration } from './SkipCelebration'
-import styles from './Placement.module.css'
 import { BEGINNER_PAW_PATH, KANA_STAGE_PATH } from '@/domain/kanaGate'
 
 /** Bagian tes: kota pertama (Fukuoka), lalu kota kedua (Hiroshima) kalau ditawarkan dan diterima. */
@@ -97,8 +94,6 @@ const arriveAt = (unitId: string) => {
 const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? `${FIRST_UNIT}-l1`
-
-const LEVEL_ICON = { fluent: 'check', none: 'close' } as const satisfies Record<string, IconName>
 
 function PlacementTest({ content }: { content: PlacementContent }) {
   // Tes kosakata hanya untuk tahap yang punya pos soal, sampai MAX_SKIP_STAGE di tiap kota.
@@ -223,24 +218,18 @@ function PlacementTest({ content }: { content: PlacementContent }) {
 
   if (step.part === 'bridge') {
     return (
-      <main className={styles.screen}>
-        <div className={styles.body}>
-          <Cat mood="cheer" size={170} label="" />
-          <h1 className={styles.title}>{t.placement.bridgeTitle}</h1>
-        </div>
-        <div className={styles.foot}>
-          <Button
-            block
-            autoFocus
-            onClick={() => setStep(vocabStep(0, nextCheckpoint([], checkpoints(0)) ?? 1, 0))}
-          >
-            {t.common.continue}
-          </Button>
-          <Button block variant="ghost" onClick={leave}>
-            {t.common.back}
-          </Button>
-        </div>
-      </main>
+      <LearningHandoff title={t.placement.bridgeTitle}>
+        <Button
+          block
+          autoFocus
+          onClick={() => setStep(vocabStep(0, nextCheckpoint([], checkpoints(0)) ?? 1, 0))}
+        >
+          {t.common.continue}
+        </Button>
+        <Button block variant="ghost" onClick={leave}>
+          {t.common.back}
+        </Button>
+      </LearningHandoff>
     )
   }
 
@@ -294,80 +283,40 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     )
   }
 
-  const row = (key: string, label: string, level: keyof typeof LEVEL_ICON) => (
-    <li key={key} className={styles.scoreRow}>
-      <span className={cx(styles.scoreIcon, styles[level])}>
-        <Icon name={LEVEL_ICON[level]} size={16} strokeWidth={3} />
-      </span>
-      <span className={styles.scoreLabel}>{label}</span>
-    </li>
+  const { correct, total } = current.stages.reduce(
+    (sum, score) => ({ correct: sum.correct + score.correct, total: sum.total + score.total }),
+    { correct: 0, total: 0 },
   )
 
   return (
-    <main className={styles.screen}>
-      <div className={cx(styles.body, styles.resultBody)}>
-        <Cat mood={skipped.length > 0 ? 'cheer' : 'happy'} size={160} label="" />
-        {!offer && <span className={styles.micro}>{t.placement.resultTitle}</span>}
-        <h1 className={styles.title}>
-          {offer
-            ? t.placement.offerTitle(cityAt(1).name)
-            : startsAtPaw(startUnitId) || !startUnit
-              ? t.placement.resultStartPaw(cityName)
-              : t.placement.resultStartCity(cityName, startUnit.code)}
-        </h1>
-        <ul className={styles.scores}>
-          {([0, 1] as const).flatMap((city) =>
-            [...((city === 1 ? second : scores)?.stages ?? [])]
-              .sort((a, b) => a.stage - b.stage)
-              .map((score) =>
-                row(
-                  `tahap-${city}-${score.stage}`,
-                  t.placement.stageScore(
-                    cityAt(city).name,
-                    score.stage,
-                    score.correct,
-                    score.total,
-                  ),
-                  stagePassed(score) ? 'fluent' : 'none',
-                ),
-              ),
-          )}
-          {[...(scores.units ?? []), ...(second?.units ?? [])].map((score) =>
-            row(
-              `unit-${score.unit}`,
-              t.placement.unitScore(
-                unitCode(score.unit),
-                units.find((unit) => unit.id === score.unit)?.title ?? '',
-                score.correct,
-                score.total,
-              ),
-              unitPassed(score) ? 'fluent' : 'none',
-            ),
-          )}
-        </ul>
-      </div>
-      <div className={styles.foot}>
-        {offer ? (
-          <>
-            <Button block onClick={takeSecond} autoFocus>
-              {t.placement.offerYes(cityAt(1).name)}
-            </Button>
-            <Button block variant="ghost" onClick={() => setStayFirst(true)}>
-              {t.placement.offerNo(cityAt(0).name)}
-            </Button>
-          </>
-        ) : (
-          <Button block onClick={begin} loading={busy} autoFocus>
-            {t.common.start}
+    <LearningHandoff
+      title={
+        offer
+          ? t.placement.offerTitle(cityAt(1).name)
+          : t.placement.resultStartPaw(cityName, startUnit?.code.padStart(2, '0') ?? '01')
+      }
+      detail={total > 0 ? t.placement.vocabScore(correct, total) : undefined}
+    >
+      {offer ? (
+        <>
+          <Button block onClick={takeSecond} autoFocus>
+            {t.placement.offerYes(cityAt(1).name)}
           </Button>
-        )}
-        {!offer && skipped.length > 0 && (
-          <Button block variant="ghost" onClick={beginner}>
-            {t.placement.fromStart}
+          <Button block variant="ghost" onClick={() => setStayFirst(true)}>
+            {t.placement.offerNo(cityAt(0).name)}
           </Button>
-        )}
-      </div>
-    </main>
+        </>
+      ) : (
+        <Button block onClick={begin} loading={busy} autoFocus>
+          {t.common.start}
+        </Button>
+      )}
+      {!offer && skipped.length > 0 && (
+        <Button block variant="ghost" onClick={beginner}>
+          {t.placement.fromStart}
+        </Button>
+      )}
+    </LearningHandoff>
   )
 }
 
