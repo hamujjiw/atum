@@ -286,7 +286,7 @@ export function Home() {
           />
           {chatOffer && (
             <Button
-              variant="success"
+              variant="secondary"
               className={styles.chatEntry}
               icon={<Icon name="chat" size={18} />}
               onClick={() => navigate('/ngobrol')}
