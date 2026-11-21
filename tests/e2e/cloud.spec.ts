@@ -203,6 +203,7 @@ test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi'
       ...placement,
       kana: { ...passedKana(), choseStart: undefined },
     })
+  expect(server.tables.srs.get(RINA.id)?.items).toMatchObject({ 'kana:hira:a': { lvl: 3 } })
   await page.evaluate(() => {
     localStorage.removeItem('atum:v1')
     localStorage.removeItem('atum:sync')
@@ -210,6 +211,7 @@ test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi'
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Kana lulus' })).toBeVisible()
   expect((await localState(page)).progress.placement).toEqual(placement)
+  expect((await localState(page)).srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
 })
 
 test('akun: pindah dari tamu ke akun lama tidak mengulang tes kana', async ({ page }) => {
@@ -225,12 +227,15 @@ test('akun: pindah dari tamu ke akun lama tidak mengulang tes kana', async ({ pa
     guest_lesson_used: false,
   })
   await seedAccount(page, accountState('new'))
-  await page.goto('/masuk')
-  await signInWithEmail(page, RINA.email, RINA.password)
+  await page.goto('/masuk?mode=masuk')
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL(/\/belajar$/)
   await expect
     .poll(() => server.tables.progress.get(RINA.id))
     .toMatchObject({ units, placement: { ...placement, kana: passedKana() } })
+  expect(server.tables.srs.get(RINA.id)?.items).toMatchObject({ 'kana:kata:a': { lvl: 3 } })
 })
 
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {

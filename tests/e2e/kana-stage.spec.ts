@@ -102,6 +102,14 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   expect((await saved(page)).srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
   expect((await saved(page)).srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
+  await page.goto('/kana')
+  const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
+  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(tap(page, 'Latihan')).toBeVisible()
+  await page.getByRole('radio', { name: 'Katakana' }).click()
+  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(tap(page, 'Latihan')).toBeVisible()
+  await page.goto('/persiapan-kana')
   await expect(tap(page, 'Mulai dari dasar')).toBeVisible()
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
@@ -193,7 +201,10 @@ async function answerQuestions(
       await tap(page, `Pilih ${choice}`).click()
     } else {
       await tap(page, 'Putar audio').click()
-      await page.getByRole('textbox').fill(index === failAt ? 'satta' : q.answer)
+      const answer = index === failAt ? 'satta' : q.answer === 'パーティー' ? 'pa-thi-' : q.answer
+      const input = page.getByRole('textbox')
+      await input.fill(answer)
+      if (answer === 'pa-thi-') await expect(input).toHaveValue('パーティー')
     }
     await tap(page, 'Lanjut').click()
   }
