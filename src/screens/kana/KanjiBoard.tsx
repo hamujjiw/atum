@@ -3,6 +3,7 @@ import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
@@ -12,7 +13,6 @@ import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { HintText } from '@/components/exercises/HintText'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -196,7 +196,9 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 <ul className={styles.signList}>
                   {signs.map((sign) => (
                     <li key={sign.jp} className={styles.signChip}>
-                      <HintText text={sign.jp} hints={false} className={styles.signChipText} />
+                      <span className={styles.signChipText} lang="ja">
+                        <KanjiRuby text={sign.jp} kana={sign.kana} />
+                      </span>
                       <span className={page.micro}>
                         {sign.place} · {sign.meaning}
                       </span>

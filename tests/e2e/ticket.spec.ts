@@ -13,22 +13,25 @@ import items from '../../content/items.json' with { type: 'json' }
 
 const vocab = items.filter((item) => item.type === 'vocab')
 const readingOf = new Map(vocab.map((item) => [item.jp, item.audioText]))
+const meaningOf = new Map(vocab.map((item) => [item.jp, item.meaning]))
 const kanaOf = new Map(vocab.map((item) => [item.meaning, item.audioText]))
 const hasKanji = /[\u4e00-\u9faf]/
 
-/** Soal baca kanji: pilihan yang cara bacanya cocok dengan kata berkanji di layar. Soal lain: pilihan pertama. */
+/** Soal kanji: pilih bacaan atau arti kata pada prompt. Soal lain: pilihan pertama. */
 const choose: Answerer = async (page) => {
   const screen = await page.locator('body').evaluate((element) => {
     const copy = element.cloneNode(true) as HTMLElement
     copy.querySelectorAll('rt, [role="group"]').forEach((node) => node.remove())
     return copy.textContent ?? ''
   })
+  const choices = await page
+    .locator('[role="group"][aria-label="Jawabanmu"] button')
+    .allInnerTexts()
   for (const [jp, reading] of readingOf)
     if (hasKanji.test(jp) && screen.includes(jp)) {
-      const choices = await page
-        .locator('[role="group"][aria-label="Jawabanmu"] button')
-        .allInnerTexts()
       if (choices.some((choice) => choice.replace(/\s+/g, '') === reading)) return reading
+      const meaning = meaningOf.get(jp)
+      if (meaning && choices.includes(meaning)) return meaning
     }
   return null
 }

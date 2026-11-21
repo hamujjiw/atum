@@ -35,8 +35,8 @@ export const t: Strings = {
     },
   },
   maintenance: {
-    title: 'Atum is being fixed',
-    body: "We're making fixes and updates. Come back soon.",
+    title: "Atum's getting fixed...",
+    body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",
   },
   app: {
     name: 'atum',
@@ -264,8 +264,7 @@ export const t: Strings = {
     bareJp: 'がんばって！',
     retryJp: 'もういちど！',
     bareTitle: 'Nice! Ready to go without hints?',
-    bareBody:
-      'The last few questions come without romaji, meanings, or audio. Try to remember on your own.',
+    bareBody: 'The last few questions have no meaning hints or audio. Try to remember on your own.',
     exitTitle: 'Leave this lesson?',
     exitBody: 'Your progress in this lesson won’t be saved.',
     exitStay: 'Keep learning',
@@ -347,7 +346,6 @@ export const t: Strings = {
     pairsDone: (done: number, total: number) => `${done} of ${total} pairs matched`,
     newKana: 'New character',
     newWord: 'New word',
-    soundsLike: (romaji: string) => `Read as "${romaji}"`,
   },
 
   teach: {
@@ -659,7 +657,7 @@ export const t: Strings = {
 
   romajiNotice: {
     title: 'You can read kana now!',
-    body: 'If you’re ready, romaji turns off and kanji still get furigana on top. You can turn romaji back on in Settings.',
+    body: 'Ready to read study material without romaji? You can turn it back on in Settings.',
     ready: "I'm ready",
     keep: 'Keep romaji',
   },
@@ -852,7 +850,7 @@ export const t: Strings = {
     modes: {
       weak: { name: 'Weak words', detail: 'The ones you miss the most' },
       listen: { name: 'Listening drill', detail: 'Listen, then pick the word' },
-      bare: { name: 'No hints', detail: 'No romaji and no audio' },
+      bare: { name: 'No hints', detail: 'No meaning hints or audio' },
       pairs: { name: 'Speed match', detail: '3 rounds of matching words' },
     },
     unitPractice: (code: string) => `Review Unit ${code}`,
@@ -1057,7 +1055,7 @@ export const t: Strings = {
     goal: 'Daily goal',
     goalNames: { 1: 'Chill', 2: 'Regular', 4: 'Serious' },
     learning: 'Learning',
-    romaji: 'Romaji help',
+    romaji: 'Romaji in study material',
     appearance: 'Appearance',
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },

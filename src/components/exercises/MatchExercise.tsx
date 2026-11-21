@@ -39,11 +39,6 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
   const [mistake, setMistake] = useState(false)
   const [firstAnswers, setFirstAnswers] = useState<Record<number, boolean>>({})
   const [fresh, setFresh] = useState<number | null>(null)
-  // Pasangan kanji di tab Huruf: cara baca harus diingat, jadi tanpa furigana.
-  const kanjiDrill =
-    question.items.length > 0 &&
-    question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
-
   useEffect(() => {
     if (!wrong) return
     const timer = window.setTimeout(() => setWrong(null), 450)
@@ -126,7 +121,6 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
           <HintText
             text={entry.text}
             hints={false}
-            furigana={!kanjiDrill}
             size={sizeOf(entry.text)}
             className={styles.rubyBox}
           />

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
-import type { ChoiceQuestion } from '@/domain/content'
+import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
+import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
@@ -9,12 +10,13 @@ import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
+import { hasRecordedVoice } from '@/services/local/audioService'
 import {
+  displayGlossary,
   itemsById,
   kanaOfRomaji,
   kanaTexts,
   pictureOf,
-  readingOf,
 } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
@@ -38,6 +40,20 @@ interface ChoiceExerciseProps {
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 const isKanjiId = (id: string) => id.startsWith('kanji:') || id.startsWith('kanjiword:')
 const isKanaId = (id: string) => id.startsWith('kana:')
+const isKanjiWord = (question: ChoiceQuestion) =>
+  question.items.some((id) => id.startsWith('kanjiword:'))
+
+function meaningPrompt(question: ChoiceQuestionL03): { audio?: string; kana?: string | null } {
+  if (question.sign || question.showAudio === false) return {}
+  const { jp, audioText } = question.prompt
+  const audio = audioText ?? jp
+  if (isKanjiWord(question)) return { audio, kana: audioText }
+
+  const item = itemsById[`kanji:${jp}`]
+  if (!item || !question.items.includes(item.id)) return { audio }
+
+  return kanjiMeaningPrompt(item, displayGlossary.get(jp)?.kana, hasRecordedVoice)
+}
 /** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
 const isKanaPick = (question: ChoiceQuestion) =>
   question.type === 'L04' && question.choices.every((choice) => kanaTexts.has(choice))
@@ -51,7 +67,9 @@ function questionTitle(question: ChoiceQuestion): string {
   if (question.type === 'L03' && question.sign) return t.questions.sign
   if (question.items.length > 0 && question.items.every(isKanjiId)) {
     if (question.type === 'L03')
-      return [...question.prompt.jp].length > 1 ? t.questions.kanjiWord : t.questions.kanjiMeaning
+      return isKanjiWord(question) || [...question.prompt.jp].length > 1
+        ? t.questions.kanjiWord
+        : t.questions.kanjiMeaning
     if (question.type === 'L04') {
       return question.reading ? t.questions.kanjiReading : t.questions.kanjiPick
     }
@@ -85,8 +103,9 @@ export function ChoiceExercise({
   const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
   const picture = question.type === 'L04' && question.layout === 'picture'
-  // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
+  const { audio: meaningAudio, kana: meaningKana } =
+    question.type === 'L03' ? meaningPrompt(question) : {}
   // Soal huruf: hurufnya tidak dibacakan saat soal tampil, supaya tidak membocorkan jawaban. Bunyinya terdengar
   // saat pilihan diketuk, dan tidak diulang setelah Periksa.
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
@@ -128,8 +147,7 @@ export function ChoiceExercise({
     if (question.type === 'L02' && sound)
       audioService.play(question.audioText, letterAudio ? { speaker: 'kana' } : undefined)
     // Papan kota tidak dibacakan, seperti papan sungguhan.
-    if (question.type === 'L03' && sound && !question.sign && question.showAudio !== false)
-      audioService.play(question.prompt.audioText ?? question.prompt.jp)
+    if (sound && meaningAudio) audioService.play(meaningAudio)
     // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
     if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
       audioService.play(question.prompt.jp)
@@ -137,7 +155,7 @@ export function ChoiceExercise({
     if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
       audioService.play(word.audioText)
     return () => audioService.stop()
-  }, [question, sound])
+  }, [question, sound, meaningAudio])
 
   // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
   // dan pilihan romaji di soal baca huruf dibacakan lewat hurufnya.
@@ -197,14 +215,10 @@ export function ChoiceExercise({
       <Utterance
         title={title}
         text={question.prompt.jp}
-        audio={
-          question.showAudio === false
-            ? undefined
-            : (question.prompt.audioText ?? question.prompt.jp)
-        }
+        kana={meaningKana}
+        audio={meaningAudio}
         newIds={newIds}
         openIds={openIds}
-        furigana={!kanjiDrill}
         kanji={single}
       />
     )
@@ -230,7 +244,6 @@ export function ChoiceExercise({
         audio={spoken && !question.reading ? spoken : undefined}
         newIds={newIds}
         hints={!question.reading}
-        furigana={!question.reading}
         kanji={single}
       />
     )
@@ -248,7 +261,6 @@ export function ChoiceExercise({
       <HintText
         text={choice}
         hints={false}
-        furigana={!kanjiDrill}
         size={choiceSizeOf(choice)}
         className={styles.rubyBox}
       />
@@ -307,7 +319,9 @@ export function ChoiceExercise({
       {question.type === 'L03' && question.sign && (
         <figure className={styles.sign}>
           <figcaption className={styles.signPlace}>{question.sign}</figcaption>
-          <Jp className={styles.signText}>{question.prompt.jp}</Jp>
+          <span className={styles.signText} lang="ja">
+            {question.prompt.jp}
+          </span>
         </figure>
       )}
 
@@ -406,11 +420,6 @@ export function ChoiceExercise({
                 >
                   {label(choice)}
                 </span>
-                {jp && introducing && question.type === 'L02' && kanaTexts.has(choice) && (
-                  <span className={styles.choiceHint} lang="id">
-                    {readingOf(choice)}
-                  </span>
-                )}
               </ChoiceButton>
             )
           })}

@@ -9,9 +9,9 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
-import { HintBox } from '@/components/exercises/HintBox'
 import { capitalFirst } from '@/domain/layoutScale'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
@@ -138,8 +138,7 @@ export function LessonPlayer({
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
-  // Romaji di kalimat hanya mengikuti pengaturan Romaji (Nyala atau Mati), di unit mana pun.
-  const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : FULL_AID
+  const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : EXERCISE_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(
@@ -413,12 +412,11 @@ export function LessonPlayer({
         : (question.accept[0] ?? '')
     const single = question.items.length === 1 ? items[question.items[0] ?? ''] : undefined
     const glossLine =
-      single && !silent && (question.type === 'L01' || question.type === 'L03')
-        ? single.type === 'kana'
-          ? aid.romaji
-            ? `${single.romaji ?? ''}`
-            : null
-          : `= ${single.meaning ?? ''}`
+      single?.type !== 'kana' &&
+      single?.meaning &&
+      !silent &&
+      (question.type === 'L01' || question.type === 'L03')
+        ? `= ${single.meaning}`
         : null
     return (
       <>
@@ -443,7 +441,7 @@ export function LessonPlayer({
   }
 
   return (
-    <AidContext value={silent ? PLACEMENT_AID : aid}>
+    <AidContext value={silent ? PLACEMENT_AID : fixedTeaching ? aid : FULL_AID}>
       <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
         <div className={styles.top}>
           <IconButton
@@ -522,92 +520,89 @@ export function LessonPlayer({
           !toTeach &&
           (phase === 'answering' || phase === 'checked') &&
           (!pop || leaving) && (
-            <>
-              <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : aid}>
-                <SpeakerMood value={speakerMood}>
-                  <div
-                    className={cx(styles.body, leaving && styles.leave)}
-                    key={questionKey}
-                    inert={leaving}
-                    onAnimationEnd={(event) => {
-                      if (leaving && event.animationName.includes('q-leave')) finishLeave()
-                    }}
-                  >
-                    {entry?.retry && !silent && (
-                      <span className={cx(styles.newChip, styles.retryChip)}>
-                        <Icon name="review" size={16} strokeWidth={2.6} />
-                        {t.lesson.retryChip}
-                      </span>
-                    )}
-                    {question.bare && (
-                      <span className={styles.newChip}>
-                        <Icon name="bulb" size={16} strokeWidth={2.6} />
-                        {t.lesson.bareChip}
-                      </span>
-                    )}
-                    {freshWordIds.length > 0 && (
-                      <span className={styles.newChip}>
-                        <Icon name="star" size={16} strokeWidth={2.6} />
-                        {t.questions.newWord}
-                      </span>
-                    )}
-                    {isChoiceQuestion(question) && (
-                      <ChoiceExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        selected={choice}
-                        onSelect={(value) => phase === 'answering' && setChoice(value)}
-                        autoAudio={autoAudio}
-                        hintIds={hintIds}
-                        newIds={newWordIds}
-                        openIds={freshWordIds}
-                        intro={intro}
-                      />
-                    )}
-                    {question.type === 'L05' && (
-                      <MatchExercise
-                        question={question}
-                        showHint={!fixedTeaching}
-                        onDone={(hadMistake, itemResults) =>
-                          onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
-                        }
-                      />
-                    )}
-                    {question.type === 'L08' && (
-                      <TraceExercise question={question} onDone={onMatchDone} />
-                    )}
-                    {question.type === 'L06' && (
-                      <OrderExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        correct={phase === 'checked' && lastCorrect === true}
-                        picked={picked}
-                        onChange={(nextPicked, nextWords) => {
-                          setPicked(nextPicked)
-                          setWords(nextWords)
-                        }}
-                        autoAudio={autoAudio}
-                        newIds={newWordIds}
-                        openIds={freshWordIds}
-                        intro={intro}
-                      />
-                    )}
-                    {question.type === 'L07' && (
-                      <TypeExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        correct={lastCorrect}
-                        value={typed}
-                        onChange={setTyped}
-                        fragment={typedGrade?.fragment}
-                        annotateSubmitted={fixedTeaching}
-                        intro={intro}
-                      />
-                    )}
-                  </div>
-                </SpeakerMood>
-              </AidContext>
-
+            <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : aid}>
+              <SpeakerMood value={speakerMood}>
+                <div
+                  className={cx(styles.body, leaving && styles.leave)}
+                  key={questionKey}
+                  inert={leaving}
+                  onAnimationEnd={(event) => {
+                    if (leaving && event.animationName.includes('q-leave')) finishLeave()
+                  }}
+                >
+                  {entry?.retry && !silent && (
+                    <span className={cx(styles.newChip, styles.retryChip)}>
+                      <Icon name="review" size={16} strokeWidth={2.6} />
+                      {t.lesson.retryChip}
+                    </span>
+                  )}
+                  {question.bare && (
+                    <span className={styles.newChip}>
+                      <Icon name="bulb" size={16} strokeWidth={2.6} />
+                      {t.lesson.bareChip}
+                    </span>
+                  )}
+                  {freshWordIds.length > 0 && (
+                    <span className={styles.newChip}>
+                      <Icon name="star" size={16} strokeWidth={2.6} />
+                      {t.questions.newWord}
+                    </span>
+                  )}
+                  {isChoiceQuestion(question) && (
+                    <ChoiceExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      selected={choice}
+                      onSelect={(value) => phase === 'answering' && setChoice(value)}
+                      autoAudio={autoAudio}
+                      hintIds={hintIds}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L05' && (
+                    <MatchExercise
+                      question={question}
+                      showHint={!fixedTeaching}
+                      onDone={(hadMistake, itemResults) =>
+                        onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
+                      }
+                    />
+                  )}
+                  {question.type === 'L08' && (
+                    <TraceExercise question={question} onDone={onMatchDone} />
+                  )}
+                  {question.type === 'L06' && (
+                    <OrderExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={phase === 'checked' && lastCorrect === true}
+                      picked={picked}
+                      onChange={(nextPicked, nextWords) => {
+                        setPicked(nextPicked)
+                        setWords(nextWords)
+                      }}
+                      autoAudio={autoAudio}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L07' && (
+                    <TypeExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={lastCorrect}
+                      value={typed}
+                      onChange={setTyped}
+                      fragment={typedGrade?.fragment}
+                      annotateSubmitted={fixedTeaching}
+                      intro={intro}
+                    />
+                  )}
+                </div>
+              </SpeakerMood>
               <div className={styles.dock}>
                 {phase === 'checked' && lastCorrect !== null && (
                   <FeedbackPanel
@@ -653,7 +648,7 @@ export function LessonPlayer({
                   )
                 )}
               </div>
-            </>
+            </AidContext>
           )}
 
         {pop && <ComboPop page={pop} onDone={closePop} />}

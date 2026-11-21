@@ -149,7 +149,7 @@ export interface TraceQuestion extends QuestionBase {
   type: 'L08'
   kana: string
   guided: boolean
-  /** Keterangan di bawah huruf. Kanji: artinya. Kosong untuk kana, yang menampilkan romajinya. */
+  /** Arti kanji. Kosong untuk kana. */
   label?: string
 }
 

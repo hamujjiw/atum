@@ -16,7 +16,7 @@ interface WordCardProps {
 }
 
 /**
- * Kartu kata di tab Kata. Muka depan berisi emoji dan/atau kata berfurigana, muka belakang arti dan romaji.
+ * Kartu kata di tab Kata. Muka depan berisi emoji dan/atau kata, muka belakang arti.
  * Kata baru boleh dibalik dulu sebelum menjawab; kartu tebakan baru berbalik setelah diperiksa.
  */
 export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
@@ -51,7 +51,6 @@ export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
             {item.emoji}
           </span>
           {word}
-          <span className={styles.wordRomaji}>{item.romaji}</span>
           <span className={styles.wordMeaning}>{item.meaning}</span>
         </div>
       </div>

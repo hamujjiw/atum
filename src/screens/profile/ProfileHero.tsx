@@ -110,9 +110,9 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
     >
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
-          <span key={index} lang="ja" style={{ '--i': index } as CSSProperties}>
+          <Jp key={index} style={{ '--i': index } as CSSProperties}>
             {jp}
-          </span>
+          </Jp>
         ))}
       </span>
       <IconButton

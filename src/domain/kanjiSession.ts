@@ -9,9 +9,10 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
+import { hasKanji } from './hints'
 import { SHELF_THEMES } from './kanjiShelves'
 import { sample, shuffle } from './shuffle'
-import type { SrsItem } from './srs'
+import { isKanjiLearned, type SrsItem } from './srs'
 
 /** Kanji baru per sesi Pelajari kanji. */
 const KANJI_BATCH = 2
@@ -236,7 +237,7 @@ export function planKanjiSession(
     for (const kanji of fresh) {
       const [first, second] = wordsOf(kanji)
       questions.push(meaning(kanji, pool, 2), trace(kanji, true))
-      if (first) questions.push(reading(kanji, first, words))
+      if (first) questions.push(wordMeaning(kanji, first, words))
       if (second) questions.push(wordMeaning(kanji, second, words))
       questions.push(pickKanji(kanji, pool, 2))
     }
@@ -275,7 +276,10 @@ export function planKanjiSession(
     if (index % 3 === 0)
       questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
     else if (index % 3 === 1) questions.push(pickKanji(kanji, pool, 3))
-    else questions.push(word ? reading(kanji, word, words) : meaning(kanji, pool, 3))
+    else if (!word) questions.push(meaning(kanji, pool, 3))
+    else if ([...word.jp].every((char) => !hasKanji(char) || isKanjiLearned(srs, char)))
+      questions.push(reading(kanji, word, words))
+    else questions.push(wordMeaning(kanji, word, words))
   })
   if (weakest.length >= 3) questions.splice(3, 0, match(sample(weakest, 4)))
   const built = shuffle(weakest.flatMap(wordsOf))

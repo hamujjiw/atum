@@ -886,6 +886,7 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
   const practice = planKanjiSession('practice', srs, dictionary, signs)
   expect(practice.questions.some((q) => q.type === 'L03' && q.sign)).toBe(true)
   const reading = practice.questions.find((q) => q.type === 'L04' && q.reading)
+  expect(reading).toBeDefined()
   if (reading?.type === 'L04')
     expect(reading.choices.every((choice) => !/[一-龯]/.test(choice))).toBe(true)
   // Kenalan 学 dan 生: soal susun kata dari ubin kanji 学 + 生.
@@ -901,6 +902,7 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
   )
   const learn = planKanjiSession('learn', before, dictionary, signs)
   expect(learn.freshIds).toEqual(['kanji:学', 'kanji:生'])
+  expect(learn.questions.some((q) => q.type === 'L04' && q.reading)).toBe(false)
   const build = learn.questions.find((q) => q.type === 'L06')
   expect(build?.type === 'L06' && build.tokens).toEqual(['学', '生'])
 })

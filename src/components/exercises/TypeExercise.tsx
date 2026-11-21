@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { Icon, Jp } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { wordReadingOf } from '@/services/local/contentService'
 import type { TypeQuestion } from '@/domain/content'
-import { toKana } from '@/domain/romaji'
 import { t } from '@/strings'
 import { ListenButton } from './ListenButton'
 import { Speech } from './Speech'
@@ -39,14 +39,7 @@ function SubmittedText({ value }: { value: string }) {
     if (index % 2 === 0) return part
     const compact = part.replace(/\s/g, '')
     const kana = pronounReadings[compact] ?? wordReadingOf(compact)
-    return kana ? (
-      <ruby key={index}>
-        {part}
-        <rt>{kana}</rt>
-      </ruby>
-    ) : (
-      part
-    )
+    return kana ? <KanjiRuby key={index} text={part} kana={kana} /> : part
   })
 }
 
@@ -181,12 +174,6 @@ export function TypeExercise({
         )}
         {!question.instruction && (
           <div className={styles.chipRow}>
-            {question.prompt.hint && (
-              <span className={styles.chip}>
-                {question.prompt.hint} <span aria-hidden="true">→</span>{' '}
-                <span lang="ja">{toKana(question.prompt.hint, { final: true, katakana })}</span>
-              </span>
-            )}
             <span className={styles.muted}>
               {katakana ? t.questions.typeHintKata : t.questions.typeHint}
             </span>

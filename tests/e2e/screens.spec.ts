@@ -203,20 +203,18 @@ async function toMapWithLetter(page: Page) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await page.evaluate(() => {
+  await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
+  await button(page, 'Lewati').click()
+  await button(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('atum:test:letter-map')) return
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
     state.progress.units['tahap-4-ujian'] = { status: 'completed' }
     localStorage.setItem('atum:v1', JSON.stringify(state))
+    sessionStorage.setItem('atum:test:letter-map', '1')
   })
-  await page.goto('/belajar')
-  if (
-    await button(page, 'Lewati')
-      .isVisible({ timeout: 3000 })
-      .catch(() => false)
-  ) {
-    await button(page, 'Lewati').click()
-    await button(page, 'Mulai belajar').click()
-  }
+  await page.reload()
 }
 
 test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di tab Profil', async ({
@@ -277,7 +275,10 @@ test('surat: kartu Surat di Profil, baca ulang dengan waktu terbaik, daftar lemb
   await page.setViewportSize({ width: 375, height: 660 })
   await toMapWithLetter(page)
   await button(page, 'Nanti saja').click()
-  await page.getByRole('link', { name: /Profil/ }).click()
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: /Profil/ })
+    .click()
   await expect(page.getByRole('heading', { name: 'Surat', exact: true })).toBeVisible()
   await expect(page.getByText('1 surat', { exact: true })).toBeVisible()
 

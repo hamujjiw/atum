@@ -5,7 +5,8 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { HintText } from '@/components/exercises/HintText'
 import exercise from '@/components/exercises/Exercises.module.css'
-import { Button, Cat, ChoiceButton, Icon, type ChoiceState } from '@/components/ui'
+import { Button, Cat, ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
+import { hasKanji } from '@/domain/hints'
 import { isWearable } from '@/domain/outfit'
 import { shuffle } from '@/domain/shuffle'
 import type { StoryLine } from '@/domain/story'
@@ -166,11 +167,13 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       {question && (
         <div className={styles.question}>
           <span className={styles.kicker}>{t.story.question}</span>
-          <h1 className={styles.prompt}>{question.prompt}</h1>
+          <h1 className={styles.prompt}>
+            {hasKanji(question.prompt) ? <Jp>{question.prompt}</Jp> : question.prompt}
+          </h1>
           <div className={styles.choices}>
             {(choices[index - panels] ?? []).map((choice) => (
               <ChoiceButton key={choice} state={stateOf(choice)} onClick={() => choose(choice)}>
-                {choice}
+                {hasKanji(choice) ? <Jp>{choice}</Jp> : choice}
               </ChoiceButton>
             ))}
           </div>

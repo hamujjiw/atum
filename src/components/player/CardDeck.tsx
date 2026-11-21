@@ -4,7 +4,7 @@ import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
 import { tokenize } from '@/domain/hints'
-import { displayGlossary, kanaOf, readingOf } from '@/services/local/contentService'
+import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { TeachCard } from './TeachCard'
 import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
@@ -109,7 +109,8 @@ function CardView({
   )
 }
 
-const NO_READING = { romaji: false, furigana: false }
+const KANA_RUBY = { romaji: false, furigana: true }
+const BASE_WIDTH = { romaji: false, furigana: false }
 
 function PatternCard({
   card,
@@ -122,7 +123,7 @@ function PatternCard({
 }) {
   const [showExplanation, setShowExplanation] = useState(false)
   const { column } = useViewport()
-  const titleFit = fitSentence(groupsOfText(card.title), NO_READING, column, [40, 28, 22, 20])
+  const titleFit = fitSentence(groupsOfText(card.title), KANA_RUBY, column, [40, 28, 22, 20])
   const normalize = (text: string) => text.replace(/\s/g, '')
   const summary = Object.values(items)
     .find((item) => item.type === 'pattern' && normalize(item.jp) === normalize(card.title))
@@ -199,24 +200,19 @@ export function PatternExample({
   )
   const fit = fitSentence(
     [groupsOfText(example.jp).flat()],
-    NO_READING,
+    BASE_WIDTH,
     column - (allowAid ? 52 : 64),
   )
-  const aid = !allowAid
-    ? ''
-    : reading.romaji
-      ? readingOf(example.jp)
-      : reading.furigana
-        ? kanaOf(example.jp)
-        : ''
+  const aid = allowAid && reading.romaji ? readingOf(example.jp) : ''
   const sentence = allowAid ? (
     <HintText
       text={example.jp}
       size={fit.size}
       balance={fit.lines > 1}
       lines={fit.lines}
-      reading={NO_READING}
+      reading={KANA_RUBY}
       hints={false}
+      rubyOverhang
     />
   ) : (
     <Jp
@@ -256,11 +252,11 @@ export function PatternExample({
           title={t.teach.hint}
         >
           <div className={styles.patternAid}>
-            <p className={styles.patternAidSentence} lang="ja">
+            <Jp as="p" className={styles.patternAidSentence}>
               {example.jp}
-            </p>
+            </Jp>
             {aid && (
-              <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
+              <p className={styles.patternReading} lang="ja-Latn">
                 {aid}
               </p>
             )}
@@ -269,7 +265,9 @@ export function PatternExample({
             <dl className={styles.patternGlosses}>
               {[...glosses].map(([word, gloss]) => (
                 <div key={word}>
-                  <dt lang="ja">{word}</dt>
+                  <dt>
+                    <Jp>{word}</Jp>
+                  </dt>
                   <dd>{gloss.meaning}</dd>
                 </div>
               ))}
