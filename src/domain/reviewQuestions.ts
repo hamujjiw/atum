@@ -33,8 +33,10 @@ export function distractors(
     .filter((item): item is Item => Boolean(item))
   const known = confusable.filter((item) => learned.has(item.id))
   const rest = pool(items, target, learned).filter((item) => !known.includes(item))
-  const chosen = [...sample(known, 2), ...sample(rest, 3)].slice(0, 3)
-  return Array.from(new Set(chosen.map(pick))).filter((value) => value !== pick(target))
+  const chosen = [...sample(known, 2), ...shuffle([...known, ...rest])]
+  return Array.from(new Set(chosen.map(pick)))
+    .filter((value) => value && value !== pick(target))
+    .slice(0, 3)
 }
 
 type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
@@ -98,7 +100,7 @@ export function buildReviewQuestions(
   const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
 
-  return itemIds.flatMap((id): Question[] => {
+  const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
     if (!item || !srs[id]) return []
     if (item.type === 'pattern') return patternQuestion(id, srs, pool, used, voiced)
@@ -153,7 +155,14 @@ export function buildReviewQuestions(
       const choices = shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)])
       return [
         format === 'pick'
-          ? { id: qid, type: 'L04', prompt: { id: meaning }, choices, answer: item.jp, items: [id] }
+          ? {
+              id: qid,
+              type: 'L04',
+              prompt: { id: meaning },
+              choices,
+              answer: item.jp,
+              items: [id],
+            }
           : {
               id: qid,
               type: 'L02',
@@ -192,4 +201,10 @@ export function buildReviewQuestions(
       },
     ]
   })
+  return questions.filter(
+    (question) =>
+      question.items.some((id) => dictionary[id]?.type === 'pattern') ||
+      !('choices' in question) ||
+      (question.choices.length === 4 && new Set(question.choices).size === 4),
+  )
 }

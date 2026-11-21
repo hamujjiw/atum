@@ -50,6 +50,58 @@ function assertWithin(questions: Question[], allowed: Set<string>) {
 }
 
 for (const account of ['new', 'migrated'] as Account[]) {
+  test(`independent learning, focus, played lessons and placement stay active — ${account}`, async ({
+    page,
+  }) => {
+    const state = migrate(accountState(account, NOW), NOW)
+    const focus = course.focus![0]!
+    const focusWord = focus.items.find((id) => dictionary[id]?.type === 'vocab')!
+    state.progress.units[focus.id] = { status: 'completed' }
+    state.progress.lessons['f-u3-l1'] = {
+      sessionsDone: 1,
+      completedAt: null,
+      bestAccuracy: 1,
+      timesCompleted: 0,
+    }
+    state.srs.items = {
+      'kana:hira:a': { ...due },
+      'kanji:一': { ...due },
+      [focusWord]: { ...due },
+      'vocab:amerika': { ...due },
+    }
+    state.srs.words = {
+      'vocab:amerika': { ...due, lvl: 1 },
+      'vocab:konnichiwa': { ...due },
+      'vocab:ohayou': { ...due },
+      'vocab:konbanwa': { ...due },
+    }
+    const active = activeSrs(course, state.progress, state.srs.items, state.srs.words)
+    for (const id of ['kana:hira:a', 'kanji:一', focusWord, 'vocab:amerika'])
+      expect(active[id]).toBeDefined()
+    expect(taughtItems(course, state.progress).has('vocab:hajimemashite')).toBe(true)
+    const placed = structuredClone(state.progress)
+    placed.units['f-u1'] = { status: 'completed' }
+    placed.placement = { result: 'f-u2', takenAt: NOW }
+    expect(activeSrs(course, placed, { 'vocab:ohayou': due })['vocab:ohayou']).toBeDefined()
+    for (const entry of [...Object.values(state.srs.items), ...Object.values(state.srs.words)])
+      entry.due = Date.now() - 1
+    await seedAccount(page, state)
+    await page.goto('/ulangan')
+    await expect(page.getByRole('button', { name: 'Dengar アメリカ', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toBeVisible()
+    await page.evaluate(async () => {
+      const path = '/src/services/local/progressService.ts'
+      const { progressService } = await import(path)
+      await progressService.completeReview({
+        answers: [{ itemId: 'vocab:amerika', correct: true }],
+        durationMs: 1000,
+      })
+    })
+    const after = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    expect(after.srs.words['vocab:amerika'].lvl).toBe(2)
+    expect(after.srs.items['vocab:amerika'].lvl).toBe(2)
+  })
+
   test(`rested old word is introduced in the lesson — ${account}`, async ({ page }) => {
     const state = migrate(accountState(account))
     state.demo.admin = true
@@ -127,12 +179,13 @@ for (const account of ['new', 'migrated'] as Account[]) {
     for (const id of foreign) state.srs.items[id] = { ...due }
     const original = structuredClone(state.srs)
     expect(activeSrs(course, state.progress, state.srs.items)).toEqual({})
-    // Even non-legacy completions after the first unfinished lesson cannot move position past the gap.
+    // Migration completions after the first unfinished lesson cannot move position past the gap.
     state.progress.lessons['f-u3-l1'] = {
       completedAt: NOW,
       sessionsDone: 2,
       bestAccuracy: 1,
       timesCompleted: 1,
+      fromLegacy: true,
     }
     expect(activeSrs(course, state.progress, state.srs.items)).toEqual({})
     for (const unit of allUnits(course).filter((u) => u.id.startsWith('f-'))) {
@@ -235,7 +288,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     for (let i = 0; i < 20; i++) {
       const questions = buildReviewQuestions([id], { [id]: due }, dictionary, () => true)
       assertWithin(questions, new Set([id]))
-      expect(questions).toHaveLength(1)
+      expect(questions).toHaveLength(0)
     }
     expect(buildReviewQuestions(['vocab:misoshiru'], {}, dictionary)).toEqual([])
     const fallback = buildReviewQuestions(
@@ -247,7 +300,27 @@ for (const account of ['new', 'migrated'] as Account[]) {
       ['vocab:konnichiwa'],
     )
     assertWithin(fallback, new Set([id, 'vocab:konnichiwa']))
-    expect(fallback[0] && 'choices' in fallback[0] ? fallback[0].choices.length : 0).toBe(2)
+    expect(fallback).toEqual([])
+    const fullFallback = ['vocab:konnichiwa', 'vocab:konbanwa', 'vocab:oyasuminasai']
+    for (const lvl of [1, 2, 3]) {
+      for (let i = 0; i < 20; i++) {
+        const questions = buildReviewQuestions(
+          [id],
+          { [id]: { ...due, lvl } },
+          dictionary,
+          () => true,
+          [],
+          fullFallback,
+        )
+        expect(questions).toHaveLength(1)
+        assertWithin(questions, new Set([id, ...fullFallback]))
+        for (const question of questions)
+          if ('choices' in question) {
+            expect(question.choices).toHaveLength(4)
+            expect(new Set(question.choices).size).toBe(4)
+          }
+      }
+    }
     expect(
       buildReviewQuestions(['pattern:san'], { 'pattern:san': due }, dictionary, undefined, [
         {

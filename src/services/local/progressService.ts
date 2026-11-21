@@ -373,25 +373,36 @@ export const progressService: ProgressService = {
   async completeReview(result) {
     const now = Date.now()
     const state = store.getState()
+    const active = activeSrs(course, state.progress, state.srs.items, state.srs.words)
     const firstAnswers = new Map<string, boolean>()
     for (const answer of result.answers) {
       if (!firstAnswers.has(answer.itemId)) firstAnswers.set(answer.itemId, answer.correct)
     }
     const { items, leveledUp } = applyAnswers(
-      state.srs.items,
+      active,
       [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct })),
       now,
     )
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     // Hanya butir yang benar-benar jatuh tempo sebelum latihan ini yang dihitung (minimal 5).
-    const active = activeSrs(course, state.progress, state.srs.items)
     const due = [...firstAnswers.keys()].filter((id) => {
       const item = active[id]
       return item !== undefined && item.due <= now
     }).length
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items } },
+      {
+        ...state,
+        srs: {
+          ...state.srs,
+          items: Object.fromEntries(
+            Object.entries(state.srs.items).map(([id, item]) => [id, items[id] ?? item]),
+          ),
+          words: Object.fromEntries(
+            Object.entries(state.srs.words ?? {}).map(([id, item]) => [id, items[id] ?? item]),
+          ),
+        },
+      },
       {
         xp: reviewXp(correct),
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,

@@ -30,21 +30,37 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
 /**
  * Butir yang sudah diajarkan di jalur sekarang: butir pelajaran yang urutannya sebelum posisi pengguna (pelajaran
  * pertama yang belum selesai; selesai karena migrasi kurikulum lama ikut dihitung, tapi celah di depan menahan
- * posisi).
+ * posisi), ditambah pelajaran yang benar-benar dimainkan dan paket fokus.
  */
 export function taughtItems(course: Course, progress: ProgressDoc): Set<string> {
   const taught = new Set<string>()
+  let beforePosition = true
   for (const unit of allUnits(course)) {
     const unitDone = progress.units[unit.id]?.status === 'completed'
     for (const lesson of unit.lessons) {
       const entry = progress.lessons[lesson.id]
       const done =
         unitDone || (entry?.sessionsDone ?? 0) >= lesson.sessions || entry?.completedAt != null
-      if (!done) return taught
-      for (const id of lessonItems(unit, lesson.id)) taught.add(id)
+      if (!done) beforePosition = false
+      if (beforePosition) for (const id of lessonItems(unit, lesson.id)) taught.add(id)
     }
     // Unit yang seluruhnya sebelum posisi: semua butirnya, termasuk kata koleksi di luar tabel kenalan.
-    for (const id of unit.items) taught.add(id)
+    if (beforePosition) for (const id of unit.items) taught.add(id)
+  }
+  for (const unit of [...allUnits(course), ...(course.focus ?? [])]) {
+    const unitEntry = progress.units[unit.id]
+    const unitDone = unitEntry?.status === 'completed' && unitEntry.fromLegacy !== true
+    if (unitDone) for (const id of unit.items) taught.add(id)
+    for (const lesson of unit.lessons) {
+      const entry = progress.lessons[lesson.id]
+      if (
+        unitDone ||
+        (entry &&
+          entry.fromLegacy !== true &&
+          (entry.sessionsDone > 0 || entry.completedAt != null))
+      )
+        for (const id of lessonItems(unit, lesson.id)) taught.add(id)
+    }
   }
   return taught
 }
@@ -54,7 +70,16 @@ export function activeSrs(
   course: Course,
   progress: ProgressDoc,
   srs: Record<string, SrsItem>,
+  words: Record<string, SrsItem> = {},
 ): Record<string, SrsItem> {
   const taught = taughtItems(course, progress)
-  return Object.fromEntries(Object.entries(srs).filter(([id]) => taught.has(id)))
+  return Object.fromEntries(
+    Object.entries({ ...srs, ...words }).filter(
+      ([id]) =>
+        taught.has(id) ||
+        id.startsWith('kana:') ||
+        id.startsWith('kanji:') ||
+        words[id] !== undefined,
+    ),
+  )
 }

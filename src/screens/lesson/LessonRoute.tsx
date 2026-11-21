@@ -59,7 +59,7 @@ export function LessonRoute() {
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [start] = useState(() => ({
-    srs: activeSrs(course, progress, srs.items),
+    srs: activeSrs(course, progress, srs.items, srs.words),
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
   }))
