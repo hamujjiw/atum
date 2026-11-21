@@ -76,6 +76,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
       <ChatStage
         scene={delayed ? 'stasiun' : 'restoran'}
         label={title}
+        className={styles.orderStage}
         controls={
           <>
             <button
@@ -102,7 +103,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           )}
         </div>
         <div className={styles.cats}>
-          <span className={styles.cat}>
+          <span className={styles.cat} data-side="them">
             <span className={styles.figure}>
               <Cat mascot={partner} size="var(--cat-fit)" label="" />
             </span>

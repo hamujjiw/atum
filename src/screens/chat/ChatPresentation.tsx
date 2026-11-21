@@ -10,16 +10,18 @@ import { sceneUrl } from './scenes'
 export function ChatStage({
   scene,
   label,
+  className,
   controls,
   children,
 }: {
   scene: SceneId
   label: string
+  className?: string
   controls: ReactNode
   children: ReactNode
 }) {
   return (
-    <section className={styles.stage} aria-label={label}>
+    <section className={cx(styles.stage, className)} aria-label={label}>
       <img key={scene} className={styles.scene} src={sceneUrl(scene)} alt="" />
       <div className={styles.topBar}>{controls}</div>
       {children}
