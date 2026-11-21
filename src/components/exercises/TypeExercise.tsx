@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useKanaInput } from '@/hooks/useKanaInput'
 import { Icon } from '@/components/ui'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
@@ -29,16 +30,14 @@ export function TypeExercise({
   const { audio } = useAid()
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
-  const [composing, setComposing] = useState(false)
   const katakana = question.script === 'kata'
+  const kanaInput = useKanaInput(onChange, katakana)
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
     if (question.audioText && audio) audioService.play(question.audioText)
     return () => audioService.stop()
   }, [question, audio])
-
-  const convert = (text: string) => toKana(text, { katakana })
 
   return (
     <>
@@ -71,14 +70,7 @@ export function TypeExercise({
           enterKeyHint="done"
           readOnly={checked}
           data-state={checked ? (correct ? 'correct' : 'wrong') : undefined}
-          onCompositionStart={() => setComposing(true)}
-          onCompositionEnd={(event) => {
-            setComposing(false)
-            onChange(convert(event.currentTarget.value))
-          }}
-          onChange={(event) =>
-            onChange(composing ? event.target.value : convert(event.target.value))
-          }
+          {...kanaInput}
         />
         <div className={styles.chipRow}>
           {question.prompt.hint && (
