@@ -193,11 +193,15 @@ Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPil
 
 ### Identitas
 
-Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon garis seragam: buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan orang untuk Profil. Bar HP menampilkan label singkat di bawah ikon; tab aktif berwarna utama dengan latar pil lembut.
+Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan orang untuk Profil. Bar HP menampilkan label singkat di bawah ikon; tab aktif berwarna utama dengan latar pil lembut.
 
 ### Tombol gaya mochi
 
 Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradasi dan bayangan buram, sudut 20 px (`--radius-button`), kilau lembut di dalam tepi atas, tepi bawah 4 px, huruf biasa. Tombol di atas kartu berwarna memakai isian putih dengan teks warna utama (lihat `.heroButton` di Ulangan).
+
+### Ikon antarmuka
+
+Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai satu gaya: bentuk terisi dua lapis satu warna yang mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah) tetap garis tebal. Semua gambar ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Emoji di soal dan gambar kata tetap emoji perangkat.
 
 ### Pemakaian paw
 

@@ -11,5 +11,8 @@ test('penguasaan: progres bertahap dan segel hanya setelah dikuasai', async ({ p
     await expect(indicator.locator('path')).toHaveCount(0)
   }
   const mastered = page.getByRole('img', { name: 'Dikuasai', exact: true })
-  await expect(mastered.locator('path')).toHaveAttribute('d', 'm8 12 3 3 5-6')
+  // Segel terisi dengan centang berlubang (satu bentuk evenodd), tanpa cincin progres.
+  await expect(mastered.locator('path')).toHaveCount(1)
+  await expect(mastered.locator('path')).toHaveAttribute('fill-rule', 'evenodd')
+  await expect(mastered.locator('[stroke-dasharray]')).toHaveCount(0)
 })

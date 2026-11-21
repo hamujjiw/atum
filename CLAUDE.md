@@ -69,7 +69,7 @@ content/              JSON kurikulum: items.json, stages.json, units/, exams/, p
 src/app/              App, router, penjaga rute (guards.tsx), TabLayout
 src/screens/          layar S01 sampai S16, satu folder per layar (words/ untuk tab Kata, chat/ untuk obrolan kucing, story/ untuk cerita bergambar, letter/ untuk surat Tegami di rute /surat/:id: amplop, pembaca, soal paham, balasan); dev/ untuk galeri komponen
 src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, ProgressBar,
-                      ProgressRing, BottomSheet, Modal, Skeleton, Icon, Jp, Cat, Paw, Logo; kostum satu set di
+                      ProgressRing, BottomSheet, Modal, Skeleton, Icon (gambar ikon di iconGlyphs.tsx), Jp, Cat, Paw, Logo; kostum satu set di
                       setArt.ts (applySet) dengan gambar di setArtData.ts, pakaian obrolan dan tuan rumah di costumeArt.ts
 src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
