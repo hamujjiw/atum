@@ -360,6 +360,13 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(model).toHaveText('わたしはがくせいです')
   await expect(model).not.toHaveText(/[\p{Script=Han}々]/u)
   await expect(page.getByRole('status')).toContainText('Saya adalah mahasiswa.')
+  const topBar = (await button(page, 'Keluar dari pelajaran').locator('..').boundingBox())!
+  const title = (await page.getByRole('heading').boundingBox())!
+  const markedAnswer = (await wrongRole.locator('..').boundingBox())!
+  const sheet = (await page.getByRole('status').boundingBox())!
+  const questionMidpoint = (title.y + markedAnswer.y + markedAnswer.height) / 2
+  const availableMidpoint = (topBar.y + topBar.height + sheet.y) / 2
+  expect(Math.abs(questionMidpoint - availableMidpoint)).toBeLessThan(16)
   await capture('wrong-role')
   await button(page, 'Coba lagi').click()
   await expect(input(page)).toHaveValue('私 は 先 生 です。')

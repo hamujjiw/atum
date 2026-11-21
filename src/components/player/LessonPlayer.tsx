@@ -74,6 +74,7 @@ interface LessonPlayerProps {
   retryMistakes?: boolean
   retryInPlace?: string
   fixedTeaching?: boolean
+  centerExercises?: boolean
   gradeTyped?: (
     question: TypeQuestion,
     value: string,
@@ -122,6 +123,7 @@ export function LessonPlayer({
   retryMistakes = true,
   retryInPlace,
   fixedTeaching = false,
+  centerExercises = false,
   gradeTyped,
   label,
   romajiMode = 'always',
@@ -442,7 +444,7 @@ export function LessonPlayer({
 
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
-      <div className={styles.screen}>
+      <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
         <div className={styles.top}>
           <IconButton
             icon="close"

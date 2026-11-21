@@ -201,6 +201,7 @@ export function PawLesson() {
       questions={session.questions}
       items={itemsById}
       fixedTeaching
+      centerExercises
       retryMistakes={false}
       retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
       gradeTyped={(question, value) => gradeTyped(step, question, value)}

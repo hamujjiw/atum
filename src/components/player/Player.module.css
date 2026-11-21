@@ -733,6 +733,30 @@
   display: contents;
 }
 
+@media (max-width: 1023px) {
+  .centerExercises > .body {
+    --exercise-answer-margin: 0;
+
+    justify-content: safe center;
+  }
+
+  .centerExercises > .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: grid;
+    flex-shrink: 0;
+  }
+
+  .centerExercises > .dock > * {
+    grid-area: 1 / 1;
+  }
+
+  .centerExercises > .dock > .feedback {
+    position: relative;
+  }
+}
+
 /*
  * Desktop: soal, tombol Periksa, dan umpan balik satu blok di tengah layar. Lembar umpan balik muncul
  * di tempat tombol (satu sel grid dengan bar bawah yang disembunyikan), jadi Lanjut ada di tempat Periksa.
