@@ -48,7 +48,7 @@ test.describe('Top bar and wardrobe', () => {
   }
 
   for (const account of ['new', 'migrated'] as const) {
-    test(`${account}: labeled navigation, profile stats, and readable daily koban`, async ({
+    test(`${account}: icon-only stat labels, profile stats, and readable daily koban`, async ({
       page,
     }) => {
       await page.clock.setFixedTime(NOW)
@@ -70,13 +70,19 @@ test.describe('Top bar and wardrobe', () => {
       await page.goto('/belajar')
       const header = page.locator('header')
       await expect(header.getByText('Profil', { exact: true })).toBeVisible()
-      await expect(header.getByText('Streak', { exact: true })).toBeVisible()
-      await expect(header.getByText('Toko', { exact: true })).toBeVisible()
       // XP and the daily target have a named destination, not unlabeled numbers in the bar.
       await expect(header.getByText('Total XP', { exact: true })).toHaveCount(0)
       const profile = header.getByRole('link', { name: /^Profil,/ })
       const streak = header.getByRole('button', { name: `Streak ${migrated ? 3 : 0} hari` })
-      const shop = header.getByRole('link', { name: /^Toko,/ })
+      const balance = migrated ? 24 : 0
+      const shop = header.getByRole('link', { name: `Toko, ${balance} koban`, exact: true })
+      await expect(streak).toHaveText(migrated ? '3' : '0')
+      await expect(streak.getByText(migrated ? '3' : '0', { exact: true })).toBeVisible()
+      await expect(streak.locator('svg')).toBeVisible()
+      await expect(shop).toHaveText(String(balance))
+      await expect(shop.getByText(String(balance), { exact: true })).toBeVisible()
+      await expect(shop.locator('svg').first()).toBeVisible()
+      await expect(shop.locator('svg').nth(1)).toBeVisible()
       for (const target of [profile, streak, shop]) {
         const box = await target.boundingBox()
         expect(box!.width).toBeGreaterThanOrEqual(44)
