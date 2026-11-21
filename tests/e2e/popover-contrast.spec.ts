@@ -70,7 +70,37 @@ for (const account of ['new', 'migrated'] as const) {
         })
         await expect(panel).toHaveCSS('opacity', '1')
         await expect(panel.locator('[lang="ja"]')).not.toHaveCount(0)
-        await expect(panel.locator('rt[lang="ja-Latn"]')).not.toHaveCount(0)
+        await expect(panel.locator('[data-example-reading][lang="ja-Latn"]')).not.toHaveCount(0)
+        for (const reading of await panel.locator('[data-example-reading][lang="ja-Latn"]').all())
+          await expect(reading).toHaveCSS('font-family', /Plus Jakarta Sans/)
+        const layout = await panel.locator('[data-examples]').evaluate((row) => {
+          const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT)
+          const separators: string[] = []
+          while (walker.nextNode()) {
+            if (walker.currentNode.textContent?.includes(','))
+              separators.push(walker.currentNode.textContent)
+          }
+          return {
+            separators,
+            examples: [...row.querySelectorAll('[data-example]')].map((example) => {
+              const word = example.querySelector('[data-example-word]')!.getBoundingClientRect()
+              const reading = example
+                .querySelector('[data-example-reading]')!
+                .getBoundingClientRect()
+              return {
+                centerOffset: Math.abs(word.x + word.width / 2 - reading.x - reading.width / 2),
+                readingBottom: reading.bottom,
+                wordTop: word.top,
+              }
+            }),
+          }
+        })
+        expect(layout.separators).toEqual([])
+        expect(layout.examples).toHaveLength(lesson.examples!.length)
+        for (const example of layout.examples) {
+          expect(example.centerOffset).toBeLessThanOrEqual(1)
+          expect(example.readingBottom).toBeLessThanOrEqual(example.wordTop)
+        }
         if (
           process.env.SHOTS &&
           account === 'new' &&
@@ -95,7 +125,7 @@ for (const account of ['new', 'migrated'] as const) {
               })
               .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i]!, 0)
           const bg = luminance(rgb(getComputedStyle(panel).backgroundColor))
-          return [...panel.querySelectorAll('[lang="ja"], ruby, rt')]
+          return [...panel.querySelectorAll('[data-example-word], [data-example-reading]')]
             .filter((el) => el.textContent?.trim())
             .map((el) => {
               const fg = luminance(rgb(getComputedStyle(el).color))

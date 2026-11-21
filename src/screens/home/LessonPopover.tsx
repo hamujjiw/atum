@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { HintText } from '@/components/exercises/HintText'
 import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
+import { readingLetters, romajiUnits } from '@/domain/readingLetters'
+import { useReading } from '@/hooks/useReadingAid'
 import { reducedMotion } from '@/lib/motion'
+import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { nextSessionIndex, toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
@@ -83,15 +85,14 @@ export function LessonPopover({
         {lesson.meta.title}
       </h2>
       {lesson.meta.examples?.length ? (
-        <p className={styles.popBody}>
-          {t.lessonCard.example}{' '}
-          {lesson.meta.examples.map((text, index) => (
-            <span key={text}>
-              {index > 0 && ', '}
-              <HintText text={text} hints={false} size={16} />
-            </span>
-          ))}
-        </p>
+        <div className={styles.popBody}>
+          <p className={styles.popExampleLabel}>{t.lessonCard.example.replace(/:$/, '')}</p>
+          <div className={styles.popExamples} data-examples="">
+            {lesson.meta.examples.map((text) => (
+              <LessonExample key={text} text={text} />
+            ))}
+          </div>
+        </div>
       ) : (
         <p className={styles.popBody}>{t.lessonKind[lesson.meta.kind]}</p>
       )}
@@ -131,5 +132,39 @@ export function LessonPopover({
         <p className={styles.notReady}>{t.lessonCard.notReady}</p>
       )}
     </div>
+  )
+}
+
+function LessonExample({ text }: { text: string }) {
+  const reading = useReading()
+  const words = readingLetters(text, displayGlossary, kanjiReadings)
+  const hasKanji = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
+  const annotation = reading.romaji
+    ? words
+        .map((word) =>
+          romajiUnits(word)
+            .map((unit) => unit.romaji ?? unit.text)
+            .join(''),
+        )
+        .join(' ')
+    : reading.furigana && hasKanji
+      ? words.flatMap((word) => word.units.map((unit) => unit.kana ?? unit.text)).join('')
+      : ''
+
+  return (
+    <span className={styles.popExample} data-example="">
+      {annotation && (
+        <span
+          className={styles.popExampleReading}
+          lang={reading.romaji ? 'ja-Latn' : 'ja'}
+          data-example-reading=""
+        >
+          {annotation}
+        </span>
+      )}
+      <span className={styles.popExampleWord} lang="ja" data-example-word="">
+        {text}
+      </span>
+    </span>
   )
 }
