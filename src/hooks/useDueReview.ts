@@ -1,5 +1,6 @@
-import { buildPractice, practiceUnits } from '@/domain/practice'
-import type { SrsItem } from '@/domain/srs'
+import { practiceUnits } from '@/domain/practice'
+import { buildReviewQuestions } from '@/domain/reviewQuestions'
+import { dueItemIds, type SrsItem } from '@/domain/srs'
 import { audioService, contentService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { useAsync } from './useAsync'
@@ -20,11 +21,10 @@ export function useDueReview(
           lesson.sessions.flatMap((session) => session.questions),
         ) ?? [],
     )
-    const questions = buildPractice(
-      'due',
+    const questions = buildReviewQuestions(
+      dueItemIds(items, now),
       items,
       itemsById,
-      now,
       audioService.hasVoice,
       pool,
       taught,
