@@ -3,13 +3,30 @@ import { fileURLToPath } from 'node:url'
 import { checkLocale } from './i18n/check.mjs'
 import { readingGaps } from './reading-audit.mjs'
 import { sweepReadings } from './reading-sweep.mjs'
+import { checkPaw01 } from './check-paw01.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
 const itemList = read('items.json')
 const items = new Set(itemList.map((item) => item.id))
 const byId = new Map(itemList.map((item) => [item.id, item]))
-const problems = []
+const paw = read('paw-01.json')
+const problems = checkPaw01(paw)
+const pilotClips = JSON.parse(
+  readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
+).clips
+const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))
+for (const step of paw.steps) {
+  const lines = [
+    ...step.cards.flatMap((card) => card.examples ?? []),
+    ...step.exercises.flatMap((q) => (q.kind === 'listen' ? q.lines : [])),
+  ]
+  for (const { pattern, topic, predicate } of lines) {
+    const { topic: particle, ending } = paw.patterns[pattern] ?? {}
+    const text = `${pawWords.get(topic)}${particle}${pawWords.get(predicate)}${ending}`
+    if (!pilotClips[text]) problems.push(`paw-01: klip suara tidak ada: ${text}`)
+  }
+}
 
 // Setiap kanji di items.json harus punya urutan goresan (content/strokes-kanji.json, dibuat scripts/kanji/build-strokes.mjs).
 const kanjiStrokes = read('strokes-kanji.json').strokes
@@ -664,7 +681,8 @@ if (existsSync(voiceIndex)) {
           key === 'audioText' ? undefined : value,
         ),
       )
-    else if (!file.endsWith('kana.json')) walk(JSON.parse(readFileSync(file, 'utf8')))
+    else if (!file.endsWith('kana.json') && !file.endsWith('paw-01.json'))
+      walk(JSON.parse(readFileSync(file, 'utf8')))
   if (letterMissing.length) {
     console.error(
       `Galat: ${letterMissing.length} kalimat surat tanpa klip suara (${letterMissing.slice(0, 5).join(' | ')}). Jalankan npm run voice.`,

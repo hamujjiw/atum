@@ -10,7 +10,9 @@ import {
 } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { FIRST_UNIT } from '@/domain/city'
+import { paw01, pawEvidence, pawStepWordIds } from '@/domain/paw01'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
+import { newSrsItem } from '@/domain/srs'
 import type { AppState } from '../types'
 import fukuokaMap from '../../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import hiroshimaMap from '../../../content/migrations/hiroshima-v11.json' with { type: 'json' }
@@ -319,7 +321,20 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     now,
   )
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
-  const state = progress === base.progress ? base : { ...base, progress }
+  let items = base.srs.items
+  for (const step of paw01.steps) {
+    const completedAt = pawEvidence(progress, step.key)?.completedAt
+    if (completedAt == null) continue
+    for (const id of pawStepWordIds(step)) {
+      if (items[id]) continue
+      if (items === base.srs.items) items = { ...items }
+      items[id] = newSrsItem(completedAt)
+    }
+  }
+  const state =
+    progress === base.progress && items === base.srs.items
+      ? base
+      : { ...base, progress, srs: { ...base.srs, items } }
   if (!state.user) return state
   let user = state.user
   const mascot: unknown = user.mascot

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
-import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
+import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
@@ -20,6 +20,7 @@ import {
 } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
+import { ListenButton } from './ListenButton'
 import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
@@ -43,7 +44,7 @@ const isKanjiWord = (question: ChoiceQuestion) =>
   question.items.some((id) => id.startsWith('kanjiword:'))
 
 function meaningPrompt(question: ChoiceQuestionL03): { audio?: string; kana?: string | null } {
-  if (question.sign) return {}
+  if (question.sign || question.showAudio === false) return {}
   const { jp, audioText } = question.prompt
   const audio = audioText ?? jp
   if (isKanjiWord(question)) return { audio, kana: audioText }
@@ -110,8 +111,6 @@ export function ChoiceExercise({
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
   // Soal dengar huruf memutar klip huruf tunggal (pembicara `kana`), bukan klip kata.
   const letterAudio = question.type === 'L02' && kanaTexts.has(question.audioText)
-  const playPrompt = (text: string) =>
-    audioService.play(text, letterAudio ? { speaker: 'kana' } : undefined)
   const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
     kanaPick ||
@@ -292,23 +291,27 @@ export function ChoiceExercise({
       {question.type === 'L02' && (
         <div className={styles.audioRow}>
           <SpeakerCat />
-          <button
-            type="button"
-            className={styles.speaker}
-            aria-label={t.questions.playAudio}
-            onClick={() => playPrompt(question.audioText)}
-          >
-            <Icon name="volume" size={48} strokeWidth={2.2} />
-          </button>
-          {!letterAudio && (
-            <button
-              type="button"
-              className={styles.speakerSlow}
-              aria-label={t.common.listenSlow}
-              onClick={() => audioService.play(question.audioText, { slow: true })}
-            >
-              <Icon name="turtle" size={32} />
-            </button>
+          {question.audioParts ? (
+            question.audioParts.map(({ text, label }) => (
+              <ListenButton key={label} text={text} label={label} />
+            ))
+          ) : (
+            <>
+              <ListenButton
+                text={question.audioText}
+                label={t.questions.playAudio}
+                options={letterAudio ? { speaker: 'kana' } : undefined}
+                required
+              />
+              {!letterAudio && (
+                <ListenButton
+                  text={question.audioText}
+                  label={t.common.listenSlow}
+                  options={{ slow: true }}
+                  required
+                />
+              )}
+            </>
           )}
         </div>
       )}

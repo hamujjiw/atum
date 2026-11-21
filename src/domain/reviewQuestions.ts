@@ -14,6 +14,7 @@ function pool(items: Item[], target: Item, learned: Set<string>): Item[] {
   const same = items.filter(
     (item) =>
       item.id !== target.id &&
+      item.jp.normalize('NFKC') !== target.jp.normalize('NFKC') &&
       item.type === target.type &&
       (target.type !== 'kana' || scriptOf(item) === scriptOf(target)) &&
       (target.meaning === undefined || item.meaning !== target.meaning) &&

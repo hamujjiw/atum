@@ -3,13 +3,21 @@ import { Button, Cat } from '@/components/ui'
 import { t } from '@/strings'
 import styles from './Lesson.module.css'
 
-export function NotReady({ message = t.lesson.notAvailable }: { message?: string }) {
+export function NotReady({
+  message = t.lesson.notAvailable,
+  action,
+}: {
+  message?: string
+  action?: { label: string; onClick: () => void }
+}) {
   const navigate = useNavigate()
   return (
     <main className={styles.state}>
       <Cat mood="sleep" size={150} label="" />
       <h1 className={styles.title}>{message}</h1>
-      <Button onClick={() => navigate('/belajar')}>{t.summary.backToMap}</Button>
+      <Button onClick={action?.onClick ?? (() => navigate('/belajar'))}>
+        {action?.label ?? t.summary.backToMap}
+      </Button>
     </main>
   )
 }

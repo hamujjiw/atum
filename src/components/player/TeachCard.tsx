@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Button, Icon, Jp } from '@/components/ui'
+import { Button, Card, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { useChoiceSize } from '@/hooks/useLayoutScale'
@@ -14,6 +15,7 @@ import styles from './Teach.module.css'
 interface TeachCardProps {
   item: Item
   autoAudio: boolean
+  compact?: boolean
   onContinue: () => void
 }
 
@@ -152,7 +154,7 @@ const play = (item: Item) =>
     ? audioService.play(item.jp, { speaker: 'kana' })
     : audioService.play(item.audioText)
 
-export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
+export function TeachCard({ item, autoAudio, compact = false, onContinue }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -169,15 +171,16 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
   }[item.type]
   const glyph = item.type === 'kana' || item.type === 'kanji'
   const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
+  const Chip = compact ? 'h1' : 'span'
 
   return (
     <>
-      <div className={styles.body}>
-        <span className={styles.chip}>
+      <div className={cx(styles.body, compact && styles.compact)}>
+        <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
-        </span>
-        <section className={styles.card}>
+        </Chip>
+        <Card as="section" className={styles.card}>
           {item.emoji && (
             <span className={styles.emoji} aria-hidden="true">
               {item.emoji}
@@ -202,29 +205,25 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
             </>
           ) : (
             <>
-              <Breakdown word={item.jp} />
-              {item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
+              {!compact && <Breakdown word={item.jp} />}
+              {!compact && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
               {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
             </>
           )}
           <div className={styles.listen}>
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => play(item)}
-            >
-              {t.common.listen}
-            </Button>
-            {item.type !== 'kana' && (
-              <Button
-                variant="secondary"
-                icon={<Icon name="turtle" size={20} />}
-                aria-label={t.common.listenSlow}
-                onClick={() => audioService.play(item.audioText, { slow: true })}
+            <ListenButton
+              text={item.type === 'kana' ? item.jp : item.audioText}
+              options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
+            />
+            {item.type !== 'kana' && !compact && (
+              <ListenButton
+                text={item.audioText}
+                label={t.common.listenSlow}
+                options={{ slow: true }}
               />
             )}
           </div>
-        </section>
+        </Card>
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />
@@ -235,9 +234,9 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
           </p>
         )}
       </div>
-      <div className={styles.foot}>
+      <div className={cx(styles.foot, compact && styles.compactFoot)}>
         <Button ref={button} block onClick={onContinue}>
-          {t.teach.gotIt}
+          {compact ? t.common.continue : t.teach.gotIt}
         </Button>
       </div>
     </>
