@@ -1,6 +1,74 @@
 import { expect, test } from './base.ts'
 import { toKana } from '../../src/domain/romaji.ts'
-import { exerciseSpelling, referenceSpelling } from '../../src/domain/exerciseDisplay.ts'
+import {
+  exerciseSpelling,
+  referenceSpelling,
+  learnedKanjiOf,
+} from '../../src/domain/exerciseDisplay.ts'
+import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
+import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
+import { buildFlashDeck } from '../../src/domain/flash.ts'
+
+test('pilihan dan pasangan: homofon tetap berbeda sesudah ejaan mengikuti kanji yang dipelajari', () => {
+  const words: Item[] = [
+    ['来ます', 'きます', 'datang'],
+    ['着ます', 'きます', 'memakai'],
+    ['行きます', 'いきます', 'pergi'],
+    ['見ます', 'みます', 'melihat'],
+    ['飲みます', 'のみます', 'minum'],
+    ['食べます', 'たべます', 'makan'],
+  ].map(([jp, kana, meaning], index) => ({
+    id: `word-${index}`,
+    type: 'vocab',
+    jp: jp!,
+    kana: kana!,
+    audioText: kana!,
+    meaning: meaning!,
+  }))
+  const dictionary = Object.fromEntries(words.map((item) => [item.id, item]))
+  const srs = Object.fromEntries(
+    words.map((item) => [item.id, { lvl: 2, due: 0, ok: 0, ng: 0, last: 0 }]),
+  )
+  const key = (text: string) => {
+    const word = words.find((item) => item.jp === text)
+    return exerciseSpelling(text, word?.kana, new Set())
+  }
+  const pairs = buildPractice('pairs', srs, dictionary, 1)
+  expect(pairs).toHaveLength(1)
+  for (const question of pairs) {
+    if (question.type !== 'L05') throw new Error('Expected match question')
+    const spellings = question.pairs.map(([jp]) => key(jp))
+    expect(spellings).toHaveLength(5)
+    expect(new Set(spellings).size).toBe(spellings.length)
+  }
+  for (const questions of [
+    buildPractice('bare', srs, dictionary, 1),
+    buildPractice('listen', srs, dictionary, 1),
+    buildReviewQuestions(Object.keys(srs), srs, dictionary, () => true),
+    buildFlashDeck(srs, dictionary, 'all', () => true),
+  ]) {
+    expect(questions.length).toBeGreaterThan(0)
+    for (const question of questions) {
+      if (!('choices' in question)) continue
+      const displayed = question.choices.map(key)
+      expect(displayed).toHaveLength(4)
+      expect(new Set(displayed).size).toBe(4)
+      expect(question.choices).toContain(question.answer)
+    }
+  }
+  const few = Object.fromEntries(words.slice(0, 5).map((word) => [word.id, word]))
+  expect(practiceSize('pairs', srs, few, 1)).toBe(0)
+  expect(buildPractice('pairs', {}, {}, 1)).toEqual([])
+  expect(buildFlashDeck({}, {}, 'all')).toEqual([])
+  const kanji = learnedKanjiOf({
+    'kanji:来': { lvl: 1 },
+    'kanji:着': { lvl: 0 },
+    'word-0': { lvl: 6 },
+  })
+  expect([...kanji]).toEqual(['来'])
+  expect(exerciseSpelling('来ます', 'きます', kanji)).toBe('来ます')
+  expect(exerciseSpelling('着ます', 'きます', kanji)).toBe('きます')
+})
 
 test('ejaan lembar kanji: hanya bagian yang belum dipelajari jadi kana', () => {
   const readings = new Map([

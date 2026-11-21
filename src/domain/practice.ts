@@ -4,6 +4,7 @@ import { isSentence } from './sessionVariety'
 import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
 import { chunk, sample, shuffle } from './shuffle'
 import { isOneMora } from './voice'
+import { exerciseSpelling, learnedKanjiOf } from './exerciseDisplay'
 
 export const PRACTICE_KINDS = ['due', 'weak', 'listen', 'bare', 'pairs'] as const
 export type PracticeKind = (typeof PRACTICE_KINDS)[number]
@@ -21,6 +22,20 @@ function learnedWords(srs: Record<string, SrsItem>, dictionary: Record<string, I
   return Object.keys(srs).flatMap((id) => {
     const item = dictionary[id]
     return item?.type === 'vocab' && item.meaning ? [item] : []
+  })
+}
+
+function matchingWords(words: Item[], srs: Record<string, SrsItem>): Item[] {
+  const kanji = learnedKanjiOf(srs)
+  const japanese = new Set<string>()
+  const meanings = new Set<string>()
+  return words.filter((item) => {
+    const spelling = exerciseSpelling(item.jp, item.kana ?? item.audioText, kanji)
+    const meaning = item.meaning ?? ''
+    if (japanese.has(spelling) || meanings.has(meaning)) return false
+    japanese.add(spelling)
+    meanings.add(meaning)
+    return true
   })
 }
 
@@ -76,7 +91,7 @@ export function practiceSize(
     case 'bare':
       return words >= MIN_WORDS ? Math.min(words, PRACTICE_SIZE) : 0
     case 'pairs':
-      return uniquePairs(learnedWords(srs, dictionary)).length >= PAIRS_PER_ROUND
+      return matchingWords(uniquePairs(learnedWords(srs, dictionary)), srs).length >= PAIRS_PER_ROUND
         ? PAIR_ROUNDS * PAIRS_PER_ROUND
         : 0
   }
@@ -133,7 +148,7 @@ export function buildPractice(
   }
 
   if (kind === 'pairs') {
-    return chunk(sample(uniquePairs(words), PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
+    return chunk(sample(matchingWords(uniquePairs(words), srs), PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
       .filter((round) => round.length >= 3)
       .map((round, index): MatchQuestion => ({
         id: `p-${index}`,
@@ -144,10 +159,20 @@ export function buildPractice(
   }
 
   const picks = sample(kind === 'listen' ? listenable(words) : words, PRACTICE_SIZE)
+  const kanji = learnedKanjiOf(srs)
   return picks.map((item, index): Question => {
     const id = `${kind}-${item.id}`
     const jpChoices = () =>
-      shuffle([item.jp, ...distractors(all, item, learned, (other) => other.jp)])
+      shuffle([
+        item.jp,
+        ...distractors(
+          all,
+          item,
+          learned,
+          (other) => other.jp,
+          (other) => exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji),
+        ),
+      ])
     if (kind === 'listen') {
       return {
         id,
