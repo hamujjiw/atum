@@ -145,9 +145,7 @@ export function LessonRoute() {
     const rewards: Reward[] = []
     if (outcome?.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
     if (outcome?.xpGained) rewards.push({ kind: 'xp', amount: outcome.xpGained })
-    // Layar jari selesai sudah menerbangkan kobannya sendiri.
-    if (outcome?.kobanGained && !outcome.lessonCompleted)
-      rewards.push({ kind: 'koban', amount: outcome.kobanGained })
+    // Koban tidak ikut terbang ke peta: ringkasan sesi sudah menerbangkannya ke bilah harian.
     navigate('/belajar', { state: { rewards } })
   }
 

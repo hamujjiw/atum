@@ -56,7 +56,15 @@ function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
     <>
       {furiganaParts(segment.text, reading).map((part, index) =>
         part.reading ? (
-          <ruby key={index}>
+          <ruby
+            key={index}
+            style={
+              {
+                '--rt-n': part.reading.length,
+                '--base-n': [...part.text].length,
+              } as CSSProperties
+            }
+          >
             {part.text}
             <rt>{part.reading}</rt>
           </ruby>

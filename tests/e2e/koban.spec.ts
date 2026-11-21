@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
 import { applyPreset, playUntil, summaryNext } from './helpers.ts'
 
@@ -16,6 +17,10 @@ async function seed(page: Page, closet: { today?: number; claimed?: boolean; leg
       xpEarned: 25,
     }
     const claims: Record<string, 1> = { ...state.user.closet.claims }
+    // Pencapaian minggu aktif bergantung tanggal; diklaim dulu supaya koban tes hanya dari pelajaran.
+    const year = new Date().getFullYear()
+    for (const y of [year - 1, year, year + 1])
+      for (let w = 1; w <= 53; w += 1) claims[`minggu:${y}-W${String(w).padStart(2, '0')}`] = 1
     if (options.claimed) {
       claims['sesi:u3-l1:3'] = 1
       claims['paw:u3-l1'] = 1
@@ -32,18 +37,25 @@ async function seed(page: Page, closet: { today?: number; claimed?: boolean; leg
   }, closet)
 }
 
+const anim = (page: Page, mode: 'play' | 'still') => page.locator(`[data-koban-anim="${mode}"]`)
+
+/** Menyelesaikan pelajaran sampai layar jari selesai; mengembalikan apakah ringkasan sesi memutar animasi koban. */
 async function finishLesson(page: Page, fitSummary = false) {
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
+  const played = (await anim(page, 'play').count()) === 1
   if (fitSummary) {
     // Ringkasan layar kedua dengan kalimat koban penuh tetap muat di semua ukuran.
-    await expect(page.getByText(/Koban harian sudah penuh/)).toBeVisible()
+    await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
     await fitsEverywhere(page, 'ringkasan')
     await page.setViewportSize({ width: 390, height: 844 })
   }
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
+  // Layar jari selesai tidak mengulang animasi yang sudah tampil di ringkasan.
+  await expect(anim(page, 'play')).toHaveCount(0)
+  return played
 }
 
 const SIZES = [
@@ -89,7 +101,8 @@ test.describe('layar jari selesai: koban harian', () => {
   }) => {
     await applyPreset(page, /^Mulai kanji/)
     await seed(page, { today: 3 })
-    await finishLesson(page)
+    expect(await finishLesson(page)).toBe(true)
+    await expect(anim(page, 'still')).toHaveCount(1)
     // Sesi (2) + paw (4) + target harian (5, kalau tercapai) mulai dari 3 hari ini.
     const gained = Number((await page.getByText(/^\+\d+ koban$/).innerText()).replace(/\D/g, ''))
     expect(gained).toBeGreaterThanOrEqual(6)
@@ -102,7 +115,7 @@ test.describe('layar jari selesai: koban harian', () => {
   test('sisa jatah terpotong, lalu kalimat penuh tampil', async ({ page }) => {
     await applyPreset(page, /^Mulai kanji/)
     await seed(page, { today: 13 })
-    await finishLesson(page, true)
+    expect(await finishLesson(page, true)).toBe(true)
     await expect(page.getByText('+2 koban')).toBeVisible()
     await expect(page.getByText('15/15 koban hari ini')).toBeVisible()
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
@@ -113,7 +126,8 @@ test.describe('layar jari selesai: koban harian', () => {
   test('jatah sudah penuh: tanpa tambahan, bilah 15/15 dan kalimat penuh', async ({ page }) => {
     await applyPreset(page, /^Mulai kanji/)
     await seed(page, { today: 15 })
-    await finishLesson(page)
+    // Jatah terpotong tetap ditampilkan (bilah penuh dan kalimatnya).
+    expect(await finishLesson(page)).toBe(true)
     await expect(page.getByText(/^\+\d+ koban$/)).toHaveCount(0)
     await expect(page.getByText('15/15 koban hari ini')).toBeVisible()
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
@@ -125,7 +139,9 @@ test.describe('layar jari selesai: koban harian', () => {
   test('mengulang: baris koban tidak tampil, hanya XP', async ({ page }) => {
     await applyPreset(page, /^Mulai kanji/)
     await seed(page, { today: 4, claimed: true })
-    await finishLesson(page)
+    // Tanpa koban dan tidak terpotong: animasi tidak tampil di mana pun.
+    expect(await finishLesson(page)).toBe(false)
+    await expect(anim(page, 'still')).toHaveCount(0)
     await expect(page.getByText(/koban hari ini/)).toHaveCount(0)
     await expect(page.getByText(/^\+\d+ koban$/)).toHaveCount(0)
     await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible()
@@ -142,6 +158,91 @@ test.describe('layar jari selesai: koban harian', () => {
     await expect(page.getByText('15/15 koban hari ini')).toBeVisible({ timeout: 800 })
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible({ timeout: 800 })
   })
+})
+
+test('ringkasan sesi biasa: +2 koban terbang ke bilah harian, koban tidak ikut terbang ke peta', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  // Target harian dan paw sudah diklaim, jadi sesi pertama ini hanya memberi koban sesi baru (2).
+  await seed(page, { today: 3, claimed: true })
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.progress.lessons['u3-l1'].sessionsDone = 0
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/pelajaran/u3-l1')
+  await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
+  await summaryNext(page)
+  await expect(anim(page, 'play')).toHaveCount(1)
+  await expect(page.getByText('+2 koban')).toBeVisible()
+  await expect(page.getByText(/^5\/15 koban hari ini$/)).toBeVisible()
+  if (process.env.SHOT) {
+    await page.waitForTimeout(2500)
+    await page.screenshot({ path: `${process.env.SHOT}/ringkasan-koban.png` })
+    await page.setViewportSize({ width: 360, height: 640 })
+    await page.waitForTimeout(300)
+    await page.screenshot({ path: `${process.env.SHOT}/ringkasan-koban-360.png` })
+  }
+  await fitsEverywhere(page, 'ringkasan +2 koban')
+  await button(page, 'Lanjut').click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('status').filter({ hasText: /koban/ })).toHaveCount(0)
+})
+
+test('ujian tahap lulus: animasi koban di layar lulus dan layar tetap muat', async ({ page }) => {
+  // Soal ujian diganti soal satu pilihan supaya pasti lulus (sama dengan tes lompat tahap di flows.spec).
+  const exam = JSON.parse(readFileSync('content/exams/tahap-1-ujian.json', 'utf8')) as {
+    questions: { id: string; items: string[] }[]
+  }
+  exam.questions = exam.questions.map((question) => ({
+    id: question.id,
+    items: question.items,
+    type: 'L09',
+    prompt: { before: 'これは', after: 'です' },
+    choices: ['ほん'],
+    answer: 'ほん',
+  }))
+  await page.route('**/content/exams/tahap-1-ujian.json*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export default ${JSON.stringify(exam)}`,
+    }),
+  )
+  await applyPreset(page, /^Siap ujian tahap/)
+  await page.goto('/ujian-tahap/1')
+  await playUntil(page, /Tahap 1 selesai/)
+  await expect(anim(page, 'play')).toHaveCount(1)
+  await expect(page.getByText(/^\+\d+ koban$/)).toBeVisible()
+  await fitsEverywhere(page, 'ujian tahap lulus')
+})
+
+test('cerita: animasi koban di layar selesai, tidak tampil saat diulang tanpa koban', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  for (const round of [1, 2]) {
+    await page.goto('/cerita/f-u4')
+    for (let panel = 0; panel < 4; panel += 1) await button(page, 'Lanjut').click()
+    for (const answer of ['Ace', 'Sedikit']) {
+      await button(page, answer).click()
+      await button(page, 'Lanjut').click()
+    }
+    await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
+    if (round === 1) {
+      await expect(anim(page, 'play')).toHaveCount(1)
+      await expect(page.getByText('+5 koban')).toBeVisible()
+      await fitsEverywhere(page, 'cerita selesai')
+      await page.setViewportSize({ width: 1280, height: 800 })
+    } else {
+      await expect(anim(page, 'play')).toHaveCount(0)
+    }
+    await button(page, 'Kembali ke peta').click()
+    await expect(page).toHaveURL(/\/belajar/)
+    // Koban tidak ikut terbang ke peta: animasinya sudah di layar selesai.
+    await expect(page.getByRole('status').filter({ hasText: /koban/ })).toHaveCount(0)
+  }
 })
 
 test('Toko: baris koban harian dan kartu migrasi sekali untuk pengguna lama', async ({ page }) => {

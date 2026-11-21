@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { KobanIcon } from '@/components/app/KobanIcon'
+import { KobanDaily } from '@/components/app/KobanDaily'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Cat, Icon, Paw, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
@@ -187,6 +187,8 @@ export function Summary({
 
   if (step === 1) {
     const streak = outcome.streak.increased
+    // Setiap kali koban didapat (atau jatah harian terpotong), kobannya terbang ke bilah harian di sini.
+    const koban = outcome.kobanGained > 0 || outcome.kobanCapped
     return (
       <div className={styles.summary}>
         <div className={cx(styles.summaryBody, styles.summaryNext)}>
@@ -220,36 +222,34 @@ export function Summary({
               {extra}
             </div>
           )}
-          <div className={cx(styles.listCard, styles.rise)} style={delay(200)}>
-            {items && <div className={styles.listRow}>{items}</div>}
-            {streak && (
-              <div className={styles.listRow}>
-                <ProgressRing
-                  value={outcome.goal.done / outcome.goal.target}
-                  size={30}
-                  strokeWidth={5}
-                  tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
-                />
-                <span className={styles.flex}>
-                  {outcome.goal.reachedNow
-                    ? t.summary.goalReached
-                    : t.summary.goal(outcome.goal.done, outcome.goal.target)}
-                </span>
-              </div>
-            )}
-            {outcome.kobanGained > 0 && (
-              <div className={styles.listRow}>
-                <KobanIcon size={30} />
-                <span className={styles.flex}>{t.koban.gain(outcome.kobanGained)}</span>
-              </div>
-            )}
-            {outcome.kobanCapped && (
-              <div className={styles.listRow}>
-                {outcome.kobanGained === 0 && <KobanIcon size={30} />}
-                <span className={cx(styles.flex, styles.muted)}>{t.koban.capped}</span>
-              </div>
-            )}
-          </div>
+          {(items || streak) && (
+            <div className={cx(styles.listCard, styles.rise)} style={delay(200)}>
+              {items && <div className={styles.listRow}>{items}</div>}
+              {streak && (
+                <div className={styles.listRow}>
+                  <ProgressRing
+                    value={outcome.goal.done / outcome.goal.target}
+                    size={30}
+                    strokeWidth={5}
+                    tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
+                  />
+                  <span className={styles.flex}>
+                    {outcome.goal.reachedNow
+                      ? t.summary.goalReached
+                      : t.summary.goal(outcome.goal.done, outcome.goal.target)}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+          {koban && (
+            <KobanDaily
+              compact
+              gained={outcome.kobanGained}
+              today={outcome.kobanToday}
+              capped={outcome.kobanCapped}
+            />
+          )}
         </div>
         <div className={styles.footer}>{actions}</div>
       </div>

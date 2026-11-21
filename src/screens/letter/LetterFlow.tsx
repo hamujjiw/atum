@@ -1,3 +1,4 @@
+import { KobanDaily } from '@/components/app/KobanDaily'
 import { useId, useMemo, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { Reward } from '@/components/app/RewardFly'
@@ -21,6 +22,8 @@ interface Summary {
   previousBest: number | undefined
   xp: number
   koban: number
+  kobanCapped: boolean
+  kobanToday: number
   streakUp: boolean
 }
 
@@ -64,6 +67,8 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
       previousBest,
       xp: outcome.xpGained,
       koban: outcome.kobanGained,
+      kobanCapped: outcome.kobanCapped,
+      kobanToday: outcome.kobanToday,
       streakUp: outcome.streak.increased,
     })
     setPhase('done')
@@ -125,7 +130,6 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const rewards: Reward[] = []
   if (summary.streakUp) rewards.push({ kind: 'streak', amount: 1 })
   if (summary.xp) rewards.push({ kind: 'xp', amount: summary.xp })
-  if (summary.koban) rewards.push({ kind: 'koban', amount: summary.koban })
   return (
     <div className={styles.card} role="dialog" aria-label={t.letters.stored}>
       <div className={styles.done}>
@@ -153,6 +157,14 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
                 : null}
         </p>
         {verdict.kind === 'faster' && <p className={styles.record}>{t.letters.record}</p>}
+        {(summary.koban > 0 || summary.kobanCapped) && (
+          <KobanDaily
+            compact
+            gained={summary.koban}
+            today={summary.kobanToday}
+            capped={summary.kobanCapped}
+          />
+        )}
       </div>
       <div className={styles.foot}>
         <Button block onClick={() => onFinish(rewards)}>

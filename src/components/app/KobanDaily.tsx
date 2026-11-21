@@ -8,6 +8,7 @@ import styles from './KobanDaily.module.css'
 
 /** Awal penerbangan koban, setelah koban besar mengecil (ms). */
 const FLY_AT = 1750
+const FLY_AT_COMPACT = 1300
 const STAGGER = 70
 const FLIGHT = 320
 const STEP = 200
@@ -20,6 +21,10 @@ interface KobanDailyProps {
   today: number
   /** Ada koban harian yang terpotong batas. */
   capped: boolean
+  /** Ukuran kecil untuk layar ringkasan yang isinya lebih banyak. */
+  compact?: boolean
+  /** Baris diam tanpa koban besar dan tanpa gerak, kalau animasinya sudah tampil di layar sebelumnya. */
+  still?: boolean
 }
 
 /**
@@ -27,9 +32,17 @@ interface KobanDailyProps {
  * satu ke ikon di ujung bilah harian; tiap koban tiba, ikon berdenyut, bilah dan angka naik satu. Kalau jatah penuh,
  * kalimat penuh tampil sesudahnya. Dengan gerak dikurangi langsung keadaan akhir.
  */
-export function KobanDaily({ gained, today, capped }: KobanDailyProps) {
-  const before = Math.max(0, today - gained)
-  const [still] = useState(reducedMotion)
+export function KobanDaily({
+  gained,
+  today,
+  capped,
+  compact = false,
+  still: quiet = false,
+}: KobanDailyProps) {
+  // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
+  const daily = Math.min(gained, today)
+  const before = today - daily
+  const [still] = useState(() => quiet || reducedMotion())
   const [count, setCount] = useState(still ? today : before)
   const [showFull, setShowFull] = useState(still)
   const coin = useRef<HTMLDivElement>(null)
@@ -45,57 +58,60 @@ export function KobanDaily({ gained, today, capped }: KobanDailyProps) {
       timers.push(window.setTimeout(() => setShowFull(true), 350))
     } else {
       timers.push(
-        window.setTimeout(() => {
-          const from = coin.current?.getBoundingClientRect()
-          const to = icon.current?.getBoundingClientRect()
-          if (!from || !to) {
-            setCount(today)
-            setShowFull(true)
-            return
-          }
-          for (let i = 0; i < flights; i += 1) {
-            const el = flyers.current[i]
-            if (!el) continue
-            const own = el.getBoundingClientRect()
-            const dx = to.left + to.width / 2 - (own.left + own.width / 2)
-            const dy = to.top + to.height / 2 - (own.top + own.height / 2)
-            const side = (i % 2 ? 1 : -1) * (14 + i * 4)
-            const flight = el.animate(
-              [
-                { transform: 'translate(0, 0) scale(1.3)', opacity: 0 },
-                {
-                  transform: `translate(${dx * 0.45 + side}px, ${dy * 0.3 - 18}px) scale(1.1)`,
-                  opacity: 1,
-                  offset: 0.35,
-                },
-                { transform: `translate(${dx}px, ${dy}px) scale(0.8)`, opacity: 1 },
-              ],
-              {
-                duration: FLIGHT,
-                delay: i * STAGGER,
-                easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
-                fill: 'both',
-              },
-            )
-            animations.push(flight)
-            flight.onfinish = () => {
-              el.style.visibility = 'hidden'
-              setCount(before + Math.round(((i + 1) / flights) * gained))
-              animations.push(
-                icon.current!.animate(
-                  [
-                    { transform: 'scale(1)' },
-                    { transform: 'scale(1.3)' },
-                    { transform: 'scale(1)' },
-                  ],
-                  { duration: STEP, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
-                ),
-              )
-              if (i === flights - 1)
-                timers.push(window.setTimeout(() => setShowFull(true), 50 + STEP))
+        window.setTimeout(
+          () => {
+            const from = coin.current?.getBoundingClientRect()
+            const to = icon.current?.getBoundingClientRect()
+            if (!from || !to) {
+              setCount(today)
+              setShowFull(true)
+              return
             }
-          }
-        }, FLY_AT),
+            for (let i = 0; i < flights; i += 1) {
+              const el = flyers.current[i]
+              if (!el) continue
+              const own = el.getBoundingClientRect()
+              const dx = to.left + to.width / 2 - (own.left + own.width / 2)
+              const dy = to.top + to.height / 2 - (own.top + own.height / 2)
+              const side = (i % 2 ? 1 : -1) * (14 + i * 4)
+              const flight = el.animate(
+                [
+                  { transform: 'translate(0, 0) scale(1.3)', opacity: 0 },
+                  {
+                    transform: `translate(${dx * 0.45 + side}px, ${dy * 0.3 - 18}px) scale(1.1)`,
+                    opacity: 1,
+                    offset: 0.35,
+                  },
+                  { transform: `translate(${dx}px, ${dy}px) scale(0.8)`, opacity: 1 },
+                ],
+                {
+                  duration: FLIGHT,
+                  delay: i * STAGGER,
+                  easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
+                  fill: 'both',
+                },
+              )
+              animations.push(flight)
+              flight.onfinish = () => {
+                el.style.visibility = 'hidden'
+                setCount(before + Math.round(((i + 1) / flights) * daily))
+                animations.push(
+                  icon.current!.animate(
+                    [
+                      { transform: 'scale(1)' },
+                      { transform: 'scale(1.3)' },
+                      { transform: 'scale(1)' },
+                    ],
+                    { duration: STEP, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
+                  ),
+                )
+                if (i === flights - 1)
+                  timers.push(window.setTimeout(() => setShowFull(true), 50 + STEP))
+              }
+            }
+          },
+          compact ? FLY_AT_COMPACT : FLY_AT,
+        ),
       )
     }
     return () => {
@@ -108,15 +124,28 @@ export function KobanDaily({ gained, today, capped }: KobanDailyProps) {
 
   const full = gained === 0
   return (
-    <div className={cx(styles.root, full && styles.calm)} data-state={full ? 'full' : 'gain'}>
-      <div className={styles.coinbox} aria-hidden="true">
-        <div className={styles.coin} ref={coin}>
-          <div className={styles.spin}>
-            <KobanIcon size={150} />
+    <div
+      className={cx(
+        styles.root,
+        full && styles.calm,
+        compact && styles.compact,
+        quiet && styles.quiet,
+      )}
+      data-state={full ? 'full' : 'gain'}
+      data-koban-anim={quiet ? 'still' : 'play'}
+    >
+      <div className={styles.head}>
+        {!quiet && (
+          <div className={styles.coinbox} aria-hidden="true">
+            <div className={styles.coin} ref={coin}>
+              <div className={styles.spin}>
+                <KobanIcon size={compact ? 80 : 150} />
+              </div>
+            </div>
           </div>
-        </div>
+        )}
+        {!full && <p className={styles.gain}>{t.koban.gain(gained)}</p>}
       </div>
-      {!full && <p className={styles.gain}>{t.koban.gain(gained)}</p>}
       <div className={styles.daily}>
         <span className={styles.icon} ref={icon} aria-hidden="true">
           <KobanIcon size={25} />
@@ -134,7 +163,7 @@ export function KobanDaily({ gained, today, capped }: KobanDailyProps) {
           </p>
         )}
       </div>
-      {Array.from({ length: flights }, (_, i) => (
+      {Array.from({ length: quiet ? 0 : flights }, (_, i) => (
         <span
           key={i}
           className={styles.flyer}

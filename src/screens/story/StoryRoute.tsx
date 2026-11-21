@@ -1,3 +1,5 @@
+import { KobanDaily } from '@/components/app/KobanDaily'
+import type { Outcome } from '@/services/types'
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
@@ -43,6 +45,10 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const [picked, setPicked] = useState<string | null>(null)
   const [correct, setCorrect] = useState(0)
   const [rewards, setRewards] = useState<Reward[]>([])
+  const [koban, setKoban] = useState<Pick<
+    Outcome,
+    'kobanGained' | 'kobanCapped' | 'kobanToday'
+  > | null>(null)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
   if (!story || !choices) return null
 
@@ -63,8 +69,8 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
         .then((outcome) => {
           const earned: Reward[] = []
           if (outcome.streak.increased) earned.push({ kind: 'streak', amount: 1 })
-          if (outcome.kobanGained) earned.push({ kind: 'koban', amount: outcome.kobanGained })
           setRewards(earned)
+          setKoban(outcome)
         })
     }
     setIndex(index + 1)
@@ -176,6 +182,14 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           <Cat mood="cheer" size={120} label="" />
           <h1 className={styles.prompt}>{t.story.doneTitle}</h1>
           <p className={styles.caption}>{t.story.score(correct, story.questions.length)}</p>
+          {koban && (koban.kobanGained > 0 || koban.kobanCapped) && (
+            <KobanDaily
+              compact
+              gained={koban.kobanGained}
+              today={koban.kobanToday}
+              capped={koban.kobanCapped}
+            />
+          )}
         </div>
       )}
 

@@ -24,7 +24,8 @@ interface FingerDoneProps {
 }
 
 /**
- * Layar setelah satu jari paw (satu pelajaran) selesai: koban besar berputar lalu terbang ke bilah koban harian.
+ * Layar setelah satu jari paw (satu pelajaran) selesai: koban yang didapat dan bilah koban harian, diam (animasinya
+ * sudah tampil di ringkasan sesi).
  * Pelajaran yang diulang tidak memberi koban, jadi barisnya tidak tampil dan hanya XP-nya yang disebut.
  */
 export function FingerDone({
@@ -49,7 +50,8 @@ export function FingerDone({
           <p className={lesson.muted}>{lessonTitle}</p>
         </div>
         {showKoban ? (
-          <KobanDaily gained={kobanGained} today={kobanToday} capped={kobanCapped} />
+          // Kobannya sudah terbang di ringkasan sesi sebelum layar ini, jadi di sini cukup baris diam.
+          <KobanDaily still gained={kobanGained} today={kobanToday} capped={kobanCapped} />
         ) : (
           <p className={cx(styles.xp, lesson.rise)} style={delay(250)}>
             {t.fingerDone.xp(xp)}

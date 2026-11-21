@@ -102,6 +102,8 @@ async function answerLetter(page: Page, fit: boolean, reread = false) {
       reread ? /lebih cepat dari sebelumnya|Waktu terbaikmu/ : /Kamu baca surat ini dalam/,
     ),
   ).toBeVisible()
+  // Surat pertama kali memberi koban (animasinya di kartu selesai); baca ulang tidak.
+  await expect(page.locator('[data-koban-anim="play"]')).toHaveCount(reread ? 0 : 1)
   if (fit) await expectFits(page, 'surat selesai', 450)
 }
 

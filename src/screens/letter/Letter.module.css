@@ -260,26 +260,31 @@
   opacity: 0.92;
 }
 
-/* Ruby bawaan (tanpa posisi absolut): mesin browser sendiri yang menaruh furigana di tengah atas kanjinya dan
-   memberi ruang kalau bacaannya lebih lebar, juga di Safari dan di baris berindentasi. */
+/* Furigana di atas kanji tanpa ikut tata letak baris (rt absolut), supaya tinggi baris kertas tetap 34 px di semua
+   font; ruby bawaan menambah tinggi baris sesuai metrik font bacaannya. Satuan ruby tidak boleh terpotong di ujung
+   baris (pusatnya dihitung dari kotak ruby), dan bacaan yang lebih lebar dari kanjinya diberi ruang di kiri dan
+   kanan (--rt-n huruf bacaan, --base-n huruf kanji dari LetterReader) supaya tidak menabrak bacaan tetangga. */
 .text ruby {
-  ruby-position: over;
-  ruby-align: center;
+  position: relative;
+  padding-inline: max(0px, calc((var(--rt-n, 0) * 11px - var(--base-n, 0) * 1.06em) / 2));
   text-indent: 0;
+  white-space: nowrap;
 }
 
-/* Furigana 11 px (pengecualian di Keputusan bagian 6). Baris pertama kotak teks bisa sedikit lebih tinggi karena
-   furigananya; garis kertas mengikuti baris pertama itu (titik ukur data-probe di LetterReader). */
+/* Furigana 11 px (pengecualian di Keputusan bagian 6). Indentasi paragraf diwarisi elemen absolut, jadi dinolkan. */
 .text ruby rt {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
   font-family: var(--font-jp);
   font-size: 11px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
   text-indent: 0;
-  text-align: center;
   white-space: nowrap;
   color: var(--letter-muted);
+  transform: translate(-50%, 1px);
 }
 
 .w {

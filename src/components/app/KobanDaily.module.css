@@ -108,6 +108,52 @@
   pointer-events: none;
 }
 
+/* Ringkas: koban besar setengah ukuran, untuk layar ringkasan yang juga memuat nilai lain. */
+/* Biasa: koin di atas "+N koban". Ringkas: koin di samping "+N koban", bilah harian di bawahnya. */
+.head {
+  display: contents;
+}
+
+.compact {
+  gap: var(--space-2);
+}
+
+.compact .head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.compact .coinbox {
+  align-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.compact .coin {
+  width: 64px;
+  height: 80px;
+  transform: scale(0.5);
+  transform-origin: 50% 50%;
+}
+
+.compact .gain,
+.quiet .gain {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.compact .flyer {
+  top: 6px;
+  left: calc(50% - 64px);
+}
+
+/* Layar ringkasan sudah padat: kalimat penuh cukup judulnya. */
+.compact .full span {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .spin {
     animation: spin 900ms cubic-bezier(0.15, 0.7, 0.25, 1) both;
@@ -142,6 +188,51 @@
 
   .full {
     animation: rise var(--duration-base) var(--ease-out) both;
+  }
+
+  .compact .coinbox {
+    animation: box-compact 300ms var(--ease-out) 1000ms both;
+  }
+
+  .compact .coin {
+    animation: shrink-compact 300ms var(--ease-out) 1000ms both;
+  }
+
+  .compact .gain {
+    animation-delay: 700ms;
+  }
+
+  .compact .daily {
+    animation-delay: 1150ms;
+  }
+
+  .compact.calm .coinbox,
+  .compact.calm .coin {
+    animation: none;
+  }
+
+  .compact.calm .daily {
+    animation-delay: 0ms;
+  }
+}
+
+@keyframes box-compact {
+  from {
+    height: 80px;
+  }
+
+  to {
+    height: 40px;
+  }
+}
+
+@keyframes shrink-compact {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.5);
   }
 }
 

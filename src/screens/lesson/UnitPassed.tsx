@@ -1,3 +1,4 @@
+import { KobanDaily } from '@/components/app/KobanDaily'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
 import { tahapOf } from '@/domain/city'
 import type { UnitMeta } from '@/domain/content'
@@ -65,11 +66,6 @@ export function UnitPassed({
           <span className={styles.microGold}>{label}</span>
           <h1 className={cx(styles.display, styles.shine)}>{title}</h1>
           {canDo && <p className={styles.canDo}>{t.unitPassed.canDo(canDo)}</p>}
-          {outcome.kobanGained > 0 && (
-            <p className={styles.canDo}>
-              <b>{t.koban.gain(outcome.kobanGained)}</b>
-            </p>
-          )}
         </div>
         <div className={styles.awards}>
           <Award
@@ -89,6 +85,14 @@ export function UnitPassed({
             stat={{ label: count.label, value: String(count.value), tone: 'time' }}
           />
         </div>
+        {(outcome.kobanGained > 0 || outcome.kobanCapped) && (
+          <KobanDaily
+            compact
+            gained={outcome.kobanGained}
+            today={outcome.kobanToday}
+            capped={outcome.kobanCapped}
+          />
+        )}
         <BadgeRow badges={outcome.badges} />
         {next && (
           <div

@@ -285,7 +285,7 @@ test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async
   await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
 })
 
-test('jari paw selesai: koban terbang ke bilah harian dan hadiah XP tetap terbang di peta', async ({
+test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di peta', async ({
   page,
 }) => {
   await applyPreset(page, /^Mulai kanji/)
@@ -299,13 +299,21 @@ test('jari paw selesai: koban terbang ke bilah harian dan hadiah XP tetap terban
       sessionsDone: 2,
       xpEarned: 25,
     }
+    // Pencapaian minggu aktif bergantung tanggal; diklaim dulu supaya koban tes hanya dari pelajaran.
+    const year = new Date().getFullYear()
+    for (const y of [year - 1, year, year + 1])
+      for (let w = 1; w <= 53; w += 1)
+        state.user.closet.claims[`minggu:${y}-W${String(w).padStart(2, '0')}`] = 1
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
   await page.goto('/pelajaran/u3-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
+  // Kobannya terbang di ringkasan sesi; layar jari selesai menampilkannya diam.
+  await expect(page.locator('[data-koban-anim="play"]')).toHaveCount(1)
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Jari ke-1 selesai!' })).toBeVisible()
+  await expect(page.locator('[data-koban-anim="still"]')).toHaveCount(1)
   // Sesi baru (2) dan paw selesai pertama kali (4), ditambah target harian (5) kalau tercapai: bilah harian
   // berakhir di jumlah yang sama.
   const gained = Number((await page.getByText(/^\+\d+ koban$/).innerText()).replace(/\D/g, ''))

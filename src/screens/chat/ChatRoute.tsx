@@ -102,7 +102,6 @@ export function ChatRoute() {
     const rewards: Reward[] = []
     if (outcome.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
     if (outcome.xpGained) rewards.push({ kind: 'xp', amount: outcome.xpGained })
-    if (outcome.kobanGained) rewards.push({ kind: 'koban', amount: outcome.kobanGained })
     navigate('/belajar', { state: { rewards } })
   }
 
