@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { katakanaToHiragana } from '@/domain/romaji'
@@ -208,19 +209,17 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
             </>
           )}
           <div className={styles.listen}>
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => play(item)}
-            >
-              {t.common.listen}
-            </Button>
+            <ListenButton
+              text={item.type === 'kana' ? item.jp : item.audioText}
+              options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
+              display="label"
+            />
             {item.type !== 'kana' && (
-              <Button
-                variant="secondary"
-                icon={<Icon name="turtle" size={20} />}
-                aria-label={t.common.listenSlow}
-                onClick={() => audioService.play(item.audioText, { slow: true })}
+              <ListenButton
+                text={item.audioText}
+                label={t.common.listenSlow}
+                options={{ slow: true }}
+                display="wide"
               />
             )}
           </div>

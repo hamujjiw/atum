@@ -5,6 +5,7 @@ import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { nextWordsToLearn } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
@@ -167,10 +168,7 @@ export function WordBoard() {
               {openLevel > 0 && <Level level={openLevel} />}
               {levelText(openLevel)}
             </span>
-            <Button variant="secondary" onClick={() => audioService.play(open.audioText)}>
-              <Icon name="volume" size={20} />
-              {t.common.listen}
-            </Button>
+            <ListenButton text={open.audioText} display="label" />
           </div>
         )}
       </BottomSheet>

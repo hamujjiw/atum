@@ -67,9 +67,10 @@ for (const account of ['new', 'migrated'] as const) {
                 .map((animation) => animation.finished.catch(() => undefined)),
             )
           })
-          // Suara memakai kedalaman, kilau, dan sudut Button bersama, bukan tombol datar.
+          await expect(audio).toHaveCSS('box-shadow', 'none')
           const nextStyle = page.getByRole('button', { name: 'Lanjut', exact: true })
-          for (const property of ['box-shadow', 'border-radius', 'background-color']) {
+          await expect(nextStyle).not.toHaveCSS('box-shadow', 'none')
+          for (const property of ['border-radius', 'background-color']) {
             const shared = await nextStyle.evaluate(
               (element, property) => getComputedStyle(element).getPropertyValue(property),
               property,
