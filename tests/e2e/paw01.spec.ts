@@ -1,7 +1,13 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, type Account } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
-import { gradePawWrite, paw01, pawWords, type Write } from '../../src/domain/paw01.ts'
+import {
+  gradePawWrite,
+  paw01,
+  pawCorrection,
+  pawWords,
+  type Write,
+} from '../../src/domain/paw01.ts'
 import { localDate } from '../../src/domain/dates.ts'
 import { XP } from '../../src/domain/goals.ts'
 import { checkPaw01 } from '../../scripts/check-paw01.mjs'
@@ -203,6 +209,17 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('write')
   await input(page).fill('あなたはせんせいです')
   await check(page)
+  const wrongTopic = page.locator('mark')
+  await expect(wrongTopic).toHaveText('あなた')
+  await expect(wrongTopic.locator('..')).toHaveText('あなたはせんせいです')
+  await expect(page.getByRole('status')).toContainText('わたしはせんせいです')
+  await expect(page.getByRole('status')).toContainText('Saya adalah guru.')
+  await expect(page.getByRole('status')).not.toContainText('Coba satu kalimat')
+  await capture('anata-fix')
+  await button(page, 'Coba lagi').click()
+  await expect(input(page)).toHaveValue('あなたはせんせいです')
+  await input(page).fill('わたしはがくせいです。わたしはがくせいじゃないです。')
+  await check(page)
   await expect(page.getByRole('status')).toContainText('Coba satu kalimat: nama atau peran saja.')
   await capture('clarify')
   await button(page, 'Coba lagi').click()
@@ -399,4 +416,25 @@ test('Paw 01: grades the requested function without demanding a prepared answer'
     status: 'clarify',
   })
   expect(gradePawWrite(deny, 'がくせいじゃないです')).toEqual({ status: 'correct' })
+})
+
+test('Paw 01: identifies second-person topics and corrects them to first person', () => {
+  const intro = paw01.steps[2]!.exercises[0] as Write
+  for (const pronoun of ['あなた', '貴方', 'アナタ', 'きみ']) {
+    const answer = `はじめまして。${pronoun}はせんせいです。`
+    expect(gradePawWrite(intro, answer)).toEqual({
+      status: 'retry',
+      reason: 'wrongTopic',
+      fragment: pronoun,
+    })
+    expect(pawCorrection(intro, answer)).toMatchObject({
+      jp: 'わたしはせんせいです',
+      roleMeaning: { id: 'guru', en: 'teacher' },
+    })
+  }
+  const unknownRole = 'あなたはエンジニアです'
+  expect(pawCorrection(intro, unknownRole)).toMatchObject({ jp: 'わたしはエンジニアです' })
+  expect(gradePawWrite(intro, 'わたしはせんせいです。あなたはせんせいじゃないです。')).toEqual({
+    status: 'correct',
+  })
 })

@@ -62,9 +62,11 @@ export type PawGrade =
       reason: 'particle' | 'negative' | 'affirmative' | 'topic' | 'role' | 'ending'
       fragment?: string
     }
+  | { status: 'retry'; reason: 'wrongTopic'; fragment: string }
   | { status: 'clarify'; reason: 'clarify' }
 
 const self = /^(?:わたし|わたくし|あたし|ぼく|おれ|私|僕|俺)/
+const secondPerson = /^(?:あなた|貴方|貴女|貴男|きみ|君|おまえ|お前)(?=は)/
 const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
 const roles: Record<string, readonly string[]> = {
   student: ['がくせい', '学生', 'だいがくせい', '大学生'],
@@ -74,14 +76,19 @@ const roles: Record<string, readonly string[]> = {
 const knownRole = (noun: string) =>
   Object.keys(roles).find((role) => roles[role]?.includes(katakanaToHiragana(noun)))
 
+const isPredicate = (text: string) =>
+  japanese.test(text) && !/(?:です|じゃない|ます|から|でした|せん)$/.test(text)
+
 function splitSentence(text: string) {
   const end = text.match(/(じゃないです|です)$/)?.[0]
   if (!end) return null
   const noun = text.slice(0, -end.length)
-  const topic = noun.match(self)?.[0]
+  const other = katakanaToHiragana(noun).match(secondPerson)?.[0]
+  const otherTopic = other && noun.slice(0, other.length)
+  const topic = otherTopic ?? noun.match(self)?.[0]
   const particle = topic ? noun[topic.length] : undefined
   const predicate = topic ? noun.slice(topic.length + 1) : noun
-  return { end, topic, particle, predicate }
+  return { end, topic, otherTopic, particle, predicate }
 }
 
 function pawClauses(value: string) {
@@ -95,22 +102,26 @@ export function pawCorrection(question: Write, value: string) {
   const parsed = splitSentence(pawClauses(value)[0] ?? '')
   const givenRole = parsed && knownRole(parsed.predicate)
   const role = question.role ?? givenRole
-  const word = role && pawWords[role]
-  if (!word) return undefined
+  const word = role ? pawWords[role] : undefined
+  if (!word && !(parsed?.otherTopic && isPredicate(parsed.predicate))) return undefined
 
   const pattern: Pattern = question.target === 'deny' ? 'deny' : 'identity'
-  const predicate = parsed && givenRole === role ? parsed.predicate : word.jp
-  const topic = parsed?.topic ?? (question.target === 'topic' ? pawWords.self!.jp : undefined)
+  const predicate = parsed && givenRole === role ? parsed.predicate : word?.jp
+  if (!predicate) return undefined
+  const topic =
+    parsed?.otherTopic || (question.target === 'topic' && !parsed?.topic)
+      ? pawWords.self!.jp
+      : parsed?.topic
   const { topic: particle, ending } = paw01.patterns[pattern]
   const jp = `${topic ? topic + particle : ''}${predicate}${ending}`
-  return { jp, pattern, roleMeaning: word.meaning }
+  return { jp, pattern, roleMeaning: word ? word.meaning : undefined }
 }
 
 export function gradePawWrite(question: Write, value: string): PawGrade {
   const clauses = pawClauses(value)
   const parsed = splitSentence(clauses[0] ?? '')
   if (!parsed) return { status: 'retry', reason: 'ending' }
-  const { end, topic, particle, predicate } = parsed
+  const { end, topic, otherTopic, particle, predicate } = parsed
   if (topic && particle === 'わ') return { status: 'retry', reason: 'particle', fragment: 'わ' }
   if (question.target === 'deny' && end !== 'じゃないです')
     return { status: 'retry', reason: 'negative', fragment: end }
@@ -122,11 +133,11 @@ export function gradePawWrite(question: Write, value: string): PawGrade {
       : { status: 'clarify', reason: 'clarify' }
   if (
     (topic && particle !== 'は') ||
-    !japanese.test(predicate) ||
-    /(?:です|じゃない|ます|から|でした|せん)$/.test(predicate) ||
+    !isPredicate(predicate) ||
     (!topic && /.+は/.test(predicate) && knownRole(predicate.split('は').at(-1) ?? ''))
   )
     return { status: 'clarify', reason: 'clarify' }
+  if (otherTopic) return { status: 'retry', reason: 'wrongTopic', fragment: otherTopic }
 
   const role = knownRole(predicate)
   if (question.role && question.role !== role)
@@ -138,6 +149,7 @@ export function gradePawWrite(question: Write, value: string): PawGrade {
     const extra = splitSentence(clause)
     if (
       extra &&
+      !extra.otherTopic &&
       extra.end !== end &&
       (extra.predicate === predicate || (role !== undefined && knownRole(extra.predicate) === role))
     )

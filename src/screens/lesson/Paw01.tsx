@@ -114,7 +114,7 @@ function Teaching({ card, onNext }: { card: Item | PatternCard; onNext: () => vo
   )
 }
 
-function MarkedRole({ value, fragment }: { value: string; fragment: string }) {
+function MarkedAnswer({ value, fragment }: { value: string; fragment: string }) {
   const letters = [...value.matchAll(/.[\p{M}\uFF9E\uFF9F]*/gsu)].flatMap(({ 0: raw, index }) =>
     raw
       .normalize('NFKC')
@@ -139,7 +139,7 @@ function MarkedRole({ value, fragment }: { value: string; fragment: string }) {
       ) : (
         <>
           {value.slice(0, start)}
-          <mark className={styles.wrongRole}>{value.slice(start, end)}</mark>
+          <mark className={styles.markedFragment}>{value.slice(start, end)}</mark>
           {value.slice(end)}
         </>
       )}
@@ -167,8 +167,14 @@ function Writing({
     else setGrade(null)
   }
   const example = grade?.status === 'retry' ? pawCorrection(question, value) : undefined
-  const wrongRole =
-    grade?.status === 'retry' && grade.reason === 'role' ? grade.fragment : undefined
+  const markedFragment =
+    grade?.status === 'retry' && (grade.reason === 'role' || grade.reason === 'wrongTopic')
+      ? grade.fragment
+      : undefined
+  const reason =
+    grade && grade.status !== 'correct' && grade.reason !== 'wrongTopic' && !markedFragment
+      ? copy.reasons[grade.reason]
+      : undefined
   const prompt = <InlineText text={local(question.prompt)} />
   return (
     <form
@@ -182,15 +188,17 @@ function Writing({
         } else if (grade) advance()
       }}
     >
-      <h1 className={styles.prompt}>{wrongRole ? prompt : <label htmlFor={id}>{prompt}</label>}</h1>
+      <h1 className={styles.prompt}>
+        {markedFragment ? prompt : <label htmlFor={id}>{prompt}</label>}
+      </h1>
       {question.npc && (
         <div className={styles.npc}>
           <Cat mood="happy" size={64} label="" />
           <Sentence text={pawLine(question.npc)} reserve={64} />
         </div>
       )}
-      {wrongRole ? (
-        <MarkedRole value={value} fragment={wrongRole} />
+      {markedFragment ? (
+        <MarkedAnswer value={value} fragment={markedFragment} />
       ) : (
         <input
           id={id}
@@ -215,13 +223,17 @@ function Writing({
             detail={
               grade.status !== 'correct' && (
                 <>
-                  {!wrongRole && <InlineText text={copy.reasons[grade.reason]} />}
+                  {reason && <InlineText text={reason} />}
                   {example && (
                     <>
-                      {!wrongRole && <br />}
+                      {reason && <br />}
                       <Sentence text={example.jp} reserve={122} />
-                      <br />
-                      {copy[example.pattern](local(example.roleMeaning))}
+                      {example.roleMeaning && (
+                        <>
+                          <br />
+                          {copy[example.pattern](local(example.roleMeaning))}
+                        </>
+                      )}
                     </>
                   )}
                 </>
