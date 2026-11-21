@@ -8,7 +8,7 @@ import { allUnits } from '../../src/domain/courseView.ts'
 import type { ProgressDoc } from '../../src/domain/progressModel.ts'
 import { mixLessonSession } from '../../src/domain/sessionMix.ts'
 import { newSrsItem, type SrsItem } from '../../src/domain/srs.ts'
-import { activeSrs, restedItems, taughtBefore } from '../../src/domain/taught.ts'
+import { activeSrs, taughtBefore } from '../../src/domain/taught.ts'
 
 const course = stagesJson as unknown as Course
 const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
@@ -46,7 +46,7 @@ function mixAt(
   const questions = lesson.sessions[0]!.questions as Question[]
   const pool = unit.lessons.flatMap((l) => l.sessions.flatMap((s) => s.questions)) as Question[]
   const before = taughtBefore(course, lesson.id)!
-  const srs = activeSrs(oldSrs(), restedItems(course, progress))
+  const srs = activeSrs(course, progress, oldSrs())
   const allowed = (id: string) => !/^(vocab|pattern):/.test(id) || before.has(id)
   return mixLessonSession(questions, srs, dictionary, NOW, undefined, undefined, pool, allowed)
 }
@@ -60,7 +60,7 @@ test('akun lama di f-u1-l1: nol sisipan, kata lama diistirahatkan', () => {
   for (const id of OLD) expect(used).not.toContain(id)
   // Semua kata lama diistirahatkan, data hafalannya tetap utuh.
   const srs = oldSrs()
-  expect(Object.keys(activeSrs(srs, restedItems(course, progress)))).toEqual([])
+  expect(Object.keys(activeSrs(course, progress, srs))).toEqual([])
   expect(Object.keys(srs)).toEqual(OLD)
 })
 
@@ -68,8 +68,9 @@ test('akun lama di f-u3: hai boleh disisipkan, atarashii dan eiga tidak', () => 
   const before = taughtBefore(course, 'f-u3-l1')!
   expect(before.has('vocab:hai')).toBe(true)
   expect(before.has('vocab:atarashii')).toBe(false)
-  const rested = restedItems(course, progressUntil('f-u3', false))
-  expect(Object.keys(activeSrs(oldSrs(), rested))).toEqual(['vocab:hai'])
+  expect(Object.keys(activeSrs(course, progressUntil('f-u3', false), oldSrs()))).toEqual([
+    'vocab:hai',
+  ])
   const result = mixAt(unitFU3, progressUntil('f-u3', false))
   const refreshedItems = result.questions.filter((q) => /^r\d+-/.test(q.id)).flatMap((q) => q.items)
   expect(refreshedItems).not.toContain('vocab:atarashii')
@@ -78,20 +79,22 @@ test('akun lama di f-u3: hai boleh disisipkan, atarashii dan eiga tidak', () => 
 
 test('posisi: pelajaran selesai karena migrasi dihitung sampai celah pertama', () => {
   // Fukuoka selesai karena migrasi sampai f-u3: hai (f-u2) aktif, atarashii (kota lain) tetap istirahat.
-  const rested = restedItems(course, progressUntil('f-u3', true))
-  expect(Object.keys(activeSrs(oldSrs(), rested))).toEqual(['vocab:hai'])
+  expect(Object.keys(activeSrs(course, progressUntil('f-u3', true), oldSrs()))).toEqual([
+    'vocab:hai',
+  ])
   // Celah di depan menahan posisi: f-u1-l2 belum selesai, jadi butir f-u2 belum dianggap diajarkan.
   const gap = progressUntil('f-u3', true)
   delete gap.lessons['f-u1-l2']
-  expect(Object.keys(activeSrs(oldSrs(), restedItems(course, gap)))).toEqual([])
+  expect(Object.keys(activeSrs(course, gap, oldSrs()))).toEqual([])
 })
 
 test('pengguna di Hiroshima: semua kata Fukuoka aktif', () => {
   const units = allUnits(course)
   const hiroshima = units.find((unit) => !unit.id.startsWith('f-'))!
-  const rested = restedItems(course, progressUntil(hiroshima.id, true))
   const fukuoka = units.filter((unit) => unit.id.startsWith('f-')).flatMap((unit) => unit.items)
   expect(fukuoka.length).toBeGreaterThan(100)
-  expect(fukuoka.filter((id) => rested.has(id))).toEqual([])
-  expect(rested.has('vocab:atarashii')).toBe(true)
+  const srs = Object.fromEntries([...fukuoka, 'vocab:atarashii'].map((id) => [id, newSrsItem(NOW)]))
+  const active = activeSrs(course, progressUntil(hiroshima.id, true), srs)
+  expect(fukuoka.filter((id) => !active[id])).toEqual([])
+  expect(active['vocab:atarashii']).toBeUndefined()
 })

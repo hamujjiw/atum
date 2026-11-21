@@ -1,6 +1,6 @@
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test'
 
 // Server pengembangan dijalankan dari akar repo, bukan dari folder tests.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -13,6 +13,20 @@ export default defineConfig({
   timeout: 180_000,
   fullyParallel: false,
   reporter: 'list',
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    {
+      name: 'webkit-review',
+      testMatch: 'active-srs.spec.ts',
+      grep: /Review only taught items/,
+      use: {
+        ...devices['iPhone 13'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+        launchOptions: {},
+      },
+    },
+  ],
   use: {
     baseURL: `http://localhost:${PORT}`,
     viewport: { width: 390, height: 844 },

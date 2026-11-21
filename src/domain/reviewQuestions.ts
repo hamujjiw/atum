@@ -19,8 +19,7 @@ function pool(items: Item[], target: Item, learned: Set<string>): Item[] {
       (target.meaning === undefined || item.meaning !== target.meaning) &&
       (target.romaji === undefined || item.romaji !== target.romaji),
   )
-  const known = same.filter((item) => learned.has(item.id))
-  return known.length >= 3 ? known : same
+  return same.filter((item) => learned.has(item.id))
 }
 
 export function distractors(
@@ -75,14 +74,13 @@ function patternQuestion(
         isSentence(question) &&
         !question.bare &&
         !used.has(question) &&
+        question.items.every((other) => srs[other]) &&
         question.type !== 'L05' &&
         question.type !== 'L08' &&
         (question.type !== 'L02' || !voiced || voiced(question.audioText)),
     ),
   )
-  // Kalimat yang semua butirnya sudah dikenal didahulukan; kalau tidak ada, kalimat lain dari pelajaran pola itu.
-  const found =
-    candidates.find((question) => question.items.every((other) => srs[other])) ?? candidates[0]
+  const found = candidates[0]
   if (!found) return []
   used.add(found)
   return [{ ...found, id: `r-${id}` }]
@@ -94,14 +92,15 @@ export function buildReviewQuestions(
   dictionary: Record<string, Item>,
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
+  fallbackIds: readonly string[] = [],
 ): Question[] {
-  const items = Object.values(dictionary)
-  const learned = new Set(Object.keys(srs))
+  const learned = new Set([...Object.keys(srs), ...fallbackIds])
+  const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
 
   return itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
-    if (!item) return []
+    if (!item || !srs[id]) return []
     if (item.type === 'pattern') return patternQuestion(id, srs, pool, used, voiced)
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`

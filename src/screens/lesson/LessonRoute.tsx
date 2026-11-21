@@ -21,7 +21,7 @@ import { RomajiNotice } from './RomajiNotice'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
-import { activeSrs, restedItems, taughtBefore } from '@/domain/taught'
+import { activeSrs, taughtBefore } from '@/domain/taught'
 
 type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
@@ -59,8 +59,7 @@ export function LessonRoute() {
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [start] = useState(() => ({
-    srs: srs.items,
-    rested: restedItems(course, progress),
+    srs: activeSrs(course, progress, srs.items),
     lastAccuracy: progress.lastAccuracy,
     now: Date.now(),
   }))
@@ -84,9 +83,8 @@ export function LessonRoute() {
     const voiced = audioService.hasVoice
     // Butir kurikulum lama yang belum diajarkan di jalur sekarang diistirahatkan, dan sisipan hanya memakai
     // butir dari pelajaran sebelum pelajaran ini.
-    const srsNow = activeSrs(
-      Object.fromEntries(Object.entries(start.srs).filter(([id]) => !introduced.has(id))),
-      start.rested,
+    const srsNow = Object.fromEntries(
+      Object.entries(start.srs).filter(([id]) => !introduced.has(id)),
     )
     const before = taughtBefore(course, lessonId)
     const allowed = (id: string) =>

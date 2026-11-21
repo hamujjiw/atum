@@ -26,6 +26,7 @@ import {
   runProgress,
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -106,6 +107,7 @@ export function LessonPlayer({
   passMark,
 }: LessonPlayerProps) {
   const { user, srs } = useAppState()
+  const active = useActiveSrs()
   const autoAudio = user?.settings.autoAudio ?? true
   const repeatable = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const teaches = mode === 'lesson' || mode === 'learn'
@@ -115,7 +117,12 @@ export function LessonPlayer({
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(
-    () => new Set(Object.keys(srs.items).filter((id) => !introduced?.has(id))),
+    () =>
+      new Set(
+        Object.keys(mode === 'learn' ? srs.items : active.items).filter(
+          (id) => !introduced?.has(id),
+        ),
+      ),
   )
   const [exposures, setExposures] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [taught, setTaught] = useState<ReadonlySet<string>>(() => new Set())

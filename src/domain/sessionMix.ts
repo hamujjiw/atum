@@ -45,6 +45,7 @@ function refreshQuestions(
   dictionary: Record<string, Item>,
   voiced?: (text: string) => boolean,
   allowed: (id: string) => boolean = () => true,
+  fallbackIds: readonly string[] = [],
 ): Question[] {
   const used = new Set(questions.map((question) => question.id))
   const sentences = shuffle(
@@ -64,7 +65,7 @@ function refreshQuestions(
   )
   return ids.flatMap((id, index) => {
     const found = sentences.find((question) => question.items.includes(id))
-    if (!found) return buildReviewQuestions([id], srs, dictionary, voiced)
+    if (!found) return buildReviewQuestions([id], srs, dictionary, voiced, [], fallbackIds)
     sentences.splice(sentences.indexOf(found), 1)
     return [{ ...found, id: `r${index}-${found.id}` }]
   })
@@ -99,7 +100,9 @@ export function mixLessonSession(
   // Satu butir per giliran, dari yang paling lama jatuh tempo; soal yang melanggar batas sesi dibuang.
   for (const id of ids) {
     if (refreshed >= REFRESH_COUNT) break
-    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced, allowed)
+    const [question] = refreshQuestions([id], mixed, pool, srs, dictionary, voiced, allowed, [
+      ...exclude,
+    ])
     if (!question) continue
     const step = Math.max(1, Math.floor((main.length - start) / REFRESH_COUNT))
     const at = Math.min(mixed.length, start + refreshed * (step + 1))

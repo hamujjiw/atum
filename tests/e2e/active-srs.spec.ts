@@ -1,0 +1,263 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from './base.ts'
+import { accountState, seedAccount, type Account } from './accounts.ts'
+import stages from '../../content/stages.json' with { type: 'json' }
+import items from '../../content/items.json' with { type: 'json' }
+import type { Course, Item, Question, UnitContent } from '../../src/domain/content.ts'
+import { allUnits } from '../../src/domain/courseView.ts'
+import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
+import { buildPractice, buildUnitPractice, PRACTICE_KINDS } from '../../src/domain/practice.ts'
+import { buildFlashDeck } from '../../src/domain/flash.ts'
+import { mixLessonSession } from '../../src/domain/sessionMix.ts'
+import { activeSrs, taughtItems } from '../../src/domain/taught.ts'
+import { migrate } from '../../src/services/local/store.ts'
+
+const course = stages as unknown as Course
+const dictionary = Object.fromEntries((items as Item[]).map((i) => [i.id, i]))
+const NOW = 1_800_000_000_000
+const foreign = [
+  'vocab:amerika',
+  'vocab:misoshiru',
+  'vocab:atarashii',
+  'vocab:eiga',
+  'retired:item',
+]
+const due = { lvl: 2, due: NOW - 1, ok: 3, ng: 0, last: NOW - 86_400_000 }
+const units = Array.from(
+  { length: 4 },
+  (_, i) =>
+    JSON.parse(
+      readFileSync(new URL(`../../content/units/f-u${i + 1}.json`, import.meta.url), 'utf8'),
+    ) as UnitContent,
+)
+
+function assertWithin(questions: Question[], allowed: Set<string>) {
+  const allowedItems = [...allowed].flatMap((id) => (dictionary[id] ? [dictionary[id]!] : []))
+  for (const q of questions) {
+    for (const id of q.items) expect(allowed.has(id), `${q.id}: ${id}`).toBe(true)
+    if ('choices' in q)
+      for (const choice of q.choices) {
+        const matches = Object.values(dictionary).filter(
+          (i) => i.jp === choice || (q.type === 'L03' && i.meaning === choice),
+        )
+        if (matches.length)
+          expect(
+            allowedItems.some((i) => i.jp === choice || i.meaning === choice),
+            `${q.id}: outside-path choice ${choice}`,
+          ).toBe(true)
+      }
+  }
+}
+
+for (const account of ['new', 'migrated'] as Account[]) {
+  test(`rested old word is introduced in the lesson — ${account}`, async ({ page }) => {
+    const state = migrate(accountState(account))
+    state.demo.admin = true
+    state.progress.lessons['f-u1-l1'] = {
+      sessionsDone: 2,
+      completedAt: Date.now(),
+      bestAccuracy: 1,
+      timesCompleted: 1,
+    }
+    state.progress.lessons['f-u1-l2'] = {
+      sessionsDone: 1,
+      completedAt: null,
+      bestAccuracy: 1,
+      timesCompleted: 0,
+    }
+    state.srs.items['vocab:matane'] = { ...due }
+    await seedAccount(page, state)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/pelajaran/f-u1-l2?sesi=2')
+    for (const answer of ['ma', 'ne', 'ri']) {
+      await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).click()
+      await page
+        .getByRole('group', { name: 'Jawabanmu', exact: true })
+        .getByRole('button', { name: answer, exact: true })
+        .click()
+      await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+    await expect(page.getByText('Kata baru', { exact: true })).toBeVisible()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'sampai nanti' })).toBeVisible()
+  })
+
+  test(`Review only taught items — ${account}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    const state = accountState(account)
+    for (const id of foreign) state.srs.items[id] = { ...due, due: Date.now() - 1 }
+    await seedAccount(page, state)
+    await page.goto('/ulangan')
+    await expect(page.getByRole('heading', { name: 'Ulangan', exact: true })).toBeVisible()
+    await expect(page.locator('[lang="ja"]').filter({ hasText: /アメリカ|みそしる/ })).toHaveCount(
+      0,
+    )
+    await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(0)
+    await page.goto('/ulangan/sesi')
+    await expect(page).toHaveURL(/\/ulangan$/)
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    for (const id of foreign) expect(before.srs.items[id]).toBeDefined()
+    // A completed current lesson releases its stored items; previewing future lessons does not.
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      state.progress.lessons['f-u1-l1'] = {
+        sessionsDone: 2,
+        completedAt: Date.now(),
+        bestAccuracy: 1,
+        timesCompleted: 1,
+      }
+      state.srs.items['vocab:ohayou'] = {
+        lvl: 2,
+        due: Date.now() - 1,
+        ok: 3,
+        ng: 0,
+        last: Date.now() - 86400000,
+      }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    })
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toBeVisible()
+    await expect(page.locator('[lang="ja"]').filter({ hasText: /アメリカ|みそしる/ })).toHaveCount(
+      0,
+    )
+  })
+
+  test(`active items, gaps and Hiroshima — ${account}`, () => {
+    const state = migrate(accountState(account, NOW), NOW)
+    for (const id of foreign) state.srs.items[id] = { ...due }
+    const original = structuredClone(state.srs)
+    expect(activeSrs(course, state.progress, state.srs.items)).toEqual({})
+    // Even non-legacy completions after the first unfinished lesson cannot move position past the gap.
+    state.progress.lessons['f-u3-l1'] = {
+      completedAt: NOW,
+      sessionsDone: 2,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+    }
+    expect(activeSrs(course, state.progress, state.srs.items)).toEqual({})
+    for (const unit of allUnits(course).filter((u) => u.id.startsWith('f-'))) {
+      for (const lesson of unit.lessons)
+        state.progress.lessons[lesson.id] = {
+          completedAt: NOW,
+          sessionsDone: lesson.sessions,
+          bestAccuracy: 1,
+          timesCompleted: 1,
+          fromLegacy: account === 'migrated',
+        }
+      for (const id of unit.items) state.srs.items[id] ??= { ...due }
+    }
+    const active = activeSrs(course, state.progress, state.srs.items)
+    for (const unit of allUnits(course).filter((u) => u.id.startsWith('f-')))
+      for (const id of unit.items) expect(active[id], id).toEqual(state.srs.items[id])
+    expect(active['retired:item']).toBeUndefined()
+    expect(active['vocab:atarashii']).toBeUndefined()
+    for (const [id, entry] of Object.entries(original.items))
+      expect(state.srs.items[id]).toEqual(entry)
+  })
+
+  test(`f-u1..f-u4 every session: refresh targets and choices are taught — ${account}`, () => {
+    const state = migrate(accountState(account, NOW), NOW)
+    let sessions = 0,
+      inserted = 0
+    for (const unit of units)
+      for (const lesson of unit.lessons) {
+        const own = new Set(lesson.sessions.flatMap((s) => s.questions.flatMap((q) => q.items)))
+        for (const session of lesson.sessions) {
+          // Both accounts are stressed with due old SRS, including words absent from the migration table.
+          for (const id of [...Object.keys(state.srs.items), ...foreign])
+            state.srs.items[id] = { ...due }
+          const active = activeSrs(course, state.progress, state.srs.items)
+          const taught = taughtItems(course, state.progress)
+          const allowed = new Set([...taught, ...own])
+          const mixed = mixLessonSession(
+            session.questions,
+            active,
+            dictionary,
+            NOW,
+            undefined,
+            () => true,
+            [],
+            (id) => taught.has(id),
+          )
+          assertWithin(mixed.questions, allowed)
+          for (const id of own)
+            if (!taught.has(id)) {
+              const first = session.questions.find((q) => q.items.includes(id))
+              if (first)
+                expect(
+                  mixed.questions.find((q) => q.items.includes(id))?.id,
+                  `first introduction must precede testing: ${id}`,
+                ).toBe(first.id)
+            }
+          for (const q of mixed.questions.filter((q) => /^r\d+-/.test(q.id))) {
+            for (const id of q.items)
+              expect(taught.has(id), `introduced before refresh: ${id}`).toBe(true)
+            inserted++
+          }
+          for (const q of session.questions)
+            for (const id of q.items) state.srs.items[id] ??= { ...due }
+          sessions++
+        }
+        state.progress.lessons[lesson.id] = {
+          completedAt: NOW,
+          sessionsDone: lesson.sessions.length,
+          bestAccuracy: 1,
+          timesCompleted: 1,
+        }
+      }
+    expect(sessions).toBe(32)
+    expect(inserted).toBeGreaterThan(0)
+    console.log('ACTIVE_PATH', account, sessions, 'sessions;', inserted, 'safe review inserts')
+  })
+
+  test(`review, practice, flash: no dictionary fallback or untaught pattern sentence — ${account}`, () => {
+    const state = migrate(accountState(account, NOW), NOW)
+    for (const unit of course.stages[0]!.units.slice(0, 4))
+      state.progress.units[unit.id] = { status: 'completed' }
+    for (const id of [...taughtItems(course, state.progress), ...foreign])
+      state.srs.items[id] = { ...due }
+    const active = activeSrs(course, state.progress, state.srs.items)
+    const allowed = new Set(Object.keys(active))
+    for (const kind of PRACTICE_KINDS)
+      assertWithin(
+        buildPractice(kind, active, dictionary, NOW, () => true),
+        allowed,
+      )
+    assertWithin(
+      buildFlashDeck(active, dictionary, 'all', () => true),
+      allowed,
+    )
+    assertWithin(
+      buildUnitPractice([...allowed], active, dictionary, [], NOW, () => true),
+      allowed,
+    )
+    const id = 'vocab:ohayou'
+    for (let i = 0; i < 20; i++) {
+      const questions = buildReviewQuestions([id], { [id]: due }, dictionary, () => true)
+      assertWithin(questions, new Set([id]))
+      expect(questions).toHaveLength(1)
+    }
+    expect(buildReviewQuestions(['vocab:misoshiru'], {}, dictionary)).toEqual([])
+    const fallback = buildReviewQuestions(
+      [id],
+      { [id]: due },
+      dictionary,
+      () => true,
+      [],
+      ['vocab:konnichiwa'],
+    )
+    assertWithin(fallback, new Set([id, 'vocab:konnichiwa']))
+    expect(fallback[0] && 'choices' in fallback[0] ? fallback[0].choices.length : 0).toBe(2)
+    expect(
+      buildReviewQuestions(['pattern:san'], { 'pattern:san': due }, dictionary, undefined, [
+        {
+          id: 'unsafe',
+          type: 'L06',
+          prompt: { id: 'Saya adalah orang Amerika.' },
+          tokens: ['わたし', 'は', 'アメリカ', 'じん', 'です'],
+          items: ['pattern:san', 'vocab:amerika'],
+        },
+      ]),
+    ).toEqual([])
+  })
+}

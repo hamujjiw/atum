@@ -39,6 +39,7 @@ import { kanaOrder } from '@/domain/kanaSession'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
+import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -384,8 +385,9 @@ export const progressService: ProgressService = {
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     // Hanya butir yang benar-benar jatuh tempo sebelum latihan ini yang dihitung (minimal 5).
+    const active = activeSrs(course, state.progress, state.srs.items)
     const due = [...firstAnswers.keys()].filter((id) => {
-      const item = state.srs.items[id]
+      const item = active[id]
       return item !== undefined && item.due <= now
     }).length
     const { nextState, outcome } = applyActivity(
