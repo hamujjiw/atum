@@ -41,10 +41,10 @@ export function QuestionShot() {
         question: {
           id: 'say',
           type: 'L03',
-          prompt: { jp: say, audioText: say },
+          prompt: { jp: say, audioText: params.get('kana') ?? say },
           choices: ['Arti pertama', 'Arti kedua'],
           answer: 'Arti pertama',
-          items: [],
+          items: params.getAll('item'),
         } as unknown as ChoiceQuestion,
       }
     : matches[Number(params.get('n') ?? 0)]
