@@ -75,10 +75,11 @@ export function activeSrs(
   const taught = taughtItems(course, progress)
   return Object.fromEntries(
     Object.entries({ ...srs, ...words }).filter(
-      ([id]) =>
+      ([id, item]) =>
         taught.has(id) ||
         id.startsWith('kana:') ||
         id.startsWith('kanji:') ||
+        item.savedFrom === 'letter' ||
         words[id] !== undefined,
     ),
   )

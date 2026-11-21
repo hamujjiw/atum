@@ -396,10 +396,13 @@ export const progressService: ProgressService = {
         srs: {
           ...state.srs,
           items: Object.fromEntries(
-            Object.entries(state.srs.items).map(([id, item]) => [id, items[id] ?? item]),
+            Object.entries(state.srs.items).map(([id, item]) => [id, { ...item, ...items[id] }]),
           ),
           words: Object.fromEntries(
-            Object.entries(state.srs.words ?? {}).map(([id, item]) => [id, items[id] ?? item]),
+            Object.entries(state.srs.words ?? {}).map(([id, item]) => [
+              id,
+              { ...item, ...items[id] },
+            ]),
           ),
         },
       },
@@ -657,7 +660,10 @@ export const progressService: ProgressService = {
       ...state,
       srs: {
         ...state.srs,
-        items: { ...state.srs.items, [itemId]: markDue(state.srs.items, itemId, now) },
+        items: {
+          ...state.srs.items,
+          [itemId]: { ...markDue(state.srs.items, itemId, now), savedFrom: 'letter' },
+        },
       },
     })
   },

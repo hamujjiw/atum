@@ -50,6 +50,41 @@ function assertWithin(questions: Question[], allowed: Set<string>) {
 }
 
 for (const account of ['new', 'migrated'] as Account[]) {
+  test(`letter-saved words stay active, unmarked legacy words stay rested — ${account}`, async ({
+    page,
+  }) => {
+    const state = accountState(account)
+    state.srs.items['vocab:amerika'] = { ...due }
+    state.srs.items['vocab:misoshiru'] = { ...due }
+    await seedAccount(page, state)
+    await page.goto('/ulangan')
+    await expect(page.getByRole('button', { name: 'Dengar アメリカ', exact: true })).toHaveCount(0)
+    await page.evaluate(async () => {
+      const path = '/src/services/local/progressService.ts'
+      const { progressService } = await import(path)
+      await progressService.saveWord('vocab:amerika')
+    })
+    await expect(page.getByRole('button', { name: 'Dengar アメリカ', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Dengar みそしる', exact: true })).toHaveCount(0)
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    expect(activeSrs(course, saved.progress, saved.srs.items)['vocab:amerika']?.savedFrom).toBe(
+      'letter',
+    )
+    await page.evaluate(async () => {
+      const path = '/src/services/local/progressService.ts'
+      const { progressService } = await import(path)
+      await progressService.completeReview({
+        answers: [{ itemId: 'vocab:amerika', correct: true }],
+        durationMs: 1000,
+      })
+    })
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Dengar アメリカ', exact: true })).toBeVisible()
+    const reviewed = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    expect(reviewed.srs.items['vocab:amerika'].savedFrom).toBe('letter')
+    expect(reviewed.srs.items['vocab:amerika'].lvl).toBe(3)
+  })
+
   test(`independent learning, focus, played lessons and placement stay active — ${account}`, async ({
     page,
   }) => {
@@ -67,7 +102,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
       'kana:hira:a': { ...due },
       'kanji:一': { ...due },
       [focusWord]: { ...due },
-      'vocab:amerika': { ...due },
+      'vocab:amerika': { ...due, savedFrom: 'letter' },
     }
     state.srs.words = {
       'vocab:amerika': { ...due, lvl: 1 },
@@ -100,6 +135,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     const after = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(after.srs.words['vocab:amerika'].lvl).toBe(2)
     expect(after.srs.items['vocab:amerika'].lvl).toBe(2)
+    expect(after.srs.items['vocab:amerika'].savedFrom).toBe('letter')
   })
 
   test(`rested old word is introduced in the lesson — ${account}`, async ({ page }) => {
