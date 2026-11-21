@@ -138,7 +138,6 @@ export function LessonPopover({
 function LessonExample({ text }: { text: string }) {
   const reading = useReading()
   const words = readingLetters(text, displayGlossary, kanjiReadings)
-  const hasKanji = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
   const annotation = reading.romaji
     ? words
         .map((word) =>
@@ -147,9 +146,7 @@ function LessonExample({ text }: { text: string }) {
             .join(''),
         )
         .join(' ')
-    : reading.furigana && hasKanji
-      ? words.flatMap((word) => word.units.map((unit) => unit.kana ?? unit.text)).join('')
-      : ''
+    : ''
 
   return (
     <span className={styles.popExample} data-example="">
@@ -163,7 +160,22 @@ function LessonExample({ text }: { text: string }) {
         </span>
       )}
       <span className={styles.popExampleWord} lang="ja" data-example-word="">
-        {text}
+        {!reading.romaji && reading.furigana
+          ? words
+              .flatMap((word) => word.units)
+              .map((unit, index) =>
+                unit.kind === 'kanji' && unit.kana ? (
+                  <span key={index} className={styles.popExamplePart} data-example-part="">
+                    <span className={styles.popExampleReading} lang="ja" data-example-reading="">
+                      {unit.kana}
+                    </span>
+                    <span data-example-base="">{unit.text}</span>
+                  </span>
+                ) : (
+                  <span key={index}>{unit.text}</span>
+                ),
+              )
+          : text}
       </span>
     </span>
   )

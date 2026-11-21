@@ -1,6 +1,6 @@
 import { expect, test } from './base.ts'
 import { applyPreset } from './helpers.ts'
-import { accountState } from './accounts.ts'
+import { accountState, seedAccount } from './accounts.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import letters from '../../content/letters.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
@@ -144,5 +144,62 @@ for (const account of ['new', 'migrated'] as const) {
         await page.keyboard.press('Escape')
       }
     }
+  })
+}
+
+for (const account of ['new', 'migrated'] as const) {
+  test(`furigana contoh hanya di atas kanji — ${account}`, async ({ page }, info) => {
+    if (info.project.name === 'chromium') await page.setViewportSize({ width: 1280, height: 800 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const state = accountState(account)
+    Object.assign(state.user!.settings, {
+      city: 'hiroshima',
+      arrivals: ['fukuoka', 'hiroshima'],
+      romaji: 'never',
+      furigana: 'always',
+    })
+    for (const stage of course.stages)
+      for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+    for (const letter of letters.letters)
+      state.progress.lessons[letter.id] = {
+        openedAt: Date.now(),
+        completedAt: null,
+        bestAccuracy: 0,
+        timesCompleted: 0,
+        sessionsDone: 0,
+      }
+    await seedAccount(page, state)
+    await page.goto('/belajar')
+    const unit = course.stages
+      .flatMap((stage) => stage.units)
+      .find((unit) => unit.lessons.some((lesson) => lesson.examples?.includes('食べます')))!
+    const index = unit.lessons.findIndex((lesson) => lesson.examples?.includes('食べます'))
+    await page.locator(`[data-unit="${unit.id}"] [data-toe]`).nth(index).click()
+    const panel = page.getByRole('dialog', { name: unit.lessons[index]!.title, exact: true })
+    await expect(panel).toBeVisible()
+    await expect(panel.locator('[data-example-reading]')).toHaveText(['た', 'の'])
+    await expect(panel.locator('[data-example-base]')).toHaveText(['食', '飲'])
+    const offsets = await panel.locator('[data-example-part]').evaluateAll((parts) =>
+      parts.map((part) => {
+        const reading = part.querySelector('[data-example-reading]')!.getBoundingClientRect()
+        const kanji = part.querySelector('[data-example-base]')!.getBoundingClientRect()
+        return {
+          center: Math.abs(reading.x + reading.width / 2 - kanji.x - kanji.width / 2),
+          bottom: reading.bottom,
+          top: kanji.top,
+        }
+      }),
+    )
+    for (const offset of offsets) {
+      expect(offset.center).toBeLessThanOrEqual(1)
+      expect(offset.bottom).toBeLessThanOrEqual(offset.top)
+    }
+    await page.evaluate(async () => {
+      const path = '/src/services/index.ts'
+      const { progressService } = await import(/* @vite-ignore */ path)
+      await progressService.updateSettings({ furigana: 'never' })
+    })
+    await expect(panel.locator('[data-example-reading]')).toHaveCount(0)
+    await expect(panel.locator('[data-example-word]')).toHaveText(['食べます', '飲みます'])
   })
 }
