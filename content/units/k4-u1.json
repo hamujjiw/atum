@@ -37,7 +37,7 @@
               "prompt": {
                 "id": "pindah rumah"
               },
-              "choices": ["引っ越します", "ぎんこう", "はじめまして", "かんこく"],
+              "choices": ["引っ越します", "まっすぐ", "ふくろ", "えきべん"],
               "answer": "引っ越します",
               "items": ["vocab:hikkoshimasu"]
             },
@@ -48,7 +48,7 @@
               "prompt": {
                 "id": "apartemen"
               },
-              "choices": ["アパート", "引っ越します", "おばあさん", "うち"],
+              "choices": ["アパート", "引っ越します", "ドーナツ", "おなか"],
               "answer": "アパート",
               "items": ["vocab:apaato"]
             },
@@ -62,7 +62,7 @@
               "choices": [
                 "Saya memutuskan pindah ke Kobe.",
                 "Saya memutuskan tinggal di apartemen dekat stasiun.",
-                "Saya pernah berendam di pemandian air panas."
+                "Saya pernah mendaki Gunung Fuji."
               ],
               "answer": "Saya memutuskan pindah ke Kobe.",
               "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
@@ -77,7 +77,7 @@
               "choices": [
                 "Saya membiasakan diri bangun jam enam setiap pagi.",
                 "Saya membiasakan diri masak sendiri setiap hari.",
-                "Setiap pagi saya bangun jam enam."
+                "Setiap pagi saya bangun jam setengah enam. Kerja paruh waktunya mulai jam enam."
               ],
               "answer": "Saya membiasakan diri bangun jam enam setiap pagi.",
               "items": [
@@ -95,19 +95,41 @@
                 "id": "Saya berniat pindah tahun depan."
               },
               "tokens": ["来年", "引っ越す", "つもり", "です"],
-              "distractors": ["アパート", "よ"],
+              "distractors": ["アパート", "ばかりです"],
               "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya memutuskan tinggal di apartemen dekat stasiun.",
-                "before": "駅の近くの",
-                "after": "に住むことにしました。"
+                "id": "Saya membiasakan diri masak sendiri setiap hari.",
+                "before": "毎日、",
+                "after": "ごはんを作ることにしています。"
               },
-              "choices": ["アパート", "かいしゃいん", "元気"],
-              "answer": "アパート",
+              "choices": ["自分で", "ごろ", "少し"],
+              "answer": "自分で",
+              "items": [
+                "pattern:koto-ni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:jibunde",
+                "vocab:gohan",
+                "vocab:tsukurimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya memutuskan tinggal di apartemen dekat stasiun."
+              },
+              "choices": [
+                "駅の近くのアパートに住むことにしました。",
+                "こうべに引っ越すことにしました。",
+                "毎朝、六時におきることにしています。"
+              ],
+              "answer": "駅の近くのアパートに住むことにしました。",
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:eki",
@@ -118,63 +140,27 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya membiasakan diri masak sendiri setiap hari."
-              },
-              "choices": [
-                "毎日、自分でごはんを作ることにしています。",
-                "毎朝、六時におきることにしています。",
-                "カメラを買うために、アルバイトをしています。"
-              ],
-              "answer": "毎日、自分でごはんを作ることにしています。",
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:jibunde",
-                "vocab:gohan",
-                "vocab:tsukurimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "毎朝、六時におきることにしています。",
-                "audioText": "まいあさ、ろくじにおきることにしています"
+                "jp": "こうべに引っ越すことにしました。",
+                "audioText": "こうべにひっこすことにしました"
               },
-              "tokens": ["Saya", "membiasakan", "diri", "bangun", "jam", "enam", "setiap", "pagi"],
-              "distractors": ["apartemen", "syal", "sulit"],
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:maiasa",
-                "vocab:okimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
+              "tokens": ["Saya", "memutuskan", "pindah", "ke", "Kobe"],
+              "distractors": ["apartemen", "ikan", "gunung"],
+              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
             },
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "まいにち、じぶんでごはんをつくることにしています",
+              "audioText": "らいねん、ひっこすつもりです",
               "choices": [
-                "毎日、自分でごはんを作ることにしています。",
-                "毎朝、六時におきることにしています。",
-                "何をしていますか。"
+                "来年、引っ越すつもりです。",
+                "あした何をするつもりですか。",
+                "くらしきでさんぽするつもりです。"
               ],
-              "answer": "毎日、自分でごはんを作ることにしています。",
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:jibunde",
-                "vocab:gohan",
-                "vocab:tsukurimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
+              "answer": "来年、引っ越すつもりです。",
+              "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"]
             },
             {
               "id": "q10",
@@ -183,7 +169,7 @@
                 "id": "Saya membiasakan diri masak sendiri setiap hari."
               },
               "tokens": ["毎日", "自分で", "ごはん", "を", "作る", "こと", "に", "して", "います"],
-              "distractors": ["引っ越します", "なら"],
+              "distractors": ["引っ越します", "んですか"],
               "items": [
                 "pattern:koto-ni-shiteimasu",
                 "vocab:mainichi",
@@ -198,29 +184,42 @@
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Saya memutuskan pindah ke Kobe.",
-                "before": "こうべに",
-                "after": "ことにしました。"
+                "id": "Saya membiasakan diri bangun jam enam setiap pagi.",
+                "before": "毎朝、六時におきることに",
+                "after": "います。"
               },
-              "choices": ["引っ越す", "聞く", "書く"],
-              "answer": "引っ越す",
-              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"],
+              "choices": ["して", "引っ越して", "しかって"],
+              "answer": "して",
+              "items": [
+                "pattern:koto-ni-shiteimasu",
+                "vocab:maiasa",
+                "vocab:okimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "来年、引っ越すつもりです。",
-                "audioText": "らいねん、ひっこすつもりです"
+                "jp": "駅の近くのアパートに住むことにしました。",
+                "audioText": "えきのちかくのアパートにすむことにしました"
               },
               "choices": [
-                "Saya berniat pindah tahun depan.",
-                "Besok saya berniat pergi berkemah.",
-                "Hari ini saya berniat tidak melakukan apa-apa."
+                "Saya memutuskan tinggal di apartemen dekat stasiun.",
+                "Saya memutuskan pindah ke Kobe.",
+                "Saya membiasakan diri masak sendiri setiap hari."
               ],
-              "answer": "Saya berniat pindah tahun depan.",
-              "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"],
+              "answer": "Saya memutuskan tinggal di apartemen dekat stasiun.",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:eki",
+                "vocab:chikai",
+                "vocab:apaato",
+                "vocab:sumimasu",
+                "vocab:shimasu"
+              ],
               "bare": true
             }
           ]
@@ -234,7 +233,7 @@
                 "jp": "さがします",
                 "audioText": "さがします"
               },
-              "choices": ["mencari", "pindah rumah", "menutup"],
+              "choices": ["mencari", "pindah rumah", "keluar"],
               "answer": "mencari",
               "items": ["vocab:sagashimasu"]
             },
@@ -245,7 +244,7 @@
               "prompt": {
                 "id": "sewa rumah"
               },
-              "choices": ["やちん", "アパート", "引っ越します", "はやい"],
+              "choices": ["やちん", "アパート", "引っ越します", "めしあがります"],
               "answer": "やちん",
               "items": ["vocab:yachin"]
             },
@@ -256,7 +255,7 @@
                 "jp": "ふどうさんや",
                 "audioText": "ふどうさんや"
               },
-              "choices": ["agen properti", "sewa rumah", "apartemen"],
+              "choices": ["agen properti", "apartemen", "sewa rumah"],
               "answer": "agen properti",
               "items": ["vocab:fudousanya"]
             },
@@ -264,43 +263,19 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya memutuskan pindah ke Kobe."
-              },
-              "tokens": ["こうべ", "に", "引っ越す", "こと", "に", "しました"],
-              "distractors": ["ふどうさんや", "な"],
-              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya memutuskan mencari apartemen yang sewanya murah.",
-                "before": "やちんが安いアパートを",
-                "after": "ことにしました。"
-              },
-              "choices": ["さがす", "引っ越す", "およぐ"],
-              "answer": "さがす",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:yachin",
-                "vocab:yasui",
-                "vocab:apaato",
-                "vocab:sagashimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
                 "id": "Saya memutuskan mencari apartemen lewat agen properti."
               },
-              "choices": [
-                "ふどうさんやでアパートをさがすことにしました。",
-                "やちんが安いアパートをさがすことにしました。",
-                "駅の近くのアパートに住むことにしました。"
+              "tokens": [
+                "ふどうさんや",
+                "で",
+                "アパート",
+                "を",
+                "さがす",
+                "こと",
+                "に",
+                "しました"
               ],
-              "answer": "ふどうさんやでアパートをさがすことにしました。",
+              "distractors": ["やちん", "ください"],
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:fudousanya",
@@ -310,178 +285,24 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "駅の近くのアパートに住むことにしました。",
-                "audioText": "えきのちかくのアパートにすむことにしました"
-              },
-              "tokens": ["Saya", "memutuskan", "tinggal", "di", "apartemen", "dekat", "stasiun"],
-              "distractors": ["struk", "tiket", "koran"],
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:eki",
-                "vocab:chikai",
-                "vocab:apaato",
-                "vocab:sumimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "まいにち、じぶんでごはんをつくることにしています",
-              "choices": [
-                "毎日、自分でごはんを作ることにしています。",
-                "毎朝、六時におきることにしています。",
-                "やちんが安いアパートをさがすことにしました。"
-              ],
-              "answer": "毎日、自分でごはんを作ることにしています。",
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:jibunde",
-                "vocab:gohan",
-                "vocab:tsukurimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Berapa sewanya?",
-                "before": "",
-                "after": "はいくらですか。"
-              },
-              "choices": ["やちん", "ふどうさんや", "アパート"],
-              "answer": "やちん",
-              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiasakan diri masak sendiri setiap hari."
-              },
-              "tokens": ["毎日", "自分で", "ごはん", "を", "作る", "こと", "に", "して", "います"],
-              "distractors": ["やちん", "も"],
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:mainichi",
-                "vocab:jibunde",
-                "vocab:gohan",
-                "vocab:tsukurimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "やちんが安いアパートをさがすことにしました。",
-                "audioText": "やちんがやすいアパートをさがすことにしました"
-              },
-              "choices": [
-                "Saya memutuskan mencari apartemen yang sewanya murah.",
-                "Saya memutuskan mencari apartemen lewat agen properti.",
-                "Saya memutuskan tinggal di apartemen dekat stasiun."
-              ],
-              "answer": "Saya memutuskan mencari apartemen yang sewanya murah.",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:yachin",
-                "vocab:yasui",
-                "vocab:apaato",
-                "vocab:sagashimasu",
-                "vocab:shimasu"
-              ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya memutuskan pindah ke Kobe."
-              },
-              "choices": [
-                "こうべに引っ越すことにしました。",
-                "ふどうさんやでアパートをさがすことにしました。",
-                "駅の近くのアパートに住むことにしました。"
-              ],
-              "answer": "こうべに引っ越すことにしました。",
-              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "ひとりぐらし",
-                "audioText": "ひとりぐらし"
-              },
-              "choices": ["hidup sendiri", "apartemen", "agen properti"],
-              "answer": "hidup sendiri",
-              "items": ["vocab:hitorigurashi"]
-            },
-            {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "らく",
-                "audioText": "らく"
-              },
-              "choices": ["mudah, nyaman", "praktis, mudah dijangkau", "pandai, jago"],
-              "answer": "mudah, nyaman",
-              "items": ["vocab:raku"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya berniat pindah tahun depan."
-              },
-              "choices": [
-                "来年、引っ越すつもりです。",
-                "あしたキャンプに行くつもりです。",
-                "あした何をするつもりですか。"
-              ],
-              "answer": "来年、引っ越すつもりです。",
-              "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya membiasakan diri bangun jam enam setiap pagi."
-              },
-              "tokens": ["毎朝", "六時", "に", "おきる", "こと", "に", "して", "います"],
-              "distractors": ["らく", "ので"],
-              "items": [
-                "pattern:koto-ni-shiteimasu",
-                "vocab:maiasa",
-                "vocab:okimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Apakah hidup sendiri itu nyaman?",
-                "before": "ひとりぐらしは",
-                "after": "ですか。"
+                "id": "Saya membiasakan diri masak sendiri setiap hari.",
+                "before": "毎日、自分でごはんを作ることにして",
+                "after": "。"
               },
-              "choices": ["らく", "にぎやか", "有名"],
-              "answer": "らく",
-              "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
+              "choices": ["います", "引っ越します", "さがします"],
+              "answer": "います",
+              "items": [
+                "pattern:koto-ni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:jibunde",
+                "vocab:gohan",
+                "vocab:tsukurimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q6",
@@ -508,11 +329,241 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "ふどうさんやでアパートをさがすことにしました。",
-                "audioText": "ふどうさんやでアパートをさがすことにしました"
+                "jp": "こうべに引っ越すことにしました。",
+                "audioText": "こうべにひっこすことにしました"
               },
-              "tokens": ["Saya", "memutuskan", "mencari", "apartemen", "lewat", "agen", "properti"],
-              "distractors": ["kemarin", "sekarang", "melakukan"],
+              "tokens": ["Saya", "memutuskan", "pindah", "ke", "Kobe"],
+              "distractors": ["apartemen", "siapa", "bersama"],
+              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "やちんがやすいアパートをさがすことにしました",
+              "choices": [
+                "やちんが安いアパートをさがすことにしました。",
+                "ふどうさんやでアパートをさがすことにしました。",
+                "駅の近くのアパートに住むことにしました。"
+              ],
+              "answer": "やちんが安いアパートをさがすことにしました。",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:yachin",
+                "vocab:yasui",
+                "vocab:apaato",
+                "vocab:sagashimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Berapa sewanya?",
+                "before": "",
+                "after": "はいくらですか。"
+              },
+              "choices": ["やちん", "ふどうさんや", "アパート"],
+              "answer": "やちん",
+              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya memutuskan pindah ke Kobe."
+              },
+              "tokens": ["こうべ", "に", "引っ越す", "こと", "に", "しました"],
+              "distractors": ["引っ越します", "います"],
+              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "毎日、自分でごはんを作ることにしています。",
+                "audioText": "まいにち、じぶんでごはんをつくることにしています"
+              },
+              "choices": [
+                "Saya membiasakan diri masak sendiri setiap hari.",
+                "Saya membiasakan diri bangun jam enam setiap pagi.",
+                "Saya memutuskan mencari apartemen yang sewanya murah."
+              ],
+              "answer": "Saya membiasakan diri masak sendiri setiap hari.",
+              "items": [
+                "pattern:koto-ni-shiteimasu",
+                "vocab:mainichi",
+                "vocab:jibunde",
+                "vocab:gohan",
+                "vocab:tsukurimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L04",
+              "prompt": {
+                "id": "Berapa sewanya?"
+              },
+              "choices": [
+                "やちんはいくらですか。",
+                "そのゲームはいくらですか。",
+                "すみません、このケータイはいくらですか。"
+              ],
+              "answer": "やちんはいくらですか。",
+              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "ひとりぐらし",
+                "audioText": "ひとりぐらし"
+              },
+              "choices": ["hidup sendiri", "sewa rumah", "agen properti"],
+              "answer": "hidup sendiri",
+              "items": ["vocab:hitorigurashi"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "らく",
+                "audioText": "らく"
+              },
+              "choices": ["mudah, nyaman", "tenang, sepi", "terkenal"],
+              "answer": "mudah, nyaman",
+              "items": ["vocab:raku"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya berniat pindah tahun depan."
+              },
+              "choices": [
+                "来年、引っ越すつもりです。",
+                "電車で行くつもりです。",
+                "駅まで歩くつもりです。"
+              ],
+              "answer": "来年、引っ越すつもりです。",
+              "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah hidup sendiri itu nyaman?"
+              },
+              "tokens": ["ひとりぐらし", "は", "らく", "です", "か"],
+              "distractors": ["さがします", "こと"],
+              "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Stasiunnya dekat, jadi tiap hari terasa ringan.",
+                "before": "駅が近いので、毎日",
+                "after": "です。"
+              },
+              "choices": ["らく", "ほんとう", "有名"],
+              "answer": "らく",
+              "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya memutuskan mencari apartemen yang sewanya murah."
+              },
+              "choices": [
+                "やちんが安いアパートをさがすことにしました。",
+                "ふどうさんやでアパートをさがすことにしました。",
+                "駅の近くのアパートに住むことにしました。"
+              ],
+              "answer": "やちんが安いアパートをさがすことにしました。",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:yachin",
+                "vocab:yasui",
+                "vocab:apaato",
+                "vocab:sagashimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "毎朝、六時におきることにしています。",
+                "audioText": "まいあさ、ろくじにおきることにしています"
+              },
+              "tokens": ["Saya", "membiasakan", "diri", "bangun", "jam", "enam", "setiap", "pagi"],
+              "distractors": ["apartemen", "menunggu", "kota"],
+              "items": [
+                "pattern:koto-ni-shiteimasu",
+                "vocab:maiasa",
+                "vocab:okimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "こうべでひとりぐらしをすることにしました",
+              "choices": [
+                "こうべでひとりぐらしをすることにしました。",
+                "ふどうさんやでアパートをさがすことにしました。",
+                "こうべに引っ越すことにしました。"
+              ],
+              "answer": "こうべでひとりぐらしをすることにしました。",
+              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya memutuskan tinggal di apartemen dekat stasiun.",
+                "before": "駅の近くの",
+                "after": "に住むことにしました。"
+              },
+              "choices": ["アパート", "ふどうさんや", "ひとりぐらし"],
+              "answer": "アパート",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:eki",
+                "vocab:chikai",
+                "vocab:apaato",
+                "vocab:sumimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya memutuskan mencari apartemen lewat agen properti."
+              },
+              "tokens": [
+                "ふどうさんや",
+                "で",
+                "アパート",
+                "を",
+                "さがす",
+                "こと",
+                "に",
+                "しました"
+              ],
+              "distractors": ["らく", "ください"],
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:fudousanya",
@@ -522,65 +573,24 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "えきがちかいので、まいにちらくです",
-              "choices": [
-                "駅が近いので、毎日らくです。",
-                "ひとりぐらしはらくですか。",
-                "早くおきるのがにがてです。"
-              ],
-              "answer": "駅が近いので、毎日らくです。",
-              "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya memutuskan mencari apartemen yang sewanya murah.",
-                "before": "やちんが安い",
-                "after": "をさがすことにしました。"
-              },
-              "choices": ["アパート", "ひとりぐらし", "ふどうさんや"],
-              "answer": "アパート",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:yachin",
-                "vocab:yasui",
-                "vocab:apaato",
-                "vocab:sagashimasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memutuskan hidup sendiri di Kobe."
-              },
-              "tokens": ["こうべ", "で", "ひとりぐらし", "を", "する", "こと", "に", "しました"],
-              "distractors": ["やちん", "ほう"],
-              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"]
-            },
-            {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "やちんが安いアパートをさがすことにしました。",
-                "audioText": "やちんがやすいアパートをさがすことにしました"
+                "jp": "駅の近くのアパートに住むことにしました。",
+                "audioText": "えきのちかくのアパートにすむことにしました"
               },
               "choices": [
-                "Saya memutuskan mencari apartemen yang sewanya murah.",
+                "Saya memutuskan tinggal di apartemen dekat stasiun.",
                 "Saya memutuskan mencari apartemen lewat agen properti.",
-                "Saya memutuskan hidup sendiri di Kobe."
+                "Saya memutuskan mencari apartemen yang sewanya murah."
               ],
-              "answer": "Saya memutuskan mencari apartemen yang sewanya murah.",
+              "answer": "Saya memutuskan tinggal di apartemen dekat stasiun.",
               "items": [
                 "pattern:koto-ni-shimashita",
-                "vocab:yachin",
-                "vocab:yasui",
+                "vocab:eki",
+                "vocab:chikai",
                 "vocab:apaato",
-                "vocab:sagashimasu",
+                "vocab:sumimasu",
                 "vocab:shimasu"
               ],
               "bare": true
@@ -589,21 +599,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Saya memutuskan mencari apartemen lewat agen properti."
+                "id": "Saya memutuskan hidup sendiri di Kobe."
               },
               "choices": [
+                "こうべでひとりぐらしをすることにしました。",
                 "ふどうさんやでアパートをさがすことにしました。",
-                "やちんが安いアパートをさがすことにしました。",
-                "こうべでひとりぐらしをすることにしました。"
+                "こうべに引っ越すことにしました。"
               ],
-              "answer": "ふどうさんやでアパートをさがすことにしました。",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:fudousanya",
-                "vocab:apaato",
-                "vocab:sagashimasu",
-                "vocab:shimasu"
-              ],
+              "answer": "こうべでひとりぐらしをすることにしました。",
+              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -641,7 +645,7 @@
               "prompt": {
                 "id": "kontrak"
               },
-              "choices": ["けいやく", "引っ越します", "やちん", "アパート"],
+              "choices": ["けいやく", "アパート", "引っ越します", "やちん"],
               "answer": "けいやく",
               "items": ["vocab:keiyaku"]
             },
@@ -652,7 +656,7 @@
                 "jp": "いよいよ",
                 "audioText": "いよいよ"
               },
-              "choices": ["akhirnya (tiba juga)", "semua", "mungkin"],
+              "choices": ["akhirnya (tiba juga)", "sekali lagi", "sebentar lagi, mulai sekarang"],
               "answer": "akhirnya (tiba juga)",
               "items": ["vocab:iyoiyo"]
             },
@@ -666,7 +670,7 @@
               "choices": [
                 "Mulai minggu depan, saya jadi tinggal di Kobe.",
                 "Karena pekerjaan, saya jadi pergi ke Kobe.",
-                "Saya memutuskan pindah ke Kobe."
+                "Saya memutuskan hidup sendiri di Kobe."
               ],
               "answer": "Mulai minggu depan, saya jadi tinggal di Kobe.",
               "items": [
@@ -685,7 +689,7 @@
               "choices": [
                 "ひとりぐらしはらくですか。",
                 "やちんはいくらですか。",
-                "入口はこれですか。"
+                "としょかんは何時からですか。"
               ],
               "answer": "ひとりぐらしはらくですか。",
               "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
@@ -698,7 +702,7 @@
                 "before": "ふどうさんやでアパートを",
                 "after": "ことにしました。"
               },
-              "choices": ["さがす", "引っ越す", "できる"],
+              "choices": ["さがす", "引っ越す", "調べる"],
               "answer": "さがす",
               "items": [
                 "pattern:koto-ni-shimashita",
@@ -717,8 +721,8 @@
               },
               "choices": [
                 "Berapa sewanya?",
-                "Kuenya berapa harganya?",
-                "Kue yang di sana itu berapa harganya?"
+                "Apelnya berapa harganya?",
+                "Kopinya berapa harganya?"
               ],
               "answer": "Berapa sewanya?",
               "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
@@ -727,30 +731,47 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Akhirnya besok saya pindahan."
+                "id": "Akhirnya tiba hari kontrak."
               },
-              "tokens": ["いよいよ", "あした", "引っ越します"],
-              "distractors": ["らく", "ので"],
-              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
+              "tokens": ["いよいよ", "けいやく", "です"],
+              "distractors": ["引っ越します", "で"],
+              "items": ["vocab:iyoiyo", "vocab:keiyaku"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Akhirnya tiba hari kontrak.",
-                "before": "",
-                "after": "けいやくです。"
+                "id": "Karena pekerjaan, saya jadi pergi ke Kobe.",
+                "before": "しごとでこうべに",
+                "after": "ことになりました。"
               },
-              "choices": ["いよいよ", "よく", "あまり"],
-              "answer": "いよいよ",
-              "items": ["vocab:iyoiyo", "vocab:keiyaku"]
+              "choices": ["行く", "引っ越す", "さがす"],
+              "answer": "行く",
+              "items": [
+                "pattern:koto-ni-narimashita",
+                "vocab:shigoto",
+                "vocab:ikimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya memutuskan pindah ke Kobe."
+                "id": "Akhirnya besok saya pindahan."
               },
+              "choices": [
+                "いよいよあした、引っ越します。",
+                "いよいよけいやくです。",
+                "あしたくらしきへ行こうか。"
+              ],
+              "answer": "いよいよあした、引っ越します。",
+              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "こうべにひっこすことにしました",
               "choices": [
                 "こうべに引っ越すことにしました。",
                 "こうべでひとりぐらしをすることにしました。",
@@ -760,36 +781,19 @@
               "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
             },
             {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "けいやくはどようびにすることになりました",
-              "choices": [
-                "けいやくは土曜日にすることになりました。",
-                "来週からこうべに住むことになりました。",
-                "しごとでこうべに行くことになりました。"
-              ],
-              "answer": "けいやくは土曜日にすることになりました。",
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "けいやくは土曜日にすることになりました。",
+                "audioText": "けいやくはどようびにすることになりました"
+              },
+              "tokens": ["Kontraknya", "jadi", "ditandatangani", "hari", "Sabtu"],
+              "distractors": ["apartemen", "murah", "duduk"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:keiyaku",
                 "vocab:doyoubi",
                 "vocab:shimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "しごとでこうべに行くことになりました。",
-                "audioText": "しごとでこうべにいくことになりました"
-              },
-              "tokens": ["Karena", "pekerjaan", "saya", "jadi", "pergi", "ke", "Kobe"],
-              "distractors": ["apartemen", "kontrak", "hobi"],
-              "items": [
-                "pattern:koto-ni-narimashita",
-                "vocab:shigoto",
-                "vocab:ikimasu",
                 "vocab:narimasu"
               ],
               "bare": true
@@ -798,18 +802,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Mulai minggu depan, saya jadi tinggal di Kobe.",
-                "before": "来週からこうべに住むことに",
-                "after": "。"
+                "id": "Akhirnya tiba hari kontrak.",
+                "before": "",
+                "after": "けいやくです。"
               },
-              "choices": ["なりました", "さがしました", "引っ越しました"],
-              "answer": "なりました",
-              "items": [
-                "pattern:koto-ni-narimashita",
-                "vocab:raishuu",
-                "vocab:sumimasu",
-                "vocab:narimasu"
-              ],
+              "choices": ["いよいよ", "とても", "ゆっくり"],
+              "answer": "いよいよ",
+              "items": ["vocab:iyoiyo", "vocab:keiyaku"],
               "bare": true
             }
           ]
@@ -823,7 +822,7 @@
               "prompt": {
                 "id": "kantor kecamatan"
               },
-              "choices": ["くやくしょ", "アパート", "けいやく", "やちん"],
+              "choices": ["くやくしょ", "アパート", "やちん", "けいやく"],
               "answer": "くやくしょ",
               "items": ["vocab:kuyakusho"]
             },
@@ -834,7 +833,7 @@
                 "jp": "じゅうしょ",
                 "audioText": "じゅうしょ"
               },
-              "choices": ["alamat", "apartemen", "agen properti"],
+              "choices": ["alamat", "hidup sendiri", "apartemen"],
               "answer": "alamat",
               "items": ["vocab:juusho"]
             },
@@ -845,7 +844,7 @@
                 "jp": "まず",
                 "audioText": "まず"
               },
-              "choices": ["pertama-tama", "akhirnya (tiba juga)", "mungkin"],
+              "choices": ["pertama-tama", "akhirnya (tiba juga)", "sedikit"],
               "answer": "pertama-tama",
               "items": ["vocab:mazu"]
             },
@@ -858,7 +857,7 @@
               "choices": [
                 "ひとりぐらしはらくですか。",
                 "やちんはいくらですか。",
-                "このバスはいくらですか。"
+                "ぎんこうは何時からですか。"
               ],
               "answer": "ひとりぐらしはらくですか。",
               "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
@@ -867,36 +866,52 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "id": "Tolong tulis alamatnya di sini."
+                "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
               },
-              "tokens": ["ここ", "に", "じゅうしょ", "を", "書いて", "ください"],
-              "distractors": ["くやくしょ", "まで"],
-              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:juusho", "vocab:kakimasu"]
+              "tokens": ["来週", "から", "こうべ", "に", "住む", "こと", "に", "なりました"],
+              "distractors": ["ふどうさんや", "ながら"],
+              "items": [
+                "pattern:koto-ni-narimashita",
+                "vocab:raishuu",
+                "vocab:sumimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Pertama, saya pergi ke kantor kecamatan.",
-                "before": "まず、",
-                "after": "に行きます。"
+                "id": "Akhirnya besok saya pindahan.",
+                "before": "",
+                "after": "あした、引っ越します。"
               },
-              "choices": ["くやくしょ", "けいやく", "アパート"],
-              "answer": "くやくしょ",
-              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
+              "choices": ["いよいよ", "まず", "自分で"],
+              "answer": "いよいよ",
+              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Kontraknya jadi ditandatangani hari Sabtu."
+                "id": "Saya menulis alamat baru di kantor kecamatan."
               },
               "choices": [
-                "けいやくは土曜日にすることになりました。",
-                "しごとでこうべに行くことになりました。",
-                "こうべでひとりぐらしをすることにしました。"
+                "くやくしょで新しいじゅうしょを書きました。",
+                "ここにじゅうしょを書いてください。",
+                "ふどうさんやでアパートをさがすことにしました。"
               ],
-              "answer": "けいやくは土曜日にすることになりました。",
+              "answer": "くやくしょで新しいじゅうしょを書きました。",
+              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "けいやくは土曜日にすることになりました。",
+                "audioText": "けいやくはどようびにすることになりました"
+              },
+              "tokens": ["Kontraknya", "jadi", "ditandatangani", "hari", "Sabtu"],
+              "distractors": ["apartemen", "alamat", "uang"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:keiyaku",
@@ -906,14 +921,15 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "まず、くやくしょに行くことになりました。",
-                "audioText": "まず、くやくしょにいくことになりました"
-              },
-              "tokens": ["Pertama", "saya", "jadi", "harus", "ke", "kantor", "kecamatan"],
-              "distractors": ["alamat", "apartemen", "kontrak"],
+              "id": "q9",
+              "type": "L02",
+              "audioText": "まず、くやくしょにいくことになりました",
+              "choices": [
+                "まず、くやくしょに行くことになりました。",
+                "しごとでこうべに行くことになりました。",
+                "来週からこうべに住むことになりました。"
+              ],
+              "answer": "まず、くやくしょに行くことになりました。",
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:mazu",
@@ -923,59 +939,42 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "いよいよあした、ひっこします",
-              "choices": [
-                "いよいよあした、引っ越します。",
-                "いよいよけいやくです。",
-                "いいえ、あしたは休みじゃないです。"
-              ],
-              "answer": "いよいよあした、引っ越します。",
-              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya menulis alamat baru di kantor kecamatan."
+                "id": "Pertama, saya pergi ke kantor kecamatan."
               },
-              "tokens": ["くやくしょ", "で", "新しい", "じゅうしょ", "を", "書きました"],
-              "distractors": ["まず", "まで"],
-              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
+              "tokens": ["まず", "くやくしょ", "に", "行きます"],
+              "distractors": ["引っ越します", "こと"],
+              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Mulai minggu depan, saya jadi tinggal di Kobe.",
-                "before": "",
-                "after": "からこうべに住むことになりました。"
+                "id": "Tolong tulis alamatnya di sini.",
+                "before": "ここに",
+                "after": "を書いてください。"
               },
-              "choices": ["来週", "今日", "あした"],
-              "answer": "来週",
-              "items": [
-                "pattern:koto-ni-narimashita",
-                "vocab:raishuu",
-                "vocab:sumimasu",
-                "vocab:narimasu"
-              ],
+              "choices": ["じゅうしょ", "ひとりぐらし", "けいやく"],
+              "answer": "じゅうしょ",
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:juusho", "vocab:kakimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "くやくしょで新しいじゅうしょを書きました。",
-                "audioText": "くやくしょであたらしいじゅうしょをかきました"
+                "jp": "まず、くやくしょに行きます。",
+                "audioText": "まず、くやくしょにいきます"
               },
               "choices": [
-                "Saya menulis alamat baru di kantor kecamatan.",
-                "Saya menulis surel dalam bahasa Jepang.",
-                "Tolong tulis alamatnya di sini."
+                "Pertama, saya pergi ke kantor kecamatan.",
+                "Pertama, saya jadi harus ke kantor kecamatan.",
+                "Saya pergi makan ke stasiun."
               ],
-              "answer": "Saya menulis alamat baru di kantor kecamatan.",
-              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"],
+              "answer": "Pertama, saya pergi ke kantor kecamatan.",
+              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -989,7 +988,7 @@
               "prompt": {
                 "id": "perabot"
               },
-              "choices": ["かぐ", "アパート", "くやくしょ", "やちん"],
+              "choices": ["かぐ", "アパート", "けいやく", "引っ越します"],
               "answer": "かぐ",
               "items": ["vocab:kagu"]
             },
@@ -1000,7 +999,7 @@
                 "jp": "ふべん",
                 "audioText": "ふべん"
               },
-              "choices": ["tidak praktis", "mudah, nyaman", "benar, sungguh"],
+              "choices": ["tidak praktis", "mudah, nyaman", "payah, tidak pandai"],
               "answer": "tidak praktis",
               "items": ["vocab:fuben"]
             },
@@ -1013,7 +1012,7 @@
               "choices": [
                 "まず、くやくしょに行きます。",
                 "まず、くやくしょに行くことになりました。",
-                "日曜日にスーパーへ行きます。"
+                "デパートへ買いものに行きます。"
               ],
               "answer": "まず、くやくしょに行きます。",
               "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
@@ -1022,30 +1021,23 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Tidak ada perabot, jadi tidak praktis."
+                "id": "Saya menulis alamat baru di kantor kecamatan."
               },
-              "tokens": ["かぐ", "が", "ない", "ので", "ふべん", "です"],
-              "distractors": ["アパート", "ところです"],
-              "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
+              "tokens": ["くやくしょ", "で", "新しい", "じゅうしょ", "を", "書きました"],
+              "distractors": ["引っ越します", "に"],
+              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya memutuskan mencari apartemen yang sewanya murah.",
-                "before": "やちんが安いアパートを",
-                "after": "ことにしました。"
+                "id": "Perabotnya tidak banyak, jadi kamarnya luas.",
+                "before": "",
+                "after": "があまりないので、部屋が広いです。"
               },
-              "choices": ["さがす", "引っ越す", "できる"],
-              "answer": "さがす",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:yachin",
-                "vocab:yasui",
-                "vocab:apaato",
-                "vocab:sagashimasu",
-                "vocab:shimasu"
-              ]
+              "choices": ["かぐ", "ひとりぐらし", "じゅうしょ"],
+              "answer": "かぐ",
+              "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"]
             },
             {
               "id": "q6",
@@ -1056,7 +1048,7 @@
               "choices": [
                 "しごとでこうべに行くことになりました。",
                 "来週からこうべに住むことになりました。",
-                "まず、くやくしょに行くことになりました。"
+                "こうべでひとりぐらしをすることにしました。"
               ],
               "answer": "しごとでこうべに行くことになりました。",
               "items": [
@@ -1070,46 +1062,63 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "駅から遠いので、少しふべんです。",
-                "audioText": "えきからとおいので、すこしふべんです"
+                "jp": "いよいよけいやくです。",
+                "audioText": "いよいよけいやくです"
               },
-              "tokens": ["Jauh", "dari", "stasiun", "jadi", "agak", "tidak", "praktis"],
-              "distractors": ["apartemen", "kontrak", "alamat"],
-              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
+              "tokens": ["Akhirnya", "tiba", "hari", "kontrak"],
+              "distractors": ["apartemen", "alamat", "perabot"],
+              "items": ["vocab:iyoiyo", "vocab:keiyaku"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "かぐがあまりないので、へやがひろいです",
+              "audioText": "かぐがないので、ふべんです",
               "choices": [
-                "かぐがあまりないので、部屋が広いです。",
                 "かぐがないので、ふべんです。",
+                "かぐがあまりないので、部屋が広いです。",
                 "駅が近いので、毎日らくです。"
               ],
-              "answer": "かぐがあまりないので、部屋が広いです。",
-              "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"]
+              "answer": "かぐがないので、ふべんです。",
+              "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Akhirnya tiba hari kontrak.",
-                "before": "",
-                "after": "けいやくです。"
+                "id": "Jauh dari stasiun, jadi agak tidak praktis.",
+                "before": "駅から遠いので、少し",
+                "after": "です。"
               },
-              "choices": ["いよいよ", "まず", "もう"],
-              "answer": "いよいよ",
-              "items": ["vocab:iyoiyo", "vocab:keiyaku"]
+              "choices": ["ふべん", "らく", "有名"],
+              "answer": "ふべん",
+              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya menulis alamat baru di kantor kecamatan."
+                "id": "Saya memutuskan mencari apartemen yang sewanya murah."
               },
-              "tokens": ["くやくしょ", "で", "新しい", "じゅうしょ", "を", "書きました"],
-              "distractors": ["けいやく", "だけ"],
-              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
+              "tokens": [
+                "やちん",
+                "が",
+                "安い",
+                "アパート",
+                "を",
+                "さがす",
+                "こと",
+                "に",
+                "しました"
+              ],
+              "distractors": ["まず", "んですか"],
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:yachin",
+                "vocab:yasui",
+                "vocab:apaato",
+                "vocab:sagashimasu",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q11",
@@ -1120,8 +1129,8 @@
               },
               "choices": [
                 "Saya memutuskan membeli perabot minggu depan.",
-                "Mulai minggu depan, saya jadi tinggal di Kobe.",
-                "Kontraknya jadi ditandatangani hari Sabtu."
+                "Saya memutuskan mencari apartemen lewat agen properti.",
+                "Mulai minggu depan, saya jadi tinggal di Kobe."
               ],
               "answer": "Saya memutuskan membeli perabot minggu depan.",
               "items": [
@@ -1137,15 +1146,22 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Akhirnya tiba hari kontrak."
+                "id": "Saya memutuskan mencari apartemen yang sewanya murah."
               },
               "choices": [
-                "いよいよけいやくです。",
-                "駅が近いので、毎日らくです。",
-                "来年、引っ越すつもりです。"
+                "やちんが安いアパートをさがすことにしました。",
+                "ふどうさんやでアパートをさがすことにしました。",
+                "駅の近くのアパートに住むことにしました。"
               ],
-              "answer": "いよいよけいやくです。",
-              "items": ["vocab:iyoiyo", "vocab:keiyaku"],
+              "answer": "やちんが安いアパートをさがすことにしました。",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:yachin",
+                "vocab:yasui",
+                "vocab:apaato",
+                "vocab:sagashimasu",
+                "vocab:shimasu"
+              ],
               "bare": true
             }
           ]
@@ -1164,7 +1180,7 @@
               "prompt": {
                 "id": "sekitar rumah, tetangga"
               },
-              "choices": ["きんじょ", "引っ越します", "くやくしょ", "やちん"],
+              "choices": ["きんじょ", "やちん", "くやくしょ", "引っ越します"],
               "answer": "きんじょ",
               "items": ["vocab:kinjo"]
             },
@@ -1175,7 +1191,7 @@
                 "jp": "あいさつ",
                 "audioText": "あいさつ"
               },
-              "choices": ["salam, sapaan", "kantor kecamatan", "perabot"],
+              "choices": ["salam, sapaan", "agen properti", "kantor kecamatan"],
               "answer": "salam, sapaan",
               "items": ["vocab:aisatsu"]
             },
@@ -1186,7 +1202,7 @@
                 "jp": "なれます",
                 "audioText": "なれます"
               },
-              "choices": ["terbiasa", "pindah rumah", "mencari"],
+              "choices": ["terbiasa", "mencari", "pindah rumah"],
               "answer": "terbiasa",
               "items": ["vocab:naremasu"]
             },
@@ -1199,7 +1215,7 @@
               "choices": [
                 "かぐがないので、ふべんです。",
                 "かぐがあまりないので、部屋が広いです。",
-                "駅から遠いので、少しふべんです。"
+                "駅が近いので、毎日らくです。"
               ],
               "answer": "かぐがないので、ふべんです。",
               "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
@@ -1212,7 +1228,7 @@
                 "before": "まず、",
                 "after": "に行きます。"
               },
-              "choices": ["くやくしょ", "きんじょ", "けいやく"],
+              "choices": ["くやくしょ", "じゅうしょ", "ひとりぐらし"],
               "answer": "くやくしょ",
               "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
             },
@@ -1220,16 +1236,16 @@
               "id": "q6",
               "type": "L03",
               "prompt": {
-                "jp": "くやくしょで新しいじゅうしょを書きました。",
-                "audioText": "くやくしょであたらしいじゅうしょをかきました"
+                "jp": "ここにじゅうしょを書いてください。",
+                "audioText": "ここにじゅうしょをかいてください"
               },
               "choices": [
-                "Saya menulis alamat baru di kantor kecamatan.",
-                "Saya menulis surel dalam bahasa Jepang.",
-                "Saya memutuskan hidup sendiri di Kobe."
+                "Tolong tulis alamatnya di sini.",
+                "Tolong serahkan kertasnya di sini.",
+                "Tolong tulis di sini."
               ],
-              "answer": "Saya menulis alamat baru di kantor kecamatan.",
-              "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
+              "answer": "Tolong tulis alamatnya di sini.",
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:juusho", "vocab:kakimasu"]
             },
             {
               "id": "q7",
@@ -1238,19 +1254,33 @@
                 "id": "Saya juga sudah terbiasa hidup sendiri."
               },
               "tokens": ["ひとりぐらし", "に", "も", "なれました"],
-              "distractors": ["けいやく", "と"],
+              "distractors": ["なれます", "まで"],
               "items": ["vocab:hitorigurashi", "vocab:naremasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya memutuskan pergi memberi salam ke tetangga.",
-                "before": "",
-                "after": "の人にあいさつに行くことにしました。"
+                "id": "Stasiunnya dekat, jadi tiap hari terasa ringan.",
+                "before": "駅が近いので、毎日",
+                "after": "です。"
               },
-              "choices": ["きんじょ", "ふどうさんや", "やちん"],
-              "answer": "きんじょ",
+              "choices": ["らく", "ふべん", "たいへん"],
+              "answer": "らく",
+              "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya memutuskan pergi memberi salam ke tetangga."
+              },
+              "choices": [
+                "きんじょの人にあいさつに行くことにしました。",
+                "駅の近くのアパートに住むことにしました。",
+                "しごとでこうべに行くことになりました。"
+              ],
+              "answer": "きんじょの人にあいさつに行くことにしました。",
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:kinjo",
@@ -1260,60 +1290,46 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Apakah kamu sudah terbiasa dengan kota baru?"
-              },
+              "id": "q10",
+              "type": "L02",
+              "audioText": "きんじょにスーパーがあるので、べんりです",
               "choices": [
-                "新しい町にもうなれましたか。",
-                "ひとりぐらしにもなれました。",
-                "男の子はどこにいますか。"
+                "きんじょにスーパーがあるので、べんりです。",
+                "かぐがあまりないので、部屋が広いです。",
+                "駅が近いので、毎日らくです。"
               ],
-              "answer": "新しい町にもうなれましたか。",
+              "answer": "きんじょにスーパーがあるので、べんりです。",
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "新しい町にもうなれましたか。",
+                "audioText": "あたらしいまちにもうなれましたか"
+              },
+              "tokens": ["Apakah", "kamu", "sudah", "terbiasa", "dengan", "kota", "baru"],
+              "distractors": ["apartemen", "perabot", "alamat"],
               "items": [
                 "pattern:desu-ka",
                 "vocab:atarashii",
                 "vocab:machi",
                 "vocab:mou",
                 "vocab:naremasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "まだなれませんが、たのしいです",
-              "choices": [
-                "まだなれませんが、たのしいです。",
-                "きんじょにスーパーがあるので、べんりです。",
-                "かぐがあまりないので、部屋が広いです。"
               ],
-              "answer": "まだなれませんが、たのしいです。",
-              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "きんじょにスーパーがあるので、べんりです。",
-                "audioText": "きんじょにスーパーがあるので、べんりです"
-              },
-              "tokens": ["Ada", "supermarket", "di", "dekat", "rumah", "jadi", "praktis"],
-              "distractors": ["kontrak", "alamat", "perabot"],
-              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Stasiunnya dekat, jadi tiap hari terasa ringan.",
-                "before": "駅が近いので、毎日",
-                "after": "です。"
+                "id": "Belum terbiasa, tapi menyenangkan.",
+                "before": "まだ",
+                "after": "が、たのしいです。"
               },
-              "choices": ["らく", "ふべん", "ほんとう"],
-              "answer": "らく",
-              "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"],
+              "choices": ["なれません", "さがしません", "引っ越しません"],
+              "answer": "なれません",
+              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"],
               "bare": true
             }
           ]
@@ -1329,7 +1345,7 @@
               "choices": [
                 "かぐがないので、ふべんです。",
                 "かぐがあまりないので、部屋が広いです。",
-                "駅から遠いので、少しふべんです。"
+                "駅が近いので、毎日らくです。"
               ],
               "answer": "かぐがないので、ふべんです。",
               "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
@@ -1338,10 +1354,22 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Kontraknya jadi ditandatangani hari Sabtu."
+                "id": "Pertama, saya pergi ke kantor kecamatan."
               },
-              "tokens": ["けいやく", "は", "土曜日", "に", "する", "こと", "に", "なりました"],
-              "distractors": ["ふどうさんや", "を"],
+              "tokens": ["まず", "くやくしょ", "に", "行きます"],
+              "distractors": ["きんじょ", "か"],
+              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Kontraknya jadi ditandatangani hari Sabtu.",
+                "before": "",
+                "after": "は土曜日にすることになりました。"
+              },
+              "choices": ["けいやく", "じゅうしょ", "アパート"],
+              "answer": "けいやく",
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:keiyaku",
@@ -1351,52 +1379,71 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Pertama, saya pergi ke kantor kecamatan.",
-                "before": "",
-                "after": "、くやくしょに行きます。"
-              },
-              "choices": ["まず", "いよいよ", "はじめて"],
-              "answer": "まず",
-              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
-            },
-            {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Ada supermarket di dekat rumah, jadi praktis."
+                "id": "Jauh dari stasiun, jadi agak tidak praktis."
               },
               "choices": [
-                "きんじょにスーパーがあるので、べんりです。",
-                "かぐがないので、ふべんです。",
-                "駅が近いので、毎日らくです。"
+                "駅から遠いので、少しふべんです。",
+                "駅が近いので、毎日らくです。",
+                "かぐがないので、ふべんです。"
               ],
-              "answer": "きんじょにスーパーがあるので、べんりです。",
-              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+              "answer": "駅から遠いので、少しふべんです。",
+              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "駅から遠いので、少しふべんです。",
-                "audioText": "えきからとおいので、すこしふべんです"
+                "jp": "きんじょにスーパーがあるので、べんりです。",
+                "audioText": "きんじょにスーパーがあるので、べんりです"
               },
-              "tokens": ["Jauh", "dari", "stasiun", "jadi", "agak", "tidak", "praktis"],
-              "distractors": ["apartemen", "perabot", "kontrak"],
-              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
+              "tokens": ["Ada", "supermarket", "di", "dekat", "rumah", "jadi", "praktis"],
+              "distractors": ["apartemen", "alamat", "kontrak"],
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "ふどうさんやでアパートをさがすことにしました",
+              "audioText": "こうべでひとりぐらしをすることにしました",
               "choices": [
+                "こうべでひとりぐらしをすることにしました。",
                 "ふどうさんやでアパートをさがすことにしました。",
-                "やちんが安いアパートをさがすことにしました。",
-                "こうべでひとりぐらしをすることにしました。"
+                "しごとでこうべに行くことになりました。"
               ],
-              "answer": "ふどうさんやでアパートをさがすことにしました。",
+              "answer": "こうべでひとりぐらしをすることにしました。",
+              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya juga sudah terbiasa hidup sendiri.",
+                "before": "ひとりぐらしにも",
+                "after": "。"
+              },
+              "choices": ["なれました", "引っ越しました", "さがしました"],
+              "answer": "なれました",
+              "items": ["vocab:hitorigurashi", "vocab:naremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya memutuskan mencari apartemen lewat agen properti."
+              },
+              "tokens": [
+                "ふどうさんや",
+                "で",
+                "アパート",
+                "を",
+                "さがす",
+                "こと",
+                "に",
+                "しました"
+              ],
+              "distractors": ["まず", "から"],
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:fudousanya",
@@ -1406,15 +1453,18 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L09",
+              "id": "q9",
+              "type": "L03",
               "prompt": {
-                "id": "Saya memutuskan pergi memberi salam ke tetangga.",
-                "before": "",
-                "after": "の人にあいさつに行くことにしました。"
+                "jp": "きんじょの人にあいさつに行くことにしました。",
+                "audioText": "きんじょのひとにあいさつにいくことにしました"
               },
-              "choices": ["きんじょ", "けいやく", "じゅうしょ"],
-              "answer": "きんじょ",
+              "choices": [
+                "Saya memutuskan pergi memberi salam ke tetangga.",
+                "Saya memutuskan tinggal di apartemen dekat stasiun.",
+                "Saya memutuskan mencari apartemen lewat agen properti."
+              ],
+              "answer": "Saya memutuskan pergi memberi salam ke tetangga.",
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:kinjo",
@@ -1424,73 +1474,42 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya memutuskan hidup sendiri di Kobe."
-              },
-              "tokens": ["こうべ", "で", "ひとりぐらし", "を", "する", "こと", "に", "しました"],
-              "distractors": ["きんじょ", "ために"],
-              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "ひとりぐらしにもなれました。",
-                "audioText": "ひとりぐらしにもなれました"
-              },
-              "choices": [
-                "Saya juga sudah terbiasa hidup sendiri.",
-                "Apakah kamu sudah terbiasa dengan kota baru?",
-                "Saya memutuskan hidup sendiri di Kobe."
-              ],
-              "answer": "Saya juga sudah terbiasa hidup sendiri.",
-              "items": ["vocab:hitorigurashi", "vocab:naremasu"]
-            },
-            {
               "id": "q10",
               "type": "L02",
-              "audioText": "きんじょにスーパーがあるので、べんりです",
+              "audioText": "えきからとおいので、すこしふべんです",
               "choices": [
-                "きんじょにスーパーがあるので、べんりです。",
+                "駅から遠いので、少しふべんです。",
                 "駅が近いので、毎日らくです。",
                 "かぐがないので、ふべんです。"
               ],
-              "answer": "きんじょにスーパーがあるので、べんりです。",
-              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+              "answer": "駅から遠いので、少しふべんです。",
+              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Pertama, saya pergi ke kantor kecamatan."
+                "id": "Ada supermarket di dekat rumah, jadi praktis."
               },
               "choices": [
-                "まず、くやくしょに行きます。",
-                "まず、くやくしょに行くことになりました。",
-                "デパートへ買いものに行きます。"
+                "きんじょにスーパーがあるので、べんりです。",
+                "かぐがあまりないので、部屋が広いです。",
+                "かぐがないので、ふべんです。"
               ],
-              "answer": "まず、くやくしょに行きます。",
-              "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"],
+              "answer": "きんじょにスーパーがあるので、べんりです。",
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "けいやくは土曜日にすることになりました。",
-                "audioText": "けいやくはどようびにすることになりました"
+                "jp": "こうべでひとりぐらしをすることにしました。",
+                "audioText": "こうべでひとりぐらしをすることにしました"
               },
-              "tokens": ["Kontraknya", "jadi", "ditandatangani", "hari", "Sabtu"],
-              "distractors": ["perabot", "apartemen", "alamat"],
-              "items": [
-                "pattern:koto-ni-narimashita",
-                "vocab:keiyaku",
-                "vocab:doyoubi",
-                "vocab:shimasu",
-                "vocab:narimasu"
-              ],
+              "tokens": ["Saya", "memutuskan", "hidup", "sendiri", "di", "Kobe"],
+              "distractors": ["alamat", "kontrak", "apartemen"],
+              "items": ["pattern:koto-ni-shimashita", "vocab:hitorigurashi", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -1501,42 +1520,47 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Apakah kamu sudah terbiasa dengan kota baru?"
+                "id": "Belum terbiasa, tapi menyenangkan."
               },
-              "tokens": ["新しい", "町", "に", "もう", "なれました", "か"],
-              "distractors": ["ひとりぐらし", "くれました"],
-              "items": [
-                "pattern:desu-ka",
-                "vocab:atarashii",
-                "vocab:machi",
-                "vocab:mou",
-                "vocab:naremasu"
-              ]
+              "tokens": ["まだ", "なれません", "が", "たのしい", "です"],
+              "distractors": ["ふどうさんや", "ばかりです"],
+              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Tidak ada perabot, jadi tidak praktis.",
-                "before": "かぐがないので、",
-                "after": "です。"
+                "id": "Apakah hidup sendiri itu nyaman?",
+                "before": "ひとりぐらしは",
+                "after": "ですか。"
               },
-              "choices": ["ふべん", "らく", "きらい"],
-              "answer": "ふべん",
-              "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
+              "choices": ["らく", "ふべん", "好き"],
+              "answer": "らく",
+              "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Pertama, saya jadi harus ke kantor kecamatan."
+                "id": "Perabotnya tidak banyak, jadi kamarnya luas."
               },
               "choices": [
-                "まず、くやくしょに行くことになりました。",
-                "しごとでこうべに行くことになりました。",
-                "まず、くやくしょに行きます。"
+                "かぐがあまりないので、部屋が広いです。",
+                "かぐがないので、ふべんです。",
+                "駅が近いので、毎日らくです。"
               ],
-              "answer": "まず、くやくしょに行くことになりました。",
+              "answer": "かぐがあまりないので、部屋が広いです。",
+              "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "まず、くやくしょに行くことになりました。",
+                "audioText": "まず、くやくしょにいくことになりました"
+              },
+              "tokens": ["Pertama", "saya", "jadi", "harus", "ke", "kantor", "kecamatan"],
+              "distractors": ["kontrak", "apartemen", "perabot"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:mazu",
@@ -1546,24 +1570,76 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "ひとりぐらしはらくですか。",
-                "audioText": "ひとりぐらしはらくですか"
-              },
-              "tokens": ["Apakah", "hidup", "sendiri", "itu", "nyaman"],
-              "distractors": ["apartemen", "alamat", "kontrak"],
-              "items": ["pattern:desu-ka", "vocab:hitorigurashi", "vocab:raku"]
-            },
-            {
               "id": "q5",
               "type": "L02",
-              "audioText": "きんじょのひとにあいさつにいくことにしました",
+              "audioText": "やちんはいくらですか",
+              "choices": [
+                "やちんはいくらですか。",
+                "みかんはいくらですか。",
+                "このふくろはいくらですか。"
+              ],
+              "answer": "やちんはいくらですか。",
+              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya memutuskan pergi memberi salam ke tetangga.",
+                "before": "",
+                "after": "の人にあいさつに行くことにしました。"
+              },
+              "choices": ["きんじょ", "やちん", "けいやく"],
+              "answer": "きんじょ",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:kinjo",
+                "vocab:aisatsu",
+                "vocab:ikimasu",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Apakah kamu sudah terbiasa dengan kota baru?"
+              },
+              "tokens": ["新しい", "町", "に", "もう", "なれました", "か"],
+              "distractors": ["引っ越します", "いけません"],
+              "items": [
+                "pattern:desu-ka",
+                "vocab:atarashii",
+                "vocab:machi",
+                "vocab:mou",
+                "vocab:naremasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "かぐがないので、ふべんです。",
+                "audioText": "かぐがないので、ふべんです"
+              },
+              "choices": [
+                "Tidak ada perabot, jadi tidak praktis.",
+                "Perabotnya tidak banyak, jadi kamarnya luas.",
+                "Stasiunnya dekat, jadi tiap hari terasa ringan."
+              ],
+              "answer": "Tidak ada perabot, jadi tidak praktis.",
+              "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya memutuskan pergi memberi salam ke tetangga."
+              },
               "choices": [
                 "きんじょの人にあいさつに行くことにしました。",
                 "駅の近くのアパートに住むことにしました。",
-                "こうべに引っ越すことにしました。"
+                "かぐは来週買うことにしました。"
               ],
               "answer": "きんじょの人にあいさつに行くことにしました。",
               "items": [
@@ -1575,103 +1651,46 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Perabotnya tidak banyak, jadi kamarnya luas.",
-                "before": "",
-                "after": "があまりないので、部屋が広いです。"
-              },
-              "choices": ["かぐ", "アパート", "けいやく"],
-              "answer": "かぐ",
-              "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Berapa sewanya?"
-              },
-              "tokens": ["やちん", "は", "いくら", "です", "か"],
-              "distractors": ["じゅうしょ", "いけません"],
-              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "まだなれませんが、たのしいです。",
-                "audioText": "まだなれませんが、たのしいです"
-              },
-              "choices": [
-                "Belum terbiasa, tapi menyenangkan.",
-                "Stasiunnya dekat, jadi tiap hari terasa ringan.",
-                "Ada supermarket di dekat rumah, jadi praktis."
-              ],
-              "answer": "Belum terbiasa, tapi menyenangkan.",
-              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Berapa sewanya?"
-              },
-              "choices": [
-                "やちんはいくらですか。",
-                "それはいくらですか。",
-                "コーヒーはいくらですか。"
-              ],
-              "answer": "やちんはいくらですか。",
-              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
-            },
-            {
               "id": "q10",
               "type": "L02",
-              "audioText": "まだなれませんが、たのしいです",
+              "audioText": "まず、くやくしょにいくことになりました",
               "choices": [
-                "まだなれませんが、たのしいです。",
-                "かぐがないので、ふべんです。",
-                "駅が近いので、毎日らくです。"
+                "まず、くやくしょに行くことになりました。",
+                "しごとでこうべに行くことになりました。",
+                "きんじょの人にあいさつに行くことにしました。"
               ],
-              "answer": "まだなれませんが、たのしいです。",
-              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "まず、くやくしょに行くことになりました。",
-                "audioText": "まず、くやくしょにいくことになりました"
-              },
-              "tokens": ["Pertama", "saya", "jadi", "harus", "ke", "kantor", "kecamatan"],
-              "distractors": ["kontrak", "alamat", "apartemen"],
+              "answer": "まず、くやくしょに行くことになりました。",
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:mazu",
                 "vocab:kuyakusho",
                 "vocab:ikimasu",
                 "vocab:narimasu"
-              ],
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "やちんはいくらですか。",
+                "audioText": "やちんはいくらですか"
+              },
+              "tokens": ["Berapa", "sewanya"],
+              "distractors": ["perabot", "alamat", "apartemen"],
+              "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Apakah kamu sudah terbiasa dengan kota baru?",
-                "before": "新しい町にもう",
-                "after": "か。"
+                "id": "Perabotnya tidak banyak, jadi kamarnya luas.",
+                "before": "",
+                "after": "があまりないので、部屋が広いです。"
               },
-              "choices": ["なれました", "さがしました", "引っ越しました"],
-              "answer": "なれました",
-              "items": [
-                "pattern:desu-ka",
-                "vocab:atarashii",
-                "vocab:machi",
-                "vocab:mou",
-                "vocab:naremasu"
-              ],
+              "choices": ["かぐ", "あいさつ", "ひとりぐらし"],
+              "answer": "かぐ",
+              "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"],
               "bare": true
             }
           ]
@@ -1690,7 +1709,11 @@
                 "jp": "つまらないものですが",
                 "audioText": "つまらないものですが"
               },
-              "choices": ["ini cuma sedikit (saat memberi)", "boleh juga, asyik", "selamat makan"],
+              "choices": [
+                "ini cuma sedikit (saat memberi)",
+                "baik, terima kasih (berkat Anda)",
+                "boleh juga, asyik"
+              ],
               "answer": "ini cuma sedikit (saat memberi)",
               "items": ["vocab:tsumaranaimonodesuga"]
             },
@@ -1729,10 +1752,47 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya jadi tinggal di kamar sebelah."
+                "id": "Mohon bantuannya mulai sekarang."
               },
-              "tokens": ["となり", "の", "部屋", "に", "住む", "こと", "に", "なりました"],
-              "distractors": ["つまらないものですが", "ところです"],
+              "tokens": ["これから", "よろしくおねがいします"],
+              "distractors": ["ふべん", "じゃないです"],
+              "items": ["vocab:korekara", "vocab:yoroshiku"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Ini cuma sedikit, silakan.",
+                "before": "",
+                "after": "、どうぞ。"
+              },
+              "choices": ["つまらないものですが", "ごめんなさい", "いってきます"],
+              "answer": "つまらないものですが",
+              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Sama-sama, mohon bantuannya juga."
+              },
+              "choices": [
+                "こちらこそ、よろしくおねがいします。",
+                "これからよろしくおねがいします。",
+                "よろしくおねがいします。"
+              ],
+              "answer": "こちらこそ、よろしくおねがいします。",
+              "items": ["vocab:kochirakoso", "vocab:yoroshiku"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "となりの部屋に住むことになりました。",
+                "audioText": "となりのへやにすむことになりました"
+              },
+              "tokens": ["Saya", "jadi", "tinggal", "di", "kamar", "sebelah"],
+              "distractors": ["alamat", "apartemen", "perabot"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:tonari",
@@ -1742,29 +1802,27 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Sama-sama, mohon bantuannya juga.",
-                "before": "こちらこそ、",
-                "after": "。"
-              },
-              "choices": ["よろしくおねがいします", "つまらないものですが", "じゃ"],
-              "answer": "よろしくおねがいします",
-              "items": ["vocab:kochirakoso", "vocab:yoroshiku"]
+              "id": "q8",
+              "type": "L02",
+              "audioText": "なにかあったら、いってくださいね",
+              "choices": [
+                "何かあったら、言ってくださいね。",
+                "かさをわすれないでくださいね。",
+                "もう一度言ってください。"
+              ],
+              "answer": "何かあったら、言ってくださいね。",
+              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q9",
+              "type": "L09",
               "prompt": {
-                "id": "Saya memutuskan pergi memberi salam ke tetangga."
+                "id": "Saya memutuskan pergi memberi salam ke tetangga.",
+                "before": "きんじょの人に",
+                "after": "に行くことにしました。"
               },
-              "choices": [
-                "きんじょの人にあいさつに行くことにしました。",
-                "駅の近くのアパートに住むことにしました。",
-                "やちんが安いアパートをさがすことにしました。"
-              ],
-              "answer": "きんじょの人にあいさつに行くことにしました。",
+              "choices": ["あいさつ", "けいやく", "ひとりぐらし"],
+              "answer": "あいさつ",
               "items": [
                 "pattern:koto-ni-shimashita",
                 "vocab:kinjo",
@@ -1774,64 +1832,35 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "つまらないものですが、どうぞ。",
-                "audioText": "つまらないものですが、どうぞ"
-              },
-              "tokens": ["Ini", "cuma", "sedikit", "silakan"],
-              "distractors": ["kontrak", "alamat", "perabot"],
-              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "これからよろしくおねがいします",
-              "choices": [
-                "これからよろしくおねがいします。",
-                "こちらこそ、よろしくおねがいします。",
-                "リナです。よろしくおねがいします。"
-              ],
-              "answer": "これからよろしくおねがいします。",
-              "items": ["vocab:korekara", "vocab:yoroshiku"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau ada apa-apa, bilang saja.",
-                "before": "何か",
-                "after": "、言ってくださいね。"
-              },
-              "choices": ["あったら", "さがしたら", "引っ越したら"],
-              "answer": "あったら",
-              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Mohon bantuannya mulai sekarang."
+                "id": "Sama-sama, mohon bantuannya juga."
               },
-              "tokens": ["これから", "よろしくおねがいします"],
-              "distractors": ["ふどうさんや", "よ"],
-              "items": ["vocab:korekara", "vocab:yoroshiku"]
+              "tokens": ["こちらこそ", "よろしくおねがいします"],
+              "distractors": ["なれます", "へ"],
+              "items": ["vocab:kochirakoso", "vocab:yoroshiku"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "何かあったら、言ってくださいね。",
-                "audioText": "なにかあったら、いってくださいね"
+                "jp": "きんじょの人にあいさつに行くことにしました。",
+                "audioText": "きんじょのひとにあいさつにいくことにしました"
               },
               "choices": [
-                "Kalau ada apa-apa, bilang saja.",
-                "Maaf, tolong katakan sekali lagi.",
-                "Tolong tulis alamatnya di sini."
+                "Saya memutuskan pergi memberi salam ke tetangga.",
+                "Saya memutuskan tinggal di apartemen dekat stasiun.",
+                "Karena pekerjaan, saya jadi pergi ke Kobe."
               ],
-              "answer": "Kalau ada apa-apa, bilang saja.",
-              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"],
+              "answer": "Saya memutuskan pergi memberi salam ke tetangga.",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:kinjo",
+                "vocab:aisatsu",
+                "vocab:ikimasu",
+                "vocab:shimasu"
+              ],
               "bare": true
             },
             {
@@ -1840,11 +1869,7 @@
               "prompt": {
                 "id": "Ini cuma sedikit, silakan."
               },
-              "choices": [
-                "つまらないものですが、どうぞ。",
-                "いらっしゃいませ。どうぞお入りください。",
-                "せんえん、どうぞ。"
-              ],
+              "choices": ["つまらないものですが、どうぞ。", "メニュー、どうぞ。", "どうぞ。"],
               "answer": "つまらないものですが、どうぞ。",
               "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"],
               "bare": true
@@ -1888,71 +1913,81 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya memutuskan pindah ke Kobe."
+                "id": "Jauh dari stasiun, jadi agak tidak praktis."
               },
-              "tokens": ["こうべ", "に", "引っ越す", "こと", "に", "しました"],
-              "distractors": ["らく", "まで"],
-              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
+              "tokens": ["駅", "から", "遠い", "ので", "少し", "ふべん", "です"],
+              "distractors": ["いよいよ", "かどうか"],
+              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kalau ada apa-apa, bilang saja.",
-                "before": "何か",
-                "after": "、言ってくださいね。"
+                "id": "Ini cuma sedikit, silakan.",
+                "before": "",
+                "after": "、どうぞ。"
               },
-              "choices": ["あったら", "さがしたら", "引っ越したら"],
-              "answer": "あったら",
-              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
+              "choices": ["つまらないものですが", "いいですね", "おかげさまで"],
+              "answer": "つまらないものですが",
+              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Jauh dari stasiun, jadi agak tidak praktis."
+                "id": "Saya memutuskan pindah ke Kobe."
               },
               "choices": [
-                "駅から遠いので、少しふべんです。",
-                "駅が近いので、毎日らくです。",
-                "かぐがないので、ふべんです。"
+                "こうべに引っ越すことにしました。",
+                "こうべでひとりぐらしをすることにしました。",
+                "きんじょの人にあいさつに行くことにしました。"
               ],
-              "answer": "駅から遠いので、少しふべんです。",
-              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
+              "answer": "こうべに引っ越すことにしました。",
+              "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "きんじょにスーパーがあるので、べんりです。",
-                "audioText": "きんじょにスーパーがあるので、べんりです"
+                "jp": "何かあったら、言ってくださいね。",
+                "audioText": "なにかあったら、いってくださいね"
               },
-              "tokens": ["Ada", "supermarket", "di", "dekat", "rumah", "jadi", "praktis"],
-              "distractors": ["apartemen", "perabot", "kontrak"],
-              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+              "tokens": ["Kalau", "ada", "apa-apa", "bilang", "saja"],
+              "distractors": ["perabot", "kontrak", "apartemen"],
+              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "つまらないものですが、どうぞ",
+              "audioText": "ひとりぐらしにもなれました",
               "choices": [
-                "つまらないものですが、どうぞ。",
-                "はい、どうぞ。",
-                "おちゃです。どうぞ。"
+                "ひとりぐらしにもなれました。",
+                "こうべでひとりぐらしをすることにしました。",
+                "新しい町にもうなれましたか。"
               ],
-              "answer": "つまらないものですが、どうぞ。",
-              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
+              "answer": "ひとりぐらしにもなれました。",
+              "items": ["vocab:hitorigurashi", "vocab:naremasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Mulai minggu depan, saya jadi tinggal di Kobe.",
-                "before": "来週からこうべに住むことに",
-                "after": "。"
+                "id": "Ada supermarket di dekat rumah, jadi praktis.",
+                "before": "",
+                "after": "にスーパーがあるので、べんりです。"
               },
-              "choices": ["なりました", "なれました", "さがしました"],
-              "answer": "なりました",
+              "choices": ["きんじょ", "けいやく", "くやくしょ"],
+              "answer": "きんじょ",
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
+              },
+              "tokens": ["来週", "から", "こうべ", "に", "住む", "こと", "に", "なりました"],
+              "distractors": ["ふべん", "も"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:raishuu",
@@ -1961,60 +1996,50 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya juga sudah terbiasa hidup sendiri."
-              },
-              "tokens": ["ひとりぐらし", "に", "も", "なれました"],
-              "distractors": ["けいやく", "で"],
-              "items": ["vocab:hitorigurashi", "vocab:naremasu"]
-            },
-            {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "何かあったら、言ってくださいね。",
-                "audioText": "なにかあったら、いってくださいね"
+                "jp": "駅から遠いので、少しふべんです。",
+                "audioText": "えきからとおいので、すこしふべんです"
               },
               "choices": [
-                "Kalau ada apa-apa, bilang saja.",
-                "Maaf, tolong katakan sekali lagi.",
-                "Tolong tulis alamatnya di sini."
+                "Jauh dari stasiun, jadi agak tidak praktis.",
+                "Stasiunnya dekat, jadi tiap hari terasa ringan.",
+                "Tidak ada perabot, jadi tidak praktis."
               ],
-              "answer": "Kalau ada apa-apa, bilang saja.",
-              "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
+              "answer": "Jauh dari stasiun, jadi agak tidak praktis.",
+              "items": ["vocab:eki", "vocab:tooi", "vocab:sukoshi", "vocab:fuben"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya juga sudah terbiasa hidup sendiri."
+                "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
               },
               "choices": [
-                "ひとりぐらしにもなれました。",
-                "新しい町にもうなれましたか。",
-                "こうべでひとりぐらしをすることにしました。"
+                "来週からこうべに住むことになりました。",
+                "となりの部屋に住むことになりました。",
+                "しごとでこうべに行くことになりました。"
               ],
-              "answer": "ひとりぐらしにもなれました。",
-              "items": ["vocab:hitorigurashi", "vocab:naremasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "来週からこうべに住むことになりました。",
-                "audioText": "らいしゅうからこうべにすむことになりました"
-              },
-              "tokens": ["Mulai", "minggu", "depan", "saya", "jadi", "tinggal", "di", "Kobe"],
-              "distractors": ["alamat", "apartemen", "kontrak"],
+              "answer": "来週からこうべに住むことになりました。",
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:raishuu",
                 "vocab:sumimasu",
                 "vocab:narimasu"
               ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "きんじょにスーパーがあるので、べんりです。",
+                "audioText": "きんじょにスーパーがあるので、べんりです"
+              },
+              "tokens": ["Ada", "supermarket", "di", "dekat", "rumah", "jadi", "praktis"],
+              "distractors": ["apartemen", "perabot", "kontrak"],
+              "items": ["vocab:kinjo", "vocab:suupaa", "vocab:arimasu", "vocab:benri"],
               "bare": true
             }
           ]
@@ -2060,51 +2085,45 @@
                 "id": "Perabotnya tidak banyak, jadi kamarnya luas."
               },
               "tokens": ["かぐ", "が", "あまり", "ない", "ので", "部屋", "が", "広い", "です"],
-              "distractors": ["アパート", "だけ"],
+              "distractors": ["ひとりぐらし", "も"],
               "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Belum terbiasa, tapi menyenangkan.",
-                "before": "まだ",
-                "after": "が、たのしいです。"
+                "id": "Ini cuma sedikit, silakan.",
+                "before": "",
+                "after": "、どうぞ。"
               },
-              "choices": ["なれません", "引っ越しません", "さがしません"],
-              "answer": "なれません",
-              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
+              "choices": ["つまらないものですが", "どういたしまして", "ごめんなさい"],
+              "answer": "つまらないものですが",
+              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya memutuskan pergi memberi salam ke tetangga."
+                "id": "Belum terbiasa, tapi menyenangkan."
               },
               "choices": [
-                "きんじょの人にあいさつに行くことにしました。",
-                "駅の近くのアパートに住むことにしました。",
-                "やちんが安いアパートをさがすことにしました。"
+                "まだなれませんが、たのしいです。",
+                "きんじょにスーパーがあるので、べんりです。",
+                "かぐがあまりないので、部屋が広いです。"
               ],
-              "answer": "きんじょの人にあいさつに行くことにしました。",
-              "items": [
-                "pattern:koto-ni-shimashita",
-                "vocab:kinjo",
-                "vocab:aisatsu",
-                "vocab:ikimasu",
-                "vocab:shimasu"
-              ]
+              "answer": "まだなれませんが、たのしいです。",
+              "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "つまらないものですが、どうぞ。",
-                "audioText": "つまらないものですが、どうぞ"
+                "jp": "いよいよあした、引っ越します。",
+                "audioText": "いよいよあした、ひっこします"
               },
-              "tokens": ["Ini", "cuma", "sedikit", "silakan"],
-              "distractors": ["apartemen", "kontrak", "alamat"],
-              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
+              "tokens": ["Akhirnya", "besok", "saya", "pindahan"],
+              "distractors": ["alamat", "perabot", "kontrak"],
+              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
             },
             {
               "id": "q7",
@@ -2129,13 +2148,19 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Akhirnya besok saya pindahan.",
-                "before": "",
-                "after": "あした、引っ越します。"
+                "id": "Saya memutuskan pergi memberi salam ke tetangga.",
+                "before": "きんじょの人に",
+                "after": "に行くことにしました。"
               },
-              "choices": ["いよいよ", "まず", "いちばん"],
-              "answer": "いよいよ",
-              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
+              "choices": ["あいさつ", "かぐ", "じゅうしょ"],
+              "answer": "あいさつ",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:kinjo",
+                "vocab:aisatsu",
+                "vocab:ikimasu",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q9",
@@ -2144,7 +2169,7 @@
                 "id": "Saya jadi tinggal di kamar sebelah."
               },
               "tokens": ["となり", "の", "部屋", "に", "住む", "こと", "に", "なりました"],
-              "distractors": ["まず", "ために"],
+              "distractors": ["いよいよ", "まで"],
               "items": [
                 "pattern:koto-ni-narimashita",
                 "vocab:tonari",
@@ -2157,26 +2182,42 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "つまらないものですが、どうぞ。",
-                "audioText": "つまらないものですが、どうぞ"
+                "jp": "きんじょの人にあいさつに行くことにしました。",
+                "audioText": "きんじょのひとにあいさつにいくことにしました"
               },
-              "choices": ["Ini cuma sedikit, silakan.", "Silakan, struknya.", "Silakan, kartunya."],
-              "answer": "Ini cuma sedikit, silakan.",
-              "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
+              "choices": [
+                "Saya memutuskan pergi memberi salam ke tetangga.",
+                "Saya memutuskan tinggal di apartemen dekat stasiun.",
+                "Saya memutuskan membeli perabot minggu depan."
+              ],
+              "answer": "Saya memutuskan pergi memberi salam ke tetangga.",
+              "items": [
+                "pattern:koto-ni-shimashita",
+                "vocab:kinjo",
+                "vocab:aisatsu",
+                "vocab:ikimasu",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Akhirnya besok saya pindahan."
+                "id": "Saya jadi tinggal di kamar sebelah."
               },
               "choices": [
-                "いよいよあした、引っ越します。",
-                "いよいよけいやくです。",
-                "あしたは時間があります。"
+                "となりの部屋に住むことになりました。",
+                "来週からこうべに住むことになりました。",
+                "駅の近くのアパートに住むことにしました。"
               ],
-              "answer": "いよいよあした、引っ越します。",
-              "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"],
+              "answer": "となりの部屋に住むことになりました。",
+              "items": [
+                "pattern:koto-ni-narimashita",
+                "vocab:tonari",
+                "vocab:heya",
+                "vocab:sumimasu",
+                "vocab:narimasu"
+              ],
               "bare": true
             },
             {
@@ -2187,7 +2228,7 @@
                 "audioText": "かぐがあまりないので、へやがひろいです"
               },
               "tokens": ["Perabotnya", "tidak", "banyak", "jadi", "kamarnya", "luas"],
-              "distractors": ["alamat", "kontrak", "perabot"],
+              "distractors": ["kontrak", "perabot", "alamat"],
               "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"],
               "bare": true
             }
@@ -2206,7 +2247,7 @@
         "prompt": {
           "id": "ini cuma sedikit (saat memberi)"
         },
-        "choices": ["つまらないものですが", "おねがいします", "どこか"],
+        "choices": ["つまらないものですが", "おねがいします", "何か"],
         "answer": "つまらないものですが",
         "items": ["vocab:tsumaranaimonodesuga"]
       },
@@ -2217,7 +2258,7 @@
           "jp": "引っ越します",
           "audioText": "ひっこします"
         },
-        "choices": ["pindah rumah", "terbiasa", "mencari", "ada (orang, hewan)"],
+        "choices": ["pindah rumah", "mencari", "terbiasa", "lupa"],
         "answer": "pindah rumah",
         "items": ["vocab:hikkoshimasu"]
       },
@@ -2226,60 +2267,84 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Teman lamamu menelepon dan bertanya:",
-          "jp": "新しい町にもうなれましたか。"
+          "id": "Petugas kantor kecamatan menyodorkan formulir. Ia bilang:",
+          "jp": "ここにじゅうしょを書いてください。"
         },
         "choices": [
-          "まだなれませんが、たのしいです。",
-          "やちんはいくらですか。",
-          "かぐは来週買うことにしました。"
+          "くやくしょで新しいじゅうしょを書きました。",
+          "かぐは来週買うことにしました。",
+          "いよいよあした、引っ越します。"
         ],
-        "answer": "まだなれませんが、たのしいです。",
-        "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"]
+        "answer": "くやくしょで新しいじゅうしょを書きました。",
+        "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
       },
       {
         "id": "t4",
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
-          "id": "Temanmu bertanya kabarmu. Kamu sudah pasti akan pindah ke Kobe:"
+          "id": "Kamu memberi kue kecil ke tetangga baru sambil memberi salam:"
         },
         "choices": [
-          "こうべに引っ越すことにしました。",
-          "来年、引っ越すつもりです。",
-          "やちんはいくらですか。"
+          "つまらないものですが、どうぞ。",
+          "何かあったら、言ってくださいね。",
+          "かぐがないので、ふべんです。"
         ],
-        "answer": "こうべに引っ越すことにしました。",
-        "items": ["pattern:koto-ni-shimashita", "vocab:hikkoshimasu", "vocab:shimasu"]
+        "answer": "つまらないものですが、どうぞ。",
+        "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Saya menulis alamat baru di kantor kecamatan.",
-          "before": "",
-          "after": "で新しいじゅうしょを書きました。"
+          "id": "Pertama, saya jadi harus ke kantor kecamatan.",
+          "before": "まず、",
+          "after": "に行くことになりました。"
         },
-        "choices": ["くやくしょ", "ふどうさんや", "あいさつ"],
+        "choices": ["くやくしょ", "けいやく", "きんじょ"],
         "answer": "くやくしょ",
-        "items": ["vocab:kuyakusho", "vocab:atarashii", "vocab:juusho", "vocab:kakimasu"]
+        "items": [
+          "pattern:koto-ni-narimashita",
+          "vocab:mazu",
+          "vocab:kuyakusho",
+          "vocab:ikimasu",
+          "vocab:narimasu"
+        ]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Kalau ada apa-apa, bilang saja."
+          "id": "Sama-sama, mohon bantuannya juga."
         },
-        "tokens": ["何か", "あったら", "言って", "ください", "ね"],
-        "distractors": ["ふどうさんや", "じゃないです"],
-        "items": ["pattern:te-kudasai", "vocab:nanika", "vocab:arimasu", "vocab:iimasu"]
+        "tokens": ["こちらこそ", "よろしくおねがいします"],
+        "distractors": ["アパート", "いけません"],
+        "items": ["vocab:kochirakoso", "vocab:yoroshiku"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saya juga sudah terbiasa hidup sendiri."
+          "id": "Saya memutuskan pergi memberi salam ke tetangga."
         },
+        "choices": [
+          "きんじょの人にあいさつに行くことにしました。",
+          "駅の近くのアパートに住むことにしました。",
+          "こうべでひとりぐらしをすることにしました。"
+        ],
+        "answer": "きんじょの人にあいさつに行くことにしました。",
+        "items": [
+          "pattern:koto-ni-shimashita",
+          "vocab:kinjo",
+          "vocab:aisatsu",
+          "vocab:ikimasu",
+          "vocab:shimasu"
+        ]
+      },
+      {
+        "id": "t8",
+        "type": "L02",
+        "audioText": "ひとりぐらしにもなれました",
         "choices": [
           "ひとりぐらしにもなれました。",
           "こうべでひとりぐらしをすることにしました。",
@@ -2289,101 +2354,29 @@
         "items": ["vocab:hitorigurashi", "vocab:naremasu"]
       },
       {
-        "id": "t8",
-        "type": "L02",
-        "audioText": "しごとでこうべにいくことになりました",
-        "choices": [
-          "しごとでこうべに行くことになりました。",
-          "来週からこうべに住むことになりました。",
-          "まず、くやくしょに行くことになりました。"
-        ],
-        "answer": "しごとでこうべに行くことになりました。",
-        "items": ["pattern:koto-ni-narimashita", "vocab:shigoto", "vocab:ikimasu", "vocab:narimasu"]
-      },
-      {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "けいやくは土曜日にすることになりました。",
-          "audioText": "けいやくはどようびにすることになりました"
+          "jp": "かぐがないので、ふべんです。",
+          "audioText": "かぐがないので、ふべんです"
         },
-        "tokens": ["Kontraknya", "jadi", "ditandatangani", "hari", "Sabtu"],
-        "distractors": ["perabot", "alamat", "apartemen"],
-        "items": [
-          "pattern:koto-ni-narimashita",
-          "vocab:keiyaku",
-          "vocab:doyoubi",
-          "vocab:shimasu",
-          "vocab:narimasu"
-        ]
+        "tokens": ["Tidak", "ada", "perabot", "jadi", "tidak", "praktis"],
+        "distractors": ["kontrak", "apartemen", "alamat"],
+        "items": ["vocab:kagu", "vocab:arimasu", "vocab:fuben"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "新しい町にもうなれましたか。",
-          "audioText": "あたらしいまちにもうなれましたか"
+          "jp": "来週からこうべに住むことになりました。",
+          "audioText": "らいしゅうからこうべにすむことになりました"
         },
         "choices": [
-          "Apakah kamu sudah terbiasa dengan kota baru?",
-          "Saya juga sudah terbiasa hidup sendiri.",
-          "Anda pergi ke supermarket untuk membeli apa?"
+          "Mulai minggu depan, saya jadi tinggal di Kobe.",
+          "Karena pekerjaan, saya jadi pergi ke Kobe.",
+          "Saya jadi tinggal di kamar sebelah."
         ],
-        "answer": "Apakah kamu sudah terbiasa dengan kota baru?",
-        "items": [
-          "pattern:desu-ka",
-          "vocab:atarashii",
-          "vocab:machi",
-          "vocab:mou",
-          "vocab:naremasu"
-        ]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Akhirnya tiba hari kontrak."
-        },
-        "tokens": ["いよいよ", "けいやく", "です"],
-        "distractors": ["くやくしょ", "ばかりです"],
-        "items": ["vocab:iyoiyo", "vocab:keiyaku"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Akhirnya besok saya pindahan.",
-          "before": "",
-          "after": "あした、引っ越します。"
-        },
-        "choices": ["いよいよ", "まず", "きっと"],
-        "answer": "いよいよ",
-        "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "つまらないものですが、どうぞ",
-        "choices": [
-          "つまらないものですが、どうぞ。",
-          "はい、どうぞ。トイレはあれです。",
-          "どうぞよろしくおねがいいたします。"
-        ],
-        "answer": "つまらないものですが、どうぞ。",
-        "items": ["vocab:tsumaranaimonodesuga", "vocab:douzo"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Mulai minggu depan, saya jadi tinggal di Kobe."
-        },
-        "choices": [
-          "来週からこうべに住むことになりました。",
-          "となりの部屋に住むことになりました。",
-          "しごとでこうべに行くことになりました。"
-        ],
-        "answer": "来週からこうべに住むことになりました。",
+        "answer": "Mulai minggu depan, saya jadi tinggal di Kobe.",
         "items": [
           "pattern:koto-ni-narimashita",
           "vocab:raishuu",
@@ -2392,42 +2385,51 @@
         ]
       },
       {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Perabotnya tidak banyak, jadi kamarnya luas.",
-          "before": "",
-          "after": "があまりないので、部屋が広いです。"
-        },
-        "choices": ["かぐ", "きんじょ", "ふどうさんや"],
-        "answer": "かぐ",
-        "items": ["vocab:kagu", "vocab:amari", "vocab:arimasu", "vocab:heya", "vocab:hiroi"],
-        "bare": true
-      },
-      {
-        "id": "t16",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya berniat pindah tahun depan."
-        },
-        "choices": [
-          "来年、引っ越すつもりです。",
-          "あした何をするつもりですか。",
-          "駅まで歩くつもりです。"
-        ],
-        "answer": "来年、引っ越すつもりです。",
-        "items": ["pattern:tsumori", "vocab:rainen", "vocab:hikkoshimasu"],
-        "bare": true
-      },
-      {
-        "id": "t17",
+        "id": "t11",
         "type": "L06",
         "prompt": {
-          "jp": "やちんが安いアパートをさがすことにしました。",
-          "audioText": "やちんがやすいアパートをさがすことにしました"
+          "id": "Akhirnya besok saya pindahan."
         },
-        "tokens": ["Saya", "memutuskan", "mencari", "apartemen", "yang", "sewanya", "murah"],
-        "distractors": ["kontrak", "perabot", "alamat"],
+        "tokens": ["いよいよ", "あした", "引っ越します"],
+        "distractors": ["やちん", "は"],
+        "items": ["vocab:iyoiyo", "vocab:ashita", "vocab:hikkoshimasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Pertama, saya pergi ke kantor kecamatan.",
+          "before": "まず、",
+          "after": "に行きます。"
+        },
+        "choices": ["くやくしょ", "ふどうさんや", "きんじょ"],
+        "answer": "くやくしょ",
+        "items": ["vocab:mazu", "vocab:kuyakusho", "vocab:ikimasu"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "やちんはいくらですか",
+        "choices": [
+          "やちんはいくらですか。",
+          "あのケーキはいくらですか。",
+          "すみません、このケータイはいくらですか。"
+        ],
+        "answer": "やちんはいくらですか。",
+        "items": ["pattern:desu-ka", "vocab:yachin", "vocab:ikura"]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Saya memutuskan mencari apartemen yang sewanya murah."
+        },
+        "choices": [
+          "やちんが安いアパートをさがすことにしました。",
+          "ふどうさんやでアパートをさがすことにしました。",
+          "こうべでひとりぐらしをすることにしました。"
+        ],
+        "answer": "やちんが安いアパートをさがすことにしました。",
         "items": [
           "pattern:koto-ni-shimashita",
           "vocab:yachin",
@@ -2435,7 +2437,53 @@
           "vocab:apaato",
           "vocab:sagashimasu",
           "vocab:shimasu"
+        ]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Saya memutuskan tinggal di apartemen dekat stasiun.",
+          "before": "駅の近くの",
+          "after": "に住むことにしました。"
+        },
+        "choices": ["アパート", "やちん", "あいさつ"],
+        "answer": "アパート",
+        "items": [
+          "pattern:koto-ni-shimashita",
+          "vocab:eki",
+          "vocab:chikai",
+          "vocab:apaato",
+          "vocab:sumimasu",
+          "vocab:shimasu"
         ],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Stasiunnya dekat, jadi tiap hari terasa ringan."
+        },
+        "choices": [
+          "駅が近いので、毎日らくです。",
+          "かぐがあまりないので、部屋が広いです。",
+          "駅から遠いので、少しふべんです。"
+        ],
+        "answer": "駅が近いので、毎日らくです。",
+        "items": ["vocab:eki", "vocab:chikai", "vocab:mainichi", "vocab:raku"],
+        "bare": true
+      },
+      {
+        "id": "t17",
+        "type": "L06",
+        "prompt": {
+          "jp": "まだなれませんが、たのしいです。",
+          "audioText": "まだなれませんが、たのしいです"
+        },
+        "tokens": ["Belum", "terbiasa", "tapi", "menyenangkan"],
+        "distractors": ["kontrak", "apartemen", "alamat"],
+        "items": ["vocab:mada", "vocab:naremasu", "vocab:tanoshii"],
         "bare": true
       }
     ]

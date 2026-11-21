@@ -11,6 +11,7 @@ import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
 import type { MascotId } from '@/domain/mascot'
 import type { AppState, Provider, UserDoc } from '@/services/types'
+import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { type: 'json' }
 
 export const PRESETS = [
   'baru',
@@ -37,8 +38,7 @@ const unitItems = (unitId: string) =>
   allUnits(course).find((unit) => unit.id === unitId)?.items ?? []
 const U1_ITEMS = unitItems('f-u1')
 const U2_ITEMS = unitItems('f-u2')
-const U3_ITEMS = unitItems('u3')
-const U3_START = U3_ITEMS.slice(0, 6)
+const HIROSHIMA_FIRST = allUnits(course).find((unit) => unit.id === 'h-u1')!
 // Seluruh Kota 1: preset di bawah ini mewakili pengguna yang sudah melewati tingkat pemula.
 const STAGE_1_UNITS = course.stages
   .filter((stage) => cityOfStage(course, stage) === FIRST_CITY)
@@ -126,16 +126,16 @@ function activeLearner(
     ...Object.fromEntries(
       STAGE_1_UNITS.map((id) => [id, { status: 'completed' as const, testScore: 0.9 }]),
     ),
-    u3: { status: 'inProgress' },
+    [HIROSHIMA_FIRST.id]: { status: 'inProgress' },
   }
   const lessons = doneLessons(STAGE_1_UNITS, now)
-  lessons['u3-l1'] = {
+  lessons['h-u1-l1'] = {
     completedAt: now - DAY,
     bestAccuracy: 0.85,
     timesCompleted: 1,
-    sessionsDone: 3,
+    sessionsDone: HIROSHIMA_FIRST.lessons[0]!.sessions,
   }
-  lessons['u3-l2'] = { completedAt: null, bestAccuracy: 0.8, timesCompleted: 0, sessionsDone: 1 }
+  lessons['h-u1-l2'] = { completedAt: null, bestAccuracy: 0.8, timesCompleted: 0, sessionsDone: 1 }
 
   const items: Record<string, SrsItem> = {}
   learnItems(items, HIRAGANA, now, (index) =>
@@ -144,7 +144,7 @@ function activeLearner(
   learnItems(items, KATAKANA.slice(0, 30), now, (index) => (index < 10 ? 3 : 2))
   learnItems(items, U1_ITEMS, now, () => 4)
   learnItems(items, U2_ITEMS, now, (index) => (index % 2 ? 3 : 2))
-  learnItems(items, U3_START, now, () => 1)
+  learnItems(items, hiroshimaMap.newLessons['h-u1-l1'], now, () => 1)
 
   if (dueNow) {
     const due = [
@@ -240,7 +240,7 @@ function readyForExam(now: number): AppState {
   }
 }
 
-/** Tahap 1 dan ujiannya selesai, siap mulai Unit 3 dengan kanji pertama. */
+/** Fukuoka dan ujiannya selesai, siap mulai Hiroshima dengan kanji pertama. */
 function startingKanji(now: number): AppState {
   const state = readyForExam(now)
   if (!state.user) return state

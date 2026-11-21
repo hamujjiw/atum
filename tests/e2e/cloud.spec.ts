@@ -123,6 +123,43 @@ for (const account of ['new', 'migrated'] as Account[]) {
   })
 }
 
+test('akun: migrasi Hiroshima v11 ditarik dan dikirim kembali tanpa mengubah SRS', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  const now = Date.now()
+  const state = accountState('migrated', now)
+  const oldLesson = { completedAt: now - 1, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
+  const saved = { lvl: 2, due: now - 1, ok: 3, ng: 1, last: now - 100 }
+  seedProfile(server, RINA.id, 'Rina', 9, {
+    closet: state.user!.closet,
+    settings: { ...state.user!.settings, arrivals: ['fukuoka', 'hiroshima'] },
+  })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: { ...state.progress.lessons, 'u3-l2': oldLesson },
+    units: { ...state.progress.units, 'tiket-hiroshima': { status: 'completed' } },
+    placement: { result: 'u3', takenAt: now - 2 },
+    guest_lesson_used: false,
+  })
+  server.seed('srs', { user_id: RINA.id, items: { 'vocab:ima': saved } })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect
+    .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
+    .toBe(CURRICULUM_VERSION)
+  await expect
+    .poll(() => server.tables.progress.get(RINA.id)?.lessons)
+    .toMatchObject({ 'h-u1-l1': { fromLegacy: true }, 'h-u1-l2': { fromLegacy: true } })
+  expect(server.tables.progress.get(RINA.id)?.lessons).not.toHaveProperty('u3-l2')
+  expect(server.tables.progress.get(RINA.id)?.placement).toEqual({
+    result: 'h-u1',
+    takenAt: now - 2,
+  })
+  expect(server.tables.srs.get(RINA.id)?.items).toEqual({ 'vocab:ima': saved })
+})
+
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
   seedProfile(server, RINA.id, 'Rina')

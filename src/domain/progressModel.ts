@@ -3,7 +3,7 @@ export interface LessonProgress {
   bestAccuracy: number
   timesCompleted: number
   sessionsDone: number
-  /** Ditandai selesai oleh migrasi dari kurikulum lama (`remapFukuoka`); hilang begitu pelajarannya dimainkan. */
+  /** Ditandai selesai oleh migrasi dari kurikulum lama; hilang begitu pelajarannya dimainkan. */
   fromLegacy?: boolean
   /** XP dari sesi-sesi putaran yang sedang berjalan, untuk layar jari paw selesai. */
   xpEarned?: number
@@ -18,7 +18,7 @@ export interface LessonProgress {
 export interface UnitProgress {
   status: 'inProgress' | 'completed'
   testScore?: number
-  /** Ditandai selesai oleh migrasi dari kurikulum lama (`remapFukuoka`), bukan dikerjakan. */
+  /** Ditandai selesai oleh migrasi dari kurikulum lama, bukan dikerjakan. */
   fromLegacy?: boolean
 }
 
@@ -78,9 +78,10 @@ export type BadgeId = (typeof BADGE_IDS)[number]
  * Versi 7 mengulang semua progres belajar dan tes penempatan (tes awal lama bisa menembus ke Unit 16),
  * jadi data dari versi sebelum 7 di-reset saat dimuat. Versi 8 menjadikan kota satu tingkat: isi Kota 1 lama
  * pindah ke Kota 2 tanpa reset, dan pengguna lama mendapat tiket kotanya (`shiftCities` di store). Versi 9 memecah
- * Unit 3, 4, 6, dan 8 Hiroshima jadi dua paw dan menyusun Hiroshima jadi 9 tahap (`splitUnits` di store). Versi 10 menyusun ulang Fukuoka jadi `f-u1` sampai `f-u16` (`remapFukuoka` di store).
+ * Unit 3, 4, 6, dan 8 Hiroshima jadi dua paw (`splitUnits` di store). Versi 10 menyusun ulang Fukuoka
+ * (`remapFukuoka`), lalu versi 11 menyusun ulang Hiroshima jadi `h-u1` sampai `h-u18` (`remapHiroshima`).
  */
-export const CURRICULUM_VERSION = 10
+export const CURRICULUM_VERSION = 11
 /** Data dari versi sebelum ini diulang dari awal; versi sesudahnya dipindahkan tanpa kehilangan progres. */
 export const RESET_BEFORE_VERSION = 7
 

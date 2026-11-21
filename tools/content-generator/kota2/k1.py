@@ -18,6 +18,7 @@ gloss('んですが', 'んですが', '(membuka permintaan dengan halus)', '(sof
 gloss('なんです', 'なんです', '(menjelaskan, setelah kata benda)', '(explaining, after a noun)')
 gloss('なんですか', 'なんですか', '(bertanya, setelah kata benda)', '(asking, after a noun)')
 gloss('そう', 'そう', 'begitu', 'so, like that')
+gloss('つぎ', 'つぎ', 'berikutnya', 'next')
 
 stage(9, 'Jalan-jalan di Kota', 'Around Town',
       'Menjelaskan keadaan, minta tolong dengan halus, dan bilang bisa atau tidak.',

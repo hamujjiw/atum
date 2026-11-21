@@ -285,16 +285,14 @@ for (const chat of read('chats.json').chats) {
       if (!allowed.has(id)) problems.push(`${at} ${turn.id}: ${id} belum diajarkan di unit ini`)
   }
 }
-// Ritme kegiatan per tahap (PRD Tegami 5.3): Hiroshima Tahap 1-2 punya ngobrol dan cerita di tiap unit; selain itu
-// unit pertama tahap hanya ngobrol dan unit kedua hanya cerita (Fukuoka 16 unit sejak R3).
+// Ritme kegiatan per tahap (PRD Tegami 5.3): unit pertama tahap hanya ngobrol dan unit kedua hanya cerita.
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
 for (const stage of stagesJson.stages) {
   // Obrolan dan cerita Kobe dipasang di langkah B14; sampai saat itu tahapnya belum ikut ritme.
   if (stage.city === 'kobe') continue
-  const both = stage.city === 'hiroshima' && stage.number <= 2
   stage.units.forEach((unit, index) => {
-    const wantChat = both || index === 0
-    const wantStory = both || index === 1
+    const wantChat = index === 0
+    const wantStory = index === 1
     if (wantChat !== chatUnits.has(unit.id))
       problems.push(
         `ritme: unit ${unit.id} ${wantChat ? 'harus punya' : 'tidak boleh punya'} naskah obrolan`,

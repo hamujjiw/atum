@@ -37,7 +37,7 @@
               "prompt": {
                 "id": "mencabut rumput"
               },
-              "choices": ["くさとり", "母", "ごめんなさい", "出ます"],
+              "choices": ["くさとり", "めしあがります", "ドーナツ", "こんにちは"],
               "answer": "くさとり",
               "items": ["vocab:kusatori"]
             },
@@ -48,7 +48,7 @@
               "prompt": {
                 "id": "memungut sampah"
               },
-              "choices": ["ごみひろい", "くさとり", "キャンプ", "住みます"],
+              "choices": ["ごみひろい", "くさとり", "だいじょうぶ", "あたま"],
               "answer": "ごみひろい",
               "items": ["vocab:gomihiroi"]
             },
@@ -77,22 +77,42 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Mencabut rumput itu bikin capek."
+                "id": "Minggu pagi, saya disuruh mencabut rumput."
               },
-              "tokens": ["くさとり", "は", "つかれます"],
-              "distractors": ["ごみひろい", "ので"],
-              "items": ["vocab:kusatori", "vocab:tsukaremasu"]
+              "tokens": ["日曜日", "の", "朝", "くさとり", "を", "させられました"],
+              "distractors": ["ごみひろい", "から"],
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:nichiyoubi",
+                "vocab:asa",
+                "vocab:kusatori",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya disuruh orang perkumpulan warga memungut sampah.",
-                "before": "じちかいの人に、",
-                "after": "をさせられました。"
+                "id": "Saya memungut sampah di taman.",
+                "before": "こうえんで、",
+                "after": "をしました。"
               },
-              "choices": ["ごみひろい", "くさとり", "えん"],
+              "choices": ["ごみひろい", "くさとり", "父"],
               "answer": "ごみひろい",
+              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya disuruh orang perkumpulan warga memungut sampah."
+              },
+              "choices": [
+                "じちかいの人に、ごみひろいをさせられました。",
+                "隣の人に荷物のことを頼みました。",
+                "日曜日の朝、くさとりをさせられました。"
+              ],
+              "answer": "じちかいの人に、ごみひろいをさせられました。",
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:jichikai",
@@ -101,11 +121,20 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Ibu menyuruh saya membersihkan kamar."
+                "jp": "くさとりは、つかれます。",
+                "audioText": "くさとりは、つかれます"
               },
+              "tokens": ["Mencabut", "rumput", "itu", "bikin", "capek"],
+              "distractors": ["minuman", "menunggu", "melakukan"],
+              "items": ["vocab:kusatori", "vocab:tsukaremasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "はははわたしにへやをそうじさせました",
               "choices": [
                 "母は私に部屋を掃除させました。",
                 "私は母に部屋を掃除させられました。",
@@ -121,79 +150,50 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "日曜日の朝、くさとりをさせられました。",
-                "audioText": "にちようびのあさ、くさとりをさせられました"
-              },
-              "tokens": ["Minggu", "pagi", "saya", "disuruh", "mencabut", "rumput"],
-              "distractors": ["anjing", "mual", "belanja"],
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:nichiyoubi",
-                "vocab:asa",
-                "vocab:kusatori",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "こうえんで、ごみひろいをしました",
-              "choices": [
-                "こうえんで、ごみひろいをしました。",
-                "ふどうさんやでアパートをさがすことにしました。",
-                "子どもをこうえんであそばせます。"
-              ],
-              "answer": "こうえんで、ごみひろいをしました。",
-              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
-            },
-            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Saya memungut sampah di taman.",
-                "before": "こうえんで、",
-                "after": "をしました。"
+                "id": "Mencabut rumput itu bikin capek.",
+                "before": "",
+                "after": "は、つかれます。"
               },
-              "choices": ["ごみひろい", "くさとり", "中"],
-              "answer": "ごみひろい",
-              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
+              "choices": ["くさとり", "ごみひろい", "広島"],
+              "answer": "くさとり",
+              "items": ["vocab:kusatori", "vocab:tsukaremasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya disuruh orang perkumpulan warga memungut sampah."
+                "id": "Ibu menyuruh saya membersihkan kamar."
               },
-              "tokens": ["じちかい", "の", "人", "に", "ごみひろい", "を", "させられました"],
-              "distractors": ["くさとり", "いけません"],
+              "tokens": ["母", "は", "私", "に", "部屋", "を", "掃除させました"],
+              "distractors": ["くさとり", "も"],
               "items": [
-                "pattern:shieki-ukemi",
-                "vocab:jichikai",
-                "vocab:gomihiroi",
-                "vocab:shimasu"
+                "pattern:shieki",
+                "vocab:haha",
+                "vocab:watashi",
+                "vocab:heya",
+                "vocab:soujishimasu"
               ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "日曜日の朝、くさとりをさせられました。",
-                "audioText": "にちようびのあさ、くさとりをさせられました"
+                "jp": "じちかいの人に、ごみひろいをさせられました。",
+                "audioText": "じちかいのひとに、ごみひろいをさせられました"
               },
               "choices": [
-                "Minggu pagi, saya disuruh mencabut rumput.",
                 "Saya disuruh orang perkumpulan warga memungut sampah.",
-                "Waktu kecil, saya dipaksa makan ikan."
+                "Saya minta tolong tetangga sebelah soal paket.",
+                "Minggu pagi, saya disuruh mencabut rumput."
               ],
-              "answer": "Minggu pagi, saya disuruh mencabut rumput.",
+              "answer": "Saya disuruh orang perkumpulan warga memungut sampah.",
               "items": [
                 "pattern:shieki-ukemi",
-                "vocab:nichiyoubi",
-                "vocab:asa",
-                "vocab:kusatori",
+                "vocab:jichikai",
+                "vocab:gomihiroi",
                 "vocab:shimasu"
               ],
               "bare": true
@@ -202,15 +202,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Mencabut rumput itu bikin capek."
+                "id": "Saya memungut sampah di taman."
               },
               "choices": [
-                "くさとりは、つかれます。",
-                "母は私に部屋を掃除させました。",
-                "私は母に部屋を掃除させられました。"
+                "こうえんで、ごみひろいをしました。",
+                "子どもをこうえんであそばせます。",
+                "こうべでひとりぐらしをすることにしました。"
               ],
-              "answer": "くさとりは、つかれます。",
-              "items": ["vocab:kusatori", "vocab:tsukaremasu"],
+              "answer": "こうえんで、ごみひろいをしました。",
+              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -235,7 +235,7 @@
                 "jp": "かたづけます",
                 "audioText": "かたづけます"
               },
-              "choices": ["membereskan", "belajar", "menghilangkan"],
+              "choices": ["membereskan", "naik (kendaraan)", "memakai, menggunakan"],
               "answer": "membereskan",
               "items": ["vocab:katazukemasu"]
             },
@@ -243,15 +243,17 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya disuruh orang perkumpulan warga memungut sampah."
+                "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar."
               },
-              "tokens": ["じちかい", "の", "人", "に", "ごみひろい", "を", "させられました"],
-              "distractors": ["かたづけます", "へ"],
+              "tokens": ["子ども", "の", "とき", "毎日", "部屋", "を", "かたづけさせられました"],
+              "distractors": ["あとかたづけ", "かどうか"],
               "items": [
                 "pattern:shieki-ukemi",
-                "vocab:jichikai",
-                "vocab:gomihiroi",
-                "vocab:shimasu"
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:mainichi",
+                "vocab:heya",
+                "vocab:katazukemasu"
               ]
             },
             {
@@ -270,21 +272,20 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar."
+                "id": "Saya disuruh ibu membersihkan kamar."
               },
               "choices": [
-                "子どものとき、毎日部屋をかたづけさせられました。",
-                "子どものとき、さかなを食べさせられました。",
-                "子どものとき、東京に住んでいました。"
+                "私は母に部屋を掃除させられました。",
+                "母は私に部屋を掃除させました。",
+                "母はおとうとに部屋を掃除させました。"
               ],
-              "answer": "子どものとき、毎日部屋をかたづけさせられました。",
+              "answer": "私は母に部屋を掃除させられました。",
               "items": [
                 "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:mainichi",
+                "vocab:watashi",
+                "vocab:haha",
                 "vocab:heya",
-                "vocab:katazukemasu"
+                "vocab:soujishimasu"
               ]
             },
             {
@@ -295,19 +296,31 @@
                 "audioText": "つくえのうえをかたづけてください"
               },
               "tokens": ["Tolong", "bereskan", "meja"],
-              "distractors": ["kunci", "pagi", "enak"],
+              "distractors": ["sudah", "catatan", "pensil"],
               "items": ["pattern:te-kudasai", "vocab:tsukue", "vocab:ue", "vocab:katazukemasu"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "イベントのあとかたづけをさせられました",
+              "audioText": "みんなで、あとかたづけをしましょう",
               "choices": [
-                "イベントのあとかたづけをさせられました。",
-                "じちかいの人に、ごみひろいをさせられました。",
-                "日曜日の朝、くさとりをさせられました。"
+                "みんなで、あとかたづけをしましょう。",
+                "こうえんで、ごみひろいをしました。",
+                "イベントのあとかたづけをさせられました。"
               ],
-              "answer": "イベントのあとかたづけをさせられました。",
+              "answer": "みんなで、あとかたづけをしましょう。",
+              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya disuruh beres-beres sesudah acara.",
+                "before": "イベントの",
+                "after": "をさせられました。"
+              },
+              "choices": ["あとかたづけ", "ごみひろい", "くさとり"],
+              "answer": "あとかたづけ",
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:ibento",
@@ -316,31 +329,18 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Ayo kita beres-beres bersama.",
-                "before": "みんなで、",
-                "after": "をしましょう。"
-              },
-              "choices": ["あとかたづけ", "くさとり", "ごみひろい"],
-              "answer": "あとかたづけ",
-              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
-            },
-            {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Saya disuruh ibu membersihkan kamar."
+                "id": "Saya disuruh orang perkumpulan warga memungut sampah."
               },
-              "tokens": ["私", "は", "母", "に", "部屋", "を", "掃除させられました"],
-              "distractors": ["かたづけます", "かどうか"],
+              "tokens": ["じちかい", "の", "人", "に", "ごみひろい", "を", "させられました"],
+              "distractors": ["あとかたづけ", "んですか"],
               "items": [
                 "pattern:shieki-ukemi",
-                "vocab:watashi",
-                "vocab:haha",
-                "vocab:heya",
-                "vocab:soujishimasu"
+                "vocab:jichikai",
+                "vocab:gomihiroi",
+                "vocab:shimasu"
               ]
             },
             {
@@ -353,7 +353,7 @@
               "choices": [
                 "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
                 "Waktu kecil, saya dipaksa makan ikan.",
-                "Saya ingin minta tolong dititipi paket waktu saya tidak di rumah."
+                "Waktu kecil, saya sering dimarahi ayah."
               ],
               "answer": "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
               "items": [
@@ -369,32 +369,31 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Mencabut rumput itu bikin capek."
+                "id": "Tolong bereskan meja."
               },
               "choices": [
-                "くさとりは、つかれます。",
-                "母は私に部屋を掃除させました。",
-                "私は母に部屋を掃除させられました。"
+                "つくえの上をかたづけてください。",
+                "日本の歌をおしえてください。",
+                "窓のそとを見てください。雨ですよ。"
               ],
-              "answer": "くさとりは、つかれます。",
-              "items": ["vocab:kusatori", "vocab:tsukaremasu"],
+              "answer": "つくえの上をかたづけてください。",
+              "items": ["pattern:te-kudasai", "vocab:tsukue", "vocab:ue", "vocab:katazukemasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "私は母に部屋を掃除させられました。",
-                "audioText": "わたしはははにへやをそうじさせられました"
+                "jp": "イベントのあとかたづけをさせられました。",
+                "audioText": "イベントのあとかたづけをさせられました"
               },
-              "tokens": ["Saya", "disuruh", "ibu", "membersihkan", "kamar"],
-              "distractors": ["membeli", "gitar", "gelap"],
+              "tokens": ["Saya", "disuruh", "beres-beres", "sesudah", "acara"],
+              "distractors": ["memutuskan", "koran", "tangan"],
               "items": [
                 "pattern:shieki-ukemi",
-                "vocab:watashi",
-                "vocab:haha",
-                "vocab:heya",
-                "vocab:soujishimasu"
+                "vocab:ibento",
+                "vocab:atokatazuke",
+                "vocab:shimasu"
               ],
               "bare": true
             }
@@ -409,7 +408,7 @@
                 "jp": "いやいや",
                 "audioText": "いやいや"
               },
-              "choices": ["dengan terpaksa, ogah-ogahan", "semua", "terus-menerus, dengan cepat"],
+              "choices": ["dengan terpaksa, ogah-ogahan", "seingat saya", "semua"],
               "answer": "dengan terpaksa, ogah-ogahan",
               "items": ["vocab:iyaiya"]
             },
@@ -417,10 +416,41 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
+                "id": "Ayo kita beres-beres bersama."
+              },
+              "tokens": ["みんな", "で", "あとかたづけ", "を", "しましょう"],
+              "distractors": ["くさとり", "や"],
+              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya disuruh beres-beres sesudah acara.",
+                "before": "イベントの",
+                "after": "をさせられました。"
+              },
+              "choices": ["あとかたづけ", "くさとり", "ごみひろい"],
+              "answer": "あとかたづけ",
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:ibento",
+                "vocab:atokatazuke",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
                 "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar."
               },
-              "tokens": ["子ども", "の", "とき", "毎日", "部屋", "を", "かたづけさせられました"],
-              "distractors": ["いやいや", "から"],
+              "choices": [
+                "子どものとき、毎日部屋をかたづけさせられました。",
+                "子どものとき、さかなを食べさせられました。",
+                "子どものとき、よく父にしかられました。"
+              ],
+              "answer": "子どものとき、毎日部屋をかたづけさせられました。",
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:kodomo",
@@ -431,15 +461,55 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q5",
+              "type": "L06",
+              "prompt": {
+                "jp": "おとうとは、いやいや部屋を掃除しています。",
+                "audioText": "おとうとは、いやいやへやをそうじしています"
+              },
+              "tokens": ["Adik", "saya", "membersihkan", "kamar", "dengan", "ogah-ogahan"],
+              "distractors": ["tiba-tiba", "harga", "persiapan"],
+              "items": [
+                "pattern:te-imasu",
+                "vocab:otouto",
+                "vocab:iyaiya",
+                "vocab:heya",
+                "vocab:soujishimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "こうえんで、ごみひろいをしました",
+              "choices": [
+                "こうえんで、ごみひろいをしました。",
+                "こうべでひとりぐらしをすることにしました。",
+                "子どもをこうえんであそばせます。"
+              ],
+              "answer": "こうえんで、ごみひろいをしました。",
+              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
+            },
+            {
+              "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Minggu pagi, saya disuruh mencabut rumput.",
-                "before": "日曜日の朝、",
-                "after": "をさせられました。"
+                "id": "Saya mencabut rumput dengan ogah-ogahan.",
+                "before": "",
+                "after": "、くさとりをしました。"
               },
-              "choices": ["くさとり", "あとかたづけ", "ごみひろい"],
-              "answer": "くさとり",
+              "choices": ["いやいや", "すぐ", "あまり"],
+              "answer": "いやいや",
+              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Minggu pagi, saya disuruh mencabut rumput."
+              },
+              "tokens": ["日曜日", "の", "朝", "くさとり", "を", "させられました"],
+              "distractors": ["あとかたづけ", "や"],
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:nichiyoubi",
@@ -449,7 +519,40 @@
               ]
             },
             {
-              "id": "q4",
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "子どものとき、さかなを食べさせられました。",
+                "audioText": "こどものとき、さかなをたべさせられました"
+              },
+              "choices": [
+                "Waktu kecil, saya dipaksa makan ikan.",
+                "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
+                "Waktu hujan, saya menonton TV di rumah."
+              ],
+              "answer": "Waktu kecil, saya dipaksa makan ikan.",
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:sakana",
+                "vocab:tabemasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "いやいや、くさとりをしました",
+              "choices": [
+                "いやいや、くさとりをしました。",
+                "日曜日の朝、くさとりをさせられました。",
+                "こうえんで、ごみひろいをしました。"
+              ],
+              "answer": "いやいや、くさとりをしました。",
+              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
+            },
+            {
+              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Ayo kita beres-beres bersama."
@@ -460,135 +563,24 @@
                 "こうえんで、ごみひろいをしました。"
               ],
               "answer": "みんなで、あとかたづけをしましょう。",
-              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "jp": "こうえんで、ごみひろいをしました。",
-                "audioText": "こうえんで、ごみひろいをしました"
-              },
-              "tokens": ["Saya", "memungut", "sampah", "di", "taman"],
-              "distractors": ["berkurang", "kakek", "cepat"],
-              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "おとうとは、いやいやへやをそうじしています",
-              "choices": [
-                "おとうとは、いやいや部屋を掃除しています。",
-                "母はおとうとに部屋を掃除させました。",
-                "私は母に部屋を掃除させられました。"
-              ],
-              "answer": "おとうとは、いやいや部屋を掃除しています。",
-              "items": [
-                "pattern:te-imasu",
-                "vocab:otouto",
-                "vocab:iyaiya",
-                "vocab:heya",
-                "vocab:soujishimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Waktu kecil, saya dipaksa makan ikan.",
-                "before": "子どもの",
-                "after": "、さかなを食べさせられました。"
-              },
-              "choices": ["とき", "くさとり", "あとかたづけ"],
-              "answer": "とき",
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:sakana",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya disuruh beres-beres sesudah acara."
-              },
-              "tokens": ["イベント", "の", "あとかたづけ", "を", "させられました"],
-              "distractors": ["ごみひろい", "います"],
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:ibento",
-                "vocab:atokatazuke",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "いやいや、くさとりをしました。",
-                "audioText": "いやいや、くさとりをしました"
-              },
-              "choices": [
-                "Saya mencabut rumput dengan ogah-ogahan.",
-                "Minggu pagi, saya disuruh mencabut rumput.",
-                "Adik saya membersihkan kamar dengan ogah-ogahan."
-              ],
-              "answer": "Saya mencabut rumput dengan ogah-ogahan.",
-              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "こどものとき、さかなをたべさせられました",
-              "choices": [
-                "子どものとき、さかなを食べさせられました。",
-                "子どものとき、毎日部屋をかたづけさせられました。",
-                "子どもにさかなを食べさせます。"
-              ],
-              "answer": "子どものとき、さかなを食べさせられました。",
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:sakana",
-                "vocab:tabemasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya memungut sampah di taman."
-              },
-              "choices": [
-                "こうえんで、ごみひろいをしました。",
-                "こうべでひとりぐらしをすることにしました。",
-                "子どもをこうえんであそばせます。"
-              ],
-              "answer": "こうえんで、ごみひろいをしました。",
-              "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"],
+              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "おとうとは、いやいや部屋を掃除しています。",
-                "audioText": "おとうとは、いやいやへやをそうじしています"
+                "jp": "子どものとき、さかなを食べさせられました。",
+                "audioText": "こどものとき、さかなをたべさせられました"
               },
-              "tokens": ["Adik", "saya", "membersihkan", "kamar", "dengan", "ogah-ogahan"],
-              "distractors": ["lega", "kemarin", "perabot"],
+              "tokens": ["Waktu", "kecil", "saya", "dipaksa", "makan", "ikan"],
+              "distractors": ["mengirim", "dua", "napas"],
               "items": [
-                "pattern:te-imasu",
-                "vocab:otouto",
-                "vocab:iyaiya",
-                "vocab:heya",
-                "vocab:soujishimasu",
-                "vocab:imasu"
+                "pattern:shieki-ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:sakana",
+                "vocab:tabemasu"
               ],
               "bare": true
             }
@@ -632,7 +624,7 @@
                 "jp": "運びます",
                 "audioText": "はこびます"
               },
-              "choices": ["mengangkut, membawa", "membereskan", "kering, haus"],
+              "choices": ["mengangkut, membawa", "membereskan", "membaca"],
               "answer": "mengangkut, membawa",
               "items": ["vocab:hakobimasu"]
             },
@@ -643,7 +635,7 @@
                 "jp": "ならびます",
                 "audioText": "ならびます"
               },
-              "choices": ["berbaris, antre", "mengangkut, membawa", "membereskan"],
+              "choices": ["berbaris, antre", "membereskan", "mengangkut, membawa"],
               "answer": "berbaris, antre",
               "items": ["vocab:narabimasu"]
             },
@@ -656,8 +648,8 @@
               },
               "choices": [
                 "Teman membuat saya menunggu sampai satu jam.",
-                "Hari ini saya kehujanan, dompet saya juga dicuri.",
-                "Saya terbangun sampai tiga kali tengah malam."
+                "Saya terbangun sampai tiga kali tengah malam.",
+                "Saya juga sudah terbiasa hidup sendiri."
               ],
               "answer": "Teman membuat saya menunggu sampai satu jam.",
               "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"]
@@ -670,7 +662,7 @@
               },
               "choices": [
                 "いやいや、くさとりをしました。",
-                "日曜日の朝、くさとりをさせられました。",
+                "こうえんで、ごみひろいをしました。",
                 "おとうとは、いやいや部屋を掃除しています。"
               ],
               "answer": "いやいや、くさとりをしました。",
@@ -680,18 +672,13 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya disuruh beres-beres sesudah acara.",
-                "before": "イベントの",
-                "after": "をさせられました。"
+                "id": "Ayo kita beres-beres bersama.",
+                "before": "みんなで、",
+                "after": "をしましょう。"
               },
               "choices": ["あとかたづけ", "ごみひろい", "くさとり"],
               "answer": "あとかたづけ",
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:ibento",
-                "vocab:atokatazuke",
-                "vocab:shimasu"
-              ]
+              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
             },
             {
               "id": "q6",
@@ -702,8 +689,8 @@
               },
               "choices": [
                 "Tolong bereskan meja.",
-                "Tolong baca baik-baik keterangan di paketnya.",
-                "Kuncinya sudah ditaruh di atas meja."
+                "Tolong ajari saya lagu Jepang.",
+                "Bukunya saya taruh di atas meja."
               ],
               "answer": "Tolong bereskan meja.",
               "items": ["pattern:te-kudasai", "vocab:tsukue", "vocab:ue", "vocab:katazukemasu"]
@@ -715,20 +702,26 @@
                 "id": "Tolong angkut barang ini."
               },
               "tokens": ["この", "荷物", "を", "運んで", "ください"],
-              "distractors": ["ならびます", "んですか"],
+              "distractors": ["あとかたづけ", "も"],
               "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Silakan antre di sini.",
-                "before": "ここに",
-                "after": "ください。"
+                "id": "Waktu kecil, saya dipaksa makan ikan.",
+                "before": "子どもの",
+                "after": "、さかなを食べさせられました。"
               },
-              "choices": ["ならんで", "かたづけて", "運んで"],
-              "answer": "ならんで",
-              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:narabimasu"]
+              "choices": ["とき", "くさとり", "ごみひろい"],
+              "answer": "とき",
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:sakana",
+                "vocab:tabemasu"
+              ]
             },
             {
               "id": "q9",
@@ -738,8 +731,8 @@
               },
               "choices": [
                 "駅で三十分もならばされました。",
-                "駅でちらしをもらいました。",
-                "駅の前で事故がありました。"
+                "バスで三十分かかります。",
+                "駅でちらしをもらいました。"
               ],
               "answer": "駅で三十分もならばされました。",
               "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
@@ -766,31 +759,25 @@
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "子どものとき、さかなを食べさせられました。",
-                "audioText": "こどものとき、さかなをたべさせられました"
+                "jp": "ここにならんでください。",
+                "audioText": "ここにならんでください"
               },
-              "tokens": ["Waktu", "kecil", "saya", "dipaksa", "makan", "ikan"],
-              "distractors": ["berbicara", "kacamata", "oleh-oleh"],
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:sakana",
-                "vocab:tabemasu"
-              ],
+              "tokens": ["Silakan", "antre", "di", "sini"],
+              "distractors": ["kemarin", "enam", "baterai"],
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:narabimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Tolong angkut barang ini.",
-                "before": "この荷物を",
-                "after": "ください。"
+                "id": "Teman membuat saya menunggu sampai satu jam.",
+                "before": "友だちに一時間も",
+                "after": "。"
               },
-              "choices": ["運んで", "ならんで", "かたづけて"],
-              "answer": "運んで",
-              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"],
+              "choices": ["待たされました", "かたづけさせられました", "運ばされました"],
+              "answer": "待たされました",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"],
               "bare": true
             }
           ]
@@ -804,7 +791,7 @@
               "prompt": {
                 "id": "senam radio"
               },
-              "choices": ["ラジオたいそう", "くさとり", "ごみひろい", "広島"],
+              "choices": ["ラジオたいそう", "くさとり", "ごみひろい", "ふります"],
               "answer": "ラジオたいそう",
               "items": ["vocab:rajiotaisou"]
             },
@@ -815,7 +802,7 @@
                 "jp": "まかせます",
                 "audioText": "まかせます"
               },
-              "choices": ["menyerahkan (tugas)", "membereskan", "mengangkut, membawa"],
+              "choices": ["menyerahkan (tugas)", "membereskan", "berbaris, antre"],
               "answer": "menyerahkan (tugas)",
               "items": ["vocab:makasemasu"]
             },
@@ -827,8 +814,8 @@
               },
               "choices": [
                 "この荷物を運んでください。",
-                "このカメラをください。",
-                "この薬を飲んでください。"
+                "この荷物を持ってください。",
+                "このボタンをおしてください。"
               ],
               "answer": "この荷物を運んでください。",
               "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"]
@@ -841,7 +828,7 @@
                 "before": "",
                 "after": "、くさとりをしました。"
               },
-              "choices": ["いやいや", "ぜったい", "たぶん"],
+              "choices": ["いやいや", "すぐ", "自分で"],
               "answer": "いやいや",
               "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
             },
@@ -849,10 +836,79 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
+                "id": "Saya disuruh ayah mencuci mobil."
+              },
+              "tokens": ["父", "に", "車", "を", "洗わされました"],
+              "distractors": ["あとかたづけ", "か"],
+              "items": [
+                "pattern:shieki-ukemi-tanpen",
+                "vocab:chichi",
+                "vocab:kuruma",
+                "vocab:araimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Urusan beres-beres serahkan ke saya saja.",
+                "before": "あとかたづけは、私に",
+                "after": "ください。"
+              },
+              "choices": ["まかせて", "かたづけて", "ならんで"],
+              "answer": "まかせて",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:atokatazuke",
+                "vocab:watashi",
+                "vocab:makasemasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L04",
+              "prompt": {
+                "id": "Hari Minggu pun saya disuruh kerja."
+              },
+              "choices": [
+                "日曜日も働かされました。",
+                "駅で三十分もならばされました。",
+                "友だちに一時間も待たされました。"
+              ],
+              "answer": "日曜日も働かされました。",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:nichiyoubi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "みんなの前で歌わされました。",
+                "audioText": "みんなのまえでうたわされました"
+              },
+              "tokens": ["Saya", "disuruh", "menyanyi", "di", "depan", "semua", "orang"],
+              "distractors": ["kari", "catatan", "tiket"],
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ここにならんでください",
+              "choices": [
+                "ここにならんでください。",
+                "ここにごみを捨てないでください。",
+                "ここにお金を入れてください。"
+              ],
+              "answer": "ここにならんでください。",
+              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:narabimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
                 "id": "Waktu kecil, setiap pagi saya disuruh ikut senam radio."
               },
               "tokens": ["子ども", "の", "とき", "毎朝", "ラジオたいそう", "を", "させられました"],
-              "distractors": ["ごみひろい", "ところです"],
+              "distractors": ["ならびます", "や"],
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:kodomo",
@@ -863,101 +919,37 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Teman membuat saya menunggu sampai satu jam.",
-                "before": "",
-                "after": "に一時間も待たされました。"
-              },
-              "choices": ["友だち", "ごみひろい", "くさとり"],
-              "answer": "友だち",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Saya disuruh ayah mencuci mobil."
-              },
-              "choices": [
-                "父に車を洗わされました。",
-                "父に重い荷物を運ばされました。",
-                "父にとけいをもらいました。"
-              ],
-              "answer": "父に車を洗わされました。",
-              "items": [
-                "pattern:shieki-ukemi-tanpen",
-                "vocab:chichi",
-                "vocab:kuruma",
-                "vocab:araimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "みんなの前で歌わされました。",
-                "audioText": "みんなのまえでうたわされました"
-              },
-              "tokens": ["Saya", "disuruh", "menyanyi", "di", "depan", "semua", "orang"],
-              "distractors": ["langit", "membosankan", "pilot"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "にちようびもはたらかされました",
-              "choices": [
-                "日曜日も働かされました。",
-                "駅で三十分もならばされました。",
-                "友だちに一時間も待たされました。"
-              ],
-              "answer": "日曜日も働かされました。",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:nichiyoubi", "vocab:hatarakimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Silakan antre di sini."
-              },
-              "tokens": ["ここ", "に", "ならんで", "ください"],
-              "distractors": ["くさとり", "んですか"],
-              "items": ["pattern:te-kudasai", "vocab:koko", "vocab:narabimasu"]
-            },
-            {
               "id": "q11",
               "type": "L09",
               "prompt": {
-                "id": "Urusan beres-beres serahkan ke saya saja.",
-                "before": "あとかたづけは、私に",
-                "after": "ください。"
+                "id": "Teman membuat saya menunggu sampai satu jam.",
+                "before": "友だちに一時間も",
+                "after": "。"
               },
-              "choices": ["まかせて", "運んで", "ならんで"],
-              "answer": "まかせて",
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:atokatazuke",
-                "vocab:watashi",
-                "vocab:makasemasu"
-              ],
+              "choices": ["待たされました", "ならばされました", "運ばされました"],
+              "answer": "待たされました",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "みんなの前で歌わされました。",
-                "audioText": "みんなのまえでうたわされました"
+                "jp": "あとかたづけは、私にまかせてください。",
+                "audioText": "あとかたづけは、わたしにまかせてください"
               },
               "choices": [
-                "Saya disuruh menyanyi di depan semua orang.",
-                "Saya membeli masker di toko depan stasiun.",
-                "Ada kecelakaan di depan stasiun."
+                "Urusan beres-beres serahkan ke saya saja.",
+                "Biar saya yang bayar celemeknya.",
+                "Biar saya yang bayar."
               ],
-              "answer": "Saya disuruh menyanyi di depan semua orang.",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"],
+              "answer": "Urusan beres-beres serahkan ke saya saja.",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:atokatazuke",
+                "vocab:watashi",
+                "vocab:makasemasu"
+              ],
               "bare": true
             }
           ]
@@ -971,7 +963,11 @@
                 "jp": "けっきょく",
                 "audioText": "けっきょく"
               },
-              "choices": ["akhirnya, ujung-ujungnya", "dengan terpaksa, ogah-ogahan", "mungkin"],
+              "choices": [
+                "akhirnya, ujung-ujungnya",
+                "dengan terpaksa, ogah-ogahan",
+                "terus-menerus, dengan cepat"
+              ],
               "answer": "akhirnya, ujung-ujungnya",
               "items": ["vocab:kekkyoku"]
             },
@@ -983,8 +979,8 @@
               },
               "choices": [
                 "子どものとき、毎朝ラジオたいそうをさせられました。",
-                "子どものとき、毎日部屋をかたづけさせられました。",
-                "子どものとき、さかなを食べさせられました。"
+                "子どものとき、さかなを食べさせられました。",
+                "子どものとき、毎日部屋をかたづけさせられました。"
               ],
               "answer": "子どものとき、毎朝ラジオたいそうをさせられました。",
               "items": [
@@ -1000,54 +996,41 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Saya terpaksa antre sampai tiga puluh menit di stasiun."
+                "id": "Urusan beres-beres serahkan ke saya saja."
               },
-              "tokens": ["駅", "で", "三十分", "も", "ならばされました"],
-              "distractors": ["ごみひろい", "ばかりです"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
+              "tokens": ["あとかたづけ", "は", "私", "に", "まかせて", "ください"],
+              "distractors": ["くさとり", "ばかりです"],
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:atokatazuke",
+                "vocab:watashi",
+                "vocab:makasemasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Akhirnya saya disuruh menunggu sampai dua jam.",
-                "before": "",
-                "after": "、二時間も待たされました。"
+                "id": "Saya terpaksa antre sampai tiga puluh menit di stasiun.",
+                "before": "駅で三十分も",
+                "after": "。"
               },
-              "choices": ["けっきょく", "いやいや", "たぶん"],
-              "answer": "けっきょく",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
+              "choices": ["ならばされました", "運ばされました", "かたづけさせられました"],
+              "answer": "ならばされました",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar."
+                "id": "Saya disuruh ayah mengangkut barang berat."
               },
               "choices": [
-                "子どものとき、毎日部屋をかたづけさせられました。",
-                "子どものとき、毎朝ラジオたいそうをさせられました。",
-                "子どものとき、さかなを食べさせられました。"
+                "父に重い荷物を運ばされました。",
+                "父に車を洗わされました。",
+                "隣のおばあさんに荷物を届けました。"
               ],
-              "answer": "子どものとき、毎日部屋をかたづけさせられました。",
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:mainichi",
-                "vocab:heya",
-                "vocab:katazukemasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "父に重い荷物を運ばされました。",
-                "audioText": "ちちにおもいにもつをはこばされました"
-              },
-              "tokens": ["Saya", "disuruh", "ayah", "mengangkut", "barang", "berat"],
-              "distractors": ["minum", "tenis", "bus"],
+              "answer": "父に重い荷物を運ばされました。",
               "items": [
                 "pattern:shieki-ukemi-tanpen",
                 "vocab:chichi",
@@ -1057,92 +1040,38 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "みんなの前で歌わされました。",
+                "audioText": "みんなのまえでうたわされました"
+              },
+              "tokens": ["Saya", "disuruh", "menyanyi", "di", "depan", "semua", "orang"],
+              "distractors": ["lega", "terkenal", "udara"],
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"]
+            },
+            {
               "id": "q7",
               "type": "L02",
-              "audioText": "けっきょく、ぜんぶわたしがかたづけました",
+              "audioText": "けっきょく、にじかんもまたされました",
               "choices": [
-                "けっきょく、全部私がかたづけました。",
-                "母がりょうりをしているあいだに、私はそうじをしました。",
-                "これは私がとったしゃしんです。"
+                "けっきょく、二時間も待たされました。",
+                "けっきょく、どこにも行きませんでした。",
+                "友だちに一時間も待たされました。"
               ],
-              "answer": "けっきょく、全部私がかたづけました。",
-              "items": ["vocab:kekkyoku", "vocab:zenbu", "vocab:watashi", "vocab:katazukemasu"]
+              "answer": "けっきょく、二時間も待たされました。",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya disuruh menyanyi di depan semua orang.",
-                "before": "みんなの",
-                "after": "で歌わされました。"
+                "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
+                "before": "子どものとき、毎日部屋を",
+                "after": "。"
               },
-              "choices": ["前", "くさとり", "あとかたづけ"],
-              "answer": "前",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Akhirnya, saya tidak pergi ke mana-mana."
-              },
-              "tokens": ["けっきょく", "どこ", "に", "も", "行きませんでした"],
-              "distractors": ["あとかたづけ", "いけません"],
-              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "あとかたづけは、私にまかせてください。",
-                "audioText": "あとかたづけは、わたしにまかせてください"
-              },
-              "choices": [
-                "Urusan beres-beres serahkan ke saya saja.",
-                "Biar saya yang bayar.",
-                "Biar saya yang bayar celemeknya."
-              ],
-              "answer": "Urusan beres-beres serahkan ke saya saja.",
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:atokatazuke",
-                "vocab:watashi",
-                "vocab:makasemasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Akhirnya saya disuruh menunggu sampai dua jam."
-              },
-              "choices": [
-                "けっきょく、二時間も待たされました。",
-                "友だちに一時間も待たされました。",
-                "けっきょく、どこにも行きませんでした。"
-              ],
-              "answer": "けっきょく、二時間も待たされました。",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "子どものとき、毎日部屋をかたづけさせられました。",
-                "audioText": "こどものとき、まいにちへやをかたづけさせられました"
-              },
-              "tokens": [
-                "Waktu",
-                "kecil",
-                "setiap",
-                "hari",
-                "saya",
-                "disuruh",
-                "membereskan",
-                "kamar"
-              ],
-              "distractors": ["paspor", "kantong", "bertambah"],
+              "choices": ["かたづけさせられました", "運ばされました", "ならばされました"],
+              "answer": "かたづけさせられました",
               "items": [
                 "pattern:shieki-ukemi",
                 "vocab:kodomo",
@@ -1150,7 +1079,63 @@
                 "vocab:mainichi",
                 "vocab:heya",
                 "vocab:katazukemasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Ujung-ujungnya, saya yang membereskan semuanya."
+              },
+              "tokens": ["けっきょく", "全部", "私", "が", "かたづけました"],
+              "distractors": ["ごみひろい", "かどうか"],
+              "items": ["vocab:kekkyoku", "vocab:zenbu", "vocab:watashi", "vocab:katazukemasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "けっきょく、どこにも行きませんでした。",
+                "audioText": "けっきょく、どこにもいきませんでした"
+              },
+              "choices": [
+                "Akhirnya, saya tidak pergi ke mana-mana.",
+                "Akhirnya saya disuruh menunggu sampai dua jam.",
+                "Teman membuat saya menunggu sampai satu jam."
               ],
+              "answer": "Akhirnya, saya tidak pergi ke mana-mana.",
+              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Urusan beres-beres serahkan ke saya saja."
+              },
+              "choices": [
+                "あとかたづけは、私にまかせてください。",
+                "ここは私にはらわせてください。",
+                "エプロンは私にはらわせてください。"
+              ],
+              "answer": "あとかたづけは、私にまかせてください。",
+              "items": [
+                "pattern:te-kudasai",
+                "vocab:atokatazuke",
+                "vocab:watashi",
+                "vocab:makasemasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "けっきょく、どこにも行きませんでした。",
+                "audioText": "けっきょく、どこにもいきませんでした"
+              },
+              "tokens": ["Akhirnya", "saya", "tidak", "pergi", "ke", "mana-mana"],
+              "distractors": ["hiragana", "mahal", "baru"],
+              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -1193,7 +1178,7 @@
                 "jp": "出かけます",
                 "audioText": "でかけます"
               },
-              "choices": ["pergi keluar", "berbaris, antre", "mengangkut, membawa"],
+              "choices": ["pergi keluar", "menyerahkan (tugas)", "berbaris, antre"],
               "answer": "pergi keluar",
               "items": ["vocab:dekakemasu"]
             },
@@ -1204,7 +1189,7 @@
                 "jp": "そのとき",
                 "audioText": "そのとき"
               },
-              "choices": ["saat itu", "dengan terpaksa, ogah-ogahan", "akhirnya, ujung-ujungnya"],
+              "choices": ["saat itu", "akhirnya, ujung-ujungnya", "dengan terpaksa, ogah-ogahan"],
               "answer": "saat itu",
               "items": ["vocab:sonotoki"]
             },
@@ -1238,8 +1223,8 @@
               },
               "choices": [
                 "けっきょく、二時間も待たされました。",
-                "友だちに一時間も待たされました。",
-                "けっきょく、どこにも行きませんでした。"
+                "けっきょく、どこにも行きませんでした。",
+                "友だちに一時間も待たされました。"
               ],
               "answer": "けっきょく、二時間も待たされました。",
               "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
@@ -1252,7 +1237,7 @@
                 "before": "子どものとき、毎朝",
                 "after": "をさせられました。"
               },
-              "choices": ["ラジオたいそう", "ごみひろい", "あとかたづけ"],
+              "choices": ["ラジオたいそう", "あとかたづけ", "くさとり"],
               "answer": "ラジオたいそう",
               "items": [
                 "pattern:shieki-ukemi",
@@ -1272,8 +1257,8 @@
               },
               "choices": [
                 "Urusan beres-beres serahkan ke saya saja.",
-                "Biar saya yang bayar.",
-                "Biar saya yang bayar celemeknya."
+                "Biar saya yang bayar celemeknya.",
+                "Biar saya yang bayar."
               ],
               "answer": "Urusan beres-beres serahkan ke saya saja.",
               "items": [
@@ -1287,122 +1272,32 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Tepat saat saya mau tidur, rumahnya berguncang."
+                "id": "Akhir pekan ini saya berencana pergi ke Kobe."
               },
-              "tokens": ["寝よう", "と", "した", "とき", "家", "が", "ゆれました"],
-              "distractors": ["くさとり", "ために"],
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:nemasu",
-                "vocab:shimasu",
-                "vocab:toki",
-                "vocab:ie",
-                "vocab:yuremasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya mencoba membuka jendela, tapi tidak bisa terbuka.",
-                "before": "窓をあけようとしましたが、",
-                "after": "。"
-              },
-              "choices": ["開きませんでした", "運びませんでした", "まかせませんでした"],
-              "answer": "開きませんでした",
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:mado",
-                "vocab:akemasu",
-                "vocab:shimasu",
-                "vocab:akimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Saat itu, tetangga sebelah datang."
-              },
-              "choices": [
-                "そのとき、隣の人が来ました。",
-                "隣の人が助けてくれました。",
-                "ないようについて、隣の人に聞きました。"
-              ],
-              "answer": "そのとき、隣の人が来ました。",
-              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あしたは、あさからでかけます",
-              "choices": [
-                "あしたは、朝から出かけます。",
-                "先生はあした休みだと言いました。",
-                "いいえ、あしたは休みじゃないです。"
-              ],
-              "answer": "あしたは、朝から出かけます。",
-              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "しゅうまつ、こうべへ行こうと思っています。",
-                "audioText": "しゅうまつ、こうべへいこうとおもっています"
-              },
-              "tokens": ["Akhir", "pekan", "ini", "saya", "berencana", "pergi", "ke", "Kobe"],
-              "distractors": ["pelabuhan", "baru", "kartu"],
+              "tokens": ["しゅうまつ", "こうべ", "へ", "行こう", "と", "思って", "います"],
+              "distractors": ["くさとり", "かどうか"],
               "items": [
                 "pattern:you-to-omoimasu",
                 "vocab:shuumatsu",
                 "vocab:ikimasu",
                 "vocab:omoimasu",
                 "vocab:imasu"
-              ],
-              "bare": true
+              ]
             },
             {
-              "id": "q12",
+              "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Besok saya pergi dari pagi.",
                 "before": "あしたは、朝から",
                 "after": "。"
               },
-              "choices": ["出かけます", "まかせます", "かたづけます"],
+              "choices": ["出かけます", "まかせます", "ならびます"],
               "answer": "出かけます",
-              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L03",
-              "prompt": {
-                "jp": "ちょうど",
-                "audioText": "ちょうど"
-              },
-              "choices": ["pas, tepat", "dengan terpaksa, ogah-ogahan", "saat itu"],
-              "answer": "pas, tepat",
-              "items": ["vocab:choudo"]
+              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
             },
             {
-              "id": "q2",
-              "type": "L03",
-              "prompt": {
-                "jp": "なかなか",
-                "audioText": "なかなか"
-              },
-              "choices": ["(tidak) juga, susah sekali", "pas, tepat", "akhirnya, ujung-ujungnya"],
-              "answer": "(tidak) juga, susah sekali",
-              "items": ["vocab:nakanaka"]
-            },
-            {
-              "id": "q3",
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Saat itu, tetangga sebelah datang."
@@ -1410,106 +1305,21 @@
               "choices": [
                 "そのとき、隣の人が来ました。",
                 "隣の人が助けてくれました。",
-                "隣の部屋が少しうるさいです。"
+                "じちかいの人によると、来週おまつりがあるそうです。"
               ],
               "answer": "そのとき、隣の人が来ました。",
               "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
             },
             {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Akhirnya saya disuruh menunggu sampai dua jam.",
-                "before": "",
-                "after": "、二時間も待たされました。"
-              },
-              "choices": ["けっきょく", "いやいや", "なかなか"],
-              "answer": "けっきょく",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L06",
-              "prompt": {
-                "id": "Sekarang pas jam sepuluh."
-              },
-              "tokens": ["今", "ちょうど", "十時", "です"],
-              "distractors": ["ごみひろい", "かどうか"],
-              "items": ["vocab:ima", "vocab:choudo"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Tepat saat saya mau keluar, ada gempa.",
-                "before": "",
-                "after": "としたとき、地震がありました。"
-              },
-              "choices": ["出かけよう", "乗ろう", "急ごう"],
-              "answer": "出かけよう",
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:dekakemasu",
-                "vocab:shimasu",
-                "vocab:toki",
-                "vocab:jishin",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "prompt": {
-                "id": "Cabut rumputnya tidak selesai-selesai."
-              },
-              "choices": [
-                "くさとりが、なかなか終わりません。",
-                "バスがなかなか来ません。",
-                "寝ようとしたとき、家がゆれました。"
-              ],
-              "answer": "くさとりが、なかなか終わりません。",
-              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "jp": "友だちに一時間も待たされました。",
-                "audioText": "ともだちにいちじかんもまたされました"
-              },
-              "tokens": ["Teman", "membuat", "saya", "menunggu", "sampai", "satu", "jam"],
-              "distractors": ["aturan", "mengirim", "putih"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ちょうどいえをでようとしたとき、ともだちがきました",
-              "choices": [
-                "ちょうど家を出ようとしたとき、友だちが来ました。",
-                "寝ようとしたとき、家がゆれました。",
-                "出かけようとしたとき、地震がありました。"
-              ],
-              "answer": "ちょうど家を出ようとしたとき、友だちが来ました。",
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:choudo",
-                "vocab:ie",
-                "vocab:demasu",
-                "vocab:shimasu",
-                "vocab:toki",
-                "vocab:tomodachi",
-                "vocab:kimasu"
-              ]
-            },
-            {
               "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Tepat saat saya mau tidur, rumahnya berguncang."
-              },
-              "tokens": ["寝よう", "と", "した", "とき", "家", "が", "ゆれました"],
-              "distractors": ["ラジオたいそう", "います"],
+              "type": "L02",
+              "audioText": "ねようとしたとき、いえがゆれました",
+              "choices": [
+                "寝ようとしたとき、家がゆれました。",
+                "出かけようとしたとき、地震がありました。",
+                "窓をあけようとしましたが、開きませんでした。"
+              ],
+              "answer": "寝ようとしたとき、家がゆれました。",
               "items": [
                 "pattern:you-to-suru",
                 "vocab:nemasu",
@@ -1521,88 +1331,6 @@
             },
             {
               "id": "q11",
-              "type": "L09",
-              "prompt": {
-                "id": "Busnya tidak datang-datang.",
-                "before": "バスが",
-                "after": "来ません。"
-              },
-              "choices": ["なかなか", "いやいや", "そのとき"],
-              "answer": "なかなか",
-              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L03",
-              "prompt": {
-                "jp": "寝ようとしたとき、家がゆれました。",
-                "audioText": "ねようとしたとき、いえがゆれました"
-              },
-              "choices": [
-                "Tepat saat saya mau tidur, rumahnya berguncang.",
-                "Pas saya mau keluar rumah, teman datang.",
-                "Tepat saat saya mau keluar, ada gempa."
-              ],
-              "answer": "Tepat saat saya mau tidur, rumahnya berguncang.",
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:nemasu",
-                "vocab:shimasu",
-                "vocab:toki",
-                "vocab:ie",
-                "vocab:yuremasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya disuruh ibu membersihkan kamar."
-              },
-              "tokens": ["私", "は", "母", "に", "部屋", "を", "掃除させられました"],
-              "distractors": ["くさとり", "じゃないです"],
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:watashi",
-                "vocab:haha",
-                "vocab:heya",
-                "vocab:soujishimasu"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Busnya tidak datang-datang.",
-                "before": "バスが",
-                "after": "来ません。"
-              },
-              "choices": ["なかなか", "いやいや", "けっきょく"],
-              "answer": "なかなか",
-              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Akhirnya, saya tidak pergi ke mana-mana."
-              },
-              "choices": [
-                "けっきょく、どこにも行きませんでした。",
-                "友だちに一時間も待たされました。",
-                "けっきょく、二時間も待たされました。"
-              ],
-              "answer": "けっきょく、どこにも行きませんでした。",
-              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
-            },
-            {
-              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "窓をあけようとしましたが、開きませんでした。",
@@ -1618,75 +1346,105 @@
                 "bisa",
                 "terbuka"
               ],
-              "distractors": ["berikutnya", "kucing", "berat"],
+              "distractors": ["perut", "membuat", "harga"],
               "items": [
                 "pattern:you-to-suru",
                 "vocab:mado",
                 "vocab:akemasu",
                 "vocab:shimasu",
                 "vocab:akimasu"
-              ]
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Saat itu, tetangga sebelah datang.",
+                "before": "",
+                "after": "、隣の人が来ました。"
+              },
+              "choices": ["そのとき", "いやいや", "けっきょく"],
+              "answer": "そのとき",
+              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L03",
+              "prompt": {
+                "jp": "ちょうど",
+                "audioText": "ちょうど"
+              },
+              "choices": ["pas, tepat", "dengan terpaksa, ogah-ogahan", "akhirnya, ujung-ujungnya"],
+              "answer": "pas, tepat",
+              "items": ["vocab:choudo"]
+            },
+            {
+              "id": "q2",
+              "type": "L03",
+              "prompt": {
+                "jp": "なかなか",
+                "audioText": "なかなか"
+              },
+              "choices": ["(tidak) juga, susah sekali", "pas, tepat", "saat itu"],
+              "answer": "(tidak) juga, susah sekali",
+              "items": ["vocab:nakanaka"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Saat itu, tetangga sebelah datang."
+              },
+              "choices": [
+                "そのとき、隣の人が来ました。",
+                "隣の人が助けてくれました。",
+                "隣のおばあさんは毎日いるから、るすのはずがありません。"
+              ],
+              "answer": "そのとき、隣の人が来ました。",
+              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Akhirnya saya disuruh menunggu sampai dua jam.",
+                "before": "",
+                "after": "、二時間も待たされました。"
+              },
+              "choices": ["けっきょく", "いやいや", "ちょうど"],
+              "answer": "けっきょく",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
             },
             {
               "id": "q5",
-              "type": "L02",
-              "audioText": "あしたは、あさからでかけます",
-              "choices": [
-                "あしたは、朝から出かけます。",
-                "あしたは天気がいいらしいです。",
-                "お知らせによると、あしたは水が出ないそうです。"
-              ],
-              "answer": "あしたは、朝から出かけます。",
-              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
+              "type": "L06",
+              "prompt": {
+                "id": "Cabut rumputnya tidak selesai-selesai."
+              },
+              "tokens": ["くさとり", "が", "なかなか", "終わりません"],
+              "distractors": ["あとかたづけ", "や"],
+              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
             },
             {
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Saya terpaksa antre sampai tiga puluh menit di stasiun.",
-                "before": "駅で三十分も",
-                "after": "。"
+                "id": "Sekarang pas jam sepuluh.",
+                "before": "今、",
+                "after": "十時です。"
               },
-              "choices": ["ならばされました", "運ばされました", "かたづけさせられました"],
-              "answer": "ならばされました",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
+              "choices": ["ちょうど", "なかなか", "そのとき"],
+              "answer": "ちょうど",
+              "items": ["vocab:ima", "vocab:choudo"]
             },
             {
               "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saat itu, tetangga sebelah datang."
-              },
-              "tokens": ["そのとき", "隣", "の", "人", "が", "来ました"],
-              "distractors": ["いやいや", "ばかりです"],
-              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "ちょうど家を出ようとしたとき、友だちが来ました。",
-                "audioText": "ちょうどいえをでようとしたとき、ともだちがきました"
-              },
-              "choices": [
-                "Pas saya mau keluar rumah, teman datang.",
-                "Tepat saat saya mau tidur, rumahnya berguncang.",
-                "Tepat saat saya mau keluar, ada gempa."
-              ],
-              "answer": "Pas saya mau keluar rumah, teman datang.",
-              "items": [
-                "pattern:you-to-suru",
-                "vocab:choudo",
-                "vocab:ie",
-                "vocab:demasu",
-                "vocab:shimasu",
-                "vocab:toki",
-                "vocab:tomodachi",
-                "vocab:kimasu"
-              ]
-            },
-            {
-              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Pas saya mau keluar rumah, teman datang."
@@ -1709,50 +1467,257 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "jp": "寝ようとしたとき、家がゆれました。",
+                "audioText": "ねようとしたとき、いえがゆれました"
+              },
+              "tokens": ["Tepat", "saat", "saya", "mau", "tidur", "rumahnya", "berguncang"],
+              "distractors": ["bawah", "kabuki", "loker"],
+              "items": [
+                "pattern:you-to-suru",
+                "vocab:nemasu",
+                "vocab:shimasu",
+                "vocab:toki",
+                "vocab:ie",
+                "vocab:yuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ともだちにいちじかんもまたされました",
+              "choices": [
+                "友だちに一時間も待たされました。",
+                "けっきょく、二時間も待たされました。",
+                "けっきょく、どこにも行きませんでした。"
+              ],
+              "answer": "友だちに一時間も待たされました。",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Busnya tidak datang-datang."
+              },
+              "tokens": ["バス", "が", "なかなか", "来ません"],
+              "distractors": ["ちょうど", "ながら"],
+              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L09",
+              "prompt": {
+                "id": "Tepat saat saya mau keluar, ada gempa.",
+                "before": "",
+                "after": "としたとき、地震がありました。"
+              },
+              "choices": ["出かけよう", "しよう", "買おう"],
+              "answer": "出かけよう",
+              "items": [
+                "pattern:you-to-suru",
+                "vocab:dekakemasu",
+                "vocab:shimasu",
+                "vocab:toki",
+                "vocab:jishin",
+                "vocab:arimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L03",
+              "prompt": {
+                "jp": "友だちに一時間も待たされました。",
+                "audioText": "ともだちにいちじかんもまたされました"
+              },
+              "choices": [
+                "Teman membuat saya menunggu sampai satu jam.",
+                "Akhirnya saya disuruh menunggu sampai dua jam.",
+                "Akhirnya, saya tidak pergi ke mana-mana."
+              ],
+              "answer": "Teman membuat saya menunggu sampai satu jam.",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya disuruh ibu membersihkan kamar."
+              },
+              "tokens": ["私", "は", "母", "に", "部屋", "を", "掃除させられました"],
+              "distractors": ["ちょうど", "も"],
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:watashi",
+                "vocab:haha",
+                "vocab:heya",
+                "vocab:soujishimasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Akhirnya, saya tidak pergi ke mana-mana.",
+                "before": "",
+                "after": "、どこにも行きませんでした。"
+              },
+              "choices": ["けっきょく", "そのとき", "ちょうど"],
+              "answer": "けっきょく",
+              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Pas saya mau keluar rumah, teman datang."
+              },
+              "choices": [
+                "ちょうど家を出ようとしたとき、友だちが来ました。",
+                "寝ようとしたとき、家がゆれました。",
+                "出かけようとしたとき、地震がありました。"
+              ],
+              "answer": "ちょうど家を出ようとしたとき、友だちが来ました。",
+              "items": [
+                "pattern:you-to-suru",
+                "vocab:choudo",
+                "vocab:ie",
+                "vocab:demasu",
+                "vocab:shimasu",
+                "vocab:toki",
+                "vocab:tomodachi",
+                "vocab:kimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "そのとき、隣の人が来ました。",
+                "audioText": "そのとき、となりのひとがきました"
+              },
+              "tokens": ["Saat", "itu", "tetangga", "sebelah", "datang"],
+              "distractors": ["sukarelawan", "kereta", "penghapus"],
+              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "まどをあけようとしましたが、あきませんでした",
+              "choices": [
+                "窓をあけようとしましたが、開きませんでした。",
+                "ちょうど家を出ようとしたとき、友だちが来ました。",
+                "たいふうが来るので、窓をしめてください。"
+              ],
+              "answer": "窓をあけようとしましたが、開きませんでした。",
+              "items": [
+                "pattern:you-to-suru",
+                "vocab:mado",
+                "vocab:akemasu",
+                "vocab:shimasu",
+                "vocab:akimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Busnya tidak datang-datang.",
+                "before": "バスが",
+                "after": "来ません。"
+              },
+              "choices": ["なかなか", "そのとき", "ちょうど"],
+              "answer": "なかなか",
+              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Besok saya pergi dari pagi."
+              },
+              "tokens": ["あした", "は", "朝", "から", "出かけます"],
+              "distractors": ["かたづけます", "んです"],
+              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "駅で三十分もならばされました。",
+                "audioText": "えきでさんじゅっぷんもならばされました"
+              },
+              "choices": [
+                "Saya terpaksa antre sampai tiga puluh menit di stasiun.",
+                "Naik bus makan waktu tiga puluh menit.",
+                "Ada kecelakaan di depan stasiun."
+              ],
+              "answer": "Saya terpaksa antre sampai tiga puluh menit di stasiun.",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya disuruh ibu membersihkan kamar."
+              },
+              "choices": [
+                "私は母に部屋を掃除させられました。",
+                "母は私に部屋を掃除させました。",
+                "母はおとうとに部屋を掃除させました。"
+              ],
+              "answer": "私は母に部屋を掃除させられました。",
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:watashi",
+                "vocab:haha",
+                "vocab:heya",
+                "vocab:soujishimasu"
+              ]
+            },
+            {
               "id": "q10",
               "type": "L02",
-              "audioText": "けっきょく、どこにもいきませんでした",
+              "audioText": "あしたは、あさからでかけます",
               "choices": [
-                "けっきょく、どこにも行きませんでした。",
-                "けっきょく、二時間も待たされました。",
-                "友だちに一時間も待たされました。"
+                "あしたは、朝から出かけます。",
+                "はい、しゅうまつはアルバイトでしたから、つかれました。",
+                "今日はひまだから、カフェに行きませんか。"
               ],
-              "answer": "けっきょく、どこにも行きませんでした。",
-              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
+              "answer": "あしたは、朝から出かけます。",
+              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "駅で三十分もならばされました。",
-                "audioText": "えきでさんじゅっぷんもならばされました"
+                "jp": "けっきょく、どこにも行きませんでした。",
+                "audioText": "けっきょく、どこにもいきませんでした"
               },
-              "tokens": [
-                "Saya",
-                "terpaksa",
-                "antre",
-                "sampai",
-                "tiga",
-                "puluh",
-                "menit",
-                "di",
-                "stasiun"
-              ],
-              "distractors": ["roti", "gelap", "berkemah"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"],
+              "tokens": ["Akhirnya", "saya", "tidak", "pergi", "ke", "mana-mana"],
+              "distractors": ["udara", "memuji", "menghubungi"],
+              "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Besok saya pergi dari pagi.",
-                "before": "あしたは、朝から",
-                "after": "。"
+                "id": "Saat itu, tetangga sebelah datang.",
+                "before": "",
+                "after": "、隣の人が来ました。"
               },
-              "choices": ["出かけます", "運びます", "ならびます"],
-              "answer": "出かけます",
-              "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"],
+              "choices": ["そのとき", "なかなか", "けっきょく"],
+              "answer": "そのとき",
+              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"],
               "bare": true
             }
           ]
@@ -1808,36 +1773,47 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Dari pagi saya disuruh mencabut rumput."
+                "id": "Ujung-ujungnya, saya yang membereskan semuanya."
               },
-              "tokens": ["朝", "から", "くさとり", "を", "させられた", "んです"],
-              "distractors": ["ちょうど", "は"],
-              "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"]
+              "tokens": ["けっきょく", "全部", "私", "が", "かたづけました"],
+              "distractors": ["ちょうど", "も"],
+              "items": ["vocab:kekkyoku", "vocab:zenbu", "vocab:watashi", "vocab:katazukemasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Cabut rumputnya tidak selesai-selesai.",
-                "before": "",
-                "after": "が、なかなか終わりません。"
+                "id": "Dari pagi saya disuruh mencabut rumput.",
+                "before": "朝から",
+                "after": "をさせられたんです。"
               },
-              "choices": ["くさとり", "あとかたづけ", "ラジオたいそう"],
+              "choices": ["くさとり", "ラジオたいそう", "あとかたづけ"],
               "answer": "くさとり",
-              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
+              "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Urusan beres-beres serahkan ke saya saja."
+                "id": "Cabut rumputnya tidak selesai-selesai."
               },
               "choices": [
-                "あとかたづけは、私にまかせてください。",
-                "エプロンは私にはらわせてください。",
-                "ここは私にはらわせてください。"
+                "くさとりが、なかなか終わりません。",
+                "バスがなかなか来ません。",
+                "そのとき、隣の人が来ました。"
               ],
-              "answer": "あとかたづけは、私にまかせてください。",
+              "answer": "くさとりが、なかなか終わりません。",
+              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "あとかたづけは、私にまかせてください。",
+                "audioText": "あとかたづけは、わたしにまかせてください"
+              },
+              "tokens": ["Urusan", "beres-beres", "serahkan", "ke", "saya", "saja"],
+              "distractors": ["dalam", "memperlihatkan", "penghapus"],
               "items": [
                 "pattern:te-kudasai",
                 "vocab:atokatazuke",
@@ -1846,64 +1822,53 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "いやいや、くさとりをしました。",
-                "audioText": "いやいや、くさとりをしました"
-              },
-              "tokens": ["Saya", "mencabut", "rumput", "dengan", "ogah-ogahan"],
-              "distractors": ["bus", "hujan", "obat"],
-              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
-            },
-            {
               "id": "q7",
               "type": "L02",
-              "audioText": "けっきょく、ぜんぶわたしがかたづけました",
+              "audioText": "いやいや、くさとりをしました",
               "choices": [
-                "けっきょく、全部私がかたづけました。",
-                "母がりょうりをしているあいだに、私はそうじをしました。",
-                "これは私がとったしゃしんです。"
+                "いやいや、くさとりをしました。",
+                "おとうとは、いやいや部屋を掃除しています。",
+                "こうえんで、ごみひろいをしました。"
               ],
-              "answer": "けっきょく、全部私がかたづけました。",
-              "items": ["vocab:kekkyoku", "vocab:zenbu", "vocab:watashi", "vocab:katazukemasu"]
+              "answer": "いやいや、くさとりをしました。",
+              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
                 "id": "Kamu kelihatan capek, ya.",
-                "before": "",
-                "after": "いますね。"
+                "before": "つかれて",
+                "after": "ね。"
               },
-              "choices": ["つかれて", "出かけて", "まかせて"],
-              "answer": "つかれて",
+              "choices": ["います", "かたづけます", "ならびます"],
+              "answer": "います",
               "items": ["pattern:te-imasu", "pattern:ne", "vocab:tsukaremasu", "vocab:imasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Cabut rumputnya tidak selesai-selesai."
+                "id": "Saya mencabut rumput dengan ogah-ogahan."
               },
-              "tokens": ["くさとり", "が", "なかなか", "終わりません"],
-              "distractors": ["けっきょく", "でしょう"],
-              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
+              "tokens": ["いやいや", "くさとり", "を", "しました"],
+              "distractors": ["ちょうど", "に"],
+              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "いやいや、くさとりをしました。",
-                "audioText": "いやいや、くさとりをしました"
+                "jp": "くさとりが、なかなか終わりません。",
+                "audioText": "くさとりが、なかなかおわりません"
               },
               "choices": [
-                "Saya mencabut rumput dengan ogah-ogahan.",
-                "Adik saya membersihkan kamar dengan ogah-ogahan.",
-                "Dari pagi saya disuruh mencabut rumput."
+                "Cabut rumputnya tidak selesai-selesai.",
+                "Busnya tidak datang-datang.",
+                "Tepat saat saya mau keluar, ada gempa."
               ],
-              "answer": "Saya mencabut rumput dengan ogah-ogahan.",
-              "items": ["vocab:iyaiya", "vocab:kusatori", "vocab:shimasu"]
+              "answer": "Cabut rumputnya tidak selesai-selesai.",
+              "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
             },
             {
               "id": "q11",
@@ -1924,17 +1889,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "あとかたづけは、私にまかせてください。",
-                "audioText": "あとかたづけは、わたしにまかせてください"
+                "jp": "けっきょく、全部私がかたづけました。",
+                "audioText": "けっきょく、ぜんぶわたしがかたづけました"
               },
-              "tokens": ["Urusan", "beres-beres", "serahkan", "ke", "saya", "saja"],
-              "distractors": ["aman", "alamat", "menjelaskan"],
-              "items": [
-                "pattern:te-kudasai",
-                "vocab:atokatazuke",
-                "vocab:watashi",
-                "vocab:makasemasu"
-              ],
+              "tokens": ["Ujung-ujungnya", "saya", "yang", "membereskan", "semuanya"],
+              "distractors": ["bekerja", "kunci", "kadang-kadang"],
+              "items": ["vocab:kekkyoku", "vocab:zenbu", "vocab:watashi", "vocab:katazukemasu"],
               "bare": true
             }
           ]
@@ -1982,11 +1942,11 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Tolong angkut barang ini."
+                "id": "Sekarang pas jam sepuluh."
               },
-              "tokens": ["この", "荷物", "を", "運んで", "ください"],
-              "distractors": ["なかなか", "いけません"],
-              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"]
+              "tokens": ["今", "ちょうど", "十時", "です"],
+              "distractors": ["いやいや", "ので"],
+              "items": ["vocab:ima", "vocab:choudo"]
             },
             {
               "id": "q4",
@@ -1996,7 +1956,7 @@
                 "before": "じちかいの人に、",
                 "after": "をさせられました。"
               },
-              "choices": ["ごみひろい", "ラジオたいそう", "あとかたづけ"],
+              "choices": ["ごみひろい", "あとかたづけ", "くさとり"],
               "answer": "ごみひろい",
               "items": [
                 "pattern:shieki-ukemi",
@@ -2007,6 +1967,104 @@
             },
             {
               "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Akhirnya saya disuruh menunggu sampai dua jam."
+              },
+              "choices": [
+                "けっきょく、二時間も待たされました。",
+                "けっきょく、どこにも行きませんでした。",
+                "友だちに一時間も待たされました。"
+              ],
+              "answer": "けっきょく、二時間も待たされました。",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "子どものとき、毎朝ラジオたいそうをさせられました。",
+                "audioText": "こどものとき、まいあさラジオたいそうをさせられました"
+              },
+              "tokens": [
+                "Waktu",
+                "kecil",
+                "setiap",
+                "pagi",
+                "saya",
+                "disuruh",
+                "ikut",
+                "senam",
+                "radio"
+              ],
+              "distractors": ["selebaran", "tombol", "menyanyi"],
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:maiasa",
+                "vocab:rajiotaisou",
+                "vocab:shimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "そのとき、となりのひとがきました",
+              "choices": [
+                "そのとき、隣の人が来ました。",
+                "隣の人が助けてくれました。",
+                "雨がふると、こうえんの人がへります。"
+              ],
+              "answer": "そのとき、隣の人が来ました。",
+              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Tolong angkut barang ini.",
+                "before": "この荷物を",
+                "after": "ください。"
+              },
+              "choices": ["運んで", "かたづけて", "出かけて"],
+              "answer": "運んで",
+              "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Ayo kita beres-beres bersama."
+              },
+              "tokens": ["みんな", "で", "あとかたづけ", "を", "しましょう"],
+              "distractors": ["けっきょく", "ように"],
+              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "出かけようとしたとき、地震がありました。",
+                "audioText": "でかけようとしたとき、じしんがありました"
+              },
+              "choices": [
+                "Tepat saat saya mau keluar, ada gempa.",
+                "Tepat saat saya mau tidur, rumahnya berguncang.",
+                "Pas saya mau keluar rumah, teman datang."
+              ],
+              "answer": "Tepat saat saya mau keluar, ada gempa.",
+              "items": [
+                "pattern:you-to-suru",
+                "vocab:dekakemasu",
+                "vocab:shimasu",
+                "vocab:toki",
+                "vocab:jishin",
+                "vocab:arimasu"
+              ]
+            },
+            {
+              "id": "q11",
               "type": "L04",
               "prompt": {
                 "id": "Tepat saat saya mau keluar, ada gempa."
@@ -2024,105 +2082,19 @@
                 "vocab:toki",
                 "vocab:jishin",
                 "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "けっきょく、二時間も待たされました。",
-                "audioText": "けっきょく、にじかんもまたされました"
-              },
-              "tokens": ["Akhirnya", "saya", "disuruh", "menunggu", "sampai", "dua", "jam"],
-              "distractors": ["mengirim", "kaleng", "empat"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "こどものとき、まいあさラジオたいそうをさせられました",
-              "choices": [
-                "子どものとき、毎朝ラジオたいそうをさせられました。",
-                "子どものとき、さかなを食べさせられました。",
-                "子どものとき、毎日部屋をかたづけさせられました。"
               ],
-              "answer": "子どものとき、毎朝ラジオたいそうをさせられました。",
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:maiasa",
-                "vocab:rajiotaisou",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Saat itu, tetangga sebelah datang.",
-                "before": "",
-                "after": "、隣の人が来ました。"
-              },
-              "choices": ["そのとき", "ちょうど", "なかなか"],
-              "answer": "そのとき",
-              "items": ["vocab:sonotoki", "vocab:tonari", "vocab:kimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Ayo kita beres-beres bersama."
-              },
-              "tokens": ["みんな", "で", "あとかたづけ", "を", "しましょう"],
-              "distractors": ["運びます", "います"],
-              "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "今、ちょうど十時です。",
-                "audioText": "いま、ちょうどじゅうじです"
-              },
-              "choices": [
-                "Sekarang pas jam sepuluh.",
-                "Sekarang jam sepuluh.",
-                "Jam berapa sekarang?"
-              ],
-              "answer": "Sekarang pas jam sepuluh.",
-              "items": ["vocab:ima", "vocab:choudo"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Akhirnya saya disuruh menunggu sampai dua jam."
-              },
-              "choices": [
-                "けっきょく、二時間も待たされました。",
-                "けっきょく、どこにも行きませんでした。",
-                "友だちに一時間も待たされました。"
-              ],
-              "answer": "けっきょく、二時間も待たされました。",
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "じちかいの人に、ごみひろいをさせられました。",
-                "audioText": "じちかいのひとに、ごみひろいをさせられました"
+                "jp": "今、ちょうど十時です。",
+                "audioText": "いま、ちょうどじゅうじです"
               },
-              "tokens": ["Saya", "disuruh", "orang", "perkumpulan", "warga", "memungut", "sampah"],
-              "distractors": ["enam", "sumpit", "hiragana"],
-              "items": [
-                "pattern:shieki-ukemi",
-                "vocab:jichikai",
-                "vocab:gomihiroi",
-                "vocab:shimasu"
-              ],
+              "tokens": ["Sekarang", "pas", "jam", "sepuluh"],
+              "distractors": ["radio", "bergegas", "kesiangan"],
+              "items": ["vocab:ima", "vocab:choudo"],
               "bare": true
             }
           ]
@@ -2173,10 +2145,72 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Tepat saat saya mau tidur, rumahnya berguncang."
+                "id": "Saya disuruh ayah mengangkut barang berat."
               },
-              "tokens": ["寝よう", "と", "した", "とき", "家", "が", "ゆれました"],
-              "distractors": ["いやいや", "ところです"],
+              "tokens": ["父", "に", "重い", "荷物", "を", "運ばされました"],
+              "distractors": ["ならびます", "ために"],
+              "items": [
+                "pattern:shieki-ukemi-tanpen",
+                "vocab:chichi",
+                "vocab:omoi",
+                "vocab:nimotsu",
+                "vocab:hakobimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Hari Minggu pun saya disuruh kerja.",
+                "before": "日曜日も",
+                "after": "。"
+              },
+              "choices": ["働かされました", "ならばされました", "運ばされました"],
+              "answer": "働かされました",
+              "items": ["pattern:shieki-ukemi-tanpen", "vocab:nichiyoubi", "vocab:hatarakimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Adik saya membersihkan kamar dengan ogah-ogahan."
+              },
+              "choices": [
+                "おとうとは、いやいや部屋を掃除しています。",
+                "母はおとうとに部屋を掃除させました。",
+                "私は母に部屋を掃除させられました。"
+              ],
+              "answer": "おとうとは、いやいや部屋を掃除しています。",
+              "items": [
+                "pattern:te-imasu",
+                "vocab:otouto",
+                "vocab:iyaiya",
+                "vocab:heya",
+                "vocab:soujishimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "バスがなかなか来ません。",
+                "audioText": "バスがなかなかきません"
+              },
+              "tokens": ["Busnya", "tidak", "datang-datang"],
+              "distractors": ["ringan", "besok", "lega"],
+              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "ねようとしたとき、いえがゆれました",
+              "choices": [
+                "寝ようとしたとき、家がゆれました。",
+                "ちょうど家を出ようとしたとき、友だちが来ました。",
+                "出かけようとしたとき、地震がありました。"
+              ],
+              "answer": "寝ようとしたとき、家がゆれました。",
               "items": [
                 "pattern:you-to-suru",
                 "vocab:nemasu",
@@ -2187,92 +2221,30 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L09",
-              "prompt": {
-                "id": "Akhir pekan ini saya berencana pergi ke Kobe.",
-                "before": "",
-                "after": "、こうべへ行こうと思っています。"
-              },
-              "choices": ["しゅうまつ", "毎週", "毎朝"],
-              "answer": "しゅうまつ",
-              "items": [
-                "pattern:you-to-omoimasu",
-                "vocab:shuumatsu",
-                "vocab:ikimasu",
-                "vocab:omoimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Busnya tidak datang-datang."
-              },
-              "choices": [
-                "バスがなかなか来ません。",
-                "じゅうたいで、バスが来ません。",
-                "くさとりが、なかなか終わりません。"
-              ],
-              "answer": "バスがなかなか来ません。",
-              "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "日曜日も働かされました。",
-                "audioText": "にちようびもはたらかされました"
-              },
-              "tokens": ["Hari", "Minggu", "pun", "saya", "disuruh", "kerja"],
-              "distractors": ["menolong", "kanan", "mengirim"],
-              "items": ["pattern:shieki-ukemi-tanpen", "vocab:nichiyoubi", "vocab:hatarakimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "あさからくさとりをさせられたんです",
-              "choices": [
-                "朝からくさとりをさせられたんです。",
-                "日曜日の朝、くさとりをさせられました。",
-                "あしたは、朝から出かけます。"
-              ],
-              "answer": "朝からくさとりをさせられたんです。",
-              "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"]
-            },
-            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Saya disuruh ayah mengangkut barang berat.",
-                "before": "父に重い荷物を",
-                "after": "。"
+                "id": "Dari pagi saya disuruh mencabut rumput.",
+                "before": "朝から",
+                "after": "をさせられたんです。"
               },
-              "choices": ["運ばされました", "かたづけさせられました", "ならばされました"],
-              "answer": "運ばされました",
-              "items": [
-                "pattern:shieki-ukemi-tanpen",
-                "vocab:chichi",
-                "vocab:omoi",
-                "vocab:nimotsu",
-                "vocab:hakobimasu"
-              ]
+              "choices": ["くさとり", "ラジオたいそう", "ごみひろい"],
+              "answer": "くさとり",
+              "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Adik saya membersihkan kamar dengan ogah-ogahan."
+                "id": "Akhir pekan ini saya berencana pergi ke Kobe."
               },
-              "tokens": ["おとうと", "は", "いやいや", "部屋", "を", "掃除して", "います"],
-              "distractors": ["あとかたづけ", "ように"],
+              "tokens": ["しゅうまつ", "こうべ", "へ", "行こう", "と", "思って", "います"],
+              "distractors": ["そのとき", "で"],
               "items": [
-                "pattern:te-imasu",
-                "vocab:otouto",
-                "vocab:iyaiya",
-                "vocab:heya",
-                "vocab:soujishimasu",
+                "pattern:you-to-omoimasu",
+                "vocab:shuumatsu",
+                "vocab:ikimasu",
+                "vocab:omoimasu",
                 "vocab:imasu"
               ]
             },
@@ -2285,8 +2257,8 @@
               },
               "choices": [
                 "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
-                "Waktu kecil, setiap pagi saya disuruh ikut senam radio.",
-                "Waktu kecil, saya dipaksa makan ikan."
+                "Waktu kecil, saya dipaksa makan ikan.",
+                "Waktu kecil, setiap pagi saya disuruh ikut senam radio."
               ],
               "answer": "Waktu kecil, setiap hari saya disuruh membereskan kamar.",
               "items": [
@@ -2307,7 +2279,7 @@
               "choices": [
                 "父に重い荷物を運ばされました。",
                 "父に車を洗わされました。",
-                "この荷物を隣に届けてもらいたいです。"
+                "隣のおばあさんに荷物を届けました。"
               ],
               "answer": "父に重い荷物を運ばされました。",
               "items": [
@@ -2323,12 +2295,28 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "朝からくさとりをさせられたんです。",
-                "audioText": "あさからくさとりをさせられたんです"
+                "jp": "子どものとき、毎日部屋をかたづけさせられました。",
+                "audioText": "こどものとき、まいにちへやをかたづけさせられました"
               },
-              "tokens": ["Dari", "pagi", "saya", "disuruh", "mencabut", "rumput"],
-              "distractors": ["kadang-kadang", "bus", "kesiangan"],
-              "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"],
+              "tokens": [
+                "Waktu",
+                "kecil",
+                "setiap",
+                "hari",
+                "saya",
+                "disuruh",
+                "membereskan",
+                "kamar"
+              ],
+              "distractors": ["pintu", "pelabuhan", "menjadi"],
+              "items": [
+                "pattern:shieki-ukemi",
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:mainichi",
+                "vocab:heya",
+                "vocab:katazukemasu"
+              ],
               "bare": true
             }
           ]
@@ -2346,7 +2334,7 @@
         "prompt": {
           "id": "memungut sampah"
         },
-        "choices": ["ごみひろい", "くさとり", "あとかたづけ"],
+        "choices": ["ごみひろい", "くさとり", "ラジオたいそう"],
         "answer": "ごみひろい",
         "items": ["vocab:gomihiroi"]
       },
@@ -2357,7 +2345,12 @@
           "jp": "運びます",
           "audioText": "はこびます"
         },
-        "choices": ["mengangkut, membawa", "membereskan", "menyerahkan (tugas)", "berbaris, antre"],
+        "choices": [
+          "mengangkut, membawa",
+          "menyerahkan (tugas)",
+          "pergi keluar",
+          "berbaris, antre"
+        ],
         "answer": "mengangkut, membawa",
         "items": ["vocab:hakobimasu"]
       },
@@ -2411,52 +2404,183 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Minggu pagi, saya disuruh mencabut rumput.",
-          "before": "日曜日の朝、",
-          "after": "をさせられました。"
+          "id": "Cabut rumputnya tidak selesai-selesai.",
+          "before": "",
+          "after": "が、なかなか終わりません。"
         },
         "choices": ["くさとり", "あとかたづけ", "ラジオたいそう"],
         "answer": "くさとり",
-        "items": [
-          "pattern:shieki-ukemi",
-          "vocab:nichiyoubi",
-          "vocab:asa",
-          "vocab:kusatori",
-          "vocab:shimasu"
-        ]
+        "items": ["vocab:kusatori", "vocab:nakanaka", "vocab:owarimasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Tolong angkut barang ini."
+          "id": "Akhirnya, saya tidak pergi ke mana-mana."
         },
-        "tokens": ["この", "荷物", "を", "運んで", "ください"],
-        "distractors": ["いやいや", "に"],
-        "items": ["pattern:te-kudasai", "vocab:kono", "vocab:nimotsu", "vocab:hakobimasu"]
+        "tokens": ["けっきょく", "どこ", "に", "も", "行きませんでした"],
+        "distractors": ["運びます", "よ"],
+        "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Saya terpaksa antre sampai tiga puluh menit di stasiun."
+          "id": "Saya disuruh beres-beres sesudah acara."
         },
         "choices": [
-          "駅で三十分もならばされました。",
-          "駅の前で事故がありました。",
-          "駅でちらしをもらいました。"
+          "イベントのあとかたづけをさせられました。",
+          "日曜日の朝、くさとりをさせられました。",
+          "じちかいの人に、ごみひろいをさせられました。"
         ],
-        "answer": "駅で三十分もならばされました。",
-        "items": ["pattern:shieki-ukemi-tanpen", "vocab:eki", "vocab:narabimasu"]
+        "answer": "イベントのあとかたづけをさせられました。",
+        "items": ["pattern:shieki-ukemi", "vocab:ibento", "vocab:atokatazuke", "vocab:shimasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "こどものとき、まいあさラジオたいそうをさせられました",
+        "audioText": "ちょうどいえをでようとしたとき、ともだちがきました",
+        "choices": [
+          "ちょうど家を出ようとしたとき、友だちが来ました。",
+          "寝ようとしたとき、家がゆれました。",
+          "出かけようとしたとき、地震がありました。"
+        ],
+        "answer": "ちょうど家を出ようとしたとき、友だちが来ました。",
+        "items": [
+          "pattern:you-to-suru",
+          "vocab:choudo",
+          "vocab:ie",
+          "vocab:demasu",
+          "vocab:shimasu",
+          "vocab:toki",
+          "vocab:tomodachi",
+          "vocab:kimasu"
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "みんなの前で歌わされました。",
+          "audioText": "みんなのまえでうたわされました"
+        },
+        "tokens": ["Saya", "disuruh", "menyanyi", "di", "depan", "semua", "orang"],
+        "distractors": ["meminjam", "belajar", "gunting"],
+        "items": ["pattern:shieki-ukemi-tanpen", "vocab:mae", "vocab:utaimasu"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "出かけようとしたとき、地震がありました。",
+          "audioText": "でかけようとしたとき、じしんがありました"
+        },
+        "choices": [
+          "Tepat saat saya mau keluar, ada gempa.",
+          "Pas saya mau keluar rumah, teman datang.",
+          "Tepat saat saya mau tidur, rumahnya berguncang."
+        ],
+        "answer": "Tepat saat saya mau keluar, ada gempa.",
+        "items": [
+          "pattern:you-to-suru",
+          "vocab:dekakemasu",
+          "vocab:shimasu",
+          "vocab:toki",
+          "vocab:jishin",
+          "vocab:arimasu"
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Besok saya pergi dari pagi."
+        },
+        "tokens": ["あした", "は", "朝", "から", "出かけます"],
+        "distractors": ["そのとき", "を"],
+        "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Tepat saat saya mau tidur, rumahnya berguncang.",
+          "before": "寝ようと",
+          "after": "とき、家がゆれました。"
+        },
+        "choices": ["した", "運んだ", "まかせた"],
+        "answer": "した",
+        "items": [
+          "pattern:you-to-suru",
+          "vocab:nemasu",
+          "vocab:shimasu",
+          "vocab:toki",
+          "vocab:ie",
+          "vocab:yuremasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "こどものとき、まいにちへやをかたづけさせられました",
+        "choices": [
+          "子どものとき、毎日部屋をかたづけさせられました。",
+          "子どものとき、毎朝ラジオたいそうをさせられました。",
+          "子どものとき、さかなを食べさせられました。"
+        ],
+        "answer": "子どものとき、毎日部屋をかたづけさせられました。",
+        "items": [
+          "pattern:shieki-ukemi",
+          "vocab:kodomo",
+          "vocab:toki",
+          "vocab:mainichi",
+          "vocab:heya",
+          "vocab:katazukemasu"
+        ]
+      },
+      {
+        "id": "t14",
+        "type": "L04",
+        "prompt": {
+          "id": "Ibu menyuruh saya membersihkan kamar."
+        },
+        "choices": [
+          "母は私に部屋を掃除させました。",
+          "私は母に部屋を掃除させられました。",
+          "母はおとうとに部屋を掃除させました。"
+        ],
+        "answer": "母は私に部屋を掃除させました。",
+        "items": [
+          "pattern:shieki",
+          "vocab:haha",
+          "vocab:watashi",
+          "vocab:heya",
+          "vocab:soujishimasu"
+        ]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Ayo kita beres-beres bersama.",
+          "before": "みんなで、",
+          "after": "をしましょう。"
+        },
+        "choices": ["あとかたづけ", "ラジオたいそう", "くさとり"],
+        "answer": "あとかたづけ",
+        "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"],
+        "bare": true
+      },
+      {
+        "id": "t16",
+        "type": "L04",
+        "prompt": {
+          "id": "Waktu kecil, setiap pagi saya disuruh ikut senam radio."
+        },
         "choices": [
           "子どものとき、毎朝ラジオたいそうをさせられました。",
-          "子どものとき、さかなを食べさせられました。",
-          "子どものとき、毎日部屋をかたづけさせられました。"
+          "子どものとき、毎日部屋をかたづけさせられました。",
+          "子どものとき、さかなを食べさせられました。"
         ],
         "answer": "子どものとき、毎朝ラジオたいそうをさせられました。",
         "items": [
@@ -2466,114 +2590,6 @@
           "vocab:maiasa",
           "vocab:rajiotaisou",
           "vocab:shimasu"
-        ]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "イベントのあとかたづけをさせられました。",
-          "audioText": "イベントのあとかたづけをさせられました"
-        },
-        "tokens": ["Saya", "disuruh", "beres-beres", "sesudah", "acara"],
-        "distractors": ["enam", "guru", "keluarga"],
-        "items": ["pattern:shieki-ukemi", "vocab:ibento", "vocab:atokatazuke", "vocab:shimasu"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "つくえの上をかたづけてください。",
-          "audioText": "つくえのうえをかたづけてください"
-        },
-        "choices": [
-          "Tolong bereskan meja.",
-          "Kuncinya ada di atas meja lho.",
-          "Kalau terjadi gempa, berlindunglah di bawah meja."
-        ],
-        "answer": "Tolong bereskan meja.",
-        "items": ["pattern:te-kudasai", "vocab:tsukue", "vocab:ue", "vocab:katazukemasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Dari pagi saya disuruh mencabut rumput."
-        },
-        "tokens": ["朝", "から", "くさとり", "を", "させられた", "んです"],
-        "distractors": ["かたづけます", "こと"],
-        "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Besok saya pergi dari pagi.",
-          "before": "あしたは、朝から",
-          "after": "。"
-        },
-        "choices": ["出かけます", "運びます", "まかせます"],
-        "answer": "出かけます",
-        "items": ["vocab:ashita", "vocab:asa", "vocab:dekakemasu"]
-      },
-      {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "バスがなかなかきません",
-        "choices": [
-          "バスがなかなか来ません。",
-          "じゅうたいで、バスが来ません。",
-          "くさとりが、なかなか終わりません。"
-        ],
-        "answer": "バスがなかなか来ません。",
-        "items": ["vocab:basu", "vocab:nakanaka", "vocab:kimasu"]
-      },
-      {
-        "id": "t14",
-        "type": "L04",
-        "prompt": {
-          "id": "Saya memungut sampah di taman."
-        },
-        "choices": [
-          "こうえんで、ごみひろいをしました。",
-          "ふどうさんやでアパートをさがすことにしました。",
-          "こうべでひとりぐらしをすることにしました。"
-        ],
-        "answer": "こうえんで、ごみひろいをしました。",
-        "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
-      },
-      {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Akhirnya, saya tidak pergi ke mana-mana.",
-          "before": "",
-          "after": "、どこにも行きませんでした。"
-        },
-        "choices": ["けっきょく", "ちょうど", "なかなか"],
-        "answer": "けっきょく",
-        "items": ["vocab:kekkyoku", "vocab:doko", "vocab:ikimasu"],
-        "bare": true
-      },
-      {
-        "id": "t16",
-        "type": "L04",
-        "prompt": {
-          "id": "Tepat saat saya mau keluar, ada gempa."
-        },
-        "choices": [
-          "出かけようとしたとき、地震がありました。",
-          "ちょうど家を出ようとしたとき、友だちが来ました。",
-          "寝ようとしたとき、家がゆれました。"
-        ],
-        "answer": "出かけようとしたとき、地震がありました。",
-        "items": [
-          "pattern:you-to-suru",
-          "vocab:dekakemasu",
-          "vocab:shimasu",
-          "vocab:toki",
-          "vocab:jishin",
-          "vocab:arimasu"
         ],
         "bare": true
       },
@@ -2581,19 +2597,12 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "子どものとき、毎日部屋をかたづけさせられました。",
-          "audioText": "こどものとき、まいにちへやをかたづけさせられました"
+          "jp": "じちかいの人に、ごみひろいをさせられました。",
+          "audioText": "じちかいのひとに、ごみひろいをさせられました"
         },
-        "tokens": ["Waktu", "kecil", "setiap", "hari", "saya", "disuruh", "membereskan", "kamar"],
-        "distractors": ["tangga", "gelap", "menang"],
-        "items": [
-          "pattern:shieki-ukemi",
-          "vocab:kodomo",
-          "vocab:toki",
-          "vocab:mainichi",
-          "vocab:heya",
-          "vocab:katazukemasu"
-        ],
+        "tokens": ["Saya", "disuruh", "orang", "perkumpulan", "warga", "memungut", "sampah"],
+        "distractors": ["dalam", "membuka", "minum"],
+        "items": ["pattern:shieki-ukemi", "vocab:jichikai", "vocab:gomihiroi", "vocab:shimasu"],
         "bare": true
       }
     ]

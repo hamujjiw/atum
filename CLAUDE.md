@@ -30,6 +30,7 @@ npm run build:artifact  # satu berkas pratinjau di dist-artifact/atum.html untuk
 npm run voice           # klip suara Azure Speech (AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION) ke src/assets/voice
 python3 tools/content-generator/audit.py   # audit konten tanpa menulis: kanji tanpa kartu, kata kana yang kanjinya sudah berkartu, kata, kosakata, dan kanji per kota dan unit
 python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npm run format
+python3 tools/content-generator/jembatan.py   # pemeriksa jembatan: beban per sesi dan unit naik paling banyak 30% (akhir kota ke awal kota berikutnya, dan antar-unit)
 python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar obrolan kucing
 python3 tools/scene-generator/kota.py src/assets/kota   # gambar ulang peron Hakata
 python3 tools/scene-generator/walk.py src/assets/kota   # gambar ulang plaza, yatai, Momochi beserta lapisan depannya, dan kartu kota (Hiroshima dan Okayama dari kartu_kota.py)

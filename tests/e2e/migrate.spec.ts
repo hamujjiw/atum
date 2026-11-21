@@ -1,7 +1,7 @@
 import { expect, test } from './base.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
-import { initialState, migrate } from '../../src/services/local/store.ts'
+import { initialState, migrate, splitUnits } from '../../src/services/local/store.ts'
 
 const done = { status: 'completed' as const, testScore: 0.9 }
 const lesson = { completedAt: 1, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
@@ -23,8 +23,8 @@ test('migrasi versi 9: unit Hiroshima yang dipecah dan ujian tahapnya', () => {
     'u3-l4': lesson,
     'u6-l3': { ...lesson, completedAt: null, sessionsDone: 1 },
   }
-  const next = migrate(state)
-  expect(next.user?.contentVersion).toBe(CURRICULUM_VERSION)
+  const next = splitUnits(state)
+  expect(next.user?.contentVersion).toBe(9)
   // Tamat unit lama berarti tamat kedua paruhnya.
   expect(next.progress.units.u3b).toEqual(done)
   expect(next.progress.units.u4b).toEqual(done)
@@ -43,5 +43,8 @@ test('migrasi versi 9: unit Hiroshima yang dipecah dan ujian tahapnya', () => {
   expect(next.progress.units['tiket-hiroshima']?.status).toBe('completed')
   expect(next.progress.units['tiket-okayama']).toBeUndefined()
   // Migrasi hanya sekali.
-  expect(migrate(next)).toEqual(next)
+  expect(splitUnits(next)).toEqual(next)
+  const current = migrate(next)
+  expect(current.user?.contentVersion).toBe(CURRICULUM_VERSION)
+  expect(migrate(current)).toEqual(current)
 })

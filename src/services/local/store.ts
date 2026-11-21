@@ -13,6 +13,7 @@ import { FIRST_UNIT } from '@/domain/city'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import type { AppState } from '../types'
 import fukuokaMap from '../../../content/migrations/fukuoka-v10.json' with { type: 'json' }
+import hiroshimaMap from '../../../content/migrations/hiroshima-v11.json' with { type: 'json' }
 import courseJson from '../../../content/stages.json' with { type: 'json' }
 
 const KEY = 'atum:v1'
@@ -94,7 +95,7 @@ const EXAM_PARENTS: Record<number, number[]> = {
  * pelajaran 3 dan 4 lama pindah ke paruh kedua, dan ujian tahap baru dianggap lulus kalau ujian lama yang
  * mencakup semua unitnya sudah lulus.
  */
-function splitUnits(state: AppState): AppState {
+export function splitUnits(state: AppState): AppState {
   const user = state.user
   if (!user || (user.contentVersion ?? 1) >= 9) return state
   const lessons = { ...state.progress.lessons }
@@ -130,38 +131,29 @@ interface CourseUnitLite {
   stage: number
   lessons: { id: string; sessions?: number }[]
 }
-const NEW_UNITS = (courseJson as unknown as Course).stages
-  .flatMap((stage) => stage.units as unknown as CourseUnitLite[])
-  .filter((unit) => unit.id in fukuokaMap.new)
-const NEW_STAGE_UNITS = fukuokaMap.stages as Record<string, string[]>
-const OLD_LESSON_ITEMS = fukuokaMap.oldLessons as Record<string, string[]>
-const NEW_LESSON_ITEMS = fukuokaMap.newLessons as Record<string, string[]>
+const COURSE_UNITS = (courseJson as unknown as Course).stages.flatMap(
+  (stage) => stage.units as unknown as CourseUnitLite[],
+)
 /** Kunci progres kota sesudah Fukuoka: pelajaran atau unit di Hiroshima dan seterusnya. */
 const LATER_CITY_KEY = /^(k[2-9]-|u\d+|cerita-k[2-9]-|cerita-u\d+)/
 
-/**
- * Versi 10: Fukuoka disusun ulang jadi `f-u1` sampai `f-u16` (id `k1-u*` tidak dipakai lagi). Yang sudah lewat
- * Fukuoka (tiket Hiroshima lulus atau ada progres di kota sesudahnya) mendapat semua unit, pelajaran, dan ujian
- * tahap baru. Yang masih di tengah Fukuoka mendapat pelajaran baru yang semua butir kenalannya sudah diajarkan di
- * pelajaran lama yang ia selesaikan, dan unit baru yang semua pelajarannya selesai. Hafalan SRS, XP, streak, koban, kostum, lencana, surat, dan riwayat tidak disentuh, kecuali
- * lencana `jago-katakana` yang dipetakan ke `penunjuk-jalan` (Tahap 19).
- */
-function remapFukuoka(state: AppState, now: number): AppState {
-  const user = state.user
-  if (!user || (user.contentVersion ?? 1) >= 10) return state
-  const lessons = { ...state.progress.lessons }
-  const units = { ...state.progress.units }
-  const oldKey = (id: string) => /^(cerita-)?k1-u\d+/.test(id)
+function remapCity(
+  progress: AppState['progress'],
+  table: typeof fukuokaMap | typeof hiroshimaMap,
+  oldKey: (id: string) => boolean,
+  past: boolean,
+  now: number,
+) {
+  const lessons = { ...progress.lessons }
+  const units = { ...progress.units }
+  const newUnits = COURSE_UNITS.filter((unit) => unit.id in table.new)
+  const newLessons = table.newLessons as Record<string, string[]>
   const taught = new Set<string>()
-  for (const [id, items] of Object.entries(OLD_LESSON_ITEMS)) {
+  for (const [id, items] of Object.entries(table.oldLessons)) {
     const unit = id.slice(0, id.lastIndexOf('-l'))
     if (lessons[id]?.completedAt != null || units[unit]?.status === 'completed')
       items.forEach((item) => taught.add(item))
   }
-  const past =
-    units['tiket-hiroshima']?.status === 'completed' ||
-    Object.keys(lessons).some((id) => LATER_CITY_KEY.test(id)) ||
-    Object.keys(units).some((id) => LATER_CITY_KEY.test(id))
   const completeLesson = (lesson: { id: string; sessions?: number }) => {
     const old = lessons[lesson.id]
     lessons[lesson.id] = {
@@ -173,12 +165,12 @@ function remapFukuoka(state: AppState, now: number): AppState {
     }
   }
   const finished = new Set<string>()
-  for (const unit of NEW_UNITS) {
+  for (const unit of newUnits) {
     // Pelajaran selesai kalau semua butir yang dikenalkannya sudah diajarkan di pelajaran lama yang selesai;
     // pelajaran tanpa butir baru (praktik) ikut selesai kalau semua pelajaran sebelumnya di unit itu selesai.
     let allDone = true
     for (const lesson of unit.lessons) {
-      const intro = NEW_LESSON_ITEMS[lesson.id] ?? []
+      const intro = newLessons[lesson.id] ?? []
       const done = past || (intro.length > 0 ? intro.every((item) => taught.has(item)) : allDone)
       if (done) completeLesson(lesson)
       else allDone = false
@@ -188,7 +180,7 @@ function remapFukuoka(state: AppState, now: number): AppState {
       finished.add(unit.id)
     }
   }
-  for (const [stage, ids] of Object.entries(NEW_STAGE_UNITS)) {
+  for (const [stage, ids] of Object.entries(table.stages)) {
     const exam = `tahap-${stage}-ujian`
     const passed = units[exam]?.status === 'completed'
     if (past) units[exam] = { status: 'completed', fromLegacy: true }
@@ -196,6 +188,25 @@ function remapFukuoka(state: AppState, now: number): AppState {
   }
   for (const id of Object.keys(lessons)) if (oldKey(id)) delete lessons[id]
   for (const id of Object.keys(units)) if (oldKey(id)) delete units[id]
+  return { ...progress, lessons, units }
+}
+
+/** Versi 10: Fukuoka disusun ulang jadi `f-u1` sampai `f-u16`. */
+function remapFukuoka(state: AppState, now: number): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= 10) return state
+  const { lessons, units } = state.progress
+  const past =
+    units['tiket-hiroshima']?.status === 'completed' ||
+    Object.keys(lessons).some((id) => LATER_CITY_KEY.test(id)) ||
+    Object.keys(units).some((id) => LATER_CITY_KEY.test(id))
+  const progress = remapCity(
+    state.progress,
+    fukuokaMap,
+    (id) => /^(cerita-)?k1-u\d+/.test(id),
+    past,
+    now,
+  )
   const badges = { ...user.badges }
   if (badges['jago-katakana' as never] !== undefined) {
     badges['penunjuk-jalan'] ??= badges['jago-katakana' as never]
@@ -211,8 +222,44 @@ function remapFukuoka(state: AppState, now: number): AppState {
     : user.onboarding
   return {
     ...state,
-    user: { ...user, contentVersion: CURRICULUM_VERSION, badges, onboarding },
-    progress: { ...state.progress, lessons, units },
+    user: { ...user, contentVersion: 10, badges, onboarding },
+    progress,
+  }
+}
+
+/** Versi 11: Hiroshima disusun ulang jadi `h-u1` sampai `h-u18`. */
+function remapHiroshima(state: AppState, now: number): AppState {
+  const user = state.user
+  if (!user || (user.contentVersion ?? 1) >= 11) return state
+  const { lessons, units, placement } = state.progress
+  const oldKey = (id: string) =>
+    Object.hasOwn(hiroshimaMap.old, id.replace(/^cerita-/, '').replace(/-l\d+$/, ''))
+  const laterCity = /^(cerita-)?k[2-9]-/
+  // Tiket ke Hiroshima menguji Fukuoka. Tiket ke Okayama menguji Hiroshima.
+  const past =
+    units['tiket-okayama']?.status === 'completed' ||
+    units['tiket-kobe']?.status === 'completed' ||
+    Object.keys(lessons).some((id) => laterCity.test(id)) ||
+    Object.keys(units).some((id) => laterCity.test(id))
+  const progress = remapCity(state.progress, hiroshimaMap, oldKey, past, now)
+  const startUnit =
+    COURSE_UNITS.find(
+      (unit) => unit.id in hiroshimaMap.new && progress.units[unit.id]?.status !== 'completed',
+    )?.id ??
+    COURSE_UNITS.find((unit) => unit.id.startsWith('k2-'))?.id ??
+    'h-u18'
+  const onboarding =
+    user.onboarding && oldKey(user.onboarding.startUnit)
+      ? { ...user.onboarding, startUnit }
+      : user.onboarding
+  return {
+    ...state,
+    user: { ...user, contentVersion: 11, onboarding },
+    progress: {
+      ...progress,
+      placement:
+        placement && oldKey(placement.result) ? { ...placement, result: startUnit } : placement,
+    },
   }
 }
 
@@ -265,7 +312,10 @@ function migrateCloset(state: AppState, now: number): AppState {
 
 export function migrate(input: AppState, now = Date.now()): AppState {
   const base = migrateCloset(
-    flagLegacyLessons(remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now)),
+    remapHiroshima(
+      flagLegacyLessons(remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now)),
+      now,
+    ),
     now,
   )
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)

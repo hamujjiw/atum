@@ -3,6 +3,7 @@ import { migrate } from '../../src/services/local/store'
 import { initialState } from '../../src/services/local/store'
 import map from '../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import type { AppState } from '../../src/services/types'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel'
 
 const NOW = 1_800_000_000_000
 
@@ -81,7 +82,7 @@ for (const n of [4, 8]) {
     expect((next.user!.badges as Record<string, number>)['penunjuk-jalan']).toBe(123)
     expect((next.user!.badges as Record<string, number>)['jago-katakana']).toBeUndefined()
     expect(next.user!.onboarding?.startUnit).toBe('f-u1')
-    expect(next.user!.contentVersion).toBe(10)
+    expect(next.user!.contentVersion).toBe(CURRICULUM_VERSION)
     expect(next.srs.items['vocab:mizu']).toBeDefined()
   })
 }
@@ -104,5 +105,5 @@ test('pengguna baru tanpa progres tidak mendapat unit selesai', () => {
     NOW,
   )
   expect(Object.keys(next.progress.units)).toEqual([])
-  expect(next.user!.contentVersion).toBe(10)
+  expect(next.user!.contentVersion).toBe(CURRICULUM_VERSION)
 })

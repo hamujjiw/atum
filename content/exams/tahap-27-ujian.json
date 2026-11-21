@@ -86,7 +86,7 @@
       "prompt": {
         "id": "pas, tepat"
       },
-      "choices": ["ちょうど", "けっきょく", "いやいや"],
+      "choices": ["ちょうど", "いやいや", "けっきょく"],
       "answer": "ちょうど",
       "items": ["vocab:choudo"]
     },
@@ -94,168 +94,172 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Saya memungut sampah di taman.",
-        "before": "こうえんで、",
-        "after": "をしました。"
+        "id": "Kalau tidak paham, silakan tanya ke guru.",
+        "before": "わからない場合は、",
+        "after": "に聞いてください。"
       },
-      "choices": ["ごみひろい", "くさとり", "あとかたづけ"],
-      "answer": "ごみひろい",
-      "items": ["vocab:kouen", "vocab:gomihiroi", "vocab:shimasu"]
+      "choices": ["先生", "くさとり", "ラジオたいそう"],
+      "answer": "先生",
+      "items": [
+        "pattern:baai",
+        "pattern:te-kudasai",
+        "vocab:wakarimasu",
+        "vocab:sensei",
+        "vocab:kikimasu"
+      ]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Saya disuruh beres-beres sesudah acara."
+        "id": "Sebaiknya tidur lebih awal."
       },
-      "tokens": ["イベント", "の", "あとかたづけ", "を", "させられました"],
-      "distractors": ["ラジオたいそう", "なら"],
-      "items": ["pattern:shieki-ukemi", "vocab:ibento", "vocab:atokatazuke", "vocab:shimasu"]
+      "tokens": ["早く", "寝た", "ほう", "が", "いいです"],
+      "distractors": ["ラジオたいそう", "で"],
+      "items": ["pattern:ta-hou-ga-ii", "vocab:nemasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Cepat, selamatkan diri!"
+        "id": "Akhirnya saya disuruh menunggu sampai dua jam."
       },
       "choices": [
-        "早く逃げてください。",
-        "今日は早く帰らせてください。",
-        "落ち着いて、非常口から逃げてください。"
+        "けっきょく、二時間も待たされました。",
+        "けっきょく、どこにも行きませんでした。",
+        "友だちに一時間も待たされました。"
       ],
-      "answer": "早く逃げてください。",
-      "items": ["pattern:te-kudasai", "vocab:nigemasu"]
+      "answer": "けっきょく、二時間も待たされました。",
+      "items": ["pattern:shieki-ukemi-tanpen", "vocab:kekkyoku", "vocab:machimasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "いま、じしんがあったとしたら、どこへにげますか",
-      "choices": [
-        "今、地震があったとしたら、どこへ逃げますか。",
-        "夜、地震があったとしたら、どうしますか。",
-        "地震があったとしたら、ひなんじょへ行きます。"
-      ],
-      "answer": "今、地震があったとしたら、どこへ逃げますか。",
-      "items": [
-        "pattern:toshitara",
-        "vocab:ima",
-        "vocab:jishin",
-        "vocab:arimasu",
-        "vocab:doko",
-        "vocab:nigemasu"
-      ]
+      "audioText": "ひじょうぐちはどこですか",
+      "choices": ["非常口はどこですか。", "コンビニはどこですか。", "出口はどこですか。"],
+      "answer": "非常口はどこですか。",
+      "items": ["vocab:hijouguchi", "vocab:doko"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "友だちに一時間も待たされました。",
-        "audioText": "ともだちにいちじかんもまたされました"
+        "jp": "エレベーターが動かないそうです。",
+        "audioText": "エレベーターがうごかないそうです"
       },
-      "tokens": ["Teman", "membuat", "saya", "menunggu", "sampai", "satu", "jam"],
-      "distractors": ["setengah", "sepuluh", "menyenangkan"],
-      "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"]
+      "tokens": ["Katanya", "liftnya", "tidak", "jalan"],
+      "distractors": ["anjing", "kulkas", "gunting"],
+      "items": ["pattern:sou-denbun", "vocab:erebeetaa", "vocab:ugokimasu", "vocab:soudesu"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "みんなで、あとかたづけをしましょう。",
-        "audioText": "みんなで、あとかたづけをしましょう"
+        "jp": "出かけようとしたとき、地震がありました。",
+        "audioText": "でかけようとしたとき、じしんがありました"
       },
       "choices": [
-        "Ayo kita beres-beres bersama.",
-        "Saya disuruh menyanyi di depan semua orang.",
-        "Saya memungut sampah di taman."
+        "Tepat saat saya mau keluar, ada gempa.",
+        "Tepat saat saya mau tidur, rumahnya berguncang.",
+        "Pas saya mau keluar rumah, teman datang."
       ],
-      "answer": "Ayo kita beres-beres bersama.",
-      "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
+      "answer": "Tepat saat saya mau keluar, ada gempa.",
+      "items": [
+        "pattern:you-to-suru",
+        "vocab:dekakemasu",
+        "vocab:shimasu",
+        "vocab:toki",
+        "vocab:jishin",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Akhir pekan ini saya berencana pergi ke Kobe."
+        "id": "Apakah jalan ini aman?"
       },
-      "tokens": ["しゅうまつ", "こうべ", "へ", "行こう", "と", "思って", "います"],
-      "distractors": ["そのとき", "な"],
-      "items": [
-        "pattern:you-to-omoimasu",
-        "vocab:shuumatsu",
-        "vocab:ikimasu",
-        "vocab:omoimasu",
-        "vocab:imasu"
-      ]
+      "tokens": ["この", "道", "は", "安全", "です", "か"],
+      "distractors": ["ならびます", "ところです"],
+      "items": ["vocab:kono", "vocab:michi", "vocab:anzen"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Kita seharusnya lari ke tempat evakuasi.",
+        "id": "Kamu kelihatan capek, ya.",
         "before": "",
-        "after": "へ逃げるべきです。"
+        "after": "いますね。"
       },
-      "choices": ["ひなんじょ", "ごみひろい", "くさとり"],
-      "answer": "ひなんじょ",
-      "items": ["pattern:beki", "vocab:hinanjo", "vocab:nigemasu"]
+      "choices": ["つかれて", "まかせて", "かたづけて"],
+      "answer": "つかれて",
+      "items": ["pattern:te-imasu", "pattern:ne", "vocab:tsukaremasu", "vocab:imasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "かいだんは、ひじょうぐちのとなりにあります",
+      "audioText": "きょうは、みなとのちかくでぼうさいのくんれんがありました",
       "choices": [
-        "かいだんは、非常口の隣にあります。",
-        "トイレはエレベーターの右にあります。",
-        "駅は学校の前にあります。"
+        "今日は、港の近くでぼうさいのくんれんがありました。",
+        "ゆれているときは、窓の近くにいるべきではありません。",
+        "駅の前で事故がありました。"
       ],
-      "answer": "かいだんは、非常口の隣にあります。",
-      "items": ["vocab:kaidan", "vocab:hijouguchi", "vocab:tonari", "vocab:arimasu"]
+      "answer": "今日は、港の近くでぼうさいのくんれんがありました。",
+      "items": [
+        "vocab:kyou",
+        "vocab:minato",
+        "vocab:chikai",
+        "vocab:bousai",
+        "vocab:kunren",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Tolong bereskan meja."
+        "id": "Ayo kita beres-beres bersama."
       },
       "choices": [
-        "つくえの上をかたづけてください。",
-        "けいじばんのお知らせを見てください。",
-        "地震の場合は、つくえの下にかくれてください。"
+        "みんなで、あとかたづけをしましょう。",
+        "イベントのあとかたづけをさせられました。",
+        "みんなの前で歌わされました。"
       ],
-      "answer": "つくえの上をかたづけてください。",
-      "items": ["pattern:te-kudasai", "vocab:tsukue", "vocab:ue", "vocab:katazukemasu"]
+      "answer": "みんなで、あとかたづけをしましょう。",
+      "items": ["pattern:mashou", "vocab:atokatazuke", "vocab:shimasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "みんな、ぼうさいについて知るべきです。",
-        "audioText": "みんな、ぼうさいについてしるべきです"
+        "jp": "きのう、小さい地震がありました。",
+        "audioText": "きのう、ちいさいじしんがありました"
       },
       "choices": [
-        "Semua orang seharusnya tahu soal siaga bencana.",
-        "Semua orang seharusnya ikut latihannya.",
-        "Saya ingin tahu lebih banyak tentang Kobe."
+        "Kemarin ada gempa kecil.",
+        "Tepat saat saya mau keluar, ada gempa.",
+        "Sejak kemarin saya batuk."
       ],
-      "answer": "Semua orang seharusnya tahu soal siaga bencana.",
-      "items": ["pattern:beki", "pattern:nitsuite", "vocab:bousai", "vocab:shirimasu"]
+      "answer": "Kemarin ada gempa kecil.",
+      "items": ["vocab:kinou", "vocab:chiisai", "vocab:jishin", "vocab:arimasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Saya disuruh ibu membersihkan kamar.",
-        "before": "",
-        "after": "は母に部屋を掃除させられました。"
+        "id": "Waktu kecil, setiap pagi saya disuruh ikut senam radio.",
+        "before": "子どものとき、毎朝",
+        "after": "をさせられました。"
       },
-      "choices": ["私", "ラジオたいそう", "あとかたづけ"],
-      "answer": "私",
+      "choices": ["ラジオたいそう", "くさとり", "ごみひろい"],
+      "answer": "ラジオたいそう",
       "items": [
         "pattern:shieki-ukemi",
-        "vocab:watashi",
-        "vocab:haha",
-        "vocab:heya",
-        "vocab:soujishimasu"
+        "vocab:kodomo",
+        "vocab:toki",
+        "vocab:maiasa",
+        "vocab:rajiotaisou",
+        "vocab:shimasu"
       ],
       "bare": true
     },
@@ -263,50 +267,50 @@
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Tenang saja. Ini cuma latihan."
+        "id": "Waktu kecil, setiap hari saya disuruh membereskan kamar."
       },
       "choices": [
-        "だいじょうぶです。くんれんですよ。",
-        "だいじょうぶですよ。",
-        "レシートはだいじょうぶです。"
+        "子どものとき、毎日部屋をかたづけさせられました。",
+        "子どものとき、毎朝ラジオたいそうをさせられました。",
+        "子どものとき、さかなを食べさせられました。"
       ],
-      "answer": "だいじょうぶです。くんれんですよ。",
-      "items": ["vocab:daijoubu", "vocab:kunren"],
+      "answer": "子どものとき、毎日部屋をかたづけさせられました。",
+      "items": [
+        "pattern:shieki-ukemi",
+        "vocab:kodomo",
+        "vocab:toki",
+        "vocab:mainichi",
+        "vocab:heya",
+        "vocab:katazukemasu"
+      ],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "ペットボトルの水を買っておきます。",
-        "audioText": "ペットボトルのみずをかっておきます"
+        "jp": "友だちに一時間も待たされました。",
+        "audioText": "ともだちにいちじかんもまたされました"
       },
-      "tokens": ["Saya", "beli", "air", "botol", "untuk", "persiapan"],
-      "distractors": ["mencuri", "enak", "duduk"],
-      "items": ["pattern:te-okimasu", "vocab:pettobotoru", "vocab:mizu", "vocab:kaimasu"],
+      "tokens": ["Teman", "membuat", "saya", "menunggu", "sampai", "satu", "jam"],
+      "distractors": ["menghubungi", "itu", "menyenangkan"],
+      "items": ["pattern:shieki-ukemi-tanpen", "vocab:tomodachi", "vocab:machimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "今、地震があったとしたら、どこへ逃げますか。",
-        "audioText": "いま、じしんがあったとしたら、どこへにげますか"
+        "jp": "朝からくさとりをさせられたんです。",
+        "audioText": "あさからくさとりをさせられたんです"
       },
       "choices": [
-        "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-        "Seandainya ada gempa malam-malam, kamu mau bagaimana?",
-        "Seandainya ada gempa, saya pergi ke tempat evakuasi."
+        "Dari pagi saya disuruh mencabut rumput.",
+        "Minggu pagi, saya disuruh mencabut rumput.",
+        "Saya mencabut rumput dengan ogah-ogahan."
       ],
-      "answer": "Seandainya sekarang ada gempa, kamu mau lari ke mana?",
-      "items": [
-        "pattern:toshitara",
-        "vocab:ima",
-        "vocab:jishin",
-        "vocab:arimasu",
-        "vocab:doko",
-        "vocab:nigemasu"
-      ],
+      "answer": "Dari pagi saya disuruh mencabut rumput.",
+      "items": ["pattern:shieki-ukemi", "vocab:asa", "vocab:kusatori", "vocab:shimasu"],
       "bare": true
     }
   ]

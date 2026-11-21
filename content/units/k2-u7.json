@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "kastil"
               },
-              "choices": ["お城", "おもしろい", "大人", "ボタン"],
+              "choices": ["お城", "いしゃ", "新しい", "学生"],
               "answer": "お城",
               "items": ["vocab:oshiro"]
             },
@@ -45,8 +45,8 @@
               },
               "choices": [
                 "Kalau tombol ini ditekan, pintunya terbuka.",
-                "Kalau tombol ini ditekan, tiketnya keluar.",
-                "Tolong minum obat ini."
+                "Kalau menekan tombol ini, tiketnya keluar.",
+                "Tolong tekan tombol ini."
               ],
               "answer": "Kalau tombol ini ditekan, pintunya terbuka.",
               "items": [
@@ -65,59 +65,30 @@
                 "id": "Kalau ada waktu, saya ingin ke Kurashiki."
               },
               "tokens": ["時間", "が", "あれば", "くらしき", "へ", "行きたい", "です"],
-              "distractors": ["お城", "まで"],
+              "distractors": ["お城", "は"],
               "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kalau murah, saya beli.",
-                "before": "安ければ、",
-                "after": "。"
+                "id": "Kalau hujan, saya di rumah saja.",
+                "before": "雨が",
+                "after": "、うちにいます。"
               },
-              "choices": ["買います", "りゅうがくします", "読みます"],
-              "answer": "買います",
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+              "choices": ["ふれば", "入れれば", "すれば"],
+              "answer": "ふれば",
+              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Kalau hujan, saya di rumah saja."
+                "id": "Kalau jalan lurus, ada kastil."
               },
-              "choices": [
-                "雨がふれば、うちにいます。",
-                "雨がふっていますから、うちでテレビを見ます。",
-                "ここに犬がいます。"
-              ],
-              "answer": "雨がふれば、うちにいます。",
-              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "まっすぐ行けば、お城があります。",
-                "audioText": "まっすぐいけば、おしろがあります"
-              },
-              "tokens": ["Kalau", "jalan", "lurus", "ada", "kastil"],
-              "distractors": ["mengantuk", "nama", "bawah"],
-              "items": [
-                "pattern:ba",
-                "vocab:massugu",
-                "vocab:ikimasu",
-                "vocab:oshiro",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "まっすぐいけば、おしろがあります",
               "choices": [
                 "まっすぐ行けば、お城があります。",
-                "まっすぐ行くと、こうえんがあります。",
+                "まっすぐ行くと、駅があります。",
                 "天気がよければ、お城へ行きましょう。"
               ],
               "answer": "まっすぐ行けば、お城があります。",
@@ -130,54 +101,48 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "安ければ、買います。",
+                "audioText": "やすければ、かいます"
+              },
+              "tokens": ["Kalau", "murah", "saya", "beli"],
+              "distractors": ["kastil", "pesawat", "apel"],
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "あめがふれば、うちにいます",
+              "choices": [
+                "雨がふれば、うちにいます。",
+                "雨ですから、うちにいます。",
+                "雨がふったら、うちでえいがを見ましょう。"
+              ],
+              "answer": "雨がふれば、うちにいます。",
+              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kalau hujan, saya di rumah saja.",
+                "id": "Kalau ada waktu, saya ingin ke Kurashiki.",
                 "before": "",
-                "after": "がふれば、うちにいます。"
+                "after": "があれば、くらしきへ行きたいです。"
               },
-              "choices": ["雨", "お城", "広島"],
-              "answer": "雨",
-              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
+              "choices": ["時間", "お城", "かいさつ"],
+              "answer": "時間",
+              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kalau murah, saya beli."
-              },
-              "tokens": ["安ければ", "買います"],
-              "distractors": ["お城", "より"],
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "時間があれば、くらしきへ行きたいです。",
-                "audioText": "じかんがあれば、くらしきへいきたいです"
-              },
-              "choices": [
-                "Kalau ada waktu, saya ingin ke Kurashiki.",
-                "Seandainya ada waktu, saya ingin pulang kampung.",
-                "Saya ingin pergi ke pantai."
-              ],
-              "answer": "Kalau ada waktu, saya ingin ke Kurashiki.",
-              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
                 "id": "Kalau tombol ini ditekan, pintunya terbuka."
               },
-              "choices": [
-                "このボタンをおせば、ドアが開きます。",
-                "このボタンをおすと、きっぷが出ます。",
-                "すしを食べたことがありますか。"
-              ],
-              "answer": "このボタンをおせば、ドアが開きます。",
+              "tokens": ["この", "ボタン", "を", "おせば", "ドア", "が", "開きます"],
+              "distractors": ["お城", "います"],
               "items": [
                 "pattern:ba",
                 "vocab:kono",
@@ -185,19 +150,54 @@
                 "vocab:oshimasu",
                 "vocab:doa",
                 "vocab:akimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "安ければ、買います。",
+                "audioText": "やすければ、かいます"
+              },
+              "choices": [
+                "Kalau murah, saya beli.",
+                "Saya mau beli tiket. Bagaimana caranya?",
+                "Kamu mau beli apa di supermarket?"
               ],
+              "answer": "Kalau murah, saya beli.",
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau murah, saya beli."
+              },
+              "choices": [
+                "安ければ、買います。",
+                "りんごをいくつ買いますか。",
+                "すみません、電車のきっぷはどうやって買いますか。"
+              ],
+              "answer": "安ければ、買います。",
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "安ければ、買います。",
-                "audioText": "やすければ、かいます"
+                "jp": "まっすぐ行けば、お城があります。",
+                "audioText": "まっすぐいけば、おしろがあります"
               },
-              "tokens": ["Kalau", "murah", "saya", "beli"],
-              "distractors": ["kastil", "menu", "bawah"],
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"],
+              "tokens": ["Kalau", "jalan", "lurus", "ada", "kastil"],
+              "distractors": ["sangat", "perut", "murah"],
+              "items": [
+                "pattern:ba",
+                "vocab:massugu",
+                "vocab:ikimasu",
+                "vocab:oshiro",
+                "vocab:arimasu"
+              ],
               "bare": true
             }
           ]
@@ -211,7 +211,7 @@
               "prompt": {
                 "id": "bergegas"
               },
-              "choices": ["急ぎます", "お城", "あたま", "まど"],
+              "choices": ["急ぎます", "お城", "犬", "一"],
               "answer": "急ぎます",
               "items": ["vocab:isogimasu"]
             },
@@ -222,7 +222,7 @@
               "prompt": {
                 "id": "kabar, kontak"
               },
-              "choices": ["れんらく", "急ぎます", "お城", "書きます"],
+              "choices": ["れんらく", "お城", "急ぎます", "しずか"],
               "answer": "れんらく",
               "items": ["vocab:renraku"]
             },
@@ -235,8 +235,8 @@
               },
               "choices": [
                 "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
-                "Kuncinya ada di atas meja lho.",
-                "Payung saya ketinggalan di kereta."
+                "Di Miyajima ada gunung, lho.",
+                "Kalau hujan, saya di rumah saja."
               ],
               "answer": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
               "items": [
@@ -250,36 +250,10 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kalau mahal, saya tidak beli."
-              },
-              "tokens": ["高ければ", "買いません"],
-              "distractors": ["お城", "こと"],
-              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau tidak ada kabar, saya duluan.",
-                "before": "",
-                "after": "がなければ、先に行きます。"
-              },
-              "choices": ["れんらく", "お城", "キャンプ"],
-              "answer": "れんらく",
-              "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
                 "id": "Kalau cuacanya bagus, ayo ke kastil."
               },
-              "choices": [
-                "天気がよければ、お城へ行きましょう。",
-                "時間があれば、くらしきへ行きたいです。",
-                "まっすぐ行けば、お城があります。"
-              ],
-              "answer": "天気がよければ、お城へ行きましょう。",
+              "tokens": ["天気", "が", "よければ", "お城", "へ", "行きましょう"],
+              "distractors": ["急ぎます", "よ"],
               "items": [
                 "pattern:ba",
                 "pattern:mashou",
@@ -290,26 +264,40 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q5",
+              "type": "L09",
               "prompt": {
-                "jp": "急ごう。",
-                "audioText": "いそごう"
+                "id": "Kalau tidak ada kabar, saya duluan.",
+                "before": "",
+                "after": "がなければ、先に行きます。"
               },
-              "tokens": ["Ayo", "cepat"],
-              "distractors": ["kastil", "suka", "penghapus"],
+              "choices": ["れんらく", "お城", "えいご"],
+              "answer": "れんらく",
+              "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Ayo cepat."
+              },
+              "choices": [
+                "急ごう。",
+                "天気がよければ、お城へ行きましょう。",
+                "雨がふれば、うちにいます。"
+              ],
+              "answer": "急ごう。",
               "items": ["vocab:isogimasu"]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "このボタンをおせば、ドアがあきます",
-              "choices": [
-                "このボタンをおせば、ドアが開きます。",
-                "このボタンをおすと、きっぷが出ます。",
-                "日本語でまんがを読んだことがあります。"
-              ],
-              "answer": "このボタンをおせば、ドアが開きます。",
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "このボタンをおせば、ドアが開きます。",
+                "audioText": "このボタンをおせば、ドアがあきます"
+              },
+              "tokens": ["Kalau", "tombol", "ini", "ditekan", "pintunya", "terbuka"],
+              "distractors": ["bergegas", "kastil", "meminjamkan"],
               "items": [
                 "pattern:ba",
                 "vocab:kono",
@@ -320,20 +308,34 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "たかければ、かいません",
+              "choices": [
+                "高ければ、買いません。",
+                "このボタンをおせば、ドアが開きます。",
+                "急ごう。"
+              ],
+              "answer": "高ければ、買いません。",
+              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
-                "before": "",
-                "after": "、電車におくれますよ。"
+                "id": "Kalau cuacanya bagus, ayo ke kastil.",
+                "before": "天気がよければ、",
+                "after": "へ行きましょう。"
               },
-              "choices": ["急がなければ", "おくらなければ", "帰らなければ"],
-              "answer": "急がなければ",
+              "choices": ["お城", "れんらく", "アニメ"],
+              "answer": "お城",
               "items": [
-                "pattern:nakereba-joken",
-                "vocab:isogimasu",
-                "vocab:densha",
-                "vocab:okuremasu"
+                "pattern:ba",
+                "pattern:mashou",
+                "vocab:tenki",
+                "vocab:ii",
+                "vocab:oshiro",
+                "vocab:ikimasu"
               ]
             },
             {
@@ -343,7 +345,7 @@
                 "id": "Kalau tombol ini ditekan, pintunya terbuka."
               },
               "tokens": ["この", "ボタン", "を", "おせば", "ドア", "が", "開きます"],
-              "distractors": ["お城", "でしょう"],
+              "distractors": ["急ぎます", "は"],
               "items": [
                 "pattern:ba",
                 "vocab:kono",
@@ -362,8 +364,8 @@
               },
               "choices": [
                 "Ayo cepat.",
-                "Kalau murah, saya beli.",
-                "Kalau tombol ini ditekan, pintunya terbuka."
+                "Kalau tombol ini ditekan, pintunya terbuka.",
+                "Kalau ada waktu, saya ingin ke Kurashiki."
               ],
               "answer": "Ayo cepat.",
               "items": ["vocab:isogimasu"],
@@ -373,20 +375,15 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Kalau tidak ada kabar, saya duluan."
+                "id": "Kalau mahal, saya tidak beli."
               },
               "choices": [
-                "れんらくがなければ、先に行きます。",
-                "雨がふっているから、タクシーで行きます。",
-                "雨がふっても、行きます。"
+                "高ければ、買いません。",
+                "まっすぐ行けば、お城があります。",
+                "このボタンをおせば、ドアが開きます。"
               ],
-              "answer": "れんらくがなければ、先に行きます。",
-              "items": [
-                "pattern:nakereba-joken",
-                "vocab:renraku",
-                "vocab:arimasu",
-                "vocab:ikimasu"
-              ],
+              "answer": "高ければ、買いません。",
+              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -397,22 +394,93 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Kalau tidak ada kabar, saya duluan."
+                "id": "Kalau murah, saya beli."
               },
-              "tokens": ["れんらく", "が", "なければ", "先に", "行きます"],
-              "distractors": ["お城", "や"],
-              "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
+              "tokens": ["安ければ", "買います"],
+              "distractors": ["急ぎます", "より"],
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
             },
             {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Kalau jalan lurus, ada kastil.",
-                "before": "まっすぐ行けば、",
-                "after": "があります。"
+                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
+                "before": "",
+                "after": "、電車におくれますよ。"
               },
-              "choices": ["お城", "れんらく", "ケータイ"],
-              "answer": "お城",
+              "choices": ["急がなければ", "買わなければ", "言わなければ"],
+              "answer": "急がなければ",
+              "items": [
+                "pattern:nakereba-joken",
+                "vocab:isogimasu",
+                "vocab:densha",
+                "vocab:okuremasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau mahal, saya tidak beli."
+              },
+              "choices": [
+                "高ければ、買いません。",
+                "時間があれば、くらしきへ行きたいです。",
+                "天気がよければ、お城へ行きましょう。"
+              ],
+              "answer": "高ければ、買いません。",
+              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "天気がよければ、お城へ行きましょう。",
+                "audioText": "てんきがよければ、おしろへいきましょう"
+              },
+              "tokens": ["Kalau", "cuacanya", "bagus", "ayo", "ke", "kastil"],
+              "distractors": ["bergegas", "rekomendasi", "sesuatu"],
+              "items": [
+                "pattern:ba",
+                "pattern:mashou",
+                "vocab:tenki",
+                "vocab:ii",
+                "vocab:oshiro",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "あめがふれば、うちにいます",
+              "choices": [
+                "雨がふれば、うちにいます。",
+                "雨ですから、うちにいます。",
+                "へやにねこがいます。"
+              ],
+              "answer": "雨がふれば、うちにいます。",
+              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau tidak ada kabar, saya duluan.",
+                "before": "",
+                "after": "がなければ、先に行きます。"
+              },
+              "choices": ["れんらく", "お城", "ボタン"],
+              "answer": "れんらく",
+              "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Kalau jalan lurus, ada kastil."
+              },
+              "tokens": ["まっすぐ", "行けば", "お城", "が", "あります"],
+              "distractors": ["急ぎます", "よ"],
               "items": [
                 "pattern:ba",
                 "vocab:massugu",
@@ -422,34 +490,30 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "れんらくがなければ、先に行きます。",
+                "audioText": "れんらくがなければ、さきにいきます"
+              },
+              "choices": [
+                "Kalau tidak ada kabar, saya duluan.",
+                "Walaupun hujan, saya tetap pergi.",
+                "Kalau lampunya hijau, kita jalan."
+              ],
+              "answer": "Kalau tidak ada kabar, saya duluan.",
+              "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Kalau murah, saya beli."
+                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho."
               },
-              "choices": ["安ければ、買います。", "みかんをいくつ買いますか。", "水を買います。"],
-              "answer": "安ければ、買います。",
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "雨がふれば、うちにいます。",
-                "audioText": "あめがふれば、うちにいます"
-              },
-              "tokens": ["Kalau", "hujan", "saya", "di", "rumah", "saja"],
-              "distractors": ["bergegas", "kastil", "menyeberang"],
-              "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "いそがなければ、でんしゃにおくれますよ",
               "choices": [
                 "急がなければ、電車におくれますよ。",
-                "電車にかさをわすれました。",
-                "ねこはベッドの上にいますよ。"
+                "みやじまに山がありますよ。",
+                "雨がふれば、うちにいます。"
               ],
               "answer": "急がなければ、電車におくれますよ。",
               "items": [
@@ -460,120 +524,41 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau cuacanya bagus, ayo ke kastil.",
-                "before": "天気がよければ、",
-                "after": "へ行きましょう。"
-              },
-              "choices": ["お城", "れんらく", "かぶき"],
-              "answer": "お城",
-              "items": [
-                "pattern:ba",
-                "pattern:mashou",
-                "vocab:tenki",
-                "vocab:ii",
-                "vocab:oshiro",
-                "vocab:ikimasu"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Kalau mahal, saya tidak beli."
-              },
-              "tokens": ["高ければ", "買いません"],
-              "distractors": ["れんらく", "ください"],
-              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "まっすぐ行けば、お城があります。",
-                "audioText": "まっすぐいけば、おしろがあります"
-              },
-              "choices": [
-                "Kalau jalan lurus, ada kastil.",
-                "Kalau jalan lurus, ada taman.",
-                "Kalau cuacanya bagus, ayo ke kastil."
-              ],
-              "answer": "Kalau jalan lurus, ada kastil.",
-              "items": [
-                "pattern:ba",
-                "vocab:massugu",
-                "vocab:ikimasu",
-                "vocab:oshiro",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau mahal, saya tidak beli."
-              },
-              "choices": [
-                "高ければ、買いません。",
-                "このボタンをおせば、ドアが開きます。",
-                "急がなければ、電車におくれますよ。"
-              ],
-              "answer": "高ければ、買いません。",
-              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
-            },
-            {
               "id": "q10",
               "type": "L02",
-              "audioText": "てんきがよければ、おしろへいきましょう",
-              "choices": [
-                "天気がよければ、お城へ行きましょう。",
-                "まっすぐ行けば、お城があります。",
-                "時間があれば、くらしきへ行きたいです。"
-              ],
-              "answer": "天気がよければ、お城へ行きましょう。",
-              "items": [
-                "pattern:ba",
-                "pattern:mashou",
-                "vocab:tenki",
-                "vocab:ii",
-                "vocab:oshiro",
-                "vocab:ikimasu"
-              ]
+              "audioText": "たかければ、かいません",
+              "choices": ["高ければ、買いません。", "まっすぐ行けば、お城があります。", "急ごう。"],
+              "answer": "高ければ、買いません。",
+              "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "急がなければ、電車におくれますよ。",
-                "audioText": "いそがなければ、でんしゃにおくれますよ"
+                "jp": "安ければ、買います。",
+                "audioText": "やすければ、かいます"
               },
-              "tokens": ["Kalau", "tidak", "bergegas", "nanti", "ketinggalan", "kereta", "lho"],
-              "distractors": ["kastil", "anak", "kimono"],
-              "items": [
-                "pattern:nakereba-joken",
-                "vocab:isogimasu",
-                "vocab:densha",
-                "vocab:okuremasu"
-              ],
+              "tokens": ["Kalau", "murah", "saya", "beli"],
+              "distractors": ["kastil", "bergegas", "datang"],
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Kalau tidak ada kabar, saya duluan.",
-                "before": "",
-                "after": "がなければ、先に行きます。"
+                "id": "Kalau jalan lurus, ada kastil.",
+                "before": "まっすぐ行けば、",
+                "after": "があります。"
               },
-              "choices": ["れんらく", "お城", "山"],
-              "answer": "れんらく",
+              "choices": ["お城", "れんらく", "デパート"],
+              "answer": "お城",
               "items": [
-                "pattern:nakereba-joken",
-                "vocab:renraku",
-                "vocab:arimasu",
-                "vocab:ikimasu"
+                "pattern:ba",
+                "vocab:massugu",
+                "vocab:ikimasu",
+                "vocab:oshiro",
+                "vocab:arimasu"
               ],
               "bare": true
             }
@@ -626,11 +611,7 @@
               "prompt": {
                 "id": "Ayo cepat."
               },
-              "choices": [
-                "急ごう。",
-                "どうすればいいですか。",
-                "天気がよければ、お城へ行きましょう。"
-              ],
+              "choices": ["急ごう。", "雨がふれば、うちにいます。", "高ければ、買いません。"],
               "answer": "急ごう。",
               "items": ["vocab:isogimasu"]
             },
@@ -642,7 +623,7 @@
                 "before": "",
                 "after": "がなければ、先に行きます。"
               },
-              "choices": ["れんらく", "お城", "バス"],
+              "choices": ["れんらく", "お城", "のど"],
               "answer": "れんらく",
               "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"]
             },
@@ -650,53 +631,30 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Naik bus itu saja."
+                "id": "Beli di stasiun saja."
               },
-              "tokens": ["あの", "バス", "に", "乗れば", "いいです"],
-              "distractors": ["お城", "を"],
-              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
+              "tokens": ["駅", "で", "買えば", "いいです", "よ"],
+              "distractors": ["急ぎます", "います"],
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Beli di stasiun saja.",
+                "id": "Tiketnya sebaiknya dibeli di mana?",
                 "before": "",
-                "after": "で買えばいいですよ。"
+                "after": "はどこで買えばいいですか。"
               },
-              "choices": ["駅", "こうえん", "びょういん"],
-              "answer": "駅",
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+              "choices": ["きっぷ", "れんらく", "お城"],
+              "answer": "きっぷ",
+              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Tiketnya sebaiknya dibeli di mana?"
+                "id": "Naik bus itu saja."
               },
-              "choices": [
-                "きっぷはどこで買えばいいですか。",
-                "どこできっぷを買いますか。",
-                "駅で買えばいいですよ。"
-              ],
-              "answer": "きっぷはどこで買えばいいですか。",
-              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "どのバスに乗ればいいですか。",
-                "audioText": "どのバスにのればいいですか"
-              },
-              "tokens": ["Sebaiknya", "naik", "bus", "yang", "mana"],
-              "distractors": ["kastil", "bergegas", "meminjam"],
-              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "あのバスにのればいいです",
               "choices": [
                 "あのバスに乗ればいいです。",
                 "どのバスに乗ればいいですか。",
@@ -706,56 +664,79 @@
               "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "どのバスに乗ればいいですか。",
+                "audioText": "どのバスにのればいいですか"
+              },
+              "tokens": ["Sebaiknya", "naik", "bus", "yang", "mana"],
+              "distractors": ["bergegas", "kastil", "buku"],
+              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "どうすればいいですか",
+              "choices": [
+                "どうすればいいですか。",
+                "だれにれんらくすればいいですか。",
+                "どのバスに乗ればいいですか。"
+              ],
+              "answer": "どうすればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
+            },
+            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Sebaiknya naik bus yang mana?",
-                "before": "どのバスに",
-                "after": "いいですか。"
+                "id": "Naik bus itu saja.",
+                "before": "あの",
+                "after": "に乗ればいいです。"
               },
-              "choices": ["乗れば", "おせば", "入れれば"],
-              "answer": "乗れば",
-              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
+              "choices": ["バス", "タクシー", "じてんしゃ"],
+              "answer": "バス",
+              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Beli di stasiun saja."
+                "id": "Tiketnya sebaiknya dibeli di mana?"
               },
-              "tokens": ["駅", "で", "買えば", "いいです", "よ"],
-              "distractors": ["急ぎます", "んです"],
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+              "tokens": ["きっぷ", "は", "どこ", "で", "買えば", "いいです", "か"],
+              "distractors": ["急ぎます", "だけ"],
+              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "きっぷはどこで買えばいいですか。",
-                "audioText": "きっぷはどこでかえばいいですか"
+                "jp": "駅で買えばいいですよ。",
+                "audioText": "えきでかえばいいですよ"
               },
               "choices": [
+                "Beli di stasiun saja.",
                 "Tiketnya sebaiknya dibeli di mana?",
-                "Di mana saya membeli tiket?",
-                "Beli di stasiun saja."
+                "Ayo ketemu di stasiun."
               ],
-              "answer": "Tiketnya sebaiknya dibeli di mana?",
-              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"],
+              "answer": "Beli di stasiun saja.",
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Sebaiknya saya bagaimana?"
+                "id": "Sebaiknya naik bus yang mana?"
               },
               "choices": [
-                "どうすればいいですか。",
-                "きっぷはどこで買えばいいですか。",
+                "どのバスに乗ればいいですか。",
+                "あのバスに乗ればいいです。",
                 "だれにれんらくすればいいですか。"
               ],
-              "answer": "どうすればいいですか。",
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"],
+              "answer": "どのバスに乗ればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"],
               "bare": true
             }
           ]
@@ -769,7 +750,7 @@
               "prompt": {
                 "id": "resepsionis, meja depan"
               },
-              "choices": ["うけつけ", "お城", "急ぎます", "れんらく"],
+              "choices": ["うけつけ", "急ぎます", "お城", "れんらく"],
               "answer": "うけつけ",
               "items": ["vocab:uketsuke"]
             },
@@ -777,23 +758,23 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Tolong hubungi petugas resepsionis."
+                "id": "Sebaiknya naik bus yang mana?"
               },
-              "tokens": ["うけつけ", "の", "人", "に", "れんらくして", "ください"],
-              "distractors": ["お城", "いけません"],
-              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
+              "tokens": ["どの", "バス", "に", "乗れば", "いいです", "か"],
+              "distractors": ["お城", "と"],
+              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Sebaiknya saya bagaimana?",
-                "before": "どう",
-                "after": "いいですか。"
+                "id": "Naik bus itu saja.",
+                "before": "あの",
+                "after": "に乗ればいいです。"
               },
-              "choices": ["すれば", "ふれば", "乗れば"],
-              "answer": "すれば",
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
+              "choices": ["バス", "ふね", "車"],
+              "answer": "バス",
+              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q4",
@@ -803,8 +784,8 @@
               },
               "choices": [
                 "きっぷはどこで買えばいいですか。",
-                "どこできっぷを買いますか。",
-                "駅で買えばいいですよ。"
+                "駅で買えばいいですよ。",
+                "出口はどこですか。"
               ],
               "answer": "きっぷはどこで買えばいいですか。",
               "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
@@ -813,36 +794,36 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "だれにれんらくすればいいですか。",
-                "audioText": "だれにれんらくすればいいですか"
+                "jp": "どうすればいいですか。",
+                "audioText": "どうすればいいですか"
               },
-              "tokens": ["Sebaiknya", "saya", "menghubungi", "siapa"],
-              "distractors": ["kastil", "bergegas", "film"],
-              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
+              "tokens": ["Sebaiknya", "saya", "bagaimana"],
+              "distractors": ["bergegas", "kastil", "wasabi"],
+              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "どのバスにのればいいですか",
+              "audioText": "だれにれんらくすればいいですか",
               "choices": [
+                "だれにれんらくすればいいですか。",
                 "どのバスに乗ればいいですか。",
-                "あのバスに乗ればいいです。",
-                "だれにれんらくすればいいですか。"
+                "へやにだれがいますか。"
               ],
-              "answer": "どのバスに乗ればいいですか。",
-              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
+              "answer": "だれにれんらくすればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Naik bus itu saja.",
-                "before": "あの",
-                "after": "に乗ればいいです。"
+                "id": "Tolong hubungi petugas resepsionis.",
+                "before": "",
+                "after": "の人にれんらくしてください。"
               },
-              "choices": ["バス", "ろめんでんしゃ", "ふね"],
-              "answer": "バス",
-              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
+              "choices": ["うけつけ", "れんらく", "お城"],
+              "answer": "うけつけ",
+              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
             },
             {
               "id": "q8",
@@ -851,61 +832,61 @@
                 "id": "Naik bus itu saja."
               },
               "tokens": ["あの", "バス", "に", "乗れば", "いいです"],
-              "distractors": ["急ぎます", "よ"],
+              "distractors": ["急ぎます", "を"],
               "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "だれにれんらくすればいいですか。",
-                "audioText": "だれにれんらくすればいいですか"
+                "jp": "どのバスに乗ればいいですか。",
+                "audioText": "どのバスにのればいいですか"
               },
               "choices": [
-                "Sebaiknya saya menghubungi siapa?",
                 "Sebaiknya naik bus yang mana?",
-                "Anda menerimanya dari siapa?"
+                "Naik bus itu saja.",
+                "Sebaiknya saya menghubungi siapa?"
               ],
-              "answer": "Sebaiknya saya menghubungi siapa?",
-              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
+              "answer": "Sebaiknya naik bus yang mana?",
+              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "きっぷはどこでかえばいいですか",
+              "audioText": "うけつけのひとにれんらくしてください",
               "choices": [
-                "きっぷはどこで買えばいいですか。",
-                "どこできっぷを買いますか。",
-                "駅で買えばいいですよ。"
+                "うけつけの人にれんらくしてください。",
+                "ぎんこうは駅の前にあります。",
+                "ホテルの名前を書いてください。"
               ],
-              "answer": "きっぷはどこで買えばいいですか。",
-              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
+              "answer": "うけつけの人にれんらくしてください。",
+              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Tolong hubungi petugas resepsionis."
+                "id": "Sebaiknya saya menghubungi siapa?"
               },
               "choices": [
-                "うけつけの人にれんらくしてください。",
-                "トイレはエレベーターの右にあります。",
-                "私のかぎはどこにありますか。"
+                "だれにれんらくすればいいですか。",
+                "どのバスに乗ればいいですか。",
+                "今おふろに入ってもいいですか。"
               ],
-              "answer": "うけつけの人にれんらくしてください。",
-              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"],
+              "answer": "だれにれんらくすればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "どうすればいいですか。",
-                "audioText": "どうすればいいですか"
+                "jp": "きっぷはどこで買えばいいですか。",
+                "audioText": "きっぷはどこでかえばいいですか"
               },
-              "tokens": ["Sebaiknya", "saya", "bagaimana"],
-              "distractors": ["kastil", "bergegas", "sweter"],
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"],
+              "tokens": ["Tiketnya", "sebaiknya", "dibeli", "di", "mana"],
+              "distractors": ["kastil", "bergegas", "komputer"],
+              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"],
               "bare": true
             }
           ]
@@ -916,52 +897,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Sebaiknya saya bagaimana?"
+                "id": "Kalau tombol ini ditekan, pintunya terbuka."
               },
-              "tokens": ["どう", "すれば", "いいです", "か"],
-              "distractors": ["れんらく", "が"],
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
-                "before": "",
-                "after": "、電車におくれますよ。"
-              },
-              "choices": ["急がなければ", "つれて行かなければ", "あんないしなければ"],
-              "answer": "急がなければ",
-              "items": [
-                "pattern:nakereba-joken",
-                "vocab:isogimasu",
-                "vocab:densha",
-                "vocab:okuremasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau ada waktu, saya ingin ke Kurashiki."
-              },
-              "choices": [
-                "時間があれば、くらしきへ行きたいです。",
-                "もし時間があったら、いなかへ帰りたいです。",
-                "うみへ行きたいです。"
-              ],
-              "answer": "時間があれば、くらしきへ行きたいです。",
-              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "このボタンをおせば、ドアが開きます。",
-                "audioText": "このボタンをおせば、ドアがあきます"
-              },
-              "tokens": ["Kalau", "tombol", "ini", "ditekan", "pintunya", "terbuka"],
-              "distractors": ["bergegas", "kastil", "sulit"],
+              "tokens": ["この", "ボタン", "を", "おせば", "ドア", "が", "開きます"],
+              "distractors": ["お城", "んですか"],
               "items": [
                 "pattern:ba",
                 "vocab:kono",
@@ -972,76 +911,27 @@
               ]
             },
             {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "うけつけのひとにれんらくしてください",
-              "choices": [
-                "うけつけの人にれんらくしてください。",
-                "ここにカードを入れてください。",
-                "今日はおふろに入らないでください。"
-              ],
-              "answer": "うけつけの人にれんらくしてください。",
-              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
-            },
-            {
-              "id": "q6",
+              "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Beli di stasiun saja.",
-                "before": "駅で",
-                "after": "いいですよ。"
+                "id": "Kalau ada waktu, saya ingin ke Kurashiki.",
+                "before": "",
+                "after": "があれば、くらしきへ行きたいです。"
               },
-              "choices": ["買えば", "乗れば", "れんらくすれば"],
-              "answer": "買えば",
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Sebaiknya saya menghubungi siapa?"
-              },
-              "tokens": ["だれ", "に", "れんらくすれば", "いいです", "か"],
-              "distractors": ["れんらく", "から"],
-              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "時間があれば、くらしきへ行きたいです。",
-                "audioText": "じかんがあれば、くらしきへいきたいです"
-              },
-              "choices": [
-                "Kalau ada waktu, saya ingin ke Kurashiki.",
-                "Seandainya ada waktu, saya ingin pulang kampung.",
-                "Saya ingin pergi ke pantai."
-              ],
-              "answer": "Kalau ada waktu, saya ingin ke Kurashiki.",
+              "choices": ["時間", "お城", "れんらく"],
+              "answer": "時間",
               "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
             },
             {
-              "id": "q9",
+              "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Beli di stasiun saja."
+                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho."
               },
               "choices": [
-                "駅で買えばいいですよ。",
-                "きっぷはどこで買えばいいですか。",
-                "はい、いいですよ。"
-              ],
-              "answer": "駅で買えばいいですよ。",
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "いそがなければ、でんしゃにおくれますよ",
-              "choices": [
                 "急がなければ、電車におくれますよ。",
-                "ねこはベッドの上にいますよ。",
-                "かぎはつくえの上にありますよ。"
+                "みやじまに山がありますよ。",
+                "あのバスに乗ればいいです。"
               ],
               "answer": "急がなければ、電車におくれますよ。",
               "items": [
@@ -1052,6 +942,97 @@
               ]
             },
             {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "うけつけの人にれんらくしてください。",
+                "audioText": "うけつけのひとにれんらくしてください"
+              },
+              "tokens": ["Tolong", "hubungi", "petugas", "resepsionis"],
+              "distractors": ["kastil", "bergegas", "kantong"],
+              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "だれにれんらくすればいいですか",
+              "choices": [
+                "だれにれんらくすればいいですか。",
+                "どのバスに乗ればいいですか。",
+                "ここにすわってもいいですか。"
+              ],
+              "answer": "だれにれんらくすればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebaiknya saya bagaimana?",
+                "before": "",
+                "after": "すればいいですか。"
+              },
+              "choices": ["どう", "何分", "何人"],
+              "answer": "どう",
+              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Beli di stasiun saja."
+              },
+              "tokens": ["駅", "で", "買えば", "いいです", "よ"],
+              "distractors": ["急ぎます", "います"],
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "急がなければ、電車におくれますよ。",
+                "audioText": "いそがなければ、でんしゃにおくれますよ"
+              },
+              "choices": [
+                "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
+                "Di Miyajima ada gunung, lho.",
+                "Tolong hubungi petugas resepsionis."
+              ],
+              "answer": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
+              "items": [
+                "pattern:nakereba-joken",
+                "vocab:isogimasu",
+                "vocab:densha",
+                "vocab:okuremasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Kalau ada waktu, saya ingin ke Kurashiki."
+              },
+              "choices": [
+                "時間があれば、くらしきへ行きたいです。",
+                "なつやすみはみやじまへおよぎに行きたいです。",
+                "みやじまへ行きたいです。"
+              ],
+              "answer": "時間があれば、くらしきへ行きたいです。",
+              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "えきでかえばいいですよ",
+              "choices": [
+                "駅で買えばいいですよ。",
+                "きっぷはどこで買えばいいですか。",
+                "毎日じてんしゃで駅へ行きます。"
+              ],
+              "answer": "駅で買えばいいですよ。",
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
@@ -1059,7 +1040,7 @@
                 "audioText": "だれにれんらくすればいいですか"
               },
               "tokens": ["Sebaiknya", "saya", "menghubungi", "siapa"],
-              "distractors": ["bergegas", "kastil", "kemeja"],
+              "distractors": ["kastil", "bergegas", "tidur"],
               "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"],
               "bare": true
             },
@@ -1067,13 +1048,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Sebaiknya saya bagaimana?",
-                "before": "どう",
-                "after": "いいですか。"
+                "id": "Tolong hubungi petugas resepsionis.",
+                "before": "",
+                "after": "の人にれんらくしてください。"
               },
-              "choices": ["すれば", "買えば", "おせば"],
-              "answer": "すれば",
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"],
+              "choices": ["うけつけ", "れんらく", "お城"],
+              "answer": "うけつけ",
+              "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"],
               "bare": true
             }
           ]
@@ -1111,7 +1092,7 @@
               "prompt": {
                 "id": "loker koin"
               },
-              "choices": ["コインロッカー", "お城", "うけつけ", "急ぎます"],
+              "choices": ["コインロッカー", "お城", "れんらく", "急ぎます"],
               "answer": "コインロッカー",
               "items": ["vocab:koinrokkaa"]
             },
@@ -1122,7 +1103,7 @@
               "prompt": {
                 "id": "kereta bawah tanah"
               },
-              "choices": ["ちかてつ", "コインロッカー", "うけつけ", "急ぎます"],
+              "choices": ["ちかてつ", "コインロッカー", "お城", "れんらく"],
               "answer": "ちかてつ",
               "items": ["vocab:chikatetsu"]
             },
@@ -1149,8 +1130,8 @@
               },
               "choices": [
                 "うけつけの人にれんらくしてください。",
-                "びょういんのとなりにあります。",
-                "私のかぎはどこにありますか。"
+                "ベッドの下にありました。",
+                "ベッドの上にありませんか。"
               ],
               "answer": "うけつけの人にれんらくしてください。",
               "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
@@ -1162,7 +1143,7 @@
                 "id": "Kalau soal oleh-oleh, kibidango bagus."
               },
               "tokens": ["おみやげ", "なら", "きびだんご", "が", "いいです", "よ"],
-              "distractors": ["うけつけ", "ながら"],
+              "distractors": ["うけつけ", "と"],
               "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"]
             },
             {
@@ -1170,37 +1151,37 @@
               "type": "L09",
               "prompt": {
                 "id": "Kalau mau ke pulau, kapal itu praktis.",
-                "before": "島へ行くなら、",
-                "after": "がべんりです。"
+                "before": "",
+                "after": "へ行くなら、ふねがべんりです。"
               },
-              "choices": ["ふね", "バス", "ろめんでんしゃ"],
-              "answer": "ふね",
+              "choices": ["島", "うみ", "駅"],
+              "answer": "島",
               "items": ["pattern:nara", "vocab:shima", "vocab:ikimasu", "vocab:fune", "vocab:benri"]
             },
             {
               "id": "q7",
               "type": "L04",
               "prompt": {
-                "id": "Kalau naik kereta bawah tanah, cepat kok."
+                "id": "Barang saya sebaiknya dimasukkan ke loker koin?"
               },
               "choices": [
-                "ちかてつなら、はやいですよ。",
-                "岡山なら、ももがおいしいですよ。",
-                "島へ行くなら、ふねがべんりです。"
+                "にもつはコインロッカーに入れればいいですか。",
+                "だれにれんらくすればいいですか。",
+                "きっぷはどこで買えばいいですか。"
               ],
-              "answer": "ちかてつなら、はやいですよ。",
-              "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
+              "answer": "にもつはコインロッカーに入れればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "jp": "にもつはコインロッカーに入れればいいですか。",
-                "audioText": "にもつはコインロッカーにいれればいいですか"
+                "jp": "ちかてつなら、はやいですよ。",
+                "audioText": "ちかてつなら、はやいですよ"
               },
-              "tokens": ["Barang", "saya", "sebaiknya", "dimasukkan", "ke", "loker", "koin"],
-              "distractors": ["bergegas", "kastil", "menyentuh"],
-              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
+              "tokens": ["Kalau", "naik", "kereta", "bawah", "tanah", "cepat", "kok"],
+              "distractors": ["kastil", "bergegas", "perut"],
+              "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
             },
             {
               "id": "q9",
@@ -1208,8 +1189,8 @@
               "audioText": "あめなら、えいがをみましょう",
               "choices": [
                 "雨なら、えいがを見ましょう。",
-                "しゅみはえいがを見ることです。",
-                "ゲームをしたり、えいがを見たりします。"
+                "雨がふったら、うちでえいがを見ましょう。",
+                "きのうえいがを見ました。"
               ],
               "answer": "雨なら、えいがを見ましょう。",
               "items": ["pattern:nara", "pattern:mashou", "vocab:ame", "vocab:eiga", "vocab:mimasu"]
@@ -1218,11 +1199,11 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Kalau Okayama, persiknya enak, lho."
+                "id": "Kalau mau ke pulau, kapal itu praktis."
               },
-              "tokens": ["岡山", "なら", "もも", "が", "おいしい", "です", "よ"],
-              "distractors": ["お城", "や"],
-              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
+              "tokens": ["島", "へ", "行く", "なら", "ふね", "が", "べんり", "です"],
+              "distractors": ["うけつけ", "じゃないです"],
+              "items": ["pattern:nara", "vocab:shima", "vocab:ikimasu", "vocab:fune", "vocab:benri"]
             },
             {
               "id": "q11",
@@ -1232,7 +1213,7 @@
                 "before": "",
                 "after": "は何がいいですか。"
               },
-              "choices": ["おみやげ", "ちかてつ", "お城"],
+              "choices": ["おみやげ", "お城", "ちかてつ"],
               "answer": "おみやげ",
               "items": ["vocab:omiyage"],
               "bare": true
@@ -1241,22 +1222,16 @@
               "id": "q12",
               "type": "L03",
               "prompt": {
-                "jp": "島へ行くなら、ふねがべんりです。",
-                "audioText": "しまへいくなら、ふねがべんりです"
+                "jp": "ちかてつなら、はやいですよ。",
+                "audioText": "ちかてつなら、はやいですよ"
               },
               "choices": [
-                "Kalau mau ke pulau, kapal itu praktis.",
-                "Saya ke pulau naik kapal.",
-                "Kalau ada waktu, saya ingin ke Kurashiki."
+                "Kalau naik kereta bawah tanah, cepat kok.",
+                "Kalau Okayama, persiknya enak, lho.",
+                "Kapal lebih cepat daripada bus, lho."
               ],
-              "answer": "Kalau mau ke pulau, kapal itu praktis.",
-              "items": [
-                "pattern:nara",
-                "vocab:shima",
-                "vocab:ikimasu",
-                "vocab:fune",
-                "vocab:benri"
-              ],
+              "answer": "Kalau naik kereta bawah tanah, cepat kok.",
+              "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"],
               "bare": true
             }
           ]
@@ -1271,8 +1246,8 @@
               },
               "choices": [
                 "にもつはコインロッカーに入れればいいですか。",
-                "だれにれんらくすればいいですか。",
-                "きっぷはどこで買えばいいですか。"
+                "おみやげは何がいいですか。",
+                "どのバスに乗ればいいですか。"
               ],
               "answer": "にもつはコインロッカーに入れればいいですか。",
               "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
@@ -1285,7 +1260,7 @@
                 "before": "",
                 "after": "なら、はやいですよ。"
               },
-              "choices": ["ちかてつ", "うけつけ", "コインロッカー"],
+              "choices": ["ちかてつ", "お城", "うけつけ"],
               "answer": "ちかてつ",
               "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
             },
@@ -1296,20 +1271,20 @@
                 "id": "Kalau soal oleh-oleh, kibidango bagus."
               },
               "tokens": ["おみやげ", "なら", "きびだんご", "が", "いいです", "よ"],
-              "distractors": ["うけつけ", "だけ"],
+              "distractors": ["急ぎます", "じゃないです"],
               "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kalau mau ke pulau, kapal itu praktis.",
+                "id": "Oleh-oleh apa yang bagus?",
                 "before": "",
-                "after": "へ行くなら、ふねがべんりです。"
+                "after": "は何がいいですか。"
               },
-              "choices": ["島", "駅", "うみ"],
-              "answer": "島",
-              "items": ["pattern:nara", "vocab:shima", "vocab:ikimasu", "vocab:fune", "vocab:benri"]
+              "choices": ["おみやげ", "お城", "うけつけ"],
+              "answer": "おみやげ",
+              "items": ["vocab:omiyage"]
             },
             {
               "id": "q5",
@@ -1320,7 +1295,7 @@
               "choices": [
                 "かぶきなら、見たことがあります。",
                 "かぶきを見たことがありますか。",
-                "すもうを見たことがあります。"
+                "ふじさんにのぼったことがあります。"
               ],
               "answer": "かぶきなら、見たことがあります。",
               "items": [
@@ -1335,23 +1310,35 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "安ければ、買います。",
-                "audioText": "やすければ、かいます"
+                "jp": "島へ行くなら、ふねがべんりです。",
+                "audioText": "しまへいくなら、ふねがべんりです"
               },
-              "tokens": ["Kalau", "murah", "saya", "beli"],
-              "distractors": ["kastil", "bergegas", "suka"],
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+              "tokens": ["Kalau", "mau", "ke", "pulau", "kapal", "itu", "praktis"],
+              "distractors": ["kastil", "bergegas", "dokter"],
+              "items": ["pattern:nara", "vocab:shima", "vocab:ikimasu", "vocab:fune", "vocab:benri"]
             },
             {
               "id": "q7",
               "type": "L02",
-              "audioText": "じかんがないなら、タクシーでいったほうがいいです",
+              "audioText": "やすければ、かいます",
               "choices": [
-                "時間がないなら、タクシーで行ったほうがいいです。",
-                "びょういんへ行ったほうがいいですよ。",
-                "雨がふるかもしれませんから、かさを持って行ったほうがいいです。"
+                "安ければ、買います。",
+                "きっぷを買いたいんですが、どうやって買いますか。",
+                "りんごをいくつ買いますか。"
               ],
-              "answer": "時間がないなら、タクシーで行ったほうがいいです。",
+              "answer": "安ければ、買います。",
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Kalau tidak ada waktu, sebaiknya naik taksi.",
+                "before": "時間がないなら、",
+                "after": "で行ったほうがいいです。"
+              },
+              "choices": ["タクシー", "じてんしゃ", "ひこうき"],
+              "answer": "タクシー",
               "items": [
                 "pattern:nara",
                 "pattern:ta-hou-ga-ii",
@@ -1362,72 +1349,63 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Oleh-oleh apa yang bagus?",
-                "before": "",
-                "after": "は何がいいですか。"
-              },
-              "choices": ["おみやげ", "うけつけ", "ちかてつ"],
-              "answer": "おみやげ",
-              "items": ["vocab:omiyage"]
-            },
-            {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kalau murah, saya beli."
+                "id": "Kalau mau ke pulau, kapal itu praktis."
               },
-              "tokens": ["安ければ", "買います"],
-              "distractors": ["コインロッカー", "な"],
-              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
+              "tokens": ["島", "へ", "行く", "なら", "ふね", "が", "べんり", "です"],
+              "distractors": ["急ぎます", "や"],
+              "items": ["pattern:nara", "vocab:shima", "vocab:ikimasu", "vocab:fune", "vocab:benri"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "おみやげなら、きびだんごがいいですよ。",
-                "audioText": "おみやげなら、きびだんごがいいですよ"
+                "jp": "安ければ、買います。",
+                "audioText": "やすければ、かいます"
               },
-              "choices": [
-                "Kalau soal oleh-oleh, kibidango bagus.",
-                "Kalau Okayama, persiknya enak, lho.",
-                "Oleh-oleh apa yang bagus?"
-              ],
-              "answer": "Kalau soal oleh-oleh, kibidango bagus.",
-              "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"]
+              "choices": ["Kalau murah, saya beli.", "Saya membeli apel tiga.", "Ya, saya beli."],
+              "answer": "Kalau murah, saya beli.",
+              "items": ["pattern:ba", "vocab:yasui", "vocab:kaimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Oleh-oleh apa yang bagus?"
+                "id": "Kalau tidak ada waktu, sebaiknya naik taksi."
               },
               "choices": [
-                "おみやげは何がいいですか。",
-                "おみやげなら、きびだんごがいいですよ。",
-                "きっぷはどこで買えばいいですか。"
+                "時間がないなら、タクシーで行ったほうがいいです。",
+                "雨がふるかもしれませんから、かさを持って行ったほうがいいです。",
+                "びょういんへ行ったほうがいいですよ。"
               ],
-              "answer": "おみやげは何がいいですか。",
-              "items": ["vocab:omiyage"],
+              "answer": "時間がないなら、タクシーで行ったほうがいいです。",
+              "items": [
+                "pattern:nara",
+                "pattern:ta-hou-ga-ii",
+                "vocab:jikan",
+                "vocab:arimasu",
+                "vocab:takushii",
+                "vocab:ikimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "島へ行くなら、ふねがべんりです。",
-                "audioText": "しまへいくなら、ふねがべんりです"
+                "jp": "かぶきなら、見たことがあります。",
+                "audioText": "かぶきなら、みたことがあります"
               },
-              "tokens": ["Kalau", "mau", "ke", "pulau", "kapal", "itu", "praktis"],
-              "distractors": ["bergegas", "kastil", "pelajar"],
+              "tokens": ["Kalau", "kabuki", "saya", "pernah", "menonton"],
+              "distractors": ["bergegas", "kastil", "bandara"],
               "items": [
                 "pattern:nara",
-                "vocab:shima",
-                "vocab:ikimasu",
-                "vocab:fune",
-                "vocab:benri"
+                "pattern:ta-koto-ga-arimasu",
+                "vocab:kabuki",
+                "vocab:mimasu",
+                "vocab:arimasu"
               ],
               "bare": true
             }
@@ -1444,7 +1422,7 @@
               "choices": [
                 "にもつはコインロッカーに入れればいいですか。",
                 "おみやげは何がいいですか。",
-                "きっぷはどこで買えばいいですか。"
+                "だれにれんらくすればいいですか。"
               ],
               "answer": "にもつはコインロッカーに入れればいいですか。",
               "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
@@ -1465,78 +1443,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Kalau cuacanya bagus, ayo ke kastil."
+                "id": "Kalau Okayama, persiknya enak, lho."
               },
-              "tokens": ["天気", "が", "よければ", "お城", "へ", "行きましょう"],
-              "distractors": ["うけつけ", "くれました"],
-              "items": [
-                "pattern:ba",
-                "pattern:mashou",
-                "vocab:tenki",
-                "vocab:ii",
-                "vocab:oshiro",
-                "vocab:ikimasu"
-              ]
+              "tokens": ["岡山", "なら", "もも", "が", "おいしい", "です", "よ"],
+              "distractors": ["ちかてつ", "ください"],
+              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Beli di stasiun saja.",
-                "before": "駅で",
-                "after": "いいですよ。"
-              },
-              "choices": ["買えば", "おせば", "ふれば"],
-              "answer": "買えば",
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau Okayama, persiknya enak, lho."
-              },
-              "choices": [
-                "岡山なら、ももがおいしいですよ。",
-                "それに、ももがおいしいです。",
-                "岡山のももは大きくておいしいです。"
-              ],
-              "answer": "岡山なら、ももがおいしいですよ。",
-              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "雨なら、えいがを見ましょう。",
-                "audioText": "あめなら、えいがをみましょう"
-              },
-              "tokens": ["Kalau", "hujan", "ayo", "nonton", "film"],
-              "distractors": ["bergegas", "kastil", "baterai"],
-              "items": ["pattern:nara", "pattern:mashou", "vocab:ame", "vocab:eiga", "vocab:mimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "どうすればいいですか",
-              "choices": [
-                "どうすればいいですか。",
-                "おみやげは何がいいですか。",
-                "きっぷはどこで買えばいいですか。"
-              ],
-              "answer": "どうすればいいですか。",
-              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
                 "id": "Kalau kabuki, saya pernah menonton.",
-                "before": "",
-                "after": "なら、見たことがあります。"
+                "before": "かぶきなら、見たことが",
+                "after": "。"
               },
-              "choices": ["かぶき", "うけつけ", "お城"],
-              "answer": "かぶき",
+              "choices": ["あります", "急ぎます", "はらいます"],
+              "answer": "あります",
               "items": [
                 "pattern:nara",
                 "pattern:ta-koto-ga-arimasu",
@@ -1546,28 +1468,28 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L06",
+              "id": "q5",
+              "type": "L04",
               "prompt": {
-                "id": "Kalau hujan, ayo nonton film."
+                "id": "Beli di stasiun saja."
               },
-              "tokens": ["雨", "なら", "えいが", "を", "見ましょう"],
-              "distractors": ["お城", "も"],
-              "items": ["pattern:nara", "pattern:mashou", "vocab:ame", "vocab:eiga", "vocab:mimasu"]
+              "choices": [
+                "駅で買えばいいですよ。",
+                "きっぷはどこで買えばいいですか。",
+                "おみやげなら、きびだんごがいいですよ。"
+              ],
+              "answer": "駅で買えばいいですよ。",
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
             },
             {
-              "id": "q10",
-              "type": "L03",
+              "id": "q6",
+              "type": "L06",
               "prompt": {
                 "jp": "時間がないなら、タクシーで行ったほうがいいです。",
                 "audioText": "じかんがないなら、タクシーでいったほうがいいです"
               },
-              "choices": [
-                "Kalau tidak ada waktu, sebaiknya naik taksi.",
-                "Mungkin hujan, jadi sebaiknya bawa payung.",
-                "Sebaiknya kamu ke rumah sakit."
-              ],
-              "answer": "Kalau tidak ada waktu, sebaiknya naik taksi.",
+              "tokens": ["Kalau", "tidak", "ada", "waktu", "sebaiknya", "naik", "taksi"],
+              "distractors": ["bergegas", "kastil", "obat"],
               "items": [
                 "pattern:nara",
                 "pattern:ta-hou-ga-ii",
@@ -1578,17 +1500,85 @@
               ]
             },
             {
-              "id": "q11",
-              "type": "L04",
+              "id": "q7",
+              "type": "L02",
+              "audioText": "あめなら、えいがをみましょう",
+              "choices": [
+                "雨なら、えいがを見ましょう。",
+                "雨がふったら、うちでえいがを見ましょう。",
+                "雨のとき、うちでテレビを見ます。"
+              ],
+              "answer": "雨なら、えいがを見ましょう。",
+              "items": ["pattern:nara", "pattern:mashou", "vocab:ame", "vocab:eiga", "vocab:mimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebaiknya saya bagaimana?",
+                "before": "",
+                "after": "すればいいですか。"
+              },
+              "choices": ["どう", "何人", "どのくらい"],
+              "answer": "どう",
+              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
               "prompt": {
                 "id": "Kalau cuacanya bagus, ayo ke kastil."
               },
+              "tokens": ["天気", "が", "よければ", "お城", "へ", "行きましょう"],
+              "distractors": ["ちかてつ", "こと"],
+              "items": [
+                "pattern:ba",
+                "pattern:mashou",
+                "vocab:tenki",
+                "vocab:ii",
+                "vocab:oshiro",
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "駅で買えばいいですよ。",
+                "audioText": "えきでかえばいいですよ"
+              },
               "choices": [
-                "天気がよければ、お城へ行きましょう。",
-                "時間があれば、くらしきへ行きたいです。",
-                "島へ行くなら、ふねがべんりです。"
+                "Beli di stasiun saja.",
+                "Tiketnya sebaiknya dibeli di mana?",
+                "Kalau soal oleh-oleh, kibidango bagus."
               ],
-              "answer": "天気がよければ、お城へ行きましょう。",
+              "answer": "Beli di stasiun saja.",
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebaiknya saya bagaimana?"
+              },
+              "choices": [
+                "どうすればいいですか。",
+                "きっぷはどこで買えばいいですか。",
+                "にもつはコインロッカーに入れればいいですか。"
+              ],
+              "answer": "どうすればいいですか。",
+              "items": ["pattern:ba-ii", "vocab:dou", "vocab:shimasu"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "天気がよければ、お城へ行きましょう。",
+                "audioText": "てんきがよければ、おしろへいきましょう"
+              },
+              "tokens": ["Kalau", "cuacanya", "bagus", "ayo", "ke", "kastil"],
+              "distractors": ["bergegas", "terkenal", "yen"],
               "items": [
                 "pattern:ba",
                 "pattern:mashou",
@@ -1597,18 +1587,6 @@
                 "vocab:oshiro",
                 "vocab:ikimasu"
               ],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "岡山なら、ももがおいしいですよ。",
-                "audioText": "おかやまなら、ももがおいしいですよ"
-              },
-              "tokens": ["Kalau", "Okayama", "persiknya", "enak", "lho"],
-              "distractors": ["kastil", "bergegas", "nama"],
-              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"],
               "bare": true
             }
           ]
@@ -1679,36 +1657,22 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Sebaiknya ke sana bagaimana?"
+                "id": "Permisi, saya mau ke Korakuen."
               },
-              "tokens": ["どうやって", "行けば", "いいです", "か"],
-              "distractors": ["コインロッカー", "ください"],
-              "items": ["pattern:ba-ii", "vocab:douyatte", "vocab:ikimasu"]
+              "tokens": ["すみません", "こうらくえん", "へ", "行きたい", "んですが"],
+              "distractors": ["コインロッカー", "か"],
+              "items": ["pattern:ndesuga", "vocab:sumimasen", "vocab:ikimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Kalau naik bus itu, dekat sekali.",
-                "before": "あの",
-                "after": "に乗れば、すぐですよ。"
+                "id": "Kalau jalan lurus, ada kastil.",
+                "before": "まっすぐ行けば、",
+                "after": "があります。"
               },
-              "choices": ["バス", "ふね", "ろめんでんしゃ"],
-              "answer": "バス",
-              "items": ["pattern:ba", "vocab:ano", "vocab:basu", "vocab:norimasu", "vocab:sugu"]
-            },
-            {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau jalan lurus, ada kastil."
-              },
-              "choices": [
-                "まっすぐ行けば、お城があります。",
-                "まっすぐ行くと、こうえんがあります。",
-                "かぶきなら、見たことがあります。"
-              ],
-              "answer": "まっすぐ行けば、お城があります。",
+              "choices": ["お城", "れんらく", "コインロッカー"],
+              "answer": "お城",
               "items": [
                 "pattern:ba",
                 "vocab:massugu",
@@ -1718,38 +1682,28 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
+              "id": "q6",
+              "type": "L04",
               "prompt": {
-                "jp": "ありがとうございます。たすかります。",
-                "audioText": "ありがとうございます。たすかります"
+                "id": "Terima kasih. Sangat membantu."
               },
-              "tokens": ["Terima", "kasih", "Sangat", "membantu"],
-              "distractors": ["kastil", "bergegas", "mencuci"],
+              "choices": [
+                "ありがとうございます。たすかります。",
+                "たなかさん、どうもありがとうございます。",
+                "やまださん、ありがとうございます。"
+              ],
+              "answer": "ありがとうございます。たすかります。",
               "items": ["vocab:arigatou", "vocab:tasukarimasu"]
             },
             {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "すみません、こうらくえんへいきたいんですが",
-              "choices": [
-                "すみません、こうらくえんへ行きたいんですが。",
-                "時間があれば、くらしきへ行きたいです。",
-                "うみへ行きたいです。"
-              ],
-              "answer": "すみません、こうらくえんへ行きたいんですが。",
-              "items": ["pattern:ndesuga", "vocab:sumimasen", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
+              "id": "q7",
+              "type": "L06",
               "prompt": {
-                "id": "Kalau jalan kaki, ikuti jalan ini lurus terus.",
-                "before": "あるいて行くなら、この",
-                "after": "をまっすぐ行ってください。"
+                "jp": "あるいて行くなら、この道をまっすぐ行ってください。",
+                "audioText": "あるいていくなら、このみちをまっすぐいってください"
               },
-              "choices": ["道", "うけつけ", "お城"],
-              "answer": "道",
+              "tokens": ["Kalau", "jalan", "kaki", "ikuti", "jalan", "ini", "lurus", "terus"],
+              "distractors": ["kastil", "bergegas", "tidur"],
               "items": [
                 "pattern:nara",
                 "pattern:te-kudasai",
@@ -1761,44 +1715,68 @@
               ]
             },
             {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "あのバスにのれば、すぐですよ",
+              "choices": [
+                "あのバスに乗れば、すぐですよ。",
+                "あのバスに乗ればいいです。",
+                "どのバスに乗ればいいですか。"
+              ],
+              "answer": "あのバスに乗れば、すぐですよ。",
+              "items": ["pattern:ba", "vocab:ano", "vocab:basu", "vocab:norimasu", "vocab:sugu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebaiknya ke sana bagaimana?",
+                "before": "どうやって",
+                "after": "いいですか。"
+              },
+              "choices": ["行けば", "すれば", "買えば"],
+              "answer": "行けば",
+              "items": ["pattern:ba-ii", "vocab:douyatte", "vocab:ikimasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Permisi, saya mau ke Korakuen."
+                "id": "Terima kasih. Sangat membantu."
               },
-              "tokens": ["すみません", "こうらくえん", "へ", "行きたい", "んですが"],
-              "distractors": ["ちかてつ", "くれました"],
-              "items": ["pattern:ndesuga", "vocab:sumimasen", "vocab:ikimasu"]
+              "tokens": ["ありがとうございます", "たすかります"],
+              "distractors": ["ちかてつ", "なら"],
+              "items": ["vocab:arigatou", "vocab:tasukarimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "ありがとうございます。たすかります。",
-                "audioText": "ありがとうございます。たすかります"
+                "jp": "すみません、こうらくえんへ行きたいんですが。",
+                "audioText": "すみません、こうらくえんへいきたいんですが"
               },
               "choices": [
-                "Terima kasih. Sangat membantu.",
-                "Terima kasih, Pak Tanaka.",
-                "Terima kasih, Bu Yamada."
+                "Permisi, saya mau ke Korakuen.",
+                "Kalau ada waktu, saya ingin ke Kurashiki.",
+                "Walaupun dingin, saya ingin ke laut."
               ],
-              "answer": "Terima kasih. Sangat membantu.",
-              "items": ["vocab:arigatou", "vocab:tasukarimasu"],
+              "answer": "Permisi, saya mau ke Korakuen.",
+              "items": ["pattern:ndesuga", "vocab:sumimasen", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Sebaiknya ke sana bagaimana?"
+                "id": "Kalau naik bus itu, dekat sekali."
               },
               "choices": [
-                "どうやって行けばいいですか。",
-                "おみやげは何がいいですか。",
-                "だれにれんらくすればいいですか。"
+                "あのバスに乗れば、すぐですよ。",
+                "あのバスに乗ればいいです。",
+                "どのバスに乗ればいいですか。"
               ],
-              "answer": "どうやって行けばいいですか。",
-              "items": ["pattern:ba-ii", "vocab:douyatte", "vocab:ikimasu"],
+              "answer": "あのバスに乗れば、すぐですよ。",
+              "items": ["pattern:ba", "vocab:ano", "vocab:basu", "vocab:norimasu", "vocab:sugu"],
               "bare": true
             }
           ]
@@ -1861,53 +1839,48 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kalau tidak bergegas, nanti ketinggalan kereta, lho."
+                "id": "Naik bus itu saja."
               },
-              "tokens": ["急がなければ", "電車", "に", "おくれます", "よ"],
-              "distractors": ["うけつけ", "ください"],
-              "items": [
-                "pattern:nakereba-joken",
-                "vocab:isogimasu",
-                "vocab:densha",
-                "vocab:okuremasu"
-              ]
+              "tokens": ["あの", "バス", "に", "乗れば", "いいです"],
+              "distractors": ["うけつけ", "か"],
+              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Barang saya sebaiknya dimasukkan ke loker koin?",
-                "before": "にもつは",
-                "after": "に入れればいいですか。"
+                "id": "Sebaiknya naik bus yang mana?",
+                "before": "どのバスに",
+                "after": "いいですか。"
               },
-              "choices": ["コインロッカー", "れんらく", "ちかてつ"],
-              "answer": "コインロッカー",
-              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
+              "choices": ["乗れば", "ふれば", "すれば"],
+              "answer": "乗れば",
+              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Sebaiknya naik bus yang mana?"
+                "id": "Beli di stasiun saja."
               },
               "choices": [
-                "どのバスに乗ればいいですか。",
-                "あのバスに乗ればいいです。",
-                "あのバスに乗れば、すぐですよ。"
+                "駅で買えばいいですよ。",
+                "きっぷはどこで買えばいいですか。",
+                "おみやげなら、きびだんごがいいですよ。"
               ],
-              "answer": "どのバスに乗ればいいですか。",
-              "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"]
+              "answer": "駅で買えばいいですよ。",
+              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "きっぷはどこで買えばいいですか。",
-                "audioText": "きっぷはどこでかえばいいですか"
+                "jp": "にもつはコインロッカーに入れればいいですか。",
+                "audioText": "にもつはコインロッカーにいれればいいですか"
               },
-              "tokens": ["Tiketnya", "sebaiknya", "dibeli", "di", "mana"],
-              "distractors": ["kastil", "bergegas", "pesawat"],
-              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
+              "tokens": ["Barang", "saya", "sebaiknya", "dimasukkan", "ke", "loker", "koin"],
+              "distractors": ["bergegas", "kastil", "mahal"],
+              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
             },
             {
               "id": "q8",
@@ -1916,7 +1889,7 @@
               "choices": [
                 "ちかてつなら、はやいですよ。",
                 "岡山なら、ももがおいしいですよ。",
-                "おみやげなら、きびだんごがいいですよ。"
+                "ふねはバスよりはやいですよ。"
               ],
               "answer": "ちかてつなら、はやいですよ。",
               "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
@@ -1929,7 +1902,7 @@
                 "before": "",
                 "after": "。"
               },
-              "choices": ["急ごう", "帰ろう", "りゅうがくしよう"],
+              "choices": ["急ごう", "決めよう", "とろう"],
               "answer": "急ごう",
               "items": ["vocab:isogimasu"]
             },
@@ -1937,41 +1910,46 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Beli di stasiun saja."
+                "id": "Tiketnya sebaiknya dibeli di mana?"
               },
-              "tokens": ["駅", "で", "買えば", "いいです", "よ"],
-              "distractors": ["コインロッカー", "でしょう"],
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+              "tokens": ["きっぷ", "は", "どこ", "で", "買えば", "いいです", "か"],
+              "distractors": ["うけつけ", "だけ"],
+              "items": ["pattern:ba-ii", "vocab:kippu", "vocab:doko", "vocab:kaimasu"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "あのバスに乗ればいいです。",
-                "audioText": "あのバスにのればいいです"
+                "jp": "急がなければ、電車におくれますよ。",
+                "audioText": "いそがなければ、でんしゃにおくれますよ"
               },
               "choices": [
-                "Naik bus itu saja.",
-                "Sebaiknya naik bus yang mana?",
-                "Kalau naik bus itu, dekat sekali."
+                "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
+                "Kalau naik bus itu, dekat sekali.",
+                "Di Miyajima ada gunung, lho."
               ],
-              "answer": "Naik bus itu saja.",
-              "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"],
+              "answer": "Kalau tidak bergegas, nanti ketinggalan kereta, lho.",
+              "items": [
+                "pattern:nakereba-joken",
+                "vocab:isogimasu",
+                "vocab:densha",
+                "vocab:okuremasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Beli di stasiun saja."
+                "id": "Kalau naik kereta bawah tanah, cepat kok."
               },
               "choices": [
-                "駅で買えばいいですよ。",
-                "きっぷはどこで買えばいいですか。",
-                "おみやげなら、きびだんごがいいですよ。"
+                "ちかてつなら、はやいですよ。",
+                "岡山なら、ももがおいしいですよ。",
+                "ふねはバスよりはやいですよ。"
               ],
-              "answer": "駅で買えばいいですよ。",
-              "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"],
+              "answer": "ちかてつなら、はやいですよ。",
+              "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"],
               "bare": true
             }
           ]
@@ -2023,7 +2001,7 @@
                 "id": "Kalau cuacanya bagus, ayo ke kastil."
               },
               "tokens": ["天気", "が", "よければ", "お城", "へ", "行きましょう"],
-              "distractors": ["コインロッカー", "でしょう"],
+              "distractors": ["急ぎます", "で"],
               "items": [
                 "pattern:ba",
                 "pattern:mashou",
@@ -2037,47 +2015,24 @@
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Kalau ada waktu, saya ingin ke Kurashiki.",
-                "before": "時間が",
-                "after": "、くらしきへ行きたいです。"
+                "id": "Oleh-oleh apa yang bagus?",
+                "before": "",
+                "after": "は何がいいですか。"
               },
-              "choices": ["あれば", "買えば", "おせば"],
-              "answer": "あれば",
-              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
+              "choices": ["おみやげ", "れんらく", "コインロッカー"],
+              "answer": "おみやげ",
+              "items": ["vocab:omiyage"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Barang saya sebaiknya dimasukkan ke loker koin?"
+                "id": "Kalau tombol ini ditekan, pintunya terbuka."
               },
-              "choices": [
-                "にもつはコインロッカーに入れればいいですか。",
-                "おみやげは何がいいですか。",
-                "どのバスに乗ればいいですか。"
-              ],
-              "answer": "にもつはコインロッカーに入れればいいですか。",
-              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "おみやげは何がいいですか。",
-                "audioText": "おみやげはなにがいいですか"
-              },
-              "tokens": ["Oleh-oleh", "apa", "yang", "bagus"],
-              "distractors": ["kastil", "bergegas", "film"],
-              "items": ["vocab:omiyage"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "このボタンをおせば、ドアがあきます",
               "choices": [
                 "このボタンをおせば、ドアが開きます。",
                 "このボタンをおすと、きっぷが出ます。",
-                "あるいて行くなら、この道をまっすぐ行ってください。"
+                "このボタンをおしてください。"
               ],
               "answer": "このボタンをおせば、ドアが開きます。",
               "items": [
@@ -2090,26 +2045,49 @@
               ]
             },
             {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "にもつはコインロッカーに入れればいいですか。",
+                "audioText": "にもつはコインロッカーにいれればいいですか"
+              },
+              "tokens": ["Barang", "saya", "sebaiknya", "dimasukkan", "ke", "loker", "koin"],
+              "distractors": ["kastil", "bergegas", "rusa"],
+              "items": ["pattern:ba-ii", "vocab:nimotsu", "vocab:koinrokkaa", "vocab:iremasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "おみやげなら、きびだんごがいいですよ",
+              "choices": [
+                "おみやげなら、きびだんごがいいですよ。",
+                "おみやげは何がいいですか。",
+                "時間がないなら、タクシーで行ったほうがいいです。"
+              ],
+              "answer": "おみやげなら、きびだんごがいいですよ。",
+              "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kalau Okayama, persiknya enak, lho.",
-                "before": "岡山なら、",
-                "after": "がおいしいですよ。"
+                "id": "Kalau ada waktu, saya ingin ke Kurashiki.",
+                "before": "",
+                "after": "があれば、くらしきへ行きたいです。"
               },
-              "choices": ["もも", "コインロッカー", "ちかてつ"],
-              "answer": "もも",
-              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
+              "choices": ["時間", "れんらく", "お城"],
+              "answer": "時間",
+              "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Kalau soal oleh-oleh, kibidango bagus."
+                "id": "Kalau Okayama, persiknya enak, lho."
               },
-              "tokens": ["おみやげ", "なら", "きびだんご", "が", "いいです", "よ"],
-              "distractors": ["れんらく", "んです"],
-              "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"]
+              "tokens": ["岡山", "なら", "もも", "が", "おいしい", "です", "よ"],
+              "distractors": ["ちかてつ", "んですか"],
+              "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
             },
             {
               "id": "q10",
@@ -2121,7 +2099,7 @@
               "choices": [
                 "Kalau naik kereta bawah tanah, cepat kok.",
                 "Kalau Okayama, persiknya enak, lho.",
-                "Kalau naik bus itu, dekat sekali."
+                "Kapal lebih cepat daripada bus, lho."
               ],
               "answer": "Kalau naik kereta bawah tanah, cepat kok.",
               "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
@@ -2130,15 +2108,22 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Kalau naik kereta bawah tanah, cepat kok."
+                "id": "Kalau cuacanya bagus, ayo ke kastil."
               },
               "choices": [
-                "ちかてつなら、はやいですよ。",
-                "岡山なら、ももがおいしいですよ。",
-                "あのバスに乗れば、すぐですよ。"
+                "天気がよければ、お城へ行きましょう。",
+                "まっすぐ行けば、お城があります。",
+                "時間があれば、くらしきへ行きたいです。"
               ],
-              "answer": "ちかてつなら、はやいですよ。",
-              "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"],
+              "answer": "天気がよければ、お城へ行きましょう。",
+              "items": [
+                "pattern:ba",
+                "pattern:mashou",
+                "vocab:tenki",
+                "vocab:ii",
+                "vocab:oshiro",
+                "vocab:ikimasu"
+              ],
               "bare": true
             },
             {
@@ -2149,7 +2134,7 @@
                 "audioText": "おかやまなら、ももがおいしいですよ"
               },
               "tokens": ["Kalau", "Okayama", "persiknya", "enak", "lho"],
-              "distractors": ["kastil", "bergegas", "murah"],
+              "distractors": ["kastil", "bergegas", "membeli"],
               "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"],
               "bare": true
             }
@@ -2168,7 +2153,7 @@
         "prompt": {
           "id": "loker koin"
         },
-        "choices": ["コインロッカー", "ちかてつ", "れんらく"],
+        "choices": ["コインロッカー", "うけつけ", "ちかてつ"],
         "answer": "コインロッカー",
         "items": ["vocab:koinrokkaa"]
       },
@@ -2179,12 +2164,28 @@
           "jp": "急ぎます",
           "audioText": "いそぎます"
         },
-        "choices": ["bergegas", "menekan", "mencari tahu, memeriksa", "berpikir, merasa"],
+        "choices": ["bergegas", "menjadi", "merusak", "makan"],
         "answer": "bergegas",
         "items": ["vocab:isogimasu"]
       },
       {
         "id": "t3",
+        "type": "L04",
+        "instruction": "Pilih jawaban yang pas",
+        "prompt": {
+          "id": "Turis bertanya di mana beli tiket. Di stasiun bisa:",
+          "jp": "きっぷはどこで買えばいいですか。"
+        },
+        "choices": [
+          "駅で買えばいいですよ。",
+          "あのバスに乗ればいいです。",
+          "高ければ、買いません。"
+        ],
+        "answer": "駅で買えばいいですよ。",
+        "items": ["pattern:ba-ii", "vocab:eki", "vocab:kaimasu"]
+      },
+      {
+        "id": "t4",
         "type": "L04",
         "instruction": "Pilih kalimat yang pas",
         "prompt": {
@@ -2199,201 +2200,165 @@
         "items": ["pattern:nakereba-joken", "vocab:isogimasu", "vocab:densha", "vocab:okuremasu"]
       },
       {
-        "id": "t4",
-        "type": "L04",
-        "instruction": "Pilih kalimat yang pas",
-        "prompt": {
-          "id": "Turis bingung di depan pintu otomatis. Kamu menunjukkan tombolnya."
-        },
-        "choices": [
-          "このボタンをおせば、ドアが開きます。",
-          "まっすぐ行けば、お城があります。",
-          "高ければ、買いません。"
-        ],
-        "answer": "このボタンをおせば、ドアが開きます。",
-        "items": [
-          "pattern:ba",
-          "vocab:kono",
-          "vocab:botan",
-          "vocab:oshimasu",
-          "vocab:doa",
-          "vocab:akimasu"
-        ]
-      },
-      {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Kalau jalan lurus, ada kastil.",
-          "before": "まっすぐ行けば、",
-          "after": "があります。"
+          "id": "Kalau naik kereta bawah tanah, cepat kok.",
+          "before": "",
+          "after": "なら、はやいですよ。"
         },
-        "choices": ["お城", "うけつけ", "れんらく"],
-        "answer": "お城",
-        "items": ["pattern:ba", "vocab:massugu", "vocab:ikimasu", "vocab:oshiro", "vocab:arimasu"]
+        "choices": ["ちかてつ", "うけつけ", "コインロッカー"],
+        "answer": "ちかてつ",
+        "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Kalau naik kereta bawah tanah, cepat kok."
+          "id": "Tolong hubungi petugas resepsionis."
         },
-        "tokens": ["ちかてつ", "なら", "はやい", "です", "よ"],
-        "distractors": ["れんらく", "こと"],
-        "items": ["pattern:nara", "vocab:chikatetsu", "vocab:hayai"]
+        "tokens": ["うけつけ", "の", "人", "に", "れんらくして", "ください"],
+        "distractors": ["お城", "は"],
+        "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Sebaiknya ke sana bagaimana?"
+          "id": "Kalau hujan, saya di rumah saja."
         },
         "choices": [
-          "どうやって行けばいいですか。",
-          "おみやげは何がいいですか。",
-          "きっぷはどこで買えばいいですか。"
+          "雨がふれば、うちにいます。",
+          "雨ですから、うちにいます。",
+          "駅の前にタクシーがいます。"
         ],
-        "answer": "どうやって行けばいいですか。",
-        "items": ["pattern:ba-ii", "vocab:douyatte", "vocab:ikimasu"]
+        "answer": "雨がふれば、うちにいます。",
+        "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "いそがなければ、でんしゃにおくれますよ",
+        "audioText": "まっすぐいけば、おしろがあります",
         "choices": [
-          "急がなければ、電車におくれますよ。",
-          "あのバスに乗れば、すぐですよ。",
-          "電車にかさをわすれました。"
+          "まっすぐ行けば、お城があります。",
+          "まっすぐ行くと、駅があります。",
+          "かぶきなら、見たことがあります。"
         ],
-        "answer": "急がなければ、電車におくれますよ。",
-        "items": ["pattern:nakereba-joken", "vocab:isogimasu", "vocab:densha", "vocab:okuremasu"]
+        "answer": "まっすぐ行けば、お城があります。",
+        "items": ["pattern:ba", "vocab:massugu", "vocab:ikimasu", "vocab:oshiro", "vocab:arimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "うけつけの人にれんらくしてください。",
-          "audioText": "うけつけのひとにれんらくしてください"
+          "jp": "時間があれば、くらしきへ行きたいです。",
+          "audioText": "じかんがあれば、くらしきへいきたいです"
         },
-        "tokens": ["Tolong", "hubungi", "petugas", "resepsionis"],
-        "distractors": ["kastil", "bergegas", "berita"],
-        "items": ["pattern:te-kudasai", "vocab:uketsuke", "vocab:renrakushimasu"]
+        "tokens": ["Kalau", "ada", "waktu", "saya", "ingin", "ke", "Kurashiki"],
+        "distractors": ["kastil", "bergegas", "salad"],
+        "items": ["pattern:ba", "vocab:jikan", "vocab:arimasu", "vocab:ikimasu"]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "雨なら、えいがを見ましょう。",
-          "audioText": "あめなら、えいがをみましょう"
+          "jp": "岡山なら、ももがおいしいですよ。",
+          "audioText": "おかやまなら、ももがおいしいですよ"
         },
         "choices": [
-          "Kalau hujan, ayo nonton film.",
-          "Kalau jalan kaki, ikuti jalan ini lurus terus.",
-          "Saya sering menonton film."
+          "Kalau Okayama, persiknya enak, lho.",
+          "Selain itu, persiknya enak.",
+          "Persik Okayama besar dan enak."
         ],
-        "answer": "Kalau hujan, ayo nonton film.",
-        "items": ["pattern:nara", "pattern:mashou", "vocab:ame", "vocab:eiga", "vocab:mimasu"]
+        "answer": "Kalau Okayama, persiknya enak, lho.",
+        "items": ["pattern:nara", "vocab:okayama", "vocab:momo", "vocab:oishii"]
       },
       {
         "id": "t11",
         "type": "L06",
         "prompt": {
-          "id": "Sebaiknya saya menghubungi siapa?"
+          "id": "Terima kasih. Sangat membantu."
         },
-        "tokens": ["だれ", "に", "れんらくすれば", "いいです", "か"],
-        "distractors": ["うけつけ", "いけません"],
-        "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
+        "tokens": ["ありがとうございます", "たすかります"],
+        "distractors": ["うけつけ", "も"],
+        "items": ["vocab:arigatou", "vocab:tasukarimasu"]
       },
       {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Kalau tidak ada waktu, sebaiknya naik taksi.",
-          "before": "時間がないなら、",
-          "after": "で行ったほうがいいです。"
+          "id": "Sebaiknya saya menghubungi siapa?",
+          "before": "",
+          "after": "にれんらくすればいいですか。"
         },
-        "choices": ["タクシー", "うけつけ", "お城"],
-        "answer": "タクシー",
-        "items": [
-          "pattern:nara",
-          "pattern:ta-hou-ga-ii",
-          "vocab:jikan",
-          "vocab:arimasu",
-          "vocab:takushii",
-          "vocab:ikimasu"
-        ]
+        "choices": ["だれ", "うけつけ", "れんらく"],
+        "answer": "だれ",
+        "items": ["pattern:ba-ii", "vocab:dare", "vocab:renrakushimasu"]
       },
       {
         "id": "t13",
         "type": "L02",
-        "audioText": "すみません、こうらくえんへいきたいんですが",
+        "audioText": "おみやげはなにがいいですか",
         "choices": [
-          "すみません、こうらくえんへ行きたいんですが。",
-          "時間があれば、くらしきへ行きたいです。",
-          "うみへ行きたいです。"
+          "おみやげは何がいいですか。",
+          "プレゼントは何がいいですか。",
+          "にもつはコインロッカーに入れればいいですか。"
         ],
-        "answer": "すみません、こうらくえんへ行きたいんですが。",
-        "items": ["pattern:ndesuga", "vocab:sumimasen", "vocab:ikimasu"]
+        "answer": "おみやげは何がいいですか。",
+        "items": ["vocab:omiyage"]
       },
       {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Naik bus itu saja."
+          "id": "Kalau mahal, saya tidak beli."
         },
         "choices": [
-          "あのバスに乗ればいいです。",
-          "どのバスに乗ればいいですか。",
-          "あのバスに乗れば、すぐですよ。"
+          "高ければ、買いません。",
+          "時間があれば、くらしきへ行きたいです。",
+          "雨がふれば、うちにいます。"
         ],
-        "answer": "あのバスに乗ればいいです。",
-        "items": ["pattern:ba-ii", "vocab:ano", "vocab:basu", "vocab:norimasu"]
+        "answer": "高ければ、買いません。",
+        "items": ["pattern:ba", "vocab:takai", "vocab:kaimasu"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Kalau tidak ada waktu, sebaiknya naik taksi.",
-          "before": "時間が",
-          "after": "なら、タクシーで行ったほうがいいです。"
+          "id": "Kalau soal oleh-oleh, kibidango bagus.",
+          "before": "おみやげなら、",
+          "after": "がいいですよ。"
         },
-        "choices": ["ない", "急がない", "あけない"],
-        "answer": "ない",
-        "items": [
-          "pattern:nara",
-          "pattern:ta-hou-ga-ii",
-          "vocab:jikan",
-          "vocab:arimasu",
-          "vocab:takushii",
-          "vocab:ikimasu"
-        ],
+        "choices": ["きびだんご", "ちかてつ", "お城"],
+        "answer": "きびだんご",
+        "items": ["pattern:nara", "vocab:omiyage", "vocab:kibidango"],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Sebaiknya naik bus yang mana?"
+          "id": "Kalau hujan, saya di rumah saja."
         },
         "choices": [
-          "どのバスに乗ればいいですか。",
-          "あのバスに乗ればいいです。",
-          "だれにれんらくすればいいですか。"
+          "雨がふれば、うちにいます。",
+          "雨ですから、うちにいます。",
+          "へやにだれがいますか。"
         ],
-        "answer": "どのバスに乗ればいいですか。",
-        "items": ["pattern:ba-ii", "vocab:basu", "vocab:norimasu"],
+        "answer": "雨がふれば、うちにいます。",
+        "items": ["pattern:ba", "vocab:ame", "vocab:furimasu", "vocab:uchi", "vocab:imasu"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "あのバスに乗れば、すぐですよ。",
-          "audioText": "あのバスにのれば、すぐですよ"
+          "jp": "れんらくがなければ、先に行きます。",
+          "audioText": "れんらくがなければ、さきにいきます"
         },
-        "tokens": ["Kalau", "naik", "bus", "itu", "dekat", "sekali"],
-        "distractors": ["kastil", "bergegas", "sushi"],
-        "items": ["pattern:ba", "vocab:ano", "vocab:basu", "vocab:norimasu", "vocab:sugu"],
+        "tokens": ["Kalau", "tidak", "ada", "kabar", "saya", "duluan"],
+        "distractors": ["bergegas", "kastil", "rusa"],
+        "items": ["pattern:nakereba-joken", "vocab:renraku", "vocab:arimasu", "vocab:ikimasu"],
         "bare": true
       }
     ]

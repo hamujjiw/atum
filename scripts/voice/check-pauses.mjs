@@ -1,13 +1,13 @@
-// Memeriksa jeda tanda baca di rekaman klip Fukuoka (paket unit f-u1 sampai f-u16 beserta obrolan, cerita, dan surat
-// di dalamnya, serta ujian tahapnya, termasuk versi pelan). Klip dibaca dari paket di src/assets/voice, jadi yang
-// diperiksa persis yang diputar aplikasi. Pakai: `node scripts/voice/check-pauses.mjs [--json hasil.json] [--all]`
-// (--all memeriksa semua paket). Jeda diukur sebagai hening di dalam rekaman (setelah hening ujung dipangkas).
+// Memeriksa jeda tanda baca di paket suara yang diputar aplikasi. Bawaan: paket Fukuoka.
+// Pakai: `node scripts/voice/check-pauses.mjs [--json hasil.json] [--city hiroshima | --all]`.
+// `--city` juga mencakup pos penempatan dan klip yang dipakai bersama kota lain; segarkan texts.json.
 // Aturan: jumlah jeda panjang = jumlah tanda baca di tengah teks (jeda lain di bawah 220 ms, mis. penutupan っ, diabaikan); jeda koma ≥ 220 ms; jeda titik, tanya,
 // seru ≥ 450 ms dan lebih panjang dari jeda koma di klip yang sama; di versi pelan jeda asli minimal 1,3 kali
 // jeda antarsuku kata atau antarkata buatan yang terpanjang.
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { RATE } from './pack.mjs'
+import { midMarks } from './shared.mjs'
 
 const OUT = 'src/assets/voice'
 const FRAME = RATE / 100
@@ -19,17 +19,21 @@ const SLOW_RATIO = 1.3
 
 const args = process.argv.slice(2)
 const all = args.includes('--all')
+const cityArg = args.indexOf('--city')
+const city = cityArg === -1 ? 'fukuoka' : args[cityArg + 1]
 const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null
 
 const course = JSON.parse(readFileSync('content/stages.json', 'utf8'))
-const fukuokaPacks = new Set()
+if (!all && !course.cities.some((entry) => entry.id === city))
+  throw new Error(`Kota tidak dikenal: ${city ?? ''}`)
+const cityPacks = new Set()
 let order = 0
 for (const stage of course.stages)
   for (const unit of stage.units) {
     order += 1
-    if (stage.city === 'fukuoka') {
-      fukuokaPacks.add(order)
-      fukuokaPacks.add(100 + stage.id)
+    if (stage.city === city) {
+      cityPacks.add(order)
+      cityPacks.add(100 + stage.id)
     }
   }
 
@@ -71,15 +75,11 @@ function gaps(samples) {
   return found
 }
 
-const marksOf = (entry) => {
-  const body = entry.text.replace(/[、，。？！\s]+$/, '').replace(/^[、，。？！\s]+/, '')
-  return [...body].filter((char) => (entry.slow ? /[，。？！]/ : /[、，。？！]/).test(char))
-}
 const isComma = (char) => char === '、' || char === '，'
 const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0)
 
 function judge(entry, found) {
-  const marks = marksOf(entry)
+  const marks = midMarks(entry)
   const problems = []
   let commas = []
   let stops = []
@@ -107,8 +107,9 @@ const rows = []
 let missing = 0
 for (const entry of texts) {
   if (entry.speaker === 'kana') continue
-  if (!all && !fukuokaPacks.has(entry.pack)) continue
-  if (!marksOf(entry).length) continue
+  if (!all && !cityPacks.has(entry.pack) && !(cityArg !== -1 && entry.cities?.includes(city)))
+    continue
+  if (!midMarks(entry).length) continue
   const at = index.clips[entry.key]
   if (!at) {
     missing += 1
@@ -140,7 +141,7 @@ const failed = rows.filter((row) => row.problems.length)
 const commaAll = rows.flatMap((row) => row.commas)
 const stopAll = rows.flatMap((row) => row.stops)
 const summary = {
-  scope: all ? 'semua paket' : 'Fukuoka',
+  scope: all ? 'semua paket' : city,
   checked: rows.length,
   slow: rows.filter((row) => row.slow).length,
   failed: failed.length,

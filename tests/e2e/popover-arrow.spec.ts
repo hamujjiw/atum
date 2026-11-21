@@ -51,7 +51,7 @@ for (const c of CONFIGS)
     const page = await context.newPage()
     await applyPreset(page, /^Mulai Tahap 8/)
     let checked = 0
-    for (const unit of ['f-u2', 'f-u8', 'u3']) {
+    for (const unit of ['f-u2', 'f-u8', 'h-u2']) {
       await page.goto(`/cerita/${unit}`)
       await page
         .getByRole('button', { name: 'Lihat artinya' })

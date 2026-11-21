@@ -81,10 +81,15 @@ def register_names():
             core.name(jp, jp, romaji, romaji, romaji)
 
 
+# Tahap yang suratnya dinonaktifkan sementara (Hiroshima baru, sampai naskahnya ditulis ulang).
+SKIP_STAGES = set()
+
+
 def define_all():
     LETTERS.clear()
     for d in naskah.LETTERS:
-        letter(**from_naskah(d))
+        if d['stage'] not in SKIP_STAGES:
+            letter(**from_naskah(d))
 
 
 def _fail(letter_id, message):

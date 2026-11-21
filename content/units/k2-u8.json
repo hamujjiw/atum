@@ -32,7 +32,7 @@
               "prompt": {
                 "id": "catatan"
               },
-              "choices": ["メモ", "マフラー", "ふね", "じゅんび"],
+              "choices": ["メモ", "さびしい", "円", "母"],
               "answer": "メモ",
               "items": ["vocab:memo"]
             },
@@ -43,7 +43,7 @@
               "prompt": {
                 "id": "terlihat"
               },
-              "choices": ["見えます", "メモ", "レシート", "なつやすみ"],
+              "choices": ["見えます", "メモ", "ふります", "よろこびます"],
               "answer": "見えます",
               "items": ["vocab:miemasu"]
             },
@@ -56,8 +56,8 @@
               },
               "choices": [
                 "Supaya tidak lupa, saya catat.",
-                "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "Supaya kelihatan jelas, ayo duduk di depan."
+                "Supaya kelihatan jelas, ayo duduk di depan.",
+                "Supaya tidak hilang, kuncinya saya masukkan ke tas."
               ],
               "answer": "Supaya tidak lupa, saya catat.",
               "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
@@ -66,17 +66,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
+                "id": "Supaya tidak terlambat, saya tidur lebih awal."
               },
-              "tokens": ["なくさない", "ように", "かぎ", "を", "かばん", "に", "入れます"],
-              "distractors": ["メモ", "から"],
-              "items": [
-                "pattern:youni",
-                "vocab:nakushimasu",
-                "vocab:kagi",
-                "vocab:kaban",
-                "vocab:iremasu"
-              ]
+              "tokens": ["おくれない", "ように", "早く", "ねます"],
+              "distractors": ["見えます", "へ"],
+              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
             },
             {
               "id": "q5",
@@ -86,7 +80,7 @@
                 "before": "よく",
                 "after": "ように、前にすわりましょう。"
               },
-              "choices": ["見える", "入る", "まよう"],
+              "choices": ["見える", "買う", "かかる"],
               "answer": "見える",
               "items": [
                 "pattern:youni",
@@ -101,49 +95,14 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Supaya tidak terlambat, saya tidur lebih awal."
+                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
               },
               "choices": [
-                "おくれないように、早くねます。",
-                "わすれないように、メモします。",
-                "なくさないように、かぎをかばんに入れます。"
-              ],
-              "answer": "おくれないように、早くねます。",
-              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "わすれないように、メモします。",
-                "audioText": "わすれないように、メモします"
-              },
-              "tokens": ["Supaya", "tidak", "lupa", "saya", "catat"],
-              "distractors": ["catatan", "terkenal", "menerima"],
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "おくれないように、はやくねます",
-              "choices": [
-                "おくれないように、早くねます。",
                 "なくさないように、かぎをかばんに入れます。",
-                "よく見えるように、前にすわりましょう。"
+                "よく見えるように、前にすわりましょう。",
+                "かぎはかばんの中ですか。"
               ],
-              "answer": "おくれないように、早くねます。",
-              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "before": "",
-                "after": "ように、かぎをかばんに入れます。"
-              },
-              "choices": ["なくさない", "見えない", "りゅうがくしない"],
-              "answer": "なくさない",
+              "answer": "なくさないように、かぎをかばんに入れます。",
               "items": [
                 "pattern:youni",
                 "vocab:nakushimasu",
@@ -153,13 +112,54 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "なくさないように、かぎをかばんに入れます。",
+                "audioText": "なくさないように、かぎをかばんにいれます"
+              },
+              "tokens": ["Supaya", "tidak", "hilang", "kuncinya", "saya", "masukkan", "ke", "tas"],
+              "distractors": ["catatan", "lift", "kenapa"],
+              "items": [
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L02",
+              "audioText": "わすれないように、メモします",
+              "choices": [
+                "わすれないように、メモします。",
+                "なくさないように、かぎをかばんに入れます。",
+                "おくれないように、早くねます。"
+              ],
+              "answer": "わすれないように、メモします。",
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L09",
+              "prompt": {
+                "id": "Supaya tidak terlambat, saya tidur lebih awal.",
+                "before": "",
+                "after": "ように、早くねます。"
+              },
+              "choices": ["おくれない", "見えない", "おわらない"],
+              "answer": "おくれない",
+              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
                 "id": "Supaya kelihatan jelas, ayo duduk di depan."
               },
               "tokens": ["よく", "見える", "ように", "前", "に", "すわりましょう"],
-              "distractors": ["メモ", "ながら"],
+              "distractors": ["メモ", "こと"],
               "items": [
                 "pattern:youni",
                 "pattern:mashou",
@@ -178,8 +178,8 @@
               },
               "choices": [
                 "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "Saya menerima tas dari ibu.",
-                "Supaya kelihatan jelas, ayo duduk di depan."
+                "Supaya kelihatan jelas, ayo duduk di depan.",
+                "Apakah kuncinya di dalam tas?"
               ],
               "answer": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
               "items": [
@@ -199,8 +199,8 @@
               },
               "choices": [
                 "わすれないように、メモします。",
-                "よく見えるように、前にすわりましょう。",
-                "なくさないように、かぎをかばんに入れます。"
+                "なくさないように、かぎをかばんに入れます。",
+                "よく見えるように、前にすわりましょう。"
               ],
               "answer": "わすれないように、メモします。",
               "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"],
@@ -217,7 +217,7 @@
               "prompt": {
                 "id": "berlatih"
               },
-              "choices": ["練習します", "メモ", "見えます", "れんらくします"],
+              "choices": ["練習します", "メモ", "見えます", "町"],
               "answer": "練習します",
               "items": ["vocab:renshuushimasu"]
             },
@@ -225,10 +225,28 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
+                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
               },
-              "tokens": ["日本語", "が", "話せる", "ように", "毎日", "練習して", "います"],
-              "distractors": ["練習します", "いけません"],
+              "tokens": ["なくさない", "ように", "かぎ", "を", "かばん", "に", "入れます"],
+              "distractors": ["メモ", "んです"],
+              "items": [
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+                "before": "日本語が話せるように、毎日",
+                "after": "います。"
+              },
+              "choices": ["練習して", "見えて", "電話して"],
+              "answer": "練習して",
               "items": [
                 "pattern:youni",
                 "pattern:te-imasu",
@@ -240,24 +258,6 @@
               ]
             },
             {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "before": "",
-                "after": "ように、かぎをかばんに入れます。"
-              },
-              "choices": ["なくさない", "見えない", "練習しない"],
-              "answer": "なくさない",
-              "items": [
-                "pattern:youni",
-                "vocab:nakushimasu",
-                "vocab:kagi",
-                "vocab:kaban",
-                "vocab:iremasu"
-              ]
-            },
-            {
               "id": "q4",
               "type": "L04",
               "prompt": {
@@ -266,7 +266,7 @@
               "choices": [
                 "おくれないように、早くねます。",
                 "日本語が話せるように、毎日練習しています。",
-                "わすれないように、メモします。"
+                "なくさないように、かぎをかばんに入れます。"
               ],
               "answer": "おくれないように、早くねます。",
               "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
@@ -275,11 +275,23 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "よく見えるように、前にすわりましょう。",
-                "audioText": "よくみえるように、まえにすわりましょう"
+                "jp": "わすれないように、メモします。",
+                "audioText": "わすれないように、メモします"
               },
-              "tokens": ["Supaya", "kelihatan", "jelas", "ayo", "duduk", "di", "depan"],
-              "distractors": ["berlatih", "catatan", "taman"],
+              "tokens": ["Supaya", "tidak", "lupa", "saya", "catat"],
+              "distractors": ["berlatih", "catatan", "menyeberang"],
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L02",
+              "audioText": "よくみえるように、まえにすわりましょう",
+              "choices": [
+                "よく見えるように、前にすわりましょう。",
+                "なくさないように、かぎをかばんに入れます。",
+                "駅の前にタクシーがいます。"
+              ],
+              "answer": "よく見えるように、前にすわりましょう。",
               "items": [
                 "pattern:youni",
                 "pattern:mashou",
@@ -288,37 +300,18 @@
                 "vocab:mae",
                 "vocab:suwarimasu"
               ]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "わすれないように、メモします",
-              "choices": [
-                "わすれないように、メモします。",
-                "なくさないように、かぎをかばんに入れます。",
-                "おくれないように、早くねます。"
-              ],
-              "answer": "わすれないように、メモします。",
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Supaya kelihatan jelas, ayo duduk di depan.",
-                "before": "よく",
-                "after": "ように、前にすわりましょう。"
+                "id": "Supaya tidak lupa, saya catat.",
+                "before": "わすれないように、",
+                "after": "します。"
               },
-              "choices": ["見える", "練習する", "がんばる"],
-              "answer": "見える",
-              "items": [
-                "pattern:youni",
-                "pattern:mashou",
-                "vocab:yoku",
-                "vocab:miemasu",
-                "vocab:mae",
-                "vocab:suwarimasu"
-              ]
+              "choices": ["メモ", "サラダ", "りょこう"],
+              "answer": "メモ",
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
             },
             {
               "id": "q8",
@@ -327,7 +320,7 @@
                 "id": "Supaya tidak terlambat, saya tidur lebih awal."
               },
               "tokens": ["おくれない", "ように", "早く", "ねます"],
-              "distractors": ["見えます", "なら"],
+              "distractors": ["見えます", "よ"],
               "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
             },
             {
@@ -339,8 +332,8 @@
               },
               "choices": [
                 "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "Saya menerima tas dari ibu.",
-                "Supaya kelihatan jelas, ayo duduk di depan."
+                "Supaya kelihatan jelas, ayo duduk di depan.",
+                "Di bawah meja ada tas."
               ],
               "answer": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
               "items": [
@@ -357,8 +350,8 @@
               "audioText": "にほんごがはなせるように、まいにちれんしゅうしています",
               "choices": [
                 "日本語が話せるように、毎日練習しています。",
-                "ドアが閉まっています。",
-                "そこに犬がいますか。"
+                "りょうりが下手ですから、毎日ラーメンを食べます。",
+                "りょうりが好きですから、毎日りょうりをします。"
               ],
               "answer": "日本語が話せるように、毎日練習しています。",
               "items": [
@@ -375,15 +368,22 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Supaya tidak lupa, saya catat."
+                "id": "Supaya kelihatan jelas, ayo duduk di depan."
               },
               "choices": [
-                "わすれないように、メモします。",
-                "日本語が話せるように、毎日練習しています。",
-                "よく見えるように、前にすわりましょう。"
+                "よく見えるように、前にすわりましょう。",
+                "なくさないように、かぎをかばんに入れます。",
+                "駅の前にタクシーがいます。"
               ],
-              "answer": "わすれないように、メモします。",
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"],
+              "answer": "よく見えるように、前にすわりましょう。",
+              "items": [
+                "pattern:youni",
+                "pattern:mashou",
+                "vocab:yoku",
+                "vocab:miemasu",
+                "vocab:mae",
+                "vocab:suwarimasu"
+              ],
               "bare": true
             },
             {
@@ -404,7 +404,7 @@
                 "setiap",
                 "hari"
               ],
-              "distractors": ["catatan", "pesta", "memberi"],
+              "distractors": ["catatan", "tombol", "kepala"],
               "items": [
                 "pattern:youni",
                 "pattern:te-imasu",
@@ -424,21 +424,91 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Supaya tidak lupa, saya catat."
+                "id": "Supaya kelihatan jelas, ayo duduk di depan."
               },
-              "tokens": ["わすれない", "ように", "メモ", "します"],
-              "distractors": ["見えます", "じゃないです"],
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+              "tokens": ["よく", "見える", "ように", "前", "に", "すわりましょう"],
+              "distractors": ["練習します", "を"],
+              "items": [
+                "pattern:youni",
+                "pattern:mashou",
+                "vocab:yoku",
+                "vocab:miemasu",
+                "vocab:mae",
+                "vocab:suwarimasu"
+              ]
             },
             {
               "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Supaya tidak terlambat, saya tidur lebih awal.",
+                "before": "おくれないように、早く",
+                "after": "。"
+              },
+              "choices": ["ねます", "見えます", "練習します"],
+              "answer": "ねます",
+              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
+                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
+              },
+              "choices": [
+                "日本語が話せるように、毎日練習しています。",
+                "りょうりが好きですから、毎日りょうりをします。",
+                "ドアが閉まっています。"
+              ],
+              "answer": "日本語が話せるように、毎日練習しています。",
+              "items": [
+                "pattern:youni",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:mainichi",
+                "vocab:renshuushimasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "なくさないように、かぎをかばんに入れます。",
+                "audioText": "なくさないように、かぎをかばんにいれます"
+              },
+              "tokens": ["Supaya", "tidak", "hilang", "kuncinya", "saya", "masukkan", "ke", "tas"],
+              "distractors": ["berlatih", "catatan", "uang"],
+              "items": [
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "わすれないように、メモします",
+              "choices": [
+                "わすれないように、メモします。",
+                "なくさないように、かぎをかばんに入れます。",
+                "日本語が話せるように、毎日練習しています。"
+              ],
+              "answer": "わすれないように、メモします。",
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+            },
+            {
+              "id": "q6",
               "type": "L09",
               "prompt": {
                 "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
                 "before": "日本語が話せるように、毎日",
                 "after": "います。"
               },
-              "choices": ["練習して", "見えて", "着て"],
+              "choices": ["練習して", "見えて", "調べて"],
               "answer": "練習して",
               "items": [
                 "pattern:youni",
@@ -451,7 +521,38 @@
               ]
             },
             {
-              "id": "q3",
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Supaya tidak lupa, saya catat."
+              },
+              "tokens": ["わすれない", "ように", "メモ", "します"],
+              "distractors": ["練習します", "ください"],
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "なくさないように、かぎをかばんに入れます。",
+                "audioText": "なくさないように、かぎをかばんにいれます"
+              },
+              "choices": [
+                "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
+                "Supaya kelihatan jelas, ayo duduk di depan.",
+                "Saya menulis surat untuk ibu."
+              ],
+              "answer": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
+              "items": [
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q9",
               "type": "L04",
               "prompt": {
                 "id": "Supaya kelihatan jelas, ayo duduk di depan."
@@ -459,7 +560,7 @@
               "choices": [
                 "よく見えるように、前にすわりましょう。",
                 "なくさないように、かぎをかばんに入れます。",
-                "駅は学校の前にあります。"
+                "ぎんこうは駅の前にあります。"
               ],
               "answer": "よく見えるように、前にすわりましょう。",
               "items": [
@@ -472,114 +573,13 @@
               ]
             },
             {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "なくさないように、かぎをかばんに入れます。",
-                "audioText": "なくさないように、かぎをかばんにいれます"
-              },
-              "tokens": ["Supaya", "tidak", "hilang", "kuncinya", "saya", "masukkan", "ke", "tas"],
-              "distractors": ["catatan", "berlatih", "membayar"],
-              "items": [
-                "pattern:youni",
-                "vocab:nakushimasu",
-                "vocab:kagi",
-                "vocab:kaban",
-                "vocab:iremasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "おくれないように、はやくねます",
-              "choices": [
-                "おくれないように、早くねます。",
-                "わすれないように、メモします。",
-                "なくさないように、かぎをかばんに入れます。"
-              ],
-              "answer": "おくれないように、早くねます。",
-              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Supaya tidak lupa, saya catat.",
-                "before": "わすれないように、",
-                "after": "します。"
-              },
-              "choices": ["メモ", "シャツ", "入口"],
-              "answer": "メモ",
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Supaya kelihatan jelas, ayo duduk di depan."
-              },
-              "tokens": ["よく", "見える", "ように", "前", "に", "すわりましょう"],
-              "distractors": ["見えます", "な"],
-              "items": [
-                "pattern:youni",
-                "pattern:mashou",
-                "vocab:yoku",
-                "vocab:miemasu",
-                "vocab:mae",
-                "vocab:suwarimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "日本語が話せるように、毎日練習しています。",
-                "audioText": "にほんごがはなせるように、まいにちれんしゅうしています"
-              },
-              "choices": [
-                "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
-                "Di halaman ada kucing.",
-                "Ada kucing di bawah kursi."
-              ],
-              "answer": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
-              "items": [
-                "pattern:youni",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:hanashimasu",
-                "vocab:mainichi",
-                "vocab:renshuushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
-              },
-              "choices": [
-                "なくさないように、かぎをかばんに入れます。",
-                "母にかばんをもらいました。",
-                "よく見えるように、前にすわりましょう。"
-              ],
-              "answer": "なくさないように、かぎをかばんに入れます。",
-              "items": [
-                "pattern:youni",
-                "vocab:nakushimasu",
-                "vocab:kagi",
-                "vocab:kaban",
-                "vocab:iremasu"
-              ]
-            },
-            {
               "id": "q10",
               "type": "L02",
               "audioText": "よくみえるように、まえにすわりましょう",
               "choices": [
                 "よく見えるように、前にすわりましょう。",
                 "なくさないように、かぎをかばんに入れます。",
-                "駅は学校の前にあります。"
+                "駅の前にタクシーがいます。"
               ],
               "answer": "よく見えるように、前にすわりましょう。",
               "items": [
@@ -599,7 +599,7 @@
                 "audioText": "おくれないように、はやくねます"
               },
               "tokens": ["Supaya", "tidak", "terlambat", "saya", "tidur", "lebih", "awal"],
-              "distractors": ["catatan", "berlatih", "gunung"],
+              "distractors": ["berlatih", "catatan", "supermarket"],
               "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"],
               "bare": true
             },
@@ -608,11 +608,11 @@
               "type": "L09",
               "prompt": {
                 "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
-                "before": "",
-                "after": "ように、かぎをかばんに入れます。"
+                "before": "なくさないように、かぎをかばんに",
+                "after": "。"
               },
-              "choices": ["なくさない", "練習しない", "見えない"],
-              "answer": "なくさない",
+              "choices": ["入れます", "練習します", "見えます"],
+              "answer": "入れます",
               "items": [
                 "pattern:youni",
                 "vocab:nakushimasu",
@@ -659,8 +659,8 @@
               },
               "choices": [
                 "Sekarang saya sudah bisa membaca kanji.",
-                "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
-                "Sekarang saya sudah bisa memakai komputer."
+                "Sekarang saya sudah bisa memakai komputer.",
+                "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
               ],
               "answer": "Sekarang saya sudah bisa membaca kanji.",
               "items": [
@@ -679,7 +679,7 @@
               "choices": [
                 "日本語が話せるように、毎日練習しています。",
                 "日本語が少し話せるようになりました。",
-                "パソコンが使えるようになりました。"
+                "かんじが読めるようになりました。"
               ],
               "answer": "日本語が話せるように、毎日練習しています。",
               "items": [
@@ -696,26 +696,32 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Hebat, ya."
+                "id": "Sekarang saya sudah bisa menulis hiragana."
               },
-              "tokens": ["すごい", "です", "ね"],
+              "tokens": ["ひらがな", "が", "書ける", "ように", "なりました"],
               "distractors": ["練習します", "へ"],
-              "items": ["vocab:sugoi"]
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:hiragana",
+                "vocab:kakimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya sudah bisa menulis hiragana.",
-                "before": "ひらがなが",
-                "after": "ようになりました。"
+                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
+                "before": "日本語が少し話せるように",
+                "after": "。"
               },
-              "choices": ["書ける", "行ける", "およげる"],
-              "answer": "書ける",
+              "choices": ["なりました", "見えました", "練習しました"],
+              "answer": "なりました",
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
+                "vocab:nihongo",
+                "vocab:sukoshi",
+                "vocab:hanashimasu",
                 "vocab:narimasu"
               ]
             },
@@ -727,8 +733,8 @@
               },
               "choices": [
                 "およげるようになりました。",
-                "日本語が少し話せるようになりました。",
-                "かんじが読めるようになりました。"
+                "パソコンが使えるようになりました。",
+                "ひらがなが書けるようになりました。"
               ],
               "answer": "およげるようになりました。",
               "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
@@ -737,27 +743,12 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "日本語が少し話せるようになりました。",
-                "audioText": "にほんごがすこしはなせるようになりました"
+                "jp": "すごいですね。",
+                "audioText": "すごいですね"
               },
-              "tokens": [
-                "Sekarang",
-                "saya",
-                "sudah",
-                "bisa",
-                "sedikit",
-                "bicara",
-                "bahasa",
-                "Jepang"
-              ],
-              "distractors": ["catatan", "berlatih", "pesawat"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:hanashimasu",
-                "vocab:narimasu"
-              ]
+              "tokens": ["Hebat", "ya"],
+              "distractors": ["catatan", "berlatih", "surat"],
+              "items": ["vocab:sugoi"]
             },
             {
               "id": "q7",
@@ -765,8 +756,8 @@
               "audioText": "すごいですね",
               "choices": [
                 "すごいですね。",
-                "ねこの名前はなんですか。",
-                "そのまんがはすごいですか。"
+                "大きい駅ですね。",
+                "あついですね。まどをあけましょう。"
               ],
               "answer": "すごいですね。",
               "items": ["vocab:sugoi"]
@@ -795,7 +786,7 @@
                 "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
               },
               "tokens": ["日本語", "が", "少し", "話せる", "ように", "なりました"],
-              "distractors": ["見えます", "じゃないです"],
+              "distractors": ["見えます", "ください"],
               "items": [
                 "pattern:youni-narimashita",
                 "vocab:nihongo",
@@ -808,33 +799,38 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "およげるようになりました。",
-                "audioText": "およげるようになりました"
+                "jp": "ひらがなが書けるようになりました。",
+                "audioText": "ひらがながかけるようになりました"
               },
               "choices": [
-                "Sekarang saya sudah bisa berenang.",
-                "Sekarang saya sudah bisa membaca kanji.",
-                "Sekarang saya sudah bisa memakai komputer."
+                "Sekarang saya sudah bisa menulis hiragana.",
+                "Sekarang saya sudah bisa memakai komputer.",
+                "Sekarang saya sudah bisa membaca kanji."
               ],
-              "answer": "Sekarang saya sudah bisa berenang.",
-              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
+              "answer": "Sekarang saya sudah bisa menulis hiragana.",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:hiragana",
+                "vocab:kakimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Sekarang saya sudah bisa menulis hiragana."
+                "id": "Sekarang saya sudah bisa membaca kanji."
               },
               "choices": [
-                "ひらがなが書けるようになりました。",
                 "かんじが読めるようになりました。",
-                "日本語が少し話せるようになりました。"
+                "パソコンが使えるようになりました。",
+                "ひらがなが書けるようになりました。"
               ],
-              "answer": "ひらがなが書けるようになりました。",
+              "answer": "かんじが読めるようになりました。",
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
+                "vocab:kanji",
+                "vocab:yomimasu",
                 "vocab:narimasu"
               ],
               "bare": true
@@ -843,17 +839,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ひらがなが書けるようになりました。",
-                "audioText": "ひらがながかけるようになりました"
+                "jp": "およげるようになりました。",
+                "audioText": "およげるようになりました"
               },
-              "tokens": ["Sekarang", "saya", "sudah", "bisa", "menulis", "hiragana"],
-              "distractors": ["catatan", "berlatih", "keluarga"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
-                "vocab:narimasu"
-              ],
+              "tokens": ["Sekarang", "saya", "sudah", "bisa", "berenang"],
+              "distractors": ["catatan", "berlatih", "kafe"],
+              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"],
               "bare": true
             }
           ]
@@ -862,107 +853,12 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Sekarang saya sudah bisa membaca kanji."
-              },
-              "tokens": ["かんじ", "が", "読める", "ように", "なりました"],
-              "distractors": ["見えます", "か"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:kanji",
-                "vocab:yomimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Sekarang saya sudah bisa menulis hiragana.",
-                "before": "",
-                "after": "が書けるようになりました。"
-              },
-              "choices": ["ひらがな", "メモ", "あの人"],
-              "answer": "ひらがな",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
-              },
-              "choices": [
-                "日本語が話せるように、毎日練習しています。",
-                "日本語が少し話せるようになりました。",
-                "かんじが読めるようになりました。"
-              ],
-              "answer": "日本語が話せるように、毎日練習しています。",
-              "items": [
-                "pattern:youni",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:hanashimasu",
-                "vocab:mainichi",
-                "vocab:renshuushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "いつから読めるようになったんですか。",
-                "audioText": "いつからよめるようになったんですか"
-              },
-              "tokens": ["Sejak", "kapan", "kamu", "bisa", "membaca"],
-              "distractors": ["berlatih", "catatan", "tiga"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:itsu",
-                "vocab:yomimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "すごいですね",
-              "choices": ["すごいですね。", "ねこの名前はなんですか。", "いい天気ですね。"],
-              "answer": "すごいですね。",
-              "items": ["vocab:sugoi"]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Sekarang saya sudah bisa memakai komputer.",
-                "before": "パソコンが使えるように",
-                "after": "。"
-              },
-              "choices": ["なりました", "練習しました", "見えました"],
-              "answer": "なりました",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:pasokon",
-                "vocab:tsukaimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q7",
               "type": "L06",
               "prompt": {
                 "id": "Sekarang saya sudah bisa menulis hiragana."
               },
               "tokens": ["ひらがな", "が", "書ける", "ように", "なりました"],
-              "distractors": ["メモ", "な"],
+              "distractors": ["見えます", "か"],
               "items": [
                 "pattern:youni-narimashita",
                 "vocab:hiragana",
@@ -971,155 +867,51 @@
               ]
             },
             {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "日本語が話せるように、毎日練習しています。",
-                "audioText": "にほんごがはなせるように、まいにちれんしゅうしています"
-              },
-              "choices": [
-                "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
-                "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
-                "Sekarang saya sudah bisa membaca kanji."
-              ],
-              "answer": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
-              "items": [
-                "pattern:youni",
-                "pattern:te-imasu",
-                "vocab:nihongo",
-                "vocab:hanashimasu",
-                "vocab:mainichi",
-                "vocab:renshuushimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "prompt": {
-                "id": "Sejak kapan kamu bisa membaca?"
-              },
-              "choices": [
-                "いつから読めるようになったんですか。",
-                "かんじが読めるようになりました。",
-                "日本語が少し話せるようになりました。"
-              ],
-              "answer": "いつから読めるようになったんですか。",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:itsu",
-                "vocab:yomimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "パソコンがつかえるようになりました",
-              "choices": [
-                "パソコンが使えるようになりました。",
-                "日本語が少し話せるようになりました。",
-                "ひらがなが書けるようになりました。"
-              ],
-              "answer": "パソコンが使えるようになりました。",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:pasokon",
-                "vocab:tsukaimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "すごいですね。",
-                "audioText": "すごいですね"
-              },
-              "tokens": ["Hebat", "ya"],
-              "distractors": ["catatan", "berlatih", "menulis"],
-              "items": ["vocab:sugoi"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L09",
-              "prompt": {
-                "id": "Sekarang saya sudah bisa membaca kanji.",
-                "before": "かんじが読めるように",
-                "after": "。"
-              },
-              "choices": ["なりました", "見えました", "練習しました"],
-              "answer": "なりました",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:kanji",
-                "vocab:yomimasu",
-                "vocab:narimasu"
-              ],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L06",
-              "prompt": {
-                "id": "Sekarang saya sudah bisa memakai komputer."
-              },
-              "tokens": ["パソコン", "が", "使える", "ように", "なりました"],
-              "distractors": ["練習します", "より"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:pasokon",
-                "vocab:tsukaimasu",
-                "vocab:narimasu"
-              ]
-            },
-            {
               "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya sudah bisa berenang.",
-                "before": "およげるように",
-                "after": "。"
+                "id": "Sekarang saya sudah bisa memakai komputer.",
+                "before": "",
+                "after": "が使えるようになりました。"
               },
-              "choices": ["なりました", "見えました", "練習しました"],
-              "answer": "なりました",
-              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
+              "choices": ["パソコン", "メモ", "私"],
+              "answer": "パソコン",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:pasokon",
+                "vocab:tsukaimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
+                "id": "Hebat, ya."
               },
               "choices": [
-                "日本語が少し話せるようになりました。",
-                "日本語が話せるように、毎日練習しています。",
-                "パソコンが使えるようになりました。"
+                "すごいですね。",
+                "このおかしはおいしいですね。",
+                "ねこはかわいいですね。"
               ],
-              "answer": "日本語が少し話せるようになりました。",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:hanashimasu",
-                "vocab:narimasu"
-              ]
+              "answer": "すごいですね。",
+              "items": ["vocab:sugoi"]
             },
             {
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "jp": "わすれないように、メモします。",
-                "audioText": "わすれないように、メモします"
+                "jp": "かんじが読めるようになりました。",
+                "audioText": "かんじがよめるようになりました"
               },
-              "tokens": ["Supaya", "tidak", "lupa", "saya", "catat"],
-              "distractors": ["berlatih", "catatan", "mungkin"],
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+              "tokens": ["Sekarang", "saya", "sudah", "bisa", "membaca", "kanji"],
+              "distractors": ["berlatih", "catatan", "kecil"],
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:kanji",
+                "vocab:yomimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q5",
@@ -1128,7 +920,7 @@
               "choices": [
                 "いつから読めるようになったんですか。",
                 "かんじが読めるようになりました。",
-                "よく見えるように、前にすわりましょう。"
+                "なつやすみはいつからですか。"
               ],
               "answer": "いつから読めるようになったんですか。",
               "items": [
@@ -1142,34 +934,38 @@
               "id": "q6",
               "type": "L09",
               "prompt": {
-                "id": "Supaya kelihatan jelas, ayo duduk di depan.",
-                "before": "よく",
-                "after": "ように、前にすわりましょう。"
+                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+                "before": "日本語が話せるように、毎日",
+                "after": "います。"
               },
-              "choices": ["見える", "練習する", "ねる"],
-              "answer": "見える",
+              "choices": ["練習して", "見えて", "読んで"],
+              "answer": "練習して",
               "items": [
                 "pattern:youni",
-                "pattern:mashou",
-                "vocab:yoku",
-                "vocab:miemasu",
-                "vocab:mae",
-                "vocab:suwarimasu"
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:mainichi",
+                "vocab:renshuushimasu",
+                "vocab:imasu"
               ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Sekarang saya sudah bisa menulis hiragana."
+                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
               },
-              "tokens": ["ひらがな", "が", "書ける", "ように", "なりました"],
-              "distractors": ["見えます", "から"],
+              "tokens": ["日本語", "が", "話せる", "ように", "毎日", "練習して", "います"],
+              "distractors": ["練習します", "いけません"],
               "items": [
-                "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
-                "vocab:narimasu"
+                "pattern:youni",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:mainichi",
+                "vocab:renshuushimasu",
+                "vocab:imasu"
               ]
             },
             {
@@ -1181,7 +977,7 @@
               },
               "choices": [
                 "Sekarang saya sudah bisa memakai komputer.",
-                "Sekarang saya sudah bisa menulis hiragana.",
+                "Sekarang saya sudah bisa membaca kanji.",
                 "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
               ],
               "answer": "Sekarang saya sudah bisa memakai komputer.",
@@ -1196,20 +992,209 @@
               "id": "q9",
               "type": "L04",
               "prompt": {
+                "id": "Sejak kapan kamu bisa membaca?"
+              },
+              "choices": [
+                "いつから読めるようになったんですか。",
+                "かんじが読めるようになりました。",
+                "なつやすみはいつからですか。"
+              ],
+              "answer": "いつから読めるようになったんですか。",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:itsu",
+                "vocab:yomimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "かんじがよめるようになりました",
+              "choices": [
+                "かんじが読めるようになりました。",
+                "パソコンが使えるようになりました。",
+                "ひらがなが書けるようになりました。"
+              ],
+              "answer": "かんじが読めるようになりました。",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:kanji",
+                "vocab:yomimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "すごいですね。",
+                "audioText": "すごいですね"
+              },
+              "tokens": ["Hebat", "ya"],
+              "distractors": ["catatan", "berlatih", "bertemu"],
+              "items": ["vocab:sugoi"],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekarang saya sudah bisa menulis hiragana.",
+                "before": "ひらがなが書けるように",
+                "after": "。"
+              },
+              "choices": ["なりました", "練習しました", "見えました"],
+              "answer": "なりました",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:hiragana",
+                "vocab:kakimasu",
+                "vocab:narimasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L06",
+              "prompt": {
+                "id": "Sekarang saya sudah bisa menulis hiragana."
+              },
+              "tokens": ["ひらがな", "が", "書ける", "ように", "なりました"],
+              "distractors": ["見えます", "で"],
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:hiragana",
+                "vocab:kakimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q2",
+              "type": "L09",
+              "prompt": {
+                "id": "Sejak kapan kamu bisa membaca?",
+                "before": "いつから",
+                "after": "ようになったんですか。"
+              },
+              "choices": ["読める", "話せる", "行ける"],
+              "answer": "読める",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:itsu",
+                "vocab:yomimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q3",
+              "type": "L04",
+              "prompt": {
                 "id": "Supaya tidak lupa, saya catat."
               },
               "choices": [
                 "わすれないように、メモします。",
-                "かんじが読めるようになりました。",
-                "パソコンが使えるようになりました。"
+                "ひらがなが書けるようになりました。",
+                "よく見えるように、前にすわりましょう。"
               ],
               "answer": "わすれないように、メモします。",
               "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
             },
             {
-              "id": "q10",
+              "id": "q4",
+              "type": "L06",
+              "prompt": {
+                "jp": "パソコンが使えるようになりました。",
+                "audioText": "パソコンがつかえるようになりました"
+              },
+              "tokens": ["Sekarang", "saya", "sudah", "bisa", "memakai", "komputer"],
+              "distractors": ["berlatih", "catatan", "rekomendasi"],
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:pasokon",
+                "vocab:tsukaimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q5",
               "type": "L02",
-              "audioText": "にほんごがすこしはなせるようになりました",
+              "audioText": "よくみえるように、まえにすわりましょう",
+              "choices": [
+                "よく見えるように、前にすわりましょう。",
+                "なくさないように、かぎをかばんに入れます。",
+                "ぎんこうの前にバスがあります。"
+              ],
+              "answer": "よく見えるように、前にすわりましょう。",
+              "items": [
+                "pattern:youni",
+                "pattern:mashou",
+                "vocab:yoku",
+                "vocab:miemasu",
+                "vocab:mae",
+                "vocab:suwarimasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Sekarang saya sudah bisa berenang.",
+                "before": "",
+                "after": "ようになりました。"
+              },
+              "choices": ["およげる", "見られる", "乗れる"],
+              "answer": "およげる",
+              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
+              },
+              "tokens": ["日本語", "が", "少し", "話せる", "ように", "なりました"],
+              "distractors": ["練習します", "や"],
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:nihongo",
+                "vocab:sukoshi",
+                "vocab:hanashimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "よく見えるように、前にすわりましょう。",
+                "audioText": "よくみえるように、まえにすわりましょう"
+              },
+              "choices": [
+                "Supaya kelihatan jelas, ayo duduk di depan.",
+                "Supaya tidak hilang, kuncinya saya masukkan ke tas.",
+                "Di depan bank ada bus."
+              ],
+              "answer": "Supaya kelihatan jelas, ayo duduk di depan.",
+              "items": [
+                "pattern:youni",
+                "pattern:mashou",
+                "vocab:yoku",
+                "vocab:miemasu",
+                "vocab:mae",
+                "vocab:suwarimasu"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
+              },
               "choices": [
                 "日本語が少し話せるようになりました。",
                 "日本語が話せるように、毎日練習しています。",
@@ -1225,21 +1210,36 @@
               ]
             },
             {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "いつからよめるようになったんですか",
+              "choices": [
+                "いつから読めるようになったんですか。",
+                "かんじが読めるようになりました。",
+                "なつやすみはいつからですか。"
+              ],
+              "answer": "いつから読めるようになったんですか。",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:itsu",
+                "vocab:yomimasu",
+                "vocab:narimasu"
+              ]
+            },
+            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "よく見えるように、前にすわりましょう。",
-                "audioText": "よくみえるように、まえにすわりましょう"
+                "jp": "ひらがなが書けるようになりました。",
+                "audioText": "ひらがながかけるようになりました"
               },
-              "tokens": ["Supaya", "kelihatan", "jelas", "ayo", "duduk", "di", "depan"],
-              "distractors": ["berlatih", "catatan", "sepeda"],
+              "tokens": ["Sekarang", "saya", "sudah", "bisa", "menulis", "hiragana"],
+              "distractors": ["berlatih", "catatan", "kucing"],
               "items": [
-                "pattern:youni",
-                "pattern:mashou",
-                "vocab:yoku",
-                "vocab:miemasu",
-                "vocab:mae",
-                "vocab:suwarimasu"
+                "pattern:youni-narimashita",
+                "vocab:hiragana",
+                "vocab:kakimasu",
+                "vocab:narimasu"
               ],
               "bare": true
             },
@@ -1247,18 +1247,13 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya sudah bisa menulis hiragana.",
-                "before": "ひらがなが",
-                "after": "ようになりました。"
+                "id": "Supaya tidak lupa, saya catat.",
+                "before": "わすれないように、",
+                "after": "します。"
               },
-              "choices": ["書ける", "話せる", "乗れる"],
-              "answer": "書ける",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
-                "vocab:narimasu"
-              ],
+              "choices": ["メモ", "しごと", "くもり"],
+              "answer": "メモ",
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"],
               "bare": true
             }
           ]
@@ -1296,7 +1291,7 @@
               "prompt": {
                 "id": "menabung, mengumpulkan"
               },
-              "choices": ["ためます", "見えます", "メモ", "練習します"],
+              "choices": ["ためます", "メモ", "見えます", "練習します"],
               "answer": "ためます",
               "items": ["vocab:tamemasu"]
             },
@@ -1307,7 +1302,7 @@
               "prompt": {
                 "id": "kesehatan"
               },
-              "choices": ["けんこう", "練習します", "メモ", "見えます"],
+              "choices": ["けんこう", "メモ", "見えます", "ためます"],
               "answer": "けんこう",
               "items": ["vocab:kenkou"]
             },
@@ -1320,8 +1315,8 @@
               },
               "choices": [
                 "Saya menabung untuk jalan-jalan.",
-                "Saya belajar bahasa Jepang untuk kuliah di Jepang.",
-                "Saya kerja paruh waktu untuk membeli kamera."
+                "Kamu belajar bahasa Jepang untuk apa?",
+                "Saya belajar bahasa Jepang untuk kuliah di Jepang."
               ],
               "answer": "Saya menabung untuk jalan-jalan.",
               "items": [
@@ -1337,147 +1332,41 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Kamu belajar bahasa Jepang untuk apa?"
+                "id": "Demi kesehatan, saya jalan kaki setiap pagi."
               },
-              "tokens": [
-                "何",
-                "の",
-                "ために",
-                "日本語",
-                "を",
-                "べんきょうして",
-                "いる",
-                "んですか"
-              ],
-              "distractors": ["けんこう", "こと"],
-              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
+              "tokens": ["けんこう", "の", "ために", "毎朝", "あるいて", "います"],
+              "distractors": ["見えます", "は"],
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kenkou",
+                "vocab:maiasa",
+                "vocab:aruite",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Demi kesehatan, saya jalan kaki setiap pagi.",
-                "before": "",
-                "after": "のために、毎朝あるいています。"
+                "id": "Saya kerja paruh waktu untuk membeli kamera.",
+                "before": "カメラを買うために、",
+                "after": "をしています。"
               },
-              "choices": ["けんこう", "メモ", "しゅくだい"],
-              "answer": "けんこう",
+              "choices": ["アルバイト", "メモ", "けんこう"],
+              "answer": "アルバイト",
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
-                "vocab:kenkou",
-                "vocab:maiasa",
-                "vocab:aruite",
+                "vocab:kamera",
+                "vocab:kaimasu",
+                "vocab:arubaito",
+                "vocab:shimasu",
                 "vocab:imasu"
               ]
             },
             {
               "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Untuk bekerja di Jepang."
-              },
-              "choices": [
-                "日本ではたらくためです。",
-                "日本でりゅうがくするために、日本語をべんきょうしています。",
-                "くだもので何がいちばん好きですか。"
-              ],
-              "answer": "日本ではたらくためです。",
-              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "カメラを買うために、アルバイトをしています。",
-                "audioText": "カメラをかうために、アルバイトをしています"
-              },
-              "tokens": ["Saya", "kerja", "paruh", "waktu", "untuk", "membeli", "kamera"],
-              "distractors": ["kesehatan", "berlatih", "catatan"],
-              "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:kamera",
-                "vocab:kaimasu",
-                "vocab:arubaito",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "けんこうのために、まいあさあるいています",
-              "choices": [
-                "けんこうのために、毎朝あるいています。",
-                "りょこうのために、お金をためています。",
-                "何のために、日本語をべんきょうしているんですか。"
-              ],
-              "answer": "けんこうのために、毎朝あるいています。",
-              "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:kenkou",
-                "vocab:maiasa",
-                "vocab:aruite",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q9",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya menabung untuk jalan-jalan.",
-                "before": "りょこうのために、お金を",
-                "after": "います。"
-              },
-              "choices": ["ためて", "見えて", "練習して"],
-              "answer": "ためて",
-              "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:ryokou",
-                "vocab:okane",
-                "vocab:tamemasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya kerja paruh waktu untuk membeli kamera."
-              },
-              "tokens": ["カメラ", "を", "買う", "ために", "アルバイト", "を", "して", "います"],
-              "distractors": ["ためます", "こと"],
-              "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:kamera",
-                "vocab:kaimasu",
-                "vocab:arubaito",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L03",
-              "prompt": {
-                "jp": "日本ではたらくためです。",
-                "audioText": "にほんではたらくためです"
-              },
-              "choices": [
-                "Untuk bekerja di Jepang.",
-                "Saya belajar bahasa Jepang untuk kuliah di Jepang.",
-                "Buah apa yang paling Anda suka?"
-              ],
-              "answer": "Untuk bekerja di Jepang.",
-              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
               "type": "L04",
               "prompt": {
                 "id": "Kamu belajar bahasa Jepang untuk apa?"
@@ -1488,52 +1377,33 @@
                 "どうして日本語をべんきょうしているんですか。"
               ],
               "answer": "何のために、日本語をべんきょうしているんですか。",
-              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"],
-              "bare": true
-            }
-          ]
-        },
-        {
-          "questions": [
-            {
-              "id": "q1",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "celengan"
-              },
-              "choices": ["ちょきんばこ", "練習します", "見えます", "ためます"],
-              "answer": "ちょきんばこ",
-              "items": ["vocab:chokinbako"]
+              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
             },
             {
-              "id": "q2",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "kamus"
-              },
-              "choices": ["じしょ", "けんこう", "ためます", "ちょきんばこ"],
-              "answer": "じしょ",
-              "items": ["vocab:jisho"]
-            },
-            {
-              "id": "q3",
+              "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Sekarang saya sudah bisa memakai kamus."
+                "jp": "日本ではたらくためです。",
+                "audioText": "にほんではたらくためです"
               },
-              "tokens": ["じしょ", "が", "使える", "ように", "なりました"],
-              "distractors": ["練習します", "よ"],
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:jisho",
-                "vocab:tsukaimasu",
-                "vocab:narimasu"
-              ]
+              "tokens": ["Untuk", "bekerja", "di", "Jepang"],
+              "distractors": ["berlatih", "kesehatan", "catatan"],
+              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
             },
             {
-              "id": "q4",
+              "id": "q8",
+              "type": "L02",
+              "audioText": "にほんではたらくためです",
+              "choices": [
+                "日本ではたらくためです。",
+                "日本でりゅうがくするために、日本語をべんきょうしています。",
+                "うみでおよぎたいです。"
+              ],
+              "answer": "日本ではたらくためです。",
+              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
+            },
+            {
+              "id": "q9",
               "type": "L09",
               "prompt": {
                 "id": "Saya menabung untuk jalan-jalan.",
@@ -1552,7 +1422,50 @@
               ]
             },
             {
-              "id": "q5",
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamu belajar bahasa Jepang untuk apa?"
+              },
+              "tokens": [
+                "何",
+                "の",
+                "ために",
+                "日本語",
+                "を",
+                "べんきょうして",
+                "いる",
+                "んですか"
+              ],
+              "distractors": ["けんこう", "ように"],
+              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L03",
+              "prompt": {
+                "jp": "カメラを買うために、アルバイトをしています。",
+                "audioText": "カメラをかうために、アルバイトをしています"
+              },
+              "choices": [
+                "Saya kerja paruh waktu untuk membeli kamera.",
+                "Saya belajar bahasa Jepang untuk kuliah di Jepang.",
+                "Saya menabung untuk jalan-jalan."
+              ],
+              "answer": "Saya kerja paruh waktu untuk membeli kamera.",
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kamera",
+                "vocab:kaimasu",
+                "vocab:arubaito",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
               "type": "L04",
               "prompt": {
                 "id": "Demi kesehatan, saya jalan kaki setiap pagi."
@@ -1560,7 +1473,7 @@
               "choices": [
                 "けんこうのために、毎朝あるいています。",
                 "りょこうのために、お金をためています。",
-                "カメラを買うために、アルバイトをしています。"
+                "何のために、日本語をべんきょうしているんですか。"
               ],
               "answer": "けんこうのために、毎朝あるいています。",
               "items": [
@@ -1569,6 +1482,93 @@
                 "vocab:kenkou",
                 "vocab:maiasa",
                 "vocab:aruite",
+                "vocab:imasu"
+              ],
+              "bare": true
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "celengan"
+              },
+              "choices": ["ちょきんばこ", "けんこう", "ためます", "見えます"],
+              "answer": "ちょきんばこ",
+              "items": ["vocab:chokinbako"]
+            },
+            {
+              "id": "q2",
+              "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "kamus"
+              },
+              "choices": ["じしょ", "けんこう", "メモ", "ためます"],
+              "answer": "じしょ",
+              "items": ["vocab:jisho"]
+            },
+            {
+              "id": "q3",
+              "type": "L06",
+              "prompt": {
+                "id": "Kamu belajar bahasa Jepang untuk apa?"
+              },
+              "tokens": [
+                "何",
+                "の",
+                "ために",
+                "日本語",
+                "を",
+                "べんきょうして",
+                "いる",
+                "んですか"
+              ],
+              "distractors": ["じしょ", "います"],
+              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L09",
+              "prompt": {
+                "id": "Demi kesehatan, saya jalan kaki setiap pagi.",
+                "before": "",
+                "after": "のために、毎朝あるいています。"
+              },
+              "choices": ["けんこう", "ちょきんばこ", "じしょ"],
+              "answer": "けんこう",
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kenkou",
+                "vocab:maiasa",
+                "vocab:aruite",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
+              },
+              "choices": [
+                "日本語が話せるように、毎日練習しています。",
+                "日本語が少し話せるようになりました。",
+                "ひらがなが書けるようになりました。"
+              ],
+              "answer": "日本語が話せるように、毎日練習しています。",
+              "items": [
+                "pattern:youni",
+                "pattern:te-imasu",
+                "vocab:nihongo",
+                "vocab:hanashimasu",
+                "vocab:mainichi",
+                "vocab:renshuushimasu",
                 "vocab:imasu"
               ]
             },
@@ -1580,7 +1580,7 @@
                 "audioText": "にほんでりゅうがくするために、にほんごをべんきょうしています"
               },
               "tokens": ["Saya", "belajar", "bahasa", "Jepang", "untuk", "kuliah", "di", "Jepang"],
-              "distractors": ["kesehatan", "catatan", "berlatih"],
+              "distractors": ["kesehatan", "berlatih", "kamus"],
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -1598,7 +1598,7 @@
               "choices": [
                 "日本ではたらくためです。",
                 "日本でりゅうがくするために、日本語をべんきょうしています。",
-                "電車で行くつもりです。"
+                "せかいでいちばん好きな町はひろしまです。"
               ],
               "answer": "日本ではたらくためです。",
               "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
@@ -1607,31 +1607,49 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Kamu belajar bahasa Jepang untuk apa?",
-                "before": "何のために、日本語を",
-                "after": "いるんですか。"
+                "id": "Sekarang saya sudah bisa memakai kamus.",
+                "before": "",
+                "after": "が使えるようになりました。"
               },
-              "choices": ["べんきょうして", "ためて", "練習して"],
-              "answer": "べんきょうして",
-              "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
+              "choices": ["じしょ", "メモ", "ちょきんばこ"],
+              "answer": "じしょ",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:jisho",
+                "vocab:tsukaimasu",
+                "vocab:narimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Demi perjalanan, saya menabung di celengan."
+                "id": "Saya menabung untuk jalan-jalan."
               },
-              "tokens": [
-                "りょこう",
-                "の",
-                "ために",
-                "ちょきんばこ",
-                "に",
-                "お金",
-                "を",
-                "入れます"
+              "tokens": ["りょこう", "の", "ために", "お金", "を", "ためて", "います"],
+              "distractors": ["じしょ", "こと"],
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:ryokou",
+                "vocab:okane",
+                "vocab:tamemasu",
+                "vocab:imasu"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "りょこうのために、ちょきんばこにお金を入れます。",
+                "audioText": "りょこうのために、ちょきんばこにおかねをいれます"
+              },
+              "choices": [
+                "Demi perjalanan, saya menabung di celengan.",
+                "Saya menabung untuk jalan-jalan.",
+                "Kamu belajar bahasa Jepang untuk apa?"
               ],
-              "distractors": ["見えます", "と"],
+              "answer": "Demi perjalanan, saya menabung di celengan.",
               "items": [
                 "pattern:tameni",
                 "vocab:ryokou",
@@ -1641,18 +1659,46 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L03",
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya menabung untuk jalan-jalan."
+              },
+              "choices": [
+                "りょこうのために、お金をためています。",
+                "りょこうのために、ちょきんばこにお金を入れます。",
+                "けんこうのために、毎朝あるいています。"
+              ],
+              "answer": "りょこうのために、お金をためています。",
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:ryokou",
+                "vocab:okane",
+                "vocab:tamemasu",
+                "vocab:imasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
               "prompt": {
                 "jp": "日本語が話せるように、毎日練習しています。",
                 "audioText": "にほんごがはなせるように、まいにちれんしゅうしています"
               },
-              "choices": [
-                "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
-                "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
-                "Sekarang saya sudah bisa memakai kamus."
+              "tokens": [
+                "Supaya",
+                "bisa",
+                "bicara",
+                "bahasa",
+                "Jepang",
+                "saya",
+                "berlatih",
+                "setiap",
+                "hari"
               ],
-              "answer": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+              "distractors": ["kamus", "kesehatan", "catatan"],
               "items": [
                 "pattern:youni",
                 "pattern:te-imasu",
@@ -1661,38 +1707,6 @@
                 "vocab:mainichi",
                 "vocab:renshuushimasu",
                 "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Untuk bekerja di Jepang."
-              },
-              "choices": [
-                "日本ではたらくためです。",
-                "日本でりゅうがくするために、日本語をべんきょうしています。",
-                "電車で行くつもりです。"
-              ],
-              "answer": "日本ではたらくためです。",
-              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
-                "jp": "りょこうのために、ちょきんばこにお金を入れます。",
-                "audioText": "りょこうのために、ちょきんばこにおかねをいれます"
-              },
-              "tokens": ["Demi", "perjalanan", "saya", "menabung", "di", "celengan"],
-              "distractors": ["kamus", "kesehatan", "berlatih"],
-              "items": [
-                "pattern:tameni",
-                "vocab:ryokou",
-                "vocab:chokinbako",
-                "vocab:okane",
-                "vocab:iremasu"
               ],
               "bare": true
             }
@@ -1709,7 +1723,7 @@
               "choices": [
                 "りょこうのために、ちょきんばこにお金を入れます。",
                 "りょこうのために、お金をためています。",
-                "なくさないように、かぎをかばんに入れます。"
+                "何のために、日本語をべんきょうしているんですか。"
               ],
               "answer": "りょこうのために、ちょきんばこにお金を入れます。",
               "items": [
@@ -1747,7 +1761,7 @@
               "choices": [
                 "Untuk bekerja di Jepang.",
                 "Saya belajar bahasa Jepang untuk kuliah di Jepang.",
-                "Di keluarga Anda, siapa yang paling cepat?"
+                "Apa yang paling terkenal di Hiroshima?"
               ],
               "answer": "Untuk bekerja di Jepang.",
               "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
@@ -1759,7 +1773,7 @@
                 "id": "Saya kerja paruh waktu untuk membeli kamera."
               },
               "tokens": ["カメラ", "を", "買う", "ために", "アルバイト", "を", "して", "います"],
-              "distractors": ["練習します", "んですか"],
+              "distractors": ["ちょきんばこ", "まで"],
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -1774,13 +1788,20 @@
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Supaya tidak terlambat, saya tidur lebih awal.",
+                "id": "Demi kesehatan, saya jalan kaki setiap pagi.",
                 "before": "",
-                "after": "ように、早くねます。"
+                "after": "のために、毎朝あるいています。"
               },
-              "choices": ["おくれない", "練習しない", "ためない"],
-              "answer": "おくれない",
-              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
+              "choices": ["けんこう", "メモ", "じしょ"],
+              "answer": "けんこう",
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kenkou",
+                "vocab:maiasa",
+                "vocab:aruite",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q6",
@@ -1800,52 +1821,54 @@
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "かんじが読めるようになりました。",
-                "audioText": "かんじがよめるようになりました"
+                "jp": "日本語が少し話せるようになりました。",
+                "audioText": "にほんごがすこしはなせるようになりました"
               },
-              "tokens": ["Sekarang", "saya", "sudah", "bisa", "membaca", "kanji"],
-              "distractors": ["kesehatan", "catatan", "berlatih"],
+              "tokens": [
+                "Sekarang",
+                "saya",
+                "sudah",
+                "bisa",
+                "sedikit",
+                "bicara",
+                "bahasa",
+                "Jepang"
+              ],
+              "distractors": ["kamus", "berlatih", "catatan"],
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:kanji",
-                "vocab:yomimasu",
+                "vocab:nihongo",
+                "vocab:sukoshi",
+                "vocab:hanashimasu",
                 "vocab:narimasu"
               ]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "けんこうのために、まいあさあるいています",
+              "audioText": "おくれないように、はやくねます",
               "choices": [
-                "けんこうのために、毎朝あるいています。",
-                "りょこうのために、お金をためています。",
-                "日本でりゅうがくするために、日本語をべんきょうしています。"
+                "おくれないように、早くねます。",
+                "かんじが読めるようになりました。",
+                "いつから読めるようになったんですか。"
               ],
-              "answer": "けんこうのために、毎朝あるいています。",
-              "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:kenkou",
-                "vocab:maiasa",
-                "vocab:aruite",
-                "vocab:imasu"
-              ]
+              "answer": "おくれないように、早くねます。",
+              "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
-                "before": "日本語が",
-                "after": "話せるようになりました。"
+                "id": "Sekarang saya sudah bisa membaca kanji.",
+                "before": "かんじが",
+                "after": "ようになりました。"
               },
-              "choices": ["少し", "たくさん", "まあまあ"],
-              "answer": "少し",
+              "choices": ["読める", "書ける", "作れる"],
+              "answer": "読める",
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:hanashimasu",
+                "vocab:kanji",
+                "vocab:yomimasu",
                 "vocab:narimasu"
               ]
             },
@@ -1865,7 +1888,7 @@
                 "べんきょうして",
                 "います"
               ],
-              "distractors": ["メモ", "な"],
+              "distractors": ["ためます", "まで"],
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -1880,20 +1903,23 @@
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "かんじが読めるようになりました。",
-                "audioText": "かんじがよめるようになりました"
+                "jp": "カメラを買うために、アルバイトをしています。",
+                "audioText": "カメラをかうために、アルバイトをしています"
               },
               "choices": [
-                "Sekarang saya sudah bisa membaca kanji.",
-                "Sekarang saya sudah bisa menulis hiragana.",
-                "Sekarang saya sudah bisa memakai kamus."
+                "Saya kerja paruh waktu untuk membeli kamera.",
+                "Saya belajar bahasa Jepang untuk kuliah di Jepang.",
+                "Saya menabung untuk jalan-jalan."
               ],
-              "answer": "Sekarang saya sudah bisa membaca kanji.",
+              "answer": "Saya kerja paruh waktu untuk membeli kamera.",
               "items": [
-                "pattern:youni-narimashita",
-                "vocab:kanji",
-                "vocab:yomimasu",
-                "vocab:narimasu"
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kamera",
+                "vocab:kaimasu",
+                "vocab:arubaito",
+                "vocab:shimasu",
+                "vocab:imasu"
               ],
               "bare": true
             },
@@ -1901,20 +1927,21 @@
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
+                "id": "Demi kesehatan, saya jalan kaki setiap pagi."
               },
               "choices": [
-                "日本語が少し話せるようになりました。",
-                "日本語が話せるように、毎日練習しています。",
-                "じしょが使えるようになりました。"
+                "けんこうのために、毎朝あるいています。",
+                "りょこうのために、お金をためています。",
+                "りょこうのために、ちょきんばこにお金を入れます。"
               ],
-              "answer": "日本語が少し話せるようになりました。",
+              "answer": "けんこうのために、毎朝あるいています。",
               "items": [
-                "pattern:youni-narimashita",
-                "vocab:nihongo",
-                "vocab:sukoshi",
-                "vocab:hanashimasu",
-                "vocab:narimasu"
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kenkou",
+                "vocab:maiasa",
+                "vocab:aruite",
+                "vocab:imasu"
               ],
               "bare": true
             }
@@ -2009,7 +2036,7 @@
                 "before": "",
                 "after": "が使えるようになりました。"
               },
-              "choices": ["じしょ", "ちょきんばこ", "けんこう"],
+              "choices": ["じしょ", "けんこう", "ちょきんばこ"],
               "answer": "じしょ",
               "items": [
                 "pattern:youni-narimashita",
@@ -2025,7 +2052,7 @@
                 "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari."
               },
               "tokens": ["日本語", "が", "話せる", "ように", "毎日", "練習して", "います"],
-              "distractors": ["見えます", "ね"],
+              "distractors": ["メモ", "から"],
               "items": [
                 "pattern:youni",
                 "pattern:te-imasu",
@@ -2040,13 +2067,13 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Semangat, ya.",
-                "before": "",
-                "after": "ください。"
+                "id": "Untuk bekerja di Jepang.",
+                "before": "日本ではたらく",
+                "after": "です。"
               },
-              "choices": ["がんばって", "練習して", "ためて"],
-              "answer": "がんばって",
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+              "choices": ["ため", "練習し", "見え"],
+              "answer": "ため",
+              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"]
             },
             {
               "id": "q8",
@@ -2065,13 +2092,28 @@
             {
               "id": "q9",
               "type": "L02",
-              "audioText": "にほんでりゅうがくするために、にほんごをべんきょうしています",
-              "choices": [
-                "日本でりゅうがくするために、日本語をべんきょうしています。",
-                "何のために、日本語をべんきょうしているんですか。",
-                "りょこうのために、お金をためています。"
+              "audioText": "はい、がんばります",
+              "choices": ["はい、がんばります。", "はい、コーヒーです。", "はい、びょういんです。"],
+              "answer": "はい、がんばります。",
+              "items": ["vocab:hai", "vocab:ganbarimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Saya belajar bahasa Jepang untuk kuliah di Jepang."
+              },
+              "tokens": [
+                "日本",
+                "で",
+                "りゅうがくする",
+                "ために",
+                "日本語",
+                "を",
+                "べんきょうして",
+                "います"
               ],
-              "answer": "日本でりゅうがくするために、日本語をべんきょうしています。",
+              "distractors": ["ちょきんばこ", "ながら"],
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -2083,38 +2125,36 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
-              "prompt": {
-                "id": "Semangat, ya."
-              },
-              "tokens": ["がんばって", "ください"],
-              "distractors": ["見えます", "に"],
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
-            },
-            {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "はい、がんばります。",
-                "audioText": "はい、がんばります"
+                "jp": "日本でりゅうがくするために、日本語をべんきょうしています。",
+                "audioText": "にほんでりゅうがくするために、にほんごをべんきょうしています"
               },
-              "tokens": ["Ya", "saya", "akan", "berusaha"],
-              "distractors": ["catatan", "kamus", "kesehatan"],
-              "items": ["vocab:hai", "vocab:ganbarimasu"],
+              "tokens": ["Saya", "belajar", "bahasa", "Jepang", "untuk", "kuliah", "di", "Jepang"],
+              "distractors": ["kamus", "catatan", "kesehatan"],
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:nihon",
+                "vocab:ryuugakushimasu",
+                "vocab:nihongo",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Untuk bekerja di Jepang.",
-                "before": "日本ではたらく",
-                "after": "です。"
+                "id": "Semangat, ya.",
+                "before": "",
+                "after": "ください。"
               },
-              "choices": ["ため", "見え", "練習し"],
-              "answer": "ため",
-              "items": ["pattern:tameni", "vocab:nihon", "vocab:hatarakimasu", "vocab:tamemasu"],
+              "choices": ["がんばって", "見えて", "練習して"],
+              "answer": "がんばって",
+              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"],
               "bare": true
             }
           ]
@@ -2162,47 +2202,41 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Hebat, ya."
+                "id": "Sekarang saya sudah bisa berenang."
               },
-              "tokens": ["すごい", "です", "ね"],
-              "distractors": ["メモ", "な"],
-              "items": ["vocab:sugoi"]
+              "tokens": ["およげる", "ように", "なりました"],
+              "distractors": ["見えます", "で"],
+              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Sejak kapan kamu bisa membaca?",
-                "before": "いつから",
-                "after": "ようになったんですか。"
+                "id": "Hebat, ya.",
+                "before": "",
+                "after": "ですね。"
               },
-              "choices": ["読める", "およげる", "行ける"],
-              "answer": "読める",
-              "items": [
-                "pattern:youni-narimashita",
-                "vocab:itsu",
-                "vocab:yomimasu",
-                "vocab:narimasu"
-              ]
+              "choices": ["すごい", "さむい", "近い"],
+              "answer": "すごい",
+              "items": ["vocab:sugoi"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Demi perjalanan, saya menabung di celengan."
+                "id": "Sekarang saya sudah bisa membaca kanji."
               },
               "choices": [
-                "りょこうのために、ちょきんばこにお金を入れます。",
-                "りょこうのために、お金をためています。",
-                "なくさないように、かぎをかばんに入れます。"
+                "かんじが読めるようになりました。",
+                "じしょが使えるようになりました。",
+                "日本語が少し話せるようになりました。"
               ],
-              "answer": "りょこうのために、ちょきんばこにお金を入れます。",
+              "answer": "かんじが読めるようになりました。",
               "items": [
-                "pattern:tameni",
-                "vocab:ryokou",
-                "vocab:chokinbako",
-                "vocab:okane",
-                "vocab:iremasu"
+                "pattern:youni-narimashita",
+                "vocab:kanji",
+                "vocab:yomimasu",
+                "vocab:narimasu"
               ]
             },
             {
@@ -2213,7 +2247,7 @@
                 "audioText": "じしょがつかえるようになりました"
               },
               "tokens": ["Sekarang", "saya", "sudah", "bisa", "memakai", "kamus"],
-              "distractors": ["catatan", "berlatih", "kesehatan"],
+              "distractors": ["catatan", "kesehatan", "berlatih"],
               "items": [
                 "pattern:youni-narimashita",
                 "vocab:jisho",
@@ -2227,7 +2261,7 @@
               "audioText": "パソコンがつかえるようになりました",
               "choices": [
                 "パソコンが使えるようになりました。",
-                "かんじが読めるようになりました。",
+                "ひらがなが書けるようになりました。",
                 "じしょが使えるようになりました。"
               ],
               "answer": "パソコンが使えるようになりました。",
@@ -2242,15 +2276,15 @@
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Sekarang saya sudah bisa membaca kanji.",
-                "before": "かんじが読めるように",
-                "after": "。"
+                "id": "Sejak kapan kamu bisa membaca?",
+                "before": "いつから読めるように",
+                "after": "んですか。"
               },
-              "choices": ["なりました", "ためました", "練習しました"],
-              "answer": "なりました",
+              "choices": ["なった", "練習した", "見えた"],
+              "answer": "なった",
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:kanji",
+                "vocab:itsu",
                 "vocab:yomimasu",
                 "vocab:narimasu"
               ]
@@ -2262,7 +2296,7 @@
                 "id": "Sekarang saya sudah bisa menulis hiragana."
               },
               "tokens": ["ひらがな", "が", "書ける", "ように", "なりました"],
-              "distractors": ["練習します", "まで"],
+              "distractors": ["じしょ", "いけません"],
               "items": [
                 "pattern:youni-narimashita",
                 "vocab:hiragana",
@@ -2274,45 +2308,56 @@
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "およげるようになりました。",
-                "audioText": "およげるようになりました"
+                "jp": "りょこうのために、ちょきんばこにお金を入れます。",
+                "audioText": "りょこうのために、ちょきんばこにおかねをいれます"
               },
               "choices": [
-                "Sekarang saya sudah bisa berenang.",
-                "Sekarang saya sudah bisa membaca kanji.",
-                "Sekarang saya sudah bisa memakai kamus."
+                "Demi perjalanan, saya menabung di celengan.",
+                "Saya menabung untuk jalan-jalan.",
+                "Supaya tidak hilang, kuncinya saya masukkan ke tas."
               ],
-              "answer": "Sekarang saya sudah bisa berenang.",
-              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
+              "answer": "Demi perjalanan, saya menabung di celengan.",
+              "items": [
+                "pattern:tameni",
+                "vocab:ryokou",
+                "vocab:chokinbako",
+                "vocab:okane",
+                "vocab:iremasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Sekarang saya sudah bisa berenang."
+                "id": "Sekarang saya sudah bisa memakai komputer."
               },
               "choices": [
-                "およげるようになりました。",
                 "パソコンが使えるようになりました。",
-                "じしょが使えるようになりました。"
+                "じしょが使えるようになりました。",
+                "かんじが読めるようになりました。"
               ],
-              "answer": "およげるようになりました。",
-              "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"],
+              "answer": "パソコンが使えるようになりました。",
+              "items": [
+                "pattern:youni-narimashita",
+                "vocab:pasokon",
+                "vocab:tsukaimasu",
+                "vocab:narimasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ひらがなが書けるようになりました。",
-                "audioText": "ひらがながかけるようになりました"
+                "jp": "かんじが読めるようになりました。",
+                "audioText": "かんじがよめるようになりました"
               },
-              "tokens": ["Sekarang", "saya", "sudah", "bisa", "menulis", "hiragana"],
-              "distractors": ["catatan", "berlatih", "kamus"],
+              "tokens": ["Sekarang", "saya", "sudah", "bisa", "membaca", "kanji"],
+              "distractors": ["kesehatan", "berlatih", "catatan"],
               "items": [
                 "pattern:youni-narimashita",
-                "vocab:hiragana",
-                "vocab:kakimasu",
+                "vocab:kanji",
+                "vocab:yomimasu",
                 "vocab:narimasu"
               ],
               "bare": true
@@ -2356,41 +2401,59 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Sekarang saya sudah bisa memakai kamus."
+                "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
               },
-              "tokens": ["じしょ", "が", "使える", "ように", "なりました"],
-              "distractors": ["けんこう", "まで"],
+              "tokens": ["なくさない", "ように", "かぎ", "を", "かばん", "に", "入れます"],
+              "distractors": ["ためます", "じゃないです"],
               "items": [
-                "pattern:youni-narimashita",
-                "vocab:jisho",
-                "vocab:tsukaimasu",
-                "vocab:narimasu"
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
               ]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Semangat, ya.",
-                "before": "",
-                "after": "ください。"
+                "id": "Supaya tidak lupa, saya catat.",
+                "before": "わすれないように、",
+                "after": "します。"
               },
-              "choices": ["がんばって", "ためて", "練習して"],
-              "answer": "がんばって",
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+              "choices": ["メモ", "けんこう", "じしょ"],
+              "answer": "メモ",
+              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Demi kesehatan, saya jalan kaki setiap pagi."
+                "id": "Demi perjalanan, saya menabung di celengan."
               },
               "choices": [
-                "けんこうのために、毎朝あるいています。",
+                "りょこうのために、ちょきんばこにお金を入れます。",
                 "りょこうのために、お金をためています。",
-                "カメラを買うために、アルバイトをしています。"
+                "何のために、日本語をべんきょうしているんですか。"
               ],
-              "answer": "けんこうのために、毎朝あるいています。",
+              "answer": "りょこうのために、ちょきんばこにお金を入れます。",
+              "items": [
+                "pattern:tameni",
+                "vocab:ryokou",
+                "vocab:chokinbako",
+                "vocab:okane",
+                "vocab:iremasu"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "けんこうのために、毎朝あるいています。",
+                "audioText": "けんこうのために、まいあさあるいています"
+              },
+              "tokens": ["Demi", "kesehatan", "saya", "jalan", "kaki", "setiap", "pagi"],
+              "distractors": ["berlatih", "kamus", "catatan"],
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -2401,33 +2464,24 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "なくさないように、かぎをかばんに入れます。",
-                "audioText": "なくさないように、かぎをかばんにいれます"
-              },
-              "tokens": ["Supaya", "tidak", "hilang", "kuncinya", "saya", "masukkan", "ke", "tas"],
-              "distractors": ["catatan", "kamus", "kesehatan"],
-              "items": [
-                "pattern:youni",
-                "vocab:nakushimasu",
-                "vocab:kagi",
-                "vocab:kaban",
-                "vocab:iremasu"
-              ]
-            },
-            {
               "id": "q7",
               "type": "L02",
-              "audioText": "わすれないように、メモします",
+              "audioText": "カメラをかうために、アルバイトをしています",
               "choices": [
-                "わすれないように、メモします。",
-                "パソコンが使えるようになりました。",
-                "日本語が少し話せるようになりました。"
+                "カメラを買うために、アルバイトをしています。",
+                "日本でりゅうがくするために、日本語をべんきょうしています。",
+                "りょこうのために、お金をためています。"
               ],
-              "answer": "わすれないように、メモします。",
-              "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
+              "answer": "カメラを買うために、アルバイトをしています。",
+              "items": [
+                "pattern:tameni",
+                "pattern:te-imasu",
+                "vocab:kamera",
+                "vocab:kaimasu",
+                "vocab:arubaito",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q8",
@@ -2452,40 +2506,44 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Demi perjalanan, saya menabung di celengan."
+                "id": "Sekarang saya sudah bisa memakai kamus."
               },
-              "tokens": [
-                "りょこう",
-                "の",
-                "ために",
-                "ちょきんばこ",
-                "に",
-                "お金",
-                "を",
-                "入れます"
-              ],
-              "distractors": ["見えます", "は"],
+              "tokens": ["じしょ", "が", "使える", "ように", "なりました"],
+              "distractors": ["ちょきんばこ", "へ"],
               "items": [
-                "pattern:tameni",
-                "vocab:ryokou",
-                "vocab:chokinbako",
-                "vocab:okane",
-                "vocab:iremasu"
+                "pattern:youni-narimashita",
+                "vocab:jisho",
+                "vocab:tsukaimasu",
+                "vocab:narimasu"
               ]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "カメラを買うために、アルバイトをしています。",
-                "audioText": "カメラをかうために、アルバイトをしています"
+                "jp": "がんばってください。",
+                "audioText": "がんばってください"
               },
               "choices": [
-                "Saya kerja paruh waktu untuk membeli kamera.",
-                "Saya menabung untuk jalan-jalan.",
-                "Saya belajar bahasa Jepang untuk kuliah di Jepang."
+                "Semangat, ya.",
+                "Permisi, tolong perlihatkan yang itu.",
+                "Hari ini jangan berendam."
               ],
-              "answer": "Saya kerja paruh waktu untuk membeli kamera.",
+              "answer": "Semangat, ya.",
+              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya kerja paruh waktu untuk membeli kamera."
+              },
+              "choices": [
+                "カメラを買うために、アルバイトをしています。",
+                "日本でりゅうがくするために、日本語をべんきょうしています。",
+                "りょこうのために、お金をためています。"
+              ],
+              "answer": "カメラを買うために、アルバイトをしています。",
               "items": [
                 "pattern:tameni",
                 "pattern:te-imasu",
@@ -2494,35 +2552,24 @@
                 "vocab:arubaito",
                 "vocab:shimasu",
                 "vocab:imasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Semangat, ya."
-              },
-              "choices": ["がんばってください。", "ジュースをください。", "ごはんをください。"],
-              "answer": "がんばってください。",
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"],
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "けんこうのために、毎朝あるいています。",
-                "audioText": "けんこうのために、まいあさあるいています"
+                "jp": "なくさないように、かぎをかばんに入れます。",
+                "audioText": "なくさないように、かぎをかばんにいれます"
               },
-              "tokens": ["Demi", "kesehatan", "saya", "jalan", "kaki", "setiap", "pagi"],
-              "distractors": ["kamus", "berlatih", "catatan"],
+              "tokens": ["Supaya", "tidak", "hilang", "kuncinya", "saya", "masukkan", "ke", "tas"],
+              "distractors": ["catatan", "kamus", "berlatih"],
               "items": [
-                "pattern:tameni",
-                "pattern:te-imasu",
-                "vocab:kenkou",
-                "vocab:maiasa",
-                "vocab:aruite",
-                "vocab:imasu"
+                "pattern:youni",
+                "vocab:nakushimasu",
+                "vocab:kagi",
+                "vocab:kaban",
+                "vocab:iremasu"
               ],
               "bare": true
             }
@@ -2541,7 +2588,7 @@
         "prompt": {
           "id": "celengan"
         },
-        "choices": ["ちょきんばこ", "メモ", "じしょ"],
+        "choices": ["ちょきんばこ", "けんこう", "じしょ"],
         "answer": "ちょきんばこ",
         "items": ["vocab:chokinbako"]
       },
@@ -2552,7 +2599,7 @@
           "jp": "練習します",
           "audioText": "れんしゅうします"
         },
-        "choices": ["berlatih", "terlihat", "menabung, mengumpulkan", "menyentuh"],
+        "choices": ["berlatih", "terlihat", "menabung, mengumpulkan", "salah, bukan begitu"],
         "answer": "berlatih",
         "items": ["vocab:renshuushimasu"]
       },
@@ -2591,38 +2638,28 @@
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Sekarang saya sudah bisa berenang.",
-          "before": "およげるように",
-          "after": "。"
+          "id": "Kamu belajar bahasa Jepang untuk apa?",
+          "before": "何のために、日本語をべんきょうして",
+          "after": "んですか。"
         },
-        "choices": ["なりました", "ためました", "練習しました"],
-        "answer": "なりました",
-        "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"]
+        "choices": ["いる", "ためる", "見える"],
+        "answer": "いる",
+        "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Saya belajar bahasa Jepang untuk kuliah di Jepang."
+          "id": "Demi kesehatan, saya jalan kaki setiap pagi."
         },
-        "tokens": [
-          "日本",
-          "で",
-          "りゅうがくする",
-          "ために",
-          "日本語",
-          "を",
-          "べんきょうして",
-          "います"
-        ],
-        "distractors": ["けんこう", "は"],
+        "tokens": ["けんこう", "の", "ために", "毎朝", "あるいて", "います"],
+        "distractors": ["じしょ", "じゃないです"],
         "items": [
           "pattern:tameni",
           "pattern:te-imasu",
-          "vocab:nihon",
-          "vocab:ryuugakushimasu",
-          "vocab:nihongo",
-          "vocab:benkyoushimasu",
+          "vocab:kenkou",
+          "vocab:maiasa",
+          "vocab:aruite",
           "vocab:imasu"
         ]
       },
@@ -2630,62 +2667,65 @@
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Sekarang saya sudah bisa menulis hiragana."
+          "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
         },
         "choices": [
-          "ひらがなが書けるようになりました。",
-          "パソコンが使えるようになりました。",
-          "じしょが使えるようになりました。"
+          "なくさないように、かぎをかばんに入れます。",
+          "りょこうのために、ちょきんばこにお金を入れます。",
+          "よく見えるように、前にすわりましょう。"
         ],
-        "answer": "ひらがなが書けるようになりました。",
-        "items": ["pattern:youni-narimashita", "vocab:hiragana", "vocab:kakimasu", "vocab:narimasu"]
+        "answer": "なくさないように、かぎをかばんに入れます。",
+        "items": [
+          "pattern:youni",
+          "vocab:nakushimasu",
+          "vocab:kagi",
+          "vocab:kaban",
+          "vocab:iremasu"
+        ]
       },
       {
         "id": "t8",
         "type": "L02",
-        "audioText": "おくれないように、はやくねます",
+        "audioText": "わすれないように、メモします",
         "choices": [
-          "おくれないように、早くねます。",
-          "パソコンが使えるようになりました。",
-          "よく見えるように、前にすわりましょう。"
+          "わすれないように、メモします。",
+          "日本語が話せるように、毎日練習しています。",
+          "かんじが読めるようになりました。"
         ],
-        "answer": "おくれないように、早くねます。",
-        "items": ["pattern:youni", "vocab:okuremasu", "vocab:nemasu"]
+        "answer": "わすれないように、メモします。",
+        "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"]
       },
       {
         "id": "t9",
         "type": "L06",
         "prompt": {
-          "jp": "いつから読めるようになったんですか。",
-          "audioText": "いつからよめるようになったんですか"
+          "jp": "りょこうのために、お金をためています。",
+          "audioText": "りょこうのために、おかねをためています"
         },
-        "tokens": ["Sejak", "kapan", "kamu", "bisa", "membaca"],
-        "distractors": ["kamus", "catatan", "berlatih"],
-        "items": ["pattern:youni-narimashita", "vocab:itsu", "vocab:yomimasu", "vocab:narimasu"]
+        "tokens": ["Saya", "menabung", "untuk", "jalan-jalan"],
+        "distractors": ["catatan", "kamus", "berlatih"],
+        "items": [
+          "pattern:tameni",
+          "pattern:te-imasu",
+          "vocab:ryokou",
+          "vocab:okane",
+          "vocab:tamemasu",
+          "vocab:imasu"
+        ]
       },
       {
         "id": "t10",
         "type": "L03",
         "prompt": {
-          "jp": "かんじが読めるようになりました。",
-          "audioText": "かんじがよめるようになりました"
+          "jp": "日本語が少し話せるようになりました。",
+          "audioText": "にほんごがすこしはなせるようになりました"
         },
         "choices": [
-          "Sekarang saya sudah bisa membaca kanji.",
-          "Sekarang saya sudah bisa memakai komputer.",
-          "Sekarang saya sudah bisa menulis hiragana."
+          "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
+          "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+          "Sekarang saya sudah bisa memakai kamus."
         ],
-        "answer": "Sekarang saya sudah bisa membaca kanji.",
-        "items": ["pattern:youni-narimashita", "vocab:kanji", "vocab:yomimasu", "vocab:narimasu"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang."
-        },
-        "tokens": ["日本語", "が", "少し", "話せる", "ように", "なりました"],
-        "distractors": ["練習します", "ください"],
+        "answer": "Sekarang saya sudah bisa sedikit bicara bahasa Jepang.",
         "items": [
           "pattern:youni-narimashita",
           "vocab:nihongo",
@@ -2695,15 +2735,52 @@
         ]
       },
       {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Supaya kelihatan jelas, ayo duduk di depan."
+        },
+        "tokens": ["よく", "見える", "ように", "前", "に", "すわりましょう"],
+        "distractors": ["見えます", "と"],
+        "items": [
+          "pattern:youni",
+          "pattern:mashou",
+          "vocab:yoku",
+          "vocab:miemasu",
+          "vocab:mae",
+          "vocab:suwarimasu"
+        ]
+      },
+      {
         "id": "t12",
         "type": "L09",
         "prompt": {
-          "id": "Saya kerja paruh waktu untuk membeli kamera.",
-          "before": "カメラを買うために、アルバイトを",
+          "id": "Supaya bisa bicara bahasa Jepang, saya berlatih setiap hari.",
+          "before": "日本語が話せるように、毎日",
           "after": "います。"
         },
-        "choices": ["して", "見えて", "ためて"],
-        "answer": "して",
+        "choices": ["練習して", "ためて", "見えて"],
+        "answer": "練習して",
+        "items": [
+          "pattern:youni",
+          "pattern:te-imasu",
+          "vocab:nihongo",
+          "vocab:hanashimasu",
+          "vocab:mainichi",
+          "vocab:renshuushimasu",
+          "vocab:imasu"
+        ]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "カメラをかうために、アルバイトをしています",
+        "choices": [
+          "カメラを買うために、アルバイトをしています。",
+          "日本でりゅうがくするために、日本語をべんきょうしています。",
+          "りょこうのために、お金をためています。"
+        ],
+        "answer": "カメラを買うために、アルバイトをしています。",
         "items": [
           "pattern:tameni",
           "pattern:te-imasu",
@@ -2715,67 +2792,56 @@
         ]
       },
       {
-        "id": "t13",
-        "type": "L02",
-        "audioText": "なにのために、にほんごをべんきょうしているんですか",
-        "choices": [
-          "何のために、日本語をべんきょうしているんですか。",
-          "日本でりゅうがくするために、日本語をべんきょうしています。",
-          "どうして日本語をべんきょうしているんですか。"
-        ],
-        "answer": "何のために、日本語をべんきょうしているんですか。",
-        "items": ["pattern:tameni", "vocab:nihongo", "vocab:benkyoushimasu", "vocab:imasu"]
-      },
-      {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Sekarang saya sudah bisa memakai komputer."
+          "id": "Hebat, ya."
         },
         "choices": [
-          "パソコンが使えるようになりました。",
-          "日本語が少し話せるようになりました。",
-          "かんじが読めるようになりました。"
+          "すごいですね。",
+          "ねこの名前はタマです。",
+          "このおこのみやきはおいしいですね。"
         ],
-        "answer": "パソコンが使えるようになりました。",
-        "items": [
-          "pattern:youni-narimashita",
-          "vocab:pasokon",
-          "vocab:tsukaimasu",
-          "vocab:narimasu"
-        ]
+        "answer": "すごいですね。",
+        "items": ["vocab:sugoi"]
       },
       {
         "id": "t15",
         "type": "L09",
         "prompt": {
-          "id": "Sekarang saya sudah bisa membaca kanji.",
-          "before": "かんじが読めるように",
-          "after": "。"
+          "id": "Demi kesehatan, saya jalan kaki setiap pagi.",
+          "before": "",
+          "after": "のために、毎朝あるいています。"
         },
-        "choices": ["なりました", "ためました", "見えました"],
-        "answer": "なりました",
-        "items": ["pattern:youni-narimashita", "vocab:kanji", "vocab:yomimasu", "vocab:narimasu"],
+        "choices": ["けんこう", "じしょ", "ちょきんばこ"],
+        "answer": "けんこう",
+        "items": [
+          "pattern:tameni",
+          "pattern:te-imasu",
+          "vocab:kenkou",
+          "vocab:maiasa",
+          "vocab:aruite",
+          "vocab:imasu"
+        ],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Supaya tidak hilang, kuncinya saya masukkan ke tas."
+          "id": "Sekarang saya sudah bisa menulis hiragana."
         },
         "choices": [
-          "なくさないように、かぎをかばんに入れます。",
-          "りょこうのために、ちょきんばこにお金を入れます。",
-          "母にかばんをもらいました。"
+          "ひらがなが書けるようになりました。",
+          "かんじが読めるようになりました。",
+          "じしょが使えるようになりました。"
         ],
-        "answer": "なくさないように、かぎをかばんに入れます。",
+        "answer": "ひらがなが書けるようになりました。",
         "items": [
-          "pattern:youni",
-          "vocab:nakushimasu",
-          "vocab:kagi",
-          "vocab:kaban",
-          "vocab:iremasu"
+          "pattern:youni-narimashita",
+          "vocab:hiragana",
+          "vocab:kakimasu",
+          "vocab:narimasu"
         ],
         "bare": true
       },
@@ -2783,12 +2849,12 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "およげるようになりました。",
-          "audioText": "およげるようになりました"
+          "jp": "わすれないように、メモします。",
+          "audioText": "わすれないように、メモします"
         },
-        "tokens": ["Sekarang", "saya", "sudah", "bisa", "berenang"],
+        "tokens": ["Supaya", "tidak", "lupa", "saya", "catat"],
         "distractors": ["berlatih", "kesehatan", "catatan"],
-        "items": ["pattern:youni-narimashita", "vocab:oyogimasu", "vocab:narimasu"],
+        "items": ["pattern:youni", "vocab:wasuremasu", "vocab:memo", "vocab:shimasu"],
         "bare": true
       }
     ]

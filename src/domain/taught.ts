@@ -1,12 +1,16 @@
 import fukuokaMap from '../../content/migrations/fukuoka-v10.json' with { type: 'json' }
+import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { type: 'json' }
 import type { Course, UnitMeta } from './content'
 import { allUnits } from './courseView'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
-const LESSON_INTRO = fukuokaMap.newLessons as Record<string, string[]>
+const LESSON_INTRO: Record<string, string[]> = {
+  ...fukuokaMap.newLessons,
+  ...hiroshimaMap.newLessons,
+}
 
-/** Butir yang dikenalkan pelajaran ini: tabel kenalan Fukuoka, atau butir unitnya untuk kota lain. */
+/** Butir yang dikenalkan pelajaran ini, atau butir unitnya bila belum ada tabel kenalan. */
 function lessonItems(unit: UnitMeta, lessonId: string): readonly string[] {
   return LESSON_INTRO[lessonId] ?? unit.items
 }

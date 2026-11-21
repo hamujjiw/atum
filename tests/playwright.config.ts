@@ -26,6 +26,17 @@ export default defineConfig({
         launchOptions: {},
       },
     },
+    {
+      name: 'webkit-hiroshima',
+      testMatch: /(?:hiroshima|flows|cloud|koban)\.spec\.ts/,
+      grep: /Hiroshima: rute pelajaran|tawaran tes Hiroshima, paling jauh|akun: migrasi Hiroshima|romaji berhenti|koban: koban terbang/,
+      use: {
+        ...devices['iPhone 13 mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+        launchOptions: {},
+      },
+    },
   ],
   use: {
     baseURL: `http://localhost:${PORT}`,
