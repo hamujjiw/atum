@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
-import { useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
+import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
+import { useReading } from '@/hooks/useReadingAid'
+import { fitSentence } from '@/domain/layoutScale'
+import { kanaOf, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
@@ -82,24 +85,17 @@ function CardView({
           {t.lesson.newPattern}
           {position && ` · ${position}`}
         </span>
-        <section className={styles.card}>
+        <section className={cx(styles.card, styles.patternPanel)}>
           <div className={styles.patternCard}>
-            <h1 className={styles.patternTitle} lang={isJapanese(card.title) ? 'ja' : undefined}>
-              {card.title}
-            </h1>
-            <p className={styles.muted}>{card.body}</p>
+            <header className={styles.patternIntro}>
+              <h1 className={styles.patternTitle} lang={isJapanese(card.title) ? 'ja' : undefined}>
+                {card.title}
+              </h1>
+              <p className={styles.patternDescription}>{card.body}</p>
+            </header>
             <ul className={styles.examples}>
               {card.examples.map((example) => (
-                <li key={example.jp}>
-                  <ListenButton
-                    text={example.audioText}
-                    label={`${t.common.listen} ${example.jp}`}
-                  />
-                  <span className={styles.cardRowText}>
-                    <ExampleSentence text={example.jp} />
-                    <span className={styles.muted}>{example.meaning}</span>
-                  </span>
-                </li>
+                <PatternExample key={example.jp} example={example} />
               ))}
             </ul>
           </div>
@@ -119,14 +115,43 @@ function CardView({
   )
 }
 
-/** Contoh kalimat di kartu pola: satu baris kalau muat (Pedoman bagian 4a), ruangnya kolom dikurangi isi kartu dan tombol suara. */
-function ExampleSentence({ text }: { text: string }) {
+const NO_READING = { romaji: false, furigana: false }
+
+function PatternExample({
+  example,
+}: {
+  example: { jp: string; meaning: string; audioText: string }
+}) {
   const { column } = useViewport()
-  const fit = useSentenceFit(text, column - 98)
-  return <HintText text={text} size={fit.size} balance={fit.lines > 1} lines={fit.lines} />
+  const reading = useReading()
+  // Tanpa spasi tambahan atau ruby: lebar kalimat utuh, dikurangi garis, padding, dan tombol suara.
+  const fit = fitSentence([groupsOfText(example.jp).flat()], NO_READING, column - 60)
+  const aid = reading.romaji ? readingOf(example.jp) : reading.furigana ? kanaOf(example.jp) : ''
+  return (
+    <li>
+      <div className={styles.patternSentence}>
+        <HintText
+          text={example.jp}
+          size={fit.size}
+          balance={fit.lines > 1}
+          lines={fit.lines}
+          reading={NO_READING}
+          quiet
+        />
+      </div>
+      <ListenButton text={example.audioText} label={`${t.common.listen} ${example.jp}`} />
+      {aid && (
+        <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
+          {aid}
+        </p>
+      )}
+      <p className={styles.patternMeaning}>{example.meaning}</p>
+    </li>
+  )
 }
 
 function CardDots({ total, index }: { total: number; index: number }) {
+  if (total < 2) return null
   return (
     <div className={styles.dots} role="img" aria-label={t.lesson.cardProgress(index + 1, total)}>
       {Array.from({ length: total }, (_, dot) => (
@@ -144,7 +169,7 @@ export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckPr
   if (!card) return null
   return (
     <>
-      <div className={styles.body}>
+      <div className={cx(styles.body, card.kind === 'pattern' && styles.patternBody)}>
         <CardView
           key={index}
           card={card}

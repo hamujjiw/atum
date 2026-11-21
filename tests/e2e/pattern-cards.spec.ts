@@ -1,0 +1,113 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount, type Account } from './accounts.ts'
+import { expectNoHorizontalScroll } from './helpers.ts'
+
+const meanings = [
+  'Bank buka dari jam sembilan sampai jam tiga.',
+  'Toko ini buka dari jam sepuluh sampai jam delapan.',
+]
+
+for (const account of ['new', 'migrated'] as const) {
+  for (const romaji of ['always', 'never'] as const) {
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 375, height: 660 },
+    ]) {
+      test(`Pola baru: contoh terbaca dan terjemahan lebar penuh — ${account}, ${romaji}, ${viewport.width}`, async ({
+        page,
+        browserName,
+        isMobile,
+        hasTouch,
+      }) => {
+        await page.setViewportSize(viewport)
+        await seedAccount(page, hiroshimaAccount(account, romaji))
+        await page.goto('/pelajaran/h-u1-l3')
+        const title = page.getByRole('heading', { name: 'N1からN2まで', exact: true })
+        await expect(title).toBeVisible()
+        await expect(page.getByText('Pola baru', { exact: true })).toBeVisible()
+        await page.evaluate(() => document.fonts.ready)
+        if (browserName === 'webkit') {
+          expect(isMobile).toBe(true)
+          expect(hasTouch).toBe(true)
+          expect(await page.evaluate(() => navigator.userAgent)).toMatch(/iPhone.*Mobile/)
+        }
+        expect(await page.evaluate(() => innerWidth)).toBe(viewport.width)
+        await expectNoHorizontalScroll(page)
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
+          .toBeLessThanOrEqual(1)
+
+        for (const meaning of meanings) {
+          const translation = page.getByText(meaning, { exact: true })
+          const row = page.getByRole('listitem').filter({ has: translation })
+          const audio = row.getByRole('button', { name: /^Dengarkan / })
+          await expect(translation).toBeVisible()
+          await expect(audio).toBeVisible()
+          const rowBox = (await row.boundingBox())!
+          const meaningBox = (await translation.boundingBox())!
+          const audioBox = (await audio.boundingBox())!
+          const sentence = row.locator('[lang="ja"][data-lines]')
+          const sentenceBox = (await sentence.boundingBox())!
+          const lineHeight = await sentence.evaluate((element) =>
+            parseFloat(getComputedStyle(element).lineHeight),
+          )
+          // Dua contoh pendek ini harus utuh satu baris; suara tepat sejajar dengan kalimatnya.
+          expect(sentenceBox.height).toBeLessThanOrEqual(lineHeight + 1)
+          expect(
+            Math.abs(sentenceBox.y + sentenceBox.height / 2 - audioBox.y - audioBox.height / 2),
+          ).toBeLessThanOrEqual(1)
+          expect(await sentence.locator('rt').count()).toBe(0)
+          for (const word of await sentence.getByRole('button').all())
+            expect(
+              await word.evaluate((element) => getComputedStyle(element).backgroundImage),
+            ).toBe('none')
+          // Terjemahan tidak ikut menyempit oleh kolom tombol suara.
+          expect(meaningBox.width).toBeGreaterThanOrEqual(rowBox.width - 1)
+          expect(meaningBox.y).toBeGreaterThanOrEqual(audioBox.y + audioBox.height)
+          expect(audioBox.width).toBeGreaterThanOrEqual(44)
+          expect(audioBox.height).toBeGreaterThanOrEqual(44)
+          expect(meaningBox.y + meaningBox.height).toBeLessThan(viewport.height)
+          if (browserName === 'webkit') {
+            await audio.evaluate((element) =>
+              element.addEventListener(
+                'touchend',
+                () => element.setAttribute('data-touched', 'true'),
+                {
+                  once: true,
+                },
+              ),
+            )
+            await audio.tap()
+            await expect(audio).toHaveAttribute('data-touched', 'true')
+          }
+        }
+
+        await expect(page.locator('li p[lang="ja-Latn"]')).toHaveCount(romaji === 'always' ? 2 : 0)
+
+        const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+        await expect(next).toBeInViewport({ ratio: 1 })
+        await next.click()
+        await expect(title).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+      })
+    }
+  }
+}
+
+function hiroshimaAccount(account: Account, romaji: 'always' | 'never') {
+  const now = 1_800_000_000_000
+  const state = accountState(account, now)
+  const start = account === 'migrated' ? 'u3' : 'h-u1'
+  state.user!.onboarding!.startUnit = start
+  state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
+  state.user!.settings.romaji = romaji
+  state.progress.placement = { result: start, takenAt: now - 1 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed' }
+  const lesson = { completedAt: now - 1, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
+  if (account === 'migrated') state.progress.lessons['u3-l2'] = lesson
+  else {
+    state.progress.lessons['h-u1-l1'] = lesson
+    state.progress.lessons['h-u1-l2'] = lesson
+  }
+  return state
+}

@@ -106,7 +106,7 @@ test('romaji mengikuti kata, bukan kana atau bagian kanji', () => {
 })
 
 for (const legacy of [false, true])
-  test(`Kata dan pelajaran menampilkan romaji utuh (${legacy ? 'migrasi' : 'demo baru'})`, async ({
+  test(`Kata dan kartu pola menampilkan romaji utuh (${legacy ? 'migrasi' : 'demo baru'})`, async ({
     page,
   }) => {
     await applyPreset(page, /^Pelajar aktif/)
@@ -120,11 +120,9 @@ for (const legacy of [false, true])
     await page.goto('/kata')
     await expect(page.locator('rt').filter({ hasText: /^indoneshia$/ })).toBeVisible()
     await page.goto('/pelajaran/k2-u1-l2')
-    await expect(page.locator('rt').filter({ hasText: /^hajimete$/ })).toBeVisible()
-    await expect(
-      page
-        .locator('rt')
-        .filter({ hasText: /^desu$/ })
-        .first(),
-    ).toBeVisible()
+    // Kartu pola memakai satu bacaan kalimat, bukan ruby yang memecah tampilan contoh.
+    await expect(page.locator('li p[lang="ja-Latn"]')).toHaveText([
+      'dokohe iku ndesuka.',
+      'hai, hajimete nandesu.',
+    ])
   })
