@@ -1482,7 +1482,7 @@ export const t = {
         'Tiap kata punya gambar. Lihat gambarnya, ingat katanya.',
       ],
     } satisfies Record<MascotId, string[]>,
-    streak: (days: number) => `Sudah ${days} hari berturut-turut. Lanjutkan!`,
+    streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
     kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
     due: (count: number) => `${count} kata nunggu diulang. Gas!`,
     reviewGreeting: 'Ulang sebentar, aku temani.',

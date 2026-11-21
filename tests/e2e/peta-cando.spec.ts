@@ -145,7 +145,12 @@ for (const lang of ['id', 'en'] as const) {
         const rows = titles.map((title, i) => {
           clone.textContent = `Paw ${(i % 4) + 1} · ${lang === 'en' ? (en[title] ?? title) : title}`
           const box = clone.getBoundingClientRect()
-          return { title, width: box.width, height: box.height }
+          return {
+            title,
+            width: box.width,
+            height: box.height,
+            pawWidth: tip.parentElement!.getBoundingClientRect().width,
+          }
         })
         clone.remove()
         return rows
@@ -157,7 +162,7 @@ for (const lang of ['id', 'en'] as const) {
       `label paw ${lang}: ${rows?.length} judul, tertinggi ${Math.max(...(rows ?? []).map((r) => r.height))} px`,
     )
     for (const row of rows ?? []) {
-      expect(row.width, row.title).toBeLessThanOrEqual(206)
+      expect(row.width, row.title).toBeLessThanOrEqual(row.pawWidth)
       expect(row.height, row.title).toBeLessThanOrEqual(80)
     }
   })

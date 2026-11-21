@@ -56,6 +56,26 @@ test.describe('Top bar and wardrobe', () => {
       const tipBox = await tip.boundingBox()
       expect(tipBox!.x).toBeGreaterThanOrEqual(0)
       expect(tipBox!.x + tipBox!.width).toBeLessThanOrEqual(width)
+      expect(
+        await tip.evaluate((el) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return range.getClientRects().length
+        }),
+      ).toBe(1)
+      const hostLine = page.getByText('Sudah 6 hari berturut\u2011turut. Lanjutkan!', {
+        exact: true,
+      })
+      expect(
+        await hostLine.evaluate((el) => {
+          const word = 'berturut\u2011turut'
+          const start = el.textContent!.indexOf(word)
+          const range = document.createRange()
+          range.setStart(el.firstChild!, start)
+          range.setEnd(el.firstChild!, start + word.length)
+          return range.getClientRects().length
+        }),
+      ).toBe(1)
       await expectNoHorizontalScroll(page)
       for (const theme of ['light', 'dark']) {
         await page.evaluate(
