@@ -761,6 +761,7 @@ export const t = {
       `Target hari ini: ${done} dari ${goal} pelajaran`,
     reviewStart: 'Mulai',
     reviewEmpty: 'Ulangan beres',
+    streakName: 'Streak',
     streakLabel: (days: number) => `Streak ${days} hari`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
     catLabel: (name: string) => name,
