@@ -201,7 +201,7 @@ Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradas
 
 ### Ikon antarmuka
 
-Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai satu gaya: bentuk terisi dua lapis satu warna yang mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah) tetap garis tebal. Semua gambar ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Emoji di soal dan gambar kata tetap emoji perangkat.
+Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai keluarga **C, Siluet Atum** yang dipilih pemilik: telinga menyatu dengan bentuk buku, kartu, toko, obrolan, dan objek lain yang cocok, bukan hiasan paw tambahan. Bentuk terisi dua lapis satu warna mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah), status, dan simbol yang sudah jelas tetap familier sesuai katalog pilihan. Semua gambar, termasuk ikon tab dan pensil editor kucing, ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Koban, indikator penguasaan, logo paw, avatar, dan ilustrasi tetap memakai gambar khususnya. Emoji di soal dan gambar kata tetap emoji perangkat; emoji lain juga tidak diganti.
 
 ### Pemakaian paw
 
