@@ -58,6 +58,15 @@ for (const account of ['new', 'migrated'] as const) {
           const audio = row.getByRole('button', { name: /^Dengarkan / })
           await expect(translation).toBeVisible()
           await expect(audio).toBeVisible()
+          // Posisi akhir, bukan bingkai tengah animasi masuk kartu/contoh berikutnya.
+          await page.evaluate(async () => {
+            await Promise.all(
+              document
+                .getAnimations()
+                .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+                .map((animation) => animation.finished.catch(() => undefined)),
+            )
+          })
           // Suara memakai kedalaman, kilau, dan sudut Button bersama, bukan tombol datar.
           const nextStyle = page.getByRole('button', { name: 'Lanjut', exact: true })
           for (const property of ['box-shadow', 'border-radius', 'background-color']) {
