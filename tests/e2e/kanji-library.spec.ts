@@ -6,6 +6,32 @@ import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
+test('kanji: detail menyimpan papan kota dan bacaan tanpa membocorkan kanji baru', async ({
+  page,
+}, info) => {
+  const state = accountState('new')
+  state.srs.items['kanji:出'] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('button', { name: /^出,/ }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('Ada di kota', { exact: true })).toBeVisible()
+  const signs = dialog.locator('[class*="signList"]')
+  await expect(signs).toContainText('pintu keluar')
+  await expect(signs).toContainText('ぐち')
+  await expect(signs).not.toContainText('口')
+  await expect(signs.locator('rt').first()).toHaveText('で')
+  await expect(dialog.getByText('Bacaan on', { exact: true })).toBeVisible()
+  await expect(dialog.getByText('Bacaan kun', { exact: true })).toBeVisible()
+  await signs.scrollIntoViewIfNeeded()
+  await page.screenshot({
+    path: info.outputPath('detail-city-signs-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+})
+
 test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ page }, info) => {
   test.setTimeout(120_000)
   await seedAccount(page, accountState('new'))
@@ -40,6 +66,11 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await page.keyboard.press('Escape')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
   expect(await appearance(page.getByRole('button', { name: /^人,/ }))).toEqual(kanaAppearance)
+  const host = page.getByRole('button', { name: /Miko/ })
+  await expect(host).toBeVisible()
+  const greeting = await page.locator('[class*="bubble"]').innerText()
+  await host.click()
+  await expect(page.locator('[class*="bubble"]')).not.toHaveText(greeting)
   await page.goto('/pelajari-kana/hira')
   await expect(page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })).toBeVisible()
   await shot('intro')
@@ -76,6 +107,29 @@ async function capture(page: Page, info: TestInfo, name: string) {
   ]) {
     await page.setViewportSize(viewport)
     await settled(page)
+    const centered = page.locator('[class*="patternBody"]')
+    if (!['library', 'detail', 'migrated-library'].includes(name))
+      await expect(centered).toHaveCount(1)
+    if (await centered.count()) {
+      await expect(centered).toHaveCSS('justify-content', 'center')
+      await expect
+        .poll(() =>
+          centered.evaluate((node) => {
+            const box = node.getBoundingClientRect()
+            const css = getComputedStyle(node)
+            const children = [...node.children].map((child) => child.getBoundingClientRect())
+            const middle =
+              (Math.min(...children.map((child) => child.top)) +
+                Math.max(...children.map((child) => child.bottom))) /
+              2
+            const expected =
+              box.top +
+              (box.height + parseFloat(css.paddingTop) - parseFloat(css.paddingBottom)) / 2
+            return Math.abs(middle - expected)
+          }),
+        )
+        .toBeLessThan(2)
+    }
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(viewport.width)
@@ -241,6 +295,9 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
       .evaluate((glyph) => parseFloat(getComputedStyle(glyph).fontSize)),
   ).toBeGreaterThanOrEqual(40)
   await capture(page, info, 'detail')
+  await expect(page.getByText('Bacaan on', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bacaan kun', { exact: true })).toBeVisible()
+  await expect(page.getByText('Dipakai di', { exact: true })).toBeVisible()
   await expectFlatAudio(page)
   expect(
     (await page.getByRole('dialog').locator('[class*="exampleJp"]').allTextContents()).join(''),
@@ -336,7 +393,15 @@ test('migrasi kanji: level 1–6 dan progres lama tetap tersimpan, hitungan kota
       has: page.getByRole('heading', { name: `${group.title} 6/${group.total}`, exact: true }),
     })
     await expect(section.getByText(`6/${group.total}`, { exact: true })).toBeAttached()
+    await expect(
+      section.getByRole('progressbar', { name: group.title, exact: true }),
+    ).toHaveAttribute('aria-valuenow', String(Math.round((6 / group.total) * 100)))
+    for (const item of group.items.slice(0, 6))
+      await expect(
+        section.getByRole('button', { name: new RegExp(`^${item.jp},`) }).locator('svg'),
+      ).toHaveCount(1)
   }
+  await expect(page.getByRole('button', { name: 'Latihan', exact: true })).toBeVisible()
   await page.goto('/pengaturan')
   await page.getByRole('switch', { name: 'Efek suara', exact: true }).click()
   const migrated = await snapshot()

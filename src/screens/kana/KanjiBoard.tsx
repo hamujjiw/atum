@@ -1,5 +1,5 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
@@ -17,7 +17,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
-import { course, itemsById, kanjiReadings } from '@/services/local/contentService'
+import { citySigns, course, itemsById, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
@@ -48,7 +48,7 @@ function WithReading({ word }: { word: KanjiWord }) {
 }
 
 /** Tab Huruf bagian Kanji: kanji dari Tahap 2 dan seterusnya, dilatih di dalam kata, belajar 2 per sesi. */
-export function KanjiBoard() {
+export function KanjiBoard({ host }: { host: ReactNode }) {
   const navigate = useNavigate()
   const { srs, progress } = useAppState()
   const view = useCourseView()
@@ -66,6 +66,7 @@ export function KanjiBoard() {
   const introductoryLearned = introductory.filter((item) => level(item.id) > 0).length
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
+  const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []
 
   const tap = (item: Item) => {
     audioService.play(item.words?.[0]?.kana ?? item.audioText)
@@ -111,6 +112,8 @@ export function KanjiBoard() {
         )}
       </section>
 
+      {host}
+
       {shelves.map((shelf) => {
         const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length
         return (
@@ -121,6 +124,11 @@ export function KanjiBoard() {
                 {stampedHere}/{shelf.kanji.length}
               </span>
             </h2>
+            <ProgressBar
+              value={stampedHere / shelf.kanji.length}
+              tone="success"
+              label={t.kana.library[shelf.id]}
+            />
             {shelf.paws.map((paw) => (
               <div key={paw.paw ?? 'later'} className={styles.section}>
                 {paw.paw !== undefined && <h3 className={page.micro}>{t.kana.paw(paw.paw)}</h3>}
@@ -184,8 +192,23 @@ export function KanjiBoard() {
                 </span>
               </span>
             </div>
+            <dl className={styles.readings}>
+              {open.on && (
+                <div className={styles.readingRow}>
+                  <dt>{t.teach.onyomi}</dt>
+                  <dd lang="ja">{open.on}</dd>
+                </div>
+              )}
+              {open.kun && (
+                <div className={styles.readingRow}>
+                  <dt>{t.teach.kunyomi}</dt>
+                  <dd lang="ja">{open.kun}</dd>
+                </div>
+              )}
+            </dl>
             {words.length > 0 && (
               <div className={styles.example}>
+                <span className={page.micro}>{t.teach.usedIn}</span>
                 {words.map((word) => (
                   <button
                     key={word.jp}
@@ -209,6 +232,21 @@ export function KanjiBoard() {
                     <Icon name="volume" size={20} className={styles.exampleIcon} />
                   </button>
                 ))}
+              </div>
+            )}
+            {signs.length > 0 && (
+              <div className={styles.example}>
+                <span className={page.micro}>{t.kana.inTown}</span>
+                <ul className={styles.signList}>
+                  {signs.map((sign) => (
+                    <li key={sign.jp} className={styles.signChip}>
+                      <WithReading word={sign} />
+                      <span className={page.micro}>
+                        {sign.place} · {sign.meaning}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>

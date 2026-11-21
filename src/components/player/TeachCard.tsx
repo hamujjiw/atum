@@ -11,6 +11,7 @@ import { cx } from '@/lib/cx'
 import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Teach.module.css'
+import player from './Player.module.css'
 
 interface TeachCardProps {
   item: Item
@@ -187,7 +188,11 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
 
   return (
     <>
-      <div className={cx(styles.body, compact && styles.compact)}>
+      <div
+        className={
+          carrier || item.type === 'kanji' ? cx(player.body, player.patternBody) : cx(styles.body, compact && styles.compact)
+        }
+      >
         <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}

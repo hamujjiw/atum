@@ -60,7 +60,11 @@ export function KanaTable() {
         ]}
         onChange={setScript}
       />
-      {script === 'kanji' ? <KanjiBoard /> : <KanaBoard key={script} script={script} host={host} />}
+      {script === 'kanji' ? (
+        <KanjiBoard host={host} />
+      ) : (
+        <KanaBoard key={script} script={script} host={host} />
+      )}
     </main>
   )
 }

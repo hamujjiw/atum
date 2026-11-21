@@ -386,7 +386,12 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toHaveCount(0)
   await expect(page.getByRole('dialog').locator('rt')).toHaveCount(0)
-  await expect(page.getByRole('dialog').getByText('ひと', { exact: true })).toBeVisible()
+  await expect(
+    page
+      .getByRole('dialog')
+      .locator('[class*="exampleJp"]')
+      .filter({ hasText: /^ひと$/ }),
+  ).toBeVisible()
   await page.keyboard.press('Escape')
   await button(page, /^Pelajari 2 kanji/).click()
   await expect(page.getByText('Kata baru').first()).toBeVisible()

@@ -9,9 +9,9 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
-import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
+import { HintBox } from '@/components/exercises/HintBox'
 import { capitalFirst } from '@/domain/layoutScale'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
@@ -186,6 +186,11 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
+  const kanjiQuestion = question?.items.some(
+    (id) =>
+      id.startsWith('kanji:') || id.startsWith('kanjiword:') || id.startsWith('kanjicarrier:'),
+  )
+  const QuestionBody = kanjiQuestion ? 'div' : Fragment
   const questionKey = `${entry?.index ?? 'x'}-${run.position}`
   const unfamiliar = (id: string) => teaches && !known.has(id) && id in items
   const isKana = (id: string) => items[id]?.type === 'kana'
@@ -421,11 +426,10 @@ export function LessonPlayer({
         : (question.accept[0] ?? '')
     const single = question.items.length === 1 ? items[question.items[0] ?? ''] : undefined
     const glossLine =
-      single?.type !== 'kana' &&
-      single?.meaning &&
-      !silent &&
-      (question.type === 'L01' || question.type === 'L03')
-        ? `= ${single.meaning}`
+      single && !silent && (question.type === 'L01' || question.type === 'L03')
+        ? single.type === 'kana'
+          ? `${single.romaji ?? ''}`
+          : `= ${single.meaning ?? ''}`
         : null
     return (
       <>
@@ -467,68 +471,53 @@ export function LessonPlayer({
               tone={hot ? 'gold' : 'success'}
               flash={silent ? 0 : combo}
             />
-            {!silent && combo >= COMBO_SHOWN && (
-              <span
-                key={combo}
-                className={cx(styles.combo, hot && styles.comboHot)}
-                style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
-                aria-label={t.lesson.combo(combo)}
-              >
-                {t.lesson.comboLabel(combo)}
+            <div className={styles.barWrap}>
+              <ProgressBar
+                value={progress}
+                label={t.lesson.progressLabel}
+                tone={hot ? 'gold' : 'success'}
+                flash={silent ? 0 : combo}
+              />
+              {!silent && combo >= COMBO_SHOWN && (
+                <span
+                  key={combo}
+                  className={cx(styles.combo, hot && styles.comboHot)}
+                  style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
+                  aria-label={t.lesson.combo(combo)}
+                >
+                  {t.lesson.comboLabel(combo)}
+                </span>
+              )}
+            </div>
+            {label && <span className={styles.topLabel}>{label}</span>}
+            {question && !silent && (phase === 'answering' || phase === 'checked') && (
+              <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
+            )}
+            {burst > 0 && (
+              <span key={burst} className={styles.burst} role="status">
+                <span className={styles.burstSparks} aria-hidden="true">
+                  {Array.from({ length: 8 }, (_, index) => (
+                    <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
+                  ))}
+                </span>
+                <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
               </span>
             )}
           </div>
-          {label && <span className={styles.topLabel}>{label}</span>}
-          {question && !silent && (phase === 'answering' || phase === 'checked') && (
-            <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
-          )}
-          {burst > 0 && (
-            <span key={burst} className={styles.burst} role="status">
-              <span className={styles.burstSparks} aria-hidden="true">
-                {Array.from({ length: 8 }, (_, index) => (
-                  <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
-                ))}
-              </span>
-              <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
-            </span>
-          )}
-        </div>
 
-        {phase === 'cards' && (
-          <CardDeck
-            cards={cards}
-            index={cardIndex}
-            romajiMode={romajiMode}
-            items={items}
-            onNext={() =>
-              cardIndex + 1 < cards.length
-                ? setCardIndex((value) => value + 1)
-                : setPhase('answering')
-            }
-          />
-        )}
-
-        {/* Layar penanda menunggu pop kombo selesai, supaya tidak ada dua kucing sekaligus. */}
-        {phase === 'marker' && !pop && (
-          <MarkerScene
-            key={run.position}
-            kind={question?.bare && !entry?.retry ? 'bare' : 'retry'}
-            retries={retryCount(run)}
-            onContinue={() => setPhase('answering')}
-          />
-        )}
-
-        {question && toTeach && items[toTeach] && !pop && (
-          <AidContext value={aid}>
-            <TeachCard
-              showRomaji={romajiMode !== 'never'}
-              key={toTeach}
-              item={items[toTeach]}
-              autoAudio={autoAudio}
-              onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
+          {phase === 'cards' && (
+            <CardDeck
+              cards={cards}
+              index={cardIndex}
+              romajiMode={romajiMode}
+              items={items}
+              onNext={() =>
+                cardIndex + 1 < cards.length
+                  ? setCardIndex((value) => value + 1)
+                  : setPhase('answering')
+              }
             />
-          </AidContext>
-        )}
+          )}
 
         {question &&
           !toTeach &&
@@ -650,56 +639,66 @@ export function LessonPlayer({
                       className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
                       aria-hidden={phase === 'checked' || undefined}
                     >
-                      <Button block disabled={!canCheck} onClick={check}>
-                        {silent ? t.common.continue : t.common.check}
+                      <Button block variant="ghost" onClick={() => onMatchDone(false, true)}>
+                        {t.questions.traceSkip}
                       </Button>
-                      {silent && (
-                        <Button block variant="ghost" onClick={() => grade(false)}>
-                          {t.placement.dontKnow}
-                        </Button>
-                      )}
                     </div>
-                  )
-                )}
-              </div>
-            </AidContext>
+                  ) : (
+                    question.type !== 'L05' && (
+                      <div
+                        className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
+                        aria-hidden={phase === 'checked' || undefined}
+                      >
+                        <Button block disabled={!canCheck} onClick={check}>
+                          {silent ? t.common.continue : t.common.check}
+                        </Button>
+                        {silent && (
+                          <Button block variant="ghost" onClick={() => grade(false)}>
+                            {t.placement.dontKnow}
+                          </Button>
+                        )}
+                      </div>
+                    )
+                  )}
+                </div>
+              </>
+            )}
+
+          {pop && <ComboPop page={pop} onDone={closePop} />}
+
+          {question && (
+            <ReportSheet
+              open={reportOpen}
+              onClose={() => setReportOpen(false)}
+              report={{
+                questionId: question.id,
+                questionText: describeQuestion(question),
+                context: `${location.pathname}${location.search}`,
+              }}
+            />
           )}
 
-        {pop && <ComboPop page={pop} onDone={closePop} />}
-
-        {question && (
-          <ReportSheet
-            open={reportOpen}
-            onClose={() => setReportOpen(false)}
-            report={{
-              questionId: question.id,
-              questionText: describeQuestion(question),
-              context: `${location.pathname}${location.search}`,
-            }}
-          />
-        )}
-
-        <Modal
-          open={exitOpen}
-          onClose={() => setExitOpen(false)}
-          showClose={false}
-          role="alertdialog"
-          title={t.lesson.exitTitle}
-          illustration={<Cat mood="sad" size={120} label="" />}
-          actions={
-            <>
-              <Button block onClick={() => setExitOpen(false)}>
-                {t.lesson.exitStay}
-              </Button>
-              <Button block variant="ghost" onClick={onExit}>
-                {t.lesson.exitLeave}
-              </Button>
-            </>
-          }
-        >
-          <p>{t.lesson.exitBody}</p>
-        </Modal>
-      </div>
-    </AidContext>
+          <Modal
+            open={exitOpen}
+            onClose={() => setExitOpen(false)}
+            showClose={false}
+            role="alertdialog"
+            title={t.lesson.exitTitle}
+            illustration={<Cat mood="sad" size={120} label="" />}
+            actions={
+              <>
+                <Button block onClick={() => setExitOpen(false)}>
+                  {t.lesson.exitStay}
+                </Button>
+                <Button block variant="ghost" onClick={onExit}>
+                  {t.lesson.exitLeave}
+                </Button>
+              </>
+            }
+          >
+            <p>{t.lesson.exitBody}</p>
+          </Modal>
+        </div>
+      </AidContext>
   )
 }
