@@ -242,17 +242,8 @@ button.tile:active {
   line-height: var(--type-caption-leading);
 }
 
-/* Menempel di atas bar tab supaya Beli selalu terlihat saat petak digulir. Tanpa latar: hanya tombolnya yang terlihat, petak di sela-sela tetap bisa diketuk. */
 .bar {
-  position: sticky;
-  bottom: calc(78px + env(safe-area-inset-bottom));
-  z-index: var(--z-header);
   padding: var(--space-3) var(--space-4);
-  pointer-events: none;
-}
-
-.bar > * {
-  pointer-events: auto;
 }
 
 .failed {
@@ -340,10 +331,4 @@ button.tile:active {
 
 .edge_langka:not(.worn) {
   border-top-color: var(--tier-langka-bg);
-}
-
-@media (min-width: 1024px) {
-  .bar {
-    bottom: 0;
-  }
 }
