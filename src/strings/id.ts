@@ -349,6 +349,7 @@ export const t = {
     L08Free: 'Tulis dari ingatan',
     traceGuided: 'Mulai dari titik biru, ikuti garis putus-putus sesuai urutan goresan.',
     traceFree: 'Tulis sesuai urutan goresan. Petunjuk muncul kalau kamu kesulitan.',
+    traceOrder: 'Tulis sesuai urutan goresan.',
     traceStroke: (current: number, total: number) => `Goresan ${current} dari ${total}`,
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
     traceDone: 'Rapi!',

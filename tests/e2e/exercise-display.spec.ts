@@ -8,7 +8,7 @@ import { playUntil } from './helpers.ts'
 test.use({ viewport: { width: 375, height: 660 } })
 
 for (const learned of [false, true]) {
-  test(`kilat: ejaan ${learned ? 'kanji' : 'kana'} tanpa romaji dan furigana`, async ({
+  test(`kilat: ejaan kanji utuh ${learned ? 'dipelajari' : 'belum dipelajari'} tanpa romaji`, async ({
     page,
   }, info) => {
     const state = accountState('new')
@@ -28,13 +28,13 @@ for (const learned of [false, true]) {
     await page.getByRole('button', { name: 'Mulai', exact: true }).click()
     await expect(page.getByText('Skor', { exact: false })).toBeVisible()
     for (let index = 0; index < 2; index++) {
-      await expect(page.locator('[lang="ja-Latn"], ruby')).toHaveCount(0)
+      await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
       const text = (await page.locator('[lang="ja"]').allTextContents()).join('')
       expect(text.length).toBeGreaterThan(0)
-      expect(/\p{Script=Han}/u.test(text)).toBe(learned)
+      expect(/\p{Script=Han}/u.test(text)).toBe(true)
       if (index === 0)
         await page.screenshot({
-          path: info.outputPath(`flash-${learned ? 'kanji' : 'kana'}-375x660.png`),
+          path: info.outputPath(`flash-${learned ? 'learned' : 'unlearned'}-kanji-375x660.png`),
           animations: 'disabled',
         })
       if (index === 0) {
@@ -104,20 +104,17 @@ for (const learned of [false, true]) {
     await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
     let captured = false
     await playUntil(page, /Pelajaran selesai|Nilai sempurna/, async () => {
-      await expect(page.locator('[lang="ja-Latn"], ruby')).toHaveCount(0)
-      const word = page
-        .locator('[data-word]')
-        .filter({ hasText: learned ? /^(行きます|帰ります)$/ : /^(いきます|かえります)$/ })
-        .first()
+      await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+      const word = page.locator('[data-word]').filter({ hasText: /行|帰/ }).first()
       if (!captured && (await word.isVisible())) {
         await page.screenshot({
-          path: info.outputPath(`lesson-${learned ? 'taught-kanji' : 'untaught-kana'}-375x660.png`),
+          path: info.outputPath(`lesson-${learned ? 'taught' : 'untaught'}-kanji-375x660.png`),
           animations: 'disabled',
         })
         captured = true
         const help = word.getByRole('button')
         if (await help.count()) {
-          await help.click()
+          if ((await help.getAttribute('aria-expanded')) !== 'true') await help.click()
           await expect(page.getByRole('tooltip')).toBeVisible()
           if (learned)
             await expect(page.getByRole('tooltip').locator('[lang="ja"]')).toContainText(
@@ -126,10 +123,6 @@ for (const learned of [false, true]) {
           await help.click()
         }
       }
-      if (!learned)
-        expect((await page.locator('[data-word]').allTextContents()).join('')).not.toMatch(
-          /行きます|帰ります/,
-        )
       return null
     })
     expect(captured).toBe(true)

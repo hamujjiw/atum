@@ -135,7 +135,7 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
     <>
       <div className={styles.headText}>
         <h1 className={styles.title}>{t.questions.L05}</h1>
-        {showHint && !kanjiDrill && <p className={styles.muted}>{t.questions.L05Hint}</p>}
+        {showHint && <p className={styles.muted}>{t.questions.L05Hint}</p>}
       </div>
       <div className={styles.matchGrid}>
         {left.flatMap((entry, row) => {

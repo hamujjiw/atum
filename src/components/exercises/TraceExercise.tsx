@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
 import { matchesSamples, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
@@ -156,23 +156,28 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   const kanji = KANJI.test(question.kana)
   const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
   const paths = data.data?.strokes[question.kana]
+  const Header = kanji ? 'div' : Fragment
 
   return (
     <>
-      <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
-      <div className={cx(styles.traceHead, !question.guided && kanji && styles.headText)}>
-        {(question.guided || !kanji) && (
-          <Jp glyph className={styles.traceKana}>
-            {question.kana}
-          </Jp>
-        )}
-        {question.label && <span className={styles.traceLabel}>{question.label}</span>}
-      </div>
-      {!kanji && (
+      <Header {...(kanji ? { className: styles.headText } : {})}>
+        <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
+        <div className={cx(styles.traceHead, !question.guided && kanji && styles.headText)}>
+          {(question.guided || !kanji) && (
+            <Jp glyph className={styles.traceKana}>
+              {question.kana}
+            </Jp>
+          )}
+          {question.label && <span className={styles.traceLabel}>{question.label}</span>}
+        </div>
         <p className={styles.traceHelp}>
-          {question.guided ? t.questions.traceGuided : t.questions.traceFree}
+          {kanji
+            ? t.questions.traceOrder
+            : question.guided
+              ? t.questions.traceGuided
+              : t.questions.traceFree}
         </p>
-      )}
+      </Header>
       {paths ? (
         <Tracer
           key={question.id}

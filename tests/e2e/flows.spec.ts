@@ -385,13 +385,15 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   })
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toHaveCount(0)
-  await expect(page.getByRole('dialog').locator('rt')).toHaveCount(0)
+  await expect(page.getByRole('dialog').locator('[class*="sheetKana"] rt')).toHaveText('ひと')
   await expect(
     page
       .getByRole('dialog')
       .locator('[class*="exampleJp"]')
-      .filter({ hasText: /^ひと$/ }),
-  ).toBeVisible()
+      .filter({ hasText: /^人/ })
+      .first()
+      .locator('rt'),
+  ).toHaveText('ひと')
   await page.keyboard.press('Escape')
   await button(page, /^Pelajari 2 kanji/).click()
   await expect(page.getByText('Kata baru').first()).toBeVisible()
@@ -413,7 +415,9 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
   await button(page, 'Lanjut').click()
   await expect(page.getByText('Kanji baru').first()).toBeVisible()
-  await expect(page.getByText('Bacaan on')).toHaveCount(0)
+  await expect(page.getByText('Bacaan on', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bacaan kun', { exact: true })).toBeVisible()
+  await expect(page.getByText('Dipakai di', { exact: true })).toBeVisible()
   await expect(page.getByText('ひと').first()).toBeVisible()
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
   await summaryNext(page)

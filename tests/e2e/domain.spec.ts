@@ -1,10 +1,6 @@
 import { expect, test } from './base.ts'
 import { toKana } from '../../src/domain/romaji.ts'
-import {
-  exerciseSpelling,
-  referenceSpelling,
-  learnedKanjiOf,
-} from '../../src/domain/exerciseDisplay.ts'
+import { exerciseSpelling, learnedKanjiOf } from '../../src/domain/exerciseDisplay.ts'
 import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
 import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
 import { buildFlashDeck } from '../../src/domain/flash.ts'
@@ -70,41 +66,7 @@ test('pilihan dan pasangan: homofon tetap berbeda sesudah ejaan mengikuti kanji 
   expect(exerciseSpelling('着ます', 'きます', kanji)).toBe('きます')
 })
 
-test('ejaan lembar kanji: hanya bagian yang belum dipelajari jadi kana', () => {
-  const readings = new Map([
-    ['学', ['がく']],
-    ['校', ['こう']],
-    ['行', ['い']],
-    ['人', ['ひと', 'じん']],
-    ['大', ['だい', 'おお']],
-  ])
-  expect(referenceSpelling('学校', 'がっこう', new Set(['学']), readings)).toEqual([
-    { text: '学', reading: 'がっ' },
-    { text: 'こう' },
-  ])
-  expect(referenceSpelling('学校', 'がっこう', new Set(['校']), readings)).toEqual([
-    { text: 'がっ' },
-    { text: '校', reading: 'こう' },
-  ])
-  expect(referenceSpelling('学校', 'がっこう', new Set(['学', '校']), readings)).toEqual([
-    { text: '学', reading: 'がっ' },
-    { text: '校', reading: 'こう' },
-  ])
-  expect(
-    referenceSpelling('行きます', 'いきます', new Set(), readings)
-      .map((part) => part.text)
-      .join(''),
-  ).toBe('いきます')
-  expect(
-    referenceSpelling('大人', 'おとな', new Set(['人']), readings)
-      .map((part) => part.text)
-      .join(''),
-  ).toBe('おとな')
-  expect(referenceSpelling('', '', new Set(), readings)).toEqual([])
-  expect(() => referenceSpelling('学', '', new Set(), readings)).toThrow('Missing exercise reading')
-})
-
-test('ejaan soal: semua kanji kata harus sudah dipelajari, tanpa bergantung pada hafalan kata', () => {
+test('kunci pengecoh: homofon dan kata berkanji yang sudah dipelajari', () => {
   expect(exerciseSpelling('学校', 'がっこう', new Set())).toBe('がっこう')
   expect(exerciseSpelling('学校', 'がっこう', new Set(['学']))).toBe('がっこう')
   expect(exerciseSpelling('学校', 'がっこう', new Set(['学', '校']))).toBe('学校')
@@ -114,7 +76,7 @@ test('ejaan soal: semua kanji kata harus sudah dipelajari, tanpa bergantung pada
   expect(exerciseSpelling('𠮷田', 'よしだ', new Set(['田']))).toBe('よしだ')
 })
 
-test('ejaan soal: kana, tanda baca, kosong, dan bacaan yang hilang', () => {
+test('kunci pengecoh: kana, tanda baca, kosong, dan bacaan yang hilang', () => {
   expect(exerciseSpelling('', undefined, new Set())).toBe('')
   expect(exerciseSpelling('カフェ。', undefined, new Set())).toBe('カフェ。')
   expect(() => exerciseSpelling('未知', undefined, new Set())).toThrow(
@@ -1143,7 +1105,7 @@ test('sesi kanji: kata pembawa dahulu, latihan dipandu, lalu produksi mandiri', 
     const kanjiIndex = plan.questions.findIndex((question) => question.items.includes(id))
     expect(carrierIndex).toBeLessThan(kanjiIndex)
     expect(teaching[carrierId]).toMatchObject({
-      jp: item.carrier!.kana,
+      jp: item.carrier!.jp,
       meaning: item.carrier!.meaning,
     })
     expect(teaching[carrierId]!.romaji).toBeUndefined()

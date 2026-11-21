@@ -6,7 +6,7 @@ import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
-test('kanji: detail menyimpan papan kota dan bacaan tanpa membocorkan kanji baru', async ({
+test('kanji: detail menampilkan kanji utuh dan furigana hanya untuk yang belum dipelajari', async ({
   page,
 }, info) => {
   const state = accountState('new')
@@ -20,8 +20,10 @@ test('kanji: detail menyimpan papan kota dan bacaan tanpa membocorkan kanji baru
   const signs = dialog.locator('[class*="signList"]')
   await expect(signs).toContainText('pintu keluar')
   await expect(signs).toContainText('ぐち')
-  await expect(signs).not.toContainText('口')
-  await expect(signs.locator('rt').first()).toHaveText('で')
+  await expect(signs).toContainText('口')
+  await expect(signs.locator('rt').first()).toHaveText('ぐち')
+  await expect(dialog.locator('[class*="sheetKana"] rt')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^出,/ }).locator('rt')).toHaveCount(0)
   await expect(dialog.getByText('Bacaan on', { exact: true })).toBeVisible()
   await expect(dialog.getByText('Bacaan kun', { exact: true })).toBeVisible()
   await signs.scrollIntoViewIfNeeded()
@@ -66,6 +68,7 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await page.keyboard.press('Escape')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
   expect(await appearance(page.getByRole('button', { name: /^人,/ }))).toEqual(kanaAppearance)
+  await expect(page.getByRole('button', { name: /^人,/ }).locator('rt')).toHaveText('ひと')
   const host = page.getByRole('button', { name: /Miko/ })
   await expect(host).toBeVisible()
   const greeting = await page.locator('[class*="bubble"]').innerText()
@@ -100,6 +103,18 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
 })
 
 async function capture(page: Page, info: TestInfo, name: string) {
+  await page.evaluate(async () => {
+    await Promise.all(
+      [600, 700, 800].map((weight) => document.fonts.load(`${weight} 16px "Plus Jakarta Sans"`)),
+    )
+    await document.fonts.ready
+    if (
+      [...document.fonts].some(
+        (font) => font.family.includes('Plus Jakarta Sans') && font.status === 'error',
+      )
+    )
+      throw new Error('Comparison font failed to load')
+  })
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
   for (const viewport of [
     { width: 360, height: 640 },
@@ -133,15 +148,35 @@ async function capture(page: Page, info: TestInfo, name: string) {
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(viewport.width)
+    const questionGroup = page.locator('[class*="patternCard"] > [class*="patternIntro"]')
+    const answerGroup = page.getByRole('group', { name: 'Jawabanmu', exact: true })
+    if ((await questionGroup.count()) && (await answerGroup.isVisible())) {
+      const question = (await questionGroup.boundingBox())!
+      const answer = (await answerGroup.boundingBox())!
+      const gap = await questionGroup.evaluate((node) =>
+        parseFloat(getComputedStyle(node).getPropertyValue('--space-8')),
+      )
+      expect(answer.y - question.y - question.height).toBeGreaterThanOrEqual(gap - 1)
+    }
     if (!['library', 'detail', 'migrated-library'].includes(name)) {
       await expect
         .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
         .toBeLessThanOrEqual(viewport.height)
-      for (const button of await page.locator('button:not([aria-expanded])').all()) {
-        if (!(await button.isVisible())) continue
-        const box = await button.boundingBox()
-        expect(Math.round(box!.width * 1000) / 1000).toBeGreaterThanOrEqual(44)
-        expect(Math.round(box!.height * 1000) / 1000).toBeGreaterThanOrEqual(44)
+      const buttons = await page.locator('button:not([aria-expanded])').evaluateAll((nodes) =>
+        nodes
+          .filter(
+            (node) =>
+              node.getClientRects().length > 0 && getComputedStyle(node).visibility !== 'hidden',
+          )
+          .map((node) => {
+            const { width, height } = node.getBoundingClientRect()
+            return { width, height }
+          }),
+      )
+      expect(buttons.length).toBeGreaterThan(0)
+      for (const box of buttons) {
+        expect(Math.round(box.width * 1000) / 1000).toBeGreaterThanOrEqual(44)
+        expect(Math.round(box.height * 1000) / 1000).toBeGreaterThanOrEqual(44)
       }
     }
   }
@@ -149,7 +184,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
   if (await page.getByRole('button', { name: /^Dengarkan/ }).count()) {
     if (await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).isVisible())
       await expectIntroAudio(page)
-    else await expectFlatAudio(page)
+    else await expectDefaultAudio(page)
   }
   await page.screenshot({
     path: info.outputPath(`${name}-375x660.png`),
@@ -158,11 +193,21 @@ async function capture(page: Page, info: TestInfo, name: string) {
   })
 }
 
-async function expectFlatAudio(page: Page) {
-  const controls = page.getByRole('button', { name: /^(Dengarkan|Putar pelan)/ })
+async function expectDefaultAudio(page: Page) {
+  const controls = page.getByRole('button', { name: /^Dengarkan/ })
   expect(await controls.count()).toBeGreaterThan(0)
   for (const control of await controls.all()) {
-    await expect(control).toHaveCSS('box-shadow', 'none')
+    await expect(control).toHaveClass(/button.*icon/)
+    await expect(control).not.toHaveClass(/secondary|ghost|soft/)
+    expect(
+      await control.evaluate((node) => {
+        const css = getComputedStyle(node)
+        return (
+          css.getPropertyValue('--btn-bg').trim() === css.getPropertyValue('--color-primary').trim()
+        )
+      }),
+    ).toBe(true)
+    await expect(control).not.toHaveCSS('box-shadow', 'none')
     const box = (await control.boundingBox())!
     expect(Math.round(box.width * 1000) / 1000).toBeGreaterThanOrEqual(44)
     expect(Math.round(box.height * 1000) / 1000).toBeGreaterThanOrEqual(44)
@@ -173,7 +218,7 @@ async function expectIntroAudio(page: Page) {
   const listen = page.getByRole('button', { name: 'Dengarkan', exact: true })
   await expect(listen).toHaveText('Dengarkan')
   await expect(listen).toHaveClass(/secondary/)
-  await expect(page.getByRole('button', { name: 'Putar pelan', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Putar pelan', exact: true })).toBeVisible()
 }
 
 async function sessionScreens(page: Page, info: TestInfo, mode: string, captured: Set<string>) {
@@ -195,17 +240,18 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
       await expectIntroAudio(page)
       const kanji = await page.getByText('Kanji baru', { exact: true }).isVisible()
       if (kanji) {
-        await expect(page.locator('ruby')).toHaveCount(0)
-        await expect(page.locator('[class*="meaning"]').filter({ hasText: '·' })).toHaveText(
-          /.+ · .+/,
-        )
+        await expect(page.locator('ruby').first()).toBeVisible()
+        await expect(page.getByText('Bacaan on', { exact: true })).toBeVisible()
+        await expect(page.getByText('Bacaan kun', { exact: true })).toBeVisible()
+        await expect(page.getByText('Dipakai di', { exact: true })).toBeVisible()
+        expect(await page.locator('li[class*="kanjiWord"]').count()).toBeGreaterThan(0)
+        expect(await page.locator('li[class*="kanjiWord"]').count()).toBeLessThanOrEqual(3)
       } else {
         const meaning = page.locator('[class*="reading"]')
         await expect(meaning).toHaveText(/\S/)
         await expect(meaning).not.toContainText('=')
       }
       await take(kanji ? 'kanji-intro' : 'carrier-intro')
-      await expect(page.getByText('Bacaan on')).toHaveCount(0)
       await gotIt.click()
       continue
     }
@@ -218,10 +264,10 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     const canvas = page.locator('svg[aria-label^="Area menulis"]')
     if (await canvas.count()) {
       const guided = await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()
-      await expect(page.locator('[class*="traceHelp"]')).toHaveCount(0)
+      await expect(page.locator('[class*="traceHelp"]')).toHaveText('Tulis sesuai urutan goresan.')
       await take(guided ? 'L08-guided' : 'L08-memory')
       if (!guided) {
-        const prompt = page.locator('[class*="headText"]')
+        const prompt = page.locator('[class*="headText"]').first()
         await expect(prompt).toHaveCSS('text-align', 'center')
         await expect
           .poll(async () => {
@@ -251,9 +297,13 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     }
     const left = page.locator('[class*="matchTile"][lang="ja"]:not([disabled])')
     if (await left.count()) {
-      await expect(page.getByText('Ketuk pasangan yang cocok.')).toHaveCount(0)
+      await expect(page.getByText('Ketuk satu di kiri, lalu pasangannya di kanan.')).toBeVisible()
       await take('L05-match')
-      const jp = (await left.first().textContent())?.trim()
+      const jp = await left.first().evaluate((node) => {
+        const copy = node.cloneNode(true) as HTMLElement
+        copy.querySelectorAll('rt').forEach((rt) => rt.remove())
+        return copy.textContent?.trim()
+      })
       const meaning = items.find((item) => item.type === 'kanji' && item.jp === jp)?.meaning
       expect(meaning).toBeTruthy()
       await left.first().click()
@@ -298,10 +348,10 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await expect(page.getByText('Bacaan on', { exact: true })).toBeVisible()
   await expect(page.getByText('Bacaan kun', { exact: true })).toBeVisible()
   await expect(page.getByText('Dipakai di', { exact: true })).toBeVisible()
-  await expectFlatAudio(page)
+  await expectDefaultAudio(page)
   expect(
     (await page.getByRole('dialog').locator('[class*="exampleJp"]').allTextContents()).join(''),
-  ).not.toMatch(/\p{Script=Han}/u)
+  ).toMatch(/\p{Script=Han}/u)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
   const captured = new Set<string>()

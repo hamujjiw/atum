@@ -2,14 +2,14 @@ import { Mastery } from '@/components/ui/Mastery'
 import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
-import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
-import { KanjiRuby } from '@/components/ui/KanjiRuby'
+import { BottomSheet, Button, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { availableKanji } from '@/domain/kanjiAvailability'
-import { referenceSpelling } from '@/domain/exerciseDisplay'
+import { readingLetters } from '@/domain/readingLetters'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { cx } from '@/lib/cx'
 import { useLearnedKanji } from '@/hooks/useExerciseDisplay'
@@ -31,13 +31,22 @@ function levelText(level: number) {
 
 function WithReading({ word }: { word: KanjiWord }) {
   const learned = useLearnedKanji()
-  const parts = referenceSpelling(word.jp, word.kana, learned, kanjiReadings)
+  const parts = readingLetters(
+    word.jp,
+    new Map([[word.jp, { kana: word.kana, meaning: word.meaning, romaji: '' }]]),
+    kanjiReadings,
+  ).flatMap((word) => word.units)
   return (
     <Jp className={styles.exampleJp}>
       {parts.map((part, index) => (
         <Fragment key={index}>
-          {part.reading ? (
-            <ReadingWord text={part.text} kana={part.reading} rtClassName={styles.exampleRt} />
+          {part.kind === 'kanji' &&
+          ![...part.text].every((char) => char === '々' || learned.has(char)) ? (
+            <ReadingWord
+              text={part.text}
+              kana={part.kana ?? word.kana}
+              rtClassName={styles.exampleRt}
+            />
           ) : (
             part.text
           )}
@@ -153,7 +162,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                         onClick={() => tap(item)}
                       >
                         <Jp glyph className={styles.kana}>
-                          {item.jp}
+                          {level(item.id) > 0 ? (
+                            item.jp
+                          ) : (
+                            <ReadingWord text={item.jp} kana={item.audioText} />
+                          )}
                         </Jp>
                         {state === 'stamped' && (
                           <Mastery level={level(item.id)} size={18} className={styles.cellPaw} />
@@ -172,16 +185,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
-              <button
-                type="button"
-                className={styles.sheetPlay}
-                aria-label={`${t.common.listen} ${open.jp}`}
-                onClick={() => audioService.play(open.audioText)}
-              >
+              <div className={styles.sheetPlay}>
                 <Jp glyph className={styles.sheetKana}>
-                  {open.jp}
+                  {openLevel > 0 ? open.jp : <ReadingWord text={open.jp} kana={open.audioText} />}
                 </Jp>
-              </button>
+              </div>
+              <ListenButton text={open.audioText} label={`${t.common.listen} ${open.jp}`} />
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>
@@ -210,13 +219,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               <div className={styles.example}>
                 <span className={page.micro}>{t.teach.usedIn}</span>
                 {words.map((word) => (
-                  <button
-                    key={word.jp}
-                    type="button"
-                    className={styles.exampleRow}
-                    aria-label={`${t.common.listen} ${word.kana}`}
-                    onClick={() => audioService.play(word.kana)}
-                  >
+                  <div key={word.jp} className={styles.exampleRow}>
                     <WithReading word={word} />
                     <span className={page.grow}>
                       <span>{word.meaning}</span>
@@ -229,8 +232,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                         label={levelText(wordLevel(word.jp))}
                       />
                     )}
-                    <Icon name="volume" size={20} className={styles.exampleIcon} />
-                  </button>
+                    <ListenButton text={word.kana} label={`${t.common.listen} ${word.kana}`} />
+                  </div>
                 ))}
               </div>
             )}

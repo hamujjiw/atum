@@ -103,7 +103,7 @@ export function kanjiSessionDictionary(dictionary: Record<string, Item>): Record
           {
             id: `kanjicarrier:${item.jp}`,
             type: 'vocab' as const,
-            jp: word.kana,
+            jp: word.jp,
             kana: word.kana,
             audioText: word.kana.split('・')[0] ?? word.kana,
             meaning: word.meaning,
@@ -270,7 +270,7 @@ export function planKanjiSession(
         questions.push({
           id: nextId(),
           type: 'L03',
-          prompt: { jp: first.kana, audioText: first.kana.split('・')[0] },
+          prompt: { jp: first.jp, audioText: first.kana.split('・')[0] },
           choices: [
             first.meaning,
             ...apart(words, kanji)

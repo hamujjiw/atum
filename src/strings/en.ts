@@ -330,6 +330,7 @@ export const t: Strings = {
     L08Free: 'Write it from memory',
     traceGuided: 'Start at the blue dot and follow the dashed line in stroke order.',
     traceFree: 'Write it in stroke order. Hints show up if you get stuck.',
+    traceOrder: 'Write in stroke order.',
     traceStroke: (current: number, total: number) => `Stroke ${current} of ${total}`,
     traceHint: 'Follow the dashed line from the blue dot.',
     traceDone: 'Neat!',
