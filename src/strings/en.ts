@@ -35,6 +35,7 @@ export const t: Strings = {
     },
   },
   paw02: {
+    listenFirst: 'What did the first speaker say?',
     locked: 'Finish the Introduce yourself challenge first.',
     mastered: 'Paw 02 complete!',
     productionRetry: 'Try the typing tasks again.',

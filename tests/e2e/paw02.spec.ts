@@ -124,7 +124,13 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         await expect(
           page.locator('[lang="ja"]').filter({ hasText: carrier.jp }).first(),
         ).toBeVisible()
-        if (card.carrier === 'name') await expect(page.locator('ruby rt').first()).toHaveText('な')
+        const example = page.getByText('Dipakai di', { exact: true })
+        if (carrier.char === carrier.jp) {
+          await expect(example).toHaveCount(0)
+        } else {
+          await expect(example).toBeVisible()
+          await expect(page.locator('ruby rt').first()).toHaveText('な')
+        }
         await capture(`10-kanji-${card.carrier}`)
         await next()
       }
@@ -133,6 +139,32 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
       const progressValue = String(Math.round((100 * completeCount++) / total))
       await expect(progress()).toHaveAttribute('aria-valuenow', progressValue)
       await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+      if (q.kind === 'listen' && q.focus === 'first') {
+        await expect(
+          page.getByRole('heading', { name: 'Apa kata pembicara pertama?' }),
+        ).toBeVisible()
+        await expect(button(page, 'Dengar pembicara 1')).toBeVisible()
+        await expect(button(page, 'Dengar pembicara 2')).toBeVisible()
+        const options = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
+        await expect(options).toHaveCount(3)
+        await page.evaluate(() => document.fonts.ready)
+        for (const option of await options.all()) {
+          await expect(option).not.toContainText('/')
+          const lines = await option
+            .locator('span')
+            .last()
+            .evaluate((element) => {
+              const text = document.createRange()
+              text.selectNodeContents(element)
+              return new Set(Array.from(text.getClientRects(), ({ top }) => top)).size
+            })
+          expect(lines).toBe(1)
+        }
+      }
+      if (q.key === 'relation-guided') {
+        await expect(page.getByRole('textbox')).toHaveAccessibleDescription('Rina itu temanmu.')
+        await expect(page.getByText('Rina itu temanmu.', { exact: true })).toBeVisible()
+      }
       const screenshot = (
         {
           'ask-listen': '03-listen',
@@ -190,7 +222,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         if (q.target === 'person') await expect(ruby).toHaveText('ひと')
         await button(page, word.meaning.id).click()
       } else {
-        await button(page, q.lines.map(({ meaning }) => meaning.id).join(' / ')).click()
+        await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
       }
       await check()
       await expect(page.getByRole('status')).not.toContainText('Belum tepat.')

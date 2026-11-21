@@ -25,18 +25,18 @@ const word = (key: string) => paw02Words[key]!
 const carrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
 
 const items = { ...itemsById }
-for (const { word: key, jp, reading } of paw02.carriers) {
+for (const { char, word: key, jp, reading } of paw02.carriers) {
   const id = carrierId(key)
   const { jp: kana, meaning } = word(key)
   items[id] = {
     id,
     type: 'kanji',
-    jp: paw02Carriers[key]!.char,
+    jp: char,
     meaning: local(meaning),
     kana: reading,
     example: jp,
     audioText: kana,
-    words: [{ jp, kana, meaning: local(meaning) }],
+    words: jp === char ? [] : [{ jp, kana, meaning: local(meaning) }],
   } satisfies Item
 }
 
@@ -71,7 +71,7 @@ function questionsFor(step: Paw02Step): Question[] {
         items: [],
         type: 'L07',
         instruction,
-        prompt: { id: instruction },
+        prompt: { id: instruction, hint: question.cue && local(question.cue) },
         speakerLine: question.context?.jp,
         accept: [],
       }
@@ -112,7 +112,7 @@ function questionsFor(step: Paw02Step): Question[] {
       ? {
           ...common,
           type: 'L02',
-          instruction: t.paw01.listen,
+          instruction: question.focus === 'first' ? copy.listenFirst : t.paw01.listen,
           audioText: lines.join('。'),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }

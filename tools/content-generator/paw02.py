@@ -54,17 +54,24 @@ def understand(key, kind, lines, *distractors):
     return {'key': key, 'kind': kind, 'lines': lines, 'choices': [lines, *distractors]}
 
 
+def first_utterance(key, lines, *distractors):
+    return {'key': key, 'kind': 'listen', 'lines': lines, 'focus': 'first',
+            'choices': [[line] for line in [lines[0], *distractors]]}
+
+
 def pattern(key, id, en, *examples):
     return {'pattern': key, 'title': TITLES[key], 'body': text(id, en), 'examples': list(examples)}
 
 
-def write(key, target, subject, predicate, id, en, *, context=None):
+def write(key, target, subject, predicate, id, en, *, context=None, cue=None):
     entry = {
         'key': key, 'kind': 'write', 'target': target, 'subject': subject, 'predicate': predicate,
         'prompt': text(id, en),
     }
     if context:
         entry['context'] = context
+    if cue:
+        entry['cue'] = cue
     return entry
 
 
@@ -104,8 +111,7 @@ PAW02 = {
             {'words': GROUPS[0]},
             pattern('ask', 'Tambah か untuk bertanya.', 'Add か to ask.', ASK_STUDENT, YES_STUDENT),
         ], [
-            understand('ask-listen', 'listen', [ASK_STUDENT, YES_STUDENT],
-                       [ASK_TEACHER, YES_TEACHER], [ASK_STUDENT, YES_TEACHER]),
+            first_utterance('ask-listen', [ASK_STUDENT, YES_STUDENT], ASK_TEACHER, YES_TEACHER),
             understand('ask-read', 'read', [ASK_WHO_POLITE], [ASK_TEACHER], [YES_TEACHER]),
             match('ask-words', GROUPS[0]),
         ]),
@@ -116,7 +122,8 @@ PAW02 = {
             understand('relation-listen', 'listen', [RINAS_FRIEND], [MY_FRIEND], [MY_SIBLING]),
             understand('relation-read', 'read', [MY_SIBLING], [RINAS_FRIEND], [MY_NAME]),
             write('relation-guided', 'relation', 'self', 'friend',
-                  'Kenalkan temanmu.', 'Introduce your friend.'),
+                  'Kenalkan temanmu.', 'Introduce your friend.',
+                  cue=text('Rina itu temanmu.', 'Rina is your friend.')),
             match('relation-words', GROUPS[1]),
             match('siblings-words', GROUPS[2]),
         ]),
@@ -146,8 +153,7 @@ PAW02 = {
                   'Kenalkan kakak perempuanmu.', 'Introduce your older sister.'),
             write('palm-also', 'also', 'friend', 'student',
                   'Bilang temanmu juga mahasiswa.', 'Say your friend is a college student too.'),
-            understand('palm-listen', 'listen', [MY_FRIEND, FRIEND_TOO],
-                       [RINAS_FRIEND, ME_TOO], [MY_FRIEND, ME_TEACHER_TOO]),
+            first_utterance('palm-listen', [MY_FRIEND, FRIEND_TOO], RINAS_FRIEND, MY_SIBLING),
         ]),
         step('review', 'Ingat lagi', 'Recall it', [], [
             write('review-ask', 'ask', None, 'teacher',

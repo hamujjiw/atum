@@ -53,6 +53,7 @@ export const t = {
     },
   },
   paw02: {
+    listenFirst: 'Apa kata pembicara pertama?',
     locked: 'Selesaikan telapak Kenalkan diri dulu.',
     mastered: 'Paw 02 selesai!',
     productionRetry: 'Coba lagi tugas ketiknya.',

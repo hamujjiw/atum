@@ -129,6 +129,13 @@ export function TypeExercise({
     <>
       {question.speakerLine ? (
         <Utterance title={title} text={question.speakerLine} />
+      ) : question.prompt.hint ? (
+        <div className={styles.headText}>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.muted} id={`${id}-hint`}>
+            {question.prompt.hint}
+          </p>
+        </div>
       ) : (
         <h1 className={styles.title}>{title}</h1>
       )}
@@ -160,6 +167,9 @@ export function TypeExercise({
               className={styles.typeInput}
               lang="ja"
               aria-label={question.instruction}
+              aria-describedby={
+                question.prompt.hint && !question.speakerLine ? `${id}-hint` : undefined
+              }
               value={value}
               autoComplete="off"
               autoCapitalize="off"

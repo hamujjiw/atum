@@ -20,12 +20,13 @@ export type Paw02Write = {
   predicate: string
   prompt: Text
   context?: Line
+  cue?: Text
 }
 type Exercise =
   | Paw02Write
   | { key: string; kind: 'match'; words: string[] }
   | { key: string; kind: 'carrier'; target: string }
-  | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][] }
+  | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; focus?: 'first' }
 export type Paw02Step = { key: string; title: Text; cards: Card[]; exercises: Exercise[] }
 
 export const paw02 = data as {

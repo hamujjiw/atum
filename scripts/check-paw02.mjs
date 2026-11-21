@@ -63,6 +63,11 @@ export function checkPaw02(paw, prior, clips) {
           'prompt bocor',
         )
         if (q.context) line(q.context, false)
+        if (q.cue)
+          need(
+            Object.values(q.cue).every((text) => !japanese.test(text)),
+            'petunjuk bocor',
+          )
       } else if (q.kind === 'match') {
         const coverage = step.key === 'review' ? reviewed : practiced
         for (const key of q.words) {
@@ -79,8 +84,16 @@ export function checkPaw02(paw, prior, clips) {
         need(q.kind === 'read' || q.kind === 'listen', `tipe soal tidak dikenal: ${q.kind}`)
         q.lines.forEach((entry) => line(entry, q.kind === 'listen'))
         q.choices.flat().forEach((entry) => line(entry, false))
+        const tested = q.focus === 'first' ? q.lines.slice(0, 1) : q.lines
+        if (q.focus === 'first')
+          need(
+            q.kind === 'listen' &&
+              q.lines.length > 1 &&
+              q.choices.every((choice) => choice.length === 1),
+            'pilihan hanya satu ucapan',
+          )
         need(
-          q.choices[0].map(({ jp }) => jp).join() === q.lines.map(({ jp }) => jp).join(),
+          q.choices[0].map(({ jp }) => jp).join() === tested.map(({ jp }) => jp).join(),
           'jawaban tidak cocok',
         )
         for (const locale of ['id', 'en'])
