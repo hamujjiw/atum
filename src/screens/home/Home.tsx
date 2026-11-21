@@ -285,10 +285,14 @@ export function Home() {
             onChange={() => navigate('/kota')}
           />
           {chatOffer && (
-            <button type="button" className={styles.chatEntry} onClick={() => navigate('/ngobrol')}>
-              <Icon name="chat" size={18} />
+            <Button
+              variant="success"
+              className={styles.chatEntry}
+              icon={<Icon name="chat" size={18} />}
+              onClick={() => navigate('/ngobrol')}
+            >
               {t.chat.homeEntry(t.mascots[chatOffer.partner].name)}
-            </button>
+            </Button>
           )}
         </div>
         <PawMap
