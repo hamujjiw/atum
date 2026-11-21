@@ -3,6 +3,40 @@ import { applyPreset } from './helpers'
 import { readingLetters, romajiUnits } from '../../src/domain/readingLetters'
 import type { Gloss } from '../../src/domain/hints'
 
+test('ReadingWord tanpa romaji memisahkan ん sebelum vokal dan y', async ({ page }) => {
+  const dictionary = new Map<string, Gloss>([
+    ['パン屋', { romaji: '', kana: 'ぱんや', meaning: '' }],
+  ])
+  const show = (text: string) =>
+    readingLetters(text, dictionary, new Map())
+      .flatMap(romajiUnits)
+      .map((unit) => unit.romaji)
+  expect(show('パン屋')).toEqual(["pan'ya"])
+  expect(show('しんあい')).toEqual(["shin'ai"])
+  expect(show('にゃ')).toEqual(['nya'])
+  await page.goto('/_soal?say=パン屋')
+  await page.evaluate(async () => {
+    const reactPath = '/node_modules/.vite/deps/react.js'
+    const domPath = '/node_modules/.vite/deps/react-dom_client.js'
+    const wordPath = '/src/components/exercises/HintText.tsx'
+    const [{ default: React }, { default: ReactDOM }, { ReadingWord }] = await Promise.all([
+      import(reactPath),
+      import(domPath),
+      import(wordPath),
+    ])
+    const host = document.createElement('div')
+    host.id = 'word-regression'
+    document.body.append(host)
+    ReactDOM.createRoot(host).render(
+      React.createElement(ReadingWord, {
+        text: 'パン屋',
+        kana: 'ぱんや',
+      }),
+    )
+  })
+  await expect(page.locator('#word-regression rt')).toHaveText("pan'ya")
+})
+
 test('soal baca お金 menyembunyikan bacaan kanji saat romaji menyala', async ({ page }) => {
   await page.goto('/_soal?say=お金')
   await page.evaluate(async () => {
