@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { CatLooks } from '@/components/app/CatLooks'
 import { CatPile } from '@/components/app/CatPile'
-import { Button, Cat, Icon, IconButton, Jp, Logo, Paw } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, Jp, Logo } from '@/components/ui'
 import { cleanCatName, STARTER_LOOK, type CatLook } from '@/domain/catLook'
 import { DEFAULT_MASCOT, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
@@ -68,7 +68,7 @@ function Scene({ index }: { index: number }) {
                 { ...delay(order * 420), '--x': `${(order % 2) * 56 - 28}px` } as CSSProperties
               }
             >
-              <Paw size={46} />
+              <Icon name="map" size={46} />
             </span>
           ))}
           <span lang="ja" className={cx(styles.goal, styles.pop)} style={delay(1750)}>

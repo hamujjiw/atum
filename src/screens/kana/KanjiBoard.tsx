@@ -1,7 +1,8 @@
+import { Mastery } from '@/components/ui/Mastery'
 import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
-import { BottomSheet, Button, Icon, Jp, Paw, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
@@ -117,7 +118,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                     >
                       <Jp className={styles.tileGlyph}>{item.jp}</Jp>
                       {state === 'stamped' && (
-                        <Paw size={22} filled={level(item.id) - 1} className={styles.tilePaw} />
+                        <Mastery level={level(item.id)} size={22} className={styles.tilePaw} />
                       )}
                     </button>
                   )
@@ -139,7 +140,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>
                   {openLevel > 0 && (
-                    <Paw size={20} filled={openLevel - 1} className={styles.cellPaw} />
+                    <Mastery level={openLevel} size={20} className={styles.cellPaw} />
                   )}
                   {levelText(openLevel)}
                 </span>
@@ -175,9 +176,9 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                       <span className={page.micro}>{kanaToRomaji(word.kana)}</span>
                     </span>
                     {wordLevel(word.jp) > 0 && (
-                      <Paw
+                      <Mastery
+                        level={wordLevel(word.jp)}
                         size={18}
-                        filled={wordLevel(word.jp) - 1}
                         className={styles.cellPaw}
                         label={levelText(wordLevel(word.jp))}
                       />

@@ -1,6 +1,16 @@
 import type { ReactNode } from 'react'
 
 const paths = {
+  flame: (
+    <path d="M12 2c1 5-4 6-4 10 0 2 1 3 2 3-1-3 3-4 3-7 4 4 6 7 5 10-2 5-11 5-12-1C5 12 9 9 12 2z" />
+  ),
+  spinner: <path d="M20 12a8 8 0 1 1-8-8" />,
+  seal: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </>
+  ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
   flag: <path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7" />,

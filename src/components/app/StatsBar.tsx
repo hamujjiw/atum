@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Cat, Logo, Paw, ProgressRing } from '@/components/ui'
+import { Cat, Icon, Logo, ProgressRing } from '@/components/ui'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
@@ -63,7 +63,7 @@ export function StatsBar({
           data-reward-target="streak"
           onClick={onStreak}
         >
-          <Paw size={26} />
+          <Icon name="flame" size={26} />
           {streak}
         </button>
         <span

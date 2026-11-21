@@ -1,3 +1,4 @@
+import { Mastery } from '@/components/ui/Mastery'
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import {
   BottomSheet,
@@ -198,7 +199,7 @@ export function ComponentGallery() {
             <Icon name="check" strokeWidth={3} className={styles.ringSuccess} />
           </ProgressRing>
           <ProgressRing value={0.65} size={72} tone="done" label="Menuju tahap berikutnya">
-            <Paw size={30} className={styles.pawDone} />
+            <Icon name="seal" size={30} className={styles.pawDone} />
           </ProgressRing>
         </div>
       </Section>
@@ -208,18 +209,18 @@ export function ComponentGallery() {
           {[16, 24, 32, 48].map((size) => (
             <Paw key={size} size={size} className={styles.pawBrand} />
           ))}
-          <Paw size={32} className={styles.pawStreak} label="Streak" />
-          <Paw size={32} className={styles.pawDone} label="Selesai" />
+          <Icon name="flame" size={32} className={styles.pawStreak} label="Streak" />
+          <Icon name="seal" size={32} className={styles.pawDone} label="Selesai" />
         </div>
-        <span className={styles.caption}>Huruf dikuasai: jari terisi dari level 2 sampai 5</span>
+        <span className={styles.caption}>Huruf: tingkat penguasaan</span>
         <div className={styles.kanaLevels}>
           {[1, 2, 3, 4, 5, 6].map((level) => (
             <div key={level} className={styles.kanaCell}>
               <Jp className={styles.kanaGlyph}>さ</Jp>
               <span className={styles.kanaRomaji}>sa</span>
-              <Paw
+              <Mastery
+                level={level}
                 size={20}
-                filled={level - 1}
                 className={styles.pawDone}
                 label={level === 6 ? 'Dikuasai' : `Level ${level}`}
               />

@@ -384,7 +384,7 @@ export function LetterReader({
           <div className={styles.band}>
             <span className={styles.avatar} aria-hidden="true">
               {letter.sender === 'bersama' ? (
-                <Paw size={30} />
+                <Icon name="user" size={30} />
               ) : (
                 <Cat mascot={letter.sender} face size={42} animated={false} />
               )}
