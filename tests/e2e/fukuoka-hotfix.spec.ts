@@ -61,7 +61,7 @@ async function seed(page: Page, plan: Seed) {
   )
 }
 
-const offer = (page: Page) => page.getByText(/Mau coba ngobrol/)
+const offer = (page: Page) => page.getByRole('button', { name: /^Ngobrol sama/ })
 
 test('A: pengguna baru tidak mendapat ajakan ngobrol', async ({ page }) => {
   await seed(page, { kind: 'baru' })
@@ -122,7 +122,7 @@ test('A: ajakan ngobrol tetap muncul untuk unit yang benar-benar dimainkan sampa
     played: ['f-u1-l1', 'f-u1-l2', 'f-u1-l3', 'f-u1-l4'],
   })
   await page.goto('/belajar')
-  await expect(page.getByText(/Pakai kalimat dari Unit 1\./)).toBeVisible()
+  await expect(offer(page)).toBeVisible()
 })
 
 const units = Array.from({ length: 16 }, (_, index) => index + 1)

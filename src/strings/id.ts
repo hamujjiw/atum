@@ -605,12 +605,7 @@ export const t = {
     delayedUnconfirmed: 'Pesanan di tempat baru belum terkonfirmasi pada percobaan pertama.',
   },
   chat: {
-    offerChip: 'Ngobrol',
-    offerTitle: (name: string) => `Mau coba ngobrol dengan ${name}?`,
-    offerBody: (unit: string) =>
-      `Pakai kalimat dari Unit ${unit}. Cuma sebentar, sekitar lima giliran.`,
-    start: 'Mulai ngobrol',
-    later: 'Lain kali',
+    homeEntry: (name: string) => `Ngobrol sama ${name}`,
     title: (name: string) => `Ngobrol dengan ${name}`,
     close: 'Keluar dari obrolan',
     musicOn: 'Nyalakan musik',

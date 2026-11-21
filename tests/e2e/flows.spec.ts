@@ -439,8 +439,7 @@ test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk 
 test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async ({ page }) => {
   // Pelajar aktif sudah menyelesaikan Unit 1 dan 2, jadi dua obrolan terbuka.
   await applyPreset(page, /^Pelajar aktif/)
-  await expect(page.getByRole('dialog', { name: /^Mau coba ngobrol dengan/ })).toBeVisible()
-  await button(page, 'Mulai ngobrol').click()
+  await page.getByRole('button', { name: /^Ngobrol sama/ }).click()
   await expect(page).toHaveURL(/\/ngobrol/)
   const replies = page.getByRole('group', { name: 'Pilih balasanmu' })
   const typing = page.getByLabel('Ketik balasanmu')
@@ -473,10 +472,9 @@ test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async
       ).progress.lessons.ngobrol?.timesCompleted,
   )
   expect(chats).toBe(1)
-  // Obrolan kedua (Unit 2) muncul sebagai pop-up setelah hadiah mendarat, dan hilang dengan Lain kali.
+  // Obrolan kedua tetap tersedia tanpa membuka dialog otomatis.
   const offer = page.getByRole('dialog', { name: /^Mau coba ngobrol dengan/ })
-  await expect(offer).toBeVisible({ timeout: 10_000 })
-  await button(page, 'Lain kali').click()
+  await expect(page.getByRole('button', { name: /^Ngobrol sama/ })).toBeVisible()
   await expect(offer).toBeHidden()
   await tab(page, 'Profil').click()
   await tab(page, 'Belajar').click()
