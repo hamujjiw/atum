@@ -12,6 +12,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
+import { paw01, pawWordId } from '@/domain/paw01'
 import { kanjiReadingMap } from '@/domain/readingLetters'
 import glossaryJson from '../../../content/glossary.json'
 import courseJson from '../../../content/stages.json'
@@ -43,6 +44,13 @@ export const course = (
 export const itemList = (itemsJson as unknown as Item[]).map((item) =>
   translator ? translator.item(item) : item,
 )
+const pawItems = paw01.words.map((word): Item => ({
+  id: pawWordId(word.key),
+  type: 'vocab',
+  jp: word.jp,
+  audioText: word.jp,
+  meaning: word.meaning[localeService.locale],
+}))
 export const kanaTable = kanaJson as unknown as KanaTable
 /** Cerita bergambar per unit (tugas 22). */
 const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
@@ -62,7 +70,7 @@ export const citySigns: CitySign[] = signsJson.signs.map((sign) =>
 )
 
 export const itemsById: Record<string, Item> = Object.fromEntries(
-  itemList.map((item) => [item.id, item]),
+  [...itemList, ...pawItems].map((item) => [item.id, item]),
 )
 
 const glossary = new Map<string, Gloss>([

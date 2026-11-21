@@ -22,8 +22,6 @@ export type Exercise =
   | { key: string; kind: 'match'; words: string[] }
   | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; answer: number }
 
-export type PawAnswer = string | number | boolean
-
 export type PawStep = {
   key: string
   title: Text
@@ -39,6 +37,10 @@ export const paw01 = data as {
 }
 export const pawWords = Object.fromEntries(paw01.words.map((word) => [word.key, word]))
 export const pawStepId = (key: string) => `${paw01.id}:${key}`
+export const pawWordId = (key: string) => `vocab:${paw01.id}:${key}`
+
+export const pawStepWordIds = (step: PawStep) =>
+  step.cards.flatMap((card) => ('words' in card ? card.words.map(pawWordId) : []))
 
 export function pawLine({ pattern, topic, predicate }: Line): string {
   const { topic: particle, ending } = paw01.patterns[pattern]

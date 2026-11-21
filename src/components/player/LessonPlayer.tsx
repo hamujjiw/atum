@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
@@ -12,7 +20,7 @@ import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { Button, Cat, Icon, IconButton, Jp, Modal, ProgressBar } from '@/components/ui'
 import { isChoiceCorrect, isOrderCorrect, isTypedCorrect, orderAnswerText } from '@/domain/answers'
 import { comboPageFor, type ComboPage } from '@/domain/combo'
-import type { Card, Item, Question, RomajiMode } from '@/domain/content'
+import type { Card, Item, Question, RomajiMode, TypeQuestion } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
 import { describeQuestion } from '@/domain/questionReport'
 import {
@@ -27,7 +35,7 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, EXERCISE_AID, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -46,6 +54,7 @@ export interface PlayerAnswer {
   questionId: string
   itemIds: string[]
   correct: boolean
+  itemResults?: boolean[]
 }
 
 export interface PlayerResult {
@@ -63,6 +72,16 @@ interface LessonPlayerProps {
   items: Record<string, Item>
   mode?: PlayerMode
   retryMistakes?: boolean
+  retryInPlace?: string
+  fixedTeaching?: boolean
+  gradeTyped?: (
+    question: TypeQuestion,
+    value: string,
+  ) => {
+    correct: boolean
+    fragment?: string
+    detail?: ReactNode
+  }
   label?: string
   romajiMode?: RomajiMode
   onExit: () => void
@@ -101,6 +120,9 @@ export function LessonPlayer({
   items,
   mode = 'lesson',
   retryMistakes = true,
+  retryInPlace,
+  fixedTeaching = false,
+  gradeTyped,
   label,
   romajiMode = 'always',
   onExit,
@@ -110,12 +132,12 @@ export function LessonPlayer({
 }: LessonPlayerProps) {
   const { user, srs } = useAppState()
   const active = useActiveSrs()
-  const autoAudio = user?.settings.autoAudio ?? true
+  const autoAudio = !fixedTeaching && (user?.settings.autoAudio ?? true)
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
-  const teaches = mode === 'lesson' || mode === 'learn'
+  const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
   // Romaji di kalimat hanya mengikuti pengaturan Romaji (Nyala atau Mati), di unit mana pun.
-  const aid = FULL_AID
+  const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : FULL_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(
@@ -142,6 +164,7 @@ export function LessonPlayer({
   const [words, setWords] = useState<string[]>([])
   const [typed, setTyped] = useState('')
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null)
+  const [typedGrade, setTypedGrade] = useState<ReturnType<NonNullable<typeof gradeTyped>>>()
   const [combo, setCombo] = useState(0)
   const [pop, setPop] = useState<ComboPage | null>(null)
   const [pagesShown, setPagesShown] = useState<ReadonlySet<ComboPage>>(() => new Set())
@@ -189,13 +212,20 @@ export function LessonPlayer({
     setWords([])
     setTyped('')
     setLastCorrect(null)
+    setTypedGrade(undefined)
   }
 
   const finish = useCallback(
     (nextRun: typeof run) => {
       if (finished.current) return
       finished.current = true
-      const accuracy = runAccuracy(nextRun)
+      const first = new Map<string, boolean>()
+      for (const answer of answers.current) {
+        if (!first.has(answer.questionId)) first.set(answer.questionId, answer.correct)
+      }
+      const accuracy = retryInPlace
+        ? [...first.values()].filter(Boolean).length / questions.length
+        : runAccuracy(nextRun)
       onFinish({
         accuracy,
         perfect: accuracy === 1,
@@ -203,7 +233,7 @@ export function LessonPlayer({
         durationMs: Date.now() - startedAt,
       })
     },
-    [onFinish, startedAt],
+    [onFinish, questions.length, retryInPlace, startedAt],
   )
 
   const advance = useCallback(
@@ -253,7 +283,11 @@ export function LessonPlayer({
     if (!question || !canCheck) return
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
-    else if (question.type === 'L07') grade(isTypedCorrect(question, typed))
+    else if (question.type === 'L07') {
+      const result = gradeTyped?.(question, typed)
+      setTypedGrade(result)
+      grade(result?.correct ?? isTypedCorrect(question, typed))
+    }
   }
 
   const selfPaced = question?.type === 'L05' || question?.type === 'L08'
@@ -276,6 +310,13 @@ export function LessonPlayer({
 
   const next = () => {
     if (lastCorrect === null || leaving) return
+    if (!lastCorrect && retryInPlace && !selfPaced) {
+      setChoice(null)
+      setTypedGrade(undefined)
+      setLastCorrect(null)
+      setPhase('answering')
+      return
+    }
     const answered = question
     // Kombo 5 dan 10 dirayakan dengan pop singkat; soal berikutnya (dan suaranya) menunggu pop selesai.
     if (pageAhead !== null) {
@@ -307,7 +348,7 @@ export function LessonPlayer({
   const closePop = useCallback(() => setPop(null), [])
 
   const onMatchDone = useCallback(
-    (hadMistake: boolean, skipped = false) => {
+    (hadMistake: boolean, skipped = false, itemResults?: boolean[]) => {
       if (!question || phase !== 'answering') return
       // Pasangan (L05) sudah berbunyi per pasangan; menulis huruf (L08) berbunyi sekali di akhir.
       if (question.type === 'L08' && !skipped) audioService.cue(hadMistake ? 'wrong' : 'correct')
@@ -315,6 +356,7 @@ export function LessonPlayer({
         questionId: question.id,
         itemIds: question.items,
         correct: !hadMistake,
+        ...(itemResults && { itemResults }),
       })
       setLastCorrect(!hadMistake)
       setCombo((value) => (hadMistake ? 0 : value + 1))
@@ -361,6 +403,7 @@ export function LessonPlayer({
     if (question.type === 'L05') return lastCorrect ? t.feedback.matchDone : undefined
     if (question.type === 'L08') return lastCorrect ? t.feedback.traceDone : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
+    if (typedGrade) return typedGrade.detail
     const answer = isChoiceQuestion(question)
       ? question.answer
       : question.type === 'L06'
@@ -370,7 +413,9 @@ export function LessonPlayer({
     const glossLine =
       single && !silent && (question.type === 'L01' || question.type === 'L03')
         ? single.type === 'kana'
-          ? `${single.romaji ?? ''}`
+          ? aid.romaji
+            ? `${single.romaji ?? ''}`
+            : null
           : `= ${single.meaning ?? ''}`
         : null
     return (
@@ -518,7 +563,13 @@ export function LessonPlayer({
                       />
                     )}
                     {question.type === 'L05' && (
-                      <MatchExercise question={question} onDone={onMatchDone} />
+                      <MatchExercise
+                        question={question}
+                        showHint={!fixedTeaching}
+                        onDone={(hadMistake, itemResults) =>
+                          onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
+                        }
+                      />
                     )}
                     {question.type === 'L08' && (
                       <TraceExercise question={question} onDone={onMatchDone} />
@@ -546,6 +597,7 @@ export function LessonPlayer({
                         correct={lastCorrect}
                         value={typed}
                         onChange={setTyped}
+                        fragment={typedGrade?.fragment}
                         intro={intro}
                       />
                     )}
@@ -566,6 +618,7 @@ export function LessonPlayer({
                     }
                     detail={feedbackDetail()}
                     leaving={leaving}
+                    actionLabel={!lastCorrect && !selfPaced ? retryInPlace : undefined}
                     onContinue={next}
                   />
                 )}

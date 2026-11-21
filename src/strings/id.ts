@@ -48,7 +48,7 @@ export const t = {
       topic: 'Sebut “saya” sebagai topik.',
       role: 'Pakai peran yang diminta.',
       ending: 'Pakai akhiran sopan.',
-      clarify: 'Coba satu kalimat: nama atau peran saja.',
+      clarify: 'Satu kalimat: nama atau peran.',
     },
   },
   maintenance: {

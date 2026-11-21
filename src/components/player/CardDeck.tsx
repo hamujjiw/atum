@@ -6,6 +6,7 @@ import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
 import { tokenize } from '@/domain/hints'
 import { displayGlossary, kanaOf, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
+import { TeachCard } from './TeachCard'
 import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
@@ -96,6 +97,7 @@ function CardView({
     )
   }
 
+  if (card.kind !== 'text') return null
   return (
     <section className={styles.card}>
       <div className={styles.textCard}>
@@ -129,28 +131,52 @@ function PatternCard({
   return (
     <section className={styles.patternCard}>
       <header className={styles.patternIntro}>
-        <h1>
-          <button
-            type="button"
+        {card.inline ? (
+          <h1
             className={styles.patternTitle}
-            lang={isJapanese(card.title) ? 'ja' : undefined}
+            lang="ja"
             style={{ fontSize: `var(${JP_TOKEN[titleFit.size]})` }}
-            aria-haspopup="dialog"
-            onClick={() => setShowExplanation(true)}
           >
             {card.title}
-          </button>
-        </h1>
-        {summary && <p className={styles.patternSummary}>{summary}</p>}
+          </h1>
+        ) : (
+          <h1>
+            <button
+              type="button"
+              className={styles.patternTitle}
+              lang={isJapanese(card.title) ? 'ja' : undefined}
+              style={{ fontSize: `var(${JP_TOKEN[titleFit.size]})` }}
+              aria-haspopup="dialog"
+              onClick={() => setShowExplanation(true)}
+            >
+              {card.title}
+            </button>
+          </h1>
+        )}
+        {(card.inline ? card.body : summary) && (
+          <p className={styles.patternSummary}>
+            {card.inline
+              ? card.body
+                  .split(/(は)/)
+                  .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
+              : summary}
+          </p>
+        )}
       </header>
-      {example && <PatternExample example={example} />}
-      <BottomSheet
-        open={showExplanation}
-        onClose={() => setShowExplanation(false)}
-        title={isJapanese(card.title) ? <Jp>{card.title}</Jp> : card.title}
-      >
-        <p className={styles.patternExplanation}>{card.body}</p>
-      </BottomSheet>
+      {card.inline
+        ? card.examples.map((entry) => (
+            <PatternExample key={entry.jp} example={entry} allowAid={false} />
+          ))
+        : example && <PatternExample example={example} />}
+      {!card.inline && (
+        <BottomSheet
+          open={showExplanation}
+          onClose={() => setShowExplanation(false)}
+          title={isJapanese(card.title) ? <Jp>{card.title}</Jp> : card.title}
+        >
+          <p className={styles.patternExplanation}>{card.body}</p>
+        </BottomSheet>
+      )}
     </section>
   )
 }
@@ -273,12 +299,19 @@ export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckPr
   const [exampleIndex, setExampleIndex] = useState(0)
   const card = cards[index]
   if (!card) return null
-  const steps = (entry: Card) => (entry.kind === 'pattern' ? Math.max(1, entry.examples.length) : 1)
+  if (card.kind === 'word') {
+    const item = items[card.itemId]
+    return item ? (
+      <TeachCard key={item.id} item={item} autoAudio={false} compact onContinue={onNext} />
+    ) : null
+  }
+  const steps = (entry: Card) =>
+    entry.kind === 'pattern' && !entry.inline ? Math.max(1, entry.examples.length) : 1
   const total = cards.reduce((count, entry) => count + steps(entry), 0)
   const position =
     cards.slice(0, index).reduce((count, entry) => count + steps(entry), 0) + exampleIndex
   const next = () => {
-    if (card.kind === 'pattern' && exampleIndex + 1 < card.examples.length) {
+    if (card.kind === 'pattern' && !card.inline && exampleIndex + 1 < card.examples.length) {
       setExampleIndex((value) => value + 1)
     } else {
       setExampleIndex(0)

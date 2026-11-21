@@ -30,7 +30,7 @@ export const t: Strings = {
       topic: 'Say “I” as the topic.',
       role: 'Use the role in the prompt.',
       ending: 'Use the polite ending.',
-      clarify: 'Try one sentence with just a name or role.',
+      clarify: 'One sentence: name or role.',
     },
   },
   maintenance: {

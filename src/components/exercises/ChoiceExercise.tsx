@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
-import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
+import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
@@ -18,6 +18,7 @@ import {
 } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { HintText } from './HintText'
+import { ListenButton } from './ListenButton'
 import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
@@ -91,8 +92,6 @@ export function ChoiceExercise({
   const kanaDrill = question.items.length > 0 && question.items.every(isKanaId)
   // Soal dengar huruf memutar klip huruf tunggal (pembicara `kana`), bukan klip kata.
   const letterAudio = question.type === 'L02' && kanaTexts.has(question.audioText)
-  const playPrompt = (text: string) =>
-    audioService.play(text, letterAudio ? { speaker: 'kana' } : undefined)
   const kanaPick = !kanjiDrill && isKanaPick(question)
   const grid =
     kanaPick ||
@@ -129,7 +128,7 @@ export function ChoiceExercise({
     if (question.type === 'L02' && sound)
       audioService.play(question.audioText, letterAudio ? { speaker: 'kana' } : undefined)
     // Papan kota tidak dibacakan, seperti papan sungguhan.
-    if (question.type === 'L03' && sound && !question.sign)
+    if (question.type === 'L03' && sound && !question.sign && question.showAudio !== false)
       audioService.play(question.prompt.audioText ?? question.prompt.jp)
     // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
     if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
@@ -198,7 +197,11 @@ export function ChoiceExercise({
       <Utterance
         title={title}
         text={question.prompt.jp}
-        audio={question.prompt.audioText ?? question.prompt.jp}
+        audio={
+          question.showAudio === false
+            ? undefined
+            : (question.prompt.audioText ?? question.prompt.jp)
+        }
         newIds={newIds}
         openIds={openIds}
         furigana={!kanjiDrill}
@@ -276,23 +279,27 @@ export function ChoiceExercise({
       {question.type === 'L02' && (
         <div className={styles.audioRow}>
           <SpeakerCat />
-          <button
-            type="button"
-            className={styles.speaker}
-            aria-label={t.questions.playAudio}
-            onClick={() => playPrompt(question.audioText)}
-          >
-            <Icon name="volume" size={48} strokeWidth={2.2} />
-          </button>
-          {!letterAudio && (
-            <button
-              type="button"
-              className={styles.speakerSlow}
-              aria-label={t.common.listenSlow}
-              onClick={() => audioService.play(question.audioText, { slow: true })}
-            >
-              <Icon name="turtle" size={32} />
-            </button>
+          {question.audioParts ? (
+            question.audioParts.map(({ text, label }) => (
+              <ListenButton key={label} text={text} label={label} />
+            ))
+          ) : (
+            <>
+              <ListenButton
+                text={question.audioText}
+                label={t.questions.playAudio}
+                options={letterAudio ? { speaker: 'kana' } : undefined}
+                required
+              />
+              {!letterAudio && (
+                <ListenButton
+                  text={question.audioText}
+                  label={t.common.listenSlow}
+                  options={{ slow: true }}
+                  required
+                />
+              )}
+            </>
           )}
         </div>
       )}

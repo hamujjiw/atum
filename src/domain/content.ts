@@ -66,12 +66,14 @@ export interface ChoiceQuestionL01 extends QuestionBase {
 export interface ChoiceQuestionL02 extends QuestionBase {
   type: 'L02'
   audioText: string
+  audioParts?: { text: string; label: string }[]
   choices: string[]
   answer: string
 }
 
 export interface ChoiceQuestionL03 extends QuestionBase {
   type: 'L03'
+  showAudio?: boolean
   prompt: { jp: string; audioText?: string }
   choices: string[]
   answer: string
@@ -116,6 +118,7 @@ export interface OrderQuestion extends QuestionBase {
 export interface TypeQuestion extends QuestionBase {
   type: 'L07'
   prompt: { id: string; hint?: string }
+  speakerLine?: string
   audioText?: string
   accept: string[]
   scriptInsensitive?: boolean
@@ -159,11 +162,13 @@ export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypeQues
 
 export type Card =
   | { kind: 'text'; title: string; body: string }
+  | { kind: 'word'; itemId: string }
   | { kind: 'kana'; itemId: string; example: { jp: string; meaning: string } }
   | {
       kind: 'pattern'
       title: string
       body: string
+      inline?: boolean
       examples: { jp: string; meaning: string; audioText: string }[]
     }
 

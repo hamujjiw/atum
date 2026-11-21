@@ -13,7 +13,7 @@ import styles from './Exercises.module.css'
 interface MatchExerciseProps {
   question: MatchQuestion
   showHint?: boolean
-  onDone: (hadMistake: boolean) => void
+  onDone: (hadMistake: boolean, itemResults: boolean[]) => void
 }
 
 type Side = 'left' | 'right'
@@ -37,6 +37,7 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
   const [matched, setMatched] = useState<number[]>([])
   const [wrong, setWrong] = useState<{ left: number; right: number } | null>(null)
   const [mistake, setMistake] = useState(false)
+  const [firstAnswers, setFirstAnswers] = useState<Record<number, boolean>>({})
   const [fresh, setFresh] = useState<number | null>(null)
   // Pasangan kanji di tab Huruf: cara baca harus diingat, jadi tanpa furigana.
   const kanjiDrill =
@@ -56,8 +57,13 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
   }, [fresh])
 
   useEffect(() => {
-    if (matched.length === question.pairs.length) onDone(mistake)
-  }, [matched, question.pairs.length, mistake, onDone])
+    if (matched.length === question.pairs.length) {
+      onDone(
+        mistake,
+        question.pairs.map((_, index) => firstAnswers[index] ?? false),
+      )
+    }
+  }, [matched, question.pairs, mistake, onDone, firstAnswers])
 
   // Pasangan huruf: bunyinya sama dengan romaji di kanan, jadi huruf baru dibacakan setelah cocok.
   const letters = question.items.every((id) => id.startsWith('kana:'))
@@ -77,6 +83,14 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
     const leftIndex = side === 'left' ? index : selected.index
     const rightIndex = side === 'right' ? index : selected.index
     setSelected(null)
+    setFirstAnswers((answers) =>
+      leftIndex in answers
+        ? answers
+        : {
+            ...answers,
+            [leftIndex]: leftIndex === rightIndex,
+          },
+    )
     if (leftIndex === rightIndex) {
       setMatched((list) => [...list, leftIndex])
       setFresh(leftIndex)

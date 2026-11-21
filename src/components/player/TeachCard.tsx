@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Button, Icon, Jp } from '@/components/ui'
+import { Button, Card, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { useChoiceSize } from '@/hooks/useLayoutScale'
@@ -179,7 +180,7 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
         </Chip>
-        <section className={styles.card}>
+        <Card as="section" className={styles.card}>
           {item.emoji && (
             <span className={styles.emoji} aria-hidden="true">
               {item.emoji}
@@ -210,23 +211,19 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
             </>
           )}
           <div className={styles.listen}>
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              onClick={() => play(item)}
-            >
-              {t.common.listen}
-            </Button>
+            <ListenButton
+              text={item.type === 'kana' ? item.jp : item.audioText}
+              options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
+            />
             {item.type !== 'kana' && !compact && (
-              <Button
-                variant="secondary"
-                icon={<Icon name="turtle" size={20} />}
-                aria-label={t.common.listenSlow}
-                onClick={() => audioService.play(item.audioText, { slow: true })}
+              <ListenButton
+                text={item.audioText}
+                label={t.common.listenSlow}
+                options={{ slow: true }}
               />
             )}
           </div>
-        </section>
+        </Card>
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />
