@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
+import { TabHost } from '@/components/app/TabHost'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
@@ -66,6 +67,8 @@ export function Review() {
           )}
         </section>
       )}
+
+      <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
 
       {all.length > 0 && <PracticeModes now={now} />}
 

@@ -1486,6 +1486,7 @@ export const t = {
     streak: (days: number) => `Sudah ${days} hari berturut-turut. Lanjutkan!`,
     kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
     due: (count: number) => `${count} kata nunggu diulang. Gas!`,
+    reviewGreeting: 'Ulang sebentar, aku temani.',
     nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',
     words: (count: number) => `${count} kata sudah kamu kumpulkan.`,
   },

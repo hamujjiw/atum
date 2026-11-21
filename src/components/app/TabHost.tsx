@@ -6,10 +6,18 @@ import { t } from '@/strings'
 import styles from './TabHost.module.css'
 
 /**
- * Kucing tuan rumah di kepala tab: kecil, dengan papan nama dan gelembung sapaan. Diketuk untuk sapaan
+ * Kucing tuan rumah di bawah isi utama tab, dengan papan nama dan sapaan. Diketuk untuk sapaan
  * berikutnya; kalimat pertama biasanya kabar dari tab itu (streak, ulangan, kata).
  */
-export function TabHost({ tab, lines }: { tab: HostTab; lines: string[] }) {
+export function TabHost({
+  tab,
+  lines,
+  compact = false,
+}: {
+  tab: HostTab
+  lines: string[]
+  compact?: boolean
+}) {
   const host = TAB_HOST[tab]
   const all = [...lines, ...t.hosts.lines[host]]
   const [index, setIndex] = useState(0)
@@ -18,7 +26,7 @@ export function TabHost({ tab, lines }: { tab: HostTab; lines: string[] }) {
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const name = t.mascots[host].name
   return (
-    <div className={styles.host}>
+    <div className={cx(styles.host, compact && styles.compact)}>
       <button
         type="button"
         className={styles.cat}
@@ -30,7 +38,7 @@ export function TabHost({ tab, lines }: { tab: HostTab; lines: string[] }) {
           timer.current = window.setTimeout(() => setHappy(false), 1200)
         }}
       >
-        <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={64} label="" />
+        <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={compact ? 44 : 64} label="" />
       </button>
       <p className={styles.bubble} role="status">
         <span className={styles.plate}>

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
-import { Icon, type IconName } from '@/components/ui'
+import { Button, Icon, type IconName } from '@/components/ui'
 import { FLASH_KEY, FLASH_MIN_WORDS, flashAvailable } from '@/domain/flash'
 import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
@@ -37,45 +37,51 @@ export function PracticeModes({ now }: { now: number }) {
           const size = practiceSize(mode.kind, srs.items, itemsById, now)
           const copy = t.review.modes[mode.kind]
           return (
-            <button
+            <Button
               key={mode.kind}
               type="button"
               className={styles.mode}
+              variant="secondary"
               disabled={size === 0}
               onClick={() => navigate(`/ulangan/sesi?jenis=${mode.kind}`)}
             >
-              <span className={cx(styles.modeIcon, styles[mode.tone])}>
-                <Icon name={size === 0 ? 'lock' : mode.icon} size={22} />
+              <span className={styles.modeContent}>
+                <span className={cx(styles.modeIcon, styles[mode.tone])}>
+                  <Icon name={size === 0 ? 'lock' : mode.icon} size={22} />
+                </span>
+                <span className={styles.modeText}>
+                  <span className={styles.modeName}>{copy.name}</span>
+                  {size === 0 && (
+                    <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
+                  )}
+                </span>
+                {size > 0 && <Icon name="chevronRight" size={20} />}
               </span>
-              <span className={styles.modeText}>
-                <span className={styles.modeName}>{copy.name}</span>
-                {size === 0 && (
-                  <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
-                )}
-              </span>
-              {size > 0 && <Icon name="chevronRight" size={20} />}
-            </button>
+            </Button>
           )
         })}
-        <button
+        <Button
           type="button"
           className={styles.mode}
+          variant="secondary"
           disabled={!flash}
           onClick={() => navigate('/ulangan/kilat')}
         >
-          <span className={cx(styles.modeIcon, styles.toneDone)}>
-            <Icon name={flash ? 'bolt' : 'lock'} size={22} />
+          <span className={styles.modeContent}>
+            <span className={cx(styles.modeIcon, styles.toneDone)}>
+              <Icon name={flash ? 'bolt' : 'lock'} size={22} />
+            </span>
+            <span className={styles.modeText}>
+              <span className={styles.modeName}>{t.review.flash.name}</span>
+              {(!flash || best > 0) && (
+                <span className={styles.modeDetail}>
+                  {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
+                </span>
+              )}
+            </span>
+            {flash && <Icon name="chevronRight" size={20} />}
           </span>
-          <span className={styles.modeText}>
-            <span className={styles.modeName}>{t.review.flash.name}</span>
-            {(!flash || best > 0) && (
-              <span className={styles.modeDetail}>
-                {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
-              </span>
-            )}
-          </span>
-          {flash && <Icon name="chevronRight" size={20} />}
-        </button>
+        </Button>
       </div>
     </details>
   )

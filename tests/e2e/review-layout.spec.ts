@@ -27,7 +27,20 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await page.goto('/ulangan')
       const main = page.getByRole('main')
       await expect(main.getByRole('button', { name: 'Mulai ulangan', exact: true })).toBeVisible()
+      expect(
+        await main
+          .getByRole('button', { name: 'Mulai ulangan', exact: true })
+          .evaluate((button) => getComputedStyle(button).boxShadow),
+      ).not.toBe('none')
       await expect(main.getByText('20 item', { exact: true })).toBeVisible()
+      const ace = main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain', exact: true })
+      await expect(ace).toBeVisible()
+      const greeting = main.getByRole('status')
+      await expect(greeting).toContainText('Ace · Teman latihan')
+      await expect(greeting).toContainText('Ulang sebentar, aku temani.')
+      await ace.click()
+      await expect(greeting).toContainText('Ayo latihan! Aku siap heboh kalau kamu benar.')
+      await expect(greeting).not.toContainText(/\d/)
       const vocabulary = main.getByRole('heading', { name: 'Kosakatamu' })
       await expect(vocabulary).toBeInViewport()
       const bounds = (await vocabulary.boundingBox())!
@@ -47,6 +60,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
         const mode = main.getByRole('button', { name: new RegExp(name) })
         await expect(mode).toBeVisible()
         await expect(mode).toBeEnabled()
+        expect(await mode.evaluate((button) => getComputedStyle(button).boxShadow)).not.toBe('none')
         expect((await mode.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       }
       await expect(main.getByText('Yang paling sering salah', { exact: true })).toHaveCount(0)
@@ -68,4 +82,19 @@ for (const account of ['new', 'migrated'] as Account[]) {
       ).toBe(true)
     })
   }
+
+  test(`Ulangan keeps Ace present without any learned items: ${account}`, async ({ page }) => {
+    const state = migrate(accountState(account))
+    state.srs.items = {}
+    state.srs.words = {}
+    state.srs.kanji = {}
+    await seedAccount(page, state)
+    await page.goto('/ulangan')
+    const main = page.getByRole('main')
+    await expect(
+      main.getByText('Belum ada yang bisa diulang. Selesaikan satu pelajaran dulu.'),
+    ).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain' })).toBeVisible()
+    await expect(main.getByRole('status')).toContainText('Ulang sebentar, aku temani.')
+  })
 }
