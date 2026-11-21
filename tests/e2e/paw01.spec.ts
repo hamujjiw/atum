@@ -87,7 +87,7 @@ async function matchWords(page: Page, step: string) {
 
 test('Paw 01: typed evidence, separate listening, and next-day review on a new account', async ({
   page,
-}) => {
+}, testInfo) => {
   test.setTimeout(55_000)
   const today = new Date()
   await page.clock.setFixedTime(today)
@@ -122,11 +122,30 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await choose(page, 'Saya bukan guru.')
   await choose(page, 'Saya bukan guru.')
   await expect
-    .poll(() => server.tables.progress.get(profile.id)?.lessons['paw-01:two'])
-    .toMatchObject({ xpEarned: XP.lesson + XP.perfectBonus })
+    .poll(() => server.tables.progress.get(profile.id)?.lessons)
+    .toMatchObject({ 'paw-01:two': { xpEarned: XP.lesson + XP.perfectBonus } })
   await write(page, 'リナです')
   await write(page, '私は先生じゃないです。')
-  for (let index = 0; index < 5; index++) await forward(page)
+  const viewport = page.viewportSize()!
+  for (let index = 0; index < 5; index++) {
+    if (index === 1 || index === 3 || index === 4) {
+      for (const width of [360, 375]) {
+        await page.setViewportSize({ width, height: width === 360 ? 640 : 660 })
+        const termLines = await page.locator('dt').evaluateAll((terms) =>
+          terms.map((term) => {
+            const text = document.createRange()
+            text.selectNodeContents(term)
+            return text.getClientRects().length
+          }),
+        )
+        expect(termLines).toEqual([1, 1, 1, 1])
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+        await page.screenshot({ path: testInfo.outputPath(`vocab-${index + 1}-${width}.png`) })
+      }
+    }
+    await forward(page)
+  }
+  await page.setViewportSize(viewport)
   await matchWords(page, 'four')
   await input(page).fill('watashiwagakuseidesu')
   await expect(input(page)).toHaveValue('わたしわがくせいです')
