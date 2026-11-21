@@ -1,5 +1,6 @@
 import { expect, test } from './base'
 import { applyPreset } from './helpers'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel'
 import map from '../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 
 test.use({ viewport: { width: 375, height: 660 }, isMobile: true, hasTouch: true })
@@ -49,7 +50,7 @@ for (const account of ['new', 'migrated'] as const) {
         .poll(() =>
           page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).user.contentVersion),
         )
-        .toBe(10)
+        .toBe(CURRICULUM_VERSION)
       // Migration alone must not unlock chat. Playing the current curriculum does.
       await expect(page.getByRole('button', { name: /^Ngobrol sama/ })).toHaveCount(0)
       await page.evaluate(() => {
