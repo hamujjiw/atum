@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
+import items from '../../content/items.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
 import stages from '../../content/stages.json' with { type: 'json' }
 import { accountState, seedAccount, seedVerifiedKana } from './accounts.ts'
@@ -482,6 +483,24 @@ test('huruf: tes baca tidak memberi furigana pada gabungan kanji yang sudah dike
   await expect(prompt.locator('rt')).toHaveCount(0)
   await expect(page.getByRole('group', { name: 'Jawabanmu' }).getByText('きょう')).toBeVisible()
 })
+
+for (const [char, reading] of [
+  ['日', 'にち'],
+  ['大', 'だい'],
+]) {
+  test(`huruf: kanji tunggal ${char} memakai bacaannya sendiri`, async ({ page }) => {
+    const state = accountState('new')
+    for (const item of items)
+      if (item.type === 'kanji' && item.jp !== char)
+        state.srs.items[item.id] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+    await seedAccount(page, state)
+    await page.goto('/pelajari-kana/kanji')
+    await playUntil(page, /^Apa arti kanji ini\?$/)
+    const prompt = page.locator('[class*="bubbleStack"] [lang="ja"]')
+    await expect(prompt).toContainText(char)
+    await expect(prompt.locator('rt')).toHaveText(reading)
+  })
+}
 
 test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
