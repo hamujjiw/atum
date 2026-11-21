@@ -28,8 +28,8 @@ export default defineConfig({
     },
     {
       name: 'webkit-hiroshima',
-      testMatch: /(?:hiroshima|flows|cloud|koban|pattern-cards)\.spec\.ts/,
-      grep: /Hiroshima: rute pelajaran|tawaran tes Hiroshima, paling jauh|akun: migrasi Hiroshima|romaji berhenti|koban: koban terbang|Pola baru:/,
+      testMatch: /(?:hiroshima|flows|cloud|koban|english-startup|pattern-cards)\.spec\.ts/,
+      grep: /English startup|Hiroshima: rute pelajaran|tawaran tes Hiroshima, paling jauh|akun: migrasi Hiroshima|romaji berhenti|koban: koban terbang|Pola baru:/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',
