@@ -18,13 +18,7 @@ export function ShopIcon({ size = 26, className }: { size?: number; className?: 
  * Tombol Toko di bar statistik (HP) dan panel kanan (desktop): ikon kedai, angka koban, dan titik merah saat
  * koban pertama kali cukup untuk set termurah. Memantul sekali setelah hadiah yang terbang mendarat; angkanya menunggu koban yang terbang tiba.
  */
-export function ShopButton({
-  className,
-  showLabel = true,
-}: {
-  className?: string
-  showLabel?: boolean
-}) {
+export function ShopButton({ className }: { className?: string }) {
   const koban = useKoban()
   const { ready, dot, nudged } = useShopReady()
   const hold = useRewardHold()
@@ -46,16 +40,9 @@ export function ShopButton({
         <ShopIcon />
         {dot && <span className={styles.dot} aria-hidden="true" />}
       </span>
-      <span className={styles.text}>
-        {showLabel && <span className={styles.label}>{t.shopButton.nav}</span>}
-        <span
-          className={styles.amount}
-          data-reward-target="koban"
-          title={t.koban.amount(shownKoban)}
-        >
-          <KobanIcon size={16} />
-          <span>{formatCompactNumber(shownKoban)}</span>
-        </span>
+      <span className={styles.amount} data-reward-target="koban" title={t.koban.amount(shownKoban)}>
+        <KobanIcon size={16} />
+        <span>{formatCompactNumber(shownKoban)}</span>
       </span>
     </Link>
   )

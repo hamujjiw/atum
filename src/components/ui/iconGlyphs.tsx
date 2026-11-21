@@ -3,21 +3,24 @@ import type { ReactNode } from 'react'
 /*
  * Gambar ikon aplikasi, satu berkas supaya gayanya bisa diganti sekaligus. Kanvas 24 x 24, dua lapis satu warna
  * (`currentColor`): bentuk utama terisi penuh dan bagian pendukung lebih tipis warnanya. Sudutnya membulat karena
- * isian diberi garis tepi sewarna. Tanda sederhana (centang, silang, panah) tetap berupa garis tebal.
+ * isian diberi garis tepi sewarna. Siluet Atum menyatukan telinga ke bentuk objek, bukan menempelkan paw.
+ * Tanda sederhana (centang, silang, panah) tetap berupa garis tebal.
  */
 const SOFT = 0.4
 const EDGE = 1.4
 
 /** Bentuk terisi; lubang di dalamnya ditulis sebagai sub-jalur (aturan evenodd). */
-const fill = (d: string, soft = false) => (
+const fill = (d: string, soft = false, edge = EDGE) => (
   <path
     d={d}
     fill="currentColor"
     fillRule="evenodd"
-    strokeWidth={EDGE}
+    strokeWidth={edge}
     opacity={soft ? SOFT : undefined}
   />
 )
+
+const siluet = (d: string, soft = false) => fill(d, soft, 1.2)
 
 /** Garis; tebalnya mengikuti `strokeWidth` ikon. */
 const line = (d: string, soft = false) => <path d={d} opacity={soft ? SOFT : undefined} />
@@ -31,15 +34,12 @@ const NOTE_HEADS =
 export const glyphs = {
   shop: (
     <>
-      {fill('M5.2 9.2h13.6v10.4H5.2z', true)}
-      {fill('M7.6 3.8h8.8a4.8 4.8 0 0 1 4.8 4.8v.6H2.8v-.6a4.8 4.8 0 0 1 4.8-4.8z')}
-      {fill('M6 10.8h4.4v3.6H6zM13.6 10.8H18v3.6h-4.4z')}
-      {line('M5.2 18.6h13.6')}
+      {siluet('M5 10h14v11H5zM9 14h6v7H9z', true)}
+      {siluet('M3 4l4 3q5-2 10 0l4-3v7H3z')}
+      {line('M4 21h16')}
     </>
   ),
-  flame: fill(
-    'M12.4 2.6c.5 3.5-1.5 5.2-3.1 7.1-1.5 1.8-2.7 3.4-2.7 5.7a5.4 5.4 0 0 0 10.8 0c0-2.3-1-4.1-2.4-5.8-.4 1.2-1.1 2.1-2 2.7.5-3.5-.1-6.9-.6-9.7zM12 13.4c-1.5 1.4-2.4 2.5-2.4 3.9a2.4 2.4 0 0 0 4.8 0c0-1.4-.9-2.5-2.4-3.9z',
-  ),
+  flame: siluet('M12 2q0 5 4 8c5 5 1 11-4 11S3 15 7 10q0 3 2 3t3-11zM10 14v4h4v-4l-2 1.5z'),
   spinner: (
     <>
       {line('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', true)}
@@ -78,33 +78,26 @@ export const glyphs = {
   chevronRight: line('M9 5l7 7-7 7'),
   trophy: (
     <>
-      {line('M8 6.2H5.6a2.6 2.6 0 0 0 2.8 4M16 6.2h2.4a2.6 2.6 0 0 1-2.8 4', true)}
-      {fill('M7.6 3.6h8.8v5.6a4.4 4.4 0 0 1-8.8 0z')}
-      {line('M12 13.4v3.2')}
-      {fill('M9.4 17.6h5.2a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9.4a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1z')}
+      {siluet('M7 3l5 3 5-3v7a5 5 0 0 1-10 0z')}
+      {line('M6 5H3v3q0 4 5 4M18 5h3v3q0 4-5 4', true)}
+      {line('M12 15v5M8 21h8')}
     </>
   ),
-  home: fill(
-    'M12 3.8l8.2 7.2c.5.4.2 1.2-.5 1.2H19v6.6a1.6 1.6 0 0 1-1.6 1.6H6.6A1.6 1.6 0 0 1 5 18.8v-6.6h-.7c-.7 0-1-.8-.5-1.2zM10.4 20.4h3.2v-4.2a1.6 1.6 0 0 0-3.2 0z',
-  ),
+  home: siluet('M5 3l4 3 3-3 3 3 4-3v6l3 3h-3v9H5v-9H2l3-3zM10 15h4v6h-4z'),
   review: (
     <>
-      {line('M19.6 12a7.6 7.6 0 1 1-2.6-5.7')}
-      {fill('M19.6 3.8v4.8h-4.8z')}
+      {line('M19.5 12a7.5 7.5 0 1 1-3-6')}
+      {siluet('M20 3v6h-6z')}
+      {siluet('M8 10l2 1.5L12 10l2 1.5 2-1.5v6H8z', true)}
     </>
   ),
-  user: (
-    <>
-      {fill('M12 3.6a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z')}
-      {fill('M4.8 20a7.2 7.2 0 0 1 14.4 0c0 .5-.4.8-.8.8H5.6c-.4 0-.8-.3-.8-.8z', true)}
-    </>
+  user: siluet(
+    'M4 10V4.5Q4 3.5 5 4l4 3q3-1 6 0l4-3q1-.5 1 .5V10q1 2 1 4c0 5-4 7-9 7S3 19 3 14q0-2 1-4zM7.8 12.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM16.2 12.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z',
   ),
   settings: (
     <>
-      {line('M4 7.2h16M4 16.8h16', true)}
-      {fill(
-        'M15 4.4a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM9 14a2.8 2.8 0 1 0 0 5.6A2.8 2.8 0 0 0 9 14z',
-      )}
+      {line('M3 7h18M3 17h18', true)}
+      {siluet('M12 3l3 2 3-2v6q-3 3-6 0zM6 13l3 2 3-2v6q-3 3-6 0z')}
     </>
   ),
   info: fill(
@@ -133,8 +126,8 @@ export const glyphs = {
   ),
   book: (
     <>
-      {fill('M3.2 6.2c2.7-1.2 5.4-1 8 .8v12.2c-2.6-1.8-5.3-2-8-.8z')}
-      {fill('M20.8 6.2c-2.7-1.2-5.4-1-8 .8v12.2c2.6-1.8 5.3-2 8-.8z', true)}
+      {siluet('M3 4l4 3q3-1 4 1v13q-4-3-8-1z')}
+      {siluet('M21 4l-4 3q-3-1-4 1v13q4-3 8-1z', true)}
     </>
   ),
   crown: fill(
@@ -142,30 +135,25 @@ export const glyphs = {
   ),
   headphones: (
     <>
-      {line('M4.6 13.4V12a7.4 7.4 0 0 1 14.8 0v1.4', true)}
-      {fill(
-        'M5.2 12.4h.6A2.6 2.6 0 0 1 8.4 15v3.4A2.6 2.6 0 0 1 5.8 21h-.6a2.6 2.6 0 0 1-2.6-2.6V15a2.6 2.6 0 0 1 2.6-2.6zM18.2 12.4h.6a2.6 2.6 0 0 1 2.6 2.6v3.4a2.6 2.6 0 0 1-2.6 2.6h-.6a2.6 2.6 0 0 1-2.6-2.6V15a2.6 2.6 0 0 1 2.6-2.6z',
-      )}
+      {line('M5 13V6l4 2q3-1 6 0l4-2v7', true)}
+      {siluet('M3 12h5v9H5q-2 0-2-2zM16 12h5v7q0 2-2 2h-3z')}
     </>
   ),
   cards: (
     <>
-      {fill('M6 6.8h6.4a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9.8a3 3 0 0 1 3-3z', true)}
-      {fill('M11.6 3H18a3 3 0 0 1 3 3v8.4a3 3 0 0 1-3 3h-6.4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z')}
+      {siluet('M3 6l3 2 3-2h4q2 0 2 2v11q0 2-2 2H5q-2 0-2-2z', true)}
+      {siluet('M9 3l3 2 3-2h4q2 0 2 2v12H9zM12 10h6v2h-6zM12 14h4v1.5h-4z')}
     </>
   ),
   blocks: (
     <>
-      {fill('M5.2 4.2h3.6a2 2 0 0 1 2 2v2.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2z')}
-      {fill(
-        'M15.2 4.2h3.6a2 2 0 0 1 2 2v2.6a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2z',
-        true,
-      )}
-      {fill('M5.2 13.2h13.6a2 2 0 0 1 2 2v2.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2v-2.6a2 2 0 0 1 2-2z')}
+      {siluet('M3 3l4 3 4-3v8H3z')}
+      {siluet('M13 3l4 3 4-3v8h-8z', true)}
+      {siluet('M5 14h14q2 0 2 2v3q0 2-2 2H5q-2 0-2-2v-3q0-2 2-2z')}
     </>
   ),
-  chat: fill(
-    'M5.2 3.8h13.6a2.7 2.7 0 0 1 2.7 2.7v7.6a2.7 2.7 0 0 1-2.7 2.7h-6L8 20.4c-.5.4-1.2 0-1.2-.6v-3H5.2a2.7 2.7 0 0 1-2.7-2.7V6.5a2.7 2.7 0 0 1 2.7-2.7zM7.8 8.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM12 8.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM16.2 8.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z',
+  chat: siluet(
+    'M3 3l4 3q5-2 10 0l4-3v12q0 4-4 4h-6l-4 3v-3q-4 0-4-4zM7 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM17 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
   ),
   shuffle: (
     <>
@@ -181,11 +169,8 @@ export const glyphs = {
   star: fill('M12 3.4l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.4l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z'),
   mail: (
     <>
-      {fill('M3.6 6.8A2.6 2.6 0 0 1 6 5.2h12a2.6 2.6 0 0 1 2.4 1.6L12 12.4z')}
-      {fill(
-        'M3 9.8l8 5.3c.6.4 1.4.4 2 0l8-5.3v6.4a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 16.2z',
-        true,
-      )}
+      {siluet('M3 4l4 3h10l4-3v4l-9 6-9-6z')}
+      {siluet('M3 11l9 6 9-6v7q0 3-3 3H6q-3 0-3-3z', true)}
     </>
   ),
   eye: (
@@ -223,13 +208,8 @@ export const glyphs = {
   ),
   bulb: (
     <>
-      {fill(
-        'M12 2.8a6.2 6.2 0 0 0-3.8 11.1c.7.6 1.1 1.3 1.1 2.1v.3h5.4V16c0-.8.4-1.5 1.1-2.1A6.2 6.2 0 0 0 12 2.8z',
-      )}
-      {fill(
-        'M10.2 18.6h3.6a1 1 0 0 1 1 1v.4a1 1 0 0 1-1 1h-3.6a1 1 0 0 1-1-1v-.4a1 1 0 0 1 1-1z',
-        true,
-      )}
+      {siluet('M5 3l4 3q3-1 6 0l4-3v7q0 3-3 6H8q-3-3-3-6zM9 9h2v3H9zM13 9h2v3h-2z')}
+      {line('M10 20h4', true)}
     </>
   ),
   logOut: (
@@ -250,16 +230,16 @@ export const glyphs = {
   ),
   hanger: (
     <>
-      {line('M12 8.4v-.8c0-1.6 2.1-1.9 2.1-3.2a2.1 2.1 0 1 0-4.2 0')}
-      {fill('M12 8.8l7.8 5.4c1.1.8.6 2.4-.8 2.4H5c-1.4 0-1.9-1.6-.8-2.4z')}
+      {line('M9 5q0-3 3-3t3 3q0 2-3 3v1')}
+      {siluet('M12 9l9 7q1 2-1 2H4q-2 0-1-2zM8 13v3h8v-3l-4 2z')}
     </>
   ),
   train: (
     <>
-      {line('M8.4 20.6l1.2-3M15.6 20.6l-1.2-3', true)}
-      {fill(
-        'M7.6 3.2h8.8A3.2 3.2 0 0 1 19.6 6.4v7.4A3.2 3.2 0 0 1 16.4 17H7.6a3.2 3.2 0 0 1-3.2-3.2V6.4a3.2 3.2 0 0 1 3.2-3.2zM7.6 6.2a.8.8 0 0 0-.8.8v2.2c0 .4.4.8.8.8h8.8c.4 0 .8-.4.8-.8V7a.8.8 0 0 0-.8-.8zM8.4 12.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM15.6 12.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z',
+      {siluet(
+        'M4 3l4 3q4-1 8 0l4-3v12q0 4-4 4H8q-4 0-4-4zM7 8v4h10V8zM7 15h3v1.5H7zM14 15h3v1.5h-3z',
       )}
+      {line('M8 20l-1 1M16 20l1 1', true)}
     </>
   ),
   ticket: (
@@ -274,5 +254,20 @@ export const glyphs = {
       {fill('M9.8 5l4.4 1.6v12.8L9.8 17.8z', true)}
       {fill('M15.8 6.6L20.6 5v12.8l-4.8 1.6z')}
     </>
+  ),
+  pencil: siluet('M4 20l1-5L16 4q1.5-1.5 3 0l1 1q1.5 1.5 0 3L9 19zM14 6l4 4-1.5 1.5-4-4z'),
+  pattern: (
+    <>
+      {siluet(
+        'M4 10V4.5Q4 3.5 5 4l4 3q3-1 6 0l4-3q1-.5 1 .5V10q1 2 1 4c0 5-4 7-9 7S3 19 3 14q0-2 1-4zM10.7 7.5h2.6v3h-2.6zM7.2 8.3l1.8-.7 1 2.8-1.8.7zM15 7.6l1.8.7-1 2.8-1.8-.7z',
+        true,
+      )}
+      {line('M5 15h3M16 15h3')}
+    </>
+  ),
+  color: siluet('M12 3Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-12zM8 14a4 4 0 0 0 4 4v-2a2 2 0 0 1-2-2z'),
+  shape: siluet(
+    'M4 10V4.5Q4 3.5 5 4l4 3q3-1 6 0l4-3q1-.5 1 .5V10q1 2 1 4c0 5-4 7-9 7S3 19 3 14q0-2 1-4z',
+    true,
   ),
 } satisfies Record<string, ReactNode>

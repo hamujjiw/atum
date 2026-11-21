@@ -193,7 +193,7 @@ Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPil
 
 ### Identitas
 
-Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan ikon Profil. Di bawah 1024 px, bar atas dan bar tab memakai ikon dan angka bila perlu, tanpa label teks terlihat. Nama aksesibel tetap ada, dan tab aktif berwarna utama dengan latar pil lembut. Menu desktop tetap menampilkan label di samping ikon.
+Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan ikon Profil. Bar statistik atas di HP maupun desktop, serta bar tab di bawah 1024 px, memakai ikon dan angka bila perlu, tanpa label teks terlihat. Nama aksesibel tetap ada, dan tab aktif berwarna utama dengan latar pil lembut. Menu desktop tetap menampilkan label di samping ikon, semuanya dengan tipografi yang seragam.
 
 ### Tombol gaya mochi
 
@@ -201,7 +201,7 @@ Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradas
 
 ### Ikon antarmuka
 
-Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai satu gaya: bentuk terisi dua lapis satu warna yang mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah) tetap garis tebal. Semua gambar ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Emoji di soal dan gambar kata tetap emoji perangkat.
+Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai keluarga **C, Siluet Atum** yang dipilih pemilik: telinga menyatu dengan bentuk buku, kartu, toko, obrolan, dan objek lain yang cocok, bukan hiasan paw tambahan. Bentuk terisi dua lapis satu warna mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah), status, dan simbol yang sudah jelas tetap familier sesuai katalog pilihan. Semua gambar, termasuk ikon tab dan pensil editor kucing, ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Koban, indikator penguasaan, logo paw, avatar, dan ilustrasi tetap memakai gambar khususnya. Emoji di soal dan gambar kata tetap emoji perangkat; emoji lain juga tidak diganti.
 
 ### Pemakaian paw
 
