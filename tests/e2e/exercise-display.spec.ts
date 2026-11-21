@@ -7,6 +7,47 @@ import { playUntil } from './helpers.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
+for (const learned of [false, true]) {
+  test(`kilat: ejaan ${learned ? 'kanji' : 'kana'} tanpa romaji dan furigana`, async ({
+    page,
+  }, info) => {
+    const state = accountState('new')
+    state.progress.units['h-u1'] = { status: 'completed' }
+    state.user!.settings.romaji = 'always'
+    state.user!.settings.furigana = 'always'
+    const words = ['vocab:ima', 'vocab:nanji', 'vocab:han', 'vocab:gozen']
+    for (const id of words) {
+      const item = items.find((item) => item.id === id)!
+      state.srs.items[id] = { lvl: 2, due: 0, ok: 1, ng: 0, last: Date.now() }
+      if (learned)
+        for (const char of item.jp)
+          state.srs.items[`kanji:${char}`] = { lvl: 1, due: 0, ok: 1, ng: 0, last: Date.now() }
+    }
+    await seedAccount(page, state)
+    await page.goto('/ulangan/kilat')
+    await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+    await expect(page.getByText('Skor', { exact: false })).toBeVisible()
+    for (let index = 0; index < 2; index++) {
+      await expect(page.locator('[lang="ja-Latn"], ruby')).toHaveCount(0)
+      const text = (await page.locator('[lang="ja"]').allTextContents()).join('')
+      expect(text.length).toBeGreaterThan(0)
+      expect(/\p{Script=Han}/u.test(text)).toBe(learned)
+      if (index === 0)
+        await page.screenshot({
+          path: info.outputPath(`flash-${learned ? 'kanji' : 'kana'}-375x660.png`),
+          animations: 'disabled',
+        })
+      if (index === 0) {
+        const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
+        await answers.getByRole('button').first().click()
+        await expect(
+          answers.getByRole('button').filter({ has: page.locator('[lang="ja"]') }),
+        ).toHaveCount(4)
+      }
+    }
+  })
+}
+
 for (const romaji of [false, true]) {
   test(`kartu penjelasan: unit tanpa romaji tetap mengikuti pengaturan ${romaji}`, async ({
     page,

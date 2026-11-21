@@ -18,7 +18,7 @@ export default defineConfig({
     {
       name: 'webkit-kanji',
       testMatch: /(?:kanji-library|exercise-display|flows)\.spec\.ts/,
-      grep: /pustaka dan semua|ejaan pelajaran|huruf: kanji|kanji:|migrasi kanji/,
+      grep: /pustaka dan semua|ejaan pelajaran|kartu penjelasan|kilat: ejaan|huruf: kanji|kanji:|migrasi kanji/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',
