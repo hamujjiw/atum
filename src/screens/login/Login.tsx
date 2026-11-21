@@ -158,14 +158,6 @@ export function Login() {
       <aside className={cx(styles.side, 'mizutama')}>
         <Logo size="lg" tone="white" />
         <CatPile label={t.welcome.catAlt} />
-        <ul className={styles.perks}>
-          {t.login.perks.map((perk) => (
-            <li key={perk}>
-              <Icon name="check" size={20} strokeWidth={3} />
-              {perk}
-            </li>
-          ))}
-        </ul>
       </aside>
       <div className={styles.column}>
         <div className={styles.top}>

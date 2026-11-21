@@ -229,7 +229,6 @@ export function Wardrobe() {
               />
               {tab === 'mine' ? (
                 <>
-                  <p className={styles.intro}>{t.wardrobe.intro}</p>
                   <div className={styles.grid}>
                     <Tile
                       wear={null}

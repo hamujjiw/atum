@@ -149,20 +149,6 @@ export const t = {
       studi: 'Studi',
       penasaran: 'Cuma penasaran',
     },
-    reasonDetails: {
-      budaya: 'Paket bonus kata anime, manga, dan hewan kesayangan',
-      kerja: 'Ungkapan sopan buat di tempat kerja',
-      studi: 'Kata-kata buat di sekolah dan kampus',
-      penasaran: 'Ungkapan jalan-jalan, santai tanpa target',
-    },
-    goalFor: {
-      budaya: 'Cukup buat pelan-pelan paham anime, lagu, dan budaya Jepang.',
-      kerja: 'Buat kerja atau magang, latihan 20 menit sehari paling kerasa hasilnya.',
-      studi: 'Buat persiapan studi, target Serius bikin kamu maju lebih cepat.',
-      penasaran: 'Santai dulu. Targetnya bisa dinaikkan kapan saja.',
-    },
-    goalEstimate: (detail: string, months: number) =>
-      `${detail} · semua unit selesai ±${months} bulan`,
     goalTitle: 'Mau belajar berapa banyak tiap hari?',
     goalHint: 'Bisa diubah kapan saja di Pengaturan.',
     goals: {
@@ -445,8 +431,6 @@ export const t = {
     sign: (kanji: string, name: string) => `Papan stasiun ${name} (${kanji})`,
     change: 'Ganti kota',
     pickerTitle: 'Kota',
-    pickerBody:
-      'Kucingmu naik Shinkansen dari kota ke kota. Tiap kota punya tahap, kanji, dan kata sendiri.',
     number: (n: number, total: number) => `Kota ${n} dari ${total}`,
     numberLevel: (n: number, level: string) => `Kota ${n} · ${level}`,
     canDoTitle: 'Setelah kota ini kamu bisa',
@@ -692,7 +676,7 @@ export const t = {
 
   login: {
     title: 'Masuk atau daftar',
-    subtitle: 'Gratis dan tanpa langganan. Progres dan kucingmu ikut tersimpan.',
+    subtitle: 'Simpan progres dan kucingmu.',
     google: 'Lanjut dengan Google',
     tabs: { daftar: 'Daftar', masuk: 'Masuk' },
     name: 'Nama',
@@ -742,7 +726,6 @@ export const t = {
     sentBody: (email: string) =>
       `Tautan konfirmasi sudah dikirim ke ${email}. Buka tautannya di HP atau laptop ini, lalu kamu langsung masuk.`,
     sentBack: 'Kembali',
-    perks: ['Progres dan kucingmu tersimpan', 'Gratis, tanpa langganan', 'Tanpa iklan'],
     privacyNote: 'Data akunmu disimpan di perangkat ini dan tidak dikirim ke server.',
     privacyNoteCloud: 'Progresmu disimpan di akun, jadi bisa dilanjutkan di HP atau laptop lain.',
     privacyLink: 'Baca Privasi dan data',
@@ -901,16 +884,10 @@ export const t = {
     badgesTitle: 'Lencana',
     badgesCount: (got: number, total: number) => `${got} dari ${total}`,
     badgeLocked: 'belum didapat',
-    guestNote: 'Progres belum tersimpan',
-    goalChip: (name: string) => `Target ${name.toLowerCase()}`,
     journeyTitle: 'Perjalanan belajar',
     journeyStage: (city: string, id: number, count: number) =>
       `${city} · Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
-    journeyKana: (count: number) => `${count} huruf`,
-    journeyKanji: (count: number) => `${count} kanji`,
-    journeyFinish: (month: string) => `Semua unit selesai sekitar ${month}.`,
-    journeyDone: 'Semua unit sudah selesai. Terus ulangi biar makin nempel!',
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',
@@ -1077,7 +1054,6 @@ export const t = {
     goalNames: { 1: 'Santai', 2: 'Normal', 4: 'Serius' },
     learning: 'Belajar',
     romaji: 'Bantuan romaji',
-    romajiHint: 'Romaji di atas setiap huruf kana dan kanji.',
     appearance: 'Tampilan',
     theme: 'Mode gelap',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
@@ -1091,7 +1067,6 @@ export const t = {
     hapticsUnsupported:
       'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
     furigana: 'Furigana',
-    furiganaHint: 'Bacaan kana di atas kanji, saat romaji mati.',
     account: 'Akun',
     accountGuest: 'Tamu, belum terhubung',
     accountLinked: (provider: string, name: string) => `Terhubung dengan ${provider} · ${name}`,
@@ -1453,12 +1428,6 @@ export const t = {
     tailName: { panjang: 'Panjang', pendek: 'Pendek' } satisfies Record<TailId, string>,
   },
   hosts: {
-    role: {
-      atum: 'Kondektur',
-      miko: 'Sensei huruf',
-      ace: 'Teman latihan',
-      mochi: 'Penjaga kedai kata',
-    } satisfies Record<MascotId, string>,
     tap: (name: string) => `${name}, ketuk untuk sapaan lain`,
     lines: {
       atum: [
@@ -1600,7 +1569,6 @@ export const t = {
   wardrobe: {
     title: 'Lemari',
     back: 'Kembali ke Profil',
-    intro: 'Ketuk set untuk memakainya.',
     empty: 'Kamu belum punya set kostum.',
     worn: (name: string) => `Dipakai: ${name}`,
     none: 'Tanpa kostum',

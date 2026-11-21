@@ -98,7 +98,6 @@ export function Settings() {
           <div className={page.row}>
             <span className={page.grow}>
               <span>{t.settings.romaji}</span>
-              <span className={page.small}>{t.settings.romajiHint}</span>
             </span>
             <Switch
               checked={aidOn(settings?.romaji)}
@@ -150,7 +149,6 @@ export function Settings() {
           <div className={page.row}>
             <span className={page.grow}>
               <span>{t.settings.furigana}</span>
-              <span className={page.small}>{t.settings.furiganaHint}</span>
             </span>
             <Switch
               checked={aidOn(settings?.furigana)}

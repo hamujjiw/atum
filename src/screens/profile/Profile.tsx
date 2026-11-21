@@ -9,7 +9,7 @@ import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, ProgressBar } from '@/components/ui'
 import type { CatLook } from '@/domain/catLook'
-import { dayTime, lastDays, weekday } from '@/domain/dates'
+import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts } from '@/domain/journey'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
@@ -21,7 +21,7 @@ import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
-import { formatMonth, formatNumber, t } from '@/strings'
+import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { LettersCard } from './LettersCard'
 import { ProfileHero } from './ProfileHero'
@@ -114,8 +114,6 @@ export function Profile() {
   })
   const weekXp = bars.reduce((sum, bar) => sum + bar.value, 0)
   const goal = user?.onboarding?.dailyGoal ?? 2
-  const goalName = t.onboarding.goals[goal].name
-  const reason = user?.onboarding?.reason
   const journey = journeyOf(course, progress, goal, stats.today)
   const visited = user?.settings.arrivals ?? []
   const counts = learningCounts(activeItems.items, itemsById)
@@ -141,16 +139,6 @@ export function Profile() {
         <h1 className={page.title}>
           {guest ? t.profile.guest : (user?.displayName ?? t.profile.guest)}
         </h1>
-        {guest && <span className={page.small}>{t.profile.guestNote}</span>}
-        <div className={styles.chips}>
-          {reason && (
-            <span className={styles.chip}>
-              <Icon name="star" size={14} strokeWidth={2.6} />
-              {t.focus.chip(t.focus.reasons[reason])}
-            </span>
-          )}
-          <span className={styles.chip}>{t.profile.goalChip(goalName)}</span>
-        </div>
       </div>
 
       <div className={styles.body}>
@@ -180,26 +168,35 @@ export function Profile() {
         </section>
 
         <div className={styles.stats}>
-          <div className={styles.stat}>
+          <div
+            className={styles.stat}
+            role="img"
+            aria-label={`${stats.streak} ${t.profile.stats.streak}`}
+          >
             <Icon
               name="flame"
               size={26}
               className={stats.streak > 0 ? styles.streakOn : styles.streakOff}
             />
             <span className={styles.statValue}>{stats.streak}</span>
-            <span className={page.micro}>{t.profile.stats.streak}</span>
           </div>
-          <div className={styles.stat}>
+          <div
+            className={styles.stat}
+            role="img"
+            aria-label={`${formatNumber(stats.xp)} ${t.profile.stats.xp}`}
+          >
             <XpIcon />
             <span className={styles.statValue}>{formatNumber(stats.xp)}</span>
-            <span className={page.micro}>{t.profile.stats.xp}</span>
           </div>
-          <div className={styles.stat}>
+          <div
+            className={styles.stat}
+            role="img"
+            aria-label={`${formatNumber(counts.words)} ${t.profile.stats.words}`}
+          >
             <span className={styles.statIcon}>
               <Icon name="cards" size={18} />
             </span>
             <span className={styles.statValue}>{formatNumber(counts.words)}</span>
-            <span className={page.micro}>{t.profile.stats.words}</span>
           </div>
         </div>
 
@@ -216,16 +213,8 @@ export function Profile() {
             value={journey.unitsDone / Math.max(1, journey.unitsTotal)}
             label={t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal)}
           />
-          <p className={cx(page.small, styles.center)}>
-            {[
-              t.profile.journeyUnits(journey.unitsDone, journey.unitsTotal),
-              t.profile.journeyKana(counts.kana),
-              ...(counts.kanji > 0 ? [t.profile.journeyKanji(counts.kanji)] : []),
-            ].join(' · ')}
-            {'. '}
-            {journey.finishDay
-              ? t.profile.journeyFinish(formatMonth(dayTime(journey.finishDay)))
-              : t.profile.journeyDone}
+          <p className={cx(page.small, styles.center)} aria-hidden="true">
+            {journey.unitsDone} / {journey.unitsTotal}
           </p>
         </section>
 

@@ -16,6 +16,11 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-copy-layout',
+      testMatch: 'copy-layout.spec.ts',
+      use: { ...devices['iPhone 13 Mini'], browserName: 'webkit' },
+    },
+    {
       name: 'webkit-review-layout',
       testMatch: 'review-layout.spec.ts',
       use: {

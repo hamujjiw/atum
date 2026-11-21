@@ -110,29 +110,33 @@ export function DesktopRail() {
   return (
     <aside className={styles.rail}>
       <StatRow />
-      <section className={styles.card}>
-        <ProgressRing
-          value={stats.goalDone / Math.max(1, stats.goal)}
-          size={56}
-          strokeWidth={7}
-          tone={goalReached ? 'success' : 'streak'}
-        />
-        <span className={styles.cardText}>
-          <span className={styles.cardTitle}>{t.desktop.goalTitle}</span>
-          <span className={styles.muted}>
-            {goalReached ? t.desktop.goalDone : t.desktop.goalBody(stats.goalDone, stats.goal)}
+      {!pathname.startsWith('/profil') && (
+        <section className={styles.card}>
+          <ProgressRing
+            value={stats.goalDone / Math.max(1, stats.goal)}
+            size={56}
+            strokeWidth={7}
+            tone={goalReached ? 'success' : 'streak'}
+          />
+          <span className={styles.cardText}>
+            <span className={styles.cardTitle}>{t.desktop.goalTitle}</span>
+            <span className={styles.muted}>
+              {goalReached ? t.desktop.goalDone : t.desktop.goalBody(stats.goalDone, stats.goal)}
+            </span>
           </span>
-        </span>
-      </section>
-      <section className={cx(styles.card, styles.column)}>
-        <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
-        <span className={styles.muted}>{t.desktop.reviewBody(due)}</span>
-        {due > 0 && (
-          <Button variant="secondary" onClick={() => navigate('/ulangan/sesi')}>
-            {t.desktop.reviewStart}
-          </Button>
-        )}
-      </section>
+        </section>
+      )}
+      {!pathname.startsWith('/ulangan') && (
+        <section className={cx(styles.card, styles.column)}>
+          <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
+          <span className={styles.muted}>{t.desktop.reviewBody(due)}</span>
+          {due > 0 && (
+            <Button variant="secondary" onClick={() => navigate('/ulangan/sesi')}>
+              {t.desktop.reviewStart}
+            </Button>
+          )}
+        </section>
+      )}
       {!onProfile && (
         <section className={cx(styles.card, styles.column, styles.catCard)}>
           <Cat size={120} label={t.cat.mood.idle} />
@@ -141,7 +145,6 @@ export function DesktopRail() {
       )}
       {auth.status !== 'linked' && !onProfile && (
         <section className={cx(styles.card, styles.column)}>
-          <span className={styles.muted}>{t.profile.guestBody}</span>
           <Button onClick={() => navigate('/masuk?mode=daftar&dari=%2Fbelajar')}>
             {t.profile.createAccount}
           </Button>

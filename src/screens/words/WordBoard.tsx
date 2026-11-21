@@ -92,7 +92,9 @@ export function WordBoard() {
             tone="primary"
             label={t.words.count(learned, wordOrder.length)}
           />
-          <span className={page.micro}>{t.words.count(learned, wordOrder.length)}</span>
+          <span className={page.micro} aria-hidden="true">
+            {learned} / {wordOrder.length}
+          </span>
         </div>
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kata')}>
@@ -160,7 +162,6 @@ export function WordBoard() {
               {open.emoji}
             </span>
             <Word item={open} className={styles.sheetWord} />
-            <span className={page.small}>{open.romaji}</span>
             <span className={styles.sheetMeaning}>{open.meaning}</span>
             <span className={styles.sheetLevel}>
               {openLevel > 0 && <Level level={openLevel} />}

@@ -96,14 +96,16 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   return (
     <>
       <section className={styles.hero}>
-        <h1 className={page.title}>{t.kana.heading(t.kana.tabs[script])}</h1>
+        <h1 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h1>
         <div className={styles.heroProgress}>
           <ProgressBar
             value={learned / cells.length}
             tone="primary"
             label={t.kana.learnedCount(learned, cells.length)}
           />
-          <span className={page.micro}>{t.kana.learnedCount(learned, cells.length)}</span>
+          <span className={page.micro} aria-hidden="true">
+            {learned} / {cells.length}
+          </span>
         </div>
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate(`/pelajari-kana/${script}`)}>

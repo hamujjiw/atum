@@ -27,6 +27,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await page.goto('/ulangan')
       const main = page.getByRole('main')
       await expect(main.getByRole('button', { name: 'Mulai ulangan', exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(1)
       expect(
         await main
           .getByRole('button', { name: 'Mulai ulangan', exact: true })
@@ -36,7 +37,8 @@ for (const account of ['new', 'migrated'] as Account[]) {
       const ace = main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain', exact: true })
       await expect(ace).toBeVisible()
       const greeting = main.getByRole('status')
-      await expect(greeting).toContainText('Ace · Teman latihan')
+      await expect(greeting).toContainText('Ace')
+      await expect(greeting).not.toContainText('Teman latihan')
       await expect(greeting).toContainText('Ulang sebentar, aku temani.')
       await ace.click()
       await expect(greeting).toContainText('Ayo latihan! Aku siap heboh kalau kamu benar.')

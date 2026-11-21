@@ -86,9 +86,7 @@ export function WordList() {
               </button>
               <span className={page.grow}>
                 <HintText text={item.jp} hints={false} className={styles.wordJp} />
-                <span className={page.small}>
-                  {item.romaji ? `${item.romaji} · ${item.meaning ?? ''}` : item.meaning}
-                </span>
+                <span className={page.small}>{item.meaning}</span>
               </span>
               <Mastery level={level} size={24} label={t.review.levelOf(level)} />
             </li>

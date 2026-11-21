@@ -53,7 +53,6 @@ export function CityPicker() {
         <span aria-hidden="true" />
       </header>
       <main className={styles.body}>
-        <p className={styles.lead}>{t.city.pickerBody}</p>
         {view.cities.map((city, index) => {
           const previous = view.cities[index - 1]
           const here = city.meta.id === current.meta.id
