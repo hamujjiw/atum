@@ -25,9 +25,8 @@ interface HintTextProps {
   balance?: boolean
   /** Jumlah baris terhitung (src/domain/layoutScale.ts), dibaca tes tata letak. */
   lines?: number
-  /** Kartu pola: bacaan ditampilkan terpisah, kalimat tetap utuh tanpa garis bantu. */
+  /** Kartu pola menampilkan bacaan terpisah. */
   reading?: Reading
-  quiet?: boolean
   className?: string
 }
 
@@ -135,7 +134,6 @@ export function HintText({
   balance = false,
   lines,
   reading: readingOverride,
-  quiet = false,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
@@ -207,7 +205,6 @@ export function HintText({
         showRuby && styles.withRuby,
         size !== undefined && styles.sized,
         balance && styles.balance,
-        quiet && styles.quiet,
         className,
       )}
       data-lines={lines}

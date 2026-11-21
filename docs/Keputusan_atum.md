@@ -221,7 +221,7 @@ Tata letak soal (hasil kanvas Eksplorasi UI atum): judul dan kalimat soal di ata
 
 ### Kartu pola
 
-Kartu **Pola baru** memakai kalimat Jepang utuh tanpa garis bantu ketuk. Romaji atau bacaan kana mengikuti pengaturan pengguna, ditaruh sekali sebagai satu kalimat di bawahnya, bukan per huruf di atas kalimat. Arti ketuk tetap tersedia. Tombol suara sejajar dengan kalimat Jepang, terjemahan memakai lebar penuh, dan tiap contoh dipisahkan garis tipis. Kartu mengikuti tinggi isinya; titik progres hanya tampil bila ada lebih dari satu kartu.
+Kartu **Pola baru** memakai kalimat Jepang utuh tanpa garis bantu ketuk. Romaji atau bacaan kana mengikuti pengaturan pengguna, ditaruh sekali sebagai satu kalimat di bawahnya, bukan per huruf di atas kalimat. Bila arti ketuk aktif, seluruh kalimat menjadi satu sasaran minimal 44 × 44 px yang membuka lembar arti kata. Kata pendek tidak menjadi tombol kecil atau merenggangkan kalimat. Tombol suara sejajar dengan kalimat Jepang, terjemahan memakai lebar penuh, dan tiap contoh dipisahkan garis tipis. Kartu mengikuti tinggi isinya; titik progres hanya tampil bila ada lebih dari satu kartu.
 
 ### Peta jejak
 

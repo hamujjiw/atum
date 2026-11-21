@@ -57,10 +57,15 @@ for (const account of ['new', 'migrated'] as const) {
             Math.abs(sentenceBox.y + sentenceBox.height / 2 - audioBox.y - audioBox.height / 2),
           ).toBeLessThanOrEqual(1)
           expect(await sentence.locator('rt').count()).toBe(0)
-          for (const word of await sentence.getByRole('button').all())
+          await expect(sentence.getByRole('button')).toHaveCount(0)
+          for (const button of await row.getByRole('button').all()) {
+            const target = (await button.boundingBox())!
+            expect(target.width).toBeGreaterThanOrEqual(44)
+            expect(target.height).toBeGreaterThanOrEqual(44)
             expect(
-              await word.evaluate((element) => getComputedStyle(element).backgroundImage),
+              await button.evaluate((element) => getComputedStyle(element).backgroundImage),
             ).toBe('none')
+          }
           // Terjemahan tidak ikut menyempit oleh kolom tombol suara.
           expect(meaningBox.width).toBeGreaterThanOrEqual(rowBox.width - 1)
           expect(meaningBox.y).toBeGreaterThanOrEqual(audioBox.y + audioBox.height)
@@ -79,6 +84,19 @@ for (const account of ['new', 'migrated'] as const) {
             )
             await audio.tap()
             await expect(audio).toHaveAttribute('data-touched', 'true')
+          }
+          if (meaning === meanings[0]) {
+            const hint = row.getByRole('button', { name: /^Petunjuk:/ })
+            await expect(hint).toHaveCount(1)
+            if (browserName === 'webkit') await hint.tap()
+            else await hint.click()
+            const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
+            await expect(sheet.getByText('bank', { exact: true })).toBeVisible()
+            await expect(sheet.locator('dt', { hasText: 'ぎんこう' })).toBeVisible()
+            const close = sheet.getByRole('button', { name: 'Tutup', exact: true })
+            if (browserName === 'webkit') await close.tap()
+            else await close.click()
+            await expect(sheet).not.toBeVisible()
           }
         }
 
