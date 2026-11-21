@@ -38,6 +38,13 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
+import {
+  pawEvidence,
+  pawReviewReady,
+  pawStepId,
+  pawStepWordIds,
+  type PawStep,
+} from '@/domain/paw01'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -209,6 +216,76 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
+}
+
+export function finishPawStep(
+  step: PawStep,
+  result: {
+    answers: { questionId: string; itemIds: string[]; correct: boolean; itemResults?: boolean[] }[]
+    accuracy: number
+    perfect: boolean
+  },
+): Outcome | null {
+  const finalAnswers = new Map(result.answers.map((answer) => [answer.questionId, answer.correct]))
+  const correct = step.exercises.map((question) => finalAnswers.get(question.key) === true)
+  const review = step.key === 'review'
+  const proof = step.key === 'palm' || review
+  const passed = proof
+    ? step.exercises.every((question, index) => question.kind !== 'write' || correct[index])
+    : step.exercises.every((question, index) =>
+        question.kind === 'match' ? finalAnswers.has(question.key) : correct[index],
+      )
+  const now = Date.now()
+  const state = store.getState()
+  const { progress } = state
+  if ((review && !pawReviewReady(progress)) || !passed || pawEvidence(progress, step.key))
+    return null
+
+  const lessonId = pawStepId(step.key)
+  const weights = step.exercises.map((question) =>
+    question.kind === 'match' ? question.words.length : 1,
+  )
+  const reviewed = weights.reduce((total, count) => total + count, 0)
+  const recalled = weights.reduce((total, count, index) => total + (correct[index] ? count : 0), 0)
+  const srsAnswers = result.answers.flatMap((answer) => {
+    const { itemResults } = answer
+    if (!itemResults) return [answer]
+    return itemResults.flatMap((correct, index) => {
+      const id = answer.itemIds[index]
+      return id ? [{ itemIds: [id], correct }] : []
+    })
+  })
+  const words = applyAnswers(state.srs.words ?? {}, srsAnswers, now).items
+  const { nextState, outcome } = applyActivity(
+    { ...state, srs: { ...state.srs, words } },
+    {
+      xp: review ? reviewXp(recalled) : lessonXp(result.perfect),
+      lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
+      reviews: review ? reviewed : 0,
+      newItemIds: pawStepWordIds(step),
+      extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
+      koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],
+    },
+    now,
+  )
+  store.replace({
+    ...nextState,
+    srs: { ...nextState.srs, items: applyAnswers(nextState.srs.items, srsAnswers, now).items },
+    progress: {
+      ...nextState.progress,
+      lessons: {
+        ...nextState.progress.lessons,
+        [lessonId]: {
+          sessionsDone: 1,
+          timesCompleted: 1,
+          completedAt: now,
+          bestAccuracy: result.accuracy,
+          xpEarned: outcome.xpGained,
+        },
+      },
+    },
+  })
+  return outcome
 }
 
 export const progressService: ProgressService = {

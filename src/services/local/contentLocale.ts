@@ -92,6 +92,8 @@ export function contentTranslator(dictionary: Dictionary) {
 
   function card(source: Card): Card {
     switch (source.kind) {
+      case 'word':
+        return source
       case 'text':
         return { ...source, title: tr(source.title), body: tr(source.body) }
       case 'kana':

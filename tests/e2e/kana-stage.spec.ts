@@ -139,6 +139,8 @@ test('new learner studies a section, then completes the independent kana test', 
   await tap(page, 'Kembali').click()
   await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await expect(heading(page, 'Kata baru')).toBeVisible()
+  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
 })
 

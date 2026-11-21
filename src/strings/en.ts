@@ -9,6 +9,31 @@ export const formatMonth = (time: number) => month.format(time)
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
 
 export const t: Strings = {
+  paw01: {
+    wrongAttempts: (count: number) => `Wrong attempts: ${count}`,
+    title: 'Introduce yourself',
+    listen: 'What did you hear?',
+    read: 'What does it mean?',
+    audioLine: (n: number) => `Listen to speaker ${n}`,
+    identity: (role: string) => `I am a ${role}.`,
+    deny: (role: string) => `I am not a ${role}.`,
+    correct: 'Correct!',
+    wrong: 'Not quite.',
+    tryAgain: 'Try again',
+    sectionRetry: 'Repeat this part',
+    productionRetry: 'Try both typing tasks again.',
+    wait: 'Review tomorrow.',
+    mastered: 'Paw 01 complete!',
+    reasons: {
+      particle: 'Write は, not わ.',
+      negative: 'Use じゃないです to say you aren’t.',
+      affirmative: 'End with です.',
+      topic: 'Say “I” as the topic.',
+      role: 'Use the role in the prompt.',
+      ending: 'Use the polite ending.',
+      clarify: 'One sentence: name or role.',
+    },
+  },
   maintenance: {
     title: "Atum's getting fixed...",
     body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",

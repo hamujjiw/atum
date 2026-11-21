@@ -525,11 +525,14 @@
   max-width: 100%;
 }
 
+.patternRow > button {
+  margin-bottom: 0;
+}
+
 .patternSentence {
   display: flex;
   align-items: center;
   min-width: 0;
-  margin-bottom: var(--button-depth);
 }
 
 .patternSentence [data-word]:has(ruby) {
@@ -732,6 +735,37 @@
 /* Di HP bar bawah dan lembar umpan balik punya posisi sendiri; pembungkusnya tidak ikut. */
 .dock {
   display: contents;
+}
+
+@media (max-width: 1023px) {
+  .centerExercises > .body {
+    --exercise-answer-margin: 0;
+    --exercise-prompt-gap: var(--space-3);
+
+    justify-content: safe center;
+  }
+
+  .centerExercises > .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: grid;
+    flex-shrink: 0;
+  }
+
+  .centerExercises > .dock > * {
+    grid-area: 1 / 1;
+  }
+
+  .centerExercises > .dock > .feedback {
+    position: relative;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 1023px) {
+  .centerExercises > .body {
+    --exercise-prompt-gap: var(--space-6);
+  }
 }
 
 /*

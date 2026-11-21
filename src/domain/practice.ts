@@ -35,6 +35,19 @@ export function inCourse(
 /** Kata satu suku kata tidak diputar, jadi tidak bisa jadi soal dengar. */
 const listenable = (words: Item[]) => words.filter((item) => !isOneMora(item.audioText))
 
+function uniquePairs(words: Item[]): Item[] {
+  const japanese = new Set<string>()
+  const meanings = new Set<string>()
+  return words.filter((item) => {
+    const jp = item.jp.normalize('NFKC')
+    const meaning = item.meaning ?? ''
+    if (japanese.has(jp) || meanings.has(meaning)) return false
+    japanese.add(jp)
+    meanings.add(meaning)
+    return true
+  })
+}
+
 function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
   return Object.entries(srs)
     .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - b.ok - (a.ng - a.ok) || a.last - b.last)
@@ -63,7 +76,9 @@ export function practiceSize(
     case 'bare':
       return words >= MIN_WORDS ? Math.min(words, PRACTICE_SIZE) : 0
     case 'pairs':
-      return words >= PAIRS_PER_ROUND ? PAIR_ROUNDS * PAIRS_PER_ROUND : 0
+      return uniquePairs(learnedWords(srs, dictionary)).length >= PAIRS_PER_ROUND
+        ? PAIR_ROUNDS * PAIRS_PER_ROUND
+        : 0
   }
 }
 
@@ -118,7 +133,7 @@ export function buildPractice(
   }
 
   if (kind === 'pairs') {
-    return chunk(sample(words, PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
+    return chunk(sample(uniquePairs(words), PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
       .filter((round) => round.length >= 3)
       .map((round, index): MatchQuestion => ({
         id: `p-${index}`,

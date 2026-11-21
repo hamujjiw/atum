@@ -27,6 +27,31 @@ interface IntroSlide {
 }
 
 export const t = {
+  paw01: {
+    title: 'Kenalkan diri',
+    wrongAttempts: (count: number) => `Percobaan salah: ${count}`,
+    listen: 'Apa yang kamu dengar?',
+    read: 'Apa artinya?',
+    audioLine: (n: number) => `Dengar pembicara ${n}`,
+    identity: (role: string) => `Saya adalah ${role}.`,
+    deny: (role: string) => `Saya bukan ${role}.`,
+    correct: 'Benar!',
+    wrong: 'Belum tepat.',
+    tryAgain: 'Coba lagi',
+    sectionRetry: 'Ulang bagian ini',
+    productionRetry: 'Coba lagi dua tugas ketik.',
+    wait: 'Besok kita ulang.',
+    mastered: 'Paw 01 selesai!',
+    reasons: {
+      particle: 'Tulis は, bukan わ.',
+      negative: 'Pakai じゃないです untuk bilang bukan.',
+      affirmative: 'Akhiri dengan です.',
+      topic: 'Sebut “saya” sebagai topik.',
+      role: 'Pakai peran yang diminta.',
+      ending: 'Pakai akhiran sopan.',
+      clarify: 'Satu kalimat: nama atau peran.',
+    },
+  },
   maintenance: {
     title: 'Atum lagi di perbaiki...',
     body: 'Ada perbaikan dan pembaruan nih, sabar sebentar yaa, atum akan kembali secepatnya :>',
