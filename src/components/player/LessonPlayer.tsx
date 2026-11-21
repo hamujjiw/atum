@@ -392,7 +392,7 @@ export function LessonPlayer({
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
   const progress = useMemo(() => {
-    if (phase === 'cards') return 0
+    if (phase === 'cards') return progressRange?.[0] ?? 0
     const within = silent ? run.position / Math.max(1, run.count) : runProgress(run)
     if (!progressRange) return within
     const [from, to] = progressRange

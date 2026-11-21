@@ -69,7 +69,10 @@ async function signIn(page: Page, account: Account) {
     placement: null,
     guest_lesson_used: false,
   })
-  server.seed('srs', { user_id: profile.id, items: state.srs.items })
+  server.seed('srs', {
+    user_id: profile.id,
+    items: { ...state.srs.items, 'kanji:私': { ...newSrsItem(Date.now()), lvl: 1 } },
+  })
   await page.goto(`http://localhost:5198/masuk?mode=masuk&dari=${encodeURIComponent(path)}`)
   await page.getByLabel('Email').fill(profile.email)
   await page.getByLabel('Kata sandi', { exact: true }).fill(profile.password)
@@ -206,6 +209,18 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
             document.documentElement.scrollHeight,
           ]),
         ).toEqual([width, height])
+        const answer = page.locator(
+          '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
+        )
+        if ((await answer.count()) === 1) {
+          const gap = await answer.evaluate((element) => {
+            const prompt = element.previousElementSibling
+            return prompt
+              ? element.getBoundingClientRect().top - prompt.getBoundingClientRect().bottom
+              : 0
+          })
+          expect(gap).toBeGreaterThanOrEqual(28)
+        }
       }
       if (confetti) {
         await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -264,6 +279,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await choose(page, 'Saya adalah mahasiswa.')
   await expectCue(page, 1175)
   await expect(page.getByRole('heading')).toHaveText('Apa yang kamu dengar?')
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '4')
   await expectRaisedAudio(page, 'Dengar pembicara 1')
   await capture('listen')
   await choose(page, 'Saya adalah guru.')
@@ -271,6 +287,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('summary', true)
   await finishSummary(page, () => capture('summary-goal'))
   await expect(heading(page, '〜じゃないです')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '8')
   const negativeExample = page.getByText('わたしはせんせいじゃないです', { exact: true })
   const negativeAudio = button(page, 'Dengarkan わたしはせんせいじゃないです')
   await expect(negativeExample).toBeVisible()
@@ -311,6 +328,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({ 'paw-01:two': { xpEarned: XP.lesson + XP.perfectBonus } })
   await expect(page.getByRole('heading')).toHaveText('Kenalkan dirimu dengan です.')
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '17')
   await capture('write')
   await input(page).fill('あなたはせんせいです')
   await check(page)
@@ -359,7 +377,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const wrongRole = page.locator('mark')
   await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   await expect(wrongRole.locator('rt')).toHaveText('せんせい')
-  await expect(wrongRole.locator('..').locator('rt')).toHaveText(['わたし', 'せんせい'])
+  await expect(wrongRole.locator('..').locator('rt')).toHaveText(['せんせい'])
   expect(
     await wrongRole.locator('..').evaluate((answer) => {
       const copy = answer.cloneNode(true) as HTMLElement
@@ -385,7 +403,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .getByText('わたしはせんせいです', { exact: true })
     .first()
     .boundingBox())!
-  expect(markedAnswer.y - (prompt.y + prompt.height)).toBeGreaterThanOrEqual(16)
+  expect(markedAnswer.y - (prompt.y + prompt.height)).toBeGreaterThanOrEqual(28)
   const availableMidpoint = (topBar.y + topBar.height + sheet.y) / 2
   expect(Math.abs(questionMidpoint - availableMidpoint)).toBeLessThan(16)
   await capture('wrong-role')
@@ -458,6 +476,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await page.reload()
   const reviewPrompt = heading(page, 'Ketik “Saya adalah mahasiswa.”')
   await expect(reviewPrompt).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '63')
   expect(
     await reviewPrompt.evaluate((element) => {
       const text = document.createRange()

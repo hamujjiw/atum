@@ -105,6 +105,7 @@ const sessions = paw01.steps.map((step) => ({
   cards: cardsFor(step),
   questions: questionsFor(step),
 }))
+const questionTotal = sessions.reduce((total, { questions }) => total + questions.length, 0)
 
 function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
   const original = step.exercises.find((entry) => entry.key === question.id)
@@ -194,6 +195,9 @@ export function PawLesson() {
     )
   }
 
+  const completedQuestions = sessions
+    .slice(0, section)
+    .reduce((total, { questions }) => total + questions.length, 0)
   return (
     <LessonPlayer
       key={`${step.key}:${attempt}`}
@@ -203,6 +207,10 @@ export function PawLesson() {
       fixedTeaching
       centerExercises
       label={copy.title}
+      progressRange={[
+        completedQuestions / questionTotal,
+        (completedQuestions + session.questions.length) / questionTotal,
+      ]}
       retryMistakes={false}
       retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
       gradeTyped={(question, value) => gradeTyped(step, question, value)}
