@@ -28,6 +28,7 @@ const BASE: Record<string, string> = {
   zo: 'ぞ',
   ta: 'た',
   ti: 'ち',
+  thi: 'てぃ',
   chi: 'ち',
   tu: 'つ',
   tsu: 'つ',

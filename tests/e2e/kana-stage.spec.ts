@@ -59,6 +59,9 @@ test('kana evidence requires correct reading and spelling in every family', () =
   expect(kanaAnswerCorrect({ ...type, answer: 'は' }, 'ha')).toBe(true)
   expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'hoteru')).toBe(true)
   expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'ほてる')).toBe(false)
+  const loan = questions.find((q) => q.group === 'kata-loan' && q.kind === 'type')!
+  expect(kanaAnswerCorrect(loan, 'pa-thi-')).toBe(true)
+  expect(kanaAnswerCorrect(loan, 'pa-chi-')).toBe(false)
 })
 
 test('new learner studies a section, then completes the independent kana test', async ({

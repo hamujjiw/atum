@@ -210,7 +210,7 @@ export const t: Strings = {
       'kata-long':
         'The mark ー extends the previous vowel. Type a hyphen for ー: ko-hi- → コーヒー.',
       'kata-loan':
-        'Small ァ・ィ・ゥ・ェ・ォ change the preceding sound. Type fe for フェ, ti for ティ, and we for ウェ.',
+        'Small ァ・ィ・ゥ・ェ・ォ change the preceding sound. Type fe for フェ, thi for ティ, and we for ウェ.',
     },
   },
   placement: {

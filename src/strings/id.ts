@@ -229,7 +229,7 @@ export const t = {
       'kata-long':
         'Tanda ー memanjangkan vokal sebelumnya. Ketik tanda hubung untuk ー: ko-hi- → コーヒー.',
       'kata-loan':
-        'ァ・ィ・ゥ・ェ・ォ kecil mengubah bunyi sebelumnya. Ketik fe untuk フェ, ti untuk ティ, dan we untuk ウェ.',
+        'ァ・ィ・ゥ・ェ・ォ kecil mengubah bunyi sebelumnya. Ketik fe untuk フェ, thi untuk ティ, dan we untuk ウェ.',
     },
   },
   placement: {
