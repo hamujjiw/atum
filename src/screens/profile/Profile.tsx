@@ -163,6 +163,22 @@ export function Profile() {
           </section>
         )}
 
+        <section className={page.card} aria-labelledby="target-harian">
+          <div className={page.cardHead}>
+            <h2 id="target-harian" className={page.cardTitle}>
+              {t.desktop.goalTitle}
+            </h2>
+            <span className={page.small}>
+              {t.desktop.goalBody(Math.min(stats.goalDone, stats.goal), stats.goal)}
+            </span>
+          </div>
+          <ProgressBar
+            value={stats.goalDone / Math.max(1, stats.goal)}
+            label={t.home.dailyGoalAria(Math.min(stats.goalDone, stats.goal), stats.goal)}
+          />
+          {stats.goalDone >= stats.goal && <p className={page.small}>{t.desktop.goalDone}</p>}
+        </section>
+
         <div className={styles.stats}>
           <div className={styles.stat}>
             <Icon
