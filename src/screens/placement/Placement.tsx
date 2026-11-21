@@ -283,11 +283,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     )
   }
 
-  const { correct, total } = current.stages.reduce(
-    (sum, score) => ({ correct: sum.correct + score.correct, total: sum.total + score.total }),
-    { correct: 0, total: 0 },
-  )
-
   return (
     <LearningHandoff
       title={
@@ -295,7 +290,6 @@ function PlacementTest({ content }: { content: PlacementContent }) {
           ? t.placement.offerTitle(cityAt(1).name)
           : t.placement.resultStartPaw(cityName, startUnit?.code.padStart(2, '0') ?? '01')
       }
-      detail={total > 0 ? t.placement.vocabScore(correct, total) : undefined}
     >
       {offer ? (
         <>

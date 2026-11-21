@@ -196,10 +196,18 @@ for (const [viewportWidth, viewportHeight] of [
     await tap(page, 'Lanjut').click()
     const first = kanaQuestions(KANA_GROUPS)[0]!
     if (first.kind !== 'read') throw new Error('Expected reading first')
-    const i = first.options.indexOf(first.answer) + 1
-    await expect(tap(page, `Pilih ${i}`)).toBeDisabled()
-    await tap(page, `Putar pilihan ${i}`).click()
-    await tap(page, `Pilih ${i}`).click()
+    const choices = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
+    const choice = choices.nth(first.options.indexOf(first.answer))
+    await expect(tap(page, 'Lanjut')).toBeDisabled()
+    await expect(choices).toHaveCount(3)
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await tap(page, 'Laporkan soal').click()
+    const report = page.getByRole('dialog', { name: 'Ada yang salah di soal ini?' })
+    await expect(report).toBeVisible()
+    await report.getByRole('button', { name: 'Tutup', exact: true }).click()
+    await expect(report).toBeHidden()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
     await fits()
     await tap(page, 'Lanjut').click()
     await tap(page, 'Putar audio').click()
@@ -220,10 +228,9 @@ async function answerQuestions(
 ) {
   for (const [index, q] of kanaQuestions(groups, progress).entries()) {
     if (q.kind === 'read') {
-      const choice = q.options.indexOf(q.answer) + 1
+      const choice = 'ABC'[q.options.indexOf(q.answer)]
       await expect(page.getByText(q.answer, { exact: true })).toBeVisible()
       await tap(page, `Putar pilihan ${choice}`).click()
-      await tap(page, `Pilih ${choice}`).click()
     } else {
       await tap(page, 'Putar audio').click()
       const answer = index === failAt ? 'satta' : q.answer === 'パーティー' ? 'pa-thi-' : q.answer

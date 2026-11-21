@@ -165,7 +165,6 @@ export const t: Strings = {
 
   kanaGate: {
     title: 'Kana first',
-    intro: 'Pass the kana test to unlock Paw.',
     learn: 'Learn kana',
     test: 'Kana test',
     tryAgain: 'Retest this section',
@@ -178,12 +177,10 @@ export const t: Strings = {
     read: 'Choose the matching audio',
     type: 'Listen and type',
     hear: 'Play audio',
-    playOption: (n: number) => `Play option ${n}`,
-    option: (n: number) => `Pick ${n}`,
+    playOption: (letter: string) => `Play option ${letter}`,
     checkGroup: 'Check this section',
     doneGroup: 'Passed',
     progress: (n: number, total: number) => `${n} of ${total}`,
-    questions: (n: number) => `${n} questions. Turn sound on.`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
     groups: {
       basic: 'Basic kana',
@@ -193,18 +190,16 @@ export const t: Strings = {
       long: 'Long vowels',
       loan: 'Loanword sounds',
     },
-    explanations: {
-      'hira-basic': 'Type ka → か. For the particle は, type ha.',
-      'kata-basic': 'Type the sound: ka → カ.',
-      'hira-marks': 'Hear the change: か → が, は → ば → ぱ.',
-      'kata-marks': 'Hear the change: カ → ガ, ハ → バ → パ.',
-      'hira-small': 'Combine し + ゃ. Type sha → しゃ.',
-      'kata-small': 'Combine シ + ャ. Type sha → シャ.',
-      'hira-double': 'Type kitte → きって. Double t for っ.',
-      'kata-double': 'Type kappu → カップ. Double p for ッ.',
-      'hira-long': 'Hold the vowel. Follow the spelling: えい・おう・おお.',
-      'kata-long': 'Type ko-hi- → コーヒー.',
-      'kata-loan': 'Type fe → フェ, thi → ティ, we → ウェ.',
+    examples: {
+      'hira-marks': 'か → が · は → ば → ぱ',
+      'kata-marks': 'カ → ガ · ハ → バ → パ',
+      'hira-small': 'sha → しゃ',
+      'kata-small': 'sha → シャ',
+      'hira-double': 'kitte → きって',
+      'kata-double': 'kappu → カップ',
+      'hira-long': 'えい・おう・おお',
+      'kata-long': 'ko-hi- → コーヒー',
+      'kata-loan': 'fe → フェ · thi → ティ · we → ウェ',
     },
   },
   placement: {
@@ -227,7 +222,6 @@ export const t: Strings = {
       `${script}: passed ${passed} of ${total} levels`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} marked as learned. Pick up from ${next} in the Characters tab.`,
-    vocabScore: (correct: number, total: number) => `Vocabulary: ${correct}/${total}`,
     skipVocab: 'Skip, start from Unit 1',
     resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
     score: (label: string, correct: number, total: number) =>

@@ -200,14 +200,14 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await playUntil(page, /Cek kosakata Hiroshima/, answer)
   // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
   expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Fukuoka · Kosakata ${stage}`))
-  await expect(page.getByText(/^Kosakata: 1[78]\/18$/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cek kosakata Hiroshima?' })).toBeVisible()
   checkpoints.clear()
   await button(page, 'Coba Hiroshima').click()
   await playUntil(page, /Hiroshima · Paw/, answer)
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
   expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
-  await expect(page.getByText(/^Kosakata: 1[678]\/18$/)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Hiroshima · Paw 09' })).toBeVisible()
+  await expect(page.locator('main p')).toHaveCount(0)
   await expectNoHorizontalScroll(page)
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
     page.viewportSize()!.height,
@@ -251,7 +251,6 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', asy
   await button(page, 'Lanjut').click()
   await playUntil(page, /Fukuoka · Paw/, placementAnswers(3))
   await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 05' })).toBeVisible()
-  await expect(page.getByText('Kosakata: 12/18')).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -271,7 +270,6 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
     }
     return base(current)
   })
-  await expect(page.getByText('Kosakata: 8/18')).toBeVisible()
   // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
   expect(probedUnitThree).toBe(true)
   await expect(page.getByRole('heading', { name: /Fukuoka · Paw 0[34]$/ })).toBeVisible()

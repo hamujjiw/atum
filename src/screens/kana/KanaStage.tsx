@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import page from '@/components/app/Page.module.css'
 import exercise from '@/components/exercises/Exercises.module.css'
 import { SpeakerCat } from '@/components/exercises/Speech'
 import player from '@/components/player/Player.module.css'
+import { ReportSheet } from '@/components/player/ReportSheet'
 import { Button, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/components/ui'
 import {
   kanaAnswerCorrect,
@@ -15,6 +16,7 @@ import {
   KANA_GROUPS,
   KANA_STAGE_PATH,
   type KanaGroup,
+  type KanaGroupId,
   type KanaQuestion,
 } from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
@@ -28,6 +30,7 @@ import board from './KanaTable.module.css'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
 const copy = t.kanaGate
+const examples: Partial<Record<KanaGroupId, string>> = copy.examples
 const scripts = ['hira', 'kata'] as const
 const groupPath = (group: KanaGroup) => `${learnPath}/${group.id}`
 const japanese = /([\p{sc=Hiragana}\p{sc=Katakana}ー゛゜・、]+)/u
@@ -113,7 +116,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     )
 
   return (
-    <LearningHandoff title={copy.title} detail={copy.intro} mood="idle">
+    <LearningHandoff title={copy.title} mood="idle">
       <Button block onClick={() => navigate(learnPath)}>
         {copy.learn}
       </Button>
@@ -173,6 +176,7 @@ function KanaGroupLesson({ group }: { group: KanaGroup }) {
 
   const section = { basic: 'gojuon', marks: 'dakuten', small: 'yoon' } as const
   const family = group.family
+  const example = examples[group.id]
   const rows =
     family === 'basic' || family === 'marks' || family === 'small'
       ? kanaTable[group.script][section[family]]
@@ -181,9 +185,11 @@ function KanaGroupLesson({ group }: { group: KanaGroup }) {
     <main className={styles.page}>
       <Header back={learnPath} title={copy.groups[group.family]} />
       <div className={page.page}>
-        <p className={cx(page.small, styles.center)}>
-          <MixedText text={copy.explanations[group.id]} />
-        </p>
+        {example && (
+          <p className={cx(page.small, styles.center)}>
+            <MixedText text={example} />
+          </p>
+        )}
         {rows.length > 0 && (
           <div className={cx(board.grid, family === 'small' && board.grid3)}>
             {rows.flat().map((cell, index) =>
@@ -320,7 +326,7 @@ function KanaAttempt({ groups, back }: { groups: readonly KanaGroup[]; back: str
   if (!question) return <Navigate to={back} replace />
   if (!started)
     return (
-      <LearningHandoff title={copy.test} detail={copy.questions(questions.length)} mood="idle">
+      <LearningHandoff title={copy.test} mood="idle">
         <Button block onClick={() => setStarted(true)}>
           {t.common.continue}
         </Button>
@@ -387,7 +393,9 @@ function KanaPrompt({
   onAnswer: (answer: string) => void
 }) {
   const [value, setValue] = useState('')
-  const [played, setPlayed] = useState<number[]>([])
+  const [hasHeardPrompt, setHasHeardPrompt] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
+  const { pathname } = useLocation()
   const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
     preserveKana: true,
   })
@@ -406,6 +414,14 @@ function KanaPrompt({
           <ProgressBar value={(position - 1) / count} label={t.lesson.progressLabel} />
         </div>
         <span className={player.topLabel}>{copy.progress(position, count)}</span>
+        <IconButton
+          icon="flag"
+          label={t.report.open}
+          onClick={() => {
+            audioService.stop()
+            setReportOpen(true)
+          }}
+        />
       </header>
       <div className={player.body}>
         <h1 id="kana-prompt" className={exercise.title}>
@@ -417,27 +433,27 @@ function KanaPrompt({
               {question.answer}
             </Jp>
             <div className={exercise.list} role="group" aria-label={t.questions.yourAnswer}>
-              {question.options.map((option, index) => (
-                <div key={option} className={styles.option}>
-                  <IconButton
-                    icon="volume"
-                    label={copy.playOption(index + 1)}
+              {question.options.map((option, index) => {
+                const letter = 'ABC'[index]!
+                return (
+                  <ChoiceButton
+                    key={option}
+                    align="center"
+                    aria-label={copy.playOption(letter)}
+                    className={exercise.rowChoice}
+                    state={value === option ? 'selected' : 'idle'}
                     onClick={() => {
                       audioService.play(option)
-                      setPlayed((heard) => [...heard, index])
+                      setValue(option)
                     }}
-                  />
-                  <ChoiceButton
-                    align="center"
-                    state={value === option ? 'selected' : 'idle'}
-                    className={exercise.rowChoice}
-                    disabled={!played.includes(index)}
-                    onClick={() => setValue(option)}
                   >
-                    {copy.option(index + 1)}
+                    <span className={styles.audioChoice}>
+                      <Icon name="volume" />
+                      {letter}
+                    </span>
                   </ChoiceButton>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </>
         ) : (
@@ -451,7 +467,7 @@ function KanaPrompt({
                   label={copy.hear}
                   onClick={() => {
                     audioService.play(question.answer)
-                    setPlayed([0])
+                    setHasHeardPrompt(true)
                   }}
                 />
                 <span className={exercise.bubbleText}>
@@ -466,7 +482,7 @@ function KanaPrompt({
               lang="ja"
               value={value}
               aria-labelledby="kana-prompt"
-              disabled={!played.length}
+              disabled={!hasHeardPrompt}
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="none"
@@ -492,6 +508,15 @@ function KanaPrompt({
           </Button>
         </div>
       </div>
+      <ReportSheet
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        report={{
+          questionId: `kana:${question.group}:${question.kind}:${question.answer}`,
+          questionText: question.answer,
+          context: pathname,
+        }}
+      />
     </form>
   )
 }

@@ -182,7 +182,6 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
-    intro: 'Lulus tes kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',
     tryAgain: 'Tes ulang bagian ini',
@@ -195,12 +194,10 @@ export const t = {
     read: 'Pilih audio yang cocok',
     type: 'Dengar, lalu ketik',
     hear: 'Putar audio',
-    playOption: (n: number) => `Putar pilihan ${n}`,
-    option: (n: number) => `Pilih ${n}`,
+    playOption: (letter: string) => `Putar pilihan ${letter}`,
     checkGroup: 'Cek bagian ini',
     doneGroup: 'Lulus',
     progress: (n: number, total: number) => `${n} dari ${total}`,
-    questions: (n: number) => `${n} soal. Nyalakan audio.`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
     groups: {
       basic: 'Huruf dasar',
@@ -210,18 +207,16 @@ export const t = {
       long: 'Vokal panjang',
       loan: 'Bunyi serapan',
     },
-    explanations: {
-      'hira-basic': 'Ketik ka → か. Partikel は tetap ha.',
-      'kata-basic': 'Ketik bunyinya: ka → カ.',
-      'hira-marks': 'Dengar bedanya: か → が, は → ば → ぱ.',
-      'kata-marks': 'Dengar bedanya: カ → ガ, ハ → バ → パ.',
-      'hira-small': 'Gabungkan し + ゃ. Ketik sha → しゃ.',
-      'kata-small': 'Gabungkan シ + ャ. Ketik sha → シャ.',
-      'hira-double': 'Ketik kitte → きって. Gandakan t untuk っ.',
-      'kata-double': 'Ketik kappu → カップ. Gandakan p untuk ッ.',
-      'hira-long': 'Tahan vokalnya. Ikuti ejaan: えい・おう・おお.',
-      'kata-long': 'Ketik ko-hi- → コーヒー.',
-      'kata-loan': 'Ketik fe → フェ, thi → ティ, we → ウェ.',
+    examples: {
+      'hira-marks': 'か → が · は → ば → ぱ',
+      'kata-marks': 'カ → ガ · ハ → バ → パ',
+      'hira-small': 'sha → しゃ',
+      'kata-small': 'sha → シャ',
+      'hira-double': 'kitte → きって',
+      'kata-double': 'kappu → カップ',
+      'hira-long': 'えい・おう・おお',
+      'kata-long': 'ko-hi- → コーヒー',
+      'kata-loan': 'fe → フェ · thi → ティ · we → ウェ',
     },
   },
   placement: {
@@ -244,7 +239,6 @@ export const t = {
       `${script}: lulus ${passed} dari ${total} tingkat`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
-    vocabScore: (correct: number, total: number) => `Kosakata: ${correct}/${total}`,
     skipVocab: 'Lewati, mulai dari Unit 1',
     resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
     score: (label: string, correct: number, total: number) =>
