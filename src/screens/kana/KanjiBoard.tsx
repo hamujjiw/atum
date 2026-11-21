@@ -10,6 +10,8 @@ import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { referenceSpelling } from '@/domain/exerciseDisplay'
+import { MASTERED_LEVEL } from '@/domain/srs'
+import { cx } from '@/lib/cx'
 import { useLearnedKanji } from '@/hooks/useExerciseDisplay'
 import { useCourseView } from '@/hooks/useCourseView'
 import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
@@ -112,52 +114,49 @@ export function KanjiBoard() {
       {shelves.map((shelf) => {
         const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length
         return (
-          <Fragment key={shelf.id}>
-            <section className={styles.shelf}>
-              <div className={styles.shelfHead}>
-                <h2 className={styles.shelfTitle}>{t.kana.library[shelf.id]}</h2>
-                <span className={styles.shelfCount}>
-                  {stampedHere}/{shelf.kanji.length}
-                </span>
-              </div>
-              <ProgressBar
-                value={stampedHere / shelf.kanji.length}
-                tone="success"
-                label={t.kana.library[shelf.id]}
-              />
-              {shelf.paws.map((paw) => (
-                <div key={paw.paw ?? 'later'} className={styles.pawGroup}>
-                  {paw.paw !== undefined && (
-                    <h3 className={styles.pawTitle}>{t.kana.paw(paw.paw)}</h3>
-                  )}
-                  <div className={styles.shelfGrid}>
-                    {paw.kanji.map((item) => {
-                      const state = stateOf(item)
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className={styles.tile}
-                          data-state={state}
-                          aria-label={t.kana.cellLabel(
-                            item.jp,
-                            item.meaning ?? '',
-                            levelText(level(item.id)),
-                          )}
-                          onClick={() => tap(item)}
-                        >
-                          <Jp className={styles.tileGlyph}>{item.jp}</Jp>
-                          {state === 'stamped' && (
-                            <Mastery level={level(item.id)} size={22} className={styles.tilePaw} />
-                          )}
-                        </button>
-                      )
-                    })}
-                  </div>
+          <section key={shelf.id} className={styles.section}>
+            <h2 className={page.sectionLabel}>
+              {t.kana.library[shelf.id]}{' '}
+              <span className={page.micro}>
+                {stampedHere}/{shelf.kanji.length}
+              </span>
+            </h2>
+            {shelf.paws.map((paw) => (
+              <div key={paw.paw ?? 'later'} className={styles.section}>
+                {paw.paw !== undefined && <h3 className={page.micro}>{t.kana.paw(paw.paw)}</h3>}
+                <div className={styles.grid}>
+                  {paw.kanji.map((item) => {
+                    const state = stateOf(item)
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={cx(
+                          styles.cell,
+                          level(item.id) === 0 && styles.cellNew,
+                          level(item.id) >= MASTERED_LEVEL && styles.cellMastered,
+                        )}
+                        data-state={state}
+                        aria-label={t.kana.cellLabel(
+                          item.jp,
+                          item.meaning ?? '',
+                          levelText(level(item.id)),
+                        )}
+                        onClick={() => tap(item)}
+                      >
+                        <Jp glyph className={styles.kana}>
+                          {item.jp}
+                        </Jp>
+                        {state === 'stamped' && (
+                          <Mastery level={level(item.id)} size={18} className={styles.cellPaw} />
+                        )}
+                      </button>
+                    )
+                  })}
                 </div>
-              ))}
-            </section>
-          </Fragment>
+              </div>
+            ))}
+          </section>
         )
       })}
 
@@ -165,9 +164,16 @@ export function KanjiBoard() {
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
-              <Jp glyph className={styles.sheetKana}>
-                {open.jp}
-              </Jp>
+              <button
+                type="button"
+                className={styles.sheetPlay}
+                aria-label={`${t.common.listen} ${open.jp}`}
+                onClick={() => audioService.play(open.audioText)}
+              >
+                <Jp glyph className={styles.sheetKana}>
+                  {open.jp}
+                </Jp>
+              </button>
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>

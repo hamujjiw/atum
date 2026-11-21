@@ -1,14 +1,80 @@
 import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
-import { applyPreset, settled } from './helpers.ts'
+import { applyPreset, settled, playUntil } from './helpers.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
+test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ page }, info) => {
+  test.setTimeout(120_000)
+  await seedAccount(page, accountState('new'))
+  await page.goto('/kana')
+  const shot = async (name: string) => {
+    await settled(page)
+    await page.screenshot({
+      path: info.outputPath(`kana-${name}-375x660.png`),
+      animations: 'disabled',
+      scale: 'css',
+    })
+  }
+  const tile = page.getByRole('button', { name: /^あ,/ })
+  const appearance = async (element: typeof tile) =>
+    element.evaluate((node) => {
+      const style = getComputedStyle(node)
+      return [
+        'min-height',
+        'padding-top',
+        'border-radius',
+        'box-shadow',
+        'background-color',
+        'border-top-color',
+        'border-top-style',
+      ].map((property) => style.getPropertyValue(property))
+    })
+  const kanaAppearance = await appearance(tile)
+  await shot('library')
+  await tile.click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await shot('detail')
+  await page.keyboard.press('Escape')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  expect(await appearance(page.getByRole('button', { name: /^人,/ }))).toEqual(kanaAppearance)
+  await page.goto('/pelajari-kana/hira')
+  await expect(page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })).toBeVisible()
+  await shot('intro')
+  await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Tulis huruf ini', exact: true })).toBeVisible()
+  await shot('L08-guided')
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  await shot('feedback')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Pilih bunyi yang benar', exact: true }),
+  ).toBeVisible()
+  await shot('question')
+  const state = accountState('new')
+  for (const item of items.filter(
+    (item) => item.type === 'kana' && ['あ', 'い', 'う', 'え', 'お'].includes(item.jp),
+  )) {
+    state.srs.items[item.id] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  }
+  await page.evaluate((state) => localStorage.setItem('atum:v1', JSON.stringify(state)), state)
+  await page.goto('/latihan-kana/hira')
+  await playUntil(page, /^Pasangkan yang cocok$/)
+  await shot('L05-match')
+  await playUntil(page, /^Tulis dari ingatan$/)
+  await shot('L08-memory')
+})
+
 async function capture(page: Page, info: TestInfo, name: string) {
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
-  await page.screenshot({ path: info.outputPath(`${name}-375x660.png`), animations: 'disabled' })
+  await page.screenshot({
+    path: info.outputPath(`${name}-375x660.png`),
+    animations: 'disabled',
+    scale: 'css',
+  })
 }
 
 async function expectFlatAudio(page: Page) {
@@ -228,9 +294,9 @@ test('migrasi kanji: level 1–6 dan progres lama tetap tersimpan, hitungan kota
     '12',
   )
   for (const group of groups) {
-    const section = page
-      .locator('section')
-      .filter({ has: page.getByRole('heading', { name: group.title, exact: true }) })
+    const section = page.locator('section').filter({
+      has: page.getByRole('heading', { name: `${group.title} 6/${group.total}`, exact: true }),
+    })
     await expect(section.getByText(`6/${group.total}`, { exact: true })).toBeAttached()
   }
   await page.goto('/pengaturan')
