@@ -1,6 +1,8 @@
-import { createContext, use, useCallback, useMemo } from 'react'
-import { hasKanji } from '@/domain/hints'
-import { aidOn } from '@/domain/readingLetters'
+import { createContext, use, useCallback } from 'react'
+import { furiganaParts, hasKanji, type Segment } from '@/domain/hints'
+import { aidOn, splitKanjiRun } from '@/domain/readingLetters'
+import { isKanjiLearned } from '@/domain/srs'
+import { kanjiReadings } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 
 interface Aid {
@@ -10,28 +12,11 @@ interface Aid {
 }
 
 export const FULL_AID: Aid = { romaji: true, taps: true, audio: true }
-/** Tes penempatan: romaji dan arti ketuk dimatikan supaya tidak membocorkan jawaban. */
-export const PLACEMENT_AID: Aid = { romaji: false, taps: false, audio: true }
-/** Bagian "Tanpa bantuan" di akhir ulangan: tanpa romaji, arti ketuk, dan suara. */
-export const NO_AID: Aid = { romaji: false, taps: false, audio: false }
+export const EXERCISE_AID: Aid = { ...FULL_AID, romaji: false }
+export const PLACEMENT_AID: Aid = { ...EXERCISE_AID, taps: false }
+export const NO_AID: Aid = { ...PLACEMENT_AID, audio: false }
 
 export const AidContext = createContext<Aid>(FULL_AID)
-export const LearnedKanji = createContext<ReadonlySet<string> | null>(null)
-
-export function useLearnedKanji(enabled = true): ReadonlySet<string> | null {
-  const { srs } = useAppState()
-  return useMemo(
-    () =>
-      enabled
-        ? new Set(
-            Object.entries(srs.items)
-              .filter(([id, item]) => id.startsWith('kanji:') && item.lvl > 0)
-              .map(([id]) => id.slice('kanji:'.length)),
-          )
-        : null,
-    [enabled, srs.items],
-  )
-}
 
 export function useAid(): Aid {
   return use(AidContext)
@@ -39,28 +24,42 @@ export function useAid(): Aid {
 
 export { aidOn }
 
+export function useKanjiLearned() {
+  const { srs } = useAppState()
+  return useCallback((char: string) => isKanjiLearned(srs.items, char), [srs.items])
+}
+
+export function unreadKanjiParts(
+  { text, gloss }: Segment,
+  isKanjiLearned: (char: string) => boolean,
+) {
+  if (!gloss?.kana || !hasKanji(text)) return [{ text, reading: undefined }]
+  return furiganaParts(text, gloss.kana).flatMap((part) => {
+    if (!part.reading) return [{ text: part.text, reading: undefined }]
+    const chars = [...part.text]
+    const known = (char: string, index: number) =>
+      !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
+    if (chars.every(known)) return [{ text: part.text, reading: undefined }]
+    if (!chars.some(known)) return [{ text: part.text, reading: part.reading }]
+    return splitKanjiRun(part.text, part.reading, kanjiReadings).map(({ text, kana }, index) => ({
+      text,
+      reading: text.length === 1 && known(text, index) ? undefined : kana,
+    }))
+  })
+}
+
 export interface Reading {
-  /** Romaji di atas setiap huruf kana dan setiap kanji. */
+  /** Romaji di atas kana, bila diizinkan di tampilan ini. */
   romaji: boolean
-  /** Furigana kana di atas kanji, hanya kalau romaji tidak tampil (satu jenis bantuan per tampilan). */
+  /** Furigana kana di atas kanji. */
   furigana: boolean
 }
 
-export const FURIGANA_READING: Reading = { romaji: false, furigana: true }
-
-/** Bantuan baca yang berlaku di tampilan ini, dari pengaturan Romaji dan Furigana serta konteks bantuan. */
 export function useReading(): Reading {
   const { user } = useAppState()
   const { romaji } = useAid()
-  const learnedKanji = use(LearnedKanji)
-  if (learnedKanji) return FURIGANA_READING
-  const romajiShown = romaji && aidOn(user?.settings.romaji)
-  return { romaji: romajiShown, furigana: !romajiShown && aidOn(user?.settings.furigana) }
-}
-
-/** Furigana surat Tegami: semua kata berkanji, kalau pengaturan Furigana menyala. */
-export function useFurigana() {
-  const { user } = useAppState()
-  const on = aidOn(user?.settings.furigana)
-  return useCallback((word: string): boolean => on && hasKanji(word), [on])
+  return {
+    romaji: romaji && aidOn(user?.settings.romaji),
+    furigana: true,
+  }
 }

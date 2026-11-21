@@ -9,7 +9,6 @@ import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
 import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
-import { LearnedKanji, useLearnedKanji } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
@@ -44,7 +43,6 @@ export function KanaTable() {
   const back = location.state as { script?: unknown } | null
   const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
   const { srs } = useAppState()
-  const learnedKanji = useLearnedKanji(script === 'kanji')
   const known = Object.entries(srs.items).filter(
     ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
   ).length
@@ -64,9 +62,7 @@ export function KanaTable() {
         onChange={setScript}
       />
       {script === 'kanji' ? (
-        <LearnedKanji value={learnedKanji}>
-          <KanjiBoard host={host} />
-        </LearnedKanji>
+        <KanjiBoard host={host} />
       ) : (
         <KanaBoard key={script} script={script} host={host} />
       )}

@@ -1,14 +1,11 @@
-import { use, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
 import { matchesSamples, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
 import { useAsync } from '@/hooks/useAsync'
-import { LearnedKanji } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { contentService } from '@/services'
-import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { KanjiGlyph } from './HintText'
 import styles from './Exercises.module.css'
 
 const SAMPLES = 24
@@ -146,7 +143,6 @@ interface TraceExerciseProps {
 
 export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   const kanji = KANJI.test(question.kana)
-  const learnedKanji = use(LearnedKanji)
   const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
   const paths = data.data?.strokes[question.kana]
 
@@ -155,9 +151,9 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
       <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
       <div className={styles.traceHead}>
         <Jp glyph className={styles.traceKana}>
-          {kanji && learnedKanji ? <KanjiGlyph text={question.kana} /> : question.kana}
+          {question.kana}
         </Jp>
-        <span className={styles.traceRomaji}>{question.label ?? romajiOf(question.kana)}</span>
+        {question.label && <span className={styles.traceLabel}>{question.label}</span>}
       </div>
       <p className={styles.traceHelp}>
         {question.guided ? t.questions.traceGuided : t.questions.traceFree}

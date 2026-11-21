@@ -4,7 +4,6 @@ import { Icon } from '@/components/ui'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import type { TypeQuestion } from '@/domain/content'
-import { toKana } from '@/domain/romaji'
 import { t } from '@/strings'
 import { ListenButton } from './ListenButton'
 import { Speech } from './Speech'
@@ -73,12 +72,6 @@ export function TypeExercise({
           {...kanaInput}
         />
         <div className={styles.chipRow}>
-          {question.prompt.hint && (
-            <span className={styles.chip}>
-              {question.prompt.hint} <span aria-hidden="true">→</span>{' '}
-              <span lang="ja">{toKana(question.prompt.hint, { final: true, katakana })}</span>
-            </span>
-          )}
           <span className={styles.muted}>
             {katakana ? t.questions.typeHintKata : t.questions.typeHint}
           </span>

@@ -4,7 +4,7 @@ import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
 import { tokenize } from '@/domain/hints'
-import { displayGlossary, kanaOf, readingOf } from '@/services/local/contentService'
+import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
@@ -107,7 +107,8 @@ function CardView({
   )
 }
 
-const NO_READING = { romaji: false, furigana: false }
+const KANA_RUBY = { romaji: false, furigana: true }
+const BASE_WIDTH = { romaji: false, furigana: false }
 
 function PatternCard({
   card,
@@ -120,7 +121,7 @@ function PatternCard({
 }) {
   const [showExplanation, setShowExplanation] = useState(false)
   const { column } = useViewport()
-  const titleFit = fitSentence(groupsOfText(card.title), NO_READING, column, [40, 28, 22, 20])
+  const titleFit = fitSentence(groupsOfText(card.title), KANA_RUBY, column, [40, 28, 22, 20])
   const normalize = (text: string) => text.replace(/\s/g, '')
   const summary = Object.values(items)
     .find((item) => item.type === 'pattern' && normalize(item.jp) === normalize(card.title))
@@ -169,16 +170,17 @@ function PatternExample({
       gloss ? [[text, gloss] as const] : [],
     ),
   )
-  const fit = fitSentence([groupsOfText(example.jp).flat()], NO_READING, column - 52)
-  const aid = reading.romaji ? readingOf(example.jp) : reading.furigana ? kanaOf(example.jp) : ''
+  const fit = fitSentence([groupsOfText(example.jp).flat()], BASE_WIDTH, column - 52)
+  const aid = reading.romaji ? readingOf(example.jp) : ''
   const sentence = (
     <HintText
       text={example.jp}
       size={fit.size}
       balance={fit.lines > 1}
       lines={fit.lines}
-      reading={NO_READING}
+      reading={KANA_RUBY}
       hints={false}
+      rubyOverhang
     />
   )
   return (
@@ -204,9 +206,9 @@ function PatternExample({
       <p className={styles.patternMeaning}>{example.meaning}</p>
       <BottomSheet open={showMeanings} onClose={() => setShowMeanings(false)} title={t.teach.hint}>
         <div className={styles.patternAid}>
-          <p className={styles.patternAidSentence} lang="ja">
+          <Jp as="p" className={styles.patternAidSentence}>
             {example.jp}
-          </p>
+          </Jp>
           {aid && (
             <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
               {aid}
@@ -217,7 +219,9 @@ function PatternExample({
           <dl className={styles.patternGlosses}>
             {[...glosses].map(([word, gloss]) => (
               <div key={word}>
-                <dt lang="ja">{word}</dt>
+                <dt>
+                  <Jp>{word}</Jp>
+                </dt>
                 <dd>{gloss.meaning}</dd>
               </div>
             ))}

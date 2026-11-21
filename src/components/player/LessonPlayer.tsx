@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
-import { HintBox } from '@/components/exercises/HintBox'
 import { capitalFirst } from '@/domain/layoutScale'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
@@ -27,14 +27,7 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import {
-  AidContext,
-  FULL_AID,
-  NO_AID,
-  PLACEMENT_AID,
-  LearnedKanji,
-  useLearnedKanji,
-} from '@/hooks/useReadingAid'
+import { AidContext, EXERCISE_AID, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -78,7 +71,6 @@ interface LessonPlayerProps {
   progressRange?: [number, number]
   /** Tes penempatan: jumlah benar yang dibutuhkan. Kalau sudah mustahil tercapai, putaran berhenti dini. */
   passMark?: number
-  adaptiveFurigana?: boolean
 }
 
 type Phase = 'cards' | 'answering' | 'checked' | 'marker'
@@ -102,18 +94,7 @@ function textsOf(value: unknown, out: string[] = []): string[] {
   return out
 }
 
-export function LessonPlayer(props: LessonPlayerProps) {
-  const learnedKanji = useLearnedKanji(
-    props.mode === 'placement' || props.adaptiveFurigana === true,
-  )
-  return (
-    <LearnedKanji value={learnedKanji}>
-      <Player {...props} />
-    </LearnedKanji>
-  )
-}
-
-function Player({
+export function LessonPlayer({
   questions,
   cards = NO_CARDS,
   introduced,
@@ -133,8 +114,6 @@ function Player({
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = mode === 'lesson' || mode === 'learn'
   const silent = mode === 'placement'
-  // Romaji di kalimat hanya mengikuti pengaturan Romaji (Nyala atau Mati), di unit mana pun.
-  const aid = FULL_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(
@@ -387,10 +366,11 @@ function Player({
         : (question.accept[0] ?? '')
     const single = question.items.length === 1 ? items[question.items[0] ?? ''] : undefined
     const glossLine =
-      single && !silent && (question.type === 'L01' || question.type === 'L03')
-        ? single.type === 'kana'
-          ? `${single.romaji ?? ''}`
-          : `= ${single.meaning ?? ''}`
+      single?.type !== 'kana' &&
+      single?.meaning &&
+      !silent &&
+      (question.type === 'L01' || question.type === 'L03')
+        ? `= ${single.meaning}`
         : null
     return (
       <>
@@ -415,7 +395,7 @@ function Player({
   }
 
   return (
-    <AidContext value={silent ? PLACEMENT_AID : aid}>
+    <AidContext value={silent ? PLACEMENT_AID : FULL_AID}>
       <div className={styles.screen}>
         <div className={styles.top}>
           <IconButton
@@ -494,83 +474,81 @@ function Player({
           !toTeach &&
           (phase === 'answering' || phase === 'checked') &&
           (!pop || leaving) && (
-            <>
-              <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : aid}>
-                <SpeakerMood value={speakerMood}>
-                  <div
-                    className={cx(styles.body, leaving && styles.leave)}
-                    key={questionKey}
-                    inert={leaving}
-                    onAnimationEnd={(event) => {
-                      if (leaving && event.animationName.includes('q-leave')) finishLeave()
-                    }}
-                  >
-                    {entry?.retry && !silent && (
-                      <span className={cx(styles.newChip, styles.retryChip)}>
-                        <Icon name="review" size={16} strokeWidth={2.6} />
-                        {t.lesson.retryChip}
-                      </span>
-                    )}
-                    {question.bare && (
-                      <span className={styles.newChip}>
-                        <Icon name="bulb" size={16} strokeWidth={2.6} />
-                        {t.lesson.bareChip}
-                      </span>
-                    )}
-                    {freshWordIds.length > 0 && (
-                      <span className={styles.newChip}>
-                        <Icon name="star" size={16} strokeWidth={2.6} />
-                        {t.questions.newWord}
-                      </span>
-                    )}
-                    {isChoiceQuestion(question) && (
-                      <ChoiceExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        selected={choice}
-                        onSelect={(value) => phase === 'answering' && setChoice(value)}
-                        autoAudio={autoAudio}
-                        hintIds={hintIds}
-                        newIds={newWordIds}
-                        openIds={freshWordIds}
-                        intro={intro}
-                      />
-                    )}
-                    {question.type === 'L05' && (
-                      <MatchExercise question={question} onDone={onMatchDone} />
-                    )}
-                    {question.type === 'L08' && (
-                      <TraceExercise question={question} onDone={onMatchDone} />
-                    )}
-                    {question.type === 'L06' && (
-                      <OrderExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        correct={phase === 'checked' && lastCorrect === true}
-                        picked={picked}
-                        onChange={(nextPicked, nextWords) => {
-                          setPicked(nextPicked)
-                          setWords(nextWords)
-                        }}
-                        autoAudio={autoAudio}
-                        newIds={newWordIds}
-                        openIds={freshWordIds}
-                        intro={intro}
-                      />
-                    )}
-                    {question.type === 'L07' && (
-                      <TypeExercise
-                        question={question}
-                        checked={phase === 'checked'}
-                        correct={lastCorrect}
-                        value={typed}
-                        onChange={setTyped}
-                        intro={intro}
-                      />
-                    )}
-                  </div>
-                </SpeakerMood>
-              </AidContext>
+            <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : EXERCISE_AID}>
+              <SpeakerMood value={speakerMood}>
+                <div
+                  className={cx(styles.body, leaving && styles.leave)}
+                  key={questionKey}
+                  inert={leaving}
+                  onAnimationEnd={(event) => {
+                    if (leaving && event.animationName.includes('q-leave')) finishLeave()
+                  }}
+                >
+                  {entry?.retry && !silent && (
+                    <span className={cx(styles.newChip, styles.retryChip)}>
+                      <Icon name="review" size={16} strokeWidth={2.6} />
+                      {t.lesson.retryChip}
+                    </span>
+                  )}
+                  {question.bare && (
+                    <span className={styles.newChip}>
+                      <Icon name="bulb" size={16} strokeWidth={2.6} />
+                      {t.lesson.bareChip}
+                    </span>
+                  )}
+                  {freshWordIds.length > 0 && (
+                    <span className={styles.newChip}>
+                      <Icon name="star" size={16} strokeWidth={2.6} />
+                      {t.questions.newWord}
+                    </span>
+                  )}
+                  {isChoiceQuestion(question) && (
+                    <ChoiceExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      selected={choice}
+                      onSelect={(value) => phase === 'answering' && setChoice(value)}
+                      autoAudio={autoAudio}
+                      hintIds={hintIds}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L05' && (
+                    <MatchExercise question={question} onDone={onMatchDone} />
+                  )}
+                  {question.type === 'L08' && (
+                    <TraceExercise question={question} onDone={onMatchDone} />
+                  )}
+                  {question.type === 'L06' && (
+                    <OrderExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={phase === 'checked' && lastCorrect === true}
+                      picked={picked}
+                      onChange={(nextPicked, nextWords) => {
+                        setPicked(nextPicked)
+                        setWords(nextWords)
+                      }}
+                      autoAudio={autoAudio}
+                      newIds={newWordIds}
+                      openIds={freshWordIds}
+                      intro={intro}
+                    />
+                  )}
+                  {question.type === 'L07' && (
+                    <TypeExercise
+                      question={question}
+                      checked={phase === 'checked'}
+                      correct={lastCorrect}
+                      value={typed}
+                      onChange={setTyped}
+                      intro={intro}
+                    />
+                  )}
+                </div>
+              </SpeakerMood>
 
               <div className={styles.dock}>
                 {phase === 'checked' && lastCorrect !== null && (
@@ -616,7 +594,7 @@ function Player({
                   )
                 )}
               </div>
-            </>
+            </AidContext>
           )}
 
         {pop && <ComboPop page={pop} onDone={closePop} />}

@@ -3,19 +3,30 @@ import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { Item, KanjiWord } from '@/domain/content'
-import { HintText, KanjiGlyph, ReadingWord } from '@/components/exercises/HintText'
+import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
-import { citySigns, course, itemsById } from '@/services/local/contentService'
+import { citySigns, course, itemsById, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiShelves(course, kanji)
+
+function KanjiGlyph({ text }: { text: string }) {
+  return (
+    <ReadingWord
+      text={text}
+      kana={kanjiReadings.get(text)?.[0] ?? ''}
+      rtClassName={styles.exampleRt}
+    />
+  )
+}
 
 /** Papan kota tempat kanji ini ditemui (Kanji di Jalan). */
 const signsOf = (item: Item) => citySigns.filter((sign) => sign.kanji.includes(item.id))
@@ -118,7 +129,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                       onClick={() => tap(item)}
                     >
                       <Jp className={styles.tileGlyph}>
-                        <KanjiGlyph text={item.jp} rtClassName={styles.exampleRt} />
+                        <KanjiGlyph text={item.jp} />
                       </Jp>
                       {state === 'stamped' && (
                         <Mastery level={level(item.id)} size={22} className={styles.tilePaw} />
@@ -139,7 +150,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
               <Jp glyph className={styles.sheetKana}>
-                <KanjiGlyph text={open.jp} rtClassName={styles.exampleRt} />
+                <KanjiGlyph text={open.jp} />
               </Jp>
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
@@ -199,7 +210,9 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 <ul className={styles.signList}>
                   {signs.map((sign) => (
                     <li key={sign.jp} className={styles.signChip}>
-                      <HintText text={sign.jp} hints={false} className={styles.signChipText} />
+                      <span className={styles.signChipText} lang="ja">
+                        <KanjiRuby text={sign.jp} kana={sign.kana} />
+                      </span>
                       <span className={page.micro}>
                         {sign.place} · {sign.meaning}
                       </span>

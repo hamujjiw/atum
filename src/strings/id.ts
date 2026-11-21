@@ -273,7 +273,7 @@ export const t = {
     bareJp: 'がんばって！',
     retryJp: 'もういちど！',
     bareTitle: 'Keren! Siap tanpa bantuan?',
-    bareBody: 'Beberapa soal terakhir tampil tanpa romaji, arti, dan suara. Coba ingat sendiri.',
+    bareBody: 'Beberapa soal terakhir tampil tanpa petunjuk arti dan suara. Coba ingat sendiri.',
     exitTitle: 'Keluar dari pelajaran?',
     exitBody: 'Progres di pelajaran ini tidak akan disimpan.',
     exitStay: 'Lanjut belajar',
@@ -356,7 +356,6 @@ export const t = {
     pairsDone: (done: number, total: number) => `${done} dari ${total} pasangan cocok`,
     newKana: 'Huruf baru',
     newWord: 'Kata baru',
-    soundsLike: (romaji: string) => `Dibaca "${romaji}"`,
   },
 
   teach: {
@@ -679,7 +678,7 @@ export const t = {
 
   romajiNotice: {
     title: 'Kamu sudah bisa kana!',
-    body: 'Kalau siap, romaji dimatikan dan kanji tetap dibantu furigana di atasnya. Romaji bisa dinyalakan lagi di Pengaturan.',
+    body: 'Siap baca materi belajar tanpa romaji? Kamu bisa menyalakannya lagi di Pengaturan.',
     ready: 'Siap!',
     keep: 'Tetap pakai romaji',
   },
@@ -871,7 +870,7 @@ export const t = {
     modes: {
       weak: { name: 'Kata lemah', detail: 'Yang paling sering salah' },
       listen: { name: 'Latihan dengar', detail: 'Dengar, lalu pilih katanya' },
-      bare: { name: 'Tanpa bantuan', detail: 'Tanpa romaji dan suara' },
+      bare: { name: 'Tanpa bantuan', detail: 'Tanpa petunjuk arti dan suara' },
       pairs: { name: 'Pasangkan cepat', detail: '3 ronde mencocokkan kata' },
     },
     unitPractice: (code: string) => `Ulang Unit ${code}`,
@@ -1073,7 +1072,7 @@ export const t = {
     goal: 'Target harian',
     goalNames: { 1: 'Santai', 2: 'Normal', 4: 'Serius' },
     learning: 'Belajar',
-    romaji: 'Bantuan romaji',
+    romaji: 'Romaji di materi belajar',
     appearance: 'Tampilan',
     theme: 'Mode gelap',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },

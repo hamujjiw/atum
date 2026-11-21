@@ -116,16 +116,13 @@ export function plainOf(text: string): string {
   )
 }
 
-/** Bacaan on dan kun tiap kanji, untuk membagi furigana dan romaji kelompok kanji per huruf. */
+/** Bacaan on dan kun tiap kanji, untuk membagi furigana kelompok kanji per huruf. */
 export const kanjiReadings = kanjiReadingMap(itemList)
 
-/**
- * Kamus untuk teks yang ditampilkan: kanji tunggal memakai bacaan huruf, bukan audio kata contoh,
- * supaya soal seperti "Apa artinya? 六" juga berfurigana. Tidak dipakai untuk suara.
- */
+/** Kamus tampilan juga memuat bacaan kanji tunggal, bukan bacaan kata contohnya. */
 export const displayGlossary = new Map<string, Gloss>([
   ...itemList
-    .filter((item) => item.type === 'kanji')
+    .filter((item) => item.type === 'kanji' && kanjiReadings.get(item.jp)?.length)
     .map((item): [string, Gloss] => [
       item.jp,
       {
@@ -136,6 +133,10 @@ export const displayGlossary = new Map<string, Gloss>([
       },
     ]),
   ...glossary,
+  ...(course.cities ?? []).map((city): [string, Gloss] => [
+    city.kanji,
+    { romaji: '', meaning: city.name, kana: city.kana },
+  ]),
 ])
 
 /**

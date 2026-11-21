@@ -12,7 +12,7 @@ import type {
 import { hasKanji } from './hints'
 import { SHELF_THEMES } from './kanjiShelves'
 import { sample, shuffle } from './shuffle'
-import type { SrsItem } from './srs'
+import { isKanjiLearned, type SrsItem } from './srs'
 
 /** Kanji baru per sesi Pelajari kanji. */
 const KANJI_BATCH = 2
@@ -216,10 +216,14 @@ export function planKanjiSession(
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
     })[0]
   const all = kanjiOrder(dictionary)
-  const learned = all.filter((item) => (srs[item.id]?.lvl ?? 0) > 0)
-  const learnedChars = new Set(learned.map((item) => item.jp))
-  const canTestReading = (word: KanjiWord) =>
-    [...word.jp].every((char) => !hasKanji(char) || learnedChars.has(char))
+  const learned = all.filter((item) => isKanjiLearned(srs, item.jp))
+  const canTestReading = (word: KanjiWord) => {
+    const chars = [...word.jp]
+    return chars.every(
+      (char, index) =>
+        !hasKanji(char) || isKanjiLearned(srs, char === '々' ? (chars[index - 1] ?? char) : char),
+    )
+  }
   // Kalau kanji yang dikenal belum cukup, pengecoh diambil dari kanji terdekat di urutan belajar.
   const poolOf = (list: Item[]) =>
     list.length >= 4 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)

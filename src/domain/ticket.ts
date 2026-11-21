@@ -1,6 +1,8 @@
 import type { ExamContent, Item, Question } from './content'
 import { TICKET_PER_STAGE } from './city'
+import { hasKanji } from './hints'
 import { shuffle } from './shuffle'
+import { isKanjiLearned, type SrsItem } from './srs'
 
 const TYPED = 4
 const READINGS = 4
@@ -24,6 +26,7 @@ export function ticketQuestions(
   dictionary: Record<string, Item>,
   itemIds: string[],
   random = Math.random,
+  srs: Readonly<Record<string, SrsItem>> = {},
 ): Question[] {
   const half = Math.ceil(TICKET_PER_STAGE / 2)
   const aided: Question[] = []
@@ -60,6 +63,26 @@ export function ticketQuestions(
   const readings = sample(kanji, READINGS, random).flatMap((item, index): Question[] => {
     const word = byJp[item.example ?? '']
     if (!word) return []
+    if ([...word.jp].some((char) => hasKanji(char) && !isKanjiLearned(srs, char))) {
+      if (!word.meaning) return []
+      const distractors = kanji.flatMap((other) => {
+        const meaning = byJp[other.example ?? '']?.meaning
+        return meaning && meaning !== word.meaning ? [meaning] : []
+      })
+      const wrong = sample([...new Set(distractors)], 2, random)
+      if (wrong.length < 2) return []
+      return [
+        {
+          id: `tiket-arti-${index}`,
+          type: 'L03',
+          prompt: { jp: word.jp, audioText: word.audioText },
+          choices: shuffle([word.meaning, ...wrong]),
+          answer: word.meaning,
+          items: [item.id],
+          bare: true,
+        },
+      ]
+    }
     const wrong = sample(
       kanji.filter(
         (other) => other !== item && readingOf(other) && readingOf(other) !== word.audioText,

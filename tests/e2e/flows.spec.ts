@@ -363,6 +363,33 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await expect(page.getByRole('progressbar', { name: '5 dari 104 huruf dipelajari' })).toBeVisible()
 })
 
+test('huruf: kanji menu signs use their own reading without changing lesson vocabulary', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    delete state.srs.items['kanji:中']
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await button(page, /^中[,、]/).click()
+  const menu = page.getByRole('listitem').filter({ hasText: /Menu restoran.*porsi sedang/ })
+  await expect(menu.locator('rt')).toHaveText('ちゅう')
+
+  const lessonWord = await page.evaluate(async () => {
+    const contentPath = '/src/services/local/contentService.ts'
+    const hintsPath = '/src/domain/hints.ts'
+    const { displayGlossary } = await import(/* @vite-ignore */ contentPath)
+    const { tokenize } = await import(/* @vite-ignore */ hintsPath)
+    return tokenize('かばんの中に本やケータイがあります。', displayGlossary).find(
+      ({ text }: { text: string }) => text === '中',
+    )?.gloss
+  })
+  expect(lessonWord).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
+})
+
 test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({ page }) => {
   await applyPreset(page, /^Mulai kanji/)
   await tab(page, 'Huruf').click()
@@ -495,10 +522,9 @@ for (const [char, reading] of [
         state.srs.items[item.id] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
     await seedAccount(page, state)
     await page.goto('/pelajari-kana/kanji')
-    await playUntil(page, /^Apa arti kanji ini\?$/)
-    const prompt = page.locator('[class*="bubbleStack"] [lang="ja"]')
-    await expect(prompt).toContainText(char)
-    await expect(prompt.locator('rt')).toHaveText(reading)
+    const glyph = page.locator('[class*="card"] [class*="kana"][lang="ja"]').first()
+    await expect(glyph).toContainText(char)
+    await expect(glyph.locator('rt')).toHaveText(reading)
   })
 }
 

@@ -1,14 +1,13 @@
-import { use, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
-import { KanjiGlyph, ReadingWord } from '@/components/exercises/HintText'
+import { ReadingWord } from '@/components/exercises/HintText'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { useChoiceSize } from '@/hooks/useLayoutScale'
-import { LearnedKanji } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { cx } from '@/lib/cx'
-import { romajiOf } from '@/services/local/contentService'
+import { kanjiReadings, romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Teach.module.css'
 
@@ -155,7 +154,6 @@ const play = (item: Item) =>
 
 export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
   const button = useRef<HTMLButtonElement>(null)
-  const learnedKanji = use(LearnedKanji)
 
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
@@ -190,8 +188,12 @@ export function TeachCard({ item, autoAudio, onContinue }: TeachCardProps) {
             className={glyph ? styles.kana : styles.word}
             style={glyph ? undefined : { fontSize: `var(${JP_TOKEN[wordSize]})` }}
           >
-            {learnedKanji && item.type === 'kanji' ? (
-              <KanjiGlyph text={item.jp} rtClassName={styles.kanjiRt} />
+            {item.type === 'kanji' ? (
+              <ReadingWord
+                text={item.jp}
+                kana={kanjiReadings.get(item.jp)?.[0] ?? ''}
+                rtClassName={styles.kanjiRt}
+              />
             ) : (
               item.jp
             )}

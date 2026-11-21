@@ -10,6 +10,7 @@ interface UtteranceProps {
   title: ReactNode
   /** Kalimat Jepang yang diucapkan kucing. Kosong untuk ucapan berbahasa Indonesia (`plain`). */
   text?: string
+  kana?: string | null
   /** Teks Indonesia di gelembung (soal susun kalimat dan isian). */
   plain?: string
   /** Teks yang diputar tombol suara; kosong: tanpa tombol. */
@@ -25,7 +26,6 @@ interface UtteranceProps {
   newIds?: string[]
   openIds?: string[]
   hints?: boolean
-  furigana?: boolean
   /** Satu kanji besar (soal arti kanji): ukuran dan kucing tetap. */
   kanji?: boolean
 }
@@ -39,6 +39,7 @@ const asVar = (cat: number) => ({ '--speaker-cat': `${cat}px` }) as CSSPropertie
 export function Utterance({
   title,
   text,
+  kana,
   plain,
   audio,
   context,
@@ -48,17 +49,16 @@ export function Utterance({
   newIds,
   openIds,
   hints,
-  furigana,
   kanji = false,
 }: UtteranceProps) {
   const tier = useSentenceTier(text ?? '', audio !== undefined)
   const sentence = text ? (
     <HintText
       text={text}
+      kana={kana}
       newIds={newIds}
       openIds={openIds}
       hints={hints}
-      furigana={furigana}
       size={kanji ? 40 : tier.size}
       balance={tier.level === 5}
       lines={kanji ? 1 : tier.lines}

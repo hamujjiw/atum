@@ -3,7 +3,7 @@ import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
 import { readingLetters, romajiUnits } from '@/domain/readingLetters'
-import { useReading } from '@/hooks/useReadingAid'
+import { unreadKanjiParts, useKanjiLearned, useReading } from '@/hooks/useReadingAid'
 import { reducedMotion } from '@/lib/motion'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -137,6 +137,7 @@ export function LessonPopover({
 
 function LessonExample({ text }: { text: string }) {
   const reading = useReading()
+  const isKanjiLearned = useKanjiLearned()
   const words = readingLetters(text, displayGlossary, kanjiReadings)
   const annotation = reading.romaji
     ? words
@@ -160,22 +161,20 @@ function LessonExample({ text }: { text: string }) {
         </span>
       )}
       <span className={styles.popExampleWord} lang="ja" data-example-word="">
-        {!reading.romaji && reading.furigana
-          ? words
-              .flatMap((word) => word.units)
-              .map((unit, index) =>
-                unit.kind === 'kanji' && unit.kana ? (
-                  <span key={index} className={styles.popExamplePart} data-example-part="">
-                    <span className={styles.popExampleReading} lang="ja" data-example-reading="">
-                      {unit.kana}
-                    </span>
-                    <span data-example-base="">{unit.text}</span>
-                  </span>
-                ) : (
-                  <span key={index}>{unit.text}</span>
-                ),
-              )
-          : text}
+        {words
+          .flatMap(({ segment }) => unreadKanjiParts(segment, isKanjiLearned))
+          .map((part, index) =>
+            part.reading ? (
+              <ruby key={index} className={styles.popExamplePart} data-example-part="">
+                <span data-example-base="">{part.text}</span>
+                <rt className={styles.popExampleReading} lang="ja" data-example-reading="">
+                  {part.reading}
+                </rt>
+              </ruby>
+            ) : (
+              <span key={index}>{part.text}</span>
+            ),
+          )}
       </span>
     </span>
   )

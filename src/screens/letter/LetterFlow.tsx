@@ -2,7 +2,8 @@ import { KobanDaily } from '@/components/app/KobanDaily'
 import { useId, useMemo, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { Reward } from '@/components/app/RewardFly'
-import { Button, ChoiceButton, Icon, IconButton, type ChoiceState } from '@/components/ui'
+import { Button, ChoiceButton, Icon, IconButton, Jp, type ChoiceState } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
@@ -291,9 +292,9 @@ function Reply({
       </div>
       <div className={styles.step}>
         <p className={styles.question}>{reply.prompt}</p>
-        <p lang="ja" className={styles.frame}>
+        <Jp as="p" className={styles.frame}>
           {reply.frame}
-        </p>
+        </Jp>
         <div className={exerciseStyles.typeField}>
           <label htmlFor={inputId} className={exerciseStyles.typeLabel}>
             {t.letters.replyLabel}
@@ -328,16 +329,13 @@ function Reply({
             <p lang="ja" className={styles.marks}>
               {grade.marks.map((mark, position) => (
                 <span key={position} data-ok={mark.ok}>
-                  {mark.char}
+                  <KanjiRuby text={mark.char} />
                 </span>
               ))}
             </p>
             {grade.level !== 'exact' && (
               <p>
-                {t.chat.example}{' '}
-                <span lang="ja" className={styles.modelText}>
-                  {grade.model}
-                </span>
+                {t.chat.example} <Jp className={styles.modelText}>{grade.model}</Jp>
               </p>
             )}
           </div>
