@@ -49,9 +49,9 @@ export function PracticeModes({ now }: { now: number }) {
               </span>
               <span className={styles.modeText}>
                 <span className={styles.modeName}>{copy.name}</span>
-                <span className={styles.modeDetail}>
-                  {size === 0 ? t.review.modeLocked(MIN_WORDS) : copy.detail}
-                </span>
+                {size === 0 && (
+                  <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
+                )}
               </span>
               {size > 0 && <Icon name="chevronRight" size={20} />}
             </button>

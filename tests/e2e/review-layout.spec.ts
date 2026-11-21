@@ -49,6 +49,8 @@ for (const account of ['new', 'migrated'] as Account[]) {
         await expect(mode).toBeEnabled()
         expect((await mode.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       }
+      await expect(main.getByText('Yang paling sering salah', { exact: true })).toHaveCount(0)
+      await expect(main.getByText('Dengar, lalu pilih katanya', { exact: true })).toHaveCount(0)
       await practice.click()
       await expect(vocabulary).toBeInViewport()
       await main.getByRole('radio', { name: 'Lemah', exact: true }).click()
