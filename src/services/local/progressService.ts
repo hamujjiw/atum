@@ -37,7 +37,14 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
-import { gradePawWrite, pawEvidence, pawReviewReady, pawStepId, type PawStep } from '@/domain/paw01'
+import {
+  gradePawWrite,
+  pawEvidence,
+  pawReviewReady,
+  pawStepId,
+  type PawAnswer,
+  type PawStep,
+} from '@/domain/paw01'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -182,18 +189,22 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   return { nextState, outcome }
 }
 
-export function finishPawStep(step: PawStep, answers: readonly (string | number)[]) {
+export function finishPawStep(step: PawStep, answers: readonly PawAnswer[]) {
   const correct = step.exercises.map((question, index) => {
     const answer = answers[index]
     return question.kind === 'write'
       ? typeof answer === 'string' && gradePawWrite(question, answer).status === 'correct'
-      : answer === question.answer
+      : question.kind === 'match'
+        ? answer === true
+        : answer === question.answer
   })
   const review = step.key === 'review'
   const proof = step.key === 'palm' || review
   const passed = proof
     ? step.exercises.every((question, index) => question.kind !== 'write' || correct[index])
-    : correct.every(Boolean)
+    : step.exercises.every((question, index) =>
+        question.kind === 'match' ? typeof answers[index] === 'boolean' : correct[index],
+      )
   const now = Date.now()
   const state = store.getState()
   const { progress } = state
@@ -202,12 +213,17 @@ export function finishPawStep(step: PawStep, answers: readonly (string | number)
 
   const lessonId = pawStepId(step.key)
   const totalCorrect = correct.filter(Boolean).length
+  const weights = step.exercises.map((question) =>
+    question.kind === 'match' ? question.words.length : 1,
+  )
+  const reviewed = weights.reduce((total, count) => total + count, 0)
+  const recalled = weights.reduce((total, count, index) => total + (correct[index] ? count : 0), 0)
   const { nextState, outcome } = applyActivity(
     state,
     {
-      xp: review ? reviewXp(totalCorrect) : lessonXp(correct.every(Boolean)),
-      lessons: !review || correct.length >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
-      reviews: review ? correct.length : 0,
+      xp: review ? reviewXp(recalled) : lessonXp(correct.every(Boolean)),
+      lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
+      reviews: review ? reviewed : 0,
       newItemIds: [],
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
       koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],

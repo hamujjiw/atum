@@ -18,7 +18,11 @@ export type Write = {
 }
 
 export type Exercise =
-  Write | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; answer: number }
+  | Write
+  | { key: string; kind: 'match'; words: string[] }
+  | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; answer: number }
+
+export type PawAnswer = string | number | boolean
 
 export type PawStep = {
   key: string

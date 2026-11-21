@@ -20,6 +20,10 @@ def write(key, target, id, en, **kwargs):
     return {'key': key, 'kind': 'write', 'target': target, 'prompt': text(id, en), **kwargs}
 
 
+def match(key, words):
+    return {'key': key, 'kind': 'match', 'words': words}
+
+
 def step(key, id, en, cards, exercises):
     return {'key': key, 'title': text(id, en), 'cards': cards, 'exercises': exercises}
 
@@ -28,6 +32,14 @@ STUDENT = line('identity', 'student')
 TEACHER = line('identity', 'teacher')
 NOT_TEACHER = line('deny', 'teacher')
 NOT_STUDENT = line('deny', 'student')
+CORE_WORDS = ['self', 'student', 'teacher']
+EXTENSION_WORDS = [
+    ['pupil', 'exchange', 'japanese', 'indonesian'],
+    ['you', 'person', 'name', 'title'],
+    ['japan', 'indonesia', 'country'],
+    ['hello', 'pleased', 'regards', 'please'],
+    ['morning', 'evening', 'thanks', 'sorry'],
+]
 
 PAW01 = {
     'id': 'paw-01',
@@ -61,7 +73,7 @@ PAW01 = {
     },
     'steps': [
         step('one', 'Sebutkan peranmu', 'Say what you are', [
-            {'words': ['self', 'student', 'teacher']},
+            {'words': CORE_WORDS},
             {'pattern': 'identity',
              'body': text('Pakai は untuk menandai topik. Sebagai partikel, は dibaca wa, tapi ketik ha. '
                           'Dalam kata はな, bunyinya ha. Untuk topik “saya”, mulai dengan わたしは. '
@@ -95,12 +107,9 @@ PAW01 = {
                   role='teacher'),
         ]),
         step('four', 'Balas kenalan', 'Respond to an introduction', [
-            {'words': ['pupil', 'exchange', 'japanese', 'indonesian']},
-            {'words': ['you', 'person', 'name', 'title']},
-            {'words': ['japan', 'indonesia', 'country']},
-            {'words': ['hello', 'pleased', 'regards', 'please']},
-            {'words': ['morning', 'evening', 'thanks', 'sorry']},
+            *({'words': words} for words in EXTENSION_WORDS),
         ], [
+            *(match(f'practice-words-{i}', words) for i, words in enumerate(EXTENSION_WORDS, 1)),
             write('respond', 'topic',
                   'Teman barumu menyebut perannya. Balas sebagai mahasiswa. Sebutkan “saya” sebagai topik.',
                   'Your new friend says what they are. Reply as a college student. Say “I” as the topic.',
@@ -129,6 +138,7 @@ PAW01 = {
                   role='teacher'),
             understand('review-dialog', 'listen', [NOT_TEACHER, TEACHER],
                        [[NOT_STUDENT, TEACHER], [NOT_TEACHER, STUDENT]], 1),
+            *(match(f'review-words-{i}', words) for i, words in enumerate([CORE_WORDS, *EXTENSION_WORDS], 1)),
         ]),
     ],
 }

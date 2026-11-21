@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, type Account } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
-import { gradePawWrite, paw01, type Write } from '../../src/domain/paw01.ts'
+import { gradePawWrite, paw01, pawWords, type Write } from '../../src/domain/paw01.ts'
 import { localDate } from '../../src/domain/dates.ts'
 import { checkPaw01 } from '../../scripts/check-paw01.mjs'
 
@@ -69,6 +69,20 @@ async function write(page: Page, answer: string) {
   await forward(page)
 }
 
+async function matchWords(page: Page, step: string) {
+  for (const question of paw01.steps.find(({ key }) => key === step)!.exercises) {
+    if (question.kind !== 'match') continue
+    await expect(button(page, 'Lanjut')).toBeDisabled()
+    await expect(page.locator('ruby, [lang="ja-Latn"]')).toHaveCount(0)
+    for (const key of question.words) {
+      const word = pawWords[key]!
+      await button(page, word.jp).click()
+      await button(page, word.meaning.id).click()
+    }
+    await forward(page)
+  }
+}
+
 test('Paw 01: typed evidence, separate listening, and next-day review on a new account', async ({
   page,
 }) => {
@@ -99,6 +113,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await write(page, 'リナです')
   await write(page, '私は先生じゃないです。')
   for (let index = 0; index < 5; index++) await forward(page)
+  await matchWords(page, 'four')
   await input(page).fill('watashiwagakuseidesu')
   await expect(input(page)).toHaveValue('わたしわがくせいです')
   await check(page)
@@ -151,6 +166,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await write(page, 'わたしはがくせいです')
   await write(page, '先生じゃないです')
   await choose(page, 'Saya bukan guru. / Saya adalah guru.')
+  await matchWords(page, 'review')
   await expect(page.getByText('Kamu bisa memperkenalkan diri dan menyangkal peran.')).toBeVisible()
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
@@ -161,7 +177,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
       stats: { streakCurrent: 2 },
-      history: { [localDate(tomorrow)]: { lessons: 0, reviews: 3 } },
+      history: { [localDate(tomorrow)]: { lessons: 1, reviews: 25 } },
     })
 })
 
@@ -194,16 +210,23 @@ test('Paw 01: checks taught words and patterns in audio, choices, and independen
   expect(checkPaw01(paw01)).toEqual([])
   const bad = structuredClone(paw01)
   const read = bad.steps[0]!.exercises[0]!
-  if (read.kind === 'write') throw new Error('expected reading exercise')
+  if (read.kind !== 'read') throw new Error('expected reading exercise')
   read.choices[0]![0]!.predicate = 'exchange'
   read.lines[0]!.pattern = 'deny'
   const palm = bad.steps.find(({ key }) => key === 'palm')!.exercises[0] as Write
   palm.prompt.id += ' わたしは'
+  const firstMatch = bad.steps.find(({ key }) => key === 'four')!.exercises[0]!
+  if (firstMatch.kind !== 'match') throw new Error('expected matching exercise')
+  firstMatch.words[0] = 'not-taught'
+  bad.steps.find(({ key }) => key === 'review')!.exercises.pop()
   expect(checkPaw01(bad)).toEqual(
     expect.arrayContaining([
       'paw-01: read-student: kata belum diajarkan: exchange',
       'paw-01: read-student: pola belum diajarkan: deny',
       'paw-01: palm-intro: prompt membocorkan ejaan atau pola',
+      'paw-01: practice-words-1: kata belum diajarkan: not-taught',
+      'paw-01: kata belum dilatih: pupil',
+      'paw-01: kata belum diulang: sorry',
     ]),
   )
 })

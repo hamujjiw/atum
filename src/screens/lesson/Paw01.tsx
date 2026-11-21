@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ListenButton } from '@/components/exercises/ListenButton'
+import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { Button, Cat, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/components/ui'
 import {
   gradePawWrite,
@@ -10,12 +11,13 @@ import {
   pawReviewReady,
   pawWords,
   type Exercise,
+  type PawAnswer,
   type PawGrade,
   type PawStep,
 } from '@/domain/paw01'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
-import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { localeService } from '@/services/local/localeService'
 import { finishPawStep } from '@/services/local/progressService'
@@ -161,7 +163,7 @@ function Understanding({
   proof,
   onNext,
 }: {
-  question: Exclude<Exercise, { kind: 'write' }>
+  question: Extract<Exercise, { kind: 'read' | 'listen' }>
   proof: boolean
   onNext: (value: number) => void
 }) {
@@ -223,6 +225,39 @@ function Understanding({
   )
 }
 
+function Vocabulary({
+  exercise,
+  onNext,
+}: {
+  exercise: Extract<Exercise, { kind: 'match' }>
+  onNext: (value: boolean) => void
+}) {
+  const [hadMistake, setHadMistake] = useState<boolean | null>(null)
+  const question = useMemo(
+    () => ({
+      id: exercise.key,
+      type: 'L05' as const,
+      items: [],
+      pairs: exercise.words.map((id): [string, string] => {
+        const word = pawWords[id]!
+        return [word.jp, local(word.meaning)]
+      }),
+    }),
+    [exercise],
+  )
+
+  return (
+    <div className={styles.exercise}>
+      <AidContext.Provider value={NO_AID}>
+        <MatchExercise question={question} onDone={setHadMistake} />
+      </AidContext.Provider>
+      <Button block disabled={hadMistake === null} onClick={() => onNext(!hadMistake)}>
+        {t.common.continue}
+      </Button>
+    </div>
+  )
+}
+
 export function Paw01() {
   const { progress } = useAppState()
   const navigate = useNavigate()
@@ -231,7 +266,7 @@ export function Paw01() {
     return next === -1 ? paw01.steps.length : next
   })
   const [position, setPosition] = useState(0)
-  const [answers, setAnswers] = useState<(string | number)[]>([])
+  const [answers, setAnswers] = useState<PawAnswer[]>([])
   const [missed, setMissed] = useState(false)
   const current = paw01.steps[section]
   const waiting = current?.key === 'review' && !pawReviewReady(progress)
@@ -242,7 +277,7 @@ export function Paw01() {
   const back = () => navigate('/belajar')
   useEffect(() => () => audioService.stop(), [section, position])
 
-  const next = (answer: string | number) => {
+  const next = (answer: PawAnswer) => {
     if (!current) return
     const all = [...answers, answer]
     if (position + 1 < count) {
@@ -294,6 +329,8 @@ export function Paw01() {
             <Teaching card={card} onNext={() => setPosition(position + 1)} />
           ) : question?.kind === 'write' ? (
             <Writing key={question.key} question={question} proof={proof} onNext={next} />
+          ) : question?.kind === 'match' ? (
+            <Vocabulary key={question.key} exercise={question} onNext={next} />
           ) : question ? (
             <Understanding key={question.key} question={question} proof={proof} onNext={next} />
           ) : null}

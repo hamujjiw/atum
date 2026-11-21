@@ -11,6 +11,8 @@ export function checkPaw01(paw) {
   const learnedWords = new Set()
   const learnedPatterns = new Set()
   const exerciseIds = new Set()
+  const practiced = new Set()
+  const reviewed = new Set()
   const intendedPatterns = { identity: 'です', deny: 'じゃないです' }
 
   need(paw.id === 'paw-01', 'ID tidak tetap')
@@ -32,14 +34,16 @@ export function checkPaw01(paw) {
     'urutan jari, telapak, dan ulangan tidak lengkap',
   )
 
-  const checkLine = (line, context) => {
+  const checkLine = (line, context, practice = false) => {
     need(
       keysOnly(line, ['pattern', 'predicate', 'topic']),
       `${context}: gunakan rujukan, bukan teks Jepang bebas`,
     )
     need(learnedPatterns.has(line.pattern), `${context}: pola belum diajarkan: ${line.pattern}`)
-    for (const word of [line.topic, line.predicate])
+    for (const word of [line.topic, line.predicate]) {
       need(learnedWords.has(word), `${context}: kata belum diajarkan: ${word}`)
+      if (practice) practiced.add(word)
+    }
   }
 
   for (const step of paw.steps) {
@@ -88,13 +92,24 @@ export function checkPaw01(paw) {
             `${q.key}: peran atau topik belum diajarkan`,
           )
         if (q.npc) checkLine(q.npc, q.key)
-      } else {
-        need(['read', 'listen'].includes(q.kind), `${q.key}: tipe soal tidak dikenal`)
+      } else if (q.kind === 'match') {
+        need(keysOnly(q, ['key', 'kind', 'words']), `${q.key}: gunakan rujukan kosakata`)
+        need(
+          q.words.length >= 2 && new Set(q.words).size === q.words.length,
+          `${q.key}: kelompok kosakata tidak valid`,
+        )
+        for (const word of q.words) {
+          need(learnedWords.has(word), `${q.key}: kata belum diajarkan: ${word}`)
+          if (step.key === 'review') reviewed.add(word)
+          else practiced.add(word)
+        }
+      } else if (q.kind === 'read' || q.kind === 'listen') {
         need(
           keysOnly(q, ['key', 'kind', 'lines', 'choices', 'answer']),
           `${q.key}: gunakan materi terstruktur`,
         )
-        for (const line of [...q.lines, ...q.choices.flat()]) checkLine(line, q.key)
+        for (const line of q.lines) checkLine(line, q.key, step.key !== 'review')
+        for (const line of q.choices.flat()) checkLine(line, q.key)
         const signature = (lines) =>
           lines?.map(({ pattern, topic, predicate }) => [pattern, topic, predicate]).join(';')
         need(
@@ -105,7 +120,7 @@ export function checkPaw01(paw) {
           new Set(q.choices.map(signature)).size === q.choices.length,
           `${q.key}: pilihan kembar`,
         )
-      }
+      } else need(false, `${q.key}: tipe soal tidak dikenal`)
     }
     if (step.key === 'palm' || step.key === 'review') {
       need(step.cards.length === 0, `${step.key}: bukti tanpa contoh`)
@@ -118,5 +133,9 @@ export function checkPaw01(paw) {
     }
   }
   need(learnedWords.size === words.size, 'semua kosakata perlu kartu')
+  for (const word of words) {
+    need(practiced.has(word), `kata belum dilatih: ${word}`)
+    need(reviewed.has(word), `kata belum diulang: ${word}`)
+  }
   return problems
 }
