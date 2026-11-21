@@ -673,12 +673,22 @@ export const progressService: ProgressService = {
     })
   },
 
-  async restoreWord(itemId, previous) {
+  async restoreWord(itemId, previous, previousWord) {
     const state = store.getState()
     const items = { ...state.srs.items }
     if (previous) items[itemId] = previous
     else delete items[itemId]
-    store.replace({ ...state, srs: { ...state.srs, items } })
+    const words = { ...state.srs.words }
+    if (previousWord) words[itemId] = previousWord
+    else delete words[itemId]
+    store.replace({
+      ...state,
+      srs: {
+        ...state.srs,
+        items,
+        ...(state.srs.words || previousWord ? { words } : {}),
+      },
+    })
   },
 
   async completeStageExam(result) {
