@@ -80,6 +80,18 @@
   min-height: 0;
 }
 
+.achievement {
+  white-space: normal;
+  text-align: center;
+}
+
+.earnings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .full {
   display: grid;
   gap: var(--space-1);
@@ -213,6 +225,14 @@
 
   .compact.calm .daily {
     animation-delay: 0ms;
+  }
+
+  .daily[data-koban-daily='still'] {
+    animation: none;
+  }
+
+  .daily[data-koban-daily='still'] i {
+    transition: none;
   }
 }
 

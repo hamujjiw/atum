@@ -232,7 +232,7 @@ test('cerita: animasi koban di layar selesai, tidak tampil saat diulang tanpa ko
     await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
     if (round === 1) {
       await expect(anim(page, 'play')).toHaveCount(1)
-      await expect(page.getByText('+5 koban')).toBeVisible()
+      await expect(page.getByText('+5 koban', { exact: true })).toBeVisible()
       await fitsEverywhere(page, 'cerita selesai')
       await page.setViewportSize({ width: 1280, height: 800 })
     } else {

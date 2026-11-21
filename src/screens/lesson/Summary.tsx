@@ -247,6 +247,7 @@ export function Summary({
               compact
               gained={outcome.kobanGained}
               today={outcome.kobanToday}
+              before={outcome.kobanBefore}
               capped={outcome.kobanCapped}
             />
           )}

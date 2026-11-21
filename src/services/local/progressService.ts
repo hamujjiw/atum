@@ -174,6 +174,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     kobanGained: given.gained,
     kobanCapped: given.capped,
     kobanToday: kobanToday(given.closet, today),
+    kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
 }

@@ -47,7 +47,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const [rewards, setRewards] = useState<Reward[]>([])
   const [koban, setKoban] = useState<Pick<
     Outcome,
-    'kobanGained' | 'kobanCapped' | 'kobanToday'
+    'kobanGained' | 'kobanCapped' | 'kobanToday' | 'kobanBefore'
   > | null>(null)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
   if (!story || !choices) return null
@@ -187,6 +187,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
               compact
               gained={koban.kobanGained}
               today={koban.kobanToday}
+              before={koban.kobanBefore}
               capped={koban.kobanCapped}
             />
           )}
