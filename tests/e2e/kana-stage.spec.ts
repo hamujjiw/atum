@@ -100,6 +100,8 @@ test('new learner studies a section, then completes the independent kana test', 
     evidence,
   )
   await expect(heading(page, 'Kana lulus')).toBeVisible()
+  expect((await saved(page)).srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
+  expect((await saved(page)).srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
   await expect(tap(page, 'Mulai dari dasar')).toBeVisible()
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
@@ -150,6 +152,7 @@ test('migrated learner keeps prior progress but old kana SRS and placement canno
   await tap(page, 'Lanjutkan pelajaran').click()
   await expect(page).toHaveURL(/\/belajar$/)
   expect((await saved(page)).progress.lessons).toEqual(migrated.progress.lessons)
+  expect((await saved(page)).srs.items['kana:hira:a']).toEqual(sample)
 })
 
 test('kana question fits a 375 × 660 viewport and accepts IME composition', async ({ page }) => {

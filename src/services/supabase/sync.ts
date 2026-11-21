@@ -1,9 +1,10 @@
 import type { Session, User } from '@supabase/supabase-js'
 import { mergeClosets, normalizeCloset } from '@/domain/closet'
-import { mergeKanaProgress } from '@/domain/kanaGate'
+import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
+import { seedKanaReview } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
@@ -285,7 +286,11 @@ export function createSync(supabase: SupabaseClient) {
         local.auth.status === 'guest' && !local.demo.admin ? local.progress.kana : undefined
       const kana = mergeKanaProgress(next.progress.kana, guestKana)
       const kanaChanged = JSON.stringify(kana) !== JSON.stringify(next.progress.kana)
-      if (kanaChanged) next.progress = { ...next.progress, kana }
+      if (kanaChanged) {
+        next.progress = { ...next.progress, kana }
+        if (kanaPassed(kana))
+          next.srs = { ...next.srs, items: seedKanaReview(next.srs.items, Date.now()) }
+      }
       apply(next)
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan

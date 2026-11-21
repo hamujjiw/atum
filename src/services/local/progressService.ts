@@ -78,6 +78,15 @@ function knownItem(level: number, now: number, index: number, spread = 12): SrsI
 /** Paling banyak sekitar 25 butir lama jatuh tempo per hari. */
 const MAX_DUE_PER_DAY = 25
 
+export function seedKanaReview(items: Record<string, SrsItem>, now: number) {
+  const missing = ALL_KANA_IDS.filter((id) => !items[id])
+  if (!missing.length) return items
+  const next = { ...items }
+  const spread = Math.max(12, Math.ceil(missing.length / MAX_DUE_PER_DAY))
+  missing.forEach((id, index) => (next[id] = knownItem(3, now, index, spread)))
+  return next
+}
+
 /** Latihan Ulangan memberi koban kalau minimal sebanyak ini butirnya benar-benar jatuh tempo. */
 const REVIEW_DUE_FOR_KOBAN = 5
 
@@ -187,7 +196,10 @@ export const progressService: ProgressService = {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
     const state = store.getState()
     const result = gradeKanaAttempt(state.progress.kana, groups, answers)
-    store.replace({ ...state, progress: { ...state.progress, kana: result.progress } })
+    const srs = kanaPassed(result.progress)
+      ? { ...state.srs, items: seedKanaReview(state.srs.items, Date.now()) }
+      : state.srs
+    store.replace({ ...state, srs, progress: { ...state.progress, kana: result.progress } })
     return result.missed
   },
 
