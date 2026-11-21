@@ -498,13 +498,16 @@
 }
 
 .tip {
+  --tip-shift: clamp(calc(-1 * var(--tip-x)), -50%, calc(var(--u) * 358 - var(--tip-x) - 100%));
+
   position: absolute;
+  left: var(--tip-x);
   z-index: 2;
   display: flex;
   align-items: center;
   min-height: 40px;
-  max-width: calc(var(--u) * 200);
-  padding: 4px 12px;
+  max-width: calc(var(--u) * 326);
+  padding: var(--space-1) var(--space-2);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-small);
   background: var(--color-surface);
@@ -515,7 +518,7 @@
   text-align: center;
   text-wrap: balance;
   width: max-content;
-  transform: translate(-50%, -100%);
+  transform: translate(var(--tip-shift), -100%);
   animation: bob 1.8s ease-in-out infinite;
   pointer-events: none;
 }
@@ -524,7 +527,7 @@
 .tip::after {
   position: absolute;
   bottom: -14px;
-  left: 50%;
+  left: calc(-1 * var(--tip-shift));
   width: 24px;
   height: 14px;
   margin-left: -12px;
@@ -864,11 +867,11 @@
 @keyframes bob {
   0%,
   100% {
-    transform: translate(-50%, -100%);
+    transform: translate(var(--tip-shift), -100%);
   }
 
   50% {
-    transform: translate(-50%, calc(-100% - 6px));
+    transform: translate(var(--tip-shift), calc(-100% - 6px));
   }
 }
 

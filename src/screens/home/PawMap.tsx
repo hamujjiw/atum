@@ -1,4 +1,12 @@
-import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import {
+  Fragment,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from 'react'
 import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
@@ -369,10 +377,12 @@ function UnitBlock({
           <span
             className={styles.tip}
             data-toe-index={current.index}
-            style={{
-              left: `calc(var(--u) * ${toePosition(current.index).x})`,
-              top: `calc(var(--u) * ${toePosition(current.index).y - 44})`,
-            }}
+            style={
+              {
+                '--tip-x': `calc(var(--u) * ${toePosition(current.index).x})`,
+                top: `calc(var(--u) * ${toePosition(current.index).y - 44})`,
+              } as CSSProperties
+            }
             aria-hidden="true"
           >
             {t.home.pawTopic(current.index + 1, current.meta.title)}

@@ -6,9 +6,89 @@ import { expectNoHorizontalScroll } from './helpers'
 const NOW = 1_800_000_000_000
 const TODAY = new Date(NOW).toISOString().slice(0, 10)
 const SIZES = [360, 375, 390, 412, 430]
+const SHOTS = process.env.SHOTS
 
 test.describe('Top bar and wardrobe', () => {
   test.use({ viewport: { width: 375, height: 660 }, timezoneId: 'UTC' })
+
+  test('mobile stats share a centre line and the first paw bubble stays inside the map', async ({
+    page,
+  }, testInfo) => {
+    const now = Date.now()
+    const state = accountState('new', now)
+    Object.assign(state.user!.stats, {
+      xpTotal: 300,
+      streakCurrent: 6,
+      streakLongest: 6,
+      lastGoalDate: new Date(now).toISOString().slice(0, 10),
+    })
+    state.user!.closet!.earned = 300
+    await seedAccount(page, state)
+    await page.goto('/belajar')
+    const header = page.getByRole('banner')
+    const streak = header.getByRole('button', { name: 'Streak 6 hari' })
+    const xp = header.locator('[data-reward-target="xp"]')
+    const shop = header.getByRole('link', { name: /^Toko, 300 koban/ })
+    await expect(shop).toBeVisible()
+    await expect(shop.locator('[class*="hop"]')).toHaveCount(0)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 660 })
+      const icons = [
+        streak.locator('svg'),
+        xp.locator('svg'),
+        shop.locator('svg').nth(0),
+        shop.locator('svg').nth(1),
+      ]
+      const centers = await Promise.all(
+        icons.map(async (icon) => {
+          const box = await icon.boundingBox()
+          return box!.y + box!.height / 2
+        }),
+      )
+      expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(1)
+      const boxes = await Promise.all([streak, xp, shop].map((el) => el.boundingBox()))
+      const gaps = boxes.slice(1).map((box, i) => box!.x - boxes[i]!.x - boxes[i]!.width)
+      expect(Math.abs(gaps[0]! - gaps[1]!)).toBeLessThan(1)
+      expect(await header.evaluate((el) => el.getBoundingClientRect().height)).toBe(64)
+      const tip = page.locator('[data-toe-index="0"]').first()
+      await expect(tip).toBeVisible()
+      const tipBox = await tip.boundingBox()
+      expect(tipBox!.x).toBeGreaterThanOrEqual(0)
+      expect(tipBox!.x + tipBox!.width).toBeLessThanOrEqual(width)
+      expect(
+        await tip.evaluate((el) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return range.getClientRects().length
+        }),
+      ).toBe(1)
+      const hostLine = page.getByText('Sudah 6 hari berturut\u2011turut. Lanjutkan!', {
+        exact: true,
+      })
+      expect(
+        await hostLine.evaluate((el) => {
+          const word = 'berturut\u2011turut'
+          const start = el.textContent!.indexOf(word)
+          const range = document.createRange()
+          range.setStart(el.firstChild!, start)
+          range.setEnd(el.firstChild!, start + word.length)
+          return range.getClientRects().length
+        }),
+      ).toBe(1)
+      await expectNoHorizontalScroll(page)
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate(
+          (theme) => document.documentElement.setAttribute('data-theme', theme),
+          theme,
+        )
+        if (SHOTS)
+          await page.screenshot({
+            path: `${SHOTS}/${testInfo.project.name}-mobile-xp-${width}-${theme}.png`,
+          })
+      }
+    }
+  })
 
   for (const lang of ['id', 'en'] as const) {
     test.describe(lang, () => {
@@ -72,10 +152,16 @@ test.describe('Top bar and wardrobe', () => {
       await page.goto('/belajar')
       const header = page.locator('header')
       await expect(header.getByText('Profil', { exact: true })).toHaveCount(0)
-      // XP and the daily target have a named destination, not unlabeled numbers in the bar.
       await expect(header.getByText('Total XP', { exact: true })).toHaveCount(0)
-      const profile = header.getByRole('link', { name: /^Profil, .+, \d+ XP$/ })
+      const profile = header.getByRole('link', { name: /^Profil, / })
       await expect(profile.locator('svg')).toBeVisible()
+      const xp = header.locator('[data-reward-target="xp"]')
+      const xpAmount = migrated ? '155' : '0'
+      await expect(xp).toHaveCount(1)
+      await expect(xp).toHaveAttribute('aria-label', `${xpAmount} XP`)
+      await expect(xp).toHaveText(xpAmount)
+      await expect(xp.locator('svg')).toBeVisible()
+      await expect(profile.locator('[data-reward-target="xp"]')).toHaveCount(0)
       const streak = header.getByRole('button', { name: `Streak ${migrated ? 3 : 0} hari` })
       const balance = migrated ? 24 : 0
       const shop = header.getByRole('link', { name: `Toko, ${balance} koban`, exact: true })
@@ -93,6 +179,9 @@ test.describe('Top bar and wardrobe', () => {
       }
       for (const width of SIZES) {
         await page.setViewportSize({ width, height: 660 })
+        await expect(xp).toBeVisible()
+        const row = await Promise.all([profile, streak, xp, shop].map((el) => el.boundingBox()))
+        expect(new Set(row.map((box) => box!.y)).size).toBe(1)
         await expectNoHorizontalScroll(page)
       }
       await streak.click()
@@ -148,7 +237,7 @@ test.describe('Top bar and wardrobe', () => {
       }
     })
 
-    test(`${account}: XP still lands at the visible profile destination`, async ({ page }) => {
+    test(`${account}: XP lands at the visible lightning counter`, async ({ page }) => {
       await page.clock.setFixedTime(NOW)
       const state = accountState(account, NOW)
       state.user!.stats.xpTotal = 155
@@ -161,11 +250,14 @@ test.describe('Top bar and wardrobe', () => {
         await router.navigate('/belajar', { state: { rewards: [{ kind: 'xp', amount: 10 }] } })
       })
       const header = page.locator('header')
-      await expect(header.getByRole('link', { name: /145 XP$/ })).toBeVisible()
-      await expect(header.locator('[data-reward-target="xp"]')).toBeVisible()
+      const xp = header.locator('[data-reward-target="xp"]')
+      await expect(xp).toHaveAttribute('aria-label', '145 XP')
+      await expect(xp).toHaveText('145')
+      await expect(xp.locator('svg')).toBeVisible()
       const rewardStatus = page.getByRole('status').filter({ hasText: 'Dapat 10 XP' })
       await expect(rewardStatus).toBeAttached()
-      await expect(header.getByRole('link', { name: /155 XP$/ })).toBeVisible({ timeout: 10_000 })
+      await expect(xp).toHaveAttribute('aria-label', '155 XP', { timeout: 10_000 })
+      await expect(xp).toHaveText('155')
       // The landing marker only appears when a visible target was actually reached.
       await expect(page.getByText('+10 XP', { exact: true })).toBeVisible()
       await expect(rewardStatus).toHaveCount(0, { timeout: 10_000 })
