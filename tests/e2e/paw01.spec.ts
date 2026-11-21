@@ -76,7 +76,8 @@ async function matchWords(page: Page, step: string) {
     await expect(page.locator('ruby, [lang="ja-Latn"]')).toHaveCount(0)
     for (const key of question.words) {
       const word = pawWords[key]!
-      await button(page, word.jp).click()
+      const kanaName = new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u')
+      await page.getByRole('button', { name: kanaName }).click()
       await button(page, word.meaning.id).click()
     }
     await forward(page)
@@ -104,8 +105,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
-      stats: { lessonsCompleted: 1, streakCurrent: 1, lastGoalDate: localDate(today) },
-      history: { [localDate(today)]: { lessons: 1, reviews: 0 } },
+      stats: { lessonsCompleted: 1, streakCurrent: 1, lastGoalDate: localDate(today.getTime()) },
+      history: { [localDate(today.getTime())]: { lessons: 1, reviews: 0 } },
     })
   await forward(page)
   await choose(page, 'Saya bukan guru.')
@@ -179,7 +180,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
       stats: { streakCurrent: 2 },
-      history: { [localDate(tomorrow)]: { lessons: 1, reviews: 25 } },
+      history: { [localDate(tomorrow.getTime())]: { lessons: 1, reviews: 25 } },
     })
 })
 

@@ -98,7 +98,7 @@ export function pawCorrection(question: Write, value: string) {
   const word = role && pawWords[role]
   if (!word) return undefined
 
-  const pattern = question.target === 'deny' ? 'deny' : 'identity'
+  const pattern: Pattern = question.target === 'deny' ? 'deny' : 'identity'
   const predicate = parsed && givenRole === role ? parsed.predicate : word.jp
   const topic = parsed?.topic ?? (question.target === 'topic' ? pawWords.self!.jp : undefined)
   const { topic: particle, ending } = paw01.patterns[pattern]
