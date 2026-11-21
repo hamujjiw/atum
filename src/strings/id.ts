@@ -27,6 +27,10 @@ interface IntroSlide {
 }
 
 export const t = {
+  maintenance: {
+    title: 'Atum lagi diperbaiki',
+    body: 'Ada perbaikan dan pembaruan. Balik lagi sebentar lagi.',
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',

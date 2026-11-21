@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [react()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __MAINTENANCE_LOCK__: JSON.stringify(
+      process.env.MAINTENANCE_LOCK === 'on' ||
+        (process.env.VERCEL_ENV === 'production' && process.env.MAINTENANCE_LOCK !== 'off'),
+    ),
   },
   resolve: {
     alias: {
