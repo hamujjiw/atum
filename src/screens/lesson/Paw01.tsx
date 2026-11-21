@@ -119,10 +119,12 @@ function Teaching({ card, onNext }: { card: PawStep['cards'][number]; onNext: ()
 function Writing({
   question,
   proof,
+  onMistake,
   onNext,
 }: {
   question: Extract<Exercise, { kind: 'write' }>
   proof: boolean
+  onMistake: () => void
   onNext: (value: string) => void
 }) {
   const id = useId()
@@ -134,8 +136,12 @@ function Writing({
       className={styles.exercise}
       onSubmit={(event) => {
         event.preventDefault()
-        if (!grade && value.trim()) setGrade(gradePawWrite(question, value))
-        else if (grade?.status === 'correct' || (grade?.status === 'retry' && proof)) onNext(value)
+        if (!grade && value.trim()) {
+          const result = gradePawWrite(question, value)
+          if (result.status === 'retry') onMistake()
+          setGrade(result)
+        } else if (grade?.status === 'correct' || (grade?.status === 'retry' && proof))
+          onNext(value)
         else if (grade) setGrade(null)
       }}
     >
@@ -181,10 +187,12 @@ function Writing({
 function Understanding({
   question,
   proof,
+  onMistake,
   onNext,
 }: {
   question: Extract<Exercise, { kind: 'read' | 'listen' }>
   proof: boolean
+  onMistake: () => void
   onNext: (value: number) => void
 }) {
   const [selected, setSelected] = useState<number | null>(null)
@@ -231,8 +239,10 @@ function Understanding({
         disabled={selected === null}
         onClick={() => {
           if (selected === null) return
-          if (!checked) setChecked(true)
-          else if (correct || proof) onNext(selected)
+          if (!checked) {
+            if (!correct) onMistake()
+            setChecked(true)
+          } else if (correct || proof) onNext(selected)
           else {
             setChecked(false)
             setSelected(null)
@@ -288,6 +298,7 @@ export function Paw01() {
   const [position, setPosition] = useState(0)
   const [answers, setAnswers] = useState<PawAnswer[]>([])
   const [missed, setMissed] = useState(false)
+  const [hadMistake, setHadMistake] = useState(false)
   const current = paw01.steps[section]
   const waiting = current?.key === 'review' && !pawReviewReady(progress)
   const card = current?.cards[position]
@@ -295,19 +306,24 @@ export function Paw01() {
   const proof = current?.key === 'palm' || current?.key === 'review'
   const count = current ? current.cards.length + current.exercises.length : 0
   const back = () => navigate('/belajar')
+  const markMistake = () => setHadMistake(true)
   useEffect(() => () => audioService.stop(), [section, position])
 
   const next = (answer: PawAnswer) => {
     if (!current) return
     const all = [...answers, answer]
+    const stepHadMistake = hadMistake || answer === false
     if (position + 1 < count) {
+      setHadMistake(stepHadMistake)
       setAnswers(all)
       setPosition(position + 1)
-    } else if (finishPawStep(current, all)) {
+    } else if (finishPawStep(current, all, stepHadMistake)) {
+      setHadMistake(false)
       setAnswers([])
       setPosition(0)
       setSection(section + 1)
     } else {
+      setHadMistake(stepHadMistake)
       setMissed(true)
     }
   }
@@ -348,11 +364,23 @@ export function Paw01() {
           ) : card ? (
             <Teaching card={card} onNext={() => setPosition(position + 1)} />
           ) : question?.kind === 'write' ? (
-            <Writing key={question.key} question={question} proof={proof} onNext={next} />
+            <Writing
+              key={question.key}
+              question={question}
+              proof={proof}
+              onMistake={markMistake}
+              onNext={next}
+            />
           ) : question?.kind === 'match' ? (
             <Vocabulary key={question.key} exercise={question} onNext={next} />
           ) : question ? (
-            <Understanding key={question.key} question={question} proof={proof} onNext={next} />
+            <Understanding
+              key={question.key}
+              question={question}
+              proof={proof}
+              onMistake={markMistake}
+              onNext={next}
+            />
           ) : null}
         </div>
       </main>

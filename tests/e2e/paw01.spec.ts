@@ -3,6 +3,7 @@ import { accountState, type Account } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
 import { gradePawWrite, paw01, pawWords, type Write } from '../../src/domain/paw01.ts'
 import { localDate } from '../../src/domain/dates.ts'
+import { XP } from '../../src/domain/goals.ts'
 import { checkPaw01 } from '../../scripts/check-paw01.mjs'
 
 const path = '/pelajaran/paw-01'
@@ -99,18 +100,30 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await forward(page)
   await expect(page.getByText('わたしはがくせいです')).toBeVisible()
   await expect(page.locator('ruby, [lang="ja-Latn"]')).toHaveCount(0)
+  await button(page, 'Saya adalah guru.').click()
+  await check(page)
+  await expect(page.getByRole('status')).not.toHaveText('Benar!')
+  await button(page, 'Coba lagi').click()
   await choose(page, 'Saya adalah mahasiswa.')
   await choose(page, 'Saya adalah guru.')
   await expect(heading(page, 'Sangkal sebuah peran')).toBeVisible()
   await expect
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
-      stats: { lessonsCompleted: 1, streakCurrent: 1, lastGoalDate: localDate(today.getTime()) },
+      stats: {
+        lessonsCompleted: 1,
+        streakCurrent: 1,
+        lastGoalDate: localDate(today.getTime()),
+        xpTotal: XP.lesson,
+      },
       history: { [localDate(today.getTime())]: { lessons: 1, reviews: 0 } },
     })
   await forward(page)
   await choose(page, 'Saya bukan guru.')
   await choose(page, 'Saya bukan guru.')
+  await expect
+    .poll(() => server.tables.progress.get(profile.id)?.lessons['paw-01:two'])
+    .toMatchObject({ xpEarned: XP.lesson + XP.perfectBonus })
   await write(page, 'リナです')
   await write(page, '私は先生じゃないです。')
   for (let index = 0; index < 5; index++) await forward(page)
@@ -158,6 +171,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
       'paw-01:palm': { sessionsDone: 1, bestAccuracy: 2 / 3 },
+      'paw-01:four': { xpEarned: XP.lesson },
     })
   await page.reload()
   await expect(page.getByText('Besok, coba lagi dengan tugas yang berbeda.')).toBeVisible()

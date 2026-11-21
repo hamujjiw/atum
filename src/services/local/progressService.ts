@@ -189,7 +189,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   return { nextState, outcome }
 }
 
-export function finishPawStep(step: PawStep, answers: readonly PawAnswer[]) {
+export function finishPawStep(step: PawStep, answers: readonly PawAnswer[], hadMistake: boolean) {
   const correct = step.exercises.map((question, index) => {
     const answer = answers[index]
     return question.kind === 'write'
@@ -221,7 +221,7 @@ export function finishPawStep(step: PawStep, answers: readonly PawAnswer[]) {
   const { nextState, outcome } = applyActivity(
     state,
     {
-      xp: review ? reviewXp(recalled) : lessonXp(correct.every(Boolean)),
+      xp: review ? reviewXp(recalled) : lessonXp(!hadMistake && correct.every(Boolean)),
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
       reviews: review ? reviewed : 0,
       newItemIds: [],
