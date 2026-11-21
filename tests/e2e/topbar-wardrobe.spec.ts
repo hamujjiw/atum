@@ -33,6 +33,8 @@ test.describe('Top bar and wardrobe', () => {
           const amount = shop.getByTitle(`${full} koban`)
           await expect(amount).toBeVisible()
           await expect(amount).toHaveText(lang === 'id' ? /987,7\s?jt/ : '987.7M')
+          await expect(shop).toHaveText(lang === 'id' ? /\s*987,7\s?jt\s*/ : '987.7M')
+          await expect(shop.getByText(name, { exact: true })).toHaveCount(0)
           const singleLine = await amount.locator('span').evaluate((element) => {
             const range = document.createRange()
             range.selectNodeContents(element)

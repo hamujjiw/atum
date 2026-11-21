@@ -51,7 +51,7 @@ export function StatsBar({
           <Icon name="flame" size={26} />
           <span data-reward-target="streak">{formatNumber(streak)}</span>
         </button>
-        <ShopButton showLabel={false} />
+        <ShopButton />
       </div>
     </header>
   )

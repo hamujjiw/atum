@@ -193,7 +193,7 @@ Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPil
 
 ### Identitas
 
-Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan ikon Profil. Di bawah 1024 px, bar atas dan bar tab memakai ikon dan angka bila perlu, tanpa label teks terlihat. Nama aksesibel tetap ada, dan tab aktif berwarna utama dengan latar pil lembut. Menu desktop tetap menampilkan label di samping ikon.
+Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan ikon Profil. Bar statistik atas di HP maupun desktop, serta bar tab di bawah 1024 px, memakai ikon dan angka bila perlu, tanpa label teks terlihat. Nama aksesibel tetap ada, dan tab aktif berwarna utama dengan latar pil lembut. Menu desktop tetap menampilkan label di samping ikon, semuanya dengan tipografi yang seragam.
 
 ### Tombol gaya mochi
 
