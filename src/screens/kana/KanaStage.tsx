@@ -395,7 +395,7 @@ function KanaPrompt({
               {question.answer}
             </Jp>
             <div
-              className={cx(exercise.list, styles.audioOptions)}
+              className={cx(exercise.list, styles.answer)}
               role="group"
               aria-label={t.questions.yourAnswer}
             >
@@ -433,7 +433,7 @@ function KanaPrompt({
             </Speech>
             <input
               {...input}
-              className={exercise.typeInput}
+              className={cx(exercise.typeInput, styles.answer)}
               lang="ja"
               value={value}
               aria-labelledby="kana-prompt"

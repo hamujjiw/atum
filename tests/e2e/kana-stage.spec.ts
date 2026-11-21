@@ -246,6 +246,7 @@ for (const [viewportWidth, viewportHeight] of [
     await expect(page.getByText(`Hiragana · ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
     const input = page.getByRole('textbox')
     await expect(input).toBeEnabled()
+    await expectTypingLayout(page)
     await input.pressSequentially('SAKA')
     await expect(input).toHaveValue('さか')
     await audio.click()
@@ -274,6 +275,7 @@ async function answerQuestions(
       await expect(page.getByText(q.answer, { exact: true })).toBeVisible()
       await tap(page, `Putar pilihan ${choice}`).click()
     } else {
+      await expectTypingLayout(page)
       await tap(page, 'Putar audio').click()
       const answer = index === failAt ? 'satta' : q.answer === 'パーティー' ? 'pa-thi-' : q.answer
       const input = page.getByRole('textbox')
@@ -282,4 +284,23 @@ async function answerQuestions(
     }
     await tap(page, 'Lanjut').click()
   }
+}
+
+async function expectTypingLayout(page: Page) {
+  const bubble = tap(page, 'Putar audio').locator('..')
+  const input = page.getByRole('textbox')
+  const title = heading(page, 'Dengar, lalu ketik')
+  const progress = page.getByRole('banner')
+  const action = tap(page, 'Lanjut')
+  await expect(input).toBeInViewport({ ratio: 1 })
+  const [promptBox, inputBox, titleBox, headerBox, actionBox] = await Promise.all(
+    [bubble, input, title, progress, action].map((element) => element.boundingBox()),
+  )
+  if (!promptBox || !inputBox || !titleBox || !headerBox || !actionBox)
+    throw new Error('The typing prompt, answer and controls must be visible')
+
+  expect(inputBox.y - (promptBox.y + promptBox.height)).toBeGreaterThanOrEqual(28)
+  const contentMiddle = (titleBox.y + inputBox.y + inputBox.height) / 2
+  const availableMiddle = (headerBox.y + headerBox.height + actionBox.y) / 2
+  expect(Math.abs(contentMiddle - availableMiddle)).toBeLessThan(24)
 }
