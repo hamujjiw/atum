@@ -33,6 +33,10 @@ export const t: Strings = {
       clarify: 'Try one short sentence with only the name or role the prompt asks for.',
     },
   },
+  maintenance: {
+    title: 'Atum is being fixed',
+    body: "We're making fixes and updates. Come back soon.",
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',

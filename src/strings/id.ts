@@ -52,6 +52,10 @@ export const t = {
         'Coba ulang dalam satu kalimat singkat. Sebutkan hanya nama atau peran yang diminta.',
     },
   },
+  maintenance: {
+    title: 'Atum lagi diperbaiki',
+    body: 'Ada perbaikan dan pembaruan. Balik lagi sebentar lagi.',
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
