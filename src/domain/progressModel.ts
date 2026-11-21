@@ -1,3 +1,5 @@
+import type { KanaProgress } from './kanaGate'
+
 export interface LessonProgress {
   completedAt: number | null
   bestAccuracy: number
@@ -26,6 +28,7 @@ export interface ProgressDoc {
   lessons: Record<string, LessonProgress>
   units: Record<string, UnitProgress>
   placement: { result: string; takenAt: number } | null
+  kana?: KanaProgress
   guestLessonUsed: boolean
   /** Akurasi sesi pelajaran terakhir. Di bawah 70%, sesi berikutnya menambah soal ulang. */
   lastAccuracy?: number

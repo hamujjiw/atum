@@ -46,7 +46,11 @@ function resetCurriculum(state: AppState): AppState {
       contentVersion: CURRICULUM_VERSION,
       onboarding: null,
     },
-    progress: { ...emptyProgress(), guestLessonUsed: state.progress.guestLessonUsed },
+    progress: {
+      ...emptyProgress(),
+      kana: state.progress.kana,
+      guestLessonUsed: state.progress.guestLessonUsed,
+    },
     srs: { items: {}, words: {}, kanji: {} },
   }
 }

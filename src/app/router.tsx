@@ -8,6 +8,7 @@ import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
 import { KanaSession } from '@/screens/kana/KanaSession'
 import { KanaTable } from '@/screens/kana/KanaTable'
+import { KanaStage } from '@/screens/kana/KanaStage'
 import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
@@ -33,6 +34,8 @@ import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
 import { AppShell } from './AppShell'
 import {
+  KanaLearningEntry,
+  RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
   RequireSignedOut,
@@ -67,7 +70,14 @@ const routes: RouteObject[] = [
           {
             element: <TabLayout />,
             children: [
-              { path: 'belajar', element: <Home /> },
+              {
+                path: 'belajar',
+                element: (
+                  <KanaLearningEntry>
+                    <Home />
+                  </KanaLearningEntry>
+                ),
+              },
               { path: 'ulangan', element: <Review /> },
               { path: 'kana', element: <KanaTable /> },
               { path: 'kata', element: <WordBoard /> },
@@ -77,13 +87,22 @@ const routes: RouteObject[] = [
               { path: 'kota', element: <CityPicker /> },
             ],
           },
-          { path: 'tiba', element: <Arrival /> },
-          { path: 'tes', element: <Placement /> },
-          { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
-          { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
-          { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
-          { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
-          { path: 'tiket/:city', element: <TicketRoute /> },
+          { path: 'persiapan-kana', element: <KanaStage /> },
+          { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
+          { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
+          { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
+          {
+            element: <RequireKana />,
+            children: [
+              { path: 'tiba', element: <Arrival /> },
+              { path: 'tes', element: <Placement /> },
+              { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
+              { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
+              { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
+              { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
+              { path: 'tiket/:city', element: <TicketRoute /> },
+            ],
+          },
           { path: 'ngobrol', element: <ChatRoute /> },
           { path: 'ngobrol/kafe', element: <CafeRoute /> },
           { path: 'surat/:id', element: <LetterRoute /> },

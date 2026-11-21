@@ -1,7 +1,11 @@
 import { useLayoutEffect, useRef, type ChangeEvent, type CompositionEvent } from 'react'
 import { toKana } from '@/domain/romaji'
 
-export function useKanaInput(onChange: (value: string) => void, katakana = false) {
+export function useKanaInput(
+  onChange: (value: string) => void,
+  katakana = false,
+  options: { preserveKana?: boolean } = {},
+) {
   const composing = useRef(false)
   const selection = useRef<{
     input: HTMLInputElement
@@ -19,7 +23,7 @@ export function useKanaInput(onChange: (value: string) => void, katakana = false
 
   const convert = (input: HTMLInputElement) => {
     const raw = input.value
-    const kana = (text: string) => toKana(text, { katakana })
+    const kana = (text: string) => toKana(text, { ...options, katakana })
     selection.current = {
       input,
       start: kana(raw.slice(0, input.selectionStart ?? raw.length)).length,

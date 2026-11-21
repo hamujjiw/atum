@@ -142,11 +142,11 @@ export const t: Strings = {
     recommended: 'Recommended',
     kanaTitle: 'How well do you know the Japanese characters?',
     kana: {
-      none: { name: 'Not at all', detail: 'Start with everyday words, with romaji to help' },
-      hiragana: { name: 'I can read hiragana', detail: 'Character test, then a basic vocab test' },
+      none: { name: 'Not at all', detail: 'Learn hiragana and katakana' },
+      hiragana: { name: 'I can read hiragana', detail: 'Keep learning with katakana' },
       both: {
         name: 'I can read hiragana and katakana',
-        detail: 'Character test, then a basic vocab test',
+        detail: 'Try the kana test',
       },
     },
   },
@@ -162,6 +162,57 @@ export const t: Strings = {
     settingTitle: 'Learning goal',
   },
 
+  kanaGate: {
+    title: 'Kana first',
+    intro: 'Read and type hiragana and katakana to unlock paws.',
+    learn: 'Learn kana',
+    test: 'Kana test',
+    tryAgain: 'Retest this section',
+    passed: 'Kana passed',
+    notYet: 'Practice these sections again',
+    basics: 'Start with the basics',
+    findLevel: 'Find your level',
+    resume: 'Resume lessons',
+    back: 'Back',
+    read: 'Choose the matching audio',
+    type: 'Listen and type',
+    hear: 'Play audio',
+    playOption: (n: number) => `Play option ${n}`,
+    option: (n: number) => `Pick ${n}`,
+    checkGroup: 'Check this section',
+    doneGroup: 'Passed',
+    progress: (n: number, total: number) => `${n} of ${total}`,
+    questions: (n: number) => `${n} reading and typing questions. Turn sound on.`,
+    script: { hira: 'Hiragana', kata: 'Katakana' },
+    groups: {
+      basic: 'Basic kana',
+      marks: 'Marks ゛ and ゜',
+      small: 'Small combinations',
+      double: 'Double consonants',
+      long: 'Long vowels',
+      loan: 'Loanword sounds',
+    },
+    explanations: {
+      'hira-basic': 'Tap a letter to hear it. Type ka for か. For the particle は, type ha.',
+      'kata-basic': 'Katakana often spells loanwords. Type its sound, for example ka → カ.',
+      'hira-marks':
+        'Two strokes change the sound, as in か → が and は → ば. The circle gives p: は → ぱ.',
+      'kata-marks':
+        'Two strokes change the sound, as in カ → ガ and ハ → バ. The circle gives p: ハ → パ.',
+      'hira-small':
+        'Small ゃ・ゅ・ょ blend with the previous letter: し + ゃ → しゃ. Type sha, not shiya.',
+      'kata-small':
+        'Small ャ・ュ・ョ blend with the previous letter: シ + ャ → シャ. Type sha, not shiya.',
+      'hira-double': 'Small っ holds the next consonant. きって has a pause before te. Type kitte.',
+      'kata-double': 'Small ッ holds the next consonant. カップ has a pause before pu. Type kappu.',
+      'hira-long':
+        'Hold the vowel longer: ああ、いい、うう、えい、おう or おお. Type the spelling, not just the sound.',
+      'kata-long':
+        'The mark ー extends the previous vowel. Type a hyphen for ー: ko-hi- → コーヒー.',
+      'kata-loan':
+        'Small ァ・ィ・ゥ・ェ・ォ change the preceding sound. Type fe for フェ, ti for ティ, and we for ウェ.',
+    },
+  },
   placement: {
     label: 'Placement test',
     parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Basic vocab' },
@@ -169,8 +220,7 @@ export const t: Strings = {
     note: 'Answers aren’t graded one by one so this goes fast. You’ll see the results at the end.',
     bridgeChip: 'Your characters are solid',
     bridgeTitle: 'Now a basic vocab test',
-    bridgeBody:
-      'Four questions per stage, starting from Stage 1. Pass and you jump to a higher stage. If not, we stop there.',
+    bridgeBody: 'Start at Stage 1. Pass to jump to a higher stage.',
     stagePart: (stage: number) => `Vocab · Stage ${stage}`,
     cityStagePart: (city: string, stage: number) => `Vocabulary · ${city} Stage ${stage}`,
     offerChip: (city: string) => `${city} done!`,

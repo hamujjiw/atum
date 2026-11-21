@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base.ts'
+import { seedVerifiedKana } from './accounts.ts'
 import {
   applyPreset,
   expectNoHorizontalScroll,
@@ -42,10 +43,11 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await page.getByRole('radio', { name: /Not at all/ }).click()
   await button(page, 'Continue').click()
 
-  // Layar tiba di kota ikut berbahasa Inggris.
-  await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
-  await button(page, 'Skip').click()
-  await button(page, 'Start learning').click()
+  await expect(page.getByRole('heading', { name: 'Kana first' })).toBeVisible()
+  await seedVerifiedKana(page)
+  await button(page, 'Start with the basics').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await page.goto('/pelajaran/f-u1-l1')
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan soal huruf baru yang ikut berbahasa Inggris.
   await expect(page.getByText(NEW_WORD).first()).toBeVisible()
@@ -87,11 +89,11 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
 
   await page.goto('/belajar')
   await expect(page.getByRole('button', { name: 'Stage 1 exam, locked' })).toBeVisible()
-  await expect(page.getByText('Time and Days').first()).toBeVisible()
+  await expect(page.getByText('What Time Is It?', { exact: true })).toBeVisible()
 
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
-  await expect(page.getByText('Jam dan Hari').first()).toBeVisible()
+  await expect(page.getByText('Jam Berapa?', { exact: true })).toBeVisible()
 })

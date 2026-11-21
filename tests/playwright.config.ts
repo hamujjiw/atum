@@ -16,6 +16,15 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-kana-stage',
+      testMatch: 'kana-stage.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-copy-layout',
       testMatch: 'copy-layout.spec.ts',
       use: { ...devices['iPhone 13 Mini'], browserName: 'webkit' },

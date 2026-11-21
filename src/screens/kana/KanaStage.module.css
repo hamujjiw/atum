@@ -1,0 +1,136 @@
+.screen {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.screen h1 {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.screen p,
+.header {
+  color: var(--color-text-muted);
+}
+
+.actions,
+.list,
+.words,
+.prompt,
+.options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.list,
+.words {
+  text-align: start;
+}
+
+.list h2 {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: var(--tap-min) 1fr var(--tap-min);
+  align-items: center;
+}
+
+.row,
+.words button,
+.correction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  width: 100%;
+}
+
+.passed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.chart[data-small='true'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chart button {
+  min-height: var(--tap-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--jp-base);
+  line-height: var(--jp-leading);
+}
+
+.words [lang='ja'],
+.input {
+  font-size: var(--jp-base);
+  line-height: var(--jp-leading);
+}
+
+.words button {
+  text-align: start;
+}
+
+.words svg {
+  flex-shrink: 0;
+}
+
+.correction strong {
+  text-decoration: underline;
+}
+
+.glyph {
+  font-size: var(--jp-xl);
+  line-height: var(--jp-leading);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.option {
+  display: grid;
+  grid-template-columns: var(--tap-min) 1fr;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .screen[data-step] {
+    min-height: 100dvh;
+    align-content: center;
+  }
+}

@@ -1,9 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
-import kana from '../../content/kana.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
 import stages from '../../content/stages.json' with { type: 'json' }
-import { kanaToRomaji } from '../../src/domain/romaji.ts'
+import { seedVerifiedKana } from './accounts.ts'
 import {
   applyPreset,
   DONT_KNOW,
@@ -38,12 +37,13 @@ async function onboard(page: Page, kana: RegExp) {
   await button(page, 'Lanjut').click()
 }
 
-const romajiOfKana = new Map(
-  Object.values(kana)
-    .flatMap((sections) => Object.values(sections))
-    .flat(2)
-    .flatMap((cell) => (cell ? [[cell.kana, cell.romaji] as const] : [])),
-)
+async function beginPlacement(page: Page) {
+  await onboard(page, /Sudah bisa hiragana Lanjut belajar/)
+  await seedVerifiedKana(page)
+  await button(page, 'Cari levelmu').click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(page.getByRole('heading', { name: 'Sekarang tes kosakata dasar' })).toBeVisible()
+}
 
 const stagesById = new Map(stages.stages.map((stage) => [stage.id, stage.number]))
 const vocab = placement.kosakata.flatMap((group) =>
@@ -54,8 +54,14 @@ const vocab = placement.kosakata.flatMap((group) =>
 async function recordSpeech(page: Page) {
   await page.addInitScript(() => {
     const record = (text: string) => ((window as unknown as { spoken: string }).spoken = text)
-    const synth = window.speechSynthesis as SpeechSynthesis | undefined
-    if (synth) synth.speak = (utterance: SpeechSynthesisUtterance) => record(utterance.text)
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: (utterance: SpeechSynthesisUtterance) => record(utterance.text),
+        getVoices: () => [],
+        cancel() {},
+      },
+    })
     // Tanpa Web Audio, klip rekaman tidak dipakai dan semua suara lewat speechSynthesis yang dicatat di atas.
     delete (window as { AudioContext?: unknown }).AudioContext
   })
@@ -64,21 +70,6 @@ async function recordSpeech(page: Page) {
 /** Menjawab benar semua soal, kecuali soal kosakata dari tahap `failFrom` ke atas. */
 function placementAnswers(failFrom?: number): Answerer {
   return async (page: Page) => {
-    const card = (await page.locator('[class*="kanaCard"]').allInnerTexts())[0]?.trim()
-    // Soal pilih huruf: kartunya berisi romaji, jawabannya huruf dengan bunyi itu.
-    if (card && /^[a-z]+$/.test(card)) {
-      const options = await page
-        .locator('[role="group"][aria-label="Jawabanmu"] button')
-        .evaluateAll((buttons) =>
-          buttons.map((button) => {
-            const copy = button.cloneNode(true) as HTMLElement
-            copy.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove())
-            return (copy.textContent ?? '').replace(/\s+/g, '')
-          }),
-        )
-      return options.find((option) => romajiOfKana.get(option) === card) ?? null
-    }
-    if (card) return romajiOfKana.get(card) ?? kanaToRomaji(card)
     const screen = page.locator('main, [class*="screen"]').first()
     const text = await screen.innerText()
     // Teks Jepang dibaca tanpa furigana supaya kata berkanji bisa dicocokkan.
@@ -87,8 +78,10 @@ function placementAnswers(failFrom?: number): Answerer {
       copy.querySelectorAll('rt').forEach((node) => node.remove())
       return copy.textContent ?? ''
     })
+    const playback = page.getByRole('button', { name: 'Putar suara', exact: true })
+    const listening = await playback.count()
+    if (listening > 0) await playback.first().click()
     const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)
-    const listening = await page.getByRole('button', { name: 'Putar suara' }).count()
     const promptOf = (question: (typeof vocab)[number]) =>
       ('prompt' in question ? question.prompt : undefined) as
         { jp?: string; id?: string; before?: string; after?: string } | undefined
@@ -134,10 +127,11 @@ function placementAnswers(failFrom?: number): Answerer {
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
-  // Sebelum pelajaran pertama, kucingmu tiba di Fukuoka; animasinya bisa dilewati.
-  await expect(page).toHaveURL(/\/tiba/)
-  await button(page, 'Lewati').click()
-  await button(page, 'Mulai belajar').click()
+  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await seedVerifiedKana(page)
+  await button(page, 'Mulai dari dasar').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await page.goto('/pelajaran/f-u1-l1')
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan kartu huruf baru (huruf selalu di awal sesi): Fukuoka mulai dari sapaan, dengan romaji.
   await expect(page.getByText(/(Kata|Huruf) baru/).first()).toBeVisible()
@@ -193,14 +187,9 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   page,
 }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await expect(page).toHaveURL(/\/tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
   await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
-  await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
-  // Katakana ikut diuji walau di onboarding hanya memilih hiragana.
-  await expect(page.getByText(/Katakana: lulus 2 dari 2 tingkat/)).toBeVisible()
   // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
   await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
   await expect(page.getByText(/Tahap 3 Makan dan Minum: 6 dari 6/)).toBeVisible()
@@ -235,8 +224,7 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
 
 test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
   await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
   await button(page, 'Mulai dari Fukuoka').click()
@@ -246,8 +234,7 @@ test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async
 
 test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers(3))
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
   await expect(page.getByRole('heading', { name: /Unit 5:/ })).toBeVisible()
@@ -258,8 +245,7 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', asy
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
   // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
   let stageTwo = 0
@@ -278,12 +264,12 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
   await expect(page.getByRole('heading', { name: /Unit (3|4):/ })).toBeVisible()
 })
 
-test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  // Dua salah sudah membuat 3 dari 4 mustahil, jadi putaran berhenti dini tanpa menunggu soal sisanya.
-  for (let i = 0; i < 2; i += 1) await button(page, 'Aku belum tahu').click()
-  await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
-  await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
+test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
+  await onboard(page, /Sudah bisa hiragana Lanjut belajar/)
+  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await page.goto('/pelajaran/paw-01')
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await expect(button(page, 'Tes kana')).toBeVisible()
 })
 
 test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di peta', async ({

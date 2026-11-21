@@ -1,8 +1,9 @@
 import { expect, test, type Page } from './base.ts'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
+import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
-import { accountState, type Account } from './accounts.ts'
+import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
 test.use({ baseURL: 'http://localhost:5198' })
@@ -55,6 +56,13 @@ function seedProfile(
     ...extra,
   })
   server.seed('srs', { user_id: id, items: {} })
+  server.seed('progress', {
+    user_id: id,
+    lessons: {},
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
 }
 
 /** Unit yang tamat di satu tahap, supaya kostum sistem keping lengkap. */
@@ -93,7 +101,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
       user_id: RINA.id,
       lessons: state.progress.lessons,
       units: state.progress.units,
-      placement: null,
+      placement: { kana: state.progress.kana },
       guest_lesson_used: false,
     })
     server.seed('srs', { user_id: RINA.id, items: state.srs.items })
@@ -139,7 +147,7 @@ test('akun: migrasi Hiroshima v11 ditarik dan dikirim kembali tanpa mengubah SRS
     user_id: RINA.id,
     lessons: { ...state.progress.lessons, 'u3-l2': oldLesson },
     units: { ...state.progress.units, 'tiket-hiroshima': { status: 'completed' } },
-    placement: { result: 'u3', takenAt: now - 2 },
+    placement: { result: 'u3', takenAt: now - 2, kana: state.progress.kana },
     guest_lesson_used: false,
   })
   server.seed('srs', { user_id: RINA.id, items: { 'vocab:ima': saved } })
@@ -156,8 +164,73 @@ test('akun: migrasi Hiroshima v11 ditarik dan dikirim kembali tanpa mengubah SRS
   expect(server.tables.progress.get(RINA.id)?.placement).toEqual({
     result: 'h-u1',
     takenAt: now - 2,
+    kana: state.progress.kana,
   })
   expect(server.tables.srs.get(RINA.id)?.items).toEqual({ 'vocab:ima': saved })
+})
+
+test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  const placement = { result: 'f-u1', takenAt: Date.now() - 1000 }
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: {},
+    placement,
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+
+  const ids = KANA_GROUPS.map(({ id }) => id)
+  const answers = kanaQuestions(KANA_GROUPS).map(({ answer }) => answer)
+  await page.evaluate(
+    async ({ ids, answers }) => {
+      const module = '/src/services/local/progressService.ts'
+      const { progressService } = await import(module)
+      progressService.recordKanaAttempt(ids, answers)
+    },
+    { ids, answers },
+  )
+  await expect(page.getByRole('heading', { name: 'Kana lulus' })).toBeVisible()
+  await expect
+    .poll(() => server.tables.progress.get(RINA.id)?.placement)
+    .toEqual({
+      ...placement,
+      kana: { ...passedKana(), choseStart: undefined },
+    })
+  await page.evaluate(() => {
+    localStorage.removeItem('atum:v1')
+    localStorage.removeItem('atum:sync')
+  })
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Kana lulus' })).toBeVisible()
+  expect((await localState(page)).progress.placement).toEqual(placement)
+})
+
+test('akun: pindah dari tamu ke akun lama tidak mengulang tes kana', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  const placement = { result: 'f-u1', takenAt: Date.now() - 1000 }
+  const units = completedUnits(1)
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units,
+    placement,
+    guest_lesson_used: false,
+  })
+  await seedAccount(page, accountState('new'))
+  await page.goto('/masuk')
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar$/)
+  await expect
+    .poll(() => server.tables.progress.get(RINA.id))
+    .toMatchObject({ units, placement: { ...placement, kana: passedKana() } })
 })
 
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {
@@ -168,7 +241,7 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
     user_id: RINA.id,
     lessons: {},
     units: completedUnits(1),
-    placement: null,
+    placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
   await start(page)
@@ -205,7 +278,7 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
     user_id: RINA.id,
     lessons: {},
     units: completedUnits(1, 2),
-    placement: null,
+    placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
   await start(page)
@@ -258,7 +331,7 @@ test('akun: lemari versi 2 (aksesori) diubah jadi satu set, dikembalikan penuh, 
     user_id: RINA.id,
     lessons: {},
     units: completedUnits(1, 2),
-    placement: null,
+    placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
   await start(page)
@@ -293,7 +366,7 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
     user_id: RINA.id,
     lessons: {},
     units: completedUnits(1, 2),
-    placement: null,
+    placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
   await start(page)

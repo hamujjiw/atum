@@ -159,11 +159,11 @@ export const t = {
     recommended: 'Disarankan',
     kanaTitle: 'Seberapa kenal kamu dengan huruf Jepang?',
     kana: {
-      none: { name: 'Belum sama sekali', detail: 'Mulai dari kata sehari-hari, dibantu romaji' },
-      hiragana: { name: 'Sudah bisa hiragana', detail: 'Tes huruf, lalu tes kosakata dasar' },
+      none: { name: 'Belum sama sekali', detail: 'Belajar hiragana dan katakana' },
+      hiragana: { name: 'Sudah bisa hiragana', detail: 'Lanjut belajar katakana' },
       both: {
         name: 'Sudah bisa hiragana dan katakana',
-        detail: 'Tes huruf, lalu tes kosakata dasar',
+        detail: 'Coba tes kana',
       },
     },
   },
@@ -179,6 +179,59 @@ export const t = {
     settingTitle: 'Tujuan belajar',
   },
 
+  kanaGate: {
+    title: 'Kana dulu',
+    intro: 'Baca dan ketik hiragana dan katakana untuk membuka paw.',
+    learn: 'Belajar kana',
+    test: 'Tes kana',
+    tryAgain: 'Tes ulang bagian ini',
+    passed: 'Kana lulus',
+    notYet: 'Latih bagian ini lagi',
+    basics: 'Mulai dari dasar',
+    findLevel: 'Cari levelmu',
+    resume: 'Lanjutkan pelajaran',
+    back: 'Kembali',
+    read: 'Pilih audio yang cocok',
+    type: 'Dengar, lalu ketik',
+    hear: 'Putar audio',
+    playOption: (n: number) => `Putar pilihan ${n}`,
+    option: (n: number) => `Pilih ${n}`,
+    checkGroup: 'Cek bagian ini',
+    doneGroup: 'Lulus',
+    progress: (n: number, total: number) => `${n} dari ${total}`,
+    questions: (n: number) => `${n} soal baca dan ketik. Siapkan audio.`,
+    script: { hira: 'Hiragana', kata: 'Katakana' },
+    groups: {
+      basic: 'Huruf dasar',
+      marks: 'Tanda ゛ dan ゜',
+      small: 'Gabungan kecil',
+      double: 'Konsonan ganda',
+      long: 'Vokal panjang',
+      loan: 'Bunyi serapan',
+    },
+    explanations: {
+      'hira-basic': 'Ketuk huruf untuk dengar. Ketik ka untuk か. Partikel は tetap diketik ha.',
+      'kata-basic': 'Katakana sering dipakai untuk kata serapan. Ketik bunyinya, misalnya ka → カ.',
+      'hira-marks':
+        'Dua garis mengubah bunyi, seperti か → が dan は → ば. Lingkaran memberi p: は → ぱ.',
+      'kata-marks':
+        'Dua garis mengubah bunyi, seperti カ → ガ dan ハ → バ. Lingkaran memberi p: ハ → パ.',
+      'hira-small':
+        'ゃ・ゅ・ょ kecil melebur dengan huruf sebelumnya: し + ゃ → しゃ. Ketik sha, bukan shiya.',
+      'kata-small':
+        'ャ・ュ・ョ kecil melebur dengan huruf sebelumnya: シ + ャ → シャ. Ketik sha, bukan shiya.',
+      'hira-double':
+        'っ kecil menahan konsonan berikutnya. きって punya jeda sebelum te. Ketik kitte.',
+      'kata-double':
+        'ッ kecil menahan konsonan berikutnya. カップ punya jeda sebelum pu. Ketik kappu.',
+      'hira-long':
+        'Tahan vokalnya lebih lama: ああ、いい、うう、えい、おう atau おお. Ketik ejaan yang tepat, bukan sekadar bunyinya.',
+      'kata-long':
+        'Tanda ー memanjangkan vokal sebelumnya. Ketik tanda hubung untuk ー: ko-hi- → コーヒー.',
+      'kata-loan':
+        'ァ・ィ・ゥ・ェ・ォ kecil mengubah bunyi sebelumnya. Ketik fe untuk フェ, ti untuk ティ, dan we untuk ウェ.',
+    },
+  },
   placement: {
     label: 'Tes penempatan',
     parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Kosakata dasar' },
@@ -186,8 +239,7 @@ export const t = {
     note: 'Jawaban tidak dinilai satu per satu supaya cepat. Hasilnya muncul di akhir.',
     bridgeChip: 'Hurufmu sudah lancar',
     bridgeTitle: 'Sekarang tes kosakata dasar',
-    bridgeBody:
-      'Empat soal per tahap, mulai dari Tahap 1. Kalau lulus, langsung lompat ke tahap yang lebih tinggi. Kalau belum, cukup sampai di situ.',
+    bridgeBody: 'Mulai dari Tahap 1. Kalau lulus, kamu lompat ke tahap yang lebih tinggi.',
     stagePart: (stage: number) => `Kosakata · Tahap ${stage}`,
     cityStagePart: (city: string, stage: number) => `Kosakata · ${city} Tahap ${stage}`,
     offerChip: (city: string) => `${city} beres!`,

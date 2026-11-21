@@ -1,5 +1,6 @@
 import type { Session, User } from '@supabase/supabase-js'
 import { mergeClosets, normalizeCloset } from '@/domain/closet'
+import { mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
@@ -43,6 +44,18 @@ function writeMeta(meta: Meta | null) {
 
 const json = (value: unknown) => value as Json
 const fromJson = <T>(value: Json | null) => value as unknown as T
+
+// Use the existing placement JSON so kana can sync without a database migration.
+type PlacementRow = Partial<NonNullable<ProgressDoc['placement']>> & Pick<ProgressDoc, 'kana'>
+
+function placementFromRow(value: Json | null): Pick<ProgressDoc, 'placement' | 'kana'> {
+  const row = fromJson<PlacementRow | null>(value)
+  const placement =
+    typeof row?.result === 'string' && typeof row.takenAt === 'number'
+      ? { result: row.result, takenAt: row.takenAt }
+      : null
+  return row?.kana ? { placement, kana: row.kana } : { placement }
+}
 
 function account(user: User, name?: string) {
   const meta = user.user_metadata as Record<string, unknown>
@@ -123,7 +136,7 @@ export function createSync(supabase: SupabaseClient) {
         ? {
             lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons),
             units: fromJson<ProgressDoc['units']>(progress.data.units),
-            placement: fromJson<ProgressDoc['placement']>(progress.data.placement),
+            ...placementFromRow(progress.data.placement),
             guestLessonUsed: progress.data.guest_lesson_used,
             lastAccuracy: progress.data.last_accuracy ?? undefined,
           }
@@ -170,7 +183,9 @@ export function createSync(supabase: SupabaseClient) {
         user_id: uid,
         lessons: json(progress.lessons),
         units: json(progress.units),
-        placement: json(progress.placement),
+        placement: json(
+          progress.kana ? { ...progress.placement, kana: progress.kana } : progress.placement,
+        ),
         guest_lesson_used: progress.guestLessonUsed,
         last_accuracy: progress.lastAccuracy ?? null,
       }),
@@ -266,6 +281,11 @@ export function createSync(supabase: SupabaseClient) {
         mixed && closetChanged && merged.user
           ? { ...merged, user: { ...merged.user, closet: mixed } }
           : merged
+      const guestKana =
+        local.auth.status === 'guest' && !local.demo.admin ? local.progress.kana : undefined
+      const kana = mergeKanaProgress(next.progress.kana, guestKana)
+      const kanaChanged = JSON.stringify(kana) !== JSON.stringify(next.progress.kana)
+      if (kanaChanged) next.progress = { ...next.progress, kana }
       apply(next)
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
@@ -274,7 +294,8 @@ export function createSync(supabase: SupabaseClient) {
         next.user?.contentVersion !== remote.user.contentVersion ||
         (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
         next.user?.settings.look !== remote.user.settings?.look ||
-        closetChanged
+        closetChanged ||
+        kanaChanged
       writeMeta({ uid, dirty: reset })
       if (reset) await flush()
       return

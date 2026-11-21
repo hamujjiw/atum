@@ -3,14 +3,34 @@ import fukuokaMap from '../../content/migrations/fukuoka-v10.json' with { type: 
 import { newUser } from '../../src/services/local/defaults.ts'
 import { initialState } from '../../src/services/local/store.ts'
 import type { AppState } from '../../src/services/types.ts'
+import { gradeKanaAttempt, kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 
 export type Account = 'new' | 'migrated'
+
+export function passedKana() {
+  const answers = kanaQuestions(KANA_GROUPS).map(({ answer }) => answer)
+  return {
+    ...gradeKanaAttempt(undefined, KANA_GROUPS, answers).progress,
+    choseStart: true as const,
+  }
+}
+
+export async function seedVerifiedKana(page: Page) {
+  await page.waitForURL('/persiapan-kana')
+  await page.evaluate((kana) => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.progress.kana = { ...kana, choseStart: undefined }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, passedKana())
+  await page.reload()
+}
 
 export function accountState(account: Account, now = Date.now()): AppState {
   const state = initialState()
   state.auth = { status: 'guest', provider: null }
   state.user = newUser(now)
   state.user.displayName = 'Rina'
+  state.progress.kana = passedKana()
   state.user.onboarding = {
     reason: 'kerja',
     dailyGoal: 2,

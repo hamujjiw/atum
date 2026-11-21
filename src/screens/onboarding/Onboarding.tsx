@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Icon, IconButton, Jp, type IconName } from '@/components/ui'
-import { arrivalPath, FIRST_UNIT } from '@/domain/city'
+import { KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
 import { cx } from '@/lib/cx'
@@ -72,9 +72,7 @@ export function Onboarding() {
     }
     if (!reason || !goal || !kana) return
     await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
-    navigate(kana === 'none' ? arrivalPath(`/pelajaran/${FIRST_UNIT}-l1`) : '/tes', {
-      replace: true,
-    })
+    navigate(KANA_STAGE_PATH, { replace: true })
   }
 
   return (

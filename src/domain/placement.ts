@@ -44,6 +44,7 @@ export interface UnitScore {
 }
 
 export interface PlacementScores {
+  kanaVerified?: boolean
   hiragana: TierScore[]
   katakana: TierScore[] | null
   stages: StageScore[]
@@ -78,6 +79,7 @@ export function kanaLevel(scores: TierScore[] | null): KanaLevel {
 
 /** Kosakata memakai kata katakana, jadi katakana yang diuji juga harus lulus putaran dasarnya. */
 export function canTakeVocab(scores: PlacementScores): boolean {
+  if (scores.kanaVerified) return true
   return (
     tiersPassed(scores.hiragana) >= VOCAB_GATE_TIERS &&
     (scores.katakana === null || tiersPassed(scores.katakana) >= VOCAB_GATE_TIERS)
@@ -149,7 +151,10 @@ const OFFER_MAX_WRONG = 1
  * itu, dan paling banyak satu salah di seluruh pos.
  */
 export function cityOffer(scores: PlacementScores, stageCount: number): boolean {
-  if (kanaLevel(scores.hiragana) !== 'fluent' || kanaLevel(scores.katakana) !== 'fluent')
+  if (
+    !scores.kanaVerified &&
+    (kanaLevel(scores.hiragana) !== 'fluent' || kanaLevel(scores.katakana) !== 'fluent')
+  )
     return false
   if (scores.stages.length === 0 || !scores.stages.every(stagePassed)) return false
   if (highestPassedStage(scores.stages) < Math.min(stageCount, MAX_SKIP_STAGE)) return false
