@@ -27,6 +27,31 @@ interface IntroSlide {
 }
 
 export const t = {
+  paw01: {
+    title: 'Kenalkan diri',
+    listen: 'Dengarkan, lalu pilih artinya.',
+    read: 'Baca, lalu pilih artinya.',
+    audioLine: (n: number) => `Dengar pembicara ${n}`,
+    identity: (role: string) => `Saya adalah ${role}.`,
+    deny: (role: string) => `Saya bukan ${role}.`,
+    correct: 'Benar!',
+    wrong: 'Belum tepat.',
+    tryAgain: 'Coba lagi',
+    sectionRetry: 'Ulang bagian ini',
+    productionRetry: 'Coba lagi dua tugas ketik untuk menunjukkan pola yang kamu kuasai.',
+    wait: 'Besok, coba lagi dengan tugas yang berbeda.',
+    mastered: 'Kamu bisa memperkenalkan diri dan menyangkal peran.',
+    reasons: {
+      particle: 'Sebagai penanda topik, tulis は, bukan わ.',
+      negative: 'Untuk bilang bukan, pakai じゃないです setelah peran.',
+      affirmative: 'Untuk memperkenalkan diri, akhiri dengan です.',
+      topic: 'Sebutkan “saya” sebagai topik, bukan hanya nama atau peran.',
+      role: 'Perannya belum sesuai dengan yang diminta.',
+      ending: 'Coba akhiri dengan bentuk sopan yang kamu pelajari.',
+      clarify:
+        'Coba ulang dalam satu kalimat singkat. Sebutkan hanya nama atau peran yang diminta.',
+    },
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',

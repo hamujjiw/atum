@@ -1,0 +1,120 @@
+import data from '../../content/paw-01.json' with { type: 'json' }
+import { localDate } from './dates'
+import type { ProgressDoc } from './progressModel'
+import { katakanaToHiragana, toKana } from './romaji'
+
+type Text = { id: string; en: string }
+type Pattern = 'identity' | 'deny'
+type Line = { pattern: Pattern; topic: string; predicate: string }
+type Card = { words: string[] } | { pattern: Pattern; body: Text; examples: Line[] }
+
+export type Write = {
+  key: string
+  kind: 'write'
+  target: 'introduce' | 'topic' | 'deny'
+  prompt: Text
+  role?: string
+  npc?: Line
+}
+
+export type Exercise =
+  Write | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; answer: number }
+
+export type PawStep = {
+  key: string
+  title: Text
+  cards: Card[]
+  exercises: Exercise[]
+}
+
+export const paw01 = data as {
+  id: string
+  words: { key: string; jp: string; meaning: Text }[]
+  patterns: Record<Pattern, { topic: string; ending: string }>
+  steps: PawStep[]
+}
+export const pawWords = Object.fromEntries(paw01.words.map((word) => [word.key, word]))
+export const pawStepId = (key: string) => `${paw01.id}:${key}`
+
+export function pawLine({ pattern, topic, predicate }: Line): string {
+  const { topic: particle, ending } = paw01.patterns[pattern]
+  return `${pawWords[topic]?.jp}${particle}${pawWords[predicate]?.jp}${ending}`
+}
+
+export function pawEvidence(progress: ProgressDoc, step: string) {
+  const evidence = progress.lessons[pawStepId(step)]
+  return evidence?.sessionsDone === 1 ? evidence : undefined
+}
+
+export function pawReviewReady(progress: ProgressDoc, today = localDate()): boolean {
+  const palm = pawEvidence(progress, 'palm')
+  return palm?.completedAt != null && today > localDate(palm.completedAt)
+}
+
+export type PawGrade =
+  | { status: 'correct' }
+  | {
+      status: 'retry'
+      reason: 'particle' | 'negative' | 'affirmative' | 'topic' | 'role' | 'ending'
+      fragment?: string
+    }
+  | { status: 'clarify'; reason: 'clarify' }
+
+const self = /^(?:わたし|わたくし|あたし|ぼく|おれ|私|僕|俺)/
+const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
+const roles: Record<string, readonly string[]> = {
+  student: ['がくせい', '学生', 'だいがくせい', '大学生'],
+  teacher: ['せんせい', '先生', 'きょうし', '教師'],
+}
+
+const knownRole = (noun: string) =>
+  Object.keys(roles).find((role) => roles[role]?.includes(katakanaToHiragana(noun)))
+
+function splitSentence(text: string) {
+  const end = text.match(/(じゃないです|です)$/)?.[0]
+  if (!end) return null
+  const noun = text.slice(0, -end.length)
+  const topic = noun.match(self)?.[0]
+  const particle = topic ? noun[topic.length] : undefined
+  const predicate = topic ? noun.slice(topic.length + 1) : noun
+  return { end, topic, particle, predicate }
+}
+
+export function gradePawWrite(question: Write, value: string): PawGrade {
+  const clauses = toKana(value.normalize('NFKC'), { final: true })
+    .replace(/[\s、,]/g, '')
+    .split(/[。.!?？！]+/)
+    .filter((part) => part && part !== 'こんにちは' && part !== 'はじめまして')
+  const parsed = splitSentence(clauses[0] ?? '')
+  if (!parsed) return { status: 'retry', reason: 'ending' }
+  const { end, topic, particle, predicate } = parsed
+  if (topic && particle === 'わ') return { status: 'retry', reason: 'particle', fragment: 'わ' }
+  if (question.target === 'deny' && end !== 'じゃないです')
+    return { status: 'retry', reason: 'negative', fragment: end }
+  if (question.target !== 'deny' && end !== 'です')
+    return { status: 'retry', reason: 'affirmative', fragment: end }
+  if (question.target === 'topic' && !topic)
+    return japanese.test(predicate) && !/[はがもの]/.test(predicate)
+      ? { status: 'retry', reason: 'topic' }
+      : { status: 'clarify', reason: 'clarify' }
+  if (
+    (topic && particle !== 'は') ||
+    !japanese.test(predicate) ||
+    /(?:です|じゃない|ます|から|でした|せん)$/.test(predicate) ||
+    (!topic && /.+は/.test(predicate) && knownRole(predicate.split('は').at(-1) ?? ''))
+  )
+    return { status: 'clarify', reason: 'clarify' }
+
+  const role = knownRole(predicate)
+  if (question.role && question.role !== role)
+    return role
+      ? { status: 'retry', reason: 'role', fragment: predicate }
+      : { status: 'clarify', reason: 'clarify' }
+
+  for (const clause of clauses.slice(1)) {
+    const extra = splitSentence(clause)
+    if (extra?.end !== undefined && extra.end !== end && extra.predicate === predicate)
+      return { status: 'clarify', reason: 'clarify' }
+  }
+  return { status: 'correct' }
+}

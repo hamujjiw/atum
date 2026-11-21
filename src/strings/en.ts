@@ -9,6 +9,30 @@ export const formatMonth = (time: number) => month.format(time)
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
 
 export const t: Strings = {
+  paw01: {
+    title: 'Introduce yourself',
+    listen: 'Listen, then choose the meaning.',
+    read: 'Read, then choose the meaning.',
+    audioLine: (n: number) => `Listen to speaker ${n}`,
+    identity: (role: string) => `I am a ${role}.`,
+    deny: (role: string) => `I am not a ${role}.`,
+    correct: 'Correct!',
+    wrong: 'Not quite.',
+    tryAgain: 'Try again',
+    sectionRetry: 'Repeat this part',
+    productionRetry: 'Try both typing tasks again to show which patterns you can use.',
+    wait: 'Come back tomorrow to try different prompts.',
+    mastered: 'You can introduce yourself and say what you aren’t.',
+    reasons: {
+      particle: 'Write は for the topic particle, not わ.',
+      negative: 'To say you aren’t something, put じゃないです after the role.',
+      affirmative: 'Use です at the end to introduce yourself.',
+      topic: 'Say “I” as the topic, not just your name or role.',
+      role: 'That role doesn’t match the prompt.',
+      ending: 'Try ending with the polite form you learned.',
+      clarify: 'Try one short sentence with only the name or role the prompt asks for.',
+    },
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
