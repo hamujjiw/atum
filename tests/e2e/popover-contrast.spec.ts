@@ -199,7 +199,7 @@ for (const account of ['new', 'migrated'] as const) {
       const { progressService } = await import(/* @vite-ignore */ path)
       await progressService.updateSettings({ furigana: 'never' })
     })
-    await expect(panel.locator('[data-example-reading]')).toHaveCount(0)
-    await expect(panel.locator('[data-example-word]')).toHaveText(['食べます', '飲みます'])
+    await expect(panel.locator('ruby [data-example-reading]')).toHaveText(['た', 'の'])
+    await expect(panel.locator('[data-example-base]')).toHaveText(['食', '飲'])
   })
 }

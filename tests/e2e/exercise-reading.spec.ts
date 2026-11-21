@@ -2,7 +2,7 @@ import { expect, test } from './base'
 import { applyPreset } from './helpers'
 
 for (const romaji of ['always', 'never'] as const) {
-  test(`shared lesson and Review exercises have no reading aids (${romaji})`, async ({
+  test(`shared lesson and Review exercises have no auxiliary romaji (${romaji})`, async ({
     page,
   }, info) => {
     await page.setViewportSize({ width: 375, height: 660 })
@@ -40,15 +40,46 @@ for (const romaji of ['always', 'never'] as const) {
     while (await page.getByRole('button', { name: 'Lanjut', exact: true }).isVisible())
       await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Periksa', exact: true })).toBeVisible()
-    await expect(reading).toHaveCount(0)
+    await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+    await expect(page.locator('ruby rt').filter({ hasText: /^ひろしま$/ })).toBeVisible()
     if (shots) await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-lesson.png` })
 
     await page.goto('/pengaturan')
     const setting = page.getByRole('switch', { name: 'Romaji di materi belajar' })
     await expect(setting).toHaveAttribute('aria-checked', String(romaji === 'always'))
+    await expect(page.getByRole('switch', { name: 'Furigana' })).toHaveCount(0)
     if (shots) {
       await setting.scrollIntoViewIfNeeded()
       await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-settings.png` })
     }
   })
 }
+
+test('learned kanji have no ruby in Review and only untaught Kanji tiles have ruby', async ({
+  page,
+}, info) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await page.evaluate(() => {
+    const key = 'atum:v1'
+    const state = JSON.parse(localStorage.getItem(key)!)
+    Object.assign(state.user.settings, { autoAudio: false, romaji: 'never', furigana: 'never' })
+    state.srs.items = Object.fromEntries(
+      ['一', '二', '三', '四'].map((char) => [
+        `kanji:${char}`,
+        { lvl: 1, due: char === '一' ? 1 : Date.now() + 604800000, last: 1, ok: 1, ng: 0 },
+      ]),
+    )
+    state.srs.words = {}
+    localStorage.setItem(key, JSON.stringify(state))
+  })
+  await page.goto('/ulangan/sesi')
+  await expect(page.getByRole('heading', { name: 'Apa arti kanji ini?' })).toBeVisible()
+  await expect(page.locator('ruby rt')).toHaveCount(0)
+  await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  if (process.env.ATUM_SHOTS && info.project.name === 'webkit')
+    await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-kanji-review.png` })
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await expect(page.getByRole('button', { name: /^一[,、]/ }).locator('rt')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^五[,、]/ }).locator('rt')).toBeVisible()
+})

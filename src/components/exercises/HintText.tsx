@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import type { Gloss } from '@/domain/hints'
+import { WordRuby } from '@/components/ui/KanjiRuby'
+import { hasKanji, type Gloss } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import {
   readingLetters,
@@ -7,7 +8,13 @@ import {
   type LetterUnit,
   type WordLetters,
 } from '@/domain/readingLetters'
-import { useAid, useReading, type Reading } from '@/hooks/useReadingAid'
+import {
+  unreadKanjiParts,
+  useAid,
+  useKanjiLearned,
+  useReading,
+  type Reading,
+} from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import styles from './Hint.module.css'
@@ -17,8 +24,6 @@ interface HintTextProps {
   newIds?: string[]
   openIds?: string[]
   hints?: boolean
-  /** false untuk soal cara baca kanji: bacaan kanji disembunyikan. */
-  furigana?: boolean
   /** Ukuran huruf dalam skala --jp-* (16, 18, 20, 22, 28, 40), dari src/domain/layoutScale.ts; kosong: mengikuti pembungkus. */
   size?: number
   /** Kalimat yang terpaksa lebih dari satu baris: dipatah di antara kata dengan baris seimbang. */
@@ -27,6 +32,7 @@ interface HintTextProps {
   lines?: number
   /** Kartu pola menampilkan bacaan terpisah. */
   reading?: Reading
+  rubyOverhang?: boolean
   className?: string
 }
 
@@ -38,31 +44,18 @@ const isMarkOnly = (word: WordLetters) =>
  * (`ruby`), setiap satuan berbentuk ruby, dengan bacaan kosong (setinggi bacaan lain) untuk kana tanpa furigana dan
  * tanda baca, supaya semua satuan satu baris punya garis dasar dan tinggi yang sama.
  */
-function Letter({
-  unit,
-  reading,
-  hideKanji,
-  ruby,
-}: {
-  unit: LetterUnit
-  reading: Reading
-  hideKanji: boolean
-  ruby: boolean
-}) {
+function Letter({ unit, reading, ruby }: { unit: LetterUnit; reading: Reading; ruby: boolean }) {
   if (unit.kind === 'space' || !ruby) return unit.text
   let text = ''
-  if (reading.romaji && unit.kind !== 'mark') text = unit.romaji ?? ''
-  else if (reading.furigana && !hideKanji && unit.kind === 'kanji') text = unit.kana ?? ''
+  const latin = unit.kind === 'kana' && reading.romaji
+  if (unit.kind === 'kanji') text = unit.kana ?? ''
+  else if (latin) text = unit.romaji ?? ''
   return (
     <ruby>
       {unit.text}
       <rt
-        lang={reading.romaji ? 'ja-Latn' : undefined}
-        className={cx(
-          !reading.romaji && styles.furigana,
-          !text && styles.rtBlank,
-          unit.kind === 'kanji' && hideKanji && styles.rtHidden,
-        )}
+        lang={latin ? 'ja-Latn' : undefined}
+        className={cx(!latin && styles.furigana, !text && styles.rtBlank)}
       >
         {text}
       </rt>
@@ -73,20 +66,21 @@ function Letter({
 function Letters({
   units,
   reading,
-  hideKanji,
   ruby,
 }: {
   units: LetterUnit[]
   reading: Reading
-  hideKanji: boolean
   ruby: boolean
 }) {
   return units.map((unit, index) => (
-    <Letter key={index} unit={unit} reading={reading} hideKanji={hideKanji} ruby={ruby} />
+    <Letter key={index} unit={unit} reading={reading} ruby={ruby} />
   ))
 }
 
-/** Romaji per kata, atau furigana per kanji kalau romaji mati. */
+const displayedUnits = (word: WordLetters, romaji: boolean) =>
+  romaji && !word.units.some((unit) => unit.kind === 'kanji') ? romajiUnits(word) : word.units
+
+/** Furigana di atas kanji dan romaji opsional di atas kana. */
 export function ReadingWord({
   text,
   kana,
@@ -98,23 +92,29 @@ export function ReadingWord({
   romaji?: string
   rtClassName?: string
 }) {
-  const shown = useReading()
-  const reading: Reading = shown.romaji ? shown : { romaji: false, furigana: true }
+  const { romaji: latin } = useReading()
   const units = useMemo(() => {
     const dictionary = new Map<string, Gloss>([[text, { romaji: romaji ?? '', meaning: '', kana }]])
     return readingLetters(text, dictionary, kanjiReadings).flatMap((word) =>
-      reading.romaji ? romajiUnits(word) : word.units,
+      displayedUnits(word, latin),
     )
-  }, [text, kana, romaji, reading.romaji])
+  }, [text, kana, romaji, latin])
+  if (!latin || hasKanji(text))
+    return (
+      <WordRuby
+        segment={{ text, gloss: { kana, romaji: '', meaning: '' } }}
+        rtClassName={rtClassName}
+      />
+    )
   return units.map((unit, index) =>
-    unit.kind === 'kanji' || (reading.romaji && unit.kind === 'kana') ? (
+    unit.kind === 'kanji' || unit.kind === 'kana' ? (
       <ruby key={index}>
         {unit.text}
         <rt
-          lang={reading.romaji ? 'ja-Latn' : undefined}
-          className={cx(!reading.romaji && styles.furigana, rtClassName)}
+          lang={unit.kind === 'kana' ? 'ja-Latn' : undefined}
+          className={cx(unit.kind === 'kanji' && styles.furigana, rtClassName)}
         >
-          {reading.romaji ? unit.romaji : unit.kana}
+          {unit.kind === 'kanji' ? unit.kana : unit.romaji}
         </rt>
       </ruby>
     ) : (
@@ -129,21 +129,24 @@ export function HintText({
   newIds = [],
   openIds = [],
   hints: hintsProp = true,
-  furigana = true,
   size,
   balance = false,
   lines,
   reading: readingOverride,
+  rubyOverhang,
   className,
 }: HintTextProps) {
-  const { taps, furigana: readingAid } = useAid()
+  const { taps } = useAid()
   const hints = hintsProp && taps
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
+  const isKanjiLearned = useKanjiLearned()
   const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
-  const hasKanjiReading = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
-  const showRuby = reading.romaji || (reading.furigana && furigana && hasKanjiReading)
-  const hideKanji = !furigana
+  const hasKanjiReading = words.some(({ segment }) =>
+    unreadKanjiParts(segment, isKanjiLearned).some((part) => part.reading),
+  )
+  const showRuby = reading.romaji || hasKanjiReading
+  const compactRuby = !reading.romaji && hasKanjiReading
   const [open, setOpen] = useState<number | null>(() => {
     if (!hints) return null
     const index = words.findIndex((word) => openIds.includes(word.segment.gloss?.id ?? ''))
@@ -179,22 +182,24 @@ export function HintText({
       const marks = word.units.filter((unit) => unit.kind !== 'space')
       if (marks.length) last.tail.push({ segment: word.segment, units: marks })
       // Spasi sesudah tanda baca tetap di luar kelompok supaya baris boleh patah di situ.
-      if (spaces.length && !showRuby)
+      if (spaces.length && (!showRuby || compactRuby))
         groups.push({ index, word: { segment: word.segment, units: spaces }, tail: [] })
       return
     }
-    if (showRuby && spaces.length === word.units.length) return
+    if (reading.romaji && spaces.length === word.units.length) return
     groups.push({ index, word, tail: [] })
   })
 
-  const body = (word: WordLetters) => (
-    <Letters
-      units={reading.romaji && !hideKanji ? romajiUnits(word) : word.units}
-      reading={showRuby ? reading : NO_READING}
-      hideKanji={hideKanji}
-      ruby={showRuby}
-    />
-  )
+  const body = (word: WordLetters) =>
+    hasKanji(word.segment.text) ? (
+      <WordRuby segment={word.segment} overhang={rubyOverhang} />
+    ) : (
+      <Letters
+        units={displayedUnits(word, reading.romaji)}
+        reading={showRuby ? reading : NO_READING}
+        ruby={reading.romaji}
+      />
+    )
 
   return (
     <span
@@ -202,7 +207,8 @@ export function HintText({
       lang="ja"
       className={cx(
         styles.text,
-        showRuby && styles.withRuby,
+        reading.romaji && styles.withRuby,
+        compactRuby && styles.compactRuby,
         size !== undefined && styles.sized,
         balance && styles.balance,
         className,
@@ -213,14 +219,18 @@ export function HintText({
       {groups.map(({ index, word, tail }) => {
         const { gloss } = word.segment
         const marks = tail.map((mark, at) => (
-          <Letters key={at} units={mark.units} reading={NO_READING} hideKanji ruby={showRuby} />
+          <Letters key={at} units={mark.units} reading={NO_READING} ruby={reading.romaji} />
         ))
         const spaceOnly = word.units.every((unit) => unit.kind === 'space')
         if (spaceOnly)
           return <span key={index}>{word.units.map((unit) => unit.text).join('')}</span>
         if (!gloss || !hints) {
           return (
-            <span key={index} className={cx(styles.group, showRuby && styles.spaced)} data-word>
+            <span
+              key={index}
+              className={cx(styles.group, reading.romaji && styles.spaced)}
+              data-word
+            >
               <span className={styles.inner}>{body(word)}</span>
               {marks}
             </span>
@@ -229,7 +239,7 @@ export function HintText({
         const isOpen = open === index
         const isNew = gloss.id !== undefined && newIds.includes(gloss.id)
         return (
-          <span key={index} className={cx(styles.group, styles.spaced)} data-word>
+          <span key={index} className={cx(styles.group, !compactRuby && styles.spaced)} data-word>
             <button
               type="button"
               className={cx(styles.word, styles.inner, isNew && styles.wordNew)}
@@ -249,15 +259,6 @@ export function HintText({
                   style={{ '--shift': `${shift}px` } as CSSProperties}
                 >
                   {gloss.meaning}
-                  {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
-                  {readingAid &&
-                    gloss.kana &&
-                    !showRuby &&
-                    word.units.some((unit) => unit.kind === 'kanji') && (
-                      <span className={styles.reading} lang="ja">
-                        {gloss.kana}
-                      </span>
-                    )}
                 </span>
               )}
             </button>

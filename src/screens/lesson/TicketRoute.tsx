@@ -24,7 +24,7 @@ export function TicketRoute() {
   const { city: target = '' } = useParams()
   const navigate = useNavigate()
   const { now } = useStats()
-  const { user } = useAppState()
+  const { user, srs } = useAppState()
   const view = useCourseView()
   const index = view.cities.findIndex((city) => city.meta.id === target)
   const to = view.cities[index]
@@ -44,7 +44,12 @@ export function TicketRoute() {
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   const questions = useMemo(
     () =>
-      loaded ? varyTest(ticketQuestions(loaded, itemsById, itemIds), audioService.hasVoice) : [],
+      loaded
+        ? varyTest(
+            ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
+            audioService.hasVoice,
+          )
+        : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [exams.data],
   )

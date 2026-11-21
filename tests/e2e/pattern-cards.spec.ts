@@ -86,15 +86,29 @@ for (const account of ['new', 'migrated'] as const) {
           expect(Math.abs(group.x + group.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(1)
           expect(audioBox.x - sentenceBox.x - sentenceBox.width).toBeGreaterThanOrEqual(7)
           expect(audioBox.x - sentenceBox.x - sentenceBox.width).toBeLessThanOrEqual(9)
-          const lineHeight = await sentence.evaluate((element) =>
-            parseFloat(getComputedStyle(element).lineHeight),
-          )
-          // Dua contoh pendek ini harus utuh satu baris; suara tepat sejajar dengan kalimatnya.
-          expect(sentenceBox.height).toBeLessThanOrEqual(lineHeight + 1)
+          const wordHeight = await sentence
+            .locator('[data-word]')
+            .evaluateAll((words) =>
+              Math.max(...words.map((word) => word.getBoundingClientRect().height)),
+            )
+          // Dua contoh pendek ini harus utuh satu baris, termasuk dengan furigana.
+          expect(sentenceBox.height).toBeLessThanOrEqual(wordHeight + 1)
           expect(
             Math.abs(sentenceBox.y + sentenceBox.height / 2 - audioBox.y - audioBox.height / 2),
           ).toBeLessThanOrEqual(1)
-          expect(await sentence.locator('rt').count()).toBe(0)
+          await expect(sentence.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
+          await expect(sentence.locator('rt')).toHaveText(
+            meaning === meanings[0] ? ['くじ', 'さんじ'] : ['じゅうじ', 'はちじ'],
+          )
+          const readingOffsets = await sentence.locator('ruby').evaluateAll((rubies) =>
+            rubies.map((ruby) => {
+              const base = document.createRange()
+              base.selectNode(ruby.firstChild!)
+              const rt = ruby.querySelector('rt')!
+              return rt.getBoundingClientRect().bottom - base.getBoundingClientRect().top
+            }),
+          )
+          expect(Math.max(...readingOffsets)).toBeLessThanOrEqual(1)
           await expect(sentence.getByRole('button')).toHaveCount(0)
           for (const button of await row.getByRole('button').all()) {
             const target = (await button.boundingBox())!

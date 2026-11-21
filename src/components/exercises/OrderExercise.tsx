@@ -60,8 +60,7 @@ export function OrderExercise({
   const tileSizeOf = useChoiceSizes('bank', tileTexts, column - 28)
   const tileSize = useChoiceSize('bank', tileTexts, column - 28)
   // Tinggi ubin tetap (huruf + bacaan + padding + garis), supaya setiap ubin duduk tepat di garis jawabannya.
-  const rubied =
-    reading.romaji || (reading.furigana && !question.kana && bank.some((token) => hasKanji(token)))
+  const rubied = reading.romaji || bank.some((token) => hasKanji(token))
   // HP pendek (tinggi ≤ 720 px) memakai padding vertikal lebih tipis supaya bank 4 baris muat di atas tombol Periksa.
   const compact = typeof window !== 'undefined' && window.matchMedia('(max-height: 720px)').matches
   const tileHeight = translating
@@ -145,13 +144,7 @@ export function OrderExercise({
     return translating ? (
       text
     ) : (
-      <HintText
-        text={text}
-        hints={false}
-        size={tileSizeOf(token)}
-        furigana={!question.kana}
-        className={styles.rubyBox}
-      />
+      <HintText text={text} hints={false} size={tileSizeOf(token)} className={styles.rubyBox} />
     )
   }
   const tileStyleOf = (token: string) =>

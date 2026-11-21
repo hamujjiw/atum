@@ -9,6 +9,10 @@ export interface SrsItem {
   savedFrom?: 'letter'
 }
 
+export function isKanjiLearned(items: Readonly<Record<string, SrsItem>>, char: string): boolean {
+  return (items[`kanji:${char}`]?.lvl ?? 0) > 0
+}
+
 const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
 export const MASTERED_LEVEL = 6
 export const REVIEW_SESSION_SIZE = 15

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '@/lib/cx'
+import { KanjiRuby } from './KanjiRuby'
 import styles from './Jp.module.css'
 
 type JpSize = 'kana' | 'word' | 'sentence' | 'inherit'
@@ -33,7 +34,7 @@ export function Jp({
       className={cx(glyph ? styles.glyph : styles[size], className)}
       style={glyph ? ({ ...style, '--glyph-chars': chars } as CSSProperties) : style}
     >
-      {children}
+      {typeof children === 'string' ? <KanjiRuby text={children} /> : children}
     </Tag>
   )
 }

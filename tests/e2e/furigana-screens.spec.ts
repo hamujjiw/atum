@@ -25,16 +25,20 @@ async function setup(page: Page, config: (typeof CONFIGS)[number]) {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: config.dark ? 'dark' : 'light' })
   await applyPreset(page, /^Mulai Tahap 8/)
   await page.evaluate(
-    ([romaji, ids]) => {
+    ([romaji, ids, stories]) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
       const now = Date.now()
-      for (const id of ids as string[])
+      state.srs.items = {}
+      for (const id of ids as string[]) {
+        if (id.startsWith('kanji:')) continue
         state.srs.items[id] = { lvl: 2, due: now + 1e9, ok: 3, ng: 0, last: now }
+      }
+      for (const unit of stories) state.progress.units[unit] = { status: 'completed' }
       state.user.settings.romaji = romaji
       state.user.settings.furigana = true
       localStorage.setItem('atum:v1', JSON.stringify(state))
     },
-    [config.romaji, ITEM_IDS] as const,
+    [config.romaji, ITEM_IDS, STORY_UNITS] as const,
   )
 }
 
@@ -43,10 +47,10 @@ interface Tally {
   failures: string[]
 }
 
-async function sweep(page: Page, tally: Tally, label: string) {
+async function sweep(page: Page, tally: Tally, label: string, scope = 'body') {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(120)
-  const report = await checkRuby(page, 'body')
+  const report = await checkRuby(page, scope)
   tally.rubies += report.rubies
   for (const failure of report.failures) tally.failures.push(`${label}: ${failure}`)
 }
@@ -82,6 +86,7 @@ for (const config of CONFIGS) {
     const tally: Tally = { rubies: 0, failures: [] }
     for (const unit of config.all ? STORY_UNITS : STORY_UNITS.slice(8, 11)) {
       await page.goto(`/cerita/${unit}`)
+      await expect(page.getByRole('button', { name: 'Lihat artinya' })).toBeVisible()
       for (let step = 0; step < 14; step += 1) {
         await sweep(page, tally, `cerita ${unit} #${step}`)
         if (!(await advance(page))) break
@@ -97,25 +102,30 @@ for (const config of CONFIGS) {
     await setup(page, config)
     const tally: Tally = { rubies: 0, failures: [] }
     await page.goto('/kata')
-    await page.waitForTimeout(500)
-    await sweep(page, tally, 'kata')
+    await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
     const cards = page.locator('main button, [role="main"] button').filter({ hasText: /[一-龯]/ })
+    const showMore = page.getByRole('button', { name: /^Lihat \d+ unit berikutnya$/ })
+    if (await showMore.isVisible()) await showMore.click()
+    await expect(cards.first()).toBeVisible()
+    await sweep(page, tally, 'kata')
     for (let index = 0; index < Math.min(await cards.count(), 4); index += 1) {
       await cards.nth(index).click()
-      await sweep(page, tally, `kata kartu ${index}`)
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await sweep(page, tally, `kata kartu ${index}`, 'dialog[open]')
       await page.keyboard.press('Escape')
     }
     await page.goto('/kana')
-    await page.waitForTimeout(500)
     const kanjiTab = page
       .getByRole('radio', { name: 'Kanji' })
       .or(page.getByRole('tab', { name: 'Kanji' }))
-    if (await kanjiTab.count()) await kanjiTab.first().click()
+    await kanjiTab.first().click()
+    const kanji = page.locator('button').filter({ has: page.locator('[class*="tileGlyph"]') })
+    await expect(kanji.first()).toBeVisible()
     await sweep(page, tally, 'huruf kanji')
-    const kanji = page.locator('button').filter({ hasText: /^[一-龯]$/ })
     for (let index = 0; index < Math.min(await kanji.count(), 4); index += 1) {
       await kanji.nth(index).click()
-      await sweep(page, tally, `kanji lembar ${index}`)
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await sweep(page, tally, `kanji lembar ${index}`, 'dialog[open]')
       await page.keyboard.press('Escape')
     }
     report(`kata dan huruf ${config.name}`, tally)

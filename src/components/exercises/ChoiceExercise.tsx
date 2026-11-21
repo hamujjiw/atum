@@ -78,7 +78,6 @@ export function ChoiceExercise({
   const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
   const picture = question.type === 'L04' && question.layout === 'picture'
-  // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   // Soal huruf: hurufnya tidak dibacakan saat soal tampil, supaya tidak membocorkan jawaban. Bunyinya terdengar
   // saat pilihan diketuk, dan tidak diulang setelah Periksa.
@@ -195,7 +194,6 @@ export function ChoiceExercise({
         audio={question.prompt.audioText ?? question.prompt.jp}
         newIds={newIds}
         openIds={openIds}
-        furigana={!kanjiDrill}
         kanji={single}
       />
     )
@@ -221,7 +219,6 @@ export function ChoiceExercise({
         audio={spoken && !question.reading ? spoken : undefined}
         newIds={newIds}
         hints={!question.reading}
-        furigana={!question.reading}
         kanji={single}
       />
     )
@@ -239,7 +236,6 @@ export function ChoiceExercise({
       <HintText
         text={choice}
         hints={false}
-        furigana={!kanjiDrill}
         size={choiceSizeOf(choice)}
         className={styles.rubyBox}
       />

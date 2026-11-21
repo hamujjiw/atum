@@ -8,6 +8,7 @@ import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, ProgressBar } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
@@ -239,7 +240,7 @@ export function Profile() {
                   aria-label={done ? t.city.stampDone(name) : t.city.stampEmpty(name)}
                 >
                   <span lang="ja" aria-hidden="true">
-                    {done && city ? city.kanji : kana}
+                    {done && city ? <KanjiRuby text={city.kanji} kana={city.kana} /> : kana}
                   </span>
                 </li>
               )
