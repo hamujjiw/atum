@@ -33,7 +33,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     await page.goto('/profil')
     await expect(page.getByRole('img', { name: 'JLPT N5' })).toBeVisible()
     await expect(
-      page.getByRole('listitem', { name: 'Cap Fukuoka, sudah dikunjungi', exact: true }),
+      page.getByRole('listitem', { name: 'Cap Fukuoka, belum dikunjungi', exact: true }),
     ).toBeVisible()
     await page.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
     await expect(page).toHaveURL(/\/belajar$/)

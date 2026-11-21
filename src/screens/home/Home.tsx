@@ -21,7 +21,6 @@ import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
-import { progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -59,10 +58,6 @@ export function Home() {
   // New cities get a one-tap learning handoff; existing learners never detour through Fukuoka.
   useEffect(() => {
     if (!signedUp) return
-    if (city.meta.id === FIRST_CITY && !arrivals?.includes(FIRST_CITY)) {
-      void progressService.markArrival(FIRST_CITY)
-      return
-    }
     if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
   }, [signedUp, cityArrived, city.meta.id, arrivals, navigate])
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.

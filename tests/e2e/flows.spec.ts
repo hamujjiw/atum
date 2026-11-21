@@ -168,9 +168,7 @@ test('tiba di Fukuoka: belajar langsung aktif dan cap tetap tersimpan', async ({
   await expect(page).toHaveURL(/\/belajar/)
 })
 
-test('pengguna lama tanpa penanda tiba tetap di peta dan mendapat cap Fukuoka', async ({
-  page,
-}) => {
+test('pengguna lama tanpa penanda tiba tetap di peta tanpa menulis progres', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
   await page.addInitScript(() => {
     if (sessionStorage.getItem('arrival-cleared')) return
@@ -186,10 +184,10 @@ test('pengguna lama tanpa penanda tiba tetap di peta dan mendapat cap Fukuoka', 
   await expect
     .poll(() =>
       page.evaluate(
-        () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').user.settings.arrivals,
+        () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').user.settings.arrivals ?? [],
       ),
     )
-    .toContain('fukuoka')
+    .toEqual([])
 })
 
 test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
