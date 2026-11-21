@@ -755,7 +755,7 @@ test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
 })
 
 /** Menggores satu goresan: ikuti jalurnya, atau jalan terbalik kalau `reverse`. */
-async function drawStroke(page: Page, index: number, reverse = false) {
+async function drawStroke(page: Page, index: number, reverse = false, sameFrame = false) {
   const points = await page.evaluate(
     ([strokeIndex, backwards]) => {
       const svg = document.querySelector<SVGSVGElement>('svg[aria-label^="Area menulis"]')
@@ -776,7 +776,30 @@ async function drawStroke(page: Page, index: number, reverse = false) {
   if (!first) throw new Error('Area menulis tidak ada')
   await page.mouse.move(first.x, first.y)
   await page.mouse.down()
-  for (const point of rest) await page.mouse.move(point.x, point.y, { steps: 2 })
+  if (sameFrame) {
+    await page.evaluate((points) => {
+      const svg = document.querySelector('svg[aria-label^="Area menulis"]')!
+      for (const point of points)
+        svg.dispatchEvent(
+          new PointerEvent('pointermove', {
+            bubbles: true,
+            pointerId: 1,
+            pointerType: 'mouse',
+            buttons: 1,
+            clientX: point.x,
+            clientY: point.y,
+          }),
+        )
+      svg.dispatchEvent(
+        new PointerEvent('pointerup', {
+          bubbles: true,
+          pointerId: 1,
+          pointerType: 'mouse',
+          buttons: 0,
+        }),
+      )
+    }, rest)
+  } else for (const point of rest) await page.mouse.move(point.x, point.y, { steps: 2 })
   await page.mouse.up()
 }
 
@@ -847,6 +870,23 @@ test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya',
   await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
   await drawStroke(page, 1)
   await expect(page.getByText('Rapi!')).toBeVisible()
+})
+
+test('kanji: titik goresan dalam satu frame tidak hilang', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/latihan-kana/kanji')
+  await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+  await page.locator('svg[aria-label^="Area menulis"]').hover()
+  await drawStroke(page, 0, false, true)
+  await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+  await drawStroke(page, 1, false, true)
+  await expect(button(page, 'Lanjut')).toBeVisible()
 })
 
 for (const mistake of [false, true]) {

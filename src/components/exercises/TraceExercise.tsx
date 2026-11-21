@@ -37,6 +37,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
   const [drawn, setDrawn] = useState<Point[] | null>(null)
+  const stroke = useRef<Point[] | null>(null)
   const [misses, setMisses] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [shake, setShake] = useState(false)
@@ -62,20 +63,24 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
   const onDown = (event: PointerEvent<SVGSVGElement>) => {
     if (finished) return
     event.currentTarget.setPointerCapture(event.pointerId)
-    setDrawn([toSvg(event)])
+    stroke.current = [toSvg(event)]
+    setDrawn(stroke.current)
   }
 
   const onMove = (event: PointerEvent<SVGSVGElement>) => {
-    if (!drawn) return
-    setDrawn([...drawn, toSvg(event)])
+    if (!stroke.current) return
+    stroke.current = [...stroke.current, toSvg(event)]
+    setDrawn(stroke.current)
   }
 
   const onUp = () => {
     const path = refs.current[done]
-    if (!drawn || !path) return
+    const points = stroke.current
+    stroke.current = null
+    if (!points || !path) return
     setDrawn(null)
     const { samples, total } = sampleOf(path)
-    if (matchesSamples(samples, total, drawn, paths.length)) {
+    if (matchesSamples(samples, total, points, paths.length)) {
       const next = done + 1
       setDone(next)
       setMisses(0)
@@ -100,7 +105,10 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={() => setDrawn(null)}
+        onPointerCancel={() => {
+          stroke.current = null
+          setDrawn(null)
+        }}
       >
         <path d="M54.5 4V105M4 54.5H105" className={styles.traceGrid} />
         {paths.map((d, index) => (
