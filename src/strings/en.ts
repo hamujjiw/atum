@@ -10,8 +10,8 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 
 export const t: Strings = {
   maintenance: {
-    title: 'Atum is being fixed',
-    body: "We're making fixes and updates. Come back soon.",
+    title: "Atum's getting fixed...",
+    body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",
   },
   app: {
     name: 'atum',
