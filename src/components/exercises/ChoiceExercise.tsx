@@ -301,7 +301,9 @@ export function ChoiceExercise({
       {question.type === 'L03' && question.sign && (
         <figure className={styles.sign}>
           <figcaption className={styles.signPlace}>{question.sign}</figcaption>
-          <Jp className={styles.signText}>{question.prompt.jp}</Jp>
+          <span className={styles.signText} lang="ja">
+            {question.prompt.jp}
+          </span>
         </figure>
       )}
 

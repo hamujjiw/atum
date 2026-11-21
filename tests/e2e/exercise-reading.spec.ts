@@ -1,4 +1,4 @@
-import { expect, test } from './base'
+import { expect, test, type Page } from './base'
 import { applyPreset, playUntil } from './helpers'
 
 test('lesson vocabulary takes precedence over menu signs', async ({ page }) => {
@@ -11,9 +11,9 @@ test('lesson vocabulary takes precedence over menu signs', async ({ page }) => {
   expect(glossary).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
 })
 
-test('a standalone kanji meaning drill plays the same reading it shows', async ({ page }) => {
+async function startKanjiLearn(page: Page, first: string) {
   await applyPreset(page, /^Mulai kanji/)
-  await page.evaluate(async () => {
+  await page.evaluate(async (first) => {
     const contentPath = '/src/services/local/contentService.ts'
     const sessionPath = '/src/domain/kanjiSession.ts'
     const { itemsById } = await import(/* @vite-ignore */ contentPath)
@@ -25,24 +25,36 @@ test('a standalone kanji meaning drill plays the same reading it shows', async (
       ordered
         .slice(
           0,
-          ordered.findIndex(({ id }) => id === 'kanji:日'),
+          ordered.findIndex(({ id }) => id === first),
         )
         .map(({ id }) => [id, { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }]),
     )
     localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+  }, first)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
+}
+
+test('a standalone kanji meaning drill plays the same reading it shows', async ({ page }) => {
+  await startKanjiLearn(page, 'kanji:日')
   await page.evaluate(async () => {
     const path = '/src/services/index.ts'
     const { audioService } = await import(/* @vite-ignore */ path)
     audioService.play = (text: string) => sessionStorage.setItem('test-spoken', text)
   })
-  await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
   await playUntil(page, /^Apa arti kanji ini\?$/)
   await expect(page.locator('rt').filter({ hasText: /^にち$/ })).toBeVisible()
   await page.getByRole('button', { name: 'Dengarkan', exact: true }).click()
   expect(await page.evaluate(() => sessionStorage.getItem('test-spoken'))).toBe('にち')
+})
+
+test('a Learn Kanji sign question shows the sign without ruby', async ({ page }) => {
+  await startKanjiLearn(page, 'kanji:中')
+  await playUntil(page, /^Papan ini artinya apa\?$/)
+  const sign = page.locator('figure').filter({ has: page.locator('[lang="ja"]') })
+  await expect(sign).toBeVisible()
+  await expect(sign.locator('rt')).toHaveCount(0)
 })
 
 for (const romaji of ['always', 'never'] as const) {
