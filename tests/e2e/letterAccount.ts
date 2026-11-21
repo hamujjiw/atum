@@ -12,6 +12,7 @@ export async function prepareLetterAccount(page: Page, account: LetterAccount) {
       state.user.contentVersion = 9
       state.progress.units['k1-u1'] = { status: 'completed' }
       state.progress.units['tiket-hiroshima'] = { status: 'completed' }
+      state.progress.units['tiket-okayama'] = { status: 'completed' }
       for (const id of Object.keys(state.progress.lessons))
         if (id.startsWith('f-u')) delete state.progress.lessons[id]
     } else {

@@ -13,7 +13,7 @@ const SIZES = [
 const LETTER_TEXT = '[class*="text"][lang="ja"]'
 
 async function expectEvenKanaSpacing(page: Page) {
-  const paragraph = page.locator(LETTER_TEXT).locator('p').filter({ hasText: 'まいにち' }).first()
+  const paragraph = page.locator(LETTER_TEXT).locator('p').filter({ hasText: '毎日' }).first()
   const gaps = await paragraph.evaluate((p) => {
     const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
     const range = document.createRange()
@@ -30,14 +30,14 @@ async function expectEvenKanaSpacing(page: Page) {
         chars.push({ char, rect: range.getBoundingClientRect() })
       }
     }
-    if (chars.map(({ char }) => char).join('') !== '私はま') return null
+    if (chars.map(({ char }) => char).join('') !== '私は毎') return null
     const [kanji, kana, next] = chars.map(({ rect }) => rect)
     return kanji && kana && next
       ? Math.abs(kana.left - kanji.right - (next.left - kana.right))
       : null
   })
-  expect(gaps, 'teks dasar diawali 「私はま」').not.toBeNull()
-  expect(gaps, 'jarak huruf 「私はま」 merata').toBeLessThanOrEqual(1)
+  expect(gaps, 'teks dasar diawali 「私は毎」').not.toBeNull()
+  expect(gaps, 'jarak huruf 「私は毎」 merata').toBeLessThanOrEqual(1)
 }
 
 /** Bacaan terlihat dan duduk di baris yang sama dengan teks tanpa furigana. */
@@ -169,7 +169,14 @@ for (const size of SIZES)
               rubies += report.rubies
               const readings = page.locator(LETTER_TEXT).locator('ruby rt')
               if (id === 'surat-h3' && sheet === 0) {
-                await expect(readings).toHaveText(['わたし', 'にちようび', 'い', 'た'])
+                await expect(readings).toHaveText([
+                  'わたし',
+                  'まいにち',
+                  'にちようび',
+                  'い',
+                  'た',
+                  'なに',
+                ])
                 await expectEvenKanaSpacing(page)
               }
               const annotations = await readings.count()
