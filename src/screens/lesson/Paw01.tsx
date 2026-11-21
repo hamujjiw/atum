@@ -174,7 +174,7 @@ function Writing({
             correct={grade.status === 'correct'}
             title={grade.status === 'correct' ? copy.correct : copy.wrong}
             detail={
-              grade.status === 'retry' && (
+              grade.status !== 'correct' && (
                 <>
                   <InlineText text={copy.reasons[grade.reason]} />
                   {example && (
@@ -188,7 +188,7 @@ function Writing({
                 </>
               )
             }
-            actionLabel={grade.status === 'retry' && !proof ? copy.tryAgain : undefined}
+            actionLabel={grade.status !== 'correct' && !proof ? copy.tryAgain : undefined}
             onContinue={advance}
           />
         </div>
