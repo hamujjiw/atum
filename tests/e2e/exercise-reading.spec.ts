@@ -1,6 +1,16 @@
 import { expect, test } from './base'
 import { applyPreset } from './helpers'
 
+test('lesson vocabulary takes precedence over menu signs', async ({ page }) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  const glossary = await page.evaluate(async () => {
+    const path = '/src/services/local/contentService.ts'
+    const { displayGlossary } = await import(/* @vite-ignore */ path)
+    return displayGlossary.get('中')
+  })
+  expect(glossary).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
+})
+
 for (const romaji of ['always', 'never'] as const) {
   test(`shared lesson and Review exercises have no auxiliary romaji (${romaji})`, async ({
     page,

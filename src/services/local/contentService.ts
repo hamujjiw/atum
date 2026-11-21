@@ -133,15 +133,6 @@ export const displayGlossary = new Map<string, Gloss>([
       },
     ]),
   ...glossary,
-  ...citySigns.map((sign): [string, Gloss] => [
-    sign.jp,
-    {
-      ...glossary.get(sign.jp),
-      romaji: glossary.get(sign.jp)?.romaji ?? '',
-      meaning: sign.meaning,
-      kana: sign.kana,
-    },
-  ]),
   ...(course.cities ?? []).map((city): [string, Gloss] => [
     city.kanji,
     { romaji: '', meaning: city.name, kana: city.kana },
