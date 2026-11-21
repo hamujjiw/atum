@@ -9,6 +9,10 @@ export const formatMonth = (time: number) => month.format(time)
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
 
 export const t: Strings = {
+  maintenance: {
+    title: "Atum's getting fixed...",
+    body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",
+  },
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',

@@ -82,6 +82,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
 
 test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)
+  const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'English' }).click()
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible()
@@ -89,13 +90,21 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
 
   await page.goto('/belajar')
   await expect(page.getByRole('button', { name: 'Stage 1 exam, locked' })).toBeVisible()
+  await expect(page.getByText('My Days', { exact: true })).toBeVisible()
   const englishUnit = page.getByRole('region', { name: '1 · What Time Is It?' })
   await expect(englishUnit.getByRole('button', { name: /Lesson 1,.*done/ })).toBeVisible()
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
+    progress,
+  )
 
   await page.goto('/pengaturan')
   await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
+  await expect(page.getByText('Hari-hariku', { exact: true })).toBeVisible()
   const indonesianUnit = page.getByRole('region', { name: '1 · Jam Berapa?' })
   await expect(indonesianUnit.getByRole('button', { name: /Pelajaran 1,.*selesai/ })).toBeVisible()
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
+    progress,
+  )
 })
