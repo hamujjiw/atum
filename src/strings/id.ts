@@ -28,8 +28,8 @@ interface IntroSlide {
 
 export const t = {
   maintenance: {
-    title: 'Atum lagi diperbaiki',
-    body: 'Ada perbaikan dan pembaruan. Balik lagi sebentar lagi.',
+    title: 'Atum lagi di perbaiki...',
+    body: 'Ada perbaikan dan pembaruan nih, sabar sebentar yaa, atum akan kembali secepatnya :>',
   },
   app: {
     name: 'atum',
