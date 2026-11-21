@@ -1,6 +1,7 @@
 import { expect, test } from './base'
 import { accountState, seedAccount, type Account } from './accounts'
 import { expectNoHorizontalScroll } from './helpers'
+import syllabus from '../../content/stages.json' with { type: 'json' }
 
 for (const account of ['new', 'migrated'] as Account[]) {
   test(`Learning shell keeps level, progress and actions clear: ${account}`, async ({ page }) => {
@@ -79,3 +80,19 @@ for (const account of ['new', 'migrated'] as Account[]) {
     await expect(page).toHaveURL(/\/belajar$/)
   })
 }
+
+test('Profile resumes the journey city rather than a completed selected city', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.settings.city = 'fukuoka'
+  state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
+  for (const stage of syllabus.stages.filter((entry) => entry.city === 'fukuoka')) {
+    for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+    if (stage.exam) state.progress.units[stage.exam.id] = { status: 'completed' }
+  }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  await expect(page.getByText(/^Hiroshima ·/)).toBeVisible()
+  await page.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
+})

@@ -116,6 +116,10 @@ export function Profile() {
   const weekXp = bars.reduce((sum, bar) => sum + bar.value, 0)
   const goal = user?.onboarding?.dailyGoal ?? 2
   const journey = journeyOf(course, progress, goal, stats.today)
+  const resumeJourney = async () => {
+    await progressService.updateSettings({ city: journey.cityId })
+    navigate('/belajar')
+  }
   const visited = user?.settings.arrivals ?? []
   const counts = learningCounts(activeItems.items, itemsById)
   const calendar = calendarDays(stats.today)
@@ -218,7 +222,7 @@ export function Profile() {
           <p className={cx(page.small, styles.center)} aria-hidden="true">
             {journey.unitsDone} / {journey.unitsTotal}
           </p>
-          <Button block variant="secondary" onClick={() => navigate('/belajar')}>
+          <Button block variant="secondary" onClick={() => void resumeJourney()}>
             {t.review.startLearning}
           </Button>
         </section>
