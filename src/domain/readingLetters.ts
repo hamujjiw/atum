@@ -22,6 +22,29 @@ export interface WordLetters {
   units: LetterUnit[]
 }
 
+/** Romaji mengikuti batas kata kamus, bukan batas furigana atau mora. */
+export function romajiUnits(word: WordLetters): LetterUnit[] {
+  const result: LetterUnit[] = []
+  const suffix = /です(?:か)?$/.exec(word.segment.text)
+  const boundaries = new Set<number>()
+  if (suffix) {
+    boundaries.add(suffix.index)
+    if (suffix[0].endsWith('か')) boundaries.add(word.segment.text.length - 1)
+  }
+  let offset = 0
+  for (const unit of word.units) {
+    const previous = result.at(-1)
+    if (unit.romaji && previous?.romaji && !boundaries.has(offset)) {
+      previous.text += unit.text
+      previous.romaji += unit.romaji
+    } else result.push({ ...unit })
+    offset += unit.text.length
+  }
+  if (result.length === 1 && result[0]?.romaji && word.segment.gloss?.romaji)
+    result[0].romaji = word.segment.gloss.romaji
+  return result
+}
+
 /** Bacaan kana tiap kanji (on dan kun, dalam hiragana), dipakai untuk membagi bacaan kelompok kanji. */
 export type KanjiReadings = ReadonlyMap<string, readonly string[]>
 

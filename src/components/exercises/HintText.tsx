@@ -1,7 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { Gloss } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
-import { readingLetters, type LetterUnit, type WordLetters } from '@/domain/readingLetters'
+import {
+  readingLetters,
+  romajiUnits,
+  type LetterUnit,
+  type WordLetters,
+} from '@/domain/readingLetters'
 import { useAid, useReading, type Reading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
@@ -79,7 +84,7 @@ function Letters({
   ))
 }
 
-/** Kata berkanji di papan Kata, Huruf, dan kartu belajar: romaji per huruf, atau furigana per kanji kalau romaji mati. */
+/** Romaji per kata, atau furigana per kanji kalau romaji mati. */
 export function ReadingWord({
   text,
   kana,
@@ -95,8 +100,10 @@ export function ReadingWord({
   const reading: Reading = shown.romaji ? shown : { romaji: false, furigana: true }
   const units = useMemo(() => {
     const dictionary = new Map<string, Gloss>([[text, { romaji: romaji ?? '', meaning: '', kana }]])
-    return readingLetters(text, dictionary, kanjiReadings).flatMap((word) => word.units)
-  }, [text, kana, romaji])
+    return readingLetters(text, dictionary, kanjiReadings).flatMap((word) =>
+      reading.romaji ? romajiUnits(word) : word.units,
+    )
+  }, [text, kana, romaji, reading.romaji])
   return units.map((unit, index) =>
     unit.kind === 'kanji' || (reading.romaji && unit.kind === 'kana') ? (
       <ruby key={index}>
@@ -114,7 +121,7 @@ export function ReadingWord({
   )
 }
 
-/** Teks Jepang dengan bacaan per huruf (romaji atau furigana) dan kata yang bisa diketuk untuk melihat arti. */
+/** Teks Jepang dengan romaji per kata, furigana per kanji, dan arti ketuk. */
 export function HintText({
   text,
   newIds = [],
@@ -178,7 +185,7 @@ export function HintText({
 
   const body = (word: WordLetters) => (
     <Letters
-      units={word.units}
+      units={reading.romaji ? romajiUnits(word) : word.units}
       reading={showRuby ? reading : NO_READING}
       hideKanji={hideKanji}
       ruby={showRuby}
