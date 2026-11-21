@@ -1455,6 +1455,7 @@ export const t: Strings = {
     streak: (days: number) => `${days} days in a row. Keep going!`,
     kana: (count: number) => `You know ${count} hiragana and katakana. Stay sharp.`,
     due: (count: number) => `${count} words are waiting for review. Let’s go!`,
+    reviewGreeting: 'A quick review? I’m here with you.',
     nothingDue: 'Nothing to review yet. Try a practice mode?',
     words: (count: number) => `You’ve collected ${count} words.`,
   },

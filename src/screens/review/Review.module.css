@@ -1,71 +1,27 @@
-.hero {
-  position: relative;
+.summary {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 18px 18px 16px;
-  border-radius: 20px;
-  color: var(--color-on-color);
-  box-shadow: 0 5px 0 var(--color-primary-dark);
-  overflow: hidden;
-}
-
-.heroSub {
-  position: relative;
-  color: var(--color-on-primary-muted);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
-.heroCount {
-  position: relative;
-  font-size: var(--type-hero);
-  font-weight: var(--type-hero-weight);
-  line-height: var(--type-hero-leading);
-}
-
-.heroCat {
-  position: absolute;
-  top: 8px;
-  right: 6px;
-}
-
-.heroButton {
-  position: relative;
-  margin: 12px 0 var(--button-depth);
-  /* Tombol putih di atas kartu biru, sama di mode terang dan gelap. */
-  --btn-top: var(--color-on-color);
-  --btn-bg: var(--color-on-color);
-  --btn-fg: var(--color-primary);
-  --btn-edge: var(--color-primary-dark);
-  --btn-border: transparent;
-}
-
-.heroDone {
-  flex-direction: row;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 132px;
-  padding: 12px 8px 12px 18px;
-  border: 2px solid var(--color-success-soft);
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: 0 3px 0 var(--color-success-soft);
+  text-align: center;
 }
 
-.doneText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.doneTitle {
+.summaryCount {
   font-size: var(--type-title);
   font-weight: var(--type-title-weight);
   line-height: var(--type-title-leading);
+}
+
+.startButton {
+  align-self: stretch;
+  margin-top: var(--space-3);
+}
+
+.doneIcon {
+  color: var(--color-success-strong);
 }
 
 .empty {
@@ -77,50 +33,80 @@
   text-align: center;
 }
 
-.modes,
-.words {
+.words,
+.levels {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
-.modeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.words [role='radio'] {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+}
+
+.levels {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.modes {
+  border-block: 1px solid var(--color-border);
+}
+
+.modesToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.modesToggle::-webkit-details-marker {
+  display: none;
+}
+
+.disclosureIcon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transform: rotate(90deg);
+}
+
+.modes[open] .disclosureIcon {
+  transform: rotate(-90deg);
+}
+
+.modeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
 }
 
 .mode {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  text-align: left;
+}
+
+.modeContent {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 112px;
-  padding: 14px;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 4px 0 var(--color-border);
-  text-align: center;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.mode:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--color-border);
-}
-
-.mode:disabled {
-  opacity: 0.6;
+  gap: var(--space-3);
+  width: 100%;
 }
 
 .modeIcon {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   border-radius: var(--radius-small);
 }
 
@@ -142,6 +128,14 @@
 .toneDone {
   background: var(--color-done-soft);
   color: var(--color-done-text);
+}
+
+.modeText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
 .modeName {
@@ -182,17 +176,4 @@
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
-}
-
-/* Tantangan kilat: satu kartu selebar grid di bawah latihan pilihan. */
-.modeWide {
-  width: 100%;
-  margin-top: var(--space-3);
-}
-
-.modeText {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
 }

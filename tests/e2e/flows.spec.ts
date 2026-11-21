@@ -687,6 +687,7 @@ test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
   await tab(page, 'Ulangan').click()
   await expect(page.getByRole('heading', { name: 'Kosakatamu' })).toBeVisible()
   await page.getByRole('radio', { name: 'Lemah' }).click()
+  await page.getByText('Latihan pilihan', { exact: true }).click()
   await button(page, /Pasangkan cepat/).click()
   await playUntil(page, /Latihan selesai|Nilai sempurna/)
 })
