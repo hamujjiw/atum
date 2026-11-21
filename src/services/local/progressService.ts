@@ -262,9 +262,10 @@ export const progressService: ProgressService = {
     const finishedRound = sessionsDone >= result.sessionsTotal
     const firstEver = Object.keys(state.progress.lessons).length === 0
     const answered = applyAnswers(state.srs.items, result.answers, now).items
+    const words = applyAnswers(state.srs.words ?? {}, result.answers, now).items
 
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items: answered } },
+      { ...state, srs: { ...state.srs, items: answered, words } },
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -378,11 +379,14 @@ export const progressService: ProgressService = {
     for (const answer of result.answers) {
       if (!firstAnswers.has(answer.itemId)) firstAnswers.set(answer.itemId, answer.correct)
     }
-    const { items, leveledUp } = applyAnswers(
-      active,
-      [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct })),
-      now,
-    )
+    const answers = [...firstAnswers].map(([itemId, correct]) => ({ itemIds: [itemId], correct }))
+    const { items } = applyAnswers(state.srs.items, answers, now)
+    const { items: words } = applyAnswers(state.srs.words ?? {}, answers, now)
+    const leveledUp = [...firstAnswers.keys()].filter(
+      (id) =>
+        (items[id]?.lvl ?? 0) > (state.srs.items[id]?.lvl ?? 0) ||
+        (words[id]?.lvl ?? 0) > (state.srs.words?.[id]?.lvl ?? 0),
+    ).length
     const correct = [...firstAnswers.values()].filter(Boolean).length
     const total = firstAnswers.size
     // Hanya butir yang benar-benar jatuh tempo sebelum latihan ini yang dihitung (minimal 5).
@@ -395,15 +399,8 @@ export const progressService: ProgressService = {
         ...state,
         srs: {
           ...state.srs,
-          items: Object.fromEntries(
-            Object.entries(state.srs.items).map(([id, item]) => [id, { ...item, ...items[id] }]),
-          ),
-          words: Object.fromEntries(
-            Object.entries(state.srs.words ?? {}).map(([id, item]) => [
-              id,
-              { ...item, ...items[id] },
-            ]),
-          ),
+          items,
+          words,
         },
       },
       {
@@ -664,6 +661,14 @@ export const progressService: ProgressService = {
           ...state.srs.items,
           [itemId]: { ...markDue(state.srs.items, itemId, now), savedFrom: 'letter' },
         },
+        ...(state.srs.words?.[itemId]
+          ? {
+              words: {
+                ...state.srs.words,
+                [itemId]: markDue(state.srs.words, itemId, now),
+              },
+            }
+          : {}),
       },
     })
   },

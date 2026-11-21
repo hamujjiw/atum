@@ -50,6 +50,62 @@ function assertWithin(questions: Question[], allowed: Set<string>) {
 }
 
 for (const account of ['new', 'migrated'] as Account[]) {
+  for (const scenario of [
+    'unanswered collision',
+    'Kata refresh answer',
+    'saved collision',
+  ] as const) {
+    test(`SRS write isolation: ${scenario} — ${account}`, async ({ page }) => {
+      const state = migrate(accountState(account))
+      state.progress.lessons['f-u1-l1'] = {
+        sessionsDone: 2,
+        completedAt: Date.now(),
+        bestAccuracy: 1,
+        timesCompleted: 1,
+      }
+      const old = { ...due, due: Date.now() - 1000 }
+      state.srs.items = { 'vocab:amerika': { ...old, lvl: 5 }, 'kana:hira:a': { ...old } }
+      state.srs.words = {
+        'vocab:amerika': { ...old, lvl: 1, due: Date.now() + 86400000 },
+        'vocab:ohayou': { ...old },
+      }
+      await seedAccount(page, state)
+      await page.goto('/ulangan')
+      await page.evaluate(async (scenario) => {
+        const path = '/src/services/local/progressService.ts'
+        const { progressService } = await import(path)
+        if (scenario === 'unanswered collision')
+          await progressService.completeReview({
+            answers: [{ itemId: 'kana:hira:a', correct: true }],
+            durationMs: 1000,
+          })
+        if (scenario === 'Kata refresh answer')
+          await progressService.completeLesson({
+            unitId: 'f-u1',
+            lessonId: 'f-u1-l2',
+            sessionsTotal: 2,
+            accuracy: 1,
+            perfect: true,
+            itemIds: [],
+            answers: [{ itemIds: ['vocab:ohayou'], correct: true }],
+            durationMs: 1000,
+          })
+        if (scenario === 'saved collision') await progressService.saveWord('vocab:amerika')
+      }, scenario)
+      const after = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+      if (scenario === 'unanswered collision')
+        expect(after.srs.items['vocab:amerika']).toEqual(state.srs.items['vocab:amerika'])
+      if (scenario === 'Kata refresh answer') {
+        expect(after.srs.words['vocab:ohayou'].due).toBeGreaterThan(Date.now())
+        expect(after.srs.items['vocab:ohayou']).toBeUndefined()
+      }
+      if (scenario === 'saved collision')
+        expect(
+          activeSrs(course, after.progress, after.srs.items, after.srs.words)['vocab:amerika']!.due,
+        ).toBeLessThanOrEqual(Date.now())
+    })
+  }
+
   test(`letter-saved words stay active, unmarked legacy words stay rested — ${account}`, async ({
     page,
   }) => {
@@ -134,7 +190,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     })
     const after = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(after.srs.words['vocab:amerika'].lvl).toBe(2)
-    expect(after.srs.items['vocab:amerika'].lvl).toBe(2)
+    expect(after.srs.items['vocab:amerika'].lvl).toBe(3)
     expect(after.srs.items['vocab:amerika'].savedFrom).toBe('letter')
   })
 
