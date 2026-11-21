@@ -117,10 +117,15 @@ async function choose(page: Page, answer: string) {
   await forward(page)
 }
 
-async function write(page: Page, answer: string) {
+async function write(page: Page, answer: string, submittedReadings?: string[]) {
   await input(page).fill(answer)
   await check(page)
   await expect(page.getByRole('status').filter({ hasText: praise })).toBeVisible()
+  if (submittedReadings) {
+    const submitted = page.locator('[class*="submittedAnswer"]')
+    await expect(submitted).toContainText(answer)
+    await expect(submitted.locator('rt')).toHaveText(submittedReadings)
+  }
   await forward(page)
 }
 
@@ -426,7 +431,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
 
   await button(page, 'Ulang bagian ini').click()
   await write(page, '私 は 教師 です。')
-  await write(page, '大学生じゃないです')
+  await write(page, '大学生じゃないです', [])
   const played = () =>
     page.evaluate(() => (window as Window & { pawClips?: number[] }).pawClips ?? [])
   const before = await played()

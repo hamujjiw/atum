@@ -124,6 +124,10 @@ export function plainOf(text: string): string {
   )
 }
 
+export function wordReadingOf(word: string): string | undefined {
+  return glossary.get(word)?.kana
+}
+
 /**
  * Kamus untuk teks yang ditampilkan: kanji tunggal ikut masuk (dengan bacaan untuk suaranya sebagai furigana)
  * supaya soal seperti "Apa artinya? 六" juga berfurigana. Tidak dipakai untuk suara.

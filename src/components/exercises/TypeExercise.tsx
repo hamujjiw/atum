@@ -3,7 +3,7 @@ import { useKanaInput } from '@/hooks/useKanaInput'
 import { Icon, Jp } from '@/components/ui'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
-import { displayGlossary } from '@/services/local/contentService'
+import { wordReadingOf } from '@/services/local/contentService'
 import type { TypeQuestion } from '@/domain/content'
 import { toKana } from '@/domain/romaji'
 import { t } from '@/strings'
@@ -38,25 +38,15 @@ function SubmittedText({ value }: { value: string }) {
   return value.split(/([\p{Script=Han}々]+(?:[ \t]+[\p{Script=Han}々]+)*)/u).map((part, index) => {
     if (index % 2 === 0) return part
     const compact = part.replace(/\s/g, '')
-    const kana = pronounReadings[compact] ?? displayGlossary.get(compact)?.kana
-    if (kana)
-      return (
-        <ruby key={index}>
-          {part}
-          <rt>{kana}</rt>
-        </ruby>
-      )
-    return [...part].map((char, at) => {
-      const reading = pronounReadings[char] ?? displayGlossary.get(char)?.kana
-      return reading ? (
-        <ruby key={at}>
-          {char}
-          <rt>{reading}</rt>
-        </ruby>
-      ) : (
-        char
-      )
-    })
+    const kana = pronounReadings[compact] ?? wordReadingOf(compact)
+    return kana ? (
+      <ruby key={index}>
+        {part}
+        <rt>{kana}</rt>
+      </ruby>
+    ) : (
+      part
+    )
   })
 }
 
