@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { Button } from '@/components/ui'
 import { findLesson, previousUnitId } from '@/domain/courseView'
 import { mixLessonSession, SLOW_ACCURACY } from '@/domain/sessionMix'
 import { diversifyLesson, varyLesson } from '@/domain/sessionVariety'
@@ -22,6 +23,7 @@ import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
 import { activeSrs, taughtBefore } from '@/domain/taught'
+import { CAFE_PATH, cafeReplaySession } from '@/domain/cafe'
 
 type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
@@ -46,7 +48,7 @@ export function LessonRoute() {
     // Admin memilih sesinya sendiri dari kartu pelajaran (?sesi=2).
     const picked = Number(params.get('sesi'))
     if (admin && Number.isInteger(picked) && picked >= 1 && picked <= total) return picked - 1
-    return done >= total ? 0 : done
+    return done < total ? done : cafeReplaySession(lessonId, total)
   })
   // Pertama kali masuk unit tanpa romaji (kana sudah tamat): beri tahu dulu, dengan pilihan tetap memakai romaji.
   const [phase, setPhase] = useState<Phase>(() =>
@@ -80,6 +82,7 @@ export function LessonRoute() {
   )
   const questions = useMemo(() => {
     if (!session) return []
+    if (session.fixedOrder) return session.questions
     const voiced = audioService.hasVoice
     // Butir kurikulum lama yang belum diajarkan di jalur sekarang diistirahatkan, dan sisipan hanya memakai
     // butir dari pelajaran sebelum pelajaran ini.
@@ -118,6 +121,7 @@ export function LessonRoute() {
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
   if (!session) return <NotReady />
+  const cafePrepared = session.fixedOrder && unit.data?.cafe !== undefined
 
   const finish = async (result: PlayerResult) => {
     const cardItems = (session.cards ?? []).flatMap((card) =>
@@ -130,6 +134,7 @@ export function LessonRoute() {
       unitId,
       lessonId,
       sessionsTotal: found.lesson.sessions,
+      cafePrepared,
       accuracy: result.accuracy,
       perfect: result.perfect,
       itemIds,
@@ -159,6 +164,7 @@ export function LessonRoute() {
     else if (outcome.askToSignIn) setPhase('login')
     else home()
   }
+  const openCafe = () => navigate(CAFE_PATH)
 
   if (phase === 'notice') {
     return (
@@ -179,6 +185,7 @@ export function LessonRoute() {
     return (
       <LessonPlayer
         questions={questions}
+        retryMistakes={!session.fixedOrder}
         cards={session.cards}
         introduced={introduced}
         items={itemsById}
@@ -199,9 +206,11 @@ export function LessonRoute() {
         finger={found.unit.lessons.findIndex((lesson) => lesson.id === lessonId)}
         kobanGained={outcome.kobanGained}
         kobanToday={outcome.kobanToday}
+        kobanBefore={outcome.kobanBefore}
         kobanCapped={outcome.kobanCapped}
         xp={outcome.xpGained}
         onContinue={() => (outcome.askToSignIn ? setPhase('login') : home())}
+        onCafe={cafePrepared && !outcome.askToSignIn ? openCafe : undefined}
       />
     )
   }
@@ -248,7 +257,18 @@ export function LessonRoute() {
             <InviteCard invite={invite} onGo={() => navigate(invite.path, { replace: true })} />
           )
         }
-        actions={<SummaryButton onClick={afterSummary} />}
+        actions={
+          cafePrepared && !outcome.lessonCompleted && !outcome.askToSignIn ? (
+            <>
+              <SummaryButton onClick={openCafe}>{t.cafe.practiceTitle}</SummaryButton>
+              <Button block variant="secondary" onClick={home}>
+                {t.common.continue}
+              </Button>
+            </>
+          ) : (
+            <SummaryButton onClick={afterSummary} />
+          )
+        }
       />
       <LoginPrompt open={phase === 'login'} onLater={home} onLinked={home} />
     </>

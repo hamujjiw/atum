@@ -186,6 +186,12 @@
   padding: var(--space-5) var(--space-4) var(--space-3);
 }
 
+@media (max-width: 400px) {
+  .sheetBody {
+    padding: var(--space-3);
+  }
+}
+
 .trail {
   position: absolute;
   right: 10px;
@@ -260,31 +266,39 @@
   opacity: 0.92;
 }
 
-/* Furigana di atas kanji tanpa ikut tata letak baris (rt absolut), supaya tinggi baris kertas tetap 34 px di semua
-   font; ruby bawaan menambah tinggi baris sesuai metrik font bacaannya. Satuan ruby tidak boleh terpotong di ujung
-   baris (pusatnya dihitung dari kotak ruby), dan bacaan yang lebih lebar dari kanjinya diberi ruang di kiri dan
-   kanan (--rt-n huruf bacaan, --base-n huruf kanji dari LetterReader) supaya tidak menabrak bacaan tetangga. */
+/* Seperti HintText, tiap ruby satu kolom utuh. Ratakan dasarnya ke baris kertas, bukan ke baseline flex. */
 .text ruby {
-  position: relative;
-  padding-inline: max(0px, calc((var(--rt-n, 0) * 11px - var(--base-n, 0) * 1.06em) / 2));
+  --base-line: 22px;
+  --reading-size: 11px;
+  --ruby-inset: calc((var(--lh) - var(--base-line)) / 2);
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  vertical-align: bottom;
+  padding-block-end: var(--ruby-inset);
+  line-height: var(--base-line);
   text-indent: 0;
   white-space: nowrap;
 }
 
-/* Furigana 11 px (pengecualian di Keputusan bagian 6). Indentasi paragraf diwarisi elemen absolut, jadi dinolkan. */
 .text ruby rt {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  font-family: var(--font-jp);
-  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  /* Lebar kanji menentukan jarak huruf, bukan lebar bacaannya. */
+  inline-size: 0;
+  /* Ruang atas dari tinggi baris yang tersisa, tanpa mendorong garis kertas. */
+  margin-block-start: calc(var(--ruby-inset) - var(--reading-size));
+  font-size: var(--reading-size);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
-  text-indent: 0;
-  white-space: nowrap;
   color: var(--letter-muted);
-  transform: translate(-50%, 1px);
+}
+
+.rubyUnit[data-ruby-gap]::after {
+  content: '';
+  display: inline-block;
+  width: var(--ruby-gap);
 }
 
 .w {

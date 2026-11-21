@@ -562,6 +562,26 @@ export const t: Strings = {
     score: (correct: number, total: number) => `${correct} of ${total} questions right.`,
     back: 'Back to the map',
   },
+  cafe: {
+    practiceTitle: 'Order at the café',
+    delayedTitle: 'Check your order in a new place',
+    practiceGoal: 'You’re at a café. Order tea in Japanese.',
+    delayedGoal: 'You stop at a drinks kiosk at the station. Order water in Japanese.',
+    typeOrder: 'Type your order',
+    inputHelp: 'Use kana or type with Latin letters.',
+    send: 'Send order',
+    served: 'You ordered the right drink',
+    otherDrink: (drink: string, target: string) =>
+      `You ordered ${drink}, but this time you wanted ${target}.`,
+    exampleTitle: 'An example order',
+    exampleBody:
+      'I couldn’t confirm what you meant. Try naming the drink and adding a polite request.',
+    dueLater: 'Check again after seven days, in a new place with a different order.',
+    firstMatched: 'Café order matched on the first attempt.',
+    firstUnconfirmed: 'Café order wasn’t confirmed on the first attempt.',
+    delayedMatched: 'Order in a new place matched on the first attempt.',
+    delayedUnconfirmed: 'Order in a new place wasn’t confirmed on the first attempt.',
+  },
   chat: {
     offerChip: 'Chat',
     offerTitle: (name: string) => `Wanna try chatting with ${name}?`,
@@ -619,6 +639,7 @@ export const t: Strings = {
   koban: {
     amount: (koban: number) => `${formatNumber(koban)} koban`,
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
+    achievement: (koban: number) => `Achievements: +${formatNumber(koban)} koban`,
     today: (n: number, cap: number) => `${n}/${cap} koban today`,
     dailyRow: (n: number, cap: number) => `Today: ${n} of ${cap} daily koban`,
     capped: 'Daily koban are full. More tomorrow, and unit tests and exams still give koban.',

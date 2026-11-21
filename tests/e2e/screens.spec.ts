@@ -1,5 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { freshStart, settled } from './helpers'
+import { expectLetterAccount, LETTER_ACCOUNTS, prepareLetterAccount } from './letterAccount'
 
 /**
  * Layar satu langkah harus muat tanpa gulir di setiap ukuran HP yang didukung, dan tidak pernah bergulir ke
@@ -123,40 +124,47 @@ for (const [width, height] of SIZES) {
     await expect(page).toHaveURL(/\/belajar/)
   })
 
-  test(`surat-h3: tiap lembar muat tanpa gulir di ${width} x ${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height })
-    await openLetter(page, 'surat-h3')
-    const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
-    await expect(dialog).toBeVisible()
-    const sheets = await dialog.getByRole('button', { name: /^Ke lembar/ }).count()
-    expect(sheets).toBeGreaterThan(1)
-    for (let index = 0; index < sheets; index += 1) {
-      await dialog.getByRole('button', { name: `Ke lembar ${index + 1}` }).click()
-      await expectFits(page, `surat lembar ${index + 1}`, 450)
-      const measure = await page.evaluate(() => {
-        const text = document.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
-        const probe = text?.querySelector<HTMLElement>('[data-probe]')
-        if (!text || !probe) return null
-        const lineHeight = 34
-        const top = text.getBoundingClientRect().top
-        const baseline = probe.getBoundingClientRect().bottom - top
-        const shift = parseFloat(getComputedStyle(text).getPropertyValue('--rule-shift'))
-        const paras = [...text.querySelectorAll('p')].map((p) => p.getBoundingClientRect().height)
-        return {
-          overflow: text.scrollHeight - text.clientHeight,
-          // Garis ada di tiap 34 px mulai 32,5 px, digeser sebesar --rule-shift.
-          gap: shift + (lineHeight - 1.5) - baseline,
-          lineMultiples: paras.every(
-            (h) => Math.abs(h / lineHeight - Math.round(h / lineHeight)) < 0.02,
-          ),
+  test.describe(`${width} x ${height}`, () => {
+    test.use({ viewport: { width, height }, isMobile: true, hasTouch: true })
+    for (const account of LETTER_ACCOUNTS)
+      test(`surat-h3: tiap lembar muat tanpa gulir, akun ${account}`, async ({ page }) => {
+        await prepareLetterAccount(page, account)
+        await page.goto('/surat/surat-h3')
+        const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
+        await expect(dialog).toBeVisible()
+        await expectLetterAccount(page, account)
+        const sheets = await dialog.getByRole('button', { name: /^Ke lembar/ }).count()
+        expect(sheets).toBeGreaterThan(1)
+        for (let index = 0; index < sheets; index += 1) {
+          await dialog.getByRole('button', { name: `Ke lembar ${index + 1}` }).click()
+          await expectFits(page, `surat lembar ${index + 1}`, 450)
+          const measure = await page.evaluate(() => {
+            const text = document.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
+            const probe = text?.querySelector<HTMLElement>('[data-probe]')
+            if (!text || !probe) return null
+            const lineHeight = 34
+            const top = text.getBoundingClientRect().top
+            const baseline = probe.getBoundingClientRect().bottom - top
+            const shift = parseFloat(getComputedStyle(text).getPropertyValue('--rule-shift'))
+            const paras = [...text.querySelectorAll('p')].map(
+              (p) => p.getBoundingClientRect().height,
+            )
+            return {
+              overflow: text.scrollHeight - text.clientHeight,
+              // Garis ada di tiap 34 px mulai 32,5 px, digeser sebesar --rule-shift.
+              gap: shift + (lineHeight - 1.5) - baseline,
+              lineMultiples: paras.every(
+                (h) => Math.abs(h / lineHeight - Math.round(h / lineHeight)) < 0.02,
+              ),
+            }
+          })
+          expect(measure, 'teks surat ada').not.toBeNull()
+          expect(measure?.overflow, `lembar ${index + 1} meluap`).toBeLessThanOrEqual(0)
+          expect(measure?.lineMultiples, 'tinggi baris tetap 34 px').toBe(true)
+          expect(measure?.gap, 'garis menempel di bawah huruf').toBeGreaterThanOrEqual(0)
+          expect(measure?.gap).toBeLessThanOrEqual(3)
         }
       })
-      expect(measure, 'teks surat ada').not.toBeNull()
-      expect(measure?.overflow, `lembar ${index + 1} meluap`).toBeLessThanOrEqual(0)
-      expect(measure?.lineMultiples, 'tinggi baris tetap 34 px').toBe(true)
-      expect(measure?.gap, 'garis menempel di bawah huruf').toBeGreaterThanOrEqual(0)
-      expect(measure?.gap).toBeLessThanOrEqual(3)
-    }
   })
 }
 

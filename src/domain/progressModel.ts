@@ -7,6 +7,7 @@ export interface LessonProgress {
   fromLegacy?: boolean
   /** XP dari sesi-sesi putaran yang sedang berjalan, untuk layar jari paw selesai. */
   xpEarned?: number
+  cafePrepared?: true
   /** Surat Tegami: kapan pertama dibuka (meski belum selesai), waktu baca tercepat dan terakhir (ms), dan karakter per menit terbaik. */
   openedAt?: number
   readMsBest?: number

@@ -11,6 +11,7 @@ import {
 } from '@/domain/closet'
 import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
+import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
@@ -175,6 +176,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     kobanGained: given.gained,
     kobanCapped: given.capped,
     kobanToday: kobanToday(given.closet, today),
+    kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
 }
@@ -311,6 +313,7 @@ export const progressService: ProgressService = {
             timesCompleted: previous.timesCompleted + (finishedRound ? 1 : 0),
             sessionsDone,
             xpEarned: roundXp,
+            ...((previous.cafePrepared || result.cafePrepared) && { cafePrepared: true as const }),
           },
         },
       },
@@ -571,6 +574,30 @@ export const progressService: ProgressService = {
       },
     })
     return outcome
+  },
+
+  async recordCafeAttempt(attempt, matched) {
+    const state = store.getState()
+    const now = Date.now()
+    const key = cafeKey(attempt)
+    const { progress } = state
+    if (!cafeAvailable(course, progress) || progress.lessons[key]) return
+    if (attempt === 'delayed' && !cafeCheckReady(progress, now)) return
+    store.replace({
+      ...state,
+      progress: {
+        ...progress,
+        lessons: {
+          ...progress.lessons,
+          [key]: {
+            completedAt: now,
+            bestAccuracy: matched ? 1 : 0,
+            timesCompleted: 1,
+            sessionsDone: 0,
+          },
+        },
+      },
+    })
   },
 
   async openLetter(letterId) {

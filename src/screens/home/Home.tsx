@@ -6,6 +6,7 @@ import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Paw, Skeleton } from '@/components/ui'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { arrivalPath, FIRST_CITY } from '@/domain/city'
+import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
 import { skippedStages } from '@/domain/stageSkip'
@@ -45,6 +46,8 @@ export function Home() {
   const state = useAppState()
   const view = useCourseView()
   const stats = useStats()
+  const showCafeCheck =
+    cafeAvailable(course, state.progress) && cafeCheckReady(state.progress, stats.now)
   const navigate = useNavigate()
   const location = useLocation()
   const [toast, showToast] = useToast()
@@ -104,7 +107,7 @@ export function Home() {
   // Lewat requestAnimationFrame (masih sebelum gambar pertama) karena AppShell mengembalikan gulir ke atas
   // sesudah efek halaman ini.
   useLayoutEffect(() => {
-    if (status !== 'ready') return
+    if (status !== 'ready' || showCafeCheck) return
     const frame = requestAnimationFrame(() => {
       const target = currentRef.current
       if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
@@ -112,7 +115,7 @@ export function Home() {
       }
     })
     return () => cancelAnimationFrame(frame)
-  }, [status])
+  }, [status, showCafeCheck])
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
@@ -270,6 +273,13 @@ export function Home() {
   return (
     <div className={styles.screen}>
       <StatsBar onStreak={() => setStreakOpen(true)} />
+      {showCafeCheck && (
+        <div className={styles.cafeCheck}>
+          <Button block variant="secondary" onClick={() => navigate(CAFE_CHECK_PATH)}>
+            {t.cafe.delayedTitle}
+          </Button>
+        </div>
+      )}
       <main className={styles.main}>
         <DemoReturn className={styles.demoReturn} />
         <div className={styles.cityHead}>

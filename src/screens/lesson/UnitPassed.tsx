@@ -90,6 +90,7 @@ export function UnitPassed({
             compact
             gained={outcome.kobanGained}
             today={outcome.kobanToday}
+            before={outcome.kobanBefore}
             capped={outcome.kobanCapped}
           />
         )}
