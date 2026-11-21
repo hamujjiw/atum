@@ -127,6 +127,8 @@ test('romaji: pending n supports incremental conversion and existing kana', () =
     ['nn', 'nn', 'ん'],
     ['jann', 'じゃnn', 'じゃん'],
     ['じゃnい', 'じゃnい', 'じゃんい'],
+    ['じゃnnい', 'じゃnnい', 'じゃんい'],
+    ['じゃnnaい', 'じゃんない', 'じゃんない'],
     ['じゃnあ', 'じゃnあ', 'じゃんあ'],
     ['じゃnaい', 'じゃない', 'じゃない'],
     ['konnichiha', 'こんにちは', 'こんにちは'],

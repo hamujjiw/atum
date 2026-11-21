@@ -164,7 +164,8 @@ export function toKana(
 
     if (
       !options.final &&
-      (text.slice(i) === 'nn' || (char === 'n' && next && /[ぁ-ゖァ-ヶ]/.test(next)))
+      (/^nn(?:$|[ぁ-ゖァ-ヶ])/.test(text.slice(i)) ||
+        (char === 'n' && next && /[ぁ-ゖァ-ヶ]/.test(next)))
     ) {
       out += char
       i += 1
