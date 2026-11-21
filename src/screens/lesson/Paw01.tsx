@@ -6,6 +6,7 @@ import { Button, Cat, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/
 import {
   gradePawWrite,
   paw01,
+  pawCorrection,
   pawEvidence,
   pawLine,
   pawReviewReady,
@@ -34,7 +35,13 @@ function InlineText({ text }: { text: string }) {
     .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
 }
 
-function Correction({ grade }: { grade: PawGrade }) {
+function Correction({
+  grade,
+  example,
+}: {
+  grade: PawGrade
+  example?: ReturnType<typeof pawCorrection>
+}) {
   const correct = grade.status === 'correct'
   const fragment = grade.status === 'retry' ? grade.fragment : undefined
   return (
@@ -48,6 +55,14 @@ function Correction({ grade }: { grade: PawGrade }) {
           </>
         )}
         <InlineText text={correct ? copy.correct : copy.reasons[grade.reason]} />
+        {example && (
+          <>
+            <br />
+            <Jp>{example.jp}</Jp>
+            <br />
+            {copy[example.pattern](local(example.roleMeaning))}
+          </>
+        )}
       </span>
     </p>
   )
@@ -146,7 +161,12 @@ function Writing({
         readOnly={grade !== null}
         {...kanaInput}
       />
-      {grade && <Correction grade={grade} />}
+      {grade && (
+        <Correction
+          grade={grade}
+          example={grade.status === 'retry' ? pawCorrection(question, value) : undefined}
+        />
+      )}
       <Button block type="submit" disabled={!value.trim()}>
         {!grade
           ? t.common.check

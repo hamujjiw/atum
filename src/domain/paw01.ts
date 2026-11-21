@@ -84,11 +84,30 @@ function splitSentence(text: string) {
   return { end, topic, particle, predicate }
 }
 
-export function gradePawWrite(question: Write, value: string): PawGrade {
-  const clauses = toKana(value.normalize('NFKC'), { final: true })
+function pawClauses(value: string) {
+  return toKana(value.normalize('NFKC'), { final: true })
     .replace(/[\s、,]/g, '')
     .split(/[。.!?？！]+/)
     .filter((part) => part && part !== 'こんにちは' && part !== 'はじめまして')
+}
+
+export function pawCorrection(question: Write, value: string) {
+  const parsed = splitSentence(pawClauses(value)[0] ?? '')
+  const givenRole = parsed && knownRole(parsed.predicate)
+  const role = question.role ?? givenRole
+  const word = role && pawWords[role]
+  if (!word) return undefined
+
+  const pattern = question.target === 'deny' ? 'deny' : 'identity'
+  const predicate = parsed && givenRole === role ? parsed.predicate : word.jp
+  const topic = parsed?.topic ?? (question.target === 'topic' ? pawWords.self!.jp : undefined)
+  const { topic: particle, ending } = paw01.patterns[pattern]
+  const jp = `${topic ? topic + particle : ''}${predicate}${ending}`
+  return { jp, pattern, roleMeaning: word.meaning }
+}
+
+export function gradePawWrite(question: Write, value: string): PawGrade {
+  const clauses = pawClauses(value)
   const parsed = splitSentence(clauses[0] ?? '')
   if (!parsed) return { status: 'retry', reason: 'ending' }
   const { end, topic, particle, predicate } = parsed

@@ -118,6 +118,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(input(page)).toHaveValue('わたしわがくせいです')
   await check(page)
   await expect(page.getByRole('status')).toContainText('tulis は, bukan わ')
+  await expect(page.getByRole('status')).toContainText('わたしはがくせいです')
+  await expect(page.getByRole('status')).toContainText('Saya adalah mahasiswa.')
   await button(page, 'Coba lagi').click()
   await input(page).fill('')
   await input(page).pressSequentially('watashihagakuseidesu')
