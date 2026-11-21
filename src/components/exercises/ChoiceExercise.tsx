@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
+import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
@@ -50,9 +51,7 @@ function meaningPrompt(question: ChoiceQuestionL03): { audio?: string; kana?: st
   const item = itemsById[`kanji:${jp}`]
   if (!item || !question.items.includes(item.id)) return { audio }
 
-  const kana = item.example === jp ? audioText : displayGlossary.get(jp)?.kana
-  if (kana && hasRecordedVoice(kana)) return { audio: kana, kana }
-  return { audio, kana: item.example === jp ? audioText : null }
+  return kanjiMeaningPrompt(item, displayGlossary.get(jp)?.kana, hasRecordedVoice)
 }
 /** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
 const isKanaPick = (question: ChoiceQuestion) =>

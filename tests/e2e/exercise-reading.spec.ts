@@ -63,7 +63,7 @@ async function expectKanjiAudio(page: Page, kana: string) {
 
 for (const [kanji, audio] of [
   ['日', 'きょう'],
-  ['月', 'げつようび'],
+  ['月', 'らいげつ'],
 ] as const) {
   test(`standalone ${kanji} uses its example recording without misleading ruby`, async ({
     page,
@@ -76,6 +76,42 @@ for (const [kanji, audio] of [
     await expectKanjiAudio(page, audio)
   })
 }
+
+test('standalone 神 never offers the Kobe recording', async ({ page }) => {
+  await startKanjiLearn(page, 'kanji:神')
+  await playUntil(page, /^Apa arti kanji ini\?$/)
+  await expect(page.getByRole('button', { name: 'dewa', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Dengarkan', exact: true })).toHaveCount(0)
+})
+
+test('standalone kanji recording coverage', async ({ page }) => {
+  await applyPreset(page, /^Mulai kanji/)
+  const counts = await page.evaluate(async () => {
+    const contentPath = '/src/services/local/contentService.ts'
+    const audioPath = '/src/services/local/audioService.ts'
+    const promptPath = '/src/domain/kanjiMeaningAudio.ts'
+    const { displayGlossary, itemList } = await import(/* @vite-ignore */ contentPath)
+    const { hasRecordedVoice } = await import(/* @vite-ignore */ audioPath)
+    const { kanjiMeaningPrompt } = await import(/* @vite-ignore */ promptPath)
+    const counts = { direct: 0, fallback: 0, silent: 0 }
+    for (const item of itemList) {
+      if (item.type !== 'kanji') continue
+      const { audio, kana } = kanjiMeaningPrompt(
+        item,
+        displayGlossary.get(item.jp)?.kana,
+        hasRecordedVoice,
+      )
+      if (!audio) counts.silent += 1
+      else if (kana === null) counts.fallback += 1
+      else counts.direct += 1
+    }
+    return counts
+  })
+  console.log(`Standalone kanji recordings: ${JSON.stringify(counts)}`)
+  expect(counts.direct + counts.fallback + counts.silent).toBeGreaterThan(0)
+  expect(counts.fallback).toBeGreaterThan(0)
+  expect(counts.silent).toBeGreaterThan(0)
+})
 
 test('one-character vocabulary uses its word reading and recording', async ({ page }) => {
   await startKanjiLearn(page, 'kanji:女')
