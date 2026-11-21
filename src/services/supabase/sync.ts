@@ -4,7 +4,7 @@ import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
-import { seedKanaReview } from '../local/progressService'
+import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
@@ -278,7 +278,7 @@ export function createSync(supabase: SupabaseClient) {
       const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
       const closetChanged =
         mixed !== null && JSON.stringify(mixed) !== JSON.stringify(accountCloset)
-      const next =
+      let next =
         mixed && closetChanged && merged.user
           ? { ...merged, user: { ...merged.user, closet: mixed } }
           : merged
@@ -288,8 +288,7 @@ export function createSync(supabase: SupabaseClient) {
       const kanaChanged = JSON.stringify(kana) !== JSON.stringify(next.progress.kana)
       if (kanaChanged) {
         next.progress = { ...next.progress, kana }
-        if (kanaPassed(kana))
-          next.srs = { ...next.srs, items: seedKanaReview(next.srs.items, Date.now()) }
+        if (kanaPassed(kana)) next = completeKanaPreparation(next, Date.now())
       }
       apply(next)
       connectedUid = uid

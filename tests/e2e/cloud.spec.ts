@@ -1,5 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
+import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
@@ -212,12 +213,19 @@ test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi'
   await expect(page.getByRole('heading', { name: 'Kana lulus' })).toBeVisible()
   expect((await localState(page)).progress.placement).toEqual(placement)
   expect((await localState(page)).srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
+  const restored = (await localState(page)).user
+  expect(restored.badges['penakluk-kana']).toEqual(expect.any(Number))
+  expect(restored.closet).toMatchObject({ earned: 50, claims: { 'kana:hira': 1, 'kana:kata': 1 } })
 })
 
 test('akun: pindah dari tamu ke akun lama tidak mengulang tes kana', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
-  seedProfile(server, RINA.id, 'Rina')
-  const placement = { result: 'f-u1', takenAt: Date.now() - 1000 }
+  const earnedAt = Date.now() - 1000
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, {
+    badges: { 'penakluk-kana': earnedAt },
+    closet: emptyCloset(CLOSET_VERSION),
+  })
+  const placement = { result: 'f-u1', takenAt: earnedAt }
   const units = completedUnits(1)
   server.seed('progress', {
     user_id: RINA.id,
@@ -236,6 +244,9 @@ test('akun: pindah dari tamu ke akun lama tidak mengulang tes kana', async ({ pa
     .poll(() => server.tables.progress.get(RINA.id))
     .toMatchObject({ units, placement: { ...placement, kana: passedKana() } })
   expect(server.tables.srs.get(RINA.id)?.items).toMatchObject({ 'kana:kata:a': { lvl: 3 } })
+  const linked = (await localState(page)).user
+  expect(linked.badges['penakluk-kana']).toBe(earnedAt)
+  expect(linked.closet).toMatchObject({ earned: 50, claims: { 'kana:hira': 1, 'kana:kata': 1 } })
 })
 
 test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', async ({ page }) => {
