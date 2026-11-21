@@ -32,8 +32,11 @@ const files = (dir) =>
   )
 
 const texts = new Map()
+const markCity = (entry, city) => {
+  if (city && !entry.cities?.includes(city)) (entry.cities ??= []).push(city)
+}
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
-const add = (text, slow, pack, fallback) => {
+const add = (text, slow, pack, fallback, city) => {
   const clean = text.trim()
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
@@ -41,6 +44,7 @@ const add = (text, slow, pack, fallback) => {
   const known = texts.get(key)
   if (known) {
     if (!fallback) known.pack = Math.min(known.pack, pack)
+    markCity(known, city)
     return
   }
   // Kata satu suku kata (partikel, 二, 五) dan kanji tunggal tanpa bacaan tidak dibuatkan klip: dibacakan
@@ -51,39 +55,44 @@ const add = (text, slow, pack, fallback) => {
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
   const reading = kanaOf(paced)
-  texts.set(key, { key, text: reading, slow, pack })
+  const entry = { key, text: reading, slow, pack }
+  markCity(entry, city)
+  texts.set(key, entry)
 }
 
 /**
  * Kalimat yang diucapkan kucing tertentu di obrolan dan cerita bergambar mendapat klip dengan suara kucing itu
  * (`speaker`), di samping klip suara soal pelajaran. Versi pelannya tidak dibuat karena layar itu tanpa tombol pelan.
  */
-const addSpoken = (text, speaker, pack) => {
+const addSpoken = (text, speaker, pack, city) => {
   const clean = text.trim()
   if (!JP.test(clean) || isSilent(kanaOf(clean))) return
   const key = voiceKey(clean, false, speaker)
   const known = texts.get(key)
   if (known) {
     known.pack = Math.min(known.pack, pack)
+    markCity(known, city)
     return
   }
   const reading = kanaOf(clean)
-  texts.set(key, { key, text: reading, slow: false, pack, speaker })
+  const entry = { key, text: reading, slow: false, pack, speaker }
+  markCity(entry, city)
+  texts.set(key, entry)
 }
 
 // Bacaan on dan kun di kartu kanji hanya ditampilkan, tidak diputar.
 const SILENT = new Set(['on', 'kun'])
 
-const walk = (value, field, pack, fallback = false) => {
+const walk = (value, field, pack, fallback = false, city) => {
   if (SILENT.has(field)) return
   // Huruf di tab Huruf tidak diberi suara, jadi tabel kana dan butir huruf dilewati.
   if (value && typeof value === 'object' && !Array.isArray(value) && value.type === 'kana') return
   if (typeof value === 'string') {
-    add(value, false, pack, fallback)
-    if (field === 'audioText') add(value, true, pack, fallback)
-  } else if (Array.isArray(value)) value.forEach((item) => walk(item, field, pack, fallback))
+    add(value, false, pack, fallback, city)
+    if (field === 'audioText') add(value, true, pack, fallback, city)
+  } else if (Array.isArray(value)) value.forEach((item) => walk(item, field, pack, fallback, city))
   else if (value && typeof value === 'object')
-    Object.entries(value).forEach(([key, item]) => walk(item, key, pack, fallback))
+    Object.entries(value).forEach(([key, item]) => walk(item, key, pack, fallback, city))
 }
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -100,20 +109,32 @@ for (const unit of course.stages.flatMap((stage) => stage.units)) {
 }
 ;(course.focus ?? []).forEach((focus, index) => unitPack.set(focus.id, FOCUS_PACK + index))
 
-walk(read('content/placement.json'), undefined, PLACEMENT_PACK)
-for (const file of files('content/units'))
-  walk(read(file), undefined, unitPack.get(file.replace(/^.*\/|\.json$/g, '')) ?? 1)
-for (const file of files('content/exams'))
-  walk(read(file), undefined, EXAM_PACK + Number(/tahap-(\d+)/.exec(file)?.[1] ?? 1))
+const placement = read('content/placement.json')
+walk(placement, undefined, PLACEMENT_PACK)
+const cityByStage = new Map(course.stages.map((stage) => [stage.id, stage.city]))
+const cityByUnit = new Map(
+  course.stages.flatMap((stage) => stage.units.map((unit) => [unit.id, stage.city])),
+)
+for (const checkpoint of placement.kosakata)
+  walk(checkpoint, undefined, PLACEMENT_PACK, false, cityByStage.get(checkpoint.stage))
+for (const file of files('content/units')) {
+  const unit = file.replace(/^.*\/|\.json$/g, '')
+  walk(read(file), undefined, unitPack.get(unit) ?? 1, false, cityByUnit.get(unit))
+}
+for (const file of files('content/exams')) {
+  const stage = Number(/tahap-(\d+)/.exec(file)?.[1] ?? 1)
+  walk(read(file), undefined, EXAM_PACK + stage, false, cityByStage.get(stage))
+}
 for (const chat of read('content/chats.json').chats)
-  walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1)
+  walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
   const pack = unitPack.get(chat.unit) ?? 1
+  const city = cityByUnit.get(chat.unit)
   for (const turn of chat.turns) {
-    if (turn.prompt?.jp) for (const mascot of MASCOTS) addSpoken(turn.prompt.jp, mascot, pack)
-    if (!turn.typed) for (const choice of turn.choices ?? []) addSpoken(choice, 'me', pack)
+    if (turn.prompt?.jp) for (const mascot of MASCOTS) addSpoken(turn.prompt.jp, mascot, pack, city)
+    if (!turn.typed) for (const choice of turn.choices ?? []) addSpoken(choice, 'me', pack, city)
   }
 }
 // Huruf di tab Huruf (dan kartu huruf di pelajaran) punya klip sendiri dengan suara guru. Kuncinya berawalan
@@ -137,7 +158,7 @@ for (const script of Object.values(kana))
 for (const story of read('content/stories.json').stories)
   for (const panel of story.panels)
     for (const line of panel.lines ?? [])
-      addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1)
+      addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1, cityByUnit.get(story.unit))
 // Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, kecuali surat-h9 yang memakai Mochi;
 // naskah tidak menandai pembicara per kalimat), tanpa versi pelan. {nama}さん direkam sebagai あなた (spokenSentence).
 // Paketnya paket unit terakhir tahap pemicu surat.
@@ -151,7 +172,7 @@ for (const letter of read('content/letters.json').letters) {
     for (const para of sheet.paras) {
       if (para.kind !== 'body') continue
       for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? [])
-        addSpoken(spokenSentence(sentence), speaker, pack)
+        addSpoken(spokenSentence(sentence), speaker, pack, cityByStage.get(letter.stage))
     }
 }
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.

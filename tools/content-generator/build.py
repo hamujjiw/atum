@@ -18,17 +18,20 @@ sys.path.insert(0, os.path.join(HERE, 'mnn1'))
 sys.path.insert(0, os.path.join(HERE, 'kota2'))
 sys.path.insert(0, os.path.join(HERE, 'kota4'))
 sys.path.insert(0, os.path.join(HERE, 'kota1'))
+sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 
 import core  # noqa: E402
 import letters  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
-TAHAP = [f't{n}' for n in range(2, 9)]
+# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/Pemetaan_Hiroshima_atum.md).
+# mnn1/t2.py sampai t8.py tinggal penerus nama untuk Okayama dan Kobe.
+KOTA2H = [f'h{n}' for n in range(1, 10)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
-CONTENT_VERSION = 10
+CONTENT_VERSION = 11
 
 
 def run_specs():
@@ -37,13 +40,14 @@ def run_specs():
     # memakai kata dan pola Kota 1.
     for name in KOTA1:
         importlib.import_module(name)
-    for name in TAHAP:
-        if os.path.exists(os.path.join(HERE, 'mnn1', f'{name}.py')):
-            importlib.import_module(name)
+    for name in KOTA2H:
+        importlib.import_module(name)
     # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
     importlib.import_module('chats1')
     importlib.import_module('stories1')
-    importlib.import_module('chats')
+    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/Naskah_Cerita_Hiroshima_atum.md).
+    importlib.import_module('chats2h')
+    importlib.import_module('stories2h')
     importlib.import_module('signs')
     focus_path = os.path.join(HERE, 'mnn1', 'focus.py')
     if os.path.exists(focus_path):
@@ -52,7 +56,6 @@ def run_specs():
     for name in KOTA2:
         importlib.import_module(name)
     importlib.import_module('chats2')
-    importlib.import_module('stories')
     importlib.import_module('stories2')
     for name in KOTA4:
         importlib.import_module(name)
@@ -102,16 +105,10 @@ def n_sess(uid, i):
     return len(core.OUT['units'][uid]['lessons'][i]['sessions'])
 
 
-def migration_table(root):
-    """Tabel butir per unit Fukuoka lama (k1-u*, disimpan sekali) dan baru (f-u*) untuk migrasi versi 10 (R4)."""
-    path = f'{root}/migrations/fukuoka-v10.json'
-    prev = json.load(open(path)) if os.path.exists(path) else {}
-    old, old_lessons = prev.get('old', {}), prev.get('oldLessons', {})
-    new = {uid: [i for i in core.UNIT_ITEMS[uid] if not i.startswith('kana:')]
-           for uid in core.UNITS if core.UNIT_CITY[uid] == 'fukuoka'}
-    # Butir yang pertama kali muncul di soal tiap pelajaran baru, hanya dari butir unit itu sendiri.
-    new_lessons = {}
-    for uid in new:
+def _new_lessons(uids):
+    """Butir yang pertama kali muncul di soal tiap pelajaran baru, hanya dari butir unit itu sendiri."""
+    out = {}
+    for uid in uids:
         mine = set(core.UNIT_ITEMS[uid]) - set(core.COLLECT.get(uid, []))
         seen = set()
         for i, lesson in enumerate(core.OUT['units'][uid]['lessons']):
@@ -122,14 +119,51 @@ def migration_table(root):
                         if item in mine and item not in seen and item not in found:
                             found.append(item)
             seen.update(found)
-            new_lessons[f'{uid}-l{i + 1}'] = found
-    dump(path, {'note': 'Butir per unit Fukuoka lama (k1-u*) dan baru (f-u*), untuk remapFukuoka (langkah R4). '
-                        'Kata koleksi tidak dihitung sebagai butir yang diajarkan.',
-                'old': old, 'oldLessons': old_lessons, 'newLessons': new_lessons, 'new': {u: [i for i in items if i not in core.COLLECT.get(u, [])]
-                                    for u, items in new.items()},
-                'collect': {u: core.COLLECT[u] for u in new if core.COLLECT.get(u)},
-                'stages': {str(sid): core.STAGES[sid] for sid in core.CITY_STAGES['fukuoka']},
-                'badges': BADGES_NEW})
+            out[f'{uid}-l{i + 1}'] = found
+    return out
+
+
+def _old_tables(pattern):
+    """Butir per unit dan per pelajaran lama dari content/ di HEAD git (unit yang id-nya cocok `pattern`)."""
+    def show(path):
+        return json.loads(subprocess.run(['git', 'show', f'HEAD:content/{path}'], cwd=HERE, check=True,
+                                         capture_output=True, text=True).stdout)
+    old, old_lessons = {}, {}
+    for stage in show('stages.json')['stages']:
+        for unit in stage['units']:
+            if not re.fullmatch(pattern, unit['id']):
+                continue
+            mine = [i for i in unit['items'] if not i.startswith('kana:')]
+            old[unit['id']] = mine
+            seen = set()
+            for lesson in show(f'units/{unit["id"]}.json')['lessons']:
+                found = []
+                for sess in lesson['sessions']:
+                    for q in sess['questions']:
+                        for item in q.get('items', []):
+                            if item in mine and item not in seen and item not in found:
+                                found.append(item)
+                seen.update(found)
+                old_lessons[lesson['id']] = found
+    return old, old_lessons
+
+
+def migration_table(root, city, name, old_pattern, note, badges):
+    """Tabel butir per unit lama (disimpan sekali) dan baru satu kota untuk migrasi progres (remapFukuoka,
+    remapHiroshima). Kata koleksi tidak dihitung sebagai butir yang diajarkan."""
+    path = f'{root}/migrations/{name}'
+    prev = json.load(open(path)) if os.path.exists(path) else {}
+    if 'old' in prev:
+        old, old_lessons = prev['old'], prev.get('oldLessons', {})
+    else:
+        old, old_lessons = _old_tables(old_pattern)
+    uids = [uid for uid in core.UNITS if core.UNIT_CITY[uid] == city]
+    new = {uid: [i for i in core.UNIT_ITEMS[uid] if not i.startswith('kana:') and i not in core.COLLECT.get(uid, [])]
+           for uid in uids}
+    dump(path, {'note': note, 'old': old, 'oldLessons': old_lessons, 'newLessons': _new_lessons(uids), 'new': new,
+                'collect': {u: core.COLLECT[u] for u in uids if core.COLLECT.get(u)},
+                'stages': {str(sid): core.STAGES[sid] for sid in core.CITY_STAGES[city]},
+                'badges': badges})
 
 
 # Lencana tahap Fukuoka baru (id di stages.json; nama dan syaratnya ditulis di src/strings pada langkah R4).
@@ -275,9 +309,9 @@ def write(root):
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
             entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
         entry['summary'] = summary
-        if core.KANJI_START in core.STAGES.get(sid, []):
+        if core.KANJI_START in core.STAGES.get(sid, []) and stages and 'exam' in stages[-1]:
             # Gerbang kana: tahap tempat kanji dimulai baru terbuka setelah ujian tahap sebelumnya lulus.
-            entry['kanaGate'] = f'tahap-{core.CITY_STAGES[cid][number - 2]}-ujian'
+            entry['kanaGate'] = stages[-1]['exam']['id']
         entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES.get(sid, []))]
         stages.append(entry)
     cities = [{**meta, 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]
@@ -305,7 +339,13 @@ def write(root):
     # Daftar unit yang punya naskah obrolan, kecil supaya bisa dimuat langsung oleh nextChat.
     dump(f'{root}/chat-units.json', {'units': [c['unit'] for c in chats]})
 
-    migration_table(root)
+    migration_table(root, 'fukuoka', 'fukuoka-v10.json', r'k1-u\d+',
+                    'Butir per unit Fukuoka lama (k1-u*) dan baru (f-u*), untuk remapFukuoka (langkah R4). '
+                    'Kata koleksi tidak dihitung sebagai butir yang diajarkan.', BADGES_NEW)
+    migration_table(root, 'hiroshima', 'hiroshima-v11.json', r'u\d+b?',
+                    'Butir per unit Hiroshima lama (u3 sampai u16) dan baru (h-u*), untuk remapHiroshima '
+                    '(docs/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
+                    'diajarkan. Id tahap tetap, lencana tidak berubah.', {})
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)

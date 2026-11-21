@@ -37,7 +37,7 @@ test('pindah soal: tanpa layout shift, tanpa loncatan tata letak, dan soal lama 
   page,
 }) => {
   await applyPreset(page, /^Mulai Tahap 3/)
-  await page.goto('/pelajaran/u5-l1')
+  await page.goto('/pelajaran/h-u5-l1')
   const answers = page.locator('[role="group"][aria-label="Jawabanmu"] button')
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
   let checked = 0

@@ -42,7 +42,7 @@
               "prompt": {
                 "id": "toko roti"
               },
-              "choices": ["パン屋", "アルバイト", "せんたくもの", "にじ"],
+              "choices": ["パン屋", "はなたば", "きっぷ", "新しい"],
               "answer": "パン屋",
               "items": ["vocab:panya"]
             },
@@ -53,7 +53,7 @@
               "prompt": {
                 "id": "toko kue"
               },
-              "choices": ["ケーキ屋", "パン屋", "スプーン", "よろしくおねがいします"],
+              "choices": ["ケーキ屋", "パン屋", "ろめんでんしゃ", "ためます"],
               "answer": "ケーキ屋",
               "items": ["vocab:keekiya"]
             },
@@ -76,17 +76,11 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Teman saya bilang besok dia sibuk."
+                "id": "Katanya toko kuenya hari ini tutup."
               },
-              "tokens": ["友だち", "は", "あした", "は", "忙しい", "と", "言いました"],
-              "distractors": ["パン屋", "んですか"],
-              "items": [
-                "pattern:to-iimasu",
-                "vocab:tomodachi",
-                "vocab:ashita",
-                "vocab:isogashii",
-                "vocab:iimasu"
-              ]
+              "tokens": ["ケーキ屋", "は", "今日", "休み", "だ", "って"],
+              "distractors": ["パン屋", "から"],
+              "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"]
             },
             {
               "id": "q5",
@@ -96,7 +90,7 @@
                 "before": "",
                 "after": "は、朝早くから開いています。"
               },
-              "choices": ["パン屋", "ケーキ屋", "ひらがな"],
+              "choices": ["パン屋", "ケーキ屋", "あの人"],
               "answer": "パン屋",
               "items": [
                 "pattern:te-imasu",
@@ -110,15 +104,15 @@
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Katanya toko kuenya hari ini tutup."
+                "id": "Di dekat sini ada toko kue?"
               },
               "choices": [
-                "ケーキ屋は、今日休みだって。",
-                "先生はあした休みだと言いました。",
-                "今日はひまだから、カフェに行きませんか。"
+                "この近くに、ケーキ屋はありますか。",
+                "はこの中にケーキがあります。",
+                "写真はどこにありますか。"
               ],
-              "answer": "ケーキ屋は、今日休みだって。",
-              "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"]
+              "answer": "この近くに、ケーキ屋はありますか。",
+              "items": ["vocab:kono", "vocab:chikai", "vocab:keekiya", "vocab:arimasu"]
             },
             {
               "id": "q7",
@@ -128,72 +122,90 @@
                 "audioText": "あのパンや、おいしいって"
               },
               "tokens": ["Katanya", "toko", "roti", "itu", "enak", "lho"],
-              "distractors": ["manis", "tangan", "lega"],
+              "distractors": ["kaleng", "besok", "rekomendasi"],
               "items": ["pattern:tte-inyou", "vocab:ano", "vocab:panya", "vocab:oishii"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "あのパンやはおいしいそうです",
+              "audioText": "ともだちは、あしたはいそがしいといいました",
               "choices": [
-                "あのパン屋はおいしいそうです。",
-                "あのパン屋、おいしいって。",
-                "パン屋は、朝早くから開いています。"
+                "友だちは、あしたは忙しいと言いました。",
+                "友だち、あしたは忙しいって。",
+                "ニュースはあしたは雨だと言いました。"
               ],
-              "answer": "あのパン屋はおいしいそうです。",
-              "items": ["pattern:sou-denbun", "vocab:ano", "vocab:panya", "vocab:oishii"]
+              "answer": "友だちは、あしたは忙しいと言いました。",
+              "items": [
+                "pattern:to-iimasu",
+                "vocab:tomodachi",
+                "vocab:ashita",
+                "vocab:isogashii",
+                "vocab:iimasu"
+              ]
             },
             {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Di dekat sini ada toko kue?",
-                "before": "この近くに、",
-                "after": "はありますか。"
+                "id": "Katanya toko roti itu enak.",
+                "before": "あの",
+                "after": "はおいしいそうです。"
               },
-              "choices": ["ケーキ屋", "パン屋", "天気"],
-              "answer": "ケーキ屋",
-              "items": ["vocab:kono", "vocab:chikai", "vocab:keekiya", "vocab:arimasu"]
+              "choices": ["パン屋", "ケーキ屋", "かぎ"],
+              "answer": "パン屋",
+              "items": ["pattern:sou-denbun", "vocab:ano", "vocab:panya", "vocab:oishii"]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Katanya toko roti itu enak."
+                "id": "Temanku bilang besok dia sibuk."
               },
-              "tokens": ["あの", "パン屋", "は", "おいしいそうです"],
-              "distractors": ["ケーキ屋", "んです"],
-              "items": ["pattern:sou-denbun", "vocab:ano", "vocab:panya", "vocab:oishii"]
+              "tokens": ["友だち", "あした", "は", "忙しい", "って"],
+              "distractors": ["パン屋", "いけません"],
+              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "あのパン屋、おいしいって。",
-                "audioText": "あのパンや、おいしいって"
+                "jp": "パン屋は、朝早くから開いています。",
+                "audioText": "パンやは、あさはやくからあいています"
               },
               "choices": [
-                "Katanya toko roti itu enak, lho.",
-                "Katanya toko roti itu enak.",
-                "Kabarnya ramen di toko itu enak."
+                "Toko roti buka dari pagi-pagi.",
+                "Besok saya pergi dari pagi.",
+                "Saya berusaha tidur lebih awal di malam hari."
               ],
-              "answer": "Katanya toko roti itu enak, lho.",
-              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:panya", "vocab:oishii"],
+              "answer": "Toko roti buka dari pagi-pagi.",
+              "items": [
+                "pattern:te-imasu",
+                "vocab:panya",
+                "vocab:asa",
+                "vocab:akimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Temanku bilang besok dia sibuk."
+                "id": "Teman saya bilang besok dia sibuk."
               },
               "choices": [
-                "友だち、あしたは忙しいって。",
                 "友だちは、あしたは忙しいと言いました。",
-                "ケーキ屋は、今日休みだって。"
+                "友だち、あしたは忙しいって。",
+                "ニュースはあしたは雨だと言いました。"
               ],
-              "answer": "友だち、あしたは忙しいって。",
-              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"],
+              "answer": "友だちは、あしたは忙しいと言いました。",
+              "items": [
+                "pattern:to-iimasu",
+                "vocab:tomodachi",
+                "vocab:ashita",
+                "vocab:isogashii",
+                "vocab:iimasu"
+              ],
               "bare": true
             }
           ]
@@ -231,7 +243,7 @@
               "prompt": {
                 "id": "pecinan"
               },
-              "choices": ["ちゅうかがい", "パン屋", "ケーキ屋", "ほめます"],
+              "choices": ["ちゅうかがい", "パン屋", "ケーキ屋", "ドーナツ"],
               "answer": "ちゅうかがい",
               "items": ["vocab:chuukagai"]
             },
@@ -253,7 +265,7 @@
               "prompt": {
                 "id": "luar negeri"
               },
-              "choices": ["外国", "ぶたまん", "パン屋", "ちゅうかがい"],
+              "choices": ["外国", "ちゅうかがい", "ぶたまん", "ケーキ屋"],
               "answer": "外国",
               "items": ["vocab:gaikoku"]
             },
@@ -267,7 +279,7 @@
               "choices": [
                 "Pecinan itu di mana, sih?",
                 "Katanya butaman di Pecinan enak.",
-                "Butaman di Pecinan terkenal."
+                "Katanya toko roti itu enak, lho."
               ],
               "answer": "Pecinan itu di mana, sih?",
               "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
@@ -280,8 +292,8 @@
               },
               "choices": [
                 "ケーキ屋は、今日休みだって。",
-                "今日はひまだから、カフェに行きませんか。",
-                "先生はあした休みだと言いました。"
+                "たなかさんはあしたは休みだと言いました。",
+                "今日はひまだから、カフェに行きませんか。"
               ],
               "answer": "ケーキ屋は、今日休みだって。",
               "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"]
@@ -290,48 +302,10 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pecinan kayak di luar negeri, ya."
+                "id": "Butaman itu makanan apa, sih?"
               },
-              "tokens": ["ちゅうかがい", "は", "外国", "みたいです", "ね"],
-              "distractors": ["パン屋", "で"],
-              "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Katanya toko roti itu enak, lho.",
-                "before": "あの",
-                "after": "、おいしいって。"
-              },
-              "choices": ["パン屋", "ちゅうかがい", "外国"],
-              "answer": "パン屋",
-              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:panya", "vocab:oishii"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Akhir pekan ini ayo ke Pecinan."
-              },
-              "choices": [
-                "しゅうまつ、ちゅうかがいへ行こう。",
-                "しゅうまつ、こうべへ行こうと思っています。",
-                "しゅうまつにえいがかんへ映画を見に行きます。"
-              ],
-              "answer": "しゅうまつ、ちゅうかがいへ行こう。",
-              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ぶたまんって、どんなたべもの",
-              "choices": [
-                "ぶたまんって、どんな食べ物？",
-                "ちゅうかがいのぶたまん、おいしいって。",
-                "ちゅうかがいのぶたまんは、有名です。"
-              ],
-              "answer": "ぶたまんって、どんな食べ物？",
+              "tokens": ["ぶたまん", "って", "どんな", "食べ", "物"],
+              "distractors": ["外国", "まで"],
               "items": [
                 "pattern:tte-wadai",
                 "pattern:futsuu",
@@ -342,38 +316,76 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Katanya toko roti itu enak, lho.",
+                "before": "あの",
+                "after": "、おいしいって。"
+              },
+              "choices": ["パン屋", "ケーキ屋", "外国"],
+              "answer": "パン屋",
+              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:panya", "vocab:oishii"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "prompt": {
+                "id": "Pecinan kayak di luar negeri, ya."
+              },
+              "choices": [
+                "ちゅうかがいは、外国みたいですね。",
+                "ちゅうかがいのぶたまんは、有名です。",
+                "ちゅうかがいは、駅の近くです。"
+              ],
+              "answer": "ちゅうかがいは、外国みたいですね。",
+              "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ちゅうかがいのぶたまんは、ゆうめいです",
+              "choices": [
+                "ちゅうかがいのぶたまんは、有名です。",
+                "ちゅうかがいは、駅の近くです。",
+                "ちゅうかがいのぶたまん、おいしいって。"
+              ],
+              "answer": "ちゅうかがいのぶたまんは、有名です。",
+              "items": ["vocab:chuukagai", "vocab:butaman", "vocab:yuumei"]
+            },
+            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Butaman di Pecinan terkenal."
+                "id": "Katanya butaman di Pecinan enak."
               },
-              "tokens": ["ちゅうかがい", "の", "ぶたまん", "は", "有名", "です"],
-              "distractors": ["パン屋", "が"],
-              "items": ["vocab:chuukagai", "vocab:butaman", "vocab:yuumei"]
+              "tokens": ["ちゅうかがい", "の", "ぶたまん", "おいしい", "って"],
+              "distractors": ["パン屋", "か"],
+              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "ちゅうかがいは、駅の近くです。",
-                "audioText": "ちゅうかがいは、えきのちかくです"
+                "jp": "しゅうまつ、ちゅうかがいへ行こう。",
+                "audioText": "しゅうまつ、ちゅうかがいへいこう"
               },
-              "tokens": ["Pecinan", "dekat", "stasiun"],
-              "distractors": ["membantu", "nenek", "meja"],
-              "items": ["vocab:chuukagai", "vocab:eki", "vocab:chikai"],
+              "tokens": ["Akhir", "pekan", "ini", "ayo", "ke", "Pecinan"],
+              "distractors": ["pintu", "mobil", "menunggu"],
+              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Katanya butaman di Pecinan enak.",
-                "before": "ちゅうかがいの",
-                "after": "、おいしいって。"
+                "id": "Pecinan dekat stasiun.",
+                "before": "",
+                "after": "は、駅の近くです。"
               },
-              "choices": ["ぶたまん", "パン屋", "ケーキ屋"],
-              "answer": "ぶたまん",
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"],
+              "choices": ["ちゅうかがい", "ケーキ屋", "ぶたまん"],
+              "answer": "ちゅうかがい",
+              "items": ["vocab:chuukagai", "vocab:eki", "vocab:chikai"],
               "bare": true
             }
           ]
@@ -387,7 +399,7 @@
                 "jp": "実は",
                 "audioText": "じつは"
               },
-              "choices": ["sebenarnya", "sama sekali (tidak)", "tiba-tiba"],
+              "choices": ["sebenarnya", "semua", "tiba-tiba"],
               "answer": "sebenarnya",
               "items": ["vocab:jitsuwa"]
             },
@@ -395,36 +407,10 @@
               "id": "q2",
               "type": "L06",
               "prompt": {
-                "id": "Sebenarnya besok saya pindahan."
-              },
-              "tokens": ["実は", "あした", "引っ越す", "んです"],
-              "distractors": ["ぶたまん", "くれました"],
-              "items": ["pattern:ndesu", "vocab:jitsuwa", "vocab:ashita", "vocab:hikkoshimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L09",
-              "prompt": {
-                "id": "Temanku bilang besok dia sibuk.",
-                "before": "友だち、",
-                "after": "は忙しいって。"
-              },
-              "choices": ["あした", "きのう", "今日"],
-              "answer": "あした",
-              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
                 "id": "Sebenarnya saya belum pernah makan butaman."
               },
-              "choices": [
-                "実は、ぶたまんを食べたことがありません。",
-                "すしを食べたことがありますか。",
-                "日本語でまんがを読んだことがあります。"
-              ],
-              "answer": "実は、ぶたまんを食べたことがありません。",
+              "tokens": ["実は", "ぶたまん", "を", "食べた", "こと", "が", "ありません"],
+              "distractors": ["パン屋", "から"],
               "items": [
                 "pattern:ta-koto-ga-arimasu",
                 "vocab:jitsuwa",
@@ -434,15 +420,47 @@
               ]
             },
             {
+              "id": "q3",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebenarnya besok saya pindahan.",
+                "before": "",
+                "after": "、あした引っ越すんです。"
+              },
+              "choices": ["実は", "もっと", "いちばん"],
+              "answer": "実は",
+              "items": ["pattern:ndesu", "vocab:jitsuwa", "vocab:ashita", "vocab:hikkoshimasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Sebenarnya kue ini saya beli di toko kue."
+              },
+              "choices": [
+                "実は、このケーキはケーキ屋で買いました。",
+                "この近くに、ケーキ屋はありますか。",
+                "はこの中にケーキがあります。"
+              ],
+              "answer": "実は、このケーキはケーキ屋で買いました。",
+              "items": [
+                "vocab:jitsuwa",
+                "vocab:kono",
+                "vocab:keeki",
+                "vocab:keekiya",
+                "vocab:kaimasu"
+              ]
+            },
+            {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "ちゅうかがいのぶたまん、おいしいって。",
-                "audioText": "ちゅうかがいのぶたまん、おいしいって"
+                "jp": "ケーキ屋は、今日休みだって。",
+                "audioText": "ケーキやは、きょうやすみだって"
               },
-              "tokens": ["Katanya", "butaman", "di", "Pecinan", "enak"],
-              "distractors": ["bantal", "kimono", "alamat"],
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
+              "tokens": ["Katanya", "toko", "kuenya", "hari", "ini", "tutup"],
+              "distractors": ["berkurang", "sembilan", "pelangi"],
+              "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"]
             },
             {
               "id": "q6",
@@ -450,8 +468,8 @@
               "audioText": "パンやは、あさはやくからあいています",
               "choices": [
                 "パン屋は、朝早くから開いています。",
-                "あしたは、朝から出かけます。",
-                "夜は早く寝るようにしています。"
+                "夜は早く寝るようにしています。",
+                "あしたは、朝から出かけます。"
               ],
               "answer": "パン屋は、朝早くから開いています。",
               "items": [
@@ -466,38 +484,38 @@
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Katanya toko kuenya hari ini tutup.",
+                "id": "Pecinan itu di mana, sih?",
                 "before": "",
-                "after": "は、今日休みだって。"
+                "after": "って、どこ？"
               },
-              "choices": ["ケーキ屋", "外国", "ちゅうかがい"],
-              "answer": "ケーキ屋",
-              "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"]
+              "choices": ["ちゅうかがい", "ケーキ屋", "外国"],
+              "answer": "ちゅうかがい",
+              "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
             },
             {
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Pecinan itu di mana, sih?"
+                "id": "Temanku bilang besok dia sibuk."
               },
-              "tokens": ["ちゅうかがい", "って", "どこ"],
-              "distractors": ["実は", "だけ"],
-              "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
+              "tokens": ["友だち", "あした", "は", "忙しい", "って"],
+              "distractors": ["ぶたまん", "じゃないです"],
+              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"]
             },
             {
               "id": "q9",
               "type": "L03",
               "prompt": {
-                "jp": "ちゅうかがいは、外国みたいですね。",
-                "audioText": "ちゅうかがいは、がいこくみたいですね"
+                "jp": "ちゅうかがいのぶたまん、おいしいって。",
+                "audioText": "ちゅうかがいのぶたまん、おいしいって"
               },
               "choices": [
-                "Pecinan kayak di luar negeri, ya.",
-                "Pecinan dekat stasiun.",
-                "Butaman di Pecinan terkenal."
+                "Katanya butaman di Pecinan enak.",
+                "Butaman di Pecinan terkenal.",
+                "Butaman itu makanan apa, sih?"
               ],
-              "answer": "Pecinan kayak di luar negeri, ya.",
-              "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"]
+              "answer": "Katanya butaman di Pecinan enak.",
+              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
             },
             {
               "id": "q10",
@@ -506,7 +524,7 @@
               "choices": [
                 "ちゅうかがいのぶたまん、おいしいって。",
                 "ちゅうかがいのぶたまんは、有名です。",
-                "あのパン屋、おいしいって。"
+                "ちゅうかがいって、どこ？"
               ],
               "answer": "ちゅうかがいのぶたまん、おいしいって。",
               "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
@@ -515,33 +533,27 @@
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Sebenarnya kue ini saya beli di toko kue."
+                "id": "Pecinan kayak di luar negeri, ya."
               },
               "choices": [
-                "実は、このケーキはケーキ屋で買いました。",
-                "この近くに、ケーキ屋はありますか。",
-                "この町は静かで、きれいです。"
+                "ちゅうかがいは、外国みたいですね。",
+                "ちゅうかがいは、駅の近くです。",
+                "ちゅうかがいのぶたまんは、有名です。"
               ],
-              "answer": "実は、このケーキはケーキ屋で買いました。",
-              "items": [
-                "vocab:jitsuwa",
-                "vocab:kono",
-                "vocab:keeki",
-                "vocab:keekiya",
-                "vocab:kaimasu"
-              ],
+              "answer": "ちゅうかがいは、外国みたいですね。",
+              "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ケーキ屋は、今日休みだって。",
-                "audioText": "ケーキやは、きょうやすみだって"
+                "jp": "ちゅうかがいは、外国みたいですね。",
+                "audioText": "ちゅうかがいは、がいこくみたいですね"
               },
-              "tokens": ["Katanya", "toko", "kuenya", "hari", "ini", "tutup"],
-              "distractors": ["menutup", "setengah", "sudah"],
-              "items": ["pattern:tte-inyou", "vocab:keekiya", "vocab:kyou", "vocab:yasumi"],
+              "tokens": ["Pecinan", "kayak", "di", "luar", "negeri", "ya"],
+              "distractors": ["berbicara", "gim", "lift"],
+              "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"],
               "bare": true
             }
           ]
@@ -584,7 +596,7 @@
                 "jp": "やくそく",
                 "audioText": "やくそく"
               },
-              "choices": ["janji, janjian", "toko roti", "toko kue"],
+              "choices": ["janji, janjian", "bakpao isi daging babi", "toko kue"],
               "answer": "janji, janjian",
               "items": ["vocab:yakusoku"]
             },
@@ -595,7 +607,7 @@
                 "jp": "おしゃべり",
                 "audioText": "おしゃべり"
               },
-              "choices": ["ngobrol, mengobrol", "bakpao isi daging babi", "luar negeri"],
+              "choices": ["ngobrol, mengobrol", "pecinan", "bakpao isi daging babi"],
               "answer": "ngobrol, mengobrol",
               "items": ["vocab:oshaberi"]
             },
@@ -609,7 +621,7 @@
               "choices": [
                 "Janjiannya jam berapa, ya?",
                 "Janjiannya hari ini, ya?",
-                "Toko roti buka dari jam berapa, ya?"
+                "Janjiannya jam berapa?"
               ],
               "answer": "Janjiannya jam berapa, ya?",
               "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"]
@@ -622,7 +634,7 @@
               },
               "choices": [
                 "実は、あした引っ越すんです。",
-                "実は、ぶたまんを食べたことがありません。",
+                "友だちは、あしたは忙しいと言いました。",
                 "実は、このケーキはケーキ屋で買いました。"
               ],
               "answer": "実は、あした引っ越すんです。",
@@ -636,7 +648,7 @@
                 "before": "",
                 "after": "って、どこ？"
               },
-              "choices": ["ちゅうかがい", "ぶたまん", "ケーキ屋"],
+              "choices": ["ちゅうかがい", "おしゃべり", "ケーキ屋"],
               "answer": "ちゅうかがい",
               "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
             },
@@ -644,75 +656,82 @@
               "id": "q6",
               "type": "L03",
               "prompt": {
-                "jp": "ちゅうかがいのぶたまん、おいしいって。",
-                "audioText": "ちゅうかがいのぶたまん、おいしいって"
+                "jp": "ぶたまんって、どんな食べ物？",
+                "audioText": "ぶたまんって、どんなたべもの"
               },
               "choices": [
+                "Butaman itu makanan apa, sih?",
                 "Katanya butaman di Pecinan enak.",
-                "Butaman di Pecinan terkenal.",
-                "Butaman itu makanan apa, sih?"
+                "Butaman di Pecinan terkenal."
               ],
-              "answer": "Katanya butaman di Pecinan enak.",
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
+              "answer": "Butaman itu makanan apa, sih?",
+              "items": [
+                "pattern:tte-wadai",
+                "pattern:futsuu",
+                "vocab:butaman",
+                "vocab:donna",
+                "vocab:tabemasu",
+                "vocab:mono"
+              ]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "id": "Besok saya ada janji dengan teman."
+                "id": "Saya ngobrol dengan teman di kafe."
               },
-              "tokens": ["あした", "友だち", "と", "やくそく", "が", "あります"],
-              "distractors": ["実は", "かどうか"],
-              "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"]
+              "tokens": ["カフェ", "で", "友だち", "と", "おしゃべり", "しました"],
+              "distractors": ["外国", "より"],
+              "items": ["vocab:kafe", "vocab:tomodachi", "vocab:oshaberi", "vocab:shimasu"]
             },
             {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Ngobrol dengan teman itu menyenangkan.",
-                "before": "友だちとの",
-                "after": "は、楽しいです。"
+                "id": "Temanku bilang besok dia sibuk.",
+                "before": "",
+                "after": "、あしたは忙しいって。"
               },
-              "choices": ["おしゃべり", "やくそく", "パン屋"],
-              "answer": "おしゃべり",
-              "items": ["vocab:tomodachi", "vocab:oshaberi", "vocab:tanoshii"]
+              "choices": ["友だち", "やくそく", "ケーキ屋"],
+              "answer": "友だち",
+              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"]
             },
             {
               "id": "q9",
               "type": "L04",
               "prompt": {
-                "id": "Saya ngobrol dengan teman di kafe."
+                "id": "Ngobrol dengan teman itu menyenangkan."
               },
               "choices": [
-                "カフェで、友だちとおしゃべりしました。",
                 "友だちとのおしゃべりは、楽しいです。",
-                "あした、友だちとやくそくがあります。"
+                "日本語を話すのは楽しいです。",
+                "友だちは、あしたは忙しいと言いました。"
               ],
-              "answer": "カフェで、友だちとおしゃべりしました。",
-              "items": ["vocab:kafe", "vocab:tomodachi", "vocab:oshaberi", "vocab:shimasu"]
+              "answer": "友だちとのおしゃべりは、楽しいです。",
+              "items": ["vocab:tomodachi", "vocab:oshaberi", "vocab:tanoshii"]
             },
             {
               "id": "q10",
               "type": "L02",
-              "audioText": "ともだち、あしたはいそがしいって",
+              "audioText": "やくそくはなんじですか",
               "choices": [
-                "友だち、あしたは忙しいって。",
-                "友だちは、あしたは忙しいと言いました。",
-                "友だちとのおしゃべりは、楽しいです。"
+                "やくそくは何時ですか。",
+                "ひるごはんは何時ですか。",
+                "ふねは何時ですか。"
               ],
-              "answer": "友だち、あしたは忙しいって。",
-              "items": ["pattern:tte-inyou", "vocab:tomodachi", "vocab:ashita", "vocab:isogashii"]
+              "answer": "やくそくは何時ですか。",
+              "items": ["vocab:yakusoku", "vocab:nanji"]
             },
             {
               "id": "q11",
               "type": "L06",
               "prompt": {
-                "jp": "やくそくは何時ですか。",
-                "audioText": "やくそくはなんじですか"
+                "jp": "あした、友だちとやくそくがあります。",
+                "audioText": "あした、ともだちとやくそくがあります"
               },
-              "tokens": ["Janjiannya", "jam", "berapa"],
-              "distractors": ["sepeda", "tiba-tiba", "sekolah"],
-              "items": ["vocab:yakusoku", "vocab:nanji"],
+              "tokens": ["Besok", "saya", "ada", "janji", "dengan", "teman"],
+              "distractors": ["bekerja", "yen", "koran"],
+              "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"],
               "bare": true
             },
             {
@@ -723,7 +742,7 @@
                 "before": "あした、友だちと",
                 "after": "があります。"
               },
-              "choices": ["やくそく", "おしゃべり", "パン屋"],
+              "choices": ["やくそく", "ちゅうかがい", "おしゃべり"],
               "answer": "やくそく",
               "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"],
               "bare": true
@@ -739,7 +758,7 @@
                 "jp": "まじめ",
                 "audioText": "まじめ"
               },
-              "choices": ["serius, rajin", "indah; bersih", "bahaya (resmi)"],
+              "choices": ["serius, rajin", "benar, sungguh", "aman"],
               "answer": "serius, rajin",
               "items": ["vocab:majime"]
             },
@@ -751,8 +770,8 @@
               },
               "choices": [
                 "ちゅうかがいは、外国みたいですね。",
-                "ちゅうかがいのぶたまんは、有名です。",
-                "あの人は、まじめですね。"
+                "ちゅうかがいは、駅の近くです。",
+                "ちゅうかがいのぶたまんは、有名です。"
               ],
               "answer": "ちゅうかがいは、外国みたいですね。",
               "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"]
@@ -765,7 +784,7 @@
                 "before": "",
                 "after": "、あした引っ越すんです。"
               },
-              "choices": ["実は", "もういちど", "はじめて"],
+              "choices": ["実は", "全部", "ずっと"],
               "answer": "実は",
               "items": ["pattern:ndesu", "vocab:jitsuwa", "vocab:ashita", "vocab:hikkoshimasu"]
             },
@@ -773,66 +792,60 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Saya ngobrol dengan teman di kafe."
+                "id": "Toko itu namanya apa, ya?"
               },
-              "tokens": ["カフェ", "で", "友だち", "と", "おしゃべり", "しました"],
-              "distractors": ["ぶたまん", "なら"],
-              "items": ["vocab:kafe", "vocab:tomodachi", "vocab:oshaberi", "vocab:shimasu"]
+              "tokens": ["あの", "店", "何て", "名前", "だっけ"],
+              "distractors": ["ぶたまん", "よ"],
+              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Toko itu namanya apa, ya?",
-                "before": "あの",
-                "after": "、何て名前だっけ。"
+                "id": "Saya ngobrol dengan teman di kafe.",
+                "before": "カフェで、友だちと",
+                "after": "しました。"
               },
-              "choices": ["店", "ぶたまん", "ケーキ屋"],
-              "answer": "店",
-              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
+              "choices": ["おしゃべり", "外国", "ぶたまん"],
+              "answer": "おしゃべり",
+              "items": ["vocab:kafe", "vocab:tomodachi", "vocab:oshaberi", "vocab:shimasu"]
             },
             {
               "id": "q6",
               "type": "L04",
               "prompt": {
-                "id": "Besok saya ada janji dengan teman."
+                "id": "Janjiannya jam berapa, ya?"
               },
               "choices": [
-                "あした、友だちとやくそくがあります。",
-                "友だちは、あしたは忙しいと言いました。",
-                "木と花があります。"
+                "やくそく、何時だっけ。",
+                "やくそくは何時ですか。",
+                "パン屋、何時からだっけ。"
               ],
-              "answer": "あした、友だちとやくそくがあります。",
-              "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"]
+              "answer": "やくそく、何時だっけ。",
+              "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"]
             },
             {
               "id": "q7",
               "type": "L06",
               "prompt": {
-                "jp": "パン屋、何時からだっけ。",
-                "audioText": "パンや、なんじからだっけ"
+                "jp": "あした、友だちとやくそくがあります。",
+                "audioText": "あした、ともだちとやくそくがあります"
               },
-              "tokens": ["Toko", "roti", "buka", "dari", "jam", "berapa", "ya"],
-              "distractors": ["tujuh", "menutup", "panas"],
-              "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
+              "tokens": ["Besok", "saya", "ada", "janji", "dengan", "teman"],
+              "distractors": ["surat", "gelap", "sepatu"],
+              "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"]
             },
             {
               "id": "q8",
               "type": "L02",
-              "audioText": "おとうとは、まじめにべんきょうしています",
+              "audioText": "パンや、なんじからだっけ",
               "choices": [
-                "おとうとは、まじめにべんきょうしています。",
-                "かいらんばんは、読んだら隣の家に持って行くことになっています。",
-                "おとうとは、いやいや部屋を掃除しています。"
+                "パン屋、何時からだっけ。",
+                "パン屋は、朝早くから開いています。",
+                "やくそく、何時だっけ。"
               ],
-              "answer": "おとうとは、まじめにべんきょうしています。",
-              "items": [
-                "pattern:te-imasu",
-                "vocab:otouto",
-                "vocab:majime",
-                "vocab:benkyoushimasu",
-                "vocab:imasu"
-              ]
+              "answer": "パン屋、何時からだっけ。",
+              "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
             },
             {
               "id": "q9",
@@ -842,7 +855,7 @@
                 "before": "あの人は、",
                 "after": "ですね。"
               },
-              "choices": ["まじめ", "おなじ", "べんり"],
+              "choices": ["まじめ", "らく", "静か"],
               "answer": "まじめ",
               "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
             },
@@ -850,41 +863,53 @@
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Janjiannya jam berapa, ya?"
+                "id": "Adik laki-laki saya belajar dengan serius."
               },
-              "tokens": ["やくそく", "何時", "だっけ"],
-              "distractors": ["ケーキ屋", "ために"],
-              "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"]
+              "tokens": ["おとうと", "は", "まじめ", "に", "べんきょうして", "います"],
+              "distractors": ["ちゅうかがい", "へ"],
+              "items": [
+                "pattern:te-imasu",
+                "vocab:otouto",
+                "vocab:majime",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "あした、友だちとやくそくがあります。",
-                "audioText": "あした、ともだちとやくそくがあります"
+                "jp": "あの人は、まじめですね。",
+                "audioText": "あのひとは、まじめですね"
               },
               "choices": [
-                "Besok saya ada janji dengan teman.",
-                "Teman saya bilang besok dia sibuk.",
-                "Besok ada konser."
+                "Orang itu serius, ya.",
+                "Okonomiyaki Hiroshima enak, ya.",
+                "Di atas gunung sejuk, ya."
               ],
-              "answer": "Besok saya ada janji dengan teman.",
-              "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"],
+              "answer": "Orang itu serius, ya.",
+              "items": ["pattern:ne", "vocab:anohito", "vocab:majime"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Toko itu namanya apa, ya?"
+                "id": "Adik laki-laki saya belajar dengan serius."
               },
               "choices": [
-                "あの店、何て名前だっけ。",
-                "パン屋、何時からだっけ。",
-                "やくそく、何時だっけ。"
+                "おとうとは、まじめにべんきょうしています。",
+                "おとうとは、いやいや部屋を掃除しています。",
+                "おばあさんはひろしまに住んでいます。"
               ],
-              "answer": "あの店、何て名前だっけ。",
-              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"],
+              "answer": "おとうとは、まじめにべんきょうしています。",
+              "items": [
+                "pattern:te-imasu",
+                "vocab:otouto",
+                "vocab:majime",
+                "vocab:benkyoushimasu",
+                "vocab:imasu"
+              ],
               "bare": true
             }
           ]
@@ -898,7 +923,7 @@
                 "jp": "やっぱり",
                 "audioText": "やっぱり"
               },
-              "choices": ["memang, ternyata; nggak jadi", "sebenarnya", "sekali lagi"],
+              "choices": ["memang, ternyata; nggak jadi", "sebenarnya", "sering; dengan baik"],
               "answer": "memang, ternyata; nggak jadi",
               "items": ["vocab:yappari"]
             },
@@ -909,109 +934,54 @@
                 "id": "Memang roti Kobe enak, ya."
               },
               "tokens": ["やっぱり", "こうべ", "の", "パン", "は", "おいしい", "です", "ね"],
-              "distractors": ["実は", "くれました"],
+              "distractors": ["まじめ", "よ"],
               "items": ["pattern:ne", "vocab:yappari", "vocab:pan", "vocab:oishii"]
             },
             {
               "id": "q3",
               "type": "L09",
               "prompt": {
-                "id": "Orang itu serius, ya.",
-                "before": "あの人は、",
-                "after": "ですね。"
+                "id": "Katanya butaman di Pecinan enak.",
+                "before": "",
+                "after": "のぶたまん、おいしいって。"
               },
-              "choices": ["まじめ", "静か", "おなじ"],
-              "answer": "まじめ",
-              "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
+              "choices": ["ちゅうかがい", "おしゃべり", "外国"],
+              "answer": "ちゅうかがい",
+              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Toko itu namanya apa, ya?"
+                "id": "Orang itu serius, ya."
               },
               "choices": [
-                "あの店、何て名前だっけ。",
-                "あのパン屋はおいしいそうです。",
-                "やくそく、今日だっけ。"
+                "あの人は、まじめですね。",
+                "やっぱり、こうべのパンはおいしいですね。",
+                "このくつは高いですね。"
               ],
-              "answer": "あの店、何て名前だっけ。",
-              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
+              "answer": "あの人は、まじめですね。",
+              "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
             },
             {
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "ちゅうかがいのぶたまん、おいしいって。",
-                "audioText": "ちゅうかがいのぶたまん、おいしいって"
+                "jp": "やくそく、今日だっけ。",
+                "audioText": "やくそく、きょうだっけ"
               },
-              "tokens": ["Katanya", "butaman", "di", "Pecinan", "enak"],
-              "distractors": ["nasi", "menghubungi", "minuman"],
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
-            },
-            {
-              "id": "q6",
-              "type": "L02",
-              "audioText": "やっぱり、きょうはいかない",
-              "choices": [
-                "やっぱり、今日は行かない。",
-                "やっぱり、こうべのパンはおいしいですね。",
-                "ケーキ屋は、今日休みだって。"
-              ],
-              "answer": "やっぱり、今日は行かない。",
-              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Janjiannya hari ini, ya?",
-                "before": "",
-                "after": "、今日だっけ。"
-              },
-              "choices": ["やくそく", "外国", "ぶたまん"],
-              "answer": "やくそく",
+              "tokens": ["Janjiannya", "hari", "ini", "ya"],
+              "distractors": ["rumah", "lupa", "kapan"],
               "items": ["pattern:kke", "vocab:yakusoku", "vocab:kyou"]
             },
             {
-              "id": "q8",
-              "type": "L06",
-              "prompt": {
-                "id": "Ngobrol dengan teman itu menyenangkan."
-              },
-              "tokens": ["友だち", "と", "の", "おしゃべり", "は", "楽しい", "です"],
-              "distractors": ["ちゅうかがい", "で"],
-              "items": ["vocab:tomodachi", "vocab:oshaberi", "vocab:tanoshii"]
-            },
-            {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "実は、ぶたまんを食べたことがありません。",
-                "audioText": "じつは、ぶたまんをたべたことがありません"
-              },
-              "choices": [
-                "Sebenarnya saya belum pernah makan butaman.",
-                "Apakah Anda pernah makan sushi?",
-                "Saya pernah membaca manga dalam bahasa Jepang."
-              ],
-              "answer": "Sebenarnya saya belum pernah makan butaman.",
-              "items": [
-                "pattern:ta-koto-ga-arimasu",
-                "vocab:jitsuwa",
-                "vocab:butaman",
-                "vocab:tabemasu",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q10",
+              "id": "q6",
               "type": "L02",
               "audioText": "じつは、ぶたまんをたべたことがありません",
               "choices": [
                 "実は、ぶたまんを食べたことがありません。",
                 "すしを食べたことがありますか。",
-                "朝ごはんを食べないことがあります。"
+                "かぶきを見たことがありますか。"
               ],
               "answer": "実は、ぶたまんを食べたことがありません。",
               "items": [
@@ -1023,30 +993,79 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Toko itu namanya apa, ya?",
+                "before": "あの店、何て",
+                "after": "だっけ。"
+              },
+              "choices": ["名前", "パン屋", "やくそく"],
+              "answer": "名前",
+              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
+            },
+            {
+              "id": "q8",
+              "type": "L06",
+              "prompt": {
+                "id": "Nggak jadi deh, hari ini aku nggak pergi."
+              },
+              "tokens": ["やっぱり", "今日", "は", "行かない"],
+              "distractors": ["ちゅうかがい", "じゃないです"],
+              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "友だちとのおしゃべりは、楽しいです。",
+                "audioText": "ともだちとのおしゃべりは、たのしいです"
+              },
+              "choices": [
+                "Ngobrol dengan teman itu menyenangkan.",
+                "Bicara bahasa Jepang itu menyenangkan.",
+                "Butaman di Pecinan terkenal."
+              ],
+              "answer": "Ngobrol dengan teman itu menyenangkan.",
+              "items": ["vocab:tomodachi", "vocab:oshaberi", "vocab:tanoshii"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "やっぱり、きょうはいかない",
+              "choices": [
+                "やっぱり、今日は行かない。",
+                "ケーキ屋は、今日休みだって。",
+                "やっぱり、こうべのパンはおいしいですね。"
+              ],
+              "answer": "やっぱり、今日は行かない。",
+              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
+            },
+            {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Ngobrol dengan teman itu menyenangkan."
+                "id": "Janjiannya hari ini, ya?"
               },
               "choices": [
-                "友だちとのおしゃべりは、楽しいです。",
-                "日本語を話すのは楽しいです。",
-                "やっぱり、こうべのパンはおいしいですね。"
+                "やくそく、今日だっけ。",
+                "やくそく、何時だっけ。",
+                "あした、友だちとやくそくがあります。"
               ],
-              "answer": "友だちとのおしゃべりは、楽しいです。",
-              "items": ["vocab:tomodachi", "vocab:oshaberi", "vocab:tanoshii"],
+              "answer": "やくそく、今日だっけ。",
+              "items": ["pattern:kke", "vocab:yakusoku", "vocab:kyou"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "あの人は、まじめですね。",
-                "audioText": "あのひとは、まじめですね"
+                "jp": "ちゅうかがいのぶたまん、おいしいって。",
+                "audioText": "ちゅうかがいのぶたまん、おいしいって"
               },
-              "tokens": ["Orang", "itu", "serius", "ya"],
-              "distractors": ["struk", "sekarang", "enak"],
-              "items": ["pattern:ne", "vocab:anohito", "vocab:majime"],
+              "tokens": ["Katanya", "butaman", "di", "Pecinan", "enak"],
+              "distractors": ["kadang-kadang", "berkemah", "lagu"],
+              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"],
               "bare": true
             }
           ]
@@ -1089,7 +1108,7 @@
               "prompt": {
                 "id": "makanan manis, dessert"
               },
-              "choices": ["スイーツ", "ケーキ屋", "ちゅうかがい", "パン屋"],
+              "choices": ["スイーツ", "パン屋", "ぶたまん", "ちゅうかがい"],
               "answer": "スイーツ",
               "items": ["vocab:suiitsu"]
             },
@@ -1102,8 +1121,8 @@
               },
               "choices": [
                 "banget (santai, khas Kansai)",
-                "memang, ternyata; nggak jadi",
-                "sebenarnya"
+                "sebenarnya",
+                "memang, ternyata; nggak jadi"
               ],
               "answer": "banget (santai, khas Kansai)",
               "items": ["vocab:meccha"]
@@ -1131,8 +1150,8 @@
               },
               "choices": [
                 "やっぱり、今日は行かない。",
-                "やっぱり、こうべのパンはおいしいですね。",
-                "ケーキ屋は、今日休みだって。"
+                "ケーキ屋は、今日休みだって。",
+                "やっぱり、こうべのパンはおいしいですね。"
               ],
               "answer": "やっぱり、今日は行かない。",
               "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
@@ -1145,7 +1164,7 @@
                 "before": "あの人は、",
                 "after": "ですね。"
               },
-              "choices": ["まじめ", "にぎやか", "有名"],
+              "choices": ["まじめ", "らく", "下手"],
               "answer": "まじめ",
               "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
             },
@@ -1153,28 +1172,10 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pecinan rame banget orangnya, ya."
+                "id": "Makanan manis ini enak banget!"
               },
-              "tokens": ["ちゅうかがい", "めっちゃ", "人", "が", "多い", "ね"],
-              "distractors": ["実は", "から"],
-              "items": [
-                "pattern:futsuu",
-                "pattern:ne",
-                "vocab:chuukagai",
-                "vocab:meccha",
-                "vocab:ooi"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Makanan manis ini enak banget!",
-                "before": "このスイーツ、",
-                "after": "おいしい！"
-              },
-              "choices": ["めっちゃ", "実は", "やっぱり"],
-              "answer": "めっちゃ",
+              "tokens": ["この", "スイーツ", "めっちゃ", "おいしい"],
+              "distractors": ["おしゃべり", "ください"],
               "items": [
                 "pattern:futsuu",
                 "vocab:kono",
@@ -1184,40 +1185,58 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Saya beli kue, roti, dan lain-lain.",
+                "before": "ケーキやパンを",
+                "after": "。"
+              },
+              "choices": ["買いました", "遅れました", "住みました"],
+              "answer": "買いました",
+              "items": ["pattern:ya", "vocab:keeki", "vocab:pan", "vocab:kaimasu"]
+            },
+            {
               "id": "q8",
               "type": "L04",
               "prompt": {
-                "id": "Saya suka makanan manis."
+                "id": "Pecinan rame banget orangnya, ya."
               },
+              "choices": [
+                "ちゅうかがい、めっちゃ人が多いね。",
+                "このアパートには、わかい人が多いです。",
+                "おまつりは人が多いらしいです。"
+              ],
+              "answer": "ちゅうかがい、めっちゃ人が多いね。",
+              "items": [
+                "pattern:futsuu",
+                "pattern:ne",
+                "vocab:chuukagai",
+                "vocab:meccha",
+                "vocab:ooi"
+              ]
+            },
+            {
+              "id": "q9",
+              "type": "L02",
+              "audioText": "わたしは、スイーツがすきです",
               "choices": [
                 "私は、スイーツが好きです。",
                 "私はりょうりをするのが好きです。",
-                "私が住みたい家は、広い家です。"
+                "リナさんはアニメが好きです。"
               ],
               "answer": "私は、スイーツが好きです。",
               "items": ["vocab:watashi", "vocab:suiitsu", "vocab:suki"]
             },
             {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ケーキやパンをかいました",
-              "choices": [
-                "ケーキやパンを買いました。",
-                "ケーキとかパンとか、おいしい店が多いって。",
-                "実は、このケーキはケーキ屋で買いました。"
-              ],
-              "answer": "ケーキやパンを買いました。",
-              "items": ["pattern:ya", "vocab:keeki", "vocab:pan", "vocab:kaimasu"]
-            },
-            {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli macam-macam, kayak makanan manis, roti, gitu."
+                "id": "Saya beli kue, roti, dan lain-lain."
               },
-              "tokens": ["スイーツ", "とか", "パン", "とか", "いろいろ", "買いました"],
-              "distractors": ["おしゃべり", "んですか"],
-              "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"]
+              "tokens": ["ケーキ", "や", "パン", "を", "買いました"],
+              "distractors": ["おしゃべり", "か"],
+              "items": ["pattern:ya", "vocab:keeki", "vocab:pan", "vocab:kaimasu"]
             },
             {
               "id": "q11",
@@ -1237,7 +1256,7 @@
                 "atau",
                 "roti"
               ],
-              "distractors": ["apel", "sekarang", "mendung"],
+              "distractors": ["natto", "panas", "sukarelawan"],
               "items": [
                 "pattern:toka",
                 "pattern:tte-inyou",
@@ -1253,17 +1272,19 @@
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Pecinan rame banget orangnya, ya.",
-                "before": "ちゅうかがい、",
-                "after": "人が多いね。"
+                "id": "Katanya banyak toko enak, misalnya toko kue atau roti.",
+                "before": "ケーキとかパンとか、おいしい店が",
+                "after": "って。"
               },
-              "choices": ["めっちゃ", "実は", "やっぱり"],
-              "answer": "めっちゃ",
+              "choices": ["多い", "広い", "忙しい"],
+              "answer": "多い",
               "items": [
-                "pattern:futsuu",
-                "pattern:ne",
-                "vocab:chuukagai",
-                "vocab:meccha",
+                "pattern:toka",
+                "pattern:tte-inyou",
+                "vocab:keeki",
+                "vocab:pan",
+                "vocab:oishii",
+                "vocab:mise",
                 "vocab:ooi"
               ],
               "bare": true
@@ -1305,8 +1326,8 @@
               },
               "choices": [
                 "entah kenapa; ~ gitu, misalnya",
-                "banget (santai, khas Kansai)",
-                "sebenarnya"
+                "memang, ternyata; nggak jadi",
+                "banget (santai, khas Kansai)"
               ],
               "answer": "entah kenapa; ~ gitu, misalnya",
               "items": ["vocab:nanka"]
@@ -1321,7 +1342,7 @@
               "choices": [
                 "Mau minum kopi atau apa gitu?",
                 "Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.",
-                "Bagaimana kalau kopi?"
+                "Untuk oleh-oleh, butaman misalnya, bagaimana?"
               ],
               "answer": "Mau minum kopi atau apa gitu?",
               "items": [
@@ -1340,8 +1361,8 @@
               },
               "choices": [
                 "やっぱり、今日は行かない。",
-                "やっぱり、こうべのパンはおいしいですね。",
-                "ケーキ屋は、今日休みだって。"
+                "ケーキ屋は、今日休みだって。",
+                "今日は、なんかつかれた。"
               ],
               "answer": "やっぱり、今日は行かない。",
               "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
@@ -1350,30 +1371,47 @@
               "id": "q4",
               "type": "L06",
               "prompt": {
-                "id": "Katanya banyak toko enak, misalnya toko kue atau roti."
+                "id": "Akhir pekan ini ayo ke Pecinan."
               },
-              "tokens": ["ケーキ", "とか", "パン", "とか", "おいしい", "店", "が", "多い", "って"],
-              "distractors": ["ちゅうかがい", "から"],
-              "items": [
-                "pattern:toka",
-                "pattern:tte-inyou",
-                "vocab:keeki",
-                "vocab:pan",
-                "vocab:oishii",
-                "vocab:mise",
-                "vocab:ooi"
-              ]
+              "tokens": ["しゅうまつ", "ちゅうかがい", "へ", "行こう"],
+              "distractors": ["まじめ", "は"],
+              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Makanan manis ini enak banget!",
-                "before": "このスイーツ、",
-                "after": "おいしい！"
+                "id": "Bagaimana kalau kopi?",
+                "before": "",
+                "after": "はどうですか。"
               },
-              "choices": ["めっちゃ", "なんか", "実は"],
-              "answer": "めっちゃ",
+              "choices": ["コーヒー", "水", "ジュース"],
+              "answer": "コーヒー",
+              "items": ["vocab:koohii", "vocab:dou"]
+            },
+            {
+              "id": "q6",
+              "type": "L04",
+              "prompt": {
+                "id": "Hari ini entah kenapa capek."
+              },
+              "choices": [
+                "今日は、なんかつかれた。",
+                "ケーキ屋は、今日休みだって。",
+                "やっぱり、今日は行かない。"
+              ],
+              "answer": "今日は、なんかつかれた。",
+              "items": ["pattern:futsuu", "vocab:kyou", "vocab:nanka", "vocab:tsukaremasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "jp": "このスイーツ、めっちゃおいしい！",
+                "audioText": "このスイーツ、めっちゃおいしい"
+              },
+              "tokens": ["Makanan", "manis", "ini", "enak", "banget"],
+              "distractors": ["dalam", "bantal", "dua"],
               "items": [
                 "pattern:futsuu",
                 "vocab:kono",
@@ -1383,15 +1421,13 @@
               ]
             },
             {
-              "id": "q6",
-              "type": "L04",
-              "prompt": {
-                "id": "Untuk oleh-oleh, butaman misalnya, bagaimana?"
-              },
+              "id": "q8",
+              "type": "L02",
+              "audioText": "おみやげは、ぶたまんなんかどうですか",
               "choices": [
                 "おみやげは、ぶたまんなんかどうですか。",
                 "コーヒーはどうですか。",
-                "ぐあいはどうですか。"
+                "ひろしまはどうですか。"
               ],
               "answer": "おみやげは、ぶたまんなんかどうですか。",
               "items": [
@@ -1403,85 +1439,78 @@
               ]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "jp": "今日は、なんかつかれた。",
-                "audioText": "きょうは、なんかつかれた"
-              },
-              "tokens": ["Hari", "ini", "entah", "kenapa", "capek"],
-              "distractors": ["aturan", "patung", "sepeda"],
-              "items": ["pattern:futsuu", "vocab:kyou", "vocab:nanka", "vocab:tsukaremasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "しゅうまつ、ちゅうかがいへいこう",
-              "choices": [
-                "しゅうまつ、ちゅうかがいへ行こう。",
-                "しゅうまつ、こうべへ行こうと思っています。",
-                "あしたくらしきへ行こうか。"
-              ],
-              "answer": "しゅうまつ、ちゅうかがいへ行こう。",
-              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"]
-            },
-            {
               "id": "q9",
               "type": "L09",
               "prompt": {
-                "id": "Bagaimana kalau kopi?",
-                "before": "コーヒーは",
-                "after": "ですか。"
+                "id": "Katanya banyak toko enak, misalnya toko kue atau roti.",
+                "before": "ケーキとかパンとか、おいしい店が",
+                "after": "って。"
               },
-              "choices": ["どう", "何人", "いくつ"],
-              "answer": "どう",
-              "items": ["vocab:koohii", "vocab:dou"]
+              "choices": ["多い", "あまい", "忙しい"],
+              "answer": "多い",
+              "items": [
+                "pattern:toka",
+                "pattern:tte-inyou",
+                "vocab:keeki",
+                "vocab:pan",
+                "vocab:oishii",
+                "vocab:mise",
+                "vocab:ooi"
+              ]
             },
             {
               "id": "q10",
               "type": "L06",
               "prompt": {
-                "id": "Mau minum kopi atau apa gitu?"
+                "id": "Untuk oleh-oleh, butaman misalnya, bagaimana?"
               },
-              "tokens": ["コーヒー", "なんか", "飲まない"],
-              "distractors": ["パン屋", "くれました"],
+              "tokens": ["おみやげ", "は", "ぶたまん", "なんか", "どう", "です", "か"],
+              "distractors": ["パン屋", "で"],
               "items": [
                 "pattern:nanka",
-                "pattern:futsuu",
-                "vocab:koohii",
+                "vocab:omiyage",
+                "vocab:butaman",
                 "vocab:nanka",
-                "vocab:nomimasu"
+                "vocab:dou"
               ]
             },
             {
               "id": "q11",
               "type": "L03",
               "prompt": {
-                "jp": "コーヒーはどうですか。",
-                "audioText": "コーヒーはどうですか"
+                "jp": "しゅうまつ、ちゅうかがいへ行こう。",
+                "audioText": "しゅうまつ、ちゅうかがいへいこう"
               },
               "choices": [
-                "Bagaimana kalau kopi?",
-                "Untuk oleh-oleh, butaman misalnya, bagaimana?",
-                "Bagaimana keadaanmu?"
+                "Akhir pekan ini ayo ke Pecinan.",
+                "Akhir pekan ini saya berencana pergi ke Kobe.",
+                "Besok ke Kurashiki, yuk?"
               ],
-              "answer": "Bagaimana kalau kopi?",
-              "items": ["vocab:koohii", "vocab:dou"],
+              "answer": "Akhir pekan ini ayo ke Pecinan.",
+              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L04",
               "prompt": {
-                "id": "Akhir pekan ini ayo ke Pecinan."
+                "id": "Katanya banyak toko enak, misalnya toko kue atau roti."
               },
               "choices": [
-                "しゅうまつ、ちゅうかがいへ行こう。",
-                "しゅうまつ、こうべへ行こうと思っています。",
-                "あしたくらしきへ行こうか。"
+                "ケーキとかパンとか、おいしい店が多いって。",
+                "ちゅうかがい、めっちゃ人が多いね。",
+                "あのパン屋、おいしいって。"
               ],
-              "answer": "しゅうまつ、ちゅうかがいへ行こう。",
-              "items": ["pattern:ikou", "vocab:shuumatsu", "vocab:chuukagai", "vocab:ikimasu"],
+              "answer": "ケーキとかパンとか、おいしい店が多いって。",
+              "items": [
+                "pattern:toka",
+                "pattern:tte-inyou",
+                "vocab:keeki",
+                "vocab:pan",
+                "vocab:oishii",
+                "vocab:mise",
+                "vocab:ooi"
+              ],
               "bare": true
             }
           ]
@@ -1492,59 +1521,10 @@
               "id": "q1",
               "type": "L06",
               "prompt": {
-                "id": "Saya beli macam-macam, kayak makanan manis, roti, gitu."
+                "id": "Mau minum kopi atau apa gitu?"
               },
-              "tokens": ["スイーツ", "とか", "パン", "とか", "いろいろ", "買いました"],
-              "distractors": ["ケーキ屋", "で"],
-              "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L09",
-              "prompt": {
-                "id": "Akhir pekan, ya nonton film, belanja, gitu deh.",
-                "before": "しゅうまつは、",
-                "after": "とか、買いものとか…。"
-              },
-              "choices": ["映画", "おしゃべり", "やくそく"],
-              "answer": "映画",
-              "items": ["pattern:toka", "vocab:shuumatsu", "vocab:eiga", "vocab:kaimono"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Memang roti Kobe enak, ya."
-              },
-              "choices": [
-                "やっぱり、こうべのパンはおいしいですね。",
-                "この店のケーキはおいしいです。",
-                "こうべの夜は冷えますね。"
-              ],
-              "answer": "やっぱり、こうべのパンはおいしいですね。",
-              "items": ["pattern:ne", "vocab:yappari", "vocab:pan", "vocab:oishii"]
-            },
-            {
-              "id": "q4",
-              "type": "L06",
-              "prompt": {
-                "jp": "パン屋、何時からだっけ。",
-                "audioText": "パンや、なんじからだっけ"
-              },
-              "tokens": ["Toko", "roti", "buka", "dari", "jam", "berapa", "ya"],
-              "distractors": ["membantu", "kursi", "pelabuhan"],
-              "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "コーヒーなんか、のまない",
-              "choices": [
-                "コーヒーなんか、飲まない？",
-                "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
-                "おみやげは、ぶたまんなんかどうですか。"
-              ],
-              "answer": "コーヒーなんか、飲まない？",
+              "tokens": ["コーヒー", "なんか", "飲まない"],
+              "distractors": ["ケーキ屋", "ために"],
               "items": [
                 "pattern:nanka",
                 "pattern:futsuu",
@@ -1554,82 +1534,33 @@
               ]
             },
             {
-              "id": "q6",
+              "id": "q2",
               "type": "L09",
               "prompt": {
-                "id": "Pecinan rame banget orangnya, ya.",
-                "before": "ちゅうかがい、",
-                "after": "人が多いね。"
+                "id": "Akhir pekan, ya nonton film, belanja, gitu deh.",
+                "before": "しゅうまつは、",
+                "after": "とか、買いものとか…。"
               },
-              "choices": ["めっちゃ", "やっぱり", "なんか"],
-              "answer": "めっちゃ",
-              "items": [
-                "pattern:futsuu",
-                "pattern:ne",
-                "vocab:chuukagai",
-                "vocab:meccha",
-                "vocab:ooi"
-              ]
+              "choices": ["映画", "パン屋", "ケーキ屋"],
+              "answer": "映画",
+              "items": ["pattern:toka", "vocab:shuumatsu", "vocab:eiga", "vocab:kaimono"]
             },
             {
-              "id": "q7",
-              "type": "L06",
-              "prompt": {
-                "id": "Saya banyak foto-foto di Pecinan."
-              },
-              "tokens": ["ちゅうかがい", "で", "写真", "を", "たくさん", "とりました"],
-              "distractors": ["めっちゃ", "と"],
-              "items": ["vocab:chuukagai", "vocab:shashin", "vocab:takusan", "vocab:torimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L03",
-              "prompt": {
-                "jp": "あの映画、おもしろいって。",
-                "audioText": "あのえいが、おもしろいって"
-              },
-              "choices": [
-                "Katanya film itu seru.",
-                "Katanya toko roti itu enak, lho.",
-                "Saya suka film yang lucu."
-              ],
-              "answer": "Katanya film itu seru.",
-              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:eiga", "vocab:omoshiroi"]
-            },
-            {
-              "id": "q9",
+              "id": "q3",
               "type": "L04",
               "prompt": {
-                "id": "Pecinan rame banget orangnya, ya."
+                "id": "Katanya film itu seru."
               },
-              "choices": [
-                "ちゅうかがい、めっちゃ人が多いね。",
-                "このアパートには、わかい人が多いです。",
-                "おまつりは人が多いらしいです。"
-              ],
-              "answer": "ちゅうかがい、めっちゃ人が多いね。",
-              "items": [
-                "pattern:futsuu",
-                "pattern:ne",
-                "vocab:chuukagai",
-                "vocab:meccha",
-                "vocab:ooi"
-              ]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "あのえいが、おもしろいって",
               "choices": [
                 "あの映画、おもしろいって。",
                 "あのパン屋、おいしいって。",
-                "この映画はおもしろいです。"
+                "おもしろい映画を見ました。"
               ],
               "answer": "あの映画、おもしろいって。",
               "items": ["pattern:tte-inyou", "vocab:ano", "vocab:eiga", "vocab:omoshiroi"]
             },
             {
-              "id": "q11",
+              "id": "q4",
               "type": "L06",
               "prompt": {
                 "jp": "スイーツとかパンとか、いろいろ買いました。",
@@ -1645,21 +1576,113 @@
                 "roti",
                 "gitu"
               ],
-              "distractors": ["okonomiyaki", "berita", "anak"],
-              "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"],
+              "distractors": ["nyenyak", "topan", "apartemen"],
+              "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L02",
+              "audioText": "ちゅうかがい、めっちゃひとがおおいね",
+              "choices": [
+                "ちゅうかがい、めっちゃ人が多いね。",
+                "おまつりは人が多いらしいです。",
+                "このアパートには、わかい人が多いです。"
+              ],
+              "answer": "ちゅうかがい、めっちゃ人が多いね。",
+              "items": [
+                "pattern:futsuu",
+                "pattern:ne",
+                "vocab:chuukagai",
+                "vocab:meccha",
+                "vocab:ooi"
+              ]
+            },
+            {
+              "id": "q6",
+              "type": "L09",
+              "prompt": {
+                "id": "Toko roti buka dari jam berapa, ya?",
+                "before": "",
+                "after": "、何時からだっけ。"
+              },
+              "choices": ["パン屋", "外国", "スイーツ"],
+              "answer": "パン屋",
+              "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
+            },
+            {
+              "id": "q7",
+              "type": "L06",
+              "prompt": {
+                "id": "Memang roti Kobe enak, ya."
+              },
+              "tokens": ["やっぱり", "こうべ", "の", "パン", "は", "おいしい", "です", "ね"],
+              "distractors": ["まじめ", "に"],
+              "items": ["pattern:ne", "vocab:yappari", "vocab:pan", "vocab:oishii"]
+            },
+            {
+              "id": "q8",
+              "type": "L03",
+              "prompt": {
+                "jp": "ちゅうかがいで、写真をたくさんとりました。",
+                "audioText": "ちゅうかがいで、しゃしんをたくさんとりました"
+              },
+              "choices": [
+                "Saya banyak foto-foto di Pecinan.",
+                "Saya memotret di Miyajima.",
+                "Bolehkah saya memotret di sini?"
+              ],
+              "answer": "Saya banyak foto-foto di Pecinan.",
+              "items": ["vocab:chuukagai", "vocab:shashin", "vocab:takusan", "vocab:torimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "prompt": {
+                "id": "Memang roti Kobe enak, ya."
+              },
+              "choices": [
+                "やっぱり、こうべのパンはおいしいですね。",
+                "ひろしまのおこのみやきはおいしいですね。",
+                "このおこのみやきはおいしいですね。"
+              ],
+              "answer": "やっぱり、こうべのパンはおいしいですね。",
+              "items": ["pattern:ne", "vocab:yappari", "vocab:pan", "vocab:oishii"]
+            },
+            {
+              "id": "q10",
+              "type": "L02",
+              "audioText": "パンや、なんじからだっけ",
+              "choices": [
+                "パン屋、何時からだっけ。",
+                "パン屋は、朝早くから開いています。",
+                "やくそく、何時だっけ。"
+              ],
+              "answer": "パン屋、何時からだっけ。",
+              "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "あの映画、おもしろいって。",
+                "audioText": "あのえいが、おもしろいって"
+              },
+              "tokens": ["Katanya", "film", "itu", "seru"],
+              "distractors": ["pedas", "aman", "udara"],
+              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:eiga", "vocab:omoshiroi"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Memang roti Kobe enak, ya.",
+                "id": "Saya banyak foto-foto di Pecinan.",
                 "before": "",
-                "after": "、こうべのパンはおいしいですね。"
+                "after": "で、写真をたくさんとりました。"
               },
-              "choices": ["やっぱり", "めっちゃ", "なんか"],
-              "answer": "やっぱり",
-              "items": ["pattern:ne", "vocab:yappari", "vocab:pan", "vocab:oishii"],
+              "choices": ["ちゅうかがい", "スイーツ", "やくそく"],
+              "answer": "ちゅうかがい",
+              "items": ["vocab:chuukagai", "vocab:shashin", "vocab:takusan", "vocab:torimasu"],
               "bare": true
             }
           ]
@@ -1680,8 +1703,8 @@
               },
               "choices": [
                 "lama tidak bertemu, sudah lama",
-                "ke suatu tempat",
-                "saya berangkat dulu"
+                "halo, selamat siang",
+                "ke suatu tempat"
               ],
               "answer": "lama tidak bertemu, sudah lama",
               "items": ["vocab:hisashiburi"]
@@ -1693,11 +1716,7 @@
                 "jp": "まあね",
                 "audioText": "まあね"
               },
-              "choices": [
-                "yah, begitulah",
-                "lama tidak bertemu, sudah lama",
-                "terima kasih atas kerja kerasnya"
-              ],
+              "choices": ["yah, begitulah", "lama tidak bertemu, sudah lama", "bukan, tidak"],
               "answer": "yah, begitulah",
               "items": ["vocab:maane"]
             },
@@ -1741,7 +1760,7 @@
               "choices": [
                 "コーヒーなんか、飲まない？",
                 "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
-                "おみやげは、ぶたまんなんかどうですか。"
+                "コーヒーはどうですか。"
               ],
               "answer": "コーヒーなんか、飲まない？",
               "items": [
@@ -1756,44 +1775,22 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Yah, begitulah. Tapi seru kok."
+                "id": "Yah, begitulah. Baik kok."
               },
-              "tokens": ["まあね", "でも", "楽しい", "よ"],
-              "distractors": ["外国", "ので"],
-              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:tanoshii"]
+              "tokens": ["まあね", "元気", "だ", "よ"],
+              "distractors": ["スイーツ", "じゃないです"],
+              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:genki"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Kerjaan sibuk?",
+                "id": "Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.",
                 "before": "",
-                "after": "、忙しい？"
+                "after": "に、友だちとカフェでおしゃべりしました。"
               },
-              "choices": ["しごと", "パン屋", "スイーツ"],
-              "answer": "しごと",
-              "items": ["pattern:futsuu", "vocab:shigoto", "vocab:isogashii"]
-            },
-            {
-              "id": "q8",
-              "type": "L04",
-              "prompt": {
-                "id": "Yah, begitulah. Baik kok."
-              },
-              "choices": ["まあね。元気だよ。", "まあね。でも、楽しいよ。", "うん、ひまだよ。"],
-              "answer": "まあね。元気だよ。",
-              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:genki"]
-            },
-            {
-              "id": "q9",
-              "type": "L02",
-              "audioText": "ひさしぶりに、ともだちとカフェでおしゃべりしました",
-              "choices": [
-                "ひさしぶりに、友だちとカフェでおしゃべりしました。",
-                "カフェで、友だちとおしゃべりしました。",
-                "友だちとのおしゃべりは、楽しいです。"
-              ],
-              "answer": "ひさしぶりに、友だちとカフェでおしゃべりしました。",
+              "choices": ["ひさしぶり", "まあね", "いっしょに"],
+              "answer": "ひさしぶり",
               "items": [
                 "vocab:hisashiburi",
                 "vocab:tomodachi",
@@ -1803,34 +1800,29 @@
               ]
             },
             {
-              "id": "q10",
-              "type": "L06",
+              "id": "q8",
+              "type": "L04",
               "prompt": {
-                "id": "Yah, begitulah. Baik kok."
+                "id": "Yah, begitulah. Tapi seru kok."
               },
-              "tokens": ["まあね", "元気", "だ", "よ"],
-              "distractors": ["おしゃべり", "ね"],
-              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:genki"]
+              "choices": [
+                "まあね。でも、楽しいよ。",
+                "まあね。元気だよ。",
+                "友だちとのおしゃべりは、楽しいです。"
+              ],
+              "answer": "まあね。でも、楽しいよ。",
+              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:tanoshii"]
             },
             {
-              "id": "q11",
-              "type": "L06",
-              "prompt": {
-                "jp": "ケーキとかパンとか、おいしい店が多いって。",
-                "audioText": "ケーキとかパンとか、おいしいみせがおおいって"
-              },
-              "tokens": [
-                "Katanya",
-                "banyak",
-                "toko",
-                "enak",
-                "misalnya",
-                "toko",
-                "kue",
-                "atau",
-                "roti"
+              "id": "q9",
+              "type": "L02",
+              "audioText": "ケーキとかパンとか、おいしいみせがおおいって",
+              "choices": [
+                "ケーキとかパンとか、おいしい店が多いって。",
+                "あのパン屋、おいしいって。",
+                "スイーツとかパンとか、いろいろ買いました。"
               ],
-              "distractors": ["tujuh", "sumpit", "bunga"],
+              "answer": "ケーキとかパンとか、おいしい店が多いって。",
               "items": [
                 "pattern:toka",
                 "pattern:tte-inyou",
@@ -1839,20 +1831,41 @@
                 "vocab:oishii",
                 "vocab:mise",
                 "vocab:ooi"
-              ],
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L06",
+              "prompt": {
+                "id": "Lama nggak ketemu! Apa kabar?"
+              },
+              "tokens": ["ひさしぶり", "元気"],
+              "distractors": ["パン屋", "か"],
+              "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"]
+            },
+            {
+              "id": "q11",
+              "type": "L06",
+              "prompt": {
+                "jp": "ひさしぶり！元気？",
+                "audioText": "ひさしぶり！げんき"
+              },
+              "tokens": ["Lama", "nggak", "ketemu", "Apa", "kabar"],
+              "distractors": ["duduk", "ikan", "roti"],
+              "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L09",
               "prompt": {
-                "id": "Lama nggak ketemu! Apa kabar?",
-                "before": "",
-                "after": "！元気？"
+                "id": "Kerjaan sibuk?",
+                "before": "しごと、",
+                "after": "？"
               },
-              "choices": ["ひさしぶり", "まあね", "わかりました"],
-              "answer": "ひさしぶり",
-              "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"],
+              "choices": ["忙しい", "広い", "高い"],
+              "answer": "忙しい",
+              "items": ["pattern:futsuu", "vocab:shigoto", "vocab:isogashii"],
               "bare": true
             }
           ]
@@ -1895,108 +1908,22 @@
               "id": "q3",
               "type": "L06",
               "prompt": {
-                "id": "Katanya film itu seru."
+                "id": "Pecinan itu di mana, sih?"
               },
-              "tokens": ["あの", "映画", "おもしろい", "って"],
-              "distractors": ["やっぱり", "んです"],
-              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:eiga", "vocab:omoshiroi"]
+              "tokens": ["ちゅうかがい", "って", "どこ"],
+              "distractors": ["ぶたまん", "や"],
+              "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
             },
             {
               "id": "q4",
               "type": "L09",
               "prompt": {
-                "id": "Katanya butaman di Pecinan enak.",
-                "before": "ちゅうかがいの",
-                "after": "、おいしいって。"
-              },
-              "choices": ["ぶたまん", "やくそく", "外国"],
-              "answer": "ぶたまん",
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
-            },
-            {
-              "id": "q5",
-              "type": "L04",
-              "prompt": {
-                "id": "Pecinan itu di mana, sih?"
-              },
-              "choices": [
-                "ちゅうかがいって、どこ？",
-                "ちゅうかがいのぶたまん、おいしいって。",
-                "ちゅうかがいは、駅の近くです。"
-              ],
-              "answer": "ちゅうかがいって、どこ？",
-              "items": ["pattern:tte-wadai", "pattern:futsuu", "vocab:chuukagai", "vocab:doko"]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "jp": "このスイーツ、めっちゃおいしい！",
-                "audioText": "このスイーツ、めっちゃおいしい"
-              },
-              "tokens": ["Makanan", "manis", "ini", "enak", "banget"],
-              "distractors": ["apel", "menulis", "menolong"],
-              "items": [
-                "pattern:futsuu",
-                "vocab:kono",
-                "vocab:suiitsu",
-                "vocab:meccha",
-                "vocab:oishii"
-              ]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "コーヒーなんか、のまない",
-              "choices": [
-                "コーヒーなんか、飲まない？",
-                "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
-                "コーヒーはどうですか。"
-              ],
-              "answer": "コーヒーなんか、飲まない？",
-              "items": [
-                "pattern:nanka",
-                "pattern:futsuu",
-                "vocab:koohii",
-                "vocab:nanka",
-                "vocab:nomimasu"
-              ]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Sebenarnya besok saya pindahan.",
+                "id": "Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.",
                 "before": "",
-                "after": "、あした引っ越すんです。"
+                "after": "に、友だちとカフェでおしゃべりしました。"
               },
-              "choices": ["実は", "なんか", "めっちゃ"],
-              "answer": "実は",
-              "items": ["pattern:ndesu", "vocab:jitsuwa", "vocab:ashita", "vocab:hikkoshimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L06",
-              "prompt": {
-                "id": "Janjiannya jam berapa, ya?"
-              },
-              "tokens": ["やくそく", "何時", "だっけ"],
-              "distractors": ["外国", "まで"],
-              "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"]
-            },
-            {
-              "id": "q10",
-              "type": "L03",
-              "prompt": {
-                "jp": "ひさしぶりに、友だちとカフェでおしゃべりしました。",
-                "audioText": "ひさしぶりに、ともだちとカフェでおしゃべりしました"
-              },
-              "choices": [
-                "Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.",
-                "Saya ngobrol dengan teman di kafe.",
-                "Ngobrol dengan teman itu menyenangkan."
-              ],
-              "answer": "Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.",
+              "choices": ["ひさしぶり", "まあね", "どうぞ"],
+              "answer": "ひさしぶり",
               "items": [
                 "vocab:hisashiburi",
                 "vocab:tomodachi",
@@ -2006,6 +1933,92 @@
               ]
             },
             {
+              "id": "q5",
+              "type": "L04",
+              "prompt": {
+                "id": "Katanya butaman di Pecinan enak."
+              },
+              "choices": [
+                "ちゅうかがいのぶたまん、おいしいって。",
+                "ちゅうかがいのぶたまんは、有名です。",
+                "あのパン屋、おいしいって。"
+              ],
+              "answer": "ちゅうかがいのぶたまん、おいしいって。",
+              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "jp": "コーヒーなんか、飲まない？",
+                "audioText": "コーヒーなんか、のまない"
+              },
+              "tokens": ["Mau", "minum", "kopi", "atau", "apa", "gitu"],
+              "distractors": ["duduk", "kiri", "tidur"],
+              "items": [
+                "pattern:nanka",
+                "pattern:futsuu",
+                "vocab:koohii",
+                "vocab:nanka",
+                "vocab:nomimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "やくそく、なんじだっけ",
+              "choices": [
+                "やくそく、何時だっけ。",
+                "やくそくは何時ですか。",
+                "パン屋、何時からだっけ。"
+              ],
+              "answer": "やくそく、何時だっけ。",
+              "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"]
+            },
+            {
+              "id": "q8",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebenarnya besok saya pindahan.",
+                "before": "",
+                "after": "、あした引っ越すんです。"
+              },
+              "choices": ["実は", "やっぱり", "なんか"],
+              "answer": "実は",
+              "items": ["pattern:ndesu", "vocab:jitsuwa", "vocab:ashita", "vocab:hikkoshimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Makanan manis ini enak banget!"
+              },
+              "tokens": ["この", "スイーツ", "めっちゃ", "おいしい"],
+              "distractors": ["やくそく", "まで"],
+              "items": [
+                "pattern:futsuu",
+                "vocab:kono",
+                "vocab:suiitsu",
+                "vocab:meccha",
+                "vocab:oishii"
+              ]
+            },
+            {
+              "id": "q10",
+              "type": "L03",
+              "prompt": {
+                "jp": "あの映画、おもしろいって。",
+                "audioText": "あのえいが、おもしろいって"
+              },
+              "choices": [
+                "Katanya film itu seru.",
+                "Katanya toko roti itu enak, lho.",
+                "Saya menonton film yang seru."
+              ],
+              "answer": "Katanya film itu seru.",
+              "items": ["pattern:tte-inyou", "vocab:ano", "vocab:eiga", "vocab:omoshiroi"]
+            },
+            {
               "id": "q11",
               "type": "L04",
               "prompt": {
@@ -2013,8 +2026,8 @@
               },
               "choices": [
                 "このスイーツ、めっちゃおいしい！",
-                "このラーメンはおいしいです。",
-                "このみかんはおいしいです。"
+                "このおかしはおいしいですね。",
+                "この店は安くて、おいしいです。"
               ],
               "answer": "このスイーツ、めっちゃおいしい！",
               "items": [
@@ -2030,12 +2043,12 @@
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "ちゅうかがいのぶたまん、おいしいって。",
-                "audioText": "ちゅうかがいのぶたまん、おいしいって"
+                "jp": "やくそく、何時だっけ。",
+                "audioText": "やくそく、なんじだっけ"
               },
-              "tokens": ["Katanya", "butaman", "di", "Pecinan", "enak"],
-              "distractors": ["ini", "menu", "terkenal"],
-              "items": ["pattern:tte-inyou", "vocab:chuukagai", "vocab:butaman", "vocab:oishii"],
+              "tokens": ["Janjiannya", "jam", "berapa", "ya"],
+              "distractors": ["batuk", "besar", "persiapan"],
+              "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"],
               "bare": true
             }
           ]
@@ -2086,7 +2099,7 @@
                 "id": "Saya beli macam-macam, kayak makanan manis, roti, gitu."
               },
               "tokens": ["スイーツ", "とか", "パン", "とか", "いろいろ", "買いました"],
-              "distractors": ["パン屋", "くれました"],
+              "distractors": ["まあね", "よ"],
               "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"]
             },
             {
@@ -2097,7 +2110,7 @@
                 "before": "",
                 "after": "。でも、楽しいよ。"
               },
-              "choices": ["まあね", "ひさしぶり", "さようなら"],
+              "choices": ["まあね", "ひさしぶり", "まさか"],
               "answer": "まあね",
               "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:tanoshii"]
             },
@@ -2105,37 +2118,31 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya banyak foto-foto di Pecinan."
+                "id": "Sebenarnya kue ini saya beli di toko kue."
               },
               "choices": [
-                "ちゅうかがいで、写真をたくさんとりました。",
-                "としょかんで写真をとってはいけません。",
-                "ここで写真をとってもいいですか。"
+                "実は、このケーキはケーキ屋で買いました。",
+                "この近くに、ケーキ屋はありますか。",
+                "このケーキはいくらですか。"
               ],
-              "answer": "ちゅうかがいで、写真をたくさんとりました。",
-              "items": ["vocab:chuukagai", "vocab:shashin", "vocab:takusan", "vocab:torimasu"]
+              "answer": "実は、このケーキはケーキ屋で買いました。",
+              "items": [
+                "vocab:jitsuwa",
+                "vocab:kono",
+                "vocab:keeki",
+                "vocab:keekiya",
+                "vocab:kaimasu"
+              ]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "あの店、何て名前だっけ。",
-                "audioText": "あのみせ、なんてなまえだっけ"
+                "jp": "おみやげは、ぶたまんなんかどうですか。",
+                "audioText": "おみやげは、ぶたまんなんかどうですか"
               },
-              "tokens": ["Toko", "itu", "namanya", "apa", "ya"],
-              "distractors": ["ikan", "demam", "dua"],
-              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "おみやげは、ぶたまんなんかどうですか",
-              "choices": [
-                "おみやげは、ぶたまんなんかどうですか。",
-                "コーヒーはどうですか。",
-                "リナさんのいけんはどうですか。"
-              ],
-              "answer": "おみやげは、ぶたまんなんかどうですか。",
+              "tokens": ["Untuk", "oleh-oleh", "butaman", "misalnya", "bagaimana"],
+              "distractors": ["menyeberang", "taman", "rusa"],
               "items": [
                 "pattern:nanka",
                 "vocab:omiyage",
@@ -2145,88 +2152,79 @@
               ]
             },
             {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "あのみせ、なんてなまえだっけ",
+              "choices": [
+                "あの店、何て名前だっけ。",
+                "あのパン屋はおいしいそうです。",
+                "やくそく、今日だっけ。"
+              ],
+              "answer": "あの店、何て名前だっけ。",
+              "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
+            },
+            {
               "id": "q8",
               "type": "L09",
               "prompt": {
-                "id": "Sebenarnya kue ini saya beli di toko kue.",
-                "before": "実は、このケーキは",
-                "after": "で買いました。"
+                "id": "Lama nggak ketemu! Apa kabar?",
+                "before": "",
+                "after": "！元気？"
               },
-              "choices": ["ケーキ屋", "スイーツ", "おしゃべり"],
-              "answer": "ケーキ屋",
-              "items": [
-                "vocab:jitsuwa",
-                "vocab:kono",
-                "vocab:keeki",
-                "vocab:keekiya",
-                "vocab:kaimasu"
-              ]
+              "choices": ["ひさしぶり", "まあね", "いらっしゃいませ"],
+              "answer": "ひさしぶり",
+              "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"]
             },
             {
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Nggak jadi deh, hari ini aku nggak pergi."
+                "id": "Saya banyak foto-foto di Pecinan."
               },
-              "tokens": ["やっぱり", "今日", "は", "行かない"],
-              "distractors": ["ケーキ屋", "だけ"],
-              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
+              "tokens": ["ちゅうかがい", "で", "写真", "を", "たくさん", "とりました"],
+              "distractors": ["まじめ", "へ"],
+              "items": ["vocab:chuukagai", "vocab:shashin", "vocab:takusan", "vocab:torimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "ひさしぶり！元気？",
-                "audioText": "ひさしぶり！げんき"
+                "jp": "やっぱり、今日は行かない。",
+                "audioText": "やっぱり、きょうはいかない"
               },
               "choices": [
-                "Lama nggak ketemu! Apa kabar?",
-                "Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.",
-                "Yah, begitulah. Baik kok."
+                "Nggak jadi deh, hari ini aku nggak pergi.",
+                "Memang roti Kobe enak, ya.",
+                "Hari ini entah kenapa capek."
               ],
-              "answer": "Lama nggak ketemu! Apa kabar?",
-              "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"]
+              "answer": "Nggak jadi deh, hari ini aku nggak pergi.",
+              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Sebenarnya kue ini saya beli di toko kue."
+                "id": "Yah, begitulah. Tapi seru kok."
               },
               "choices": [
-                "実は、このケーキはケーキ屋で買いました。",
-                "この近くに、ケーキ屋はありますか。",
-                "このケーキはおいしそうですね。"
+                "まあね。でも、楽しいよ。",
+                "まあね。元気だよ。",
+                "友だちとのおしゃべりは、楽しいです。"
               ],
-              "answer": "実は、このケーキはケーキ屋で買いました。",
-              "items": [
-                "vocab:jitsuwa",
-                "vocab:kono",
-                "vocab:keeki",
-                "vocab:keekiya",
-                "vocab:kaimasu"
-              ],
+              "answer": "まあね。でも、楽しいよ。",
+              "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:tanoshii"],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "スイーツとかパンとか、いろいろ買いました。",
-                "audioText": "スイーツとかパンとか、いろいろかいました"
+                "jp": "やっぱり、今日は行かない。",
+                "audioText": "やっぱり、きょうはいかない"
               },
-              "tokens": [
-                "Saya",
-                "beli",
-                "macam-macam",
-                "kayak",
-                "makanan",
-                "manis",
-                "roti",
-                "gitu"
-              ],
-              "distractors": ["minum", "berenang", "tangga"],
-              "items": ["pattern:toka", "vocab:suiitsu", "vocab:pan", "vocab:kaimasu"],
+              "tokens": ["Nggak", "jadi", "deh", "hari", "ini", "aku", "nggak", "pergi"],
+              "distractors": ["sangat", "tombol", "hujan"],
+              "items": ["pattern:futsuu", "vocab:yappari", "vocab:kyou", "vocab:ikimasu"],
               "bare": true
             }
           ]
@@ -2244,7 +2242,7 @@
         "prompt": {
           "id": "banget (santai, khas Kansai)"
         },
-        "choices": ["めっちゃ", "なんか", "やっぱり"],
+        "choices": ["めっちゃ", "やっぱり", "なんか"],
         "answer": "めっちゃ",
         "items": ["vocab:meccha"]
       },
@@ -2255,7 +2253,7 @@
           "jp": "外国",
           "audioText": "がいこく"
         },
-        "choices": ["luar negeri", "toko roti", "janji, janjian", "ngobrol, mengobrol"],
+        "choices": ["luar negeri", "bakpao isi daging babi", "pecinan", "ngobrol, mengobrol"],
         "answer": "luar negeri",
         "items": ["vocab:gaikoku"]
       },
@@ -2279,127 +2277,61 @@
         "type": "L04",
         "instruction": "Pilih jawaban yang pas",
         "prompt": {
-          "id": "Teman lamamu bertanya soal pekerjaanmu. Kamu bilang sibuk, tapi senang:",
-          "jp": "しごと、忙しい？"
+          "id": "Temanmu bertanya soal makanan khas Pecinan. Kamu menjawab:",
+          "jp": "ぶたまんって、どんな食べ物？"
         },
         "choices": [
-          "まあね。でも、楽しいよ。",
-          "私は、スイーツが好きです。",
-          "ちゅうかがいは、駅の近くです。"
+          "ちゅうかがいのぶたまんは、有名です。",
+          "この近くに、ケーキ屋はありますか。",
+          "パン屋は、朝早くから開いています。"
         ],
-        "answer": "まあね。でも、楽しいよ。",
-        "items": ["pattern:futsuu", "pattern:yo", "vocab:maane", "vocab:tanoshii"]
+        "answer": "ちゅうかがいのぶたまんは、有名です。",
+        "items": ["vocab:chuukagai", "vocab:butaman", "vocab:yuumei"]
       },
       {
         "id": "t5",
         "type": "L09",
         "prompt": {
-          "id": "Toko itu namanya apa, ya?",
-          "before": "あの店、何て",
-          "after": "だっけ。"
+          "id": "Orang itu serius, ya.",
+          "before": "あの人は、",
+          "after": "ですね。"
         },
-        "choices": ["名前", "外国", "ぶたまん"],
-        "answer": "名前",
-        "items": ["pattern:kke", "vocab:ano", "vocab:mise", "vocab:namae"]
+        "choices": ["まじめ", "危険", "ひま"],
+        "answer": "まじめ",
+        "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
       },
       {
         "id": "t6",
         "type": "L06",
         "prompt": {
-          "id": "Adik laki-laki saya belajar dengan serius."
+          "id": "Pecinan kayak di luar negeri, ya."
         },
-        "tokens": ["おとうと", "は", "まじめ", "に", "べんきょうして", "います"],
-        "distractors": ["パン屋", "ながら"],
-        "items": [
-          "pattern:te-imasu",
-          "vocab:otouto",
-          "vocab:majime",
-          "vocab:benkyoushimasu",
-          "vocab:imasu"
-        ]
+        "tokens": ["ちゅうかがい", "は", "外国", "みたいです", "ね"],
+        "distractors": ["まじめ", "います"],
+        "items": ["pattern:youdesu", "pattern:ne", "vocab:chuukagai", "vocab:gaikoku"]
       },
       {
         "id": "t7",
         "type": "L04",
         "prompt": {
-          "id": "Orang itu serius, ya."
+          "id": "Janjiannya jam berapa?"
         },
         "choices": [
-          "あの人は、まじめですね。",
-          "やっぱり、こうべのパンはおいしいですね。",
-          "広島はきれいな町ですね。"
+          "やくそくは何時ですか。",
+          "花火は何時からですか。",
+          "すみません、ぎんこうは何時までですか。"
         ],
-        "answer": "あの人は、まじめですね。",
-        "items": ["pattern:ne", "vocab:anohito", "vocab:majime"]
+        "answer": "やくそくは何時ですか。",
+        "items": ["vocab:yakusoku", "vocab:nanji"]
       },
       {
         "id": "t8",
-        "type": "L02",
-        "audioText": "ひさしぶり！げんき",
-        "choices": [
-          "ひさしぶり！元気？",
-          "まあね。元気だよ。",
-          "ひさしぶりに、友だちとカフェでおしゃべりしました。"
-        ],
-        "answer": "ひさしぶり！元気？",
-        "items": ["pattern:futsuu", "vocab:hisashiburi", "vocab:genki"]
-      },
-      {
-        "id": "t9",
-        "type": "L06",
-        "prompt": {
-          "jp": "しゅうまつは、映画とか、買いものとか…。",
-          "audioText": "しゅうまつは、えいがとか、かいものとか"
-        },
-        "tokens": ["Akhir", "pekan", "ya", "nonton", "film", "belanja", "gitu", "deh"],
-        "distractors": ["baterai", "kontrak", "tenggorokan"],
-        "items": ["pattern:toka", "vocab:shuumatsu", "vocab:eiga", "vocab:kaimono"]
-      },
-      {
-        "id": "t10",
-        "type": "L03",
-        "prompt": {
-          "jp": "おみやげは、ぶたまんなんかどうですか。",
-          "audioText": "おみやげは、ぶたまんなんかどうですか"
-        },
-        "choices": [
-          "Untuk oleh-oleh, butaman misalnya, bagaimana?",
-          "Bagaimana kalau kopi?",
-          "Bagaimana pendapat Mbak Rina?"
-        ],
-        "answer": "Untuk oleh-oleh, butaman misalnya, bagaimana?",
-        "items": ["pattern:nanka", "vocab:omiyage", "vocab:butaman", "vocab:nanka", "vocab:dou"]
-      },
-      {
-        "id": "t11",
-        "type": "L06",
-        "prompt": {
-          "id": "Saya suka makanan manis."
-        },
-        "tokens": ["私", "は", "スイーツ", "が", "好き", "です"],
-        "distractors": ["パン屋", "こと"],
-        "items": ["vocab:watashi", "vocab:suiitsu", "vocab:suki"]
-      },
-      {
-        "id": "t12",
-        "type": "L09",
-        "prompt": {
-          "id": "Toko roti buka dari jam berapa, ya?",
-          "before": "",
-          "after": "、何時からだっけ。"
-        },
-        "choices": ["パン屋", "外国", "ぶたまん"],
-        "answer": "パン屋",
-        "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
-      },
-      {
-        "id": "t13",
         "type": "L02",
         "audioText": "じつは、ぶたまんをたべたことがありません",
         "choices": [
           "実は、ぶたまんを食べたことがありません。",
           "すしを食べたことがありますか。",
-          "かぶきを見たことがありますか。"
+          "てがみを書くことが好きです。"
         ],
         "answer": "実は、ぶたまんを食べたことがありません。",
         "items": [
@@ -2411,70 +2343,123 @@
         ]
       },
       {
+        "id": "t9",
+        "type": "L06",
+        "prompt": {
+          "jp": "しごと、忙しい？",
+          "audioText": "しごと、いそがしい"
+        },
+        "tokens": ["Kerjaan", "sibuk"],
+        "distractors": ["menulis", "oleh-oleh", "hujan"],
+        "items": ["pattern:futsuu", "vocab:shigoto", "vocab:isogashii"]
+      },
+      {
+        "id": "t10",
+        "type": "L03",
+        "prompt": {
+          "jp": "今日は、なんかつかれた。",
+          "audioText": "きょうは、なんかつかれた"
+        },
+        "choices": [
+          "Hari ini entah kenapa capek.",
+          "Nggak jadi deh, hari ini aku nggak pergi.",
+          "Untuk oleh-oleh, butaman misalnya, bagaimana?"
+        ],
+        "answer": "Hari ini entah kenapa capek.",
+        "items": ["pattern:futsuu", "vocab:kyou", "vocab:nanka", "vocab:tsukaremasu"]
+      },
+      {
+        "id": "t11",
+        "type": "L06",
+        "prompt": {
+          "id": "Saya ngobrol dengan teman di kafe."
+        },
+        "tokens": ["カフェ", "で", "友だち", "と", "おしゃべり", "しました"],
+        "distractors": ["やくそく", "んですか"],
+        "items": ["vocab:kafe", "vocab:tomodachi", "vocab:oshaberi", "vocab:shimasu"]
+      },
+      {
+        "id": "t12",
+        "type": "L09",
+        "prompt": {
+          "id": "Toko roti buka dari jam berapa, ya?",
+          "before": "",
+          "after": "、何時からだっけ。"
+        },
+        "choices": ["パン屋", "やくそく", "ケーキ屋"],
+        "answer": "パン屋",
+        "items": ["pattern:kke", "vocab:panya", "vocab:nanji"]
+      },
+      {
+        "id": "t13",
+        "type": "L02",
+        "audioText": "しゅうまつは、えいがとか、かいものとか",
+        "choices": [
+          "しゅうまつは、映画とか、買いものとか…。",
+          "しゅうまつは映画を見ました。",
+          "しゅうまつは映画やテレビを見ます。"
+        ],
+        "answer": "しゅうまつは、映画とか、買いものとか…。",
+        "items": ["pattern:toka", "vocab:shuumatsu", "vocab:eiga", "vocab:kaimono"]
+      },
+      {
         "id": "t14",
         "type": "L04",
         "prompt": {
-          "id": "Teman saya bilang besok dia sibuk."
+          "id": "Besok saya ada janji dengan teman."
         },
         "choices": [
+          "あした、友だちとやくそくがあります。",
           "友だちは、あしたは忙しいと言いました。",
-          "友だち、あしたは忙しいって。",
-          "先生はあした休みだと言いました。"
+          "右へまがると、ぎんこうがあります。"
         ],
-        "answer": "友だちは、あしたは忙しいと言いました。",
+        "answer": "あした、友だちとやくそくがあります。",
+        "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"]
+      },
+      {
+        "id": "t15",
+        "type": "L09",
+        "prompt": {
+          "id": "Teman saya bilang besok dia sibuk.",
+          "before": "友だちは、",
+          "after": "は忙しいと言いました。"
+        },
+        "choices": ["あした", "今日", "きのう"],
+        "answer": "あした",
         "items": [
           "pattern:to-iimasu",
           "vocab:tomodachi",
           "vocab:ashita",
           "vocab:isogashii",
           "vocab:iimasu"
-        ]
-      },
-      {
-        "id": "t15",
-        "type": "L09",
-        "prompt": {
-          "id": "Janjiannya jam berapa, ya?",
-          "before": "",
-          "after": "、何時だっけ。"
-        },
-        "choices": ["やくそく", "ちゅうかがい", "外国"],
-        "answer": "やくそく",
-        "items": ["pattern:kke", "vocab:yakusoku", "vocab:nanji"],
+        ],
         "bare": true
       },
       {
         "id": "t16",
         "type": "L04",
         "prompt": {
-          "id": "Butaman itu makanan apa, sih?"
+          "id": "Makanan manis ini enak banget!"
         },
         "choices": [
-          "ぶたまんって、どんな食べ物？",
-          "ちゅうかがいのぶたまん、おいしいって。",
-          "あのパン屋、おいしいって。"
+          "このスイーツ、めっちゃおいしい！",
+          "このおかしはおいしいですね。",
+          "このやたい、おいしいね。"
         ],
-        "answer": "ぶたまんって、どんな食べ物？",
-        "items": [
-          "pattern:tte-wadai",
-          "pattern:futsuu",
-          "vocab:butaman",
-          "vocab:donna",
-          "vocab:tabemasu",
-          "vocab:mono"
-        ],
+        "answer": "このスイーツ、めっちゃおいしい！",
+        "items": ["pattern:futsuu", "vocab:kono", "vocab:suiitsu", "vocab:meccha", "vocab:oishii"],
         "bare": true
       },
       {
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "あした、友だちとやくそくがあります。",
-          "audioText": "あした、ともだちとやくそくがあります"
+          "jp": "パン屋、何時からだっけ。",
+          "audioText": "パンや、なんじからだっけ"
         },
-        "tokens": ["Besok", "saya", "ada", "janji", "dengan", "teman"],
-        "distractors": ["membayar", "jus", "merah"],
-        "items": ["vocab:ashita", "vocab:tomodachi", "vocab:yakusoku", "vocab:arimasu"],
+        "tokens": ["Toko", "roti", "buka", "dari", "jam", "berapa", "ya"],
+        "distractors": ["gunting", "berat", "membaca"],
+        "items": ["pattern:kke", "vocab:panya", "vocab:nanji"],
         "bare": true
       }
     ]

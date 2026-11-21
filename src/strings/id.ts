@@ -1154,7 +1154,10 @@ export const t = {
         name: 'Tamu setelah sesi pertama',
         detail: 'Sesi pertama Unit 1 selesai, belum login',
       },
-      aktif: { name: 'Pelajar aktif', detail: 'Unit 3, streak 6 hari, 300 XP, 12 ulangan' },
+      aktif: {
+        name: 'Pelajar aktif',
+        detail: 'Unit 1 Hiroshima, streak 6 hari, 300 XP, 12 ulangan',
+      },
       ulanganKosong: {
         name: 'Ulangan kosong',
         detail: 'Seperti pelajar aktif, antrean ulangan kosong',

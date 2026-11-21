@@ -63,7 +63,7 @@
       "prompt": {
         "id": "celemek"
       },
-      "choices": ["エプロン", "レジ", "店長"],
+      "choices": ["エプロン", "店長", "レジ"],
       "answer": "エプロン",
       "items": ["vocab:epuron"]
     },
@@ -71,208 +71,210 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Sebaiknya lapor ke polisi.",
+        "id": "Dompet saya dicuri pencuri.",
         "before": "",
-        "after": "にれんらくしたほうがいいですよ。"
+        "after": "にさいふをぬすまれました。"
       },
-      "choices": ["けいさつ", "店長", "エプロン"],
-      "answer": "けいさつ",
-      "items": ["vocab:keisatsu", "vocab:renrakushimasu"]
+      "choices": ["どろぼう", "店長", "レジ"],
+      "answer": "どろぼう",
+      "items": ["pattern:ukemi-meiwaku", "vocab:dorobou", "vocab:saifu", "vocab:nusumimasu"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Saya membiarkan anak bermain di taman."
+        "id": "Saya tidak akan dimarahi lagi, kok."
       },
-      "tokens": ["子ども", "を", "こうえん", "で", "あそばせます"],
-      "distractors": ["考えます", "んですか"],
-      "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:kouen", "vocab:asobimasu"]
+      "tokens": ["もう", "しかられません", "よ"],
+      "distractors": ["レジ", "ように"],
+      "items": ["pattern:ukemi", "vocab:mou", "vocab:shikarimasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Saya membiarkan anak pergi sendiri."
+        "id": "Biar saya yang bayar."
       },
       "choices": [
-        "子どもを一人で行かせます。",
-        "子どもをこうえんであそばせます。",
-        "子どもに好きなことをさせます。"
+        "ここは私にはらわせてください。",
+        "エプロンは私にはらわせてください。",
+        "店長は私に九時まではたらかせました。"
       ],
-      "answer": "子どもを一人で行かせます。",
-      "items": ["pattern:shieki-kyoka", "vocab:kodomo", "vocab:hitoride", "vocab:ikimasu"]
+      "answer": "ここは私にはらわせてください。",
+      "items": [
+        "pattern:sasete-kudasai",
+        "pattern:te-kudasai",
+        "vocab:koko",
+        "vocab:watashi",
+        "vocab:haraimasu"
+      ]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "いいですよ。ゆっくりやすんでください",
-      "choices": [
-        "いいですよ。ゆっくり休んでください。",
-        "駅で買えばいいですよ。",
-        "はい、いいですよ。"
-      ],
-      "answer": "いいですよ。ゆっくり休んでください。",
-      "items": ["pattern:te-kudasai", "vocab:yukkuri", "vocab:yasumimasu"]
+      "audioText": "せんせいにほめられました",
+      "choices": ["先生にほめられました。", "先生は学生に本を読ませます。", "母にほめられました。"],
+      "answer": "先生にほめられました。",
+      "items": ["pattern:ukemi", "vocab:sensei", "vocab:homemasu"]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "ねこにケーキを食べられました。",
-        "audioText": "ねこにケーキをたべられました"
+        "jp": "このまんがはせかいで読まれています。",
+        "audioText": "このまんがはせかいでよまれています"
       },
-      "tokens": ["Kue", "saya", "dimakan", "kucing"],
-      "distractors": ["celemek", "payung", "rok"],
-      "items": ["pattern:ukemi-meiwaku", "vocab:neko", "vocab:keeki", "vocab:tabemasu"]
+      "tokens": ["Manga", "ini", "dibaca", "di", "seluruh", "dunia"],
+      "distractors": ["celemek", "ya", "oleh-oleh"],
+      "items": [
+        "pattern:ukemi-de",
+        "pattern:te-imasu",
+        "vocab:kono",
+        "vocab:manga",
+        "vocab:sekai",
+        "vocab:yomimasu",
+        "vocab:imasu"
+      ]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "先生は学生に本を読ませます。",
-        "audioText": "せんせいはがくせいにほんをよませます"
+        "jp": "電車で足をふまれました。",
+        "audioText": "でんしゃであしをふまれました"
       },
       "choices": [
-        "Guru menyuruh murid membaca buku.",
-        "Ibu menyuruh adik membersihkan kamar.",
-        "Biar saya yang bayar celemeknya."
+        "Kaki saya terinjak di kereta.",
+        "Apakah kamu memakai ponsel di kereta?",
+        "Saya membiarkan kucing tidur di kasur."
       ],
-      "answer": "Guru menyuruh murid membaca buku.",
-      "items": ["pattern:shieki", "vocab:sensei", "vocab:gakusei", "vocab:hon", "vocab:yomimasu"]
+      "answer": "Kaki saya terinjak di kereta.",
+      "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Ibu menyuruh adik membersihkan kamar."
+        "id": "Saya dimarahi guru."
       },
-      "tokens": ["母", "は", "おとうと", "に", "へや", "を", "そうじさせました"],
-      "distractors": ["レジ", "が"],
-      "items": ["pattern:shieki", "vocab:haha", "vocab:otouto", "vocab:heya", "vocab:soujishimasu"]
+      "tokens": ["先生", "に", "しかられました"],
+      "distractors": ["考えます", "ほう"],
+      "items": ["pattern:ukemi", "vocab:sensei", "vocab:shikarimasu"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Dompet saya dicuri pencuri.",
+        "id": "Nama saya dipanggil teman.",
         "before": "",
-        "after": "にさいふをぬすまれました。"
+        "after": "に名前をよばれました。"
       },
-      "choices": ["どろぼう", "レジ", "店長"],
-      "answer": "どろぼう",
-      "items": ["pattern:ukemi-meiwaku", "vocab:dorobou", "vocab:saifu", "vocab:nusumimasu"]
+      "choices": ["友だち", "エプロン", "店長"],
+      "answer": "友だち",
+      "items": ["pattern:ukemi", "vocab:tomodachi", "vocab:namae", "vocab:yobimasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "おとうとにカメラをこわされました",
+      "audioText": "はははおとうとにへやをそうじさせました",
       "choices": [
-        "おとうとにカメラをこわされました。",
-        "おとうとにぬいぐるみをこわされました。",
-        "母はおとうとにへやをそうじさせました。"
+        "母はおとうとにへやをそうじさせました。",
+        "先生は学生に本を読ませます。",
+        "母にプレゼントを買いました。"
       ],
-      "answer": "おとうとにカメラをこわされました。",
-      "items": ["pattern:ukemi-meiwaku", "vocab:otouto", "vocab:kamera", "vocab:kowashimasu"]
+      "answer": "母はおとうとにへやをそうじさせました。",
+      "items": ["pattern:shieki", "vocab:haha", "vocab:otouto", "vocab:heya", "vocab:soujishimasu"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Saya dipuji guru."
+        "id": "Waktu kecil, saya sering dimarahi ayah."
       },
       "choices": [
-        "先生にほめられました。",
-        "先生は学生に本を読ませます。",
-        "先生にしかられました。"
+        "子どものとき、よく父にしかられました。",
+        "子どものとき、ねこがいました。",
+        "子どもにさかなを食べさせます。"
       ],
-      "answer": "先生にほめられました。",
-      "items": ["pattern:ukemi", "vocab:sensei", "vocab:homemasu"]
+      "answer": "子どものとき、よく父にしかられました。",
+      "items": [
+        "pattern:ukemi",
+        "vocab:kodomo",
+        "vocab:toki",
+        "vocab:yoku",
+        "vocab:chichi",
+        "vocab:shikarimasu"
+      ]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "きびだんごは岡山で作られています。",
-        "audioText": "きびだんごはおかやまでつくられています"
+        "jp": "あした休ませてもらえませんか。",
+        "audioText": "あしたやすませてもらえませんか"
       },
       "choices": [
-        "Kibidango dibuat di Okayama.",
-        "Bahasa Inggris dipakai di banyak negara.",
-        "Manga ini dibaca di seluruh dunia."
+        "Bolehkah saya libur besok?",
+        "Besok mungkin mendung.",
+        "Besok saya bangun jam lima."
       ],
-      "answer": "Kibidango dibuat di Okayama.",
-      "items": [
-        "pattern:ukemi-de",
-        "pattern:te-imasu",
-        "vocab:kibidango",
-        "vocab:okayama",
-        "vocab:tsukurimasu",
-        "vocab:imasu"
-      ]
+      "answer": "Bolehkah saya libur besok?",
+      "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Bolehkah saya libur besok?",
+        "id": "Manajer menyuruh saya kerja sampai jam sembilan.",
         "before": "",
-        "after": "休ませてもらえませんか。"
+        "after": "は私に九時まではたらかせました。"
       },
-      "choices": ["あした", "今日", "きのう"],
-      "answer": "あした",
-      "items": ["pattern:sasete-kudasai", "vocab:ashita", "vocab:yasumimasu"],
+      "choices": ["店長", "エプロン", "レジ"],
+      "answer": "店長",
+      "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Hari ini saya kehujanan, dompet saya juga dicuri."
+        "id": "Saya membiarkan anak melakukan yang dia suka."
       },
       "choices": [
-        "今日は雨にふられて、さいふもぬすまれたんです。",
-        "今日はおふろに入らないほうがいいです。",
-        "さいふはかばんの中にあります。"
+        "子どもに好きなことをさせます。",
+        "子どもに何をさせますか。",
+        "子どもにさかなを食べさせます。"
       ],
-      "answer": "今日は雨にふられて、さいふもぬすまれたんです。",
-      "items": [
-        "pattern:ukemi-meiwaku",
-        "pattern:ndesu",
-        "vocab:kyou",
-        "vocab:ame",
-        "vocab:furimasu",
-        "vocab:saifu",
-        "vocab:nusumimasu"
-      ],
+      "answer": "子どもに好きなことをさせます。",
+      "items": ["pattern:shieki", "vocab:kodomo", "vocab:suki", "vocab:shimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "子どもにさかなを食べさせます。",
-        "audioText": "こどもにさかなをたべさせます"
+        "jp": "それはたいへんでしたね。",
+        "audioText": "それはたいへんでしたね"
       },
-      "tokens": ["Saya", "menyuruh", "anak", "makan", "ikan"],
-      "distractors": ["celemek", "kacamata", "pilot"],
-      "items": ["pattern:shieki", "vocab:kodomo", "vocab:sakana", "vocab:tabemasu"],
+      "tokens": ["Wah", "repot", "sekali", "ya"],
+      "distractors": ["celemek", "kamar", "toilet"],
+      "items": ["vocab:sore", "vocab:taihen"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "店長は私に九時まではたらかせました。",
-        "audioText": "てんちょうはわたしにくじまではたらかせました"
+        "jp": "電車で足をふまれました。",
+        "audioText": "でんしゃであしをふまれました"
       },
       "choices": [
-        "Manajer menyuruh saya kerja sampai jam sembilan.",
-        "Biar saya yang bayar.",
-        "Biar saya yang bayar celemeknya."
+        "Kaki saya terinjak di kereta.",
+        "Apakah kamu memakai ponsel di kereta?",
+        "Saya membiarkan anak bermain di taman."
       ],
-      "answer": "Manajer menyuruh saya kerja sampai jam sembilan.",
-      "items": ["pattern:shieki", "vocab:tenchou", "vocab:watashi", "vocab:hatarakimasu"],
+      "answer": "Kaki saya terinjak di kereta.",
+      "items": ["pattern:ukemi-meiwaku", "vocab:densha", "vocab:ashi", "vocab:fumimasu"],
       "bare": true
     }
   ]

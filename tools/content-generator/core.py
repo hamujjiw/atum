@@ -205,18 +205,19 @@ COLLECT_MAX = 4
 COLLECT = {}  # unit -> id kata koleksi
 
 
-def collect(kana, emoji, meaning, english):
+def collect(kana, emoji, meaning, english, key=None, jp=None):
     """Kata koleksi untuk tab Kata (Pedoman G39): butir vocab biasa, ikut `words` unit yang sedang ditulis, tapi tidak
     dipakai soal pelajaran dan tidak dihitung "kenalkan dulu". Paling banyak COLLECT_MAX per unit."""
     uid = CUR['unit']
     mine = COLLECT.setdefault(uid, [])
     if len(mine) >= COLLECT_MAX:
         raise SystemExit(f'{uid}: paling banyak {COLLECT_MAX} kata koleksi per unit')
-    key = romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
+    # `key` dan `jp` untuk id lama yang tidak mengikuti romaji otomatis (パスポート) atau kata lama berkanji (花).
+    key = key or romaji_of(kana).replace('ā', 'aa').replace('ī', 'ii').replace('ū', 'uu').replace('ē', 'ei').replace('ō', 'ou')
     id_ = f'vocab:{key}'
     # Tulisannya masuk pemotong kalimat supaya kota sesudahnya bisa mengenalkan kata ini lewat `new=`; selama belum
     # dikenalkan, kalimat yang memakainya tetap ditolak.
-    word(key, kana, kana, meaning, english, emoji)
+    word(key, jp or kana, kana, meaning, english, emoji)
     if not ITEMS[id_].get('emoji'):
         raise SystemExit(f'{uid}: kata koleksi {kana} butuh emoji')
     mine.append(id_)
@@ -524,9 +525,9 @@ def kanji(char, meaning=None, english=None, on=None, kun=None, hint=None):
 # jadi Tahap 1 tetap tanpa kanji. Kuncinya tulisan kana (termasuk bentuk ubahannya), isinya (kanji, unit).
 KANJI_FORMS = {}
 JP_RE = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
-# Kanji baru dipakai mulai unit ini, setelah kana tamat di Hiroshima Tahap 1. Unit sebelumnya (PRE_KANJI) ditulis
+# Kanji baru dipakai mulai unit ini, setelah kana tamat di Fukuoka. Unit sebelumnya (PRE_KANJI) ditulis
 # kana walau spesifikasinya memakai kanji, dan bentuk kanji yang ditetapkan di sana baru berlaku mulai unit ini.
-KANJI_START = 'u4'
+KANJI_START = 'h-u1'
 PRE_KANJI = set()
 
 
@@ -2423,7 +2424,7 @@ def _mixed(s, sents, plan, prefer=()):
 
 KANJI_PER_UNIT = 8
 # Kanji dikenalkan bertahap: sedikit di unit pertama yang berkanji, lalu naik sampai KANJI_PER_UNIT.
-KANJI_RAMP = {'u4': 4, 'u4b': 4, 'u5': 6, 'u6': 6}
+KANJI_RAMP = {'h-u1': 3, 'h-u2': 5, 'h-u3': 7}
 KANJI_CARRY = []
 
 

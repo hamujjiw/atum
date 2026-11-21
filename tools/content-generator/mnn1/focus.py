@@ -49,6 +49,7 @@ focus('kerja', 'Di Tempat Kerja', 'At Work', 'Ungkapan sopan yang dipakai tiap h
 
 # ---------- Di Sekolah ----------
 nooto = word('nooto', 'ノート')
+shiken = word('shiken', 'しけん')
 benkyou_n = word('benkyou', 'べんきょう')
 S_SHIKEN_Q = S('しけんはむずかしいですか。', 'Apakah ujiannya sulit?', 'Is the exam hard?', [WD, KA])
 S_MUZUKASHII = S('はい、むずかしいです。', 'Ya, sulit.', "Yes, it's hard.")
@@ -62,7 +63,7 @@ S_BENKYOU = S('にほんごのべんきょうはむずかしいですか。', 'A
 
 focus('studi', 'Di Sekolah', 'At School', 'Kata untuk belajar, ujian, dan kegiatan kelas',
       'Words for studying, exams, and class activities',
-      [dict(new=['vocab:shiken', 'vocab:muzukashii', nooto], sents=[S_SHIKEN_Q, S_MUZUKASHII, S_NOOTO_KU, S_W_NOOTO]),
+      [dict(new=[shiken, 'vocab:muzukashii', nooto], sents=[S_SHIKEN_Q, S_MUZUKASHII, S_NOOTO_KU, S_W_NOOTO]),
        dict(new=['vocab:shukudai', 'vocab:gakkou', benkyou_n], sents=[S_SHUKUDAI, S_GAKKOU_DOKO, S_BENKYOU]),
        dict(sents=[S_SHIKEN_NEG, S_NOOTO_KU, S_SHUKUDAI, S_SHIKEN_Q, S_GAKKOU_DOKO])],
       [dict(sents=[S_MUZUKASHII, S_W_NOOTO, S_BENKYOU, S_SHIKEN_NEG, S_SHUKUDAI]),

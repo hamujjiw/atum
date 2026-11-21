@@ -1128,7 +1128,10 @@ export const t: Strings = {
         name: 'Guest after first session',
         detail: 'First session of Unit 1 done, not signed in',
       },
-      aktif: { name: 'Active learner', detail: 'Unit 3, 6-day streak, 300 XP, 12 reviews' },
+      aktif: {
+        name: 'Active learner',
+        detail: 'Hiroshima Unit 1, 6-day streak, 300 XP, 12 reviews',
+      },
       ulanganKosong: {
         name: 'Empty reviews',
         detail: 'Like the active learner, with an empty review queue',

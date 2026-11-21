@@ -4,6 +4,7 @@
 // suara kucing itu. Klip yang sudah ada di cache tidak dibuat ulang, jadi hanya teks baru yang ditagih. Cache
 // tidak ikut git, jadi di awal ia diisi dari paket yang sudah ada (fillCacheFromPacks). Kalau lebih dari 300 klip
 // harus dibuat, skrip berhenti kecuali dijalankan dengan VOICE_ALLOW_MANY=1.
+// Pakai --refresh-keys <berkas JSON berisi daftar kunci> untuk merekam ulang klip yang sudah ada.
 // Supaya jumlah permintaan sedikit (paket F0 membatasi permintaan per menit), beberapa teks dikirim dalam satu
 // permintaan dengan jeda hening panjang di antaranya, lalu dipotong lagi di jeda itu. Kelompok yang jumlah
 // potongannya tidak cocok dibuat ulang satu per satu.
@@ -25,6 +26,17 @@ if (!key || !region) throw new Error('AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION b
 const endpoint = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`
 
 const texts = JSON.parse(readFileSync('scripts/voice/texts.json', 'utf8'))
+const refreshArg = process.argv.indexOf('--refresh-keys')
+const refreshKeys =
+  refreshArg === -1 ? [] : JSON.parse(readFileSync(process.argv[refreshArg + 1], 'utf8'))
+const entries = new Map(texts.map((entry) => [entry.key, entry]))
+const refresh = new Set(
+  refreshKeys.map((key) => {
+    const entry = entries.get(key)
+    if (!entry) throw new Error(`Kunci klip tidak dikenal: ${key}`)
+    return clipHash(entry)
+  }),
+)
 const ssml = (voice, slow, items) =>
   `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP">` +
   `<voice name="${voice}"><prosody rate="${slow ? SLOW_RATE : 1}">` +
@@ -103,7 +115,7 @@ const jobs = texts
     voice: voiceOf(entry),
   }))
   .filter((job, index, all) => all.findIndex((other) => other.id === job.id) === index)
-  .filter((job) => !existsSync(join(CACHE, `${job.id}.mp3`)))
+  .filter((job) => refresh.has(job.id) || !existsSync(join(CACHE, `${job.id}.mp3`)))
 
 console.log(`${taken} klip diambil dari paket, ${jobs.length} perlu dibuat dengan Azure.`)
 const MANY = 300

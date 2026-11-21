@@ -34,7 +34,7 @@ test('sesi pelajaran tidak lagi memberi keping puzzle dan lembar unit tanpa kart
   await expect(page.getByText('Kostum tahap ini')).toHaveCount(0)
   await expect(page.getByText(/keping/)).toHaveCount(0)
 
-  await page.goto('/pelajaran/u3-l1')
+  await page.goto('/pelajaran/h-u1-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await page.waitForTimeout(3000)
   await expect(page.getByText(/keping puzzle/)).toHaveCount(0)
@@ -45,7 +45,7 @@ test('sesi pelajaran tidak lagi memberi keping puzzle dan lembar unit tanpa kart
 
 test('tes lompat yang lulus tidak lagi membuka kostum', async ({ page }) => {
   // Soal ulangan diganti soal satu pilihan supaya tes lompat pasti lulus.
-  const unit = JSON.parse(readFileSync('content/units/u3b.json', 'utf8')) as {
+  const unit = JSON.parse(readFileSync('content/units/h-u2.json', 'utf8')) as {
     test: { questions: { id: string; items: string[] }[] }
   }
   unit.test.questions = unit.test.questions.map((question) => ({
@@ -56,14 +56,14 @@ test('tes lompat yang lulus tidak lagi membuka kostum', async ({ page }) => {
     choices: ['ほん'],
     answer: 'ほん',
   }))
-  await page.route('**/content/units/u3b.json*', (route) =>
+  await page.route('**/content/units/h-u2.json*', (route) =>
     route.fulfill({
       contentType: 'application/javascript',
       body: `export default ${JSON.stringify(unit)}`,
     }),
   )
   await applyPreset(page, /^Pelajar aktif/)
-  await page.goto('/ulangan-unit/u3b?lompat=1')
+  await page.goto('/ulangan-unit/h-u2?lompat=1')
   await playUntil(page, /Unit 2 selesai/)
   await expect(page.getByText('Kostum baru!')).toHaveCount(0)
   await expect(button(page, 'Pakai sekarang')).toHaveCount(0)

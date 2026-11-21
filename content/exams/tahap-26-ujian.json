@@ -52,7 +52,7 @@
         "こうべの地図を買いました。"
       ],
       "answer": "もう一度説明してください。",
-      "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+      "items": ["pattern:te-kudasai", "vocab:mouichido", "vocab:setsumei", "vocab:shimasu"]
     },
     {
       "id": "e4",
@@ -82,7 +82,7 @@
       "prompt": {
         "id": "ketinggalan (kendaraan)"
       },
-      "choices": ["乗り遅れます", "すべります", "ぶつかります"],
+      "choices": ["乗り遅れます", "ぶつかります", "間に合います"],
       "answer": "乗り遅れます",
       "items": ["vocab:noriokuremasu"]
     },
@@ -90,206 +90,203 @@
       "id": "e6",
       "type": "L09",
       "prompt": {
-        "id": "Biaya ikutnya tergantung acaranya.",
-        "before": "さんかひは、",
-        "after": "によって違います。"
+        "id": "Acaranya mulai jam berapa?",
+        "before": "イベントは",
+        "after": "からですか。"
       },
-      "choices": ["イベント", "運転", "事故"],
-      "answer": "イベント",
-      "items": ["pattern:niyotte", "vocab:sankahi", "vocab:ibento", "vocab:chigaimasu"]
+      "choices": ["何時", "どんな", "いつ"],
+      "answer": "何時",
+      "items": ["vocab:ibento", "vocab:nanji"]
     },
     {
       "id": "e7",
       "type": "L06",
       "prompt": {
-        "id": "Banyak orang ikut acaranya."
+        "id": "Dompet saya jatuh entah di mana."
       },
-      "tokens": ["イベント", "に", "は", "たくさん", "の", "人", "が", "さんかしました"],
-      "distractors": ["すべります", "こと"],
-      "items": ["vocab:ibento", "vocab:takusan", "vocab:sankashimasu"]
+      "tokens": ["さいふ", "を", "落としてしまいました"],
+      "distractors": ["ほっと", "んですか"],
+      "items": ["pattern:te-shimaimashita", "vocab:saifu", "vocab:otoshimasu"]
     },
     {
       "id": "e8",
       "type": "L04",
       "prompt": {
-        "id": "Gara-gara hujan, keretanya terlambat."
+        "id": "Papan pengumumannya ada di depan stasiun."
       },
       "choices": [
-        "雨のせいで、電車が遅れました。",
-        "事故のせいで、道がじゅうたいしています。",
-        "事故のために、電車が動いていません。"
+        "けいじばんは、駅の前にあります。",
+        "ぎんこうは駅の前にあります。",
+        "かぎはつくえの上においてあります。"
       ],
-      "answer": "雨のせいで、電車が遅れました。",
-      "items": ["pattern:seide", "vocab:ame", "vocab:densha", "vocab:okuremasu"]
+      "answer": "けいじばんは、駅の前にあります。",
+      "items": ["vocab:keijiban", "vocab:eki", "vocab:mae", "vocab:arimasu"]
     },
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "じゅうたいで、バスがきません",
+      "audioText": "じこのために、でんしゃがうごいていません",
       "choices": [
-        "じゅうたいで、バスが来ません。",
-        "じゅうたいのために、バスが遅れています。",
-        "おうだんほどうで、事故がありました。"
+        "事故のために、電車が動いていません。",
+        "たいふうで、電車が動いていません。",
+        "駅の前で事故がありました。"
       ],
-      "answer": "じゅうたいで、バスが来ません。",
-      "items": ["vocab:juutai", "vocab:basu", "vocab:kimasu"]
+      "answer": "事故のために、電車が動いていません。",
+      "items": [
+        "pattern:tameni-riyuu",
+        "pattern:te-imasu",
+        "vocab:jiko",
+        "vocab:densha",
+        "vocab:ugokimasu",
+        "vocab:imasu"
+      ]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "友だちと、こうべのりょうりについて話しました。",
-        "audioText": "ともだちと、こうべのりょうりについてはなしました"
+        "jp": "ちいきの人は、みんなしんせつです。",
+        "audioText": "ちいきのひとは、みんなしんせつです"
       },
-      "tokens": ["Saya", "mengobrol", "dengan", "teman", "tentang", "masakan", "Kobe"],
-      "distractors": ["kecelakaan", "kesiangan", "menolong"],
-      "items": ["pattern:nitsuite", "vocab:tomodachi", "vocab:ryouri", "vocab:hanashimasu"]
+      "tokens": ["Orang-orang", "di", "lingkungan", "ini", "semuanya", "baik"],
+      "distractors": ["kesiangan", "lega", "kecelakaan"],
+      "items": ["vocab:chiiki", "vocab:shinsetsu"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "さんかひはいくらですか。",
-        "audioText": "さんかひはいくらですか"
+        "jp": "バスに間に合いませんでした。",
+        "audioText": "バスにまにあいませんでした"
       },
-      "choices": [
-        "Biaya ikutnya berapa?",
-        "Oleh-oleh ini berapa harganya?",
-        "Ongkos bus ini berapa?"
-      ],
-      "answer": "Biaya ikutnya berapa?",
-      "items": ["vocab:sankahi", "vocab:ikura"]
+      "choices": ["Saya tidak sempat naik bus.", "Saya ketinggalan bus.", "Saya akan naik bus."],
+      "answer": "Saya tidak sempat naik bus.",
+      "items": ["vocab:basu", "vocab:maniaimasu"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Menurut pengumuman, katanya besok air tidak mengalir."
+        "id": "Biaya ikutnya berapa?"
       },
-      "tokens": ["お知らせ", "によると", "あした", "は", "水", "が", "出ない", "そうです"],
-      "distractors": ["ちこく", "ながら"],
-      "items": [
-        "pattern:niyoruto",
-        "vocab:oshirase",
-        "vocab:ashita",
-        "vocab:mizu",
-        "vocab:demasu",
-        "vocab:soudesu"
-      ]
+      "tokens": ["さんかひ", "は", "いくら", "です", "か"],
+      "distractors": ["助けます", "かどうか"],
+      "items": ["vocab:sankahi", "vocab:ikura"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Tolong jelaskan sekali lagi.",
-        "before": "もう一度",
-        "after": "してください。"
+        "id": "Menurut selebaran, katanya lima ratus yen.",
+        "before": "ちらしによると、",
+        "after": "円だそうです。"
       },
-      "choices": ["説明", "運転", "ちこく"],
-      "answer": "説明",
-      "items": ["pattern:te-kudasai", "vocab:mou", "vocab:setsumei", "vocab:shimasu"]
+      "choices": ["ごひゃく", "ひゃく", "さんびゃく"],
+      "answer": "ごひゃく",
+      "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "ちらしによると、イベントはじゅうじにはじまるそうです",
+      "audioText": "じゅうたいのために、バスがおくれています",
       "choices": [
-        "ちらしによると、イベントは十時に始まるそうです。",
-        "イベントには、たくさんの人がさんかしました。",
-        "お知らせによると、あしたは水が出ないそうです。"
+        "じゅうたいのために、バスが遅れています。",
+        "事故のせいで、道がじゅうたいしています。",
+        "事故のために、電車が動いていません。"
       ],
-      "answer": "ちらしによると、イベントは十時に始まるそうです。",
+      "answer": "じゅうたいのために、バスが遅れています。",
       "items": [
-        "pattern:niyoruto",
-        "vocab:chirashi",
-        "vocab:ibento",
-        "vocab:hajimarimasu",
-        "vocab:soudesu"
+        "pattern:tameni-riyuu",
+        "pattern:te-imasu",
+        "vocab:juutai",
+        "vocab:basu",
+        "vocab:okuremasu",
+        "vocab:imasu"
       ]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Pengumumannya sampai ke masing-masing rumah."
+        "id": "Saya memandu keliling kota sebagai sukarelawan."
       },
       "choices": [
-        "それぞれの家に、お知らせが届きます。",
-        "かばんの中に何がありますか。",
-        "かばんの中にさいふがあります。"
+        "ボランティアとして、町を案内しました。",
+        "こうべでひとりぐらしをすることにしました。",
+        "しゅうまつはアルバイトをしました。"
       ],
-      "answer": "それぞれの家に、お知らせが届きます。",
-      "items": ["vocab:sorezore", "vocab:ie", "vocab:oshirase", "vocab:todokimasu"]
+      "answer": "ボランティアとして、町を案内しました。",
+      "items": ["pattern:toshite", "vocab:borantia", "vocab:machi", "vocab:annai", "vocab:shimasu"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "ちらしによると、ごひゃくえんだそうです。",
-        "audioText": "ちらしによると、ごひゃくえんだそうです"
+        "jp": "友だちのおかげで、間に合いました。",
+        "audioText": "ともだちのおかげで、まにあいました"
       },
       "choices": [
-        "Menurut selebaran, katanya lima ratus yen.",
-        "Menurut prakiraan cuaca, katanya besok hujan.",
-        "Harganya lima ratus yen."
+        "Berkat teman, saya sempat tepat waktu.",
+        "Berkat tetangga sebelah, saya sangat terbantu.",
+        "Saya mengobrol dengan teman tentang masakan Kobe."
       ],
-      "answer": "Menurut selebaran, katanya lima ratus yen.",
-      "items": ["pattern:niyoruto", "vocab:chirashi", "vocab:hyaku", "vocab:en"]
+      "answer": "Berkat teman, saya sempat tepat waktu.",
+      "items": ["pattern:okagede", "vocab:tomodachi", "vocab:maniaimasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Saya sempat, tapi mepet sekali.",
-        "before": "ぎりぎり",
-        "after": "。"
+        "id": "Besok jangan terlambat, ya.",
+        "before": "あしたは、",
+        "after": "しないでください。"
       },
-      "choices": ["間に合いました", "助けました", "乗り遅れました"],
-      "answer": "間に合いました",
-      "items": ["vocab:girigiri", "vocab:maniaimasu"],
+      "choices": ["ちこく", "ねぼう", "おうだんほどう"],
+      "answer": "ちこく",
+      "items": ["pattern:naide-kudasai", "vocab:ashita", "vocab:chikoku", "vocab:shimasu"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Saya baru mau keluar rumah."
+        "id": "Sebagai orang Indonesia, saya memasak masakan Indonesia."
       },
       "choices": [
-        "今、家を出るところです。",
-        "今から出るところです。",
-        "今、しゅくだいをしているところです。"
+        "インドネシア人として、インドネシアのりょうりを作りました。",
+        "私はりょうりをするのが好きです。",
+        "隣の人に荷物のことを頼みました。"
       ],
-      "answer": "今、家を出るところです。",
-      "items": ["pattern:tokoro", "vocab:ima", "vocab:ie", "vocab:demasu"],
+      "answer": "インドネシア人として、インドネシアのりょうりを作りました。",
+      "items": ["pattern:toshite", "vocab:indoneshia", "vocab:ryouri", "vocab:tsukurimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "自転車とぶつかるところでした。",
-        "audioText": "じてんしゃとぶつかるところでした"
+        "jp": "ぎりぎり間に合いました。",
+        "audioText": "ぎりぎりまにあいました"
       },
-      "tokens": ["Hampir", "saja", "saya", "bertabrakan", "dengan", "sepeda"],
-      "distractors": ["lega", "kesiangan", "kecelakaan"],
-      "items": ["pattern:tokoro-deshita", "vocab:jitensha", "vocab:butsukarimasu"],
+      "tokens": ["Saya", "sempat", "tapi", "mepet", "sekali"],
+      "distractors": ["kecelakaan", "kesiangan", "lega"],
+      "items": ["vocab:girigiri", "vocab:maniaimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "人によって、考えが違います。",
-        "audioText": "ひとによって、かんがえがちがいます"
+        "jp": "何か聞きたいことはありますか。",
+        "audioText": "なにかききたいことはありますか"
       },
       "choices": [
-        "Pendapat tiap orang berbeda-beda.",
-        "Aturan sampah berbeda-beda tergantung daerahnya.",
-        "Aturannya berbeda-beda di tiap kota."
+        "Ada yang ingin ditanyakan?",
+        "Besok ada rencana?",
+        "Apakah hari Sabtu kamu punya waktu?"
       ],
-      "answer": "Pendapat tiap orang berbeda-beda.",
-      "items": ["pattern:niyotte", "vocab:kangaemasu", "vocab:chigaimasu"],
+      "answer": "Ada yang ingin ditanyakan?",
+      "items": ["vocab:nanika", "vocab:kikimasu", "vocab:arimasu"],
       "bare": true
     }
   ]

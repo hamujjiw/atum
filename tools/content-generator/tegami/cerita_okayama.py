@@ -223,7 +223,7 @@ STORIES = [
                 'caption_en': 'Ace is well again. Just as his letter said, he comes back with Miko.',
                 'cats': {'ace': 'cheer', 'miko': 'happy', 'me': 'happy'},
                 'outfits': {'ace': 'koper', 'miko': 'koper'},
-                'lines': [('ace', 'げんきになりました。'), ('me', 'あしたくらしきへ行こうか。'), ('ace', 'うん、行こう。')],
+                'lines': [('ace', 'げんきになりました。', 'Aku sudah sehat.', "I'm better now."), ('me', 'あしたくらしきへ行こうか。'), ('ace', 'うん、行こう。')],
             },
             {
                 'scene': 'rumah',
@@ -290,7 +290,7 @@ STORIES = [
                 'caption_en': "Mochi finally saved enough. She comes to Okayama with a gift.",
                 'cats': {'mochi': 'cheer', 'me': 'happy'},
                 'outfits': {'mochi': 'koper'},
-                'lines': [('mochi', 'おみやげです。どうぞ。'), ('me', 'ありがとうございます。')],
+                'lines': [('mochi', 'おみやげです。どうぞ。', 'Ini oleh-oleh. Silakan.', 'A souvenir for you. Here.'), ('me', 'ありがとうございます。')],
             },
             {
                 'scene': 'stasiun',
@@ -331,7 +331,7 @@ STORIES = [
                 'caption_en': "No ramen and no festival. But Mochi is still smiling.",
                 'cats': {'mochi': 'happy', 'me': 'happy'},
                 'outfits': {},
-                'lines': [('mochi', '雨でしたが、たのしかったです。')],
+                'lines': [('mochi', '雨でしたが、たのしかったです。', 'Hujan, tapi seru.', 'It rained, but it was fun.')],
             },
         ],
         'questions': [

@@ -6,7 +6,7 @@
       "sender": "atum",
       "place": "fukuoka",
       "paper": "atum",
-      "title": "Oleh-oleh dari Fukuoka",
+      "title": "Sabtu depan ke Hiroshima lagi",
       "sheets": [
         {
           "paras": [
@@ -25,28 +25,39 @@
             },
             {
               "kind": "body",
-              "jp": "私はまいにちはたらきます。たいへんです。",
-              "audioText": "わたしはまいにちはたらきます。たいへんです",
-              "meaning": "Saya bekerja setiap hari. Berat.",
-              "items": ["vocab:watashi", "vocab:mainichi", "vocab:hatarakimasu", "vocab:taihen"]
+              "jp": "私は毎日はたらきます。きのうもしごとでした。",
+              "audioText": "わたしはまいにちはたらきます。きのうもしごとでした",
+              "meaning": "Saya bekerja setiap hari. Kemarin juga ada kerja.",
+              "items": [
+                "vocab:watashi",
+                "vocab:mainichi",
+                "vocab:hatarakimasu",
+                "vocab:kinou",
+                "vocab:shigoto"
+              ]
             },
             {
               "kind": "body",
-              "jp": "きのうは日曜日でした。ミコさんといっしょにやたいへ行きました。やたいでラーメンを食べました。とてもおいしいですよ。",
-              "audioText": "きのうはにちようびでした。みこさんといっしょにやたいへいきました。やたいでラーメンをたべました。とてもおいしいですよ",
-              "meaning": "Kemarin hari Minggu. Saya pergi ke yatai bersama Miko. Di yatai saya makan ramen. Enak sekali, lho.",
+              "jp": "日曜日はミコさんといっしょにエースさんのみせへ行きました。エースさんのラーメンを食べました。ラーメンはおいしいですよ。",
+              "audioText": "にちようびはみこさんといっしょにえーすさんのみせへいきました。えーすさんのラーメンをたべました。ラーメンはおいしいですよ",
+              "meaning": "Hari Minggu saya pergi ke kedai Ace bersama Miko. Saya makan ramen buatan Ace. Ramennya enak, lho.",
               "items": [
-                "vocab:kinou",
                 "vocab:nichiyoubi",
                 "vocab:issho",
-                "vocab:yatai",
+                "vocab:mise",
                 "vocab:letter-he",
                 "vocab:ikimasu",
                 "vocab:raamen",
                 "vocab:tabemasu",
-                "vocab:totemo",
                 "vocab:oishii"
               ]
+            },
+            {
+              "kind": "body",
+              "jp": "{nama}さん、しゅうまつは何をしましたか。",
+              "audioText": "{nama}さん、しゅうまつはなにをしましたか",
+              "meaning": "{nama}, akhir pekan kamu ngapain?",
+              "items": ["vocab:shuumatsu", "vocab:shimasu"]
             }
           ]
         },
@@ -54,17 +65,18 @@
           "paras": [
             {
               "kind": "body",
-              "jp": "{nama}さんは日曜日に何をしましたか。ひろしまはどうですか。にぎやかですか。",
-              "audioText": "{nama}さんはにちようびになにをしましたか。ひろしまはどうですか。にぎやかですか",
-              "meaning": "{nama}, apa yang kamu lakukan hari Minggu? Bagaimana Hiroshima? Apakah ramai?",
-              "items": ["vocab:nichiyoubi", "vocab:shimasu", "vocab:dou", "vocab:nigiyaka"]
-            },
-            {
-              "kind": "body",
-              "jp": "ふくおかのおみやげをおくります。またね。",
-              "audioText": "ふくおかのおみやげをおくります。またね",
-              "meaning": "Saya kirim oleh-oleh dari Fukuoka. Sampai nanti.",
-              "items": ["vocab:omiyage", "vocab:okurimasu", "vocab:matane"]
+              "jp": "来週の土曜日もひろしまへ行きます。いっしょにひるごはんを食べませんか。",
+              "audioText": "らいしゅうのどようびもひろしまへいきます。いっしょにひるごはんをたべませんか",
+              "meaning": "Sabtu minggu depan saya ke Hiroshima lagi. Mau makan siang bersama?",
+              "items": [
+                "vocab:raishuu",
+                "vocab:doyoubi",
+                "vocab:letter-he",
+                "vocab:ikimasu",
+                "vocab:issho",
+                "vocab:hirugohan",
+                "vocab:tabemasu"
+              ]
             },
             {
               "kind": "from",
@@ -78,44 +90,40 @@
       "newItems": ["vocab:letter-he", "vocab:letter-yori"],
       "questions": [
         {
-          "prompt": "Kemarin Atum pergi ke yatai dengan siapa?",
-          "choices": ["Mochi", "Ace", "Sendirian", "Miko"],
+          "prompt": "Hari Minggu Atum pergi ke mana?",
+          "choices": ["Sekolah", "Kedai Mochi", "Hiroshima", "Kedai Ace"],
           "answer": 3
         },
         {
-          "prompt": "Apa yang Atum makan di yatai?",
-          "choices": ["Sushi", "Ramen", "Kue", "Onigiri"],
-          "answer": 1
+          "prompt": "Atum makan apa?",
+          "choices": ["Kue", "Sushi", "Ramen buatan Ace", "Onigiri"],
+          "answer": 2
         },
         {
-          "prompt": "Apa yang akan Atum kirim?",
-          "choices": ["Payung", "Oleh-oleh dari Fukuoka", "Buku", "Foto yatai"],
-          "answer": 1
+          "prompt": "Kapan Atum datang lagi ke Hiroshima?",
+          "choices": ["Minggu ini", "Besok", "Bulan depan", "Sabtu minggu depan"],
+          "answer": 3
         }
       ],
       "reply": {
         "frame": "アトムさんへ",
-        "prompt": "Jawab: apa yang kamu lakukan hari Minggu?",
+        "prompt": "Jawab: akhir pekan kamu ngapain?",
         "model": {
-          "text": "日曜日にえいがを見ました。",
-          "reading": "にちようびにえいがをみました"
+          "text": "しゅうまつはえいがを見ました。",
+          "reading": "しゅうまつはえいがをみました"
         },
         "accept": [
           {
-            "text": "日曜日に友だちに会いました。",
-            "reading": "にちようびにともだちにあいました"
+            "text": "しゅうまつはうちでべんきょうしました。",
+            "reading": "しゅうまつはうちでべんきょうしました"
           },
           {
-            "text": "日曜日はうちでテレビを見ました。",
-            "reading": "にちようびはうちでテレビをみました"
-          },
-          {
-            "text": "日曜日にスーパーへ行きました。",
-            "reading": "にちようびにスーパーへいきました"
+            "text": "日曜日は友だちとあそびました。",
+            "reading": "にちようびはともだちとあそびました"
           }
         ]
       },
-      "chars": 139
+      "chars": 143
     },
     {
       "id": "surat-h4",
@@ -123,7 +131,7 @@
       "sender": "miko",
       "place": "fukuoka",
       "paper": "miko",
-      "title": "Toko baru di depan stasiun",
+      "title": "Toko baru dekat stasiun",
       "sheets": [
         {
           "paras": [
@@ -157,19 +165,15 @@
             },
             {
               "kind": "body",
-              "jp": "きのう、新しい店へ行きました。店は駅の前にあります。店にねこがいます。とてもしずかな店です。",
-              "audioText": "きのう、あたらしいみせへいきました。みせはえきのまえにあります。みせにねこがいます。とてもしずかなみせです",
-              "meaning": "Kemarin saya pergi ke toko baru. Tokonya ada di depan stasiun. Di toko itu ada kucing. Tokonya sangat tenang.",
+              "jp": "きのう、新しい店へ行きました。店は駅のちかくです。とてもしずかな店です。",
+              "audioText": "きのう、あたらしいみせへいきました。みせはえきのちかくです。とてもしずかなみせです",
+              "meaning": "Kemarin saya pergi ke toko baru. Tokonya di dekat stasiun. Tokonya sangat tenang.",
               "items": [
                 "vocab:kinou",
                 "vocab:atarashii",
                 "vocab:mise",
                 "vocab:ikimasu",
                 "vocab:eki",
-                "vocab:mae",
-                "vocab:arimasu",
-                "vocab:neko",
-                "vocab:imasu",
                 "vocab:totemo",
                 "vocab:shizuka"
               ]
@@ -213,15 +217,15 @@
           "choices": [
             "Di dekat sekolah",
             "Di dalam rumah Miko",
-            "Di depan stasiun",
+            "Di dekat stasiun",
             "Di Hiroshima"
           ],
           "answer": 2
         },
         {
-          "prompt": "Apa yang ada di toko itu?",
-          "choices": ["Kucing", "Taman", "Anjing", "Televisi besar"],
-          "answer": 0
+          "prompt": "Toko itu seperti apa?",
+          "choices": ["Sangat ramai", "Tua dan gelap", "Sangat tenang", "Besar dan mahal"],
+          "answer": 2
         }
       ],
       "reply": {
@@ -233,7 +237,7 @@
         },
         "accept": [
           {
-            "text": "日本のおんがくが好きです。",
+            "text": "にほんのおんがくが好きです。",
             "reading": "にほんのおんがくがすきです"
           },
           {
@@ -242,7 +246,7 @@
           }
         ]
       },
-      "chars": 129
+      "chars": 120
     },
     {
       "id": "surat-h5",
@@ -250,7 +254,7 @@
       "sender": "ace",
       "place": "fukuoka",
       "paper": "ace",
-      "title": "Ramen musim dingin",
+      "title": "Okonomiyaki di kedai Ace",
       "sheets": [
         {
           "paras": [
@@ -269,39 +273,40 @@
             },
             {
               "kind": "body",
-              "jp": "きのうはさむかったですが、私のやたいはにぎやかでした。",
-              "audioText": "きのうはさむかったですが、わたしのやたいはにぎやかでした",
-              "meaning": "Kemarin dingin, tetapi yatai saya ramai.",
+              "jp": "ひろしまのおこのみやきはおいしいですね。ミコさんもおこのみやきが好きです。",
+              "audioText": "ひろしまのおこのみやきはおいしいですね。みこさんもおこのみやきがすきです",
+              "meaning": "Okonomiyaki Hiroshima enak, ya. Miko juga suka okonomiyaki.",
+              "items": ["vocab:okonomiyaki", "vocab:oishii", "vocab:suki"]
+            },
+            {
+              "kind": "body",
+              "jp": "今、私の店にもおこのみやきがあります。おこのみやきは一つ千円です。",
+              "audioText": "いま、わたしのみせにもおこのみやきがあります。おこのみやきはひとつせんえんです",
+              "meaning": "Sekarang di kedai saya juga ada okonomiyaki. Satu porsi seribu yen.",
+              "items": [
+                "vocab:ima",
+                "vocab:watashi",
+                "vocab:mise",
+                "vocab:okonomiyaki",
+                "vocab:arimasu",
+                "vocab:hitotsu",
+                "vocab:sen-1000",
+                "vocab:en"
+              ]
+            },
+            {
+              "kind": "body",
+              "jp": "きのう、子どもが三人来ました。おこのみやきを二つ買いました。",
+              "audioText": "きのう、こどもがさんにんきました。おこのみやきをふたつかいました",
+              "meaning": "Kemarin tiga anak datang. Mereka membeli dua okonomiyaki.",
               "items": [
                 "vocab:kinou",
-                "vocab:samui",
-                "vocab:watashi",
-                "vocab:yatai",
-                "vocab:nigiyaka"
+                "vocab:kodomo",
+                "vocab:kimasu",
+                "vocab:okonomiyaki",
+                "vocab:futatsu",
+                "vocab:kaimasu"
               ]
-            },
-            {
-              "kind": "body",
-              "jp": "ふゆはなつよりさむいですが、ラーメンはふゆのほうがおいしいです。私のやたいでは、ラーメンがいちばんおいしいです。",
-              "audioText": "ふゆはなつよりさむいですが、ラーメンはふゆのほうがおいしいです。わたしのやたいでは、ラーメンがいちばんおいしいです",
-              "meaning": "Musim dingin lebih dingin daripada musim panas, tetapi ramen lebih enak di musim dingin. Di yatai saya, ramen yang paling enak.",
-              "items": [
-                "vocab:fuyu",
-                "vocab:natsu",
-                "vocab:samui",
-                "vocab:raamen",
-                "vocab:oishii",
-                "vocab:watashi",
-                "vocab:yatai",
-                "vocab:ichiban"
-              ]
-            },
-            {
-              "kind": "body",
-              "jp": "{nama}さんはラーメンとすしとどちらが好きですか。",
-              "audioText": "{nama}さんはラーメンとすしとどちらがすきですか",
-              "meaning": "{nama}, kamu lebih suka ramen atau sushi?",
-              "items": ["vocab:raamen", "vocab:sushi", "vocab:dochira", "vocab:suki"]
             }
           ]
         },
@@ -309,10 +314,17 @@
           "paras": [
             {
               "kind": "body",
-              "jp": "ひろしまからふくおかまで、でんしゃで二時間かかります。やたいで会いましょう。",
-              "audioText": "ひろしまからふくおかまで、でんしゃでにじかんかかります。やたいであいましょう",
-              "meaning": "Dari Hiroshima ke Fukuoka butuh dua jam naik kereta. Ayo bertemu di yatai.",
-              "items": ["vocab:densha", "vocab:kakarimasu", "vocab:yatai", "vocab:aimasu"]
+              "jp": "{nama}さんはおこのみやきをいくつ食べましたか。",
+              "audioText": "{nama}さんはおこのみやきをいくつたべましたか",
+              "meaning": "{nama}, kamu makan berapa okonomiyaki?",
+              "items": ["vocab:okonomiyaki", "vocab:ikutsu", "vocab:tabemasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "ふくおかからひろしままで、電車で一時間かかります。来週もひろしまへ行きます。",
+              "audioText": "ふくおかからひろしままで、でんしゃでいちじかんかかります。らいしゅうもひろしまへいきます",
+              "meaning": "Dari Fukuoka ke Hiroshima naik kereta satu jam. Minggu depan saya ke Hiroshima lagi.",
+              "items": ["vocab:densha", "vocab:kakarimasu", "vocab:raishuu", "vocab:ikimasu"]
             },
             {
               "kind": "from",
@@ -326,40 +338,40 @@
       "newItems": [],
       "questions": [
         {
-          "prompt": "Bagaimana yatai Ace kemarin?",
-          "choices": ["Sepi", "Basah karena hujan", "Tutup", "Ramai"],
+          "prompt": "Sekarang di kedai Ace ada apa?",
+          "choices": ["Kue", "Sushi", "Ramen Hiroshima", "Okonomiyaki"],
           "answer": 3
         },
         {
-          "prompt": "Menurut Ace, kapan ramen paling enak?",
-          "choices": ["Musim dingin", "Hari Minggu", "Musim panas", "Pagi hari"],
-          "answer": 0
+          "prompt": "Kemarin berapa anak yang datang?",
+          "choices": ["Dua", "Tiga", "Satu", "Lima"],
+          "answer": 1
         },
         {
-          "prompt": "Berapa lama naik kereta dari Hiroshima ke Fukuoka?",
-          "choices": ["Sepuluh menit", "Dua puluh jam", "Satu hari", "Dua jam"],
-          "answer": 3
+          "prompt": "Berapa lama dari Fukuoka ke Hiroshima naik kereta?",
+          "choices": ["Sepuluh menit", "Satu jam", "Dua jam", "Satu hari"],
+          "answer": 1
         }
       ],
       "reply": {
         "frame": "エースさんへ",
-        "prompt": "Jawab: kamu lebih suka ramen atau sushi?",
+        "prompt": "Jawab: kamu makan berapa okonomiyaki?",
         "model": {
-          "text": "ラーメンのほうが好きです。",
-          "reading": "ラーメンのほうがすきです"
+          "text": "二つ食べました。",
+          "reading": "ふたつたべました"
         },
         "accept": [
           {
-            "text": "すしのほうが好きです。",
-            "reading": "すしのほうがすきです"
+            "text": "一つ食べました。",
+            "reading": "ひとつたべました"
           },
           {
-            "text": "ラーメンがいちばん好きです。",
-            "reading": "ラーメンがいちばんすきです"
+            "text": "三つ食べました。",
+            "reading": "みっつたべました"
           }
         ]
       },
-      "chars": 150
+      "chars": 164
     },
     {
       "id": "surat-h6",
@@ -367,7 +379,7 @@
       "sender": "mochi",
       "place": "fukuoka",
       "paper": "mochi",
-      "title": "Mochi mau ke Hiroshima",
+      "title": "Liburan musim panas Mochi",
       "sheets": [
         {
           "paras": [
@@ -386,19 +398,24 @@
             },
             {
               "kind": "body",
-              "jp": "私は今、ふくおかのデパートではたらいています。しごとはたいへんですが、たのしいです。",
-              "audioText": "わたしはいま、ふくおかのデパートではたらいています。しごとはたいへんですが、たのしいです",
-              "meaning": "Sekarang saya bekerja di toserba di Fukuoka. Pekerjaannya berat, tetapi menyenangkan.",
-              "items": [
-                "vocab:watashi",
-                "vocab:ima",
-                "vocab:depaato",
-                "vocab:hatarakimasu",
-                "vocab:imasu",
-                "vocab:shigoto",
-                "vocab:taihen",
-                "vocab:tanoshii"
-              ]
+              "jp": "ひろしまはたのしかったです。ラーメンもおいしかったです。",
+              "audioText": "ひろしまはたのしかったです。ラーメンもおいしかったです",
+              "meaning": "Hiroshima menyenangkan. Ramennya juga enak.",
+              "items": ["vocab:tanoshii", "vocab:raamen", "vocab:oishii"]
+            },
+            {
+              "kind": "body",
+              "jp": "ふくおかは毎日あついです。うみでおよぎたいです。",
+              "audioText": "ふくおかはまいにちあついです。うみでおよぎたいです",
+              "meaning": "Fukuoka panas setiap hari. Saya ingin berenang di laut.",
+              "items": ["vocab:mainichi", "vocab:atsui", "vocab:umi", "vocab:oyogimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "{nama}さんはなつやすみは何をしたいですか。",
+              "audioText": "{nama}さんはなつやすみはなにをしたいですか",
+              "meaning": "{nama}, kamu ingin melakukan apa di liburan musim panas?",
+              "items": ["vocab:natsuyasumi", "vocab:shimasu"]
             }
           ]
         },
@@ -406,28 +423,10 @@
           "paras": [
             {
               "kind": "body",
-              "jp": "来週、休みがあります。私もひろしまへ行きたいです。ひろしまのラーメンが食べたいです。それから、うみへおよぎに行きたいです。",
-              "audioText": "らいしゅう、やすみがあります。わたしもひろしまへいきたいです。ひろしまのラーメンがたべたいです。それから、うみへおよぎにいきたいです",
-              "meaning": "Minggu depan saya libur. Saya juga ingin pergi ke Hiroshima. Saya ingin makan ramen Hiroshima. Lalu saya ingin pergi berenang ke laut.",
-              "items": [
-                "vocab:raishuu",
-                "vocab:yasumi",
-                "vocab:arimasu",
-                "vocab:watashi",
-                "vocab:ikimasu",
-                "vocab:raamen",
-                "vocab:tabemasu",
-                "vocab:sore",
-                "vocab:umi",
-                "vocab:oyogimasu"
-              ]
-            },
-            {
-              "kind": "body",
-              "jp": "{nama}さん、ひろしまの駅でまってください。",
-              "audioText": "{nama}さん、ひろしまのえきでまってください",
-              "meaning": "{nama}, tolong tunggu saya di stasiun Hiroshima.",
-              "items": ["vocab:eki", "vocab:machimasu"]
+              "jp": "なつやすみはひろしまへ行きたいです。みやじまの山にのぼりたいです。",
+              "audioText": "なつやすみはひろしまへいきたいです。みやじまのやまにのぼりたいです",
+              "meaning": "Liburan musim panas nanti saya ingin ke Hiroshima. Saya ingin mendaki gunung di Miyajima.",
+              "items": ["vocab:natsuyasumi", "vocab:ikimasu", "vocab:yama", "vocab:noborimasu"]
             },
             {
               "kind": "body",
@@ -448,45 +447,40 @@
       "newItems": [],
       "questions": [
         {
-          "prompt": "Mochi bekerja di mana?",
-          "choices": ["Di yatai", "Di sekolah", "Di stasiun", "Di toserba"],
-          "answer": 3
+          "prompt": "Bagaimana Hiroshima menurut Mochi?",
+          "choices": ["Menyenangkan", "Terlalu dingin", "Membosankan", "Terlalu sepi"],
+          "answer": 0
         },
         {
-          "prompt": "Apa yang ingin Mochi lakukan di Hiroshima?",
-          "choices": [
-            "Bekerja di toserba",
-            "Makan ramen dan berenang di laut",
-            "Belajar kanji",
-            "Menonton film"
-          ],
-          "answer": 1
+          "prompt": "Mochi ingin melakukan apa di Fukuoka yang panas?",
+          "choices": ["Bekerja", "Nonton film", "Berenang di laut", "Belajar kanji"],
+          "answer": 2
         },
         {
-          "prompt": "Mochi minta Kuro menunggu di mana?",
-          "choices": ["Di toserba", "Di rumah Kuro", "Di laut", "Di stasiun Hiroshima"],
+          "prompt": "Di Miyajima, Mochi ingin melakukan apa?",
+          "choices": ["Makan ramen", "Berenang", "Belanja", "Mendaki gunung"],
           "answer": 3
         }
       ],
       "reply": {
         "frame": "モチさんへ",
-        "prompt": "Jawab: tulis bahwa kamu akan menunggu di stasiun.",
+        "prompt": "Jawab: kamu ingin melakukan apa di liburan musim panas?",
         "model": {
-          "text": "はい、駅でまっています。",
-          "reading": "はい、えきでまっています"
+          "text": "なつやすみはみやじまへおよぎに行きたいです。",
+          "reading": "なつやすみはみやじまへおよぎにいきたいです"
         },
         "accept": [
           {
-            "text": "いいですよ。駅でまっています。",
-            "reading": "いいですよ。えきでまっています"
+            "text": "うみでおよぎたいです。",
+            "reading": "うみでおよぎたいです"
           },
           {
-            "text": "はい、いっしょにうみへ行きましょう。",
-            "reading": "はい、いっしょにうみへいきましょう"
+            "text": "山にのぼりたいです。",
+            "reading": "やまにのぼりたいです"
           }
         ]
       },
-      "chars": 134
+      "chars": 121
     },
     {
       "id": "surat-h7",
@@ -494,7 +488,7 @@
       "sender": "atum",
       "place": "fukuoka",
       "paper": "atum",
-      "title": "Hari libur Atum",
+      "title": "Foto dari Miyajima",
       "sheets": [
         {
           "paras": [
@@ -506,36 +500,41 @@
             },
             {
               "kind": "body",
-              "jp": "こんにちは。アトムです。ふくおかはさむくなりました。",
-              "audioText": "こんにちは。あとむです。ふくおかはさむくなりました",
-              "meaning": "Halo. Saya Atum. Fukuoka sudah jadi dingin.",
-              "items": ["vocab:konnichiwa", "vocab:samui", "vocab:narimasu"]
+              "jp": "こんにちは。アトムです。",
+              "audioText": "こんにちは。あとむです",
+              "meaning": "Halo. Saya Atum.",
+              "items": ["vocab:konnichiwa"]
             },
             {
               "kind": "body",
-              "jp": "私はまいにちしごとです。あしたもしごとです。日曜日は休みです。休みの日は、そうじしたり、本を読んだりします。",
-              "audioText": "わたしはまいにちしごとです。あしたもしごとです。にちようびはやすみです。やすみのひは、そうじしたり、ほんをよんだりします",
-              "meaning": "Saya bekerja setiap hari. Besok juga bekerja. Hari Minggu saya libur. Di hari libur, saya bersih-bersih, membaca buku, dan lain-lain.",
+              "jp": "みやじまはとてもたのしかったです。ありがとうございます。",
+              "audioText": "みやじまはとてもたのしかったです。ありがとうございます",
+              "meaning": "Miyajima menyenangkan sekali. Terima kasih.",
+              "items": ["vocab:totemo", "vocab:tanoshii", "vocab:arigatou"]
+            },
+            {
+              "kind": "body",
+              "jp": "みやじまでしゃしんをとりました。ミコさんもしゃしんを見ました。",
+              "audioText": "みやじまでしゃしんをとりました。みこさんもしゃしんをみました",
+              "meaning": "Saya memotret di Miyajima. Miko juga sudah melihat fotonya.",
+              "items": ["vocab:shashin", "vocab:torimasu", "vocab:mimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "今日、ふくおかは雨がふっています。休みのとき、うちで本を読みます。",
+              "audioText": "きょう、ふくおかはあめがふっています。やすみのとき、うちでほんをよみます",
+              "meaning": "Hari ini di Fukuoka hujan. Kalau libur, saya membaca buku di rumah.",
               "items": [
-                "vocab:watashi",
-                "vocab:mainichi",
-                "vocab:shigoto",
-                "vocab:ashita",
-                "vocab:nichiyoubi",
+                "vocab:kyou",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:imasu",
                 "vocab:yasumi",
-                "vocab:yasuminohi",
-                "vocab:soujishimasu",
+                "vocab:toki",
+                "vocab:uchi",
                 "vocab:hon",
-                "vocab:yomimasu",
-                "vocab:shimasu"
+                "vocab:yomimasu"
               ]
-            },
-            {
-              "kind": "body",
-              "jp": "{nama}さんは、ひろしまで、すしを食べたことがありますか。私は一度もありません。",
-              "audioText": "{nama}さんは、ひろしまで、すしをたべたことがありますか。わたしはいちどもありません",
-              "meaning": "{nama}, apakah kamu pernah makan sushi di Hiroshima? Saya belum pernah sekali pun.",
-              "items": ["vocab:sushi", "vocab:tabemasu", "vocab:arimasu", "vocab:watashi"]
             }
           ]
         },
@@ -543,10 +542,10 @@
           "paras": [
             {
               "kind": "body",
-              "jp": "私もいつかひろしまへ行きたいです。",
-              "audioText": "わたしもいつかひろしまへいきたいです",
-              "meaning": "Suatu hari saya juga ingin pergi ke Hiroshima.",
-              "items": ["vocab:watashi", "vocab:itsu", "vocab:ikimasu"]
+              "jp": "{nama}さん、みやじまのしゃしんを見せてください。",
+              "audioText": "{nama}さん、みやじまのしゃしんをみせてください",
+              "meaning": "{nama}, tolong tunjukkan foto Miyajima-mu.",
+              "items": ["vocab:shashin", "vocab:misemasu"]
             },
             {
               "kind": "body",
@@ -567,45 +566,45 @@
       "newItems": [],
       "questions": [
         {
-          "prompt": "Kapan Atum libur?",
-          "choices": ["Hari Senin", "Hari Minggu", "Besok", "Setiap hari"],
-          "answer": 1
+          "prompt": "Bagaimana Miyajima menurut Atum?",
+          "choices": ["Menyenangkan sekali", "Terlalu dingin", "Membosankan", "Terlalu ramai"],
+          "answer": 0
         },
         {
-          "prompt": "Apa yang Atum lakukan di hari libur?",
-          "choices": [
-            "Berenang di laut",
-            "Makan sushi di Hiroshima",
-            "Bekerja di stasiun",
-            "Bersih-bersih dan membaca buku"
-          ],
+          "prompt": "Siapa yang juga sudah melihat fotonya?",
+          "choices": ["Mochi", "Ace", "Ibu Atum", "Miko"],
           "answer": 3
         },
         {
-          "prompt": "Apakah Atum pernah makan sushi di Hiroshima?",
-          "choices": ["Belum pernah", "Sudah, sekali", "Setiap minggu", "Sudah, dua kali"],
-          "answer": 0
+          "prompt": "Kalau libur, Atum melakukan apa?",
+          "choices": [
+            "Bekerja di stasiun",
+            "Main ke laut",
+            "Membaca buku di rumah",
+            "Bersih-bersih"
+          ],
+          "answer": 2
         }
       ],
       "reply": {
         "frame": "アトムさんへ",
-        "prompt": "Jawab: apakah kamu pernah makan sushi di Hiroshima?",
+        "prompt": "Jawab: apa yang kamu lakukan kalau libur?",
         "model": {
-          "text": "はい、一度あります。",
-          "reading": "はい、いちどあります"
+          "text": "休みのとき、えいがを見ます。",
+          "reading": "やすみのとき、えいがをみます"
         },
         "accept": [
           {
-            "text": "いいえ、一度もありません。",
-            "reading": "いいえ、いちどもありません"
+            "text": "休みのとき、みやじまへ行きました。",
+            "reading": "やすみのとき、みやじまへいきました"
           },
           {
-            "text": "はい、すしを食べたことがあります。",
-            "reading": "はい、すしをたべたことがあります"
+            "text": "雨のとき、うちでテレビを見ます。",
+            "reading": "あめのとき、うちでテレビをみます"
           }
         ]
       },
-      "chars": 132
+      "chars": 126
     },
     {
       "id": "surat-h8",
@@ -632,9 +631,9 @@
             },
             {
               "kind": "body",
-              "jp": "来週、こうえんでおまつりがあります。花火もあります。アトムさんもいっしょに行くと言いました。エースさんは来ないと言いました。やたいのしごとがありますから。",
-              "audioText": "らいしゅう、こうえんでおまつりがあります。はなびもあります。あとむさんもいっしょにいくといいました。えーすさんはこないといいました。やたいのしごとがありますから",
-              "meaning": "Minggu depan ada festival di taman. Ada kembang api juga. Atum bilang dia juga akan ikut. Ace bilang dia tidak datang, karena ada pekerjaan di yatai.",
+              "jp": "来週、こうえんでおまつりがあります。花火もあります。アトムさんもいっしょに行きます。",
+              "audioText": "らいしゅう、こうえんでおまつりがあります。はなびもあります。あとむさんもいっしょにいきます",
+              "meaning": "Minggu depan ada festival di taman. Ada kembang api juga. Atum juga ikut.",
               "items": [
                 "vocab:raishuu",
                 "vocab:kouen",
@@ -642,11 +641,30 @@
                 "vocab:arimasu",
                 "vocab:hanabi",
                 "vocab:issho",
-                "vocab:ikimasu",
-                "vocab:iimasu",
-                "vocab:kimasu",
-                "vocab:yatai",
-                "vocab:shigoto"
+                "vocab:ikimasu"
+              ]
+            },
+            {
+              "kind": "body",
+              "jp": "エースさんはしごとですから、行きません。",
+              "audioText": "えーすさんはしごとですから、いきません",
+              "meaning": "Ace tidak ikut karena ada kerja.",
+              "items": ["vocab:shigoto", "vocab:ikimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "子どものとき、かぞくと花火を見ました。今もおまつりが好きです。",
+              "audioText": "こどものとき、かぞくとはなびをみました。いまもおまつりがすきです",
+              "meaning": "Waktu kecil, saya menonton kembang api bersama keluarga. Sampai sekarang saya masih suka festival.",
+              "items": [
+                "vocab:kodomo",
+                "vocab:toki",
+                "vocab:kazoku",
+                "vocab:hanabi",
+                "vocab:mimasu",
+                "vocab:ima",
+                "vocab:omatsuri",
+                "vocab:suki"
               ]
             }
           ]
@@ -655,34 +673,24 @@
           "paras": [
             {
               "kind": "body",
-              "jp": "私は花火がいちばんきれいだと思います。子どものとき、かぞくと花火を見ました。",
-              "audioText": "わたしははなびがいちばんきれいだとおもいます。こどものとき、かぞくとはなびをみました",
-              "meaning": "Menurut saya kembang api yang paling indah. Waktu kecil, saya menonton kembang api bersama keluarga.",
+              "jp": "毎週うたをならっています。おまつりでうたいます。",
+              "audioText": "まいしゅううたをならっています。おまつりでうたいます",
+              "meaning": "Setiap minggu saya belajar menyanyi. Saya akan bernyanyi di festival.",
               "items": [
-                "vocab:watashi",
-                "vocab:hanabi",
-                "vocab:ichiban",
-                "vocab:kirei",
-                "vocab:omoimasu",
-                "vocab:kodomo",
-                "vocab:toki",
-                "vocab:kazoku",
-                "vocab:mimasu"
+                "vocab:maishuu",
+                "vocab:uta",
+                "vocab:naraimasu",
+                "vocab:imasu",
+                "vocab:omatsuri",
+                "vocab:utaimasu"
               ]
             },
             {
               "kind": "body",
-              "jp": "ひろしまはどんな町ですか。{nama}さんがすんでいる町のしゃしんがほしいです。",
-              "audioText": "ひろしまはどんなまちですか{nama}さんがすんでいるまちのしゃしんがほしいです",
-              "meaning": "Hiroshima itu kota seperti apa? Saya ingin foto kota tempat kamu tinggal.",
-              "items": [
-                "vocab:donna",
-                "vocab:machi",
-                "vocab:sumimasu",
-                "vocab:imasu",
-                "vocab:shashin",
-                "vocab:hoshii"
-              ]
+              "jp": "{nama}さんはうたうことができますか。",
+              "audioText": "{nama}さんはうたうことができますか",
+              "meaning": "{nama}, kamu bisa menyanyi?",
+              "items": ["vocab:utaimasu", "vocab:dekimasu"]
             },
             {
               "kind": "body",
@@ -707,46 +715,46 @@
           "choices": [
             "Festival di taman",
             "Pertandingan sepak bola",
-            "Pesta di yatai",
+            "Pesta di kedai Ace",
             "Ujian di sekolah"
           ],
           "answer": 0
         },
         {
-          "prompt": "Kenapa Ace tidak datang?",
+          "prompt": "Kenapa Ace tidak ikut?",
           "choices": [
-            "Dia tidak suka kembang api",
-            "Dia sakit",
-            "Ada pekerjaan di yatai",
-            "Dia ada di Hiroshima"
+            "Ace tidak suka kembang api",
+            "Ace ada di Hiroshima",
+            "Ace sakit",
+            "Ada kerja"
           ],
-          "answer": 2
+          "answer": 3
         },
         {
-          "prompt": "Apa yang Miko minta dari Kuro?",
-          "choices": ["Tiket kereta", "Foto kota tempat Kuro tinggal", "Kembang api", "Oleh-oleh"],
-          "answer": 1
+          "prompt": "Miko akan melakukan apa di festival?",
+          "choices": ["Mengambil foto", "Berjualan", "Menyanyi", "Menari"],
+          "answer": 2
         }
       ],
       "reply": {
         "frame": "ミコさんへ",
-        "prompt": "Jawab: Hiroshima itu kota seperti apa menurutmu?",
+        "prompt": "Jawab: kamu bisa menyanyi?",
         "model": {
-          "text": "ひろしまはきれいな町だと思います。",
-          "reading": "ひろしまはきれいなまちだとおもいます"
+          "text": "少しできます。",
+          "reading": "すこしできます"
         },
         "accept": [
           {
-            "text": "ひろしまはにぎやかだと思います。",
-            "reading": "ひろしまはにぎやかだとおもいます"
+            "text": "日本のうたが好きです。",
+            "reading": "にほんのうたがすきです"
           },
           {
-            "text": "しずかな町だと思います。",
-            "reading": "しずかなまちだとおもいます"
+            "text": "いっしょにうたいましょう。",
+            "reading": "いっしょにうたいましょう"
           }
         ]
       },
-      "chars": 157
+      "chars": 139
     },
     {
       "id": "surat-h9",
@@ -773,55 +781,49 @@
             },
             {
               "kind": "body",
-              "jp": "{nama}さんがおかしをくれました。エースさんといっしょに食べました。ありがとうございます。",
-              "audioText": "{nama}さんがおかしをくれました。えーすさんといっしょにたべました。ありがとうございます",
-              "meaning": "{nama} memberi kami kue. Saya memakannya bersama Ace. Terima kasih.",
+              "jp": "{nama}さんはもうおかやまにつきましたか。",
+              "audioText": "{nama}さんはもうおかやまにつきましたか",
+              "meaning": "{nama}, kamu sudah sampai di Okayama?",
+              "items": ["vocab:mou", "vocab:tsukimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "ニュースはおかやまは雨だと言いました。かさをわすれないでください。",
+              "audioText": "ニュースはおかやまはあめだといいました。かさをわすれないでください",
+              "meaning": "Kata berita, di Okayama hujan. Jangan lupa payung, ya.",
               "items": [
-                "vocab:okashi",
-                "vocab:kuremasu",
-                "vocab:issho",
-                "vocab:tabemasu",
-                "vocab:arigatou"
+                "vocab:nyuusu",
+                "vocab:ame",
+                "vocab:iimasu",
+                "vocab:kasa",
+                "vocab:wasuremasu"
               ]
             },
             {
               "kind": "body",
-              "jp": "エースさんのやたいのしごとを、私がてつだってあげました。",
-              "audioText": "えーすさんのやたいのしごとを、わたしがてつだってあげました",
-              "meaning": "Saya membantu pekerjaan Ace di yatai.",
-              "items": [
-                "vocab:yatai",
-                "vocab:shigoto",
-                "vocab:watashi",
-                "vocab:tetsudaimasu",
-                "vocab:agemasu"
-              ]
+              "jp": "おかやまについたら、電話してください。",
+              "audioText": "おかやまについたら、でんわしてください",
+              "meaning": "Kalau sudah sampai di Okayama, telepon kami, ya.",
+              "items": ["vocab:tsukimasu", "vocab:denwashimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "むずかしくても、がんばってください。",
+              "audioText": "むずかしくても、がんばってください",
+              "meaning": "Walaupun sulit, semangat, ya.",
+              "items": ["vocab:muzukashii", "vocab:ganbarimasu"]
+            },
+            {
+              "kind": "body",
+              "jp": "また会いましょう。",
+              "audioText": "またあいましょう",
+              "meaning": "Sampai jumpa lagi.",
+              "items": ["vocab:aimasu"]
             }
           ]
         },
         {
           "paras": [
-            {
-              "kind": "body",
-              "jp": "{nama}さんは、らいしゅうおかやまへ行きますね。おかやまについたら、れんらくしてください。むずかしくても、あきらめないでください。",
-              "audioText": "{nama}さんは、らいしゅうおかやまへいきますね。おかやまについたら、れんらくしてください。むずかしくても、あきらめないでください",
-              "meaning": "Minggu depan {nama} pergi ke Okayama, ya. Kalau sudah sampai di Okayama, tolong kabari kami. Walaupun sulit, jangan menyerah.",
-              "items": [
-                "vocab:raishuu",
-                "vocab:ikimasu",
-                "vocab:tsukimasu",
-                "vocab:renrakushimasu",
-                "vocab:muzukashii",
-                "vocab:akiramemasu"
-              ]
-            },
-            {
-              "kind": "body",
-              "jp": "がんばってください。",
-              "audioText": "がんばってください",
-              "meaning": "Semangat, ya.",
-              "items": ["vocab:ganbarimasu"]
-            },
             {
               "kind": "from",
               "jp": "エースとモチより",
@@ -834,40 +836,45 @@
       "newItems": [],
       "questions": [
         {
-          "prompt": "Apa yang Kuro berikan kepada Ace dan Mochi?",
-          "choices": ["Buku", "Kue", "Foto", "Ramen"],
-          "answer": 1
+          "prompt": "Apa yang ditanyakan Ace dan Mochi?",
+          "choices": [
+            "Kapan Kuro pulang",
+            "Apakah Kuro lapar",
+            "Apakah Kuro suka kue",
+            "Apakah Kuro sudah sampai di Okayama"
+          ],
+          "answer": 3
         },
         {
-          "prompt": "Siapa yang membantu pekerjaan di yatai?",
-          "choices": ["Kuro", "Mochi", "Atum", "Miko"],
-          "answer": 1
+          "prompt": "Kata berita, cuaca di Okayama bagaimana?",
+          "choices": ["Dingin", "Cerah", "Panas", "Hujan"],
+          "answer": 3
         },
         {
-          "prompt": "Apa yang mereka minta saat Kuro sampai di Okayama?",
-          "choices": ["Mengirim kue", "Belajar memasak", "Mengabari mereka", "Pulang ke Fukuoka"],
+          "prompt": "Apa yang harus Kuro lakukan setelah sampai?",
+          "choices": ["Pulang ke Fukuoka", "Belajar memasak", "Menelepon mereka", "Mengirim kue"],
           "answer": 2
         }
       ],
       "reply": {
         "frame": "エースさんとモチさんへ",
-        "prompt": "Jawab: tulis bahwa kamu akan mengabari setelah sampai.",
+        "prompt": "Jawab: tulis bahwa kamu akan menghubungi setelah sampai.",
         "model": {
-          "text": "おかやまについたら、れんらくします。",
-          "reading": "おかやまについたら、れんらくします"
+          "text": "おかやまについたら、れんらくしますね。",
+          "reading": "おかやまについたら、れんらくしますね"
         },
         "accept": [
           {
-            "text": "ありがとうございます。がんばります。",
-            "reading": "ありがとうございます。がんばります"
-          },
-          {
             "text": "おかやまについたら、電話します。",
             "reading": "おかやまについたら、でんわします"
+          },
+          {
+            "text": "はい、がんばります。",
+            "reading": "はい、がんばります"
           }
         ]
       },
-      "chars": 152
+      "chars": 112
     },
     {
       "id": "surat-o1",

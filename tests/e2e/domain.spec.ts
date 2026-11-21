@@ -843,7 +843,7 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
   const reading = practice.questions.find((q) => q.type === 'L04' && q.reading)
   if (reading?.type === 'L04')
     expect(reading.choices.every((choice) => !/[一-龯]/.test(choice))).toBe(true)
-  // Kenalan 学 dan 校: soal susun kata dari ubin kanji 学 + 校.
+  // Kenalan 学 dan 生: soal susun kata dari ubin kanji 学 + 生.
   // Urutan belajar mengikuti rak konteks, jadi kanji sebelum 学 diambil dari kanjiOrder.
   const ordered = kanjiOrder(dictionary)
   const before = Object.fromEntries(
@@ -855,9 +855,9 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
       .map((item) => [item.id, done]),
   )
   const learn = planKanjiSession('learn', before, dictionary, signs)
-  expect(learn.freshIds).toEqual(['kanji:学', 'kanji:校'])
+  expect(learn.freshIds).toEqual(['kanji:学', 'kanji:生'])
   const build = learn.questions.find((q) => q.type === 'L06')
-  expect(build?.type === 'L06' && build.tokens).toEqual(['学', '校'])
+  expect(build?.type === 'L06' && build.tokens).toEqual(['学', '生'])
 })
 
 test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya', async () => {
@@ -866,17 +866,14 @@ test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya',
   // Kota 1 tanpa kanji sama sekali.
   const kota1 = Array.from({ length: 16 }, (_, i) => unit(`f-u${i + 1}`)).join('')
   expect(/[一-龯]/.test(kota1)).toBe(false)
-  // Hiroshima Tahap 1 menamatkan kana, jadi juga tanpa kanji.
-  expect(/[一-龯]/.test(unit('u3') + unit('u3b'))).toBe(false)
-  // にほん dikenalkan dalam kana di Kota 1, lalu ditulis 日本 mulai Hiroshima Tahap 2 (u4).
-  expect(unit('f-u3')).toContain('にほん')
-  expect(unit('u4')).toContain('日本')
-  expect(unit('u4')).not.toMatch(/"にほんじん/)
+  // Angka dikenalkan dalam kana di Fukuoka, lalu dipakai dengan kanji pada jam di awal Hiroshima.
+  expect(unit('f-u7')).toContain('いち')
+  expect(unit('h-u1')).toContain('一時')
   const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
-  expect(items.find((item) => item.id === 'vocab:nihon')).toMatchObject({
-    jp: 'にほん',
-    kanji: '日本',
-    kanjiFrom: 'u4',
+  expect(items.find((item) => item.id === 'vocab:ichi')).toMatchObject({
+    jp: 'いち',
+    kanji: '一',
+    kanjiFrom: 'h-u1',
   })
 })
 
@@ -1033,24 +1030,21 @@ test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', ()
 
 test('gerbang kana: tahap tempat kanji mulai menunggu ujian tahap sebelumnya', () => {
   const course = stagesJson as unknown as Parameters<typeof buildCourseView>[0]
-  const gate = course.stages.find((stage) => stage.kanaGate)
-  expect(gate?.units[0]?.id).toBe('u4')
+  const index = course.stages.findIndex((stage) => stage.city === 'hiroshima')
+  const gate = course.stages[index]
+  expect(gate?.units[0]?.id).toBe('h-u1')
+  expect(gate?.kanaGate).toBe(course.stages[index - 1]?.exam?.id)
   const progress = emptyProgress()
-  for (const stage of course.stages) {
-    for (const unit of stage.units) {
-      if (unit.id === 'u4') break
-      progress.units[unit.id] = { status: 'completed' }
-    }
-    if (stage === gate) break
-  }
-  const u4 = (view: ReturnType<typeof buildCourseView>) =>
-    view.stages.flatMap((stage) => stage.units).find((unit) => unit.meta.id === 'u4')
-  const closed = u4(buildCourseView(course, progress))
+  for (const stage of course.stages.slice(0, index))
+    for (const unit of stage.units) progress.units[unit.id] = { status: 'completed' }
+  const hiroshima = (view: ReturnType<typeof buildCourseView>) =>
+    view.stages.find((stage) => stage.city === 'hiroshima')?.units[0]
+  const closed = hiroshima(buildCourseView(course, progress))
   expect(closed?.status).toBe('locked')
   expect(closed?.gated).toBe(true)
-  expect(u4(buildCourseView(course, progress, true))?.status).toBe('current')
+  expect(hiroshima(buildCourseView(course, progress, true))?.status).toBe('current')
   progress.units[gate?.kanaGate ?? ''] = { status: 'completed' }
-  expect(u4(buildCourseView(course, progress))?.status).toBe('current')
+  expect(hiroshima(buildCourseView(course, progress))?.status).toBe('current')
 })
 
 test('surat: terbuka setelah ujian tahap lulus, satu tawaran, kpm', () => {

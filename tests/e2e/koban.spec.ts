@@ -1,47 +1,52 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
 import { applyPreset, playUntil, summaryNext } from './helpers.ts'
+import unit from '../../content/units/h-u1.json' with { type: 'json' }
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
-/** Dua sesi pertama Unit 3 Pelajaran 1 sudah selesai; koban hari ini dan klaim diatur lewat `closet`. */
+/** Tinggal satu sesi di pelajaran pertama Hiroshima; koban dan klaim diatur lewat `closet`. */
 async function seed(page: Page, closet: { today?: number; claimed?: boolean; legacy?: number }) {
-  await page.evaluate((options) => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    const day = new Date().toLocaleDateString('sv-SE')
-    state.progress.lessons['u3-l1'] = {
-      completedAt: null,
-      bestAccuracy: 1,
-      timesCompleted: 0,
-      sessionsDone: 2,
-      xpEarned: 25,
-    }
-    const claims: Record<string, 1> = { ...state.user.closet.claims }
-    // Pencapaian minggu aktif bergantung tanggal; diklaim dulu supaya koban tes hanya dari pelajaran.
-    const year = new Date().getFullYear()
-    for (const y of [year - 1, year, year + 1])
-      for (let w = 1; w <= 53; w += 1) claims[`minggu:${y}-W${String(w).padStart(2, '0')}`] = 1
-    if (options.claimed) {
-      claims['sesi:u3-l1:3'] = 1
-      claims['paw:u3-l1'] = 1
-      claims[`target:${day}`] = 1
-    }
-    state.user.closet = {
-      ...state.user.closet,
-      claims,
-      earned: 0,
-      ...(options.legacy === undefined ? {} : { legacy: options.legacy }),
-      ...(options.today === undefined ? {} : { today: { d: day, n: options.today } }),
-    }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  }, closet)
+  await page.evaluate(
+    (options) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+      const day = new Date().toLocaleDateString('sv-SE')
+      state.progress.lessons['h-u1-l1'] = {
+        completedAt: null,
+        bestAccuracy: 1,
+        timesCompleted: 0,
+        sessionsDone: options.sessions - 1,
+        xpEarned: 25,
+      }
+      const claims: Record<string, 1> = { ...state.user.closet.claims }
+      // Pencapaian minggu aktif bergantung tanggal; diklaim dulu supaya koban tes hanya dari pelajaran.
+      const year = new Date().getFullYear()
+      for (const y of [year - 1, year, year + 1])
+        for (let w = 1; w <= 53; w += 1) claims[`minggu:${y}-W${String(w).padStart(2, '0')}`] = 1
+      if (options.claimed) {
+        claims[`sesi:h-u1-l1:${options.sessions}`] = 1
+        claims['paw:h-u1-l1'] = 1
+        claims[`target:${day}`] = 1
+      }
+      state.user.closet = {
+        ...state.user.closet,
+        claims,
+        earned: 0,
+        ...(options.legacy === undefined ? {} : { legacy: options.legacy }),
+        ...(options.today === undefined ? {} : { today: { d: day, n: options.today } }),
+      }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    },
+    { ...closet, sessions: unit.lessons[0]!.sessions.length },
+  )
 }
 
 const anim = (page: Page, mode: 'play' | 'still') => page.locator(`[data-koban-anim="${mode}"]`)
 
 /** Menyelesaikan pelajaran sampai layar jari selesai; mengembalikan apakah ringkasan sesi memutar animasi koban. */
 async function finishLesson(page: Page, fitSummary = false) {
-  await page.goto('/pelajaran/u3-l1')
+  await page.goto('/pelajaran/h-u1-l1')
+  await button(page, 'Siap!').click()
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
   const played = (await anim(page, 'play').count()) === 1
@@ -168,11 +173,11 @@ test('ringkasan sesi biasa: +2 koban terbang ke bilah harian, koban tidak ikut t
   await seed(page, { today: 3, claimed: true })
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    state.progress.lessons['u3-l1'].sessionsDone = 0
+    state.progress.lessons['h-u1-l1'].sessionsDone = 0
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
   await page.setViewportSize({ width: 375, height: 660 })
-  await page.goto('/pelajaran/u3-l1')
+  await page.goto('/pelajaran/h-u1-l1')
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
   await expect(anim(page, 'play')).toHaveCount(1)
