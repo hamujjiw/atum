@@ -59,14 +59,16 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   return (
     <>
       <section className={styles.hero}>
-        <h1 className={page.title}>{t.kana.kanjiTitle}</h1>
+        <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
         <div className={styles.heroProgress}>
           <ProgressBar
             value={learned / kanji.length}
             tone="primary"
             label={t.kana.stamped(learned, kanji.length)}
           />
-          <span className={page.micro}>{t.kana.stamped(learned, kanji.length)}</span>
+          <span className={page.micro} aria-hidden="true">
+            {learned} / {kanji.length}
+          </span>
         </div>
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kana/kanji')}>

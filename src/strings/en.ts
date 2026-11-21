@@ -132,20 +132,6 @@ export const t: Strings = {
       studi: 'Studying',
       penasaran: 'Just curious',
     },
-    reasonDetails: {
-      budaya: 'Bonus pack of anime, manga, and pet words',
-      kerja: 'Polite phrases for the workplace',
-      studi: 'Words for school and campus',
-      penasaran: 'Travel phrases, chill with no pressure',
-    },
-    goalFor: {
-      budaya: 'Enough to slowly get into anime, songs, and Japanese culture.',
-      kerja: 'For work or an internship, 20 minutes a day pays off the most.',
-      studi: 'If you’re prepping to study, the Serious goal gets you there faster.',
-      penasaran: 'Take it easy for now. You can raise your goal anytime.',
-    },
-    goalEstimate: (detail: string, months: number) =>
-      `${detail} · all units done in about ${months} ${plural(months, 'month', 'months')}`,
     goalTitle: 'How much do you want to study each day?',
     goalHint: 'You can change this anytime in Settings.',
     goals: {
@@ -422,8 +408,6 @@ export const t: Strings = {
     sign: (kanji: string, name: string) => `${name} station sign (${kanji})`,
     change: 'Change city',
     pickerTitle: 'Cities',
-    pickerBody:
-      'Your cat rides the Shinkansen from city to city. Each city has its own stages, kanji, and words.',
     number: (n: number, total: number) => `City ${n} of ${total}`,
     numberLevel: (n: number, level: string) => `City ${n} · ${level}`,
     canDoTitle: 'After this city you can',
@@ -663,7 +647,7 @@ export const t: Strings = {
 
   login: {
     title: 'Sign in or sign up',
-    subtitle: 'Free, no subscription. Your progress and cat come with you.',
+    subtitle: 'Save your progress and cat.',
     google: 'Continue with Google',
     tabs: { daftar: 'Sign up', masuk: 'Sign in' },
     name: 'Name',
@@ -711,7 +695,6 @@ export const t: Strings = {
     sentBody: (email: string) =>
       `We sent a confirmation link to ${email}. Open it on this phone or laptop and you’ll be signed in right away.`,
     sentBack: 'Back',
-    perks: ['Your progress and cat are saved', 'Free, no subscription', 'No ads'],
     privacyNote: 'Your account data stays on this device and isn’t sent to a server.',
     privacyNoteCloud:
       'Your progress is saved to your account, so you can continue on another phone or laptop.',
@@ -873,7 +856,6 @@ export const t: Strings = {
     badgesTitle: 'Badges',
     badgesCount: (got: number, total: number) => `${got} of ${total}`,
     badgeLocked: 'not earned yet',
-    guestNote: 'Progress isn’t saved yet',
     goalChip: (name: string) => `${name} goal`,
     journeyTitle: 'Learning path',
     journeyStage: (city: string, id: number, count: number) => `${city} · Stage ${id} of ${count}`,
@@ -1052,7 +1034,6 @@ export const t: Strings = {
     goalNames: { 1: 'Chill', 2: 'Regular', 4: 'Serious' },
     learning: 'Learning',
     romaji: 'Romaji help',
-    romajiHint: 'Romaji above every kana and kanji.',
     appearance: 'Appearance',
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },
@@ -1066,7 +1047,6 @@ export const t: Strings = {
     hapticsUnsupported:
       'This browser doesn’t support vibration yet, like Safari on iPhone. It works on Android phones.',
     furigana: 'Furigana',
-    furiganaHint: 'Kana readings above kanji, when romaji is off.',
     account: 'Account',
     accountGuest: 'Guest, not connected',
     accountLinked: (provider: string, name: string) => `Connected with ${provider} · ${name}`,
@@ -1422,12 +1402,6 @@ export const t: Strings = {
     tailName: { panjang: 'Long', pendek: 'Short' },
   },
   hosts: {
-    role: {
-      atum: 'Conductor',
-      miko: 'Kana sensei',
-      ace: 'Practice buddy',
-      mochi: 'Word shop keeper',
-    },
     tap: (name: string) => `${name}, tap for another greeting`,
     lines: {
       atum: [
@@ -1569,7 +1543,6 @@ export const t: Strings = {
   wardrobe: {
     title: 'Wardrobe',
     back: 'Back to Profile',
-    intro: 'Tap a set to wear it.',
     empty: 'You don’t have any costume sets yet.',
     worn: (name: string) => `Wearing: ${name}`,
     none: 'No costume',

@@ -141,7 +141,6 @@ export function Profile() {
         <h1 className={page.title}>
           {guest ? t.profile.guest : (user?.displayName ?? t.profile.guest)}
         </h1>
-        {guest && <span className={page.small}>{t.profile.guestNote}</span>}
         <div className={styles.chips}>
           {reason && (
             <span className={styles.chip}>

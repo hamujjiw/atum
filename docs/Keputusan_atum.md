@@ -101,7 +101,7 @@ Tes penempatan adaptif yang singkat (`src/domain/placement.ts`, `placementKana.t
 
 ### Tujuan belajar
 
-Tujuan belajar (`src/domain/focus.ts`) berpengaruh: target harian yang disarankan (kerja dan studi Serius, budaya Normal, penasaran Santai), perkiraan bulan sampai semua unit selesai di tiap pilihan target, dan paket fokus per tujuan (Budaya Pop, Di Tempat Kerja, Di Sekolah, Jalan-jalan) di `focus` pada `stages.json` dan `content/units/fokus-*.json`. Paket terbuka setelah Unit 2, tampil sebagai kartu di Beranda, dan tujuan bisa diganti di Pengaturan.
+Tujuan belajar (`src/domain/focus.ts`) berpengaruh: target harian yang disarankan (kerja dan studi Serius, budaya Normal, penasaran Santai) dan paket fokus per tujuan (Budaya Pop, Di Tempat Kerja, Di Sekolah, Jalan-jalan) di `focus` pada `stages.json` dan `content/units/fokus-*.json`. Pilihan target hanya menampilkan jumlah pelajaran dan menit, tanpa mengulang perkiraan bulan selesai. Paket terbuka setelah Unit 2, tampil sebagai kartu di Beranda, dan tujuan bisa diganti di Pengaturan.
 
 ## 3. Huruf, Kata, dan Ulangan
 
@@ -214,6 +214,8 @@ Latar biru bermotif memakai kelas global `mizutama` (bintik air besar dan kecil 
 ### Tampilan bersih
 
 Tampilan bersih: tiap layar hanya memuat teks yang perlu. Tanpa subjudul penjelas, legenda, keterangan di bawah setiap baris pengaturan (kecuali catatan getar di iPhone dan suara perangkat yang tidak ada), rincian per jenis ulangan, atau hitungan ganda. Kartu latihan pilihan hanya ikon dan nama (keterangan hanya saat terkunci; Tantangan kilat menampilkan skor terbaik). Kalau ingin menambah teks, pastikan tidak bisa diganti ikon, warna, atau tata letak.
+
+Audit teks 21 November 2026: alasan onboarding cukup nama pilihan; target tetap memuat pelajaran, menit, rekomendasi, dan satu catatan bisa diubah. `/masuk` cukup satu ajakan menyimpan progres, tanpa daftar manfaat berulang di desktop. Tab Huruf tidak mengulang judul aksara yang sudah terpilih; hitungan progres Huruf dan Kata cukup angka dengan label aksesibel lengkap. Nama tuan rumah tetap ada tanpa jabatan, dan bantuan bacaan tidak diulang di bawah kata. Peta kota dan Lemari tidak memerlukan instruksi ketuk. Panel kanan desktop tidak mengulang kartu Ulangan saat di Ulangan atau target harian saat di Profil. Materi, emoji soal, syarat buka, pesan kesalahan, privasi, dan peringatan penghapusan tetap utuh.
 
 ### Tata letak soal
 

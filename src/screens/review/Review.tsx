@@ -50,7 +50,6 @@ export function Review() {
         </section>
       ) : due.length > 0 ? (
         <section className={styles.summary} aria-label={t.review.readyNow}>
-          <span className={page.small}>{t.review.readyNow}</span>
           <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
           <Button className={styles.startButton} onClick={() => navigate('/ulangan/sesi')}>
             {t.review.start}

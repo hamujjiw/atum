@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Icon, IconButton, Jp, type IconName } from '@/components/ui'
 import { arrivalPath, FIRST_UNIT } from '@/domain/city'
-import { monthsToN5, SUGGESTED_GOAL } from '@/domain/focus'
+import { SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
@@ -111,7 +111,6 @@ export function Onboarding() {
                 onSelect={() => setReason(item.value)}
                 icon={<Icon name={item.icon} />}
                 title={t.onboarding.reasons[item.value]}
-                detail={t.onboarding.reasonDetails[item.value]}
               />
             ))}
           </>
@@ -128,10 +127,7 @@ export function Onboarding() {
                 onSelect={() => setGoal(value)}
                 icon={<span className={styles.goalNum}>{value}</span>}
                 title={t.onboarding.goals[value].name}
-                detail={t.onboarding.goalEstimate(
-                  t.onboarding.goals[value].detail,
-                  monthsToN5(value),
-                )}
+                detail={t.onboarding.goals[value].detail}
                 badge={
                   value === (reason ? SUGGESTED_GOAL[reason] : 2)
                     ? t.onboarding.recommended
@@ -139,10 +135,7 @@ export function Onboarding() {
                 }
               />
             ))}
-            <p className={styles.hint}>
-              {reason && `${t.onboarding.goalFor[reason]} `}
-              {t.onboarding.goalHint}
-            </p>
+            <p className={styles.hint}>{t.onboarding.goalHint}</p>
           </>
         )}
         {step === 2 && (
