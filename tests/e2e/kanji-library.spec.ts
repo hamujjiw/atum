@@ -1,6 +1,8 @@
 import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
 import { applyPreset, settled } from './helpers.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
@@ -26,6 +28,12 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     const gotIt = page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })
     if (await gotIt.isVisible()) {
       const kanji = await page.getByText('Kanji baru', { exact: true }).isVisible()
+      if (kanji) {
+        await expect(page.locator('ruby')).toHaveCount(0)
+        await expect(page.locator('[class*="meaning"]').filter({ hasText: '·' })).toHaveText(
+          /.+ · .+/,
+        )
+      }
       await take(kanji ? 'kanji-intro' : 'carrier-intro')
       await expect(page.getByText('Bacaan on')).toHaveCount(0)
       await gotIt.click()
@@ -52,9 +60,7 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
           })
           .toBeLessThan(2)
       }
-      await page
-        .getByRole('button', { name: 'Lewati, tidak bisa menulis sekarang', exact: true })
-        .click()
+      await page.getByRole('button', { name: 'Lewati', exact: true }).click()
       continue
     }
     const choices = page.getByRole('group', { name: 'Jawabanmu', exact: true }).getByRole('button')
@@ -77,7 +83,7 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     if (await left.count()) {
       await expect(page.getByText('Ketuk pasangan yang cocok.')).toHaveCount(0)
       await take('L05-match')
-      const jp = await left.first().innerText()
+      const jp = (await left.first().textContent())?.trim()
       const meaning = items.find((item) => item.type === 'kanji' && item.jp === jp)?.meaning
       expect(meaning).toBeTruthy()
       await left.first().click()
@@ -104,7 +110,12 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await applyPreset(page, /^Mulai kanji/)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
-  await expect(page.getByText('0 / 54 · 0 dikuasai', { exact: true })).toBeVisible()
+  await expect(page.getByText('0/54', { exact: true })).toBeVisible()
+  await expect(page.getByText('0/100', { exact: true })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: '0 / 100 tercap' })).toHaveAttribute(
+    'aria-valuenow',
+    '0',
+  )
   await capture(page, info, 'library')
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -114,6 +125,9 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
       .evaluate((glyph) => parseFloat(getComputedStyle(glyph).fontSize)),
   ).toBeGreaterThanOrEqual(40)
   await capture(page, info, 'detail')
+  expect(
+    (await page.getByRole('dialog').locator('[class*="exampleJp"]').allTextContents()).join(''),
+  ).not.toMatch(/\p{Script=Han}/u)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
   const captured = new Set<string>()
@@ -144,4 +158,87 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
       'L03-sign',
     ]),
   )
+})
+
+test('migrasi kanji: level 1–6 dan progres lama tetap tersimpan, hitungan kota tepat', async ({
+  page,
+}, info) => {
+  const now = Date.now()
+  const state = accountState('migrated', now)
+  const oldKanji = items.filter(
+    (item) => item.type === 'kanji' && !'百千万白赤青目東西北南川魚'.includes(item.jp),
+  )
+  const groups = [
+    {
+      title: 'Fukuoka',
+      items: oldKanji.filter(
+        (item) => 'jlpt' in item && item.jlpt === 'N5' && 'paw' in item && Number(item.paw) <= 18,
+      ),
+      total: 54,
+    },
+    {
+      title: 'Hiroshima',
+      items: oldKanji.filter(
+        (item) => 'jlpt' in item && item.jlpt === 'N5' && 'paw' in item && Number(item.paw) > 18,
+      ),
+      total: 46,
+    },
+    {
+      title: 'Berikutnya',
+      items: oldKanji.filter((item) => !('jlpt' in item) || item.jlpt !== 'N5'),
+      total: items.filter(
+        (item) => item.type === 'kanji' && (!('jlpt' in item) || item.jlpt !== 'N5'),
+      ).length,
+    },
+  ]
+  const preserved: typeof state.srs.items = {}
+  for (const group of groups) {
+    expect(group.items.length).toBeGreaterThanOrEqual(6)
+    for (const [index, item] of group.items.slice(0, 6).entries()) {
+      preserved[item.id] = {
+        lvl: index + 1,
+        due: now + (index + 1) * 86_400_000,
+        ok: index + 2,
+        ng: index % 2,
+        last: now - 86_400_000,
+      }
+      state.srs.items[item.id] = preserved[item.id]!
+    }
+  }
+  const snapshot = async () => page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await expect(page.getByText('12/100', { exact: true })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: '12 / 100 tercap' })).toHaveAttribute(
+    'aria-valuenow',
+    '12',
+  )
+  for (const group of groups) {
+    const section = page
+      .locator('section')
+      .filter({ has: page.getByRole('heading', { name: group.title, exact: true }) })
+    await expect(section.getByText(`6/${group.total}`, { exact: true })).toBeAttached()
+  }
+  await page.goto('/pengaturan')
+  await page.getByRole('switch', { name: 'Efek suara', exact: true }).click()
+  const migrated = await snapshot()
+  expect(migrated.user.contentVersion).toBe(CURRICULUM_VERSION)
+  expect(Object.keys(migrated.progress.lessons).some((id) => id.startsWith('f-u'))).toBe(true)
+  expect(migrated.progress.lessons['k1-u1-l1']).toBeUndefined()
+  for (const [id, expected] of Object.entries(preserved))
+    expect(migrated.srs.items[id]).toEqual(expected)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.screenshot({
+    path: info.outputPath('migrated-library-375x660.png'),
+    animations: 'disabled',
+  })
+  await page.reload()
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await expect(page.getByText('12/100', { exact: true })).toBeVisible()
+  const reloaded = await snapshot()
+  expect(reloaded.progress).toEqual(migrated.progress)
+  for (const [id, expected] of Object.entries(preserved))
+    expect(reloaded.srs.items[id]).toEqual(expected)
 })

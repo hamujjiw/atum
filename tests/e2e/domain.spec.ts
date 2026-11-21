@@ -1,6 +1,40 @@
 import { expect, test } from './base.ts'
 import { toKana } from '../../src/domain/romaji.ts'
-import { exerciseSpelling } from '../../src/domain/exerciseDisplay.ts'
+import { exerciseSpelling, referenceSpelling } from '../../src/domain/exerciseDisplay.ts'
+
+test('ejaan lembar kanji: hanya bagian yang belum dipelajari jadi kana', () => {
+  const readings = new Map([
+    ['学', ['がく']],
+    ['校', ['こう']],
+    ['行', ['い']],
+    ['人', ['ひと', 'じん']],
+    ['大', ['だい', 'おお']],
+  ])
+  expect(referenceSpelling('学校', 'がっこう', new Set(['学']), readings)).toEqual([
+    { text: '学', reading: 'がっ' },
+    { text: 'こう' },
+  ])
+  expect(referenceSpelling('学校', 'がっこう', new Set(['校']), readings)).toEqual([
+    { text: 'がっ' },
+    { text: '校', reading: 'こう' },
+  ])
+  expect(referenceSpelling('学校', 'がっこう', new Set(['学', '校']), readings)).toEqual([
+    { text: '学', reading: 'がっ' },
+    { text: '校', reading: 'こう' },
+  ])
+  expect(
+    referenceSpelling('行きます', 'いきます', new Set(), readings)
+      .map((part) => part.text)
+      .join(''),
+  ).toBe('いきます')
+  expect(
+    referenceSpelling('大人', 'おとな', new Set(['人']), readings)
+      .map((part) => part.text)
+      .join(''),
+  ).toBe('おとな')
+  expect(referenceSpelling('', '', new Set(), readings)).toEqual([])
+  expect(() => referenceSpelling('学', '', new Set(), readings)).toThrow('Missing exercise reading')
+})
 
 test('ejaan soal: semua kanji kata harus sudah dipelajari, tanpa bergantung pada hafalan kata', () => {
   expect(exerciseSpelling('学校', 'がっこう', new Set())).toBe('がっこう')

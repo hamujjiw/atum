@@ -53,6 +53,8 @@ Bantuan romaji (langkah Bacaan per huruf, menggantikan aturan kata utuh B2 dan B
 
 ### Pola belajar
 
+Lembar referensi kanji mempertahankan kanji yang sudah dipelajari beserta furigananya, dan mengganti bagian yang belum dipelajari dengan kana. Kelompok dengan bacaan tak terpisahkan (misalnya 大人 = おとな) tetap utuh dalam kana bila ada kanjinya yang belum dipelajari, tanpa menebak pembagian bacaan.
+
 Pola belajar mengikuti Duolingo: satu sesi berisi paling banyak 3 kata baru di awal dan 12 soal, ditambah soal kata lama dari penyusun sesi. Kata baru yang bisa digambar dikenalkan lewat soal gambar (L04 dengan `layout: "picture"`, judul "Mana yang artinya ...?"). Kata lain dikenalkan lewat "Apa artinya?" dengan label "Kata baru"; kata itu berwarna aksen dengan garis titik dan artinya langsung terbuka. Kartu kenalan dan kotak petunjuk hanya dipakai di tab Huruf (kanji baru di tab Huruf juga lewat kartu kenalan). Jawaban salah menampilkan jawaban benar beserta romaji dan artinya. Setiap kata Jepang di soal bisa diketuk untuk melihat artinya di tooltip sederhana seperti Duolingo (kotak netral berpanah ke kata, hanya arti; bacaan kana ditambahkan untuk kata berkanji yang furigananya sudah tidak tampil). Kartu penjelasan hanya untuk pola kalimat. Kartu jawaban rata tengah dengan romaji di atas, seperti Duolingo.
 
 ### Interaktivitas pemutar pelajaran

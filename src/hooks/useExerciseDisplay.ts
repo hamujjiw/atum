@@ -5,10 +5,9 @@ import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 import { ExerciseContext } from './useReadingAid'
 
-export function useExerciseDisplay() {
-  const exercise = use(ExerciseContext)
+export function useLearnedKanji() {
   const { srs } = useAppState()
-  const learned = useMemo(
+  return useMemo(
     () =>
       new Set(
         Object.entries(srs.items)
@@ -17,6 +16,11 @@ export function useExerciseDisplay() {
       ),
     [srs.items],
   )
+}
+
+export function useExerciseDisplay() {
+  const exercise = use(ExerciseContext)
+  const learned = useLearnedKanji()
   return useCallback(
     (text: string, kana?: string) =>
       exercise === 'regular' ? exerciseSpelling(text, kana, learned) : text,

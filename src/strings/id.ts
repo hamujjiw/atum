@@ -353,7 +353,7 @@ export const t = {
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
     traceDone: 'Rapi!',
     traceArea: (kana: string) => `Area menulis huruf ${kana}`,
-    traceSkip: 'Lewati, tidak bisa menulis sekarang',
+    traceSkip: 'Lewati',
     blank: 'bagian kosong',
     yourAnswer: 'Jawabanmu',
     answerArea: 'Area jawaban',

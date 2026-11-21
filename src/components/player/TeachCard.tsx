@@ -116,10 +116,7 @@ function KanjiFacts({ item, compact }: { item: Item; compact: boolean }) {
     const word = item.carrier ?? item.words?.[0]
     return word ? (
       <span className={styles.meaning}>
-        <Jp>
-          <ReadingWord text={word.jp} kana={word.kana} />
-        </Jp>{' '}
-        · {word.meaning}
+        <Jp>{word.kana}</Jp> · {word.meaning}
       </span>
     ) : (
       <span className={styles.meaning}>{item.meaning}</span>

@@ -378,14 +378,15 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('heading', { name: 'Kanji', exact: true })).toBeVisible()
   await expect(page.getByText('BETA', { exact: true })).toHaveCount(0)
-  await expect(page.getByText('0 / 54 · 0 dikuasai', { exact: true })).toBeVisible()
+  await expect(page.getByText('0/54', { exact: true })).toBeVisible()
   await page.screenshot({
     path: testInfo.outputPath('kanji-library-375x660.png'),
     animations: 'disabled',
   })
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toHaveCount(0)
-  await expect(page.getByRole('dialog').locator('rt').first()).toHaveText('ひと')
+  await expect(page.getByRole('dialog').locator('rt')).toHaveCount(0)
+  await expect(page.getByRole('dialog').getByText('ひと', { exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await button(page, /^Pelajari 2 kanji/).click()
   await expect(page.getByText('Kata baru').first()).toBeVisible()
@@ -416,7 +417,7 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Fukuoka', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Hiroshima', exact: true })).toBeAttached()
-  await expect(page.getByText('2 / 54 · 0 dikuasai', { exact: true })).toBeVisible()
+  await expect(page.getByText('2/54', { exact: true })).toBeVisible()
   // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.

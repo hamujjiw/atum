@@ -334,7 +334,7 @@ export const t: Strings = {
     traceHint: 'Follow the dashed line from the blue dot.',
     traceDone: 'Neat!',
     traceArea: (kana: string) => `Writing area for ${kana}`,
-    traceSkip: 'Skip, I can’t write right now',
+    traceSkip: 'Skip',
     blank: 'blank',
     yourAnswer: 'Your answer',
     answerArea: 'Answer area',

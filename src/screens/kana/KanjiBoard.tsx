@@ -9,26 +9,38 @@ import { ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { availableKanji } from '@/domain/kanjiAvailability'
-import { MASTERED_LEVEL } from '@/domain/srs'
+import { referenceSpelling } from '@/domain/exerciseDisplay'
+import { useLearnedKanji } from '@/hooks/useExerciseDisplay'
 import { useCourseView } from '@/hooks/useCourseView'
 import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
-import { course, itemsById } from '@/services/local/contentService'
+import { course, itemsById, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
+const introductory = kanji.filter((item) => item.jlpt === 'N5')
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
 }
 
 function WithReading({ word }: { word: KanjiWord }) {
+  const learned = useLearnedKanji()
+  const parts = referenceSpelling(word.jp, word.kana, learned, kanjiReadings)
   return (
     <Jp className={styles.exampleJp}>
-      <ReadingWord text={word.jp} kana={word.kana} rtClassName={styles.exampleRt} />
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {part.reading ? (
+            <ReadingWord text={part.text} kana={part.reading} rtClassName={styles.exampleRt} />
+          ) : (
+            part.text
+          )}
+        </Fragment>
+      ))}
     </Jp>
   )
 }
@@ -49,6 +61,7 @@ export function KanjiBoard() {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
+  const introductoryLearned = introductory.filter((item) => level(item.id) > 0).length
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
 
@@ -72,12 +85,12 @@ export function KanjiBoard() {
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
         <div className={styles.heroProgress}>
           <ProgressBar
-            value={learned / kanji.length}
+            value={introductoryLearned / introductory.length}
             tone="primary"
-            label={t.kana.stamped(learned, kanji.length)}
+            label={t.kana.stamped(introductoryLearned, introductory.length)}
           />
           <span className={page.micro} aria-hidden="true">
-            {learned} / {kanji.length}
+            {introductoryLearned}/{introductory.length}
           </span>
         </div>
         {upcoming.length > 0 && (
@@ -104,10 +117,7 @@ export function KanjiBoard() {
               <div className={styles.shelfHead}>
                 <h2 className={styles.shelfTitle}>{t.kana.library[shelf.id]}</h2>
                 <span className={styles.shelfCount}>
-                  {stampedHere} / {shelf.kanji.length} ·{' '}
-                  {t.kana.masteredCount(
-                    shelf.kanji.filter((item) => level(item.id) >= MASTERED_LEVEL).length,
-                  )}
+                  {stampedHere}/{shelf.kanji.length}
                 </span>
               </div>
               <ProgressBar
